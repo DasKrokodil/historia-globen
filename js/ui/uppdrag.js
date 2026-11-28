@@ -160,7 +160,10 @@ export class Hunt {
     const r = (document.querySelector('.top-actions') ?? document.body).getBoundingClientRect();
     this.placedBelow = Math.round(r.bottom);
     this.root.style.top = `${Math.round(r.bottom + 10)}px`;
-    this.root.style.maxHeight = `calc(100dvh - ${Math.round(r.bottom + 160)}px)`;
+    // I en låg liggande telefon (360 px) blev rutan bara 82 px hög med inre rullning och dolde "Avsluta jakten" (#2491): där reserveras
+    // mindre under rutan, och rutan blir aldrig lägre än 140 px
+    const reserve = innerHeight <= 480 ? 76 : 160;
+    this.root.style.maxHeight = `max(140px, calc(100dvh - ${Math.round(r.bottom + reserve)}px))`;
     this.follow();
   }
 
