@@ -46,3 +46,18 @@ for (const [lang, full, early, bce, zero] of cases) {
     assert.deepEqual(got.unchanged, ['2026-07', 'text', '2026-02-30', '2026-13-04', '', '']);
   });
 }
+
+test('ett spann vars ändar avrundas till samma år visas som ett enda år (#2491)', () => {
+  const result = spawnSync(process.execPath, ['--input-type=module', '-e', `
+    globalThis.location = { search: '?lang=sv' };
+    const { formatEventTime } = await import(${JSON.stringify(model)});
+    console.log(JSON.stringify([
+      formatEventTime({ start: -24049, end: -23951, edtf: '-24049~/-23951~' }),
+      formatEventTime({ start: -46050, end: -32050, edtf: '-46050~/-32050~' }),
+    ]));
+  `], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  const [same, span] = JSON.parse(result.stdout);
+  assert.ok(!/–/.test(same) && /24\s?000 f\.Kr\./.test(same), `ett år väntades: ${same}`);
+  assert.match(span, /46\s?000–32\s?000 f\.Kr\./, 'ett riktigt spann ska vara kvar');
+});
