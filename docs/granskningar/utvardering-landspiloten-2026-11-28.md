@@ -2,6 +2,14 @@
 
 Datum: 2026-11-28. Underlag för DasKrokodils beslut. **Inget är byggt.** Modellnivå: Opus. Mätningarna är gjorda mot `data/platser.json` och `data/events.json` på `main` (2 024 händelser) med projektets egen funktion `placeEvents()` (`js/place-geo.js`), så att talen följer det kortet visar. Pedagogens bedömning kommer från `larare`, som läste skärmbilderna och texterna men inte testade i webbläsare.
 
+## Uppdatering 2026-11-28 (efter att pilotländerna byggts)
+
+Texten nedan skrevs innan Etiopien, Peru, Australien och Japan hade landskort och är kvar som underlag. Det som ändrats:
+
+- **Villkoret är uppfyllt.** Alla fyra pilotländerna har nu kort (pull requesterna 2481, 2482, 2480 och 2488), liksom Italien och Grekland. Landkorten är 28, varav 23 i Europa (82 %; andelen händelser i kortens gränser är inte omräknad).
+- **Expertgranskningen före release 6.6.2** stickprovade pilotländerna: 1 fel av 44 händelser i länderna, inga påhittade uppgifter, Japans not om Kurilerna och Dokdo/Takeshima följer policyn ([release-6-6-2-2026-11-28.md](release-6-6-2-2026-11-28.md)).
+- **Beslut:** DasKrokodil följde rekommendationerna ([beslutet](../beslut/2026-11-28-landpiloten-utvardering.md)): fler länder i omgångar om fem utanför Europa först, med Kina, USA, Mexiko, Egypten och Indien som nästa omgång.
+
 ## Kort svar
 
 1. **Villkoret för utvärderingen är inte uppfyllt.** Issuet säger att utvärderingen görs när Sverige, Danmark och minst tre av Etiopien, Peru, Australien och Japan har landskort. **Inget av de fyra pilotländerna har landskort.** Utvärderingen nedan gäller därför det som finns: 22 landskort (21 i Europa och Aotearoa), Grönland och 25 svenska landskap.
