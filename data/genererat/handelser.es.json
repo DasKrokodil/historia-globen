@@ -872,6 +872,7 @@
 "bohus-fastning-byggs":{"place":{"es":"Fortaleza de Bohus, Kungälv, Bahusia"},"title":{"es":"Se construye la fortaleza de Bohus"}},
 "karlevistenen":{"place":{"es":"Karlevi, junto al estrecho de Kalmar, Öland"},"title":{"es":"Se erige la piedra rúnica de Karlevi en Öland"},"note":{"title":{"es":"Sobre la datación y el punto"}}},
 "klostren-pa-meteoras-klippor":{"place":{"es":"Meteora, Grecia"},"title":{"es":"Se construyen monasterios en las rocas de Meteora"}},
+"gravstenarna-i-radimlja":{"place":{"es":"Radimlja"},"title":{"es":"Las lápidas de Radimlja"}},
 "lima-grundas-1535":{"place":{"es":"Lima, en el valle del Rímac"},"title":{"es":"Pizarro funda Lima"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "vicekungadomet-peru-1542":{"place":{"es":"Lima, capital del virreinato del Perú"},"title":{"es":"Se crea el virreinato del Perú"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "oromofolkens-vandringar":{"place":{"es":"Las tierras altas de Etiopía y las tierras bajas orientales (marcador en la zona de Shewa, cerca de la actual Adís Abeba)"},"title":{"es":"Las grandes migraciones oromo"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -1052,6 +1053,7 @@
 "mueller-glaciaren-istidens-max":{"place":{"es":"Glaciar Mueller, Aoraki/Monte Cook, Nueva Zelanda"},"title":{"es":"El glaciar Mueller alcanza su mayor extensión"},"note":{"title":{"es":"Solo una fuente"}}},
 "malawisjon-kallare-1570-1820":{"place":{"es":"Lago Malaui, África oriental"},"title":{"es":"Un periodo más frío en el lago Malaui"},"note":{"title":{"es":"Solo una fuente"}}},
 "torkan-i-shaanxi-1627":{"place":{"es":"Shaanxi, norte de China"},"title":{"es":"La sequía de Shaanxi de 1627"},"note":{"title":{"es":"Efecto regional y varias causas"}}},
+"bron-over-drina-i-visegrad":{"place":{"es":"Višegrad"},"title":{"es":"Un puente de piedra sobre el Drina en Višegrad"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"es":"Lima"},"title":{"es":"Se proclama la independencia del Perú"}},
 "guanoboomen":{"place":{"es":"Las islas Chincha, frente a la costa del Perú"},"title":{"es":"El auge del guano enriquece al Perú"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "perry-anlander-till-edobukten-1853":{"place":{"es":"Uraga, a la entrada de la bahía de Edo"},"title":{"es":"La flota estadounidense de Perry llega a la bahía de Edo"}},
@@ -1671,5 +1673,7 @@
 "punana-leo-forsta-forskolan":{"place":{"es":"Kekaha, Kauaʻi, Hawái"},"title":{"es":"Primera escuela infantil de inmersión en hawaiano"}},
 "tevfik-esenc-dor":{"place":{"es":"Hacıosman, cerca de Manyas, noroeste de Turquía (el marcador está en Manyas)"},"title":{"es":"Muere Tevfik Esenç, el ubijé se extingue"},"note":{"title":{"es":"Sobre las fuentes"}}},
 "marie-smith-jones-dor":{"place":{"es":"Cordova, sur de Alaska (territorio eyak; murió en Anchorage)"},"title":{"es":"Muere Marie Smith Jones, el eyak sin hablantes nativos"},"note":{"title":{"es":"Sobre las fuentes"}}},
-"silbo-gomero-kulturarv":{"place":{"es":"La Gomera, islas Canarias, España"},"title":{"es":"El silbo gomero, lengua silbada, es patrimonio"}}
+"silbo-gomero-kulturarv":{"place":{"es":"La Gomera, islas Canarias, España"},"title":{"es":"El silbo gomero, lengua silbada, es patrimonio"}},
+"stari-most-ateruppbyggd":{"place":{"es":"Mostar"},"title":{"es":"Se reconstruye el Puente Viejo de Mostar"}},
+"vjetrenica-blir-varldsarv":{"place":{"es":"Vjetrenica"},"title":{"es":"La cueva de Vjetrenica se declara Patrimonio Mundial"}}
 }}

@@ -259,6 +259,8 @@ Bidrar du med kod eller data publiceras det under projektets licenser (GPL-3.0 f
 
 ## Licenser
 
+Länkade faktakällor för Bosnien och Hercegovina är [Bosnia and Herzegovina: The natural and architectural ensemble of Stolac](https://whc.unesco.org/en/tentativelists/5282), [Stećci Medieval Tombstone Graveyards](https://whc.unesco.org/en/list/1504/), [Stećci Medieval Tombstone Graveyards – geographical data](https://whc.unesco.org/en/list/1504/maps), [Mehmed Paša Sokolović Bridge in Višegrad](https://whc.unesco.org/en/list/1260/), [Turistička organizacija Višegrad: Bridge on the Drina](https://visegradturizam.com/en/atrakcije/bridge-on-the-drina/), [Old Bridge Area of the Old City of Mostar](https://whc.unesco.org/en/list/946/), [Vjetrenica Cave, Ravno](https://whc.unesco.org/en/list/1673/). UNESCO:s världsarvsbeskrivningar anges som CC BY-SA 3.0 IGO. Händelsetexterna är projektets egna.
+
 [UNESCO:s världsarvssida om Meteora](https://whc.unesco.org/en/list/455/) används som länkad faktakälla. Beskrivningen har licensen CC BY-SA 3.0 IGO. Händelsetexten är projektets egen.
 
 Se också [licenssammanställningen](CONTENT-LICENSE.md), [tredjepartsnotiserna](THIRD-PARTY-NOTICES.md) och de maskinläsbara manifesten `data/licenses.json` och `images/licenses.json`.

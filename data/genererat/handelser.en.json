@@ -983,6 +983,7 @@
 "bohus-fastning-byggs":{"place":{"en":"Bohus Fortress, Kungälv, Bohuslän"},"title":{"en":"Bohus Fortress is built"}},
 "karlevistenen":{"place":{"en":"Karlevi on the Kalmar Strait, Öland"},"title":{"en":"The Karlevi Runestone is raised on Öland"},"note":{"title":{"en":"About the dating and the point"}}},
 "klostren-pa-meteoras-klippor":{"place":{"en":"Meteora, Greece"},"title":{"en":"Monasteries rise on the rocks of Meteora"}},
+"gravstenarna-i-radimlja":{"place":{"en":"Radimlja"},"title":{"en":"The tombstones of Radimlja"}},
 "lima-grundas-1535":{"place":{"en":"Lima, in the Rímac Valley"},"title":{"en":"Pizarro founds Lima"},"note":{"title":{"en":"The sources differ"}}},
 "vicekungadomet-peru-1542":{"place":{"en":"Lima, capital of the Viceroyalty of Peru"},"title":{"en":"The Viceroyalty of Peru is established"},"note":{"title":{"en":"The sources differ"}}},
 "oromofolkens-vandringar":{"place":{"en":"The Ethiopian highlands and eastern lowlands (marker in the Shewa area, near present-day Addis Ababa)"},"title":{"en":"The great Oromo migrations"},"note":{"title":{"en":"The sources differ"}}},
@@ -1271,6 +1272,7 @@
 "mueller-glaciaren-istidens-max":{"place":{"en":"Mueller Glacier, Aoraki / Mount Cook, New Zealand"},"title":{"en":"Mueller Glacier reaches its greatest extent"},"note":{"title":{"en":"Only one source"}}},
 "malawisjon-kallare-1570-1820":{"place":{"en":"Lake Malawi, East Africa"},"title":{"en":"A colder time at Lake Malawi"},"note":{"title":{"en":"Only one source"}}},
 "torkan-i-shaanxi-1627":{"place":{"en":"Shaanxi, northern China"},"title":{"en":"The drought in Shaanxi, 1627"},"note":{"title":{"en":"Regional effect and several causes"}}},
+"bron-over-drina-i-visegrad":{"place":{"en":"Višegrad"},"title":{"en":"A stone bridge across the Drina at Višegrad"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"en":"Lima"},"title":{"en":"Peru's independence is proclaimed"}},
 "forsta-opiumkriget":{"place":{"en":"China's coast from the Pearl River to the Yangtze (began at Kowloon, in present-day Hong Kong)"},"title":{"en":"First Opium War"},"note":{"title":{"en":"The sources differ"}}},
 "skarmytslingen-vid-kowloon-1839":{"place":{"en":"Kowloon, present-day Hong Kong"},"title":{"en":"Skirmish at Kowloon"}},
@@ -2110,5 +2112,7 @@
 "punana-leo-forsta-forskolan":{"place":{"en":"Kekaha, Kauaʻi, Hawaiʻi"},"title":{"en":"First Hawaiian-language immersion preschool"}},
 "tevfik-esenc-dor":{"place":{"en":"Hacıosman near Manyas, north-western Turkey (the marker is in Manyas)"},"title":{"en":"Tevfik Esenç dies, Ubykh is extinct"},"note":{"title":{"en":"About the sources"}}},
 "marie-smith-jones-dor":{"place":{"en":"Cordova, southern Alaska (the Eyak homeland; she died in Anchorage)"},"title":{"en":"Marie Smith Jones dies, Eyak has no native speakers left"},"note":{"title":{"en":"About the sources"}}},
-"silbo-gomero-kulturarv":{"place":{"en":"La Gomera, Canary Islands, Spain"},"title":{"en":"Silbo Gomero, a whistled language, becomes heritage"}}
+"silbo-gomero-kulturarv":{"place":{"en":"La Gomera, Canary Islands, Spain"},"title":{"en":"Silbo Gomero, a whistled language, becomes heritage"}},
+"stari-most-ateruppbyggd":{"place":{"en":"Mostar"},"title":{"en":"Mostar’s Old Bridge rebuilt"}},
+"vjetrenica-blir-varldsarv":{"place":{"en":"Vjetrenica"},"title":{"en":"Vjetrenica Cave becomes a World Heritage site"}}
 }}

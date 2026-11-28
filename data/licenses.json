@@ -689,7 +689,11 @@
     {
       "license": "CC BY-SA 3.0 IGO (beskrivning, bara länkad)",
       "sourceIds": [
-        "unesco-meteora"
+        "unesco-meteora",
+        "unesco-mostar",
+        "unesco-stecci",
+        "unesco-visegrad",
+        "unesco-vjetrenica"
       ]
     },
     {
@@ -6172,6 +6176,14 @@
         "loc-law-abolition-slavery-ethiopia",
         "saho-oau",
         "snl-addis-abeba"
+      ]
+    },
+    {
+      "license": "© (bara länkad faktakälla)",
+      "sourceIds": [
+        "to-visegrad-bron",
+        "unesco-stecci-orter",
+        "unesco-stolac-forslag"
       ]
     },
     {
