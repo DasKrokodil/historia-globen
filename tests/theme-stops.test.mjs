@@ -2,7 +2,7 @@
 // Körs med node --test 'tests/*.test.mjs'.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { themeStops, themeKey, passedThemeStops } from '../js/theme-stops.js';
+import { themeStops, placeStops, themeKey, passedThemeStops } from '../js/theme-stops.js';
 
 const ev = (id, start, extra = {}) => ({ id, start, ...extra });
 // Samma regel som playback.js: tiden passerades om den ligger efter förra ritningen och till och med den här
@@ -44,4 +44,13 @@ test('stopp i olika år: bara de som passerades i steget', () => {
 
 test('nyckeln skiljer platsens stopp från krigens och resornas', () => {
   assert.equal(themeKey({ id: 'x' }), 't:x');
+});
+
+test('ett litet landskap pausar vid alla händelser, också när en är major i Sveriges lista (#2453)', () => {
+  const evs = [ev('b', 1600), ev('a', 1500, { major: true }), ev('c', 1700)];
+  assert.deepEqual(ids(placeStops({ type: 'landskap' }, evs)), ['a', 'b', 'c']);
+  assert.deepEqual(ids(placeStops({ type: 'country' }, evs)), ['a'], 'andra platser väljer de viktiga som förut');
+  const many = Array.from({ length: 10 }, (_, i) => ev('e' + i, 1000 + i, i === 3 ? { major: true } : {}));
+  assert.deepEqual(ids(placeStops({ type: 'landskap' }, many)), ['e3'], 'ett landskap med fler än nio väljer de viktiga');
+  assert.deepEqual(placeStops({ type: 'landskap' }), []);
 });
