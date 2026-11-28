@@ -1488,6 +1488,10 @@ html.calm .year-tip { animation: none; }
 .tick.last { transform: translateX(-100%); } /* reglagets sista årtal ligger vid högerkanten (#1958) */
 .tick.last::before { left: auto; right: 0; }
 .tick.lvl2, .tick.lvl3 { display: none; }
+.tick.tick-edge-start { transform: none; } /* årtalet ligger mot vänsterkanten i stället för att klippas (#2473) */
+.tick.tick-edge-start::before { left: 0; }
+.tick.tick-edge-end { transform: translateX(-100%); }
+.tick.tick-edge-end::before { left: auto; right: 0; }
 .tick.tick-hidden { visibility: hidden; } /* krockar med ett viktigare årtal (#63) */
 @media (min-width: 600px) { .tick.lvl2 { display: block; } }
 @media (min-width: 900px) { .tick.lvl3 { display: block; } }

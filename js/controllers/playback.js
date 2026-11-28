@@ -12,7 +12,7 @@ import { routeStops as stopsForRoute } from '../layers/lines.js';
 import { hasTag } from '../layers/events.js';
 import { stopIndexAt, stepTarget, stepState, followersAtSameTime, keysThrough } from '../route-steps.js';
 import { ui } from '../i18n.js';
-import { themeStops, themeKey, passedThemeStops } from '../theme-stops.js';
+import { themeStops, placeStops, themeKey, passedThemeStops } from '../theme-stops.js';
 
 export function createPlayback(app) {
   const { $, state, data, timeline, panel, layers, ff, globe } = app;
@@ -285,7 +285,7 @@ export function createPlayback(app) {
       // Stopp på året där fokus började räknas när uppspelningen startar där, så att ett byte till en annan plats samma år
       // (Skåne → Sverige 1658) inte tappar årets stopp
       const passedTheme = tt => passed(tt) || (tt === startYear && lastYear === tt && year > tt);
-      const hits = passedThemeStops(themeStops(focus.themeEvents), shownStops, passedTheme).filter(e => !themeQueue.some(q => themeKey(q) === themeKey(e)));
+      const hits = passedThemeStops(focus.type === 'place' ? placeStops(focus.place, focus.themeEvents) : themeStops(focus.themeEvents), shownStops, passedTheme).filter(e => !themeQueue.some(q => themeKey(q) === themeKey(e)));
       themeQueue = [...themeQueue, ...hits];
       if (hits.length) showThemeStop(themeQueue.shift());
     }

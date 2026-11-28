@@ -4479,8 +4479,8 @@ async function run(browser, vp) {
       if (order.join() !== want.join()) throw new Error(`världsdelarna står ${order.join(', ')}, inte i Samtidigts ordning ${want.join(', ')}`);
       if (tree.regions.some(r => r.expanded !== 'true')) throw new Error('en världsdel är ihopfälld från början');
       const europa = tree.regions.find(r => r.id === 'Europa');
-      if (europa?.rows.join() !== 'place:belgien,place:danmark,place:estland,place:finland,place:frankrike,place:irland,place:island,place:lettland,place:litauen,place:luxemburg,place:nederlanderna,place:norge,place:polen,place:schweiz,place:slovakien,place:storbritannien,place:sverige,place:tjeckien,place:tyskland,place:ungern,place:osterrike') throw new Error(`Europa visar ${europa?.rows.join(', ')}, inte Belgien, Danmark, Estland, Finland, Frankrike, Irland, Island, Lettland, Litauen, Luxemburg, Nederländerna, Norge, Polen, Schweiz, Slovakien, Storbritannien, Sverige, Tjeckien, Tyskland, Ungern och Österrike i namnordning`);
-      if (tree.regions.find(r => r.id === 'Amerika')?.rows.join() !== 'place:gronland') throw new Error('Grönland står inte under Amerika (som i Samtidigt)');
+      if (europa?.rows.join() !== 'place:belgien,place:danmark,place:estland,place:finland,place:frankrike,place:grekland,place:irland,place:island,place:italien,place:lettland,place:litauen,place:luxemburg,place:nederlanderna,place:norge,place:polen,place:schweiz,place:slovakien,place:storbritannien,place:sverige,place:tjeckien,place:tyskland,place:ungern,place:osterrike') throw new Error(`Europa visar ${europa?.rows.join(', ')}, inte Belgien, Danmark, Estland, Finland, Frankrike, Grekland, Irland, Island, Italien, Lettland, Litauen, Luxemburg, Nederländerna, Norge, Polen, Schweiz, Slovakien, Storbritannien, Sverige, Tjeckien, Tyskland, Ungern och Österrike i namnordning`);
+      if (tree.regions.find(r => r.id === 'Amerika')?.rows.join() !== 'place:gronland,place:peru') throw new Error('Grönland och Peru står inte under Amerika (som i Samtidigt)');
       // Landskapen är ihopfällda under sitt land, och knappen säger landets namn ur datan
       const kids = tp.locator('#focus-menu [data-node="c:sverige:landskap"]');
       const kidsText = (await kids.textContent()).replace(/\s+/g, ' ').trim();
@@ -4530,8 +4530,8 @@ async function run(browser, vp) {
       const at = () => tp.evaluate(() => { const a = document.activeElement; return a?.dataset.key ?? (a?.dataset.node ? `nod ${a.dataset.node}` : a?.className); });
       const walk = async keys => { const out = []; for (const k of keys) { await tp.keyboard.press(k); out.push(await at()); } return out; };
       await tp.locator('#focus-menu [data-node="r:Europa"]').focus();
-      const down = await walk(Array(24).fill('ArrowDown'));
-      const want = ['place:belgien', 'place:danmark', 'place:estland', 'place:finland', 'place:frankrike', 'place:irland', 'place:island', 'place:lettland', 'place:litauen', 'place:luxemburg', 'place:nederlanderna', 'place:norge', 'place:polen', 'place:schweiz', 'place:slovakien', 'place:storbritannien', 'place:sverige', 'nod c:sverige:landskap', 'place:tjeckien', 'place:tyskland', 'place:ungern', 'place:osterrike', 'nod r:Amerika', 'place:gronland'];
+      const down = await walk(Array(26).fill('ArrowDown'));
+      const want = ['place:belgien', 'place:danmark', 'place:estland', 'place:finland', 'place:frankrike', 'place:grekland', 'place:irland', 'place:island', 'place:italien', 'place:lettland', 'place:litauen', 'place:luxemburg', 'place:nederlanderna', 'place:norge', 'place:polen', 'place:schweiz', 'place:slovakien', 'place:storbritannien', 'place:sverige', 'nod c:sverige:landskap', 'place:tjeckien', 'place:tyskland', 'place:ungern', 'place:osterrike', 'nod r:Asien', 'place:japan'];
       if (down.join() !== want.join()) throw new Error(`pil ner gick ${down.join(' → ')}, inte ${want.join(' → ')} (Skåne är ihopfällt och ska hoppas över)`);
       // Fäll ut landskapen med Enter: nu kommer Skåne efter knappen
       await tp.locator('#focus-menu [data-node="c:sverige:landskap"]').focus();
@@ -4547,11 +4547,11 @@ async function run(browser, vp) {
       await tp.keyboard.press('Enter');
       await tp.waitForFunction(() => document.querySelector('#focus-menu [data-node="r:Europa"]').getAttribute('aria-expanded') === 'false', null, { timeout: T.step });
       const shut = await walk(['ArrowDown']);
-      if (shut[0] !== 'nod r:Amerika') throw new Error(`pil ner från en ihopfälld världsdel gick till ${shut[0]}, inte Amerika`);
+      if (shut[0] !== 'nod r:Asien') throw new Error(`pil ner från en ihopfälld världsdel gick till ${shut[0]}, inte Asien`);
       const controls = await tp.evaluate(() => { const b = document.querySelector('#focus-menu [data-node="r:Europa"]'); return document.getElementById(b.getAttribute('aria-controls'))?.hidden; });
       if (controls !== true) throw new Error('aria-controls pekar inte på en dold lista när Europa är ihopfällt');
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
-      return `${down.join(' → ')}; utfällt: ${firstKid} efter knappen; ihopfällt Europa → Amerika`;
+      return `${down.join(' → ')}; utfällt: ${firstKid} efter knappen; ihopfällt Europa → Asien`;
     } finally { await tctx.close(); }
   });
 
@@ -4837,7 +4837,7 @@ async function run(browser, vp) {
 
   // #1159: Skåne är ett landskap vars kontur är länet (Natural Earth admin 1). Kortet säger det på en egen rad, och kustmarginalen
   // (COAST_MARGIN_KM, 20 km) drar in Öresundsförbindelsen (6,5 km från linjen) men inte händelserna i Köpenhamn (22,9–23,6 km).
-  await check('platsen Skåne visar landskapet med länets kontur och rätt händelser vid kusten (#1159)', async () => {
+  await check('platsen Skåne visar landskapet med landskapets kontur och rätt händelser vid kusten (#1159, #2478)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
       await tp.goto(`${BASE}?ny=plats-skane#y=1700&f=place:skane`);
@@ -4845,7 +4845,7 @@ async function run(browser, vp) {
       await tp.waitForSelector('#detail .place-type', { state: 'visible', timeout: T.step });
       const card = await tp.textContent('#detail');
       if (!/Landskap i Sverige/.test(card)) throw new Error(`kortet saknar typraden "Landskap i Sverige": ${card.slice(0, 160)}`);
-      if (!/Skåne läns gräns/.test(card) || !/Östra Karups socken/.test(card)) throw new Error('kortet säger inte att konturen är länet och inte landskapet');
+      if (!/landskapet Skåne enligt Lantmäteriets distriktsindelning/.test(card)) throw new Error('kortet säger inte att konturen är landskapet Skåne enligt Lantmäteriet (sedan #2486, inte länet)');
       if (!/dagens gräns/.test(card)) throw new Error('kortet säger inte att linjen är dagens gräns');
       const inCard = await tp.evaluate(() => [...document.querySelectorAll('#detail [data-theme-event]')].map(b => b.dataset.themeEvent));
       for (const id of ['uppakra', 'lund-grundas', 'skane-lan-bildas', 'oresundsbron-oppnas']) if (!inCard.includes(id)) throw new Error(`${id} saknas bland händelserna inom gränsen`);
