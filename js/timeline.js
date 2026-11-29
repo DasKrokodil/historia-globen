@@ -413,6 +413,8 @@ export class Timeline extends EventTarget {
         d.textContent = formatYear(y);
         this.ticksEl.append(d);
       }
+      this._keepTicksInView(true);
+      requestAnimationFrame(() => this._keepTicksInView(true)); // en gång till när typsnitten och layouten är klara
       const d = document.createElement('div');
       d.className = 'seg'; d.style.width = '100%';
       this.segsEl.append(d);
@@ -451,6 +453,7 @@ export class Timeline extends EventTarget {
   _hideOverlaps() {
     const ticks = [...this.ticksEl.querySelectorAll('.tick[data-level]')];
     for (const d of ticks) d.classList.remove('tick-hidden');
+    this._keepTicksInView();
     const left = d => d.getBoundingClientRect().left;
     const kept = [];
     for (const level of ['1', '2', '3']) {
@@ -461,6 +464,35 @@ export class Timeline extends EventTarget {
         if (!r.width) continue; // dold av bredden (lvl2 och lvl3 i smal skärm)
         if (kept.some(k => r.left < k.right + 6 && r.right > k.left - 6)) { d.classList.add('tick-hidden'); continue; }
         kept.push(r);
+      }
+    }
+  }
+
+  /**
+   * Ett årtal som är centrerat över en punkt nära en kant (skalans första årtal när det inte är markerat som första, till exempel
+   * "60 000 f.Kr." i ett landkort på 400 px, #2473) klipps av skärmkanten. Lägg det mot kanten i stället, som .first och .last.
+   */
+  _keepTicksInView(hideOverlap = false) {
+    const ticks = [...this.ticksEl.querySelectorAll('.tick')];
+    for (const d of ticks) d.classList.remove('tick-edge-start', 'tick-edge-end');
+    if (hideOverlap) for (const d of ticks) d.classList.remove('tick-hidden');
+    const box = this.ticksEl.getBoundingClientRect(), view = document.documentElement.clientWidth;
+    const minX = Math.max(box.left, 0) + 2, maxX = Math.min(box.right, view) - 2;
+    for (const d of ticks) {
+      if (d.classList.contains('first') || d.classList.contains('last')) continue;
+      const r = d.getBoundingClientRect();
+      if (!r.width) continue;
+      if (r.left < minX) d.classList.add('tick-edge-start');
+      else if (r.right > maxX) d.classList.add('tick-edge-end');
+    }
+    // Skalan i Fokus (utan nivåer): ett årtal som nu ligger över nästa döljs, så att inget överlappar
+    if (hideOverlap) {
+      let prev = null;
+      for (const d of ticks) {
+        const r = d.getBoundingClientRect();
+        if (!r.width) continue;
+        if (prev && r.left < prev.right + 6) { d.classList.add('tick-hidden'); continue; }
+        prev = r;
       }
     }
   }

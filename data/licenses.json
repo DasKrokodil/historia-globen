@@ -7,6 +7,107 @@
   },
   "sourcesByLicense": [
     {
+      "license": "Bara länkad källa (Det Kongelige Bibliotek, licens inte läst)",
+      "sourceIds": [
+        "kb-guaman-poma"
+      ]
+    },
+    {
+      "license": "Bara länkad källa (Encyclopedia.com, licens inte läst)",
+      "sourceIds": [
+        "encyclopedia-com-lima"
+      ]
+    },
+    {
+      "license": "Bara länkad källa (USGS)",
+      "sourceIds": [
+        "usgs-plafker-1971"
+      ]
+    },
+    {
+      "license": "Bara länkad källa (forskningsartikel, licens inte läst)",
+      "sourceIds": [
+        "dedenbach-huarochiri-traditions"
+      ]
+    },
+    {
+      "license": "Bara länkad källa (kommissionens webbplats, licens inte läst)",
+      "sourceIds": [
+        "cvr-informe-final-conclusiones"
+      ]
+    },
+    {
+      "license": "Bara länkad källa (lagtext, återgiven av Université Laval)",
+      "sourceIds": [
+        "decreto-ley-21156"
+      ]
+    },
+    {
+      "license": "Bara länkad källa (publikation från Library of Congress, Federal Research Division; licens inte läst på sidan)",
+      "sourceIds": [
+        "lc-peru-country-study-colonial",
+        "lc-peru-country-study-guano",
+        "lc-peru-country-study-independence",
+        "lc-peru-country-study-rebellions"
+      ]
+    },
+    {
+      "license": "Bara länkad källa (tidningsartikel)",
+      "sourceIds": [
+        "elcomercio-senora-de-cao-2006",
+        "gestion-kene-2008"
+      ]
+    },
+    {
+      "license": "Bara länkad källa (universitetets webbplats)",
+      "sourceIds": [
+        "udep-kene-2024"
+      ]
+    },
+    {
+      "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)",
+      "sourceIds": [
+        "agsa-honey-ant",
+        "australian-museum-aboriginal-flag",
+        "bundesregierung-herero-nama",
+        "env-go-jp-minamata-disease-2002",
+        "ethw-tokaido-shinkansen-milestone",
+        "fpcj-tsunemoto-ainu-2019",
+        "history-state-gov-opening-to-japan",
+        "hurights-ainu-resolution-2008",
+        "indigenous-gov-au-1967-referendum",
+        "indigenous-gov-au-aboriginal-flag",
+        "indigenous-gov-au-handback-acknowledging",
+        "indigenous-gov-au-tent-embassy",
+        "indigenous-gov-au-uluru-handback",
+        "ise-jingu-ritual",
+        "jma-hyogo-nanbu-1995-summary",
+        "lucarini-wadi-sura",
+        "ndl-birth-of-constitution-chronology",
+        "ndl-modern-japan-postwar-election",
+        "ngv-papunya-tula",
+        "niaa-national-apology",
+        "nippon-shinkansen-turns-50",
+        "nippon-women-politics-milestones",
+        "okinawa-pref-about-okinawa",
+        "okinawa-shurijo-about",
+        "peo-apology-stolen-generations",
+        "peo-franchise-act-1902",
+        "peo-immigration-restriction-act",
+        "peo-uluru-statement",
+        "reconstruction-agency-great-east-japan-overview",
+        "rfds-history",
+        "sbs-nitv-wik",
+        "snowyhydro-history",
+        "todaiji-history-nara-period",
+        "uluru-gov-au-history",
+        "ulurustatement-org",
+        "vic-gov-bringing-them-home",
+        "wamuseum-hougoumont",
+        "wikisource-constitution-empire-of-japan"
+      ]
+    },
+    {
       "license": "Bara sammanfattningen läst (via Europe PMC): länkad källa, ingen text kopierad",
       "sourceIds": [
         "wu-2012-xianrendong"
@@ -587,6 +688,12 @@
       ]
     },
     {
+      "license": "CC BY-SA 3.0 IGO (beskrivning, bara länkad)",
+      "sourceIds": [
+        "unesco-meteora"
+      ]
+    },
+    {
       "license": "CC BY-SA 3.0 RO",
       "sourceIds": [
         "commons-bild-trajanus-bro-over-donau"
@@ -728,6 +835,7 @@
         "dewp-anwerbeabkommen-tuerkei",
         "dewp-bonn-kopenhagener-erklaerungen",
         "dewp-domowina",
+        "dewp-frankfurter-auschwitz-prozess",
         "dewp-franz-fuchs",
         "dewp-frauenstimmrecht-schweiz",
         "dewp-frauenwahlrecht",
@@ -742,6 +850,7 @@
         "dewp-wurttemberg-hohenzollern",
         "dewp-zentralrat-sinti-roma",
         "frwp-gare-bruxelles-allee-verte",
+        "frwp-hotel-royal-evian",
         "frwp-joseph-meister",
         "frwp-ligne-de-demarcation",
         "iho-hav-granser",
@@ -767,19 +876,25 @@
         "wp-1911-swedish-general-election",
         "wp-1920-summer-olympics",
         "wp-1930-fifa-world-cup",
+        "wp-1946-japanese-general-election",
         "wp-1948-arab-israeli-war",
         "wp-1948-palestine-war",
         "wp-1949-armistice-agreements",
         "wp-1951-polish-soviet-exchange",
         "wp-1956-summer-olympics",
         "wp-1960-valdivia-earthquake",
+        "wp-1964-summer-olympics",
         "wp-1964-winter-olympics",
+        "wp-1967-referendum",
+        "wp-1970-ancash-earthquake",
+        "wp-1970-huascaran-debris-avalanche",
         "wp-1973-chilean-coup",
         "wp-1973-enlargement-of-the-european-communities",
         "wp-1983-1985-famine-in-ethiopia",
         "wp-1989-polish-election",
         "wp-1993-russian-constitutional-crisis",
         "wp-1994-south-african-election",
+        "wp-1995-great-hanshin-earthquake",
         "wp-2000-summer-olympics",
         "wp-2003-invasion-iraq",
         "wp-2003-slovak-eu-referendum",
@@ -791,6 +906,7 @@
         "wp-2010-fifa-world-cup",
         "wp-2010-haiti-earthquake",
         "wp-2011-christchurch-earthquake",
+        "wp-2011-tohoku-earthquake-and-tsunami",
         "wp-2013-conclave",
         "wp-2016-summer-olympics",
         "wp-2019-bougainville-referendum",
@@ -815,6 +931,7 @@
         "wp-abisko-national-park",
         "wp-abolition-of-slavery-in-france",
         "wp-aboriginal-tasmanians",
+        "wp-aboriginal-tent-embassy",
         "wp-absalon",
         "wp-abyei",
         "wp-academia-istropolitana",
@@ -826,6 +943,7 @@
         "wp-acts-of-union-1800",
         "wp-adalen-shootings",
         "wp-adams-bridge",
+        "wp-addis-ababa",
         "wp-adena-culture",
         "wp-adolphe-grand-duke-of-luxembourg",
         "wp-adrar-bous",
@@ -842,6 +960,7 @@
         "wp-age-of-enlightenment",
         "wp-aha-punana-leo",
         "wp-ain-jalut",
+        "wp-ainu-people",
         "wp-aitape-skull",
         "wp-akjoujt",
         "wp-aksum",
@@ -926,6 +1045,7 @@
         "wp-archaeology-of-igbo-ukwu",
         "wp-archdiocese-of-uppsala",
         "wp-archimedes",
+        "wp-ardipithecus",
         "wp-areni-1-winery",
         "wp-argentina",
         "wp-ariane-1",
@@ -967,6 +1087,7 @@
         "wp-auschwitz",
         "wp-austerlitz",
         "wp-australia",
+        "wp-australian-aboriginal-flag",
         "wp-australian-frontier-wars",
         "wp-australian-megafauna",
         "wp-australian-overland-telegraph-line",
@@ -986,6 +1107,7 @@
         "wp-azul",
         "wp-ba-dinh-square",
         "wp-bab",
+        "wp-babi-yar",
         "wp-babylon",
         "wp-babylon-fortress",
         "wp-babylonian-astronomical-diaries",
@@ -1100,6 +1222,7 @@
         "wp-belgian-congo",
         "wp-belgian-revolution",
         "wp-belgrade",
+        "wp-belzec",
         "wp-bengal-famine-1943",
         "wp-beni-hasan",
         "wp-benz-patent-motorwagen",
@@ -1164,6 +1287,7 @@
         "wp-bretton-woods-conference",
         "wp-brexit",
         "wp-brihadisvara-temple",
+        "wp-bringing-them-home",
         "wp-british-empire",
         "wp-broad-street-cholera-1854",
         "wp-bronze-head-ife",
@@ -1294,6 +1418,7 @@
         "wp-chimborazo",
         "wp-chimor",
         "wp-chinampa",
+        "wp-chincha-islands",
         "wp-chinchorro-culture",
         "wp-chinchorro-mummies",
         "wp-chinese-farm",
@@ -1328,6 +1453,7 @@
         "wp-cliff-palace",
         "wp-climate-of-ancient-rome",
         "wp-cloggs-cave",
+        "wp-cloncurry",
         "wp-clonmacnoise",
         "wp-clovis",
         "wp-clovis-culture",
@@ -1366,6 +1492,7 @@
         "wp-columbus",
         "wp-columbus-fjarde-resan",
         "wp-comb-ceramic-culture",
+        "wp-commonwealth-franchise-act-1902",
         "wp-commonwealth-of-england",
         "wp-confederate-states",
         "wp-confederation-of-the-rhine",
@@ -1387,7 +1514,10 @@
         "wp-constitution-mexico",
         "wp-constitution-of-belgium",
         "wp-constitution-of-denmark",
+        "wp-constitution-of-japan",
         "wp-continental-drift",
+        "wp-convention-of-kanagawa",
+        "wp-convict-era-wa",
         "wp-cook-resa-1",
         "wp-cook-resa-2",
         "wp-cook-resa-3",
@@ -1423,6 +1553,7 @@
         "wp-cuneiform",
         "wp-curonian-spit",
         "wp-curupayty",
+        "wp-cusco",
         "wp-cyclone-tracy",
         "wp-cyrene-libya",
         "wp-cyrillic-script",
@@ -1448,6 +1579,7 @@
         "wp-de-revolutionibus",
         "wp-dead-sea-scrolls",
         "wp-death-of-alexander",
+        "wp-debre-berhan",
         "wp-declaration-independence-ukraine",
         "wp-declaration-of-arbroath",
         "wp-decorated-farmhouses-of-halsingland",
@@ -1459,6 +1591,7 @@
         "wp-denisovan",
         "wp-denmark-norway",
         "wp-derafsh-kaviani",
+        "wp-derg",
         "wp-deriba-caldera",
         "wp-devin-castle",
         "wp-dhaka",
@@ -1543,11 +1676,13 @@
         "wp-egypt-muhammad-ali",
         "wp-egyptian-hieroglyphs",
         "wp-egyptian-hittite-treaty",
+        "wp-eichmann-trial",
         "wp-eidsvoll-manor",
         "wp-eiffel-tower",
         "wp-eight-deer",
         "wp-eketorp",
         "wp-el-alamein-2",
+        "wp-el-brujo",
         "wp-el-dorado",
         "wp-el-manati",
         "wp-el-mirador",
@@ -1624,6 +1759,7 @@
         "wp-eutaw-springs",
         "wp-everest-1953",
         "wp-evian-accords",
+        "wp-evian-conference",
         "wp-ewuare",
         "wp-experiments-on-plant-hybridization",
         "wp-explorer-1",
@@ -1659,6 +1795,7 @@
         "wp-first-chechen-war",
         "wp-first-fleet",
         "wp-first-french-empire",
+        "wp-first-hijra",
         "wp-first-italo-ethiopian-war",
         "wp-first-mexican-empire",
         "wp-first-opium-war",
@@ -1850,6 +1987,9 @@
         "wp-francia",
         "wp-francis-ona",
         "wp-francis-xavier",
+        "wp-francisco-de-avila",
+        "wp-frankfurt",
+        "wp-frankfurt-auschwitz-trials",
         "wp-frankfurt-parliament",
         "wp-franz-fuchs",
         "wp-frederic-chopin",
@@ -1867,6 +2007,7 @@
         "wp-fuorigrotta",
         "wp-gabarnmung",
         "wp-gabriela-mistral",
+        "wp-gadaa",
         "wp-gadebusch",
         "wp-gaelic-athletic-association",
         "wp-gaius-suetonius-paulinus",
@@ -1896,6 +2037,7 @@
         "wp-georg-friedrich-grotefend",
         "wp-george-washingtons-teeth",
         "wp-georges-lemaitre",
+        "wp-gerard-behar-center",
         "wp-gerard-of-cremona",
         "wp-german-colonial-empire",
         "wp-german-confederation",
@@ -1929,6 +2071,7 @@
         "wp-gold-coast-colony",
         "wp-golden-bay-mohua",
         "wp-golden-temple",
+        "wp-gona-ethiopia",
         "wp-gonabad",
         "wp-gonaives",
         "wp-gondar",
@@ -1976,6 +2119,8 @@
         "wp-groote-schuur-hospital",
         "wp-grote-mandrenke",
         "wp-guadalcanal",
+        "wp-guaman-poma",
+        "wp-guano-era",
         "wp-guide-for-the-perplexed",
         "wp-guila-naquitz-cave",
         "wp-guiping",
@@ -1996,6 +2141,8 @@
         "wp-haapsalu",
         "wp-haasts-eagle",
         "wp-habsburg-monarchy",
+        "wp-hadar",
+        "wp-hadar-ethiopia",
         "wp-hadrians-wall",
         "wp-haengju",
         "wp-hagia-sophia",
@@ -2038,6 +2185,7 @@
         "wp-hawaiian-language",
         "wp-he-whakaputanga",
         "wp-health-care-in-germany",
+        "wp-heian-kyo",
         "wp-heijo-palace",
         "wp-hekla",
         "wp-helgo",
@@ -2075,6 +2223,7 @@
         "wp-history-of-guam",
         "wp-history-of-hawaii",
         "wp-history-of-kuwait",
+        "wp-history-of-lima",
         "wp-history-of-luxembourg",
         "wp-history-of-malaria",
         "wp-history-of-nauru",
@@ -2116,9 +2265,13 @@
         "wp-hora-mountain",
         "wp-horrs-island",
         "wp-hotel-metropole-brussels",
+        "wp-hougoumont",
         "wp-house-of-wisdom",
         "wp-huaca-prieta",
         "wp-huaca-rajada",
+        "wp-huamanga-province",
+        "wp-huarochiri-manuscript",
+        "wp-huarochiri-province",
         "wp-huazhou-district",
         "wp-hubbles-law",
         "wp-hudiksvall",
@@ -2195,6 +2348,7 @@
         "wp-iron-ore-line",
         "wp-iron-pillar-of-delhi",
         "wp-isandlwana",
+        "wp-ise-grand-shrine",
         "wp-isfahan",
         "wp-ishango",
         "wp-ishango-bone",
@@ -2246,6 +2400,7 @@
         "wp-jon-arason",
         "wp-jorasanko-thakur-bari",
         "wp-jordan",
+        "wp-jose-de-san-martin",
         "wp-joseon",
         "wp-joseph-lister",
         "wp-joseph-meister",
@@ -2298,6 +2453,7 @@
         "wp-kebara-cave",
         "wp-keeling-curve",
         "wp-kehl",
+        "wp-kene",
         "wp-kepaniwai",
         "wp-kerma-culture",
         "wp-kernave",
@@ -2366,6 +2522,7 @@
         "wp-komaki-nagakute",
         "wp-konark-sun-temple",
         "wp-kongo",
+        "wp-konso-cultural-landscape",
         "wp-konstanz",
         "wp-korean-armistice",
         "wp-korean-empire",
@@ -2416,6 +2573,7 @@
         "wp-la-tene-culture",
         "wp-laacher-see",
         "wp-laas-geel",
+        "wp-lady-of-cao",
         "wp-lahore-resolution",
         "wp-lahuradewa",
         "wp-lake-agassiz",
@@ -2479,6 +2637,7 @@
         "wp-lazzarettos-of-dubrovnik",
         "wp-leaning-tower-of-pisa",
         "wp-lebombo-bone",
+        "wp-ledi-geraru",
         "wp-lego-group",
         "wp-lehman-brothers",
         "wp-lei-aurea",
@@ -2498,6 +2657,7 @@
         "wp-liberation-of-kuwait",
         "wp-liberian-declaration-of-independence",
         "wp-lighthouse-of-alexandria",
+        "wp-lima",
         "wp-lima-culture",
         "wp-lincoln",
         "wp-lindisfarne",
@@ -2509,6 +2669,7 @@
         "wp-lion-of-judah",
         "wp-list-flags-sweden",
         "wp-list-uk-flags",
+        "wp-list-wh-peru",
         "wp-lithuanian-press-ban",
         "wp-little-ice-age",
         "wp-liu-song-dynasty",
@@ -2518,6 +2679,7 @@
         "wp-livonian-coast",
         "wp-livonians",
         "wp-llanos-de-moxos-archaeology",
+        "wp-lodz-ghetto",
         "wp-london",
         "wp-lord-of-sipan",
         "wp-lordship-of-ireland",
@@ -2529,6 +2691,7 @@
         "wp-loulan",
         "wp-ltu",
         "wp-lucayan-people",
+        "wp-lucy",
         "wp-ludovit-stur",
         "wp-lugnano-in-teverina",
         "wp-luis-vaz-de-torres",
@@ -2620,6 +2783,7 @@
         "wp-megaliths-in-the-netherlands",
         "wp-megalocnus",
         "wp-mehrgarh",
+        "wp-meiji-constitution",
         "wp-meiji-restoration",
         "wp-melbourne-cricket-ground",
         "wp-memphis-egypt",
@@ -2629,17 +2793,20 @@
         "wp-meroitic-script",
         "wp-mersa-gawasis",
         "wp-mesa-verde",
+        "wp-meskel",
         "wp-mesoamerican-long-count",
         "wp-mesrop-mashtots",
         "wp-mexican-american-war",
         "wp-mexican-revolution",
         "wp-mexico",
+        "wp-middle-awash",
         "wp-middle-kingdom-egypt",
         "wp-midway",
         "wp-mikael-agricola",
         "wp-millicent-sa",
         "wp-milne-bay",
         "wp-mimbres-new-mexico",
+        "wp-minamata-disease",
         "wp-ming",
         "wp-ming-treasure-voyages",
         "wp-mining-academy-banska-stiavnica",
@@ -2700,6 +2867,7 @@
         "wp-mount-washington-hotel",
         "wp-mozarts-birthplace",
         "wp-mozu-kofun-group",
+        "wp-ms-st-louis",
         "wp-mua-tongatapu",
         "wp-mudros",
         "wp-mueller-glacier",
@@ -2721,6 +2889,7 @@
         "wp-mussau-island",
         "wp-mustatil",
         "wp-mutapa-empire",
+        "wp-mutitjulu",
         "wp-muziris",
         "wp-myall-creek-massacre",
         "wp-myeongnyang",
@@ -2741,6 +2910,7 @@
         "wp-naqada-culture",
         "wp-narmer",
         "wp-narva-1700",
+        "wp-national-apology",
         "wp-national-emblem-of-france",
         "wp-national-health-service",
         "wp-national-independence-day-poland",
@@ -2820,6 +2990,7 @@
         "wp-nz-constitution-act-1852",
         "wp-nz-land-confiscations",
         "wp-nzinga",
+        "wp-oau",
         "wp-obelisk-of-axum",
         "wp-oberallgau-1949",
         "wp-oberwart",
@@ -2833,6 +3004,7 @@
         "wp-ohsumi",
         "wp-ohthere",
         "wp-okataina-caldera",
+        "wp-okinawa-reversion-agreement",
         "wp-old-copper-complex",
         "wp-old-covenant-iceland",
         "wp-old-kingdom-egypt",
@@ -2859,6 +3031,7 @@
         "wp-operation-priboi",
         "wp-operation-ramadan",
         "wp-operation-searchlight",
+        "wp-operation-solomon",
         "wp-operation-tail-wind",
         "wp-operation-uvda",
         "wp-operation-vistula",
@@ -2869,6 +3042,7 @@
         "wp-ordinance-of-villers-cotterets",
         "wp-origins-judaism",
         "wp-oriskany",
+        "wp-oromo-migrations",
         "wp-ortoiroid-people",
         "wp-oruanui-eruption",
         "wp-oryza-glaberrima",
@@ -2904,6 +3078,7 @@
         "wp-pannonian-avars",
         "wp-papal-states",
         "wp-papua-new-guinea",
+        "wp-papunya-tula",
         "wp-paracas-culture",
         "wp-paraguay",
         "wp-paraguayan-war",
@@ -2939,8 +3114,10 @@
         "wp-peoples-council-of-latvia",
         "wp-peoples-socialist-republic-of-albania",
         "wp-perevolochna",
+        "wp-perry-expedition",
         "wp-persian-gulf",
         "wp-peru",
+        "wp-peruvian-war-of-independence",
         "wp-pesse",
         "wp-pesse-canoe",
         "wp-philippeville",
@@ -3012,6 +3189,7 @@
         "wp-provisional-government-bangladesh",
         "wp-prussia",
         "wp-pschent",
+        "wp-pucallpa",
         "wp-pulemelei-mound",
         "wp-pulli-settlement",
         "wp-punic-wars",
@@ -3024,6 +3202,7 @@
         "wp-qajar-iran",
         "wp-qalat-al-bahrain",
         "wp-qanat",
+        "wp-qhapaq-nan",
         "wp-qin-dynasty",
         "wp-qin-state",
         "wp-qin-unification",
@@ -3031,6 +3210,7 @@
         "wp-quagga",
         "wp-quarantine",
         "wp-quebec-city",
+        "wp-quechua-language",
         "wp-quilotoa",
         "wp-quirigua",
         "wp-qumran-caves",
@@ -3047,10 +3227,12 @@
         "wp-rangiriri-place",
         "wp-rangitoto-island",
         "wp-raoul-island",
+        "wp-raoul-wallenberg",
         "wp-rattanakosin",
         "wp-ravenna",
         "wp-real-alto",
         "wp-real-felipe",
+        "wp-rebellion-tupac-amaru-ii",
         "wp-red-cliffs",
         "wp-red-rock-pass-idaho",
         "wp-reformation-denmark-norway",
@@ -3073,6 +3255,7 @@
         "wp-revolution-of-dignity",
         "wp-revolutions-of-1848",
         "wp-reykjavik",
+        "wp-rfds",
         "wp-rhind-mathematical-papyrus",
         "wp-rhodesia",
         "wp-ria-lagartos-biosphere-reserve",
@@ -3096,6 +3279,7 @@
         "wp-roman-kingdom",
         "wp-roman-republic",
         "wp-roman-seleucid-war",
+        "wp-romani-holocaust",
         "wp-romani-people-in-slovakia",
         "wp-romansh",
         "wp-romulus-augustulus",
@@ -3139,6 +3323,8 @@
         "wp-russo-japanese-war",
         "wp-rwanda",
         "wp-rwandan-genocide",
+        "wp-ryukyu-domain",
+        "wp-ryukyu-kingdom",
         "wp-saar-protectorate",
         "wp-saavedra",
         "wp-sack-of-constantinople",
@@ -3204,6 +3390,7 @@
         "wp-second-siege-callao",
         "wp-second-sino-japanese-war",
         "wp-second-vatican-council",
+        "wp-selam",
         "wp-seleucia",
         "wp-seleucid-empire",
         "wp-seleucid-mauryan-war",
@@ -3231,6 +3418,7 @@
         "wp-shanghai-1861",
         "wp-shen-kuo",
         "wp-shimbra-kure",
+        "wp-shipibo-conibo",
         "wp-shiraz",
         "wp-shrewsbury",
         "wp-shunga-empire",
@@ -3300,6 +3488,7 @@
         "wp-skibbereen",
         "wp-slave-trade-act-1807",
         "wp-slavery-in-brazil",
+        "wp-slavery-in-ethiopia",
         "wp-slovak-national-uprising",
         "wp-slovak-republic-1939-1945",
         "wp-slovakia",
@@ -3307,6 +3496,8 @@
         "wp-smallpox-australia",
         "wp-smallpox-mexico",
         "wp-sn-185",
+        "wp-snowy-mountains-scheme",
+        "wp-sobibor",
         "wp-society-islands",
         "wp-socrates",
         "wp-sofala",
@@ -3705,6 +3896,8 @@
         "wp-tiwanaku",
         "wp-tiwi-islands",
         "wp-tlacopan",
+        "wp-todai-ji",
+        "wp-tokaido-shinkansen",
         "wp-tokaj",
         "wp-tokaji",
         "wp-tokugawa-clan",
@@ -3758,6 +3951,7 @@
         "wp-tripitaka-koreana",
         "wp-tromso",
         "wp-truganini",
+        "wp-truth-commission-peru",
         "wp-tsardom-of-russia",
         "wp-tsingtao-1914",
         "wp-tu-youyou",
@@ -3768,6 +3962,7 @@
         "wp-tui-tonga-empire",
         "wp-tula",
         "wp-tumaco-la-tolita-culture",
+        "wp-tungasuca",
         "wp-tunis",
         "wp-tuong-lam",
         "wp-tupac-amaru",
@@ -3788,6 +3983,7 @@
         "wp-ukrainian-counteroffensive-2023",
         "wp-ulleungdo",
         "wp-ulundi",
+        "wp-uluru-statement",
         "wp-umayyad-caliphate",
         "wp-umgungundlovu",
         "wp-un-conference-human-environment",
@@ -3851,6 +4047,7 @@
         "wp-vergina-sun",
         "wp-vertieres",
         "wp-vesuvius-79",
+        "wp-viceroyalty-of-peru",
         "wp-vichten",
         "wp-victoria-falls",
         "wp-victorian-gold-rush",
@@ -3919,10 +4116,12 @@
         "wp-western-settlement",
         "wp-westerplatte",
         "wp-what-is-enlightenment",
+        "wp-white-australia-policy",
         "wp-white-horse-temple",
         "wp-white-mountain",
         "wp-white-wolf-mountain",
         "wp-wieliczka-salt-mine",
+        "wp-wik-v-queensland",
         "wp-willem-janszoon",
         "wp-william-hobson",
         "wp-william-rowan-hamilton",
@@ -3935,6 +4134,7 @@
         "wp-womens-suffrage",
         "wp-womens-suffrage-austria",
         "wp-womens-suffrage-denmark",
+        "wp-womens-suffrage-in-japan",
         "wp-womens-suffrage-new-zealand",
         "wp-womens-suffrage-switzerland",
         "wp-wooden-churches-slovak-carpathians",
@@ -3952,12 +4152,14 @@
         "wp-xiangshan-county",
         "wp-xianren-cave",
         "wp-xiaohe-cemetery",
+        "wp-yabelo",
         "wp-yamen",
         "wp-yarrangobilly-caves",
         "wp-yashima",
         "wp-yayoi-period",
         "wp-ye-hebei",
         "wp-year-of-africa",
+        "wp-yeha",
         "wp-yekuno-amlak",
         "wp-yellow-turban",
         "wp-yellowstone",
@@ -3967,12 +4169,15 @@
         "wp-younger-dryas",
         "wp-youngest-toba-eruption",
         "wp-yugoslavia",
+        "wp-yungay",
         "wp-zacatecas-1914",
         "wp-zaghouan-aqueduct",
         "wp-zagwe",
         "wp-zanzibar",
         "wp-zapotec-civilization",
         "wp-zapotec-script",
+        "wp-zara-yaqob",
+        "wp-zemene-mesafint",
         "wp-zhang-heng",
         "wp-zhang-qian",
         "wp-zheng-he",
@@ -4205,6 +4410,7 @@
         "wd-lappland",
         "wd-lavo-kingdom",
         "wd-lego",
+        "wd-lima",
         "wd-linkoping",
         "wd-liu-song-dynasty",
         "wd-ljusnedals-bruk",
@@ -4260,6 +4466,7 @@
         "wd-overtornea",
         "wd-oyo-empire",
         "wd-pakistan",
+        "wd-papunya",
         "wd-peoples-socialist-republic-of-albania",
         "wd-portuguese-empire",
         "wd-prussia",
@@ -4403,7 +4610,8 @@
         "wd-zimbabwe",
         "wd-zimbabwe-rhodesia",
         "wikidata",
-        "wikidata-classical-antiquity"
+        "wikidata-classical-antiquity",
+        "wikidata-havana"
       ]
     },
     {
@@ -4613,6 +4821,12 @@
       "sourceIds": [
         "loc-bild-belagringen-av-yorktown",
         "loc-bild-slaget-vid-saratoga"
+      ]
+    },
+    {
+      "license": "PNAS-licens (öppen via PMC, ingen CC-licens bekräftad; bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "pmc-braun-2019-ledi-geraru"
       ]
     },
     {
@@ -5769,6 +5983,16 @@
       ]
     },
     {
+      "license": "Public domain (US-regeringens verk)",
+      "sourceIds": [
+        "loc-et-19c",
+        "loc-et-derg",
+        "loc-et-islam",
+        "loc-et-menelik",
+        "loc-et-oromo"
+      ]
+    },
+    {
       "license": "Public domain (USA:s federala myndighet)",
       "sourceIds": [
         "commons-bild-ghanas-sjalvstandighet",
@@ -5932,6 +6156,35 @@
         "rizal-2020-ngandong",
         "surovell-2026-monte-verde",
         "tsutaya-2025-penghu"
+      ]
+    },
+    {
+      "license": "UK Parliament (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "hansard-1942-abolition-of-slavery"
+      ]
+    },
+    {
+      "license": "bara länkad, ingen text kopierad",
+      "sourceIds": [
+        "fordham-oau-charter",
+        "jta-operation-solomon",
+        "jvl-operation-solomon",
+        "loc-law-abolition-slavery-ethiopia",
+        "saho-oau",
+        "snl-addis-abeba"
+      ]
+    },
+    {
+      "license": "© African Union (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "au-overview"
+      ]
+    },
+    {
+      "license": "© EBSCO (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "ebsco-yeha"
       ]
     },
     {
@@ -6118,6 +6371,19 @@
       ]
     },
     {
+      "license": "© Scientific American (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "sciam-lucy-40-years"
+      ]
+    },
+    {
+      "license": "© Smithsonian (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "si-humanorigins-afarensis",
+        "si-humanorigins-ramidus"
+      ]
+    },
+    {
       "license": "© Smithsonian Magazine (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "smithsonian-machu-picchu",
@@ -6190,19 +6456,31 @@
     {
       "license": "© UNESCO (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "unesco-ich-gada",
+        "unesco-ich-meskel",
         "unesco-karlskrona",
         "unesco-lanse-aux-meadows",
-        "unesco-sodra-oland"
+        "unesco-sodra-oland",
+        "unesco-whc-decision-konso"
       ]
     },
     {
       "license": "© USHMM, begränsad användning (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "ushmm-auschwitz",
+        "ushmm-babyn-yar",
+        "ushmm-belzec",
         "ushmm-chelmno",
         "ushmm-death-marches",
+        "ushmm-eichmann",
+        "ushmm-evian-conference",
         "ushmm-kindertransport",
+        "ushmm-lodz",
         "ushmm-nuremberg-race-laws",
         "ushmm-nuremberg-trials",
+        "ushmm-roma-genocide",
+        "ushmm-sobibor",
+        "ushmm-st-louis",
         "ushmm-treblinka",
         "ushmm-wannsee",
         "ushmm-warsaw"

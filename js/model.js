@@ -470,6 +470,8 @@ export function formatEventTime(e) {
   // Stora år med språkets avgränsare (#1085, #1093): "cirka 53 000–50 000 f.Kr." Före 10 000 f.Kr. avrundas ändarna som enstaka år
   // (formatYear, roundToStep), så att spannet inte ger falsk exakthet: −46050/−32050 blir 46 000–32 000 f.Kr., inte 46 051–32 051 (#2155)
   const start = e.start <= -10000 ? roundToStep(e.start) : e.start, end = e.end <= -10000 ? roundToStep(e.end) : e.end;
+  // Avrundningen kan göra ändarna lika (24 049–23 951 blir 24 000–24 000, #2491): visa då ett enda år, inte ett spann
+  if (start === end && isBCE(start)) return `${approx}${groupDigits(bce(start))} ${BCE_TXT}`;
   if (isBCE(start) && isBCE(end)) return `${approx}${groupDigits(bce(start))}–${groupDigits(bce(end))} ${BCE_TXT}`;
   if (isBCE(start)) return `${approx}${groupDigits(bce(start))} ${BCE_TXT}–${end} ${CE_TXT}`;
   return `${approx}${e.start}–${e.end}`;
