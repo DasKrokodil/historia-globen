@@ -5,6 +5,7 @@
 // Gränssnittets texter hämtas med ui('nyckel') ur data/ui/<språk>.json.
 import { LANG, ui, hasUi } from './i18n.js';
 import { HUMAN_SCALE, HISTORY_FIRST } from './time-scale.js';
+import { linkIncludeEvents } from './place-geo.js';
 export { LANG, ui };
 const FALLBACK = ['en', 'sv'];
 
@@ -469,6 +470,8 @@ export function formatEventTime(e) {
   // Stora år med språkets avgränsare (#1085, #1093): "cirka 53 000–50 000 f.Kr." Före 10 000 f.Kr. avrundas ändarna som enstaka år
   // (formatYear, roundToStep), så att spannet inte ger falsk exakthet: −46050/−32050 blir 46 000–32 000 f.Kr., inte 46 051–32 051 (#2155)
   const start = e.start <= -10000 ? roundToStep(e.start) : e.start, end = e.end <= -10000 ? roundToStep(e.end) : e.end;
+  // Avrundningen kan göra ändarna lika (24 049–23 951 blir 24 000–24 000, #2491): visa då ett enda år, inte ett spann
+  if (start === end && isBCE(start)) return `${approx}${groupDigits(bce(start))} ${BCE_TXT}`;
   if (isBCE(start) && isBCE(end)) return `${approx}${groupDigits(bce(start))}–${groupDigits(bce(end))} ${BCE_TXT}`;
   if (isBCE(start)) return `${approx}${groupDigits(bce(start))} ${BCE_TXT}–${end} ${CE_TXT}`;
   return `${approx}${e.start}–${e.end}`;
@@ -688,13 +691,25 @@ export function loadPerioder() {
  * gången Fokusmenyn öppnas eller en plats i adressen börjar. Bara kontrollerade platser (inte draft) behålls; en
  * fil som saknas eller inte går att läsa ger en tom lista.
  */
-let placesPromise = null, placesList = [];
-export function loadPlaces() {
-  placesPromise ??= getJSON('data/platser.json').then(doc => (Array.isArray(doc?.places) ? doc.places : [])
-    .filter(p => p && typeof p.id === 'string' && p.boundary?.geometry && isVisibleReview(p.review))).catch(err => {
-    console.warn('Platser kunde inte laddas', err);
-    return [];
-  }).then(list => (placesList = list));
+let placesPromise = null, placesList = [], placesStatus = 'idle';
+export const placesLoadStatus = () => placesStatus;
+export function loadPlaces({ retry = false } = {}) {
+  if (retry && placesStatus === 'error') placesPromise = null;
+  if (!placesPromise) {
+    placesStatus = 'loading';
+    placesPromise = getJSON('data/platser.json').then(doc => {
+      if (!Array.isArray(doc?.places)) throw new Error('Ogiltig lista i data/platser.json');
+      return doc.places.filter(p => p && typeof p.id === 'string' && p.boundary?.geometry && isVisibleReview(p.review));
+    }).then(linkIncludeEvents).then(list => { // #2333
+      placesStatus = 'ready';
+      placesList = list;
+      return list;
+    }).catch(err => {
+      placesStatus = 'error';
+      console.warn('Platser kunde inte laddas', err);
+      return [];
+    });
+  }
   return placesPromise;
 }
 /** Platserna som redan har laddats (tom lista före loadPlaces). Regionvyn öppnas från ett platskort, så då finns de (#1674). */
@@ -831,9 +846,26 @@ export function loadSpread() {
   return spreadPromise;
 }
 
-/** Allt som Om källorna räknar med: källregistret, alla händelsers källor och bilder, rikenas faktarutor och gränserna. */
+/**
+ * Rymden (data/rymd.json, #1527): platser på andra himlakroppar. Filen är liten och laddas efter starten, så att knappen
+ * Visa på månen kan visas i faktarutan; själva månkartan (bilden) laddas först när månvyn öppnas. Saknas filen, eller
+ * går den inte att läsa, finns ingen post och ingen knapp (DATA.space blir { maps: {}, items: [] }).
+ */
+let spacePromise = null;
+export function loadSpace() {
+  spacePromise ??= getJSON('data/rymd.json').catch(err => { console.warn(err.message); return { maps: {}, items: [] }; })
+    .then(doc => (DATA.space = doc));
+  return spacePromise;
+}
+/** Händelsens post för en himlakropp (#1527), eller null. Bara poster som inte är utkast visas, som för händelserna. */
+export function spaceFor(eventId, body = 'moon') {
+  const item = DATA.space?.items?.find(x => x.eventId === eventId && x.body === body);
+  return item && (settings.showDrafts || item.review !== 'draft') ? item : null;
+}
+
+/** Allt som Om källorna räknar med: källregistret, alla händelsers källor och bilder, rikenas faktarutor och gränserna, och rymden (#1527). */
 export function loadForSources() {
-  return Promise.all([loadSources(), loadAllEventDetails(), loadEmpireFacts(), loadBorders()]);
+  return Promise.all([loadSources(), loadAllEventDetails(), loadEmpireFacts(), loadBorders(), loadSpace()]);
 }
 
 /** Ett rikes gränser (data/empires/<grupp>.json), laddas första gången riket behövs.

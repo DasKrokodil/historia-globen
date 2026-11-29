@@ -4,7 +4,7 @@
 // Reglerna står i js/uppdrag-rules.js och uppdragen i data/uppdrag.json. Ingen poäng sparas.
 import { t, formatEventTime, formatYear, isVisibleReview, needDetails } from '../model.js';
 import { ui } from '../i18n.js';
-import { checkHunt, huntDone, missionProblems, span, eventRegion, fitsLesson, defaultMission } from '../uppdrag-rules.js';
+import { checkHunt, huntDone, missionProblems, span, eventRegion, fitsLesson, defaultMission, isLasting } from '../uppdrag-rules.js';
 
 /** Uppdragen i data/uppdrag.json. Ett uppdrag med fel hoppas över (varning i konsolen). */
 export async function loadMissions() {
@@ -34,7 +34,12 @@ export class Hunt {
    */
   constructor(els, missions, app) {
     Object.assign(this, els, { missions, app });
-    this.mission = null; this.found = []; this.opener = null;
+    this.mission = null; this.found = []; this.opener = null; this.placedBelow = null; this.following = false;
+    // Knapparna uppe till höger flyttas när lektionsbandet eller en notis visas eller försvinner, och det kan ske efter att
+    // jakten startat (omladdning med #u i adressen, #2178 fynd 6). Rutan läggs om då i stället för att stå kvar under Mer.
+    const appRoot = this.root.closest?.('.app');
+    if (appRoot && typeof MutationObserver === 'function') new MutationObserver(() => { if (this.mission) this.place(); }).observe(appRoot, { attributes: true, attributeFilter: ['class'] });
+    if (typeof window !== 'undefined') window.addEventListener('resize', () => { if (this.mission) this.place(); });
     this.closeBtn.addEventListener('click', () => this.end());
     this.endBtn.addEventListener('click', () => this.end());
     this.root.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); this.end(); } });
@@ -99,7 +104,8 @@ export class Hunt {
     const title = t(e?.title);
     if (r.ok) {
       this.found.push(e);
-      this.message.textContent = ui('hunt.ok', { title, region: regionName(r.region) });
+      // Ett långt tillstånd (fältet lasting, #1451) räknas också, men meddelandet säger att det pågick då
+      this.message.textContent = ui(isLasting(e) ? 'hunt.okLasting' : 'hunt.ok', { title, region: regionName(r.region) });
     } else {
       // Ett uppdrag med window 0 gäller ett enda år (#1340): "pågick inte år 1945" i stället för "utanför åren 1945–1945"
       const key = r.reason === 'time' && from === to ? 'hunt.timeYear' : `hunt.${r.reason}`;
@@ -121,12 +127,15 @@ export class Hunt {
     this.list.replaceChildren(...this.found.map(e => {
       const li = el('li');
       li.append(el('span', 'hunt-region', regionName(eventRegion(e))), ' ', el('span', 'hunt-title', t(e.title)), ' ', el('span', 'hunt-time', formatEventTime(e)));
+      if (isLasting(e)) li.append(' ', el('span', 'hunt-lasting', ui('hunt.lasting')));
       return li;
     }));
     const done = huntDone(m, this.found);
     this.done.hidden = !done;
     if (done) {
-      this.reflection.textContent = t(m.reflection);
+      // Är något av de hittade ett långt tillstånd får frågan en rad till: vad hände, och vad pågick länge? (#1451)
+      const more = this.found.some(isLasting) ? [el('span', 'hunt-reflection-more', ui('hunt.reflectLasting'))] : [];
+      this.reflection.replaceChildren(t(m.reflection), ...more);
       this.showSources();
     }
   }
@@ -149,7 +158,30 @@ export class Hunt {
   /** Rutan läggs under knapparna uppe till höger, som Hjälp (help.js). */
   place() {
     const r = (document.querySelector('.top-actions') ?? document.body).getBoundingClientRect();
+    this.placedBelow = Math.round(r.bottom);
     this.root.style.top = `${Math.round(r.bottom + 10)}px`;
-    this.root.style.maxHeight = `calc(100dvh - ${Math.round(r.bottom + 160)}px)`;
+    // I en låg liggande telefon (360 px) blev rutan bara 82 px hög med inre rullning och dolde "Avsluta jakten" (#2491): där reserveras
+    // mindre under rutan, och rutan blir aldrig lägre än 140 px
+    const reserve = innerHeight <= 480 ? 76 : 160;
+    this.root.style.maxHeight = `max(140px, calc(100dvh - ${Math.round(r.bottom + reserve)}px))`;
+    this.follow();
+  }
+
+  /**
+   * Knapparna kan flytta sig utan att appens klass eller fönstrets storlek ändras (typsnitt som laddas, en övergång, lektionsbandet
+   * som kommer efter jakten). Klass- och storleksbevakningen i konstruktorn missade det i Firefox efter omladdning (#2178, fynd 6:
+   * rutan stod kvar på 54 px medan knapparna slutade på 104 px). Så länge jakten pågår läses därför knapparnas nederkant varje
+   * bildruta, och rutan läggs om när den ändrats. Slingan stannar av sig själv när jakten är slut.
+   */
+  follow() {
+    if (this.following || typeof requestAnimationFrame !== 'function') return;
+    this.following = true;
+    const tick = () => {
+      if (!this.mission) { this.following = false; return; }
+      const r = (document.querySelector('.top-actions') ?? document.body).getBoundingClientRect();
+      if (Math.round(r.bottom) !== this.placedBelow) this.place();
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   }
 }

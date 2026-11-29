@@ -1070,6 +1070,8 @@ body {
 .hunt-list li { margin-bottom: 3px; }
 .hunt-region { font: 600 11px/1.3 var(--f-mono); color: var(--brass); text-transform: uppercase; letter-spacing: .06em; }
 .hunt-time { font: 400 11.5px/1.3 var(--f-mono); color: var(--parchment-dim); }
+.hunt-lasting { font: 500 11px/1.3 var(--f-mono); color: var(--brass); white-space: nowrap; }
+.hunt-reflection-more { display: block; margin-top: 6px; }
 .hunt-message { margin: 8px 0 0; min-height: 1em; font: 400 12.5px/1.4 var(--f-body); color: var(--parchment-dim); }
 .hunt-message.is-ok { color: var(--ok); }
 .hunt-done { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
@@ -1486,6 +1488,10 @@ html.calm .year-tip { animation: none; }
 .tick.last { transform: translateX(-100%); } /* reglagets sista årtal ligger vid högerkanten (#1958) */
 .tick.last::before { left: auto; right: 0; }
 .tick.lvl2, .tick.lvl3 { display: none; }
+.tick.tick-edge-start { transform: none; } /* årtalet ligger mot vänsterkanten i stället för att klippas (#2473) */
+.tick.tick-edge-start::before { left: 0; }
+.tick.tick-edge-end { transform: translateX(-100%); }
+.tick.tick-edge-end::before { left: auto; right: 0; }
 .tick.tick-hidden { visibility: hidden; } /* krockar med ett viktigare årtal (#63) */
 @media (min-width: 600px) { .tick.lvl2 { display: block; } }
 @media (min-width: 900px) { .tick.lvl3 { display: block; } }
@@ -1748,6 +1754,7 @@ html.calm .year-tip { animation: none; }
 /* Grupper, granskningsläge och sökning (#141) */
 .src-intro { color: var(--parchment-dim); }
 .sheet-body .src-version { color: var(--parchment-dim); font-size: .85rem; margin: 24px 0 0; overflow-wrap: anywhere; text-align: center; }
+
 .src-version a { color: var(--brass); }
 .src-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 8px; margin: 10px 0 12px; }
 .src-group {
@@ -1799,6 +1806,56 @@ html.calm .year-tip { animation: none; }
 .used-by mark { background: color-mix(in srgb, var(--brass) 30%, transparent); color: var(--parchment); border-radius: 2px; }
 details.used-by summary { cursor: pointer; }
 details.used-by summary:hover { color: var(--parchment); }
+
+/* ---------- månvyn (#1527) ---------- */
+/* Knappen Visa på månen i faktarutan (js/ui/panel.js): minst 44 px, en liten skära framför texten */
+.detail .moon-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 10px 0 2px; }
+.moon-btn-icon { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset -4px 0 0 0 var(--parchment); flex: none; }
+/* Dialogen (js/ui/moon.js): ett ark som Om källorna, med bandet överst och Tillbaka till jorden underst. Ingen flygning eller zoom
+   mellan kloten, bara en kort toning, som stängs av vid prefers-reduced-motion och Lugn rörelse (.calm). */
+.moon-sheet:not([hidden]) { animation: moon-fade .28s ease-out; }
+@keyframes moon-fade { from { opacity: 0; } to { opacity: 1; } }
+.moon-inner { width: min(900px, 100%); }
+.moon-band { margin: 0; padding: 8px 18px; border-bottom: 1px solid var(--line); background: var(--night); color: var(--brass); font: 600 12px/1.35 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; }
+.moon-head h2 { outline: none; }
+.moon-head h2:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 3px; border-radius: 2px; }
+.moon-year { margin: 0 0 10px; color: var(--parchment-dim); font: 500 13px/1.4 var(--f-mono); }
+.moon-map { margin: 0; }
+.moon-frame { position: relative; aspect-ratio: 2 / 1; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--night); }
+.moon-img { display: block; width: 100%; height: 100%; }
+.moon-marker { position: absolute; box-sizing: border-box; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 2px solid var(--brass); border-radius: 50%; box-shadow: 0 0 0 2px var(--night), inset 0 0 0 2px var(--night); pointer-events: none; }
+.moon-marker::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--brass-light); }
+.moon-marker.moon-pulse { animation: moon-pulse .9s ease-out 2; }
+@keyframes moon-pulse { 50% { transform: scale(1.7); } }
+.moon-loading, .moon-missing { margin: 8px 0 0; color: var(--parchment-dim); }
+.moon-map figcaption { margin: 6px 0 0; color: var(--parchment-dim); font-size: .85rem; line-height: 1.4; }
+.moon-credit { overflow-wrap: anywhere; }
+.sheet-body .moon-places-title { margin-top: 16px; }
+.moon-places { list-style: none; margin: 0; padding: 0; }
+.moon-place { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 44px; padding: 8px 12px; text-align: left;
+  background: var(--night-3); color: var(--parchment); border: 1px solid var(--control-line); border-radius: 6px; font: inherit; cursor: pointer; }
+.moon-place:hover { border-color: var(--brass); }
+.moon-place:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.moon-place-name { font-weight: 600; }
+.moon-place-meta { color: var(--parchment-dim); font: 500 12.5px/1.4 var(--f-mono); }
+.moon-note, .moon-review { color: var(--parchment-dim); font-size: .9rem; }
+.moon-body .src { overflow-wrap: anywhere; }
+.moon-body .src a { color: var(--brass); }
+.moon-body .src a:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; border-radius: 2px; }
+.moon-when { color: var(--parchment); }
+/* Markören visas först när kartan har laddats, inte på en tom ram */
+.moon-frame:not(.moon-loaded) .moon-marker { visibility: hidden; }
+.moon-foot { display: flex; justify-content: flex-end; padding: 10px 18px; border-top: 1px solid var(--line); }
+.moon-back { min-height: 44px; }
+/* Ett kort i taget (beslut 2026-11-14, punkt 3): faktarutan och Samtidigt-kortet döljs medan månvyn är öppen och kommer tillbaka oförändrade */
+.app.moon-open :is(#detail, #funfact) { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .moon-sheet:not([hidden]), .moon-marker.moon-pulse { animation: none; } }
+@media (max-width: 760px) {
+  .moon-sheet { padding: 8px; }
+  .moon-band { padding: 8px 12px; }
+  .moon-foot { padding: 8px 12px; }
+  .moon-back { width: 100%; }
+}
 
 .loading {
   position: absolute; inset: 0;
@@ -2130,6 +2187,19 @@ details.used-by summary:hover { color: var(--parchment); }
   --card-accent: var(--bronze-light); --card-line: var(--bronze);
   border: 6px solid transparent; border-radius: 2px;
   background: linear-gradient(var(--bronze-ground), var(--bronze-ground)) padding-box, repeating-linear-gradient(90deg, var(--bronze) 0 8px, var(--bronze-patina) 8px 12px, var(--bronze-deep) 12px 20px, var(--bronze-patina) 20px 24px) border-box;
+}
+.frame-yoruba {
+  --card-bg: var(--night-2); --card-accent: #a7d9ff; --card-line: #5184ae;
+  border: 5px dotted var(--card-line); border-radius: 8px;
+}
+.frame-akan {
+  --card-bg: var(--night-2); --card-accent: var(--brass-light); --card-line: var(--brass);
+  border: 6px solid transparent;
+  border-image: repeating-linear-gradient(45deg, var(--brass-deep) 0 4px, var(--brass-light) 4px 6px) 6;
+}
+.frame-sahel {
+  --card-bg: var(--stone); --card-accent: var(--parchment); --card-line: #b88d72;
+  border: 5px ridge var(--card-line); border-radius: 4px;
 }
 .frame-etiopien {
   --card-bg: radial-gradient(circle at 85% 12%, rgba(194,59,42,.12), transparent 45%), var(--ethio-ground);
@@ -2986,6 +3056,25 @@ details.used-by summary:hover { color: var(--parchment); }
      Lärarbladet får något mindre text, 10 pt i stället för 10,5, och tätare rader; minsta texten är fortfarande över 8 pt.
      Texten är densamma och elevbladen är orörda */
   .print-teacher { font-size: 10pt; line-height: 1.33; }
+  /* Ordförklaringarna på elevbladet för åk 4–6 (#1316): två spalter med ordet i fetstil först på raden, tätt, så att bladet
+     fortfarande ryms på ett A4 */
+  .print-glossary { break-inside: avoid; }
+  .print-glossary dl { columns: 2; column-gap: 14pt; margin: 0; font-size: 8pt; line-height: 1.15; }
+  .print-glossary dl > div { break-inside: avoid; margin: 0 0 1pt; }
+  .print-glossary h2 { margin-top: 4pt; }
+  .print-glossary dt { display: inline; font-weight: 600; }
+  .print-glossary dt::after { content: " –"; } /* ett tankstreck i stället för kolon, som gäller lika i alla språk (franskan har mellanrum före kolon) */
+  .print-glossary dd { display: inline; margin: 0 0 0 3pt; }
+  /* Svarsbladet (#1316): fråga, förväntat svar och källorna, en grupp per fråga som inte delas av en sidbrytning */
+  /* Svaren är långa på engelska, tyska, spanska och franska: bladet har mindre text, som lärarbladet, för att rymmas på ett A4 */
+  .print-answers { font-size: 9pt; line-height: 1.28; }
+  .print-answers h2 { margin: 4pt 0 1pt; font-size: 9.5pt; }
+  .print-answers-intro { margin: 0 0 3pt; }
+  .print-answer { margin: 0 0 3pt; break-inside: avoid; }
+  .print-answer p { margin: 1pt 0 0; }
+  .print-answer-src { font: 500 8pt/1.2 var(--f-mono); }
+  .print-answer-none { font-style: italic; }
+  .print-teacher .print-answers-note { font-size: 8.5pt; font-style: italic; }
 }
 
 /* Temats introduktionskort (#398): händelserna som knappar i tidsordning */
@@ -3005,6 +3094,12 @@ span.theme-event:hover { background: none; outline: none; }
 .place-empire-gap { padding: 6px 4px; font-size: 13px; line-height: 1.4; font-style: italic; color: var(--card-dim); }
 .place-empire-list > .theme-filter-note { margin: 4px 0 0; }
 .place-empire-note { margin: 0 4px 4px; font-size: 12px; line-height: 1.4; color: var(--card-dim); }
+/* Landkortet (#1260): den fasta raden och tillståndsraden är text, ingen färgmarkering; tillståndsraden har en streckad ram som
+   skiljer den från brödtexten också utan färg. Under samma rubrik som typraden, så att de syns på första skärmen. */
+.place-today { margin: 4px 0 6px; font-size: 13.5px; line-height: 1.45; }
+.place-state { margin: 4px 0 8px; padding: 6px 8px; border: 1px dashed currentColor; border-radius: 4px; font-size: 13px; line-height: 1.4; font-style: italic; }
+.place-empire-status { font-style: italic; color: var(--card-dim); }
+.place-head h3:focus-visible { outline: 2px solid var(--card-accent); outline-offset: 3px; border-radius: 3px; }
 /* Träffytor på touch (#1464): raderna i händelselistan är minst 44 px höga (18 px text och 13 + 13 px luft),
    och krysset når 44 px på alla kort även på en bred skärm med touch, också i liggande telefon (#1667; i smal skärm ger #detail .detail-close::after det redan). */
 @media (max-width: 760px), (pointer: coarse) { .detail-selection .theme-event { padding-block: 13px; } }
@@ -3115,11 +3210,19 @@ span.theme-event:hover { background: none; outline: none; }
   .tour-card .tour-foot { margin-top: 0; padding: 2px 0 8px; }
   .app.app.app #detail, .app.app.app #funfact { scrollbar-width: thin; scrollbar-color: var(--brass-deep) var(--night-3); }
 }
-/* Låga fönster (#2147): hela foten följer texten. Ingen överlagrad läsknapp tar läsyta.
-   Samma höjdgräns som lektionens rullande uppdragslänk (js/ui/lesson.js). */
-@media (max-height: 600px) {
+/* Låga fönster (#2147, #2169): hela foten följer texten. Ingen överlagrad läsknapp tar läsyta.
+   Gränsen är 600 px höjd, men i bred layout 700 px: 1366×650 och 1280×700 gav annars bara en textrad bredvid Fortsätt läsa.
+   Samma gräns som js/ui/tour.js (lowWindow) och lektionens rullande uppdragslänk (js/ui/lesson.js) använder. */
+@media (max-height: 600px), (min-width: 761px) and (max-height: 700px) {
   .tour-card .tour-bar { position: static; }
   .tour-card .tour-more { display: none; }
+  /* Tonad nederkant (#2169): utan knappen Fortsätt läsa visar den att mer finns tills foten med Nästa kommer i bild. Klassen sätts av
+     tour.js medan kortet har mer att rulla, och --tour-mer-lyft lyfter tonen över den del av foten som redan syns, så att den aldrig ligger över en knapp. Den är ren dekor
+     (pointer-events: none, ingen text), tar ingen plats (negativ marginal) och rör inte fokus eller Tab. */
+  .tour-card.tour-mer-nedan::after {
+    content: ''; display: block; position: sticky; bottom: var(--tour-mer-lyft, 0px); height: 28px; margin-top: -28px; pointer-events: none;
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--night-2) 85%, transparent) 60%, var(--night-2));
+  }
 }
 /* I telefonens lägsta fönster behöver även kortets huvud vara kompakt. Stegnumret
    ersätter den dubblerade grafiska mätaren; kapitlet och rubriken står kvar. */
@@ -3218,7 +3321,7 @@ span.theme-event:hover { background: none; outline: none; }
 @media (max-width: 760px), (max-height: 480px) {
   .detail-selection .story { display: flex; flex-direction: column; }
   .detail-selection .story > [data-selection-action] { order: -1; align-self: flex-start; }
-  .detail-selection .story > .place-type { order: -2; }
+  .detail-selection .story > :is(.place-type, .place-today, .place-state) { order: -2; }
 }
 /* På en pekskärm är knappen minst 44 px hög också i bred layout (i smal layout gäller det redan, #1161). */
 @media (max-height: 480px) and (pointer: coarse) {
@@ -3497,3 +3600,11 @@ span.theme-event:hover { background: none; outline: none; }
   .ff-eyebrow { letter-spacing: .06em; }
   .ff-kind { white-space: nowrap; }
 }
+
+/* Länder och landskap (#1261): urvalsraden överst i fliken, och "Landet finns inte bland korten ännu" med knappen till Nära en plats. Knappen är en
+   .focus-clear (44 px i smal skärm) som får ligga på egen rad. */
+.focus-sample { margin: 0 4px 4px; padding: 6px 10px; border-left: 2px solid var(--brass); font: 500 13px/1.35 var(--f-body); color: var(--parchment); }
+.focus-missing { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 0 4px 6px; }
+.focus-missing .layer-note { padding-left: 10px; font-size: 12px; }
+.focus-missing-link { margin-left: 10px; }
+@media (pointer: coarse) { .focus-missing-link { min-height: 44px; } }

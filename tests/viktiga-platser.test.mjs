@@ -7,13 +7,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { visibleEvents } from '../js/focus/place.js';
-import { themeStops } from '../js/theme-stops.js';
+import { themeStops, placeStops, ALL_STOPS_MAX } from '../js/theme-stops.js';
+import { linkIncludeEvents } from '../js/place-geo.js';
 
 const json = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 const events = json('data/events.json').events;
 for (const e of events) { [e._lon, e._lat] = e.location?.coordinates ?? []; }
-const places = json('data/platser.json').places.filter(p => p.review !== 'draft');
+// Platserna länkas som i loadPlaces (js/model.js): landskapen får sina syskon (#1847), så att kustmarginalen inte räknar
+// händelser i ett grannlandskap (Dalaborg i Dalsland, 2 km från gränsen, till Västergötland).
+const places = linkIncludeEvents(json('data/platser.json').places.filter(p => p.review !== 'draft'));
 const important = place => themeStops(visibleEvents(place, events)).filter(e => e.top || e.major);
+const stops = place => placeStops(place, visibleEvents(place, events));
 
 // Undantag från taket nio: inga sedan #1675, då Sverige gick från 14 till 9 pauser enligt historikerns lista som
 // DasKrokodil godkände. Ett undantag läggs bara till efter DasKrokodils beslut.
@@ -23,10 +27,16 @@ test('platserna finns och har händelser', () => {
   assert.ok(places.length > 0, 'inga platser i data/platser.json');
 });
 
-test('varje plats har minst en och högst nio viktiga händelser (top eller major)', () => {
+// En plats med högst nio synliga händelser behöver ingen markering: uppspelningen pausar då vid alla (themeStops, reserven när
+// ingen är markerad). Så görs Sveriges landskap (beslut 2026-11-27, #1847): Sverige räknar med alla händelser inom sin gräns, så en
+// `major` i ett landskap skulle hamna i Sveriges godkända lista om nio. Har en plats fler än nio synliga händelser krävs minst en
+// markerad, annars pausar den vid alla.
+
+test('varje plats har minst en och högst nio viktiga händelser (top eller major), eller högst nio händelser som alla pausar', () => {
   for (const p of places) {
     const n = important(p).length;
-    assert.ok(n >= 1, `${p.id}: inga viktiga händelser, uppspelningen stannar vid alla ${visibleEvents(p, events).length}`);
+    const shown = visibleEvents(p, events).length;
+    if (shown > ALL_STOPS_MAX) assert.ok(n >= 1, `${p.id}: inga viktiga händelser, uppspelningen stannar vid alla ${shown}`);
     const max = MAX_OK[p.id] ?? 9;
     assert.ok(n <= max, `${p.id}: ${n} viktiga händelser, fler än ${max} pauser`);
   }
@@ -38,4 +48,30 @@ test('Skånes och Sveriges pauser följer listan som DasKrokodil godkände (#162
   assert.deepEqual(important(skane).map(e => e.id), ['uppakra', 'forsvenskningen-av-skane', 'slaget-vid-lund']);
   assert.deepEqual(important(sverige).map(e => e.id), ['hallristningarna-i-tanum', 'uppakra', 'kalmarunionen-bildas', 'gustav-vasa',
     'forsvenskningen-av-skane', 'slaget-vid-lund', 'regeringsformen-1809', 'kvinnor-rostar-1921', 'sverige-gar-med-i-eu']);
+});
+
+// Alternativ A i #2453: ett landskap med högst nio händelser pausar vid alla, också när en av dem är `major` i Sveriges lista
+// (Södermanland: Gustav Vasa, Småland: Kalmarunionen, Bohuslän: hällristningarna i Tanum).
+test('landskap med högst nio händelser pausar vid alla sina händelser (#2453)', () => {
+  const landskap = places.filter(p => p.type === 'landskap');
+  assert.ok(landskap.length >= 20, 'landskapen saknas');
+  let small = 0;
+  for (const p of landskap) {
+    const shown = visibleEvents(p, events);
+    if (shown.length > ALL_STOPS_MAX) continue;
+    small++;
+    assert.equal(stops(p).length, shown.length, `${p.id}: ${stops(p).length} pauser av ${shown.length} händelser`);
+  }
+  assert.ok(small >= 10, 'för få små landskap att pröva');
+  for (const id of ['sodermanland', 'smaland']) {
+    const p = places.find(x => x.id === id);
+    assert.equal(stops(p).length, visibleEvents(p, events).length, `${id} pausar inte vid alla`);
+  }
+});
+
+test('Skåne, Uppland och Sverige väljer fortfarande de viktiga (#2453)', () => {
+  for (const id of ['skane', 'uppland', 'sverige']) {
+    const p = places.find(x => x.id === id);
+    assert.deepEqual(stops(p).map(e => e.id), important(p).map(e => e.id), `${id} ändrades`);
+  }
 });

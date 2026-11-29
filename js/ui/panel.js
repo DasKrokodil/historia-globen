@@ -4,8 +4,8 @@ import { buildAreaCurve } from './areacurve.js';
 import { CATEGORIES, CAT, REVIEW, REGIONS, region, styleFor, t, formatEventTime, formatOffset, edtfHasDays, formatYear, formatDate, reviewLabel, REVIEW_SUBJECT_HELP, REVIEW_HELP, symbolImg, flagUrl, isVisibleReview, eventTags, needDetails, misconceptionsFor, roundWindow, groupDigits, tagViewNote } from '../model.js';
 import { ui, LANG, langAttr } from '../i18n.js';
 import { say } from './status.js';
-import { MIN_YEAR } from '../timeline.js';
-import { MAX_YEAR } from '../state.js';
+import { MIN_YEAR, MAX_YEAR } from '../state.js';
+import { clampYear } from '../year-clamp.js';
 import { eventCitation } from './citation.js';
 import { splitParagraphs } from '../paragraphs.js';
 
@@ -25,17 +25,20 @@ const srcLine = (srcs, pending) => pending ? '' : `<div class="src">${esc(ui('de
  * Vanliga missuppfattningar som hör till händelsen (#838, beslut 2026-11-07): vad många tror, vad källorna säger,
  * var missuppfattningen kom ifrån (hopfälld) och källorna. Texterna ligger i data/missuppfattningar.json.
  * Tom text när händelsen saknar missuppfattningar eller när källregistret ännu inte har laddats (pending).
+ * young (#1316): faktarutan visas i en lektion för åk 4–6, så posten använder sina enklare texter i du-form (fältet young)
+ * där de finns; en del utan enklare text visas som vanligt.
  */
-export function mythsHtml(list, srcById, pending = false) {
+export function mythsHtml(list, srcById, pending = false, young = false) {
   if (pending) return '';
   return (list ?? []).map(m => {
+    const txt = part => t((young && m.young?.[part]) || m[part]);
     const rv = REVIEW[m.review] ?? REVIEW.draft;
     const srcs = (m.sources ?? []).map(id => srcById?.[id]).filter(Boolean);
     return `<aside class="detail-note detail-myth" data-myth="${esc(m.id)}">
       <h4>${esc(ui('detail.myth.title'))}</h4>
-      <p class="myth-claim"><b>${esc(ui('detail.myth.claim'))}</b> ${esc(t(m.claim))}</p>
-      <p class="myth-truth"><b>${esc(ui('detail.myth.truth'))}</b> ${esc(t(m.truth))}</p>
-      <details class="myth-origin"><summary>${esc(ui('detail.myth.origin'))}</summary><p>${esc(t(m.origin))}</p></details>
+      <p class="myth-claim"><b>${esc(ui('detail.myth.claim'))}</b> ${esc(txt('claim'))}</p>
+      <p class="myth-truth"><b>${esc(ui('detail.myth.truth'))}</b> ${esc(txt('truth'))}</p>
+      <details class="myth-origin"><summary>${esc(ui('detail.myth.origin'))}</summary><p>${esc(txt('origin'))}</p></details>
       <div class="src">${esc(ui('detail.source'))} ${srcs.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ') || esc(ui('detail.sourceMissing'))}</div>
       <p class="myth-review"><span class="review-badge ${rv.cls}">${esc(reviewLabel(m.review, 'Missuppfattningen'))}</span></p>
     </aside>`;
@@ -102,8 +105,10 @@ function sourceLink(source, target = false) {
   return `<li${target}><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}</a></li>`;
 }
 
+const beforeHumanDomain = year => year < clampYear(year, { from: MIN_YEAR });
+
 /** Börjar händelsen före tidslinjens första år (#942)? Reglaget kan då inte stå på dess första år. */
-export const beforeTimelineStart = e => Number.isFinite(e?.start) && e.start < MIN_YEAR;
+export const beforeTimelineStart = e => Number.isFinite(e?.start) && beforeHumanDomain(e.start);
 
 /** Förhistoria före 10 000 f.Kr.: texten räknar i år sedan medan årtalen står i f.Kr., så faktarutan förklarar skillnaden (#1384). */
 const inDeepTime = e => Number.isFinite(e?.start) && e.start < -9999;
@@ -740,6 +745,9 @@ export class Panel {
    *   label    etiketten överst ("Tema", "Plats")
    *   name     namnet, text per språk
    *   lead     valfri rad under namnet (platsens typ)
+   *   today    valfri fast rad under typraden (landkortet, #1260: "Det här är dagens Sverige. Rikena visar …"), synlig på första skärmen
+   *   state    tillståndsraden för året som visas (#1260), eller tom; panel.setPlaceState() ändrar den när året byts, och den är inte
+   *            en live-region (en uppspelning skulle annars läsa upp den vid varje år)
    *   mapNote  valfri synlig rad om kartans nutida gräns, kust och ortnamn (#1956)
    *   emblems  valfria flaggor och vapen (#1160): egna SVG:er i img/flags/ med bildtext, kredit och licens;
    *            filsidorna läggs till bland källorna
@@ -759,7 +767,7 @@ export class Panel {
    * Kortet för ett urval (tema eller plats). empires (#1448, bara platser med periods): { title, note, follow, rows }, där en rad är
    * { years, name, label, run } (run saknas i en tur: raden är då bara text) eller { gap } (en lucka, en läsbar rad).
    */
-  showSelection({ label, name, lead = '', mapNote = '', emblems = [], intro, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null }) {
+  showSelection({ label, name, lead = '', today = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null }) {
     this.selectedId = null;
     // Ingen tidsålderns ram (#1713, punkt 4): plats- och temakortet är en ruta för läsning, i samma neutrala mörka kort som rikes-, religions-
     // och krigskorten. Ramen efter första händelsens epok gav olika kort för Skåne (grotta, 3,46:1) och Grönland (papyrus) och ockra text under AA.
@@ -782,7 +790,7 @@ export class Panel {
     // Rikets egen rad Om kartan (mapNote, Kalmarunionen) står som en liten rad under knappen, inte i den, och beskriver knappen.
     const empireNote = (r, i) => r.mapNote ? `<p class="place-empire-note" id="place-empire-note-${i}"${langAttr(r.mapNote)}>${esc(t(r.mapNote))}</p>` : '';
     const empireItem = (r, i) => r.gap ? `<li class="place-empire-gap">${esc(r.gap)}</li>`
-      : `<li>${r.run ? `<button type="button" class="theme-event" data-place-empire="${i}" aria-label="${esc(r.label)}"${r.mapNote ? ` aria-describedby="place-empire-note-${i}"` : ''}>` : '<span class="theme-event">'}<span class="theme-event-year">${esc(r.years)}</span> <span${langAttr(r.name)}>${esc(t(r.name))}</span>${r.run ? ` <span class="theme-event-note" aria-hidden="true">${esc(empires.follow)}</span></button>` : '</span>'}${empireNote(r, i)}</li>`;
+      : `<li>${r.run ? `<button type="button" class="theme-event" data-place-empire="${i}" aria-label="${esc(r.label)}"${r.mapNote ? ` aria-describedby="place-empire-note-${i}"` : ''}>` : '<span class="theme-event">'}<span class="theme-event-year">${esc(r.years)}</span> <span${langAttr(r.name)}>${esc(t(r.name))}</span>${r.status ? ` <span class="place-empire-status">(${esc(r.status)})</span>` : ''}${r.run ? ` <span class="theme-event-note" aria-hidden="true">${esc(empires.follow)}</span></button>` : '</span>'}${empireNote(r, i)}</li>`;
     // Förklaringen står under listan, så att raderna syns först i smal skärm (#1448)
     const empireHtml = empires?.rows?.length ? `<details class="theme-event-list place-empire-list"${open}>
         <summary>${esc(empires.title)}</summary>
@@ -792,7 +800,7 @@ export class Panel {
     // Raderna är knappar med data-theme-event i händelsernas ordning. Regionvyn (js/controllers/region.js, #1642) läser dem: den sätter
     // markörernas nummer först på raderna och en ram på den markerade raden, och följer kortet med en MutationObserver. Ändras
     // markupen här ändras regionvyn också (provet i tests/regionvy-markorer.test.mjs fallerar då)
-    const items = events.map(e => `<li><button type="button" class="theme-event" data-theme-event="${esc(e.id)}"><span class="theme-event-year">${esc(formatEventTime(e))}</span> <span${langAttr(e.title)}>${esc(t(e.title))}</span>${e.start < MIN_YEAR ? ` <span class="theme-event-note">${esc(ui('theme.beforeScale'))}</span>` : ''}</button></li>`).join('');
+    const items = events.map(e => `<li><button type="button" class="theme-event" data-theme-event="${esc(e.id)}"><span class="theme-event-year">${esc(formatEventTime(e))}</span> <span${langAttr(e.title)}>${esc(t(e.title))}</span>${beforeHumanDomain(e.start) ? ` <span class="theme-event-note">${esc(ui('theme.beforeScale'))}</span>` : ''}</button></li>`).join('');
     const actionHtml = action ? `<button type="button" class="chip-btn theme-exit place-flat" data-selection-action aria-label="${esc(action.label ?? action.text)}">${esc(action.text)}</button>` : '';
     const notesHtml = notes.map(note => `<p class="theme-filter-note">${esc(note)}</p>`).join('\n      ');
     // Platsens kort: Sluta följa platsen är en textlänk sist (Avsluta lät som att kortet stängs), temats kort har sin knapp som förut
@@ -803,17 +811,21 @@ export class Panel {
       </details>`;
     // Om kartan och källor (#1790): flaggans källa, kartanteckningarna och källorna, hopfällt längst ned i platsens kort
     const credits = shown.filter(em => !needsCredit(em)).map(em => `<p class="place-credit">${esc(t(em.caption))}: ${esc(em.credit)} · ${esc(em.license)}</p>`).join('');
+    // Kartanteckningarna om landets rikesperioder och kontur (#2353) står först i Om kartan och källor, inte i inledningen: knappen Visa på kartan ska synas i kortets första skärm
+    const introNotesHtml = placeCard && introNotes ? `<p class="theme-filter-note place-intro-notes"${langAttr(introNotes)}>${esc(t(introNotes))}</p>` : '';
     const aboutHtml = placeCard ? `<details class="theme-event-list place-about">
         <summary>${esc(aboutLabel)}</summary>
-        ${credits}${notesHtml}${srcs.length ? srcLine(srcs, false) : ''}
+        ${introNotesHtml}${credits}${notesHtml}${srcs.length ? srcLine(srcs, false) : ''}
       </details>` : '';
     const body = placeCard ? [actionHtml, eventsHtml, empireHtml, aboutHtml, exitHtml] : [actionHtml, notesHtml, exitHtml, empireHtml, eventsHtml];
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
       <div class="story-label">${esc(label)}</div>
-      ${placeCard ? `<div class="place-head"><h3>${esc(t(name))}</h3>${headEmblems}</div>` : `<h3>${esc(t(name))}</h3>`}
+      ${placeCard ? `<div class="place-head"><h3 tabindex="-1">${esc(t(name))}</h3>${headEmblems}</div>` : `<h3>${esc(t(name))}</h3>`}
       ${banner ? `<p class="theme-filter-note place-banner">${esc(banner)}</p>` : ''}
       <div class="story">${emblemCredits}${lead ? `<p class="place-type">${esc(lead)}</p>` : ''}
+      ${placeCard && today ? `<p class="place-today">${esc(today)}</p>` : ''}
+      ${placeCard ? `<p class="place-state" data-place-state${state ? '' : ' hidden'}>${esc(state)}</p>` : ''}
       ${mapNote ? `<p class="place-map-note">${esc(mapNote)}</p>` : ''}
       ${emblemHtml}
       <p>${esc(t(intro))}</p>
@@ -826,7 +838,21 @@ export class Panel {
     this.detail.querySelector('[data-selection-action]')?.addEventListener('click', () => action.run());
     for (const b of this.detail.querySelectorAll('[data-theme-event]')) b.addEventListener('click', () => this.onThemeEvent?.(b.dataset.themeEvent));
     for (const b of this.detail.querySelectorAll('[data-place-empire]')) b.addEventListener('click', () => empires.rows[+b.dataset.placeEmpire].run());
-    if (focus) this.detail.querySelector('[data-close]').focus({ preventScroll: true });
+    // Platskortet tar fokus på rubriken (#1260): skärmläsaren läser namnet, och Tab går vidare till Stäng och knapparna.
+    // Övriga kort har fokus på Stäng som förut (#246)
+    if (focus) (placeCard ? this.detail.querySelector('h3') : this.detail.querySelector('[data-close]')).focus({ preventScroll: true });
+  }
+
+  /**
+   * Tillståndsraden i platskortet (#1260): året som visas ändras, och raden följer med utan att kortet ritas om. Texten sparas också på
+   * panelen, så att ett kort som öppnas senare börjar med raden för det aktuella året. Tom text döljer raden.
+   */
+  setPlaceState(text) {
+    this.placeState = text || '';
+    const el = this.detail.querySelector('[data-place-state]');
+    if (!el) return;
+    if (el.textContent !== this.placeState) el.textContent = this.placeState;
+    el.hidden = !this.placeState;
   }
 
   /** Knappen "Rapportera faktafel" skickar bara objektets typ och id till formuläret. */
@@ -1018,13 +1044,14 @@ export class Panel {
       ${figure(e, this.srcById, evidence.marker('image'))}
       ${loading ? loadingHtml() : paras(t(e.summary), evidence.marker('summary'), langAttr(e.summary))}
       ${e.note ? `<details class="detail-note"${noteOpen ? ' open' : ''}><summary>${esc(t(e.note.title))}</summary><p>${esc(t(e.note.text))}</p></details>` : ''}
-      ${loading ? '' : mythsHtml(misconceptionsFor(e.id), this.srcById, pending)}
+      ${loading ? '' : mythsHtml(misconceptionsFor(e.id), this.srcById, pending, !!this.youngReaders?.())}
       ${e._war ? `<p class="war-link">${esc(ui('detail.partOf'))} <button type="button" class="link-btn" data-goto="${esc(e._war.id)}">${esc(t(e._war.title))}</button></p>` : ''}
       ${e.kind === 'war' ? `<button type="button" class="chip-btn focus-btn" data-focus="${esc(e.id)}">▶ ${esc(ui('detail.followWar'))}</button>` : ''}
       ${e._battles?.length ? `<div class="war-list"><h4>${esc(ui('detail.battles'))}</h4><ol>${e._battles.map(b =>
         `<li><button type="button" class="link-btn" data-goto="${esc(b.id)}">${esc(t(b.title))}</button> <span class="meta">${esc(formatEventTime(b))}</span></li>`).join('')}</ol></div>` : ''}
       ${empireList(e._empires ?? e._war?._empires)}
       ${(() => { const h = this.huntFor?.(e); return h ? `<button type="button" class="chip-btn hunt-add" data-hunt${h.disabled ? ' disabled' : ''}>${esc(h.label)}</button>` : ''; })()}
+      ${this.moonFor?.(e) ? `<button type="button" class="chip-btn moon-btn" data-moon aria-label="${esc(ui('space.showLabel', { title: t(e.title) }))}"><span class="moon-btn-icon" aria-hidden="true"></span>${esc(ui('space.show'))}</button>` : ''}
       <details class="detail-about"${aboutOpen ? ' open' : ''}><summary>${esc(String(ui('detail.aboutData')[srcs.length === 1 ? 0 : 1]).replace('{n}', srcs.length))} · ${esc(reviewLabel(e.review, 'Händelsen'))}</summary>
         ${unc}
         ${placeLong ? `<p class="detail-place-full"><b>${esc(ui('place.label'))}:</b> ${esc(placeText)}</p>` : ''}
@@ -1047,6 +1074,8 @@ export class Panel {
     for (const b of this.detail.querySelectorAll('[data-goto]')) b.addEventListener('click', () => this.onSelect(b.dataset.goto));
     this.detail.querySelector('[data-focus]')?.addEventListener('click', ev => this.onFocus(ev.currentTarget.dataset.focus));
     this.detail.querySelector('[data-show-place]')?.addEventListener('click', () => this.onShowPlace(e));
+    // Visa på månen (#1527): bara händelser med en post i data/rymd.json har knappen (moonFor, main.js); månvyn är en dialog
+    this.detail.querySelector('[data-moon]')?.addEventListener('click', ev => this.onMoon?.(e, ev.currentTarget));
     // Samtidighetsjakten (#741): lägg händelsen i jakten; knappen visar resultatet
     this.detail.querySelector('[data-hunt]')?.addEventListener('click', ev => {
       this.onHunt?.(e);

@@ -220,9 +220,12 @@ while todo:
 for f in sorted(set(graph) - seen):
     err(f'{f} importeras inte från js/main.js (onödig fil i dist/, eller saknas importen?)')
 
-# 6. Datafiler som laddas med getJSON('…')
+# 6. Datafiler som laddas med getJSON('…'). Valfria filer (sidan klarar sig utan dem) får saknas: data/rymd.json (#1527)
+OPTIONAL_DATA = {'data/rymd.json'}
 for p in sorted(DIST.rglob('*.js')):
     for path in re.findall(r'''getJSON\(\s*['"]([^'"]+)['"]''', p.read_text(encoding='utf-8')):
+        if path in OPTIONAL_DATA and not (DIST / path).exists():
+            continue
         exists(path, f'{rel(p)} (getJSON)')
 
 # 7. Filer som data pekar på
@@ -365,13 +368,53 @@ for item in (spread or {}).get('items', []):
     for s in item.get('sources', []):
         if s not in src_ids:
             err(f"data/spridning.json ({item.get('id')}): källan {s} finns inte i sources.json")
-    for place in item.get('places', []) + [p for part in item.get('parts', []) for p in part] + [p for path in item.get('paths', []) for p in path]:
+    # En del är en lista med platser eller { radiusKm, places } med egen radie (#1593)
+    part_places = [part if isinstance(part, list) else part.get('places', []) for part in item.get('parts', [])]
+    for part in item.get('parts', []):
+        if isinstance(part, dict) and not (isinstance(part.get('radiusKm'), (int, float)) and part['radiusKm'] > 0 and part.get('places')):
+            err(f"data/spridning.json ({item.get('id')}): en del med egen radie saknar radiusKm > 0 eller places")
+    for place in item.get('places', []) + [p for part in part_places for p in part] + [p for path in item.get('paths', []) for p in path]:
         if 'event' in place and place['event'] not in ev_ids:
             err(f"data/spridning.json ({item.get('id')}): händelsen {place['event']} finns inte i events.json")
         elif place.get('coordSource') and place['coordSource'] not in src_ids:
             err(f"data/spridning.json ({item.get('id')}): koordinatens källa {place['coordSource']} finns inte i sources.json")
         elif 'event' not in place and not (isinstance(place.get('coord'), list) and len(place['coord']) == 2):
             err(f"data/spridning.json ({item.get('id')}): en plats saknar event och coord")
+# Rymden (#1527): platser på andra himlakroppar. Händelsen och källorna finns, id är unika, en händelse har högst en post per
+# himlakropp, kartfilen finns och punkten ligger inom kartan (längd −180 till 180, bredd −90 till 90). Schemat prövas i 8b.
+space = load('data/rymd.json') if (DIST / 'data/rymd.json').is_file() else None  # valfri: utan filen finns ingen månvy
+if space:
+    seen_space, seen_pairs = set(), set()
+    for name, m in (space.get('maps') or {}).items():
+        if isinstance(m, dict):
+            if m.get('file'):
+                exists(m['file'], f'data/rymd.json (kartan {name})')
+            if m.get('source') and m['source'] not in src_ids:
+                err(f"data/rymd.json (kartan {name}): källan {m['source']} finns inte i sources.json")
+    for item in space.get('items', []):
+        iid = item.get('id')
+        if iid in seen_space:
+            err(f'data/rymd.json: id {iid} förekommer flera gånger')
+        seen_space.add(iid)
+        pair = (item.get('eventId'), item.get('body'))
+        if pair in seen_pairs:
+            err(f'data/rymd.json ({iid}): händelsen {pair[0]} har redan en post för {pair[1]}')
+        seen_pairs.add(pair)
+        if item.get('eventId') not in ev_ids:
+            err(f"data/rymd.json ({iid}): händelsen {item.get('eventId')} finns inte i events.json")
+        if item.get('body') not in (space.get('maps') or {}):
+            err(f"data/rymd.json ({iid}): himlakroppen {item.get('body')} saknar karta i maps")
+        for s in item.get('sources', []) + item.get('coordSources', []):
+            if s not in src_ids:
+                err(f'data/rymd.json ({iid}): källan {s} finns inte i sources.json')
+        for s in item.get('coordSources', []):
+            if s not in item.get('sources', []):
+                err(f'data/rymd.json ({iid}): koordinatens källa {s} saknas i postens sources')
+        c = item.get('coord')
+        if not (isinstance(c, list) and len(c) == 2 and -180 <= c[0] <= 180 and -90 <= c[1] <= 90):
+            err(f'data/rymd.json ({iid}): coord ska vara [längd, bredd] inom −180–180 och −90–90, är {c!r}')
+        if item.get('review') == 'two-sources' and len(set(item.get('coordSources', []))) < 2:
+            err(f'data/rymd.json ({iid}): two-sources kräver minst två källor i coordSources')
 funfacts = load('data/funfacts.json') or {'funfacts': []}
 for f in funfacts['funfacts']:
     for i in f.get('events', []):
@@ -446,6 +489,8 @@ validate_schema_file('data/routes/index.json', routes_index or {}, 'routes-index
 for path, route in routes:
     validate_schema_file(path, {'routes': [route]}, 'route.schema.json')
 validate_schema_file('data/funfacts.json', funfacts, 'funfact.schema.json')
+if space:
+    validate_schema_file('data/rymd.json', space, 'rymd.schema.json')  # rymden (#1527)
 validate_schema_file('data/turer/index.json', tours_index or {}, 'tours-index.schema.json')
 for path, tour in tours:
     validate_schema_file(path, tour, 'tour.schema.json')
@@ -824,15 +869,17 @@ if places_doc is not None:
         return best
 
     COAST_MARGIN_KM = 20  # som COAST_MARGIN_KM i js/place-geo.js (tests/platser-granser-test.py jämför de två)
+    INCLUDE_MAX_KM = 5  # som INCLUDE_MAX_KM i js/place-geo.js (#2333; tests/platser-granser-test.py jämför de två)
 
     def inside_polys(plys, lon, lat):
         """Som inGeometry i js/place-geo.js: punkten ligger i en polygon och inte i något av dess hål."""
         return any(in_ring(poly[0], lon, lat) and not any(in_ring(h, lon, lat) for h in poly[1:]) for poly in plys)
 
-    def in_place(polys, nb_polys, lon, lat):
+    def in_place(polys, nb_polys, lon, lat, sib_polys=()):
         """Som inPlace i js/place-geo.js (#1449): inom gränsen, eller inom kustmarginalen och inte inne i ett annat lands polygon
         (grannländerna, nb_polys). En punkt på land räknas till landet den ligger i; marginalen är för det som hamnat i havet."""
-        return inside_polys(polys, lon, lat) or (edge_km(polys, lon, lat) <= COAST_MARGIN_KM and not inside_polys(nb_polys, lon, lat))
+        return inside_polys(polys, lon, lat) or (edge_km(polys, lon, lat) <= COAST_MARGIN_KM and not inside_polys(nb_polys, lon, lat)
+                                                 and not inside_polys(sib_polys, lon, lat))
 
     for pl in places_doc.get('places', []):
         pid = pl.get('id', '?')
@@ -880,11 +927,43 @@ if places_doc is not None:
                     if any(abs(a[0] - b[0]) > 180 for a, b in zip(ring, ring[1:])):
                         err(f'{where}: en ring i {label} hoppar mer än 180 grader i längdgrad (korsar datumlinjen); dela den vid 180° med tools/platser_gransar.py (#1268)')
                         break
-        inside_all = [e for e in ev_all if in_place(polys, nb_polys, *e['location']['coordinates'][:2])]
+        # Händelser vid gränsen (#2333, beslut 2026-11-27): includeEvents hör till platsen trots den grova gränsen, som placeEvents i
+        # js/place-geo.js. Listan är bara till för gränsorter som 1:50m lägger på fel sida (Echternach, Kelmis, Dybbøl): händelsen ska
+        # finnas, inte ligga inne i platsens egen polygon och ligga högst INCLUDE_MAX_KM från gränsen, så att listan inte kan lägga till
+        # godtyckliga händelser. En händelse som ett land listar räknas inte till andra länder (linkIncludeEvents); landskap som förut.
+        listed = pl.get('includeEvents', [])
+        ev_by_id = {e['id']: e for e in ev_all}
+        for eid in listed:
+            e = ev_by_id.get(eid)
+            if e is None:
+                err(f'{where}: includeEvents: händelsen {eid} finns inte bland de synliga händelserna med en punkt i data/events.json')
+                continue
+            lon, lat = e['location']['coordinates'][:2]
+            if inside_polys(polys, lon, lat):
+                err(f'{where}: includeEvents: {eid} ligger redan inne i platsens gräns och ska inte stå i listan')
+            elif edge_km(polys, lon, lat) > INCLUDE_MAX_KM:
+                err(f'{where}: includeEvents: {eid} ligger {edge_km(polys, lon, lat):.1f} km utanför gränsen, mer än {INCLUDE_MAX_KM} km (#2333)')
+            owners = [q.get('id') for q in places_doc.get('places', []) if q.get('type') == 'country' and eid in q.get('includeEvents', [])]
+            if len(owners) > 1:
+                err(f"{where}: includeEvents: {eid} står i flera länders lista ({', '.join(owners)}); en händelse hör till ett land (#2333)")
+        listed = set(listed)
+        # Som linkIncludeEvents i js/place-geo.js: händelser som ett annat land (som får visas) listar räknas inte till det här landet
+        claimed = {eid for q in places_doc.get('places', []) if q is not pl and q.get('type') == 'country' and q.get('review') in VISIBLE
+                   for eid in q.get('includeEvents', [])} if pl.get('type') == 'country' else set()
+        # Som _siblings i js/place-geo.js (#1847): ett landskaps syskon är de andra landskapen med samma partOf; land i ett syskon tas inte via marginalen
+        sib_polys = []
+        for q in (places_doc.get('places', []) if pl.get('type') == 'landskap' else []):
+            if q is not pl and q.get('type') == 'landskap' and q.get('partOf') == pl.get('partOf') and q.get('review') in VISIBLE:
+                g2 = q.get('boundary', {}).get('geometry', {})
+                sib_polys += [g2['coordinates']] if g2.get('type') == 'Polygon' else g2.get('coordinates', [])
+        inside_all = [e for e in ev_all if e['id'] in listed
+                      or (e['id'] not in claimed and in_place(polys, nb_polys, *e['location']['coordinates'][:2], sib_polys))]
         # Som placeEvents i js/place-geo.js: scope "wide" (#1806) gäller ett större område och är inte platsens händelse
         inside = [e for e in inside_all if e.get('scope') != 'wide']
-        if len(inside) < 5:
-            err(f'{where}: minst 5 synliga händelser ska ligga inom gränsen, men det är {len(inside)}')
+        # Kravet: fem för länder, tre för landskap (beslut 2026-11-16, punkt 5)
+        need = 3 if pl.get('type') == 'landskap' else 5
+        if len(inside) < need:
+            err(f'{where}: minst {need} synliga händelser ska ligga inom gränsen, men det är {len(inside)}')
         # Rikena i landskortet (#1448): bara id och år, och åren hämtas ur rikets egna data. from är början och to slutet på
         # någon av delens perioder i rikets fil, och perioderna emellan följer på varandra utan lucka. Listan står i tidsordning.
         prev_from = None

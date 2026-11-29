@@ -15,17 +15,19 @@ utan gräns i Cliopatria, en punkt, och uncertainBorder för osäkra gränser (#
 Kör från projektets rot, med Cliopatria-filen (cliopatria_polities_only_v021.geojson ur cliopatria.geojson.zip
 i version 0.2.1 på Zenodo, https://zenodo.org/records/23128623, doi:10.5281/zenodo.23128623, CC BY 4.0;
 posten 13363121 är version 0.0.1 och ger andra riken, #1616):
-    python3 tools/riken.py <cliopatria.geojson> [--delade-granser] [--ut=<mapp>]
-Kräver shapely (pip install shapely). Flaggan --delade-granser kräver shapely 2.1 eller senare med GEOS 3.12 eller senare
-(pip install 'shapely>=2.1'; DasKrokodils ja i #1765 2026-11-20), för shapely.coverage_simplify och coverage_invalid_edges.
+    python3 tools/riken.py <cliopatria.geojson> [--ut=<mapp>]
+Kräver shapely 2.1 eller senare med GEOS 3.12 eller senare (pip install 'shapely>=2.1'; DasKrokodils ja i #1765 2026-11-20
+och 2026-11-26), för shapely.coverage_simplify och coverage_invalid_edges. Verktyget stannar med ett tydligt fel med en äldre.
 
---delade-granser (#1765, pilot, av som standard): grupperna i SHARED_GROUPS förenklas tillsammans som en täckning, så att
-grannar får samma gräns där de möts (docs/granskningar/2026-11-20-delade-granser-pilot.md). Piloten gäller England, Skottland
-och Man med föregångarna 500–1700 (Wessex, Mercia, Northumbria, Dalriada, Strathclyde, Alba och Nordsjöväldet). Englands gräns
-i Cliopatria omfattar Wales och från 1210 delar av Irland, och Dalriadas nordöstra Irland 540–643; egna irländska eller
-walesiska riken finns inte i data/empires. Vid Isle of Man, som Cliopatria vissa år räknar till två riken, är gränsen inte
-delad. Utan flaggan blir filerna exakt som förut. --ut=<mapp> skriver filerna i en annan mapp än data/empires, till exempel för att jämföra
-piloten med dagens filer; de handskrivna fälten läses ändå ur data/empires.
+Delade gränser (#1765, steg 2, docs/beslut/2026-11-26-delade-granser-steg-2.md): grupperna i en region i SHARED_REGIONS
+förenklas tillsammans som en täckning, så att grannar får samma gräns där de möts. Det är alltid på; en vanlig körning bygger
+alltså samma filer som i repot. Regionerna är Brittiska öarna (England, Skottland och Man med föregångarna, Nordsjöväldet och
+Angevinska riket, 500–1708) och Ryssland och Sibirien (Moskvariket, Novgorod, Ryska tsardömet, Gyllene horden, khanaten och
+grannarna i Centralasien och Kalmarunionen, 1294–1600). Övriga riken förenklas var för sig som förut. Englands gräns i
+Cliopatria omfattar Wales och från 1210 delar av Irland, och Dalriadas nordöstra Irland 540–643; egna irländska eller walesiska
+riken finns inte i data/empires. En yta som två riken i en region delar i Cliopatria (Isle of Man vissa år) ritas i båda.
+Mätningen: docs/granskningar/2026-11-26-delade-granser-steg-2.md. --ut=<mapp> skriver filerna i en annan mapp än data/empires,
+till exempel för att jämföra en ny region med dagens filer; de handskrivna fälten läses ändå ur data/empires.
 """
 import json
 import re
@@ -94,13 +96,8 @@ OVERRIDES = {'brittiska-imperiet': (0.3, 0.08, 0.08),
              'svenska-stormaktsvaldet': (0.1, MERGE, MIN_AREA),
              # Nordsjöväldet som Danmark, så att den danska kusten inte hoppar 1017/1018 och 1055/1056 (#1602, geografen)
              'nordsjovaldet': (0.1, MERGE, MIN_AREA),
-             # Strathclyde och Skottland finare, annars blir Strathclyde en fyrhörning och överlappar Alba (geografen, #1721)
-             'strathclyde': (0.05, MERGE, MIN_AREA), 'kungariket-skottland': (0.05, MERGE, MIN_AREA),
-             # De angelsaxiska rikena och Dalriada finare, annars överlappar grannarna varandra (#1744)
-             'wessex': (0.05, MERGE, MIN_AREA), 'mercia': (0.05, MERGE, MIN_AREA), 'northumbria': (0.05, MERGE, MIN_AREA),
-             'dal-riata': (0.05, MERGE, MIN_AREA),
-             # Moskvariket som Kalmarunionen, så att Karelen inte ritas i båda av förenklingen (#1743)
-             'moskvariket': (0.1, MERGE, MIN_AREA),
+             # Strathclyde, Skottland, de angelsaxiska rikena, Dalriada (#1721, #1744) och Moskvariket (#1743) förenklades förut finare
+             # mot överlapp med grannarna; sedan steg 2 av #1765 förenklas de tillsammans med grannarna (SHARED_REGIONS)
              'kina': (0.3, 0.05, 0.08), 'indonesien': (0.2, 0.05, 0.05),
              # Gambia (cirka 30 km bred längs floden) och Libanon är smala: finare förenkling för dem och grannarna Senegal och
              # Syrien, annars täcker grannarnas förenklade gräns en stor del av landet
@@ -406,12 +403,24 @@ GROUPS = {
     'habsburgska-riket': ('Habsburgska riket', 'Habsburg Monarchy', [
         # Cliopatrias Q66504140 är en förgreningssida; Habsburgska monarkin är Q153136 (#2005)
         ('(Habsburg Monarchy)', 'habsburgska-riket', 'Habsburgska riket', '#a8475a', {'wikidata': 'Q153136'}),
+        # Europa 1792–1870 (#2390): Cliopatria har Austrian Empire 1806–1867; Österrike-Ungern börjar 1868
+        ('Austrian Empire', 'osterrikiska-kejsardomet', 'Österrikiska kejsardömet', '#a8475a'),
     ]),
     'tokugawa-japan': ('Tokugawa-Japan', 'Tokugawa Japan', [
         ('Tokugawa Shogunate', 'tokugawa-japan', 'Tokugawa-Japan', '#4b9fb0'),
     ]),
     # R5 Kolonialvälden och moderna imperier (#71)
     'franska-kolonialvaldet': ('Franska kolonialväldet', 'French colonial empire', [
+        # Europa 1792–1870 (#2390): Frankrike hade ingen stat på kartan 1792–1814. Cliopatria har posterna (French First
+        # Republic) 1792–1795, (French Directory) 1796–1799, (French Consulate) 1800–1804 och (First French Empire)
+        # 1805–1814; de med parentes är rikets alla delar, de utan parentes (homeland) moderlandet. Cliopatria har en
+        # post (French First Republic) också för 1791, då Kingdom of France fortfarande visas, därför years från 1792.
+        ('(French First Republic)', 'frankrike-forsta-republiken', 'Frankrike (första republiken)', '#2f6fdc',
+         {'years': (1792, 1795), 'homeland': ['French First Republic']}),
+        ('(French Directory)', 'franska-direktoriet', 'Franska direktoriet', '#2f6fdc', {'homeland': ['French Directory']}),
+        ('(French Consulate)', 'franska-konsulatet', 'Franska konsulatet', '#2f6fdc', {'homeland': ['French Consulate']}),
+        ('(First French Empire)', 'forsta-franska-kejsardomet', 'Första franska kejsardömet', '#2f6fdc',
+         {'homeland': ['First French Empire']}),
         # Cliopatrias Q207162 är Bourbonska restaurationen; Q70972 (Kungariket Frankrike, 987–1792 och 1814–1848) som
         # för Kingdom of France nedan (#2005)
         ('(Bourbon Kingdom of France)', 'frankrike-kungadomet', 'Frankrike (kungadömet)', '#2f6fdc',
@@ -436,6 +445,12 @@ GROUPS = {
         # Cliopatria räknar Luxemburg till Nederländerna till och med 1914, också efter 1890 då Luxemburg är eget land (#644)
         ('(Netherlands)', 'nederlanderna', 'Nederländerna', '#e0912c', {'years': (1811, 1949), 'homeland': ['Netherlands'],
                                                                          'minus': ['Luxembourg'], 'splits': (1890,)}),
+    ]),
+    # Europa 1792–1870 (#2390): Berlin och de tyska staterna hade ingen stat på kartan 1809–1870
+    'tyska-forbunden': ('Tyska förbunden', 'German confederations', [
+        ('Confederation of the Rhine', 'rhenforbundet', 'Rhenförbundet', '#7a5aa0'),
+        ('German Confederation', 'tyska-forbundet', 'Tyska förbundet', '#7a5aa0'),
+        ('North German Confederation', 'nordtyska-forbundet', 'Nordtyska förbundet', '#7a5aa0'),
     ]),
     'tyska-riket': ('Tyska riket', 'German Empire', [
         (['German Empire', 'German Africa'], 'tyska-riket', 'Tyska riket', '#7a5aa0', {'en': 'German Empire', 'homeland': ['German Empire']}),
@@ -484,8 +499,9 @@ GROUPS = {
     'preussen': ('Preussen', 'Prussia', [
         ('Duchy of Prussia', 'hertigdomet-preussen', 'Hertigdömet Preussen', '#4a6fa0'),
         ('Brandenburg-Prussia', 'brandenburg-preussen', 'Brandenburg-Preussen', '#4a6fa0', {'years': (1619, 1701)}),
-        # Från 1807 räknar Cliopatria Preussens land till andra riken; bara små rester har egen gräns
-        ('Kingdom of Prussia', 'kungariket-preussen', 'Kungariket Preussen', '#4a6fa0', {'years': (1702, 1806)}),
+        # Cliopatria har Kingdom of Prussia 1702–1808, 1814–1847 och 1863; Berlin räknas 1809–1870 till Rhenförbundet,
+        # Tyska förbundet och Nordtyska förbundet (#2390, grupp tyska-forbunden)
+        ('Kingdom of Prussia', 'kungariket-preussen', 'Kungariket Preussen', '#4a6fa0', {'years': (1702, 1870)}),
     ]),
     'jugoslavien': ('Jugoslavien', 'Yugoslavia', [
         # Cliopatria anger Q83286 (den socialistiska förbundsrepubliken) också för kungariket
@@ -2070,6 +2086,23 @@ KALININGRAD = (19.4, 54.2, 22.95, 55.4)
 # Rutan längs gränsen mellan Frankrike och Tyskland, från Schengen till Basel, och Tysklands och Frankrikes sidor av gränsen i
 # den ur Natural Earth (#1755)
 FRANSKA_GRANSEN = (6.3, 47.62, 8.4, 49.5)  # utan Luxemburg och Schweiz
+# Gränsen vid floden Lauter (#1767): Natural Earth 1:10m lägger gränsen mellan Frankrike och Tyskland cirka 0,8 km för långt
+# söderut, så att Wissembourg, Scheibenhard och Lauterbourg hamnar i Tyskland. Ingen källa i repot har en bättre linje där, så
+# rättningen är en approximation byggd bara på orternas punkter i Wikidata (CC0, Special:EntityData öppnad 2026-11-26):
+#   Frankrike: Wissembourg Q22636 (7,9461 / 49,0375), Scheibenhard Q21473 (8,1369 / 48,9789), Lauterbourg Q22435 (8,1739 / 48,9753)
+#   Tyskland:  Schweigen-Rechtenbach Q653244 (7,9561 / 49,0529), Scheibenhardt Q657728 (8,1331 / 48,9831),
+#              Neulauterburg Q127699918 (8,1831 / 48,9789), Berg (Pfalz) Q681063 (8,1997 / 48,9831)
+# Varje ruta (väst, syd, öst, nord) går 0,015 grader (cirka 1,1 km) väster och öster om de franska orternas punkter, och norrut
+# till breddgraden mitt emellan den franska orten och dess tyska granne (Wissembourg–Schweigen 49,045; Scheibenhard–Scheibenhardt
+# 48,981; Lauterbourg–Neulauterburg 48,977). Rutan vid Lauterbourg slutar i öster vid Natural Earths gränspunkt vid Rhen (8,189).
+# Rutornas kanter är alltså valda, inte uppmätta: den nya linjen ligger mellan orternas mittpunkter men följer inte floden, och kan
+# ligga några hundra meter fel. Mellan Wissembourg och Scheibenhard (Schleithal, Salmbach och Niederlauterbach ligger redan i
+# Frankrike i Natural Earth) och söder om Lauterbourg följer gränsen Natural Earth som förut. Tysklands mark i Natural Earth inom
+# rutorna räknas till Frankrike de år gränsen följer Natural Earth (1920–1939 och från 1950), inte 1940–1949
+LAUTER_RUTOR = [(7.931, 49.0, 7.961, 49.045), (8.122, 48.96, 8.155, 48.981), (8.155, 48.96, 8.189, 48.977)]
+LAUTER = ('snitt', ('ne', ['tyskland']), ('rutor', LAUTER_RUTOR))
+# Frankrike i Natural Earth med remsan vid Lauter, för reglerna som klipper Frankrike ur Tyskland (#1767)
+FRANKRIKE_LAUTER = ('union', ('ne', ['frankrike-ne']), LAUTER)
 # Rutan längs gränsen mellan Tjeckoslovakien och Tyskland (Bayern och Sachsen), #1755
 TJECKISKA_GRANSEN = (11.9, 48.5, 15.1, 51.1)
 # Rutorna vid Bodensee och Hochrhein (Basel, Schaffhausen, Konstanz, Vorarlberg) och längs gränsen mellan Österrike och Tyskland
@@ -2102,15 +2135,17 @@ JURA_NAZI, JURA_VICHY, JURA_ITALIEN = ['Nazi Germany'], ['Vichy France', '(Vichy
 ALLGAU = (9.5, 47.25, 10.5, 48.1)
 ALLGAU_BY = ('snitt', ('snitt', ('ne', ['tyskland']), ('ne', ['vasttyska-granslander'])), ('rutor', [ALLGAU]))
 LINDAU_PUNKT = (9.684, 47.546)  # Lindau, Q153969
-TYSKA_SIDAN = ('snitt', ('ne', ['tyskland']), ('rutor', [FRANSKA_GRANSEN]))
+# Utan remsan vid Lauter, som räknas till Frankrike (#1767)
+TYSKA_SIDAN = ('skillnad', ('snitt', ('ne', ['tyskland']), ('rutor', [FRANSKA_GRANSEN])), LAUTER)
 # Rhenlandet 1920–1929 (#1766, beslut 2026-11-20): Weimarrepublikens egen gräns i Cliopatria 1930 (efter ockupationen) väster
 # om 9 grader öst, där Cliopatria ritar zonerna och brohuvudena som Frankrike, Belgien, Storbritannien och USA. Utan det som
 # Natural Earth räknar till Nederländerna, Frankrike och Schweiz, utan Saarområdet och utan Cliopatrias Luxemburg, så att
 # Cliopatrias överlapp mot grannarna (Venlo, Luxemburgs gräns) inte ritas in i Tyskland de åren
 RHENLANDET_RUTA = (5.8, 47.5, 9.0, 52.2)
 RHENLANDET = ('skillnad', ('snitt', ('clio', 'Weimar Republic', 1930), ('rutor', [RHENLANDET_RUTA])),
-              ('union', ('ne', ['nederlanderna-ne', 'frankrike-ne', 'schweiz-ne', 'saarland']), ('clio', 'Luxembourg', 1925)))
-FRANSKA_SIDAN = ('snitt', ('ne', ['frankrike-ne']), ('rutor', [FRANSKA_GRANSEN]))
+              ('union', ('ne', ['nederlanderna-ne', 'frankrike-ne', 'schweiz-ne', 'saarland']), ('clio', 'Luxembourg', 1925), LAUTER))
+# Med remsan vid Lauter (#1767)
+FRANSKA_SIDAN = ('union', ('snitt', ('ne', ['frankrike-ne']), ('rutor', [FRANSKA_GRANSEN])), LAUTER)
 # Tysklands sida av gränsen mot Nederländerna 1950–1962 enligt Förbundsrepublikens gräns i Cliopatria 1955 (utan Selfkant och
 # Elten), utan det som ligger i Nederländerna i Natural Earth (Gangelt, #1755)
 BRD_MOT_NEDERLANDERNA = ('snitt', ('skillnad', ('clio', 'Federal Republic of Germany', 1955), ('ne', ['nederlanderna-ne'])),
@@ -2309,12 +2344,19 @@ DISPUTED = {
     # Femte republikens gräns slutar där cirka 0,035 grader från Forbach. Gränsen mellan Frankrike och Tyskland är dagens efter att
     # Saar blev tyskt 1957, så Frankrikes gräns i Natural Earth klipps ur Västtyskland och Tyskland, och Frankrikes sida av gränsen
     # läggs till Frankrike, som 1920–1939 (#1750, #1755). Bara efter förenklingen, som för Saar
-    'frankrike-brd': {'area': ('ne', ['frankrike-ne']), 'from': 1958, 'to': 1990, 'strict': True, 'efter': True,
+    'frankrike-brd': {'area': FRANKRIKE_LAUTER, 'from': 1958, 'to': 1990, 'strict': True, 'efter': True,
                       'remove': ['vasttyskland'], 'add': []},
-    'frankrike-tyskland': {'area': ('ne', ['frankrike-ne']), 'from': 1991, 'strict': True, 'efter': True,
+    'frankrike-tyskland': {'area': FRANKRIKE_LAUTER, 'from': 1991, 'strict': True, 'efter': True,
                            'remove': ['tyskland'], 'add': []},
     'gransen-frankrike-1958': {'area': FRANSKA_SIDAN, 'from': 1958, 'strict': True, 'efter': True,
                                'remove': [], 'add': ['frankrike']},
+    # Lauter 1950–1957 (#1767): Cliopatria räknar remsan vid Lauter (LAUTER) till Förbundsrepubliken från 1950 och Fjärde
+    # republiken har Frankrike till och med 1957. Remsan klipps ur Västtyskland och läggs till Fjärde republiken, bara efter
+    # förenklingen; från 1958 sköts den av frankrike-brd, frankrike-tyskland och gransen-frankrike-1958
+    'lauter-brd-1950': {'area': LAUTER, 'from': 1950, 'to': 1957, 'strict': True, 'efter': True,
+                        'remove': ['vasttyskland'], 'add': []},
+    'lauter-frankrike-1950': {'area': LAUTER, 'from': 1950, 'to': 1957, 'strict': True, 'efter': True,
+                              'remove': [], 'add': ['franska-kolonialvaldet']},
     # Kehl: Cliopatria räknar staden till Förbundsrepubliken från 1950 och till Fjärde republiken till och med 1949
     # (en.wikipedia "Kehl": frigiven i 42 delar 29 juli 1949–8 april 1953). Fjärde republiken har sin gräns från 1949
     # också 1950–1957 efter sammanslagningen och förenklingen; Västtysklands gräns klipps bort ur den från 1950
@@ -2441,13 +2483,14 @@ DISPUTED = {
     # Forbach i Lorraine: Cliopatria räknar en bit av Moselle till Weimarrepubliken från 1932 och till Nazityskland, men den hörde
     # till Frankrike 1919–1940. Frankrikes gräns i Natural Earth klipps ur Tyskland 1920–1939 (inte 1940–1944, då Alsace-Moselle
     # var annekterat i praktiken och Cliopatria räknar det till Nazityskland)
-    'frankrike-weimar': {'area': ('ne', ['frankrike-ne']), 'from': 1920, 'to': 1932, 'strict': True, 'efter': True,
+    'frankrike-weimar': {'area': FRANKRIKE_LAUTER, 'from': 1920, 'to': 1932, 'strict': True, 'efter': True,
                          'remove': ['weimarrepubliken'], 'add': []},
-    'frankrike-nazityskland': {'area': ('ne', ['frankrike-ne']), 'from': 1933, 'to': 1939, 'strict': True, 'efter': True,
+    'frankrike-nazityskland': {'area': FRANKRIKE_LAUTER, 'from': 1933, 'to': 1939, 'strict': True, 'efter': True,
                                'remove': ['nazityskland'], 'add': []},
     # Gränsen följer Natural Earth på båda sidor 1920–1939 (1930–1939 före #1766, när Rhenlandet ritades som Frankrike till och
     # med 1929), så att förenklingen inte lämnar tomma fält eller ritar dubbelt. Saarområdet hålls utanför Tyskland till och med 1934.
-    # Natural Earths gräns vid Lauter ligger ungefär en km fel: Wissembourg och Lauterbourg hamnar i Tyskland (Om kartan)
+    # Natural Earths gräns vid Lauter ligger ungefär en km fel; remsan LAUTER (#1767) räknas till Frankrike i TYSKA_SIDAN och
+    # FRANSKA_SIDAN, så att Wissembourg, Scheibenhard och Lauterbourg ritas i Frankrike (en approximation, se LAUTER)
     'gransen-weimar': {'area': ('skillnad', TYSKA_SIDAN, SAAR), 'from': 1920, 'to': 1932, 'strict': True, 'efter': True,
                        'remove': [], 'add': ['weimarrepubliken']},
     'gransen-nazityskland-saar': {'area': ('skillnad', TYSKA_SIDAN, SAAR), 'from': 1933, 'to': 1934, 'strict': True, 'efter': True,
@@ -2890,6 +2933,68 @@ def ne_shapes():
             for f in json.loads((ROOT / 'tools/ne-omstridda-omraden.geojson').read_text())['features']}
 
 
+def land_10m(window):
+    """Landet i Natural Earth 1:10m (data/land-10m.json, en ekvirektangulär path i pixlar) inom rutan, i grader (#1444).
+    Ringarna läggs ihop med jämn-udda-regeln, som när kartan ritar pathen."""
+    doc = json.loads((ROOT / 'data/land-10m.json').read_text())
+    w, h = doc['width'], doc['height']
+    env, acc, ring = box(*window), Polygon(), []
+
+    def close(r):
+        nonlocal acc
+        if len(r) > 2:
+            p = Polygon(r)
+            if box(*p.bounds).intersects(env):
+                acc = acc.symmetric_difference(polygons_only(shapely.make_valid(p)))
+    for cmd, xs, ys in re.findall(r'([MLZ])(?:(-?[\d.]+),(-?[\d.]+))?', doc['path']):
+        if cmd in 'MZ':
+            close(ring)
+            ring = []
+        if cmd in 'ML':
+            ring.append((float(xs) / w * 360 - 180, 90 - float(ys) / h * 180))
+    close(ring)
+    return polygons_only(acc.intersection(env))
+
+
+_KUST_HAV = {}
+
+
+def kust_hav(gid):
+    """Havet i gruppens ruta i KUST_KLIPP: rutan minus landet med KUST_MARGINAL grader runt (#1444)."""
+    if gid not in _KUST_HAV:
+        ruta = KUST_KLIPP[gid]
+        pad = KUST_MARGINAL + 0.1
+        land = land_10m((ruta[0] - pad, ruta[1] - pad, ruta[2] + pad, ruta[3] + pad))
+        mask = land.buffer(KUST_MARGINAL, quad_segs=4).simplify(KUST_FORENKLA)
+        _KUST_HAV[gid] = polygons_only(box(*ruta).difference(mask))
+    return _KUST_HAV[gid]
+
+
+def klipp_kust(q, gid):
+    """Klipper bort havet (kust_hav) ur periodens gräns, bara i de delar som havet når (#1444). Namnets plats flyttas bara om den
+    hamnar i havet."""
+    sea = kust_hav(gid)
+    g = shape(q['geometry'])
+    parts = list(g.geoms) if g.geom_type == 'MultiPolygon' else [g]
+    rest = [x for x in parts if not x.intersects(sea)]
+    hit = [polygons_only(shapely.make_valid(x)) for x in parts if x.intersects(sea)]
+    if not hit:
+        return
+    ng = polygons_only(unary_union(hit).difference(sea))
+    new = [x for x in getattr(ng, 'geoms', [ng]) if not x.is_empty and x.area >= KUST_REST]
+    polys = [mapping(x)['coordinates'] for x in rest]
+    if new:
+        nw = valid_rounded(unary_union(new), KUST_DEC)
+        polys += nw['coordinates'] if nw['type'] == 'MultiPolygon' else [nw['coordinates']]
+    polys = [json.loads(json.dumps(c)) for c in polys]
+    q['geometry'] = ({'type': 'Polygon', 'coordinates': polys[0]} if len(polys) == 1
+                     else {'type': 'MultiPolygon', 'coordinates': polys})
+    g = shape(q['geometry'])
+    if not g.buffer(0).contains(shapely.Point(q['label'])):
+        c = (max(g.geoms, key=lambda x: x.area) if g.geom_type == 'MultiPolygon' else g).buffer(0).representative_point()
+        q['label'] = [round(c.x, 1), round(c.y, 1)]
+
+
 def holder_part(land, wrong, y, holder, others, by_name):
     """Den del av land (Natural Earth) som Cliopatria räknar till holder år y (#1781).
 
@@ -3205,8 +3310,6 @@ def extend(by_name, ext):
 DECIMALS = {'israel': 2, 'palestina': 2, 'osttyskland': 2, 'vasttyskland': 2, 'tyskland': 2, 'nederlanderna': 2, 'polen': 2, 'fria-staden-danzig': 2, **{g: 3 for g in SMALL_STATES},
             'chimor': 2, 'purepecha': 2, 'inkariket': 2,  # #556
             'aztekriket': 2, 'texcoco': 2,  # #1443
-            'strathclyde': 2, 'kungariket-skottland': 2,  # #1721
-            'wessex': 2, 'mercia': 2, 'northumbria': 2, 'dal-riata': 2,  # #1744
             'oyoriket': 2, 'ashantiriket': 2, 'gronland-koloni': 2, 'danska-indien': 3, 'danska-guldkusten': 3}  # #1388
 
 
@@ -3214,6 +3317,21 @@ DECIMALS = {'israel': 2, 'palestina': 2, 'osttyskland': 2, 'vasttyskland': 2, 't
 # en gräns som korsar sig själv. Bara de här grupperna, så att övriga rikens filer blir exakt som förut: Aragoniska kronan
 # vid norra Sicilien (15,4° Ö 38,2° N) 1450–1458 och från 1507 (#645, geografens granskning av PR #2037)
 MAKE_VALID = {'aragoniska-kronan'}
+
+# Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
+# små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,
+# öst, nord) klipps havet bort efter förenklingen: allt som ligger längre än KUST_MARGINAL grader från land i Natural Earth 1:10m
+# (data/land-10m.json, public domain). Marginalen gör att kuststäder, hamnar, flodmynningar och småöar nära kusten står kvar.
+# Bara de delar av gränsen som havet når räknas om (avrundade till KUST_DEC decimaler); övriga delar och allt utanför rutan behåller
+# sina koordinater. Perioderna, namnets plats (om den inte hamnar i havet) och areaKm2 (Cliopatrias yta) ändras inte.
+# Ö-stater och skärgårdsriken klipps inte. Omans ruta omfattar bara Arabiska halvön och Hormuzsundet: Östafrikas kust följer
+# redan Natural Earth (#1787), och Gwadar ligger utanför
+KUST_KLIPP = {'chimor': (-82.5, -13.0, -75.5, -2.0), 'dal-riata': (-8.0, 53.5, -1.0, 60.0),
+              'almoravider': (-18.0, 16.0, 5.5, 43.5), 'oman': (50.0, 15.0, 61.0, 27.5)}
+KUST_MARGINAL = 0.05  # grader (cirka 5,5 km i nord–sydlig led); mätningen i docs/granskningar/2026-11-26-kustriken-klippta-1444.md
+KUST_FORENKLA = 0.02  # kustlinjen förenklas så här mycket (under marginalen, så att allt land står kvar inom gränsen)
+KUST_DEC = 2
+KUST_REST = 0.0005  # bitar som klippningen lämnar efter sig, mindre än så här (kvadratgrader, cirka 6 km2), tas bort
 
 
 def rnd(o, nd=1):
@@ -3340,34 +3458,70 @@ def simplify_alone(raw, tol, min_area):
     return g
 
 
-# Delade gränser mellan grannriken (#1765, pilot, DasKrokodils ja 2026-11-20): med flaggan --delade-granser förenklas
-# grupperna i SHARED_GROUPS tillsammans som en täckning (shapely.coverage_simplify, Visvalingam–Whyatt, kräver shapely 2.1
-# och GEOS 3.12), så att två grannar får samma linje där de möts och inte ritas ovanpå varandra. Utan flaggan används inget
-# av detta, och filerna blir exakt som förut (#1220). Utredningen: docs/granskningar/2026-11-15-delade-granser-forenkling.md,
-# piloten: docs/granskningar/2026-11-20-delade-granser-pilot.md.
-SHARED_GROUPS = ('wessex', 'mercia', 'northumbria', 'dal-riata', 'strathclyde', 'kungariket-skottland', 'kungariket-man',
-                 'kungariket-england', 'nordsjovaldet')  # England, Skottland och Man med föregångarna, 500–1700
-SHARED_YEARS = (500, 1700)  # perioder som börjar de här åren får den delade gränsen; övriga förenklas för sig som förut
-SHARED_TOL = 0.1  # coverage_simplify: ungefär roten ur ytan (kvadratgrader) på de trianglar som tas bort
-SHARED_DECIMALS = 2  # alla grupper i täckningen avrundas lika (DECIMALS), annars flyttas en gemensam hörnpunkt olika
-# Överlapp i underlaget (kvadratgrader): två riken som delar mer än så ett år (Isle of Man i både Northumbria och Dalriada, #1744)
-# hålls utanför täckningen det året och förenklas för sig som förut. Mindre överlapp är remsor där samma gräns är något olika
-# ritad; de går till den del som står först i SHARED_GROUPS (och i GROUPS), så att täckningen blir giltig.
+# Delade gränser mellan grannriken (#1765): grupperna i en region i SHARED_REGIONS förenklas tillsammans som en täckning
+# (shapely.coverage_simplify, Visvalingam–Whyatt, kräver shapely 2.1 och GEOS 3.12), så att två grannar får samma linje där de
+# möts och inte ritas ovanpå varandra. Övriga riken förenklas var för sig som förut. Piloten (steg 1, DasKrokodils ja 2026-11-20)
+# låg bakom en flagga; steg 2 (DasKrokodils ja 2026-11-26, docs/beslut/2026-11-26-delade-granser-steg-2.md) slår på regionerna
+# nedan i datan, så att en vanlig körning bygger samma filer som i repot. En ny region läggs till här, mäts och byggs om.
+# Utredningen: docs/granskningar/2026-11-15-delade-granser-forenkling.md, piloten: docs/granskningar/2026-11-20-delade-granser-pilot.md,
+# steg 2: docs/granskningar/2026-11-26-delade-granser-steg-2.md.
+#
+# En region: groups = grupper (hela gruppen) eller (grupp, del) när bara en del av gruppen hör till regionen; ordningen avgör vem
+# en remsa går till. years = (från, till): perioder som börjar de åren får den delade gränsen, övriga förenklas för sig som förut.
+# tol = toleransen i coverage_simplify (ungefär roten ur ytan i kvadratgrader på de trianglar som tas bort). lat = breddgraden
+# som x skalas med (cos) före förenklingen och tillbaka efter, så att toleransen blir ungefär lika stor i km åt alla håll långt
+# norrut (punkt 4 i pilotrapporten); None = ingen skalning. En region får inte nå datumgränsen (180°): shared_borders stannar då,
+# eftersom polygonize och coverage_simplify annars kan dra gränser tvärs över kartan (punkt 8).
+SHARED_REGIONS = {
+    # England, Skottland och Man med föregångarna, Nordsjöväldet och Angevinska riket, alla år de finns (534–1708), så att
+    # gränsen inte hoppar vid en kant mitt i rikenas tid (punkt 5 och 6 i pilotrapporten). Toleransen är pilotens.
+    'brittiska-oarna': {'groups': ('wessex', 'mercia', 'northumbria', 'dal-riata', 'strathclyde', 'kungariket-skottland',
+                                   'kungariket-man', 'kungariket-england', 'nordsjovaldet', 'angevinska-riket'),
+                        'years': (500, 1708), 'tol': 0.1, 'lat': None},
+    # Ryssland och Sibirien (#1743): Moskvariket från början (1294), Sibirkhanatet, Kazakkhanatet och deras grannar till 1600.
+    # Kalmarunionen är med för Karelen (#1743); utan den överlappar Kalmarunionen och Moskvariket där upp till 0,24 kv.grader.
+    # Toleransen 0,15: med 0,2 hamnar Köpenhamn utanför Kalmarunionen också med marginalen (tests/area-lookup.test.mjs, #1524)
+    'ryssland-sibirien': {'groups': ('moskvariket', 'republiken-novgorod', ('ryska-imperiet', 'ryska-tsardomet'),
+                                     ('mongolriket', 'gyllene-horden'), 'kazankhanatet', 'astrachankhanatet', 'nogajhorden',
+                                     'sibirkhanatet', 'kazakkhanatet', 'mogulistan', 'timuridriket', 'buchara', 'khanatet-khiva',
+                                     'kalmarunionen'),
+                          'years': (1294, 1600), 'tol': 0.15, 'lat': 55},
+}
+SHARED_DECIMALS = 2  # alla perioder i täckningen avrundas lika (DECIMALS), annars flyttas en gemensam hörnpunkt olika
+# Överlapp i underlaget (kvadratgrader): en yta som två riken delar ett år och som är större än så här (Isle of Man i både
+# Northumbria och Dalriada, #1744) blir en egen bit i täckningen och läggs till båda rikena, som i Cliopatria (punkt 2 i
+# pilotrapporten). Mindre överlapp, och smala remsor under cirka 2 * SLIVER grader breda, är samma gräns något olika ritad; de
+# går till den del som står först i regionen.
 SHARED_SLIVER = 0.01
 # En del som behåller sin gräns från ett tidigare år (MERGE) får ändå en ny gräns ur årets täckning om den annars skulle
-# överlappa en granne mer än så här (kvadratgrader, cirka 7 km2)
+# överlappa en granne mer än så här (kvadratgrader, cirka 7 km2), utöver det som de delar i underlaget
 SHARED_FIX = 0.001
 
 
-def cover_years(raws, years, tol, min_area, merge, sliver=SHARED_SLIVER, fix=SHARED_FIX):
+def region_keys(region, groups=None):
+    """Nycklarna (grupp, del) i en region, i regionens ordning."""
+    groups = GROUPS if groups is None else groups
+    keys = []
+    for item in SHARED_REGIONS[region]['groups']:
+        gid, only = (item, None) if isinstance(item, str) else item
+        keys += [(gid, m[1]) for m in groups[gid][2] if only is None or m[1] == only]
+    return keys
+
+
+def _scale_x(g, s):
+    return g if s == 1.0 else shapely.transform(g, lambda c: c * np.array([s, 1.0]))
+
+
+def cover_years(raws, years, tol, min_area, merge, sliver=SHARED_SLIVER, fix=SHARED_FIX, xscale=1.0):
     """Förenklar grannar tillsammans (coverage_simplify) för varje år där någon av dem börjar en period inom years (från, till).
 
     raws = {nyckel: [(start, slut, rå geometri), ...]} i den ordning som avgör vem en remsa går till; min_area och merge =
-    {nyckel: värde} som i OVERRIDES. Returnerar ({(nyckel, år): geometri}, {nyckel: år med ny gräns}, [rader om vad som hölls
-    utanför]). Ett år med ny gräns är en ny period i main (perioden delas där, och slås inte ihop med den förra); för övriga
-    periodstarter i svaret är geometrin den förra periodens, så att main slår ihop dem. Delar som saknas i svaret förenklas för
-    sig som förut. Öar under min_area tas bort efter förenklingen, men bara delar som inte rör en granne, så att ingen del tas
-    bort på bara ena sidan av en gemensam gräns."""
+    {nyckel: värde} som i OVERRIDES; xscale = faktorn som x skalas med före förenklingen (cos för breddgraden). Returnerar
+    ({(nyckel, år): geometri}, {nyckel: år med ny gräns}, [rader om överlapp i underlaget]). Ett år med ny gräns är en ny period
+    i main (perioden delas där, och slås inte ihop med den förra); för övriga periodstarter i svaret är geometrin den förra
+    periodens, så att main slår ihop dem. Delar som saknas i svaret förenklas för sig som förut. En yta som flera delar täcker
+    i underlaget (mer än sliver) blir en egen bit i täckningen och läggs till alla dem. Öar under min_area tas bort efter
+    förenklingen, men bara delar som inte rör en granne, så att ingen del tas bort på bara ena sidan av en gemensam gräns."""
     keys = list(raws)
     starts = sorted({s for k in keys for s, e, g in raws[k] if years[0] <= s <= years[1]})
     out, cuts, cur, notes = {}, {}, {}, {}  # notes: rad -> startår, så att samma rad skrivs en gång
@@ -3376,34 +3530,48 @@ def cover_years(raws, years, tol, min_area, merge, sliver=SHARED_SLIVER, fix=SHA
         # Alla gränser skärs mot varandra (polygonize), så att grannar får samma hörnpunkter där de möts, och varje yta går
         # till de riken som täcker den
         faces = list(shapely.polygonize([unary_union([g.boundary for k, g in act])]).geoms)
-        owners = []
+        by_owners = {}
         for f in faces:
             p = f.point_on_surface()
-            owners.append([k for k, g in act if g.contains(p)])
-        held, pair = set(), {}
-        for f, ow in zip(faces, owners):
-            for i, a in enumerate(ow):
-                for b in ow[i + 1:]:
-                    pair[(a, b)] = pair.get((a, b), 0) + f.area
-        for (a, b), ar in pair.items():
-            if ar > sliver:
-                held |= {a, b}
-                notes.setdefault(f'{a[-1]} och {b[-1]} överlappar {ar:.3f} kv.grader i underlaget, utanför täckningen', []).append(y)
-        own = {}
-        for f, ow in zip(faces, owners):
-            ow = [k for k in ow if k not in held]
+            ow = tuple(k for k, g in act if g.contains(p))
             if ow:
-                own.setdefault(ow[0], []).append(f)  # en remsa går till den som står först
-        geoms = {k: polygons_only(unary_union(fs)) for k, fs in own.items()}
-        cov = [k for k, _g in act if k in geoms and not geoms[k].is_empty]
-        # En täckning ska vara giltig: grannar som inte möts i samma hörnpunkter (shapely.coverage_invalid_edges) hålls utanför
-        while len(cov) > 1:
-            bad = [k for k, e in zip(cov, shapely.coverage_invalid_edges([geoms[k] for k in cov])) if not e.is_empty]
+                by_owners.setdefault(ow, []).append(f)
+        pieces = {}
+        for ow, fs in by_owners.items():
+            if len(ow) > 1:
+                ar = sum(f.area for f in fs)
+                # Smala remsor (under cirka 2 * SLIVER grader breda, som i big_change) är samma gräns något olika ritad
+                if ar <= sliver or unary_union(fs).buffer(-SLIVER).is_empty:
+                    ow = ow[:1]  # en remsa går till den som står först
+                else:
+                    notes.setdefault(f'{" och ".join(k[-1] for k in ow)} överlappar {ar:.3f} kv.grader i underlaget, ritas i båda', []).append(y)
+            pieces.setdefault(ow, []).extend(fs)
+        pk = [ow for ow in pieces]
+        pg = {ow: polygons_only(unary_union(pieces[ow])) for ow in pk}
+        pk = [ow for ow in pk if not pg[ow].is_empty]
+        # En täckning ska vara giltig: delar vars bitar inte möts i samma hörnpunkter (shapely.coverage_invalid_edges) hålls utanför
+        while len(pk) > 1:
+            bad = {k for ow, e in zip(pk, shapely.coverage_invalid_edges([pg[ow] for ow in pk])) if not e.is_empty for k in ow}
             if not bad:
                 break
-            notes.setdefault(f'{", ".join(k[-1] for k in bad)} är ingen giltig täckning, utanför täckningen', []).append(y)
-            cov = [k for k in cov if k not in bad]
-        simple = dict(zip(cov, shapely.coverage_simplify([geoms[k] for k in cov], tol))) if len(cov) > 1 else {}
+            notes.setdefault(f'{", ".join(k[-1] for k in sorted(bad))} är ingen giltig täckning, utanför täckningen', []).append(y)
+            pk = [ow for ow in pk if not set(ow) & bad]
+        if len({k for ow in pk for k in ow}) > 1:
+            done = shapely.coverage_simplify([_scale_x(pg[ow], xscale) for ow in pk], tol)
+            sp = {ow: _scale_x(g, 1.0 / xscale) for ow, g in zip(pk, done)}
+        else:
+            sp = {}
+        simple = {}
+        for ow, g in sp.items():
+            for k in ow:
+                simple.setdefault(k, []).append(g)
+        simple = {k: polygons_only(unary_union(v)) for k, v in simple.items()}
+        both = {}  # (a, b) -> de bitar som a och b delar i underlaget, förenklade
+        for ow, g in sp.items():
+            for i, a in enumerate(ow):
+                for b in ow[i + 1:]:
+                    both.setdefault(tuple(sorted((a, b))), []).append(g)
+        both = {p: unary_union(v) for p, v in both.items()}
         for k in simple:
             g = simple[k]
             if g.geom_type == 'MultiPolygon':
@@ -3412,8 +3580,8 @@ def cover_years(raws, years, tol, min_area, merge, sliver=SHARED_SLIVER, fix=SHA
                 simple[k] = unary_union(keep or [max(g.geoms, key=lambda q: q.area)])
         # Vilka som får en ny gräns i år. En del som börjar en period behåller sin förra gräns om ändringen är mindre än merge
         # (som MERGE i main); main slår då ihop perioderna. Annars får den täckningens gräns. Skulle en behållen gräns överlappa
-        # en grannes nya gräns mer än fix, får också den täckningens gräns i år (perioden delas), så att två grannar ett visst år
-        # alltid kommer ur samma täckning där det behövs.
+        # en grannes nya gräns mer än fix (utöver det de delar i underlaget), får också den täckningens gräns i år (perioden delas),
+        # så att två grannar ett visst år alltid kommer ur samma täckning där det behövs.
         active = {k for k, _g in act}
         for k in list(cur):
             if k not in active or not any(s <= y - 1 <= e for s, e, g in raws[k]):
@@ -3424,8 +3592,7 @@ def cover_years(raws, years, tol, min_area, merge, sliver=SHARED_SLIVER, fix=SHA
         fresh = set()
         for k in simple:
             prev = cur.get(k)
-            # Utan förra delade gräns (ny, eller förenklad för sig förra året eftersom den överlappade en granne i underlaget)
-            # får delen täckningens gräns i år, också mitt i en period
+            # Utan förra delade gräns (ny, eller förenklad för sig förra året) får delen täckningens gräns i år, också mitt i en period
             if prev is None or (k in starting and prev.symmetric_difference(simple[k]).area >= merge[k] * prev.area):
                 fresh.add(k)
         while True:
@@ -3433,9 +3600,12 @@ def cover_years(raws, years, tol, min_area, merge, sliver=SHARED_SLIVER, fix=SHA
             more = set()
             for a in now:
                 for b in now:
-                    if a < b and (a not in fresh or b not in fresh) and now[a].intersects(now[b]) \
-                            and now[a].intersection(now[b]).area > fix:
-                        more |= {a, b} - fresh
+                    if a < b and (a not in fresh or b not in fresh) and now[a].intersects(now[b]):
+                        ov = now[a].intersection(now[b])
+                        if (a, b) in both:
+                            ov = ov.difference(both[(a, b)])
+                        if ov.area > fix:
+                            more |= {a, b} - fresh
             if not more:
                 break
             fresh |= more
@@ -3449,17 +3619,28 @@ def cover_years(raws, years, tol, min_area, merge, sliver=SHARED_SLIVER, fix=SHA
     return out, cuts, [f'{", ".join(map(str, ys))}: {msg}' for msg, ys in notes.items()]
 
 
-def shared_borders(by_name, disputed, ne, groups=SHARED_GROUPS, years=SHARED_YEARS, tol=SHARED_TOL):
-    """De delade gränserna (#1765) för grupperna: ({(grupp, del, start): förenklad geometri}, {(grupp, del): år där en period
-    delas}, rader om vad som hölls utanför). Täckningen byggs av verktygets egna råa gränser (raw_periods), inte direkt ur
-    Cliopatria."""
+def shared_borders(by_name, disputed, ne, region):
+    """De delade gränserna (#1765) för en region i SHARED_REGIONS: ({(grupp, del, start): förenklad geometri}, {(grupp, del): år
+    där en period delas}, rader om överlapp i underlaget). Täckningen byggs av verktygets egna råa gränser (raw_periods), inte
+    direkt ur Cliopatria."""
+    reg = SHARED_REGIONS[region]
+    years = reg['years']
     raws, min_area, merge = {}, {}, {}
-    for gid in groups:
-        for cname, pid, _psv, _color, *rest in GROUPS[gid][2]:
-            opts = rest[0] if rest else {}
-            raws[(gid, pid)] = [(s, e, g) for s, e, g, _ar in raw_periods(gid, cname, opts, by_name, disputed, ne)]
-            _tol, merge[(gid, pid)], min_area[(gid, pid)] = OVERRIDES.get(gid, (TOL, MERGE, MIN_AREA))
-    got, cuts, notes = cover_years(raws, years, tol, min_area, merge)
+    for gid, pid in region_keys(region):
+        cname, _pid, _psv, _color, *rest = next(m for m in GROUPS[gid][2] if m[1] == pid)
+        opts = rest[0] if rest else {}
+        raws[(gid, pid)] = [(s, e, g) for s, e, g, _ar in raw_periods(gid, cname, opts, by_name, disputed, ne)]
+        _tol, merge[(gid, pid)], min_area[(gid, pid)] = OVERRIDES.get(gid, (TOL, MERGE, MIN_AREA))
+        # I en täckning slås perioder ihop under högst MERGE: Ryska imperiets 0,05 (filstorleken för hela imperiet) skulle annars
+        # behålla Ryska tsardömets gräns från 1582 också 1588–1594, och den överlappar då Sverige med cirka 5 kv.grader
+        merge[(gid, pid)] = min(merge[(gid, pid)], MERGE)
+        # Datumgränsen (punkt 8): en täckning som når 180° måste delas där först, och det gör verktyget inte ännu
+        for s, e, g in raws[(gid, pid)]:
+            if e >= years[0] and s <= years[1] and not g.is_empty and (g.bounds[0] <= -179.9 or g.bounds[2] >= 179.9):
+                raise SystemExit(f'delade gränser (#1765): {gid} {pid} {s}–{e} når datumgränsen; regionen {region} kan inte '
+                                 'förenklas som en täckning utan att delas vid 180° först')
+    xs = float(np.cos(np.radians(reg['lat']))) if reg.get('lat') is not None else 1.0
+    got, cuts, notes = cover_years(raws, years, reg['tol'], min_area, merge, xscale=xs)
     return {(k[0], k[1], y): g for (k, y), g in got.items()}, cuts, notes
 
 
@@ -3617,12 +3798,11 @@ def main():
     # alla årtal i GROUPS och i resten av skriptet är astronomiska.
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     flags = [a for a in sys.argv[1:] if a.startswith('--')]
-    if len(args) != 1 or any(f != '--delade-granser' and not f.startswith('--ut=') for f in flags):
-        raise SystemExit('Användning: python3 tools/riken.py <cliopatria.geojson> [--delade-granser] [--ut=<mapp>]')
-    shared_on = '--delade-granser' in flags
-    # Bara de delade gränserna kräver shapely 2.1 (#1765); utan flaggan fungerar verktyget som förut också med äldre shapely
-    if shared_on and (not hasattr(shapely, 'coverage_simplify') or shapely.geos_version < (3, 12, 0)):
-        raise SystemExit(f'--delade-granser kräver shapely 2.1 eller senare med GEOS 3.12 eller senare (#1765), här shapely {shapely.__version__} '
+    if len(args) != 1 or any(not f.startswith('--ut=') for f in flags):
+        raise SystemExit('Användning: python3 tools/riken.py <cliopatria.geojson> [--ut=<mapp>]')
+    # De delade gränserna (#1765, steg 2) är på för regionerna i SHARED_REGIONS och kräver shapely 2.1 med GEOS 3.12
+    if not hasattr(shapely, 'coverage_simplify') or shapely.geos_version < (3, 12, 0):
+        raise SystemExit(f'De delade gränserna kräver shapely 2.1 eller senare med GEOS 3.12 eller senare (#1765), här shapely {shapely.__version__} '
                          f'med GEOS {".".join(map(str, shapely.geos_version))}: pip install "shapely>=2.1"')
     ut = next((Path(f[len('--ut='):]) for f in flags if f.startswith('--ut=')), None)
     src = las_cliopatria(args[0])
@@ -3653,12 +3833,18 @@ def main():
     src_dir = ROOT / 'data/empires'
     out = ut or src_dir
     out.mkdir(exist_ok=True, parents=True)
-    # Delade gränser (#1765): pilot bakom flaggan; utan flaggan är shared tom och allt blir som förut
-    shared, shared_new = {}, {}
-    if shared_on:
-        shared, shared_new, stats = shared_borders(by_name, disputed, ne)
+    # Delade gränser (#1765): regionerna i SHARED_REGIONS förenklas var för sig som en täckning; en grupp hör till högst en region
+    shared, shared_new, seen = {}, {}, {}
+    for region in SHARED_REGIONS:
+        for key in region_keys(region):
+            if key in seen:
+                raise SystemExit(f'delade gränser (#1765): {key} står i både {seen[key]} och {region}')
+            seen[key] = region
+        got, new, stats = shared_borders(by_name, disputed, ne, region)
+        shared.update(got)
+        shared_new.update(new)
         for line in stats:
-            print('delade gränser (#1765):', line)
+            print(f'delade gränser (#1765, {region}):', line)
     # Faktarutorna skrivs för hand och ska inte försvinna när filerna byggs om
     old = src_dir / 'index.json'
     groups_old = {g['id']: g for g in json.loads(old.read_text())['groups']} if old.exists() else {}
@@ -3687,8 +3873,6 @@ def main():
     index = []
     for gid, (sv, en, members, *gopts) in GROUPS.items():
         tol, merge, min_area = OVERRIDES.get(gid, (TOL, MERGE, MIN_AREA))
-        # Grannar med delade gränser avrundas lika (#1765), så att en gemensam hörnpunkt hamnar på samma ställe på båda sidor
-        nd = max(DECIMALS.get(gid, 1), SHARED_DECIMALS) if shared_on and gid in SHARED_GROUPS else DECIMALS.get(gid, 1)
         if not members:
             # Ett land utan gräns i Cliopatria (#72): bara en post i index.json, med källornas årtal och en punkt
             v = vanished.get(gid)
@@ -3713,8 +3897,10 @@ def main():
                 raws = split_at(raws, shared_new[(gid, pid)])  # nya delade gränser mitt i en period (#1765)
             for start, end, raw, area in raws:
                 core.append((start, end, raw))
-                # Delade gränser (#1765, pilot bakom flaggan --delade-granser): gränsen ur grannarnas gemensamma förenkling
+                # Delade gränser (#1765, SHARED_REGIONS): gränsen ur grannarnas gemensamma förenkling
                 g = shared.get((gid, pid, start))
+                # Grannar med delade gränser avrundas lika (#1765), så att en gemensam hörnpunkt hamnar på samma ställe på båda sidor
+                nd = DECIMALS.get(gid, 1) if g is None else max(DECIMALS.get(gid, 1), SHARED_DECIMALS)
                 if g is None:
                     g = simplify_alone(raw, tol, min_area)
                 if g.is_empty:
@@ -3730,7 +3916,7 @@ def main():
                 # label i GROUPS ersätter den uträknade punkten (små stater: huvudstaden, #722)
                 lab = list(opts['label']) if opts.get('label') else [round(c.x, 1), round(c.y, 1)]
                 q = {'start': start, 'end': end, 'areaKm2': round(area),
-                     'label': lab, '_shape': gc, '_g': g, '_raw': raw,
+                     'label': lab, '_shape': gc, '_g': g, '_raw': raw, '_nd': nd,
                      'geometry': (valid_rounded(g, nd) if gid in MAKE_VALID else
                                   {'type': mapping(g)['type'], 'coordinates': rnd(mapping(g)['coordinates'], nd)})}
                 # Huvudlandet (#74): den del av riket som är moderlandet. Den ritas kraftigare och får rikets namn.
@@ -3781,7 +3967,7 @@ def main():
                     # Bara med dec (#1787) behåller gränsen sina koordinater som utan DISPUTED (också en ogiltig geometri långt
                     # bort görs inte om), så att rikets gräns utanför rutan blir exakt som förut
                     if on or post or post_parts:
-                        q['geometry'] = valid_rounded(g, nd)
+                        q['geometry'] = valid_rounded(g, q['_nd'])
                     if post or post_parts:
                         g = shape(q['geometry'])
                         for a in post_parts:
@@ -3819,8 +4005,12 @@ def main():
                             for a, r in post:
                                 hg = polygons_only(hg.difference(a)) if r else hg
                             q['homeland'] = valid_rounded(hg, 3)
+                # Kustriken (#1444): havet klipps bort sist, efter förenklingen och DISPUTED, så att perioderna står kvar
+                if gid in KUST_KLIPP:
+                    klipp_kust(q, gid)
                 del q['_shape']
                 q.pop('_g', None)
+                q.pop('_nd', None)
                 q.pop('_raw', None)
                 q.pop('_home', None)
             if not merged:
@@ -3909,7 +4099,7 @@ def main():
              'homeland.name, moderlandets namn. '
              'Försvunna länder (R6, #72): vanished är landets årtal enligt källorna (founded, dissolved), föregångare och '
              'efterträdare (predecessors, successors; group pekar på ett rike i den här filen, wikidata är kontrollerat). '
-             'Preussen visas 1526–1806, eftersom Cliopatria från 1807 räknar landet till andra riken. Neutrala Moresnet saknas i '
+             'Preussen visas 1526–1863, men bara de år Cliopatria har en egen gräns för Kungariket Preussen (1702–1808, 1814–1847 och 1863); Berlin räknas 1809–1870 till Rhenförbundet, Tyska förbundet och Nordtyska förbundet (grupp tyska-forbunden, #2390). Europa 1792–1870 (#2390): Frankrike 1792–1814 (Första republiken, Direktoriet, Konsulatet och Första kejsardömet) ligger i franska-kolonialvaldet, och Österrikiska kejsardömet 1806–1867 i habsburgska-riket. Cliopatrias Första franska kejsardöme 1814 har ett hål vid Paris, där Cliopatria i stället ritar Storhertigdömet Berg (Grand Duchy of Berg), och Hamburg 1814–1870, Bayern, Württemberg, Baden, Sachsen, Hannover med flera tyska stater och Kyrkostaten har egna poster som kartan inte visar än. Neutrala Moresnet saknas i '
              'Cliopatria och har ingen fil, bara en punkt (vanished.point). '
              'Sverige (#70): Cliopatrias "Swedish Empire" 1612–1814 är delad i två delar med samma gränser, Svenska stormaktsväldet '
              'till och med 1721 (freden i Nystad) och Sverige 1722–1814. '
@@ -3965,12 +4155,20 @@ def main():
              'Zhoushanön likaså (Folkrepubliken tog Zhoushan 17 maj 1950). '
              'Små stater (#722): tolv länder som Cliopatria saknar i nutid eller har fel gräns för har gränsen ur Natural Earth '
              '(ne_10m_admin_0_countries 5.1.1, public domain), från självständigheten, och polity.point = true: de visas som en punkt med namn.')
-    if shared_on:
-        notes += (f' Delade gränser (#1765, pilot för England, Skottland och Man med föregångarna): {", ".join(SHARED_GROUPS)} är perioder som börjar {SHARED_YEARS[0]}–{SHARED_YEARS[1]} '
-                  f'förenklade tillsammans som en täckning (Visvalingam–Whyatt, {SHARED_TOL} i shapely.coverage_simplify) i stället för '
-                  f'var för sig, avrundade till {SHARED_DECIMALS} decimaler, så att grannar har samma linje där de möts. Riken som '
-                  'överlappar i underlaget ett år förenklas det året för sig som förut, så vid Isle of Man (626–632, 1099–1168, 1326–1332 och '
-                  '1402–1474) är gränsen inte delad.')
+    if KUST_KLIPP:
+        notes += (f' Kustriken (#1444, pilot): i {", ".join(KUST_KLIPP)} är havet som ligger mer än {KUST_MARGINAL} grader från kusten i '
+                  'Natural Earth 1:10m (data/land-10m.json, public domain) bortklippt efter förenklingen (KUST_KLIPP i tools/riken.py, '
+                  'i Oman bara på Arabiska halvön), så att kuststäder och småöar nära kusten står kvar. areaKm2 är ändå Cliopatrias yta.')
+    # Delade gränser (#1765, steg 2): en mening per region, ur SHARED_REGIONS
+    regs = []
+    for region, reg in SHARED_REGIONS.items():
+        names = ', '.join(i if isinstance(i, str) else f'{i[0]} ({i[1]})' for i in reg['groups'])
+        scale = f', med x skalat med cos {reg["lat"]}° före förenklingen' if reg.get('lat') is not None else ''
+        regs.append(f'{region}: {names}, perioder som börjar {reg["years"][0]}–{reg["years"][1]}, tolerans {reg["tol"]}{scale}')
+    notes += (' Delade gränser (#1765): grannarna i en region förenklas tillsammans som en täckning (Visvalingam–Whyatt i '
+              'shapely.coverage_simplify) i stället för var för sig, avrundade till '
+              f'{SHARED_DECIMALS} decimaler, så att de har samma linje där de möts ({"; ".join(regs)}). En yta som två riken i en region '
+              'delar i Cliopatria (till exempel Isle of Man vissa år) blir en egen bit i täckningen och ritas i båda.')
     # Med radslut sist, som filen i repot, så att en omkörning ger en tom diff (#1220)
     (out / 'index.json').write_text(json.dumps({'schema': 'historia-globen/empires-index@1', 'notes': notes, 'groups': index},
                                                ensure_ascii=False, indent=1) + '\n')

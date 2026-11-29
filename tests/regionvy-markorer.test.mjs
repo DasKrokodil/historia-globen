@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { placeEvents, placeBounds, inGeometry } from '../js/place-geo.js';
+import { placeEvents, placeBounds, inGeometry, linkIncludeEvents } from '../js/place-geo.js';
 import { regionFrame } from '../js/region-frame.js';
 import { isVisibleReview, CAT } from '../js/model.js';
 import {
@@ -14,7 +14,7 @@ import {
 } from '../js/region-markers.js';
 
 const read = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
-const places = read('data/platser.json').places.filter(p => isVisibleReview(p.review));
+const places = linkIncludeEvents(read('data/platser.json').places.filter(p => isVisibleReview(p.review))); // som loadPlaces (#2333)
 const place = id => places.find(p => p.id === id);
 const events = read('data/events.json').events;
 for (const e of events) if (e.location?.type === 'Point') [e._lon, e._lat] = e.location.coordinates;
@@ -22,6 +22,15 @@ for (const e of events) if (e.location?.type === 'Point') [e._lon, e._lat] = e.l
 const listOf = id => placeEvents(place(id), events).filter(e => isVisibleReview(e.review));
 const tx = o => (typeof o === 'string' ? o : o?.sv ?? '');
 const overlaps = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+
+test('landskapets eget land saknas bland regionvyns grannar (#2373)', () => {
+  for (const landskap of places.filter(p => p.type === 'landskap' && p.partOf)) {
+    const own = place(landskap.partOf).boundary.ne;
+    assert.ok(own, `${landskap.id}: landet har en Natural Earth-kod`);
+    const { neighbours } = read(`data/ortnamn/${landskap.id}.json`);
+    assert.ok(neighbours.every(n => String(n.ne) !== String(own)), `${landskap.id}: ${landskap.partOf} ska inte vara granne`);
+  }
+});
 
 /** Skärmen för regionvyns ram (som flatmap.js): en karta på 1280 × 560 med platsen inramad i den vänstra delen. */
 function screenOf(id, view = { w: 1280, h: 560 }, free = { x: 0, y: 0, w: 860, h: 560 }) {
@@ -125,9 +134,25 @@ test('wholePlace läser fältet, inte platstexten: fält, saknat fält och en mi
   assert.equal(wholePlace({ scope: 'place', locationPrecision: 'region', _lon: 150, _lat: -5 }, place('danmark'), places), false);
   // Platsen saknas
   assert.equal(wholePlace(at({ scope: 'place' }), null, places), false);
-  // En svensk händelse för hela landet med punkten i Stockholm (inte i någon mindre plats) gäller hela Sverige
-  assert.equal(wholePlace({ scope: 'place', locationPrecision: 'country', _lon: 18.0686, _lat: 59.3294 }, place('sverige'), places), true);
+  assert.equal(wholePlace({ scope: 'place', locationPrecision: 'country', _lon: 24.9375, _lat: 60.17083 }, place('finland'), places), true);
 });
+
+test('Stockholm ger Hela Sverige vid landsprecision och Hela Uppland vid regionprecision (#2375)', () => {
+  const stockholm = { scope: 'place', _lon: 18.0686, _lat: 59.3293 };
+  for (const [locationPrecision, expected] of [['country', 'sverige'], ['region', 'uppland']]) {
+    const event = { ...stockholm, locationPrecision };
+    const matches = places.filter(p => wholePlace(event, p, places));
+    assert.deepEqual(matches.map(p => p.id), [expected]);
+  }
+});
+
+test('de två händelserna om hela Grönland behåller sina brickor (#2375)', () => {
+  for (const id of ['gronland-upphor-vara-koloni', 'gronland-lamnar-eg']) {
+    const e = events.find(event => event.id === id);
+    assert.equal(wholePlace(e, place('gronland'), places), true, id);
+  }
+});
+
 
 test('högar: händelser på samma punkt och inom högens radie läggs ihop, i listans ordning; brickans händelser aldrig', () => {
   const sk = regionItems(listOf('skane'), place('skane'));

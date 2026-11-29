@@ -190,6 +190,1202 @@
      "guldhornen-fran-gallehus"
     ]
    }
+  ],
+  "uppland": [
+   {
+    "wikidata": "Q433032",
+    "coordinates": [
+     17.639,
+     59.894
+    ],
+    "name": {
+     "sv": "Gamla Uppsala",
+     "en": "Gamla Uppsala",
+     "de": "Alt-Uppsala",
+     "es": "Gamla Uppsala",
+     "fr": "Gamla Uppsala"
+    },
+    "events": [
+     "uppsala-blir-arkebiskopssate"
+    ],
+    "checked": "2026-11-27"
+   }
+  ],
+  "vastergotland": [
+   {
+    "wikidata": "Q862885",
+    "coordinates": [
+     13.767,
+     58.4
+    ],
+    "name": {
+     "sv": "Billingen",
+     "en": "Billingen",
+     "de": "Billingen",
+     "es": "Billingen",
+     "fr": "Billingen"
+    },
+    "events": [
+     "baltiska-issjon-tappas-ut"
+    ],
+    "checked": "2026-11-27"
+   }
+  ],
+  "gotland": [
+   {
+    "wikidata": "Q413420",
+    "coordinates": [
+     18.1575,
+     57.28167
+    ],
+    "name": {
+     "sv": "Ajvideboplatsen",
+     "en": "Ajvide",
+     "de": "Ajvide",
+     "es": "Ajvide",
+     "fr": "Ajvide"
+    },
+    "fallback": [
+     "es"
+    ],
+    "events": [
+     "meningokocker-pa-ajvide"
+    ],
+    "checked": "2026-11-27"
+   }
+  ],
+  "dalarna": [
+   {
+    "wikidata": "Q849874",
+    "coordinates": [
+     14.564,
+     61.01
+    ],
+    "name": {
+     "sv": "Mora",
+     "en": "Mora",
+     "de": "Mora",
+     "es": "Mora",
+     "fr": "Mora"
+    },
+    "events": [
+     "forsta-vasaloppet"
+    ],
+    "checked": "2026-11-27"
+   }
+  ],
+  "gastrikland": [
+   {
+    "wikidata": "Q2955468",
+    "coordinates": [
+     16.23,
+     60.54
+    ],
+    "name": {
+     "sv": "Edsken",
+     "en": "Edsken",
+     "de": "Edsken",
+     "es": "Edsken",
+     "fr": "Edsken"
+    },
+    "fallback": [
+     "es"
+    ],
+    "events": [
+     "bessemerstal-i-edsken"
+    ],
+    "checked": "2026-11-27"
+   },
+   {
+    "wikidata": "Q3283732",
+    "coordinates": [
+     17.19,
+     60.766
+    ],
+    "name": {
+     "sv": "Björke",
+     "en": "Björke",
+     "de": "Björke",
+     "es": "Björke",
+     "fr": "Björke"
+    },
+    "fallback": [
+     "es"
+    ],
+    "events": [
+     "bjorkebaten"
+    ],
+    "checked": "2026-11-27"
+   }
+  ],
+  "halsingland": [
+   {
+    "wikidata": "Q642964",
+    "coordinates": [
+     17.112,
+     61.729
+    ],
+    "name": {
+     "sv": "Hudiksvall",
+     "en": "Hudiksvall",
+     "de": "Hudiksvall",
+     "es": "Hudiksvall",
+     "fr": "Hudiksvall"
+    },
+    "events": [
+     "hudiksvall-grundas",
+     "ryssarna-branner-hudiksvall"
+    ],
+    "checked": "2026-11-27"
+   },
+   {
+    "wikidata": "Q2367619",
+    "coordinates": [
+     16.166,
+     61.71
+    ],
+    "name": {
+     "sv": "Järvsö",
+     "en": "Järvsö",
+     "de": "Järvsö",
+     "es": "Järvsö",
+     "fr": "Järvsö"
+    },
+    "fallback": [
+     "es"
+    ],
+    "events": [
+     "halsingegardar-blir-varldsarv"
+    ],
+    "checked": "2026-11-27"
+   }
+  ],
+  "jamtland": [
+   {
+    "wikidata": "Q1004166",
+    "coordinates": [
+     14.016,
+     63.379
+    ],
+    "name": {
+     "sv": "Glösa",
+     "en": "Glösa",
+     "de": "Glösa",
+     "es": "Glösa",
+     "fr": "Glösa"
+    },
+    "fallback": [
+     "es"
+    ],
+    "events": [
+     "hallristningarna-i-glosa"
+    ],
+    "checked": "2026-11-27"
+   },
+   {
+    "wikidata": "Q1004189",
+    "coordinates": [
+     14.542,
+     63.192
+    ],
+    "name": {
+     "sv": "Frösön",
+     "en": "Frösön",
+     "de": "Frösön",
+     "es": "Frösön",
+     "fr": "Frösön"
+    },
+    "events": [
+     "frosostenen"
+    ],
+    "checked": "2026-11-27"
+   }
+  ],
+  "harjedalen": [
+   {
+    "wikidata": "Q3257468",
+    "coordinates": [
+     12.609,
+     62.534
+    ],
+    "name": {
+     "sv": "Ljusnedal",
+     "en": "Ljusnedal",
+     "de": "Ljusnedal",
+     "es": "Ljusnedal",
+     "fr": "Ljusnedal"
+    },
+    "fallback": [
+     "es"
+    ],
+    "events": [
+     "kopparverket-i-ljusnedal"
+    ],
+    "checked": "2026-11-27"
+   }
+  ],
+  "medelpad": [
+   {
+    "wikidata": "Q10502305",
+    "coordinates": [
+     17.494,
+     62.164
+    ],
+    "name": {
+     "sv": "Galtström",
+     "en": "Galtström",
+     "de": "Galtström",
+     "es": "Galtström",
+     "fr": "Galtström"
+    },
+    "fallback": [
+     "es"
+    ],
+    "events": [
+     "galtstroms-bruk"
+    ],
+    "checked": "2026-11-27"
+   },
+   {
+    "wikidata": "Q2842068",
+    "coordinates": [
+     17.383,
+     62.417
+    ],
+    "name": {
+     "sv": "Tunadal",
+     "en": "Tunadal",
+     "de": "Tunadal",
+     "es": "Tunadal",
+     "fr": "Tunadal"
+    },
+    "fallback": [
+     "es"
+    ],
+    "events": [
+     "forsta-angsagen-i-tunadal"
+    ],
+    "checked": "2026-11-27"
+   }
+  ],
+  "angermanland": [
+   {
+    "wikidata": "Q10656400",
+    "coordinates": [
+     17.718,
+     63.078
+    ],
+    "name": {
+     "sv": "Rogstaklippen",
+     "en": "Rogstaklippen",
+     "de": "Rogstaklippen",
+     "es": "Rogstaklippen",
+     "fr": "Rogstaklippen"
+    },
+    "fallback": [
+     "es",
+     "fr"
+    ],
+    "events": [
+     "fornborgen-pa-rogstaklippen"
+    ],
+    "checked": "2026-11-27"
+   },
+   {
+    "wikidata": "Q3486391",
+    "coordinates": [
+     18.346,
+     63.075
+    ],
+    "name": {
+     "sv": "Skuleberget",
+     "en": "Skuleberget",
+     "de": "Skuleberget",
+     "es": "Skuleberget",
+     "fr": "Skuleberget"
+    },
+    "fallback": [],
+    "events": [
+     "hoga-kusten-blir-varldsarv"
+    ],
+    "checked": "2026-11-27"
+   }
+  ],
+  "vasterbotten": [
+   {
+    "wikidata": "Q10542957",
+    "coordinates": [
+     19.797,
+     64.671
+    ],
+    "name": {
+     "sv": "Kalvträsk",
+     "en": "Kalvträsk",
+     "de": "Kalvträsk",
+     "es": "Kalvträsk",
+     "fr": "Kalvträsk"
+    },
+    "fallback": [
+     "es"
+    ],
+    "events": [
+     "skidan-fran-kalvtrask"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q891347",
+    "coordinates": [
+     20.382,
+     64.865
+    ],
+    "name": {
+     "sv": "Boliden",
+     "en": "Boliden",
+     "de": "Boliden",
+     "es": "Boliden",
+     "fr": "Boliden"
+    },
+    "fallback": [
+     "es"
+    ],
+    "events": [
+     "guldmalmen-i-boliden"
+    ],
+    "checked": "2026-11-28"
+   }
+  ],
+  "vastmanland": [
+   {
+    "wikidata": "Q6488345",
+    "coordinates": [
+     16.071,
+     60.076
+    ],
+    "name": {
+     "sv": "Lapphyttan",
+     "en": "Lapphyttan",
+     "de": "Lapphyttan",
+     "es": "Lapphyttan",
+     "fr": "Lapphyttan"
+    },
+    "fallback": [
+     "de"
+    ],
+    "events": [
+     "lapphyttan"
+    ],
+    "checked": "2026-11-27"
+   },
+   {
+    "wikidata": "Q612476",
+    "coordinates": [
+     16.646,
+     59.631
+    ],
+    "name": {
+     "sv": "Anundshög",
+     "en": "Anundshög",
+     "de": "Anundshög",
+     "es": "Anundshög",
+     "fr": "Anundshög"
+    },
+    "fallback": [
+     "es"
+    ],
+    "events": [
+     "anundshog"
+    ],
+    "checked": "2026-11-27"
+   }
+  ],
+  "varmland": [
+   {
+    "wikidata": "Q30177356",
+    "coordinates": [
+     12.541,
+     60.15
+    ],
+    "name": {
+     "sv": "Ritamäki",
+     "en": "Ritamäki",
+     "de": "Ritamäki",
+     "es": "Ritamäki",
+     "fr": "Ritamäki"
+    },
+    "fallback": [],
+    "events": [
+     "skogsfinnarna-i-varmland"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q10669722",
+    "coordinates": [
+     12.375,
+     59.928
+    ],
+    "name": {
+     "sv": "Skansen Hultet",
+     "en": "Skansen Hultet",
+     "de": "Skansen Hultet",
+     "es": "Skansen Hultet",
+     "fr": "Skansen Hultet"
+    },
+    "fallback": [
+     "de",
+     "es",
+     "fr"
+    ],
+    "events": [
+     "skansen-hultet"
+    ],
+    "checked": "2026-11-28"
+   }
+  ],
+  "sodermanland": [
+   {
+    "wikidata": "Q194359",
+    "coordinates": [
+     17.217,
+     59.265
+    ],
+    "name": {
+     "sv": "Mariefred",
+     "en": "Mariefred",
+     "de": "Mariefred",
+     "es": "Mariefred",
+     "fr": "Mariefred"
+    },
+    "events": [
+     "gripsholms-slott-1537"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q26498",
+    "coordinates": [
+     16.513,
+     59.377
+    ],
+    "name": {
+     "sv": "Eskilstuna",
+     "en": "Eskilstuna",
+     "de": "Eskilstuna",
+     "es": "Eskilstuna",
+     "fr": "Eskilstuna"
+    },
+    "events": [
+     "forstlingen"
+    ],
+    "checked": "2026-11-28"
+   }
+  ],
+  "halland": [
+   {
+    "wikidata": "Q21168",
+    "coordinates": [
+     12.273,
+     57.097
+    ],
+    "name": {
+     "sv": "Varberg",
+     "en": "Varberg",
+     "de": "Varberg",
+     "es": "Varberg",
+     "fr": "Varberg"
+    },
+    "fallback": [],
+    "events": [
+     "varbergs-fastning",
+     "balastugan"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q922836",
+    "coordinates": [
+     12.395,
+     57.124
+    ],
+    "name": {
+     "sv": "Grimeton",
+     "en": "Grimeton",
+     "de": "Grimeton",
+     "es": "Grimeton",
+     "fr": "Grimeton"
+    },
+    "fallback": [
+     "es"
+    ],
+    "events": [
+     "radiostationen-i-grimeton"
+    ],
+    "checked": "2026-11-28"
+   }
+  ],
+  "norrbotten": [
+   {
+    "wikidata": "Q1026845",
+    "coordinates": [
+     22.026,
+     65.632
+    ],
+    "name": {
+     "sv": "Gammelstaden",
+     "en": "Gammelstaden",
+     "de": "Gammelstaden",
+     "es": "Gammelstaden",
+     "fr": "Gammelstaden"
+    },
+    "fallback": [],
+    "events": [
+     "nederlulea-kyrka-invigs"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q10727194",
+    "coordinates": [
+     21.405,
+     65.346
+    ],
+    "name": {
+     "sv": "Öjebyn",
+     "en": "Öjebyn",
+     "de": "Öjebyn",
+     "es": "Öjebyn",
+     "fr": "Öjebyn"
+    },
+    "fallback": [
+     "es",
+     "fr"
+    ],
+    "events": [
+     "pitea-brinner-1666"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q2135581",
+    "coordinates": [
+     23.663,
+     65.831
+    ],
+    "name": {
+     "sv": "Säivis",
+     "en": "Säivis",
+     "de": "Säivis",
+     "es": "Säivis",
+     "fr": "Säivis"
+    },
+    "fallback": [
+     "es"
+    ],
+    "events": [
+     "kapitulationen-i-kalix"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q588976",
+    "coordinates": [
+     24.117,
+     65.834
+    ],
+    "name": {
+     "sv": "Haparanda",
+     "en": "Haparanda",
+     "de": "Haparanda",
+     "es": "Haparanda",
+     "fr": "Haparanda"
+    },
+    "fallback": [],
+    "events": [
+     "haparanda-blir-stad"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q7230430",
+    "coordinates": [
+     22.133,
+     65.617
+    ],
+    "name": {
+     "sv": "Porsön",
+     "en": "Porsön",
+     "de": "Porsön",
+     "es": "Porsön",
+     "fr": "Porsön"
+    },
+    "fallback": [
+     "es"
+    ],
+    "events": [
+     "hogskolan-i-lulea-grundas"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q260609",
+    "coordinates": [
+     23.644,
+     66.388
+    ],
+    "name": {
+     "sv": "Övertorneå",
+     "en": "Övertorneå",
+     "de": "Övertorneå",
+     "es": "Övertorneå",
+     "fr": "Övertorneå"
+    },
+    "fallback": [],
+    "events": [
+     "meankieli-blir-minoritetssprak"
+    ],
+    "checked": "2026-11-28"
+   }
+  ],
+  "narke": [
+   {
+    "wikidata": "Q589426",
+    "coordinates": [
+     14.893,
+     59.154
+    ],
+    "name": {
+     "sv": "Riseberga kloster",
+     "en": "Riseberga Abbey",
+     "de": "Kloster Riseberga",
+     "es": "Riseberga Abbey",
+     "fr": "Riseberga Abbey"
+    },
+    "fallback": [
+     "es",
+     "fr"
+    ],
+    "events": [
+     "riseberga-kloster"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q10484139",
+    "coordinates": [
+     15.573,
+     59.278
+    ],
+    "name": {
+     "sv": "Engelbrektsholmen",
+     "en": "Engelbrektsholmen",
+     "de": "Engelbrektsholmen",
+     "es": "Engelbrektsholmen",
+     "fr": "Engelbrektsholmen"
+    },
+    "fallback": [
+     "de",
+     "es",
+     "fr"
+    ],
+    "events": [
+     "engelbrekt-mordas"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q761227",
+    "coordinates": [
+     14.893,
+     59.28
+    ],
+    "name": {
+     "sv": "Garphyttans nationalpark",
+     "en": "Garphyttan National Park",
+     "de": "Nationalpark Garphyttan",
+     "es": "Parque nacional de Garphyttan",
+     "fr": "parc national de Garphyttan"
+    },
+    "fallback": [],
+    "events": [
+     "garphyttans-nationalpark"
+    ],
+    "checked": "2026-11-28"
+   }
+  ],
+  "smaland": [
+   {
+    "wikidata": "Q927776",
+    "coordinates": [
+     14.202,
+     56.618
+    ],
+    "name": {
+     "sv": "Råshult",
+     "en": "Råshult",
+     "de": "Råshult",
+     "es": "Råshult",
+     "fr": "Råshult"
+    },
+    "fallback": [],
+    "events": [
+     "linne-fods-i-rashult"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q122872",
+    "coordinates": [
+     14.135,
+     56.552
+    ],
+    "name": {
+     "sv": "Älmhult",
+     "en": "Älmhult",
+     "de": "Älmhult",
+     "es": "Älmhult",
+     "fr": "Älmhult"
+    },
+    "fallback": [],
+    "events": [
+     "ikeas-forsta-varuhus"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q2194673",
+    "coordinates": [
+     15.396,
+     56.843
+    ],
+    "name": {
+     "sv": "Kosta",
+     "en": "Kosta",
+     "de": "Kosta",
+     "es": "Kosta",
+     "fr": "Kosta"
+    },
+    "fallback": [
+     "es"
+    ],
+    "events": [
+     "kosta-glasbruk-grundas"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q634231",
+    "coordinates": [
+     15.855,
+     57.669
+    ],
+    "name": {
+     "sv": "Vimmerby",
+     "en": "Vimmerby",
+     "de": "Vimmerby",
+     "es": "Vimmerby",
+     "fr": "Vimmerby"
+    },
+    "fallback": [],
+    "events": [
+     "astrid-lindgren-fods"
+    ],
+    "checked": "2026-11-28"
+   }
+  ],
+  "dalsland": [
+   {
+    "wikidata": "Q271082",
+    "coordinates": [
+     12.697,
+     59.05
+    ],
+    "name": {
+     "sv": "Åmål",
+     "en": "Åmål",
+     "de": "Åmål",
+     "es": "Åmål",
+     "fr": "Åmål"
+    },
+    "fallback": [],
+    "events": [
+     "amal-far-stadsprivilegier"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q846657",
+    "coordinates": [
+     12.606,
+     58.603
+    ],
+    "name": {
+     "sv": "Dalaborg",
+     "en": "Dalaborg",
+     "de": "Dalaborg",
+     "es": "Dalaborg",
+     "fr": "Dalaborg"
+    },
+    "fallback": [
+     "es",
+     "fr"
+    ],
+    "events": [
+     "dalaborg-byggs"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q10532367",
+    "coordinates": [
+     12.38,
+     58.894
+    ],
+    "name": {
+     "sv": "Högsbyns hällristningsområde",
+     "en": "Högsbyns hällristningsområde",
+     "de": "Petroglyphen von Högsbyn",
+     "es": "Högsbyns hällristningsområde",
+     "fr": "Högsbyns hällristningsområde"
+    },
+    "fallback": [
+     "es",
+     "fr"
+    ],
+    "events": [
+     "hallristningarna-i-hogsbyn"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q1019584",
+    "coordinates": [
+     12.414,
+     58.824
+    ],
+    "name": {
+     "sv": "Håverud",
+     "en": "Håverud",
+     "de": "Håverud",
+     "es": "Håverud",
+     "fr": "Håverud"
+    },
+    "fallback": [
+     "fr"
+    ],
+    "events": [
+     "dalslands-kanal-byggs"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q1270469",
+    "coordinates": [
+     11.758,
+     59.026
+    ],
+    "name": {
+     "sv": "Tresticklan",
+     "en": "Tresticklan National Park",
+     "de": "Nationalpark Tresticklan",
+     "es": "Tresticklan",
+     "fr": "parc national de Tresticklan"
+    },
+    "fallback": [],
+    "events": [
+     "tresticklan-blir-nationalpark"
+    ],
+    "checked": "2026-11-28"
+   }
+  ],
+  "ostergotland": [
+   {
+    "wikidata": "Q2664800",
+    "coordinates": [
+     14.651,
+     58.294
+    ],
+    "name": {
+     "sv": "Alvastra",
+     "en": "Alvastra",
+     "de": "Alvastra",
+     "es": "Alvastra",
+     "fr": "Alvastra"
+    },
+    "fallback": [
+     "es"
+    ],
+    "events": [
+     "alvastra-palbyggnad"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q472975",
+    "coordinates": [
+     14.775,
+     58.295
+    ],
+    "name": {
+     "sv": "Rökstenen",
+     "en": "Rök Runestone",
+     "de": "Runenstein von Rök",
+     "es": "Piedra de Rök",
+     "fr": "Pierre de Rök"
+    },
+    "fallback": [],
+    "events": [
+     "rokstenen"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q265682",
+    "coordinates": [
+     14.897,
+     58.445
+    ],
+    "name": {
+     "sv": "Vadstena",
+     "en": "Vadstena",
+     "de": "Vadstena",
+     "es": "Vadstena",
+     "fr": "Vadstena"
+    },
+    "fallback": [],
+    "events": [
+     "vadstena-kloster"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q54357",
+    "coordinates": [
+     15.037,
+     58.544
+    ],
+    "name": {
+     "sv": "Motala",
+     "en": "Motala",
+     "de": "Motala",
+     "es": "Motala",
+     "fr": "Motala"
+    },
+    "fallback": [],
+    "events": [
+     "motala-verkstad-grundas"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q1805733",
+    "coordinates": [
+     14.8,
+     58.35
+    ],
+    "name": {
+     "sv": "Tåkern",
+     "en": "Tåkern",
+     "de": "Tåkern",
+     "es": "Tåkern",
+     "fr": "Tåkern"
+    },
+    "fallback": [],
+    "events": [
+     "takern-blir-naturreservat"
+    ],
+    "checked": "2026-11-28"
+   }
+  ],
+  "blekinge": [
+   {
+    "wikidata": "Q823785",
+    "coordinates": [
+     15.279,
+     56.207
+    ],
+    "name": {
+     "sv": "Ronneby",
+     "en": "Ronneby",
+     "de": "Ronneby",
+     "es": "Ronneby",
+     "fr": "Ronneby"
+    },
+    "fallback": [
+     "es"
+    ],
+    "events": [
+     "ronneby-blodbad",
+     "ronneby-brunn"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q174593",
+    "coordinates": [
+     16.034,
+     56.256
+    ],
+    "name": {
+     "sv": "Kristianopel",
+     "en": "Kristianopel",
+     "de": "Kristianopel",
+     "es": "Kristianopel",
+     "fr": "Kristianopel"
+    },
+    "fallback": [],
+    "events": [
+     "kristianopel-anlaggs"
+    ],
+    "checked": "2026-11-28"
+   }
+  ],
+  "bohuslan": [
+   {
+    "wikidata": "Q27455",
+    "coordinates": [
+     11.976,
+     57.872
+    ],
+    "name": {
+     "sv": "Kungälv",
+     "en": "Kungälv",
+     "de": "Kungälv",
+     "es": "Kungälv",
+     "fr": "Kungälv"
+    },
+    "fallback": [],
+    "events": [
+     "bohuslan-blir-svenskt",
+     "bohus-fastning-byggs"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q3358404",
+    "coordinates": [
+     11.94,
+     57.849
+    ],
+    "name": {
+     "sv": "Kungahälla",
+     "en": "Kungahälla",
+     "de": "Kungahälla",
+     "es": "Kungahälla",
+     "fr": "Kungahälla"
+    },
+    "fallback": [
+     "es"
+    ],
+    "events": [
+     "venderna-branner-kungahalla"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q27447",
+    "coordinates": [
+     11.938,
+     58.349
+    ],
+    "name": {
+     "sv": "Uddevalla",
+     "en": "Uddevalla",
+     "de": "Uddevalla",
+     "es": "Uddevalla",
+     "fr": "Uddevalla"
+    },
+    "fallback": [],
+    "events": [
+     "uddevallavarvet"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q10551205",
+    "coordinates": [
+     11.687,
+     58.462
+    ],
+    "name": {
+     "sv": "Kviström",
+     "en": "Kviström",
+     "de": "Kviström",
+     "es": "Kviström",
+     "fr": "Kviström"
+    },
+    "fallback": [
+     "de",
+     "es"
+    ],
+    "events": [
+     "slaget-vid-kvistrum"
+    ],
+    "checked": "2026-11-28"
+   }
+  ],
+  "oland": [
+   {
+    "wikidata": "Q893554",
+    "coordinates": [
+     16.698,
+     56.879
+    ],
+    "name": {
+     "sv": "Borgholm",
+     "en": "Borgholm",
+     "de": "Borgholm",
+     "es": "Borgholm",
+     "fr": "Borgholm"
+    },
+    "fallback": [],
+    "events": [
+     "borgholms-slott-brinner"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q1478888",
+    "coordinates": [
+     16.48,
+     56.647
+    ],
+    "name": {
+     "sv": "Färjestaden",
+     "en": "Färjestaden",
+     "de": "Färjestaden",
+     "es": "Färjestaden",
+     "fr": "Färjestaden"
+    },
+    "fallback": [
+     "es"
+    ],
+    "events": [
+     "olandsbron-invigs"
+    ],
+    "checked": "2026-11-28"
+   },
+   {
+    "wikidata": "Q2021953",
+    "coordinates": [
+     16.467,
+     56.6
+    ],
+    "name": {
+     "sv": "Karlevi",
+     "en": "Karlevi",
+     "de": "Karlevi",
+     "es": "Karlevi",
+     "fr": "Karlevi"
+    },
+    "fallback": [
+     "es"
+    ],
+    "events": [
+     "karlevistenen"
+    ],
+    "checked": "2026-11-28"
+   }
   ]
  }
 }
