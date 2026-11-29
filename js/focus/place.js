@@ -194,7 +194,10 @@ export function entry(app) {
     startsAtRangeEnd: true, // började platsen följas under ett tidsintervall visas den för intervallets slutår, som riken och Tillbaka till ett år (#1163)
     empty: { year: 'place.emptyYear', next: 'place.emptyYearNext' },
     async load(id) {
-      const place = (await loadPlaces()).find(x => x.id === id);
+      // retry: en delad länk som öppnas igen efter ett nätverksfel försöker hämta platserna på nytt (#2491)
+      const place = (await loadPlaces({ retry: true })).find(x => x.id === id);
+      // Platserna kunde inte hämtas: säg det, i stället för att säga att platsen saknas (#2491)
+      if (!place && placesLoadStatus() === 'error') return { unavailable: 'place.loadError' };
       const evs = place ? visible(place) : [];
       if (!evs.length) return { unavailable: 'place.unavailable' };
       await ensurePlaceFacts(place);
