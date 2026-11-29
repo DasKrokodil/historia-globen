@@ -1067,6 +1067,7 @@
 "bron-over-drina-i-visegrad":{"place":{"fr":"Višegrad"},"title":{"fr":"Un pont de pierre sur la Drina à Višegrad"}},
 "jamtland-blir-svenskt":{"place":{"fr":"Jämtland (paix conclue à Brömsebro)"},"title":{"fr":"Le Jämtland devient suédois"}},
 "storsjoodjuret-forsta-omnamnandet":{"place":{"fr":"Lac Storsjön, Jämtland"},"title":{"fr":"Première mention du Storsjöodjuret"},"note":{"title":{"fr":"Les sources divergent"}}},
+"florentinerkodexen-blir-klar-1569":{"place":{"fr":"Tlatelolco, Mexico (le point est la ville)"},"title":{"fr":"Le Codex de Florence sur le monde nahua"},"note":{"title":{"fr":"La source diverge"}}},
 "grundlagen-i-cadiz":{"place":{"fr":"Cadix, Espagne"},"title":{"fr":"La Constitution de Cadix"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"fr":"Lima"},"title":{"fr":"L'indépendance du Pérou est proclamée"}},
 "guanoboomen":{"place":{"fr":"Les îles Chincha, au large des côtes du Pérou"},"title":{"fr":"Le boom du guano enrichit le Pérou"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -1198,6 +1199,7 @@
 "borgholms-slott-brinner":{"place":{"fr":"Borgholm, Öland"},"title":{"fr":"Le château de Borgholm tombe en ruine après un incendie"}},
 "hawaiianska-forbjuds-som-undervisningssprak":{"place":{"fr":"Honolulu, Hawaï (la loi valait pour tout Hawaï)"},"title":{"fr":"L’anglais devient la seule langue d’enseignement à Hawaï"},"note":{"title":{"fr":"À propos des sources"}}},
 "mittbanan-nar-trondheim":{"place":{"fr":"Storlien, Jämtland"},"title":{"fr":"Le chemin de fer atteint Trondheim par Storlien"}},
+"konstitutionen-1857":{"place":{"fr":"Mexique (la source n’indique pas de ville)"},"title":{"fr":"La Constitution de 1857"},"note":{"title":{"fr":"La source diverge"}}},
 "white-australia-politiken":{"place":{"fr":"Toute l'Australie (législation sur l'immigration)"},"title":{"fr":"La politique de l'Australie blanche : loi de 1901, démantelée vers 1973"},"note":{"title":{"fr":"Les sources divergent"}}},
 "kvinnor-far-rostratt-1902":{"place":{"fr":"Toute l'Australie (loi fédérale)"},"title":{"fr":"Les Australiennes obtiennent le droit de vote, mais pas les Aborigènes"}},
 "kiruna-grundas-1900":{"place":{"fr":"Kiruna, Suède"},"title":{"fr":"Fondation de Kiruna"},"note":{"title":{"fr":"À propos de la date"}}},
@@ -1603,6 +1605,8 @@
 "olandsbron-invigs":{"place":{"fr":"Färjestaden, Öland (la tête de pont à Möllstorp)"},"title":{"fr":"Inauguration du pont d’Öland"},"note":{"title":{"fr":"À propos du point"}}},
 "ned-maddrell-dor":{"place":{"fr":"Cregneash, sud de l’île de Man"},"title":{"fr":"Ned Maddrell meurt, le mannois survit"},"note":{"title":{"fr":"À propos du « dernier locuteur » et du lieu"}}},
 "alpina-skid-vm-i-are-1954":{"place":{"fr":"Åre, Jämtland"},"title":{"fr":"Championnats du monde de ski alpin à Åre"}},
+"kvinnor-far-rosta-i-mexiko-1953":{"place":{"fr":"Mexique (la source n’indique pas de ville)"},"title":{"fr":"Les femmes obtiennent le droit de vote dans tout le Mexique"}},
+"olympiska-spelen-i-mexico-city-1968":{"place":{"fr":"Mexico, Mexique"},"title":{"fr":"Les Jeux olympiques d’été de Mexico"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"fr":"Cusco et Machu Picchu, région de Cusco"},"title":{"fr":"Cusco et Machu Picchu sont inscrits au patrimoine mondial"}},
 "uluru-aterlamnas-1985":{"place":{"fr":"Uluru–Kata Tjuta, Territoire du Nord"},"title":{"fr":"Uluru est restitué aux Anangu"},"note":{"title":{"fr":"Les sources divergent"}}},
 "sipan-graven-upptacks-1987":{"place":{"fr":"Huaca Rajada, près de Sipán, dans la vallée de Lambayeque"},"title":{"fr":"Les tombes de Sipán sont découvertes"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -1700,5 +1704,8 @@
 "stari-most-ateruppbyggd":{"place":{"fr":"Mostar"},"title":{"fr":"Reconstruction du Vieux Pont de Mostar"}},
 "vjetrenica-blir-varldsarv":{"place":{"fr":"Vjetrenica"},"title":{"fr":"La grotte de Vjetrenica entre au patrimoine mondial"}},
 "gaaltije-i-ostersund":{"place":{"fr":"Östersund (en same du Sud : Staare), Jämtland"},"title":{"fr":"Inauguration du centre culturel same du Sud Gaaltije"}},
-"novi-sad-europeisk-kulturhuvudstad":{"place":{"fr":"Novi Sad, Serbie"},"title":{"fr":"Novi Sad devient capitale européenne de la culture"}}
+"novi-sad-europeisk-kulturhuvudstad":{"place":{"fr":"Novi Sad, Serbie"},"title":{"fr":"Novi Sad devient capitale européenne de la culture"}},
+"jordbavningen-i-mexico-city-1985":{"place":{"fr":"Mexico, Mexique (l’épicentre se trouvait au large des côtes du Michoacán)"},"title":{"fr":"Le séisme de Mexico"}},
+"zapatistupproret-1994":{"place":{"fr":"San Cristóbal de las Casas et d’autres localités du Chiapas, Mexique"},"title":{"fr":"Le soulèvement zapatiste au Chiapas"}},
+"presidentvalet-i-mexiko-2000":{"place":{"fr":"Mexique (la source n’indique pas de ville)"},"title":{"fr":"L’élection présidentielle de 2000 met fin au pouvoir du PRI"}}
 }}

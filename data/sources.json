@@ -5446,6 +5446,15 @@
     {"id": "geoadria-donau-kroatien-serbien", "title": "Vukosav och Matijević: A contribution to the study of the Croatian-Serbian border dispute in the Croatian Danube region (Geoadria, 2020)", "url": "https://hrcak.srce.hr/file/362479", "license": "CC BY", "checked": "2026-11-29"},
     {"id": "wd-vinca-belo-brdo", "title": "Wikidata: Vinča-Belo Brdo (Q3560333, koordinater)", "url": "https://www.wikidata.org/wiki/Q3560333", "license": "CC0", "checked": "2026-11-29"},
     {"id": "wd-novi-sad", "title": "Wikidata: Novi Sad (Q55630, koordinater)", "url": "https://www.wikidata.org/wiki/Q55630", "license": "CC0", "checked": "2026-11-29"},
-    {"id": "wd-belgrad", "title": "Wikidata: Belgrad (Q3711, koordinater)", "url": "https://www.wikidata.org/wiki/Q3711", "license": "CC0", "checked": "2026-11-29"}
+    {"id": "wd-belgrad", "title": "Wikidata: Belgrad (Q3711, koordinater)", "url": "https://www.wikidata.org/wiki/Q3711", "license": "CC0", "checked": "2026-11-29"},
+    {"id": "wp-florentine-codex", "title": "Florentine Codex – Wikipedia", "url": "https://en.wikipedia.org/wiki/Florentine_Codex", "license": "CC BY-SA 4.0", "checked": "2026-11-29"},
+    {"id": "wp-constitution-1857", "title": "Constitution of 1857 – Wikipedia", "url": "https://en.wikipedia.org/wiki/Constitution_of_1857", "license": "CC BY-SA 4.0", "checked": "2026-11-29"},
+    {"id": "wp-womens-suffrage-mexico", "title": "Women's suffrage in Mexico – Wikipedia", "url": "https://en.wikipedia.org/wiki/Women%27s_suffrage_in_Mexico", "license": "CC BY-SA 4.0", "checked": "2026-11-29"},
+    {"id": "wp-1968-summer-olympics", "title": "1968 Summer Olympics – Wikipedia", "url": "https://en.wikipedia.org/wiki/1968_Summer_Olympics", "license": "CC BY-SA 4.0", "checked": "2026-11-29"},
+    {"id": "wp-1985-mexico-city-earthquake", "title": "1985 Mexico City earthquake – Wikipedia", "url": "https://en.wikipedia.org/wiki/1985_Mexico_City_earthquake", "license": "CC BY-SA 4.0", "checked": "2026-11-29"},
+    {"id": "wp-zapatista-uprising", "title": "Zapatista uprising – Wikipedia", "url": "https://en.wikipedia.org/wiki/Zapatista_uprising", "license": "CC BY-SA 4.0", "checked": "2026-11-29"},
+    {"id": "wp-san-cristobal-de-las-casas", "title": "San Cristóbal de las Casas – Wikipedia", "url": "https://en.wikipedia.org/wiki/San_Crist%C3%B3bal_de_las_Casas", "license": "CC BY-SA 4.0", "checked": "2026-11-29"},
+    {"id": "wp-mexico-city", "title": "Mexico City – Wikipedia", "url": "https://en.wikipedia.org/wiki/Mexico_City", "license": "CC BY-SA 4.0", "checked": "2026-11-29"},
+    {"id": "wp-2000-mexican-general-election", "title": "2000 Mexican general election – Wikipedia", "url": "https://en.wikipedia.org/wiki/2000_Mexican_general_election", "license": "CC BY-SA 4.0", "checked": "2026-11-29"}
   ]
 }
