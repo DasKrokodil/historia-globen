@@ -1732,6 +1732,7 @@
         "wp-en-tresticklan",
         "wp-en-trundholm-sun-chariot",
         "wp-en-vasa-ship",
+        "wp-en-vastgotalagen",
         "wp-encomienda",
         "wp-encyclopedie",
         "wp-end-of-han",
@@ -3608,6 +3609,7 @@
         "wp-sv-bohuslan",
         "wp-sv-bohuslans-historia",
         "wp-sv-bolidengruvan",
+        "wp-sv-boras",
         "wp-sv-borgholms-slottsruin",
         "wp-sv-bromsebro",
         "wp-sv-carl-von-linne",
@@ -3681,6 +3683,7 @@
         "wp-sv-kvarntorp",
         "wp-sv-kvarntorpshogen",
         "wp-sv-kvinnlig-rostratt",
+        "wp-sv-lacko-slott",
         "wp-sv-lapphyttan",
         "wp-sv-lappland",
         "wp-sv-ljusnedal",
@@ -3741,8 +3744,11 @@
         "wp-sv-skanes-historia",
         "wp-sv-skansen-hultet",
         "wp-sv-skanska-generalguvernementet",
+        "wp-sv-skara",
+        "wp-sv-skara-stift",
         "wp-sv-skedemosse",
         "wp-sv-skogsfinnar",
+        "wp-sv-slaget-vid-asle",
         "wp-sv-slaget-vid-halmstad",
         "wp-sv-slaget-vid-kvistrum",
         "wp-sv-slaget-vid-savar",
@@ -3768,6 +3774,8 @@
         "wp-sv-tjornbron",
         "wp-sv-tornedalingar",
         "wp-sv-tresticklan",
+        "wp-sv-trollhattan",
+        "wp-sv-trollhatte-kanal",
         "wp-sv-tunadal",
         "wp-sv-tureholms-slott",
         "wp-sv-tureholmsskatten",
@@ -3786,6 +3794,7 @@
         "wp-sv-vasterbotten",
         "wp-sv-vastergotland",
         "wp-sv-vasterljungs-socken",
+        "wp-sv-vastgotalagen",
         "wp-sv-vastmanland",
         "wp-sv-vaxjo-stift",
         "wp-sv-verginasolen",
@@ -4534,6 +4543,7 @@
         "wd-sistine-chapel-ceiling",
         "wd-skansen-hultet",
         "wd-skuleberget",
+        "wd-slaget-vid-asle",
         "wd-slaget-vid-dybbol",
         "wd-slaget-vid-halmstad",
         "wd-slaget-vid-kvistrum",
@@ -6362,6 +6372,12 @@
       ]
     },
     {
+      "license": "© Läckö Slott (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "lacko-slott-historia"
+      ]
+    },
+    {
       "license": "© Länsstyrelsen (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "lansstyrelsen-ostersunds-centralstation"
@@ -6456,6 +6472,7 @@
         "snl-angermanland",
         "snl-blekinge",
         "snl-bohuslan",
+        "snl-boras",
         "snl-dalarna",
         "snl-dalsland",
         "snl-gastrikland",
@@ -6485,12 +6502,19 @@
         "snl-sodermanland",
         "snl-sundsvall",
         "snl-takern",
+        "snl-trollhatte-kanal",
         "snl-umea",
         "snl-uppland",
         "snl-vadstena",
         "snl-varberg",
         "snl-vasterbotten",
         "snl-vastergotland"
+      ]
+    },
+    {
+      "license": "© Svenska kyrkan (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "svenskakyrkan-skara-stift-grundades"
       ]
     },
     {
