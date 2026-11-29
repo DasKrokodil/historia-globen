@@ -342,3 +342,13 @@ test('includeEvents (#2333): en händelse som ett land listar räknas inte till 
   }
   assert.ok(idsIn('danmark').has('stormningen-av-dybbol') && idsIn('skane').has('slaget-vid-helsingborg'));
 });
+
+test('Spaniens kontur och grannytan för Portugal följer Cliopatria vid Olivenza/Olivença (#1828)', () => {
+  const { geometry, neighbours } = place('spanien').boundary;
+  const portugal = neighbours.find(n => n.ne === '620').geometry;
+  // Ortscentrum och en kontrollpunkt mellan Natural Earths och Cliopatrias linjer väster om orten.
+  for (const [lon, lat, spanish] of [[-7.10083, 38.68583, true], [-7.26, 38.71, false]]) {
+    assert.equal(inGeometry(geometry, lon, lat), spanish);
+    assert.equal(inGeometry(portugal, lon, lat), !spanish);
+  }
+});
