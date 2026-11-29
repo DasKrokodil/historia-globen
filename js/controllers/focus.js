@@ -120,7 +120,7 @@ export function createFocus(app) {
     showMoved(keepYear && !period ? null : { prevYear, prevText, startYear, short: f.short, movedKey: post.movedKey, moved: !keepYear, period,
       why: periodStart != null ? ui('focus.movedPeriod', { years: formatYearSpan(within.from, within.to) }) : null });
     app.refresh();
-    post.start?.(f);
+    post.start?.(f, { fromAddress });
     return true;
   }
   /** Knappen Fakta i fokusraden: postens faktaruta eller kort för det man följer. */

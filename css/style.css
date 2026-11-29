@@ -3502,6 +3502,8 @@ span.theme-event:hover { background: none; outline: none; }
   .app.region-view .focus-bar { flex-wrap: nowrap; }
   .app.region-view .focus-bar .focus-title { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .app.region-view .focus-bar :is(.focus-state, .focus-action, .chip-btn) { flex: none; }
+  /* Genvägen till platsens karta (#2514) behövs inte här: rutan har redan Lämna platsens karta, och fokusraden ryms på en rad */
+  .app.region-view .focus-bar #focus-region { display: none; }
 }
 /* Bred layout (800 × 360): fyra knappar på 44 px nådde under fokusraden, så zoomknapparna ligger i två kolumner med Affisch över båda */
 @media (min-width: 761px) and (max-height: 480px) and (orientation: landscape) {
@@ -3516,6 +3518,10 @@ span.theme-event:hover { background: none; outline: none; }
 @media (max-height: 480px) and (orientation: landscape) and (pointer: coarse) {
   .app.region-view .flat-region .flat-region-back { min-height: 44px; }
 }
+
+/* Genvägen till platsens karta i fokusraden (#2514) visas bara när platskortet är stängt: med kortet öppet har kortet sin egen knapp, och en
+   extra knapp gjorde fokusraden högre så att den täckte kortets knapp på låga och smala ytor. */
+.app.has-detail .focus-bar #focus-region { display: none; }
 
 /* Platsens karta (#2154): ge kartan utrymme ovanför arket och behåll platsnamnet när arket fälls ihop. */
 @media (max-width: 760px) {

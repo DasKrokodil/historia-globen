@@ -205,10 +205,14 @@ export function entry(app) {
       return { title: `${t(place.name)} · ${formatYearSpan(evs[0].start, lastEnd)}`, short: t(place.name), from, to,
         center: place.view.center, zoom: place.view.zoom, place, themeEvents: evs, eventIds: new Set(evs.map(e => e.id)) };
     },
-    start(f) {
+    start(f, { fromAddress = false } = {}) {
       showCard(f, true);
       // En jakt pågår samtidigt med platsen (#893). Platsen begränsar vad som syns, så säg det när uppdraget inte går att klara (#1439)
       warnHuntImpossible(app.hunt, f.themeEvents, 'place.huntImpossible');
+      // Ett landskap öppnar platsens karta av sig själv (#2514). Inte ur en adress: länken sätter vyn och kameran själv efteråt
+      // (js/controllers/address.js) och kan inte säga att platsens karta ska vara öppen, så en delad länk ger Fokus på globen som förut,
+      // och genvägen i fokusraden är vägen dit.
+      if (!fromAddress) app.region?.autoOpen(f.place);
     },
     facts: { has: () => true, show: f => showCard(f) },
     menuLoad: loadPlaces,
