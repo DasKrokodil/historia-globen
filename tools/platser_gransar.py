@@ -76,6 +76,18 @@ def serbien_donau(arcs):
     return anpassade
 
 
+def olivenza_grans(arcs):
+    """Olivenza/Olivença (#1828): byt den lokala sträckan på Spaniens och Portugals gemensamma båge.
+    De fyra punkterna kommer ur Kingdom of Spain, kartåret 2024 i Cliopatria v0.2.1 (CC BY 4.0),
+    avrundade till kartans två decimaler. Portugals polygon har samma punkter i omvänd ordning.
+    """
+    # world-atlas 2.0.2: båge 412 går söderifrån mot norr. Behåll Natural Earth på båda sidor om avsnittet.
+    arc = arcs[412]
+    if [[round(x, 2), round(y, 2)] for x, y in (arc[13], arc[23])] != [[-7.10, 38.18], [-7.00, 39.06]]:
+        raise ValueError('Natural Earth: den gemensamma bågen vid Olivenza har ändrats')
+    arc[14:23] = [[-7.24, 38.35], [-7.27, 38.67], [-7.12, 38.74], [-6.99, 39.00]]
+
+
 def ring(arcs, idxs):
     out = []
     for i in idxs:
@@ -422,6 +434,7 @@ def main():
     with urllib.request.urlopen(URL, timeout=60) as r:
         topo = json.load(r)
     arcs = decode(topo)
+    olivenza_grans(arcs)
     countries = load_countries(topo, arcs)
     admin1 = landskap = None
     for place in doc['places']:
