@@ -3621,6 +3621,9 @@ span.theme-event:hover { background: none; outline: none; }
 /* Länder och landskap (#1261): urvalsraden överst i fliken, och "Landet finns inte bland korten ännu" med knappen till Nära en plats. Knappen är en
    .focus-clear (44 px i smal skärm) som får ligga på egen rad. */
 .focus-sample { margin: 0 4px 4px; padding: 6px 10px; border-left: 2px solid var(--brass); font: 500 13px/1.35 var(--f-body); color: var(--parchment); }
+/* Låg liggande yta: raden ("N länder och M landskap") ska aldrig bli två rader, så att första landet syns utan att rulla (#2518, #1947).
+   Längre språk (franska) kortas med tre punkter i stället för att bryta. */
+@media (orientation: landscape) and (max-height: 480px) { .focus-sample { padding: 4px 10px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
 .focus-missing { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 0 4px 6px; }
 .focus-missing .layer-note { padding-left: 10px; font-size: 12px; }
 .focus-missing-link { margin-left: 10px; }
