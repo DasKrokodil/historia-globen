@@ -1142,6 +1142,7 @@
   "feedback.thanks": "¡Gracias por su sugerencia! Se ha recibido para su revisión. Los datos históricos se comprueban con fuentes fiables antes de publicarse.",
   "feedback.again": "Enviar otra sugerencia",
   "focus.places.sample": ["Una selección: {count} país. Habrá más.", "Una selección: {count} países. Habrá más."],
+  "focus.places.sampleRegions": "Una selección: {countries} países y {regions} provincias históricas. Habrá más.",
   "focus.places.missing": "Ninguna ficha coincide con «{query}». Aun así, puede buscar acontecimientos cerca de un lugar.",
   "focus.places.toNear": "Ir a «Cerca de un lugar»",
   "focus.places.loadError": "No se pudieron cargar los países.",

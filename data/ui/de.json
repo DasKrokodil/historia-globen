@@ -1142,6 +1142,7 @@
   "feedback.thanks": "Vielen Dank für Ihren Vorschlag! Er ist zur Prüfung eingegangen. Historische Angaben werden mit verlässlichen Quellen abgeglichen, bevor sie veröffentlicht werden.",
   "feedback.again": "Einen weiteren Vorschlag senden",
   "focus.places.sample": ["Eine Auswahl: {count} Land. Weitere folgen.", "Eine Auswahl: {count} Länder. Weitere folgen."],
+  "focus.places.sampleRegions": "Eine Auswahl: {countries} Länder und {regions} Landschaften. Weitere folgen.",
   "focus.places.missing": "Kein Eintrag passt zu „{query}“. Sie können trotzdem nach Ereignissen in der Nähe eines Ortes suchen.",
   "focus.places.toNear": "Zu „In der Nähe eines Ortes“",
   "focus.places.loadError": "Die Länder konnten nicht geladen werden.",
