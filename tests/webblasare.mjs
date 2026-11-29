@@ -734,6 +734,26 @@ async function run(browser, vp) {
     return 'ingen automatisk hjälp; öppning, Escape, fokus och reducerad rörelse fungerar';
   });
 
+  await check('Landkortets ordförklaringar öppnas i Hjälp och Escape går tillbaka till kortet (#2471)', async () => {
+    const tab = await context.newPage();
+    try {
+      await tab.goto(`${BASE}#y=1600&f=place:sverige`);
+      await tab.locator('#detail .place-about summary').click({ timeout: T.load });
+      const link = tab.locator('[data-place-glossary]');
+      await link.click();
+      const terms = tab.locator('#help-glossary');
+      await terms.locator('li').last().waitFor({ state: 'visible', timeout: T.step });
+      const labels = await terms.locator('li b').allTextContents();
+      if (labels.join(', ') !== 'Land, Stat, Rike') throw new Error(`Hjälpens ord är ${labels.join(', ')}`);
+      if (!await terms.locator('summary').evaluate(el => el === document.activeElement)) throw new Error('rubriken saknar fokus');
+      await tab.keyboard.press('Escape');
+      await tab.locator('#help').waitFor({ state: 'hidden' });
+      if (!await link.evaluate(el => el === document.activeElement)) throw new Error('fokus kom inte tillbaka till landskortet');
+    } finally {
+      await tab.close();
+    }
+  });
+
   // För lärare (#1315): en ingång under Mer till lektioner, utskrift, quiz, jakt och presentationsläget
   await check('För lärare: kortet öppnas från Mer och från Hjälp, stängs med Escape och lämnar Platt vy kvar', async () => {
     const returnTo = vp.width > 760 ? 'btn-more' : 'more-toggle'; // knappen ligger i den stängda menyn Mer (#651) eller Meny (#530)
