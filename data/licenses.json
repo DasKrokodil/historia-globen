@@ -3663,6 +3663,7 @@
         "wp-sv-hudiksvalls-stad",
         "wp-sv-ikea",
         "wp-sv-ingvar-kamprad",
+        "wp-sv-inlandsbanan",
         "wp-sv-jamtland",
         "wp-sv-jellingestenarna",
         "wp-sv-julita-kloster",
@@ -3683,8 +3684,10 @@
         "wp-sv-kvinnlig-rostratt",
         "wp-sv-lapphyttan",
         "wp-sv-lappland",
+        "wp-sv-lillharjabygget",
         "wp-sv-ljusnedal",
         "wp-sv-ljusnedals-bruk",
+        "wp-sv-lossen",
         "wp-sv-ltu",
         "wp-sv-malmbanan",
         "wp-sv-meankieli",
@@ -3706,8 +3709,10 @@
         "wp-sv-orebro-slott",
         "wp-sv-orlogsstaden-karlskrona",
         "wp-sv-ornskoldsvik",
+        "wp-sv-orsa-harjeadalens-jarnvag",
         "wp-sv-ostergotland",
         "wp-sv-ostersund",
+        "wp-sv-overhogdalstapeten",
         "wp-sv-pitea",
         "wp-sv-radiostationen-i-grimeton",
         "wp-sv-regalskeppet-kronan",
@@ -3762,6 +3767,7 @@
         "wp-sv-sundsvall",
         "wp-sv-sundsvallsbranden",
         "wp-sv-sundsvallsstrejken",
+        "wp-sv-sveg",
         "wp-sv-takern",
         "wp-sv-teaterkriget",
         "wp-sv-tisselskog",
@@ -3779,6 +3785,7 @@
         "wp-sv-uppsala-universitet",
         "wp-sv-urtima-riksdagen-1810",
         "wp-sv-vadstena-kloster",
+        "wp-sv-valmasen",
         "wp-sv-varbergs-fastning",
         "wp-sv-varmland",
         "wp-sv-vasaloppet",
@@ -4423,6 +4430,7 @@
         "wd-lappland",
         "wd-lavo-kingdom",
         "wd-lego",
+        "wd-lillharjabygget",
         "wd-lima",
         "wd-linkoping",
         "wd-liu-song-dynasty",
@@ -4476,6 +4484,7 @@
         "wd-ostersund",
         "wd-ostersunds-stad",
         "wd-ottoman-tripolitania",
+        "wd-overhogdal",
         "wd-overtornea",
         "wd-oyo-empire",
         "wd-pakistan",
@@ -4565,6 +4574,7 @@
         "wd-sundsvallsstrejken",
         "wd-surinam-dutch-colony",
         "wd-suriname-kingdom",
+        "wd-sveg",
         "wd-swedish-empire",
         "wd-syrakusa",
         "wd-tabon-caves",
@@ -5302,6 +5312,7 @@
         "natural-earth-lander",
         "natural-earth-omstridda",
         "natural-earth-ortnamn",
+        "nf-bromsebro",
         "nf-lund",
         "nf-lunds-domkyrka",
         "nf-lunds-universitet",
@@ -6364,6 +6375,7 @@
     {
       "license": "© Länsstyrelsen (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "lansstyrelsen-jamtland-kulturarv",
         "lansstyrelsen-ostersunds-centralstation"
       ]
     },
@@ -6530,6 +6542,12 @@
         "ushmm-treblinka",
         "ushmm-wannsee",
         "ushmm-warsaw"
+      ]
+    },
+    {
+      "license": "© författaren/Jamtli, ingen licens angiven (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "jamtli-welinder-overhogdalsbonaderna"
       ]
     }
   ]
