@@ -48,6 +48,10 @@ Cliopatria skriver N f.Kr. som `-N`, inte som astronomiskt år. README:n på [Gi
 
 `tools/cliopatria_ar.py` räknar därför om vid läsningen: `-N` blir `1 - N`, år 0 och år efter Kristus är oförändrade. Det används av `tools/riken.py`, `tools/religioner.py`, `tools/religioner_riken.py` och `tools/tackning_riken.py`. Före #1989 lästes talen som astronomiska år, så alla riken före år 0 låg ett år för tidigt (Egyptens gamla rike visades från 2501 f.Kr. i stället för 2500 f.Kr.). Beslut: [docs/beslut/2026-11-20-cliopatria-artalskonvention-1989.md](beslut/2026-11-20-cliopatria-artalskonvention-1989.md).
 
+### Källposten `wikidata` och fältet `wikidata` (#2489, 2026-11-29)
+
+Många händelser med `two-sources` har `wikidata` som andra källa. Källposten `wikidata` i `data/sources.json` pekar medvetet bara på rotsidan (`https://www.wikidata.org/`): den står för "en post per händelse", och posten som gäller är den som händelsens fält `wikidata` (Q-nummer) pekar på. En läsare hittar alltså jämförelsen på `https://www.wikidata.org/wiki/<Q-nummer>`, inte via källposten. Det är en känd begränsning, inte ett fel som rättas post för post: att ändra datamodellen (en källpost per Q-nummer) kräver DasKrokodils ok. Källan som visas i detaljvyn och under Om källorna ska läsas så. Wikidata öppnades inte av någon expert under release 6.6.2 (429); där ingen öppnad post finns har `two-sources` bara Wikipedia och en källa som bekräftar, och nivån bör granskas om en händelse bygger på Wikidata ensam. Exempel som hittats: `champlainhavet` har `wikidata` som andra källa, men posten (Q1061490) har ingen start- eller slutdatering ("somevalue"), så den bekräftar inte spannet; nivån är `source-checked`, vilket är rätt.
+
 ### Källor som går att nå från molnmiljön
 
 Molnmiljöns nätverk släpper bara fram vissa sajter. Läget 2026-10-29 (#143):
