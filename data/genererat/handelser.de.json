@@ -1278,6 +1278,8 @@
 "malawisjon-kallare-1570-1820":{"place":{"de":"Malawisee, Ostafrika"},"title":{"de":"Eine kältere Zeit am Malawisee"},"note":{"title":{"de":"Nur eine Quelle"}}},
 "torkan-i-shaanxi-1627":{"place":{"de":"Shaanxi, Nordchina"},"title":{"de":"Die Dürre in Shaanxi 1627"},"note":{"title":{"de":"Regionale Wirkung und mehrere Ursachen"}}},
 "bron-over-drina-i-visegrad":{"place":{"de":"Višegrad"},"title":{"de":"Eine Steinbrücke über die Drina in Višegrad"}},
+"jamtland-blir-svenskt":{"place":{"de":"Jämtland (Frieden bei Brömsebro geschlossen)"},"title":{"de":"Jämtland wird schwedisch"}},
+"storsjoodjuret-forsta-omnamnandet":{"place":{"de":"Storsjön, Jämtland"},"title":{"de":"Storsjöodjuret wird erstmals erwähnt"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"de":"Lima"},"title":{"de":"Perus Unabhängigkeit wird ausgerufen"}},
 "forsta-opiumkriget":{"place":{"de":"Küste Chinas von der Perlflussmündung bis zum Jangtse (begann bei Kowloon, im heutigen Hongkong)"},"title":{"de":"Erster Opiumkrieg"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "skarmytslingen-vid-kowloon-1839":{"place":{"de":"Kowloon, heute Hongkong"},"title":{"de":"Scharmützel bei Kowloon"}},
@@ -1536,6 +1538,7 @@
 "kristinebergs-havsstation":{"place":{"de":"Kristineberg bei Fiskebäckskil, Skaftö, Bohuslän"},"title":{"de":"Die Meeresforschungsstation Kristineberg wird gegründet"},"note":{"title":{"de":"Eine Quelle"}}},
 "borgholms-slott-brinner":{"place":{"de":"Borgholm, Öland"},"title":{"de":"Schloss Borgholm wird nach einem Brand zur Ruine"}},
 "hawaiianska-forbjuds-som-undervisningssprak":{"place":{"de":"Honolulu, Hawaii (das Gesetz galt für ganz Hawaii)"},"title":{"de":"Englisch wird einzige Unterrichtssprache auf Hawaii"},"note":{"title":{"de":"Zu den Quellen"}}},
+"mittbanan-nar-trondheim":{"place":{"de":"Storlien, Jämtland"},"title":{"de":"Die Eisenbahn erreicht Trondheim über Storlien"}},
 "white-australia-politiken":{"place":{"de":"Ganz Australien (Einwanderungsrecht)"},"title":{"de":"Die White-Australia-Politik: Gesetz 1901, Abbau bis 1973"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "kvinnor-far-rostratt-1902":{"place":{"de":"Ganz Australien (Bundesgesetz)"},"title":{"de":"Australische Frauen erhalten das Wahlrecht, die Aborigines nicht"}},
 "rifkriget":{"place":{"de":"Rif im Norden Marokkos, damals spanisches Protektorat (begann bei Annual)"},"title":{"de":"Rifkrieg"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
@@ -1758,6 +1761,7 @@
 "skifferolja-i-kvarntorp":{"place":{"de":"Kvarntorp, Kumla, Närke"},"title":{"de":"Schieferöl aus Kvarntorp"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "astrid-lindgren-fods":{"place":{"de":"Näs bei Vimmerby, Småland"},"title":{"de":"Astrid Lindgren wird geboren"}},
 "saab-flyttar-till-linkoping":{"place":{"de":"Linköping, Östergötland"},"title":{"de":"Saab zieht nach Linköping"}},
+"forsta-samiska-landsmotet-i-ostersund":{"place":{"de":"Östersund (südsamisch Staare), Jämtland"},"title":{"de":"Die erste samische Landesversammlung in Schweden"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "kvinnor-rostar-1946":{"place":{"de":"Ganz Japan (Reichstagswahl im ganzen Land)"},"title":{"de":"Japanerinnen wählen zum ersten Mal"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "japans-konstitution-1947":{"place":{"de":"Ganz Japan (die Verfassung gilt für das ganze Land)"},"title":{"de":"Japans neue Verfassung tritt in Kraft"}},
 "snowy-mountains-scheme-bors":{"place":{"de":"Adaminaby, New South Wales (Arbeiten in den Snowy Mountains)"},"title":{"de":"Das Snowy Mountains Scheme beginnt"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
@@ -1937,6 +1941,7 @@
 "uddevallavarvet":{"place":{"de":"Kasen, Uddevalla, Bohuslän"},"title":{"de":"Die Werft von Uddevalla"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "olandsbron-invigs":{"place":{"de":"Färjestaden, Öland (Brückenkopf bei Möllstorp)"},"title":{"de":"Die Ölandbrücke wird eröffnet"},"note":{"title":{"de":"Zum Punkt"}}},
 "ned-maddrell-dor":{"place":{"de":"Cregneash, Süd-Isle-of-Man"},"title":{"de":"Ned Maddrell stirbt, Manx lebt weiter"},"note":{"title":{"de":"Zum „letzten Sprecher“ und zum Ort"}}},
+"alpina-skid-vm-i-are-1954":{"place":{"de":"Åre, Jämtland"},"title":{"de":"Alpine Ski-Weltmeisterschaften in Åre"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"de":"Cusco und Machu Picchu, Region Cusco"},"title":{"de":"Cusco und Machu Picchu werden Welterbe"}},
 "uluru-aterlamnas-1985":{"place":{"de":"Uluru–Kata Tjuta, Northern Territory"},"title":{"de":"Uluru wird den Anangu zurückgegeben"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "sipan-graven-upptacks-1987":{"place":{"de":"Huaca Rajada bei Sipán im Lambayeque-Tal"},"title":{"de":"Die Gräber von Sipán werden entdeckt"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
@@ -2120,5 +2125,6 @@
 "marie-smith-jones-dor":{"place":{"de":"Cordova, Südalaska (Gebiet der Eyak; sie starb in Anchorage)"},"title":{"de":"Marie Smith Jones stirbt, Eyak ohne Muttersprachler"},"note":{"title":{"de":"Zu den Quellen"}}},
 "silbo-gomero-kulturarv":{"place":{"de":"La Gomera, Kanarische Inseln, Spanien"},"title":{"de":"Silbo Gomero, eine Pfeifsprache, wird Kulturerbe"}},
 "stari-most-ateruppbyggd":{"place":{"de":"Mostar"},"title":{"de":"Die Alte Brücke in Mostar wird wieder aufgebaut"}},
-"vjetrenica-blir-varldsarv":{"place":{"de":"Vjetrenica"},"title":{"de":"Die Höhle Vjetrenica wird Welterbe"}}
+"vjetrenica-blir-varldsarv":{"place":{"de":"Vjetrenica"},"title":{"de":"Die Höhle Vjetrenica wird Welterbe"}},
+"gaaltije-i-ostersund":{"place":{"de":"Östersund (südsamisch Staare), Jämtland"},"title":{"de":"Das südsamische Kulturzentrum Gaaltije wird eingeweiht"}}
 }}

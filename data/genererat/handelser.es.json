@@ -1059,6 +1059,8 @@
 "malawisjon-kallare-1570-1820":{"place":{"es":"Lago Malaui, África oriental"},"title":{"es":"Un periodo más frío en el lago Malaui"},"note":{"title":{"es":"Solo una fuente"}}},
 "torkan-i-shaanxi-1627":{"place":{"es":"Shaanxi, norte de China"},"title":{"es":"La sequía de Shaanxi de 1627"},"note":{"title":{"es":"Efecto regional y varias causas"}}},
 "bron-over-drina-i-visegrad":{"place":{"es":"Višegrad"},"title":{"es":"Un puente de piedra sobre el Drina en Višegrad"}},
+"jamtland-blir-svenskt":{"place":{"es":"Jämtland (paz firmada en Brömsebro)"},"title":{"es":"Jämtland pasa a Suecia"}},
+"storsjoodjuret-forsta-omnamnandet":{"place":{"es":"Lago Storsjön, Jämtland"},"title":{"es":"Primera mención del Storsjöodjuret"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"es":"Lima"},"title":{"es":"Se proclama la independencia del Perú"}},
 "guanoboomen":{"place":{"es":"Las islas Chincha, frente a la costa del Perú"},"title":{"es":"El auge del guano enriquece al Perú"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "trollhatte-kanal-oppnas":{"place":{"es":"Trollhättan, Västergötland, Suecia"},"title":{"es":"Se abre el canal de Trollhättan"}},
@@ -1188,6 +1190,7 @@
 "kristinebergs-havsstation":{"place":{"es":"Kristineberg, cerca de Fiskebäckskil, Skaftö, Bahusia"},"title":{"es":"Se funda la estación de investigación marina de Kristineberg"},"note":{"title":{"es":"Una fuente"}}},
 "borgholms-slott-brinner":{"place":{"es":"Borgholm, Öland"},"title":{"es":"El castillo de Borgholm queda en ruinas tras un incendio"}},
 "hawaiianska-forbjuds-som-undervisningssprak":{"place":{"es":"Honolulu, Hawái (la ley valía para todo Hawái)"},"title":{"es":"El inglés pasa a ser la única lengua de enseñanza en Hawái"},"note":{"title":{"es":"Sobre las fuentes"}}},
+"mittbanan-nar-trondheim":{"place":{"es":"Storlien, Jämtland"},"title":{"es":"El ferrocarril llega a Trondheim por Storlien"}},
 "white-australia-politiken":{"place":{"es":"Toda Australia (legislación de inmigración)"},"title":{"es":"La política de la Australia Blanca: ley de 1901, desmantelada hacia 1973"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "kvinnor-far-rostratt-1902":{"place":{"es":"Toda Australia (ley federal)"},"title":{"es":"Las australianas logran el voto, pero los aborígenes quedan excluidos"}},
 "rifkriget":{"place":{"es":"El Rif, en el norte de Marruecos, entonces protectorado español (comenzó cerca de Annual)"},"title":{"es":"Guerra del Rif"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -1410,6 +1413,7 @@
 "skifferolja-i-kvarntorp":{"place":{"es":"Kvarntorp, Kumla, Nericia"},"title":{"es":"Aceite de esquisto de Kvarntorp"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "astrid-lindgren-fods":{"place":{"es":"Näs, cerca de Vimmerby, Småland"},"title":{"es":"Nace Astrid Lindgren"}},
 "saab-flyttar-till-linkoping":{"place":{"es":"Linköping, Ostrogotia"},"title":{"es":"Saab se traslada a Linköping"}},
+"forsta-samiska-landsmotet-i-ostersund":{"place":{"es":"Östersund (en sami meridional, Staare), Jämtland"},"title":{"es":"La primera asamblea nacional sami en Suecia"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "kvinnor-rostar-1946":{"place":{"es":"Todo Japón (elecciones a la Dieta en todo el país)"},"title":{"es":"Las japonesas votan por primera vez"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "japans-konstitution-1947":{"place":{"es":"Todo Japón (la constitución rige en todo el país)"},"title":{"es":"Entra en vigor la nueva constitución de Japón"}},
 "snowy-mountains-scheme-bors":{"place":{"es":"Adaminaby, Nueva Gales del Sur (obras en las Snowy Mountains)"},"title":{"es":"Comienza el Snowy Mountains Scheme"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -1565,6 +1569,7 @@
 "uddevallavarvet":{"place":{"es":"Kasen, Uddevalla, Bahusia"},"title":{"es":"El astillero de Uddevalla"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "olandsbron-invigs":{"place":{"es":"Färjestaden, Öland (la cabeza del puente en Möllstorp)"},"title":{"es":"Se inaugura el puente de Öland"},"note":{"title":{"es":"Sobre el punto"}}},
 "ned-maddrell-dor":{"place":{"es":"Cregneash, sur de la isla de Man"},"title":{"es":"Muere Ned Maddrell, el manés sigue vivo"},"note":{"title":{"es":"Sobre el «último hablante» y el lugar"}}},
+"alpina-skid-vm-i-are-1954":{"place":{"es":"Åre, Jämtland"},"title":{"es":"Campeonatos del Mundo de esquí alpino en Åre"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"es":"Cusco y Machu Picchu, región del Cusco"},"title":{"es":"Cusco y Machu Picchu son declarados Patrimonio Mundial"}},
 "uluru-aterlamnas-1985":{"place":{"es":"Uluru–Kata Tjuta, Territorio del Norte"},"title":{"es":"Uluru se devuelve a los anangu"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "sipan-graven-upptacks-1987":{"place":{"es":"Huaca Rajada, cerca de Sipán, en el valle de Lambayeque"},"title":{"es":"Se descubren las tumbas de Sipán"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -1681,5 +1686,6 @@
 "marie-smith-jones-dor":{"place":{"es":"Cordova, sur de Alaska (territorio eyak; murió en Anchorage)"},"title":{"es":"Muere Marie Smith Jones, el eyak sin hablantes nativos"},"note":{"title":{"es":"Sobre las fuentes"}}},
 "silbo-gomero-kulturarv":{"place":{"es":"La Gomera, islas Canarias, España"},"title":{"es":"El silbo gomero, lengua silbada, es patrimonio"}},
 "stari-most-ateruppbyggd":{"place":{"es":"Mostar"},"title":{"es":"Se reconstruye el Puente Viejo de Mostar"}},
-"vjetrenica-blir-varldsarv":{"place":{"es":"Vjetrenica"},"title":{"es":"La cueva de Vjetrenica se declara Patrimonio Mundial"}}
+"vjetrenica-blir-varldsarv":{"place":{"es":"Vjetrenica"},"title":{"es":"La cueva de Vjetrenica se declara Patrimonio Mundial"}},
+"gaaltije-i-ostersund":{"place":{"es":"Östersund (en sami meridional, Staare), Jämtland"},"title":{"es":"Se inaugura el centro cultural sami meridional Gaaltije"}}
 }}
