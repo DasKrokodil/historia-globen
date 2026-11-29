@@ -8862,6 +8862,30 @@ async function run(browser, vp) {
     return '3002, 3001, 3000 och 2999 f.Kr. stämmer i alla fyra texterna';
   });
 
+  // #2491: i Fokus står Fortsätt redan i fokusraden; pausrutan (utan stoppknappar) ska då bara ha texten, inte en andra Fortsätt
+  await check('paus i Fokus på en plats: Fortsätt finns en gång (fokusraden), inte också i pausrutan (#2491)', async () => {
+    const { tp, tctx, errs, aw } = await placeAddrPage();
+    try {
+      await addrOpen(aw, tp, `${BASE}?ny=pfortsatt#y=-3000&f=place:skane`);
+      await tp.waitForSelector('#focus-bar:not([hidden])', { timeout: T.step });
+      await tp.click('#focus-action');
+      await tp.waitForFunction(() => !document.getElementById('pause-note').hidden, null, { timeout: 60000 });
+      const v = await tp.evaluate(() => {
+        const vis = id => { const e = document.getElementById(id); return !!e && !e.hidden && e.getClientRects().length > 0; };
+        return { go: vis('pause-go'), action: vis('focus-action'), actionText: document.getElementById('focus-action').textContent.trim(),
+          text: document.getElementById('pause-text').textContent.trim(), overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      });
+      if (v.go) throw new Error(`pausrutan har en egen Fortsätt bredvid fokusradens: ${JSON.stringify(v)}`);
+      if (!v.action || !/Fortsätt/.test(v.actionText)) throw new Error(`fokusraden saknar Fortsätt: ${JSON.stringify(v)}`);
+      if (!/^Pausad vid /.test(v.text)) throw new Error(`pausrutan har ingen paustext: ${JSON.stringify(v)}`);
+      if (v.overflow > 0) throw new Error(`horisontell scroll: ${v.overflow}`);
+      // Fortsätt i fokusraden fortsätter uppspelningen
+      await tp.click('#focus-action');
+      await tp.waitForFunction(() => document.getElementById('pause-note').hidden, null, { timeout: T.step });
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `pausrutan "${v.text}" utan egen Fortsätt; fokusradens Fortsätt fortsätter uppspelningen`;
+    } finally { await tctx.close(); }
+  });
   await check('skärmläsarstatusen säger paus och Samtidigt-text', async () => {
     const attrs = await page.evaluate(() => {
       const year = document.querySelector('.year-readout');
@@ -16858,6 +16882,30 @@ async function run(browser, vp) {
       errs.push(...mpAw.settle());
       if (errs.length) throw new Error(errs.join(' | '));
       return 'bildtexten syns, källraden öppnas med tangentbord, Escape och Tillbaka återställer fokus';
+    } finally {
+      await mp.close();
+    }
+  });
+
+  // #2491: i en låg liggande yta (800 × 360) visade första synfältet bara kartans överkant. Hela kartan ska ligga ovanför Tillbaka-raden
+  await check('månvyn i låg liggande yta: hela kartan syns i första synfältet utan att rulla (#2491)', async () => {
+    const { mp, mpAw, errs, open } = await moonPage('liggande');
+    try {
+      await open('apollo-11');
+      await mp.setViewportSize({ width: 800, height: 360 });
+      await mp.evaluate(() => document.querySelector('#detail [data-moon]').click());
+      await mp.waitForSelector('#moon-dialog', { state: 'visible', timeout: T.step });
+      await mp.waitForSelector('#moon-body .moon-frame.moon-loaded', { timeout: T.step });
+      const g = await mp.evaluate(() => {
+        const r = e => { const b = e.getBoundingClientRect(); return { top: Math.round(b.top), bottom: Math.round(b.bottom), width: Math.round(b.width), height: Math.round(b.height) }; };
+        return { frame: r(document.querySelector('#moon-body .moon-frame')), foot: r(document.querySelector('#moon-dialog .moon-foot')),
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      });
+      if (g.frame.bottom > g.foot.top + 1) throw new Error(`kartan går under Tillbaka-raden: ${JSON.stringify(g)}`);
+      if (g.frame.height < 100 || g.frame.width < 200) throw new Error(`kartan är för liten: ${JSON.stringify(g)}`);
+      if (g.overflow > 0) throw new Error(`horisontell scroll: ${g.overflow}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `kartan ${g.frame.width} × ${g.frame.height} px ligger över Tillbaka-raden (${g.frame.bottom} ≤ ${g.foot.top})`;
     } finally {
       await mp.close();
     }
