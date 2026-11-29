@@ -3508,6 +3508,10 @@ span.theme-event:hover { background: none; outline: none; }
   .app.region-view .flat-region .flat-region-back { min-height: 44px; }
 }
 
+/* Genvägen till platsens karta i fokusraden (#2514) visas bara när platskortet är stängt: med kortet öppet har kortet sin egen knapp, och en
+   extra knapp gjorde fokusraden högre så att den täckte kortets knapp på låga och smala ytor. */
+.app.has-detail .focus-bar #focus-region { display: none; }
+
 /* Platsens karta (#2154): ge kartan utrymme ovanför arket och behåll platsnamnet när arket fälls ihop. */
 @media (max-width: 760px) {
   .app.region-view #detail.detail-place[data-sheet="closed"]:not(.sheet-dragging) > .place-head { display: flex; }

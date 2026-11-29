@@ -5640,6 +5640,9 @@ async function run(browser, vp) {
       if (!said.startsWith(sv['regionView.shown'].split('{')[0].replace(/\s+$/, '')) || !/Blekinge/.test(said) || !/Lämna platsens karta/.test(said)) throw new Error(`statusraden säger inte att platsens karta öppnades: "${said}"`);
       if ((await tp.evaluate(() => document.activeElement?.id)) !== 'flat-region-back') throw new Error('fokus ligger inte på Lämna platsens karta');
       const wide = vp.width > 760;
+      // Genvägen visas när platskortet är stängt (med kortet öppet har kortet sin egen knapp): i dator ligger kortet kvar, så det stängs först
+      const closeCard = async () => { if (await tp.locator('#detail').isVisible()) { await tp.click('#detail [data-close]'); await tp.waitForSelector('#detail', { state: 'hidden', timeout: T.step }); } };
+      await closeCard();
       let sc = await shortcut();
       if (!sc.shown || sc.text !== sv['focus.placeMapBackGlobe']) throw new Error(`genvägen i fokusraden säger inte Tillbaka till globen medan vyn är öppen: ${JSON.stringify(sc)}`);
       // 2. Genvägen lämnar vyn: globen är tillbaka, statusraden säger det, fokus står kvar på genvägen som nu öppnar vyn igen
@@ -5674,6 +5677,7 @@ async function run(browser, vp) {
       await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
       await tp.waitForTimeout(1500);
       if (await regionIs()) throw new Error('en adress öppnade platsens karta');
+      await closeCard(); // genvägen visas när kortet är stängt
       if (!(await shortcut()).shown) throw new Error('genvägen saknas efter en adress till ett landskap');
       // 7. Genvägen öppnar vyn också efter en adress
       await tp.click('#focus-region');
@@ -7402,7 +7406,8 @@ async function run(browser, vp) {
     try {
       const returnButton = vp.width <= 760 ? 'more-toggle' : 'btn-focus'; // mobilens stängda meny använder sin synliga Meny-knapp (#530)
       const out = [];
-      for (const [how, place, query] of [['mus', 'skane', 'Skåne'], ['tangentbord', 'danmark', 'Danmark']]) {
+      // Länder, inte landskap: ett landskap öppnar platsens karta av sig själv (#2514) och lägger fokus på Lämna platsens karta
+      for (const [how, place, query] of [['mus', 'sverige', 'Sverige'], ['tangentbord', 'danmark', 'Danmark']]) {
         if (await tp.isHidden('#btn-focus') && await tp.isVisible('#more-toggle')) await tp.click('#more-toggle');
         if (await tp.isHidden('#btn-focus') && await tp.isVisible('#btn-more')) await tp.click('#btn-more');
         await tp.click('#btn-focus');
