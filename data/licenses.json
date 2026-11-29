@@ -1732,6 +1732,7 @@
         "wp-en-tresticklan",
         "wp-en-trundholm-sun-chariot",
         "wp-en-vasa-ship",
+        "wp-en-vastgotalagen",
         "wp-encomienda",
         "wp-encyclopedie",
         "wp-end-of-han",
@@ -3608,6 +3609,7 @@
         "wp-sv-bohuslan",
         "wp-sv-bohuslans-historia",
         "wp-sv-bolidengruvan",
+        "wp-sv-boras",
         "wp-sv-borgholms-slottsruin",
         "wp-sv-bromsebro",
         "wp-sv-carl-von-linne",
@@ -3663,6 +3665,7 @@
         "wp-sv-hudiksvalls-stad",
         "wp-sv-ikea",
         "wp-sv-ingvar-kamprad",
+        "wp-sv-inlandsbanan",
         "wp-sv-jamtland",
         "wp-sv-jellingestenarna",
         "wp-sv-julita-kloster",
@@ -3681,10 +3684,13 @@
         "wp-sv-kvarntorp",
         "wp-sv-kvarntorpshogen",
         "wp-sv-kvinnlig-rostratt",
+        "wp-sv-lacko-slott",
         "wp-sv-lapphyttan",
         "wp-sv-lappland",
+        "wp-sv-lillharjabygget",
         "wp-sv-ljusnedal",
         "wp-sv-ljusnedals-bruk",
+        "wp-sv-lossen",
         "wp-sv-ltu",
         "wp-sv-malmbanan",
         "wp-sv-meankieli",
@@ -3706,8 +3712,10 @@
         "wp-sv-orebro-slott",
         "wp-sv-orlogsstaden-karlskrona",
         "wp-sv-ornskoldsvik",
+        "wp-sv-orsa-harjeadalens-jarnvag",
         "wp-sv-ostergotland",
         "wp-sv-ostersund",
+        "wp-sv-overhogdalstapeten",
         "wp-sv-pitea",
         "wp-sv-radiostationen-i-grimeton",
         "wp-sv-regalskeppet-kronan",
@@ -3741,8 +3749,11 @@
         "wp-sv-skanes-historia",
         "wp-sv-skansen-hultet",
         "wp-sv-skanska-generalguvernementet",
+        "wp-sv-skara",
+        "wp-sv-skara-stift",
         "wp-sv-skedemosse",
         "wp-sv-skogsfinnar",
+        "wp-sv-slaget-vid-asle",
         "wp-sv-slaget-vid-halmstad",
         "wp-sv-slaget-vid-kvistrum",
         "wp-sv-slaget-vid-savar",
@@ -3762,12 +3773,15 @@
         "wp-sv-sundsvall",
         "wp-sv-sundsvallsbranden",
         "wp-sv-sundsvallsstrejken",
+        "wp-sv-sveg",
         "wp-sv-takern",
         "wp-sv-teaterkriget",
         "wp-sv-tisselskog",
         "wp-sv-tjornbron",
         "wp-sv-tornedalingar",
         "wp-sv-tresticklan",
+        "wp-sv-trollhattan",
+        "wp-sv-trollhatte-kanal",
         "wp-sv-tunadal",
         "wp-sv-tureholms-slott",
         "wp-sv-tureholmsskatten",
@@ -3779,6 +3793,7 @@
         "wp-sv-uppsala-universitet",
         "wp-sv-urtima-riksdagen-1810",
         "wp-sv-vadstena-kloster",
+        "wp-sv-valmasen",
         "wp-sv-varbergs-fastning",
         "wp-sv-varmland",
         "wp-sv-vasaloppet",
@@ -3786,6 +3801,7 @@
         "wp-sv-vasterbotten",
         "wp-sv-vastergotland",
         "wp-sv-vasterljungs-socken",
+        "wp-sv-vastgotalagen",
         "wp-sv-vastmanland",
         "wp-sv-vaxjo-stift",
         "wp-sv-verginasolen",
@@ -4423,6 +4439,7 @@
         "wd-lappland",
         "wd-lavo-kingdom",
         "wd-lego",
+        "wd-lillharjabygget",
         "wd-lima",
         "wd-linkoping",
         "wd-liu-song-dynasty",
@@ -4476,6 +4493,7 @@
         "wd-ostersund",
         "wd-ostersunds-stad",
         "wd-ottoman-tripolitania",
+        "wd-overhogdal",
         "wd-overtornea",
         "wd-oyo-empire",
         "wd-pakistan",
@@ -4534,6 +4552,7 @@
         "wd-sistine-chapel-ceiling",
         "wd-skansen-hultet",
         "wd-skuleberget",
+        "wd-slaget-vid-asle",
         "wd-slaget-vid-dybbol",
         "wd-slaget-vid-halmstad",
         "wd-slaget-vid-kvistrum",
@@ -4565,6 +4584,7 @@
         "wd-sundsvallsstrejken",
         "wd-surinam-dutch-colony",
         "wd-suriname-kingdom",
+        "wd-sveg",
         "wd-swedish-empire",
         "wd-syrakusa",
         "wd-tabon-caves",
@@ -5302,6 +5322,7 @@
         "natural-earth-lander",
         "natural-earth-omstridda",
         "natural-earth-ortnamn",
+        "nf-bromsebro",
         "nf-lund",
         "nf-lunds-domkyrka",
         "nf-lunds-universitet",
@@ -6362,8 +6383,15 @@
       ]
     },
     {
+      "license": "© Läckö Slott (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "lacko-slott-historia"
+      ]
+    },
+    {
       "license": "© Länsstyrelsen (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "lansstyrelsen-jamtland-kulturarv",
         "lansstyrelsen-ostersunds-centralstation"
       ]
     },
@@ -6456,6 +6484,7 @@
         "snl-angermanland",
         "snl-blekinge",
         "snl-bohuslan",
+        "snl-boras",
         "snl-dalarna",
         "snl-dalsland",
         "snl-gastrikland",
@@ -6485,12 +6514,19 @@
         "snl-sodermanland",
         "snl-sundsvall",
         "snl-takern",
+        "snl-trollhatte-kanal",
         "snl-umea",
         "snl-uppland",
         "snl-vadstena",
         "snl-varberg",
         "snl-vasterbotten",
         "snl-vastergotland"
+      ]
+    },
+    {
+      "license": "© Svenska kyrkan (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "svenskakyrkan-skara-stift-grundades"
       ]
     },
     {
@@ -6530,6 +6566,12 @@
         "ushmm-treblinka",
         "ushmm-wannsee",
         "ushmm-warsaw"
+      ]
+    },
+    {
+      "license": "© författaren/Jamtli, ingen licens angiven (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "jamtli-welinder-overhogdalsbonaderna"
       ]
     }
   ]
