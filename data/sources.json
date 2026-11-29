@@ -5385,6 +5385,13 @@
     {"id": "jma-hyogo-nanbu-1995-summary", "title": "Japan Meteorological Agency (JMA): 1995 Hyogo-ken Nanbu earthquake, summary (japanska)", "url": "https://www.data.jma.go.jp/eqev/data/1995_01_17_hyogonanbu/gaiyo.html", "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)", "checked": "2026-11-28"},
     {"id": "wp-1995-great-hanshin-earthquake", "title": "1995 Great Hanshin earthquake – Wikipedia", "url": "https://en.wikipedia.org/wiki/1995_Great_Hanshin_earthquake", "license": "CC BY-SA 4.0", "checked": "2026-11-28"},
     {"id": "reconstruction-agency-great-east-japan-overview", "title": "Reconstruction Agency, Japan: Progress to date, kapitel 1, Overview of the Great East Japan Earthquake (PDF, 2025-04-04)", "url": "https://www.reconstruction.go.jp/english/topics/Progress_to_date/250404_c1_s1.pdf", "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)", "checked": "2026-11-28"},
-    {"id": "wp-2011-tohoku-earthquake-and-tsunami", "title": "2011 Tōhoku earthquake and tsunami – Wikipedia", "url": "https://en.wikipedia.org/wiki/2011_T%C5%8Dhoku_earthquake_and_tsunami", "license": "CC BY-SA 4.0", "checked": "2026-11-28"}
+    {"id": "wp-2011-tohoku-earthquake-and-tsunami", "title": "2011 Tōhoku earthquake and tsunami – Wikipedia", "url": "https://en.wikipedia.org/wiki/2011_T%C5%8Dhoku_earthquake_and_tsunami", "license": "CC BY-SA 4.0", "checked": "2026-11-28"},
+    {"id": "unesco-stolac-forslag", "title": "Bosnia and Herzegovina: The natural and architectural ensemble of Stolac", "url": "https://whc.unesco.org/en/tentativelists/5282", "license": "© (bara länkad faktakälla)", "checked": "2026-11-28"},
+    {"id": "unesco-stecci", "title": "Stećci Medieval Tombstone Graveyards", "url": "https://whc.unesco.org/en/list/1504/", "license": "CC BY-SA 3.0 IGO (beskrivning, bara länkad)", "checked": "2026-11-28"},
+    {"id": "unesco-stecci-orter", "title": "Stećci Medieval Tombstone Graveyards – geographical data", "url": "https://whc.unesco.org/en/list/1504/maps", "license": "© (bara länkad faktakälla)", "checked": "2026-11-28"},
+    {"id": "unesco-visegrad", "title": "Mehmed Paša Sokolović Bridge in Višegrad", "url": "https://whc.unesco.org/en/list/1260/", "license": "CC BY-SA 3.0 IGO (beskrivning, bara länkad)", "checked": "2026-11-28"},
+    {"id": "to-visegrad-bron", "title": "Turistička organizacija Višegrad: Bridge on the Drina", "url": "https://visegradturizam.com/en/atrakcije/bridge-on-the-drina/", "license": "© (bara länkad faktakälla)", "checked": "2026-11-28"},
+    {"id": "unesco-mostar", "title": "Old Bridge Area of the Old City of Mostar", "url": "https://whc.unesco.org/en/list/946/", "license": "CC BY-SA 3.0 IGO (beskrivning, bara länkad)", "checked": "2026-11-28"},
+    {"id": "unesco-vjetrenica", "title": "Vjetrenica Cave, Ravno", "url": "https://whc.unesco.org/en/list/1673/", "license": "CC BY-SA 3.0 IGO (beskrivning, bara länkad)", "checked": "2026-11-28"}
   ]
 }

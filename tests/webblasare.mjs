@@ -4479,7 +4479,7 @@ async function run(browser, vp) {
       if (order.join() !== want.join()) throw new Error(`världsdelarna står ${order.join(', ')}, inte i Samtidigts ordning ${want.join(', ')}`);
       if (tree.regions.some(r => r.expanded !== 'true')) throw new Error('en världsdel är ihopfälld från början');
       const europa = tree.regions.find(r => r.id === 'Europa');
-      if (europa?.rows.join() !== 'place:belgien,place:danmark,place:estland,place:finland,place:frankrike,place:grekland,place:irland,place:island,place:italien,place:lettland,place:litauen,place:luxemburg,place:nederlanderna,place:norge,place:polen,place:schweiz,place:slovakien,place:storbritannien,place:sverige,place:tjeckien,place:tyskland,place:ungern,place:osterrike') throw new Error(`Europa visar ${europa?.rows.join(', ')}, inte Belgien, Danmark, Estland, Finland, Frankrike, Grekland, Irland, Island, Italien, Lettland, Litauen, Luxemburg, Nederländerna, Norge, Polen, Schweiz, Slovakien, Storbritannien, Sverige, Tjeckien, Tyskland, Ungern och Österrike i namnordning`);
+      if (europa?.rows.join() !== 'place:belgien,place:bosnien-och-hercegovina,place:danmark,place:estland,place:finland,place:frankrike,place:grekland,place:irland,place:island,place:italien,place:lettland,place:litauen,place:luxemburg,place:nederlanderna,place:norge,place:polen,place:schweiz,place:slovakien,place:storbritannien,place:sverige,place:tjeckien,place:tyskland,place:ungern,place:osterrike') throw new Error(`Europa visar ${europa?.rows.join(', ')}, inte Belgien, Bosnien och Hercegovina, Danmark, Estland, Finland, Frankrike, Grekland, Irland, Island, Italien, Lettland, Litauen, Luxemburg, Nederländerna, Norge, Polen, Schweiz, Slovakien, Storbritannien, Sverige, Tjeckien, Tyskland, Ungern och Österrike i namnordning`);
       if (tree.regions.find(r => r.id === 'Amerika')?.rows.join() !== 'place:gronland,place:peru') throw new Error('Grönland och Peru står inte under Amerika (som i Samtidigt)');
       // Landskapen är ihopfällda under sitt land, och knappen säger landets namn ur datan
       const kids = tp.locator('#focus-menu [data-node="c:sverige:landskap"]');
@@ -4530,8 +4530,8 @@ async function run(browser, vp) {
       const at = () => tp.evaluate(() => { const a = document.activeElement; return a?.dataset.key ?? (a?.dataset.node ? `nod ${a.dataset.node}` : a?.className); });
       const walk = async keys => { const out = []; for (const k of keys) { await tp.keyboard.press(k); out.push(await at()); } return out; };
       await tp.locator('#focus-menu [data-node="r:Europa"]').focus();
-      const down = await walk(Array(26).fill('ArrowDown'));
-      const want = ['place:belgien', 'place:danmark', 'place:estland', 'place:finland', 'place:frankrike', 'place:grekland', 'place:irland', 'place:island', 'place:italien', 'place:lettland', 'place:litauen', 'place:luxemburg', 'place:nederlanderna', 'place:norge', 'place:polen', 'place:schweiz', 'place:slovakien', 'place:storbritannien', 'place:sverige', 'nod c:sverige:landskap', 'place:tjeckien', 'place:tyskland', 'place:ungern', 'place:osterrike', 'nod r:Asien', 'place:japan'];
+      const down = await walk(Array(27).fill('ArrowDown'));
+      const want = ['place:belgien', 'place:bosnien-och-hercegovina', 'place:danmark', 'place:estland', 'place:finland', 'place:frankrike', 'place:grekland', 'place:irland', 'place:island', 'place:italien', 'place:lettland', 'place:litauen', 'place:luxemburg', 'place:nederlanderna', 'place:norge', 'place:polen', 'place:schweiz', 'place:slovakien', 'place:storbritannien', 'place:sverige', 'nod c:sverige:landskap', 'place:tjeckien', 'place:tyskland', 'place:ungern', 'place:osterrike', 'nod r:Asien', 'place:japan'];
       if (down.join() !== want.join()) throw new Error(`pil ner gick ${down.join(' → ')}, inte ${want.join(' → ')} (Skåne är ihopfällt och ska hoppas över)`);
       // Fäll ut landskapen med Enter: nu kommer Skåne efter knappen
       await tp.locator('#focus-menu [data-node="c:sverige:landskap"]').focus();
@@ -4567,6 +4567,14 @@ async function run(browser, vp) {
         es: n => `Una selección: ${n} ${n === 1 ? 'país' : 'países'}. Habrá más.`,
         fr: n => `Une sélection : ${n} pays. D’autres suivront.`,
       };
+      // Med landskap bland platserna nämner raden dem också (#2491): "N länder och M landskap"
+      const saidRegions = {
+        sv: n => new RegExp(`^Ett urval: ${n} länder och \\d+ landskap\\. Fler kommer\\.$`),
+        en: n => new RegExp(`^A selection: ${n} countries and \\d+ provinces\\. More to come\\.$`),
+        de: n => new RegExp(`^Eine Auswahl: ${n} Länder und \\d+ Landschaften\\. Weitere folgen\\.$`),
+        es: n => new RegExp(`^Una selección: ${n} países y \\d+ provincias históricas\\. Habrá más\\.$`),
+        fr: n => new RegExp(`^Une sélection : ${n} pays et \\d+ provinces historiques\\. D’autres suivront\\.$`),
+      };
       const out = [];
       for (const lang of Object.keys(said)) {
         await openLander(tp, '#y=1600', `urval1261${lang}&lang=${lang}`);
@@ -4580,7 +4588,7 @@ async function run(browser, vp) {
         });
         if (m.text == null) throw new Error(`${lang}: urvalsraden finns inte`);
         if (!m.countries) throw new Error(`${lang}: inga länder i trädet att räkna`);
-        if (m.text !== said[lang](m.countries)) throw new Error(`${lang}: raden säger "${m.text}", inte "${said[lang](m.countries)}"`);
+        if (m.text !== said[lang](m.countries) && !saidRegions[lang](m.countries).test(m.text)) throw new Error(`${lang}: raden säger "${m.text}", inte "${said[lang](m.countries)}" eller "N länder och M landskap"`);
         if (/\b200\b/.test(m.text)) throw new Error(`${lang}: raden nämner en siffra för alla länder ("${m.text}"), som saknar källa`);
         if (!m.first || m.scrollTop !== 0 || m.top < m.bodyTop - 1 || m.bottom > m.bodyBottom + 1) throw new Error(`${lang}: urvalsraden står inte överst och synlig utan rullning (${JSON.stringify(m)})`);
         if (m.live || m.hidden) throw new Error(`${lang}: urvalsraden är en live-region eller dold för skärmläsare`);
@@ -4589,7 +4597,7 @@ async function run(browser, vp) {
       // En sökning ändrar inte N (det är de laddade länderna, inte träffarna), och raden står kvar överst (sidan står på franska efter slingan)
       await tp.fill('#focus-menu .focus-search', 'dan');
       const afterSearch = await tp.evaluate(() => ({ first: document.querySelector('#focus-menu .focus-body').firstElementChild?.className, text: document.querySelector('#focus-menu .focus-sample')?.textContent.trim() }));
-      if (afterSearch.first !== 'focus-sample' || afterSearch.text !== said.fr(Number(afterSearch.text.match(/\d+/)[0]))) throw new Error(`urvalsraden försvann eller ändrades vid sökningen: ${JSON.stringify(afterSearch)}`);
+      if (afterSearch.first !== 'focus-sample' || !(afterSearch.text === said.fr(Number(afterSearch.text.match(/\d+/)[0])) || saidRegions.fr(Number(afterSearch.text.match(/\d+/)[0])).test(afterSearch.text))) throw new Error(`urvalsraden försvann eller ändrades vid sökningen: ${JSON.stringify(afterSearch)}`);
       // Den visas bara på sin egen flik
       await tp.click('#focus-menu [data-tab="Alla"]');
       if (await tp.locator('#focus-menu .focus-sample').count()) throw new Error('urvalsraden syns i fliken Alla');
