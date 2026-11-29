@@ -342,3 +342,14 @@ test('includeEvents (#2333): en händelse som ett land listar räknas inte till 
   }
   assert.ok(idsIn('danmark').has('stormningen-av-dybbol') && idsIn('skane').has('slaget-vid-helsingborg'));
 });
+
+test('Donausträckan på Serbiens kort och Kroatiens grannpolygon delar Cliopatrias linje (#1836)', () => {
+  const serbien = place('serbien');
+  const kroatien = serbien.boundary.neighbours.find(n => n.ne === '191');
+  // Två provpunkter på varsin sida om den avrundade Cliopatria-linjen vid 45,80° N.
+  for (const [lon, iSerbien] of [[18.84, false], [18.87, true]]) {
+    assert.equal(inGeometry(serbien.boundary.geometry, lon, 45.80), iSerbien);
+    assert.equal(inGeometry(kroatien.geometry, lon, 45.80), !iSerbien);
+    assert.equal(inPlace(serbien, lon, 45.80), iSerbien);
+  }
+});

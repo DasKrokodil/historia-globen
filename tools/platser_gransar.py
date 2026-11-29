@@ -58,6 +58,24 @@ def decode(topo):
     return arcs
 
 
+def serbien_donau(arcs):
+    """Donausträckan mot Kroatien enligt beslutet i #1836. Övriga gränser följer Natural Earth.
+    I world-atlas 2.0.2 går den gemensamma bågen 488 från Bosnien till Ungern, förbi Ilok vid punkt 18.
+    Mellan Ilok och trelandsgränsen används de gemensamma brytpunkterna för Republic of Serbia och
+    Republic of Croatia år 2024 i Cliopatria v0.2.1 (CC BY 4.0), i samma precision som platskortet.
+    Behåll anslutningarna till Natural Earth i båda ändar. Grannpolygonen läser samma båge baklänges.
+    """
+    delad = arcs[488]
+    if [round(v, 2) for v in delad[18]] != [19.33, 45.27] or [round(v, 2) for v in delad[-1]] != [18.91, 45.93]:
+        raise ValueError('Donaubågen i world-atlas har ändrats; kontrollera anslutningarna för Serbien')
+    donau = [[19.24, 45.30], [19.00, 45.37], [19.00, 45.50], [18.93, 45.56],
+             [18.93, 45.63], [18.93, 45.69], [18.85, 45.69], [18.85, 45.76],
+             [18.86, 45.82], [18.78, 45.82], [18.78, 45.89]]
+    anpassade = arcs.copy()
+    anpassade[488] = delad[:19] + donau + [delad[-1]]
+    return anpassade
+
+
 def ring(arcs, idxs):
     out = []
     for i in idxs:
@@ -410,6 +428,10 @@ def main():
         if only and place['id'] not in only:
             continue
         b = place['boundary']
+        plats_arcs, grannar = arcs, countries
+        if place['id'] == 'serbien':
+            plats_arcs = serbien_donau(arcs)
+            grannar = load_countries(topo, plats_arcs)
         if 'landskap' in b:
             if landskap is None:
                 if landskap_fil:
@@ -427,11 +449,11 @@ def main():
                         admin1 = json.load(r)
             b['geometry'] = admin1_geometry(admin1, b['admin1'])
         else:
-            b['geometry'] = geometry(topo, arcs, b['ne'], b.get('exclude', []))
+            b['geometry'] = geometry(topo, plats_arcs, b['ne'], b.get('exclude', []))
         n = sum(len(p[0]) for p in b['geometry']['coordinates'])
         print(f"{place['id']}: {len(b['geometry']['coordinates'])} polygoner, {n} punkter")
         b['neighbourKm'] = NEIGHBOUR_KM
-        b['neighbours'] = clip_neighbours(countries, place)
+        b['neighbours'] = clip_neighbours(grannar, place)
         for nb in b['neighbours']:
             print(f"  granne {nb['name']}: {len(nb['geometry']['coordinates'])} delar, {sum(len(p[0]) for p in nb['geometry']['coordinates'])} punkter")
     FILE.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')

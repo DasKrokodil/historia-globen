@@ -460,6 +460,7 @@
 "sagaholmshogen":{"place":{"es":"Sagaholm, al sur de Jönköping, Småland"},"title":{"es":"El túmulo de Sagaholm"},"note":{"title":{"es":"Sobre la fecha"}}},
 "hallristningarna-i-hogsbyn":{"place":{"es":"Högsbyn, Tisselskog, Dalia"},"title":{"es":"Los grabados rupestres de Högsbyn"},"note":{"title":{"es":"Sobre la datación"}}},
 "alvastra-palbyggnad":{"place":{"es":"Alvastra, junto al Omberg, Ostrogotia"},"title":{"es":"El palafito de Alvastra"},"note":{"title":{"es":"Sobre la fecha"}}},
+"bosattningen-vid-vinca-belo-brdo-overges":{"place":{"es":"Vinča-Belo Brdo, Serbia"},"title":{"es":"Las últimas casas de Vinča-Belo Brdo"}},
 "forsta-hijra-till-aksum":{"place":{"es":"El Reino de Aksum (marcador en Aksum)"},"title":{"es":"Los primeros musulmanes buscan refugio en Aksum"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "ise-helgedomen-byggs-om":{"place":{"es":"Ise"},"title":{"es":"El santuario de Ise se reconstruye cada veinte años"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "todai-ji-stora-buddha-752":{"place":{"es":"Tōdai-ji, en Nara"},"title":{"es":"Se consagra el Gran Buda de Tōdai-ji"},"note":{"title":{"es":"Sobre la datación"}}},
@@ -1693,5 +1694,6 @@
 "silbo-gomero-kulturarv":{"place":{"es":"La Gomera, islas Canarias, España"},"title":{"es":"El silbo gomero, lengua silbada, es patrimonio"}},
 "stari-most-ateruppbyggd":{"place":{"es":"Mostar"},"title":{"es":"Se reconstruye el Puente Viejo de Mostar"}},
 "vjetrenica-blir-varldsarv":{"place":{"es":"Vjetrenica"},"title":{"es":"La cueva de Vjetrenica se declara Patrimonio Mundial"}},
-"gaaltije-i-ostersund":{"place":{"es":"Östersund (en sami meridional, Staare), Jämtland"},"title":{"es":"Se inaugura el centro cultural sami meridional Gaaltije"}}
+"gaaltije-i-ostersund":{"place":{"es":"Östersund (en sami meridional, Staare), Jämtland"},"title":{"es":"Se inaugura el centro cultural sami meridional Gaaltije"}},
+"novi-sad-europeisk-kulturhuvudstad":{"place":{"es":"Novi Sad, Serbia"},"title":{"es":"Novi Sad se convierte en Capital Europea de la Cultura"}}
 }}

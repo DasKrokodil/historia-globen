@@ -494,6 +494,7 @@
 "sagaholmshogen":{"place":{"de":"Sagaholm südlich von Jönköping, Småland"},"title":{"de":"Der Grabhügel von Sagaholm"},"note":{"title":{"de":"Zur Datierung"}}},
 "hallristningarna-i-hogsbyn":{"place":{"de":"Högsbyn, Tisselskog, Dalsland"},"title":{"de":"Die Felsritzungen von Högsbyn"},"note":{"title":{"de":"Zur Datierung"}}},
 "alvastra-palbyggnad":{"place":{"de":"Alvastra am Omberg, Östergötland"},"title":{"de":"Der Pfahlbau von Alvastra"},"note":{"title":{"de":"Zur Datierung"}}},
+"bosattningen-vid-vinca-belo-brdo-overges":{"place":{"de":"Vinča-Belo Brdo, Serbien"},"title":{"de":"Die letzten Häuser in Vinča-Belo Brdo"}},
 "forsta-hijra-till-aksum":{"place":{"de":"Das Königreich Aksum (Markierung bei Aksum)"},"title":{"de":"Die ersten Muslime suchen Zuflucht in Aksum"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "ise-helgedomen-byggs-om":{"place":{"de":"Ise"},"title":{"de":"Der Schrein von Ise wird alle zwanzig Jahre neu errichtet"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "todai-ji-stora-buddha-752":{"place":{"de":"Tōdai-ji in Nara"},"title":{"de":"Der Große Buddha des Tōdai-ji wird geweiht"},"note":{"title":{"de":"Zur Datierung"}}},
@@ -2132,5 +2133,6 @@
 "silbo-gomero-kulturarv":{"place":{"de":"La Gomera, Kanarische Inseln, Spanien"},"title":{"de":"Silbo Gomero, eine Pfeifsprache, wird Kulturerbe"}},
 "stari-most-ateruppbyggd":{"place":{"de":"Mostar"},"title":{"de":"Die Alte Brücke in Mostar wird wieder aufgebaut"}},
 "vjetrenica-blir-varldsarv":{"place":{"de":"Vjetrenica"},"title":{"de":"Die Höhle Vjetrenica wird Welterbe"}},
-"gaaltije-i-ostersund":{"place":{"de":"Östersund (südsamisch Staare), Jämtland"},"title":{"de":"Das südsamische Kulturzentrum Gaaltije wird eingeweiht"}}
+"gaaltije-i-ostersund":{"place":{"de":"Östersund (südsamisch Staare), Jämtland"},"title":{"de":"Das südsamische Kulturzentrum Gaaltije wird eingeweiht"}},
+"novi-sad-europeisk-kulturhuvudstad":{"place":{"de":"Novi Sad, Serbien"},"title":{"de":"Novi Sad wird Kulturhauptstadt Europas"}}
 }}

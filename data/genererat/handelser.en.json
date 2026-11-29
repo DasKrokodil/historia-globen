@@ -494,6 +494,7 @@
 "sagaholmshogen":{"place":{"en":"Sagaholm south of Jönköping, Småland"},"title":{"en":"The burial mound at Sagaholm"},"note":{"title":{"en":"About the date"}}},
 "hallristningarna-i-hogsbyn":{"place":{"en":"Högsbyn, Tisselskog, Dalsland"},"title":{"en":"The rock carvings at Högsbyn"},"note":{"title":{"en":"About the dating"}}},
 "alvastra-palbyggnad":{"place":{"en":"Alvastra near Omberg, Östergötland"},"title":{"en":"The pile dwelling at Alvastra"},"note":{"title":{"en":"About the date"}}},
+"bosattningen-vid-vinca-belo-brdo-overges":{"place":{"en":"Vinča-Belo Brdo, Serbia"},"title":{"en":"The last houses at Vinča-Belo Brdo"}},
 "forsta-hijra-till-aksum":{"place":{"en":"The Kingdom of Aksum (marker at Aksum)"},"title":{"en":"The first Muslims seek refuge in Aksum"},"note":{"title":{"en":"The sources differ"}}},
 "ise-helgedomen-byggs-om":{"place":{"en":"Ise"},"title":{"en":"The Ise shrine is rebuilt every twenty years"},"note":{"title":{"en":"The sources differ"}}},
 "todai-ji-stora-buddha-752":{"place":{"en":"Tōdai-ji in Nara"},"title":{"en":"The Great Buddha of Tōdai-ji is consecrated"},"note":{"title":{"en":"About the dating"}}},
@@ -2132,5 +2133,6 @@
 "silbo-gomero-kulturarv":{"place":{"en":"La Gomera, Canary Islands, Spain"},"title":{"en":"Silbo Gomero, a whistled language, becomes heritage"}},
 "stari-most-ateruppbyggd":{"place":{"en":"Mostar"},"title":{"en":"Mostar’s Old Bridge rebuilt"}},
 "vjetrenica-blir-varldsarv":{"place":{"en":"Vjetrenica"},"title":{"en":"Vjetrenica Cave becomes a World Heritage site"}},
-"gaaltije-i-ostersund":{"place":{"en":"Östersund (Southern Sami: Staare), Jämtland"},"title":{"en":"The South Sámi cultural centre Gaaltije opens"}}
+"gaaltije-i-ostersund":{"place":{"en":"Östersund (Southern Sami: Staare), Jämtland"},"title":{"en":"The South Sámi cultural centre Gaaltije opens"}},
+"novi-sad-europeisk-kulturhuvudstad":{"place":{"en":"Novi Sad, Serbia"},"title":{"en":"Novi Sad becomes a European Capital of Culture"}}
 }}

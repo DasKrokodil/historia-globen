@@ -409,6 +409,7 @@
 "sagaholmshogen":{"place":{"fr":"Sagaholm, au sud de Jönköping, Småland"},"title":{"fr":"Le tumulus de Sagaholm"},"note":{"title":{"fr":"À propos de la date"}}},
 "hallristningarna-i-hogsbyn":{"place":{"fr":"Högsbyn, Tisselskog, Dalsland"},"title":{"fr":"Les gravures rupestres de Högsbyn"},"note":{"title":{"fr":"À propos de la datation"}}},
 "alvastra-palbyggnad":{"place":{"fr":"Alvastra, près de l’Omberg, Östergötland"},"title":{"fr":"La construction sur pilotis d’Alvastra"},"note":{"title":{"fr":"À propos de la date"}}},
+"bosattningen-vid-vinca-belo-brdo-overges":{"place":{"fr":"Vinča-Belo Brdo, Serbie"},"title":{"fr":"Les dernières maisons de Vinča-Belo Brdo"}},
 "forsta-hijra-till-aksum":{"place":{"fr":"Le royaume d'Aksoum (repère à Aksoum)"},"title":{"fr":"Les premiers musulmans cherchent refuge à Aksoum"},"note":{"title":{"fr":"Les sources divergent"}}},
 "ise-helgedomen-byggs-om":{"place":{"fr":"Ise"},"title":{"fr":"Le sanctuaire d'Ise est reconstruit tous les vingt ans"},"note":{"title":{"fr":"Les sources divergent"}}},
 "todai-ji-stora-buddha-752":{"place":{"fr":"Tōdai-ji, à Nara"},"title":{"fr":"Le Grand Bouddha du Tōdai-ji est consacré"},"note":{"title":{"fr":"À propos de la datation"}}},
@@ -1697,5 +1698,6 @@
 "silbo-gomero-kulturarv":{"place":{"fr":"La Gomera, îles Canaries, Espagne"},"title":{"fr":"Le silbo gomero, langage sifflé, devient patrimoine"}},
 "stari-most-ateruppbyggd":{"place":{"fr":"Mostar"},"title":{"fr":"Reconstruction du Vieux Pont de Mostar"}},
 "vjetrenica-blir-varldsarv":{"place":{"fr":"Vjetrenica"},"title":{"fr":"La grotte de Vjetrenica entre au patrimoine mondial"}},
-"gaaltije-i-ostersund":{"place":{"fr":"Östersund (en same du Sud : Staare), Jämtland"},"title":{"fr":"Inauguration du centre culturel same du Sud Gaaltije"}}
+"gaaltije-i-ostersund":{"place":{"fr":"Östersund (en same du Sud : Staare), Jämtland"},"title":{"fr":"Inauguration du centre culturel same du Sud Gaaltije"}},
+"novi-sad-europeisk-kulturhuvudstad":{"place":{"fr":"Novi Sad, Serbie"},"title":{"fr":"Novi Sad devient capitale européenne de la culture"}}
 }}

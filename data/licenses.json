@@ -116,6 +116,7 @@
     {
       "license": "CC BY",
       "sourceIds": [
+        "geoadria-donau-kroatien-serbien",
         "sereno-2008-gobero"
       ]
     },
@@ -302,6 +303,7 @@
         "crevecoeur-2021-jebel-sahaba",
         "depaermentier-2026-hirs-polen",
         "dunbar-2017-oruanui",
+        "eu-novi-sad-2022",
         "fregel-2019-kanarieoarna",
         "fuller-2021-pearl-millet",
         "gowan-2019-paleomist-data",
@@ -377,6 +379,7 @@
         "ucdp-brd-261",
         "ucdp-prio-acd-261",
         "vijande-vila-2026-trafalgar",
+        "vinca-belo-brdo-slut",
         "wilken-2024-rungholt",
         "wilmes-2023-tidvatten-rutnat",
         "wurster-2021-girraween",
@@ -4286,6 +4289,7 @@
         "wd-balhae",
         "wd-bangladesh",
         "wd-belgian-congo",
+        "wd-belgrad",
         "wd-billund",
         "wd-bjorkebaten",
         "wd-bjorketorpsstenen",
@@ -4484,6 +4488,7 @@
         "wd-northern-yuan",
         "wd-northumbria",
         "wd-norway",
+        "wd-novi-sad",
         "wd-novokorsunskaja",
         "wd-nykoping",
         "wd-nykopings-gastabud",
@@ -4629,6 +4634,7 @@
         "wd-venus-of-moravany",
         "wd-vietnam",
         "wd-vijayanagara-empire",
+        "wd-vinca-belo-brdo",
         "wd-vordingborg",
         "wd-wadai",
         "wd-weimar-republic",

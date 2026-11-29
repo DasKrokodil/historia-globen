@@ -30,6 +30,10 @@ Regeln (Rikards beslut 2026-11-03 på #556, se [beslut/2026-11-03-omstridda-gran
 | 15. Södra Kurilerna (Kunashir, Iturup, Shikotan, Habomai) | Ingen uttalad hållning hittad på de sidor som öppnats (2026-11-28) | Inte kontrollerat | inget ännu (`japan`, landskort) | Japans kontur ur Natural Earth utan öarna, med not (#1267) |
 | 16. Dokdo/Takeshima | Ingen uttalad hållning hittad på de sidor som öppnats (2026-11-28) | Inte kontrollerat | inget ännu (`japan`, landskort) | Japans kontur ur Natural Earth utan klipporna, med not (#1267) |
 
+### Landskortet för Serbien – Donausträckan mot Kroatien
+
+DasKrokodil beslutade 2026-11-29 att kartan följer Cliopatrias linje längs Donau mellan den ungerska gränsen och Ilok. Kartnoten förklarar att gränsen är omstridd. Platskortets övriga kontur kommer från Natural Earth. Fall 8 ovan gäller Kosovo. [Beslutet i #1836](https://github.com/DasKrokodil/historia-globen/issues/1836#issuecomment-7251760297) · [Vukosav och Matijević om sträckans utbredning](https://hrcak.srce.hr/file/362479) · [Cliopatria v0.2.1](https://zenodo.org/records/23128623). Källorna kontrollerades 2026-11-29.
+
 ## Fallen ett och ett
 
 ### 1. Krim och Sevastopol
