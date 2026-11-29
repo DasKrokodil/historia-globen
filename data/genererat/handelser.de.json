@@ -1283,6 +1283,7 @@
 "bron-over-drina-i-visegrad":{"place":{"de":"Višegrad"},"title":{"de":"Eine Steinbrücke über die Drina in Višegrad"}},
 "jamtland-blir-svenskt":{"place":{"de":"Jämtland (Frieden bei Brömsebro geschlossen)"},"title":{"de":"Jämtland wird schwedisch"}},
 "storsjoodjuret-forsta-omnamnandet":{"place":{"de":"Storsjön, Jämtland"},"title":{"de":"Storsjöodjuret wird erstmals erwähnt"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
+"florentinerkodexen-blir-klar-1569":{"place":{"de":"Tlatelolco, Mexiko-Stadt (der Punkt ist die Stadt)"},"title":{"de":"Der Florentiner Kodex über die Welt der Nahua"},"note":{"title":{"de":"Die Quelle weicht ab"}}},
 "grundlagen-i-cadiz":{"place":{"de":"Cádiz, Spanien"},"title":{"de":"Die Verfassung von Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"de":"Lima"},"title":{"de":"Perus Unabhängigkeit wird ausgerufen"}},
 "forsta-opiumkriget":{"place":{"de":"Küste Chinas von der Perlflussmündung bis zum Jangtse (begann bei Kowloon, im heutigen Hongkong)"},"title":{"de":"Erster Opiumkrieg"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
@@ -1543,6 +1544,7 @@
 "borgholms-slott-brinner":{"place":{"de":"Borgholm, Öland"},"title":{"de":"Schloss Borgholm wird nach einem Brand zur Ruine"}},
 "hawaiianska-forbjuds-som-undervisningssprak":{"place":{"de":"Honolulu, Hawaii (das Gesetz galt für ganz Hawaii)"},"title":{"de":"Englisch wird einzige Unterrichtssprache auf Hawaii"},"note":{"title":{"de":"Zu den Quellen"}}},
 "mittbanan-nar-trondheim":{"place":{"de":"Storlien, Jämtland"},"title":{"de":"Die Eisenbahn erreicht Trondheim über Storlien"}},
+"konstitutionen-1857":{"place":{"de":"Mexiko (die Quelle nennt keine Stadt)"},"title":{"de":"Die Verfassung von 1857"},"note":{"title":{"de":"Die Quelle weicht ab"}}},
 "muhammad-ali-blir-wali-i-egypten-1805":{"place":{"de":"Ägypten (die Quelle nennt keine Stadt)"},"title":{"de":"Muhammad Ali wird Wali von Ägypten"}},
 "white-australia-politiken":{"place":{"de":"Ganz Australien (Einwanderungsrecht)"},"title":{"de":"Die White-Australia-Politik: Gesetz 1901, Abbau bis 1973"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "kvinnor-far-rostratt-1902":{"place":{"de":"Ganz Australien (Bundesgesetz)"},"title":{"de":"Australische Frauen erhalten das Wahlrecht, die Aborigines nicht"}},
@@ -1950,6 +1952,8 @@
 "olandsbron-invigs":{"place":{"de":"Färjestaden, Öland (Brückenkopf bei Möllstorp)"},"title":{"de":"Die Ölandbrücke wird eröffnet"},"note":{"title":{"de":"Zum Punkt"}}},
 "ned-maddrell-dor":{"place":{"de":"Cregneash, Süd-Isle-of-Man"},"title":{"de":"Ned Maddrell stirbt, Manx lebt weiter"},"note":{"title":{"de":"Zum „letzten Sprecher“ und zum Ort"}}},
 "alpina-skid-vm-i-are-1954":{"place":{"de":"Åre, Jämtland"},"title":{"de":"Alpine Ski-Weltmeisterschaften in Åre"}},
+"kvinnor-far-rosta-i-mexiko-1953":{"place":{"de":"Mexiko (die Quelle nennt keine Stadt)"},"title":{"de":"Frauen erhalten das Wahlrecht in ganz Mexiko"},"note":{"title":{"de":"Zum Datum"}}},
+"olympiska-spelen-i-mexico-city-1968":{"place":{"de":"Mexiko-Stadt, Mexiko"},"title":{"de":"Die Olympischen Sommerspiele in Mexiko-Stadt"}},
 "egyptiska-revolutionen-1952":{"place":{"de":"Ägypten (die Quelle nennt keine Stadt)"},"title":{"de":"Die Freien Offiziere stürzen König Faruk"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"de":"Cusco und Machu Picchu, Region Cusco"},"title":{"de":"Cusco und Machu Picchu werden Welterbe"}},
 "uluru-aterlamnas-1985":{"place":{"de":"Uluru–Kata Tjuta, Northern Territory"},"title":{"de":"Uluru wird den Anangu zurückgegeben"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
@@ -2139,5 +2143,8 @@
 "vjetrenica-blir-varldsarv":{"place":{"de":"Vjetrenica"},"title":{"de":"Die Höhle Vjetrenica wird Welterbe"}},
 "gaaltije-i-ostersund":{"place":{"de":"Östersund (südsamisch Staare), Jämtland"},"title":{"de":"Das südsamische Kulturzentrum Gaaltije wird eingeweiht"}},
 "novi-sad-europeisk-kulturhuvudstad":{"place":{"de":"Novi Sad, Serbien"},"title":{"de":"Novi Sad wird Kulturhauptstadt Europas"}},
+"jordbavningen-i-mexico-city-1985":{"place":{"de":"Mexiko-Stadt, Mexiko (das Epizentrum lag vor der Küste von Michoacán)"},"title":{"de":"Das Erdbeben von Mexiko-Stadt"}},
+"zapatistupproret-1994":{"place":{"de":"San Cristóbal de las Casas und andere Orte in Chiapas, Mexiko"},"title":{"de":"Der Zapatisten-Aufstand in Chiapas"}},
+"presidentvalet-i-mexiko-2000":{"place":{"de":"Mexiko (die Quelle nennt keine Stadt)"},"title":{"de":"Die Präsidentschaftswahl 2000 beendet die Herrschaft der PRI"}},
 "egyptiska-revolutionen-2011":{"place":{"de":"Tahrir-Platz, Kairo, Ägypten"},"title":{"de":"Der Volksaufstand gegen Mubarak"}}
 }}
