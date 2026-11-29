@@ -3115,12 +3115,16 @@
       "label": {
        "sv": "Huvudstäder",
        "en": "Capitals",
-       "es": "Capitales"
+       "es": "Capitales",
+       "de": "Hauptstädte",
+       "fr": "Capitales"
       },
       "text": {
-       "sv": "Avarga (1206–1235) och Karakorum (1235–1271). Yuandynastin styrde från Dadu, dagens Peking.",
-       "en": "Avarga (1206–1235) and Karakorum (1235–1271). The Yuan dynasty ruled from Dadu, present-day Beijing.",
-       "es": "Avarga (1206–1235) y Karakórum (1235–1271). La dinastía Yuan gobernó desde Dadu, la actual Pekín."
+       "sv": "Avraga (1206–1235) och Karakorum (1235–1271). Yuandynastin styrde från Dadu, dagens Peking.",
+       "en": "Avarga (1206–1235) and Karakorum (1235–1271). The Yuan dynasty governed from Dadu, now Beijing.",
+       "es": "Avarga (1206–1235) y Karakórum (1235–1271). La dinastía Yuan gobernaba desde Dadu, hoy Pekín.",
+       "de": "Avarga (1206–1235) und Karakorum (1235–1271). Die Yuan-Dynastie regierte von Dadu aus, dem heutigen Peking.",
+       "fr": "Avarga (1206–1235) et Karakorum (1235–1271). La dynastie Yuan gouvernait depuis Dadu, aujourd’hui Pékin."
       }
      },
      {
@@ -3401,7 +3405,8 @@
     },
     "sources": [
      "wp-mongol-empire",
-     "wp-tug-banner"
+     "wp-tug-banner",
+     "wikidata"
     ],
     "review": "source-checked"
    },
@@ -3411,7 +3416,9 @@
      "name": {
       "sv": "Avraga",
       "en": "Avarga",
-      "es": "Avarga"
+      "es": "Avarga",
+      "de": "Avarga",
+      "fr": "Avarga"
      },
      "wikidata": "Q4827751",
      "at": [
