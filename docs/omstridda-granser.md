@@ -29,6 +29,7 @@ Regeln (Rikards beslut 2026-11-03 på #556, se [beslut/2026-11-03-omstridda-gran
 | 14. Östtimor | Indonesiens ockupation 1975 erkändes aldrig av Sverige; självständigt 2002 | Indonesien 1976–2005, egen stat från 2006 | `indonesien`, `osttimor` | **Gjort 2026-11-06:** utan stat 1976–2001, Östtimor från 2002, med not |
 | 15. Södra Kurilerna (Kunashir, Iturup, Shikotan, Habomai) | Ingen uttalad hållning hittad på de sidor som öppnats (2026-11-28) | Inte kontrollerat | inget ännu (`japan`, landskort) | Japans kontur ur Natural Earth utan öarna, med not (#1267) |
 | 16. Dokdo/Takeshima | Ingen uttalad hållning hittad på de sidor som öppnats (2026-11-28) | Inte kontrollerat | inget ännu (`japan`, landskort) | Japans kontur ur Natural Earth utan klipporna, med not (#1267) |
+| 17. Halaib-triangeln och Bir Tawil (Egypten, Sudan) | Ingen uttalad hållning hittad: UD:s sida på regeringen.se gick inte att öppna (403) 2026-11-29 | Inte kontrollerat | inget ännu (`egypten`, landskort) | Egyptens kontur ur Natural Earth (Halaib hos Egypten, Bir Tawil hos Sudan), med öppen not; **fråga till DasKrokodil** (#2524) |
 
 ### Landskortet för Serbien – Donausträckan mot Kroatien
 
