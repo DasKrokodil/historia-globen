@@ -48,6 +48,14 @@ Cliopatria skriver N f.Kr. som `-N`, inte som astronomiskt år. README:n på [Gi
 
 `tools/cliopatria_ar.py` räknar därför om vid läsningen: `-N` blir `1 - N`, år 0 och år efter Kristus är oförändrade. Det används av `tools/riken.py`, `tools/religioner.py`, `tools/religioner_riken.py` och `tools/tackning_riken.py`. Före #1989 lästes talen som astronomiska år, så alla riken före år 0 låg ett år för tidigt (Egyptens gamla rike visades från 2501 f.Kr. i stället för 2500 f.Kr.). Beslut: [docs/beslut/2026-11-20-cliopatria-artalskonvention-1989.md](beslut/2026-11-20-cliopatria-artalskonvention-1989.md).
 
+### Bildstilarnas tidsspann i `data/styles.json` (#2489, kontrollerat 2026-11-29)
+
+Spannet (`from`–`to`) för en regional bildstil ska gå att belägga i en öppnad källa. Utfallet för de tre västafrikanska stilarna från #2441:
+
+- **Yoruba (1000–1899):** Ogundiran i *African Studies Review* ([källan](https://www.cambridge.org/core/journals/african-studies-review/article/mosaic-of-yoruba-ontology-and-materiality-of-pleasure-since-ad-1000/3B9C6340E2B0286F64F350C58220BA7B)) skriver att glaspärlor tillverkades i Ife "ca. AD 1000–1400" och att pärlorna användes "in the ninth through the early fifteenth centuries". Efter det säger källan bara att "related traditions" fortsatte "in the seventeenth through the nineteenth centuries", alltså inte uttryckligen glaspärlor. **Starten 1000 är belagd. Slutåret 1899 är vårt eget val** (slutet av 1800-talet, så att stilen också täcker Oyo); det står inte i källan. Det tidigare slutåret 1826 stod inte heller där. Stilen är en ram för bilder, inget påstående om att glaspärlor tillverkades hela tiden.
+- **Sahel (1280–1899):** Siriman och Wang ([källan](https://www.scirp.org/html/6-1150529_107535.htm)) anger Djennés första moské till **1238** på ett ställe och Koi Komboros omvändelse och moské till **1280** på ett annat; källan är alltså oense med sig själv. Vi behåller 1280 eftersom det är det årtal som källan kopplar till moskén och omvändelsen, men 1238 är lika belagt. Källan nämner 1896 (restaurering) och 1906–1907 (dagens moské) men säger inget om hur länge lerarkitekturen varade, och inget "1900". **Slutåret 1899 är en ramavgränsning (som de andra stilarna), inte ett belägg.**
+- **Akan (1500–1899):** The Mets öppna API (`collectionapi.metmuseum.org/public/collection/v1/objects/<id>`; själva museisidorna svarar 429) ger objekt 317676 "16th–17th century" och 317673 "18th–19th century", båda "Akan peoples" (landet står som Côte d'Ivoire). Spannet bärs av de två posterna, men det är bara två föremål; det är en bildstil, inte ett påstående om guldvikternas kronologi.
+
 ### Källor som går att nå från molnmiljön
 
 Molnmiljöns nätverk släpper bara fram vissa sajter. Läget 2026-10-29 (#143):
