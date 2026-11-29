@@ -422,3 +422,5 @@ Krim rättades först, som Rikard bad om.
 ## Olivenza/Olivença vid Spaniens gräns mot Portugal (#1828)
 
 Rikard godkände 2026-11-29 att Spaniens landskort följer Cliopatrias gräns vid Olivenza/Olivença. Både Spanien och Portugal i Cliopatrias senaste kartår (2024) placerar orten på den spanska sidan. Noten på landskortet anger att Spanien förvaltar området och att Portugal inte erkänner spansk suveränitet där. Vid kontrollen 2026-11-29 hittades ingen uttrycklig svensk hållning på regeringen.se. [Portugals parlament, underlaget för petition 579/XIII/4, avsnitt II](https://app.parlamento.pt/webutils/docs/doc.pdf?Inline=true&fich=b5b18d8e-0bc5-4c9a-a687-cee04f9db6a2.pdf&path=6148523063446f764c324679626d56304c334e706447567a4c31684a53556c4d5a5763765130394e4c7a4a44546b56445543394562324e31625756756447397a5547563061574e68627939694e5749784f4751345a533077596d4d314c54526a4f574574595459344e79316a5a5755774e4759355a474932595449756347526d)
+
+För Portugals landskort (#1829) godkände Rikard samma gräns och not som för Spanien. De båda landskorten använder samma gemensamma båge vid Olivenza/Olivença.
