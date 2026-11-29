@@ -1198,6 +1198,7 @@
 "borgholms-slott-brinner":{"place":{"fr":"Borgholm, Öland"},"title":{"fr":"Le château de Borgholm tombe en ruine après un incendie"}},
 "hawaiianska-forbjuds-som-undervisningssprak":{"place":{"fr":"Honolulu, Hawaï (la loi valait pour tout Hawaï)"},"title":{"fr":"L’anglais devient la seule langue d’enseignement à Hawaï"},"note":{"title":{"fr":"À propos des sources"}}},
 "mittbanan-nar-trondheim":{"place":{"fr":"Storlien, Jämtland"},"title":{"fr":"Le chemin de fer atteint Trondheim par Storlien"}},
+"muhammad-ali-blir-wali-i-egypten-1805":{"place":{"fr":"Égypte (la source n’indique pas de ville)"},"title":{"fr":"Méhémet Ali devient wali d’Égypte"}},
 "white-australia-politiken":{"place":{"fr":"Toute l'Australie (législation sur l'immigration)"},"title":{"fr":"La politique de l'Australie blanche : loi de 1901, démantelée vers 1973"},"note":{"title":{"fr":"Les sources divergent"}}},
 "kvinnor-far-rostratt-1902":{"place":{"fr":"Toute l'Australie (loi fédérale)"},"title":{"fr":"Les Australiennes obtiennent le droit de vote, mais pas les Aborigènes"}},
 "kiruna-grundas-1900":{"place":{"fr":"Kiruna, Suède"},"title":{"fr":"Fondation de Kiruna"},"note":{"title":{"fr":"À propos de la date"}}},
@@ -1423,6 +1424,7 @@
 "astrid-lindgren-fods":{"place":{"fr":"Näs, près de Vimmerby, Småland"},"title":{"fr":"Naissance d’Astrid Lindgren"}},
 "saab-flyttar-till-linkoping":{"place":{"fr":"Linköping, Östergötland"},"title":{"fr":"Saab s’installe à Linköping"}},
 "forsta-samiska-landsmotet-i-ostersund":{"place":{"fr":"Östersund (en same du Sud : Staare), Jämtland"},"title":{"fr":"La première assemblée nationale sami en Suède"},"note":{"title":{"fr":"Les sources divergent"}}},
+"nag-hammadi-biblioteket-hittas-1945":{"place":{"fr":"Près de Nag Hammadi, Haute-Égypte (le point est la ville)"},"title":{"fr":"La bibliothèque de Nag Hammadi est découverte"},"note":{"title":{"fr":"La source diverge"}}},
 "kvinnor-rostar-1946":{"place":{"fr":"Tout le Japon (élections à la Diète dans tout le pays)"},"title":{"fr":"Les Japonaises votent pour la première fois"},"note":{"title":{"fr":"Les sources divergent"}}},
 "japans-konstitution-1947":{"place":{"fr":"Tout le Japon (la constitution s'applique à tout le pays)"},"title":{"fr":"La nouvelle constitution du Japon entre en vigueur"}},
 "snowy-mountains-scheme-bors":{"place":{"fr":"Adaminaby, Nouvelle-Galles du Sud (travaux dans les Snowy Mountains)"},"title":{"fr":"Le Snowy Mountains Scheme démarre"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -1603,6 +1605,7 @@
 "olandsbron-invigs":{"place":{"fr":"Färjestaden, Öland (la tête de pont à Möllstorp)"},"title":{"fr":"Inauguration du pont d’Öland"},"note":{"title":{"fr":"À propos du point"}}},
 "ned-maddrell-dor":{"place":{"fr":"Cregneash, sud de l’île de Man"},"title":{"fr":"Ned Maddrell meurt, le mannois survit"},"note":{"title":{"fr":"À propos du « dernier locuteur » et du lieu"}}},
 "alpina-skid-vm-i-are-1954":{"place":{"fr":"Åre, Jämtland"},"title":{"fr":"Championnats du monde de ski alpin à Åre"}},
+"egyptiska-revolutionen-1952":{"place":{"fr":"Égypte (la source n’indique pas de ville)"},"title":{"fr":"Les Officiers libres renversent le roi Farouk"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"fr":"Cusco et Machu Picchu, région de Cusco"},"title":{"fr":"Cusco et Machu Picchu sont inscrits au patrimoine mondial"}},
 "uluru-aterlamnas-1985":{"place":{"fr":"Uluru–Kata Tjuta, Territoire du Nord"},"title":{"fr":"Uluru est restitué aux Anangu"},"note":{"title":{"fr":"Les sources divergent"}}},
 "sipan-graven-upptacks-1987":{"place":{"fr":"Huaca Rajada, près de Sipán, dans la vallée de Lambayeque"},"title":{"fr":"Les tombes de Sipán sont découvertes"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -1700,5 +1703,6 @@
 "stari-most-ateruppbyggd":{"place":{"fr":"Mostar"},"title":{"fr":"Reconstruction du Vieux Pont de Mostar"}},
 "vjetrenica-blir-varldsarv":{"place":{"fr":"Vjetrenica"},"title":{"fr":"La grotte de Vjetrenica entre au patrimoine mondial"}},
 "gaaltije-i-ostersund":{"place":{"fr":"Östersund (en same du Sud : Staare), Jämtland"},"title":{"fr":"Inauguration du centre culturel same du Sud Gaaltije"}},
-"novi-sad-europeisk-kulturhuvudstad":{"place":{"fr":"Novi Sad, Serbie"},"title":{"fr":"Novi Sad devient capitale européenne de la culture"}}
+"novi-sad-europeisk-kulturhuvudstad":{"place":{"fr":"Novi Sad, Serbie"},"title":{"fr":"Novi Sad devient capitale européenne de la culture"}},
+"egyptiska-revolutionen-2011":{"place":{"fr":"Place Tahrir, Le Caire, Égypte"},"title":{"fr":"Le soulèvement contre Moubarak"}}
 }}
