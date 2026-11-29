@@ -386,6 +386,7 @@
   "place.emptyYear": "In diesem Jahr gibt es am Ort keine Ereignisse.",
   "place.emptyYearNext": "In diesem Jahr gibt es am Ort keine Ereignisse. Als Nächstes: {next}.",
   "place.unavailable": "Der Ort ist nicht verfügbar. Wählen Sie unter „Suchen und folgen“ einen anderen Ort.",
+  "place.loadError": "Der Ort konnte nicht geladen werden. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   "place.huntImpossible": "Der Ort hat um das Jahr des Auftrags Ereignisse aus zu wenigen Kontinenten. Um die Jagd fortzusetzen, muss das Folgen des Ortes beendet werden.",
   "place.flatMap": "Auf der Karte zeigen",
   "place.regionMap": "Auf der Karte zeigen",

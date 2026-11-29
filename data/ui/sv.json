@@ -151,6 +151,7 @@
   "place.emptyYear": "Inga händelser på platsen det här året.",
   "place.emptyYearNext": "Inga händelser på platsen det här året. Nästa: {next}.",
   "place.unavailable": "Platsen är inte tillgänglig. Välj en annan plats i Sök och följ.",
+  "place.loadError": "Platsen kunde inte hämtas. Kontrollera anslutningen och försök igen.",
   "place.huntImpossible": "Platsen har händelser från för få världsdelar kring uppdragets år. Sluta följa platsen om du vill fortsätta jakten.",
   "place.flatMap": "Visa på kartan",
   "place.regionMap": "Visa på kartan",

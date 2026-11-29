@@ -386,6 +386,7 @@
   "place.emptyYear": "No events in the place this year.",
   "place.emptyYearNext": "No events in the place this year. Next: {next}.",
   "place.unavailable": "The place is not available. Choose another place in Search and follow.",
+  "place.loadError": "The place could not be loaded. Check your connection and try again.",
   "place.huntImpossible": "The place has events from too few continents around the year of this hunt. To continue the hunt, the place must no longer be followed.",
   "place.flatMap": "Show on map",
   "place.regionMap": "Show on map",

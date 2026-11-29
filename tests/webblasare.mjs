@@ -7936,6 +7936,26 @@ async function run(browser, vp) {
       return 'Dela ger platsen vid slutåret utan y2; Bakåt går till intervallet och Framåt till platsen; y2 och f=place i samma länk ger platsen vid y';
     } finally { await tctx.close(); }
   });
+  // #2491: går platserna inte att hämta (nätverksfel) säger länken det och inte att platsen saknas; en ny öppning av länken försöker igen
+  await check('platsens adress: ett nätverksfel vid laddning av platserna ger besked om det, och länken fungerar när nätet är tillbaka (#2491)', async () => {
+    const { tp, tctx, errs, aw } = await placeAddrPage();
+    try {
+      await tp.route('**/data/platser.json', r => r.abort());
+      await addrOpen(aw, tp, `${BASE}?ny=pbesked3#y=1000&f=place:gronland`);
+      await tp.waitForFunction(() => {
+        const notice = document.getElementById('focus-notice');
+        return !notice.hidden && /^Platsen kunde inte hämtas\./.test(notice.textContent);
+      }, null, { timeout: T.step });
+      const failed = await viewNow(tp);
+      if (/inte tillgänglig/.test(failed.notice ?? '') || failed.focus || failed.card) throw new Error(`fel besked eller läge vid nätverksfel: ${JSON.stringify(failed)}`);
+      await tp.unroute('**/data/platser.json');
+      await addrOpen(aw, tp, `${BASE}?ny=pbesked4#y=1000&f=place:gronland`);
+      await focusIs(tp, /Grönland/);
+      // Ett besked från ett nätverksfel får inte bli kvar när platsen laddas
+      if (!(await tp.locator('#focus-notice').isHidden())) throw new Error('beskedet låg kvar efter att platsen laddats');
+      return 'platserna går inte att hämta: "Platsen kunde inte hämtas"; när nätet är tillbaka öppnas länken';
+    } finally { await tctx.close(); }
+  });
   await check('platsens adress: en plats som saknas eller är utkast ger ett lugnt besked (#1162)', async () => {
     const { tp, tctx, errs, aw } = await placeAddrPage();
     try {
