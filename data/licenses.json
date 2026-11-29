@@ -991,6 +991,7 @@
         "wp-almohad-caliphate",
         "wp-almoravid-dynasty",
         "wp-alodia",
+        "wp-alpine-wsc-1954",
         "wp-alsace-lorraine",
         "wp-altai-flood",
         "wp-althing",
@@ -1295,6 +1296,7 @@
         "wp-bringing-them-home",
         "wp-british-empire",
         "wp-broad-street-cholera-1854",
+        "wp-bromsebro-1645",
         "wp-bronze-head-ife",
         "wp-broom-bridge",
         "wp-brushed-pottery",
@@ -1731,6 +1733,7 @@
         "wp-en-tresticklan",
         "wp-en-trundholm-sun-chariot",
         "wp-en-vasa-ship",
+        "wp-en-vastgotalagen",
         "wp-encomienda",
         "wp-encyclopedie",
         "wp-end-of-han",
@@ -3571,7 +3574,9 @@
         "wp-stone-town",
         "wp-stonehenge",
         "wp-storegga-slide",
+        "wp-storlien-station",
         "wp-storming-of-the-bastille",
+        "wp-storsjoodjuret",
         "wp-storting-building",
         "wp-stratford",
         "wp-su-song",
@@ -3610,7 +3615,9 @@
         "wp-sv-bohuslan",
         "wp-sv-bohuslans-historia",
         "wp-sv-bolidengruvan",
+        "wp-sv-boras",
         "wp-sv-borgholms-slottsruin",
+        "wp-sv-bromsebro",
         "wp-sv-carl-von-linne",
         "wp-sv-celsiusskalan",
         "wp-sv-dackefejden",
@@ -3632,6 +3639,7 @@
         "wp-sv-forvaltningsomradet-for-meankieli",
         "wp-sv-freden-i-roskilde",
         "wp-sv-frosostenen",
+        "wp-sv-gaaltije",
         "wp-sv-galtstroms-bruk",
         "wp-sv-gammelstads-kyrkstad",
         "wp-sv-garphyttan",
@@ -3683,6 +3691,7 @@
         "wp-sv-kvarntorp",
         "wp-sv-kvarntorpshogen",
         "wp-sv-kvinnlig-rostratt",
+        "wp-sv-lacko-slott",
         "wp-sv-laponia",
         "wp-sv-lapphyttan",
         "wp-sv-lappland",
@@ -3692,6 +3701,7 @@
         "wp-sv-malmbanan",
         "wp-sv-meankieli",
         "wp-sv-medelpad",
+        "wp-sv-mittbanan",
         "wp-sv-motala-verkstad",
         "wp-sv-munktells",
         "wp-sv-narke",
@@ -3734,6 +3744,7 @@
         "wp-sv-sala-silvergruva",
         "wp-sv-saltsjobadsavtalet",
         "wp-sv-sametinget-sverige",
+        "wp-sv-samiska-landsmotet-1918",
         "wp-sv-saudiarabiens-historia",
         "wp-sv-siam",
         "wp-sv-sigurdsristningen",
@@ -3743,8 +3754,11 @@
         "wp-sv-skanes-historia",
         "wp-sv-skansen-hultet",
         "wp-sv-skanska-generalguvernementet",
+        "wp-sv-skara",
+        "wp-sv-skara-stift",
         "wp-sv-skedemosse",
         "wp-sv-skogsfinnar",
+        "wp-sv-slaget-vid-asle",
         "wp-sv-slaget-vid-halmstad",
         "wp-sv-slaget-vid-kvistrum",
         "wp-sv-slaget-vid-savar",
@@ -3760,6 +3774,7 @@
         "wp-sv-statskuppen-1809",
         "wp-sv-stockholms-historia",
         "wp-sv-stora-stoten",
+        "wp-sv-storsjoodjuret",
         "wp-sv-sundsvall",
         "wp-sv-sundsvallsbranden",
         "wp-sv-sundsvallsstrejken",
@@ -3769,6 +3784,8 @@
         "wp-sv-tjornbron",
         "wp-sv-tornedalingar",
         "wp-sv-tresticklan",
+        "wp-sv-trollhattan",
+        "wp-sv-trollhatte-kanal",
         "wp-sv-tunadal",
         "wp-sv-tureholms-slott",
         "wp-sv-tureholmsskatten",
@@ -3787,6 +3804,7 @@
         "wp-sv-vasterbotten",
         "wp-sv-vastergotland",
         "wp-sv-vasterljungs-socken",
+        "wp-sv-vastgotalagen",
         "wp-sv-vastmanland",
         "wp-sv-vaxjo-stift",
         "wp-sv-verginasolen",
@@ -4538,6 +4556,7 @@
         "wd-sistine-chapel-ceiling",
         "wd-skansen-hultet",
         "wd-skuleberget",
+        "wd-slaget-vid-asle",
         "wd-slaget-vid-dybbol",
         "wd-slaget-vid-halmstad",
         "wd-slaget-vid-kvistrum",
@@ -4737,6 +4756,12 @@
       "license": "Ingen CC-licens angiven: länkad källa, ingen text kopierad",
       "sourceIds": [
         "rumold-2016-potato"
+      ]
+    },
+    {
+      "license": "Ingen licens angiven (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "sametinget-promemoria-n-2021-02"
       ]
     },
     {
@@ -6217,6 +6242,12 @@
       ]
     },
     {
+      "license": "© Cambridge University Press (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "polar-record-swedish-lapps"
+      ]
+    },
+    {
       "license": "© EBSCO (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "ebsco-yeha"
@@ -6231,6 +6262,13 @@
         "un-stockholm-1972",
         "unfccc-convention-text",
         "unfccc-kyoto-protocol-text"
+      ]
+    },
+    {
+      "license": "© Gaaltije, ingen licens angiven (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "gaaltije-om-oss",
+        "gaaltije-samer-i-staare"
       ]
     },
     {
@@ -6357,6 +6395,18 @@
       ]
     },
     {
+      "license": "© Läckö Slott (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "lacko-slott-historia"
+      ]
+    },
+    {
+      "license": "© Länsstyrelsen (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "lansstyrelsen-ostersunds-centralstation"
+      ]
+    },
+    {
       "license": "© Mount Vernon Ladies Association (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "mountvernon-wooden-teeth"
@@ -6445,6 +6495,7 @@
         "snl-angermanland",
         "snl-blekinge",
         "snl-bohuslan",
+        "snl-boras",
         "snl-dalarna",
         "snl-dalsland",
         "snl-gastrikland",
@@ -6474,12 +6525,19 @@
         "snl-sodermanland",
         "snl-sundsvall",
         "snl-takern",
+        "snl-trollhatte-kanal",
         "snl-umea",
         "snl-uppland",
         "snl-vadstena",
         "snl-varberg",
         "snl-vasterbotten",
         "snl-vastergotland"
+      ]
+    },
+    {
+      "license": "© Svenska kyrkan (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "svenskakyrkan-skara-stift-grundades"
       ]
     },
     {
