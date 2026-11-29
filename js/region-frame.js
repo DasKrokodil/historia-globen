@@ -29,6 +29,15 @@ export function regionEligible(bounds) {
 }
 
 /**
+ * Öppnas platsens karta av sig själv när man börjar följa platsen (#2514)? Bara landskap som får den (högst REGION_MAX_DEG på marken);
+ * länder (Danmark, Sverige, Aotearoa, Grönland) och större platser behåller sitt beteende, med knappen i kortet och fokusraden.
+ * type är platsens `type` i data/platser.json, bounds det som placeBounds ger.
+ */
+export function autoOpensRegion(type, bounds) {
+  return type === 'landskap' && !!bounds && regionEligible(bounds);
+}
+
+/**
  * Ramen för regionvyn. view = { w, h }: kartans yta i skärmpixlar. free = { x, y, w, h }: den fria delen av ytan (inte täckt av
  * kortet, arket, fokusraden eller regionvyns ruta), i samma pixlar. Platsen fyller `fill` av den fria ytan i den led som tar
  * slut först och hamnar mitt i den.

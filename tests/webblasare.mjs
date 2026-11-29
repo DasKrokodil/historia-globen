@@ -5608,6 +5608,106 @@ async function run(browser, vp) {
     await pg.keyboard.press('Enter');
     await regionOn(pg, id);
   };
+  // #2514: ett landskap som får platsens karta öppnar den av sig själv när man börjar följa det, och fokusraden har en genväg dit och tillbaka.
+  // Sverige (ett land) öppnar ingen vy. En adress (f=place:<id>) öppnar ingen vy heller: länken sätter kameran själv efteråt och kan inte
+  // säga att vyn ska vara öppen. På en yta som är för liten (640 × 360, liggande telefon) faller det tillbaka till Platt vy, med besked.
+  await check('landskap öppnar platsens karta av sig själva, genvägen i fokusraden tar dit och tillbaka, och Sverige och adressen öppnar ingen vy (#2514)', async () => {
+    const sv = JSON.parse(fs.readFileSync(new URL('../data/ui/sv.json', import.meta.url), 'utf8'));
+    const { tp, tctx, errs } = await touchPage(vp);
+    const regionIs = () => tp.evaluate(() => { const d = document.getElementById('flat-view').dataset; return !document.getElementById('flat-view').hidden && d.region ? d.region : ''; });
+    const status = () => tp.textContent('#screen-reader-status');
+    const shortcut = () => tp.evaluate(() => { const b = document.getElementById('focus-region'); return { shown: !b.hidden && b.getClientRects().length > 0, text: b.textContent, label: b.getAttribute('aria-label') }; });
+    const waitRegion = (id, timeout = T.step) => tp.waitForFunction(x => { const d = document.getElementById('flat-view').dataset; return !document.getElementById('flat-view').hidden && d.region === x && !!d.regionSharp; }, id, { timeout });
+    const follow = async id => {
+      if (await tp.isHidden('#btn-focus') && await tp.isVisible('#more-toggle')) await tp.click('#more-toggle');
+      if (await tp.isHidden('#btn-focus') && await tp.isVisible('#btn-more')) await tp.click('#btn-more');
+      if (!(await tp.locator('#focus-menu').isVisible())) await tp.click('#btn-focus');
+      await tp.click('#focus-menu [data-tab="Platser"]');
+      await tp.locator('#focus-menu [data-key="place:danmark"]').waitFor({ state: 'visible', timeout: T.step });
+      const kids = tp.locator('#focus-menu [data-node="c:sverige:landskap"]');
+      if (id !== 'sverige' && (await kids.getAttribute('aria-expanded')) === 'false') await kids.click();
+      await tp.locator(`#focus-menu [data-key="place:${id}"]`).click();
+    };
+    const leaveFocus = async () => { await tp.click('#focus-exit'); await tp.waitForSelector('#focus-bar', { state: 'hidden', timeout: T.step }); };
+    try {
+      await tp.goto(`${BASE}?ny=2514#y=1680`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      // 1. Blekinge: vyn öppnas av sig själv, statusraden säger vad som hände och hur man går tillbaka, fokus på Lämna platsens karta
+      await follow('blekinge');
+      await waitRegion('blekinge');
+      await regionSettled(tp);
+      const said = await status();
+      if (!said.startsWith(sv['regionView.shown'].split('{')[0].replace(/\s+$/, '')) || !/Blekinge/.test(said) || !/Lämna platsens karta/.test(said)) throw new Error(`statusraden säger inte att platsens karta öppnades: "${said}"`);
+      if ((await tp.evaluate(() => document.activeElement?.id)) !== 'flat-region-back') throw new Error('fokus ligger inte på Lämna platsens karta');
+      const wide = vp.width > 760;
+      let sc = await shortcut();
+      if (!sc.shown || sc.text !== sv['focus.placeMapBackGlobe']) throw new Error(`genvägen i fokusraden säger inte Tillbaka till globen medan vyn är öppen: ${JSON.stringify(sc)}`);
+      // 2. Genvägen lämnar vyn: globen är tillbaka, statusraden säger det, fokus står kvar på genvägen som nu öppnar vyn igen
+      await tp.click('#focus-region');
+      await tp.waitForFunction(() => !document.getElementById('app').classList.contains('region-view'), null, { timeout: T.step });
+      if (await regionIs()) throw new Error('vyn är kvar efter genvägen');
+      if (!/Platsens karta är stängd\. Tillbaka till globen\./.test(await status())) throw new Error(`statusraden säger inte att globen är tillbaka: "${await status()}"`);
+      if ((await tp.evaluate(() => document.activeElement?.id)) !== 'focus-region') throw new Error('fokus gick inte kvar på genvägen');
+      sc = await shortcut();
+      if (sc.text !== sv['focus.placeMap'] || !/Blekinge/.test(sc.label)) throw new Error(`genvägen säger inte Platsens karta med platsens namn: ${JSON.stringify(sc)}`);
+      await tp.click('#focus-region');
+      await waitRegion('blekinge');
+      // 3. Escape lämnar vyn som förut (först det som ligger ovanpå, till exempel kortet), och genvägen står kvar
+      for (let i = 0; i < 3 && await regionIs(); i++) { await tp.keyboard.press('Escape'); await tp.waitForTimeout(500); }
+      if (await regionIs()) throw new Error('Escape lämnade inte vyn');
+      if (!(await shortcut()).shown) throw new Error('genvägen försvann när vyn lämnades med Escape');
+      // 4. Ett annat landskap öppnar sin egen vy
+      await leaveFocus();
+      await follow('skane');
+      await waitRegion('skane');
+      // 5. Sverige är ett land: ingen vy öppnas, ingen genväg visas, och globen står kvar
+      await leaveFocus();
+      await follow('sverige');
+      await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(1500);
+      if (await regionIs() || await tp.evaluate(() => document.getElementById('app').classList.contains('region-view'))) throw new Error('Sverige öppnade en vy av sig själv');
+      if ((await shortcut()).shown) throw new Error('Sverige har en genväg till platsens karta');
+      await leaveFocus();
+      // 6. En delad länk till ett landskap ger Fokus på globen som förut (ingen vy), men genvägen finns
+      await tp.goto(`${BASE}?ny=2514b#y=1680&f=place:blekinge`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(1500);
+      if (await regionIs()) throw new Error('en adress öppnade platsens karta');
+      if (!(await shortcut()).shown) throw new Error('genvägen saknas efter en adress till ett landskap');
+      // 7. Genvägen öppnar vyn också efter en adress
+      await tp.click('#focus-region');
+      await waitRegion('blekinge');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `${wide ? 'dator' : 'mobil'}: Blekinge och Skåne öppnar platsens karta, genvägen lämnar och öppnar den, Sverige och adressen öppnar ingen vy`;
+    } finally { await tctx.close(); }
+  });
+  await check('landskap på en låg liggande yta (640 × 360): platsens karta eller Platt vy med besked, aldrig halvvägs (#2514)', async () => {
+    const sv = JSON.parse(fs.readFileSync(new URL('../data/ui/sv.json', import.meta.url), 'utf8'));
+    const { tp, tctx, errs } = await touchPage({ width: 640, height: 360 });
+    try {
+      await tp.goto(`${BASE}?ny=2514c#y=1680`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (await tp.isHidden('#btn-focus') && await tp.isVisible('#more-toggle')) await tp.click('#more-toggle');
+      if (await tp.isHidden('#btn-focus') && await tp.isVisible('#btn-more')) await tp.click('#btn-more');
+      await tp.click('#btn-focus');
+      await tp.click('#focus-menu [data-tab="Platser"]');
+      await tp.locator('#focus-menu [data-key="place:danmark"]').waitFor({ state: 'visible', timeout: T.step });
+      const kids = tp.locator('#focus-menu [data-node="c:sverige:landskap"]');
+      if ((await kids.getAttribute('aria-expanded')) === 'false') await kids.click();
+      await tp.locator('#focus-menu [data-key="place:blekinge"]').click();
+      const expected = sv['place.flatShown'].replace('{place}', 'Blekinge');
+      // Vyn öppnas och faller tillbaka, eller ryms den på ytan: båda är rätt, men då ska den vara öppen och inte halvvägs
+      await tp.waitForFunction(() => { const d = document.getElementById('flat-view').dataset; return !document.getElementById('flat-view').hidden && (d.region || !document.getElementById('app').classList.contains('region-view')); }, null, { timeout: T.step });
+      await tp.waitForTimeout(1500);
+      const open = await tp.evaluate(() => !!document.getElementById('flat-view').dataset.region);
+      const said = await tp.textContent('#screen-reader-status');
+      if (!open && said !== expected) throw new Error(`vyn föll tillbaka men statusraden säger "${said}", inte "${expected}"`);
+      if (open && !/Platsens karta: Blekinge/.test(said)) throw new Error(`vyn är öppen men statusraden säger "${said}"`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return open ? '640 × 360: platsens karta ryms och är öppen' : '640 × 360: Platt vy med besked';
+    } finally { await tctx.close(); }
+  });
   // #1978: ett tryck på platsen man följer öppnar kortet utan nytt Fokus, också i regionvyn (där trycket förut bara fällde ihop markörerna
   // och aldrig nådde platsen), med mus och med finger (med finger efter klicket, annars tar klicket fokus från Stäng och träffar kortet som
   // just öppnades). Statusraden säger vilket kort som öppnades, fokus står på kortets rubrik (#1260), Enter öppnar kortet också, och ett tryck bredvid

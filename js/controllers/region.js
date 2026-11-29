@@ -15,12 +15,15 @@
 // Kartan visar bara det som har börjat vid årets tid, listan hela historien med samma nummer (#1786). Lista och karta hör ihop: en rad i fokus eller under musen markerar markören, en markerad markör ger raden en ram, och Escape
 // fäller först ihop en utfälld hög.
 //
+// Landskap öppnar platsens karta av sig själva när man börjar följa dem, och fokusraden har en genväg dit och tillbaka (#2514,
+// docs/beslut/2026-11-29-landskap-oppnar-platsens-karta-2509.md).
+//
 // Globflyget (#1644, steg 2): en stor plats (Aotearoa och Grönland; fler än 15 och högst 60 grader på marken, js/region-frame.js)
 // får regionvyn på globen i stället: globen flyger in med ett smalt synfält och lägger platsen mitt i den fria ytan (Globe.setRegion),
 // med samma ruta, markörer, bricka, högar, ortnamn, lista och vägar ut som i Platt vy (js/ui/globe-region.js). Sverige väntar på
 // DasKrokodils bedömning och ramas in i Platt vy som förut (beslut 2026-11-15).
 import { placeBounds } from '../place-geo.js';
-import { regionEligible, regionSize, freeArea, globeRegionEligible, globeFrame, MIN_FREE, hasRoom, regionButtonKey } from '../region-frame.js';
+import { regionEligible, regionSize, freeArea, globeRegionEligible, globeFrame, MIN_FREE, hasRoom, regionButtonKey, autoOpensRegion } from '../region-frame.js';
 import { GlobeRegion } from '../ui/globe-region.js';
 import { regionItems, startedBy } from '../region-markers.js';
 import { visibleEvents, flatAction } from '../focus/place.js';
@@ -446,6 +449,7 @@ export function createRegion(app) {
     $('app').classList.add('globe-region-view');
     const b = placeBounds(p), geom = p.boundary.geometry;
     globeView.open(p.id, b, geom);
+    syncShortcut();
     globe.markerGroup.visible = globe.arcGroup.visible = false; // händelsernas medaljer och bågarna: markörerna ersätter dem
     globe.setRegion(() => globeFrame(geom, b, globeFree()));
     const events = fill(p);
@@ -479,6 +483,7 @@ export function createRegion(app) {
     showChip(p, 'flat');
     foldCard('flat');
     flatMap.enterRegion(p.id, placeBounds(p), free);
+    syncShortcut();
     // I mobil fälls arket ihop strax efter; där avgörs storleken när det har skett
     if (!app.narrow.matches && !roomy()) { fallBack(p); return; }
     // Markörerna i listans ordning, och ortnamnen när filen har laddats (först nu, bara för den här platsen)
@@ -531,6 +536,7 @@ export function createRegion(app) {
     chips.flat.chip.hidden = chips.globe.chip.hidden = true;
     layerNote.hidden = true;
     $('app').classList.remove('region-view');
+    syncShortcut();
   }
   // Återställ i regionvyn ramar in platsen igen och säger det
   flatMap.onRegionReset = () => { if (place) say(ui('regionView.reset', { place: t(place.name) }), 'plats', { priority: 2, immediate: true }); };
@@ -558,6 +564,45 @@ export function createRegion(app) {
     for (const id of ['detail', 'focus-bar']) if ($(id)) ro.observe($(id));
     if (document.querySelector('.masthead')) ro.observe(document.querySelector('.masthead')); // årtalets ruta växer (#1644)
   }
+  // ---- genvägen i fokusraden (#2514) -------------------------------------------------------------------------------
+  // Fokusraden har en knapp till platsens karta när man följer en plats som får den (landskap och små länder, stora platser på
+  // globen), och när vyn är öppen en knapp tillbaka till vyn man kom från. Det är samma väg som knappen i platskortet (panel.onPlaceFlat),
+  // som syns bara när kortet är öppet. Knappen visas alltid för en plats som får vyn, hur mycket yta som finns: en knapp som kommer och går
+  // med ytan ändrar fokusradens höjd och därmed ytan. Är ytan för liten faller öppnandet tillbaka till Platt vy som förut (fallBack).
+  const shortcut = $('focus-region');
+  /** Platsen man följer, om den får platsens karta; annars null. */
+  const followedEligible = () => { const p = state.focus?.type === 'place' ? state.focus.place : null; return p && eligible(p) ? p : null; };
+  /** Knappen i fokusraden: text och namn för skärmläsare efter om vyn är öppen, och dold när platsen inte får vyn. */
+  function syncShortcut() {
+    if (!shortcut) return;
+    const p = followedEligible();
+    shortcut.hidden = !p;
+    if (!p) return;
+    const open = isOpen() && openId() === p.id;
+    const key = open ? (origin?.mode === 'globe' ? 'focus.placeMapBackGlobe' : 'focus.placeMapBackFlat') : 'focus.placeMap';
+    shortcut.textContent = ui(key);
+    shortcut.setAttribute('aria-label', open ? ui(key) : `${ui(key)}: ${t(p.name)}`);
+  }
+  shortcut?.addEventListener('click', () => {
+    if (isOpen()) { leave(); syncShortcut(); shortcut.focus({ preventScroll: true }); return; }
+    const p = followedEligible();
+    if (p) app.panel.onPlaceFlat?.(p); // som knappen i kortet: vyn öppnas och fokus läggs på Lämna platsens karta
+  });
+  /**
+   * Ett landskap som får platsens karta öppnar den när man börjar följa det (#2514, js/focus/place.js). Länder och större platser
+   * gör det inte (autoOpensRegion), och en adress gör det inte heller. Är ytan för liten faller vyn tillbaka till Platt vy som
+   * för knappen i kortet (fallBack), med samma besked på statusraden. Ger sant när öppnandet försöktes.
+   */
+  function autoOpen(p) {
+    if (!p?.boundary?.geometry || !autoOpensRegion(p.type, placeBounds(p)) || !app.panel.onPlaceFlat) return false;
+    // Arket i mobil sätter sitt läge till halvt när kortet har ritats (js/ui/sheet.js, MutationObserver, en mikrouppgift senare): vyn
+    // öppnas efter det, annars ligger arket kvar över kartan, regionvyn ryms inte och faller tillbaka till Platt vy. Fokus kan hinna ändras.
+    setTimeout(() => {
+      if (state.focus?.type === 'place' && state.focus.place?.id === p.id && !isOpen()) app.panel.onPlaceFlat(p);
+    }, 0);
+    return true;
+  }
+
   // Texten på knappen i platskortet följer fönstret (#1692): storleken ändras, telefonen vänds, arket eller fokusraden ändrar höjd, och
   // knapparna uppe eller tidsreglaget ändrar höjd (språk, tidsintervall). En gång per bildruta, och bara när kortet har en knapp.
   if (typeof ResizeObserver !== 'undefined') {
@@ -569,6 +614,7 @@ export function createRegion(app) {
 
   // Vyn hör till platsen man följer: slutar man följa den (eller följer något annat) lämnas den
   store.subscribe(({ type }) => {
+    if (type === 'focus') syncShortcut(); // genvägen i fokusraden (#2514) följer det man följer
     if ((type === 'year' || type === 'range') && isOpen()) { followYear(); return; }
     if (type !== 'focus' || !isOpen()) return;
     if (state.focus?.type !== 'place' || state.focus.place?.id !== openId()) {
@@ -603,5 +649,5 @@ export function createRegion(app) {
   /** Ett tryck på klotet bredvid knapparna i globens regionvy: solfjädern fälls ihop och markeringen tas bort (main.js). */
   const background = () => globeView.regionMarks.background();
 
-  return { eligible, onGlobe, enter, leave, rememberOrigin, background, buttonKey, refreshButton, get place() { return place; }, get globeOpen() { return where === 'globe' && globeView.region != null; } };
+  return { eligible, onGlobe, enter, leave, autoOpen, rememberOrigin, background, buttonKey, refreshButton, get place() { return place; }, get globeOpen() { return where === 'globe' && globeView.region != null; } };
 }
