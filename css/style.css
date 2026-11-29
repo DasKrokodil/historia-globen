@@ -1823,6 +1823,14 @@ details.used-by summary:hover { color: var(--parchment); }
 .moon-map { margin: 0; }
 .moon-frame { position: relative; aspect-ratio: 2 / 1; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--night); }
 .moon-img { display: block; width: 100%; height: 100%; }
+/* Låg liggande yta (telefon på sidan): rullytan är bara cirka 200 px hög och kartan (2:1) fick full bredd, så första synfältet visade bara
+   dess överkant. Kartan ligger i stället bredvid texten, så att hela kartan syns utan att rulla (#2491) */
+@media (orientation: landscape) and (max-height: 480px) {
+  .moon-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  .moon-body > .moon-map { grid-column: 1; grid-row: 1 / span 6; }
+  .moon-body > :not(.moon-map) { grid-column: 2; }
+  .moon-frame { width: min(100%, calc(2 * (100dvh - 228px))); } /* hela kartan ryms över Tillbaka-raden */
+}
 .moon-marker { position: absolute; box-sizing: border-box; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 2px solid var(--brass); border-radius: 50%; box-shadow: 0 0 0 2px var(--night), inset 0 0 0 2px var(--night); pointer-events: none; }
 .moon-marker::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--brass-light); }
 .moon-marker.moon-pulse { animation: moon-pulse .9s ease-out 2; }
@@ -1910,6 +1918,9 @@ details.used-by summary:hover { color: var(--parchment); }
 .pause-step:hover { background: var(--night-3); }
 .pause-note:has(.pause-step:not([hidden])) { border-radius: var(--r); }
 .pause-note:has(.pause-step:not([hidden])) .pause-go { min-height: 32px; }
+/* I Fokus står samma Fortsätt redan i fokusraden (#focus-action); pausrutan behöver då bara texten, så att knappen inte syns två
+   gånger och rutan inte skjuter ner tidsknapparna (#2491). Med Föregående/Nästa stopp (en resa) behåller pausrutan sin knapp. */
+.app:has(#focus-bar:not([hidden]) #focus-action:not([hidden])) .pause-note:not(:has(.pause-step:not([hidden]))) .pause-go { display: none; }
 @media (max-width: 760px) {
   .pause-step, .pause-note:has(.pause-step:not([hidden])) .pause-go { min-height: 44px; }
   /* Texten överst och knapparna på en rad under, lika breda, så att raden inte blir högre än två rader knappar (mätt vid 400 px) */

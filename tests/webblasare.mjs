@@ -7785,8 +7785,14 @@ async function run(browser, vp) {
       await b.tp.waitForFunction(() => !document.getElementById('focus-bar').hidden && /Andra världskriget/.test(document.getElementById('focus-title').textContent), null, { timeout: T.step });
       await enterSays(b.tp, /Enter öppnar ingen plats medan du följer något\. Välj ”Tillbaka till hela tiden” först\./, 'krig');
       if (!/Andra världskriget/.test(await b.tp.textContent('#focus-title'))) throw new Error('Enter ändrade vad som följs');
-      // Stäng tar bort raden, och en ny Enter visar den igen
-      await b.tp.click('#link-notice-close');
+      // Stäng tar bort raden, och en ny Enter visar den igen. Raden försvinner av sig själv efter 10 s (BUSY_NOTICE_MS); i en långsam körning
+      // kan den hinna det innan Stäng trycks, så den visas igen först (#2491, flaka i CI)
+      if (!(await b.tp.isVisible('#link-notice-card'))) {
+        await b.tp.focus('#globe-canvas');
+        await b.tp.keyboard.press('Enter');
+        await b.tp.waitForSelector('#link-notice-card', { state: 'visible', timeout: T.step });
+      }
+      await b.tp.click('#link-notice-close', { timeout: T.step });
       await b.tp.waitForSelector('#link-notice-card', { state: 'hidden', timeout: T.step });
       if (b.errs.length) throw new Error(`fel i konsolen: ${b.errs.join(' | ')}`);
     } finally { await b.tctx.close(); }
@@ -7934,6 +7940,30 @@ async function run(browser, vp) {
       if (both.year !== '1900' || both.range || /y2=/.test(both.hash)) throw new Error(`y2 och f=place i samma länk öppnades fel: ${JSON.stringify(both)}`);
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return 'Dela ger platsen vid slutåret utan y2; Bakåt går till intervallet och Framåt till platsen; y2 och f=place i samma länk ger platsen vid y';
+    } finally { await tctx.close(); }
+  });
+  // #2491: i Fokus står Fortsätt redan i fokusraden; pausrutan (utan stoppknappar) ska då bara ha texten, inte en andra Fortsätt
+  await check('paus i Fokus på en plats: Fortsätt finns en gång (fokusraden), inte också i pausrutan (#2491)', async () => {
+    const { tp, tctx, errs, aw } = await placeAddrPage();
+    try {
+      await addrOpen(aw, tp, `${BASE}?ny=pfortsatt#y=-200&f=place:skane`);
+      await tp.waitForSelector('#focus-bar:not([hidden])', { timeout: T.step });
+      await tp.click('#focus-action');
+      await tp.waitForFunction(() => !document.getElementById('pause-note').hidden, null, { timeout: T.step });
+      const v = await tp.evaluate(() => {
+        const vis = id => { const e = document.getElementById(id); return !!e && !e.hidden && e.getClientRects().length > 0; };
+        return { go: vis('pause-go'), action: vis('focus-action'), actionText: document.getElementById('focus-action').textContent.trim(),
+          text: document.getElementById('pause-text').textContent.trim(), overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      });
+      if (v.go) throw new Error(`pausrutan har en egen Fortsätt bredvid fokusradens: ${JSON.stringify(v)}`);
+      if (!v.action || !/Fortsätt/.test(v.actionText)) throw new Error(`fokusraden saknar Fortsätt: ${JSON.stringify(v)}`);
+      if (!/^Pausad vid /.test(v.text)) throw new Error(`pausrutan har ingen paustext: ${JSON.stringify(v)}`);
+      if (v.overflow > 0) throw new Error(`horisontell scroll: ${v.overflow}`);
+      // Fortsätt i fokusraden fortsätter uppspelningen
+      await tp.click('#focus-action');
+      await tp.waitForFunction(() => document.getElementById('pause-note').hidden, null, { timeout: T.step });
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `pausrutan "${v.text}" utan egen Fortsätt; fokusradens Fortsätt fortsätter uppspelningen`;
     } finally { await tctx.close(); }
   });
   // #2491: går platserna inte att hämta (nätverksfel) säger länken det och inte att platsen saknas; en ny öppning av länken försöker igen
@@ -16858,6 +16888,30 @@ async function run(browser, vp) {
       errs.push(...mpAw.settle());
       if (errs.length) throw new Error(errs.join(' | '));
       return 'bildtexten syns, källraden öppnas med tangentbord, Escape och Tillbaka återställer fokus';
+    } finally {
+      await mp.close();
+    }
+  });
+
+  // #2491: i en låg liggande yta (800 × 360) visade första synfältet bara kartans överkant. Hela kartan ska ligga ovanför Tillbaka-raden
+  await check('månvyn i låg liggande yta: hela kartan syns i första synfältet utan att rulla (#2491)', async () => {
+    const { mp, mpAw, errs, open } = await moonPage('liggande');
+    try {
+      await open('apollo-11');
+      await mp.setViewportSize({ width: 800, height: 360 });
+      await mp.evaluate(() => document.querySelector('#detail [data-moon]').click());
+      await mp.waitForSelector('#moon-dialog', { state: 'visible', timeout: T.step });
+      await mp.waitForSelector('#moon-body .moon-frame.moon-loaded', { timeout: T.step });
+      const g = await mp.evaluate(() => {
+        const r = e => { const b = e.getBoundingClientRect(); return { top: Math.round(b.top), bottom: Math.round(b.bottom), width: Math.round(b.width), height: Math.round(b.height) }; };
+        return { frame: r(document.querySelector('#moon-body .moon-frame')), foot: r(document.querySelector('#moon-dialog .moon-foot')),
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      });
+      if (g.frame.bottom > g.foot.top + 1) throw new Error(`kartan går under Tillbaka-raden: ${JSON.stringify(g)}`);
+      if (g.frame.height < 100 || g.frame.width < 200) throw new Error(`kartan är för liten: ${JSON.stringify(g)}`);
+      if (g.overflow > 0) throw new Error(`horisontell scroll: ${g.overflow}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `kartan ${g.frame.width} × ${g.frame.height} px ligger över Tillbaka-raden (${g.frame.bottom} ≤ ${g.foot.top})`;
     } finally {
       await mp.close();
     }
