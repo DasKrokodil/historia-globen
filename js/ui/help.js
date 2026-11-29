@@ -27,7 +27,8 @@ export class Help {
   }
 
   /** Öppna hjälpen. Från knappen flyttas fokus till Stäng, så att tangentbordsanvändare hittar den. */
-  open(fromButton) {
+  open(fromButton, opener = this.button) {
+    this.opener = opener;
     // Under knapparna uppe till höger, som kan ligga i flera rader (som menyerna Lager och Fokus)
     const r = (this.button.closest('.top-actions') ?? this.button).getBoundingClientRect();
     this.root.style.top = `${Math.round(r.bottom + 10)}px`;
@@ -42,6 +43,6 @@ export class Help {
     if (this.root.hidden) return;
     this.root.hidden = true;
     this.button.setAttribute('aria-expanded', 'false');
-    if (refocus) this.button.focus({ preventScroll: true });
+    if (refocus) (this.opener?.isConnected ? this.opener : this.button).focus({ preventScroll: true });
   }
 }
