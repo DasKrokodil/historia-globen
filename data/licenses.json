@@ -990,6 +990,7 @@
         "wp-almohad-caliphate",
         "wp-almoravid-dynasty",
         "wp-alodia",
+        "wp-alpine-wsc-1954",
         "wp-alsace-lorraine",
         "wp-altai-flood",
         "wp-althing",
@@ -1294,6 +1295,7 @@
         "wp-bringing-them-home",
         "wp-british-empire",
         "wp-broad-street-cholera-1854",
+        "wp-bromsebro-1645",
         "wp-bronze-head-ife",
         "wp-broom-bridge",
         "wp-brushed-pottery",
@@ -3565,7 +3567,9 @@
         "wp-stone-town",
         "wp-stonehenge",
         "wp-storegga-slide",
+        "wp-storlien-station",
         "wp-storming-of-the-bastille",
+        "wp-storsjoodjuret",
         "wp-storting-building",
         "wp-stratford",
         "wp-su-song",
@@ -3605,6 +3609,7 @@
         "wp-sv-bohuslans-historia",
         "wp-sv-bolidengruvan",
         "wp-sv-borgholms-slottsruin",
+        "wp-sv-bromsebro",
         "wp-sv-carl-von-linne",
         "wp-sv-celsiusskalan",
         "wp-sv-dackefejden",
@@ -3626,6 +3631,7 @@
         "wp-sv-forvaltningsomradet-for-meankieli",
         "wp-sv-freden-i-roskilde",
         "wp-sv-frosostenen",
+        "wp-sv-gaaltije",
         "wp-sv-galtstroms-bruk",
         "wp-sv-gammelstads-kyrkstad",
         "wp-sv-garphyttan",
@@ -3683,6 +3689,7 @@
         "wp-sv-malmbanan",
         "wp-sv-meankieli",
         "wp-sv-medelpad",
+        "wp-sv-mittbanan",
         "wp-sv-motala-verkstad",
         "wp-sv-munktells",
         "wp-sv-narke",
@@ -3724,6 +3731,7 @@
         "wp-sv-sala-silvergruva",
         "wp-sv-saltsjobadsavtalet",
         "wp-sv-sametinget-sverige",
+        "wp-sv-samiska-landsmotet-1918",
         "wp-sv-saudiarabiens-historia",
         "wp-sv-siam",
         "wp-sv-sigurdsristningen",
@@ -3750,6 +3758,7 @@
         "wp-sv-statskuppen-1809",
         "wp-sv-stockholms-historia",
         "wp-sv-stora-stoten",
+        "wp-sv-storsjoodjuret",
         "wp-sv-sundsvall",
         "wp-sv-sundsvallsbranden",
         "wp-sv-sundsvallsstrejken",
@@ -4724,6 +4733,12 @@
       "license": "Ingen CC-licens angiven: länkad källa, ingen text kopierad",
       "sourceIds": [
         "rumold-2016-potato"
+      ]
+    },
+    {
+      "license": "Ingen licens angiven (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "sametinget-promemoria-n-2021-02"
       ]
     },
     {
@@ -6194,6 +6209,12 @@
       ]
     },
     {
+      "license": "© Cambridge University Press (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "polar-record-swedish-lapps"
+      ]
+    },
+    {
       "license": "© EBSCO (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "ebsco-yeha"
@@ -6208,6 +6229,13 @@
         "un-stockholm-1972",
         "unfccc-convention-text",
         "unfccc-kyoto-protocol-text"
+      ]
+    },
+    {
+      "license": "© Gaaltije, ingen licens angiven (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "gaaltije-om-oss",
+        "gaaltije-samer-i-staare"
       ]
     },
     {
@@ -6331,6 +6359,12 @@
         "lex-vastergotland",
         "lex-vastmanland",
         "lex-vaxjo"
+      ]
+    },
+    {
+      "license": "© Länsstyrelsen (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "lansstyrelsen-ostersunds-centralstation"
       ]
     },
     {
