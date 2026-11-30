@@ -197,5 +197,8 @@
 "slovenien-gar-med-i-eu":{"summary":{"sv":"Slovenien blev medlem i Europeiska unionen. Landet behöll sin egen valuta, tolaren."},"sources":["eu-slovenien-euro","geonames-ljubljana"]},
 "slovenien-infor-euron":{"summary":{"sv":"Den 1 januari ersatte euron den slovenska tolaren."},"sources":["eu-slovenien-euro","geonames-ljubljana"]},
 "ljubljana-europeisk-miljohuvudstad":{"summary":{"sv":"Ljubljana utsågs till Europas miljöhuvudstad för 2016. Stadens arbete för att ge gående och cyklister mer plats lyftes fram."},"sources":["eu-ljubljana-2016","geonames-ljubljana"]},
-"nova-gorica-europeisk-kulturhuvudstad":{"summary":{"sv":"Som europeisk kulturhuvudstad samarbetade Nova Gorica med den italienska grannstaden Gorizia över gränsen."},"sources":["eu-nova-gorica-2025","geonames-nova-gorica"]}
+"nova-gorica-europeisk-kulturhuvudstad":{"summary":{"sv":"Som europeisk kulturhuvudstad samarbetade Nova Gorica med den italienska grannstaden Gorizia över gränsen."},"sources":["eu-nova-gorica-2025","geonames-nova-gorica"]},
+"kroatien-gar-med-i-eu":{"summary":{"sv":"Kroatien gick med i Europeiska unionen medan kunan ännu var landets valuta."},"sources":["eu-kroatien-euro","geonames-zagreb"]},
+"rijeka-europeisk-kulturhuvudstad":{"summary":{"sv":"Vatten, arbete och migration stod i centrum för Rijekas program som europeisk kulturhuvudstad."},"sources":["eu-rijeka-2020","geonames-rijeka"]},
+"kroatien-infor-euron":{"summary":{"sv":"Den 1 januari införde Kroatien euron som ny valuta."},"sources":["eu-kroatien-euro","geonames-zagreb"]}
 }}

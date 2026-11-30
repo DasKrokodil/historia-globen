@@ -429,3 +429,7 @@ För Portugals landskort (#1829) godkände Rikard samma gräns och not som för 
 ### Landskorten för Slovenien och Kroatien
 
 Kartan följer Cliopatrias linje på den gemensamma landgränsen och kartnoten upplyser om tvisten. [Beslut om landgränsen](beslut/2026-11-29-slovenien-kroatien-landgrans.md).
+
+### Kroatiens landskort vid Bosnien och Hercegovina och Montenegro
+
+Mot Bosnien och Hercegovina och vid Prevlaka följer landgränsen Natural Earth. Kartnoten förklarar det provisoriska läget. [Beslut om Kroatiens landgränser](beslut/2026-11-30-kroatiens-landskort.md).

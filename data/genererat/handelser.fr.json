@@ -420,6 +420,7 @@
 "skog-i-altaj-vid-istidens-slut":{"place":{"fr":"Kebezen, sur le ruisseau Touratchak, république de l’Altaï, Russie"},"title":{"fr":"Une forêt dans l’Altaï à la fin de la glaciation"},"note":{"title":{"fr":"Une seule source"}}},
 "sjofisk-pa-oleni-ostrov":{"place":{"fr":"Nécropole de l’île de Ioujny Oleni Ostrov, dans le lac Onega, Carélie, Russie"},"title":{"fr":"Le poisson du lac comme nourriture à Oleni Ostrov"},"note":{"title":{"fr":"Les sources divergent"}}},
 "sjigiridolen":{"place":{"fr":"Tourbière de Chiguir, près de Kirovgrad, sur le versant oriental de l’Oural moyen, oblast de Sverdlovsk, Russie"},"title":{"fr":"L’idole de Chiguir est sculptée"},"note":{"title":{"fr":"Les sources divergent"}}},
+"mjolk-i-lerkarl-vid-pokrovnik":{"place":{"fr":"Près de Pokrovnik, Croatie"},"title":{"fr":"Des traces de lait dans des poteries à Pokrovnik"}},
 "akerbruk-i-jeitun":{"place":{"fr":"Jeitun, au pied du Kopet-Dag, dans le sud du Turkménistan"},"title":{"fr":"L’agriculture à Jeitun"},"note":{"title":{"fr":"Les sources divergent"}}},
 "bonorna-i-sakenomiba":{"place":{"fr":"Sakenomiba, à Hokuto, Yamanashi, Japon ; le point correspond au centre de la ville"},"title":{"fr":"Empreintes de haricots sur des poteries à Sakenomiba"},"note":{"title":{"fr":"À propos de la datation"}}},
 "sannai-maruyama":{"place":{"fr":"Sannai-Maruyama, à Aomori, Japon"},"title":{"fr":"Sannai-Maruyama, un grand village Jōmon"},"note":{"title":{"fr":"À propos de la datation"}}},
@@ -543,7 +544,7 @@
 "pachacuti-inkariket":{"place":{"fr":"Cuzco (aujourd’hui Pérou)"},"title":{"fr":"Pachacuti fait de Cuzco l’Empire inca"},"note":{"title":{"fr":"Les sources divergent"}}},
 "polynesier-nar-hawaii":{"place":{"fr":"Les îles Hawaï (aujourd’hui l’État d’Hawaï, États-Unis)"},"title":{"fr":"Des Polynésiens atteignent Hawaï"},"note":{"title":{"fr":"Les sources divergent"}}},
 "polynesier-nar-rapa-nui":{"place":{"fr":"Rapa Nui, l’île de Pâques (l’actuel Chili)"},"title":{"fr":"Des Polynésiens atteignent Rapa Nui (l’île de Pâques)"},"note":{"title":{"fr":"Les sources divergent"}}},
-"tui-tonga-riket":{"place":{"fr":"Muʻa, sur Tongatapu (l’actuel Tonga)"},"title":{"fr":"L’empire des Tuʻi Tonga commence à s’étendre"}},
+"tui-tonga-riket":{"place":{"fr":"Muʻa, sur Tongatapu (l’actuel Tonga)"},"title":{"fr":"L’empire des Tuʻi Tonga commence à s’étendre"},"note":{"title":{"fr":"À propos du fort de Lapaha"}}},
 "haamonga-a-maui":{"place":{"fr":"Niutōua, dans l’est de Tongatapu (l’actuel Tonga)"},"title":{"fr":"Le trilithe Haʻamonga ʻa Maui est construit"}},
 "frosostenen":{"place":{"fr":"Frösön, Jämtland"},"title":{"fr":"La pierre runique de Frösö et la christianisation du Jämtland"},"note":{"title":{"fr":"Les sources divergent"}}},
 "nan-madol-byggs":{"place":{"fr":"Nan Madol, près de Pohnpei (aujourd’hui États fédérés de Micronésie)"},"title":{"fr":"La cité de pierre de Nan Madol commence à être construite"}},
@@ -1840,5 +1841,8 @@
 "slovenien-gar-med-i-eu":{"place":{"fr":"Slovénie"},"title":{"fr":"La Slovénie adhère à l’UE"}},
 "slovenien-infor-euron":{"place":{"fr":"Slovénie"},"title":{"fr":"La Slovénie adopte l’euro"}},
 "ljubljana-europeisk-miljohuvudstad":{"place":{"fr":"Ljubljana"},"title":{"fr":"Ljubljana devient Capitale verte de l’Europe"}},
-"nova-gorica-europeisk-kulturhuvudstad":{"place":{"fr":"Nova Gorica"},"title":{"fr":"Nova Gorica devient capitale européenne de la culture"}}
+"nova-gorica-europeisk-kulturhuvudstad":{"place":{"fr":"Nova Gorica"},"title":{"fr":"Nova Gorica devient capitale européenne de la culture"}},
+"kroatien-gar-med-i-eu":{"place":{"fr":"Croatie"},"title":{"fr":"La Croatie adhère à l’UE"}},
+"rijeka-europeisk-kulturhuvudstad":{"place":{"fr":"Rijeka"},"title":{"fr":"Rijeka devient capitale européenne de la culture"}},
+"kroatien-infor-euron":{"place":{"fr":"Croatie"},"title":{"fr":"L’euro remplace la kuna en Croatie"}}
 }}

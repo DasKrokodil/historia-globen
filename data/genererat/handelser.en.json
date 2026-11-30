@@ -505,6 +505,7 @@
 "skog-i-altaj-vid-istidens-slut":{"place":{"en":"Kebezen on the Turachak stream, Altai Republic, Russia"},"title":{"en":"Forest in the Altai as the Ice Age eased"},"note":{"title":{"en":"One source"}}},
 "sjofisk-pa-oleni-ostrov":{"place":{"en":"The cemetery on Yuzhniy Oleniy Ostrov in Lake Onega, Karelia, Russia"},"title":{"en":"Lake fish as food on Oleniy Ostrov"},"note":{"title":{"en":"The sources differ"}}},
 "sjigiridolen":{"place":{"en":"The Shigir peat bog near Kirovgrad on the eastern slope of the Middle Urals, Sverdlovsk Oblast, Russia"},"title":{"en":"The Shigir Idol is carved"},"note":{"title":{"en":"The sources differ"}}},
+"mjolk-i-lerkarl-vid-pokrovnik":{"place":{"en":"Near Pokrovnik, Croatia"},"title":{"en":"Traces of milk in pottery at Pokrovnik"}},
 "akerbruk-i-jeitun":{"place":{"en":"Jeitun at the foot of the Kopet Dag, southern Turkmenistan"},"title":{"en":"Farming at Jeitun"},"note":{"title":{"en":"The sources differ"}}},
 "bonorna-i-sakenomiba":{"place":{"en":"Sakenomiba in Hokuto, Yamanashi, Japan; the point is the city centre"},"title":{"en":"Bean impressions on pottery at Sakenomiba"},"note":{"title":{"en":"About the dating"}}},
 "sannai-maruyama":{"place":{"en":"Sannai-Maruyama in Aomori, Japan"},"title":{"en":"Sannai-Maruyama, a large Jōmon village"},"note":{"title":{"en":"About the dating"}}},
@@ -628,7 +629,7 @@
 "pachacuti-inkariket":{"place":{"en":"Cusco (now Peru)"},"title":{"en":"Pachacuti makes Cusco into the Inca Empire"},"note":{"title":{"en":"The sources differ"}}},
 "polynesier-nar-hawaii":{"place":{"en":"The Hawaiian Islands (now the state of Hawaii, USA)"},"title":{"en":"Polynesians reach Hawaii"},"note":{"title":{"en":"The sources differ"}}},
 "polynesier-nar-rapa-nui":{"place":{"en":"Rapa Nui, Easter Island (now Chile)"},"title":{"en":"Polynesians reach Rapa Nui (Easter Island)"},"note":{"title":{"en":"The sources differ"}}},
-"tui-tonga-riket":{"place":{"en":"Muʻa on Tongatapu (today Tonga)"},"title":{"en":"The Tuʻi Tonga Empire begins to expand"}},
+"tui-tonga-riket":{"place":{"en":"Muʻa on Tongatapu (today Tonga)"},"title":{"en":"The Tuʻi Tonga Empire begins to expand"},"note":{"title":{"en":"About the Lapaha fort"}}},
 "haamonga-a-maui":{"place":{"en":"Niutōua in eastern Tongatapu (today Tonga)"},"title":{"en":"The trilithon Haʻamonga ʻa Maui is built"}},
 "frosostenen":{"place":{"en":"Frösön, Jämtland"},"title":{"en":"The Frösö Runestone and the conversion of Jämtland"},"note":{"title":{"en":"The sources differ"}}},
 "nan-madol-byggs":{"place":{"en":"Nan Madol at Pohnpei (now the Federated States of Micronesia)"},"title":{"en":"The stone city of Nan Madol begins to be built"}},
@@ -2212,5 +2213,8 @@
 "slovenien-gar-med-i-eu":{"place":{"en":"Slovenia"},"title":{"en":"Slovenia joins the EU"}},
 "slovenien-infor-euron":{"place":{"en":"Slovenia"},"title":{"en":"Slovenia adopts the euro"}},
 "ljubljana-europeisk-miljohuvudstad":{"place":{"en":"Ljubljana"},"title":{"en":"Ljubljana becomes European Green Capital"}},
-"nova-gorica-europeisk-kulturhuvudstad":{"place":{"en":"Nova Gorica"},"title":{"en":"Nova Gorica becomes a European Capital of Culture"}}
+"nova-gorica-europeisk-kulturhuvudstad":{"place":{"en":"Nova Gorica"},"title":{"en":"Nova Gorica becomes a European Capital of Culture"}},
+"kroatien-gar-med-i-eu":{"place":{"en":"Croatia"},"title":{"en":"Croatia joins the EU"}},
+"rijeka-europeisk-kulturhuvudstad":{"place":{"en":"Rijeka"},"title":{"en":"Rijeka becomes a European Capital of Culture"}},
+"kroatien-infor-euron":{"place":{"en":"Croatia"},"title":{"en":"The euro replaces the kuna in Croatia"}}
 }}

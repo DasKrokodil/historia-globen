@@ -372,3 +372,16 @@ test('Slovenien och den kroatiska grannytan delar Cliopatrias landgräns (#1833)
     assert.equal(inGeometry(kroatien.geometry, 14.1, lat), !iSlovenien);
   }
 });
+
+test('Kroatien delar kartlinjerna med Sloveniens och Serbiens landskort (#1834)', () => {
+  const kroatien = place('kroatien');
+  for (const [id, kod, lon, lat, iKroatien] of [
+    ['slovenien', '705', 14.1, 45.48, true], ['slovenien', '705', 14.1, 45.52, false],
+    ['serbien', '688', 18.84, 45.80, true], ['serbien', '688', 18.87, 45.80, false],
+  ]) {
+    const granne = kroatien.boundary.neighbours.find(n => n.ne === kod);
+    assert.equal(inGeometry(kroatien.boundary.geometry, lon, lat), iKroatien);
+    assert.equal(inGeometry(granne.geometry, lon, lat), !iKroatien);
+    assert.equal(inGeometry(place(id).boundary.geometry, lon, lat), !iKroatien);
+  }
+});

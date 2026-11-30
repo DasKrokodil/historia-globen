@@ -471,6 +471,7 @@
 "skog-i-altaj-vid-istidens-slut":{"place":{"es":"Kebezén, junto al arroyo Turachak, República de Altái (Rusia)"},"title":{"es":"Bosque en el Altái al remitir la glaciación"},"note":{"title":{"es":"Una sola fuente"}}},
 "sjofisk-pa-oleni-ostrov":{"place":{"es":"Necrópolis de la isla de Yuzhni Oleni Ostrov, en el lago Onega, Carelia (Rusia)"},"title":{"es":"El pescado del lago como alimento en Oleni Ostrov"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "sjigiridolen":{"place":{"es":"Turbera de Shiguir, cerca de Kirovgrad, en la vertiente oriental de los Urales centrales, óblast de Sverdlovsk (Rusia)"},"title":{"es":"Se talla el ídolo de Shiguir"},"note":{"title":{"es":"Las fuentes difieren"}}},
+"mjolk-i-lerkarl-vid-pokrovnik":{"place":{"es":"Cerca de Pokrovnik, Croacia"},"title":{"es":"Rastros de leche en vasijas de Pokrovnik"}},
 "akerbruk-i-jeitun":{"place":{"es":"Jeitun, al pie del Kopet Dag, en el sur de Turkmenistán"},"title":{"es":"Agricultura en Jeitun"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "bonorna-i-sakenomiba":{"place":{"es":"Sakenomiba, en Hokuto (Yamanashi, Japón); el punto es el centro de la ciudad"},"title":{"es":"Improntas de judías en la cerámica de Sakenomiba"},"note":{"title":{"es":"Sobre la datación"}}},
 "sannai-maruyama":{"place":{"es":"Sannai-Maruyama, en Aomori (Japón)"},"title":{"es":"Sannai-Maruyama, una gran aldea Jōmon"},"note":{"title":{"es":"Sobre la datación"}}},
@@ -555,6 +556,7 @@
 "vasco-da-gama-nar-indien":{"place":{"es":"Kozhikode (Calicut), India"},"title":{"es":"Vasco da Gama llega a la India por mar"}},
 "vesuvius-79":{"place":{"es":"El Vesubio, junto a la bahía de Nápoles, Italia"},"title":{"es":"El Vesubio sepulta Pompeya"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "aksum-blir-kristet":{"place":{"es":"Aksum, Etiopía"},"title":{"es":"El rey Ezana hace cristiano a Aksum"}},
+"tui-tonga-riket":{"note":{"title":{"es":"Sobre el fuerte de Lapaha"}}},
 "frosostenen":{"place":{"es":"Frösön, Jämtland"},"title":{"es":"La piedra rúnica de Frösö y la cristianización de Jämtland"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "forsaringen":{"place":{"es":"Iglesia de Forsa, Helsingia"},"title":{"es":"El anillo de Forsa"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "thulefolket-nar-gronland":{"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -1796,5 +1798,8 @@
 "slovenien-gar-med-i-eu":{"place":{"es":"Eslovenia"},"title":{"es":"Eslovenia entra en la UE"}},
 "slovenien-infor-euron":{"place":{"es":"Eslovenia"},"title":{"es":"Eslovenia adopta el euro"}},
 "ljubljana-europeisk-miljohuvudstad":{"place":{"es":"Ljubljana"},"title":{"es":"Liubliana es Capital Verde Europea"}},
-"nova-gorica-europeisk-kulturhuvudstad":{"place":{"es":"Nova Gorica"},"title":{"es":"Nova Gorica es Capital Europea de la Cultura"}}
+"nova-gorica-europeisk-kulturhuvudstad":{"place":{"es":"Nova Gorica"},"title":{"es":"Nova Gorica es Capital Europea de la Cultura"}},
+"kroatien-gar-med-i-eu":{"place":{"es":"Croacia"},"title":{"es":"Croacia entra en la UE"}},
+"rijeka-europeisk-kulturhuvudstad":{"place":{"es":"Rijeka"},"title":{"es":"Rijeka es Capital Europea de la Cultura"}},
+"kroatien-infor-euron":{"place":{"es":"Croacia"},"title":{"es":"El euro sustituye a la kuna en Croacia"}}
 }}
