@@ -1,0 +1,16 @@
+{
+  "export": [
+    3508,
+    2480
+  ],
+  "events": 8,
+  "columns": 2,
+  "rows": 4,
+  "rowHeight": 65,
+  "columnWidth": 1634,
+  "longestTitlePx": 1584.8671875,
+  "maxCrossRowOverlapPx": 18,
+  "fontCheckReturnsTrue": true,
+  "googleFontsBlocked": true,
+  "note": "FontFaceSet.check kan ge true även när en font saknas; måtten gäller Chromiums reservfont i detta molnprov."
+}
