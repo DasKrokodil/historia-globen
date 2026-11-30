@@ -24,6 +24,7 @@
 // Regionvyns markörer (#1642): i stället för medaljerna får platsens händelser numrerade markörer (numret är raden i listan
 // "Händelser på platsen"), brickan "Hela Skåne" och högar som fälls ut, och ortnamnen ritas för orientering (js/ui/region-marks.js).
 import { regionFrame } from '../region-frame.js';
+import { flatKx } from '../flat-kx.js';
 import { RegionMarks } from './region-marks.js';
 import { medalTexture, medalSize, glyph } from '../layers/events.js';
 import { cluster, clusterContents, placeLabels, dotBox } from './clusters.js';
@@ -58,7 +59,7 @@ export class FlatMap {
     this._clusterPool = [];
     this._waitGlyph = new Set();
     this.obstacles = []; // rikesnamn och medaljer på kartbilden (AreasLayer.placedBoxes, #358): etiketterna hamnar inte på dem
-    this.kx = 1;          // öst–västskalan: 1 utom i regionvyn, där den är cos(mittbredden) (#1641)
+    this.kx = 1;          // öst–västskalan: cos(mittbredden) i regionvyn (#1641), tonad cos(mittbredden) vid inzoomning (#2573), annars 1
     this._region = null;  // regionvyn: { id, bounds, free, fitScale, moved } (#1641); moved: man har panorerat eller zoomat själv
     this._regionLayers = null; // (ctx, W, H, drawFaded, unit) ritar lagren i regionvyns skarpa karta
     this._sharp = null;   // regionvyns skarpa karta som den senast ritades: { canvas, X0, Y0, sx, sy, w, h, dpr, dirty }
@@ -288,16 +289,24 @@ export class FlatMap {
     // Punkten under at ska ligga kvar under at
     const ix = this.cx + (at.x - this.w / 2) / this.sx, iy = this.cy + (at.y - this.h / 2) / this.scale;
     this.zoom = z;
+    this._updateKx(); // nya zoomens öst–västskala före ankaret, så att punkten under pekaren ligger kvar
     this.cx = ix - (at.x - this.w / 2) / this.sx; this.cy = iy - (at.y - this.h / 2) / this.scale;
     this._clamp();
     if (redraw) this.draw();
     this.onZoom?.();
   }
 
+  /** Öst–västskalan vid inzoomning i vanlig Platt karta (#2573). Regionvyn har sin egen (fitRegion). */
+  _updateKx() {
+    if (this._region) return;
+    this.kx = flatKx(this.zoom, 90 - this.cy / IMG_H * 180);
+  }
+
   _clamp() {
     const s = this.scale, vh = this.h / s;
     this.cx = ((this.cx % IMG_W) + IMG_W) % IMG_W; // väst–öst går runt
     this.cy = vh >= IMG_H ? IMG_H / 2 : Math.min(IMG_H - vh / 2, Math.max(vh / 2, this.cy));
+    this._updateKx();
   }
 
   /** Skärmposition (CSS-pixlar i kartans ruta) för en plats. Väst–öst: den kopia av jorden som ligger
