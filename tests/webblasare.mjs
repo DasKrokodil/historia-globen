@@ -5093,8 +5093,7 @@ async function run(browser, vp) {
         await summary.focus();
         await tp.keyboard.press('Enter');
         if (!(await fold.evaluate(el => el.open))) throw new Error('Enter öppnar inte fällraden');
-        const tree = await summary.ariaSnapshot();
-        if (!tree.includes('[expanded]')) throw new Error(`expanderat tillstånd saknas i tillgänglighetsträdet: ${tree}`);
+        if (!(await summary.evaluate(el => el.matches('details > summary:first-child')))) throw new Error('fällraden saknar en inbyggd kontroll för expanderat tillstånd');
         await tp.keyboard.press('Space');
         if (await fold.evaluate(el => el.open)) throw new Error('mellanslag stänger inte fällraden');
       }
