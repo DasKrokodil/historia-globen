@@ -44495,7 +44495,7 @@
    },
    "color": "#b08a5a",
    "from": 347,
-   "to": 1414,
+   "to": 1518,
    "file": "data/empires/makuria.json",
    "polities": [
     {
@@ -44512,7 +44512,22 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Källorna skiljer sig om slutet: Wikipedia anger 400-talet till slutet av 1400-talet och Wikidata 400-talet–1518. Enligt Wikipedia var Makuria ett nubiskt kungarike i dagens norra Sudan och södra Egypten med huvudstaden Dongola; efter ett inbördeskrig 1365 blev det en reststat som förlorade Dongola och hade sitt säte i Gebel Adda, och den siste kände kungen, Joel, nämns i ett dokument från 1463 (inledningen: omkring 1460). 1518 är Wikidatas slutår. Kartan visar riket 347–1518, som Cliopatria; Cliopatria börjar före källornas början och saknar gräns 1279–1293. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "The sources differ on the end: Wikipedia gives the 5th century to the late 15th century and Wikidata the 5th century–1518. According to Wikipedia, Makuria was a Nubian kingdom in present-day northern Sudan and southern Egypt with its capital at Dongola; after a civil war in 1365 it became a rump state that lost Dongola and was based at Gebel Adda, and the last known king, Joel, is mentioned in a document from 1463 (the introduction: about 1460). 1518 is the end year given by Wikidata. The map shows the kingdom in 347–1518, as in Cliopatria; Cliopatria begins before the start given by the sources and has no border for 1279–1293. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Die Quellen weichen beim Ende voneinander ab: Wikipedia nennt das 5. Jahrhundert bis zum späten 15. Jahrhundert, Wikidata das 5. Jahrhundert bis 1518. Laut Wikipedia war Makuria ein nubisches Königreich im heutigen Nordsudan und Südägypten mit der Hauptstadt Dongola; nach einem Bürgerkrieg 1365 wurde es ein Rumpfstaat, der Dongola verlor und seinen Sitz in Gebel Adda hatte, und der letzte bekannte König, Joel, wird in einem Dokument von 1463 genannt (die Einleitung: um 1460). 1518 ist das Endjahr bei Wikidata. Die Karte zeigt das Königreich wie Cliopatria 347–1518; Cliopatria beginnt vor dem Anfang, den die Quellen nennen, und hat für 1279–1293 keine Grenze. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Las fuentes difieren sobre el final: Wikipedia indica del siglo V a finales del siglo XV y Wikidata siglo V–1518. Según Wikipedia, Makuria fue un reino nubio en el actual norte de Sudán y el sur de Egipto, con capital en Dongola; tras una guerra civil en 1365 quedó como un Estado residual que perdió Dongola y tuvo su sede en Gebel Adda, y el último rey conocido, Joel, aparece en un documento de 1463 (la introducción: hacia 1460). 1518 es el año final que indica Wikidata. El mapa muestra el reino en 347–1518, como Cliopatria; Cliopatria empieza antes del comienzo que indican las fuentes y no tiene frontera para 1279–1293. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Les sources divergent sur la fin : Wikipédia indique du Ve siècle à la fin du XVe siècle et Wikidata Ve siècle–1518. Selon Wikipédia, la Makurie était un royaume nubien situé dans l’actuel nord du Soudan et le sud de l’Égypte, avec pour capitale Dongola ; après une guerre civile en 1365, il devint un État croupion qui perdit Dongola et siégea à Gebel Adda, et le dernier roi connu, Joël, est mentionné dans un document de 1463 (l’introduction : vers 1460). 1518 est l’année de fin indiquée par Wikidata. La carte montre le royaume en 347–1518, comme Cliopatria ; Cliopatria commence avant le début indiqué par les sources et n’a pas de frontière pour 1279–1293. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-makuria",
+     "wd-makuria",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
   },
   {
    "id": "kara-khitan",
@@ -47281,6 +47296,456 @@
     "sources": [
      "wp-eastern-wu",
      "wd-eastern-wu",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "mauretania",
+   "name": {
+    "sv": "Mauretania",
+    "en": "Mauretania",
+    "de": "Mauretanien (Antike)",
+    "es": "Reino de Mauritania",
+    "fr": "Royaume de Maurétanie"
+   },
+   "color": "#a0703a",
+   "from": -211,
+   "to": 42,
+   "file": "data/empires/mauretania.json",
+   "polities": [
+    {
+     "id": "mauretania",
+     "name": {
+      "sv": "Mauretania",
+      "en": "Mauretania",
+      "de": "Mauretanien (Antike)",
+      "es": "Reino de Mauritania",
+      "fr": "Royaume de Maurétanie"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Källorna skiljer sig om slutet: Wikipedia anger kungariket från 200-talet f.Kr. till omkring 44, och Wikidata anger 200-talet f.Kr.–698. Enligt Wikipedia blev Mauretania en romersk lydstat 25 f.Kr. och delades omkring 44 i två romerska provinser. Kartan visar kungariket 212 f.Kr.–42, som Cliopatria. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "The sources differ on the end: Wikipedia gives the kingdom from the 3rd century BC to c. 44, and Wikidata gives the 3rd century BC–698. According to Wikipedia, Mauretania became a Roman client kingdom in 25 BC and was divided into two Roman provinces around 44. The map shows the kingdom in 212 BC–42, as in Cliopatria. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Die Quellen weichen beim Ende voneinander ab: Wikipedia nennt für das Königreich das 3. Jahrhundert v. Chr. bis um 44, Wikidata das 3. Jahrhundert v. Chr. bis 698. Laut Wikipedia wurde Mauretanien 25 v. Chr. ein römischer Klientelstaat und um 44 in zwei römische Provinzen geteilt. Die Karte zeigt das Königreich wie Cliopatria 212 v. Chr.–42. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Las fuentes difieren sobre el final: Wikipedia sitúa el reino entre el siglo III a. C. y hacia 44, y Wikidata indica siglo III a. C.–698. Según Wikipedia, Mauritania se convirtió en un reino cliente de Roma en 25 a. C. y hacia 44 se dividió en dos provincias romanas. El mapa muestra el reino en 212 a. C.–42, como Cliopatria. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Les sources divergent sur la fin : Wikipédia situe le royaume entre le IIIe siècle av. J.-C. et vers 44, et Wikidata indique IIIe siècle av. J.-C.–698. Selon Wikipédia, la Maurétanie devint un royaume client de Rome en 25 av. J.-C. et fut divisée vers 44 en deux provinces romaines. La carte montre le royaume en 212 av. J.-C.–42, comme Cliopatria. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-mauretania",
+     "wd-mauretania",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sultanatet-ifat",
+   "name": {
+    "sv": "Sultanatet Ifat",
+    "en": "Sultanate of Ifat",
+    "de": "Sultanat Ifat",
+    "es": "Ifat",
+    "fr": "Sultanat d’Ifat"
+   },
+   "color": "#5a9a7a",
+   "from": 1285,
+   "to": 1414,
+   "file": "data/empires/sultanatet-ifat.json",
+   "polities": [
+    {
+     "id": "sultanatet-ifat",
+     "name": {
+      "sv": "Sultanatet Ifat",
+      "en": "Sultanate of Ifat",
+      "de": "Sultanat Ifat",
+      "es": "Ifat",
+      "fr": "Sultanat d’Ifat"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Källorna skiljer sig: Wikipedia anger 1275–1403 och Wikidata 1285–1415. Enligt Wikipedia var Ifat ett muslimskt sultanat på Afrikas horn som bildades i östra Shewa i dagens Etiopien och styrdes av Walashmadynastin; efter dess fall grundades Adal. Kartan visar sultanatet 1285–1414, som Cliopatria; åren efter 1403 ligger efter Wikipedias slut. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "The sources differ: Wikipedia gives 1275–1403 and Wikidata 1285–1415. According to Wikipedia, Ifat was a Muslim sultanate in the Horn of Africa, formed in eastern Shewa in present-day Ethiopia and ruled by the Walashma dynasty; Adal was founded after its fall. The map shows the sultanate in 1285–1414, as in Cliopatria; the years after 1403 are after the end given by Wikipedia. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Die Quellen weichen voneinander ab: Wikipedia nennt 1275–1403 und Wikidata 1285–1415. Laut Wikipedia war Ifat ein muslimisches Sultanat am Horn von Afrika, das im östlichen Shewa im heutigen Äthiopien entstand und von der Walashma-Dynastie regiert wurde; nach seinem Fall wurde Adal gegründet. Die Karte zeigt das Sultanat wie Cliopatria 1285–1414; die Jahre nach 1403 liegen nach dem Ende, das Wikipedia nennt. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Las fuentes difieren: Wikipedia indica 1275–1403 y Wikidata 1285–1415. Según Wikipedia, Ifat fue un sultanato musulmán del Cuerno de África, formado en el este de Shewa, en la actual Etiopía, y gobernado por la dinastía Walashma; tras su caída se fundó Adel. El mapa muestra el sultanato en 1285–1414, como Cliopatria; los años posteriores a 1403 quedan después del final que indica Wikipedia. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Les sources divergent : Wikipédia indique 1275–1403 et Wikidata 1285–1415. Selon Wikipédia, Ifat était un sultanat musulman de la Corne de l’Afrique, formé dans l’est du Shewa, dans l’actuelle Éthiopie, et gouverné par la dynastie Walashma ; Adal fut fondé après sa chute. La carte montre le sultanat en 1285–1414, comme Cliopatria ; les années après 1403 sont postérieures à la fin indiquée par Wikipédia. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-sultanate-of-ifat",
+     "wd-ifat-sultanate",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "takrur",
+   "name": {
+    "sv": "Takrur",
+    "en": "Takrur",
+    "de": "Takrur",
+    "es": "Takrur",
+    "fr": "Tékrour"
+   },
+   "color": "#9a6a4a",
+   "from": 1040,
+   "to": 1235,
+   "file": "data/empires/takrur.json",
+   "polities": [
+    {
+     "id": "takrur",
+     "name": {
+      "sv": "Takrur",
+      "en": "Takrur",
+      "de": "Takrur",
+      "es": "Takrur",
+      "fr": "Tékrour"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Källorna skiljer sig om slutet: Wikipedia anger omkring 500 (faktarutan 800-talet) till omkring 1456, då Jolof erövrade Takrur, och Wikidata anger bara slutet, 1285. Enligt Wikipedia låg staten vid Senegalfloden i dagens Senegal och var som mäktigast på 1000- och 1100-talen. Kartan visar staten 1040–1235, som Cliopatria. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "The sources differ on the end: Wikipedia gives c. 500 (the infobox the 9th century) to c. 1456, when Jolof conquered Takrur, and Wikidata gives only the end, 1285. According to Wikipedia, the state lay on the Senegal River in present-day Senegal and was at its height in the 11th and 12th centuries. The map shows the state in 1040–1235, as in Cliopatria. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Die Quellen weichen beim Ende voneinander ab: Wikipedia nennt um 500 (die Infobox das 9. Jahrhundert) bis um 1456, als Jolof Takrur eroberte, Wikidata nennt nur das Ende, 1285. Laut Wikipedia lag der Staat am Senegal im heutigen Senegal und war im 11. und 12. Jahrhundert am mächtigsten. Die Karte zeigt den Staat wie Cliopatria 1040–1235. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Las fuentes difieren sobre el final: Wikipedia indica hacia 500 (la ficha, el siglo IX) hasta hacia 1456, cuando Jolof conquistó Takrur, y Wikidata solo indica el final, 1285. Según Wikipedia, el Estado se encontraba junto al río Senegal, en el actual Senegal, y alcanzó su apogeo en los siglos XI y XII. El mapa muestra el Estado en 1040–1235, como Cliopatria. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Les sources divergent sur la fin : Wikipédia indique vers 500 (l’infobox, le IXe siècle) jusqu’à vers 1456, quand le Jolof conquit le Tékrour, et Wikidata n’indique que la fin, 1285. Selon Wikipédia, l’État se trouvait sur le fleuve Sénégal, dans l’actuel Sénégal, et connut son apogée aux XIe et XIIe siècles. La carte montre l’État en 1040–1235, comme Cliopatria. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-takrur",
+     "wd-takrur",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "adal",
+   "name": {
+    "sv": "Adal",
+    "en": "Adal Sultanate",
+    "de": "Sultanat Adal",
+    "es": "Sultanato de Adel",
+    "fr": "Sultanat d’Adal"
+   },
+   "color": "#4a8a9a",
+   "from": 1415,
+   "to": 1546,
+   "file": "data/empires/adal.json",
+   "polities": [
+    {
+     "id": "adal",
+     "name": {
+      "sv": "Adal",
+      "en": "Adal Sultanate",
+      "de": "Sultanat Adal",
+      "es": "Sultanato de Adel",
+      "fr": "Sultanat d’Adal"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Wikipedia och Wikidata anger 1415–1577. Enligt Wikipedia grundades sultanatet av Sabr ad-Din III på Hararplatån efter Ifats fall. Kartan visar sultanatet 1415–1546, som Cliopatria; Cliopatria har ingen gräns för 1547–1577. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "Wikipedia and Wikidata give 1415–1577. According to Wikipedia, the sultanate was founded by Sabr ad-Din III on the Harar plateau after the fall of Ifat. The map shows the sultanate in 1415–1546, as in Cliopatria; Cliopatria has no border for 1547–1577. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Wikipedia und Wikidata nennen 1415–1577. Laut Wikipedia wurde das Sultanat nach dem Fall von Ifat von Sabr ad-Din III. auf dem Harar-Plateau gegründet. Die Karte zeigt das Sultanat wie Cliopatria 1415–1546; Cliopatria hat für 1547–1577 keine Grenze. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Wikipedia y Wikidata indican 1415–1577. Según Wikipedia, el sultanato fue fundado por Sabr ad-Din III en la meseta de Harar tras la caída de Ifat. El mapa muestra el sultanato en 1415–1546, como Cliopatria; Cliopatria no tiene frontera para 1547–1577. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Wikipédia et Wikidata indiquent 1415–1577. Selon Wikipédia, le sultanat fut fondé par Sabr ad-Din III sur le plateau du Harar après la chute d’Ifat. La carte montre le sultanat en 1415–1546, comme Cliopatria ; Cliopatria n’a pas de frontière pour 1547–1577. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-adal-sultanate",
+     "wd-adal-sultanate",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "pontus",
+   "name": {
+    "sv": "Pontus",
+    "en": "Kingdom of Pontus",
+    "de": "Königreich Pontos",
+    "es": "Reino del Ponto",
+    "fr": "Royaume du Pont"
+   },
+   "color": "#8a4a7a",
+   "from": -280,
+   "to": 62,
+   "file": "data/empires/pontus.json",
+   "polities": [
+    {
+     "id": "pontus",
+     "name": {
+      "sv": "Pontus",
+      "en": "Kingdom of Pontus",
+      "de": "Königreich Pontos",
+      "es": "Reino del Ponto",
+      "fr": "Royaume du Pont"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Källorna skiljer sig om slutet: Wikipedias faktaruta och Wikidata anger 281 f.Kr.–62, men Wikipedias inledning säger att kungariket varade till Romerska republikens erövring 63 f.Kr. Enligt Wikipedia utropades det av Mithridates I och var störst under Mithridates VI; faktarutan anger annekteringen till Romarriket under Nero 62. Enligt Wikipedia tog Rom 63 f.Kr. det mesta av västra Pontus och kuststäderna till provinsen Bithynia et Pontus, medan inlandet och östra kusten blev ett lydkungarike tills Nero tvingade Polemon II att abdikera 62. Kartan visar riket 281 f.Kr.–62 med Cliopatrias gräns, efter 63 f.Kr. alltså lydkungariket; Cliopatria har riket till 67, efter källornas slut. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "The sources differ on the end: Wikipedia’s infobox and Wikidata give 281 BC–62, but Wikipedia’s introduction says the kingdom lasted until its conquest by the Roman Republic in 63 BC. According to Wikipedia, it was proclaimed by Mithridates I and was largest under Mithridates VI; the infobox gives its annexation by the Roman Empire under Nero in 62. According to Wikipedia, in 63 BC Rome annexed most of western Pontus and the coastal cities as part of the province of Bithynia et Pontus, while the interior and the eastern coast remained a client kingdom until Nero forced Polemon II to abdicate in 62. The map shows the kingdom in 281 BC–62 with Cliopatria’s border, so after 63 BC the client kingdom; Cliopatria has the kingdom until 67, after the end given by the sources. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Die Quellen weichen beim Ende voneinander ab: Die Infobox der Wikipedia und Wikidata nennen 281 v. Chr.–62, die Einleitung der Wikipedia sagt aber, dass das Königreich bis zur Eroberung durch die Römische Republik 63 v. Chr. bestand. Laut Wikipedia wurde es von Mithridates I. ausgerufen und war unter Mithridates VI. am größten; die Infobox nennt die Annexion durch das Römische Reich unter Nero 62. Laut Wikipedia nahm Rom 63 v. Chr. den größten Teil des westlichen Pontos und die Küstenstädte in die Provinz Bithynia et Pontus auf, während das Landesinnere und die Ostküste ein Klientelkönigreich blieben, bis Nero Polemon II. 62 zur Abdankung zwang. Die Karte zeigt das Königreich 281 v. Chr.–62 mit der Grenze von Cliopatria, nach 63 v. Chr. also das Klientelkönigreich; Cliopatria hat das Königreich bis 67, nach dem Ende, das die Quellen nennen. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Las fuentes difieren sobre el final: la ficha de Wikipedia y Wikidata indican 281 a. C.–62, pero la introducción de Wikipedia dice que el reino duró hasta su conquista por la República romana en 63 a. C. Según Wikipedia, lo proclamó Mitrídates I y alcanzó su mayor extensión con Mitrídates VI; la ficha indica su anexión al Imperio romano bajo Nerón en 62. Según Wikipedia, en 63 a. C. Roma anexionó la mayor parte del Ponto occidental y las ciudades costeras a la provincia de Bitinia y Ponto, mientras que el interior y la costa oriental siguieron siendo un reino cliente hasta que Nerón obligó a Polemón II a abdicar en 62. El mapa muestra el reino en 281 a. C.–62 con la frontera de Cliopatria, es decir, el reino cliente después de 63 a. C.; Cliopatria tiene el reino hasta 67, después del final que indican las fuentes. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Les sources divergent sur la fin : l’infobox de Wikipédia et Wikidata indiquent 281 av. J.-C.–62, mais l’introduction de Wikipédia dit que le royaume dura jusqu’à sa conquête par la République romaine en 63 av. J.-C. Selon Wikipédia, il fut proclamé par Mithridate Ier et atteignit sa plus grande étendue sous Mithridate VI ; l’infobox indique son annexion à l’Empire romain sous Néron en 62. Selon Wikipédia, en 63 av. J.-C., Rome annexa la plus grande partie du Pont occidental et les cités côtières à la province de Bithynie et Pont, tandis que l’intérieur et la côte orientale restèrent un royaume client jusqu’à ce que Néron contraigne Polémon II à abdiquer en 62. La carte montre le royaume en 281 av. J.-C.–62 avec la frontière de Cliopatria, donc le royaume client après 63 av. J.-C. ; Cliopatria place le royaume jusqu’en 67, après la fin indiquée par les sources. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-kingdom-of-pontus",
+     "wd-kingdom-of-pontus",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "lydien",
+   "name": {
+    "sv": "Lydien",
+    "en": "Lydia",
+    "de": "Lydien",
+    "es": "Lidia",
+    "fr": "Lydie"
+   },
+   "color": "#b08a3a",
+   "from": -699,
+   "to": -545,
+   "file": "data/empires/lydien.json",
+   "polities": [
+    {
+     "id": "lydien",
+     "name": {
+      "sv": "Lydien",
+      "en": "Lydia",
+      "de": "Lydien",
+      "es": "Lidia",
+      "fr": "Lydie"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Wikipedia och Wikidata anger 1200–546 f.Kr. Enligt Wikipedia var Lydien ett självständigt kungarike senast på 600-talet f.Kr., med huvudstaden Sardes, och 546 f.Kr. blev det en satrapi i Persiska riket (akemeniderna). Kartan visar riket 700–546 f.Kr. med Cliopatrias gräns; Cliopatria har riket till 541 f.Kr., efter källornas slut. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "Wikipedia and Wikidata give 1200–546 BC. According to Wikipedia, Lydia was an independent kingdom by the 7th century BC, with its capital at Sardis, and in 546 BC it became a satrapy of the Achaemenid Empire. The map shows the kingdom in 700–546 BC with Cliopatria’s border; Cliopatria has the kingdom until 541 BC, after the end given by the sources. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Wikipedia und Wikidata nennen 1200–546 v. Chr. Laut Wikipedia war Lydien spätestens im 7. Jahrhundert v. Chr. ein unabhängiges Königreich mit der Hauptstadt Sardes und wurde 546 v. Chr. eine Satrapie des Perserreichs (Achämeniden). Die Karte zeigt das Königreich 700–546 v. Chr. mit der Grenze von Cliopatria; Cliopatria hat das Königreich bis 541 v. Chr., nach dem Ende, das die Quellen nennen. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Wikipedia y Wikidata indican 1200–546 a. C. Según Wikipedia, Lidia era un reino independiente a más tardar en el siglo VII a. C., con capital en Sardes, y en 546 a. C. se convirtió en una satrapía del Imperio persa (aqueménidas). El mapa muestra el reino en 700–546 a. C. con la frontera de Cliopatria; Cliopatria tiene el reino hasta 541 a. C., después del final que indican las fuentes. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Wikipédia et Wikidata indiquent 1200–546 av. J.-C. Selon Wikipédia, la Lydie était un royaume indépendant au plus tard au VIIe siècle av. J.-C., avec pour capitale Sardes, et devint en 546 av. J.-C. une satrapie de l’Empire achéménide. La carte montre le royaume en 700–546 av. J.-C. avec la frontière de Cliopatria ; Cliopatria place le royaume jusqu’en 541 av. J.-C., après la fin indiquée par les sources. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-lydia",
+     "wd-lydia",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "khwarezmiderna",
+   "name": {
+    "sv": "Khwarezmiderna",
+    "en": "Khwarazmian Empire",
+    "de": "Anuschteginiden",
+    "es": "Imperio jorezmita",
+    "fr": "Empire khwarezmien"
+   },
+   "color": "#6a8a3a",
+   "from": 1094,
+   "to": 1231,
+   "file": "data/empires/khwarezmiderna.json",
+   "polities": [
+    {
+     "id": "khwarezmiderna",
+     "name": {
+      "sv": "Khwarezmiderna",
+      "en": "Khwarazmian Empire",
+      "de": "Anuschteginiden",
+      "es": "Imperio jorezmita",
+      "fr": "Empire khwarezmien"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Wikipedia anger omkring 1077–1231 och Wikidata 1077–1231. Enligt Wikipedia var khwarezmiderna först vasaller under Seldjukiska riket och Kara-Khitan och självständiga från omkring 1190 till mongolernas invasion 1219–1221; 1225–1231 återstod en reststat. Kartan visar riket 1094–1231 med Cliopatrias gräns; Cliopatria kallar riket en dynasti till 1201, saknar gräns 1147–1151 och har riket till 1235, efter källornas slut. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "Wikipedia gives c. 1077–1231 and Wikidata 1077–1231. According to Wikipedia, the Khwarazmshahs were at first vassals of the Great Seljuk Empire and the Qara Khitai, and independent from c. 1190 until the Mongol invasion of 1219–1221; a rump state remained in 1225–1231. The map shows the empire in 1094–1231 with Cliopatria’s border; Cliopatria calls it a dynasty until 1201, has no border for 1147–1151 and has the empire until 1235, after the end given by the sources. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Wikipedia nennt um 1077–1231 und Wikidata 1077–1231. Laut Wikipedia waren die Anuschteginiden zunächst Vasallen des Reichs der Großseldschuken und der Kara Kitai und von etwa 1190 bis zum Mongoleneinfall 1219–1221 unabhängig; 1225–1231 blieb ein Rumpfstaat. Die Karte zeigt das Reich 1094–1231 mit der Grenze von Cliopatria; Cliopatria nennt es bis 1201 eine Dynastie, hat für 1147–1151 keine Grenze und hat das Reich bis 1235, nach dem Ende, das die Quellen nennen. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Wikipedia indica hacia 1077–1231 y Wikidata 1077–1231. Según Wikipedia, los gobernantes del Imperio jorezmita fueron primero vasallos del Imperio selyúcida y del Kanato de Kara-Kitai, y fueron independientes desde aproximadamente 1190 hasta la invasión mongola de 1219–1221; en 1225–1231 quedó un Estado residual. El mapa muestra el imperio en 1094–1231 con la frontera de Cliopatria; Cliopatria lo llama dinastía hasta 1201, no tiene frontera para 1147–1151 y tiene el imperio hasta 1235, después del final que indican las fuentes. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Wikipédia indique vers 1077–1231 et Wikidata 1077–1231. Selon Wikipédia, les Khwarezmchahs furent d’abord vassaux de l’Empire seldjoukide et de l’Empire Kara-Khitan, puis indépendants de vers 1190 jusqu’à l’invasion mongole de 1219–1221 ; un État croupion subsista en 1225–1231. La carte montre l’empire en 1094–1231 avec la frontière de Cliopatria ; Cliopatria le nomme dynastie jusqu’en 1201, n’a pas de frontière pour 1147–1151 et place l’empire jusqu’en 1235, après la fin indiquée par les sources. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-khwarazmian-empire",
+     "wd-khwarazmian-empire",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "rumsultanatet",
+   "name": {
+    "sv": "Rumsultanatet",
+    "en": "Sultanate of Rum",
+    "de": "Sultanat der Rum-Seldschuken",
+    "es": "Sultanato de Rum",
+    "fr": "Sultanat de Roum"
+   },
+   "color": "#3a6a9a",
+   "from": 1094,
+   "to": 1308,
+   "file": "data/empires/rumsultanatet.json",
+   "polities": [
+    {
+     "id": "rumsultanatet",
+     "name": {
+      "sv": "Rumsultanatet",
+      "en": "Sultanate of Rum",
+      "de": "Sultanat der Rum-Seldschuken",
+      "es": "Sultanato de Rum",
+      "fr": "Sultanat de Roum"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Källorna skiljer sig om slutet: Wikipedia anger 1077–1308 och Wikidata 1077–1307. Enligt Wikipedia bröt sig sultanatet loss från Seldjukiska riket under Suleiman ibn Qutalmish 1077 och var som mäktigast i slutet av 1100-talet och början av 1200-talet. Kartan visar sultanatet 1094–1308 med Cliopatrias gräns; Cliopatria saknar gräns 1260–1304 och har sultanatet till 1313, efter källornas slut. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "The sources differ on the end: Wikipedia gives 1077–1308 and Wikidata 1077–1307. According to Wikipedia, the sultanate seceded from the Great Seljuk Empire under Suleiman ibn Qutalmish in 1077 and was at the height of its power in the late 12th and early 13th centuries. The map shows the sultanate in 1094–1308 with Cliopatria’s border; Cliopatria has no border for 1260–1304 and has the sultanate until 1313, after the end given by the sources. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Die Quellen weichen beim Ende voneinander ab: Wikipedia nennt 1077–1308 und Wikidata 1077–1307. Laut Wikipedia spaltete sich das Sultanat 1077 unter Suleiman ibn Qutalmish vom Reich der Großseldschuken ab und war im späten 12. und frühen 13. Jahrhundert am mächtigsten. Die Karte zeigt das Sultanat 1094–1308 mit der Grenze von Cliopatria; Cliopatria hat für 1260–1304 keine Grenze und hat das Sultanat bis 1313, nach dem Ende, das die Quellen nennen. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Las fuentes difieren sobre el final: Wikipedia indica 1077–1308 y Wikidata 1077–1307. Según Wikipedia, el sultanato se separó del Imperio selyúcida bajo Suleimán ibn Qutalmish en 1077 y alcanzó su mayor poder a finales del siglo XII y principios del XIII. El mapa muestra el sultanato en 1094–1308 con la frontera de Cliopatria; Cliopatria no tiene frontera para 1260–1304 y tiene el sultanato hasta 1313, después del final que indican las fuentes. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Les sources divergent sur la fin : Wikipédia indique 1077–1308 et Wikidata 1077–1307. Selon Wikipédia, le sultanat fit sécession de l’Empire seldjoukide sous Suleiman ibn Qutalmish en 1077 et fut à l’apogée de sa puissance à la fin du XIIe et au début du XIIIe siècle. La carte montre le sultanat en 1094–1308 avec la frontière de Cliopatria ; Cliopatria n’a pas de frontière pour 1260–1304 et place le sultanat jusqu’en 1313, après la fin indiquée par les sources. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-sultanate-of-rum",
+     "wd-sultanate-of-rum",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "ayutthaya",
+   "name": {
+    "sv": "Ayutthaya",
+    "en": "Ayutthaya Kingdom",
+    "de": "Königreich Ayutthaya",
+    "es": "Reino de Ayutthaya",
+    "fr": "Royaume d’Ayutthaya"
+   },
+   "color": "#c08a4a",
+   "from": 1352,
+   "to": 1767,
+   "file": "data/empires/ayutthaya.json",
+   "polities": [
+    {
+     "id": "ayutthaya",
+     "name": {
+      "sv": "Ayutthaya",
+      "en": "Ayutthaya Kingdom",
+      "de": "Königreich Ayutthaya",
+      "es": "Reino de Ayutthaya",
+      "fr": "Royaume d’Ayutthaya"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Källorna skiljer sig om början: Wikipedia anger 1351–1767 och Wikidata 1350–1767; båda anger slutet 7 april 1767. Enligt Wikipedia var Ayutthaya ett thailändskt kungarike kring staden Ayutthaya och föregångare till dagens Thailand; det föll i det burmesisk-siamesiska kriget 1765–1767. Kartan visar riket 1352–1767 med Cliopatrias gräns; Cliopatria saknar gräns 1572–1587 och har riket till 1768, efter källornas slut. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "The sources differ on the beginning: Wikipedia gives 1351–1767 and Wikidata 1350–1767; both give the end as 7 April 1767. According to Wikipedia, Ayutthaya was a Thai kingdom centred on the city of Ayutthaya and the precursor of present-day Thailand; it fell in the Burmese–Siamese War of 1765–1767. The map shows the kingdom in 1352–1767 with Cliopatria’s border; Cliopatria has no border for 1572–1587 and has the kingdom until 1768, after the end given by the sources. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Die Quellen weichen beim Beginn voneinander ab: Wikipedia nennt 1351–1767 und Wikidata 1350–1767; beide nennen als Ende den 7. April 1767. Laut Wikipedia war Ayutthaya ein thailändisches Königreich um die Stadt Ayutthaya und der Vorläufer des heutigen Thailand; es fiel im Birmanisch-Siamesischen Krieg 1765–1767. Die Karte zeigt das Königreich 1352–1767 mit der Grenze von Cliopatria; Cliopatria hat für 1572–1587 keine Grenze und hat das Königreich bis 1768, nach dem Ende, das die Quellen nennen. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Las fuentes difieren sobre el comienzo: Wikipedia indica 1351–1767 y Wikidata 1350–1767; ambas sitúan el final el 7 de abril de 1767. Según Wikipedia, Ayutthaya fue un reino tailandés centrado en la ciudad de Ayutthaya y precursor de la actual Tailandia; cayó en la guerra birmano-siamesa de 1765–1767. El mapa muestra el reino en 1352–1767 con la frontera de Cliopatria; Cliopatria no tiene frontera para 1572–1587 y tiene el reino hasta 1768, después del final que indican las fuentes. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Les sources divergent sur le début : Wikipédia indique 1351–1767 et Wikidata 1350–1767 ; toutes deux situent la fin le 7 avril 1767. Selon Wikipédia, Ayutthaya était un royaume thaï centré sur la ville d’Ayutthaya et le précurseur de l’actuelle Thaïlande ; il tomba lors de la guerre birmano-siamoise de 1765–1767. La carte montre le royaume en 1352–1767 avec la frontière de Cliopatria ; Cliopatria n’a pas de frontière pour 1572–1587 et place le royaume jusqu’en 1768, après la fin indiquée par les sources. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-ayutthaya-kingdom",
+     "wd-ayutthaya-kingdom",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "fristaten-island",
+   "name": {
+    "sv": "Fristaten Island",
+    "en": "Icelandic Commonwealth",
+    "de": "Freistaat Island",
+    "es": "Mancomunidad Islandesa",
+    "fr": "État libre islandais"
+   },
+   "color": "#5a7aa0",
+   "from": 936,
+   "to": 1262,
+   "file": "data/empires/fristaten-island.json",
+   "polities": [
+    {
+     "id": "fristaten-island",
+     "name": {
+      "sv": "Fristaten Island",
+      "en": "Icelandic Commonwealth",
+      "de": "Freistaat Island",
+      "es": "Mancomunidad Islandesa",
+      "fr": "État libre islandais"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Wikipedia anger omkring 930–1262 och Wikidata 930–1262. Wikidata klassar fristaten som historiskt land och suverän stat, medan Wikipedia beskriver den som ett samvälde utan stat. Enligt Wikipedia började fristaten när alltinget inrättades 930 och slutade när islänningarna svor trohet till den norske kungen 1262; den saknade en verkställande makt. Kartan visar fristaten 936–1262 med Cliopatrias gräns; Cliopatria börjar 936 och har fristaten till 1271, efter källornas slut. Cliopatria har en enda gräns för hela perioden.",
+     "en": "Wikipedia gives c. 930–1262 and Wikidata 930–1262. Wikidata classifies it as a historical country and sovereign state, while Wikipedia describes it as a stateless commonwealth. According to Wikipedia, the commonwealth began when the Althing was established in 930 and ended when the Icelanders pledged fealty to the Norwegian king in 1262; it had no executive power. The map shows the commonwealth in 936–1262 with Cliopatria’s border; Cliopatria begins in 936 and has the commonwealth until 1271, after the end given by the sources. Cliopatria has a single border for the whole period.",
+     "de": "Wikipedia nennt um 930–1262 und Wikidata 930–1262. Wikidata ordnet den Freistaat als historisches Land und souveränen Staat ein, Wikipedia beschreibt ihn dagegen als staatenloses Gemeinwesen. Laut Wikipedia begann der Freistaat mit der Einrichtung des Althing 930 und endete, als die Isländer 1262 dem norwegischen König Treue schworen; er hatte keine ausführende Gewalt. Die Karte zeigt den Freistaat 936–1262 mit der Grenze von Cliopatria; Cliopatria beginnt 936 und hat den Freistaat bis 1271, nach dem Ende, das die Quellen nennen. Cliopatria hat eine einzige Grenze für den ganzen Zeitraum.",
+     "es": "Wikipedia indica hacia 930–1262 y Wikidata 930–1262. Wikidata la clasifica como país histórico y Estado soberano, mientras que Wikipedia la describe como una mancomunidad sin Estado. Según Wikipedia, la mancomunidad comenzó con la creación del Althing en 930 y terminó cuando los islandeses juraron lealtad al rey de Noruega en 1262; no tenía poder ejecutivo. El mapa muestra la mancomunidad en 936–1262 con la frontera de Cliopatria; Cliopatria empieza en 936 y tiene la mancomunidad hasta 1271, después del final que indican las fuentes. Cliopatria tiene una única frontera para todo el periodo.",
+     "fr": "Wikipédia indique vers 930–1262 et Wikidata 930–1262. Wikidata le classe comme pays historique et État souverain, tandis que Wikipédia le décrit comme une communauté sans État. Selon Wikipédia, l’État libre commença avec la création de l’Althing en 930 et prit fin lorsque les Islandais prêtèrent serment de fidélité au roi de Norvège en 1262 ; il n’avait pas de pouvoir exécutif. La carte montre l’État libre en 936–1262 avec la frontière de Cliopatria ; Cliopatria commence en 936 et place l’État libre jusqu’en 1271, après la fin indiquée par les sources. Cliopatria a une seule frontière pour toute la période."
+    },
+    "sources": [
+     "wp-icelandic-commonwealth",
+     "wd-icelandic-commonwealth",
      "cliopatria"
     ],
     "review": "source-checked"
