@@ -3046,7 +3046,6 @@
    "category": "krig",
    "icon": "swords",
    "partOf": "amerikanska-frihetskriget",
-   "major": true,
    "start": 1777,
    "end": 1777,
    "precision": 11,
