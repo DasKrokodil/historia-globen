@@ -361,9 +361,12 @@
         "pico-2022-missoula",
         "piliciauskiene-2022-hastar-litauen",
         "pilo-2018-isfalt-norge",
+        "pmc-boxleitner-2026-fergana",
         "pmc-casarabe-population-2025",
         "pmc-champ-durand-ko",
+        "pmc-dai-2022-hangzhoubukten",
         "pmc-david-2024-cloggs",
+        "pmc-du-2026-dongting",
         "pmc-gandini-2025-sahul",
         "pmc-ghalichi-2024-kaukasus",
         "pmc-goff-2017-aitape",
@@ -372,6 +375,7 @@
         "pmc-maize-maya-droughts-2022",
         "pmc-maloney-2022-liang-tebo",
         "pmc-matskorpor-vaxter",
+        "pmc-michalec-2025-gobi",
         "pmc-moon-2026-imdang",
         "pmc-naltjik-2024",
         "pmc-ngoepe-2023-victoriasjon",
@@ -379,10 +383,13 @@
         "pmc-pecnerova-2017",
         "pmc-pest-bajkal",
         "pmc-pico-2020-bering",
+        "pmc-pitcher-2026-aira",
+        "pmc-riedel-2021-lonar",
         "pmc-rosso-2017-porc-epic",
         "pmc-sachtysj-hla",
         "pmc-sagan-zaba-2015",
         "pmc-singh-2017-sutlej",
+        "pmc-takahashi-2023-bonor",
         "pmc-trypillia-jatteboplatser",
         "pmc-tumat-noshorning",
         "pmc-villabruna-karies",
@@ -990,6 +997,7 @@
         "wp-aha-punana-leo",
         "wp-ain-jalut",
         "wp-ainu-people",
+        "wp-aira-caldera",
         "wp-aitape-skull",
         "wp-ajtte",
         "wp-akjoujt",
@@ -1443,6 +1451,7 @@
         "wp-chavin-de-huantar",
         "wp-cheddar-man",
         "wp-chengdu",
+        "wp-chengtoushan",
         "wp-chernobyl-disaster",
         "wp-chernyakhov-culture",
         "wp-cherokee-syllabary",
@@ -2298,6 +2307,7 @@
         "wp-hohlenstein-stadel",
         "wp-hohokam",
         "wp-hohokam-pima-national-monument",
+        "wp-hokuto-yamanashi",
         "wp-holocaust",
         "wp-holocaust-in-hungary",
         "wp-holocaust-in-slovakia",
@@ -2428,6 +2438,7 @@
         "wp-january-events",
         "wp-japanese-surrender",
         "wp-jebel-sahaba",
+        "wp-jeitun",
         "wp-jelgava",
         "wp-jelling-stones",
         "wp-jena-auerstedt",
@@ -2592,6 +2603,7 @@
         "wp-krzemionki",
         "wp-ksudach",
         "wp-ku-leuven",
+        "wp-kuahuqiao",
         "wp-kuk-swamp",
         "wp-kukuliskiai",
         "wp-kulubnarti",
@@ -2731,6 +2743,7 @@
         "wp-livonians",
         "wp-llanos-de-moxos-archaeology",
         "wp-lodz-ghetto",
+        "wp-lonar-lake",
         "wp-london",
         "wp-lord-of-sipan",
         "wp-lordship-of-ireland",
@@ -3421,6 +3434,7 @@
         "wp-sangkulirang-mangkalihat",
         "wp-sankore-madrasah",
         "wp-sanlucar-de-barrameda",
+        "wp-sannai-maruyama",
         "wp-saqqaq-culture",
         "wp-sarai",
         "wp-sarajevo-assassination",
@@ -6292,6 +6306,12 @@
       ]
     },
     {
+      "license": "© 1997 (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "harris-1997-jeitun"
+      ]
+    },
+    {
       "license": "© African Union (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "au-overview"
@@ -6338,6 +6358,12 @@
         "history-salem-burning",
         "history-sphinx",
         "history-vikings-horns"
+      ]
+    },
+    {
+      "license": "© Jomon Prehistoric Sites in Northern Japan (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "jomon-japan-sannai-maruyama"
       ]
     },
     {
