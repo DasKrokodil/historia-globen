@@ -466,6 +466,8 @@
     {
       "license": "CC BY-NC-ND 4.0: länkad källa, ingen text kopierad (beslut 2026-10-29)",
       "sourceIds": [
+        "clark-litster-2022-kap1",
+        "eckstein-schwarz-2019-tupaias-karta",
         "mutin-2025-mehrgarh",
         "oktaviana-2026-muna",
         "weber-2025-otzi",
@@ -656,6 +658,7 @@
         "commons-bild-lund-blir-arkebiskopssate",
         "commons-bild-lund-grundas",
         "commons-bild-lunds-domkyrka-invigs",
+        "commons-bild-meroitisk-skrift",
         "commons-bild-misliya",
         "commons-bild-moai-rapa-nui",
         "commons-bild-mohenjo-daro",
@@ -1003,9 +1006,11 @@
         "wp-akjoujt",
         "wp-aksum",
         "wp-aksumite-currency",
+        "wp-aktion-t4",
         "wp-al-askari-2006",
         "wp-al-azhar-mosque",
         "wp-al-mustansir-billah",
+        "wp-alaska-purchase",
         "wp-albanian-declaration-of-independence",
         "wp-albert-szent-gyorgyi",
         "wp-alcatraz-island",
@@ -1041,8 +1046,10 @@
         "wp-ammunition-hill",
         "wp-amsa-dong",
         "wp-anc-youth-league",
+        "wp-anchorage",
         "wp-ancient-carthage",
         "wp-ancient-linzi",
+        "wp-ancsa",
         "wp-andrianampoinimerina",
         "wp-angkor",
         "wp-angkor-wat",
@@ -1118,6 +1125,7 @@
         "wp-asterix-satellit",
         "wp-astrakhan",
         "wp-astrakhan-khanate",
+        "wp-asuka-nara",
         "wp-aswan-dam",
         "wp-atahualpa",
         "wp-atlantic-slave-trade",
@@ -1401,6 +1409,7 @@
         "wp-caracol",
         "wp-caral",
         "wp-carinthian-plebiscite",
+        "wp-carlisle-indian-industrial-school",
         "wp-carlos-chagas",
         "wp-carlos-finlay",
         "wp-carnac-stones",
@@ -1620,6 +1629,7 @@
         "wp-danish-india",
         "wp-dannebrog",
         "wp-darwin",
+        "wp-dawes-act",
         "wp-de-al-raschid",
         "wp-de-alkmaion",
         "wp-de-hogsbyn",
@@ -1737,12 +1747,14 @@
         "wp-el-manati",
         "wp-el-mirador",
         "wp-el-molle-culture",
+        "wp-el-tajin",
         "wp-eldey",
         "wp-eldgja",
         "wp-electorate-saxony",
         "wp-electronic-voting-estonia",
         "wp-elephant-bird",
         "wp-ellen-johnson-sirleaf",
+        "wp-ellis-island",
         "wp-elqui-river",
         "wp-elshanka-culture",
         "wp-emancipation-proclamation",
@@ -1855,6 +1867,7 @@
         "wp-first-revelation",
         "wp-first-saudi-state",
         "wp-first-taranaki-war",
+        "wp-first-transcontinental-railroad",
         "wp-first-vienna-award",
         "wp-flag-albania",
         "wp-flag-algeria",
@@ -2053,6 +2066,7 @@
         "wp-french-colonial-empire",
         "wp-french-conquest-of-corsica",
         "wp-friedland",
+        "wp-friedrichsruh",
         "wp-froso-runestone",
         "wp-fucine-lake",
         "wp-funan",
@@ -2086,6 +2100,7 @@
         "wp-gelre-armorial",
         "wp-general-government",
         "wp-general-post-office-dublin",
+        "wp-genocide-convention",
         "wp-genpei-war",
         "wp-georg-friedrich-grotefend",
         "wp-george-washingtons-teeth",
@@ -2426,6 +2441,8 @@
         "wp-ivan-iii",
         "wp-izapa",
         "wp-izmir",
+        "wp-ja-kogyoku",
+        "wp-ja-sumo",
         "wp-jabal-al-nour",
         "wp-jagiellonian-university",
         "wp-jalali-calendar",
@@ -2455,6 +2472,7 @@
         "wp-johann-sebastian-bach",
         "wp-john-calvin",
         "wp-john-hawkins",
+        "wp-john-i-of-trebizond",
         "wp-jokkmokk",
         "wp-jon-arason",
         "wp-jorasanko-thakur-bari",
@@ -2635,6 +2653,7 @@
         "wp-laacher-see",
         "wp-laas-geel",
         "wp-lady-of-cao",
+        "wp-lagny-sur-marne",
         "wp-lagos-portugal",
         "wp-lahore-resolution",
         "wp-lahuradewa",
@@ -2698,6 +2717,7 @@
         "wp-law-4-february-1794",
         "wp-laws-of-burgos",
         "wp-lazzarettos-of-dubrovnik",
+        "wp-le-chambon-sur-lignon",
         "wp-leaning-tower-of-pisa",
         "wp-lebombo-bone",
         "wp-ledi-geraru",
@@ -2791,6 +2811,7 @@
         "wp-malacca-sultanate",
         "wp-malbork",
         "wp-mali-empire",
+        "wp-malietoa",
         "wp-malindi",
         "wp-mamluk-dynasty-delhi",
         "wp-mana-skeleton",
@@ -2824,6 +2845,7 @@
         "wp-mascapaicha",
         "wp-massalia",
         "wp-master-paul-of-levoca",
+        "wp-mataauvave",
         "wp-matica-slovenska",
         "wp-matsu-islands",
         "wp-mauer-1",
@@ -2989,6 +3011,7 @@
         "wp-nativity",
         "wp-nauru",
         "wp-nazca-lines",
+        "wp-nazi-boycott-of-jewish-businesses",
         "wp-nazi-germany",
         "wp-nearchus",
         "wp-nebra-sky-disc",
@@ -3014,6 +3037,7 @@
         "wp-new-zealand-wars",
         "wp-newfoundland-and-labrador",
         "wp-newgrange",
+        "wp-newlands-resolution",
         "wp-nicomedia",
         "wp-nigeria",
         "wp-nigerian-civil-war",
@@ -3021,6 +3045,7 @@
         "wp-ninety-five-theses",
         "wp-nintendo",
         "wp-niuheliang",
+        "wp-niutao",
         "wp-nizamiyya-baghdad",
         "wp-njimi",
         "wp-nkamba",
@@ -3197,6 +3222,7 @@
         "wp-phoenician-alphabet",
         "wp-pichincha",
         "wp-pico-do-fogo",
+        "wp-pigeon-snaring",
         "wp-piilani",
         "wp-pile-dwellings-alps",
         "wp-pile-dwellings-lake-zurich",
@@ -3220,6 +3246,7 @@
         "wp-poland-piast-dynasty",
         "wp-poland-russia-border",
         "wp-polish-lithuanian-commonwealth",
+        "wp-polo",
         "wp-polonium",
         "wp-poltava-1709",
         "wp-ponary-massacre",
@@ -3256,6 +3283,7 @@
         "wp-proclamation-indonesia",
         "wp-proclamation-kingdom-of-italy",
         "wp-proclamation-of-the-prc",
+        "wp-promontory-utah",
         "wp-prospero",
         "wp-protectorate-of-bohemia-and-moravia",
         "wp-proto-sinaitic-script",
@@ -3263,6 +3291,7 @@
         "wp-prussia",
         "wp-pschent",
         "wp-pucallpa",
+        "wp-pueblo-revolt",
         "wp-pulemelei-mound",
         "wp-pulli-settlement",
         "wp-punic-wars",
@@ -3276,6 +3305,7 @@
         "wp-qalat-al-bahrain",
         "wp-qanat",
         "wp-qhapaq-nan",
+        "wp-qianling",
         "wp-qin-dynasty",
         "wp-qin-state",
         "wp-qin-unification",
@@ -3348,6 +3378,7 @@
         "wp-rodrigues",
         "wp-rodrigues-solitaire",
         "wp-roi-mata",
+        "wp-roman-circus",
         "wp-roman-empire",
         "wp-roman-kingdom",
         "wp-roman-republic",
@@ -3387,6 +3418,7 @@
         "wp-rundetarn",
         "wp-runnymede",
         "wp-rur",
+        "wp-rurutu",
         "wp-russell-nz",
         "wp-russia",
         "wp-russian-annexation-southeastern-ukraine",
@@ -3435,6 +3467,7 @@
         "wp-sankore-madrasah",
         "wp-sanlucar-de-barrameda",
         "wp-sannai-maruyama",
+        "wp-santa-fe-new-mexico",
         "wp-saqqaq-culture",
         "wp-sarai",
         "wp-sarajevo-assassination",
@@ -3556,6 +3589,7 @@
         "wp-sissano-lagoon",
         "wp-sistine-chapel",
         "wp-sistine-chapel-ceiling",
+        "wp-sitka",
         "wp-six-day-war",
         "wp-six-day-war-2000",
         "wp-skalholt",
@@ -3649,6 +3683,7 @@
         "wp-sukhothai-historical-park",
         "wp-sukhothai-kingdom",
         "wp-sultanate-of-darfur",
+        "wp-sumo",
         "wp-sundaland",
         "wp-sungbos-eredo",
         "wp-sunpu-castle",
@@ -3978,6 +4013,7 @@
         "wp-tiangong-kaiwu",
         "wp-tianjin",
         "wp-tianjing-incident",
+        "wp-tibes",
         "wp-tibet-1912-1951",
         "wp-tibetan-script",
         "wp-tierra-blanca-joven-eruption",
@@ -4006,11 +4042,13 @@
         "wp-toronto-general-hospital",
         "wp-torres-strait",
         "wp-torres-strait-islands",
+        "wp-tournament-medieval",
         "wp-toussaint-louverture",
         "wp-toussaint-rouge",
         "wp-tower-of-hercules",
         "wp-tower-of-jericho",
         "wp-toxcatl-massacre",
+        "wp-trabzon",
         "wp-trafalgar",
         "wp-trail-of-tears",
         "wp-trajans-bridge",
@@ -4062,6 +4100,7 @@
         "wp-tunis",
         "wp-tuong-lam",
         "wp-tupac-amaru",
+        "wp-tupaia-navigator",
         "wp-turkish-war-of-independence",
         "wp-turku-cathedral",
         "wp-tuyuti",
@@ -4103,6 +4142,7 @@
         "wp-unsc-338",
         "wp-unsc-598",
         "wp-unsc-662",
+        "wp-uoleva",
         "wp-upemba-depression",
         "wp-uppakra",
         "wp-upper-hungary",
@@ -4214,6 +4254,7 @@
         "wp-westerplatte",
         "wp-what-is-enlightenment",
         "wp-white-australia-policy",
+        "wp-white-buses",
         "wp-white-horse-temple",
         "wp-white-mountain",
         "wp-white-wolf-mountain",
@@ -4244,6 +4285,7 @@
         "wp-wright",
         "wp-wuchang-uprising",
         "wp-wuhan",
+        "wp-wupatki",
         "wp-wurzburg",
         "wp-www",
         "wp-xepon",
@@ -4303,6 +4345,7 @@
         "commons-bild-egypten-enas",
         "commons-bild-freden-i-nystad",
         "commons-bild-hatshepsuts-expedition-till-punt",
+        "commons-bild-hieroglyferna-i-egypten",
         "commons-bild-jamestown-1607",
         "commons-bild-kavan-odlas-fram",
         "commons-bild-kungariket-italien-utropas",
@@ -4832,6 +4875,12 @@
       "license": "Ingen licens angiven (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "sametinget-promemoria-n-2021-02"
+      ]
+    },
+    {
+      "license": "Ingen licens angiven: länkad källa för årtal och plats, ingen text kopierad",
+      "sourceIds": [
+        "uni-potsdam-tupaias-map"
       ]
     },
     {
@@ -6127,6 +6176,7 @@
     {
       "license": "Public domain (USA:s federala regering)",
       "sourceIds": [
+        "nps-wupatki-pueblo",
         "nps-yellowstone-establishment"
       ]
     },
@@ -6477,6 +6527,12 @@
       ]
     },
     {
+      "license": "© Livius.org (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "livius-leptis-magna-circus"
+      ]
+    },
+    {
       "license": "© Läckö Slott (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "lacko-slott-historia"
@@ -6486,6 +6542,12 @@
       "license": "© Länsstyrelsen (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "lansstyrelsen-ostersunds-centralstation"
+      ]
+    },
+    {
+      "license": "© Miko Flohr (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "flohr-leptis-magna-circus"
       ]
     },
     {
@@ -6659,6 +6721,12 @@
         "ushmm-treblinka",
         "ushmm-wannsee",
         "ushmm-warsaw"
+      ]
+    },
+    {
+      "license": "© transkription (originalet public domain): länkad källa för datum och position, ingen text kopierad",
+      "sourceIds": [
+        "cook-dagbok-1769-08-15-southseas"
       ]
     }
   ]
