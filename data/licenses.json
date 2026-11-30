@@ -927,6 +927,7 @@
         "wp-1789-sydney-smallpox",
         "wp-1791-slave-rebellion",
         "wp-1815-tambora",
+        "wp-1868-aboriginal-cricket-tour",
         "wp-1872-scotland-v-england",
         "wp-1883-krakatoa",
         "wp-1886-eruption-of-mount-tarawera",
@@ -1111,6 +1112,7 @@
         "wp-arab-spring",
         "wp-arago-cave",
         "wp-aral-sea",
+        "wp-aramoho",
         "wp-arawa",
         "wp-arbed",
         "wp-archaeology-of-igbo-ukwu",
@@ -1411,6 +1413,7 @@
         "wp-cairo",
         "wp-cajamarca-1532",
         "wp-calculus",
+        "wp-calcutta-polo-club",
         "wp-caledon-bay",
         "wp-caledon-bay-crisis",
         "wp-california-gold-rush",
@@ -1478,6 +1481,7 @@
         "wp-charax-spasinu",
         "wp-chariot-burial",
         "wp-charles-bridge",
+        "wp-charles-monro",
         "wp-charles-university",
         "wp-charles-xii",
         "wp-charter-77",
@@ -1621,6 +1625,8 @@
         "wp-cretan-hieroglyphs",
         "wp-crete-a-pierrot",
         "wp-cricket-in-india",
+        "wp-cricket-in-japan",
+        "wp-cricket-in-south-africa",
         "wp-crimean-karaites",
         "wp-crisis-third-century",
         "wp-croatian-war-of-independence",
@@ -2123,6 +2129,7 @@
         "wp-garamantes",
         "wp-gardar-greenland",
         "wp-garima-gospels",
+        "wp-garrison-savannah",
         "wp-garuda",
         "wp-gastarbeiter",
         "wp-gautama-buddha",
@@ -2299,6 +2306,7 @@
         "wp-hemming-of-denmark",
         "wp-henan-famine-1942",
         "wp-henderson-island",
+        "wp-henley-bridge",
         "wp-henrik-kauffmann",
         "wp-henry-ii-duke-of-austria",
         "wp-heraldry-of-castile",
@@ -2308,6 +2316,7 @@
         "wp-hideki-yukawa",
         "wp-hierakonpolis",
         "wp-high-authority-ecsc",
+        "wp-highfield-sheffield",
         "wp-hiiumaa",
         "wp-hijrah",
         "wp-hill-of-crosses",
@@ -2324,6 +2333,7 @@
         "wp-history-of-alexandria",
         "wp-history-of-chocolate",
         "wp-history-of-cricket-in-india-to-1918",
+        "wp-history-of-cricket-in-the-west-indies-to-1918",
         "wp-history-of-cricket-to-1725",
         "wp-history-of-fiji",
         "wp-history-of-golf",
@@ -2519,6 +2529,7 @@
         "wp-john-hawkins",
         "wp-john-i-of-trebizond",
         "wp-john-lawson-explorer",
+        "wp-johnny-mullagh",
         "wp-jokkmokk",
         "wp-jon-arason",
         "wp-jorasanko-thakur-bari",
@@ -2724,6 +2735,7 @@
         "wp-lake-rotoma",
         "wp-lake-turkana",
         "wp-lake-victoria",
+        "wp-lake-wallace",
         "wp-laki",
         "wp-lakshmibai",
         "wp-lalibela",
@@ -3071,6 +3083,7 @@
         "wp-nearchus",
         "wp-nebra-sky-disc",
         "wp-ned-maddrell",
+        "wp-nelson-college",
         "wp-nelson-mandela",
         "wp-neo-assyrian-empire",
         "wp-neo-babylonian-empire",
@@ -3371,6 +3384,7 @@
         "wp-quarantine",
         "wp-quebec-city",
         "wp-quechua-language",
+        "wp-quidi-vidi-lake",
         "wp-quilotoa",
         "wp-quirigua",
         "wp-qumran-caves",
@@ -3464,6 +3478,7 @@
         "wp-royal-national-park",
         "wp-royal-prussia",
         "wp-royal-road",
+        "wp-royal-st-johns-regatta",
         "wp-rozvi-empire",
         "wp-ru-istorija-primorskogo-kraja",
         "wp-ru-juzhnyj-olenij-ostrov",
@@ -3475,6 +3490,7 @@
         "wp-ruben-dario",
         "wp-rubiks-cube",
         "wp-rudna-glava",
+        "wp-rugby-union-in-new-zealand",
         "wp-ruins-of-gedi",
         "wp-rumbula-massacre",
         "wp-rundale-palace",
@@ -3538,6 +3554,7 @@
         "wp-sarai",
         "wp-sarajevo-assassination",
         "wp-saratoga",
+        "wp-saratoga-race-course",
         "wp-sarazm",
         "wp-sardis",
         "wp-sarek-national-park",
@@ -3591,6 +3608,7 @@
         "wp-shangdu",
         "wp-shanghai",
         "wp-shanghai-1861",
+        "wp-sheffield-fc",
         "wp-shen-kuo",
         "wp-shigir-idol",
         "wp-shimbra-kure",
@@ -3643,6 +3661,7 @@
         "wp-sikh-empire",
         "wp-sikhism",
         "wp-silbo-gomero",
+        "wp-silchar",
         "wp-silk-road",
         "wp-silk-road-khotan",
         "wp-siloam-tunnel",
@@ -3714,11 +3733,13 @@
         "wp-spice-trade",
         "wp-spiennes",
         "wp-spirit-cave-thailand",
+        "wp-spiro-oklahoma",
         "wp-spis-castle",
         "wp-sputnik",
         "wp-ss-ideal-x",
         "wp-st-elizabeths-flood-1421",
         "wp-st-georges-night-uprising",
+        "wp-st-georges-park-cricket-ground",
         "wp-st-martins-cathedral-bratislava",
         "wp-st-mary-magdalenes-flood",
         "wp-st-marys-hospital-london",
@@ -4062,6 +4083,8 @@
         "wp-tetzcoco",
         "wp-tevfik-esenc",
         "wp-texas-declaration",
+        "wp-the-boat-race",
+        "wp-the-boat-race-1829",
         "wp-the-communist-manifesto",
         "wp-the-night-watch",
         "wp-the-potato-eaters",
@@ -4381,6 +4404,8 @@
         "wp-yellowstone",
         "wp-yemen-arab-republic",
         "wp-yinchuan",
+        "wp-yokohama",
+        "wp-yokohama-country-athletic-club",
         "wp-yom-kippur-war",
         "wp-younger-dryas",
         "wp-youngest-toba-eruption",
@@ -6344,6 +6369,12 @@
       ]
     },
     {
+      "license": "Smithsonian American Art Museum, märkt fri att använda (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "saam-catlin-ball-play-choctaw"
+      ]
+    },
+    {
       "license": "Store norske leksikon, begränsad licens (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "snl-abo",
@@ -6431,6 +6462,12 @@
       ]
     },
     {
+      "license": "U.S. National Library of Medicine, bild från Smithsonian American Art Museum (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "nlm-native-voices-tullockchisko"
+      ]
+    },
+    {
       "license": "UK Parliament (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "hansard-1942-abolition-of-slavery"
@@ -6481,9 +6518,21 @@
       ]
     },
     {
+      "license": "© Choctaw Nation of Oklahoma (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "choctaw-nation-iti-fabvssa-stickball"
+      ]
+    },
+    {
       "license": "© EBSCO (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "ebsco-yeha"
+      ]
+    },
+    {
+      "license": "© ESPNcricinfo (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "cricinfo-barbados-british-guiana-1865"
       ]
     },
     {
@@ -6515,6 +6564,12 @@
         "history-salem-burning",
         "history-sphinx",
         "history-vikings-horns"
+      ]
+    },
+    {
+      "license": "© History Hit (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "historyhit-sheffield-fc-1857"
       ]
     },
     {
@@ -6652,6 +6707,12 @@
       ]
     },
     {
+      "license": "© Marketing Sheffield (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "welcometosheffield-home-of-football"
+      ]
+    },
+    {
       "license": "© Miko Flohr (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "flohr-leptis-magna-circus"
@@ -6661,6 +6722,12 @@
       "license": "© Mount Vernon Ladies Association (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "mountvernon-wooden-teeth"
+      ]
+    },
+    {
+      "license": "© NZME (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "whanganui-chronicle-rugby-1869"
       ]
     },
     {
@@ -6679,6 +6746,12 @@
       "license": "© Nature (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "bos-2014-tuberculosis"
+      ]
+    },
+    {
+      "license": "© Nelson Mandela Bay Tourism (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "nmbt-st-georges-park"
       ]
     },
     {
@@ -6707,6 +6780,12 @@
       ]
     },
     {
+      "license": "© Royal St. John's Regatta Committee (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "royal-st-johns-regatta-historia"
+      ]
+    },
+    {
       "license": "© Scientific American (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "sciam-lucy-40-years"
@@ -6731,6 +6810,12 @@
       "license": "© Snopes (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "snopes-moai"
+      ]
+    },
+    {
+      "license": "© State Government of Victoria (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "vic-first-peoples-johnny-mullagh"
       ]
     },
     {
@@ -6789,6 +6874,24 @@
       "license": "© Svenska kyrkan (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "svenskakyrkan-skara-stift-grundades"
+      ]
+    },
+    {
+      "license": "© Te Puni Kōkiri (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "tpk-rau-tau-maori-rugby"
+      ]
+    },
+    {
+      "license": "© The Boat Race Company (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "theboatrace-origins"
+      ]
+    },
+    {
+      "license": "© The Tribune (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "tribune-manipur-polo-2023"
       ]
     },
     {

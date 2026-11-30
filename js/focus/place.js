@@ -64,7 +64,7 @@ export function showPlaceCard(app, place, events, { follow = true, note = '', fo
   const countryCard = place.type === 'country';
   const today = placeTodayLine(place, rows.some(r => r.kind === 'empire'));
   panel.showSelection({ label: ui('place.label'), name: place.name, lead: placeLead(place), today, state: follow ? panel.placeState ?? '' : '', emblems: place.emblems,
-    countryCard, onGlossary: countryCard ? panel.onGlossary : null,
+    placeId: place.id, countryCard, onGlossary: countryCard ? panel.onGlossary : null,
     intro: place.intro, introNotes: place.introNotes, mapNote: ui('place.mapContext'),
     // Visa i Platt karta (#1161): byter vy och ramar in platsen; knappen finns när main.js har kopplat återanropet
     // En liten plats får regionvyn (#1641), och knappen säger det, men bara när den ryms (#1692, controllers/region.js)

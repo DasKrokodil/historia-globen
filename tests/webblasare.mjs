@@ -4946,6 +4946,59 @@ async function run(browser, vp) {
     return `Köpenhamn: ${Object.values(r.empires).map(a => a[0]).join(', ')}; religionslagret: ${Object.values(r.religion).map(x => x.here[0]).join(', ')}`;
   });
 
+  await check('platskortets händelselista: stängt förval, tangentbord och eget sessionsval per plats (#2552)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.goto(`${BASE}?ny=platslista-2552#y=1000&f=place:oland`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const list = tp.locator('#detail .place-event-list');
+      const summary = list.locator(':scope > summary');
+      const expectOpen = async open => {
+        await tp.waitForFunction(want => {
+          const d = document.querySelector('#detail .place-event-list');
+          return d && d.open === want && d.querySelector('summary').getAttribute('aria-expanded') === String(want);
+        }, open, { timeout: T.step });
+        if (!/\(\d+\)/.test(await summary.innerText())) throw new Error('antalet saknas på den hopfällda raden');
+      };
+      const choose = async (id, name) => {
+        if (await tp.locator('#detail').isVisible()) await tp.locator('#detail [data-close]').click();
+        if (!await tp.locator('#btn-focus').isVisible()) await tp.locator('#more-toggle').click();
+        await tp.locator('#btn-focus').click();
+        await tp.locator('#focus-menu .focus-search').fill(name);
+        await tp.locator(`#focus-menu [data-key="place:${id}"]`).click();
+        await tp.waitForFunction(want => document.getElementById('focus-title').textContent.includes(want), name, { timeout: T.step });
+        if (await tp.locator('#detail').isHidden()) await tp.locator('#focus-facts').click();
+        // I mobil fälls arket ihop till litet läge när globen flyttas till den nya platsen (Sheet.autoClose); då döljs listan
+        // och ett tryck på handtaget öppnar arket igen. Det är arkets vanliga beteende, inte en del av händelselistans val.
+        if (await tp.locator('#detail').getAttribute('data-sheet') === 'closed') await tp.locator('#detail-handle').click();
+        await tp.waitForSelector('#detail .place-event-list', { state: 'visible', timeout: T.step });
+      };
+      await expectOpen(false);
+      await summary.press('Enter');
+      await expectOpen(true);
+      await tp.locator('#detail [data-close]').click();
+      await tp.locator('#focus-facts').click();
+      await expectOpen(true);
+      await choose('skane', 'Skåne');
+      await expectOpen(false);
+      await summary.press('Space');
+      await expectOpen(true);
+      await summary.press('Enter');
+      await expectOpen(false);
+      await choose('polen', 'Polen');
+      await expectOpen(false);
+      await choose('oland', 'Öland');
+      await expectOpen(true);
+      await choose('skane', 'Skåne');
+      await expectOpen(false);
+      await tp.reload();
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await expectOpen(false);
+      if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
+      return 'Öland, Skåne och Polen börjar stängda; Enter/Space fungerar; öppet och stängt val sparas separat tills sidan laddas om';
+    } finally { await tctx.close(); }
+  });
+
   // #1448: rikena i landskortet. Raderna räknas ur data/platser.json (periods) och data/empires/index.json, aldrig ur testet: en knapp per
   // period med hela namnet för skärmläsare, en rad per lucka (år mellan perioderna som ingen period täcker), och knappen följer gruppen från
   // periodens första år när året ligger utanför perioden. Danmark prövas med tangentbordet (Enter på knappen).
