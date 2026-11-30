@@ -1,6 +1,6 @@
 # Faktabehov per milstolpe: vad som måste samlas in innan det kan byggas (2026-11-30)
 
-**Datum:** 2026-11-30 · **Gjord av:** Claude Code (Opus), på DasKrokodils fråga i chatten 2026-11-30 ("kör steg 1 med kartläggningen") · **Status:** underlag. Ingen data är ändrad, och inget är byggt.
+**Datum:** 2026-11-30 · **Gjord av:** Claude Code (Opus), på DasKrokodils fråga i chatten 2026-11-30 ("kör steg 1 med kartläggningen") · **Status:** underlag. Ingen data är ändrad, och inget är byggt. **Beslut 2026-11-30:** DasKrokodil sa ja till alla sex förslagen ([beslutsfilen](../beslut/2026-11-30-faktapipeline.md)), uppföljning i #2583, #2584 och #2585.
 
 **Frågan:** backloggen har många teman och idéer som behöver mer fakta innan de kan byggas. Går det att samla in fakta för alla kommande milstolpar vid ett eller några tillfällen nu, så att arbetet därefter mest handlar om att visa faktan på globen?
 

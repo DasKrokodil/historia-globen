@@ -47,7 +47,7 @@ Löpande spår och parkerade milstolpar (utan release, görs bredvid huvudversio
 
 Regler:
 - **Varje version slutar med att Rikard utvärderar** innan nästa börjar.
-- **Stora datamängder fylls på först när tekniken för dem fungerar.**
+- **Stora datamängder fylls på först när tekniken för dem fungerar.** Kandidater och råmaterial i `data/utkast/`, som appen inte läser, får samlas in i förväg (beslut 2026-11-30, docs/beslut/2026-11-30-faktapipeline.md).
 - **Varje paket och varje version ska ha innehåll från flera världsdelar**, eftersom öppna data har slagsida mot Europa.
 - Nya datakällor läggs in i README:ns licensavsnitt när de faktiskt används, inte innan.
 
