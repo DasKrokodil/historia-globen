@@ -1,0 +1,51 @@
+{
+  "schema": "historia-globen/bildbatch@1",
+  "status": "förslag",
+  "namn": "2462",
+  "datum": "2026-11-30",
+  "urval": "ids=4 licens=strikt",
+  "redan_bild_eller_utkast": [],
+  "handelser": [],
+  "utan_kandidat": [
+    {
+      "id": "hieroglyferna-i-egypten",
+      "titel": "Hieroglyferna växer fram i Egypten",
+      "start": -3399,
+      "plats": "Abydos, Egypten",
+      "wikidata": "Q132659",
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "grotta"
+    },
+    {
+      "id": "meroitisk-skrift",
+      "titel": "Kushriket får egen skrift: meroitisk skrift",
+      "start": -299,
+      "plats": "Meroë och Kushriket (i dag Sudan)",
+      "wikidata": null,
+      "kandidater": [],
+      "hamtad": "2026-11-22",
+      "stil": "antik"
+    },
+    {
+      "id": "vai-skriften",
+      "titel": "Vai-skriften skapas i Liberia",
+      "start": 1832,
+      "plats": "Jondu, Grand Cape Mount County, Liberia (markören vid länet)",
+      "wikidata": "Q523078",
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "silbo-gomero-kulturarv",
+      "titel": "Silbo Gomero, visslat språk, blir kulturarv",
+      "start": 2009,
+      "plats": "La Gomera, Kanarieöarna, Spanien",
+      "wikidata": null,
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "rymdalder"
+    }
+  ]
+}

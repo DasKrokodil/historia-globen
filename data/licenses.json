@@ -460,6 +460,7 @@
       "license": "CC BY-NC-ND 4.0: länkad källa, ingen text kopierad (beslut 2026-10-29)",
       "sourceIds": [
         "clark-litster-2022-kap1",
+        "eckstein-schwarz-2019-tupaias-karta",
         "mutin-2025-mehrgarh",
         "oktaviana-2026-muna",
         "weber-2025-otzi",
@@ -650,6 +651,7 @@
         "commons-bild-lund-blir-arkebiskopssate",
         "commons-bild-lund-grundas",
         "commons-bild-lunds-domkyrka-invigs",
+        "commons-bild-meroitisk-skrift",
         "commons-bild-misliya",
         "commons-bild-moai-rapa-nui",
         "commons-bild-mohenjo-daro",
@@ -996,9 +998,11 @@
         "wp-akjoujt",
         "wp-aksum",
         "wp-aksumite-currency",
+        "wp-aktion-t4",
         "wp-al-askari-2006",
         "wp-al-azhar-mosque",
         "wp-al-mustansir-billah",
+        "wp-alaska-purchase",
         "wp-albanian-declaration-of-independence",
         "wp-albert-szent-gyorgyi",
         "wp-alcatraz-island",
@@ -1034,8 +1038,10 @@
         "wp-ammunition-hill",
         "wp-amsa-dong",
         "wp-anc-youth-league",
+        "wp-anchorage",
         "wp-ancient-carthage",
         "wp-ancient-linzi",
+        "wp-ancsa",
         "wp-andrianampoinimerina",
         "wp-angkor",
         "wp-angkor-wat",
@@ -1394,6 +1400,7 @@
         "wp-caracol",
         "wp-caral",
         "wp-carinthian-plebiscite",
+        "wp-carlisle-indian-industrial-school",
         "wp-carlos-chagas",
         "wp-carlos-finlay",
         "wp-carnac-stones",
@@ -1612,6 +1619,7 @@
         "wp-danish-india",
         "wp-dannebrog",
         "wp-darwin",
+        "wp-dawes-act",
         "wp-de-al-raschid",
         "wp-de-alkmaion",
         "wp-de-hogsbyn",
@@ -1735,6 +1743,7 @@
         "wp-electronic-voting-estonia",
         "wp-elephant-bird",
         "wp-ellen-johnson-sirleaf",
+        "wp-ellis-island",
         "wp-elqui-river",
         "wp-elshanka-culture",
         "wp-emancipation-proclamation",
@@ -1847,6 +1856,7 @@
         "wp-first-revelation",
         "wp-first-saudi-state",
         "wp-first-taranaki-war",
+        "wp-first-transcontinental-railroad",
         "wp-first-vienna-award",
         "wp-flag-albania",
         "wp-flag-algeria",
@@ -2045,6 +2055,7 @@
         "wp-french-colonial-empire",
         "wp-french-conquest-of-corsica",
         "wp-friedland",
+        "wp-friedrichsruh",
         "wp-froso-runestone",
         "wp-fucine-lake",
         "wp-funan",
@@ -2078,6 +2089,7 @@
         "wp-gelre-armorial",
         "wp-general-government",
         "wp-general-post-office-dublin",
+        "wp-genocide-convention",
         "wp-genpei-war",
         "wp-georg-friedrich-grotefend",
         "wp-george-washingtons-teeth",
@@ -2687,6 +2699,7 @@
         "wp-law-4-february-1794",
         "wp-laws-of-burgos",
         "wp-lazzarettos-of-dubrovnik",
+        "wp-le-chambon-sur-lignon",
         "wp-leaning-tower-of-pisa",
         "wp-lebombo-bone",
         "wp-ledi-geraru",
@@ -2978,6 +2991,7 @@
         "wp-nativity",
         "wp-nauru",
         "wp-nazca-lines",
+        "wp-nazi-boycott-of-jewish-businesses",
         "wp-nazi-germany",
         "wp-nearchus",
         "wp-nebra-sky-disc",
@@ -3003,6 +3017,7 @@
         "wp-new-zealand-wars",
         "wp-newfoundland-and-labrador",
         "wp-newgrange",
+        "wp-newlands-resolution",
         "wp-nicomedia",
         "wp-nigeria",
         "wp-nigerian-civil-war",
@@ -3246,6 +3261,7 @@
         "wp-proclamation-indonesia",
         "wp-proclamation-kingdom-of-italy",
         "wp-proclamation-of-the-prc",
+        "wp-promontory-utah",
         "wp-prospero",
         "wp-protectorate-of-bohemia-and-moravia",
         "wp-proto-sinaitic-script",
@@ -3253,6 +3269,7 @@
         "wp-prussia",
         "wp-pschent",
         "wp-pucallpa",
+        "wp-pueblo-revolt",
         "wp-pulemelei-mound",
         "wp-pulli-settlement",
         "wp-punic-wars",
@@ -3377,6 +3394,7 @@
         "wp-rundetarn",
         "wp-runnymede",
         "wp-rur",
+        "wp-rurutu",
         "wp-russell-nz",
         "wp-russia",
         "wp-russian-annexation-southeastern-ukraine",
@@ -3424,6 +3442,7 @@
         "wp-sangkulirang-mangkalihat",
         "wp-sankore-madrasah",
         "wp-sanlucar-de-barrameda",
+        "wp-santa-fe-new-mexico",
         "wp-saqqaq-culture",
         "wp-sarai",
         "wp-sarajevo-assassination",
@@ -3545,6 +3564,7 @@
         "wp-sissano-lagoon",
         "wp-sistine-chapel",
         "wp-sistine-chapel-ceiling",
+        "wp-sitka",
         "wp-six-day-war",
         "wp-six-day-war-2000",
         "wp-skalholt",
@@ -4051,6 +4071,7 @@
         "wp-tunis",
         "wp-tuong-lam",
         "wp-tupac-amaru",
+        "wp-tupaia-navigator",
         "wp-turkish-war-of-independence",
         "wp-turku-cathedral",
         "wp-tuyuti",
@@ -4203,6 +4224,7 @@
         "wp-westerplatte",
         "wp-what-is-enlightenment",
         "wp-white-australia-policy",
+        "wp-white-buses",
         "wp-white-horse-temple",
         "wp-white-mountain",
         "wp-white-wolf-mountain",
@@ -4292,6 +4314,7 @@
         "commons-bild-egypten-enas",
         "commons-bild-freden-i-nystad",
         "commons-bild-hatshepsuts-expedition-till-punt",
+        "commons-bild-hieroglyferna-i-egypten",
         "commons-bild-jamestown-1607",
         "commons-bild-kavan-odlas-fram",
         "commons-bild-kungariket-italien-utropas",
@@ -4821,6 +4844,12 @@
       "license": "Ingen licens angiven (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "sametinget-promemoria-n-2021-02"
+      ]
+    },
+    {
+      "license": "Ingen licens angiven: länkad källa för årtal och plats, ingen text kopierad",
+      "sourceIds": [
+        "uni-potsdam-tupaias-map"
       ]
     },
     {
@@ -6636,6 +6665,12 @@
         "ushmm-treblinka",
         "ushmm-wannsee",
         "ushmm-warsaw"
+      ]
+    },
+    {
+      "license": "© transkription (originalet public domain): länkad källa för datum och position, ingen text kopierad",
+      "sourceIds": [
+        "cook-dagbok-1769-08-15-southseas"
       ]
     }
   ]
