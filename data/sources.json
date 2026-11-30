@@ -5566,6 +5566,7 @@
     {"id": "geonames-rijeka", "title": "GeoNames: Rijeka", "url": "https://sws.geonames.org/3191648/about.rdf", "license": "CC BY 4.0", "checked": "2026-11-30"},
     {"id": "geonames-zagreb", "title": "GeoNames: Zagreb", "url": "https://sws.geonames.org/3186886/about.rdf", "license": "CC BY 4.0", "checked": "2026-11-30"},
     {"id": "eu-bosnien-grans-2026", "title": "Europeiska kommissionen: Bosnia and Herzegovina Report 2026, relationerna med Kroatien", "url": "https://enlargement.ec.europa.eu/document/download/48d0fdb4-dc5c-4481-b5e9-a989bfeabef8_en?filename=bosnia-and-herzegovina-report-2026.pdf", "license": "CC BY 4.0", "checked": "2026-11-30"},
-    {"id": "eu-kroatien-prevlaka", "title": "Europeiska kommissionen: Opinion on Croatia’s Application for Membership, avsnitt 1.3", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A52004DC0257", "license": "CC BY 4.0", "checked": "2026-11-30"}
+    {"id": "eu-kroatien-prevlaka", "title": "Europeiska kommissionen: Opinion on Croatia’s Application for Membership, avsnitt 1.3", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A52004DC0257", "license": "CC BY 4.0", "checked": "2026-11-30"},
+    {"id": "parton-2018-lapaha", "title": "Parton m.fl. 2018: The Field of War: LiDAR identification of earthwork defences on Tongatapu Island, Kingdom of Tonga (Journal of Pacific Archaeology 9(1))", "url": "https://pacificarchaeology.org/index.php/journal/article/view/231", "license": "CC BY 4.0", "checked": "2026-11-30" }
   ]
 }
