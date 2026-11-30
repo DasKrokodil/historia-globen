@@ -145,6 +145,22 @@ Vägarna och resorna i version 4 bygger i stället på uppslagsverk och artiklar
 
 Slavhandelns vägar i `data/routes/slavhandeln.json` bygger därför på Wikipedia, med typiska vägar i stället för enskilda resor. För att pröva databasen behöver molnmiljön släppa på `www.slavevoyages.org`.
 
+### Källsökning för version 9 och luckorna (#2585, kontrollerat 2026-11-30)
+
+Fullständig rapport med vad som öppnades och vad som inte gick: [docs/granskningar/2026-11-30-kallsokning-version-9-och-luckor.md](granskningar/2026-11-30-kallsokning-version-9-och-luckor.md). Inget av detta är inlagt i `data/sources.json` eller README:ns licensavsnitt, eftersom ingen källa används än (regeln i [versionsplanen](referens/versionsplan.md)).
+
+| Källa | Till vad | Licens enligt den öppnade sidan | Får användas? |
+|---|---|---|---|
+| Köppen-Geiger-kartor, Beck m.fl. 2018 (figshare 6396959, *Scientific Data* 5:180214) | Klimatzoner (#55), nutid 1980–2016 och prognos 2071–2100 | CC BY 4.0 (figshare och artikeln) | **Ja**, som nutidslager. Följer inte tidsreglaget |
+| HYDE 3.2, Klein Goldewijk 2017 (DANS, doi 10.17026/DANS-25G-GEZ3) | Odlingsmark, bete och befolkning över tid (#8) | CC0-1.0 på dataposten, CC BY 3.0 på artikeln. Citera enligt CC BY | **Ja**, märkt som modellerad uppskattning. 77,8 GB uppackat, förberäknas med skript |
+| USGS Mineral Resources Data System (mrdata.usgs.gov/mrds) | Mineralfyndigheter (#8) | USGS-skapad data är U.S. Public Domain (USGS Copyrights and Credits) | **Ja**, som statiskt lager. Ej uppdaterad sedan 2011 |
+| Library of Congress, Waldseemüllers världskarta 1507 (loc.gov/item/2003626426) | Historisk världskarta (#249) | "Free to use and reuse unless a Rights Advisory statement is present"; ingen finns på posten | **Ja** |
+| Allmaps (georeferering) | Georeferering av historiska kartor (#249) | Georeferensdata CC0, kod MIT och GPL-3.0 (README). Värdtjänsternas villkor inte lästa | **Ja** för georeferensdata, enligt README |
+| Census TIGER/Line, AIANNH 2024 (www2.census.gov/geo/tiger/TIGER2024/AIANNH) | Nuvarande reservat och statistiska områden i USA (#2544) | "Not copyrighted … free to use … acknowledgement must be given to the U.S. Census Bureau" | **Ja**, bara som nutida lager med öppen förklaring: gränserna är för statistik och avgör inte suveränitet |
+| Native Land Digital (native-land.ca) | Urfolksterritorier (#2544) | Utbildning, forskning och icke-kommersiellt bruk; "not … for monetary gain or commercial purposes" | **Nej**, bara länkad källa (inte CC BY-förenlig) |
+| IMF PortWatch (portwatch.imf.org) | Fartygstrafik (#58) | IMF Copyright and Usage: personligt, icke-kommersiellt bruk, ingen vidareutdelning eller bearbetning | **Nej**, bara länkad källa |
+| Global Energy Monitor, NOAA/BOEM Marine Cadastre, Global Fishing Watch, EMODnet, danska sjöfartsverket, ESA WorldCover, David Rumsey | Olja och gas (#8), sjöfart (#58), markanvändning, historiska kartor (#249) | **Licens inte läst eller sidan nåddes inte** | **Nej, inte nu** |
+
 ## Så kontrollerar du en uppgift
 
 1. Öppna källsidan. Läs det som faktiskt står, inte det du minns.
