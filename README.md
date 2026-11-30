@@ -355,3 +355,5 @@ Namnet "Historia-globen" omfattas inte av licenserna ovan.
 Copyright © 2026 Rikard (DasKrokodil). Projektet är hans; att bidra innebär inget medägande.
 
 För Sloveniens landskort kommer landgränsen mot Kroatien från [Cliopatria v0.2.1](https://zenodo.org/records/23128623), CC BY 4.0, avrundad och ansluten till Natural Earth. Markörernas ortskoordinater kommer från [GeoNames](https://www.geonames.org/), CC BY 4.0. Studien om bivaxet är av [Bernardini med flera](https://doi.org/10.1371/journal.pone.0044904). Underlaget om euron och de europeiska utmärkelserna kommer från Europeiska kommissionen. De enskilda posterna i källregistret länkar till underlagen.
+
+Bildkällor till språk och skrift (#2462): [Narmerpaletten](https://commons.wikimedia.org/wiki/File:The_Narmer_Palette_(53250074700).jpg), foto Mustang Joe (CC0), och [meroitisk krukskärva](https://commons.wikimedia.org/wiki/File:Ostracon_meroitic.jpg), foto Udimu (CC BY-SA 3.0, alternativ licens enligt filsidan). Hela bilderna är inpassade till 800 × 600; den meroitiska bildens original är 600 × 617.
