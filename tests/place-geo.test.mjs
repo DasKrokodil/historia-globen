@@ -363,3 +363,12 @@ test('Spaniens kontur och grannytan för Portugal följer Cliopatria vid Olivenz
     assert.equal(inGeometry(portugal, lon, lat), !spanish);
   }
 });
+
+test('Slovenien och den kroatiska grannytan delar Cliopatrias landgräns (#1833)', () => {
+  const slovenien = place('slovenien');
+  const kroatien = slovenien.boundary.neighbours.find(n => n.ne === '191');
+  for (const [lat, iSlovenien] of [[45.48, false], [45.52, true]]) {
+    assert.equal(inGeometry(slovenien.boundary.geometry, 14.1, lat), iSlovenien);
+    assert.equal(inGeometry(kroatien.geometry, 14.1, lat), !iSlovenien);
+  }
+});

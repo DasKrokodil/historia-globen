@@ -76,6 +76,21 @@ def serbien_donau(arcs):
     return anpassade
 
 
+def slovenien_kroatien(arcs):
+    """Byt den gemensamma landgränsen mot Cliopatrias linje för 2024 (#1833, #1834)."""
+    arc = arcs[472]
+    if [[round(x, 2), round(y, 2)] for x, y in (arc[0], arc[-1])] != [[16.52, 46.50], [13.58, 45.52]]:
+        raise ValueError('Kontrollera anslutningarna för Slovenien och Kroatien i world-atlas')
+    # Republic of Croatia och Republic of Slovenia i Cliopatria v0.2.1 (CC BY 4.0).
+    # Anslut linjen till Natural Earths trelandsgräns och kust i varsin ände.
+    delad = [[16.10, 46.35], [15.60, 46.22], [15.68, 45.96],
+             [15.26, 45.76], [15.26, 45.63], [15.34, 45.63], [15.34, 45.56],
+             [14.93, 45.50], [14.45, 45.63], [14.36, 45.50], [13.71, 45.50]]
+    anpassade = arcs.copy()
+    anpassade[472] = [arc[0], *delad, arc[-1]]
+    return anpassade
+
+
 def olivenza_grans(arcs):
     """Olivenza/Olivença (#1828): byt den lokala sträckan på Spaniens och Portugals gemensamma båge.
     De fyra punkterna kommer ur Kingdom of Spain, kartåret 2024 i Cliopatria v0.2.1 (CC BY 4.0),
@@ -442,6 +457,9 @@ def main():
             continue
         b = place['boundary']
         plats_arcs, grannar = arcs, countries
+        if place['id'] in ('slovenien', 'kroatien'):
+            plats_arcs = slovenien_kroatien(arcs)
+            grannar = load_countries(topo, plats_arcs)
         if place['id'] == 'serbien':
             plats_arcs = serbien_donau(arcs)
             grannar = load_countries(topo, plats_arcs)
