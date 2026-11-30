@@ -228,15 +228,18 @@ def fraga_kandidater(prop, fran, till, rutor=None, land=None, limit=SPARQL_LIMIT
 
 
 def fraga_handelse(klasser):
-    """Vilka av klasserna som är händelser (underklass till occurrence, Q1190554, kontrollerad 2026-11-30)."""
+    """Vilka av klasserna som är händelser (underklass till occurrence, Q1190554, kontrollerad 2026-11-30).
+
+    Ledtråden gearing "forward" får frågetjänsten att gå uppåt från varje klass; utan den går den nedåt från
+    occurrence och hinner inte (504, prov 2026-11-30)."""
     varden = ' '.join(f'wd:{q}' for q in klasser)
-    return f'SELECT ?k WHERE {{ VALUES ?k {{ {varden} }} ?k wdt:P279* wd:{HANDELSE} . }}'
+    return f'SELECT ?k WHERE {{ VALUES ?k {{ {varden} }} ?k wdt:P279* wd:{HANDELSE} . hint:Prior hint:gearing "forward" . }}'
 
 
 def fraga_klasser(klasser):
     rotter = ' '.join(f'wd:{q}' for _, qs in KATEGORIROTTER for q in qs)
     varden = ' '.join(f'wd:{q}' for q in klasser)
-    return f'SELECT ?k ?rot WHERE {{ VALUES ?k {{ {varden} }} VALUES ?rot {{ {rotter} }} ?k wdt:P279* ?rot . }}'
+    return f'SELECT ?k ?rot WHERE {{ VALUES ?k {{ {varden} }} VALUES ?rot {{ {rotter} }} ?k wdt:P279* ?rot . hint:Prior hint:gearing "forward" . }}'
 
 
 def hamta_poster(klient, ids, props='labels|claims|sitelinks/urls'):
