@@ -745,10 +745,11 @@ export class Panel {
    *   label    etiketten överst ("Tema", "Plats")
    *   name     namnet, text per språk
    *   lead     valfri rad under namnet (platsens typ)
-   *   today    valfri fast rad under typraden (landkortet, #1260: "Det här är dagens Sverige. Rikena visar …"), synlig på första skärmen
+   *   today    valfri fast rad om dagens land och rikena (#1260), i landskortets kartförklaring (#2557)
    *   state    tillståndsraden för året som visas (#1260), eller tom; panel.setPlaceState() ändrar den när året byts, och den är inte
    *            en live-region (en uppspelning skulle annars läsa upp den vid varje år)
-   *   mapNote  valfri synlig rad om kartans nutida gräns, kust och ortnamn (#1956)
+   *   countryCard landskortet samlar kartförklaringen och börjar med hopfälld händelselista (#2557)
+   *   mapNote  valfri rad om kartans nutida gräns, kust och ortnamn (#1956)
    *   emblems  valfria flaggor och vapen (#1160): egna SVG:er i img/flags/ med bildtext, kredit och licens;
    *            filsidorna läggs till bland källorna
    *   intro    inledningen, text per språk
@@ -767,7 +768,7 @@ export class Panel {
    * Kortet för ett urval (tema eller plats). empires (#1448, bara platser med periods): { title, note, follow, rows }, där en rad är
    * { years, name, label, run } (run saknas i en tur: raden är då bara text) eller { gap } (en lucka, en läsbar rad).
    */
-  showSelection({ label, name, lead = '', today = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, onGlossary = null }) {
+  showSelection({ label, name, lead = '', today = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, onGlossary = null }) {
     this.selectedId = null;
     // Ingen tidsålderns ram (#1713, punkt 4): plats- och temakortet är en ruta för läsning, i samma neutrala mörka kort som rikes-, religions-
     // och krigskorten. Ramen efter första händelsens epok gav olika kort för Skåne (grotta, 3,46:1) och Grönland (papyrus) och ockra text under AA.
@@ -805,7 +806,7 @@ export class Panel {
     const notesHtml = notes.map(note => `<p class="theme-filter-note">${esc(note)}</p>`).join('\n      ');
     // Platsens kort: Sluta följa platsen är en textlänk sist (Avsluta lät som att kortet stängs), temats kort har sin knapp som förut
     const exitHtml = exit ? (placeCard ? `<button type="button" class="link-btn place-exit" data-end-theme>${esc(exit)}</button>` : `<button type="button" class="chip-btn theme-exit" data-end-theme>${esc(exit)}</button>`) : '';
-    const eventsHtml = `<details class="theme-event-list"${placeCard ? ' open' : open}>
+    const eventsHtml = `<details class="theme-event-list"${countryCard ? '' : placeCard ? ' open' : open}>
         <summary>${esc(summary)}</summary>
         <ul class="theme-events">${items}</ul>
       </details>`;
@@ -813,10 +814,14 @@ export class Panel {
     const credits = shown.filter(em => !needsCredit(em)).map(em => `<p class="place-credit">${esc(t(em.caption))}: ${esc(em.credit)} · ${esc(em.license)}</p>`).join('');
     // Kartanteckningarna om landets rikesperioder och kontur (#2353) står först i Om kartan och källor, inte i inledningen: knappen Visa på kartan ska synas i kortets första skärm
     const introNotesHtml = placeCard && introNotes ? `<p class="theme-filter-note place-intro-notes"${langAttr(introNotes)}>${esc(t(introNotes))}</p>` : '';
+    const todayHtml = placeCard && today ? `<p class="place-today">${esc(today)}</p>` : '';
+    const mapNoteHtml = mapNote ? `<p class="place-map-note">${esc(mapNote)}</p>` : '';
+    const introHtml = `<p class="place-intro">${esc(t(intro))}</p>`;
+    const countryMapHtml = countryCard ? todayHtml + mapNoteHtml + introHtml : '';
     const aboutHtml = placeCard ? `<details class="theme-event-list place-about">
         <summary>${esc(aboutLabel)}</summary>
         ${onGlossary ? `<button type="button" class="link-btn" data-place-glossary aria-controls="help">${esc(ui('help.glossary.title'))}</button>` : ''}
-        ${introNotesHtml}${credits}${notesHtml}${srcs.length ? srcLine(srcs, false) : ''}
+        ${countryMapHtml}${introNotesHtml}${credits}${notesHtml}${srcs.length ? srcLine(srcs, false) : ''}
       </details>` : '';
     const body = placeCard ? [actionHtml, eventsHtml, empireHtml, aboutHtml, exitHtml] : [actionHtml, notesHtml, exitHtml, empireHtml, eventsHtml];
     this.detail.innerHTML = `
@@ -825,11 +830,11 @@ export class Panel {
       ${placeCard ? `<div class="place-head"><h3 tabindex="-1">${esc(t(name))}</h3>${headEmblems}</div>` : `<h3>${esc(t(name))}</h3>`}
       ${banner ? `<p class="theme-filter-note place-banner">${esc(banner)}</p>` : ''}
       <div class="story">${emblemCredits}${lead ? `<p class="place-type">${esc(lead)}</p>` : ''}
-      ${placeCard && today ? `<p class="place-today">${esc(today)}</p>` : ''}
+      ${countryCard ? '' : todayHtml}
       ${placeCard ? `<p class="place-state" data-place-state${state ? '' : ' hidden'}>${esc(state)}</p>` : ''}
-      ${mapNote ? `<p class="place-map-note">${esc(mapNote)}</p>` : ''}
+      ${countryCard ? '' : mapNoteHtml}
       ${emblemHtml}
-      <p>${esc(t(intro))}</p>
+      ${countryCard ? '' : introHtml}
       ${body.filter(Boolean).join('\n      ')}</div>
       ${!placeCard && srcs.length ? srcLine(srcs, false) : ''}`;
     this.detail.scrollTop = 0;
