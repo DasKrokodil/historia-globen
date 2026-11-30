@@ -459,9 +459,9 @@ def main():
         plats_arcs, grannar = arcs, countries
         if place['id'] in ('slovenien', 'kroatien'):
             plats_arcs = slovenien_kroatien(arcs)
-            grannar = load_countries(topo, plats_arcs)
-        if place['id'] == 'serbien':
-            plats_arcs = serbien_donau(arcs)
+        if place['id'] in ('serbien', 'kroatien'):
+            plats_arcs = serbien_donau(plats_arcs)
+        if plats_arcs is not arcs:
             grannar = load_countries(topo, plats_arcs)
         if 'landskap' in b:
             if landskap is None:
