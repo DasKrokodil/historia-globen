@@ -1487,7 +1487,7 @@ GROUPS = {
     'kungariket-polen': ('Kungariket Polen', 'Kingdom of Poland', [
         ('Kingdom of Poland', 'kungariket-polen', 'Kungariket Polen', '#c07a8a', {'en': 'Kingdom of Poland'}),
     ]),
-    # Cliopatrias `Makuria Kingdom` (1415–1518) har samma Wikidata-id som `Makuria` (Q829356, kungariket, 500-talet–1518)
+    # Cliopatrias `Makuria Kingdom` (1415–1518) har samma Wikidata-id som `Makuria` (Q829356, kungariket, år 500 (400-talet enligt Wikipedia)–1518)
     # och läggs till i samma del (#645, rikesomgång 3, 2026-11-30)
     'makuria': ('Makuria', 'Makuria', [
         (['Makuria', 'Makuria Kingdom'], 'makuria', 'Makuria', '#b08a5a', {'en': 'Makuria'}),
