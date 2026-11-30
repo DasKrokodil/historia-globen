@@ -412,6 +412,7 @@
 "bosattningen-vid-vinca-belo-brdo-overges":{"place":{"fr":"Vinča-Belo Brdo, Serbie"},"title":{"fr":"Les dernières maisons de Vinča-Belo Brdo"}},
 "djurristningarna-i-coadalen":{"place":{"fr":"Vale do Côa"},"title":{"fr":"Gravures animales dans la vallée du Côa"}},
 "bivax-pa-tanden-vid-loka":{"place":{"fr":"Près de Loka, Slovénie"},"title":{"fr":"De la cire d’abeille sur une dent près de Loka"}},
+"mjolk-i-lerkarl-vid-pokrovnik":{"place":{"fr":"Près de Pokrovnik, Croatie"},"title":{"fr":"Des traces de lait dans des poteries à Pokrovnik"}},
 "forsta-hijra-till-aksum":{"place":{"fr":"Le royaume d'Aksoum (repère à Aksoum)"},"title":{"fr":"Les premiers musulmans cherchent refuge à Aksoum"},"note":{"title":{"fr":"Les sources divergent"}}},
 "ise-helgedomen-byggs-om":{"place":{"fr":"Ise"},"title":{"fr":"Le sanctuaire d'Ise est reconstruit tous les vingt ans"},"note":{"title":{"fr":"Les sources divergent"}}},
 "todai-ji-stora-buddha-752":{"place":{"fr":"Tōdai-ji, à Nara"},"title":{"fr":"Le Grand Bouddha du Tōdai-ji est consacré"},"note":{"title":{"fr":"À propos de la datation"}}},
@@ -1814,5 +1815,8 @@
 "slovenien-gar-med-i-eu":{"place":{"fr":"Slovénie"},"title":{"fr":"La Slovénie adhère à l’UE"}},
 "slovenien-infor-euron":{"place":{"fr":"Slovénie"},"title":{"fr":"La Slovénie adopte l’euro"}},
 "ljubljana-europeisk-miljohuvudstad":{"place":{"fr":"Ljubljana"},"title":{"fr":"Ljubljana devient Capitale verte de l’Europe"}},
-"nova-gorica-europeisk-kulturhuvudstad":{"place":{"fr":"Nova Gorica"},"title":{"fr":"Nova Gorica devient capitale européenne de la culture"}}
+"nova-gorica-europeisk-kulturhuvudstad":{"place":{"fr":"Nova Gorica"},"title":{"fr":"Nova Gorica devient capitale européenne de la culture"}},
+"kroatien-gar-med-i-eu":{"place":{"fr":"Croatie"},"title":{"fr":"La Croatie adhère à l’UE"}},
+"rijeka-europeisk-kulturhuvudstad":{"place":{"fr":"Rijeka"},"title":{"fr":"Rijeka devient capitale européenne de la culture"}},
+"kroatien-infor-euron":{"place":{"fr":"Croatie"},"title":{"fr":"L’euro remplace la kuna en Croatie"}}
 }}
