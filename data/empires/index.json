@@ -48111,6 +48111,329 @@
    }
   },
   {
+   "id": "tibet-aldre",
+   "name": {
+    "sv": "Tibet före 1912",
+    "en": "Tibet before 1912",
+    "de": "Tibet vor 1912",
+    "es": "Tíbet antes de 1912",
+    "fr": "Tibet avant 1912"
+   },
+   "color": "#b0604a",
+   "from": 1363,
+   "to": 1793,
+   "file": "data/empires/tibet-aldre.json",
+   "polities": [
+    {
+     "id": "tibet-aldre",
+     "name": {
+      "sv": "Tibet före 1912",
+      "en": "Tibet before 1912",
+      "de": "Tibet vor 1912",
+      "es": "Tíbet antes de 1912",
+      "fr": "Tibet avant 1912"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Cliopatria har Tibet som en enda post 1363–1793, men Tibet styrdes under perioden av olika makter: enligt Wikipedia Phagmodrupadynastin från 1354, Rinpungpa efter 1435, Tsangpa från 1565 och Ganden Phodrang från 1642 med stöd av Güshi Khan. Om Tibets status under Qing säger Wikipedia att Tibet kom under Qings styre 1720, att styret varade till 1912 och att Dalai Lamans roll var symbolisk men inflytelserik; andra källor anser att Tibet var del av Kina hela tiden, och andra att Tibet var de facto självständigt. Kartan väljer inte sida och visar Cliopatrias gräns, som är en uppskattning och ingen känd statsgräns. Åren 1794–1911 saknas i Cliopatria, och Tibet 1912–1951 visas som ett eget rike.",
+     "en": "Cliopatria has Tibet as a single entry in 1363–1793, but Tibet was ruled by different powers in the period: according to Wikipedia the Phagmodrupa dynasty from 1354, the Rinpungpa after 1435, the Tsangpa from 1565 and the Ganden Phodrang from 1642 with the support of Güshi Khan. On Tibet’s status under the Qing, Wikipedia says Tibet came under Qing rule in 1720, that the rule lasted until 1912 and that the Dalai Lama’s role was symbolic but influential; other sources hold that Tibet was part of China throughout, and others that Tibet was de facto independent. The map does not take sides and shows Cliopatria’s border, which is an estimate and not a known state border. The years 1794–1911 are missing in Cliopatria, and Tibet in 1912–1951 is shown as a separate realm.",
+     "de": "Cliopatria führt Tibet als einen einzigen Eintrag für 1363–1793, doch Tibet wurde in dieser Zeit von verschiedenen Mächten regiert: laut Wikipedia die Phagmodrupa-Dynastie ab 1354, die Rinpungpa nach 1435, die Tsangpa ab 1565 und die Ganden Phodrang ab 1642 mit Unterstützung von Güshi Khan. Zu Tibets Status unter den Qing sagt Wikipedia, Tibet sei 1720 unter Qing-Herrschaft gekommen, die Herrschaft habe bis 1912 gedauert, und die Rolle des Dalai Lama sei symbolisch, aber einflussreich gewesen; andere Quellen meinen, Tibet sei durchgehend Teil Chinas gewesen, wieder andere, es sei de facto unabhängig gewesen. Die Karte ergreift keine Partei und zeigt die Grenze von Cliopatria, die eine Schätzung und keine bekannte Staatsgrenze ist. Die Jahre 1794–1911 fehlen in Cliopatria, und Tibet 1912–1951 wird als eigenes Reich gezeigt.",
+     "es": "Cliopatria tiene el Tíbet como una sola entrada en 1363–1793, pero el Tíbet fue gobernado en ese período por distintas potencias: según Wikipedia, la dinastía Phagmodrupa desde 1354, los Rinpungpa después de 1435, los Tsangpa desde 1565 y el Ganden Phodrang desde 1642 con el apoyo de Güshi Khan. Sobre el estatus del Tíbet bajo los Qing, Wikipedia dice que el Tíbet pasó al dominio Qing en 1720, que este duró hasta 1912 y que el papel del Dalái Lama era simbólico pero influyente; otras fuentes sostienen que el Tíbet fue siempre parte de China, y otras que fue independiente de facto. El mapa no toma partido y muestra la frontera de Cliopatria, que es una estimación y no una frontera estatal conocida. Los años 1794–1911 faltan en Cliopatria, y el Tíbet de 1912–1951 se muestra como un reino aparte.",
+     "fr": "Cliopatria a le Tibet comme une seule entrée pour 1363–1793, mais le Tibet fut gouverné à cette période par différentes puissances : selon Wikipédia, la dynastie Phagmodrupa à partir de 1354, les Rinpungpa après 1435, les Tsangpa à partir de 1565 et le Ganden Phodrang à partir de 1642 avec le soutien de Güshi Khan. Sur le statut du Tibet sous les Qing, Wikipédia dit que le Tibet passa sous la domination des Qing en 1720, que celle-ci dura jusqu’en 1912 et que le rôle du dalaï-lama était symbolique mais influent ; d’autres sources soutiennent que le Tibet fit toujours partie de la Chine, d’autres qu’il était de facto indépendant. La carte ne prend pas parti et montre la frontière de Cliopatria, qui est une estimation et non une frontière d’État connue. Les années 1794–1911 manquent dans Cliopatria, et le Tibet de 1912–1951 est montré comme un royaume à part."
+    },
+    "sources": [
+     "wp-history-of-tibet",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "khoshut-khanatet",
+   "name": {
+    "sv": "Khoshutkhanatet",
+    "en": "Khoshut Khanate",
+    "de": "Khoshut-Khanat",
+    "es": "Kanato de Khoshut",
+    "fr": "Khanat des Khoshuts"
+   },
+   "color": "#6a8a9a",
+   "from": 1582,
+   "to": 1695,
+   "file": "data/empires/khoshut-khanatet.json",
+   "polities": [
+    {
+     "id": "khoshut-khanatet",
+     "name": {
+      "sv": "Khoshutkhanatet",
+      "en": "Khoshut Khanate",
+      "de": "Khoshut-Khanat",
+      "es": "Kanato de Khoshut",
+      "fr": "Khanat des Khoshuts"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Khoshutkhanatet var enligt Wikipedia ett oiratiskt mongoliskt khanat i Tibet och Qinghai, grundat av Güshi Khan 1642 och avslutat 1717, då dzungarerna invaderade Tibet. Cliopatria har khanatet 1582–1695, alltså med början före Wikipedias årtal och slut före det. Wikipedia anger två år för Lhazang Khans tillträde (1697 i khantabellen, 1703 i texten). Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "According to Wikipedia the Khoshut Khanate was an Oirat Mongol khanate in Tibet and Qinghai, founded by Güshi Khan in 1642 and ended in 1717, when the Dzungars invaded Tibet. Cliopatria has the khanate in 1582–1695, so starting before and ending before Wikipedia’s years. Wikipedia gives two years for Lhazang Khan’s accession (1697 in the khan table, 1703 in the text). The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Das Khoshut-Khanat war laut Wikipedia ein oiratisch-mongolisches Khanat in Tibet und Qinghai, 1642 von Güshi Khan gegründet und 1717 beendet, als die Dsungaren in Tibet einfielen. Cliopatria führt das Khanat 1582–1695, also mit Beginn vor und Ende vor den Jahren der Wikipedia. Die Wikipedia nennt zwei Jahre für Lhazang Khans Amtsantritt (1697 in der Khan-Tabelle, 1703 im Text). Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Según Wikipedia, el Kanato de Khoshut fue un kanato mongol oirata en el Tíbet y Qinghai, fundado por Güshi Khan en 1642 y terminado en 1717, cuando los zungaros invadieron el Tíbet. Cliopatria tiene el kanato en 1582–1695, es decir, con inicio y final anteriores a los años de Wikipedia. Wikipedia da dos años para la llegada al poder de Lhazang Khan (1697 en la tabla de kanes, 1703 en el texto). Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Selon Wikipédia, le khanat des Khoshuts était un khanat mongol oïrate au Tibet et dans le Qinghai, fondé par Güshi Khan en 1642 et terminé en 1717, lorsque les Dzoungars envahirent le Tibet. Cliopatria a le khanat en 1582–1695, donc avec un début et une fin antérieurs aux années de Wikipédia. Wikipédia donne deux années pour l’accession de Lhazang Khan (1697 dans le tableau des khans, 1703 dans le texte). Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-khoshut-khanate",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "oiratforbundet",
+   "name": {
+    "sv": "Oiratförbundet",
+    "en": "Oirat Confederation",
+    "de": "Oiratische Konföderation",
+    "es": "Confederación oirata",
+    "fr": "Confédération oïrate"
+   },
+   "color": "#8a7ab0",
+   "from": 1619,
+   "to": 1676,
+   "file": "data/empires/oiratforbundet.json",
+   "polities": [
+    {
+     "id": "oiratforbundet",
+     "name": {
+      "sv": "Oiratförbundet",
+      "en": "Oirat Confederation",
+      "de": "Oiratische Konföderation",
+      "es": "Confederación oirata",
+      "fr": "Confédération oïrate"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Oiratförbundet var enligt Wikipedia ett förbund av oiratiska stammar i västra Mongoliet; sidan anger 1399–1634 men säger också att oiraterna förblev mäktiga till 1771. Cliopatria har posten 1619–1676 (åren 1402–1439 finns som Four Oirats). Khoshutkhanatets start anges olika på Wikipedia (1630-talet på den här sidan, 1642 på khanatets egen sida). Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "According to Wikipedia the Oirat Confederation was a confederation of Oirat tribes in western Mongolia; the page gives 1399–1634 but also says the Oirats remained powerful until 1771. Cliopatria has the entry in 1619–1676 (the years 1402–1439 exist as Four Oirats). The start of the Khoshut Khanate is given differently on Wikipedia (the 1630s on this page, 1642 on the khanate’s own page). The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Die Oiratische Konföderation war laut Wikipedia ein Bund oiratischer Stämme in der Westmongolei; die Seite nennt 1399–1634, sagt aber auch, die Oiraten seien bis 1771 mächtig geblieben. Cliopatria führt den Eintrag 1619–1676 (die Jahre 1402–1439 gibt es als Four Oirats). Der Beginn des Khoshut-Khanats wird in der Wikipedia unterschiedlich angegeben (1630er auf dieser Seite, 1642 auf der Seite des Khanats). Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Según Wikipedia, la Confederación oirata fue una confederación de tribus oiratas en Mongolia occidental; la página da 1399–1634 pero dice también que los oiratas siguieron siendo poderosos hasta 1771. Cliopatria tiene la entrada en 1619–1676 (los años 1402–1439 existen como Four Oirats). El inicio del Kanato de Khoshut se da de forma distinta en Wikipedia (la década de 1630 en esta página, 1642 en la página del kanato). Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Selon Wikipédia, la Confédération oïrate était une confédération de tribus oïrates de Mongolie occidentale ; la page donne 1399–1634 mais dit aussi que les Oïrats restèrent puissants jusqu’en 1771. Cliopatria a l’entrée en 1619–1676 (les années 1402–1439 existent comme Four Oirats). Le début du khanat des Khoshuts est donné différemment dans Wikipédia (les années 1630 sur cette page, 1642 sur la page du khanat). Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-oirat-confederation",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "tumed",
+   "name": {
+    "sv": "Tümed",
+    "en": "Tümed",
+    "de": "Tümed",
+    "es": "Tümed",
+    "fr": "Tümed"
+   },
+   "color": "#a08a5a",
+   "from": 1547,
+   "to": 1699,
+   "file": "data/empires/tumed.json",
+   "polities": [
+    {
+     "id": "tumed",
+     "name": {
+      "sv": "Tümed",
+      "en": "Tümed",
+      "de": "Tümed",
+      "es": "Tümed",
+      "fr": "Tümed"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Tümed är enligt Wikipedia en mongolisk folkgrupp och inte en stat, som nådde sin höjdpunkt under Altan Khan (1507–1582) och i dag främst bor runt Hohhot i Kina. Wikipedia anger inget grundande- eller slutår, och sidan är markerad som behövande fler källor. Cliopatria har Tümed som egen post 1547–1699, och kartan visar den gränsen. Den är Cliopatrias uppskattning och ingen känd statsgräns.",
+     "en": "According to Wikipedia the Tümed are a Mongol subgroup and not a state, which reached its peak under Altan Khan (1507–1582) and today mainly live around Hohhot in China. Wikipedia gives no founding or ending year, and the page is marked as needing more citations. Cliopatria has the Tümed as an entry in 1547–1699, and the map shows that border. It is Cliopatria’s estimate and not a known state border.",
+     "de": "Die Tümed sind laut Wikipedia eine mongolische Untergruppe und kein Staat, die unter Altan Khan (1507–1582) ihren Höhepunkt erreichte und heute vor allem um Hohhot in China lebt. Die Wikipedia nennt weder ein Gründungs- noch ein Endjahr, und die Seite ist als belegbedürftig markiert. Cliopatria führt die Tümed als eigenen Eintrag 1547–1699, und die Karte zeigt diese Grenze. Sie ist eine Schätzung von Cliopatria und keine bekannte Staatsgrenze.",
+     "es": "Según Wikipedia, los tümed son un subgrupo mongol y no un Estado, que alcanzó su apogeo con Altan Khan (1507–1582) y hoy vive sobre todo en torno a Hohhot, en China. Wikipedia no da año de fundación ni de fin, y la página está marcada como necesitada de más citas. Cliopatria tiene a los tümed como entrada propia en 1547–1699, y el mapa muestra esa frontera. Es una estimación de Cliopatria y no una frontera estatal conocida.",
+     "fr": "Selon Wikipédia, les Tümed sont un sous-groupe mongol et non un État, qui atteignit son apogée sous Altan Khan (1507–1582) et vit aujourd’hui surtout autour de Hohhot, en Chine. Wikipédia ne donne ni année de fondation ni année de fin, et la page est signalée comme nécessitant davantage de sources. Cliopatria a les Tümed comme entrée propre en 1547–1699, et la carte montre cette frontière. C’est une estimation de Cliopatria et non une frontière d’État connue."
+    },
+    "sources": [
+     "wp-tumed",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "saadi-sultanatet",
+   "name": {
+    "sv": "Saadiska sultanatet",
+    "en": "Saadi Sultanate",
+    "de": "Saadier-Sultanat",
+    "es": "Sultanato saadí",
+    "fr": "Sultanat saadien"
+   },
+   "color": "#6a9a5a",
+   "from": 1556,
+   "to": 1740,
+   "file": "data/empires/saadi-sultanatet.json",
+   "polities": [
+    {
+     "id": "saadi-sultanatet",
+     "name": {
+      "sv": "Saadiska sultanatet",
+      "en": "Saadi Sultanate",
+      "de": "Saadier-Sultanat",
+      "es": "Sultanato saadí",
+      "fr": "Sultanat saadien"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Wikipedia anger det saadiska sultanatet 1510–1659: dynastins uppgång började 1510 och den sista sultanen mördades 1658 eller 1659. Cliopatria har sultanatet 1556–1740, alltså längre än Wikipedia, och kartan visar Cliopatrias spann. Wikipedia anger också flera huvudstäder (Tidsi, Afughal, Marrakech från 1525, Fès som rivaliserande huvudstad) och att Fès erövrades 1549 (Wattasidsidan anger 1550). Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "Wikipedia gives the Saadi Sultanate as 1510–1659: the dynasty’s rise began in 1510 and the last sultan was assassinated in 1658 or 1659. Cliopatria has the sultanate in 1556–1740, so longer than Wikipedia, and the map shows Cliopatria’s span. Wikipedia also gives several capitals (Tidsi, Afughal, Marrakesh from 1525, Fez as a rival capital) and that Fez was taken in 1549 (the Wattasid page says 1550). The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Die Wikipedia nennt das Saadier-Sultanat 1510–1659: der Aufstieg der Dynastie begann 1510, und der letzte Sultan wurde 1658 oder 1659 ermordet. Cliopatria führt das Sultanat 1556–1740, also länger als die Wikipedia, und die Karte zeigt das Spanne von Cliopatria. Die Wikipedia nennt auch mehrere Hauptstädte (Tidsi, Afughal, Marrakesch ab 1525, Fès als rivalisierende Hauptstadt) und dass Fès 1549 erobert wurde (die Seite zu den Wattasiden nennt 1550). Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Wikipedia da el Sultanato saadí en 1510–1659: el ascenso de la dinastía comenzó en 1510 y el último sultán fue asesinado en 1658 o 1659. Cliopatria tiene el sultanato en 1556–1740, es decir, más tiempo que Wikipedia, y el mapa muestra el lapso de Cliopatria. Wikipedia da también varias capitales (Tidsi, Afughal, Marrakech desde 1525, Fez como capital rival) y que Fez fue tomada en 1549 (la página de los wattasíes dice 1550). Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Wikipédia donne le sultanat saadien en 1510–1659 : l’ascension de la dynastie commença en 1510 et le dernier sultan fut assassiné en 1658 ou 1659. Cliopatria a le sultanat en 1556–1740, donc plus longtemps que Wikipédia, et la carte montre l’intervalle de Cliopatria. Wikipédia donne aussi plusieurs capitales (Tidsi, Afughal, Marrakech à partir de 1525, Fès comme capitale rivale) et que Fès fut prise en 1549 (la page des Wattassides dit 1550). Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-saadi-sultanate",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "wattasiddynastin",
+   "name": {
+    "sv": "Wattasiddynastin",
+    "en": "Wattasid dynasty",
+    "de": "Wattasiden-Dynastie",
+    "es": "Dinastía wattasí",
+    "fr": "Dynastie wattasside"
+   },
+   "color": "#9a8a4a",
+   "from": 1468,
+   "to": 1555,
+   "file": "data/empires/wattasiddynastin.json",
+   "polities": [
+    {
+     "id": "wattasiddynastin",
+     "name": {
+      "sv": "Wattasiddynastin",
+      "en": "Wattasid dynasty",
+      "de": "Wattasiden-Dynastie",
+      "es": "Dinastía wattasí",
+      "fr": "Dynastie wattasside"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Wikipedia anger Wattasiddynastin 1472–1554 (grundad 1472, avlöst av saadierna 1554 efter slaget vid Tadla), med Fès som huvudstad. Tidslinjen på samma sida säger att den sista kungen tillfångatogs 1548, medan sultanlistan har Ali Abu Hassun 1549–1554; Fès erövrades enligt tidslinjen 1550, men 1549 enligt sidan om Saadierna. Cliopatria har dynastin 1468–1555, och kartan visar Cliopatrias spann. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "Wikipedia gives the Wattasid dynasty as 1472–1554 (founded 1472, supplanted by the Saadis in 1554 after the Battle of Tadla), with Fez as capital. The timeline on the same page says the last king was captured in 1548, while the list of sultans has Ali Abu Hassun in 1549–1554; Fez was taken in 1550 according to the timeline, but in 1549 according to the page on the Saadis. Cliopatria has the dynasty in 1468–1555, and the map shows Cliopatria’s span. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Die Wikipedia nennt die Wattasiden-Dynastie 1472–1554 (1472 gegründet, 1554 nach der Schlacht von Tadla von den Saadiern abgelöst), mit Fès als Hauptstadt. Die Zeittafel derselben Seite sagt, der letzte König sei 1548 gefangen genommen worden, während die Sultansliste Ali Abu Hassun 1549–1554 führt; Fès wurde laut Zeittafel 1550 erobert, laut der Seite zu den Saadiern 1549. Cliopatria führt die Dynastie 1468–1555, und die Karte zeigt die Spanne von Cliopatria. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Wikipedia da la dinastía wattasí en 1472–1554 (fundada en 1472, sustituida por los saadíes en 1554 tras la batalla de Tadla), con Fez como capital. La cronología de la misma página dice que el último rey fue capturado en 1548, mientras que la lista de sultanes tiene a Ali Abu Hassun en 1549–1554; Fez fue tomada en 1550 según la cronología, pero en 1549 según la página de los saadíes. Cliopatria tiene la dinastía en 1468–1555, y el mapa muestra el lapso de Cliopatria. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Wikipédia donne la dynastie wattasside en 1472–1554 (fondée en 1472, supplantée par les Saadiens en 1554 après la bataille de Tadla), avec Fès pour capitale. La chronologie de la même page dit que le dernier roi fut capturé en 1548, tandis que la liste des sultans a Ali Abu Hassun en 1549–1554 ; Fès fut prise en 1550 selon la chronologie, mais en 1549 selon la page des Saadiens. Cliopatria a la dynastie en 1468–1555, et la carte montre l’intervalle de Cliopatria. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-wattasid-dynasty",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "ryssland-1917-1921",
+   "name": {
+    "sv": "Ryssland 1917–1921",
+    "en": "Russia 1917–1921",
+    "de": "Russland 1917–1921",
+    "es": "Rusia 1917–1921",
+    "fr": "Russie 1917–1921"
+   },
+   "color": "#b04a4a",
+   "from": 1917,
+   "to": 1921,
+   "file": "data/empires/ryssland-1917-1921.json",
+   "polities": [
+    {
+     "id": "ryska-republiken",
+     "name": {
+      "sv": "Ryska republiken",
+      "en": "Russian Republic",
+      "de": "Russische Republik",
+      "es": "República Rusa",
+      "fr": "République russe"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    },
+    {
+     "id": "sovjetryssland",
+     "name": {
+      "sv": "Sovjetryssland (RSFSR)",
+      "en": "Russian Soviet Federative Socialist Republic",
+      "de": "Russische Sozialistische Föderative Sowjetrepublik (RSFSR)",
+      "es": "República Socialista Federativa Soviética de Rusia (RSFSR)",
+      "fr": "République socialiste fédérative soviétique de Russie (RSFSR)"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Cliopatria har Ryska republiken 1917–1919 och en post som heter Republics of the Soviet Union 1920–1921, som kartan visar som Sovjetryssland (RSFSR). Wikipedia: Ryska republiken proklamerades 14 september 1917; regeringen upplöstes 7 november 1917 och staten fanns de jure kvar till 25 januari 1918, då RSFSR proklamerades (sidan om RSFSR anger både 7 november 1917 och 25 januari 1918 som start). Cliopatrias polygon visar ett de jure-anspråk: kontrollen de facto var omstridd, och kartan väljer inte sida i inbördeskriget. Andra stater i området (till exempel Ukrainska folkrepubliken och Armenien 1918–1919) finns inte på kartan än. Gränserna är Cliopatrias uppskattning.",
+     "en": "Cliopatria has the Russian Republic in 1917–1919 and an entry called Republics of the Soviet Union in 1920–1921, which the map shows as Soviet Russia (Russian SFSR). Wikipedia: the Russian Republic was proclaimed on 14 September 1917; the government was dissolved on 7 November 1917 and the state continued de jure until 25 January 1918, when the Russian SFSR was proclaimed (the page on the Russian SFSR gives both 7 November 1917 and 25 January 1918 as its start). Cliopatria’s polygon shows a de jure claim: control de facto was contested, and the map does not take sides in the civil war. Other states in the area (for example the Ukrainian People’s Republic and Armenia in 1918–1919) are not on the map yet. The borders are Cliopatria’s estimate.",
+     "de": "Cliopatria führt die Russische Republik 1917–1919 und einen Eintrag namens Republics of the Soviet Union 1920–1921, den die Karte als Sowjetrussland (RSFSR) zeigt. Wikipedia: Die Russische Republik wurde am 14. September 1917 ausgerufen; die Regierung wurde am 7. November 1917 aufgelöst, und der Staat bestand de jure bis zum 25. Januar 1918 fort, als die RSFSR ausgerufen wurde (die Seite zur RSFSR nennt sowohl den 7. November 1917 als auch den 25. Januar 1918 als Beginn). Das Polygon von Cliopatria zeigt einen De-jure-Anspruch: Die Kontrolle de facto war umstritten, und die Karte ergreift im Bürgerkrieg keine Partei. Andere Staaten in der Region (zum Beispiel die Ukrainische Volksrepublik und Armenien 1918–1919) sind noch nicht auf der Karte. Die Grenzen sind eine Schätzung von Cliopatria.",
+     "es": "Cliopatria tiene la República Rusa en 1917–1919 y una entrada llamada Republics of the Soviet Union en 1920–1921, que el mapa muestra como Rusia Soviética (RSFSR). Wikipedia: la República Rusa fue proclamada el 14 de septiembre de 1917; el Gobierno fue disuelto el 7 de noviembre de 1917 y el Estado continuó de iure hasta el 25 de enero de 1918, cuando se proclamó la RSFSR (la página de la RSFSR da tanto el 7 de noviembre de 1917 como el 25 de enero de 1918 como inicio). El polígono de Cliopatria muestra una pretensión de iure: el control de facto era discutido, y el mapa no toma partido en la guerra civil. Otros Estados de la zona (por ejemplo la República Popular Ucraniana y Armenia en 1918–1919) todavía no están en el mapa. Las fronteras son una estimación de Cliopatria.",
+     "fr": "Cliopatria a la République russe en 1917–1919 et une entrée nommée Republics of the Soviet Union en 1920–1921, que la carte montre comme Russie soviétique (RSFSR). Wikipédia : la République russe fut proclamée le 14 septembre 1917 ; le gouvernement fut dissous le 7 novembre 1917 et l’État subsista de jure jusqu’au 25 janvier 1918, date de la proclamation de la RSFSR (la page de la RSFSR donne à la fois le 7 novembre 1917 et le 25 janvier 1918 comme début). Le polygone de Cliopatria montre une prétention de jure : le contrôle de facto était contesté, et la carte ne prend pas parti dans la guerre civile. D’autres États de la zone (par exemple la République populaire ukrainienne et l’Arménie en 1918–1919) ne sont pas encore sur la carte. Les frontières sont une estimation de Cliopatria."
+    },
+    "sources": [
+     "wp-russian-republic",
+     "wp-russian-sfsr",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
    "id": "egypten-muhammad-ali",
    "name": {
     "sv": "Egypten under ätten Muhammed Ali",

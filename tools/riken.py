@@ -1864,6 +1864,28 @@ GROUPS = {
     'tibet': ('Tibet', 'Tibet', [
         ('Tibet', 'tibet', 'Tibet', '#b0604a', {'en': 'Tibet', 'wikidata': 'Q2444884', 'years': (1912, 1951)}),
     ]),
+    'tibet-aldre': ('Tibet före 1912', 'Tibet before 1912', [
+        ('Tibet', 'tibet-aldre', 'Tibet före 1912', '#b0604a', {'en': 'Tibet before 1912', 'wikidata': 'Q521263', 'years': (1363, 1793)}),
+    ]),
+    'khoshut-khanatet': ('Khoshutkhanatet', 'Khoshut Khanate', [
+        ('Khoshut Khanate', 'khoshut-khanatet', 'Khoshutkhanatet', '#6a8a9a', {'en': 'Khoshut Khanate', 'wikidata': 'Q10921634'}),
+    ]),
+    'oiratforbundet': ('Oiratförbundet', 'Oirat Confederation', [
+        ('Oirat Confederation', 'oiratforbundet', 'Oiratförbundet', '#8a7ab0', {'en': 'Oirat Confederation', 'wikidata': 'Q4332415'}),
+    ]),
+    'tumed': ('Tümed', 'Tümed', [
+        ('Tümed', 'tumed', 'Tümed', '#a08a5a', {'en': 'Tümed', 'wikidata': 'Q3402317'}),
+    ]),
+    'saadi-sultanatet': ('Saadiska sultanatet', 'Saadi Sultanate', [
+        ('Saadi Sultanate', 'saadi-sultanatet', 'Saadiska sultanatet', '#6a9a5a', {'en': 'Saadi Sultanate', 'wikidata': 'Q1136188'}),
+    ]),
+    'wattasiddynastin': ('Wattasiddynastin', 'Wattasid dynasty', [
+        ('Wattasid dynasty', 'wattasiddynastin', 'Wattasiddynastin', '#9a8a4a', {'en': 'Wattasid dynasty', 'wikidata': 'Q970799'}),
+    ]),
+    'ryssland-1917-1921': ('Ryssland 1917–1921', 'Russia 1917–1921', [
+        ('Russian Republic', 'ryska-republiken', 'Ryska republiken', '#b04a4a', {'en': 'Russian Republic', 'wikidata': 'Q139319'}),
+        ('Republics of the Soviet Union', 'sovjetryssland', 'Sovjetryssland (RSFSR)', '#c0302a', {'en': 'Russian Soviet Federative Socialist Republic'}),
+    ]),
     'egypten-muhammad-ali': ('Egypten under ätten Muhammed Ali', 'Egypt under the Muhammad Ali dynasty', [
         ('Muhammad Ali dynasty', 'egypten-muhammad-ali', 'Egypten under ätten Muhammed Ali', '#c9a23a',
          {'en': 'Egypt under the Muhammad Ali dynasty', 'wikidata': 'Q142913'}),
