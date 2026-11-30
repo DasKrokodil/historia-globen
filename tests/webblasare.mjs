@@ -15690,6 +15690,9 @@ async function run(browser, vp) {
         await tp.click('#btn-help');
         await tp.waitForSelector('#help', { state: 'visible', timeout: T.step });
         await tp.waitForTimeout(300);
+        // Hjälpkortet scrollar (innehållet är drygt lika högt som kortet vid 400 × 800 och några pixlar högre med CI:ns typsnitt): länkarna ligger sist, så scrolla till slutet innan träffen mäts (#2532)
+        await tp.evaluate(() => { const h = document.getElementById('help'); h.scrollTop = h.scrollHeight; });
+        await tp.waitForTimeout(150);
         const r = await tp.evaluate(() => ['help-teacher', 'help-feedback'].map(id => {
           const e = document.getElementById(id);
           if (!e || !e.getClientRects().length) return { id, saknas: true };
