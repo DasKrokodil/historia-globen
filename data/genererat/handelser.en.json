@@ -496,6 +496,7 @@
 "alvastra-palbyggnad":{"place":{"en":"Alvastra near Omberg, Östergötland"},"title":{"en":"The pile dwelling at Alvastra"},"note":{"title":{"en":"About the date"}}},
 "bosattningen-vid-vinca-belo-brdo-overges":{"place":{"en":"Vinča-Belo Brdo, Serbia"},"title":{"en":"The last houses at Vinča-Belo Brdo"}},
 "djurristningarna-i-coadalen":{"place":{"en":"Vale do Côa"},"title":{"en":"Animal engravings in the Côa Valley"}},
+"bivax-pa-tanden-vid-loka":{"place":{"en":"Near Loka, Slovenia"},"title":{"en":"Beeswax on a tooth near Loka"}},
 "forsta-hijra-till-aksum":{"place":{"en":"The Kingdom of Aksum (marker at Aksum)"},"title":{"en":"The first Muslims seek refuge in Aksum"},"note":{"title":{"en":"The sources differ"}}},
 "ise-helgedomen-byggs-om":{"place":{"en":"Ise"},"title":{"en":"The Ise shrine is rebuilt every twenty years"},"note":{"title":{"en":"The sources differ"}}},
 "todai-ji-stora-buddha-752":{"place":{"en":"Tōdai-ji in Nara"},"title":{"en":"The Great Buddha of Tōdai-ji is consecrated"},"note":{"title":{"en":"About the dating"}}},
@@ -2157,5 +2158,9 @@
 "jordbavningen-i-mexico-city-1985":{"place":{"en":"Mexico City, Mexico (the earthquake’s epicentre was off the coast of Michoacán)"},"title":{"en":"The Mexico City earthquake"}},
 "zapatistupproret-1994":{"place":{"en":"San Cristóbal de las Casas and other towns in Chiapas, Mexico"},"title":{"en":"The Zapatista uprising in Chiapas"}},
 "presidentvalet-i-mexiko-2000":{"place":{"en":"Mexico (the source gives no city)"},"title":{"en":"The 2000 presidential election ends PRI rule"}},
-"egyptiska-revolutionen-2011":{"place":{"en":"Tahrir Square, Cairo, Egypt"},"title":{"en":"The uprising against Mubarak"}}
+"egyptiska-revolutionen-2011":{"place":{"en":"Tahrir Square, Cairo, Egypt"},"title":{"en":"The uprising against Mubarak"}},
+"slovenien-gar-med-i-eu":{"place":{"en":"Slovenia"},"title":{"en":"Slovenia joins the EU"}},
+"slovenien-infor-euron":{"place":{"en":"Slovenia"},"title":{"en":"Slovenia adopts the euro"}},
+"ljubljana-europeisk-miljohuvudstad":{"place":{"en":"Ljubljana"},"title":{"en":"Ljubljana becomes European Green Capital"}},
+"nova-gorica-europeisk-kulturhuvudstad":{"place":{"en":"Nova Gorica"},"title":{"en":"Nova Gorica becomes a European Capital of Culture"}}
 }}

@@ -496,6 +496,7 @@
 "alvastra-palbyggnad":{"place":{"de":"Alvastra am Omberg, Östergötland"},"title":{"de":"Der Pfahlbau von Alvastra"},"note":{"title":{"de":"Zur Datierung"}}},
 "bosattningen-vid-vinca-belo-brdo-overges":{"place":{"de":"Vinča-Belo Brdo, Serbien"},"title":{"de":"Die letzten Häuser in Vinča-Belo Brdo"}},
 "djurristningarna-i-coadalen":{"place":{"de":"Vale do Côa"},"title":{"de":"Tierbilder im Côa-Tal"}},
+"bivax-pa-tanden-vid-loka":{"place":{"de":"Bei Loka, Slowenien"},"title":{"de":"Bienenwachs auf einem Zahn bei Loka"}},
 "forsta-hijra-till-aksum":{"place":{"de":"Das Königreich Aksum (Markierung bei Aksum)"},"title":{"de":"Die ersten Muslime suchen Zuflucht in Aksum"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "ise-helgedomen-byggs-om":{"place":{"de":"Ise"},"title":{"de":"Der Schrein von Ise wird alle zwanzig Jahre neu errichtet"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "todai-ji-stora-buddha-752":{"place":{"de":"Tōdai-ji in Nara"},"title":{"de":"Der Große Buddha des Tōdai-ji wird geweiht"},"note":{"title":{"de":"Zur Datierung"}}},
@@ -2157,5 +2158,9 @@
 "jordbavningen-i-mexico-city-1985":{"place":{"de":"Mexiko-Stadt, Mexiko (das Epizentrum lag vor der Küste von Michoacán)"},"title":{"de":"Das Erdbeben von Mexiko-Stadt"}},
 "zapatistupproret-1994":{"place":{"de":"San Cristóbal de las Casas und andere Orte in Chiapas, Mexiko"},"title":{"de":"Der Zapatisten-Aufstand in Chiapas"}},
 "presidentvalet-i-mexiko-2000":{"place":{"de":"Mexiko (die Quelle nennt keine Stadt)"},"title":{"de":"Die Präsidentschaftswahl 2000 beendet die Herrschaft der PRI"}},
-"egyptiska-revolutionen-2011":{"place":{"de":"Tahrir-Platz, Kairo, Ägypten"},"title":{"de":"Der Volksaufstand gegen Mubarak"}}
+"egyptiska-revolutionen-2011":{"place":{"de":"Tahrir-Platz, Kairo, Ägypten"},"title":{"de":"Der Volksaufstand gegen Mubarak"}},
+"slovenien-gar-med-i-eu":{"place":{"de":"Slowenien"},"title":{"de":"Slowenien tritt der EU bei"}},
+"slovenien-infor-euron":{"place":{"de":"Slowenien"},"title":{"de":"Slowenien führt den Euro ein"}},
+"ljubljana-europeisk-miljohuvudstad":{"place":{"de":"Ljubljana"},"title":{"de":"Ljubljana wird Grüne Hauptstadt Europas"}},
+"nova-gorica-europeisk-kulturhuvudstad":{"place":{"de":"Nova Gorica"},"title":{"de":"Nova Gorica wird Kulturhauptstadt Europas"}}
 }}
