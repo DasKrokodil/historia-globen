@@ -3232,7 +3232,7 @@ async function run(browser, vp) {
       });
       if (card.action !== 'Visa på kartan') throw new Error(`knappen heter "${card.action}"`);
       if (card.exit !== 'Sluta följa platsen' || !card.exitIsLink) throw new Error(`utgången är "${card.exit}" (länk: ${card.exitIsLink})`);
-      if (!card.order || !card.eventsOpen) throw new Error(`ordningen är inte knapp, händelselista, Om kartan och källor, Sluta följa (listan öppen: ${card.eventsOpen})`);
+      if (!card.order || card.eventsOpen) throw new Error(`ordningen är inte knapp, händelselista, Om kartan och källor, Sluta följa (listan öppen: ${card.eventsOpen})`);
       if (card.aboutOpen || card.aboutNotes !== 2 || card.notesOutside !== 0) throw new Error(`Om kartan och källor: öppen ${card.aboutOpen}, ${card.aboutNotes} anteckningar i raden, ${card.notesOutside} utanför`);
       if (!/Wikimedia Commons/.test(card.credit)) throw new Error(`flaggans källa ligger inte i raden: "${card.credit}"`);
       if (card.facts !== 'Om platsen') throw new Error(`fokusknappen heter "${card.facts}"`);
@@ -3250,11 +3250,10 @@ async function run(browser, vp) {
           btn: btn && { top: btn.top, bottom: btn.bottom }, detail: detail && { top: detail.top, bottom: detail.bottom }, covered,
           captionInCard: document.querySelectorAll('#detail .place-emblem figcaption').length,
           emblemInHeading: !!document.querySelector('#detail h3 img'), credit: document.querySelectorAll('#detail .place-emblem-credit').length,
-          introTop: document.querySelector('#detail .story > p:not(.place-type):not(.place-map-note):not(.theme-filter-note):not(.place-emblem-credit):not(.place-today):not(.place-state)')?.getBoundingClientRect().top ?? null,
+          introInAbout: !!document.querySelector('#detail .place-about .place-intro'),
           folds: [...document.querySelectorAll('#detail .story > details')].map(d => ({ tag: d.tagName, summary: d.querySelector(':scope > summary')?.getBoundingClientRect().height ?? 0 })), narrow: innerWidth <= 760 };
       });
-      // I smal skärm ligger knappen före inledningen, så att den syns också med en längre text (tyska, franska) i det halva arket; på bred skärm efter den
-      if (head.narrow && !(head.introTop != null && head.btn.top < head.introTop)) throw new Error(`i smal skärm ska Visa på kartan ligga före inledningen (knapp ${Math.round(head.btn.top)}, inledning ${head.introTop == null ? 'saknas' : Math.round(head.introTop)})`);
+      if (!head.introInAbout) throw new Error('landsinledningen ligger utanför Om kartan och källor');
       // Fällraderna är riktiga details med summary, och i mobil minst 44 px höga (#1977)
       if (!head.folds.length || head.folds.some(f => f.tag !== 'DETAILS' || (head.narrow && f.summary < 43.5))) throw new Error(`fällraderna är inte details med 44 px hög summary i mobil: ${JSON.stringify(head.folds)}`);
       if (!head.img || !head.h3) throw new Error('flaggan står inte i rubrikraden bredvid namnet');
@@ -5070,10 +5069,10 @@ async function run(browser, vp) {
     }
   });
 
-  // #1260: landet som plats. Kortet för ett land skiljer dagens land från rikena: en fast rad på första skärmen, en tillståndsrad när året
-  // ligger före landets form, rikena som riktiga knappar (minst 44 px på mobil) och Escape som stänger kortet. Texterna räknas ur språkfilen
+  // #2557: kartförklaringen och händelselistan börjar hopfällda. #1260: tillståndsraden när året ligger före landets form,
+  // rikena som riktiga knappar (minst 44 px på mobil) och Escape som stänger kortet. Texterna räknas ur språkfilen
   // och data/platser.json; årtalen ur platsens perioder, aldrig ur testet. Hoppet till året görs med årshoppet, som besökaren gör.
-  await check('landkortet: fast rad, tillståndsrad vid hopp till år före landet, rikeslänk och Escape (#1448)', async () => {
+  await check('landkortet: kartförklaring och händelselista börjar hopfällda (#2557), tillståndsrad, rikeslänk och Escape (#1448)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
       const narrow = tp.viewportSize().width <= 760;
@@ -5084,19 +5083,25 @@ async function run(browser, vp) {
       })();
       await tp.goto(`${BASE}?ny=landkort-1260#y=1700&f=place:sverige`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      await tp.waitForSelector('#detail .place-today', { state: 'visible', timeout: T.step });
-      // Fokus går till rubriken, och den fasta raden syns på första skärmen (inte längst ned): inom fönstret och inte täckt av annat
-      await tp.waitForFunction(() => document.activeElement?.tagName === 'H3' && document.querySelector('#detail').contains(document.activeElement), null, { timeout: T.step });
-      const first = await tp.evaluate(() => {
-        const row = document.querySelector('#detail .place-today'), r = row.getBoundingClientRect();
-        const at = document.elementFromPoint(r.x + Math.min(r.width / 2, 40), r.y + r.height / 2);
-        const type = document.querySelector('#detail .place-type');
-        return { text: row.textContent.trim(), top: r.top, bottom: r.bottom, vh: innerHeight, covered: !(at && row.contains(at)), after: type ? type.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING : 0,
-          state: document.querySelector('#detail [data-place-state]').hidden, live: document.querySelector('#detail [data-place-state]').closest('[aria-live]') !== null };
-      });
-      if (first.text !== want.today) throw new Error(`fasta raden är "${first.text}", väntat "${want.today}"`);
-      if (first.top < 0 || first.bottom > first.vh || first.covered) throw new Error(`fasta raden syns inte på första skärmen: ${JSON.stringify(first)}`);
-      if (!first.after) throw new Error('fasta raden står inte efter typraden');
+      await tp.waitForSelector('#detail .place-about', { state: 'visible', timeout: T.step });
+      await tp.waitForFunction(() => document.activeElement?.matches('#detail h3'), null, { timeout: T.step });
+      const about = tp.locator('#detail .place-about');
+      const list = tp.locator('#detail .theme-event-list').first();
+      for (const fold of [about, list]) {
+        if (await fold.evaluate(el => el.open)) throw new Error('fällraden börjar öppen');
+        const summary = fold.locator('summary');
+        await summary.focus();
+        await tp.keyboard.press('Enter');
+        if (!(await fold.evaluate(el => el.open))) throw new Error('Enter öppnar inte fällraden');
+        if (!(await summary.evaluate(el => el.matches('details > summary:first-child')))) throw new Error('fällraden saknar en inbyggd kontroll för expanderat tillstånd');
+        await tp.keyboard.press('Space');
+        if (await fold.evaluate(el => el.open)) throw new Error('mellanslag stänger inte fällraden');
+      }
+      for (const selector of ['.place-today', '.place-map-note', '.place-intro']) {
+        if (await about.locator(selector).count() !== 1 || await about.locator(selector).isVisible()) throw new Error(`${selector} hör inte till den hopfällda kartförklaringen`);
+      }
+      if ((await about.locator('.place-today').textContent()).trim() !== want.today) throw new Error('kartförklaringen saknar raden om dagens land');
+      const first = await tp.locator('#detail [data-place-state]').evaluate(row => ({ state: row.hidden, live: row.closest('[aria-live]') !== null }));
       if (!first.state) throw new Error('tillståndsraden syns 1700, när landet fanns');
       if (first.live) throw new Error('tillståndsraden ligger i en live-region (skulle läsas upp vid varje år)');
       // Hopp till ett år före landets form: tillståndsraden säger det, i stället för ett tomt kort
@@ -5128,13 +5133,13 @@ async function run(browser, vp) {
       if (await tp.evaluate(() => new URLSearchParams(location.hash.slice(1)).get('f')) !== 'place:sverige') throw new Error('Escape lämnade platsen');
       // Om platsen öppnar kortet igen, med fokus på rubriken, och rikeslänken följer riket med en sak i taget: kortet byts mot rikets
       await tp.click('#focus-facts');
-      await tp.waitForSelector('#detail .place-today', { state: 'visible', timeout: T.step });
+      await tp.waitForSelector('#detail .place-about', { state: 'visible', timeout: T.step });
       await tp.evaluate(() => { document.querySelector('#detail .place-empire-list').open = true; });
       await tp.locator('#detail button[data-place-empire]').first().click();
       await tp.waitForFunction(() => /^empire:/.test(new URLSearchParams(location.hash.slice(1)).get('f') ?? ''), null, { timeout: T.step });
       if (await tp.locator('#detail .place-today').count()) throw new Error('landkortet står kvar efter Följ riket (mer än en sak i taget)');
       if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
-      return `fasta raden "${want.today}" syns på första skärmen, tillståndsraden efter hopp till ${want.first - 300}, rikeslänken (${Math.round(box.height)} px) och Escape fungerar`;
+      return `kartförklaringen och händelselistan kan fällas med tangentbord, tillståndsraden efter hopp till ${want.first - 300}, rikeslänken (${Math.round(box.height)} px) och Escape fungerar`;
     } finally { await tctx.close(); }
   });
 
@@ -6989,6 +6994,9 @@ async function run(browser, vp) {
         await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
         await tp.waitForSelector('#detail .place-type', { state: 'visible', timeout: T.step });
         await tp.waitForTimeout(800);
+        if (id === 'aotearoa') {
+          await tp.locator('#detail .place-about > summary').press('Enter');
+        }
         const card = await tp.evaluate(() => {
           const el = document.querySelector('#detail .place-map-note');
           if (!el) return null;
