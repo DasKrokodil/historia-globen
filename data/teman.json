@@ -95,6 +95,59 @@
       ],
       "sources": [],
       "review": "source-checked"
+    },
+    {
+      "id": "forintelsen",
+      "name": {
+        "sv": "Förintelsen (Shoah)",
+        "en": "The Holocaust (Shoah)",
+        "de": "Der Holocaust (Schoah)",
+        "es": "El Holocausto (Shoá)",
+        "fr": "La Shoah"
+      },
+      "intro": {
+        "sv": "Händelser från 1933 till 1963 som visar Förintelsen som ett förlopp: från boykotten och lagarna via gettona, mordplatserna och dödsmarscherna till befrielsen, räddarna och rättegångarna. Urvalet är inte heltäckande. Siffror och osäkerhet står i varje händelse, med källa.",
+        "en": "Events from 1933 to 1963 that show the Holocaust as a process: from the boycott and the laws through the ghettos, the killing sites and the death marches to the liberation, the rescuers and the trials. The selection is not comprehensive. Figures and uncertainty are given in each event, with sources.",
+        "de": "Ereignisse von 1933 bis 1963, die den Holocaust als Prozess zeigen: vom Boykott und den Gesetzen über die Ghettos, die Mordstätten und die Todesmärsche bis zur Befreiung, den Rettern und den Prozessen. Die Auswahl ist nicht vollständig. Zahlen und Unsicherheiten stehen bei jedem Ereignis, mit Quellen.",
+        "es": "Acontecimientos de 1933 a 1963 que muestran el Holocausto como un proceso: desde el boicot y las leyes, pasando por los guetos, los lugares de exterminio y las marchas de la muerte, hasta la liberación, los rescatadores y los juicios. La selección no es exhaustiva. Las cifras y la incertidumbre figuran en cada acontecimiento, con fuentes.",
+        "fr": "Des événements de 1933 à 1963 qui montrent la Shoah comme un processus : du boycott et des lois, en passant par les ghettos, les lieux de massacre et les marches de la mort, jusqu’à la libération, les sauveteurs et les procès. La sélection n’est pas exhaustive. Les chiffres et les incertitudes figurent dans chaque événement, avec des sources."
+      },
+      "events": [
+        "boykotten-av-judiska-affarer-1933",
+        "nurnberglagarna-1935",
+        "novemberpogromen-1938",
+        "koncentrationslagret-mauthausen",
+        "aktion-t4-1939",
+        "warszawas-getto-stangs-1940",
+        "lodz-getto-stangs-1940",
+        "babyn-jar-1941",
+        "chelmno-massmordet-borjar",
+        "gettot-i-theresienstadt",
+        "le-chambon-sur-lignon-raddar-1941",
+        "wannseekonferensen-1942",
+        "belzec-forintelselagret",
+        "sobibor-forintelselagret-och-upproret-1943",
+        "treblinka-forintelselagret",
+        "birkenau-massmordet-borjar-1942",
+        "deportationerna-fran-warszawas-getto-1942",
+        "deportationerna-fran-slovakien-1942",
+        "razzian-vid-vel-dhiv",
+        "rumbulamassakern",
+        "massakern-i-paneriai",
+        "upproret-i-warszawas-getto",
+        "raddningen-av-de-danska-judarna",
+        "wallenberg-i-budapest-1944",
+        "forintelsen-i-ungern",
+        "dodsmarscherna-1944-1945",
+        "vita-bussarna-1945",
+        "auschwitz-befrias",
+        "nurnbergrattegangen-1945",
+        "folkmordskonventionen-1948",
+        "eichmannrattegangen-1961",
+        "frankfurter-auschwitzrattegangen-1963"
+      ],
+      "sources": [],
+      "review": "source-checked"
     }
   ]
 }
