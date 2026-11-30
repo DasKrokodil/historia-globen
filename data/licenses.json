@@ -459,6 +459,7 @@
     {
       "license": "CC BY-NC-ND 4.0: länkad källa, ingen text kopierad (beslut 2026-10-29)",
       "sourceIds": [
+        "eckstein-schwarz-2019-tupaias-karta",
         "mutin-2025-mehrgarh",
         "oktaviana-2026-muna",
         "weber-2025-otzi",
@@ -3374,6 +3375,7 @@
         "wp-rundetarn",
         "wp-runnymede",
         "wp-rur",
+        "wp-rurutu",
         "wp-russell-nz",
         "wp-russia",
         "wp-russian-annexation-southeastern-ukraine",
@@ -4048,6 +4050,7 @@
         "wp-tunis",
         "wp-tuong-lam",
         "wp-tupac-amaru",
+        "wp-tupaia-navigator",
         "wp-turkish-war-of-independence",
         "wp-turku-cathedral",
         "wp-tuyuti",
@@ -4818,6 +4821,12 @@
       "license": "Ingen licens angiven (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "sametinget-promemoria-n-2021-02"
+      ]
+    },
+    {
+      "license": "Ingen licens angiven: länkad källa för årtal och plats, ingen text kopierad",
+      "sourceIds": [
+        "uni-potsdam-tupaias-map"
       ]
     },
     {
@@ -6633,6 +6642,12 @@
         "ushmm-treblinka",
         "ushmm-wannsee",
         "ushmm-warsaw"
+      ]
+    },
+    {
+      "license": "© transkription (originalet public domain): länkad källa för datum och position, ingen text kopierad",
+      "sourceIds": [
+        "cook-dagbok-1769-08-15-southseas"
       ]
     }
   ]
