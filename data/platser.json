@@ -234155,6 +234155,1396 @@
     "eu-kroatien-prevlaka"
    ],
    "review": "source-checked"
+  },
+  {
+   "id": "montenegro",
+   "type": "country",
+   "name": {
+    "sv": "Montenegro",
+    "en": "Montenegro",
+    "de": "Montenegro",
+    "es": "Montenegro",
+    "fr": "Monténégro"
+   },
+   "nameIn": {
+    "sv": "i Montenegro",
+    "en": "in Montenegro",
+    "de": "in Montenegro",
+    "es": "en Montenegro",
+    "fr": "au Monténégro"
+   },
+   "intro": {
+    "sv": "Följ spåren efter stenredskap vid Crvena Stijena, jordbävningen i Kotor och teatern i Cetinje fram till det självständiga Montenegro.",
+    "en": "Follow the stone tools at Crvena Stijena, the earthquake in Kotor and the theatre in Cetinje through to independent Montenegro.",
+    "de": "Folgen Sie den Spuren der Steinwerkzeuge von Crvena Stijena, des Erdbebens in Kotor und des Theaters in Cetinje bis zum unabhängigen Montenegro.",
+    "es": "Siga las huellas de las herramientas de piedra de Crvena Stijena, el terremoto de Kotor y el teatro de Cetinje hasta el Montenegro independiente.",
+    "fr": "Suivez les traces des outils de pierre de Crvena Stijena, du séisme de Kotor et du théâtre de Cetinje jusqu’au Monténégro indépendant."
+   },
+   "introNotes": {
+    "sv": "Rikeslistan följer en punkt i Podgorica. Luckor visar var kartan saknar ett entydigt rike vid punkten.",
+    "en": "The list follows a point in Podgorica. Gaps mark years when the map gives no single realm there.",
+    "de": "Die Liste folgt einem Punkt in Podgorica. Lücken kennzeichnen Jahre ohne eindeutiges Reich an dieser Stelle.",
+    "es": "La lista sigue un punto de Podgorica. Los intervalos vacíos indican años sin un único reino identificado allí.",
+    "fr": "La liste suit un point à Podgorica. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté."
+   },
+   "view": {
+    "center": [
+     42.75,
+     19.25
+    ],
+    "zoom": 3
+   },
+   "boundary": {
+    "ne": "499",
+    "source": "natural-earth-countries",
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         19.19,
+         43.53
+        ],
+        [
+         19.19,
+         43.52
+        ],
+        [
+         19.2,
+         43.49
+        ],
+        [
+         19.22,
+         43.45
+        ],
+        [
+         19.3,
+         43.41
+        ],
+        [
+         19.41,
+         43.34
+        ],
+        [
+         19.55,
+         43.21
+        ],
+        [
+         19.61,
+         43.17
+        ],
+        [
+         19.67,
+         43.16
+        ],
+        [
+         19.78,
+         43.11
+        ],
+        [
+         19.86,
+         43.1
+        ],
+        [
+         19.94,
+         43.08
+        ],
+        [
+         20.17,
+         42.97
+        ],
+        [
+         20.27,
+         42.94
+        ],
+        [
+         20.34,
+         42.89
+        ],
+        [
+         20.35,
+         42.85
+        ],
+        [
+         20.35,
+         42.83
+        ],
+        [
+         20.22,
+         42.8
+        ],
+        [
+         20.19,
+         42.75
+        ],
+        [
+         20.13,
+         42.76
+        ],
+        [
+         20.05,
+         42.76
+        ],
+        [
+         20.03,
+         42.73
+        ],
+        [
+         20.06,
+         42.69
+        ],
+        [
+         20.09,
+         42.63
+        ],
+        [
+         20.07,
+         42.56
+        ],
+        [
+         20.06,
+         42.55
+        ],
+        [
+         20.05,
+         42.55
+        ],
+        [
+         19.94,
+         42.51
+        ],
+        [
+         19.86,
+         42.49
+        ],
+        [
+         19.79,
+         42.48
+        ],
+        [
+         19.76,
+         42.5
+        ],
+        [
+         19.74,
+         42.53
+        ],
+        [
+         19.74,
+         42.61
+        ],
+        [
+         19.73,
+         42.64
+        ],
+        [
+         19.7,
+         42.65
+        ],
+        [
+         19.65,
+         42.63
+        ],
+        [
+         19.6,
+         42.57
+        ],
+        [
+         19.54,
+         42.49
+        ],
+        [
+         19.46,
+         42.41
+        ],
+        [
+         19.4,
+         42.34
+        ],
+        [
+         19.33,
+         42.25
+        ],
+        [
+         19.28,
+         42.17
+        ],
+        [
+         19.33,
+         42.13
+        ],
+        [
+         19.36,
+         42.07
+        ],
+        [
+         19.35,
+         42.02
+        ],
+        [
+         19.36,
+         42.0
+        ],
+        [
+         19.34,
+         41.92
+        ],
+        [
+         19.34,
+         41.87
+        ],
+        [
+         19.19,
+         41.95
+        ],
+        [
+         19.12,
+         42.06
+        ],
+        [
+         18.89,
+         42.25
+        ],
+        [
+         18.63,
+         42.38
+        ],
+        [
+         18.62,
+         42.4
+        ],
+        [
+         18.63,
+         42.42
+        ],
+        [
+         18.65,
+         42.44
+        ],
+        [
+         18.59,
+         42.44
+        ],
+        [
+         18.55,
+         42.43
+        ],
+        [
+         18.52,
+         42.43
+        ],
+        [
+         18.48,
+         42.48
+        ],
+        [
+         18.44,
+         42.52
+        ],
+        [
+         18.44,
+         42.56
+        ],
+        [
+         18.46,
+         42.56
+        ],
+        [
+         18.48,
+         42.58
+        ],
+        [
+         18.53,
+         42.62
+        ],
+        [
+         18.55,
+         42.64
+        ],
+        [
+         18.54,
+         42.67
+        ],
+        [
+         18.47,
+         42.78
+        ],
+        [
+         18.46,
+         42.84
+        ],
+        [
+         18.44,
+         42.97
+        ],
+        [
+         18.46,
+         43.0
+        ],
+        [
+         18.49,
+         43.01
+        ],
+        [
+         18.62,
+         43.03
+        ],
+        [
+         18.62,
+         43.12
+        ],
+        [
+         18.63,
+         43.15
+        ],
+        [
+         18.66,
+         43.19
+        ],
+        [
+         18.68,
+         43.23
+        ],
+        [
+         18.75,
+         43.28
+        ],
+        [
+         18.85,
+         43.35
+        ],
+        [
+         18.89,
+         43.35
+        ],
+        [
+         18.93,
+         43.34
+        ],
+        [
+         18.98,
+         43.29
+        ],
+        [
+         19.03,
+         43.29
+        ],
+        [
+         19.04,
+         43.36
+        ],
+        [
+         18.97,
+         43.44
+        ],
+        [
+         18.94,
+         43.5
+        ],
+        [
+         18.95,
+         43.53
+        ],
+        [
+         18.97,
+         43.54
+        ],
+        [
+         19.03,
+         43.53
+        ],
+        [
+         19.08,
+         43.52
+        ],
+        [
+         19.11,
+         43.53
+        ],
+        [
+         19.16,
+         43.54
+        ],
+        [
+         19.19,
+         43.53
+        ]
+       ]
+      ]
+     ]
+    },
+    "neighbourKm": 30,
+    "neighbours": [
+     {
+      "name": "Albania",
+      "ne": "008",
+      "geometry": {
+       "type": "MultiPolygon",
+       "coordinates": [
+        [
+         [
+          [
+           19.36,
+           42.07
+          ],
+          [
+           19.33,
+           42.13
+          ],
+          [
+           19.28,
+           42.17
+          ],
+          [
+           19.33,
+           42.25
+          ],
+          [
+           19.4,
+           42.34
+          ],
+          [
+           19.46,
+           42.41
+          ],
+          [
+           19.54,
+           42.49
+          ],
+          [
+           19.6,
+           42.57
+          ],
+          [
+           19.65,
+           42.63
+          ],
+          [
+           19.7,
+           42.65
+          ],
+          [
+           19.73,
+           42.64
+          ],
+          [
+           19.74,
+           42.61
+          ],
+          [
+           19.74,
+           42.53
+          ],
+          [
+           19.76,
+           42.5
+          ],
+          [
+           19.79,
+           42.48
+          ],
+          [
+           19.86,
+           42.49
+          ],
+          [
+           19.94,
+           42.51
+          ],
+          [
+           20.05,
+           42.55
+          ],
+          [
+           20.06,
+           42.55
+          ],
+          [
+           20.1,
+           42.52
+          ],
+          [
+           20.19,
+           42.43
+          ],
+          [
+           20.24,
+           42.34
+          ],
+          [
+           20.35,
+           42.31
+          ],
+          [
+           20.41,
+           42.28
+          ],
+          [
+           20.49,
+           42.22
+          ],
+          [
+           20.52,
+           42.17
+          ],
+          [
+           20.58,
+           42.01
+          ],
+          [
+           20.58,
+           41.92
+          ],
+          [
+           20.57,
+           41.87
+          ],
+          [
+           20.55,
+           41.86
+          ],
+          [
+           20.5,
+           41.71
+          ],
+          [
+           20.51,
+           41.63
+          ],
+          [
+           20.51,
+           41.6
+          ],
+          [
+           19.55,
+           41.6
+          ],
+          [
+           19.58,
+           41.64
+          ],
+          [
+           19.58,
+           41.79
+          ],
+          [
+           19.47,
+           41.86
+          ],
+          [
+           19.34,
+           41.87
+          ],
+          [
+           19.34,
+           41.92
+          ],
+          [
+           19.36,
+           42.0
+          ],
+          [
+           19.35,
+           42.02
+          ],
+          [
+           19.36,
+           42.07
+          ]
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "name": "Bosnia and Herz.",
+      "ne": "070",
+      "geometry": {
+       "type": "MultiPolygon",
+       "coordinates": [
+        [
+         [
+          [
+           19.03,
+           43.53
+          ],
+          [
+           18.97,
+           43.54
+          ],
+          [
+           18.95,
+           43.53
+          ],
+          [
+           18.94,
+           43.5
+          ],
+          [
+           18.97,
+           43.44
+          ],
+          [
+           19.04,
+           43.36
+          ],
+          [
+           19.03,
+           43.29
+          ],
+          [
+           18.98,
+           43.29
+          ],
+          [
+           18.93,
+           43.34
+          ],
+          [
+           18.89,
+           43.35
+          ],
+          [
+           18.85,
+           43.35
+          ],
+          [
+           18.75,
+           43.28
+          ],
+          [
+           18.68,
+           43.23
+          ],
+          [
+           18.66,
+           43.19
+          ],
+          [
+           18.63,
+           43.15
+          ],
+          [
+           18.62,
+           43.12
+          ],
+          [
+           18.62,
+           43.03
+          ],
+          [
+           18.49,
+           43.01
+          ],
+          [
+           18.46,
+           43.0
+          ],
+          [
+           18.44,
+           42.97
+          ],
+          [
+           18.46,
+           42.84
+          ],
+          [
+           18.47,
+           42.78
+          ],
+          [
+           18.54,
+           42.67
+          ],
+          [
+           18.55,
+           42.64
+          ],
+          [
+           18.53,
+           42.62
+          ],
+          [
+           18.48,
+           42.58
+          ],
+          [
+           18.46,
+           42.56
+          ],
+          [
+           18.44,
+           42.56
+          ],
+          [
+           18.35,
+           42.59
+          ],
+          [
+           18.3,
+           42.6
+          ],
+          [
+           18.12,
+           42.69
+          ],
+          [
+           18.06,
+           42.73
+          ],
+          [
+           18.06,
+           43.81
+          ],
+          [
+           19.39,
+           43.81
+          ],
+          [
+           19.49,
+           43.7
+          ],
+          [
+           19.5,
+           43.64
+          ],
+          [
+           19.48,
+           43.6
+          ],
+          [
+           19.45,
+           43.56
+          ],
+          [
+           19.4,
+           43.57
+          ],
+          [
+           19.36,
+           43.59
+          ],
+          [
+           19.3,
+           43.59
+          ],
+          [
+           19.25,
+           43.58
+          ],
+          [
+           19.19,
+           43.53
+          ],
+          [
+           19.16,
+           43.54
+          ],
+          [
+           19.11,
+           43.53
+          ],
+          [
+           19.08,
+           43.52
+          ],
+          [
+           19.03,
+           43.53
+          ]
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "name": "Croatia",
+      "ne": "191",
+      "geometry": {
+       "type": "MultiPolygon",
+       "coordinates": [
+        [
+         [
+          [
+           18.33,
+           42.53
+          ],
+          [
+           18.16,
+           42.63
+          ],
+          [
+           18.06,
+           42.68
+          ],
+          [
+           18.06,
+           42.73
+          ],
+          [
+           18.12,
+           42.69
+          ],
+          [
+           18.3,
+           42.6
+          ],
+          [
+           18.35,
+           42.59
+          ],
+          [
+           18.44,
+           42.56
+          ],
+          [
+           18.44,
+           42.52
+          ],
+          [
+           18.48,
+           42.48
+          ],
+          [
+           18.52,
+           42.43
+          ],
+          [
+           18.33,
+           42.53
+          ]
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "name": "Kosovo",
+      "geometry": {
+       "type": "MultiPolygon",
+       "coordinates": [
+        [
+         [
+          [
+           20.48,
+           42.95
+          ],
+          [
+           20.62,
+           43.03
+          ],
+          [
+           20.65,
+           43.07
+          ],
+          [
+           20.66,
+           43.1
+          ],
+          [
+           20.64,
+           43.13
+          ],
+          [
+           20.61,
+           43.18
+          ],
+          [
+           20.62,
+           43.2
+          ],
+          [
+           20.7,
+           43.23
+          ],
+          [
+           20.73,
+           43.24
+          ],
+          [
+           20.73,
+           41.88
+          ],
+          [
+           20.72,
+           41.87
+          ],
+          [
+           20.69,
+           41.85
+          ],
+          [
+           20.58,
+           41.87
+          ],
+          [
+           20.57,
+           41.87
+          ],
+          [
+           20.58,
+           41.92
+          ],
+          [
+           20.58,
+           42.01
+          ],
+          [
+           20.52,
+           42.17
+          ],
+          [
+           20.49,
+           42.22
+          ],
+          [
+           20.41,
+           42.28
+          ],
+          [
+           20.35,
+           42.31
+          ],
+          [
+           20.24,
+           42.34
+          ],
+          [
+           20.19,
+           42.43
+          ],
+          [
+           20.1,
+           42.52
+          ],
+          [
+           20.06,
+           42.55
+          ],
+          [
+           20.07,
+           42.56
+          ],
+          [
+           20.09,
+           42.63
+          ],
+          [
+           20.06,
+           42.69
+          ],
+          [
+           20.03,
+           42.73
+          ],
+          [
+           20.05,
+           42.76
+          ],
+          [
+           20.13,
+           42.76
+          ],
+          [
+           20.19,
+           42.75
+          ],
+          [
+           20.22,
+           42.8
+          ],
+          [
+           20.35,
+           42.83
+          ],
+          [
+           20.47,
+           42.86
+          ],
+          [
+           20.49,
+           42.88
+          ],
+          [
+           20.46,
+           42.93
+          ],
+          [
+           20.48,
+           42.95
+          ]
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "name": "Macedonia",
+      "ne": "807",
+      "geometry": {
+       "type": "MultiPolygon",
+       "coordinates": [
+        [
+         [
+          [
+           20.51,
+           41.63
+          ],
+          [
+           20.5,
+           41.71
+          ],
+          [
+           20.55,
+           41.86
+          ],
+          [
+           20.57,
+           41.87
+          ],
+          [
+           20.58,
+           41.87
+          ],
+          [
+           20.69,
+           41.85
+          ],
+          [
+           20.72,
+           41.87
+          ],
+          [
+           20.73,
+           41.88
+          ],
+          [
+           20.73,
+           41.6
+          ],
+          [
+           20.51,
+           41.6
+          ],
+          [
+           20.51,
+           41.63
+          ]
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "name": "Serbia",
+      "ne": "688",
+      "geometry": {
+       "type": "MultiPolygon",
+       "coordinates": [
+        [
+         [
+          [
+           20.62,
+           43.2
+          ],
+          [
+           20.61,
+           43.18
+          ],
+          [
+           20.64,
+           43.13
+          ],
+          [
+           20.66,
+           43.1
+          ],
+          [
+           20.65,
+           43.07
+          ],
+          [
+           20.62,
+           43.03
+          ],
+          [
+           20.48,
+           42.95
+          ],
+          [
+           20.46,
+           42.93
+          ],
+          [
+           20.49,
+           42.88
+          ],
+          [
+           20.47,
+           42.86
+          ],
+          [
+           20.35,
+           42.83
+          ],
+          [
+           20.35,
+           42.85
+          ],
+          [
+           20.34,
+           42.89
+          ],
+          [
+           20.27,
+           42.94
+          ],
+          [
+           20.17,
+           42.97
+          ],
+          [
+           19.94,
+           43.08
+          ],
+          [
+           19.86,
+           43.1
+          ],
+          [
+           19.78,
+           43.11
+          ],
+          [
+           19.67,
+           43.16
+          ],
+          [
+           19.61,
+           43.17
+          ],
+          [
+           19.55,
+           43.21
+          ],
+          [
+           19.41,
+           43.34
+          ],
+          [
+           19.3,
+           43.41
+          ],
+          [
+           19.22,
+           43.45
+          ],
+          [
+           19.2,
+           43.49
+          ],
+          [
+           19.19,
+           43.52
+          ],
+          [
+           19.19,
+           43.53
+          ],
+          [
+           19.25,
+           43.58
+          ],
+          [
+           19.3,
+           43.59
+          ],
+          [
+           19.36,
+           43.59
+          ],
+          [
+           19.4,
+           43.57
+          ],
+          [
+           19.45,
+           43.56
+          ],
+          [
+           19.48,
+           43.6
+          ],
+          [
+           19.5,
+           43.64
+          ],
+          [
+           19.49,
+           43.7
+          ],
+          [
+           19.39,
+           43.81
+          ],
+          [
+           20.73,
+           43.81
+          ],
+          [
+           20.73,
+           43.24
+          ],
+          [
+           20.7,
+           43.23
+          ],
+          [
+           20.62,
+           43.2
+          ]
+         ]
+        ]
+       ]
+      }
+     }
+    ],
+    "note": {
+     "sv": "Vid Prevlaka följer kartan Natural Earths landgräns mot Kroatien. Avgränsningen är provisorisk.",
+     "en": "At Prevlaka the map follows the Natural Earth land border with Croatia. The delimitation is provisional.",
+     "de": "Bei Prevlaka folgt die Karte der Landgrenze zu Kroatien aus Natural Earth. Die Abgrenzung ist vorläufig.",
+     "es": "En Prevlaka el mapa sigue la frontera terrestre con Croacia de Natural Earth. La delimitación es provisional.",
+     "fr": "À Prevlaka, la carte suit le tracé de Natural Earth pour la frontière terrestre avec la Croatie. La délimitation est provisoire."
+    }
+   },
+   "periods": [
+    {
+     "empire": "romarriket",
+     "polity": "romerska-republiken",
+     "from": -163,
+     "to": -31
+    },
+    {
+     "empire": "romarriket",
+     "polity": "romerska-kejsardomet",
+     "from": -30,
+     "to": 5
+    },
+    {
+     "empire": "romarriket",
+     "polity": "romerska-kejsardomet",
+     "from": 23,
+     "to": 394
+    },
+    {
+     "empire": "romarriket",
+     "polity": "ostromerska-riket",
+     "from": 395,
+     "to": 632
+    },
+    {
+     "empire": "romarriket",
+     "polity": "bysantinska-riket",
+     "from": 633,
+     "to": 637
+    },
+    {
+     "empire": "forsta-bulgariska-riket",
+     "polity": "forsta-bulgariska-riket",
+     "from": 911,
+     "to": 979
+    },
+    {
+     "empire": "forsta-bulgariska-riket",
+     "polity": "forsta-bulgariska-riket",
+     "from": 990,
+     "to": 1017
+    },
+    {
+     "empire": "romarriket",
+     "polity": "bysantinska-riket",
+     "from": 1018,
+     "to": 1065
+    },
+    {
+     "empire": "romarriket",
+     "polity": "bysantinska-riket",
+     "from": 1139,
+     "to": 1151
+    },
+    {
+     "empire": "romarriket",
+     "polity": "bysantinska-riket",
+     "from": 1169,
+     "to": 1187
+    },
+    {
+     "empire": "osmanska-riket",
+     "polity": "osmanska-riket",
+     "from": 1475,
+     "to": 1884
+    },
+    {
+     "empire": "osterrike-ungern",
+     "polity": "osterrike-ungern",
+     "from": 1916,
+     "to": 1918
+    },
+    {
+     "empire": "jugoslavien",
+     "polity": "kungariket-jugoslavien",
+     "from": 1919,
+     "to": 1940
+    },
+    {
+     "empire": "italien",
+     "polity": "kungariket-italien",
+     "from": 1941,
+     "to": 1943
+    },
+    {
+     "empire": "jugoslavien",
+     "polity": "kungariket-jugoslavien",
+     "from": 1945,
+     "to": 1945
+    },
+    {
+     "empire": "jugoslavien",
+     "polity": "sfr-jugoslavien",
+     "from": 1946,
+     "to": 1991
+    },
+    {
+     "empire": "serbien",
+     "polity": "forbundsrepubliken-jugoslavien",
+     "from": 1992,
+     "to": 2002
+    },
+    {
+     "empire": "serbien",
+     "polity": "serbien-och-montenegro",
+     "from": 2003,
+     "to": 2005
+    },
+    {
+     "empire": "montenegro",
+     "polity": "montenegro",
+     "from": 2006,
+     "to": 2024
+    }
+   ],
+   "sources": [
+    "natural-earth-countries",
+    "cliopatria",
+    "geonames-podgorica",
+    "eu-kroatien-prevlaka",
+    "kacar-crvena-stijena",
+    "britannica-1911-cattaro",
+    "wd-q11171809",
+    "eu-utvidgning-montenegro"
+   ],
+   "review": "source-checked"
   }
  ]
 }
