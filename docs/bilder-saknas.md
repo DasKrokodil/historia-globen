@@ -503,7 +503,6 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 | `pazyrykgravarna` | 2026-11-26: Händelsen gäller gravar med människor och hästar; bilder av gravar och kvarlevor avstås och ingen sökning gjordes. |
 | `belagringen-av-tyros` | 2026-11-26: Enda kandidaten är en karta på 738 × 563 px (Siege tryre.gif); en egen sökning gav bara böcker utan användbar bild. |
 | `nearchos-flotta-fran-indus` | 2026-11-26: Enda kandidaten är en bokbild med licensen "No restrictions", som programmet inte kan avgöra. |
-| `meroitisk-skrift` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `cuju-bollspel-i-kina` | 2026-11-26: Enda kandidaten är ett kinesiskt fotbollsamulett (mynt) av oklar datering och upphov ("Unknown authorship"); används inte. |
 | `dujiangyan` | 2026-11-26: Händelsen saknades i granskningslistan; sökningen på Dujiangyan gav inga träffar. |
 | `qins-enandekrig` | 2026-11-26: Enda kandidaten är en karta (Hou Xuanxuan, CC BY-SA 4.0); en karta visar inte händelsen och används inte när något bättre kan finnas. |
@@ -1066,3 +1065,12 @@ Bilder som först gav HTTP 429 hämtades i Actions (arbetsflödet `bild-ej-hamta
 
 Avstämning av de 14 ursprungslistorna i [#2342](https://github.com/DasKrokodil/historia-globen/issues/2342): 31 av 32 unika händelser har bild. För `ambryms-kaldera` kvarstår skälet i tillägget för #2113: satellitbilden visar mest moln och en askplym som skymmer kalderan.
 
+
+## Språk och skrift i Afrika, #2462 (2026-11-30)
+
+Narmerpaletten och en krukskärva med meroitisk skrift har fått bilder. Två händelser lämnas utan bild i denna omgång; ingen slutsats dras om att en lämplig fri bild saknas överallt.
+
+| Händelse | Vad som återstår |
+|---|---|
+| `vai-skriften` | Commons-sökningarna gav främst irrelevanta manuskript och en teckentabell (File:Vai-script.jpg) med antagen upphovsperson och bara ursprungligt uppladdningsdatum i metadata. Inget historiskt dokument med tillräckligt kontrollerat underlag valdes. Ny sökning behövs. |
+| `silbo-gomero-kulturarv` | Sökningen gav en minnessten och foton av personer som visslar. Personernas medgivande kunde inte styrkas i det lästa underlaget, och minnesstenens separata verksskydd är inte utrett. Lämnas till mänsklig bedömning eller ett annat motiv. |
