@@ -5579,6 +5579,13 @@
     {"id": "wp-carlisle-indian-industrial-school", "title": "Carlisle Indian Industrial School – Wikipedia", "url": "https://en.wikipedia.org/wiki/Carlisle_Indian_Industrial_School", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
     {"id": "wp-pueblo-revolt", "title": "Pueblo Revolt – Wikipedia", "url": "https://en.wikipedia.org/wiki/Pueblo_Revolt", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
     {"id": "wp-santa-fe-new-mexico", "title": "Santa Fe, New Mexico – Wikipedia", "url": "https://en.wikipedia.org/wiki/Santa_Fe,_New_Mexico", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-history-of-tibet", "title": "History of Tibet – Wikipedia", "url": "https://en.wikipedia.org/wiki/History_of_Tibet", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-khoshut-khanate", "title": "Khoshut Khanate – Wikipedia", "url": "https://en.wikipedia.org/wiki/Khoshut_Khanate", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-oirat-confederation", "title": "Oirat Confederation – Wikipedia", "url": "https://en.wikipedia.org/wiki/Oirat_Confederation", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-tumed", "title": "Tumed – Wikipedia", "url": "https://en.wikipedia.org/wiki/Tumed", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-saadi-sultanate", "title": "Saadi Sultanate – Wikipedia", "url": "https://en.wikipedia.org/wiki/Saadi_Sultanate", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-wattasid-dynasty", "title": "Wattasid dynasty – Wikipedia", "url": "https://en.wikipedia.org/wiki/Wattasid_dynasty", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-russian-sfsr", "title": "Russian Soviet Federative Socialist Republic – Wikipedia", "url": "https://en.wikipedia.org/wiki/Russian_Soviet_Federative_Socialist_Republic", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
     {"id": "plos-pokrovnik-mjolk", "title": "McClure m.fl.: Fatty acid specific δ13C values reveal earliest Mediterranean cheese production 7,200 years ago", "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0202807", "license": "CC BY", "checked": "2026-11-30"},
     {"id": "eu-kroatien-euro", "title": "Europeiska kommissionen: Croatia and the euro", "url": "https://economy-finance.ec.europa.eu/euro/eu-countries-and-euro/croatia-and-euro_en", "license": "CC BY 4.0", "checked": "2026-11-30"},
     {"id": "eu-rijeka-2020", "title": "Europeiska kommissionen: Galway and Rijeka", "url": "https://culture.ec.europa.eu/policies/culture-in-cities-and-regions/designated-capitals-of-culture/galway-and-rijeka", "license": "CC BY 4.0", "checked": "2026-11-30"},
@@ -5587,6 +5594,9 @@
     {"id": "geonames-zagreb", "title": "GeoNames: Zagreb", "url": "https://sws.geonames.org/3186886/about.rdf", "license": "CC BY 4.0", "checked": "2026-11-30"},
     {"id": "eu-bosnien-grans-2026", "title": "Europeiska kommissionen: Bosnia and Herzegovina Report 2026, relationerna med Kroatien", "url": "https://enlargement.ec.europa.eu/document/download/48d0fdb4-dc5c-4481-b5e9-a989bfeabef8_en?filename=bosnia-and-herzegovina-report-2026.pdf", "license": "CC BY 4.0", "checked": "2026-11-30"},
     {"id": "eu-kroatien-prevlaka", "title": "Europeiska kommissionen: Opinion on Croatia’s Application for Membership, avsnitt 1.3", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A52004DC0257", "license": "CC BY 4.0", "checked": "2026-11-30"},
-    {"id": "parton-2018-lapaha", "title": "Parton m.fl. 2018: The Field of War: LiDAR identification of earthwork defences on Tongatapu Island, Kingdom of Tonga (Journal of Pacific Archaeology 9(1))", "url": "https://pacificarchaeology.org/index.php/journal/article/view/231", "license": "CC BY 4.0", "checked": "2026-11-30" }
+    {"id": "parton-2018-lapaha", "title": "Parton m.fl. 2018: The Field of War: LiDAR identification of earthwork defences on Tongatapu Island, Kingdom of Tonga (Journal of Pacific Archaeology 9(1))", "url": "https://pacificarchaeology.org/index.php/journal/article/view/231", "license": "CC BY 4.0", "checked": "2026-11-30" },
+    {"id": "wp-ukrainian-peoples-republic", "title": "Ukrainian People's Republic – Wikipedia", "url": "https://en.wikipedia.org/wiki/Ukrainian_People%27s_Republic", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-first-republic-of-armenia", "title": "First Republic of Armenia – Wikipedia", "url": "https://en.wikipedia.org/wiki/First_Republic_of_Armenia", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-azerbaijan-democratic-republic", "title": "Azerbaijan Democratic Republic – Wikipedia", "url": "https://en.wikipedia.org/wiki/Azerbaijan_Democratic_Republic", "license": "CC BY-SA 4.0", "checked": "2026-11-30"}
   ]
 }
