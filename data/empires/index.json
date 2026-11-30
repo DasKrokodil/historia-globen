@@ -48435,6 +48435,138 @@
    }
   },
   {
+   "id": "ukrainska-folkrepubliken",
+   "name": {
+    "sv": "Ukrainska folkrepubliken",
+    "en": "Ukrainian People’s Republic",
+    "de": "Ukrainische Volksrepublik",
+    "es": "República Popular Ucraniana",
+    "fr": "République populaire ukrainienne"
+   },
+   "color": "#d4b43a",
+   "from": 1919,
+   "to": 1919,
+   "file": "data/empires/ukrainska-folkrepubliken.json",
+   "polities": [
+    {
+     "id": "ukrainska-folkrepubliken",
+     "name": {
+      "sv": "Ukrainska folkrepubliken",
+      "en": "Ukrainian People’s Republic",
+      "de": "Ukrainische Volksrepublik",
+      "es": "República Popular Ucraniana",
+      "fr": "République populaire ukrainienne"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Wikipedia anger Ukrainska folkrepubliken 1917–1918 och 1918–1921: de facto-autonomi 23 juni 1917, självständighet förklarad 22 januari 1918, Direktoratet bildat 13 november 1918 och republiken återställd 14 december 1918, Rigafreden 18 mars 1921. Sidan skriver att staten förlorade resten av sitt område till bolsjevikerna under polsk-sovjetiska kriget. Cliopatria har den bara för 1919, och kartan visar det året; hetmanatet 1918 (Ukrainska staten, 29 april–14 december 1918) finns inte i Cliopatria och inte på kartan. Gränsen är Cliopatrias uppskattning och ingen känd statsgräns.",
+     "en": "Wikipedia gives the Ukrainian People’s Republic as 1917–1918 and 1918–1921: de facto autonomy on 23 June 1917, independence declared on 22 January 1918, the Directorate formed on 13 November 1918 and the republic restored on 14 December 1918, the Peace of Riga on 18 March 1921. The page says the state lost the remainder of its territory to the Bolsheviks during the Polish–Soviet War. Cliopatria has it only for 1919, and the map shows that year; the 1918 Hetmanate (the Ukrainian State, 29 April–14 December 1918) is not in Cliopatria and not on the map. The border is Cliopatria’s estimate and not a known state border.",
+     "de": "Die Wikipedia nennt die Ukrainische Volksrepublik 1917–1918 und 1918–1921: De-facto-Autonomie am 23. Juni 1917, Unabhängigkeitserklärung am 22. Januar 1918, Bildung des Direktoriums am 13. November 1918 und Wiederherstellung der Republik am 14. Dezember 1918, Frieden von Riga am 18. März 1921. Die Seite sagt, der Staat habe im Polnisch-Sowjetischen Krieg den Rest seines Gebiets an die Bolschewiki verloren. Cliopatria führt sie nur für 1919, und die Karte zeigt dieses Jahr; das Hetmanat von 1918 (der Ukrainische Staat, 29. April–14. Dezember 1918) ist weder in Cliopatria noch auf der Karte. Die Grenze ist eine Schätzung von Cliopatria und keine bekannte Staatsgrenze.",
+     "es": "Wikipedia da la República Popular Ucraniana en 1917–1918 y 1918–1921: autonomía de facto el 23 de junio de 1917, independencia declarada el 22 de enero de 1918, Directorio formado el 13 de noviembre de 1918 y república restaurada el 14 de diciembre de 1918, Paz de Riga el 18 de marzo de 1921. La página dice que el Estado perdió el resto de su territorio a manos de los bolcheviques durante la guerra polaco-soviética. Cliopatria la tiene solo para 1919, y el mapa muestra ese año; el Hetmanato de 1918 (el Estado Ucraniano, del 29 de abril al 14 de diciembre de 1918) no está en Cliopatria ni en el mapa. La frontera es una estimación de Cliopatria y no una frontera estatal conocida.",
+     "fr": "Wikipédia donne la République populaire ukrainienne en 1917–1918 et 1918–1921 : autonomie de facto le 23 juin 1917, indépendance déclarée le 22 janvier 1918, Directoire formé le 13 novembre 1918 et république rétablie le 14 décembre 1918, paix de Riga le 18 mars 1921. La page dit que l’État perdit le reste de son territoire au profit des bolcheviks pendant la guerre polono-soviétique. Cliopatria ne l’a que pour 1919, et la carte montre cette année ; l’Hetmanat de 1918 (l’État ukrainien, du 29 avril au 14 décembre 1918) n’est ni dans Cliopatria ni sur la carte. La frontière est une estimation de Cliopatria et non une frontière d’État connue."
+    },
+    "sources": [
+     "wp-ukrainian-peoples-republic",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "forsta-republiken-armenien",
+   "name": {
+    "sv": "Första republiken Armenien",
+    "en": "First Republic of Armenia",
+    "de": "Erste Republik Armenien",
+    "es": "Primera República de Armenia",
+    "fr": "Première République d’Arménie"
+   },
+   "color": "#c8704e",
+   "from": 1918,
+   "to": 1919,
+   "file": "data/empires/forsta-republiken-armenien.json",
+   "polities": [
+    {
+     "id": "forsta-republiken-armenien",
+     "name": {
+      "sv": "Första republiken Armenien",
+      "en": "First Republic of Armenia",
+      "de": "Erste Republik Armenien",
+      "es": "Primera República de Armenia",
+      "fr": "Première République d’Arménie"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Wikipedia anger Första republiken Armenien från 28 maj 1918 (de jure; de facto 30 maj) till 2 december 1920, då landet sovjetiserades. Under det första året var landet enligt sidan begränsat till ett litet område runt Sevansjön efter det osmanska anfallet; ytan anges till 11 396 km² 1918 och 45 325 km² 1919. Cliopatria har staten 1918–1919, och kartan visar de åren; 1920 saknas. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "Wikipedia gives the First Republic of Armenia from 28 May 1918 (de jure; 30 May de facto) to 2 December 1920, when the country was Sovietised. In its first year the country was, according to the page, confined to a small area around Lake Sevan after the Ottoman invasion; the area is given as 11,396 km² in 1918 and 45,325 km² in 1919. Cliopatria has the state in 1918–1919, and the map shows those years; 1920 is missing. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Die Wikipedia nennt die Erste Republik Armenien vom 28. Mai 1918 (de jure; de facto 30. Mai) bis zum 2. Dezember 1920, als das Land sowjetisiert wurde. Im ersten Jahr war das Land laut der Seite nach der osmanischen Invasion auf ein kleines Gebiet um den Sewansee beschränkt; die Fläche wird mit 11.396 km² 1918 und 45.325 km² 1919 angegeben. Cliopatria führt den Staat 1918–1919, und die Karte zeigt diese Jahre; 1920 fehlt. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Wikipedia da la Primera República de Armenia desde el 28 de mayo de 1918 (de iure; el 30 de mayo de facto) hasta el 2 de diciembre de 1920, cuando el país fue sovietizado. En su primer año, según la página, el país quedó confinado a un pequeño territorio en torno al lago Sevan tras la invasión otomana; la superficie se da como 11 396 km² en 1918 y 45 325 km² en 1919. Cliopatria tiene el Estado en 1918–1919, y el mapa muestra esos años; falta 1920. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Wikipédia donne la Première République d’Arménie du 28 mai 1918 (de jure ; le 30 mai de facto) au 2 décembre 1920, date de la soviétisation du pays. Pendant sa première année, selon la page, le pays fut confiné à un petit territoire autour du lac Sevan après l’invasion ottomane ; la superficie est donnée comme 11 396 km² en 1918 et 45 325 km² en 1919. Cliopatria a l’État en 1918–1919, et la carte montre ces années ; 1920 manque. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-first-republic-of-armenia",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "azerbajdzjanska-demokratiska-republiken",
+   "name": {
+    "sv": "Azerbajdzjanska demokratiska republiken",
+    "en": "Azerbaijan Democratic Republic",
+    "de": "Demokratische Republik Aserbaidschan",
+    "es": "República Democrática de Azerbaiyán",
+    "fr": "République démocratique d’Azerbaïdjan"
+   },
+   "color": "#3aa4b8",
+   "from": 1918,
+   "to": 1919,
+   "file": "data/empires/azerbajdzjanska-demokratiska-republiken.json",
+   "polities": [
+    {
+     "id": "azerbajdzjanska-demokratiska-republiken",
+     "name": {
+      "sv": "Azerbajdzjanska demokratiska republiken",
+      "en": "Azerbaijan Democratic Republic",
+      "de": "Demokratische Republik Aserbaidschan",
+      "es": "República Democrática de Azerbaiyán",
+      "fr": "République démocratique d’Azerbaïdjan"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Wikipedia anger Azerbajdzjanska demokratiska republiken från 28 maj 1918 till 28 april 1920, då Sovjetunionen invaderade; huvudstad var Ganja till september 1918 och därefter Baku. Baku stod enligt sidan under bolsjevikisk kontroll en tid, och sidans karta visar både anspråk och omstridda områden. Cliopatria har staten 1918–1919, och kartan visar de åren; 1920 saknas. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "Wikipedia gives the Azerbaijan Democratic Republic from 28 May 1918 to 28 April 1920, when the Soviets invaded; the capital was Ganja until September 1918 and Baku after that. According to the page Baku was under Bolshevik control for a time, and the page’s map shows both claims and disputed areas. Cliopatria has the state in 1918–1919, and the map shows those years; 1920 is missing. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Die Wikipedia nennt die Demokratische Republik Aserbaidschan vom 28. Mai 1918 bis zum 28. April 1920, als die Sowjets einmarschierten; Hauptstadt war bis September 1918 Gandscha, danach Baku. Baku stand laut der Seite eine Zeit lang unter bolschewistischer Kontrolle, und die Karte der Seite zeigt sowohl Ansprüche als auch umstrittene Gebiete. Cliopatria führt den Staat 1918–1919, und die Karte zeigt diese Jahre; 1920 fehlt. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Wikipedia da la República Democrática de Azerbaiyán desde el 28 de mayo de 1918 hasta el 28 de abril de 1920, cuando los soviéticos invadieron; la capital fue Ganyá hasta septiembre de 1918 y después Bakú. Según la página, Bakú estuvo un tiempo bajo control bolchevique, y el mapa de la página muestra tanto reclamaciones como zonas disputadas. Cliopatria tiene el Estado en 1918–1919, y el mapa muestra esos años; falta 1920. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Wikipédia donne la République démocratique d’Azerbaïdjan du 28 mai 1918 au 28 avril 1920, date de l’invasion soviétique ; la capitale fut Gandja jusqu’en septembre 1918, puis Bakou. Selon la page, Bakou fut un temps sous contrôle bolchevique, et la carte de la page montre à la fois des revendications et des zones disputées. Cliopatria a l’État en 1918–1919, et la carte montre ces années ; 1920 manque. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-azerbaijan-democratic-republic",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
    "id": "egypten-muhammad-ali",
    "name": {
     "sv": "Egypten under ätten Muhammed Ali",

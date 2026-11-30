@@ -1882,6 +1882,15 @@ GROUPS = {
     'wattasiddynastin': ('Wattasiddynastin', 'Wattasid dynasty', [
         ('Wattasid dynasty', 'wattasiddynastin', 'Wattasiddynastin', '#9a8a4a', {'en': 'Wattasid dynasty', 'wikidata': 'Q970799'}),
     ]),
+    'ukrainska-folkrepubliken': ('Ukrainska folkrepubliken', "Ukrainian People's Republic", [
+        ("Ukrainian People's Republic", 'ukrainska-folkrepubliken', 'Ukrainska folkrepubliken', '#d4b43a', {'en': "Ukrainian People's Republic", 'wikidata': 'Q1508143'}),
+    ]),
+    'forsta-republiken-armenien': ('Första republiken Armenien', 'First Republic of Armenia', [
+        ('Armenia', 'forsta-republiken-armenien', 'Första republiken Armenien', '#c8704e', {'en': 'First Republic of Armenia', 'wikidata': 'Q399'}),
+    ]),
+    'azerbajdzjanska-demokratiska-republiken': ('Azerbajdzjanska demokratiska republiken', 'Azerbaijan Democratic Republic', [
+        ('Azerbaijan Democratic Republic', 'azerbajdzjanska-demokratiska-republiken', 'Azerbajdzjanska demokratiska republiken', '#3aa4b8', {'en': 'Azerbaijan Democratic Republic', 'wikidata': 'Q227'}),
+    ]),
     'ryssland-1917-1921': ('Ryssland 1917–1921', 'Russia 1917–1921', [
         ('Russian Republic', 'ryska-republiken', 'Ryska republiken', '#b04a4a', {'en': 'Russian Republic', 'wikidata': 'Q139319'}),
         ('Republics of the Soviet Union', 'sovjetryssland', 'Sovjetryssland (RSFSR)', '#c0302a', {'en': 'Russian Soviet Federative Socialist Republic'}),
