@@ -5698,6 +5698,22 @@
     {"id": "wp-aramoho", "title": "Aramoho – Wikipedia", "url": "https://en.wikipedia.org/wiki/Aramoho", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
     {"id": "wp-johnny-mullagh", "title": "Johnny Mullagh – Wikipedia", "url": "https://en.wikipedia.org/wiki/Johnny_Mullagh", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
     {"id": "welcometosheffield-home-of-football", "title": "The Home of Football – Welcome to Sheffield", "url": "https://welcometosheffield.co.uk/living/city-culture/the-home-of-football/", "license": "© Marketing Sheffield (bara länkad, ingen text kopierad)", "checked": "2026-11-30"},
-    {"id": "theboatrace-origins", "title": "Origins – The Boat Race", "url": "https://www.theboatrace.org/about/origins", "license": "© The Boat Race Company (bara länkad, ingen text kopierad)", "checked": "2026-11-30"}
+    {"id": "theboatrace-origins", "title": "Origins – The Boat Race", "url": "https://www.theboatrace.org/about/origins", "license": "© The Boat Race Company (bara länkad, ingen text kopierad)", "checked": "2026-11-30"},
+    {"id": "wp-manasollasa", "title": "Manasollasa – Wikipedia", "url": "https://en.wikipedia.org/wiki/Manasollasa", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-basavakalyan", "title": "Basavakalyan – Wikipedia", "url": "https://en.wikipedia.org/wiki/Basavakalyan", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-stele-of-genghis-khan", "title": "Stele of Genghis Khan – Wikipedia", "url": "https://en.wikipedia.org/wiki/Stele_of_Genghis_Khan", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-ru-chingisov-kamen", "title": "Чингисов камень – Wikipedia (ryska)", "url": "https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D0%BD%D0%B3%D0%B8%D1%81%D0%BE%D0%B2_%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D1%8C", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "aes-artemyeva-2024-dzhochi-khasar", "title": "N. G. Artemjeva, История открытия и исследований памятников улуса Джочи-Хасара и его потомков в Забайкалье, Археология евразийских степей 2024:5, s. 126–140", "url": "https://doi.org/10.24852/2587-6112.2024.5.126.140", "license": "CC BY-NC 4.0 (bara länkad, ingen text kopierad)", "checked": "2026-11-30"},
+    {"id": "aes-kradin-2024-khirkhira", "title": "N. N. Kradin, Вопросы планиграфии Хирхиринского городища в сравнительной перспективе, Археология евразийских степей 2024:2, s. 318–327", "url": "https://doi.org/10.24852/2587-6112.2024.2.318.327", "license": "CC BY-NC 4.0 (bara länkad, ingen text kopierad)", "checked": "2026-11-30"},
+    {"id": "wp-ru-priargunsk", "title": "Приаргунск – Wikipedia (ryska)", "url": "https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%B8%D0%B0%D1%80%D0%B3%D1%83%D0%BD%D1%81%D0%BA", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-zh-shuishenmiao-bihua", "title": "水神庙元代壁画 – Wikipedia (kinesiska)", "url": "https://zh.wikipedia.org/wiki/%E6%B0%B4%E7%A5%9E%E5%BA%99%E5%85%83%E4%BB%A3%E5%A3%81%E7%94%BB", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-zh-chuiwan", "title": "捶丸 – Wikipedia (kinesiska)", "url": "https://zh.wikipedia.org/wiki/%E6%8D%B6%E4%B8%B8", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-chuiwan", "title": "Chuiwan – Wikipedia", "url": "https://en.wikipedia.org/wiki/Chuiwan", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-guangsheng-temple", "title": "Guangsheng Temple – Wikipedia", "url": "https://en.wikipedia.org/wiki/Guangsheng_Temple", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-majapahit", "title": "Majapahit – Wikipedia", "url": "https://en.wikipedia.org/wiki/Majapahit", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-trowulan", "title": "Trowulan – Wikipedia", "url": "https://en.wikipedia.org/wiki/Trowulan", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-boukar-djillakh-faye", "title": "Boukar Djillakh Faye – Wikipedia", "url": "https://en.wikipedia.org/wiki/Boukar_Djillakh_Faye", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-senegalese-wrestling", "title": "Senegalese wrestling – Wikipedia", "url": "https://en.wikipedia.org/wiki/Senegalese_wrestling", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-diakhao", "title": "Diakhao – Wikipedia", "url": "https://en.wikipedia.org/wiki/Diakhao", "license": "CC BY-SA 4.0", "checked": "2026-11-30"}
   ]
 }
