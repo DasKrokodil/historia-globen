@@ -1117,6 +1117,7 @@
         "wp-asterix-satellit",
         "wp-astrakhan",
         "wp-astrakhan-khanate",
+        "wp-asuka-nara",
         "wp-aswan-dam",
         "wp-atahualpa",
         "wp-atlantic-slave-trade",
@@ -1737,6 +1738,7 @@
         "wp-el-manati",
         "wp-el-mirador",
         "wp-el-molle-culture",
+        "wp-el-tajin",
         "wp-eldey",
         "wp-eldgja",
         "wp-electorate-saxony",
@@ -2429,6 +2431,8 @@
         "wp-ivan-iii",
         "wp-izapa",
         "wp-izmir",
+        "wp-ja-kogyoku",
+        "wp-ja-sumo",
         "wp-jabal-al-nour",
         "wp-jagiellonian-university",
         "wp-jalali-calendar",
@@ -2457,6 +2461,7 @@
         "wp-johann-sebastian-bach",
         "wp-john-calvin",
         "wp-john-hawkins",
+        "wp-john-i-of-trebizond",
         "wp-jokkmokk",
         "wp-jon-arason",
         "wp-jorasanko-thakur-bari",
@@ -2636,6 +2641,7 @@
         "wp-laacher-see",
         "wp-laas-geel",
         "wp-lady-of-cao",
+        "wp-lagny-sur-marne",
         "wp-lagos-portugal",
         "wp-lahore-resolution",
         "wp-lahuradewa",
@@ -2826,6 +2832,7 @@
         "wp-mascapaicha",
         "wp-massalia",
         "wp-master-paul-of-levoca",
+        "wp-mataauvave",
         "wp-matica-slovenska",
         "wp-matsu-islands",
         "wp-mauer-1",
@@ -3202,6 +3209,7 @@
         "wp-phoenician-alphabet",
         "wp-pichincha",
         "wp-pico-do-fogo",
+        "wp-pigeon-snaring",
         "wp-piilani",
         "wp-pile-dwellings-alps",
         "wp-pile-dwellings-lake-zurich",
@@ -3225,6 +3233,7 @@
         "wp-poland-piast-dynasty",
         "wp-poland-russia-border",
         "wp-polish-lithuanian-commonwealth",
+        "wp-polo",
         "wp-polonium",
         "wp-poltava-1709",
         "wp-ponary-massacre",
@@ -3283,6 +3292,7 @@
         "wp-qalat-al-bahrain",
         "wp-qanat",
         "wp-qhapaq-nan",
+        "wp-qianling",
         "wp-qin-dynasty",
         "wp-qin-state",
         "wp-qin-unification",
@@ -3355,6 +3365,7 @@
         "wp-rodrigues",
         "wp-rodrigues-solitaire",
         "wp-roi-mata",
+        "wp-roman-circus",
         "wp-roman-empire",
         "wp-roman-kingdom",
         "wp-roman-republic",
@@ -3658,6 +3669,7 @@
         "wp-sukhothai-historical-park",
         "wp-sukhothai-kingdom",
         "wp-sultanate-of-darfur",
+        "wp-sumo",
         "wp-sundaland",
         "wp-sungbos-eredo",
         "wp-sunpu-castle",
@@ -3987,6 +3999,7 @@
         "wp-tiangong-kaiwu",
         "wp-tianjin",
         "wp-tianjing-incident",
+        "wp-tibes",
         "wp-tibet-1912-1951",
         "wp-tibetan-script",
         "wp-tierra-blanca-joven-eruption",
@@ -4015,11 +4028,13 @@
         "wp-toronto-general-hospital",
         "wp-torres-strait",
         "wp-torres-strait-islands",
+        "wp-tournament-medieval",
         "wp-toussaint-louverture",
         "wp-toussaint-rouge",
         "wp-tower-of-hercules",
         "wp-tower-of-jericho",
         "wp-toxcatl-massacre",
+        "wp-trabzon",
         "wp-trafalgar",
         "wp-trail-of-tears",
         "wp-trajans-bridge",
@@ -4113,6 +4128,7 @@
         "wp-unsc-338",
         "wp-unsc-598",
         "wp-unsc-662",
+        "wp-uoleva",
         "wp-upemba-depression",
         "wp-uppakra",
         "wp-upper-hungary",
@@ -4255,6 +4271,7 @@
         "wp-wright",
         "wp-wuchang-uprising",
         "wp-wuhan",
+        "wp-wupatki",
         "wp-wurzburg",
         "wp-www",
         "wp-xepon",
@@ -6145,6 +6162,7 @@
     {
       "license": "Public domain (USA:s federala regering)",
       "sourceIds": [
+        "nps-wupatki-pueblo",
         "nps-yellowstone-establishment"
       ]
     },
@@ -6483,6 +6501,12 @@
       ]
     },
     {
+      "license": "© Livius.org (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "livius-leptis-magna-circus"
+      ]
+    },
+    {
       "license": "© Läckö Slott (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "lacko-slott-historia"
@@ -6492,6 +6516,12 @@
       "license": "© Länsstyrelsen (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "lansstyrelsen-ostersunds-centralstation"
+      ]
+    },
+    {
+      "license": "© Miko Flohr (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "flohr-leptis-magna-circus"
       ]
     },
     {
