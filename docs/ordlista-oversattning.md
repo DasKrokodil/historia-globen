@@ -310,6 +310,26 @@ Grupperna i `data/empires/index.json`. "WD" är Wikidatas etikett (SPARQL 2026-1
 
 Personnamnen i rutorna Om kartan följer engelska Wikipedia, utom i Grekisk-baktriska riket, där namnen är kontrollerade mot artikeln på varje språk (2026-11-20): grundaren *Diodotus I* (sv.wikipedia och en), *Diodotos I.* (de), *Diódoto I* (es) och *Diodote Ier* (fr); huvudstäderna *Bactra* (sv, en, es; sv.wikipedia nämner ingen huvudstad), *Baktra* (de) och *Bactres* (fr), och *Ai-Khanoum* (sv, en, es), *Ai Chanum* (de) och *Aï Khanoum* (fr). Övriga namn kontrolleras av sprak-* före release. Engelska termer i rutorna: *Saka (Indo-Scythian)* för Western Satraps (sv *sakiska (indoskytiska)*, de *sakisch (indoskythisch)*, es *sakas (indoescitas)*, fr *saces (indo-scythes)*) och *the Kushans* för Kushanriket (sv *Kushan*, de *Kuschana*, es *kushanes*, fr *Kouchans*). Delningen 387 skrivs *Eastern Roman Empire* som i en.wikipedia-artikeln om Armenien, *Östrom* på svenska och tyska (*Ostrom*), *Imperio romano de Oriente* och *Empire romain d’Orient*, som i avsnitt 9.
 
+### 9.6 Rikesomgång 3 för antiken och medeltiden (#646, #645)
+
+Grupperna i `data/empires/index.json`. "WD" är Wikidatas etikett (Special:EntityData 2026-11-30); artikelns titel är Wikipedias titel på språket (språklänkarna i Wikidata). Artikelns namn går före etiketten (avsnitt 4 regel 1), utan förtydligande parentes, utom där parentesen behövs för entydigheten.
+
+| Svenska | Engelska | Tyska | Spanska | Franska | Kontrollerad |
+|---|---|---|---|---|---|
+| Mauretania | Mauretania | Mauretanien (Antike) | Reino de Mauritania | Royaume de Maurétanie | 2026-11-30: WD Q309272; sv sv.wikipedia "Mauretania" (skiljs från dagens Mauretanien); de de.wikipedia "Mauretanien (Antike)", parentesen behålls så att riket skiljs från dagens *Mauretanien* (som Liu Song på franska i 9.5); es och fr artiklarnas titlar (WD "Mauritania", "Maurétanie") |
+| Sultanatet Ifat | Sultanate of Ifat | Sultanat Ifat | Ifat | Sultanat d’Ifat | 2026-11-30: WD Q157727 ("Ifat Sultanate"); sv saknar etikett och artikel, egen översättning som Kungariket Lavo (#1702); en en.wikipedia "Sultanate of Ifat"; es es.wikipedia "Ifat"; fr fr.wikipedia "Sultanat d'Ifat" (WD "Ifat") |
+| Takrur | Takrur | Takrur | Takrur | Tékrour | 2026-11-30: WD Q2272880; sv och de saknar artikel, originalnamnet; fr fr.wikipedia "Tékrour" (WD "Tekrour") |
+| Adal | Adal Sultanate | Sultanat Adal | Sultanato de Adel | Sultanat d’Adal | 2026-11-30: WD Q2365048 och artiklarna; sv sv.wikipedia "Adal"; fr fr.wikipedia "Sultanat d'Adal" (WD "Adal") |
+| Pontus | Kingdom of Pontus | Königreich Pontos | Reino del Ponto | Royaume du Pont | 2026-11-30: WD Q7380487 och artiklarna; sv sv.wikipedia "Pontus (kungarike)" utan parentes (WD "Pontos") |
+| Lydien | Lydia | Lydien | Lidia | Lydie | 2026-11-30: WD Q620765 och artiklarna |
+| Khwarezmiderna | Khwarazmian Empire | Anuschteginiden | Imperio jorezmita | Empire khwarezmien | 2026-11-30: WD Q63134381; sv sv.wikipedia "Khwarezmiderna" (artikeln nämner också *Khwarezmidernas imperium*); de WD-etiketten (de.wikipedia har bara artikeln om dynastin, "Anuschteginiden"); es och fr artiklarna |
+| Rumsultanatet | Sultanate of Rum | Sultanat der Rum-Seldschuken | Sultanato de Rum | Sultanat de Roum | 2026-11-30: WD Q975405; es es.wikipedia "Sultanato de Rum" (WD "Sultanato de Rüm") |
+| Ayutthaya | Ayutthaya Kingdom | Königreich Ayutthaya | Reino de Ayutthaya | Royaume d’Ayutthaya | 2026-11-30: WD Q841364 och artiklarna; sv sv.wikipedia "Ayutthaya (kungarike)" utan parentes |
+| Fristaten Island | Icelandic Commonwealth | Freistaat Island | Mancomunidad Islandesa | État libre islandais | 2026-11-30: WD Q62389 och artiklarna. Skiljs från dagens Island (`island`) |
+| Makuria (förlängd till 1518) | Makuria | Makuria | Makuria | Makurie | Namnen oförändrade (avsnitt 9) |
+
+Termer i rutorna Om kartan: *Walashmadynastin* (en *Walashma dynasty*, de *Walashma-Dynastie*, es *dinastía Walashma*, fr *dynastie Walashma*), *Jolof* på alla språk (originalnamnet; inget av språkens namn på riket är kontrollerat), *Sardes* (en *Sardis*), härskarna i Khwarezmiderna (sv *khwarezmiderna*, en *Khwarazmshahs* som en.wikipedias kortnamn, de *Anuschteginiden*, es *los gobernantes del Imperio jorezmita*, fr *Khwarezmchahs* som fr.wikipedias titel) och grannrikena med gruppernas namn i `index.json` (Seldjukiska riket, Kara-Khitan, Persiska riket (akemeniderna)). Kontrolleras av sprak-* före release.
+
 ## 10. Kontrollera innan en pull request öppnas
 
 1. Tilltalet är artigt överallt (avsnitt 1).
