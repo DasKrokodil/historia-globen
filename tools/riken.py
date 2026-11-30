@@ -1487,8 +1487,10 @@ GROUPS = {
     'kungariket-polen': ('Kungariket Polen', 'Kingdom of Poland', [
         ('Kingdom of Poland', 'kungariket-polen', 'Kungariket Polen', '#c07a8a', {'en': 'Kingdom of Poland'}),
     ]),
+    # Cliopatrias `Makuria Kingdom` (1415–1518) har samma Wikidata-id som `Makuria` (Q829356, kungariket, 500-talet–1518)
+    # och läggs till i samma del (#645, rikesomgång 3, 2026-11-30)
     'makuria': ('Makuria', 'Makuria', [
-        ('Makuria', 'makuria', 'Makuria', '#b08a5a', {'en': 'Makuria'}),
+        (['Makuria', 'Makuria Kingdom'], 'makuria', 'Makuria', '#b08a5a', {'en': 'Makuria'}),
     ]),
     'kara-khitan': ('Kara-Khitan', 'Qara Khitai', [
         ('Kara-Khitans', 'kara-khitan', 'Kara-Khitan', '#5a7ab0', {'en': 'Qara Khitai'}),
@@ -1778,6 +1780,48 @@ GROUPS = {
     ]),
     'ostra-wu': ('Östra Wu', 'Eastern Wu', [
         ('Eastern Wu', 'ostra-wu', 'Östra Wu', '#3a8a5a', {'en': 'Eastern Wu', 'years': (222, 280)}),
+    ]),
+    # Rikesomgång 3 för antiken och medeltidens luckor (#646, #645, 2026-11-30): Afrika och Asien före mer Europa, bland
+    # de största kvarvarande luckorna enligt tools/tackning_riken.py där Wikidata-id:t är en stat (Special:EntityData
+    # 2026-11-30: historical country, kingdom, sultanate, empire eller sovereign state). Årtalen är jämförda mot engelska
+    # Wikipedia och Wikidata; `years` klipper bort Cliopatrias år efter båda källornas slut: Pontus till 62 (Cliopatria
+    # till 67), Lydien till 546 f.Kr. (Cliopatria till 541 f.Kr.), Khwarezmiderna till 1231 (Cliopatria till 1235),
+    # Rumsultanatet till 1308 (Wikipedia 1308, Wikidata 1307; Cliopatria till 1313), Ayutthaya till 1767 (Cliopatria
+    # till 1768) och Fristaten Island till 1262 (Cliopatria till 1271). Khwarezmiderna: Cliopatrias `Khwarezmid Dynasty`
+    # pekar på dynastin (Q486918) och `Khwarezmid Empire` på riket (Q63134381, omkring 1077–1231); båda delarna får rikets
+    # id. Svenska namn är Wikidatas etiketter och svenska Wikipedias titlar utan förtydligande parentes; Sultanatet Ifat
+    # saknar svensk etikett och artikel och har en egen översättning som Kungariket Lavo (#1702). Takrur saknar svensk
+    # etikett och har originalnamnet. Cliopatrias -N läses som N f.Kr. (#1989).
+    'mauretania': ('Mauretania', 'Mauretania', [
+        ('Mauretania', 'mauretania', 'Mauretania', '#a0703a', {'en': 'Mauretania'}),
+    ]),
+    'sultanatet-ifat': ('Sultanatet Ifat', 'Sultanate of Ifat', [
+        ('Ifat Sultanate', 'sultanatet-ifat', 'Sultanatet Ifat', '#5a9a7a', {'en': 'Sultanate of Ifat'}),
+    ]),
+    'takrur': ('Takrur', 'Takrur', [
+        ('Takrur', 'takrur', 'Takrur', '#9a6a4a', {'en': 'Takrur'}),
+    ]),
+    'adal': ('Adal', 'Adal Sultanate', [
+        ('Adal Sultanate', 'adal', 'Adal', '#4a8a9a', {'en': 'Adal Sultanate'}),
+    ]),
+    'pontus': ('Pontus', 'Kingdom of Pontus', [
+        ('Kingdom of Pontus', 'pontus', 'Pontus', '#8a4a7a', {'en': 'Kingdom of Pontus', 'years': (-280, 62)}),
+    ]),
+    'lydien': ('Lydien', 'Lydia', [
+        ('Lydia', 'lydien', 'Lydien', '#b08a3a', {'en': 'Lydia', 'years': (-699, -545)}),
+    ]),
+    'khwarezmiderna': ('Khwarezmiderna', 'Khwarazmian Empire', [
+        (['Khwarezmid Dynasty', 'Khwarezmid Empire'], 'khwarezmiderna', 'Khwarezmiderna', '#6a8a3a',
+         {'en': 'Khwarazmian Empire', 'wikidata': 'Q63134381', 'years': (1094, 1231)}),
+    ]),
+    'rumsultanatet': ('Rumsultanatet', 'Sultanate of Rum', [
+        ('Sultanate of Rum', 'rumsultanatet', 'Rumsultanatet', '#3a6a9a', {'en': 'Sultanate of Rum', 'years': (1094, 1308)}),
+    ]),
+    'ayutthaya': ('Ayutthaya', 'Ayutthaya Kingdom', [
+        ('Ayutthaya Kingdom', 'ayutthaya', 'Ayutthaya', '#c08a4a', {'en': 'Ayutthaya Kingdom', 'years': (1352, 1767)}),
+    ]),
+    'fristaten-island': ('Fristaten Island', 'Icelandic Commonwealth', [
+        ('Icelandic Commonwealth', 'fristaten-island', 'Fristaten Island', '#5a7aa0', {'en': 'Icelandic Commonwealth', 'years': (936, 1262)}),
     ]),
     # Medeltidens luckor, åttonde omgången (#645, DasKrokodils ja 2026-11-13): Cliopatrias Wikidata-id är en stat men
     # saknar svensk etikett (SPARQL 2026-11-13), så namnet är det engelska enligt beslutet 2026-11-12. Cliopatrias
