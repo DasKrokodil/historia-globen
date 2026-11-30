@@ -497,6 +497,7 @@
 "bosattningen-vid-vinca-belo-brdo-overges":{"place":{"en":"Vinča-Belo Brdo, Serbia"},"title":{"en":"The last houses at Vinča-Belo Brdo"}},
 "djurristningarna-i-coadalen":{"place":{"en":"Vale do Côa"},"title":{"en":"Animal engravings in the Côa Valley"}},
 "bivax-pa-tanden-vid-loka":{"place":{"en":"Near Loka, Slovenia"},"title":{"en":"Beeswax on a tooth near Loka"}},
+"mjolk-i-lerkarl-vid-pokrovnik":{"place":{"en":"Near Pokrovnik, Croatia"},"title":{"en":"Traces of milk in pottery at Pokrovnik"}},
 "akerbruk-i-jeitun":{"place":{"en":"Jeitun at the foot of the Kopet Dag, southern Turkmenistan"},"title":{"en":"Farming at Jeitun"},"note":{"title":{"en":"The sources differ"}}},
 "bonorna-i-sakenomiba":{"place":{"en":"Sakenomiba in Hokuto, Yamanashi, Japan; the point is the city centre"},"title":{"en":"Bean impressions on pottery at Sakenomiba"},"note":{"title":{"en":"About the dating"}}},
 "sannai-maruyama":{"place":{"en":"Sannai-Maruyama in Aomori, Japan"},"title":{"en":"Sannai-Maruyama, a large Jōmon village"},"note":{"title":{"en":"About the dating"}}},
@@ -2204,5 +2205,8 @@
 "slovenien-gar-med-i-eu":{"place":{"en":"Slovenia"},"title":{"en":"Slovenia joins the EU"}},
 "slovenien-infor-euron":{"place":{"en":"Slovenia"},"title":{"en":"Slovenia adopts the euro"}},
 "ljubljana-europeisk-miljohuvudstad":{"place":{"en":"Ljubljana"},"title":{"en":"Ljubljana becomes European Green Capital"}},
-"nova-gorica-europeisk-kulturhuvudstad":{"place":{"en":"Nova Gorica"},"title":{"en":"Nova Gorica becomes a European Capital of Culture"}}
+"nova-gorica-europeisk-kulturhuvudstad":{"place":{"en":"Nova Gorica"},"title":{"en":"Nova Gorica becomes a European Capital of Culture"}},
+"kroatien-gar-med-i-eu":{"place":{"en":"Croatia"},"title":{"en":"Croatia joins the EU"}},
+"rijeka-europeisk-kulturhuvudstad":{"place":{"en":"Rijeka"},"title":{"en":"Rijeka becomes a European Capital of Culture"}},
+"kroatien-infor-euron":{"place":{"en":"Croatia"},"title":{"en":"The euro replaces the kuna in Croatia"}}
 }}

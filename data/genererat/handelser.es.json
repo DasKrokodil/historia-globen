@@ -463,6 +463,7 @@
 "bosattningen-vid-vinca-belo-brdo-overges":{"place":{"es":"Vinča-Belo Brdo, Serbia"},"title":{"es":"Las últimas casas de Vinča-Belo Brdo"}},
 "djurristningarna-i-coadalen":{"place":{"es":"Vale do Côa"},"title":{"es":"Grabados de animales en el valle del Côa"}},
 "bivax-pa-tanden-vid-loka":{"place":{"es":"Cerca de Loka, Eslovenia"},"title":{"es":"Cera de abeja en un diente cerca de Loka"}},
+"mjolk-i-lerkarl-vid-pokrovnik":{"place":{"es":"Cerca de Pokrovnik, Croacia"},"title":{"es":"Rastros de leche en vasijas de Pokrovnik"}},
 "akerbruk-i-jeitun":{"place":{"es":"Jeitun, al pie del Kopet Dag, en el sur de Turkmenistán"},"title":{"es":"Agricultura en Jeitun"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "bonorna-i-sakenomiba":{"place":{"es":"Sakenomiba, en Hokuto (Yamanashi, Japón); el punto es el centro de la ciudad"},"title":{"es":"Improntas de judías en la cerámica de Sakenomiba"},"note":{"title":{"es":"Sobre la datación"}}},
 "sannai-maruyama":{"place":{"es":"Sannai-Maruyama, en Aomori (Japón)"},"title":{"es":"Sannai-Maruyama, una gran aldea Jōmon"},"note":{"title":{"es":"Sobre la datación"}}},
@@ -1788,5 +1789,8 @@
 "slovenien-gar-med-i-eu":{"place":{"es":"Eslovenia"},"title":{"es":"Eslovenia entra en la UE"}},
 "slovenien-infor-euron":{"place":{"es":"Eslovenia"},"title":{"es":"Eslovenia adopta el euro"}},
 "ljubljana-europeisk-miljohuvudstad":{"place":{"es":"Ljubljana"},"title":{"es":"Liubliana es Capital Verde Europea"}},
-"nova-gorica-europeisk-kulturhuvudstad":{"place":{"es":"Nova Gorica"},"title":{"es":"Nova Gorica es Capital Europea de la Cultura"}}
+"nova-gorica-europeisk-kulturhuvudstad":{"place":{"es":"Nova Gorica"},"title":{"es":"Nova Gorica es Capital Europea de la Cultura"}},
+"kroatien-gar-med-i-eu":{"place":{"es":"Croacia"},"title":{"es":"Croacia entra en la UE"}},
+"rijeka-europeisk-kulturhuvudstad":{"place":{"es":"Rijeka"},"title":{"es":"Rijeka es Capital Europea de la Cultura"}},
+"kroatien-infor-euron":{"place":{"es":"Croacia"},"title":{"es":"El euro sustituye a la kuna en Croacia"}}
 }}

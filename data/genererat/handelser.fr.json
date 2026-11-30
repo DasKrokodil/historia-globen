@@ -412,6 +412,7 @@
 "bosattningen-vid-vinca-belo-brdo-overges":{"place":{"fr":"Vinča-Belo Brdo, Serbie"},"title":{"fr":"Les dernières maisons de Vinča-Belo Brdo"}},
 "djurristningarna-i-coadalen":{"place":{"fr":"Vale do Côa"},"title":{"fr":"Gravures animales dans la vallée du Côa"}},
 "bivax-pa-tanden-vid-loka":{"place":{"fr":"Près de Loka, Slovénie"},"title":{"fr":"De la cire d’abeille sur une dent près de Loka"}},
+"mjolk-i-lerkarl-vid-pokrovnik":{"place":{"fr":"Près de Pokrovnik, Croatie"},"title":{"fr":"Des traces de lait dans des poteries à Pokrovnik"}},
 "akerbruk-i-jeitun":{"place":{"fr":"Jeitun, au pied du Kopet-Dag, dans le sud du Turkménistan"},"title":{"fr":"L’agriculture à Jeitun"},"note":{"title":{"fr":"Les sources divergent"}}},
 "bonorna-i-sakenomiba":{"place":{"fr":"Sakenomiba, à Hokuto, Yamanashi, Japon ; le point correspond au centre de la ville"},"title":{"fr":"Empreintes de haricots sur des poteries à Sakenomiba"},"note":{"title":{"fr":"À propos de la datation"}}},
 "sannai-maruyama":{"place":{"fr":"Sannai-Maruyama, à Aomori, Japon"},"title":{"fr":"Sannai-Maruyama, un grand village Jōmon"},"note":{"title":{"fr":"À propos de la datation"}}},
@@ -1832,5 +1833,8 @@
 "slovenien-gar-med-i-eu":{"place":{"fr":"Slovénie"},"title":{"fr":"La Slovénie adhère à l’UE"}},
 "slovenien-infor-euron":{"place":{"fr":"Slovénie"},"title":{"fr":"La Slovénie adopte l’euro"}},
 "ljubljana-europeisk-miljohuvudstad":{"place":{"fr":"Ljubljana"},"title":{"fr":"Ljubljana devient Capitale verte de l’Europe"}},
-"nova-gorica-europeisk-kulturhuvudstad":{"place":{"fr":"Nova Gorica"},"title":{"fr":"Nova Gorica devient capitale européenne de la culture"}}
+"nova-gorica-europeisk-kulturhuvudstad":{"place":{"fr":"Nova Gorica"},"title":{"fr":"Nova Gorica devient capitale européenne de la culture"}},
+"kroatien-gar-med-i-eu":{"place":{"fr":"Croatie"},"title":{"fr":"La Croatie adhère à l’UE"}},
+"rijeka-europeisk-kulturhuvudstad":{"place":{"fr":"Rijeka"},"title":{"fr":"Rijeka devient capitale européenne de la culture"}},
+"kroatien-infor-euron":{"place":{"fr":"Croatie"},"title":{"fr":"L’euro remplace la kuna en Croatie"}}
 }}
