@@ -6,7 +6,7 @@
    committen för pull requesten). Utanför Actions, eller för andra grenar, prövas bara reglerna nedan.
 2. Faktautkast i data/utkast/fakta/ har alltid review "draft" och aldrig någon summary (texten skrivs av en agent efter
    öppnad källa, CLAUDE.md Källpolicy och Licenser).
-3. Pipelineverktygen (tools/bildkandidater.py, tools/bildbatch.py) skickar sin utdatamapp genom sakra_utkastvag.
+3. Pipelineverktygen (tools/bildkandidater.py, tools/bildbatch.py, tools/faktakandidater.py) skickar sin utdatamapp genom sakra_utkastvag.
 
 Kör: python3 -I tests/utkast-grans-test.py
 """
@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PIPELINEGRENAR = re.compile(r'^(bildkandidater|bildbatch|fakta)/')
-VERKTYG = ('tools/bildkandidater.py', 'tools/bildbatch.py')
+VERKTYG = ('tools/bildkandidater.py', 'tools/bildbatch.py', 'tools/faktakandidater.py')
 
 
 def fel_for_gren(gren, filer):

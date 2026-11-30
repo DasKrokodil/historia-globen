@@ -92,6 +92,17 @@ Så lyfts ett utkast till händelserna (`data/handelser/<period>.json`, #394):
 
 **Massimport per världsdel (#61, beslut 2026-11-05):** Wikidata används som lista över tänkbara händelser i alla kategorier och HCED för slag. Varje batch har högst 20 händelser, väljs ur den tommaste cellen i `python3 tools/tackning.py` och får ha högst en fjärdedel krig. En period är klar när varje världsdel har minst hälften så många händelser som den största världsdelen i samma period. Varje händelse kontrolleras som ovan: öppnad källa, Wikidata som andra källa för år och plats, och "Källorna skiljer sig" i `note` när de inte stämmer.
 
+**Faktapipelinen (#2583, beslut 2026-11-30, [docs/beslut/2026-11-30-faktapipeline.md](beslut/2026-11-30-faktapipeline.md)):** `python3 tools/faktakandidater.py --period <period> --region <världsdel>` (eller `--land <Wikidata-id>`) skriver kandidater ur Wikidata till `data/utkast/fakta/<namn>.json`. Det tar poster med koordinat och tidpunkt (P585) eller start (P580), och med `--grundade` också P571. De sorteras efter antal språkversioner och sorteras bort om de redan finns (samma Wikidata-id i `data/events.json` eller i ett annat faktautkast). Troliga dubbletter (år ±1 och inom 25 km, eller namnet i titeln) listas i `duplicates` men tas inte med i urvalet. Taket är 25 % krig. Årtalen läses ur Wikidatas JSON, där N f.Kr. räknas om till `1 - N`. Varje kandidat är `draft`, har `sources: ["wikidata"]` och saknar `summary` och `category`. `kandidat.kategoriForslag` är bara en gissning ur klassen (P31), och `kandidat.kontroll` säger när dateringen är grov.
+
+Så lyfts en faktakandidat:
+
+1. Öppna en källa om händelsen, till exempel Wikipedia-sidan i `kandidat.wikipedia`, och jämför år och plats med Wikidata-posten. Stämmer de inte: "Källorna skiljer sig" i `note`, och nivån stannar på `source-checked`.
+2. Avgör om kandidaten alls hör hemma på globen (urval och balans) och välj `category` själv.
+3. Skriv svensk titel och egen sammanfattning, med `precision` och `edtf` som visar osäkerheten, och översätt enligt [docs/referens/sprak.md](referens/sprak.md). Ge posten ett läsbart `id`.
+4. Lägg källan i `sources.json`, behåll `wikidata` i `sources` om Wikidata-posten bekräftar år och plats, ta bort fältet `kandidat`, flytta posten till periodfilen i `data/handelser/` och kör `python3 tools/dela_data.py`. Ta bort kandidaten ur utkastfilen.
+
+Hämtningen kan köras i GitHub Actions (arbetsflödet "Hämta faktakandidater", `.github/workflows/faktakandidater.yml`), som väntar på Wikidata utan agent och lägger resultatet på en gren `fakta/<namn>-<körning>` utan pull request. Kända begränsningar: Wikidata har slagsida mot Europa, och med `--land` används P17 (land), som för äldre händelser ofta är en historisk stat och inte dagens land, så kandidaterna för ett land blir färre.
+
 ## Pågående krig: hålla uppgifterna aktuella (#223)
 
 Ett pågående krig (`ongoing: true`) har uppgifter som åldras: läget i dag (`story.outcome`), dödssiffrorna (`story.casualties`) och nya händelser. Därför står kontrolldatumet i `story.asOf` och syns i kortet "Läget i dag (kontrollerat …)".
