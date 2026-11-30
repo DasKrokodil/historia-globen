@@ -2522,6 +2522,7 @@
         "wp-john-hawkins",
         "wp-john-i-of-trebizond",
         "wp-john-lawson-explorer",
+        "wp-johnny-mullagh",
         "wp-jokkmokk",
         "wp-jon-arason",
         "wp-jorasanko-thakur-bari",
@@ -6557,7 +6558,6 @@
     {
       "license": "© History Hit (bara länkad, ingen text kopierad)",
       "sourceIds": [
-        "historyhit-boat-race-1829",
         "historyhit-sheffield-fc-1857"
       ]
     },
@@ -6693,6 +6693,12 @@
       "license": "© Länsstyrelsen (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "lansstyrelsen-ostersunds-centralstation"
+      ]
+    },
+    {
+      "license": "© Marketing Sheffield (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "welcometosheffield-home-of-football"
       ]
     },
     {
@@ -6863,6 +6869,12 @@
       "license": "© Te Puni Kōkiri (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "tpk-rau-tau-maori-rugby"
+      ]
+    },
+    {
+      "license": "© The Boat Race Company (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "theboatrace-origins"
       ]
     },
     {
