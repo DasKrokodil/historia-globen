@@ -12,7 +12,9 @@ Skriptet tar fram KANDIDATER, inga färdiga händelser:
   3. Världsdelen avgörs till sist med region() ur tools/tackningsrapport.py, samma som js/model.js och tackning.py.
   4. Poster som redan finns sorteras bort: samma Wikidata-id som en händelse i data/events.json eller ett annat
      faktautkast, och troliga dubbletter (år ±1 och inom 25 km, eller namnet i titeln) listas i `kandidat.dubbletter`.
-  5. Högst 25 % krig per körning (#61, beslutet 2026-11-30 punkt 1). Kvot per världsdel när ingen världsdel anges.
+  5. Högst 25 % krig per körning (#61, beslutet 2026-11-30 punkt 1), och högst 40 % av någon annan föreslagen kategori
+     (så att till exempel jordbävningar inte tar hela urvalet). Kvot per världsdel när ingen världsdel anges.
+     Poster vars klass är en händelse i Wikidata (underklass till occurrence) går före byggnader och områden.
 
 Utdata: data/utkast/fakta/<namn>.json i händelseformatet, alltid `review: "draft"` och aldrig `summary`
 (tests/utkast-grans-test.py prövar det). Appen läser inte data/utkast/. Programmet sätter aldrig `two-sources`
@@ -84,6 +86,8 @@ KATEGORIROTTER = [
     ('upptackter', ['Q2401485']),  # expedition
     ('civilisationer', ['Q131569']),  # traktat
 ]
+HANDELSE = 'Q1190554'  # occurrence (händelse)
+MAX_KATEGORI = 0.4  # ingen föreslagen kategori får mer än så av urvalet (utom okänd)
 DATUMEGENSKAPER = ['P585', 'P580', 'P571']  # tidpunkt, start, grundad (bara med --grundade)
 
 ANMARKNING = (
@@ -223,6 +227,12 @@ def fraga_kandidater(prop, fran, till, rutor=None, land=None, limit=SPARQL_LIMIT
             f'FILTER NOT EXISTS {{ ?item wdt:P31 wd:Q5 . }} }} ORDER BY DESC(?n) LIMIT {limit}')
 
 
+def fraga_handelse(klasser):
+    """Vilka av klasserna som är händelser (underklass till occurrence, Q1190554, kontrollerad 2026-11-30)."""
+    varden = ' '.join(f'wd:{q}' for q in klasser)
+    return f'SELECT ?k WHERE {{ VALUES ?k {{ {varden} }} ?k wdt:P279* wd:{HANDELSE} . }}'
+
+
 def fraga_klasser(klasser):
     rotter = ' '.join(f'wd:{q}' for _, qs in KATEGORIROTTER for q in qs)
     varden = ' '.join(f'wd:{q}' for q in klasser)
@@ -296,7 +306,7 @@ def dubbletter(start, slut, coord, namn, jamfor):
 
 # ---------------------------------------------------------------- kandidater
 
-def kandidat(q, post, klass_kat, landnamn, fran, till, grundade, jamfor):
+def kandidat(q, post, klass_kat, landnamn, fran, till, grundade, jamfor, sprakversioner=0, handelseklasser=None):
     """En utkastpost ur Wikidata-posten, eller (None, skäl) om den inte passar."""
     claims = post.get('claims') or {}
     coord = koordinat(claims)
@@ -320,6 +330,9 @@ def kandidat(q, post, klass_kat, landnamn, fran, till, grundade, jamfor):
     klasser = item_ids(claims, 'P31')
     kat = next((klass_kat[k] for k in klasser if k in klass_kat), None)
     kontroll = []
+    if handelseklasser is not None and not any(k in handelseklasser for k in klasser):
+        kontroll.append('klassen (P31) är ingen händelse enligt Wikidata, till exempel en byggnad eller ett område: '
+                        'avgör om det finns en händelse att visa, till exempel att den byggs eller grundas')
     if prec is not None and prec < 9:
         kontroll.append('grov datering (precision ' + str(prec) + '): kontrollera spannet i källan')
     if start < 1583 and kalender == 'Q1985727' and prec and prec >= 10:
@@ -344,7 +357,8 @@ def kandidat(q, post, klass_kat, landnamn, fran, till, grundade, jamfor):
             'datumEgenskap': prop, 'wikidataTid': ra,
             'land': plats or None,
             'wikipedia': wp or None,
-            'sprakversioner': len(post.get('sitelinks') or {}),
+            'sprakversioner': sprakversioner,
+            'arHandelse': bool(handelseklasser is None or any(k in handelseklasser for k in klasser)),
             'dubbletter': dubbletter(start, slut, coord, namn, jamfor),
             'kontroll': kontroll,
         },
@@ -355,14 +369,16 @@ def kandidat(q, post, klass_kat, landnamn, fran, till, grundade, jamfor):
 
 
 def valj(kandidater, antal, regioner, max_krig=MAX_KRIG):
-    """Högst `antal` kandidater: lika kvot per världsdel, högst `max_krig` av dem krig, flest språkversioner först.
+    """Högst `antal` kandidater: lika kvot per världsdel, högst `max_krig` krig och högst MAX_KATEGORI av en annan
+    föreslagen kategori. Händelser (klass under occurrence) före annat, och sedan flest språkversioner först.
 
     Kandidater med troliga dubbletter tas inte med i urvalet men räknas i rapporten."""
     rena = [k for k in kandidater if not k['kandidat']['dubbletter']]
-    rena.sort(key=lambda k: (-k['kandidat']['sprakversioner'], k['id']))
+    rena.sort(key=lambda k: (not k['kandidat']['arHandelse'], -k['kandidat']['sprakversioner'], k['id']))
     per = {r: [k for k in rena if k['kandidat']['varldsdel'] == r] for r in regioner}
     tak_krig = math.floor(antal * max_krig)
-    valda, krig = [], 0
+    tak_kat = max(1, math.floor(antal * MAX_KATEGORI))
+    valda, krig, per_kat = [], 0, Counter()
     index = {r: 0 for r in regioner}
     while len(valda) < antal:
         tog = False
@@ -371,10 +387,14 @@ def valj(kandidater, antal, regioner, max_krig=MAX_KRIG):
             while index[r] < len(lista):
                 k = lista[index[r]]
                 index[r] += 1
-                if k['kandidat']['kategoriForslag'] == 'krig':
+                kat = k['kandidat']['kategoriForslag']
+                if kat == 'krig':
                     if krig >= tak_krig:
                         continue
                     krig += 1
+                elif kat and per_kat[kat] >= tak_kat:
+                    continue
+                per_kat[kat] += 1
                 valda.append(k)
                 tog = True
                 break
@@ -417,8 +437,10 @@ def kor(klient, period=None, regioner=None, land=None, antal=40, grundade=False,
     poster = hamta_poster(klient, ids)
 
     klasser = sorted({k for p in poster.values() for k in item_ids(p.get('claims') or {}, 'P31')})
-    klass_kat = {}
+    klass_kat, handelseklasser = {}, set()
     for i in range(0, len(klasser), 150):
+        rader = sparql(klient, fraga_handelse(klasser[i:i + 150]))
+        handelseklasser |= {qid(b['k']['value']) for b in rader}
         rader = sparql(klient, fraga_klasser(klasser[i:i + 150]))
         rot_kat = {q: kat for kat, qs in KATEGORIROTTER for q in qs}
         ordning = [kat for kat, _ in KATEGORIROTTER]
@@ -437,7 +459,7 @@ def kor(klient, period=None, regioner=None, land=None, antal=40, grundade=False,
         if not p or 'missing' in p:
             bort['finns inte i Wikidata'] += 1
             continue
-        k, skal = kandidat(q, p, klass_kat, landnamn, fran, till, grundade, jamfor)
+        k, skal = kandidat(q, p, klass_kat, landnamn, fran, till, grundade, jamfor, traffar.get(q, 0), handelseklasser)
         if skal:
             bort[skal] += 1
             continue

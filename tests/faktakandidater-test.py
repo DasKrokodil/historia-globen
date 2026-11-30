@@ -5,7 +5,7 @@ Anropen besvaras av en låtsasöppnare med påhittade, minimala svar i Wikidatas
 hamnar aldrig i repot (utdata i en tillfällig mapp). Provet kontrollerar:
   - årtal före vår tideräkning räknas om ur Wikidatas JSON (-333 blir -332), och EDTF följer precisionen;
   - utdata är alltid review "draft", utan summary och utan category, och bara under data/utkast/ (sakra_utkastvag);
-  - högst 25 % krig, kvot per världsdel, och Wikidata-id som redan finns i events.json sorteras bort;
+  - högst 25 % krig, kvot per världsdel, klasser som inte är händelser flaggas, och Wikidata-id som redan finns i events.json sorteras bort;
   - troliga dubbletter (år ±1 och inom 25 km) tas inte med i urvalet men listas.
 Kör: python3 -I tests/faktakandidater-test.py
 """
@@ -60,6 +60,8 @@ class Last:
         q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
         if 'sparql' in url:
             fraga = q['query'][0]
+            if 'Q1190554' in fraga:  # vilka klasser som är händelser: bara Q10 (Q20 är "ingen händelse")
+                return {'results': {'bindings': [{'k': {'value': 'http://www.wikidata.org/entity/Q10'}}]}}
             if 'P279*' in fraga:
                 return {'results': {'bindings': [{'k': {'value': 'http://www.wikidata.org/entity/Q10'},
                                                   'rot': {'value': 'http://www.wikidata.org/entity/Q178561'}}]}}
@@ -78,6 +80,13 @@ def main():
     assert fk.edtf(-332, -332, 9) == '-0332'
     assert fk.edtf(1960, 1960, 8) == '196X'
     assert fk.edtf(1500, 1510, 7) == '1500~/1510~'
+
+    # Taket per föreslagen kategori: tio katastrofer och två okända ger högst fyra katastrofer av tio
+    def k(i, kat):
+        return {'id': f'wd-q{i}', 'start': i, 'kandidat': {'varldsdel': 'Asien', 'kategoriForslag': kat, 'dubbletter': [],
+                                                           'arHandelse': True, 'sprakversioner': 100 - i}}
+    v = fk.valj([k(i, 'katastrofer') for i in range(10)] + [k(20, None), k(21, None)], 10, ['Asien'])
+    assert sum(1 for x in v if x['kandidat']['kategoriForslag'] == 'katastrofer') == 4 and len(v) == 6, v
 
     with tempfile.TemporaryDirectory() as t:
         tmp = Path(t)
@@ -106,6 +115,10 @@ def main():
             assert k['review'] == 'draft' and 'summary' not in k and 'category' not in k
             assert k['sources'] == ['wikidata'] and k['id'] == 'wd-' + k['wikidata'].lower()
             assert k['place']['sv'] == 'Testland (i dag)'
+            assert k['kandidat']['sprakversioner'] == 10
+            assert k['kandidat']['arHandelse'] == (k['kandidat']['kategoriForslag'] == 'krig')
+            if not k['kandidat']['arHandelse']:
+                assert any('ingen händelse' in x for x in k['kandidat']['kontroll'])
 
         # Antiken: Q130 är -333 i JSON och ska bli -332
         valda2, _, _ = fk.kor(fk.Klient(opener=Last(), sleep=lambda s: None, log=lambda m: None),
