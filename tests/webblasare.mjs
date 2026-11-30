@@ -4968,6 +4968,9 @@ async function run(browser, vp) {
         await tp.locator(`#focus-menu [data-key="place:${id}"]`).click();
         await tp.waitForFunction(want => document.getElementById('focus-title').textContent.includes(want), name, { timeout: T.step });
         if (await tp.locator('#detail').isHidden()) await tp.locator('#focus-facts').click();
+        // I mobil fälls arket ihop till litet läge när globen flyttas till den nya platsen (Sheet.autoClose); då döljs listan
+        // och ett tryck på handtaget öppnar arket igen. Det är arkets vanliga beteende, inte en del av händelselistans val.
+        if (await tp.locator('#detail').getAttribute('data-sheet') === 'closed') await tp.locator('#detail-handle').click();
         await tp.waitForSelector('#detail .place-event-list', { state: 'visible', timeout: T.step });
       };
       await expectOpen(false);
