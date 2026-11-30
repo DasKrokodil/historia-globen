@@ -1084,6 +1084,7 @@
         "wp-anglo-zulu-war",
         "wp-angolan-civil-war",
         "wp-aniakchak",
+        "wp-annadale-shimla",
         "wp-annexation-of-crimea",
         "wp-anno-domini",
         "wp-annual",
@@ -1278,6 +1279,7 @@
         "wp-battle-of-savar",
         "wp-battle-of-stiklestad",
         "wp-battle-of-suez",
+        "wp-battle-of-the-blues-colombo",
         "wp-battle-of-the-golden-spurs",
         "wp-battle-of-the-teutoburg-forest",
         "wp-battle-of-the-zab",
@@ -1660,8 +1662,10 @@
         "wp-czechoslovak-declaration-of-independence",
         "wp-czechoslovakia",
         "wp-dabous-giraffes",
+        "wp-dagshai",
         "wp-dal-riata",
         "wp-dalit-buddhist-movement",
+        "wp-dambe",
         "wp-dan-no-ura",
         "wp-dandi",
         "wp-danger-cave",
@@ -1741,6 +1745,7 @@
         "wp-dunhuang",
         "wp-dunloe-ogham-stones",
         "wp-dunmores-proclamation",
+        "wp-durand-cup",
         "wp-durrani-empire",
         "wp-durrani-indian-campaign",
         "wp-dust-bowl",
@@ -2125,6 +2130,7 @@
         "wp-gadebusch",
         "wp-gaelic-athletic-association",
         "wp-gaius-suetonius-paulinus",
+        "wp-galle-face-green",
         "wp-gallic-wars",
         "wp-gallipoli",
         "wp-gambier-islands",
@@ -2407,6 +2413,7 @@
         "wp-hubbles-law",
         "wp-hudiksvall",
         "wp-hudson-volcano",
+        "wp-hugh-clapperton",
         "wp-huldrych-zwingli",
         "wp-human-zoo",
         "wp-humboldt",
@@ -2582,6 +2589,7 @@
         "wp-kanem-historical-region",
         "wp-kanem-region",
         "wp-kangaroo-island",
+        "wp-kano-city",
         "wp-kaohsiung",
         "wp-kara-khanid-khanate",
         "wp-karachi",
@@ -2698,6 +2706,7 @@
         "wp-ku-leuven",
         "wp-kuahuqiao",
         "wp-kuk-swamp",
+        "wp-kukawa",
         "wp-kukuliskiai",
         "wp-kulubnarti",
         "wp-kumasi",
@@ -3688,6 +3697,7 @@
         "wp-simon-de-la-loubere",
         "wp-simon-kimbangu",
         "wp-sinagua",
+        "wp-singapore-cricket-club",
         "wp-singing-revolution",
         "wp-sinking-of-the-rainbow-warrior",
         "wp-sino-roman-relations",
@@ -4587,6 +4597,7 @@
         "wd-frosostenen",
         "wd-funan",
         "wd-funj-sultanate",
+        "wd-galle-face-green",
         "wd-gallehushornen",
         "wd-galtstroms-bruk",
         "wd-garphyttan",
@@ -4780,6 +4791,7 @@
         "wd-ronneby",
         "wd-ronneby-blodbad",
         "wd-ronneby-brunn",
+        "wd-royal-thomian",
         "wd-ruanda-urundi",
         "wd-rudbeckianska-gymnasiet",
         "wd-rundetarn",
@@ -4808,6 +4820,7 @@
         "wd-sigurdsristningen",
         "wd-sikatji-aljan",
         "wd-sindorskoje",
+        "wd-singapore-cricket-club",
         "wd-sistine-chapel-ceiling",
         "wd-skansen-hultet",
         "wd-skuleberget",
@@ -5158,6 +5171,7 @@
         "barbot-1732-guinea",
         "bourne-northmen-columbus-1906",
         "britannica-1911-cattaro",
+        "clapperton-1828-narrative-band-2",
         "commons-bild-afghansk-marathiska-kriget",
         "commons-bild-akkos-fall-1291",
         "commons-bild-alexanders-dod",
@@ -5570,6 +5584,7 @@
         "cook-journal-wharton-1893",
         "cook-king-three-voyages-1821",
         "cook-voyage-south-pole-1777",
+        "denham-1826-narrative-band-1",
         "dnb-bain",
         "dnb-cook",
         "downing-1737-indian-wars",
@@ -6534,6 +6549,12 @@
       ]
     },
     {
+      "license": "© All India Football Federation (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "aiff-history"
+      ]
+    },
+    {
       "license": "© BBC (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "bbc-kiplingcotes-derby-500",
@@ -6818,6 +6839,12 @@
       "license": "© Scientific American (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "sciam-lucy-40-years"
+      ]
+    },
+    {
+      "license": "© Singapore Cricket Club (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "scc-humble-beginnings"
       ]
     },
     {
