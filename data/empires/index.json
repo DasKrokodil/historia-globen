@@ -19567,7 +19567,8 @@
    "name": {
     "sv": "Preussen",
     "en": "Prussia",
-    "de": "Preußen"
+    "de": "Preußen",
+    "es": "Prusia"
    },
    "color": "#4a6fa0",
    "from": 1526,
@@ -19627,7 +19628,8 @@
       "name": {
        "sv": "Tyska ordensstaten",
        "en": "The Teutonic Order State",
-       "de": "Deutschordensstaat"
+       "de": "Deutschordensstaat",
+       "es": "Estado de la Orden Teutónica"
       },
       "wikidata": "Q156020"
      }
@@ -19637,7 +19639,8 @@
       "name": {
        "sv": "Polen",
        "en": "Poland",
-       "de": "Polen"
+       "de": "Polen",
+       "es": "Polonia"
       },
       "wikidata": "Q36"
      },
@@ -19645,7 +19648,8 @@
       "name": {
        "sv": "Sovjetunionen",
        "en": "The Soviet Union",
-       "de": "Sowjetunion"
+       "de": "Sowjetunion",
+       "es": "Unión Soviética"
       },
       "group": "sovjetunionen",
       "wikidata": "Q15180"
@@ -19654,14 +19658,16 @@
       "name": {
        "sv": "Tyska delstater (bland dem Brandenburg, Sachsen-Anhalt, Mecklenburg-Vorpommern, Nordrhein-Westfalen, Niedersachsen, Hessen, Rheinland-Pfalz och Schleswig-Holstein)",
        "en": "German states (among them Brandenburg, Saxony-Anhalt, Mecklenburg-Vorpommern, North Rhine-Westphalia, Lower Saxony, Hesse, Rhineland-Palatinate and Schleswig-Holstein)",
-       "de": "Deutsche Länder (darunter Brandenburg, Sachsen-Anhalt, Mecklenburg-Vorpommern, Nordrhein-Westfalen, Niedersachsen, Hessen, Rheinland-Pfalz und Schleswig-Holstein)"
+       "de": "Deutsche Länder (darunter Brandenburg, Sachsen-Anhalt, Mecklenburg-Vorpommern, Nordrhein-Westfalen, Niedersachsen, Hessen, Rheinland-Pfalz und Schleswig-Holstein)",
+       "es": "Estados alemanes (entre ellos Brandeburgo, Sajonia-Anhalt, Mecklenburg-Vorpommern, Nordrhein-Westfalen, Niedersachsen, Hessen, Rheinland-Pfalz y Schleswig-Holstein)"
       }
      }
     ],
     "note": {
      "sv": "Källorna skiljer sig om efterträdarna. Wikipedia beskriver hur landet delades 1945–1947: öster om Oder–Neisse till Polen och Sovjetunionen, resten till tyska delstater. Wikidata anger Nazityskland och Tyskland. Båda anger 1525–1947, men Wikidata har också 1933 som slutår, och Wikipedia skriver att Preussen i praktiken upplöstes 1932–1934.",
      "en": "The sources differ about the successors. Wikipedia describes how the country was divided in 1945–1947: east of the Oder–Neisse to Poland and the Soviet Union, the rest to German states. Wikidata gives Nazi Germany and Germany. Both give 1525–1947, but Wikidata also has 1933 as an end year, and Wikipedia writes that Prussia was in practice dissolved in 1932–1934.",
-     "de": "Die Quellen unterscheiden sich bei den Nachfolgern. Wikipedia beschreibt die Aufteilung des Landes 1945–1947: östlich von Oder und Neiße an Polen und die Sowjetunion, der Rest an deutsche Länder. Wikidata nennt den NS-Staat und Deutschland. Beide nennen 1525–1947, aber Wikidata gibt auch 1933 als Endjahr an, und Wikipedia schreibt, dass Preußen praktisch 1932–1934 aufgelöst wurde."
+     "de": "Die Quellen unterscheiden sich bei den Nachfolgern. Wikipedia beschreibt die Aufteilung des Landes 1945–1947: östlich von Oder und Neiße an Polen und die Sowjetunion, der Rest an deutsche Länder. Wikidata nennt den NS-Staat und Deutschland. Beide nennen 1525–1947, aber Wikidata gibt auch 1933 als Endjahr an, und Wikipedia schreibt, dass Preußen praktisch 1932–1934 aufgelöst wurde.",
+     "es": "Las fuentes difieren sobre los sucesores. Wikipedia describe cómo se dividió el territorio en 1945–1947: al este del Oder–Neisse pasó a Polonia y a la Unión Soviética, y el resto a estados alemanes. Wikidata indica la Alemania nazi y Alemania. Ambas dan 1525–1947, pero Wikidata también incluye 1933 como año final, y Wikipedia señala que Prusia se disolvió en la práctica en 1932–1934."
     },
     "sources": [
      "wp-prussia",
@@ -19673,67 +19679,78 @@
     "summary": {
      "sv": "Preussen var en tysk stat på den nordeuropeiska slätten från 1525 till 1947. Det började som ett hertigdöme kring Königsberg, förenades med Brandenburg och blev 1701 ett kungarike med Berlin som huvudstad. Huset Hohenzollern styrde i århundraden, och 1871 enade Preussen de tyska staterna till Tyska riket.",
      "en": "Prussia was a German state on the North European Plain from 1525 to 1947. It began as a duchy around Königsberg, was united with Brandenburg and in 1701 became a kingdom with Berlin as its capital. The House of Hohenzollern ruled for centuries, and in 1871 Prussia united the German states into the German Empire.",
-     "de": "Preußen war von 1525 bis 1947 ein deutscher Staat in der nordeuropäischen Tiefebene. Es begann als Herzogtum um Königsberg, wurde mit Brandenburg vereinigt und 1701 ein Königreich mit Berlin als Hauptstadt. Das Haus Hohenzollern herrschte jahrhundertelang, und 1871 vereinigte Preußen die deutschen Staaten zum Deutschen Reich."
+     "de": "Preußen war von 1525 bis 1947 ein deutscher Staat in der nordeuropäischen Tiefebene. Es begann als Herzogtum um Königsberg, wurde mit Brandenburg vereinigt und 1701 ein Königreich mit Berlin als Hauptstadt. Das Haus Hohenzollern herrschte jahrhundertelang, und 1871 vereinigte Preußen die deutschen Staaten zum Deutschen Reich.",
+     "es": "Prusia fue un Estado alemán en la llanura del norte de Europa desde 1525 hasta 1947. Comenzó como un ducado en torno a Königsberg, se unió a Brandeburgo y en 1701 se convirtió en un reino con capital en Berlín. La casa de Hohenzollern gobernó durante siglos, y en 1871 Prusia unificó los estados alemanes en el Imperio alemán."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
        "en": "When and where it arose",
-       "de": "Wann und wo es entstand"
+       "de": "Wann und wo es entstand",
+       "es": "Cuándo y dónde surgió"
       },
       "text": {
        "sv": "1525 gjordes Tyska ordens del av Preussen till ett världsligt hertigdöme, som lydde under Polens krona till 1657. Hertigdömet förenades med Brandenburg 1618, och 18 januari 1701 blev Preussen ett kungarike.",
        "en": "In 1525 the Teutonic Order's part of Prussia was made a secular duchy, which was subject to the Polish crown until 1657. The duchy was united with Brandenburg in 1618, and on 18 January 1701 Prussia became a kingdom.",
-       "de": "1525 wurde der Teil Preußens, der dem Deutschen Orden gehörte, in ein weltliches Herzogtum umgewandelt, das bis 1657 der polnischen Krone unterstand. Das Herzogtum wurde 1618 mit Brandenburg vereinigt, und am 18. Januar 1701 wurde Preußen ein Königreich."
+       "de": "1525 wurde der Teil Preußens, der dem Deutschen Orden gehörte, in ein weltliches Herzogtum umgewandelt, das bis 1657 der polnischen Krone unterstand. Das Herzogtum wurde 1618 mit Brandenburg vereinigt, und am 18. Januar 1701 wurde Preußen ein Königreich.",
+       "es": "En 1525, la parte de Prusia de la Orden Teutónica se convirtió en un ducado secular, sometido a la Corona polaca hasta 1657. El ducado se unió a Brandeburgo en 1618, y el 18 de enero de 1701 Prusia se convirtió en un reino."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
        "en": "How it ended",
-       "de": "Wie es endete"
+       "de": "Wie es endete",
+       "es": "Cómo terminó"
       },
       "text": {
        "sv": "Monarkin föll i den tyska revolutionen 1918, och Preussen blev en fristat i Weimarrepubliken. Statskuppen 1932 och nazisternas lagar 1934–1935 tömde den på makt. De allierade upplöste Preussen formellt 25 februari 1947. Landet öster om Oder–Neisse hade då gått till Polen och Sovjetunionen, och resten delades mellan tyska delstater.",
        "en": "The monarchy fell in the German Revolution of 1918, and Prussia became a free state in the Weimar Republic. The coup of 1932 and the Nazis' laws of 1934–1935 emptied it of power. The Allies formally dissolved Prussia on 25 February 1947. The land east of the Oder–Neisse had by then gone to Poland and the Soviet Union, and the rest was divided among German states.",
-       "de": "Die Monarchie fiel in der deutschen Revolution 1918, und Preußen wurde ein Freistaat in der Weimarer Republik. Der Staatsstreich 1932 und die Gesetze der Nationalsozialisten 1934–1935 entzogen ihm die Macht. Die Alliierten lösten Preußen am 25. Februar 1947 formell auf. Das Gebiet östlich von Oder und Neiße war damals an Polen und die Sowjetunion gefallen, der Rest wurde unter deutschen Ländern aufgeteilt."
+       "de": "Die Monarchie fiel in der deutschen Revolution 1918, und Preußen wurde ein Freistaat in der Weimarer Republik. Der Staatsstreich 1932 und die Gesetze der Nationalsozialisten 1934–1935 entzogen ihm die Macht. Die Alliierten lösten Preußen am 25. Februar 1947 formell auf. Das Gebiet östlich von Oder und Neiße war damals an Polen und die Sowjetunion gefallen, der Rest wurde unter deutschen Ländern aufgeteilt.",
+       "es": "La monarquía cayó en la Revolución alemana de 1918, y Prusia se convirtió en un Estado libre dentro de la República de Weimar. El golpe de Estado de 1932 y las leyes nazis de 1934–1935 la vaciaron de poder. Los Aliados disolvieron formalmente Prusia el 25 de febrero de 1947. El territorio al este del Oder–Neisse ya había pasado a Polonia y a la Unión Soviética, y el resto se repartió entre estados alemanes."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
        "en": "Capitals",
-       "de": "Hauptstädte"
+       "de": "Hauptstädte",
+       "es": "Capitales"
       },
       "text": {
        "sv": "Königsberg (1525–1701), sedan Berlin.",
        "en": "Königsberg (1525–1701), then Berlin.",
-       "de": "Königsberg (1525–1701), danach Berlin."
+       "de": "Königsberg (1525–1701), danach Berlin.",
+       "es": "Königsberg (1525–1701), después Berlín."
       }
      },
      {
       "label": {
        "sv": "Befolkning",
        "en": "Population",
-       "de": "Bevölkerung"
+       "de": "Bevölkerung",
+       "es": "Población"
       },
       "text": {
        "sv": "10,3 miljoner invånare 1816 och 24,7 miljoner 1871, då 60 procent av Tyska rikets befolkning. I Tyska riket hade Preussen tre femtedelar av ytan och två tredjedelar av invånarna.",
        "en": "10.3 million inhabitants in 1816 and 24.7 million in 1871, then 60 per cent of the German Empire's population. In the German Empire Prussia had three fifths of the area and two thirds of the inhabitants.",
-       "de": "10,3 Millionen Einwohner 1816 und 24,7 Millionen 1871, damals 60 Prozent der Bevölkerung des Deutschen Reiches. Im Deutschen Reich hatte Preußen drei Fünftel der Fläche und zwei Drittel der Einwohner."
+       "de": "10,3 Millionen Einwohner 1816 und 24,7 Millionen 1871, damals 60 Prozent der Bevölkerung des Deutschen Reiches. Im Deutschen Reich hatte Preußen drei Fünftel der Fläche und zwei Drittel der Einwohner.",
+       "es": "10,3 millones de habitantes en 1816 y 24,7 millones en 1871, entonces el 60 por ciento de la población del Imperio alemán. Dentro del Imperio alemán, Prusia tenía tres quintas partes de la superficie y dos tercios de los habitantes."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
        "en": "The symbol on the map",
-       "de": "Das Symbol auf der Karte"
+       "de": "Das Symbol auf der Karte",
+       "es": "El símbolo en el mapa"
       },
       "text": {
        "sv": "Den preussiska örnen, en svart örn. Kejsar Fredrik II gav Tyska orden rätt att föra rikets svarta örn 1229, och den förblev vapnet för de preussiska staterna ända till 1947. Från 1701 bar örnen en kunglig krona.",
        "en": "The Prussian eagle, a black eagle. Emperor Frederick II gave the Teutonic Order the right to bear the empire's black eagle in 1229, and it remained the arms of the Prussian states until 1947. From 1701 the eagle wore a royal crown.",
-       "de": "Der preußische Adler, ein schwarzer Adler. Kaiser Friedrich II. verlieh dem Deutschen Orden 1229 das Recht, den schwarzen Reichsadler zu führen, und er blieb bis 1947 das Wappen der preußischen Staaten. Ab 1701 trug der Adler eine Königskrone."
+       "de": "Der preußische Adler, ein schwarzer Adler. Kaiser Friedrich II. verlieh dem Deutschen Orden 1229 das Recht, den schwarzen Reichsadler zu führen, und er blieb bis 1947 das Wappen der preußischen Staaten. Ab 1701 trug der Adler eine Königskrone.",
+       "es": "El águila prusiana, un águila negra. El emperador Federico II concedió a la Orden Teutónica el derecho a usar el águila negra del Imperio en 1229, y siguió siendo el escudo de los estados prusianos hasta 1947. Desde 1701, el águila llevaba una corona real."
       }
      }
     ],
@@ -19743,17 +19760,20 @@
       "label": {
        "sv": "1525",
        "en": "1525",
-       "de": "1525"
+       "de": "1525",
+       "es": "1525"
       },
       "title": {
        "sv": "Hertigdömet Preussen",
        "en": "The Duchy of Prussia",
-       "de": "Herzogtum Preußen"
+       "de": "Herzogtum Preußen",
+       "es": "El Ducado de Prusia"
       },
       "text": {
        "sv": "Tyska ordens land i Preussen blir ett världsligt hertigdöme under polsk överhöghet.",
        "en": "The Teutonic Order's land in Prussia becomes a secular duchy under Polish suzerainty.",
-       "de": "Das Land des Deutschen Ordens in Preußen wird ein weltliches Herzogtum unter polnischer Oberhoheit."
+       "de": "Das Land des Deutschen Ordens in Preußen wird ein weltliches Herzogtum unter polnischer Oberhoheit.",
+       "es": "El territorio de la Orden Teutónica en Prusia se convierte en un ducado secular bajo soberanía polaca."
       },
       "sources": [
        "wp-prussia"
@@ -19761,7 +19781,8 @@
       "mapNote": {
        "sv": "Kartan börjar 1526.",
        "en": "The map begins in 1526.",
-       "de": "Die Karte beginnt 1526."
+       "de": "Die Karte beginnt 1526.",
+       "es": "El mapa comienza en 1526."
       }
      },
      {
@@ -19769,17 +19790,20 @@
       "label": {
        "sv": "1618",
        "en": "1618",
-       "de": "1618"
+       "de": "1618",
+       "es": "1618"
       },
       "title": {
        "sv": "Förenat med Brandenburg",
        "en": "United with Brandenburg",
-       "de": "Mit Brandenburg vereinigt"
+       "de": "Mit Brandenburg vereinigt",
+       "es": "Unión con Brandeburgo"
       },
       "text": {
        "sv": "Hertigdömet och Brandenburg får samma furste 27 augusti 1618. Länderna ligger ännu inte ihop.",
        "en": "The duchy and Brandenburg get the same prince on 27 August 1618. The lands are not yet connected.",
-       "de": "Das Herzogtum und Brandenburg erhalten am 27. August 1618 denselben Fürsten. Die Länder bilden noch kein zusammenhängendes Gebiet."
+       "de": "Das Herzogtum und Brandenburg erhalten am 27. August 1618 denselben Fürsten. Die Länder bilden noch kein zusammenhängendes Gebiet.",
+       "es": "El ducado y Brandeburgo pasan a tener el mismo príncipe el 27 de agosto de 1618. Sus territorios aún no están conectados."
       },
       "sources": [
        "wp-prussia"
@@ -19787,7 +19811,8 @@
       "mapNote": {
        "sv": "Kartan visar Brandenburg-Preussen från 1619.",
        "en": "The map shows Brandenburg-Prussia from 1619.",
-       "de": "Die Karte zeigt Brandenburg-Preußen ab 1619."
+       "de": "Die Karte zeigt Brandenburg-Preußen ab 1619.",
+       "es": "El mapa muestra Brandeburgo-Prusia desde 1619."
       }
      },
      {
@@ -19795,17 +19820,20 @@
       "label": {
        "sv": "1701",
        "en": "1701",
-       "de": "1701"
+       "de": "1701",
+       "es": "1701"
       },
       "title": {
        "sv": "Kungariket",
        "en": "The Kingdom",
-       "de": "Das Königreich"
+       "de": "Das Königreich",
+       "es": "El reino"
       },
       "text": {
        "sv": "Preussen blir ett kungarike 18 januari 1701, med Berlin som huvudstad. Kort därefter räknas landet till Europas stormakter.",
        "en": "Prussia becomes a kingdom on 18 January 1701, with Berlin as its capital. Shortly afterwards the country is counted among Europe's great powers.",
-       "de": "Preußen wird am 18. Januar 1701 ein Königreich mit Berlin als Hauptstadt. Kurz darauf zählt das Land zu den europäischen Großmächten."
+       "de": "Preußen wird am 18. Januar 1701 ein Königreich mit Berlin als Hauptstadt. Kurz darauf zählt das Land zu den europäischen Großmächten.",
+       "es": "Prusia se convierte en un reino el 18 de enero de 1701, con capital en Berlín. Poco después se la cuenta entre las grandes potencias de Europa."
       },
       "sources": [
        "wp-prussia"
@@ -19813,7 +19841,8 @@
       "mapNote": {
        "sv": "Kartan visar kungariket från 1702.",
        "en": "The map shows the kingdom from 1702.",
-       "de": "Die Karte zeigt das Königreich ab 1702."
+       "de": "Die Karte zeigt das Königreich ab 1702.",
+       "es": "El mapa muestra el reino desde 1702."
       }
      },
      {
@@ -19821,17 +19850,20 @@
       "label": {
        "sv": "1772",
        "en": "1772",
-       "de": "1772"
+       "de": "1772",
+       "es": "1772"
       },
       "title": {
        "sv": "Polens första delning",
        "en": "The first partition of Poland",
-       "de": "Die erste Teilung Polens"
+       "de": "Die erste Teilung Polens",
+       "es": "La primera partición de Polonia"
       },
       "text": {
        "sv": "Fredrik den store tar del i Polens första delning tillsammans med Österrike och Ryssland. Brandenburg och Preussen hänger nu ihop.",
        "en": "Frederick the Great takes part in the first partition of Poland together with Austria and Russia. Brandenburg and Prussia are now connected.",
-       "de": "Friedrich der Große beteiligt sich gemeinsam mit Österreich und Russland an der ersten Teilung Polens. Brandenburg und Preußen bilden nun ein zusammenhängendes Gebiet."
+       "de": "Friedrich der Große beteiligt sich gemeinsam mit Österreich und Russland an der ersten Teilung Polens. Brandenburg und Preußen bilden nun ein zusammenhängendes Gebiet.",
+       "es": "Federico el Grande participa en la primera partición de Polonia junto con Austria y Rusia. Brandeburgo y Prusia quedan ahora conectados."
       },
       "sources": [
        "wp-prussia"
@@ -19842,17 +19874,20 @@
       "label": {
        "sv": "1871",
        "en": "1871",
-       "de": "1871"
+       "de": "1871",
+       "es": "1871"
       },
       "title": {
        "sv": "Tyska riket",
        "en": "The German Empire",
-       "de": "Das Deutsche Reich"
+       "de": "Das Deutsche Reich",
+       "es": "El Imperio alemán"
       },
       "text": {
        "sv": "Preussen enar de tyska staterna till Tyska riket. Preussen finns kvar som delstat och dominerar riket.",
        "en": "Prussia unites the German states into the German Empire. Prussia remains as a state and dominates the empire.",
-       "de": "Preußen vereinigt die deutschen Staaten zum Deutschen Reich. Preußen besteht als Teilstaat weiter und dominiert das Reich."
+       "de": "Preußen vereinigt die deutschen Staaten zum Deutschen Reich. Preußen besteht als Teilstaat weiter und dominiert das Reich.",
+       "es": "Prusia unifica los estados alemanes en el Imperio alemán. Prusia sigue existiendo como estado federado y domina el Imperio."
       },
       "sources": [
        "wp-prussia"
@@ -19860,7 +19895,8 @@
       "mapNote": {
        "sv": "Kartan har ingen egen gräns för Preussen efter 1806; landet ingår i Tyska riket.",
        "en": "The map has no border of its own for Prussia after 1806; the country is part of the German Empire.",
-       "de": "Die Karte hat nach 1806 keine eigene Grenze für Preußen; das Land gehört zum Deutschen Reich."
+       "de": "Die Karte hat nach 1806 keine eigene Grenze für Preußen; das Land gehört zum Deutschen Reich.",
+       "es": "El mapa no tiene una frontera propia para Prusia después de 1806; el país forma parte del Imperio alemán."
       }
      },
      {
@@ -19868,17 +19904,20 @@
       "label": {
        "sv": "1947",
        "en": "1947",
-       "de": "1947"
+       "de": "1947",
+       "es": "1947"
       },
       "title": {
        "sv": "Upplösningen",
        "en": "The dissolution",
-       "de": "Die Auflösung"
+       "de": "Die Auflösung",
+       "es": "La disolución"
       },
       "text": {
        "sv": "De allierades kontrollråd upplöser Preussen genom lag nr 46, 25 februari 1947.",
        "en": "The Allied Control Council dissolves Prussia by Law No. 46, on 25 February 1947.",
-       "de": "Der Alliierte Kontrollrat löst Preußen durch das Gesetz Nr. 46 vom 25. Februar 1947 auf."
+       "de": "Der Alliierte Kontrollrat löst Preußen durch das Gesetz Nr. 46 vom 25. Februar 1947 auf.",
+       "es": "El Consejo de Control Aliado disuelve Prusia mediante la Ley n.º 46, el 25 de febrero de 1947."
       },
       "sources": [
        "wp-prussia"
@@ -19888,7 +19927,8 @@
     "mapNote": {
      "sv": "Källorna anger 1525–1947. Kartan visar Preussen 1526–1806: hertigdömet (1526–1618), Brandenburg-Preussen (1619–1701) och kungariket (1702–1806). Från 1807 har Cliopatria ingen egen gräns för Preussen: landet räknas till Franska kejsardömet och Rhenförbundet, sedan till Tyska förbundet (1815–1867), Nordtyska förbundet (1868–1870) och Tyska riket. Några mycket små preussiska områden som Cliopatria visar 1807–1863 är inte med.",
      "en": "The sources give 1525–1947. The map shows Prussia 1526–1806: the duchy (1526–1618), Brandenburg-Prussia (1619–1701) and the kingdom (1702–1806). From 1807 Cliopatria has no border of its own for Prussia: the country is counted as part of the French Empire and the Confederation of the Rhine, then of the German Confederation (1815–1867), the North German Confederation (1868–1870) and the German Empire. Some very small Prussian areas that Cliopatria shows in 1807–1863 are not included.",
-     "de": "Die Quellen nennen 1525–1947. Die Karte zeigt Preußen 1526–1806: das Herzogtum (1526–1618), Brandenburg-Preußen (1619–1701) und das Königreich (1702–1806). Ab 1807 hat Cliopatria keine eigene Grenze für Preußen: Das Land wird dem Französischen Kaiserreich und dem Rheinbund, danach dem Deutschen Bund (1815–1867), dem Norddeutschen Bund (1868–1870) und dem Deutschen Reich zugerechnet. Einige sehr kleine preußische Gebiete, die Cliopatria 1807–1863 zeigt, sind nicht enthalten."
+     "de": "Die Quellen nennen 1525–1947. Die Karte zeigt Preußen 1526–1806: das Herzogtum (1526–1618), Brandenburg-Preußen (1619–1701) und das Königreich (1702–1806). Ab 1807 hat Cliopatria keine eigene Grenze für Preußen: Das Land wird dem Französischen Kaiserreich und dem Rheinbund, danach dem Deutschen Bund (1815–1867), dem Norddeutschen Bund (1868–1870) und dem Deutschen Reich zugerechnet. Einige sehr kleine preußische Gebiete, die Cliopatria 1807–1863 zeigt, sind nicht enthalten.",
+     "es": "Las fuentes indican 1525–1947. El mapa muestra Prusia en 1526–1806: el ducado (1526–1618), Brandeburgo-Prusia (1619–1701) y el reino (1702–1806). Desde 1807, Cliopatria no tiene una frontera propia para Prusia: el país se cuenta como parte del Imperio francés y de la Confederación del Rin, después de la Confederación Germánica (1815–1867), de la Confederación Alemana del Norte (1868–1870) y del Imperio alemán. No se incluyen algunos territorios prusianos muy pequeños que Cliopatria muestra en 1807–1863."
     },
     "sources": [
      "wp-prussia",
@@ -19902,7 +19942,8 @@
      "name": {
       "sv": "Königsberg",
       "en": "Königsberg",
-      "de": "Königsberg"
+      "de": "Königsberg",
+      "es": "Königsberg"
      },
      "wikidata": "Q4120832",
      "at": [
@@ -19921,7 +19962,8 @@
      "name": {
       "sv": "Berlin",
       "en": "Berlin",
-      "de": "Berlin"
+      "de": "Berlin",
+      "es": "Berlín"
      },
      "wikidata": "Q64",
      "at": [
@@ -19942,7 +19984,8 @@
    "name": {
     "sv": "Jugoslavien",
     "en": "Yugoslavia",
-    "de": "Jugoslawien"
+    "de": "Jugoslawien",
+    "es": "Yugoslavia"
    },
    "color": "#2d8fa8",
    "from": 1919,
@@ -19954,7 +19997,8 @@
      "name": {
       "sv": "Jugoslavien",
       "en": "Yugoslavia",
-      "de": "Jugoslawien"
+      "de": "Jugoslawien",
+      "es": "Yugoslavia"
      },
      "sources": [
       "cliopatria"
@@ -19966,7 +20010,8 @@
      "name": {
       "sv": "Jugoslavien",
       "en": "Socialist Federal Republic of Yugoslavia",
-      "de": "Jugoslawien"
+      "de": "Jugoslawien",
+      "es": "Yugoslavia"
      },
      "sources": [
       "cliopatria"
@@ -19984,7 +20029,8 @@
       "name": {
        "sv": "Kungariket Serbien",
        "en": "The Kingdom of Serbia",
-       "de": "Königreich Serbien"
+       "de": "Königreich Serbien",
+       "es": "Reino de Serbia"
       },
       "wikidata": "Q241748"
      },
@@ -19992,7 +20038,8 @@
       "name": {
        "sv": "Kungariket Montenegro",
        "en": "The Kingdom of Montenegro",
-       "de": "Königreich Montenegro"
+       "de": "Königreich Montenegro",
+       "es": "Reino de Montenegro"
       },
       "wikidata": "Q386496"
      },
@@ -20000,7 +20047,8 @@
       "name": {
        "sv": "Sloveners, kroaters och serbers stat",
        "en": "The State of Slovenes, Croats and Serbs",
-       "de": "Staat der Slowenen, Kroaten und Serben"
+       "de": "Staat der Slowenen, Kroaten und Serben",
+       "es": "Estado de los Eslovenos, Croatas y Serbios"
       },
       "wikidata": "Q718374"
      },
@@ -20008,7 +20056,8 @@
       "name": {
        "sv": "Österrike-Ungern",
        "en": "Austria-Hungary",
-       "de": "Österreich-Ungarn"
+       "de": "Österreich-Ungarn",
+       "es": "Austria-Hungría"
       },
       "group": "osterrike-ungern",
       "wikidata": "Q28513"
@@ -20019,7 +20068,8 @@
       "name": {
        "sv": "Kroatien",
        "en": "Croatia",
-       "de": "Kroatien"
+       "de": "Kroatien",
+       "es": "Croacia"
       },
       "wikidata": "Q224"
      },
@@ -20027,7 +20077,8 @@
       "name": {
        "sv": "Slovenien",
        "en": "Slovenia",
-       "de": "Slowenien"
+       "de": "Slowenien",
+       "es": "Eslovenia"
       },
       "wikidata": "Q215"
      },
@@ -20035,7 +20086,8 @@
       "name": {
        "sv": "Nordmakedonien",
        "en": "North Macedonia",
-       "de": "Nordmazedonien"
+       "de": "Nordmazedonien",
+       "es": "Macedonia del Norte"
       },
       "wikidata": "Q221"
      },
@@ -20043,7 +20095,8 @@
       "name": {
        "sv": "Bosnien och Hercegovina",
        "en": "Bosnia and Herzegovina",
-       "de": "Bosnien und Herzegowina"
+       "de": "Bosnien und Herzegowina",
+       "es": "Bosnia y Herzegovina"
       },
       "wikidata": "Q225"
      },
@@ -20051,7 +20104,8 @@
       "name": {
        "sv": "Förbundsrepubliken Jugoslavien (Serbien och Montenegro)",
        "en": "The Federal Republic of Yugoslavia (Serbia and Montenegro)",
-       "de": "Bundesrepublik Jugoslawien (Serbien und Montenegro)"
+       "de": "Bundesrepublik Jugoslawien (Serbien und Montenegro)",
+       "es": "República Federal de Yugoslavia (Serbia y Montenegro)"
       },
       "wikidata": "Q838261"
      }
@@ -20059,7 +20113,8 @@
     "note": {
      "sv": "Föregångare och efterträdare enligt Wikipedia. Wikidatas post för hela Jugoslavien anger bara Förbundsrepubliken Jugoslavien och de postjugoslaviska staterna; posten för den socialistiska förbundsrepubliken anger samma fem stater som Wikipedia. Båda anger 1 december 1918 och 27 april 1992.",
      "en": "Predecessors and successors according to Wikipedia. Wikidata's entry for the whole of Yugoslavia gives only the Federal Republic of Yugoslavia and the post-Yugoslav states; the entry for the Socialist Federal Republic gives the same five states as Wikipedia. Both give 1 December 1918 and 27 April 1992.",
-     "de": "Vorgänger und Nachfolger nach Wikipedia. Der Wikidata-Eintrag für ganz Jugoslawien nennt nur die Bundesrepublik Jugoslawien und die postjugoslawischen Staaten; der Eintrag für die sozialistische Bundesrepublik nennt dieselben fünf Staaten wie Wikipedia. Beide nennen den 1. Dezember 1918 und den 27. April 1992."
+     "de": "Vorgänger und Nachfolger nach Wikipedia. Der Wikidata-Eintrag für ganz Jugoslawien nennt nur die Bundesrepublik Jugoslawien und die postjugoslawischen Staaten; der Eintrag für die sozialistische Bundesrepublik nennt dieselben fünf Staaten wie Wikipedia. Beide nennen den 1. Dezember 1918 und den 27. April 1992.",
+     "es": "Predecesores y sucesores según Wikipedia. La entrada de Wikidata para el conjunto de Yugoslavia solo indica la República Federal de Yugoslavia y los estados posyugoslavos; la entrada de la república federal socialista indica los mismos cinco estados que Wikipedia. Ambas dan el 1 de diciembre de 1918 y el 27 de abril de 1992."
     },
     "sources": [
      "wp-yugoslavia",
@@ -20071,91 +20126,106 @@
     "summary": {
      "sv": "Jugoslavien, \"sydslavernas land\", var ett land på Balkan 1918–1992 och den första egna staten för de sydslaviska folken. Det började som ett kungarike och blev efter andra världskriget en kommunistisk förbundsrepublik med sex delrepubliker.",
      "en": "Yugoslavia, “the land of the South Slavs”, was a country in the Balkans in 1918–1992 and the first state of their own for the South Slavic peoples. It began as a kingdom and after the Second World War became a communist federal republic with six constituent republics.",
-     "de": "Jugoslawien, das „Land der Südslawen“, war 1918–1992 ein Land auf dem Balkan und der erste eigene Staat der südslawischen Völker. Es begann als Königreich und wurde nach dem Zweiten Weltkrieg eine kommunistische Bundesrepublik mit sechs Teilrepubliken."
+     "de": "Jugoslawien, das „Land der Südslawen“, war 1918–1992 ein Land auf dem Balkan und der erste eigene Staat der südslawischen Völker. Es begann als Königreich und wurde nach dem Zweiten Weltkrieg eine kommunistische Bundesrepublik mit sechs Teilrepubliken.",
+     "es": "Yugoslavia, «el país de los eslavos del sur», fue un país de los Balcanes en 1918–1992 y el primer Estado propio de los pueblos eslavos del sur. Comenzó como un reino y después de la Segunda Guerra Mundial se convirtió en una república federal comunista con seis repúblicas constituyentes."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
        "en": "When and where it arose",
-       "de": "Wann und wo es entstand"
+       "de": "Wann und wo es entstand",
+       "es": "Cuándo y dónde surgió"
       },
       "text": {
        "sv": "Landet bildades 1 december 1918, när kungariket Serbien gick samman med Sloveners, kroaters och serbers stat, som hade bildats på Österrike-Ungerns sydslaviska områden. Det hette först Serbernas, kroaternas och slovenernas kungarike och från 3 oktober 1929 Kungariket Jugoslavien.",
        "en": "The country was formed on 1 December 1918, when the Kingdom of Serbia joined the State of Slovenes, Croats and Serbs, which had been formed on Austria-Hungary's South Slavic territories. It was first called the Kingdom of Serbs, Croats and Slovenes and from 3 October 1929 the Kingdom of Yugoslavia.",
-       "de": "Das Land entstand am 1. Dezember 1918, als sich das Königreich Serbien mit dem Staat der Slowenen, Kroaten und Serben vereinigte, der auf den südslawischen Gebieten Österreich-Ungarns entstanden war. Es hieß zunächst Königreich der Serben, Kroaten und Slowenen und ab dem 3. Oktober 1929 Königreich Jugoslawien."
+       "de": "Das Land entstand am 1. Dezember 1918, als sich das Königreich Serbien mit dem Staat der Slowenen, Kroaten und Serben vereinigte, der auf den südslawischen Gebieten Österreich-Ungarns entstanden war. Es hieß zunächst Königreich der Serben, Kroaten und Slowenen und ab dem 3. Oktober 1929 Königreich Jugoslawien.",
+       "es": "El país se formó el 1 de diciembre de 1918, cuando el Reino de Serbia se unió al Estado de los Eslovenos, Croatas y Serbios, formado en los territorios eslavos del sur de Austria-Hungría. Primero se llamó Reino de los Serbios, Croatas y Eslovenos y, desde el 3 de octubre de 1929, Reino de Yugoslavia."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
        "en": "How it ended",
-       "de": "Wie es endete"
+       "de": "Wie es endete",
+       "es": "Cómo terminó"
       },
       "text": {
        "sv": "Efter Titos död 1980 och kriser under 1980-talet förklarade Slovenien och Kroatien sig självständiga 25 juni 1991. Fram till april 1992 lämnade fyra av de sex republikerna landet. 27 april 1992 antogs grundlagen för Förbundsrepubliken Jugoslavien (Serbien och Montenegro), och uppbrottet var formellt klart. De jugoslaviska krigen följde, 1991–2001.",
        "en": "After Tito's death in 1980 and crises during the 1980s Slovenia and Croatia declared independence on 25 June 1991. By April 1992 four of the six republics had left the country. On 27 April 1992 the constitution of the Federal Republic of Yugoslavia (Serbia and Montenegro) was adopted, and the break-up was formally complete. The Yugoslav Wars followed, 1991–2001.",
-       "de": "Nach Titos Tod 1980 und Krisen in den 1980er Jahren erklärten Slowenien und Kroatien am 25. Juni 1991 ihre Unabhängigkeit. Bis April 1992 verließen vier der sechs Republiken das Land. Am 27. April 1992 wurde die Verfassung der Bundesrepublik Jugoslawien (Serbien und Montenegro) verabschiedet, und der Zerfall war formell abgeschlossen. Es folgten die Jugoslawienkriege, 1991–2001."
+       "de": "Nach Titos Tod 1980 und Krisen in den 1980er Jahren erklärten Slowenien und Kroatien am 25. Juni 1991 ihre Unabhängigkeit. Bis April 1992 verließen vier der sechs Republiken das Land. Am 27. April 1992 wurde die Verfassung der Bundesrepublik Jugoslawien (Serbien und Montenegro) verabschiedet, und der Zerfall war formell abgeschlossen. Es folgten die Jugoslawienkriege, 1991–2001.",
+       "es": "Tras la muerte de Tito en 1980 y las crisis de la década de 1980, Eslovenia y Croacia declararon su independencia el 25 de junio de 1991. Hasta abril de 1992, cuatro de las seis repúblicas abandonaron el país. El 27 de abril de 1992 se aprobó la Constitución de la República Federal de Yugoslavia (Serbia y Montenegro), y la ruptura quedó formalmente completada. Siguieron las guerras yugoslavas, en 1991–2001."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
        "en": "Capital",
-       "de": "Hauptstadt"
+       "de": "Hauptstadt",
+       "es": "Capital"
       },
       "text": {
        "sv": "Belgrad.",
        "en": "Belgrade.",
-       "de": "Belgrad."
+       "de": "Belgrad.",
+       "es": "Belgrado."
       }
      },
      {
       "label": {
        "sv": "Andra världskriget och Tito",
        "en": "The Second World War and Tito",
-       "de": "Der Zweite Weltkrieg und Tito"
+       "de": "Der Zweite Weltkrieg und Tito",
+       "es": "La Segunda Guerra Mundial y Tito"
       },
       "text": {
        "sv": "Axelmakterna invaderade landet 6 april 1941. Partisanerna under Josip Broz Tito fick de allierades stöd, och 29 november 1945 blev Jugoslavien en förbundsrepublik utan kung. Tito styrde från 1944 till sin död 1980.",
        "en": "The Axis powers invaded the country on 6 April 1941. The Partisans under Josip Broz Tito received the Allies' support, and on 29 November 1945 Yugoslavia became a federal republic without a king. Tito ruled from 1944 until his death in 1980.",
-       "de": "Die Achsenmächte marschierten am 6. April 1941 in das Land ein. Die Partisanen unter Josip Broz Tito erhielten die Unterstützung der Alliierten, und am 29. November 1945 wurde Jugoslawien eine Bundesrepublik ohne König. Tito regierte von 1944 bis zu seinem Tod 1980."
+       "de": "Die Achsenmächte marschierten am 6. April 1941 in das Land ein. Die Partisanen unter Josip Broz Tito erhielten die Unterstützung der Alliierten, und am 29. November 1945 wurde Jugoslawien eine Bundesrepublik ohne König. Tito regierte von 1944 bis zu seinem Tod 1980.",
+       "es": "Las potencias del Eje invadieron el país el 6 de abril de 1941. Los partisanos de Josip Broz Tito recibieron el apoyo de los Aliados, y el 29 de noviembre de 1945 Yugoslavia se convirtió en una república federal sin rey. Tito gobernó desde 1944 hasta su muerte en 1980."
       }
      },
      {
       "label": {
        "sv": "Delrepubliker",
        "en": "Constituent republics",
-       "de": "Teilrepubliken"
+       "de": "Teilrepubliken",
+       "es": "Repúblicas constituyentes"
       },
       "text": {
        "sv": "Bosnien och Hercegovina, Kroatien, Makedonien, Montenegro, Serbien och Slovenien. I Serbien fanns dessutom de självstyrande provinserna Vojvodina och Kosovo.",
        "en": "Bosnia and Herzegovina, Croatia, Macedonia, Montenegro, Serbia and Slovenia. In Serbia there were also the autonomous provinces of Vojvodina and Kosovo.",
-       "de": "Bosnien und Herzegowina, Kroatien, Mazedonien, Montenegro, Serbien und Slowenien. In Serbien gab es außerdem die autonomen Provinzen Vojvodina und Kosovo."
+       "de": "Bosnien und Herzegowina, Kroatien, Mazedonien, Montenegro, Serbien und Slowenien. In Serbien gab es außerdem die autonomen Provinzen Vojvodina und Kosovo.",
+       "es": "Bosnia y Herzegovina, Croacia, Macedonia, Montenegro, Serbia y Eslovenia. En Serbia también estaban las provincias autónomas de Vojvodina y Kosovo."
       }
      },
      {
       "label": {
        "sv": "Befolkning",
        "en": "Population",
-       "de": "Bevölkerung"
+       "de": "Bevölkerung",
+       "es": "Población"
       },
       "text": {
        "sv": "17,5 miljoner invånare 1955 och 23,5 miljoner 1991, enligt Jugoslaviens statistiska årsböcker.",
        "en": "17.5 million inhabitants in 1955 and 23.5 million in 1991, according to Yugoslavia's statistical yearbooks.",
-       "de": "17,5 Millionen Einwohner 1955 und 23,5 Millionen 1991 laut den statistischen Jahrbüchern Jugoslawiens."
+       "de": "17,5 Millionen Einwohner 1955 und 23,5 Millionen 1991 laut den statistischen Jahrbüchern Jugoslawiens.",
+       "es": "17,5 millones de habitantes en 1955 y 23,5 millones en 1991, según los anuarios estadísticos de Yugoslavia."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
        "en": "The symbol on the map",
-       "de": "Das Symbol auf der Karte"
+       "de": "Das Symbol auf der Karte",
+       "es": "El símbolo en el mapa"
       },
       "text": {
        "sv": "Socialistiska Jugoslaviens emblem: sex facklor som brinner i en gemensam låga, en för varje delrepublik. Emblemet ritades 1943 och hade fem facklor fram till 1963. Kungariket Jugoslavien (1918–1941) hade i stället en vit dubbelörn, som utvecklades ur Serbiens vapen, och visas med den.",
        "en": "The emblem of Socialist Yugoslavia: six torches burning in a common flame, one for each constituent republic. The emblem was drawn in 1943 and had five torches until 1963. The Kingdom of Yugoslavia (1918–1941) instead had a white double-headed eagle, developed from Serbia's coat of arms, and is shown with it.",
-       "de": "Das Emblem des sozialistischen Jugoslawiens: sechs Fackeln, die in einer gemeinsamen Flamme brennen, eine für jede Teilrepublik. Das Emblem wurde 1943 entworfen und hatte bis 1963 fünf Fackeln. Das Königreich Jugoslawien (1918–1941) hatte stattdessen einen weißen Doppeladler, der aus dem serbischen Wappen entwickelt wurde, und wird mit diesem dargestellt."
+       "de": "Das Emblem des sozialistischen Jugoslawiens: sechs Fackeln, die in einer gemeinsamen Flamme brennen, eine für jede Teilrepublik. Das Emblem wurde 1943 entworfen und hatte bis 1963 fünf Fackeln. Das Königreich Jugoslawien (1918–1941) hatte stattdessen einen weißen Doppeladler, der aus dem serbischen Wappen entwickelt wurde, und wird mit diesem dargestellt.",
+       "es": "El emblema de la Yugoslavia socialista: seis antorchas que arden en una llama común, una por cada república constituyente. El emblema se diseñó en 1943 y tuvo cinco antorchas hasta 1963. El Reino de Yugoslavia (1918–1941) tenía, en cambio, un águila bicéfala blanca, derivada del escudo de Serbia, y se muestra con ella."
       }
      }
     ],
@@ -20165,17 +20235,20 @@
       "label": {
        "sv": "1918",
        "en": "1918",
-       "de": "1918"
+       "de": "1918",
+       "es": "1918"
       },
       "title": {
        "sv": "Ett nytt kungarike",
        "en": "A new kingdom",
-       "de": "Ein neues Königreich"
+       "de": "Ein neues Königreich",
+       "es": "Un nuevo reino"
       },
       "text": {
        "sv": "Serbien går samman med Sloveners, kroaters och serbers stat 1 december 1918. Kungariket får internationellt erkännande 1922.",
        "en": "Serbia joins the State of Slovenes, Croats and Serbs on 1 December 1918. The kingdom gains international recognition in 1922.",
-       "de": "Serbien vereinigt sich am 1. Dezember 1918 mit dem Staat der Slowenen, Kroaten und Serben. Das Königreich erhält 1922 die internationale Anerkennung."
+       "de": "Serbien vereinigt sich am 1. Dezember 1918 mit dem Staat der Slowenen, Kroaten und Serben. Das Königreich erhält 1922 die internationale Anerkennung.",
+       "es": "Serbia se une al Estado de los Eslovenos, Croatas y Serbios el 1 de diciembre de 1918. El reino obtiene reconocimiento internacional en 1922."
       },
       "sources": [
        "wp-yugoslavia"
@@ -20183,7 +20256,8 @@
       "mapNote": {
        "sv": "Kartan börjar 1919.",
        "en": "The map begins in 1919.",
-       "de": "Die Karte beginnt 1919."
+       "de": "Die Karte beginnt 1919.",
+       "es": "El mapa comienza en 1919."
       }
      },
      {
@@ -20191,17 +20265,20 @@
       "label": {
        "sv": "1929",
        "en": "1929",
-       "de": "1929"
+       "de": "1929",
+       "es": "1929"
       },
       "title": {
        "sv": "Kungariket Jugoslavien",
        "en": "The Kingdom of Yugoslavia",
-       "de": "Das Königreich Jugoslawien"
+       "de": "Das Königreich Jugoslawien",
+       "es": "El Reino de Yugoslavia"
       },
       "text": {
        "sv": "Landet byter namn till Kungariket Jugoslavien 3 oktober 1929, under kung Alexander I:s diktatur.",
        "en": "The country changes its name to the Kingdom of Yugoslavia on 3 October 1929, under King Alexander I's dictatorship.",
-       "de": "Das Land wird am 3. Oktober 1929 unter der Diktatur König Alexanders I. in Königreich Jugoslawien umbenannt."
+       "de": "Das Land wird am 3. Oktober 1929 unter der Diktatur König Alexanders I. in Königreich Jugoslawien umbenannt.",
+       "es": "El país cambia su nombre a Reino de Yugoslavia el 3 de octubre de 1929, bajo la dictadura del rey Alejandro I."
       },
       "sources": [
        "wp-yugoslavia"
@@ -20212,17 +20289,20 @@
       "label": {
        "sv": "1941",
        "en": "1941",
-       "de": "1941"
+       "de": "1941",
+       "es": "1941"
       },
       "title": {
        "sv": "Invasionen",
        "en": "The invasion",
-       "de": "Die Invasion"
+       "de": "Die Invasion",
+       "es": "La invasión"
       },
       "text": {
        "sv": "Axelmakterna invaderar och ockuperar landet i april 1941. Andra världskriget i Jugoslavien börjar.",
        "en": "The Axis powers invade and occupy the country in April 1941. The Second World War in Yugoslavia begins.",
-       "de": "Die Achsenmächte marschieren im April 1941 in das Land ein und besetzen es. Der Zweite Weltkrieg in Jugoslawien beginnt."
+       "de": "Die Achsenmächte marschieren im April 1941 in das Land ein und besetzen es. Der Zweite Weltkrieg in Jugoslawien beginnt.",
+       "es": "Las potencias del Eje invaden y ocupan el país en abril de 1941. Comienza la Segunda Guerra Mundial en Yugoslavia."
       },
       "sources": [
        "wp-yugoslavia"
@@ -20233,7 +20313,8 @@
       "mapNote": {
        "sv": "Kartan visar inget Jugoslavien 1941–1944.",
        "en": "The map shows no Yugoslavia in 1941–1944.",
-       "de": "Die Karte zeigt 1941–1944 kein Jugoslawien."
+       "de": "Die Karte zeigt 1941–1944 kein Jugoslawien.",
+       "es": "El mapa no muestra Yugoslavia en 1941–1944."
       }
      },
      {
@@ -20241,17 +20322,20 @@
       "label": {
        "sv": "1945",
        "en": "1945",
-       "de": "1945"
+       "de": "1945",
+       "es": "1945"
       },
       "title": {
        "sv": "Förbundsrepubliken",
        "en": "The federal republic",
-       "de": "Die Bundesrepublik"
+       "de": "Die Bundesrepublik",
+       "es": "La república federal"
       },
       "text": {
        "sv": "Den konstituerande församlingen avskaffar monarkin 29 november 1945. Landet får Istrien, Rijeka och Zadar från Italien.",
        "en": "The constituent assembly abolishes the monarchy on 29 November 1945. The country gets Istria, Rijeka and Zadar from Italy.",
-       "de": "Die verfassunggebende Versammlung schafft am 29. November 1945 die Monarchie ab. Das Land erhält Istrien, Rijeka und Zadar von Italien."
+       "de": "Die verfassunggebende Versammlung schafft am 29. November 1945 die Monarchie ab. Das Land erhält Istrien, Rijeka und Zadar von Italien.",
+       "es": "La asamblea constituyente abole la monarquía el 29 de noviembre de 1945. El país recibe Istria, Rijeka y Zadar de Italia."
       },
       "sources": [
        "wp-yugoslavia"
@@ -20262,17 +20346,20 @@
       "label": {
        "sv": "1991",
        "en": "1991",
-       "de": "1991"
+       "de": "1991",
+       "es": "1991"
       },
       "title": {
        "sv": "Slovenien och Kroatien lämnar",
        "en": "Slovenia and Croatia leave",
-       "de": "Slowenien und Kroatien treten aus"
+       "de": "Slowenien und Kroatien treten aus",
+       "es": "Eslovenia y Croacia se separan"
       },
       "text": {
        "sv": "Slovenien och Kroatien förklarar sig självständiga 25 juni 1991. Krigen börjar.",
        "en": "Slovenia and Croatia declare independence on 25 June 1991. The wars begin.",
-       "de": "Slowenien und Kroatien erklären am 25. Juni 1991 ihre Unabhängigkeit. Die Kriege beginnen."
+       "de": "Slowenien und Kroatien erklären am 25. Juni 1991 ihre Unabhängigkeit. Die Kriege beginnen.",
+       "es": "Eslovenia y Croacia declaran su independencia el 25 de junio de 1991. Comienzan las guerras."
       },
       "sources": [
        "wp-breakup-of-yugoslavia"
@@ -20280,7 +20367,8 @@
       "mapNote": {
        "sv": "Kartan slutar 1991.",
        "en": "The map ends in 1991.",
-       "de": "Die Karte endet 1991."
+       "de": "Die Karte endet 1991.",
+       "es": "El mapa termina en 1991."
       }
      },
      {
@@ -20288,17 +20376,20 @@
       "label": {
        "sv": "1992",
        "en": "1992",
-       "de": "1992"
+       "de": "1992",
+       "es": "1992"
       },
       "title": {
        "sv": "Slutet",
        "en": "The end",
-       "de": "Das Ende"
+       "de": "Das Ende",
+       "es": "El final"
       },
       "text": {
        "sv": "27 april 1992 antas grundlagen för Förbundsrepubliken Jugoslavien, som bara består av Serbien och Montenegro.",
        "en": "On 27 April 1992 the constitution of the Federal Republic of Yugoslavia is adopted, which consists only of Serbia and Montenegro.",
-       "de": "Am 27. April 1992 wird die Verfassung der Bundesrepublik Jugoslawien verabschiedet, die nur aus Serbien und Montenegro besteht."
+       "de": "Am 27. April 1992 wird die Verfassung der Bundesrepublik Jugoslawien verabschiedet, die nur aus Serbien und Montenegro besteht.",
+       "es": "El 27 de abril de 1992 se aprueba la Constitución de la República Federal de Yugoslavia, formada únicamente por Serbia y Montenegro."
       },
       "sources": [
        "wp-breakup-of-yugoslavia"
@@ -20308,7 +20399,8 @@
     "mapNote": {
      "sv": "Källorna anger 1918–1992. Kartan visar kungariket 1919–1940 och 1945 och förbundsrepubliken 1946–1991. Under ockupationen 1941–1944 räknar Cliopatria landet till Nazityskland.",
      "en": "The sources give 1918–1992. The map shows the kingdom 1919–1940 and 1945 and the federal republic 1946–1991. During the occupation 1941–1944 Cliopatria counts the country as part of Nazi Germany.",
-     "de": "Die Quellen nennen 1918–1992. Die Karte zeigt das Königreich 1919–1940 und 1945 und die Bundesrepublik 1946–1991. Während der Besetzung 1941–1944 rechnet Cliopatria das Land dem NS-Staat zu."
+     "de": "Die Quellen nennen 1918–1992. Die Karte zeigt das Königreich 1919–1940 und 1945 und die Bundesrepublik 1946–1991. Während der Besetzung 1941–1944 rechnet Cliopatria das Land dem NS-Staat zu.",
+     "es": "Las fuentes indican 1918–1992. El mapa muestra el reino en 1919–1940 y 1945, y la república federal en 1946–1991. Durante la ocupación de 1941–1944, Cliopatria cuenta el país como parte de la Alemania nazi."
     },
     "sources": [
      "wp-yugoslavia",
@@ -20328,7 +20420,8 @@
      "name": {
       "sv": "Belgrad",
       "en": "Belgrade",
-      "de": "Belgrad"
+      "de": "Belgrad",
+      "es": "Belgrado"
      },
      "wikidata": "Q3711",
      "at": [
@@ -20348,7 +20441,8 @@
    "name": {
     "sv": "Tjeckoslovakien",
     "en": "Czechoslovakia",
-    "de": "Tschechoslowakei"
+    "de": "Tschechoslowakei",
+    "es": "Checoslovaquia"
    },
    "color": "#c06a3a",
    "from": 1919,
@@ -20360,7 +20454,8 @@
      "name": {
       "sv": "Tjeckoslovakien",
       "en": "Czechoslovakia",
-      "de": "Tschechoslowakei"
+      "de": "Tschechoslowakei",
+      "es": "Checoslovaquia"
      },
      "sources": [
       "cliopatria"
@@ -20378,7 +20473,8 @@
       "name": {
        "sv": "Österrike-Ungern",
        "en": "Austria-Hungary",
-       "de": "Österreich-Ungarn"
+       "de": "Österreich-Ungarn",
+       "es": "Austria-Hungría"
       },
       "group": "osterrike-ungern",
       "wikidata": "Q28513"
@@ -20389,7 +20485,8 @@
       "name": {
        "sv": "Tjeckien",
        "en": "The Czech Republic",
-       "de": "Tschechien"
+       "de": "Tschechien",
+       "es": "República Checa"
       },
       "wikidata": "Q213"
      },
@@ -20397,7 +20494,8 @@
       "name": {
        "sv": "Slovakien",
        "en": "Slovakia",
-       "de": "Slowakei"
+       "de": "Slowakei",
+       "es": "Eslovaquia"
       },
       "wikidata": "Q214"
      }
@@ -20405,7 +20503,8 @@
     "note": {
      "sv": "Wikipedia anger 1 januari 1993 som slutdatum i faktarutan och 31 december 1992 i artikeln om delningen; Wikidata anger 31 december 1992. Landet upphörde alltså vid nyåret. Wikidata anger inga efterträdare; de kommer från Wikipedia. Wikidata räknar också Kungariket Böhmen som föregångare.",
      "en": "Wikipedia gives 1 January 1993 as the end date in the fact box and 31 December 1992 in the article on the dissolution; Wikidata gives 31 December 1992. The country thus ceased at the new year. Wikidata gives no successors; they come from Wikipedia. Wikidata also counts the Kingdom of Bohemia as a predecessor.",
-     "de": "Wikipedia nennt im Infokasten den 1. Januar 1993 als Enddatum und im Artikel über die Teilung den 31. Dezember 1992; Wikidata nennt den 31. Dezember 1992. Das Land endete also zum Jahreswechsel. Wikidata nennt keine Nachfolger; sie stammen aus Wikipedia. Wikidata zählt auch das Königreich Böhmen zu den Vorgängern."
+     "de": "Wikipedia nennt im Infokasten den 1. Januar 1993 als Enddatum und im Artikel über die Teilung den 31. Dezember 1992; Wikidata nennt den 31. Dezember 1992. Das Land endete also zum Jahreswechsel. Wikidata nennt keine Nachfolger; sie stammen aus Wikipedia. Wikidata zählt auch das Königreich Böhmen zu den Vorgängern.",
+     "es": "Wikipedia indica el 1 de enero de 1993 como fecha final en la ficha y el 31 de diciembre de 1992 en el artículo sobre la división; Wikidata indica el 31 de diciembre de 1992. El país dejó, por tanto, de existir al cambiar el año. Wikidata no indica sucesores; proceden de Wikipedia. Wikidata también cuenta el Reino de Bohemia como predecesor."
     },
     "sources": [
      "wp-czechoslovakia",
@@ -20418,79 +20517,92 @@
     "summary": {
      "sv": "Tjeckoslovakien var ett land i Centraleuropa 1918–1992, med Prag som huvudstad. Det bildades när Österrike-Ungern föll sönder och delades fredligt i Tjeckien och Slovakien vid nyåret 1993.",
      "en": "Czechoslovakia was a country in Central Europe in 1918–1992, with Prague as its capital. It was formed when Austria-Hungary fell apart and was peacefully divided into the Czech Republic and Slovakia at the new year of 1993.",
-     "de": "Die Tschechoslowakei war 1918–1992 ein Land in Mitteleuropa mit Prag als Hauptstadt. Sie entstand beim Zerfall Österreich-Ungarns und wurde zum Jahreswechsel 1993 friedlich in Tschechien und die Slowakei geteilt."
+     "de": "Die Tschechoslowakei war 1918–1992 ein Land in Mitteleuropa mit Prag als Hauptstadt. Sie entstand beim Zerfall Österreich-Ungarns und wurde zum Jahreswechsel 1993 friedlich in Tschechien und die Slowakei geteilt.",
+     "es": "Checoslovaquia fue un país de Europa Central en 1918–1992, con capital en Praga. Se formó cuando Austria-Hungría se desintegró y se dividió pacíficamente en la República Checa y Eslovaquia al comenzar 1993."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
        "en": "When and where it arose",
-       "de": "Wann und wo es entstand"
+       "de": "Wann und wo es entstand",
+       "es": "Cuándo y dónde surgió"
       },
       "text": {
        "sv": "Landet förklarade sig självständigt 28 oktober 1918, när Österrike-Ungern föll sönder. Tomáš Masaryk och Edvard Beneš ledde arbetet och blev de första presidenterna. Freden i Saint-Germain-en-Laye bekräftade självständigheten.",
        "en": "The country declared itself independent on 28 October 1918, when Austria-Hungary fell apart. Tomáš Masaryk and Edvard Beneš led the work and became the first presidents. The Treaty of Saint-Germain-en-Laye confirmed the independence.",
-       "de": "Das Land erklärte am 28. Oktober 1918 seine Unabhängigkeit, als Österreich-Ungarn zerfiel. Tomáš Masaryk und Edvard Beneš führten die Bewegung an und wurden die ersten Präsidenten. Der Frieden von Saint-Germain-en-Laye bestätigte die Unabhängigkeit."
+       "de": "Das Land erklärte am 28. Oktober 1918 seine Unabhängigkeit, als Österreich-Ungarn zerfiel. Tomáš Masaryk und Edvard Beneš führten die Bewegung an und wurden die ersten Präsidenten. Der Frieden von Saint-Germain-en-Laye bestätigte die Unabhängigkeit.",
+       "es": "El país declaró su independencia el 28 de octubre de 1918, al desintegrarse Austria-Hungría. Tomáš Masaryk y Edvard Beneš dirigieron el proceso y fueron los primeros presidentes. El Tratado de Saint-Germain-en-Laye confirmó la independencia."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
        "en": "How it ended",
-       "de": "Wie es endete"
+       "de": "Wie es endete",
+       "es": "Cómo terminó"
       },
       "text": {
        "sv": "Efter sammetsrevolutionen 1989 delades landet i Tjeckien och Slovakien, utan våld. Delningen gällde från 31 december 1992 och kallas sammetsskilsmässan. Ingen folkomröstning hölls, och delningen var impopulär när den gjordes.",
        "en": "After the Velvet Revolution in 1989 the country was divided into the Czech Republic and Slovakia, without violence. The division took effect from 31 December 1992 and is called the Velvet Divorce. No referendum was held, and the division was unpopular when it was made.",
-       "de": "Nach der Samtenen Revolution 1989 wurde das Land ohne Gewalt in Tschechien und die Slowakei geteilt. Die Teilung galt ab dem 31. Dezember 1992 und wird als samtene Scheidung bezeichnet. Es gab keine Volksabstimmung, und die Teilung war zum damaligen Zeitpunkt unpopulär."
+       "de": "Nach der Samtenen Revolution 1989 wurde das Land ohne Gewalt in Tschechien und die Slowakei geteilt. Die Teilung galt ab dem 31. Dezember 1992 und wird als samtene Scheidung bezeichnet. Es gab keine Volksabstimmung, und die Teilung war zum damaligen Zeitpunkt unpopulär.",
+       "es": "Tras la Revolución de Terciopelo de 1989, el país se dividió en la República Checa y Eslovaquia, sin violencia. La división entró en vigor el 31 de diciembre de 1992 y se conoce como el Divorcio de Terciopelo. No se celebró ningún referéndum, y la división fue impopular cuando se llevó a cabo."
       }
      },
      {
       "label": {
        "sv": "Huvudstad och yta",
        "en": "Capital and area",
-       "de": "Hauptstadt und Fläche"
+       "de": "Hauptstadt und Fläche",
+       "es": "Capital y superficie"
       },
       "text": {
        "sv": "Prag. Ytan var 127 906 km².",
        "en": "Prague. The area was 127,906 km².",
-       "de": "Prag. Die Fläche betrug 127 906 km²."
+       "de": "Prag. Die Fläche betrug 127 906 km².",
+       "es": "Praga. La superficie era de 127 906 km²."
       }
      },
      {
       "label": {
        "sv": "Andra världskriget",
        "en": "The Second World War",
-       "de": "Der Zweite Weltkrieg"
+       "de": "Der Zweite Weltkrieg",
+       "es": "La Segunda Guerra Mundial"
       },
       "text": {
        "sv": "Efter Münchenöverenskommelsen 1938 tog Nazityskland Sudetenland, och i mars 1939 styckades resten: Böhmen-Mähren blev ett tyskt protektorat, Slovakien en egen stat och Karpato-Ukraina gick till Ungern. Landet återupprättades 1945, men Karpato-Ukraina blev en del av Sovjetunionen.",
        "en": "After the Munich Agreement in 1938 Nazi Germany took the Sudetenland, and in March 1939 the rest was broken up: Bohemia-Moravia became a German protectorate, Slovakia a state of its own and Carpathian Ukraine went to Hungary. The country was re-established in 1945, but Carpathian Ukraine became part of the Soviet Union.",
-       "de": "Nach dem Münchner Abkommen 1938 nahm der NS-Staat das Sudetenland ein, und im März 1939 wurde der Rest aufgeteilt: Böhmen und Mähren wurden ein deutsches Protektorat, die Slowakei ein eigener Staat, und die Karpatenukraine fiel an Ungarn. Das Land wurde 1945 wiederhergestellt, aber die Karpatenukraine wurde Teil der Sowjetunion."
+       "de": "Nach dem Münchner Abkommen 1938 nahm der NS-Staat das Sudetenland ein, und im März 1939 wurde der Rest aufgeteilt: Böhmen und Mähren wurden ein deutsches Protektorat, die Slowakei ein eigener Staat, und die Karpatenukraine fiel an Ungarn. Das Land wurde 1945 wiederhergestellt, aber die Karpatenukraine wurde Teil der Sowjetunion.",
+       "es": "Tras el Acuerdo de Múnich de 1938, la Alemania nazi tomó los Sudetes, y en marzo de 1939 se dividió el resto: Bohemia-Moravia se convirtió en un protectorado alemán, Eslovaquia en un Estado propio y la Ucrania carpática pasó a Hungría. El país se restableció en 1945, pero la Ucrania carpática pasó a formar parte de la Unión Soviética."
       }
      },
      {
       "label": {
        "sv": "Under kommunismen",
        "en": "Under communism",
-       "de": "Unter dem Kommunismus"
+       "de": "Unter dem Kommunismus",
+       "es": "Bajo el comunismo"
       },
       "text": {
        "sv": "Kommunistpartiet tog makten i en kupp 25 februari 1948. Pragvåren 1968 slogs ned när Sovjetunionen och andra länder i Warszawapakten invaderade landet 21 augusti 1968.",
        "en": "The Communist Party took power in a coup on 25 February 1948. The Prague Spring of 1968 was crushed when the Soviet Union and other countries in the Warsaw Pact invaded the country on 21 August 1968.",
-       "de": "Die Kommunistische Partei übernahm am 25. Februar 1948 durch einen Staatsstreich die Macht. Der Prager Frühling 1968 wurde niedergeschlagen, als die Sowjetunion und andere Staaten des Warschauer Pakts am 21. August 1968 in das Land einmarschierten."
+       "de": "Die Kommunistische Partei übernahm am 25. Februar 1948 durch einen Staatsstreich die Macht. Der Prager Frühling 1968 wurde niedergeschlagen, als die Sowjetunion und andere Staaten des Warschauer Pakts am 21. August 1968 in das Land einmarschierten.",
+       "es": "El Partido Comunista tomó el poder mediante un golpe de Estado el 25 de febrero de 1948. La Primavera de Praga de 1968 fue aplastada cuando la Unión Soviética y otros países del Pacto de Varsovia invadieron el país el 21 de agosto de 1968."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
        "en": "The symbol on the map",
-       "de": "Das Symbol auf der Karte"
+       "de": "Das Symbol auf der Karte",
+       "es": "El símbolo en el mapa"
       },
       "text": {
        "sv": "Det böhmiska lejonet, det stående lejonet med dubbel svans. Det lilla riksvapnet från 1920 var Böhmens vapen med Slovakiens vapen ovanpå, och efter 1945 var det det vapen som mest användes.",
        "en": "The Bohemian lion, the standing lion with a double tail. The small coat of arms from 1920 was Bohemia's arms with Slovakia's arms on top, and after 1945 it was the arms most used.",
-       "de": "Der böhmische Löwe, der aufgerichtete Löwe mit dem Doppelschwanz. Das kleine Staatswappen von 1920 war das Wappen Böhmens mit dem slowakischen Wappen darauf, und nach 1945 war es das am häufigsten verwendete Wappen."
+       "de": "Der böhmische Löwe, der aufgerichtete Löwe mit dem Doppelschwanz. Das kleine Staatswappen von 1920 war das Wappen Böhmens mit dem slowakischen Wappen darauf, und nach 1945 war es das am häufigsten verwendete Wappen.",
+       "es": "El león de Bohemia, el león erguido con doble cola. El escudo menor de 1920 era el escudo de Bohemia con el de Eslovaquia superpuesto, y después de 1945 fue el escudo más utilizado."
       }
      }
     ],
@@ -20500,17 +20612,20 @@
       "label": {
        "sv": "1918",
        "en": "1918",
-       "de": "1918"
+       "de": "1918",
+       "es": "1918"
       },
       "title": {
        "sv": "Självständigheten",
        "en": "Independence",
-       "de": "Die Unabhängigkeit"
+       "de": "Die Unabhängigkeit",
+       "es": "La independencia"
       },
       "text": {
        "sv": "Tjeckoslovakien utropas 28 oktober 1918.",
        "en": "Czechoslovakia is proclaimed on 28 October 1918.",
-       "de": "Die Tschechoslowakei wird am 28. Oktober 1918 ausgerufen."
+       "de": "Die Tschechoslowakei wird am 28. Oktober 1918 ausgerufen.",
+       "es": "Checoslovaquia se proclama el 28 de octubre de 1918."
       },
       "sources": [
        "wp-czechoslovakia"
@@ -20518,7 +20633,8 @@
       "mapNote": {
        "sv": "Kartan börjar 1919.",
        "en": "The map begins in 1919.",
-       "de": "Die Karte beginnt 1919."
+       "de": "Die Karte beginnt 1919.",
+       "es": "El mapa comienza en 1919."
       }
      },
      {
@@ -20526,17 +20642,20 @@
       "label": {
        "sv": "1938",
        "en": "1938",
-       "de": "1938"
+       "de": "1938",
+       "es": "1938"
       },
       "title": {
        "sv": "München",
        "en": "Munich",
-       "de": "München"
+       "de": "München",
+       "es": "Múnich"
       },
       "text": {
        "sv": "Münchenöverenskommelsen 30 september 1938 ger Sudetenland till Nazityskland.",
        "en": "The Munich Agreement of 30 September 1938 gives the Sudetenland to Nazi Germany.",
-       "de": "Das Münchner Abkommen vom 30. September 1938 gibt das Sudetenland an den NS-Staat."
+       "de": "Das Münchner Abkommen vom 30. September 1938 gibt das Sudetenland an den NS-Staat.",
+       "es": "El Acuerdo de Múnich del 30 de septiembre de 1938 entrega los Sudetes a la Alemania nazi."
       },
       "sources": [
        "wp-czechoslovakia"
@@ -20544,7 +20663,8 @@
       "mapNote": {
        "sv": "Kartan visar ytan minska från cirka 145 000 till 86 000 km² 1938.",
        "en": "The map shows the area decreasing from about 145,000 to 86,000 km² in 1938.",
-       "de": "Die Karte zeigt, wie die Fläche von etwa 145 000 auf 86 000 km² im Jahr 1938 schrumpft."
+       "de": "Die Karte zeigt, wie die Fläche von etwa 145 000 auf 86 000 km² im Jahr 1938 schrumpft.",
+       "es": "El mapa muestra una reducción de la superficie de unos 145 000 a 86 000 km² en 1938."
       }
      },
      {
@@ -20552,17 +20672,20 @@
       "label": {
        "sv": "1939",
        "en": "1939",
-       "de": "1939"
+       "de": "1939",
+       "es": "1939"
       },
       "title": {
        "sv": "Landet styckas",
        "en": "The country is broken up",
-       "de": "Das Land wird aufgeteilt"
+       "de": "Das Land wird aufgeteilt",
+       "es": "El país se divide"
       },
       "text": {
        "sv": "14 mars 1939 delas landet. Exilregeringen under Beneš erkänns av de allierade.",
        "en": "On 14 March 1939 the country is divided. The government-in-exile under Beneš is recognised by the Allies.",
-       "de": "Am 14. März 1939 wird das Land geteilt. Die Exilregierung unter Beneš wird von den Alliierten anerkannt."
+       "de": "Am 14. März 1939 wird das Land geteilt. Die Exilregierung unter Beneš wird von den Alliierten anerkannt.",
+       "es": "El 14 de marzo de 1939 se divide el país. Los Aliados reconocen al Gobierno en el exilio de Beneš."
       },
       "sources": [
        "wp-czechoslovakia"
@@ -20570,7 +20693,8 @@
       "mapNote": {
        "sv": "Kartan visar inget Tjeckoslovakien 1939–1946; Cliopatria räknar landet till Nazityskland och 1945–1946 till Sovjetunionen.",
        "en": "The map shows no Czechoslovakia in 1939–1946; Cliopatria counts the country as part of Nazi Germany and in 1945–1946 as part of the Soviet Union.",
-       "de": "Die Karte zeigt 1939–1946 keine Tschechoslowakei; Cliopatria rechnet das Land dem NS-Staat und 1945–1946 der Sowjetunion zu."
+       "de": "Die Karte zeigt 1939–1946 keine Tschechoslowakei; Cliopatria rechnet das Land dem NS-Staat und 1945–1946 der Sowjetunion zu.",
+       "es": "El mapa no muestra Checoslovaquia en 1939–1946; Cliopatria cuenta el país como parte de la Alemania nazi y, en 1945–1946, de la Unión Soviética."
       }
      },
      {
@@ -20578,17 +20702,20 @@
       "label": {
        "sv": "1948",
        "en": "1948",
-       "de": "1948"
+       "de": "1948",
+       "es": "1948"
       },
       "title": {
        "sv": "Kuppen",
        "en": "The coup",
-       "de": "Der Staatsstreich"
+       "de": "Der Staatsstreich",
+       "es": "El golpe de Estado"
       },
       "text": {
        "sv": "Kommunisterna tar makten 25 februari 1948, och landet blir en del av östblocket.",
        "en": "The Communists take power on 25 February 1948, and the country becomes part of the Eastern Bloc.",
-       "de": "Die Kommunisten übernehmen am 25. Februar 1948 die Macht, und das Land wird Teil des Ostblocks."
+       "de": "Die Kommunisten übernehmen am 25. Februar 1948 die Macht, und das Land wird Teil des Ostblocks.",
+       "es": "Los comunistas toman el poder el 25 de febrero de 1948, y el país pasa a formar parte del bloque del Este."
       },
       "sources": [
        "wp-czechoslovakia"
@@ -20599,17 +20726,20 @@
       "label": {
        "sv": "1968",
        "en": "1968",
-       "de": "1968"
+       "de": "1968",
+       "es": "1968"
       },
       "title": {
        "sv": "Invasionen",
        "en": "The invasion",
-       "de": "Die Invasion"
+       "de": "Die Invasion",
+       "es": "La invasión"
       },
       "text": {
        "sv": "Warszawapakten invaderar landet 21 augusti 1968 och gör slut på Pragvåren.",
        "en": "The Warsaw Pact invades the country on 21 August 1968 and ends the Prague Spring.",
-       "de": "Der Warschauer Pakt marschiert am 21. August 1968 in das Land ein und beendet den Prager Frühling."
+       "de": "Der Warschauer Pakt marschiert am 21. August 1968 in das Land ein und beendet den Prager Frühling.",
+       "es": "El Pacto de Varsovia invade el país el 21 de agosto de 1968 y pone fin a la Primavera de Praga."
       },
       "sources": [
        "wp-czechoslovakia"
@@ -20617,7 +20747,8 @@
       "mapNote": {
        "sv": "Kartan visar inget Tjeckoslovakien 1969–1990: Cliopatria räknar landet till Sovjetunionen, fast det enligt källorna fanns kvar som egen stat.",
        "en": "The map shows no Czechoslovakia in 1969–1990: Cliopatria counts the country as part of the Soviet Union, although according to the sources it remained as a state of its own.",
-       "de": "Die Karte zeigt 1969–1990 keine Tschechoslowakei: Cliopatria rechnet das Land der Sowjetunion zu, obwohl es laut den Quellen als eigener Staat weiterbestand."
+       "de": "Die Karte zeigt 1969–1990 keine Tschechoslowakei: Cliopatria rechnet das Land der Sowjetunion zu, obwohl es laut den Quellen als eigener Staat weiterbestand.",
+       "es": "El mapa no muestra Checoslovaquia en 1969–1990: Cliopatria cuenta el país como parte de la Unión Soviética, aunque, según las fuentes, siguió existiendo como Estado propio."
       }
      },
      {
@@ -20625,17 +20756,20 @@
       "label": {
        "sv": "1989",
        "en": "1989",
-       "de": "1989"
+       "de": "1989",
+       "es": "1989"
       },
       "title": {
        "sv": "Sammetsrevolutionen",
        "en": "The Velvet Revolution",
-       "de": "Die Samtene Revolution"
+       "de": "Die Samtene Revolution",
+       "es": "La Revolución de Terciopelo"
       },
       "text": {
        "sv": "Fredliga protester 17–28 november 1989 tvingar bort kommunistledarna.",
        "en": "Peaceful protests on 17–28 November 1989 force the Communist leaders out.",
-       "de": "Friedliche Proteste vom 17.–28. November 1989 zwingen die kommunistischen Machthaber zum Rückzug."
+       "de": "Friedliche Proteste vom 17.–28. November 1989 zwingen die kommunistischen Machthaber zum Rückzug.",
+       "es": "Las protestas pacíficas del 17 al 28 de noviembre de 1989 obligan a los dirigentes comunistas a abandonar el poder."
       },
       "sources": [
        "wp-czechoslovakia"
@@ -20646,17 +20780,20 @@
       "label": {
        "sv": "1992",
        "en": "1992",
-       "de": "1992"
+       "de": "1992",
+       "es": "1992"
       },
       "title": {
        "sv": "Sammetsskilsmässan",
        "en": "The Velvet Divorce",
-       "de": "Die samtene Scheidung"
+       "de": "Die samtene Scheidung",
+       "es": "El Divorcio de Terciopelo"
       },
       "text": {
        "sv": "Landet delas i Tjeckien och Slovakien. Delningen gäller från 31 december 1992.",
        "en": "The country is divided into the Czech Republic and Slovakia. The division takes effect from 31 December 1992.",
-       "de": "Das Land wird in Tschechien und die Slowakei geteilt. Die Teilung gilt ab dem 31. Dezember 1992."
+       "de": "Das Land wird in Tschechien und die Slowakei geteilt. Die Teilung gilt ab dem 31. Dezember 1992.",
+       "es": "El país se divide en la República Checa y Eslovaquia. La división entra en vigor el 31 de diciembre de 1992."
       },
       "sources": [
        "wp-dissolution-of-czechoslovakia"
@@ -20664,7 +20801,8 @@
       "mapNote": {
        "sv": "Kartan slutar 1991.",
        "en": "The map ends in 1991.",
-       "de": "Die Karte endet 1991."
+       "de": "Die Karte endet 1991.",
+       "es": "El mapa termina en 1991."
       }
      }
     ],
@@ -20694,7 +20832,8 @@
      "name": {
       "sv": "Prag",
       "en": "Prague",
-      "de": "Prag"
+      "de": "Prag",
+      "es": "Praga"
      },
      "wikidata": "Q1085",
      "at": [
@@ -35831,7 +35970,8 @@
    "facts": {
     "mapNote": {
      "sv": "Kartan visar Marocko 1670–1911 och från 1956; däremellan räknar Cliopatria landet till franska kolonialväldet. Västsaharas status är omstridd och ska avgöras i en FN-ledd process. Sverige stöder FN-processen och ser Marockos autonomiplan som en trovärdig grund för förhandlingar, men har inte uttalat vem området tillhör (UD, kontrollerad 2026-11-06). Kartan räknar därför inte Västsahara till Marocko, och det gör inte heller Cliopatria.",
-     "en": "The map shows Morocco 1670–1911 and from 1956; in between Cliopatria counts the country as part of the French colonial empire. Western Sahara's status is disputed and is to be decided in a UN-led process. Sweden supports the UN process and sees Morocco's autonomy plan as a credible basis for negotiations, but has not stated whom the area belongs to (UD, checked 2026-11-06). The map therefore does not count Western Sahara as part of Morocco, and neither does Cliopatria.", "de": "Die Karte zeigt Marokko 1670–1911 und ab 1956; dazwischen zählt Cliopatria das Land zum französischen Kolonialreich. Der Status der Westsahara ist umstritten und soll in einem von den UN geleiteten Prozess geklärt werden. Schweden unterstützt den UN-Prozess und betrachtet Marokkos Autonomieplan als glaubwürdige Grundlage für Verhandlungen, hat aber nicht erklärt, wem das Gebiet gehört (schwedisches Außenministerium, geprüft am 2026-11-06). Deshalb zählt die Karte die Westsahara nicht zu Marokko, und Cliopatria tut dies ebenfalls nicht."
+     "en": "The map shows Morocco 1670–1911 and from 1956; in between Cliopatria counts the country as part of the French colonial empire. Western Sahara's status is disputed and is to be decided in a UN-led process. Sweden supports the UN process and sees Morocco's autonomy plan as a credible basis for negotiations, but has not stated whom the area belongs to (UD, checked 2026-11-06). The map therefore does not count Western Sahara as part of Morocco, and neither does Cliopatria.",
+     "de": "Die Karte zeigt Marokko 1670–1911 und ab 1956; dazwischen zählt Cliopatria das Land zum französischen Kolonialreich. Der Status der Westsahara ist umstritten und soll in einem von den UN geleiteten Prozess geklärt werden. Schweden unterstützt den UN-Prozess und betrachtet Marokkos Autonomieplan als glaubwürdige Grundlage für Verhandlungen, hat aber nicht erklärt, wem das Gebiet gehört (schwedisches Außenministerium, geprüft am 2026-11-06). Deshalb zählt die Karte die Westsahara nicht zu Marokko, und Cliopatria tut dies ebenfalls nicht."
     },
     "sources": [
      "ud-vastsahara"
