@@ -462,6 +462,7 @@
 "alvastra-palbyggnad":{"place":{"es":"Alvastra, junto al Omberg, Ostrogotia"},"title":{"es":"El palafito de Alvastra"},"note":{"title":{"es":"Sobre la fecha"}}},
 "bosattningen-vid-vinca-belo-brdo-overges":{"place":{"es":"Vinča-Belo Brdo, Serbia"},"title":{"es":"Las últimas casas de Vinča-Belo Brdo"}},
 "djurristningarna-i-coadalen":{"place":{"es":"Vale do Côa"},"title":{"es":"Grabados de animales en el valle del Côa"}},
+"bivax-pa-tanden-vid-loka":{"place":{"es":"Cerca de Loka, Eslovenia"},"title":{"es":"Cera de abeja en un diente cerca de Loka"}},
 "forsta-hijra-till-aksum":{"place":{"es":"El Reino de Aksum (marcador en Aksum)"},"title":{"es":"Los primeros musulmanes buscan refugio en Aksum"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "ise-helgedomen-byggs-om":{"place":{"es":"Ise"},"title":{"es":"El santuario de Ise se reconstruye cada veinte años"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "todai-ji-stora-buddha-752":{"place":{"es":"Tōdai-ji, en Nara"},"title":{"es":"Se consagra el Gran Buda de Tōdai-ji"},"note":{"title":{"es":"Sobre la datación"}}},
@@ -1741,5 +1742,9 @@
 "jordbavningen-i-mexico-city-1985":{"place":{"es":"Ciudad de México, México (el epicentro estuvo frente a la costa de Michoacán)"},"title":{"es":"El terremoto de la Ciudad de México"}},
 "zapatistupproret-1994":{"place":{"es":"San Cristóbal de las Casas y otras localidades de Chiapas, México"},"title":{"es":"El levantamiento zapatista en Chiapas"}},
 "presidentvalet-i-mexiko-2000":{"place":{"es":"México (la fuente no indica ninguna ciudad)"},"title":{"es":"Las elecciones presidenciales de 2000 ponen fin al gobierno del PRI"}},
-"egyptiska-revolutionen-2011":{"place":{"es":"Plaza Tahrir, El Cairo, Egipto"},"title":{"es":"El levantamiento contra Mubarak"}}
+"egyptiska-revolutionen-2011":{"place":{"es":"Plaza Tahrir, El Cairo, Egipto"},"title":{"es":"El levantamiento contra Mubarak"}},
+"slovenien-gar-med-i-eu":{"place":{"es":"Eslovenia"},"title":{"es":"Eslovenia entra en la UE"}},
+"slovenien-infor-euron":{"place":{"es":"Eslovenia"},"title":{"es":"Eslovenia adopta el euro"}},
+"ljubljana-europeisk-miljohuvudstad":{"place":{"es":"Ljubljana"},"title":{"es":"Liubliana es Capital Verde Europea"}},
+"nova-gorica-europeisk-kulturhuvudstad":{"place":{"es":"Nova Gorica"},"title":{"es":"Nova Gorica es Capital Europea de la Cultura"}}
 }}

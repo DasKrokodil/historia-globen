@@ -129,6 +129,7 @@
       "license": "CC BY",
       "sourceIds": [
         "geoadria-donau-kroatien-serbien",
+        "plos-loka-bivax",
         "sereno-2008-gobero"
       ]
     },
@@ -315,9 +316,15 @@
         "crevecoeur-2021-jebel-sahaba",
         "depaermentier-2026-hirs-polen",
         "dunbar-2017-oruanui",
+        "eu-ljubljana-2016",
+        "eu-nova-gorica-2025",
         "eu-novi-sad-2022",
+        "eu-slovenien-euro",
         "fregel-2019-kanarieoarna",
         "fuller-2021-pearl-millet",
+        "geonames-ljubljana",
+        "geonames-loka",
+        "geonames-nova-gorica",
         "gowan-2019-paleomist-data",
         "gowan-2021-paleomist",
         "gowan-2021-paleomist-kartor",

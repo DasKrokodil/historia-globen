@@ -5477,6 +5477,13 @@
     {"id": "wp-egyptian-revolution-2011", "title": "Egyptian revolution of 2011 – Wikipedia", "url": "https://en.wikipedia.org/wiki/Egyptian_revolution_of_2011", "license": "CC BY-SA 4.0", "checked": "2026-11-29"},
     {"id": "wp-tahrir-square", "title": "Tahrir Square – Wikipedia", "url": "https://en.wikipedia.org/wiki/Tahrir_Square", "license": "CC BY-SA 4.0", "checked": "2026-11-29"},
     {"id": "wp-halaib-triangle", "title": "Halaib Triangle – Wikipedia", "url": "https://en.wikipedia.org/wiki/Halaib_Triangle", "license": "CC BY-SA 4.0", "checked": "2026-11-29"},
-    {"id": "wp-bir-tawil", "title": "Bir Tawil – Wikipedia", "url": "https://en.wikipedia.org/wiki/Bir_Tawil", "license": "CC BY-SA 4.0", "checked": "2026-11-29"}
+    {"id": "wp-bir-tawil", "title": "Bir Tawil – Wikipedia", "url": "https://en.wikipedia.org/wiki/Bir_Tawil", "license": "CC BY-SA 4.0", "checked": "2026-11-29"},
+    {"id": "plos-loka-bivax", "title": "Bernardini m.fl.: Beeswax as Dental Filling on a Neolithic Human Tooth", "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0044904", "license": "CC BY", "checked": "2026-11-29"},
+    {"id": "eu-slovenien-euro", "title": "Europeiska kommissionen: Slovenia and the euro", "url": "https://economy-finance.ec.europa.eu/euro/eu-countries-and-euro/slovenia-and-euro_en", "license": "CC BY 4.0", "checked": "2026-11-29"},
+    {"id": "eu-ljubljana-2016", "title": "Europeiska kommissionen: Ljubljana 2016 – European Green Capital", "url": "https://environment.ec.europa.eu/topics/urban-environment/european-green-capital-award/winning-cities/ljubljana-2016_en", "license": "CC BY 4.0", "checked": "2026-11-29"},
+    {"id": "eu-nova-gorica-2025", "title": "Europeiska kommissionen: Chemnitz and Nova Gorica", "url": "https://culture.ec.europa.eu/policies/culture-in-cities-and-regions/designated-capitals-of-culture/chemnitz-and-nova-gorica", "license": "CC BY 4.0", "checked": "2026-11-29"},
+    {"id": "geonames-loka", "title": "GeoNames: Loka", "url": "https://sws.geonames.org/3196275/about.rdf", "license": "CC BY 4.0", "checked": "2026-11-29"},
+    {"id": "geonames-ljubljana", "title": "GeoNames: Ljubljana", "url": "https://sws.geonames.org/3196359/about.rdf", "license": "CC BY 4.0", "checked": "2026-11-29"},
+    {"id": "geonames-nova-gorica", "title": "GeoNames: Nova Gorica", "url": "https://sws.geonames.org/3194452/about.rdf", "license": "CC BY 4.0", "checked": "2026-11-29"}
   ]
 }

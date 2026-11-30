@@ -411,6 +411,7 @@
 "alvastra-palbyggnad":{"place":{"fr":"Alvastra, près de l’Omberg, Östergötland"},"title":{"fr":"La construction sur pilotis d’Alvastra"},"note":{"title":{"fr":"À propos de la date"}}},
 "bosattningen-vid-vinca-belo-brdo-overges":{"place":{"fr":"Vinča-Belo Brdo, Serbie"},"title":{"fr":"Les dernières maisons de Vinča-Belo Brdo"}},
 "djurristningarna-i-coadalen":{"place":{"fr":"Vale do Côa"},"title":{"fr":"Gravures animales dans la vallée du Côa"}},
+"bivax-pa-tanden-vid-loka":{"place":{"fr":"Près de Loka, Slovénie"},"title":{"fr":"De la cire d’abeille sur une dent près de Loka"}},
 "forsta-hijra-till-aksum":{"place":{"fr":"Le royaume d'Aksoum (repère à Aksoum)"},"title":{"fr":"Les premiers musulmans cherchent refuge à Aksoum"},"note":{"title":{"fr":"Les sources divergent"}}},
 "ise-helgedomen-byggs-om":{"place":{"fr":"Ise"},"title":{"fr":"Le sanctuaire d'Ise est reconstruit tous les vingt ans"},"note":{"title":{"fr":"Les sources divergent"}}},
 "todai-ji-stora-buddha-752":{"place":{"fr":"Tōdai-ji, à Nara"},"title":{"fr":"Le Grand Bouddha du Tōdai-ji est consacré"},"note":{"title":{"fr":"À propos de la datation"}}},
@@ -1722,5 +1723,9 @@
 "jordbavningen-i-mexico-city-1985":{"place":{"fr":"Mexico, Mexique (l’épicentre se trouvait au large des côtes du Michoacán)"},"title":{"fr":"Le séisme de Mexico"}},
 "zapatistupproret-1994":{"place":{"fr":"San Cristóbal de las Casas et d’autres localités du Chiapas, Mexique"},"title":{"fr":"Le soulèvement zapatiste au Chiapas"}},
 "presidentvalet-i-mexiko-2000":{"place":{"fr":"Mexique (la source n’indique pas de ville)"},"title":{"fr":"L’élection présidentielle de 2000 met fin au pouvoir du PRI"}},
-"egyptiska-revolutionen-2011":{"place":{"fr":"Place Tahrir, Le Caire, Égypte"},"title":{"fr":"Le soulèvement contre Moubarak"}}
+"egyptiska-revolutionen-2011":{"place":{"fr":"Place Tahrir, Le Caire, Égypte"},"title":{"fr":"Le soulèvement contre Moubarak"}},
+"slovenien-gar-med-i-eu":{"place":{"fr":"Slovénie"},"title":{"fr":"La Slovénie adhère à l’UE"}},
+"slovenien-infor-euron":{"place":{"fr":"Slovénie"},"title":{"fr":"La Slovénie adopte l’euro"}},
+"ljubljana-europeisk-miljohuvudstad":{"place":{"fr":"Ljubljana"},"title":{"fr":"Ljubljana devient Capitale verte de l’Europe"}},
+"nova-gorica-europeisk-kulturhuvudstad":{"place":{"fr":"Nova Gorica"},"title":{"fr":"Nova Gorica devient capitale européenne de la culture"}}
 }}
