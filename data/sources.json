@@ -5484,6 +5484,16 @@
     {"id": "eu-nova-gorica-2025", "title": "Europeiska kommissionen: Chemnitz and Nova Gorica", "url": "https://culture.ec.europa.eu/policies/culture-in-cities-and-regions/designated-capitals-of-culture/chemnitz-and-nova-gorica", "license": "CC BY 4.0", "checked": "2026-11-29"},
     {"id": "geonames-loka", "title": "GeoNames: Loka", "url": "https://sws.geonames.org/3196275/about.rdf", "license": "CC BY 4.0", "checked": "2026-11-29"},
     {"id": "geonames-ljubljana", "title": "GeoNames: Ljubljana", "url": "https://sws.geonames.org/3196359/about.rdf", "license": "CC BY 4.0", "checked": "2026-11-29"},
-    {"id": "geonames-nova-gorica", "title": "GeoNames: Nova Gorica", "url": "https://sws.geonames.org/3194452/about.rdf", "license": "CC BY 4.0", "checked": "2026-11-29"}
+    {"id": "geonames-nova-gorica", "title": "GeoNames: Nova Gorica", "url": "https://sws.geonames.org/3194452/about.rdf", "license": "CC BY 4.0", "checked": "2026-11-29"},
+    {"id": "wp-fort-monroe", "title": "Fort Monroe – Wikipedia", "url": "https://en.wikipedia.org/wiki/Fort_Monroe", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-nineteenth-amendment", "title": "Nineteenth Amendment to the United States Constitution – Wikipedia", "url": "https://en.wikipedia.org/wiki/Nineteenth_Amendment_to_the_United_States_Constitution", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-indian-citizenship-act", "title": "Indian Citizenship Act – Wikipedia", "url": "https://en.wikipedia.org/wiki/Indian_Citizenship_Act", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-social-security-act", "title": "Social Security Act – Wikipedia", "url": "https://en.wikipedia.org/wiki/Social_Security_Act", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-brown-v-board", "title": "Brown v. Board of Education – Wikipedia", "url": "https://en.wikipedia.org/wiki/Brown_v._Board_of_Education", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-voting-rights-act-1965", "title": "Voting Rights Act of 1965 – Wikipedia", "url": "https://en.wikipedia.org/wiki/Voting_Rights_Act_of_1965", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-occupation-of-alcatraz", "title": "Occupation of Alcatraz – Wikipedia", "url": "https://en.wikipedia.org/wiki/Occupation_of_Alcatraz", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-alcatraz-island", "title": "Alcatraz Island – Wikipedia", "url": "https://en.wikipedia.org/wiki/Alcatraz_Island", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-arpanet", "title": "ARPANET – Wikipedia", "url": "https://en.wikipedia.org/wiki/ARPANET", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "wp-los-angeles", "title": "Los Angeles – Wikipedia", "url": "https://en.wikipedia.org/wiki/Los_Angeles", "license": "CC BY-SA 4.0", "checked": "2026-11-30"}
   ]
 }
