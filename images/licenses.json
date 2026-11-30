@@ -3942,6 +3942,21 @@
       }
     },
     {
+      "eventId": "hieroglyferna-i-egypten",
+      "eventTitle": "Hieroglyferna växer fram i Egypten",
+      "file": "images/events/hieroglyferna-i-egypten.webp",
+      "kind": "historisk",
+      "credit": "Mustang Joe / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-hieroglyferna-i-egypten",
+        "title": "The Narmer Palette (53250074700) – Mustang Joe (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Narmer_Palette_(53250074700).jpg",
+        "license": "CC0",
+        "checked": "2026-11-30"
+      }
+    },
+    {
       "eventId": "hijra",
       "eventTitle": "Hijra: Muhammed flyttar till Medina",
       "file": "images/events/hijra.webp",
@@ -6567,6 +6582,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Sudan_Meroe_Pyramids_30sep2005_16.jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "meroitisk-skrift",
+      "eventTitle": "Kushriket får egen skrift: meroitisk skrift",
+      "file": "images/events/meroitisk-skrift.webp",
+      "kind": "historisk",
+      "credit": "Udimu / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-meroitisk-skrift",
+        "title": "Ostracon meroitic – Udimu (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ostracon_meroitic.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-11-30"
       }
     },
     {
