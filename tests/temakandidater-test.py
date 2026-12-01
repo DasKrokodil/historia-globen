@@ -78,7 +78,7 @@ except SystemExit:
 f = t.bygg_fraga(t.TEMAN['personer']['delar'][0])
 kolla('wd:Q5' in f and '?item wdt:P31 ?k' in f and 'psv:P569' in f and 'wdt:P19' in f and 'FILTER(?sl >= 40)' in f, 'personfrågan')
 f = t.bygg_fraga(t.TEMAN['politik']['delar'][0])
-kolla('wdt:P31/wdt:P279* ?k' in f and all(x in f for x in ('wd:Q7755', 'psv:P585', 'psv:P580')), 'politikfrågan')
+kolla('?item wdt:P31 ?k' in f and 'P279' not in f and all(x in f for x in ('wd:Q7755', 'psv:P585', 'psv:P580')), 'politikfrågan')
 kolla(all(k in t.KLASSER for tema in t.TEMAN.values() for dl in tema['delar'] for k in dl['klasser']),
       'varje klass i TEMAN ska ha en kontrollerad etikett i KLASSER')
 

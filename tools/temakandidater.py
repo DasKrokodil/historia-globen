@@ -14,6 +14,10 @@ Utdata: data/utkast/teman/<tema>.json (appen läser inte data/utkast/) och en ra
 (--rapport, standard docs/granskningar/2026-12-01-kandidatlistor-teman.md). Skriver aldrig utanför data/utkast/ och
 docs/granskningar/. Posterna är kandidater, aldrig `source-checked`: en agent öppnar källan före allt som visas.
 
+Klasser: bara DIREKTA instanser (P31), inte underklasser. Frågor med P279* tar mer än Wikidatas 60 sekunder; då bryts
+svaret mitt i strömmen och JSON:en blir trasig (verifierat 2026-12-01: samma fråga tog 60 s och gav trasig JSON, med
+direkt P31 tog den 4 s). Siffrorna är därför en nedre gräns: poster som bara är instans av en underklass saknas.
+
 Urval: poster med minst `min_sl` språkversioner (sitelinks), med datum och, där det finns, plats. Språkversioner är ett
 grovt mått på hur känd posten är och lutar mot Europa och USA; det är en del av det som mäts. Siffrorna är en nedre
 gräns för det som går att hitta med en enkel fråga, inte en fullständig inventering.
@@ -61,7 +65,8 @@ KLASSER = {
     'Q3099911': 'scientific instrument', 'Q11019': 'machine', 'Q39546': 'physical tool', 'Q3918': 'university',
     'Q7075': 'library', 'Q414147': 'academy of sciences', 'Q7755': 'constitution', 'Q131569': 'treaty',
     'Q10931': 'revolution', 'Q45382': "coup d'état", 'Q1464916': 'declaration of independence',
-    'Q6581072': 'female', 'Q6581097': 'male',
+    'Q6581072': 'female', 'Q6581097': 'male', 'Q41176': 'building', 'Q16970': 'church building',
+    'Q4989906': 'monument', 'Q39715': 'lighthouse', 'Q44613': 'monastery', 'Q483110': 'stadium',
 }
 
 # Delfrågor per tema. `datum`: Wikidata-egenskaper för tidpunkten; `plats`: hur platsen hittas.
@@ -69,7 +74,8 @@ TEMAN = {
     'personer': dict(issue=161, namn='Personer och kända människor', delar=[
         dict(id='personer', klasser=['Q5'], direkt=True, datum=['P569'], plats='fodelseort', kon=True, min_sl=40)]),
     'byggnadsverk': dict(issue=162, namn='Arkitektur och byggnadsverk', delar=[
-        dict(id='struktur', klasser=['Q811979'], datum=['P571'], plats='egen', min_sl=30),
+        dict(id='struktur', klasser=['Q811979', 'Q41176', 'Q16970', 'Q4989906', 'Q39715', 'Q44613', 'Q483110'],
+             datum=['P571'], plats='egen', min_sl=30),
         dict(id='varldsarv', klasser=[], extra='?item wdt:P1435 wd:Q9259 .', datum=['P571'], plats='egen', min_sl=1)]),
     'medicin': dict(issue=85, namn='Medicinska framsteg', delar=[
         dict(id='medicin', klasser=['Q134808', 'Q12140', 'Q796194', 'Q6554101'], datum=['P575', 'P571'], plats='egen_land', min_sl=8)]),
@@ -107,7 +113,7 @@ def bygg_fraga(d):
     if d['klasser']:
         vals = ' '.join('wd:' + k for k in d['klasser'])
         delar.append(f'VALUES ?k {{ {vals} }}')
-        delar.append('?item wdt:P31 ?k .' if d.get('direkt') else '?item wdt:P31/wdt:P279* ?k .')
+        delar.append('?item wdt:P31 ?k .')
     if d.get('extra'):
         delar.append(d['extra'])
     delar.append('?item wikibase:sitelinks ?sl . FILTER(?sl >= %d)' % d['min_sl'])
@@ -146,6 +152,8 @@ def sparql(klient, fraga, log):
             return svar
         except Hamtningsfel as e:
             klient.senaste_sparql = time.time()
+            if 'JSONDecodeError' in str(e):  # svaret bröts mitt i: frågan tog för lång tid, och om försök hjälper inte
+                raise Hamtningsfel('JSONDecodeError', 'frågan tog troligen över 60 s hos Wikidata; gör den lättare') from e
             log(f'  fråga misslyckades ({e}); försök {forsok} av {MAX_SPARQL_FORSOK}')
             if forsok == MAX_SPARQL_FORSOK:
                 raise
