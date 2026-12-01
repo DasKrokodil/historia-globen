@@ -1183,5 +1183,6 @@
   "review.subject.Platsen på månen": "Ort auf dem Mond",
   "sources.spacePlace": "Ort auf dem Mond: {name} ({title})",
   "sources.moonMap": "Die Karte in der Mondansicht",
-  "space.eventWhen": "Das Ereignis: {when}"
+  "space.eventWhen": "Das Ereignis: {when}",
+  "jump.onThisDay": "Heute in der Geschichte – {date}: {count} Ereignisse"
 }

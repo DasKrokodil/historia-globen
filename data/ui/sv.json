@@ -1027,5 +1027,6 @@
   "space.type.landing-site": "Landningsplats",
   "sources.spacePlace": "Platsen på månen: {name} ({title})",
   "sources.moonMap": "Månkartan i månvyn",
-  "space.eventWhen": "Händelsen: {when}"
+  "space.eventWhen": "Händelsen: {when}",
+  "jump.onThisDay": "Idag i historien – {date}: {count} händelser"
 }

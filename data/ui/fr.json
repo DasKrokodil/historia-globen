@@ -1183,5 +1183,6 @@
   "review.subject.Platsen på månen": "Site sur la Lune",
   "sources.spacePlace": "Site sur la Lune : {name} ({title})",
   "sources.moonMap": "La carte de la vue de la Lune",
-  "space.eventWhen": "L’événement : {when}"
+  "space.eventWhen": "L’événement : {when}",
+  "jump.onThisDay": "Ce jour dans l’histoire – {date} : {count} événements"
 }

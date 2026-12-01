@@ -1183,5 +1183,6 @@
   "review.subject.Platsen på månen": "Site on the Moon",
   "sources.spacePlace": "Site on the Moon: {name} ({title})",
   "sources.moonMap": "The map in the Moon view",
-  "space.eventWhen": "The event: {when}"
+  "space.eventWhen": "The event: {when}",
+  "jump.onThisDay": "On this day – {date}: {count} events"
 }

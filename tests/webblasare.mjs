@@ -48,6 +48,7 @@ import { list, urval, bredder, ALLTID } from './urval.mjs';
 import { skapaAbortWatch, ABORTED_FETCH, textifyConsoleErrors } from './avbrutna-hamtningar.mjs';
 import { kontrast, blanda } from './farg-berakning.mjs';
 import { provaTraffytor } from './traffytor.mjs';
+import { selectEventsForMonthDay } from '../js/date-events.js';
 
 const require = createRequire(import.meta.url);
 const playwright = require('playwright');
@@ -1635,6 +1636,38 @@ async function run(browser, vp) {
     }
     return { tp, tctx, errs };
   };
+  await check('Idag i historien: säkra årsdagar och hopp till faktarutan (#489)', async () => {
+    const events = JSON.parse(fs.readFileSync(new URL('../data/events.json', import.meta.url))).events.filter(e => e.review !== 'draft');
+    const days = [...new Set(events.map(e => /^(\d{4})-(\d{2}-\d{2})/.exec(e.edtf ?? '')?.[2]).filter(Boolean))];
+    const day = days.find(d => selectEventsForMonthDay(d, events, 2026).length > 1);
+    if (!day) throw new Error('testunderlaget saknar flera säkra årsdagar');
+    const expected = selectEventsForMonthDay(day, events, 2026);
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.clock.setFixedTime(new Date(`2026-${day}T12:00:00Z`));
+      await tp.goto(BASE, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      if (!await tp.locator('#btn-help').isVisible()) await tp.locator(await tp.locator('#more-toggle').isVisible() ? '#more-toggle' : '#btn-more').click();
+      await tp.locator('#btn-help').click();
+      const section = tp.locator('[data-today-history]');
+      await section.waitFor({ state: 'visible', timeout: T.step });
+      const text = await section.locator('summary').innerText();
+      if (!text.includes('Idag i historien') || !text.includes(String(expected.length)) || text.includes('jump.onThisDay')) throw new Error(`fel rubrik: ${text}`);
+      await section.locator('summary').focus();
+      await tp.keyboard.press('Enter');
+      const ids = await section.locator('button').evaluateAll(bs => bs.map(b => b.dataset.id));
+      if (JSON.stringify(ids) !== JSON.stringify(expected.map(e => e.id))) throw new Error('årsdagarna är inte rätt urval i årsordning');
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll');
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-idag-i-historien.png`) });
+      await section.locator('button').first().click();
+      await tp.locator('#help').waitFor({ state: 'hidden' });
+      await tp.waitForFunction(year => Number(document.querySelector('#track').getAttribute('aria-valuenow')) === year, expected[0].start, { timeout: T.step });
+      await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
+      if (!(await tp.locator('#detail').innerText()).includes(expected[0].title.sv)) throw new Error('fel faktaruta');
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `${expected.length} årsdagar, tangentbord, årshopp och rätt faktaruta`;
+    } finally { await tctx.close(); }
+  });
   // Mäter vad som ligger överst mitt på elementet och trycker sedan med pekning; felet säger vad som täckte.
   const tapReal = async (pg, selector, what) => {
     const cover = await pg.evaluate(sel => {
