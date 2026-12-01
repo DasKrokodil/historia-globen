@@ -34,6 +34,29 @@ def rejects(fixture, expected):
 
 rejects(FIXTURE, "obligatoriska fältet 'title' saknas")
 rejects(EVIDENCE_FIXTURE, "evidence.date använder källan cliopatria, som saknas i händelsens sources")
+
+# Resetecken (#2598): mode är frivilligt och första versionen tillåter bara källbelagt skepp.
+with tempfile.TemporaryDirectory() as tmp:
+    site = Path(tmp) / 'dist'
+    shutil.copytree(DIST, site)
+    route_path = site / 'data' / 'routes' / 'columbus.json'
+    original = json.loads(route_path.read_text(encoding='utf-8'))
+
+    doc = copy.deepcopy(original)
+    legs = doc['routes'][0]['legs']
+    legs[0]['mode'] = 'ship'
+    legs[1]['mode'] = 'camel'
+    route_path.write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')
+    result = subprocess.run(
+        [sys.executable, '-I', 'scripts/validate-site.py', str(site)],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+    )
+    if result.returncode == 0 or "'camel' finns inte i enum" not in result.stderr \
+            or "'ship' finns inte i enum" in result.stderr:
+        raise SystemExit(f'ruttens mode "ship" ska godkännas och okänt värde underkännas:\n{result.stderr}')
+
 # Bildlager (#1325): exempelfilen övar hela formatet (grund, vektor, bounds), som riktig data ännu inte gör.
 # Den ska godkännas, och varje avsiktligt fel ska underkännas av rätt skäl.
 IMAGE_FIXTURE = ROOT / 'tests' / 'fixtures' / 'bildlager-exempel.json'
@@ -122,5 +145,6 @@ with tempfile.TemporaryDirectory() as tmp:
         if expected not in result.stderr:
             raise SystemExit(f'Ortnamn, {name}: underkändes av fel skäl:\n{result.stderr}')
 
-print(f'validate-schema-test: ok (saknad title och ogiltig evidence underkänns; bildlagrets exempel godkänns och {len(cases)} avsiktliga fel underkänns; '
+print(f'validate-schema-test: ok (saknad title och ogiltig evidence underkänns; ruttens mode ship godkänns och okänt värde underkänns; '
+      f'bildlagrets exempel godkänns och {len(cases)} avsiktliga fel underkänns; '
       f'{len(ortnamn_cases())} fel i ortnamnen underkänns)')
