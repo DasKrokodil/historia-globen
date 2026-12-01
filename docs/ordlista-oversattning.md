@@ -92,6 +92,8 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 | Föregående stopp / Nästa stopp (resa, #1380) | Previous stop / Next stop (de: *Vorherige Station* / *Nächste Station*) | Parada anterior / Parada siguiente | Étape précédente / Étape suivante |
 | Historia-globen (produktnamnet) | Historia-globen | Historia-globen | Historia-globen |
 
+**Rikenas kartkort (#2574):** använd *kartdata* för årsspannet i Cliopatrias gränsdata (*map data*, *Kartendaten*, *datos cartográficos*, *données cartographiques*). Hjälptexten använder artigt tilltal: *Tryck på ett rike för att läsa mer* / *Select an empire to learn more* / *Wählen Sie ein Reich aus, um mehr zu erfahren* / *Pulse un imperio para obtener más información* / *Sélectionnez un empire pour en savoir plus*.
+
 **Ordval enligt #1140 (beslut 2026-11-11, [2026-11-11-ordval-1140](beslut/2026-11-11-ordval-1140.md)).** Tyska kolumnen står här eftersom tabellen saknar den: menyn *Suchen und folgen*, läget *folgen* (etikett *Sie folgen*), *Überblick* (vy), *Entdeckungsreisen* (vy och lager), *Wussten Sie?* (kortet och teckenförklaringen). Reglerna:
 
 - **"Fokus" finns inte i gränssnittet.** Menyn heter Sök och följ, läget heter "följer" (verbet från knappen), och texterna säger "när du följer en händelse". Engelska "Focus"/"focus mode", tyska "Fokus"/"Fokusmodus", spanska "Enfoque"/"modo Enfoque" och franska "Focus"/"mode Focus" används inte längre. Filnamn, funktionsnamn, `f=` i adressen och data-attribut får behålla `focus`.

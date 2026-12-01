@@ -42,7 +42,7 @@ export function entry(app) {
     },
     // Rikets faktaruta visas när man börjar följa det (#170)
     start: f => { app.showEmpireFacts(f.id); },
-    facts: { has: f => !!group(f.id)?.hasFacts, show: f => app.showEmpireFacts(f.id) },
+    facts: { has: f => !!group(f.id)?.file, show: f => app.showEmpireFacts(f.id) },
     menu: () => [
       { title: 'Riken', note: ui('focus.note.empires'), items: data.empireGroups.filter(g => !g.vanished).map(g =>
         ({ key: `empire:${g.id}`, label: t(g.name), terms: empireTerms(g), sub: [areaKindWord(g.areaKind), mapData(g)].filter(Boolean).join(' · '), color: g.color, symbol: g.areaKind ? null : symbolUrl(g), from: g.from, to: g.to })) }, // typordet för ett område som inte är en stat (#1300)
