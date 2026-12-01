@@ -60,10 +60,9 @@ export function showPlaceCard(app, place, events, { follow = true, note = '', fo
   const empires = periods.length ? { title: ui('place.empires', { count: rows.filter(r => r.kind === 'empire').length }),
     note: [ui('place.empiresNote'), ...(follow ? [ui('place.followLeaves')] : [])].join(' '), follow: ui('place.followEmpireShort'), rows: periods } : null;
   app.store.setSelected(null);
-  // Fast rad om vad kortet visar (#1260) och tillståndsraden för året som visas (bara i Fokus; i en tur styr steget året)
+  // Tillståndsraden gäller året i Fokus. I en tur styr steget året.
   const countryCard = place.type === 'country';
-  const today = placeTodayLine(place, rows.some(r => r.kind === 'empire'));
-  panel.showSelection({ label: ui('place.label'), name: place.name, lead: placeLead(place), today, state: follow ? panel.placeState ?? '' : '', emblems: place.emblems,
+  panel.showSelection({ label: ui('place.label'), name: place.name, lead: placeLead(place), state: follow ? panel.placeState ?? '' : '', emblems: place.emblems,
     placeId: place.id, countryCard, onGlossary: countryCard ? panel.onGlossary : null,
     intro: place.intro, introNotes: place.introNotes, mapNote: ui('place.mapContext'),
     // Visa i Platt karta (#1161): byter vy och ramar in platsen; knappen finns när main.js har kopplat återanropet
@@ -76,16 +75,6 @@ export function showPlaceCard(app, place, events, { follow = true, note = '', fo
   app.surfaces.opened('place-card'); // Samtidigt-panelen stängs, i bred skärm också (#1865): kortet och listan delar plats
   $('app').classList.add('has-detail');
   app.region?.refreshButton?.(follow ? place : null); // kortet syns nu: knappens text räknas om på det som täcker kartan (#1692)
-}
-
-/**
- * Den fasta raden på ett landkort (#1260): "Det här är dagens Sverige. Rikena visar var området hörde hemma då." Bara för en plats av
- * typen land; andra meningen bara när kortet har riken att visa (hasEmpires), annars pekar den på en lista som inte finns. Tom för
- * andra platstyper. Texten är gränssnittstext på alla fem språk (place.today, place.todayEmpires); landets namn ur platsen.
- */
-export function placeTodayLine(place, hasEmpires, tx = t, tui = ui) {
-  if (place?.type !== 'country') return '';
-  return [tui('place.today', { name: tx(place.name) }), hasEmpires ? tui('place.todayEmpires') : ''].filter(Boolean).join(' ');
 }
 
 /**

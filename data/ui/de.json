@@ -387,6 +387,7 @@
   "place.types.landskap": "Landschaften",
   "place.typeOf": "{type} {of}",
   "place.borderNote": "Die Linie auf der Karte zeigt die heutige Grenze, nicht die damalige.",
+  "place.sample": "Es ist eine Auswahl, keine vollständige Geschichte.",
   "place.mapContext": "Grenze, Küste und Ortsnamen von heute.",
   "place.eventsWithin": ["{count} Ereignis innerhalb der heutigen Grenze", "{count} Ereignisse innerhalb der heutigen Grenze"],
   "place.filters": "Alle Ereignisse innerhalb der Grenze werden unabhängig von Ihrer Kategorienwahl angezeigt.",
