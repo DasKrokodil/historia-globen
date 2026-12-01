@@ -90,6 +90,7 @@ export class FunFacts {
     this.enabled = true; // fun facts är ett eget lager som kan slås av
     this.onArcs = () => {};
     this.onSelect = () => {}; // öppnar hela faktarutan ("Läs mer")
+    this.onReveal = () => {}; // stänger faktarutan när fliken trycks medan rutan täcker kortet
     this.onSources = () => {};
     this.onNew = () => {};
     this._announcedKey = '';
@@ -121,7 +122,8 @@ export class FunFacts {
     narrow.addEventListener('change', () => this._show());
     this.next.addEventListener('click', () => { this.index = (this.index + 1) % this.active.length; this._show(); });
     this.min.addEventListener('click', () => this.setMinimized(true));
-    this.tab.addEventListener('click', () => this.setMinimized(false));
+    // Står faktarutan öppen i bred skärm döljs kortet (#998); ett tryck på fliken stänger då rutan, så att kortet syns direkt
+    this.tab.addEventListener('click', () => { this.setMinimized(false); if (this.detailOpen && !narrow.matches) this.onReveal(); });
     // I smal skärm klipps texten efter tre rader; ett tryck på den visar hela (#168)
     this.text.addEventListener('click', () => this.root.classList.toggle('ff-open'));
     // Kortets källor räknas fram i main.js (händelsernas källor laddas först när de behövs, #337)
