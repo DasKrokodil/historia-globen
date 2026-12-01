@@ -113,6 +113,7 @@ Gruppen Bilder (#195) listar varje bild på globen, inte bara de med `image.sour
 
 - Data får bara komma från källor med licensen CC0, CC BY, public domain eller GPL (för gränsdata). Inte CC BY-NC, inte "alla rättigheter förbehållna" och inte data med oklara villkor. Källor med NC-licens får däremot användas som länkade källor för fakta (årtal och plats), utan att text eller data kopieras (beslut 2026-10-29).
 - Undantag: historiska bildfiler får vara CC BY-SA och behåller sin egen licens.
+- Undantag: enskilda ljudfiler får vara CC BY-SA och behåller sin egen licens (beslut 2026-12-01, `docs/beslut/2026-12-01-ljudfiler-cc-by-sa.md`).
 - Nya datakällor läggs i `data/sources.json` och i README:ns licensavsnitt när de används.
 
 Licenskontroller som redan är gjorda står i respektive issue, till exempel GPlates (#51), ROAD (#50), OWTRAD och CLIWOC (#39) och Black Marble (#9).
