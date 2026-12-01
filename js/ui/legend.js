@@ -327,6 +327,43 @@ export class ReligionLegend {
   }
 }
 
+/** Välj ett rike när flera kartområden överlappar vid samma punkt. */
+export class EmpireAreaPop {
+  constructor(pop) {
+    this.pop = pop;
+    this.items = [];
+    this.onChoose = () => {};
+    this.onClose = () => {};
+    pop.addEventListener('click', e => {
+      if (e.target.closest('[data-close]')) { this.onClose(); return; }
+      const button = e.target.closest('[data-empire-choice]');
+      const item = button && this.items[Number(button.dataset.empireChoice)];
+      if (!item) return;
+      this.hide();
+      this.onChoose(item);
+    });
+  }
+
+  show(items, x, y) {
+    this.items = items;
+    this.pop.innerHTML = `<button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
+      <h3 class="rp-head">${esc(ui('empire.areaChoose'))}</h3>
+      <ul class="empire-area-choices">${items.map((item, i) => `<li><button type="button" class="empire-area-choice" data-empire-choice="${i}">
+        <span class="swatch" style="background:${esc(item.color)}"></span><span>${esc(item.label)}</span></button></li>`).join('')}</ul>`;
+    this.pop.hidden = false;
+    const host = this.pop.offsetParent?.getBoundingClientRect() ?? { left: 0, top: 0, width: innerWidth, height: innerHeight };
+    const w = this.pop.offsetWidth, h = this.pop.offsetHeight;
+    this.pop.style.left = `${Math.min(Math.max(8, x - host.left - w / 2), host.width - w - 8)}px`;
+    this.pop.style.top = `${Math.min(Math.max(8, y - host.top + 14), host.height - h - 8)}px`;
+    this.pop.querySelector('[data-empire-choice]')?.focus({ preventScroll: true });
+  }
+
+  hide() {
+    this.pop.hidden = true;
+    this.items = [];
+  }
+}
+
 /**
  * Rikesförklaringen (#437). Den delar placering, mobilformat och tangentbordsmönster med
  * ReligionLegend men visas bara när besökaren väljer "Vilket rike?" i Lager. Det gör att

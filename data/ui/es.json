@@ -387,6 +387,7 @@
   "place.types.landskap": "Provincias históricas",
   "place.typeOf": "{type} {of}",
   "place.borderNote": "La línea del mapa muestra la frontera actual, no la de aquella época.",
+  "place.sample": "Es una selección, no una historia completa.",
   "place.mapContext": "Frontera, costa y nombres de lugares, todos actuales.",
   "place.eventsWithin": ["{count} acontecimiento dentro de la frontera actual", "{count} acontecimientos dentro de la frontera actual"],
   "place.filters": "Se muestran todos los acontecimientos dentro de la frontera, sin importar las categorías que haya elegido.",
@@ -661,6 +662,11 @@
   "facts.lineage.predecessors": "Predecesores",
   "facts.lineage.successors": "Pasó a ser",
   "facts.mapNote": "Las fronteras del mapa proceden de {source} (datos del mapa {span}). Los datos del recuadro proceden de sus fuentes.",
+  "empire.areaChoose": "Elija un imperio",
+  "empire.areaHint": "Pulse un imperio para obtener más información",
+  "empire.mapData": "Datos cartográficos: {span}",
+  "empire.approxBoundary": "La frontera está representada de forma aproximada; fuente: Cliopatria.",
+  "empire.aboutSources": "Sobre las fuentes",
   "facts.influence.allegiance": "lealtad",
   "facts.influence.vassalage": "vasallo",
   "facts.influenceNote": "Las zonas con puntos dispersos y borde discontinuo estaban, según Cliopatria, sometidas al imperio sin formar parte de él: {list}.",
@@ -1182,5 +1188,6 @@
   "review.subject.Platsen på månen": "Lugar en la Luna",
   "sources.spacePlace": "Lugar en la Luna: {name} ({title})",
   "sources.moonMap": "El mapa de la vista de la Luna",
-  "space.eventWhen": "El acontecimiento: {when}"
+  "space.eventWhen": "El acontecimiento: {when}",
+  "jump.onThisDay": "Tal día como hoy – {date}: {count} acontecimientos"
 }

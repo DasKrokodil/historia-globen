@@ -387,6 +387,7 @@
   "place.types.landskap": "Provinces historiques",
   "place.typeOf": "{type} {of}",
   "place.borderNote": "La ligne sur la carte montre la frontière actuelle, et non celle de l’époque.",
+  "place.sample": "C’est une sélection, et non une histoire complète.",
   "place.mapContext": "Frontière, côte et noms de lieux : tous actuels.",
   "place.eventsWithin": ["{count} événement dans la frontière actuelle", "{count} événements dans la frontière actuelle"],
   "place.filters": "Tous les événements à l’intérieur de la frontière sont affichés, quelles que soient les catégories choisies.",
@@ -661,6 +662,11 @@
   "facts.lineage.predecessors": "Prédécesseurs",
   "facts.lineage.successors": "Est devenu",
   "facts.mapNote": "Les frontières de la carte proviennent de {source} (données cartographiques {span}). Les faits de l’encadré proviennent de ses sources.",
+  "empire.areaChoose": "Choisissez un empire",
+  "empire.areaHint": "Sélectionnez un empire pour en savoir plus",
+  "empire.mapData": "Données cartographiques : {span}",
+  "empire.approxBoundary": "La frontière est approximative ; source : Cliopatria.",
+  "empire.aboutSources": "À propos des sources",
   "facts.influence.allegiance": "allégeance",
   "facts.influence.vassalage": "vassal",
   "facts.influenceNote": "Les zones légèrement pointillées à bord tireté étaient, selon Cliopatria, soumises à l’empire sans en faire partie : {list}.",
@@ -1182,5 +1188,6 @@
   "review.subject.Platsen på månen": "Site sur la Lune",
   "sources.spacePlace": "Site sur la Lune : {name} ({title})",
   "sources.moonMap": "La carte de la vue de la Lune",
-  "space.eventWhen": "L’événement : {when}"
+  "space.eventWhen": "L’événement : {when}",
+  "jump.onThisDay": "Ce jour dans l’histoire – {date} : {count} événements"
 }

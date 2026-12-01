@@ -18,7 +18,7 @@ test('länderna kommer ur platsernas periods: Sverige, Norge (Sverige-Norge), Fi
   assert.deepEqual(ids('kalmarunionen'), ['sverige', 'danmark', 'norge', 'finland', 'island']);
   assert.deepEqual(ids('ryska-imperiet'), ['finland', 'estland', 'lettland', 'litauen', 'polen']);
   assert.deepEqual(ids('norgesvaldet'), ['norge', 'island']);
-  assert.deepEqual(ids('romarriket'), ['storbritannien', 'frankrike', 'belgien', 'nederlanderna', 'luxemburg', 'tyskland', 'osterrike', 'schweiz', 'ungern', 'italien', 'grekland', 'bosnien-och-hercegovina', 'serbien', 'spanien', 'portugal', 'slovenien', 'kroatien']);
+  assert.deepEqual(ids('romarriket'), ['storbritannien', 'frankrike', 'belgien', 'nederlanderna', 'luxemburg', 'tyskland', 'osterrike', 'schweiz', 'ungern', 'italien', 'grekland', 'bosnien-och-hercegovina', 'serbien', 'spanien', 'portugal', 'slovenien', 'kroatien', 'montenegro', 'nordmakedonien']);
   assert.deepEqual(ids('brittiska-imperiet'), ['storbritannien', 'irland', 'tyskland']);
   assert.deepEqual(ids('kungariket-england'), ['storbritannien', 'irland', 'frankrike']);
   assert.deepEqual(ids('kungariket-man'), ['irland']);
@@ -33,11 +33,11 @@ test('länderna kommer ur platsernas periods: Sverige, Norge (Sverige-Norge), Fi
   assert.deepEqual(ids('nazityskland'), ['belgien', 'nederlanderna', 'luxemburg', 'tyskland', 'osterrike', 'grekland', 'serbien', 'slovenien']);
   assert.deepEqual(ids('ostgoternas-rike'), ['osterrike', 'ungern', 'italien', 'bosnien-och-hercegovina', 'slovenien', 'kroatien']);
   assert.deepEqual(ids('kungariket-ungern'), ['osterrike', 'slovakien', 'ungern', 'serbien', 'kroatien']);
-  assert.deepEqual(ids('osterrike-ungern'), ['osterrike', 'tjeckien', 'slovakien', 'ungern', 'bosnien-och-hercegovina', 'serbien', 'slovenien', 'kroatien']);
+  assert.deepEqual(ids('osterrike-ungern'), ['osterrike', 'tjeckien', 'slovakien', 'ungern', 'bosnien-och-hercegovina', 'serbien', 'slovenien', 'kroatien', 'montenegro']);
   assert.deepEqual(ids('tjeckoslovakien'), ['tjeckien', 'slovakien']);
   assert.deepEqual(ids('slovakien'), ['slovakien']);
   assert.deepEqual(ids('ungern'), ['ungern']);
-  assert.deepEqual(ids('italien'), ['italien', 'grekland']);
+  assert.deepEqual(ids('italien'), ['italien', 'grekland', 'montenegro']);
   assert.deepEqual(ids('tjeckien'), ['tjeckien']);
   assert.deepEqual(ids('osterrike'), ['osterrike']);
   assert.deepEqual(ids('schweiz'), ['schweiz']);
@@ -55,12 +55,12 @@ test('länderna kommer ur platsernas periods: Sverige, Norge (Sverige-Norge), Fi
   assert.deepEqual(ids('kungariket-frankrike'), ['frankrike', 'luxemburg']);
   assert.deepEqual(ids('franska-kolonialvaldet'), ['frankrike', 'tyskland', 'italien', 'spanien', 'slovenien']);
   assert.deepEqual(ids('frankrike'), ['frankrike']);
-  assert.deepEqual(ids('osmanska-riket'), ['ungern', 'grekland', 'bosnien-och-hercegovina', 'serbien']);
+  assert.deepEqual(ids('osmanska-riket'), ['ungern', 'grekland', 'bosnien-och-hercegovina', 'serbien', 'montenegro', 'nordmakedonien']);
   assert.deepEqual(ids('grekland'), ['grekland']);
   assert.deepEqual(ids('bosnien-och-hercegovina'), ['bosnien-och-hercegovina']);
   assert.deepEqual(ids('kroatien'), ['kroatien']);
   assert.deepEqual(ids('slovenien'), ['slovenien']);
-  assert.deepEqual(ids('serbien'), ['serbien']);
+  assert.deepEqual(ids('serbien'), ['serbien', 'montenegro']);
   assert.deepEqual(ids('spanien'), ['spanien']);
   assert.deepEqual(ids('portugal'), ['portugal']);
   assert.deepEqual(ids('aztekriket'), [], 'ett rike som inget landskort nämner får ingen lista');

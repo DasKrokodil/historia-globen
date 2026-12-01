@@ -174,6 +174,7 @@ tools/riken.py        bygger rikesfilerna ur Cliopatria (kräver shapely >= 2.1 
 tools/cliopatria_ar.py Cliopatrias f.Kr.-år: -N läses som N f.Kr. och räknas om till astronomiska år, delas av riken.py, religioner.py och religioner_riken.py (#1989)
 tools/bild_hamta.py   hämtar metadata för en riktig bild (Wikimedia Commons, Library of Congress), bedömer licensen och bygger källpost och webp, med paus vid 429 (#2118, docs/bilder-riktiga.md)
 tools/bildkandidater.py föreslår fria bildkandidater till händelser utan bild, en fil per världsdel och period i data/utkast/bildkandidater/ (arbetsflödet bildkandidater.yml öppnar en pull request med förslag, #2119, #2183)
+tools/kalla_hamta.py  gemensam hämtning av källfakta med cache, batch-hämtning ur Wikidata och jämförelse mellan utkast och källa (#2631, #2630)
 tools/licens_commons.py en gemensam licensklassning för Commons som bild_hamta.py och bildkandidater.py delar (#2183)
 tools/faktakandidater.py föreslår händelser ur Wikidata till en täckningslucka eller ett land, i data/utkast/fakta/ (faktapipelinen; arbetsflödet faktakandidater.yml, #2583)
 tools/bildbatch.py    granskningslista per bildomgång i data/utkast/bildbatch/: kandidater, licens och flaggor, väljer aldrig bild (#2183)
@@ -362,3 +363,7 @@ För Sloveniens landskort kommer landgränsen mot Kroatien från [Cliopatria v0.
 Bildkällor till språk och skrift (#2462): [Narmerpaletten](https://commons.wikimedia.org/wiki/File:The_Narmer_Palette_(53250074700).jpg), foto Mustang Joe (CC0), och [meroitisk krukskärva](https://commons.wikimedia.org/wiki/File:Ostracon_meroitic.jpg), foto Udimu (CC BY-SA 3.0, alternativ licens enligt filsidan). Hela bilderna är inpassade till 800 × 600; den meroitiska bildens original är 600 × 617.
 
 På Kroatiens landskort används Natural Earth och de gemensamma [Cliopatria-gränserna](https://zenodo.org/records/23128623) mot Slovenien och längs Donau mot Serbien. [McClure med flera](https://doi.org/10.1371/journal.pone.0202807) har undersökt fettrester i dalmatiska lerkärl. De nya moderna händelserna bygger på Europeiska kommissionens uppgifter. De nya ortskoordinaterna kommer från GeoNames (CC BY 4.0). Adresser och licenser finns i källregistret.
+
+På Montenegros landskort kommer dateringen av stenredskapen vid Crvena Stijena från [Sonja Kačars studie](https://doi.org/10.2218/jls.9510). Både den och PLOS-studien med fyndplatsens koordinater är publicerade med CC BY. För övriga markörer används koordinater från GeoNames (CC BY 4.0) och Wikidata (CC0). Europeiska kommissionen är källa för självständigheten, EU-förhandlingarna och skolorna i Podgorica (CC BY 4.0).
+
+För Nordmakedoniens landskort kommer dateringen av träpålarna vid Ohridsjön från [Bolliger m.fl.](https://zenodo.org/records/7882159) (CC BY 4.0) och fyndplatsens läge från [Holguin m.fl.](https://eprints.whiterose.ac.uk/id/eprint/225136/) (CC BY). Kortets övriga nya händelser bygger på Wikidata (CC0) och Europeiska kommissionen (CC BY 4.0). GeoNames punkt för Skopje (CC BY 4.0) används för landsomfattande händelser och urvalet av rikesperioder.

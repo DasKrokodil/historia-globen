@@ -138,7 +138,11 @@ export class FlatMap {
     };
     canvas.addEventListener('pointerup', up);
     canvas.addEventListener('pointercancel', up);
-    canvas.addEventListener('pointerleave', () => { this._setHover(null); canvas.classList.remove('on-place'); });
+    canvas.addEventListener('pointerleave', () => {
+      this._setHover(null);
+      canvas.classList.remove('on-place', 'on-empire');
+      this.onEmpireHover?.(null);
+    });
 
     // Tangentbord när kartan har fokus: pilar panorerar, + och − zoomar, 0 återställer
     canvas.addEventListener('keydown', e => {
@@ -500,9 +504,14 @@ export class FlatMap {
   _hover(e) {
     if (e.pointerType !== 'mouse' || e.buttons) return;
     const at = this._local(e), hit = this._hitTest(at);
+    const ll = this._lonLat(at);
     this._setHover(hit?.id ?? null);
     // Handen över en plats med kort (#1161), när ingen markör ligger under pekaren
-    this.canvas.classList.toggle('on-place', !hit && !!this.placeAt?.(this._lonLat(at)));
+    const place = !hit && !!this.placeAt?.(ll);
+    const empire = !hit && !place && !!this.empireAt?.(ll);
+    this.canvas.classList.toggle('on-place', place);
+    this.canvas.classList.toggle('on-empire', empire);
+    this.onEmpireHover?.(empire ? { x: e.clientX, y: e.clientY } : null);
   }
 
   _setHover(id) {

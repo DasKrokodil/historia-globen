@@ -130,6 +130,7 @@
       "license": "CC BY",
       "sourceIds": [
         "geoadria-donau-kroatien-serbien",
+        "plos-crvena-stijena",
         "plos-loka-bivax",
         "plos-pokrovnik-mjolk",
         "sereno-2008-gobero"
@@ -242,7 +243,8 @@
         "commons-bild-ormhogen-i-ohio",
         "commons-bild-sexdagarskriget-i-kisangani",
         "commons-bild-sydney-harbour-bridge-invigs",
-        "commons-bild-trakiska-graven-i-kazanlak"
+        "commons-bild-trakiska-graven-i-kazanlak",
+        "holguin-ploca-micov-grad"
       ]
     },
     {
@@ -290,6 +292,7 @@
         "bebber-2022-copper",
         "benjamin-2020-murujuga",
         "bergfeldt-2024-patogener",
+        "bolliger-ploca-micov-grad",
         "boualam-2021-malaria-europa",
         "bouzouggar-2018-aterian",
         "brielle-2023-swahili",
@@ -320,20 +323,27 @@
         "depaermentier-2026-hirs-polen",
         "dunbar-2017-oruanui",
         "eu-bosnien-grans-2026",
+        "eu-konik-skolor",
         "eu-kroatien-euro",
         "eu-kroatien-prevlaka",
         "eu-ljubljana-2016",
+        "eu-nordmakedonien-utvidgning",
         "eu-nova-gorica-2025",
         "eu-novi-sad-2022",
         "eu-rijeka-2020",
         "eu-slovenien-euro",
+        "eu-utvidgning-montenegro",
         "fregel-2019-kanarieoarna",
         "fuller-2021-pearl-millet",
+        "geonames-kotor",
         "geonames-ljubljana",
         "geonames-loka",
         "geonames-nova-gorica",
+        "geonames-podgorica",
         "geonames-pokrovnik",
         "geonames-rijeka",
+        "geonames-risan",
+        "geonames-skopje",
         "geonames-zagreb",
         "gowan-2019-paleomist-data",
         "gowan-2021-paleomist",
@@ -347,6 +357,7 @@
         "herrscher-2024-sigatoka",
         "hutchinson-2019-white-river-ash",
         "inskip-2015-great-chesterford",
+        "kacar-crvena-stijena",
         "kavanagh-2026-budj-bim",
         "kinaston-2014-uripiv",
         "librado-2021-horses",
@@ -455,6 +466,8 @@
     {
       "license": "CC BY-NC 4.0 (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "aes-artemyeva-2024-dzhochi-khasar",
+        "aes-kradin-2024-khirkhira",
         "gnecchi-ruscone-2022-avarer",
         "pmc-cerezo-roman-2026-hora",
         "pmc-shaw-2020-waim"
@@ -920,6 +933,7 @@
         "wp-1789-sydney-smallpox",
         "wp-1791-slave-rebellion",
         "wp-1815-tambora",
+        "wp-1868-aboriginal-cricket-tour",
         "wp-1872-scotland-v-england",
         "wp-1883-krakatoa",
         "wp-1886-eruption-of-mount-tarawera",
@@ -1074,6 +1088,7 @@
         "wp-anglo-zulu-war",
         "wp-angolan-civil-war",
         "wp-aniakchak",
+        "wp-annadale-shimla",
         "wp-annexation-of-crimea",
         "wp-anno-domini",
         "wp-annual",
@@ -1104,6 +1119,7 @@
         "wp-arab-spring",
         "wp-arago-cave",
         "wp-aral-sea",
+        "wp-aramoho",
         "wp-arawa",
         "wp-arbed",
         "wp-archaeology-of-igbo-ukwu",
@@ -1169,9 +1185,11 @@
         "wp-avignon-papacy",
         "wp-axum",
         "wp-ayacucho",
+        "wp-ayutthaya-historical-park",
         "wp-ayutthaya-kingdom",
         "wp-azerbaijan-democratic-republic",
         "wp-aztec-empire",
+        "wp-azuchi-castle",
         "wp-azul",
         "wp-ba-dinh-square",
         "wp-bab",
@@ -1206,6 +1224,7 @@
         "wp-barbarossa",
         "wp-barbegal-aqueduct-and-mills",
         "wp-bartolomeu-dias",
+        "wp-basavakalyan",
         "wp-basel",
         "wp-basic-law-germany",
         "wp-basilica-of-saint-denis",
@@ -1264,6 +1283,7 @@
         "wp-battle-of-savar",
         "wp-battle-of-stiklestad",
         "wp-battle-of-suez",
+        "wp-battle-of-the-blues-colombo",
         "wp-battle-of-the-golden-spurs",
         "wp-battle-of-the-teutoburg-forest",
         "wp-battle-of-the-zab",
@@ -1342,6 +1362,7 @@
         "wp-botai-culture",
         "wp-botany-bay",
         "wp-bougainville-conflict",
+        "wp-boukar-djillakh-faye",
         "wp-boxer-protocol",
         "wp-boxer-rebellion",
         "wp-boyaca",
@@ -1403,6 +1424,7 @@
         "wp-cairo",
         "wp-cajamarca-1532",
         "wp-calculus",
+        "wp-calcutta-polo-club",
         "wp-caledon-bay",
         "wp-caledon-bay-crisis",
         "wp-california-gold-rush",
@@ -1470,6 +1492,7 @@
         "wp-charax-spasinu",
         "wp-chariot-burial",
         "wp-charles-bridge",
+        "wp-charles-monro",
         "wp-charles-university",
         "wp-charles-xii",
         "wp-charter-77",
@@ -1516,7 +1539,9 @@
         "wp-christianization-scandinavia",
         "wp-chu-han-contention",
         "wp-chu-state",
+        "wp-chuiwan",
         "wp-chungju-1592",
+        "wp-chunkey",
         "wp-church-of-christ-lds",
         "wp-cipher",
         "wp-cites",
@@ -1611,6 +1636,9 @@
         "wp-covid-19-pandemic",
         "wp-cretan-hieroglyphs",
         "wp-crete-a-pierrot",
+        "wp-cricket-in-india",
+        "wp-cricket-in-japan",
+        "wp-cricket-in-south-africa",
         "wp-crimean-karaites",
         "wp-crisis-third-century",
         "wp-croatian-war-of-independence",
@@ -1638,8 +1666,10 @@
         "wp-czechoslovak-declaration-of-independence",
         "wp-czechoslovakia",
         "wp-dabous-giraffes",
+        "wp-dagshai",
         "wp-dal-riata",
         "wp-dalit-buddhist-movement",
+        "wp-dambe",
         "wp-dan-no-ura",
         "wp-dandi",
         "wp-danger-cave",
@@ -1675,6 +1705,7 @@
         "wp-dhaka",
         "wp-dhar-tichitt",
         "wp-dhauli",
+        "wp-diakhao",
         "wp-diamond-sutra",
         "wp-diepkloof",
         "wp-diet-of-porvoo",
@@ -1718,6 +1749,7 @@
         "wp-dunhuang",
         "wp-dunloe-ogham-stones",
         "wp-dunmores-proclamation",
+        "wp-durand-cup",
         "wp-durrani-empire",
         "wp-durrani-indian-campaign",
         "wp-dust-bowl",
@@ -1775,6 +1807,7 @@
         "wp-elephant-bird",
         "wp-ellen-johnson-sirleaf",
         "wp-ellis-island",
+        "wp-elmina",
         "wp-elqui-river",
         "wp-elshanka-culture",
         "wp-emancipation-proclamation",
@@ -1853,6 +1886,7 @@
         "wp-fa-hien-cave",
         "wp-faiyum-oasis",
         "wp-falefa",
+        "wp-falkland-palace-royal-tennis-club",
         "wp-fall-of-constantinople",
         "wp-fall-of-kabul-2021",
         "wp-fall-of-saigon",
@@ -2100,6 +2134,7 @@
         "wp-gadebusch",
         "wp-gaelic-athletic-association",
         "wp-gaius-suetonius-paulinus",
+        "wp-galle-face-green",
         "wp-gallic-wars",
         "wp-gallipoli",
         "wp-gambier-islands",
@@ -2111,6 +2146,7 @@
         "wp-garamantes",
         "wp-gardar-greenland",
         "wp-garima-gospels",
+        "wp-garrison-savannah",
         "wp-garuda",
         "wp-gastarbeiter",
         "wp-gautama-buddha",
@@ -2136,6 +2172,7 @@
         "wp-german-surrender",
         "wp-germans-of-hungary",
         "wp-germany-switzerland-border",
+        "wp-gerrit-van-wuysthoff",
         "wp-gettysburg",
         "wp-ggantija",
         "wp-ghana-empire",
@@ -2210,9 +2247,11 @@
         "wp-grote-mandrenke",
         "wp-guadalcanal",
         "wp-guaman-poma",
+        "wp-guangsheng-temple",
         "wp-guano-era",
         "wp-guide-for-the-perplexed",
         "wp-guila-naquitz-cave",
+        "wp-guildford",
         "wp-guiping",
         "wp-guitarrero-cave",
         "wp-gulag",
@@ -2286,6 +2325,7 @@
         "wp-hemming-of-denmark",
         "wp-henan-famine-1942",
         "wp-henderson-island",
+        "wp-henley-bridge",
         "wp-henrik-kauffmann",
         "wp-henry-ii-duke-of-austria",
         "wp-heraldry-of-castile",
@@ -2295,9 +2335,11 @@
         "wp-hideki-yukawa",
         "wp-hierakonpolis",
         "wp-high-authority-ecsc",
+        "wp-highfield-sheffield",
         "wp-hiiumaa",
         "wp-hijrah",
         "wp-hill-of-crosses",
+        "wp-hillsborough-north-carolina",
         "wp-himyarite-kingdom",
         "wp-hinduism",
         "wp-hinduism-nepal",
@@ -2309,7 +2351,11 @@
         "wp-history-isle-of-man",
         "wp-history-of-alexandria",
         "wp-history-of-chocolate",
+        "wp-history-of-cricket-in-india-to-1918",
+        "wp-history-of-cricket-in-the-west-indies-to-1918",
+        "wp-history-of-cricket-to-1725",
         "wp-history-of-fiji",
+        "wp-history-of-golf",
         "wp-history-of-greenland",
         "wp-history-of-guam",
         "wp-history-of-hawaii",
@@ -2325,6 +2371,8 @@
         "wp-history-of-penicillin",
         "wp-history-of-riga",
         "wp-history-of-skiing",
+        "wp-history-of-sport",
+        "wp-history-of-surfing",
         "wp-history-of-sweden-800-1521",
         "wp-history-of-the-jews-in-cologne",
         "wp-history-of-the-jews-in-france",
@@ -2369,6 +2417,7 @@
         "wp-hubbles-law",
         "wp-hudiksvall",
         "wp-hudson-volcano",
+        "wp-hugh-clapperton",
         "wp-huldrych-zwingli",
         "wp-human-zoo",
         "wp-humboldt",
@@ -2456,6 +2505,7 @@
         "wp-israeli-declaration-independence",
         "wp-issyk-kurgan",
         "wp-istanbul",
+        "wp-it-virginia-tacci",
         "wp-italian-east-africa",
         "wp-italian-eritrea",
         "wp-italian-invasion-of-albania",
@@ -2466,6 +2516,7 @@
         "wp-izapa",
         "wp-izmir",
         "wp-ja-kogyoku",
+        "wp-ja-oda-nobunaga",
         "wp-ja-sumo",
         "wp-jabal-al-nour",
         "wp-jagiellonian-university",
@@ -2478,6 +2529,7 @@
         "wp-jantar-mantar-jaipur",
         "wp-january-events",
         "wp-japanese-surrender",
+        "wp-jean-de-brebeuf",
         "wp-jebel-sahaba",
         "wp-jeitun",
         "wp-jelgava",
@@ -2497,6 +2549,8 @@
         "wp-john-calvin",
         "wp-john-hawkins",
         "wp-john-i-of-trebizond",
+        "wp-john-lawson-explorer",
+        "wp-johnny-mullagh",
         "wp-jokkmokk",
         "wp-jon-arason",
         "wp-jorasanko-thakur-bari",
@@ -2539,6 +2593,7 @@
         "wp-kanem-historical-region",
         "wp-kanem-region",
         "wp-kangaroo-island",
+        "wp-kano-city",
         "wp-kaohsiung",
         "wp-kara-khanid-khanate",
         "wp-karachi",
@@ -2558,7 +2613,9 @@
         "wp-kepaniwai",
         "wp-kerma-culture",
         "wp-kernave",
+        "wp-khafajah",
         "wp-khalsa",
+        "wp-khambhat",
         "wp-khanate-of-bukhara",
         "wp-khanate-of-kazan",
         "wp-khanate-of-khiva",
@@ -2611,10 +2668,12 @@
         "wp-kingdom-of-strathclyde",
         "wp-kingdom-of-sussex",
         "wp-kingdom-of-the-isles",
+        "wp-kingdom-of-wuli",
         "wp-kingdom-of-yemen",
         "wp-kinich-yax-kuk-mo",
         "wp-kinshasa",
         "wp-kintampo-culture",
+        "wp-kiplingcotes-derby",
         "wp-kirikongo",
         "wp-kiruna",
         "wp-kisalian-graves",
@@ -2624,6 +2683,7 @@
         "wp-koan",
         "wp-kokino",
         "wp-kokoda-campaign",
+        "wp-kolaba-fort",
         "wp-komaki-nagakute",
         "wp-konark-sun-temple",
         "wp-kongo",
@@ -2650,6 +2710,7 @@
         "wp-ku-leuven",
         "wp-kuahuqiao",
         "wp-kuk-swamp",
+        "wp-kukawa",
         "wp-kukuliskiai",
         "wp-kulubnarti",
         "wp-kumasi",
@@ -2679,6 +2740,7 @@
         "wp-la-tene-culture",
         "wp-laacher-see",
         "wp-laas-geel",
+        "wp-lacrosse",
         "wp-lady-of-cao",
         "wp-lagny-sur-marne",
         "wp-lagos-portugal",
@@ -2698,6 +2760,7 @@
         "wp-lake-rotoma",
         "wp-lake-turkana",
         "wp-lake-victoria",
+        "wp-lake-wallace",
         "wp-laki",
         "wp-lakshmibai",
         "wp-lalibela",
@@ -2754,6 +2817,7 @@
         "wp-leif-erikson",
         "wp-leinster-house",
         "wp-leipzig-1813",
+        "wp-leith-links",
         "wp-lendbreen",
         "wp-let-them-eat-cake",
         "wp-letters-of-gediminas",
@@ -2832,6 +2896,7 @@
         "wp-maimonides",
         "wp-maipu",
         "wp-maize",
+        "wp-majapahit",
         "wp-maji-maji-rebellion",
         "wp-major-rock-edicts",
         "wp-makuria",
@@ -2842,6 +2907,7 @@
         "wp-malindi",
         "wp-mamluk-dynasty-delhi",
         "wp-mana-skeleton",
+        "wp-manasollasa",
         "wp-mangareva",
         "wp-manila-galleon",
         "wp-manora-island",
@@ -3044,6 +3110,7 @@
         "wp-nearchus",
         "wp-nebra-sky-disc",
         "wp-ned-maddrell",
+        "wp-nelson-college",
         "wp-nelson-mandela",
         "wp-neo-assyrian-empire",
         "wp-neo-babylonian-empire",
@@ -3072,6 +3139,7 @@
         "wp-nineteenth-amendment",
         "wp-ninety-five-theses",
         "wp-nintendo",
+        "wp-nippur",
         "wp-niuheliang",
         "wp-niutao",
         "wp-nizamiyya-baghdad",
@@ -3192,6 +3260,7 @@
         "wp-pakal",
         "wp-pakistan",
         "wp-palais-de-chaillot",
+        "wp-palio-di-siena",
         "wp-palmares",
         "wp-palmyra-tariff",
         "wp-paloma-peru",
@@ -3343,6 +3412,7 @@
         "wp-quarantine",
         "wp-quebec-city",
         "wp-quechua-language",
+        "wp-quidi-vidi-lake",
         "wp-quilotoa",
         "wp-quirigua",
         "wp-qumran-caves",
@@ -3364,6 +3434,7 @@
         "wp-ravenna",
         "wp-real-alto",
         "wp-real-felipe",
+        "wp-real-tennis",
         "wp-rebellion-tupac-amaru-ii",
         "wp-red-cliffs",
         "wp-red-rock-pass-idaho",
@@ -3435,10 +3506,13 @@
         "wp-royal-national-park",
         "wp-royal-prussia",
         "wp-royal-road",
+        "wp-royal-st-johns-regatta",
         "wp-rozvi-empire",
+        "wp-ru-chingisov-kamen",
         "wp-ru-istorija-primorskogo-kraja",
         "wp-ru-juzhnyj-olenij-ostrov",
         "wp-ru-osipovskaja-kultura",
+        "wp-ru-priargunsk",
         "wp-ru-shigirskij-idol",
         "wp-ru-sibirskij-neolit",
         "wp-ruanda-urundi",
@@ -3446,6 +3520,7 @@
         "wp-ruben-dario",
         "wp-rubiks-cube",
         "wp-rudna-glava",
+        "wp-rugby-union-in-new-zealand",
         "wp-ruins-of-gedi",
         "wp-rumbula-massacre",
         "wp-rundale-palace",
@@ -3477,6 +3552,7 @@
         "wp-saimaa",
         "wp-saint-boniface",
         "wp-saint-domingue-expedition",
+        "wp-sainte-marie-among-the-hurons",
         "wp-sajos",
         "wp-sakoku",
         "wp-saladoid",
@@ -3508,6 +3584,7 @@
         "wp-sarai",
         "wp-sarajevo-assassination",
         "wp-saratoga",
+        "wp-saratoga-race-course",
         "wp-sarazm",
         "wp-sardis",
         "wp-sarek-national-park",
@@ -3540,6 +3617,7 @@
         "wp-seleucid-mauryan-war",
         "wp-semliki-harpoon",
         "wp-semliki-river",
+        "wp-senegalese-wrestling",
         "wp-senegambian-stone-circles",
         "wp-sennar",
         "wp-sens",
@@ -3556,10 +3634,12 @@
         "wp-seuna-dynasty",
         "wp-seven-years-war",
         "wp-shakespeare",
+        "wp-shakori-people",
         "wp-shang-dynasty",
         "wp-shangdu",
         "wp-shanghai",
         "wp-shanghai-1861",
+        "wp-sheffield-fc",
         "wp-shen-kuo",
         "wp-shigir-idol",
         "wp-shimbra-kure",
@@ -3567,6 +3647,7 @@
         "wp-shiraz",
         "wp-shrewsbury",
         "wp-shulgan-tash-cave",
+        "wp-shulgi",
         "wp-shunga-empire",
         "wp-shuowen-jiezi",
         "wp-shwezigon-pagoda",
@@ -3612,12 +3693,15 @@
         "wp-sikh-empire",
         "wp-sikhism",
         "wp-silbo-gomero",
+        "wp-silchar",
         "wp-silk-road",
         "wp-silk-road-khotan",
         "wp-siloam-tunnel",
         "wp-silphium",
+        "wp-simon-de-la-loubere",
         "wp-simon-kimbangu",
         "wp-sinagua",
+        "wp-singapore-cricket-club",
         "wp-singing-revolution",
         "wp-sinking-of-the-rainbow-warrior",
         "wp-sino-roman-relations",
@@ -3683,11 +3767,13 @@
         "wp-spice-trade",
         "wp-spiennes",
         "wp-spirit-cave-thailand",
+        "wp-spiro-oklahoma",
         "wp-spis-castle",
         "wp-sputnik",
         "wp-ss-ideal-x",
         "wp-st-elizabeths-flood-1421",
         "wp-st-georges-night-uprising",
+        "wp-st-georges-park-cricket-ground",
         "wp-st-martins-cathedral-bratislava",
         "wp-st-mary-magdalenes-flood",
         "wp-st-marys-hospital-london",
@@ -3702,6 +3788,7 @@
         "wp-statute-of-westminster-adoption-act-1947",
         "wp-statutes-of-kilkenny",
         "wp-stavnsband",
+        "wp-stele-of-genghis-khan",
         "wp-stele-of-piye",
         "wp-stephen-i-of-hungary",
         "wp-stock-exchange-antwerp",
@@ -3976,6 +4063,7 @@
         "wp-taforalt",
         "wp-taga-castle",
         "wp-taghaza",
+        "wp-tahiti",
         "wp-tahrir-square",
         "wp-taiping-heavenly-kingdom",
         "wp-taiping-rebellion",
@@ -4030,6 +4118,8 @@
         "wp-tetzcoco",
         "wp-tevfik-esenc",
         "wp-texas-declaration",
+        "wp-the-boat-race",
+        "wp-the-boat-race-1829",
         "wp-the-communist-manifesto",
         "wp-the-night-watch",
         "wp-the-potato-eaters",
@@ -4124,6 +4214,7 @@
         "wp-trinity-college-dublin",
         "wp-tripitaka-koreana",
         "wp-tromso",
+        "wp-trowulan",
         "wp-truganini",
         "wp-truth-commission-peru",
         "wp-tsardom-of-russia",
@@ -4231,6 +4322,7 @@
         "wp-victorian-gold-rush",
         "wp-vienna-general-hospital",
         "wp-vienna-gesera",
+        "wp-vientiane",
         "wp-vietnam",
         "wp-vietnam-declaration-1945",
         "wp-vietnam-war",
@@ -4244,6 +4336,7 @@
         "wp-vilnius-university",
         "wp-vimose-inscriptions",
         "wp-vinca-culture",
+        "wp-virginia-tacci",
         "wp-visigoths",
         "wp-viti-levu",
         "wp-vitoria",
@@ -4328,6 +4421,7 @@
         "wp-wright",
         "wp-wuchang-uprising",
         "wp-wuhan",
+        "wp-wuli-district",
         "wp-wupatki",
         "wp-wurzburg",
         "wp-www",
@@ -4348,6 +4442,8 @@
         "wp-yellowstone",
         "wp-yemen-arab-republic",
         "wp-yinchuan",
+        "wp-yokohama",
+        "wp-yokohama-country-athletic-club",
         "wp-yom-kippur-war",
         "wp-younger-dryas",
         "wp-youngest-toba-eruption",
@@ -4362,6 +4458,8 @@
         "wp-zapotec-script",
         "wp-zara-yaqob",
         "wp-zemene-mesafint",
+        "wp-zh-chuiwan",
+        "wp-zh-shuishenmiao-bihua",
         "wp-zhang-heng",
         "wp-zhang-qian",
         "wp-zheng-he",
@@ -4503,6 +4601,7 @@
         "wd-frosostenen",
         "wd-funan",
         "wd-funj-sultanate",
+        "wd-galle-face-green",
         "wd-gallehushornen",
         "wd-galtstroms-bruk",
         "wd-garphyttan",
@@ -4671,6 +4770,18 @@
         "wd-peoples-socialist-republic-of-albania",
         "wd-portuguese-empire",
         "wd-prussia",
+        "wd-q11171809",
+        "wd-q1261206",
+        "wd-q1267418",
+        "wd-q1290184",
+        "wd-q1529083",
+        "wd-q157246",
+        "wd-q3097759",
+        "wd-q3329592",
+        "wd-q3364446",
+        "wd-q3364519",
+        "wd-q3503964",
+        "wd-q578179",
         "wd-qing-dynasty",
         "wd-raddningen-danska-judarna",
         "wd-radiostationen-i-grimeton",
@@ -4693,6 +4804,7 @@
         "wd-ronneby",
         "wd-ronneby-blodbad",
         "wd-ronneby-brunn",
+        "wd-royal-thomian",
         "wd-ruanda-urundi",
         "wd-rudbeckianska-gymnasiet",
         "wd-rundetarn",
@@ -4721,6 +4833,7 @@
         "wd-sigurdsristningen",
         "wd-sikatji-aljan",
         "wd-sindorskoje",
+        "wd-singapore-cricket-club",
         "wd-sistine-chapel-ceiling",
         "wd-skansen-hultet",
         "wd-skuleberget",
@@ -5067,7 +5180,11 @@
     {
       "license": "Public domain",
       "sourceIds": [
+        "banks-endeavour-journal",
+        "barbot-1732-guinea",
         "bourne-northmen-columbus-1906",
+        "britannica-1911-cattaro",
+        "clapperton-1828-narrative-band-2",
         "commons-bild-afghansk-marathiska-kriget",
         "commons-bild-akkos-fall-1291",
         "commons-bild-alexanders-dod",
@@ -5480,8 +5597,10 @@
         "cook-journal-wharton-1893",
         "cook-king-three-voyages-1821",
         "cook-voyage-south-pole-1777",
+        "denham-1826-narrative-band-1",
         "dnb-bain",
         "dnb-cook",
+        "downing-1737-indian-wars",
         "eb1911-columbus",
         "eb1911-cook",
         "eb1911-magellan",
@@ -5491,6 +5610,9 @@
         "frus-1950-hainan",
         "groeneveldt-1876-mingshi",
         "herodotos-historier-bok-9",
+        "jesuit-relations-vol-10",
+        "la-loubere-1693-siam",
+        "lawson-1709-new-voyage",
         "loc-berghaus-central-asia-1839",
         "loc-black-world-1840",
         "loc-blaeu-new-holland-1659",
@@ -5519,12 +5641,14 @@
         "nf-skane",
         "nf-skane-historia",
         "nf-snapphanekrig",
+        "park-1799-travels",
         "pigafetta-blair-robertson-33",
         "pigafetta-blair-robertson-34",
         "rockhill-1915-toung-pao",
         "usgs-lroc-wac-global-100m",
         "whe-chinese-diamond-sutra",
-        "wilber-1886"
+        "wilber-1886",
+        "yule-1858-mission-ava"
       ]
     },
     {
@@ -6302,6 +6426,12 @@
       ]
     },
     {
+      "license": "Smithsonian American Art Museum, märkt fri att använda (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "saam-catlin-ball-play-choctaw"
+      ]
+    },
+    {
       "license": "Store norske leksikon, begränsad licens (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "snl-abo",
@@ -6389,6 +6519,12 @@
       ]
     },
     {
+      "license": "U.S. National Library of Medicine, bild från Smithsonian American Art Museum (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "nlm-native-voices-tullockchisko"
+      ]
+    },
+    {
       "license": "UK Parliament (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "hansard-1942-abolition-of-slavery"
@@ -6426,15 +6562,40 @@
       ]
     },
     {
+      "license": "© All India Football Federation (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "aiff-history"
+      ]
+    },
+    {
+      "license": "© BBC (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "bbc-kiplingcotes-derby-500",
+        "bbc-sporting-nation-golf-1744"
+      ]
+    },
+    {
       "license": "© Cambridge University Press (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "polar-record-swedish-lapps"
       ]
     },
     {
+      "license": "© Choctaw Nation of Oklahoma (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "choctaw-nation-iti-fabvssa-stickball"
+      ]
+    },
+    {
       "license": "© EBSCO (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "ebsco-yeha"
+      ]
+    },
+    {
+      "license": "© ESPNcricinfo (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "cricinfo-barbados-british-guiana-1865"
       ]
     },
     {
@@ -6466,6 +6627,12 @@
         "history-salem-burning",
         "history-sphinx",
         "history-vikings-horns"
+      ]
+    },
+    {
+      "license": "© History Hit (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "historyhit-sheffield-fc-1857"
       ]
     },
     {
@@ -6603,6 +6770,12 @@
       ]
     },
     {
+      "license": "© Marketing Sheffield (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "welcometosheffield-home-of-football"
+      ]
+    },
+    {
       "license": "© Miko Flohr (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "flohr-leptis-magna-circus"
@@ -6612,6 +6785,12 @@
       "license": "© Mount Vernon Ladies Association (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "mountvernon-wooden-teeth"
+      ]
+    },
+    {
+      "license": "© NZME (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "whanganui-chronicle-rugby-1869"
       ]
     },
     {
@@ -6630,6 +6809,12 @@
       "license": "© Nature (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "bos-2014-tuberculosis"
+      ]
+    },
+    {
+      "license": "© Nelson Mandela Bay Tourism (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "nmbt-st-georges-park"
       ]
     },
     {
@@ -6658,9 +6843,21 @@
       ]
     },
     {
+      "license": "© Royal St. John's Regatta Committee (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "royal-st-johns-regatta-historia"
+      ]
+    },
+    {
       "license": "© Scientific American (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "sciam-lucy-40-years"
+      ]
+    },
+    {
+      "license": "© Singapore Cricket Club (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "scc-humble-beginnings"
       ]
     },
     {
@@ -6682,6 +6879,12 @@
       "license": "© Snopes (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "snopes-moai"
+      ]
+    },
+    {
+      "license": "© State Government of Victoria (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "vic-first-peoples-johnny-mullagh"
       ]
     },
     {
@@ -6740,6 +6943,24 @@
       "license": "© Svenska kyrkan (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "svenskakyrkan-skara-stift-grundades"
+      ]
+    },
+    {
+      "license": "© Te Puni Kōkiri (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "tpk-rau-tau-maori-rugby"
+      ]
+    },
+    {
+      "license": "© The Boat Race Company (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "theboatrace-origins"
+      ]
+    },
+    {
+      "license": "© The Tribune (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "tribune-manipur-polo-2023"
       ]
     },
     {

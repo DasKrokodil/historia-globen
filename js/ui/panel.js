@@ -320,6 +320,7 @@ export class Panel {
     this.onSelect = () => {};
     this.onFilter = () => {};
     this.onSources = () => {};
+    this.onAboutSources = () => {};
     this.onFocus = () => {};
     this.onEmpire = () => {}; // (rikets id) => rikets faktaruta (#76)
     this.onPlaceEmpire = null; // ({ empire, from, to }) => följ riket från landskortet (#1448); kopplas i main.js
@@ -768,11 +769,11 @@ export class Panel {
    * Kortet för ett urval (tema eller plats). empires (#1448, bara platser med periods): { title, note, follow, rows }, där en rad är
    * { years, name, label, run } (run saknas i en tur: raden är då bara text) eller { gap } (en lucka, en läsbar rad).
    */
-  showSelection({ label, name, lead = '', today = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, onGlossary = null }) {
+  showSelection({ label, name, lead = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, onGlossary = null, placeId = null }) {
     this.selectedId = null;
     // Ingen tidsålderns ram (#1713, punkt 4): plats- och temakortet är en ruta för läsning, i samma neutrala mörka kort som rikes-, religions-
     // och krigskorten. Ramen efter första händelsens epok gav olika kort för Skåne (grotta, 3,46:1) och Grönland (papyrus) och ockra text under AA.
-    this.detail.className = `detail detail-card detail-selection${aboutLabel ? ' detail-place' : ''}`;
+    this.detail.className = `detail detail-card detail-selection${aboutLabel ? ' detail-place' : ''}${countryCard ? ' detail-country' : ''}`;
     // detail-selection: main.js läser upp etiketten (Plats, Tema), också när inget Fokus pågår (#1163). detail-place: platskortet, som är
     // en egen yta i stängregistret (kort, #1865)
     const shown = (emblems ?? []).filter(em => flagUrl(em));
@@ -806,35 +807,39 @@ export class Panel {
     const notesHtml = notes.map(note => `<p class="theme-filter-note">${esc(note)}</p>`).join('\n      ');
     // Platsens kort: Sluta följa platsen är en textlänk sist (Avsluta lät som att kortet stängs), temats kort har sin knapp som förut
     const exitHtml = exit ? (placeCard ? `<button type="button" class="link-btn place-exit" data-end-theme>${esc(exit)}</button>` : `<button type="button" class="chip-btn theme-exit" data-end-theme>${esc(exit)}</button>`) : '';
-    const eventsHtml = `<details class="theme-event-list"${countryCard ? '' : placeCard ? ' open' : open}>
-        <summary>${esc(summary)}</summary>
+    // Nya platser börjar hopfällda. Besökarens val sparas per plats i den här sidans session (#2552),
+    // även när kortet ritas om efter ett språkbyte eller öppnas igen efter en händelse.
+    const eventsOpen = placeCard ? (this._placeEventsOpen?.get(placeId) ?? false) : !!open;
+    const eventsHtml = `<details class="theme-event-list${placeCard ? ' place-event-list' : ''}"${eventsOpen ? ' open' : ''}>
+        <summary${placeCard ? ` aria-expanded="${eventsOpen}"` : ''}>${esc(summary)}</summary>
         <ul class="theme-events">${items}</ul>
       </details>`;
     // Om kartan och källor (#1790): flaggans källa, kartanteckningarna och källorna, hopfällt längst ned i platsens kort
     const credits = shown.filter(em => !needsCredit(em)).map(em => `<p class="place-credit">${esc(t(em.caption))}: ${esc(em.credit)} · ${esc(em.license)}</p>`).join('');
     // Kartanteckningarna om landets rikesperioder och kontur (#2353) står först i Om kartan och källor, inte i inledningen: knappen Visa på kartan ska synas i kortets första skärm
     const introNotesHtml = placeCard && introNotes ? `<p class="theme-filter-note place-intro-notes"${langAttr(introNotes)}>${esc(t(introNotes))}</p>` : '';
-    const todayHtml = placeCard && today ? `<p class="place-today">${esc(today)}</p>` : '';
     const mapNoteHtml = mapNote ? `<p class="place-map-note">${esc(mapNote)}</p>` : '';
     const introHtml = `<p class="place-intro">${esc(t(intro))}</p>`;
-    const countryMapHtml = countryCard ? todayHtml + mapNoteHtml + introHtml : '';
+    const countryIntro = countryCard
+      ? `<p class="place-intro place-card-intro"${langAttr(intro)}>${esc(t(intro))}</p><p class="theme-filter-note place-sample">${esc(ui('place.sample'))}</p>`
+      : '';
+
     const aboutHtml = placeCard ? `<details class="theme-event-list place-about">
         <summary>${esc(aboutLabel)}</summary>
         ${onGlossary ? `<button type="button" class="link-btn" data-place-glossary aria-controls="help">${esc(ui('help.glossary.title'))}</button>` : ''}
-        ${countryMapHtml}${introNotesHtml}${credits}${notesHtml}${srcs.length ? srcLine(srcs, false) : ''}
+        ${introNotesHtml}${credits}${notesHtml}${srcs.length ? srcLine(srcs, false) : ''}
       </details>` : '';
-    const body = placeCard ? [actionHtml, eventsHtml, empireHtml, aboutHtml, exitHtml] : [actionHtml, notesHtml, exitHtml, empireHtml, eventsHtml];
+    const body = placeCard ? [countryCard ? '' : actionHtml, eventsHtml, empireHtml, aboutHtml, exitHtml] : [actionHtml, notesHtml, exitHtml, empireHtml, eventsHtml];
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
       <div class="story-label">${esc(label)}</div>
-      ${placeCard ? `<div class="place-head"><h3 tabindex="-1">${esc(t(name))}</h3>${headEmblems}</div>` : `<h3>${esc(t(name))}</h3>`}
+      ${placeCard ? `<div class="place-head"><h3 tabindex="-1">${esc(t(name))}</h3>${headEmblems}${countryCard ? actionHtml : ''}</div>` : `<h3>${esc(t(name))}</h3>`}
       ${banner ? `<p class="theme-filter-note place-banner">${esc(banner)}</p>` : ''}
       <div class="story">${emblemCredits}${lead ? `<p class="place-type">${esc(lead)}</p>` : ''}
-      ${countryCard ? '' : todayHtml}
       ${placeCard ? `<p class="place-state" data-place-state${state ? '' : ' hidden'}>${esc(state)}</p>` : ''}
       ${countryCard ? '' : mapNoteHtml}
       ${emblemHtml}
-      ${countryCard ? '' : introHtml}
+      ${countryCard ? countryIntro : introHtml}
       ${body.filter(Boolean).join('\n      ')}</div>
       ${!placeCard && srcs.length ? srcLine(srcs, false) : ''}`;
     this.detail.scrollTop = 0;
@@ -844,6 +849,11 @@ export class Panel {
     const glossaryButton = this.detail.querySelector('[data-place-glossary]');
     glossaryButton?.addEventListener('click', () => onGlossary(glossaryButton));
     this.detail.querySelector('[data-selection-action]')?.addEventListener('click', () => action.run());
+    const placeEvents = this.detail.querySelector('.place-event-list');
+    placeEvents?.addEventListener('toggle', () => {
+      placeEvents.querySelector('summary').setAttribute('aria-expanded', String(placeEvents.open));
+      if (placeId) (this._placeEventsOpen ??= new Map()).set(placeId, placeEvents.open);
+    });
     for (const b of this.detail.querySelectorAll('[data-theme-event]')) b.addEventListener('click', () => this.onThemeEvent?.(b.dataset.themeEvent));
     for (const b of this.detail.querySelectorAll('[data-place-empire]')) b.addEventListener('click', () => empires.rows[+b.dataset.placeEmpire].run());
     // Platskortet tar fokus på rubriken (#1260): skärmläsaren läser namnet, och Tab går vidare till Stäng och knapparna.
@@ -888,6 +898,30 @@ export class Panel {
       milestonesTitle: t(r.facts.milestonesTitle) || ui('facts.stateReligion'), report, year });
   }
 
+  /** Minimalt kort för ett kartlagt rike utan faktaruta: bara namn, kartans år och källförklaring. */
+  showEmpireBoundaryCard({ name, color, span, focus = false }) {
+    const hadFocus = this.detail.contains(document.activeElement);
+    this.selectedId = null;
+    this.shown = null;
+    this.curve = this.curveArgs = null;
+    delete this.detail.dataset.eventId;
+    delete this.detail.dataset.facts;
+    delete this.detail.dataset.style;
+    this.detail.className = 'detail detail-card';
+    this.detail.innerHTML = `<button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
+      <div class="story-label"><span class="swatch" style="background:${esc(color)}"></span>${esc(ui('facts.kind.empire'))}</div>
+      <h3>${esc(name)}</h3>
+      <p class="facts-year">${esc(ui('empire.mapData', { span }))}</p>
+      <p class="detail-note">${esc(ui('empire.approxBoundary'))}</p>
+      <button type="button" class="link-btn empire-about-sources">${esc(ui('empire.aboutSources'))}</button>`;
+    this.setDetailOpen(true);
+    this.detail.scrollTop = 0;
+    const close = this.detail.querySelector('[data-close]');
+    close.addEventListener('click', () => this.onSelect(null));
+    this.detail.querySelector('.empire-about-sources').addEventListener('click', () => this.onAboutSources());
+    if (hadFocus || focus) close.focus({ preventScroll: true });
+  }
+
   /**
    * Faktaruta med samma format för religioner (#90) och riken (#170): sammanfattning,
    * rader med rubrik och text, nyckelår som hoppar i tiden, källor och granskningsstatus.
@@ -898,7 +932,7 @@ export class Panel {
    * föregångare och vad det blev. Efterträdare som finns som riken är knappar som börjar följa det riket.
    */
   showFacts(opts) {
-    const { kind, kindWord = null, name, color, symbol = '', symbolKind = null, facts: f, origin = null, place = origin, milestonesTitle = ui('facts.milestones'), mapNote = '', curveId = '', wars = [], lineage = null, empireMap = false, empireId = null, year = null, places = [], factsKey = '' } = opts;
+    const { kind, kindWord = null, name, color, symbol = '', symbolKind = null, facts: f, origin = null, place = origin, milestonesTitle = ui('facts.milestones'), mapNote = '', curveId = '', wars = [], lineage = null, empireMap = false, empireId = null, year = null, places = [], factsKey = '', focusCard = false } = opts;
     const fall = empireId ? this.empireTourFor?.(empireId) : null; // rikets fall som tur (#499)
     // Rikets krig (#76): krig som anger riket i empires, i tidsordning; bara de som syns enligt granskningsstatusen
     const shownWars = wars.filter(w => isVisibleReview(w.review));
@@ -969,7 +1003,7 @@ export class Panel {
     this.bindReviewInfo();
     if (report) this.bindReport(report.year);
     this.detail.querySelector('[data-tour]')?.addEventListener('click', ev => this.onTour?.(ev.currentTarget.dataset.tour, ev.currentTarget));
-    if (hadFocus) this.detail.querySelector('[data-close]').focus({ preventScroll: true });
+    if (hadFocus || focusCard) this.detail.querySelector('[data-close]').focus({ preventScroll: true });
   }
 
   /**

@@ -51,6 +51,7 @@ export function createPlaces(app) {
   }
 
   const at = ll => (ll ? placeAt(cards, ll.lon, ll.lat) : null);
+  const canTapAt = ll => inFollowed(ll) || (!app.region?.place && allowed() && hintsOn() && !!at(ll));
   const follow = place => app.startFocus(`place:${place.id}`);
 
   // ---- tryck -----------------------------------------------------------------------------------------------------
@@ -90,7 +91,7 @@ export function createPlaces(app) {
     });
     canvas.addEventListener('pointerleave', () => { cancelAnimationFrame(raf); set(false); });
   }
-  flatMap.placeAt = ll => (followed() ? inFollowed(ll) : allowed() && hintsOn() && !!at(ll));
+  flatMap.placeAt = canTapAt;
 
   // ---- tangentbord och skärmläsare -------------------------------------------------------------------------------
   const flatOpen = () => !$('flat-view').hidden;
@@ -206,5 +207,5 @@ export function createPlaces(app) {
     }
   }
 
-  return { allowed, ensure, tap, showInFlat, openStep, closeStep, markStep, lineStep, cards: () => cards };
+  return { allowed, ensure, tap, canTapAt, showInFlat, openStep, closeStep, markStep, lineStep, cards: () => cards };
 }

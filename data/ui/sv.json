@@ -142,6 +142,7 @@
   "place.types.landskap": "Landskap",
   "place.typeOf": "{type} {of}",
   "place.borderNote": "Linjen på kartan visar dagens gräns, inte den gräns som gällde då.",
+  "place.sample": "Det är ett urval, inte en heltäckande historia.",
   "place.mapContext": "Dagens gräns, kust och ortnamn.",
   "place.eventsWithin": ["{count} händelse inom dagens gräns", "{count} händelser inom dagens gräns"],
   "place.filters": "Alla händelser inom gränsen visas oavsett dina kategorival.",
@@ -426,6 +427,11 @@
   "facts.lineage.predecessors": "Föregångare",
   "facts.lineage.successors": "Blev",
   "facts.mapNote": "Gränserna på kartan kommer från {source} (kartdata {span}). Fakta i rutan kommer från rutans källor.",
+  "empire.areaChoose": "Välj ett rike",
+  "empire.areaHint": "Tryck på ett rike för att läsa mer",
+  "empire.mapData": "Kartdata: {span}",
+  "empire.approxBoundary": "Gränsen är ungefärlig, källa Cliopatria.",
+  "empire.aboutSources": "Om källorna",
   "facts.influence.allegiance": "lojalitet",
   "facts.influence.vassalage": "vasall",
   "facts.influenceNote": "Glest prickade områden med streckad kant lydde enligt Cliopatria under riket utan att höra till det: {list}.",
@@ -1026,5 +1032,6 @@
   "space.type.landing-site": "Landningsplats",
   "sources.spacePlace": "Platsen på månen: {name} ({title})",
   "sources.moonMap": "Månkartan i månvyn",
-  "space.eventWhen": "Händelsen: {when}"
+  "space.eventWhen": "Händelsen: {when}",
+  "jump.onThisDay": "Idag i historien – {date}: {count} händelser"
 }
