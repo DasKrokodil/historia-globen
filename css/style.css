@@ -2152,8 +2152,15 @@ details.used-by summary:hover { color: var(--parchment); }
 .detail-fig.is-missing { margin-top: 6px; margin-bottom: 6px; }
 .fig-missing { margin: 0; padding: 8px 12px; background: var(--night-3); font: 400 12px/1.4 var(--f-mono); color: var(--card-dim); }
 .detail-fig figcaption { padding: 5px 12px 0; font: 400 11px/1.35 var(--f-mono); color: var(--card-dim); }
-.fig-caption { display: block; color: var(--card-ink); font-style: italic; }
+.fig-caption { display: flex; align-items: baseline; gap: 4px; max-width: 100%; overflow: hidden; color: var(--card-ink); font-style: italic; white-space: nowrap; }
+.fig-caption-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.fig-caption-marker { flex: 0 0 auto; color: var(--card-accent); font-style: normal; }
+.fig-credit { display: block; padding-top: 3px; }
 .fig-credit a { color: var(--card-accent); }
+.detail-image-about { margin-top: 4px; border-top: 1px solid var(--card-line); }
+.detail-image-about > summary { display: flex; min-height: 44px; align-items: center; cursor: pointer; color: var(--card-accent); }
+.detail-image-about > summary:focus-visible { outline: 2px solid var(--card-accent); outline-offset: -2px; border-radius: 3px; }
+.fig-caption-full { margin: 0 0 8px; overflow-wrap: anywhere; white-space: normal; }
 .fig-badge {
   position: absolute; left: 10px; top: 10px; z-index: 1;
   padding: 4px 8px; border-radius: 4px;
@@ -2292,9 +2299,6 @@ details.used-by summary:hover { color: var(--parchment); }
 /* "Om uppgifterna" (#1571): källor, hur vi vet, status, kopiera och rapportera i ett hopfällt avsnitt sist i kortet */
 .detail-about { margin: 10px 0 0; border-top: 1px solid var(--card-line, var(--line)); }
 .detail-about > summary { text-transform: none; letter-spacing: normal; font: 600 12.5px/1.3 var(--f-body); }
-/* Kredit och licens för våra egna illustrationer (#1571): en rad i Källor och osäkerhet; kredit för historiska bilder står vid bilden */
-.detail-image-credit { margin: 6px 0; font: 400 12px/1.4 var(--f-mono); color: var(--card-dim); }
-.detail-image-credit a { color: var(--card-accent); }
 /* Vanlig missuppfattning i faktarutan (#838): samma ruta som anteckningen, med fet etikett före varje stycke */
 .detail-myth p { margin: 4px 0 0; }
 .detail-myth b { font-weight: 600; }

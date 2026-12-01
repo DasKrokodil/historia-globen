@@ -3703,9 +3703,8 @@ async function run(browser, vp) {
     }
   });
 
-  // #1571 (steg 4): en lång sammanfattning står i korta stycken (samma ord, bara radbrytning), och kredit och licens för våra egna
-  // illustrationer ligger i Källor och osäkerhet, medan märkningen "inte en historisk bild" och krediten för historiska bilder syns vid bilden.
-  await check('faktarutan: korta stycken och bildens kredit på rätt nivå (#1571)', async () => {
+  // #1571 och #2551: kort bildrad, synlig märkning och CC-attribution; resten ligger hopfällt.
+  await check('faktarutan: kort bildrad, märkning, källruta och kredit (#1571, #2551)', async () => {
     const lp = await context.newPage();
     try {
       if (THREE_LOCAL) {
@@ -3715,6 +3714,10 @@ async function run(browser, vp) {
       }
       const narrow = (lp.viewportSize()?.width ?? 1400) <= 760;
       const open = async (year, id) => {
+        if (await lp.isVisible('#detail [data-close]')) {
+          await lp.click('#detail [data-close]');
+          await lp.waitForSelector('#detail', { state: 'hidden', timeout: T.step });
+        }
         await lp.goto(`${BASE}?ny=1571#y=${year}`);
         await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
         if (await lp.isHidden('#panel')) await lp.click('#btn-panel');
@@ -3723,26 +3726,65 @@ async function run(browser, vp) {
         await ev.waitFor({ state: 'visible', timeout: T.step });
         await ev.click();
         await lp.waitForSelector('#detail details.detail-about', { state: 'visible', timeout: T.step });
-        await lp.waitForSelector('#detail .detail-fig figcaption', { state: narrow ? 'attached' : 'visible', timeout: T.step }); // i mobilens ark är bilden dold tills arket är halvt
+        if (narrow && await lp.locator('#detail').getAttribute('data-sheet') !== 'full') {
+          await lp.click('#detail .sheet-handle');
+          await lp.waitForFunction(() => document.getElementById('detail').dataset.sheet === 'full', null, { timeout: T.step });
+        }
+        await lp.waitForSelector('#detail .detail-fig figcaption', { state: 'visible', timeout: T.step });
       };
-      // Egen illustration (Sjöslaget vid Noryang, AI-genererad): märkningen syns, krediten ligger i Källor och osäkerhet
+      // Illustration: märkningen syns, attributionen står kvar direkt vid bilden och resten är hopfällt.
       await open(1598, 'sjoslaget-vid-noryang');
       const para = await lp.$$eval('#detail > p', ps => ps.filter(p => p.textContent.trim().length > 60).map(p => p.textContent.trim()));
       if (para.length < 2) throw new Error(`den långa sammanfattningen står i ${para.length} stycke`);
       if (para.some(p => p.length > 330)) throw new Error('ett stycke är fortfarande en vägg av text (över 330 tecken)');
-      const caption = (await lp.textContent('#detail .fig-caption')).trim();
+      const caption = (await lp.textContent('#detail .fig-caption')).replace(/\s+/g, ' ').trim();
       if (!/inte en historisk bild/i.test(caption)) throw new Error(`märkningen "inte en historisk bild" syns inte: ${caption}`);
-      if (await lp.locator('#detail .fig-credit').count()) throw new Error('krediten för den egna illustrationen står kvar vid bilden');
-      if (await lp.locator('#detail .detail-image-credit').isVisible()) throw new Error('bildkrediten syns medan Källor och osäkerhet är hopfälld');
-      await lp.locator('#detail details.detail-about > summary').click();
-      const credit = (await lp.locator('#detail .detail-image-credit').textContent()).trim();
-      if (!/CC BY 4\.0/.test(credit)) throw new Error(`licensen saknas i bildkrediten: ${credit}`);
-      // Historisk bild (Plassey): krediten och licensen står kvar vid bilden, och ingen extra rad i Källor och osäkerhet
+      const about = lp.locator('#detail details.detail-image-about');
+      const aboutSummary = about.locator(':scope > summary');
+      if (await about.evaluate(d => d.open)) throw new Error('Om bilden och källan är öppen från början');
+      if ((await aboutSummary.textContent()).trim() !== 'Om bilden och källan') throw new Error('rubriken för bildens källruta saknas eller är en rå nyckel');
+      if (await lp.locator('#detail .fig-caption-full').isVisible()) throw new Error('hela bildtexten visas medan källrutan är hopfälld');
+      const touch = await aboutSummary.boundingBox();
+      if (!touch || touch.height < 44) throw new Error(`bildrutans träffyta är ${touch?.height} px hög, minst 44 px krävs`);
+      const illustrationCredit = lp.locator('#detail .detail-fig > figcaption > .fig-credit');
+      if (!(await illustrationCredit.isVisible()) || !/CC BY 4\.0/.test(await illustrationCredit.textContent())) throw new Error('illustrationens CC BY-kredit syns inte direkt under bilden');
+      await aboutSummary.focus();
+      if (!(await aboutSummary.evaluate(el => document.activeElement === el))) throw new Error('tangentbordsfokus hamnade inte på bildrutans rubrik');
+      await lp.keyboard.press('Enter');
+      await lp.waitForFunction(() => document.querySelector('#detail details.detail-image-about')?.open, null, { timeout: T.step });
+      if (!(await lp.locator('#detail .fig-caption-full').isVisible())) throw new Error('hela bildtexten visas inte när källrutan öppnas');
+
+      // Foto med lång rekonstruktionsmärkning: den korta raden behåller märkningen och CC BY-SA-krediten.
+      await open(1938, 'karnklyvningen-upptacks');
+      const photoLine = (await lp.textContent('#detail .fig-caption')).replace(/\s+/g, ' ').trim();
+      if (Array.from(photoLine).length > 80) throw new Error(`bildraden är ${Array.from(photoLine).length} tecken, högst cirka 80 ska visas`);
+      if (!/rekonstruktion/i.test(photoLine)) throw new Error(`rekonstruktionsmärkningen saknas på den korta raden: ${photoLine}`);
+      const photoCredit = lp.locator('#detail .detail-fig > figcaption > .fig-credit');
+      if (!(await photoCredit.isVisible()) || !/CC BY-SA 2\.0/.test(await photoCredit.textContent())) throw new Error('fotots CC BY-SA-kredit syns inte direkt under bilden');
+      const photoDetails = lp.locator('#detail details.detail-image-about');
+      const sourceLink = photoDetails.locator('.fig-credit a');
+      if (await sourceLink.count() !== 1 || await sourceLink.isVisible()) throw new Error('filsidans länk ska finnas men vara hopfälld');
+      await photoDetails.locator(':scope > summary').focus();
+      await lp.keyboard.press('Enter');
+      if (!(await sourceLink.isVisible())) throw new Error('filsidans länk visas inte när bildrutan öppnas');
+      const fullPhotoCaption = (await lp.textContent('#detail .fig-caption-full')).replace(/\s+/g, ' ').trim();
+      if (!/inte från upptäckten/i.test(fullPhotoCaption)) throw new Error('den fullständiga bildtexten med tidsmarkering saknas i källrutan');
+
+      // Rekonstruktionsteckning: ordet rekonstruktion måste finnas kvar i förhandsraden.
+      await open(-260, 'fyren-pa-faros');
+      const reconstructionLine = (await lp.textContent('#detail .fig-caption')).replace(/\s+/g, ' ').trim();
+      if (Array.from(reconstructionLine).length > 80 || !/rekonstruktion/i.test(reconstructionLine)) throw new Error(`rekonstruktionen är inte tydligt märkt på en kort rad: ${reconstructionLine}`);
+      const reconstructionDetails = lp.locator('#detail details.detail-image-about');
+      if (await reconstructionDetails.evaluate(d => d.open)) throw new Error('rekonstruktionens källruta är öppen från början');
+      if (await lp.locator('#detail .fig-credit').isVisible()) throw new Error('public-domain-krediten visas utanför den hopfällda källrutan');
+
+      // Historisk målning (Plassey): även lång information om upphov och licens kan fällas ut.
       await open(1757, 'slaget-vid-plassey');
-      if (!(await lp.locator('#detail .fig-credit').count()) || (!narrow && !(await lp.locator('#detail .fig-credit').isVisible()))) throw new Error('krediten för den historiska bilden står inte vid bilden');
-      if (await lp.locator('#detail .detail-image-credit').count()) throw new Error('en historisk bild har kredit i Källor och osäkerhet');
+      const publicDomainCredit = lp.locator('#detail details.detail-image-about .fig-credit');
+      if (!(await publicDomainCredit.count()) || await publicDomainCredit.isVisible()) throw new Error('public-domain-krediten ska ligga i den hopfällda bildrutan');
+      if (await lp.locator('#detail .detail-fig > figcaption > .fig-credit').count()) throw new Error('public-domain-bilden visar en onödig synlig kreditrad');
       if (await lp.evaluate(() => document.scrollingElement.scrollWidth > innerWidth + 1)) throw new Error('faktarutan ger horisontell scroll');
-      return `${para.length} stycken, märkningen och krediten på rätt nivå`;
+      return `${para.length} stycken; illustration, foto och rekonstruktion har korta rader och rätt kreditläge`;
     } finally {
       await lp.close();
     }
