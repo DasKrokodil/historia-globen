@@ -88,7 +88,8 @@ TEMAN = {
              skivor=[(None, -499), (-499, 501), (501, 1501), (1501, 1801), (1801, 1901), (1901, 1951), (1951, 1981), (1981, None)])]),
     'byggnadsverk': dict(issue=162, namn='Arkitektur och byggnadsverk', delar=[
         dict(id='struktur', klasser=['Q811979', 'Q41176', 'Q16970', 'Q4989906', 'Q39715', 'Q44613', 'Q483110'],
-             datum=['P571'], plats='egen', min_sl=30),
+             datum=['P571'], plats='egen', min_sl=30,
+             skivor=[(None, -499), (-499, 501), (501, 1501), (1501, 1801), (1801, 1901), (1901, 1951), (1951, None)]),
         dict(id='varldsarv', klasser=[], extra='?item wdt:P1435 wd:Q9259 .', datum=['P571'], plats='egen', min_sl=1)]),
     'medicin': dict(issue=85, namn='Medicinska framsteg', delar=[
         dict(id='medicin', klasser=['Q134808', 'Q12140', 'Q796194', 'Q6554101'], datum=['P575', 'P571'], plats='egen_land', min_sl=2)]),
