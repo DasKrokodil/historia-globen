@@ -1988,6 +1988,7 @@ details.used-by summary:hover { color: var(--parchment); }
   border: 1px solid var(--brass); border-radius: 999px; padding: 7px 11px; cursor: pointer; white-space: nowrap;
 }
 .focus-action:hover { background: var(--brass-light); }
+.focus-event-step[aria-disabled="true"] { opacity: .58; }
 .focus-notice {
   position: absolute; z-index: var(--z-fokus); left: 50%; bottom: 118px; transform: translateX(-50%);
   max-width: min(520px, calc(100vw - 32px)); margin: 0; padding: 9px 13px;
@@ -2129,6 +2130,7 @@ details.used-by summary:hover { color: var(--parchment); }
   .focus-state { font-size: 10px; }
   .focus-action { padding: 7px 10px; font-size: 12px; }
   .focus-bar .chip-btn { white-space: nowrap; padding: 7px 10px; font-size: 12px; }
+  #focus-bar .focus-event-step { min-height: 44px; }
   /* Datumet i fokusläget för korta krig (#289) är bredare och har nedstaplar (j i "jun"): mindre och med luft,
      så att det inte når fokusraden under. Året får bryta till en egen rad om det inte ryms. */
   .year-jump.fine { flex-wrap: wrap; column-gap: 8px; row-gap: 0; }

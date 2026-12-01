@@ -261,6 +261,8 @@
   "tour.close": "Terminer la visite",
   "focus.play": "▶ Lire",
   "focus.facts": "Faits",
+  "focus.prevEvent": "Événement précédent",
+  "focus.nextEvent": "Événement suivant",
   "focus.exit": "Revenir à toute la chronologie",
   "focus.placeMap": "Carte du lieu",
   "focus.placeMapBackGlobe": "Revenir au globe",

@@ -64,6 +64,8 @@
   "search.mapData": "kartdata {span}",
   "top.focus": "Sök och följ",
   "focus.facts": "Fakta",
+  "focus.prevEvent": "Föregående händelse",
+  "focus.nextEvent": "Nästa händelse",
   "focus.tab.all": "Alla",
   "focus.tab.events": "Händelser",
   "focus.tab.wars": "Krig",
