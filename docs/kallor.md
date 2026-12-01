@@ -92,6 +92,17 @@ Så lyfts ett utkast till händelserna (`data/handelser/<period>.json`, #394):
 
 **Massimport per världsdel (#61, beslut 2026-11-05):** Wikidata används som lista över tänkbara händelser i alla kategorier och HCED för slag. Varje batch har högst 20 händelser, väljs ur den tommaste cellen i `python3 tools/tackning.py` och får ha högst en fjärdedel krig. En period är klar när varje världsdel har minst hälften så många händelser som den största världsdelen i samma period. Varje händelse kontrolleras som ovan: öppnad källa, Wikidata som andra källa för år och plats, och "Källorna skiljer sig" i `note` när de inte stämmer.
 
+**Faktapipelinen (#2583, beslut 2026-11-30, [docs/beslut/2026-11-30-faktapipeline.md](beslut/2026-11-30-faktapipeline.md)):** `python3 tools/faktakandidater.py --period <period> --region <världsdel>` (eller `--land <Wikidata-id>`) skriver kandidater ur Wikidata till `data/utkast/fakta/<namn>.json`. Det tar poster med koordinat och tidpunkt (P585) eller start (P580), och med `--grundade` också P571. De sorteras efter antal språkversioner och sorteras bort om de redan finns (samma Wikidata-id i `data/events.json` eller i ett annat faktautkast). Troliga dubbletter (år ±1 och inom 25 km, eller namnet i titeln) listas i `duplicates` men tas inte med i urvalet. Taket är 25 % krig. Årtalen läses ur Wikidatas JSON, där N f.Kr. räknas om till `1 - N`. Varje kandidat är `draft`, har `sources: ["wikidata"]` och saknar `summary` och `category`. `kandidat.kategoriForslag` är bara en gissning ur klassen (P31), och `kandidat.kontroll` säger när dateringen är grov.
+
+Så lyfts en faktakandidat:
+
+1. Öppna en källa om händelsen, till exempel Wikipedia-sidan i `kandidat.wikipedia`, och jämför år och plats med Wikidata-posten. Stämmer de inte: "Källorna skiljer sig" i `note`, och nivån stannar på `source-checked`.
+2. Avgör om kandidaten alls hör hemma på globen (urval och balans) och välj `category` själv.
+3. Skriv svensk titel och egen sammanfattning, med `precision` och `edtf` som visar osäkerheten, och översätt enligt [docs/referens/sprak.md](referens/sprak.md). Ge posten ett läsbart `id`.
+4. Lägg källan i `sources.json`, behåll `wikidata` i `sources` om Wikidata-posten bekräftar år och plats, ta bort fältet `kandidat`, flytta posten till periodfilen i `data/handelser/` och kör `python3 tools/dela_data.py`. Ta bort kandidaten ur utkastfilen.
+
+Hämtningen kan köras i GitHub Actions (arbetsflödet "Hämta faktakandidater", `.github/workflows/faktakandidater.yml`), som väntar på Wikidata utan agent och lägger resultatet på en gren `fakta/<namn>-<körning>` utan pull request. Kända begränsningar: Wikidata har slagsida mot Europa, och med `--land` används P17 (land), som för äldre händelser ofta är en historisk stat och inte dagens land, så kandidaterna för ett land blir färre.
+
 ## Pågående krig: hålla uppgifterna aktuella (#223)
 
 Ett pågående krig (`ongoing: true`) har uppgifter som åldras: läget i dag (`story.outcome`), dödssiffrorna (`story.casualties`) och nya händelser. Därför står kontrolldatumet i `story.asOf` och syns i kortet "Läget i dag (kontrollerat …)".
@@ -134,6 +145,22 @@ Vägarna och resorna i version 4 bygger i stället på uppslagsverk och artiklar
 | Slave Voyages (slavevoyages.org), Trans-Atlantic Slave Trade Database | Resor, hamnar och antal förslavade i den transatlantiska slavhandeln | Webbplatsen går inte att nå från molnmiljön (både `www.slavevoyages.org` och `slavevoyages.org` stoppas), så villkoren kunde inte läsas. | **Nej, inte nu:** villkoren är okända. Används inte förrän en öppen licens (CC0, CC BY, public domain) har setts på källsidan. Siffror som Wikipedia citerar ur databasen används bara med Wikipedia som källa, och det står i texten. |
 
 Slavhandelns vägar i `data/routes/slavhandeln.json` bygger därför på Wikipedia, med typiska vägar i stället för enskilda resor. För att pröva databasen behöver molnmiljön släppa på `www.slavevoyages.org`.
+
+### Källsökning för version 9 och luckorna (#2585, kontrollerat 2026-11-30)
+
+Fullständig rapport med vad som öppnades och vad som inte gick: [docs/granskningar/2026-11-30-kallsokning-version-9-och-luckor.md](granskningar/2026-11-30-kallsokning-version-9-och-luckor.md). Inget av detta är inlagt i `data/sources.json` eller README:ns licensavsnitt, eftersom ingen källa används än (regeln i [versionsplanen](referens/versionsplan.md)).
+
+| Källa | Till vad | Licens enligt den öppnade sidan | Får användas? |
+|---|---|---|---|
+| Köppen-Geiger-kartor, Beck m.fl. 2018 (figshare 6396959, *Scientific Data* 5:180214) | Klimatzoner (#55), nutid 1980–2016 och prognos 2071–2100 | CC BY 4.0 (figshare och artikeln) | **Ja**, som nutidslager. Följer inte tidsreglaget |
+| HYDE 3.2, Klein Goldewijk 2017 (DANS, doi 10.17026/DANS-25G-GEZ3) | Odlingsmark, bete och befolkning över tid (#8) | CC0-1.0 på dataposten, CC BY 3.0 på artikeln. Citera enligt CC BY | **Ja**, märkt som modellerad uppskattning. 77,8 GB uppackat, förberäknas med skript |
+| USGS Mineral Resources Data System (mrdata.usgs.gov/mrds) | Mineralfyndigheter (#8) | USGS-skapad data är U.S. Public Domain (USGS Copyrights and Credits) | **Ja**, som statiskt lager. Ej uppdaterad sedan 2011 |
+| Library of Congress, Waldseemüllers världskarta 1507 (loc.gov/item/2003626426) | Historisk världskarta (#249) | "Free to use and reuse unless a Rights Advisory statement is present"; ingen finns på posten | **Ja** |
+| Allmaps (georeferering) | Georeferering av historiska kartor (#249) | Georeferensdata CC0, kod MIT och GPL-3.0 (README). Värdtjänsternas villkor inte lästa | **Ja** för georeferensdata, enligt README |
+| Census TIGER/Line, AIANNH 2024 (www2.census.gov/geo/tiger/TIGER2024/AIANNH) | Nuvarande reservat och statistiska områden i USA (#2544) | "Not copyrighted … free to use … acknowledgement must be given to the U.S. Census Bureau" | **Ja**, bara som nutida lager med öppen förklaring: gränserna är för statistik och avgör inte suveränitet |
+| Native Land Digital (native-land.ca) | Urfolksterritorier (#2544) | Utbildning, forskning och icke-kommersiellt bruk; "not … for monetary gain or commercial purposes" | **Nej**, bara länkad källa (inte CC BY-förenlig) |
+| IMF PortWatch (portwatch.imf.org) | Fartygstrafik (#58) | IMF Copyright and Usage: personligt, icke-kommersiellt bruk, ingen vidareutdelning eller bearbetning | **Nej**, bara länkad källa |
+| Global Energy Monitor, NOAA/BOEM Marine Cadastre, Global Fishing Watch, EMODnet, danska sjöfartsverket, ESA WorldCover, David Rumsey | Olja och gas (#8), sjöfart (#58), markanvändning, historiska kartor (#249) | **Licens inte läst eller sidan nåddes inte** | **Nej, inte nu** |
 
 ## Så kontrollerar du en uppgift
 

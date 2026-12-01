@@ -176,6 +176,7 @@ tools/bild_hamta.py   hämtar metadata för en riktig bild (Wikimedia Commons, L
 tools/bildkandidater.py föreslår fria bildkandidater till händelser utan bild, en fil per världsdel och period i data/utkast/bildkandidater/ (arbetsflödet bildkandidater.yml öppnar en pull request med förslag, #2119, #2183)
 tools/kalla_hamta.py  gemensam hämtning av källfakta med cache, batch-hämtning ur Wikidata och jämförelse mellan utkast och källa (#2631, #2630)
 tools/licens_commons.py en gemensam licensklassning för Commons som bild_hamta.py och bildkandidater.py delar (#2183)
+tools/faktakandidater.py föreslår händelser ur Wikidata till en täckningslucka eller ett land, i data/utkast/fakta/ (faktapipelinen; arbetsflödet faktakandidater.yml, #2583)
 tools/bildbatch.py    granskningslista per bildomgång i data/utkast/bildbatch/: kandidater, licens och flaggor, väljer aldrig bild (#2183)
 tools/riken_bevara.py det riken.py behåller vid ombyggnad: handskrivna fält som flags och översatta namn (#1220)
 tools/riken_namn.py   hämtar rikenas namn på tyska, spanska och franska ur Wikidata; riken.py bevarar dem (#676, #644)
