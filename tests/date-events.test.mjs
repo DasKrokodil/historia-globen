@@ -107,3 +107,15 @@ test('markörgränsen: intervallet 1900–1999 i datan hålls under förinställ
   if (important.length <= 50) assert.ok(important.every(i => !hide.has(i.id)), 'top och major ska visas före övriga');
   assert.ok(DEFAULT_RANGE_MARKER_LIMIT >= 250 && DEFAULT_RANGE_MARKER_LIMIT <= 300, 'förinställningen följer prestandarapporten (#752)');
 });
+
+test('årsdagar använder säkra startdatum och sorterar efter år (#489)', async () => {
+  const { selectEventsForMonthDay } = await import('../js/date-events.js');
+  const exact = (id, year, edtf = `${year}-12-01`, extra = {}) => ev(id, year, year, { precision: 11, edtf, ...extra });
+  const list = [exact('sen', 2000), exact('tidig', 1900), exact('annan-dag', 1901, '1901-11-30'),
+    exact('osaker', 1902, '1902-12-01?'), exact('ungefar', 1903, '1903-12-01~'), exact('manad', 1904, '1904-12', { precision: 10 }),
+    exact('osakert-slut', 1905, '1905-12-01/1906-12-01?'), exact('spann-slutar', 1906, '1906-11-30/1906-12-01'),
+    exact('gammal-bakgrund', 1907, '1907-12-01/..', { end: 2026 }), exact('ny-bakgrund', 2001, '2001-12-01/..', { end: 2026 })];
+  assert.deepEqual(selectEventsForMonthDay('12-01', list, 2026).map(e => e.id), ['tidig', 'sen', 'ny-bakgrund']);
+  assert.equal(selectEventsForMonthDay('02-29', list, 2026).length, 0);
+  assert.equal(list[0].id, 'sen', 'indata ska inte sorteras om');
+});

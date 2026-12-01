@@ -613,6 +613,15 @@ async function start() {
   let intro = null;
   const help = new Help({
     root: $('help'), button: $('btn-help'), close: $('help-close'),
+    events: data.events, canShowHistory: () => !timeline.locked && !timeline.focusLocked,
+    onHistoryEvent: id => {
+      if (timeline.locked || timeline.focusLocked) return;
+      timeline.pause();
+      app.endFocus(false);
+      app.range?.close();
+      timeline.year = data.byId[id].start;
+      app.select(id, false);
+    },
   });
   panel.onGlossary = opener => {
     help.open(false, opener);

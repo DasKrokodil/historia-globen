@@ -19,6 +19,17 @@ export function selectEventsForDate(date, events) {
   }));
 }
 
+// Årsdagar (#489): bara den säkra startdagen, inte varje dag i ett långt intervall.
+// year är dagens år för samma bakgrundsregel som de andra datumurvalen.
+export function selectEventsForMonthDay(monthDay, events, year) {
+  return events.filter(event => {
+    const m = /^(\d{4}-(\d{2}-\d{2}))(?:\/(?:\d{4}-\d{2}-\d{2}|\.\.))?$/.exec(event.edtf ?? '');
+    const end = (event.edtf ?? '').split('/')[1];
+    return m && event.precision === 11 && m[2] === monthDay
+      && (!end || end === '..' || m[1] <= end) && !isLongRunningBackgroundEvent(event, year);
+  }).sort((a, b) => a.start - b.start);
+}
+
 // Urval för ett intervall (#569 del 1, #754). En händelse ingår om dess spann överlappar [from, to].
 // Varje träff är en kopia med `partial`: true när händelsen börjar före eller slutar efter intervallet
 // (listan ska då märka den "pågår före/efter intervallet"). Öppna spann som började mer än 100 år före
