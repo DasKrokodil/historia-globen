@@ -145,26 +145,76 @@ const uncertaintyMark = (e, what, copy = {}) => {
  * en illustration i tidens bildtradition som alltid märks med en synlig bildtext.
  * Bilden finns bara i kortet, så den laddas först när kortet öppnas.
  */
+const RECONSTRUCTION = /rekonstruktion\p{L}*|reconstruction\p{L}*|reconstrucci[oó]n\p{L}*|reconstitution\p{L}*/iu;
+const CAPTION_LINE_LENGTH = 80;
+
+function truncateCaption(text, length) {
+  const chars = Array.from(text.trim());
+  if (chars.length <= length) return text.trim();
+  let short = chars.slice(0, Math.max(1, length - 1)).join('');
+  const boundary = short.lastIndexOf(' ');
+  if (boundary > short.length * 0.55) short = short.slice(0, boundary);
+  return `${short.trimEnd()}…`;
+}
+
+function reconstructionMarker(caption) {
+  const match = RECONSTRUCTION.exec(caption);
+  if (!match) return '';
+  const before = caption.slice(0, match.index).trim().split(/\s+/).slice(-4);
+  const words = [...before, match[0]];
+  while (words.length > 1 && words.join(' ').length > 44) words.shift();
+  return words.join(' ');
+}
+
+function captionLine(caption, kind) {
+  const initial = truncateCaption(caption, CAPTION_LINE_LENGTH);
+  let marker = '';
+  if (kind === 'illustration') {
+    const notHistorical = ui('sources.notHistorical');
+    if (!initial.toLowerCase().includes(notHistorical.toLowerCase())) marker = notHistorical;
+  } else {
+    const reconstruction = RECONSTRUCTION.exec(caption);
+    if (reconstruction && !initial.toLowerCase().includes(reconstruction[0].toLowerCase())) {
+      marker = reconstructionMarker(caption);
+    }
+  }
+  const short = marker
+    ? truncateCaption(caption, CAPTION_LINE_LENGTH - Array.from(marker).length - 3)
+    : initial;
+  return { short, marker };
+}
+
 export function figure(e, srcById, evidence = '') {
   const img = e.image;
   if (!img) return '';
-  // Kredit och licens för våra egna illustrationer ligger i Källor och osäkerhet (#1571); bildens märkning "Illustration …, inte
-  // en historisk bild" står alltid kvar under bilden. Kredit för historiska bilder (andras verk) står kvar vid bilden.
-  const credit = img.kind === 'illustration' ? '' : imageCredit(e, srcById);
+  const caption = t(img.caption);
+  const { short, marker } = captionLine(caption, img.kind);
+  const credit = imageCredit(e, srcById);
+  const shortCredit = imageCredit(e, srcById, false);
+  const src = img.source && srcById[img.source];
+  const license = img.license ?? src?.license ?? '';
+  const visibleCredit = credit && /\bCC BY(?:-SA)?\b/i.test(license);
   return `<figure class="detail-fig${img.placeholder ? ' is-placeholder' : ''}">
     ${img.placeholder ? `<span class="fig-badge">${esc(ui('image.placeholder'))}</span>` : ''}
-    <img src="${esc(img.file)}" alt="${esc(t(img.caption))}" loading="lazy" width="800" height="600">
-    <figcaption><span class="fig-caption">${esc(t(img.caption))}</span>${evidence}
-      ${credit ? `<span class="fig-credit">${credit}</span>` : ''}</figcaption>
+    <img src="${esc(img.file)}" alt="${esc(caption)}" loading="lazy" width="800" height="600">
+    <figcaption>
+      <span class="fig-caption" title="${esc(caption)}"><span class="fig-caption-text">${esc(short)}</span>${marker ? `<span class="fig-caption-marker"> ${esc(marker)}</span>` : ''}</span>${evidence}
+      ${visibleCredit ? `<span class="fig-credit">${esc(ui('detail.imageCredit'))} ${shortCredit}</span>` : ''}
+      <details class="detail-image-about"><summary>${esc(ui('detail.imageAbout'))}</summary>
+        <p class="fig-caption-full">${esc(caption)}</p>
+        ${credit ? `<span class="fig-credit">${credit}</span>` : ''}
+      </details>
+    </figcaption>
   </figure>`;
 }
 
 /** Bildens kredit och licens som HTML; historiska bilder länkar licensen till filsidan i källregistret. */
-export function imageCredit(e, srcById) {
+export function imageCredit(e, srcById, linkLicense = true) {
   const img = e.image;
   if (!img) return '';
   const src = img.source && srcById[img.source];
-  const license = src ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(img.license ?? src.license)}</a>` : esc(img.license ?? '');
+  const licenseText = img.license ?? src?.license ?? '';
+  const license = src && linkLicense ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(licenseText)}</a>` : esc(licenseText);
   return [img.credit && esc(img.credit), license].filter(Boolean).join(' · ');
 }
 
@@ -1097,7 +1147,6 @@ export class Panel {
       <details class="detail-about"${aboutOpen ? ' open' : ''}><summary>${esc(String(ui('detail.aboutData')[srcs.length === 1 ? 0 : 1]).replace('{n}', srcs.length))} · ${esc(reviewLabel(e.review, 'Händelsen'))}</summary>
         ${unc}
         ${placeLong ? `<p class="detail-place-full"><b>${esc(ui('place.label'))}:</b> ${esc(placeText)}</p>` : ''}
-        ${e.image?.kind === 'illustration' ? `<p class="detail-image-credit"><b>${esc(ui('detail.imageCredit'))}</b> ${imageCredit(e, this.srcById)}</p>` : ''}
         ${beforeTimelineStart(e) ? `<p class="scale-note">${esc(ui('detail.beforeScale', { year: formatYear(MIN_YEAR) }))}</p>` : ''}
         ${evidence.sources || srcLine(srcs, pending)}
         ${pending ? '' : howWeKnowRow(srcs, e.review, sourcesDisagree(e), this.howTour?.())}
