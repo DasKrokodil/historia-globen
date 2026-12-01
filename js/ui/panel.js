@@ -238,6 +238,79 @@ export function markBrokenImage(img) {
 /** Diskret knapp "Rapportera faktafel" nedtill i faktarutan, bredvid granskningsstatusen. */
 const reportBtn = ({ type, id, label }) => `<button type="button" class="link-btn report-btn" data-report-type="${esc(type)}" data-report-id="${esc(id)}" data-report-label="${esc(label)}" aria-haspopup="dialog" aria-controls="feedback">${esc(ui('detail.report'))}</button>`;
 
+let speechBinding = null;
+
+function stopReadAloud() {
+  const binding = speechBinding;
+  if (!binding) return;
+  binding.synth.removeEventListener?.('voiceschanged', binding.update);
+  if (binding.speaking) binding.synth.cancel();
+  binding.reset();
+  binding.status.textContent = '';
+  speechBinding = null;
+}
+
+function speechVoice(synth) {
+  return synth.getVoices().find(voice => voice.lang?.toLowerCase().split('-')[0] === LANG) ?? null;
+}
+
+function bindReadAloud(button, status, text) {
+  stopReadAloud();
+  if (!button || typeof window === 'undefined') return;
+  const synth = window.speechSynthesis;
+  if (!synth || typeof synth.getVoices !== 'function' || typeof window.SpeechSynthesisUtterance !== 'function') return;
+
+  const binding = { synth, button, status, speaking: false, utterance: null };
+  binding.reset = () => {
+    binding.speaking = false;
+    button.setAttribute('aria-pressed', 'false');
+    button.textContent = ui('detail.readAloud');
+  };
+  binding.update = () => {
+    const available = !!speechVoice(synth);
+    button.hidden = !available;
+    if (!available && binding.speaking) {
+      synth.cancel();
+      binding.reset();
+    }
+  };
+  speechBinding = binding;
+  synth.addEventListener?.('voiceschanged', binding.update);
+  binding.update();
+
+  button.addEventListener('click', () => {
+    if (binding.speaking) {
+      synth.cancel();
+      binding.reset();
+      return;
+    }
+    const voice = speechVoice(synth);
+    if (!voice) {
+      button.hidden = true;
+      return;
+    }
+    const utterance = new window.SpeechSynthesisUtterance(text);
+    utterance.lang = voice.lang || LANG;
+    utterance.voice = voice;
+    status.textContent = '';
+    binding.utterance = utterance;
+    binding.speaking = true;
+    button.setAttribute('aria-pressed', 'true');
+    button.textContent = ui('detail.stopReading');
+    const finish = () => {
+      if (speechBinding === binding && binding.utterance === utterance) binding.reset();
+    };
+    utterance.onend = finish;
+    utterance.onerror = event => {
+      if (speechBinding !== binding || binding.utterance !== utterance) return;
+      binding.reset();
+      if (!['canceled', 'interrupted'].includes(event.error)) status.textContent = ui('detail.readAloudError');
+    };
+    synth.cancel();
+    synth.speak(utterance);
+  });
+}
+
 /**
  * Granskningsstatusen nedtill i faktarutan, med en liten (i)-knapp (#310) som fäller ut vad statusarna betyder
  * och en knapp till Om källorna. Förklaringen ligger sist i raden och tar en egen rad.
@@ -723,6 +796,7 @@ export class Panel {
    * kort heter Om platsen (#1464). Varje öppning sätter namnet, så att ett kort inte ärver det förra kortets.
    */
   setDetailOpen(open, label = ui('detail.label')) {
+    stopReadAloud();
     if (open) {
       // Namnet ägs härifrån: attributet för språkbytet (index.html) tas bort, så att applyStatic() aldrig sätter tillbaka Om händelsen på ett öppet kort
       this.detail.removeAttribute?.('data-i18n-aria-label');
@@ -1093,7 +1167,7 @@ export class Panel {
   /** Faktarutan är ett eget kort (#112). show = false markerar händelsen utan att visa kortet. */
   showDetail(e, show = true) {
     this.selectedId = e?.id ?? null;
-    if (!e || !show) { this.shown = null; delete this.detail.dataset.eventId; this.setDetailOpen(false); return; }
+    if (!e || !show) { stopReadAloud(); this.shown = null; delete this.detail.dataset.eventId; this.setDetailOpen(false); return; }
     const pending = this._whenLoaded(needDetails([e], { misconceptions: true }), () => this.showDetail(e, show)), loading = pending && !e._full;
     // Wikidata länkas till händelsens egen post
     const srcs = (e.sources ?? []).map(id => id === 'wikidata' && e.wikidata
@@ -1124,6 +1198,8 @@ export class Panel {
     const agoN = inDeepTime({ start: agoYear }) ? groupDigits(Math.round((MAX_YEAR - agoYear) / 1000) * 1000) : '';
     const ago = agoN ? ui('detail.yearsAgoShort', { n: agoN }) : '';
     const placeText = t(e.place), placeLong = placeText.length > 70;
+    const summaryText = t(e.summary);
+    const speechText = [t(e.title), formatEventTime(e), placeText, summaryText].filter(Boolean).join('. ');
     const mark = unc ? (uncertaintyMark(e, 'date', this.uncertainty) || uncertaintyMark(e, 'place', this.uncertainty)) : '';
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
@@ -1134,7 +1210,9 @@ export class Panel {
       ${tagMarks(e, this.tags)}
       ${this.onShowPlace ? `<button type="button" class="place-row" data-show-place aria-label="${esc(ui('detail.showPlaceLabel', { place: t(e.place) }))}"><span class="place-pin" aria-hidden="true"></span><span class="place-go">${esc(ui('detail.showPlace'))}</span></button>` : ''}
       ${figure(e, this.srcById, evidence.marker('image'))}
-      ${loading ? loadingHtml() : paras(t(e.summary), evidence.marker('summary'), langAttr(e.summary))}
+      ${loading ? loadingHtml() : paras(summaryText, evidence.marker('summary'), langAttr(e.summary))}
+      ${loading ? '' : `<button type="button" class="chip-btn detail-speech" data-read-aloud aria-pressed="false" hidden>${esc(ui('detail.readAloud'))}</button>`}
+      ${loading ? '' : '<span class="detail-speech-status" data-read-aloud-status role="status" aria-live="polite"></span>'}
       ${e.note ? `<details class="detail-note"${noteOpen ? ' open' : ''}><summary>${esc(t(e.note.title))}</summary><p>${esc(t(e.note.text))}</p></details>` : ''}
       ${loading ? '' : mythsHtml(misconceptionsFor(e.id), this.srcById, pending, !!this.youngReaders?.())}
       ${e._war ? `<p class="war-link">${esc(ui('detail.partOf'))} <button type="button" class="link-btn" data-goto="${esc(e._war.id)}">${esc(t(e._war.title))}</button></p>` : ''}
@@ -1161,6 +1239,7 @@ export class Panel {
     for (const tag of keepOpen) this.detail.querySelector(`details.tag-mark[data-tag="${CSS.escape(tag)}"]`)?.setAttribute('open', '');
     this.detail.scrollTop = 0;
     this.setDetailOpen(true);
+    bindReadAloud(this.detail.querySelector('[data-read-aloud]'), this.detail.querySelector('[data-read-aloud-status]'), speechText);
     this.detail.querySelector('[data-close]').addEventListener('click', () => this.onSelect(null));
     for (const b of this.detail.querySelectorAll('[data-goto]')) b.addEventListener('click', () => this.onSelect(b.dataset.goto));
     this.detail.querySelector('[data-focus]')?.addEventListener('click', ev => this.onFocus(ev.currentTarget.dataset.focus));

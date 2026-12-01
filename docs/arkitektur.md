@@ -282,7 +282,7 @@ Det som bara behövs vid klick laddas när det behövs, och en gång (`model.js`
 - **Vägar och resor** (`data/routes/index.json` och filerna den listar, #38) laddas direkt efter starten utan att sidan väntar på dem (`loadRoutes()` i `model.js`). En fil som saknas eller inte går att läsa hoppas över med en varning i konsolen.
 - **Bilder** i faktarutan laddas när kortet öppnas.
 
-Rutorna ritas direkt med det som redan finns och en gång till när resten har kommit: faktarutan visar namn, tid och plats med "Laddar…" i stället för sammanfattningen (`Panel._whenLoaded`), Samtidigt-kortet ritar in bilderna, och klickrutan för en väg fyller i källorna. Visar rutan något annat när filen kommer, ritas ingenting om.
+Rutorna ritas direkt med det som redan finns och en gång till när resten har kommit: faktarutan visar namn, tid och plats med "Laddar…" i stället för sammanfattningen (`Panel._whenLoaded`), Samtidigt-kortet ritar in bilderna, och klickrutan för en väg fyller i källorna. Visar rutan något annat när filen kommer, ritas ingenting om. Händelserutan kan också läsa upp rubrik, tid, plats och sammanfattning när besökaren trycker på knappen; den använder webbläsarens inbyggda talsyntes, avbryter uppläsningen när rutan stängs och visas bara om en röst för sidans språk finns (#2661).
 
 ## Tillståndet i adressen och delbara länkar (#501, #64)
 

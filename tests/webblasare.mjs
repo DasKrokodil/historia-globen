@@ -3790,6 +3790,106 @@ async function run(browser, vp) {
     }
   });
 
+  // #2661: uppläsningen startar bara på knapptryck, använder en röst för sidans språk och saknar knapp utan röst.
+  await check('faktarutan: röstuppläsning följer valt språk och går att stoppa (#2661)', async () => {
+    const lp = await context.newPage();
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      await lp.addInitScript(() => {
+        const voices = [], calls = { spoken: [], cancelled: 0 }, synth = new EventTarget();
+        synth.getVoices = () => voices;
+        synth.cancel = () => { calls.cancelled++; };
+        synth.speak = utterance => {
+          calls.spoken.push({ text: utterance.text, lang: utterance.lang, voice: utterance.voice?.lang });
+          calls.lastUtterance = utterance;
+        };
+        Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: synth });
+        Object.defineProperty(window, 'SpeechSynthesisUtterance', {
+          configurable: true, value: class { constructor(text) { this.text = text; this.lang = ''; this.voice = null; } },
+        });
+        window.__hgSpeechTest = { voices, calls, synth };
+      });
+      const locales = { sv: 'sv-SE', en: 'en-GB', de: 'de-DE', es: 'es-ES', fr: 'fr-FR' };
+      const testEvent = JSON.parse(fs.readFileSync(new URL('../data/handelser/fkr.json', import.meta.url), 'utf8'))
+        .events.find(e => e.id === 'cheopspyramiden');
+      if (!testEvent) throw new Error('testhändelsen cheopspyramiden saknas i data/handelser/fkr.json');
+      const reports = [];
+      for (const [lang, locale] of Object.entries(locales)) {
+        await lp.goto(`${BASE}?lang=${lang}#y=${testEvent.start}`);
+        await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        if (await lp.isHidden('#panel')) await lp.click('#btn-panel');
+        const event = await panelEvent(lp, { id: 'cheopspyramiden' });
+        await event.waitFor({ state: 'visible', timeout: T.step });
+        await event.click();
+        await lp.waitForSelector('#detail [data-read-aloud]', { state: 'attached', timeout: T.step });
+        const button = lp.locator('#detail [data-read-aloud]');
+        if (lp.viewportSize().width <= 760 && await lp.locator('#detail').getAttribute('data-sheet') !== 'full') {
+          await lp.click('#detail .sheet-handle');
+          await lp.waitForFunction(() => document.getElementById('detail').dataset.sheet === 'full', null, { timeout: T.step });
+        }
+        if (await button.isVisible()) throw new Error(`${lang}: knappen visas innan en röst har laddats`);
+        const label = (await button.textContent()).trim();
+        if (!label || /^detail\./.test(label)) throw new Error(`${lang}: knappen saknar översatt text: "${label}"`);
+        const title = (await lp.textContent('#detail h3')).trim();
+        const summary = (await lp.locator('#detail > p').allTextContents()).join(' ').replace(/\s+/g, ' ').trim();
+        if (!summary) throw new Error(`${lang}: händelsens sammanfattning saknas`);
+        if ((await lp.evaluate(() => window.__hgSpeechTest.calls.spoken.length)) !== 0) throw new Error(`${lang}: uppläsningen startade automatiskt`);
+
+        await lp.evaluate(([name, voiceLang]) => {
+          const test = window.__hgSpeechTest;
+          test.voices.push({ name, lang: voiceLang, default: true });
+          test.synth.dispatchEvent(new Event('voiceschanged'));
+        }, [lang, locale]);
+        await button.waitFor({ state: 'visible', timeout: T.step });
+        const box = await button.boundingBox();
+        if (!box || box.height < 44) throw new Error(`${lang}: knappens träffyta är ${box?.height}px, minst 44px krävs`);
+        await button.focus();
+        await lp.keyboard.press('Enter');
+        const spoken = await lp.evaluate(() => window.__hgSpeechTest.calls.spoken.at(-1));
+        if (spoken?.lang !== locale || spoken?.voice !== locale) throw new Error(`${lang}: fel röst ${JSON.stringify(spoken)}`);
+        if (!spoken.text.includes(title) || !spoken.text.includes(summary.slice(0, 24))) throw new Error(`${lang}: uppläst text saknar rubrik eller sammanfattning`);
+        if (await button.getAttribute('aria-pressed') !== 'true') throw new Error(`${lang}: knappen visar inte att uppläsning pågår`);
+        await lp.evaluate(() => window.__hgSpeechTest.calls.lastUtterance.onerror({ error: 'synthesis-failed' }));
+        const status = (await lp.textContent('#detail [data-read-aloud-status]')).trim();
+        if (!status || /^detail\./.test(status)) throw new Error(`${lang}: talfelet förklaras inte med en översatt statusrad`);
+        await button.focus();
+        await lp.keyboard.press('Enter');
+        if (await button.getAttribute('aria-pressed') !== 'true') throw new Error(`${lang}: uppläsningen startade inte igen efter ett fel`);
+        await lp.keyboard.press('Enter');
+        if (await button.getAttribute('aria-pressed') !== 'false') throw new Error(`${lang}: uppläsningen stoppades inte med tangentbordet`);
+        await lp.evaluate(() => {
+          const test = window.__hgSpeechTest;
+          test.voices.length = 0;
+          test.synth.dispatchEvent(new Event('voiceschanged'));
+        });
+        if (await button.isVisible()) throw new Error(`${lang}: knappen visas fortfarande när rösten saknas`);
+        if (await lp.evaluate(() => document.scrollingElement.scrollWidth > innerWidth + 1)) throw new Error(`${lang}: faktarutan ger horisontell scroll`);
+        await lp.evaluate(([name, voiceLang]) => {
+          const test = window.__hgSpeechTest;
+          test.voices.push({ name, lang: voiceLang, default: true });
+          test.synth.dispatchEvent(new Event('voiceschanged'));
+        }, [lang, locale]);
+        await button.waitFor({ state: 'visible', timeout: T.step });
+        await button.focus();
+        await lp.keyboard.press('Enter');
+        if (await button.getAttribute('aria-pressed') !== 'true') throw new Error(`${lang}: uppläsningen startade inte inför stängning`);
+        const cancelledBeforeClose = await lp.evaluate(() => window.__hgSpeechTest.calls.cancelled);
+        await lp.click('#detail [data-close]');
+        await lp.waitForFunction(() => document.getElementById('detail').hidden, null, { timeout: T.step });
+        const cancelledAfterClose = await lp.evaluate(() => window.__hgSpeechTest.calls.cancelled);
+        if (cancelledAfterClose <= cancelledBeforeClose) throw new Error(`${lang}: uppläsningen fortsatte när faktarutan stängdes`);
+        reports.push(`${lang} (${locale})`);
+      }
+      return `tangentbord, synlig stoppstatus och saknad röst kontrollerade i ${reports.join(', ')} vid ${lp.viewportSize().width}px`;
+    } finally {
+      await lp.close();
+    }
+  });
+
   // #1979 (del av #1789): händelsekortet för Mammutkalven Ljuba. Osäkerheten står en gång i datumraden, "≈ 42 000 år sedan" räknas ur
   // årtalet och (i) förklarar f.Kr. mot år sedan, och Källor och osäkerhet är hopfälld med antal källor och status på raden.
   await check('faktarutan: Ljuba, en osäkerhet och ≈ år sedan i datumraden, Källor och osäkerhet hopfälld (#1979)', async () => {
