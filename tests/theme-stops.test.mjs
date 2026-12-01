@@ -2,7 +2,7 @@
 // Körs med node --test 'tests/*.test.mjs'.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { themeStops, placeStops, themeKey, passedThemeStops } from '../js/theme-stops.js';
+import { themeStops, placeStops, sparsePlaceEvents, themeKey, passedThemeStops } from '../js/theme-stops.js';
 
 const ev = (id, start, extra = {}) => ({ id, start, ...extra });
 // Samma regel som playback.js: tiden passerades om den ligger efter förra ritningen och till och med den här
@@ -53,4 +53,11 @@ test('ett litet landskap pausar vid alla händelser, också när en är major i 
   const many = Array.from({ length: 10 }, (_, i) => ev('e' + i, 1000 + i, i === 3 ? { major: true } : {}));
   assert.deepEqual(ids(placeStops({ type: 'landskap' }, many)), ['e3'], 'ett landskap med fler än nio väljer de viktiga');
   assert.deepEqual(placeStops({ type: 'landskap' }), []);
+});
+
+test('glesa platsfokus tar med alla händelser under gränsen tolv', () => {
+  const evs = Array.from({ length: 11 }, (_, i) => ev(`e${i}`, 1100 - i, i === 4 ? { major: true } : {}));
+  assert.deepEqual(ids(sparsePlaceEvents(evs)), ids([...evs].sort((a, b) => a.start - b.start)));
+  assert.equal(sparsePlaceEvents(Array.from({ length: 12 }, (_, i) => ev(`e${i}`, i))), null);
+  assert.equal(sparsePlaceEvents([ev('only', 1)]), null);
 });

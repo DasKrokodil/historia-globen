@@ -261,6 +261,8 @@
   "tour.close": "Tour beenden",
   "focus.play": "▶ Abspielen",
   "focus.facts": "Fakten",
+  "focus.prevEvent": "Vorheriges Ereignis",
+  "focus.nextEvent": "Nächstes Ereignis",
   "focus.exit": "Zurück zur ganzen Zeit",
   "focus.placeMap": "Karte des Ortes",
   "focus.placeMapBackGlobe": "Zurück zum Globus",

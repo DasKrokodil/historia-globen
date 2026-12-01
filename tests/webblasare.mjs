@@ -8814,6 +8814,126 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  // #2554: glesa platser går igenom alla händelser, med kort automatisk paus och stegknappar som fungerar med tangentbord.
+  await check('gles platsuppspelning stegar mellan händelser (#2554)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    let reduced = null;
+    const cleanup = async pg => {
+      await pg.evaluate(() => {
+        document.querySelector('#detail [data-close]')?.click();
+        document.getElementById('focus-exit')?.click();
+      }).catch(() => {});
+    };
+    const nextPauseTitle = async pg => {
+      const text = (await pg.locator('#next-pause').textContent()).trim();
+      const title = text.replace(/^\s*(?:Nästa paus:\s*)?/, '').replace(/\s+\([^)]*\)\s*$/, '');
+      if (!title) throw new Error(`nästa platsstopp saknar synlig text: "${text}"`);
+      return title;
+    };
+    try {
+      await tctx.addInitScript(() => { try { localStorage.removeItem('hg-speed-ars'); } catch { /* utan lagring */ } });
+      const places = [
+        { id: 'oland', name: 'Öland' },
+        { id: 'gotland', name: 'Gotland' },
+        { id: 'sverige', name: 'Sverige' },
+      ];
+      const counts = {};
+      for (const place of places) {
+        await tp.goto(`${BASE}?lang=sv#y=1325&f=place:${place.id}`);
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForFunction(name => document.getElementById('focus-title').textContent.includes(name), place.name, { timeout: T.step });
+        await tp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.step });
+        const summary = await tp.locator('#detail .theme-event-list > summary').first().textContent();
+        const count = Number(/\((\d+)\)/.exec(summary ?? '')?.[1]);
+        if (!Number.isFinite(count)) throw new Error(`${place.name}: kunde inte läsa antalet händelser: "${summary}"`);
+        counts[place.id] = count;
+        const visible = await tp.locator('#focus-next-event').isVisible();
+        const shouldSequence = count >= 2 && count < 12;
+        if (visible !== shouldSequence) throw new Error(`${place.name}: ${count} händelser, stegknappar synliga=${visible}`);
+        if (shouldSequence) {
+          const labels = await tp.locator('#focus-prev-event, #focus-next-event').allTextContents();
+          if (labels.some(text => !text.trim() || /focus\.(prevEvent|nextEvent)/.test(text))) throw new Error(`${place.name}: rå eller tom knapptext ${labels}`);
+        }
+        await cleanup(tp);
+      }
+      if (!Object.values(counts).some(count => count >= 2 && count < 12) || !Object.values(counts).some(count => count >= 12)) {
+        throw new Error(`testunderlaget saknar både gles och tät plats: ${JSON.stringify(counts)}`);
+      }
+
+      await tp.goto(`${BASE}?lang=sv#y=1325&f=place:oland`);
+      await tp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.step });
+      await tp.locator('#detail [data-close]').click();
+      const min = Number(await tp.getAttribute('#track', 'aria-valuemin'));
+      await tp.evaluate(y => { location.hash = `#y=${y}&f=place:oland`; }, min);
+      await tp.waitForFunction(y => Number(document.querySelector('#track').getAttribute('aria-valuenow')) === y, min, { timeout: T.step });
+      if (await tp.getAttribute('#focus-prev-event', 'aria-disabled') !== 'true' || await tp.getAttribute('#focus-next-event', 'aria-disabled') !== 'false') {
+        throw new Error('vid första händelsen visar inte knapparna rätt riktning');
+      }
+      if (vp.width <= 760) {
+        const nextBox = await tp.locator('#focus-next-event').boundingBox();
+        if (!nextBox || nextBox.height < 44) throw new Error(`Nästa händelse är bara ${nextBox?.height} px hög i mobil`);
+      }
+      const beforeNext = await tp.getAttribute('#track', 'aria-valuenow');
+      await tp.locator('#focus-next-event').click();
+      await tp.waitForFunction(before => document.querySelector('#track').getAttribute('aria-valuenow') !== before, beforeNext, { timeout: T.step });
+      const nextYear = await tp.getAttribute('#track', 'aria-valuenow');
+      if (!await tp.locator('#pause-countdown').evaluate(el => el.hidden)) throw new Error('manuell stegning startade en automatisk nedräkning');
+      await tp.locator('#focus-prev-event').focus();
+      await tp.keyboard.press('Enter');
+      await tp.waitForFunction(y => Number(document.querySelector('#track').getAttribute('aria-valuenow')) === y, min, { timeout: T.step });
+      await tp.locator('#focus-next-event').focus();
+      await tp.keyboard.press('Enter');
+      await tp.waitForFunction(y => document.querySelector('#track').getAttribute('aria-valuenow') === y, nextYear, { timeout: T.step });
+      const max = Number(await tp.getAttribute('#track', 'aria-valuemax'));
+      await tp.evaluate(y => { location.hash = `#y=${y}&f=place:oland`; }, max);
+      await tp.waitForFunction(y => Number(document.querySelector('#track').getAttribute('aria-valuenow')) === y, max, { timeout: T.step });
+      if (await tp.getAttribute('#focus-next-event', 'aria-disabled') !== 'true') throw new Error('Nästa är inte markerad som otillgänglig efter sista händelsen');
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) throw new Error('glesa platsknappar ger horisontell scroll');
+
+      await tp.evaluate(y => { location.hash = `#y=${y}&f=place:oland`; }, min);
+      await tp.waitForFunction(y => Number(document.querySelector('#track').getAttribute('aria-valuenow')) === y, min, { timeout: T.step });
+      await tp.locator('#focus-action').click();
+      await tp.waitForFunction(() => /Pausad vid/.test(document.getElementById('pause-text').textContent), null, { timeout: T.step });
+      const nextTitle = await nextPauseTitle(tp);
+      const autoStart = Date.now();
+      await tp.waitForFunction(title => document.getElementById('pause-text').textContent.includes(title), nextTitle, { timeout: 5000 });
+      const autoMs = Date.now() - autoStart;
+      if (await tp.getAttribute('#focus-action', 'data-action') === 'pause') {
+        throw new Error(`nästa händelse pausade inte efter den korta övergången (${autoMs} ms)`);
+      }
+
+      reduced = await touchPage(vp, { reducedMotion: 'reduce' });
+      const { tp: rp, tctx: rctx, errs: rerrs } = reduced;
+      await rctx.addInitScript(() => { try { localStorage.removeItem('hg-speed-ars'); } catch { /* utan lagring */ } });
+      await rp.goto(`${BASE}?lang=sv#y=1325&f=place:oland`);
+      await rp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.step });
+      const reducedMin = Number(await rp.getAttribute('#track', 'aria-valuemin'));
+      await rp.evaluate(y => { location.hash = `#y=${y}&f=place:oland`; }, reducedMin);
+      await rp.waitForFunction(y => Number(document.querySelector('#track').getAttribute('aria-valuenow')) === y, reducedMin, { timeout: T.step });
+      await rp.evaluate(() => {
+        window.__placeYearChanges = 0;
+        new MutationObserver(records => {
+          window.__placeYearChanges += records.filter(record => record.attributeName === 'aria-valuenow').length;
+        }).observe(document.querySelector('#track'), { attributes: true, attributeFilter: ['aria-valuenow'] });
+      });
+      await rp.locator('#focus-action').click();
+      await rp.waitForFunction(() => /Pausad vid/.test(document.getElementById('pause-text').textContent), null, { timeout: T.step });
+      const reducedTitle = await nextPauseTitle(rp);
+      await rp.waitForFunction(title => document.getElementById('pause-text').textContent.includes(title), reducedTitle, { timeout: 3500 });
+      const yearChanges = await rp.evaluate(() => window.__placeYearChanges);
+      if (yearChanges > 1) throw new Error(`reducerad rörelse gav ${yearChanges} mellanliggande årsändringar`);
+      if (errs.length || rerrs.length) throw new Error(`fel i konsolen: ${[...errs, ...rerrs].join(' | ')}`);
+      return `Öland ${counts.oland}, Gotland ${counts.gotland}, Sverige ${counts.sverige} händelser; tangentbord och gles uppspelning fungerar (${autoMs} ms); reducerad rörelse: ${yearChanges} årsändring`;
+    } finally {
+      await cleanup(tp);
+      await tctx.close();
+      if (reduced) {
+        await cleanup(reduced.tp);
+        await reduced.tctx.close();
+      }
+    }
+  });
+
   // #706: i mobil hamnade Samtidigt-kortets knapprad (Källor, Nästa) under kortets nederkant, bakom tidslinjen.
   // I halvöppet läge ska Källor och Nästa ligga helt inne i kortets synliga yta, och kortet ska sluta ovanför
   // uppspelningsraden, i 400 × 800 och i den lägre 360 × 640.
