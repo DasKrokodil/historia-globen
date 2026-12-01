@@ -1,0 +1,77 @@
+# Kandidatlistor för Idébankens teman (#2584, beslutet 2026-11-30 punkt 2 och 4): hämtar i Actions utan agent.
+# tools/temakandidater.py räknar och listar poster ur Wikidata (Q-id, år, plats, världsdel, antal språkversioner, ingen
+# text). Wikidatas frågetjänst kan begränsa till en fråga i minuten och svara med HTTP 429, och en agent ska inte betala
+# för väntetiden. Här väntar arbetsflödet så länge det behövs (högst 4 timmar).
+# Bara workflow_dispatch. Inga hemligheter. Resultatet (listor och rapport) hamnar under data/utkast/teman/ på en ny gren
+# fakta/temakandidater-<körnings-id>; ingen pull request och aldrig main. Grinden (tests/utkast-grans-test.py) gäller
+# grenar som heter fakta/*. Rapporten flyttas sedan till docs/granskningar/ av en agent.
+name: Hämta kandidatlistor för teman
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Grenen som har verktyget (till exempel claude/stoic-ride-fv42qf eller main)
+        required: true
+        default: main
+        type: string
+      tema:
+        description: Ett tema (personer, byggnadsverk, medicin, teknik, utbildning eller politik). Tomt = alla
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: temakandidater
+  cancel-in-progress: false
+
+jobs:
+  hamta:
+    name: Hämta listorna
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: write
+    env:
+      REF: ${{ inputs.ref }}
+      TEMA: ${{ inputs.tema }}
+    steps:
+      - name: Kontrollera indata
+        run: |
+          [[ "$REF" =~ ^[A-Za-z0-9._/-]+$ && "$REF" != *..* ]] || { echo "::error::Ogiltigt grennamn"; exit 1; }
+          [[ -z "$TEMA" || "$TEMA" =~ ^(personer|byggnadsverk|medicin|teknik|utbildning|politik)$ ]] || { echo "::error::Okänt tema"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prov
+        run: python3 -I tests/temakandidater-test.py
+      - name: Hämta med tools/temakandidater.py
+        run: |
+          set -euo pipefail
+          mkdir -p data/utkast/teman
+          args=(--rapport data/utkast/teman/rapport.md)
+          if [ -n "$TEMA" ]; then args=(--tema "$TEMA"); fi
+          # Verktyget väntar 65 s mellan frågorna och försöker om vid 429 och timeout; ett tema som ger upp hoppas över.
+          python3 tools/temakandidater.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/kor.log"
+          grep -E '^(SAKNAS|skrev) ' "$RUNNER_TEMP/kor.log" >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Lägg resultatet på en ny gren
+        run: |
+          set -euo pipefail
+          # Grinden (#2183): bara data/utkast/ får vara ändrat.
+          andra=$(git status --porcelain | grep -v ' data/utkast/' || true)
+          if [ -n "$andra" ]; then echo "::error::Körningen ändrade filer utanför data/utkast/:"; echo "$andra"; exit 1; fi
+          if [ -z "$(git status --porcelain -- data/utkast/teman)" ]; then echo "Inget nytt att lägga på en gren."; exit 0; fi
+          gren="fakta/temakandidater-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$gren"
+          git add -f data/utkast/teman
+          git commit -m "Kandidatlistor för Idébankens teman, hämtade i Actions (#2584)"
+          git push origin "$gren"
+          echo "Grenen **$gren** har listorna och rapporten under data/utkast/teman/." >> "$GITHUB_STEP_SUMMARY"
