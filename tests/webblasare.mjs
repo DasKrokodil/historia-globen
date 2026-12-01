@@ -1647,7 +1647,7 @@ async function run(browser, vp) {
       await tp.clock.setFixedTime(new Date(`2026-${day}T12:00:00Z`));
       await tp.goto(BASE, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
-      if (!await tp.locator('#btn-help').isVisible()) await tp.locator('#more-toggle').click();
+      if (!await tp.locator('#btn-help').isVisible()) await tp.locator(await tp.locator('#more-toggle').isVisible() ? '#more-toggle' : '#btn-more').click();
       await tp.locator('#btn-help').click();
       const section = tp.locator('[data-today-history]');
       await section.waitFor({ state: 'visible', timeout: T.step });
