@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Historia-globen: godkända videokanaler",
+  "type": "object",
+  "required": ["schema", "channels"],
+  "properties": {
+    "schema": { "type": "string", "pattern": "^historia-globen/watch-channels@1$" },
+    "channels": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
+    }
+  }
+}
