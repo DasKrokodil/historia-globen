@@ -5757,6 +5757,23 @@
     {"id": "wd-q578179", "title": "Wikidata: 1963 Skopje earthquake", "url": "https://www.wikidata.org/wiki/Q578179", "license": "CC0", "checked": "2026-12-01"},
     {"id": "wd-q3329592", "title": "Wikidata: Museum of Contemporary Art Skopje", "url": "https://www.wikidata.org/wiki/Q3329592", "license": "CC0", "checked": "2026-12-01"},
     {"id": "wd-q3097759", "title": "Wikidata: Skopje Train Station", "url": "https://www.wikidata.org/wiki/Q3097759", "license": "CC0", "checked": "2026-12-01"},
-    {"id": "wd-q1529083", "title": "Wikidata: State University of Tetova", "url": "https://www.wikidata.org/wiki/Q1529083", "license": "CC0", "checked": "2026-12-01"}
+    {"id": "wd-q1529083", "title": "Wikidata: State University of Tetova", "url": "https://www.wikidata.org/wiki/Q1529083", "license": "CC0", "checked": "2026-12-01"},
+    {"id": "geonames-864994", "title": "GeoNames: Buqezë", "url": "https://www.geonames.org/864994", "license": "CC BY 4.0", "checked": "2026-12-01"},
+    {"id": "geonames-3183719", "title": "GeoNames: Vlorë", "url": "https://www.geonames.org/3183719", "license": "CC BY 4.0", "checked": "2026-12-01"},
+    {"id": "geonames-3183875", "title": "GeoNames: Tirana", "url": "https://www.geonames.org/3183875", "license": "CC BY 4.0", "checked": "2026-12-01"},
+    {"id": "geonames-3184935", "title": "GeoNames: Lezhë", "url": "https://www.geonames.org/3184935", "license": "CC BY 4.0", "checked": "2026-12-01"},
+    {"id": "geonames-3185728", "title": "GeoNames: Durrës", "url": "https://www.geonames.org/3185728", "license": "CC BY 4.0", "checked": "2026-12-01"},
+    {"id": "loc-landstudie-albanien", "title": "Library of Congress, Federal Research Division: Albania, a country study", "url": "https://www.loc.gov/resource/gdcmassbookdig.albaniacountryst00zick/", "license": "Public domain", "checked": "2026-12-01"},
+    {"id": "yermokhin-lin-3", "title": "Yermokhin m.fl.: Dendroarchaeology at Lake Ohrid, träpålar vid Lin 3", "url": "https://boris-portal.unibe.ch/bitstreams/ecb9294f-61c2-4f40-b3ae-3407444fe2ae/download", "license": "CC BY 4.0", "checked": "2026-12-01"},
+    {"id": "eu-albanien-utvidgning", "title": "Europeiska kommissionen: Albania, vägen till EU-medlemskap", "url": "https://enlargement.ec.europa.eu/countries/albania_en", "license": "CC BY 4.0", "checked": "2026-12-01"},
+    {"id": "wd-q669241", "title": "Wikidata: League of Lezhë", "url": "https://www.wikidata.org/wiki/Q669241", "license": "CC0", "checked": "2026-12-01"},
+    {"id": "wd-q13043261", "title": "Wikidata: Mësonjëtorja", "url": "https://www.wikidata.org/wiki/Q13043261", "license": "CC0", "checked": "2026-12-01"},
+    {"id": "wd-q3175984", "title": "Wikidata: Tirana railway station", "url": "https://www.wikidata.org/wiki/Q3175984", "license": "CC0", "checked": "2026-12-01"},
+    {"id": "wd-q428520", "title": "Wikidata: University of Tirana", "url": "https://www.wikidata.org/wiki/Q428520", "license": "CC0", "checked": "2026-12-01"},
+    {"id": "wd-q1148613", "title": "Wikidata: University of Arts (Albania)", "url": "https://www.wikidata.org/wiki/Q1148613", "license": "CC0", "checked": "2026-12-01"},
+    {"id": "wd-q6974484", "title": "Wikidata: National Museum of Medieval Art", "url": "https://www.wikidata.org/wiki/Q6974484", "license": "CC0", "checked": "2026-12-01"},
+    {"id": "wd-q13039148", "title": "Wikidata: Fototeka Marubi", "url": "https://www.wikidata.org/wiki/Q13039148", "license": "CC0", "checked": "2026-12-01"},
+    {"id": "geonames-783148", "title": "GeoNames: Gjirokastër", "url": "https://www.geonames.org/783148", "license": "CC BY 4.0", "checked": "2026-12-01"},
+    {"id": "polo-llaiko-vima", "title": "Olieta Polo: The historic background of “Llaiko Vima” newspaper (1945–2012)", "url": "https://eujournal.org/index.php/esj/article/view/2496", "license": "CC BY 4.0", "checked": "2026-12-01"}
   ]
 }
