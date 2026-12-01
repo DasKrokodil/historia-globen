@@ -582,6 +582,7 @@
   "sources.sourceCode": "Source code",
   "detail.aboutData": ["Sources and uncertainty · {n} source", "Sources and uncertainty · {n} sources"],
   "detail.imageCredit": "Image:",
+  "detail.imageAbout": "About the image and source",
   "route.sourcesCount": "Sources ({n})",
   "detail.sourceMissing": "missing",
   "detail.beforeScale": "The event begins before the start of the timeline ({year}), so the slider cannot show its first year.",

@@ -4,6 +4,8 @@ Hela bildavsnittet: riktiga bilder först, illustrationer, respekt, spårbarhet 
 
 Varje händelse kan få en bild i fältet `image` (fil, `kind`, stil, bildtext, kredit, licens, och för illustrationer prompten). Stilen följer tidsåldern och platsen enligt `data/styles.json`, och faktarutans ram följer stilen även när bild saknas.
 
+I faktarutan visas en kort förhandsrad på högst cirka 80 tecken, hämtad från den befintliga bildtexten. Märkning av illustrationer och rekonstruktioner hålls synlig. Hela bildtexten och källuppgifterna finns i den hopfällda rutan ”Om bilden och källan”; upphovsperson och CC BY/CC BY-SA-licens visas även direkt under bilden.
+
 1. **Riktig bild först, och i första hand (beslut 2026-11-20).** Sök på Wikimedia Commons efter en historisk bild innan en illustration görs. Kontrollera licensen på filsidan och lägg filsidan som källa i `sources.json`. Tillåtet för historiska bilder: public domain, CC0, CC BY, CC BY-SA och Library of Congress-bilder märkta "No known restrictions on publication" (beslut 2026-10-29). Även Library of Congress (loc.gov) går att söka i. Bilden behåller sin egen licens, som står i bildtexten.
 2. **Illustrationer märks alltid** med en synlig bildtext, till exempel "Illustration i stil med …, inte en historisk bild". De får aldrig se ut som fotografier eller äkta dokument.
 3. **Bilden förmedlar stämning, inte fakta.** Lägg inte in detaljer i bilden som inte stöds av händelsens källa.
