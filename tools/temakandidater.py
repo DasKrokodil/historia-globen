@@ -338,7 +338,7 @@ def main(argv=None):
     ap.add_argument('--rapport', default=str(RAPPORT))
     ap.add_argument('--cache-dir', default=None)
     a = ap.parse_args(argv)
-    teman = a.tema or sorted(TEMAN)
+    teman = a.tema or ['utbildning', 'politik', 'medicin', 'personer', 'teknik', 'byggnadsverk']  # lätta frågor först
     log = lambda m: print(m, file=sys.stderr, flush=True)
     klient = Klient(cache_dir=a.cache_dir or bildkandidater.cache_katalog().parent / 'temakandidater', offline=a.offline, log=log)
     klient.senaste_sparql = 0
@@ -347,14 +347,21 @@ def main(argv=None):
     if a.kontrollera:
         return 0
     region = bildkandidater.region_funktion()
-    resultat, tak = {}, {}
+    resultat, tak, saknas = {}, {}, []
     for namn in teman:
-        resultat[namn], tak[namn] = kor_tema(klient, namn, region, log)
+        try:
+            resultat[namn], tak[namn] = kor_tema(klient, namn, region, log)
+        except Hamtningsfel as e:
+            log(f'{namn}: gav upp ({e}); övriga teman fortsätter')
+            saknas.append(namn)
+            continue
         sokvag = skriv_json(namn, resultat[namn], tak[namn], None)
         log(f'  skrev {sokvag.relative_to(ROOT)} ({len(resultat[namn])} poster)')
-    if not a.tema:
+    if saknas:
+        log('SAKNAS: ' + ', '.join(saknas))
+    if resultat and not a.tema:
         sok = Path(a.rapport)
-        sok.write_text(rapport(resultat, tak) + '\n', encoding='utf-8')
+        sok.write_text(rapport(resultat, tak) + ('\n**Saknas (frågan gav timeout eller 429):** ' + ', '.join(saknas) + '\n' if saknas else '\n'), encoding='utf-8')
         log(f'skrev {sok.relative_to(ROOT) if sok.is_relative_to(ROOT) else sok}')
     return 0
 
