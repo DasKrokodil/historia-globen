@@ -32,6 +32,7 @@ frågorna och använder en cache (utanför repot), så en avbruten körning fort
 Bara standardbiblioteket.
 """
 import argparse
+import http.client
 import json
 import re
 import sys
@@ -46,6 +47,17 @@ from bildkandidater import Hamtningsfel, Klient, sakra_utkastvag  # noqa: E402
 from tackning import PERIODS, period_of  # noqa: E402
 
 bildkandidater.USER_AGENT = 'HistoriaGlobenTemakandidater/1.0 (https://github.com/DasKrokodil/historia-globen; tools/temakandidater.py)'
+_orig_open = bildkandidater.Klient._open
+
+
+def _open_robust(url):
+    try:
+        return _orig_open(url)
+    except http.client.HTTPException as e:  # till exempel IncompleteRead när Wikidata bryter svaret
+        raise OSError(type(e).__name__) from e
+
+
+bildkandidater.Klient._open = staticmethod(_open_robust)
 bildkandidater.TIMEOUT = 100  # SPARQL-frågor får ta upp till 60 s hos Wikidata; standardgränsen på 30 s räcker inte
 ROOT = Path(__file__).resolve().parent.parent
 UT = ROOT / 'data' / 'utkast' / 'teman'
@@ -72,15 +84,16 @@ KLASSER = {
 # Delfrågor per tema. `datum`: Wikidata-egenskaper för tidpunkten; `plats`: hur platsen hittas.
 TEMAN = {
     'personer': dict(issue=161, namn='Personer och kända människor', delar=[
-        dict(id='personer', klasser=['Q5'], direkt=True, datum=['P569'], plats='fodelseort', kon=True, min_sl=40)]),
+        dict(id='personer', klasser=['Q5'], direkt=True, datum=['P569'], plats='fodelseort', kon=True, min_sl=50,
+             skivor=[(None, -499), (-499, 501), (501, 1501), (1501, 1801), (1801, 1901), (1901, 1951), (1951, 1981), (1981, None)])]),
     'byggnadsverk': dict(issue=162, namn='Arkitektur och byggnadsverk', delar=[
         dict(id='struktur', klasser=['Q811979', 'Q41176', 'Q16970', 'Q4989906', 'Q39715', 'Q44613', 'Q483110'],
              datum=['P571'], plats='egen', min_sl=30),
         dict(id='varldsarv', klasser=[], extra='?item wdt:P1435 wd:Q9259 .', datum=['P571'], plats='egen', min_sl=1)]),
     'medicin': dict(issue=85, namn='Medicinska framsteg', delar=[
-        dict(id='medicin', klasser=['Q134808', 'Q12140', 'Q796194', 'Q6554101'], datum=['P575', 'P571'], plats='egen_land', min_sl=8)]),
+        dict(id='medicin', klasser=['Q134808', 'Q12140', 'Q796194', 'Q6554101'], datum=['P575', 'P571'], plats='egen_land', min_sl=2)]),
     'teknik': dict(issue=1111, namn='Teknikhistoria', delar=[
-        dict(id='teknik', klasser=['Q3099911', 'Q11019', 'Q39546'], datum=['P575', 'P571'], plats='egen_land', min_sl=8)]),
+        dict(id='teknik', klasser=['Q3099911', 'Q11019', 'Q39546'], datum=['P575', 'P571'], plats='egen_land', min_sl=2)]),
     'utbildning': dict(issue=482, namn='Universitet, bibliotek och akademier', delar=[
         dict(id='utbildning', klasser=['Q3918', 'Q7075', 'Q414147'], datum=['P571'], plats='egen', min_sl=8)]),
     'politik': dict(issue=461, namn='Politisk historia', delar=[
@@ -108,7 +121,7 @@ def kontrollera_klasser(klient, ids):
 
 
 # ---------------------------------------------------------------- fråga
-def bygg_fraga(d):
+def bygg_fraga(d, skiva=None):
     delar = []
     if d['klasser']:
         vals = ' '.join('wd:' + k for k in d['klasser'])
@@ -119,6 +132,10 @@ def bygg_fraga(d):
     delar.append('?item wikibase:sitelinks ?sl . FILTER(?sl >= %d)' % d['min_sl'])
     block = ' UNION '.join('{ ?item p:%s/psv:%s ?n }' % (p, p) for p in d['datum'])
     delar += [block, '?n wikibase:timeValue ?d ; wikibase:timePrecision ?prec .']
+    if skiva:  # (från, till): astronomiska år, till är exklusivt; None = öppet
+        fran, till = skiva
+        villkor = ([f'YEAR(?d) >= {fran}'] if fran is not None else []) + ([f'YEAR(?d) < {till}'] if till is not None else [])
+        delar.append('FILTER(' + ' && '.join(villkor) + ')')
     if d['plats'] == 'fodelseort':
         delar.append('OPTIONAL { ?item wdt:P19 ?bp . ?bp wdt:P625 ?c1 }')
     else:
@@ -220,19 +237,25 @@ def kor_tema(klient, namn, region, log):
     tema = TEMAN[namn]
     alla, tak = {}, []
     for d in tema['delar']:
-        fraga = bygg_fraga(d)
-        log(f'{namn}/{d["id"]}: frågar Wikidata')
-        svar = sparql(klient, fraga, log)
-        rader = len(svar['results']['bindings'])
-        if rader >= 40000:
-            tak.append(d['id'])
-        for qid, p in tolka(svar, d, region).items():
-            if qid in alla:
-                alla[qid][d['id']] = True  # samma post i flera delfrågor, till exempel världsarv som också är byggnadsverk
-            else:
-                p['del'] = d['id']
-                alla[qid] = p
-        log(f'  {rader} rader, {len(alla)} poster hittills')
+        for skiva in d.get('skivor') or [None]:
+            namn_s = f'{namn}/{d["id"]}' + (f' {skiva}' if skiva else '')
+            log(f'{namn_s}: frågar Wikidata')
+            try:
+                svar = sparql(klient, bygg_fraga(d, skiva), log)
+            except Hamtningsfel as e:
+                log(f'  {namn_s}: gav upp ({e})')
+                tak.append(f'SAKNAS {d["id"]}{" " + str(skiva) if skiva else ""}')
+                continue
+            rader = len(svar['results']['bindings'])
+            if rader >= 40000:
+                tak.append(d['id'])
+            for qid, p in tolka(svar, d, region).items():
+                if qid in alla:
+                    alla[qid][d['id']] = True  # samma post i flera delfrågor
+                else:
+                    p['del'] = d['id']
+                    alla[qid] = p
+            log(f'  {rader} rader, {len(alla)} poster hittills')
     return list(alla.values()), tak
 
 
@@ -321,7 +344,7 @@ def rapport(resultat, tak_per_tema):
                                            f'minst {d["min_sl"]} språkversioner, datum {"/".join(d["datum"])}' for d in t['delar']) + '. ',
                   f'**Poster:** {len(poster)} totalt, {mp} med plats, {ex} med datum på årsnivå eller bättre.']
         if tak_per_tema.get(namn):
-            rader.append(f'**Obs:** frågan nådde taket på 40 000 rader ({", ".join(tak_per_tema[namn])}); siffrorna är en nedre gräns.')
+            rader.append(f'**Obs:** {", ".join(tak_per_tema[namn])} (taket på 40 000 rader nåddes, eller en tidsskiva gav inte svar); siffrorna är en nedre gräns.')
         if namn == 'personer':
             kon = Counter(p.get('kon') for p in poster)
             rader.append(f'**Kön (P21):** kvinnor {kon.get("Q6581072", 0)}, män {kon.get("Q6581097", 0)}, '
