@@ -41,6 +41,7 @@ import bildkandidater  # noqa: E402
 from bildkandidater import Hamtningsfel, Klient, sakra_utkastvag  # noqa: E402
 from tackning import PERIODS, period_of  # noqa: E402
 
+bildkandidater.USER_AGENT = 'HistoriaGlobenTemakandidater/1.0 (https://github.com/DasKrokodil/historia-globen; tools/temakandidater.py)'
 bildkandidater.TIMEOUT = 100  # SPARQL-frågor får ta upp till 60 s hos Wikidata; standardgränsen på 30 s räcker inte
 ROOT = Path(__file__).resolve().parent.parent
 UT = ROOT / 'data' / 'utkast' / 'teman'
