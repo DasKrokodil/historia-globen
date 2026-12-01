@@ -320,6 +320,7 @@ export class Panel {
     this.onSelect = () => {};
     this.onFilter = () => {};
     this.onSources = () => {};
+    this.onAboutSources = () => {};
     this.onFocus = () => {};
     this.onEmpire = () => {}; // (rikets id) => rikets faktaruta (#76)
     this.onPlaceEmpire = null; // ({ empire, from, to }) => följ riket från landskortet (#1448); kopplas i main.js
@@ -897,6 +898,30 @@ export class Panel {
       milestonesTitle: t(r.facts.milestonesTitle) || ui('facts.stateReligion'), report, year });
   }
 
+  /** Minimalt kort för ett kartlagt rike utan faktaruta: bara namn, kartans år och källförklaring. */
+  showEmpireBoundaryCard({ name, color, span, focus = false }) {
+    const hadFocus = this.detail.contains(document.activeElement);
+    this.selectedId = null;
+    this.shown = null;
+    this.curve = this.curveArgs = null;
+    delete this.detail.dataset.eventId;
+    delete this.detail.dataset.facts;
+    delete this.detail.dataset.style;
+    this.detail.className = 'detail detail-card';
+    this.detail.innerHTML = `<button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
+      <div class="story-label"><span class="swatch" style="background:${esc(color)}"></span>${esc(ui('facts.kind.empire'))}</div>
+      <h3>${esc(name)}</h3>
+      <p class="facts-year">${esc(ui('empire.mapData', { span }))}</p>
+      <p class="detail-note">${esc(ui('empire.approxBoundary'))}</p>
+      <button type="button" class="link-btn empire-about-sources">${esc(ui('empire.aboutSources'))}</button>`;
+    this.setDetailOpen(true);
+    this.detail.scrollTop = 0;
+    const close = this.detail.querySelector('[data-close]');
+    close.addEventListener('click', () => this.onSelect(null));
+    this.detail.querySelector('.empire-about-sources').addEventListener('click', () => this.onAboutSources());
+    if (hadFocus || focus) close.focus({ preventScroll: true });
+  }
+
   /**
    * Faktaruta med samma format för religioner (#90) och riken (#170): sammanfattning,
    * rader med rubrik och text, nyckelår som hoppar i tiden, källor och granskningsstatus.
@@ -907,7 +932,7 @@ export class Panel {
    * föregångare och vad det blev. Efterträdare som finns som riken är knappar som börjar följa det riket.
    */
   showFacts(opts) {
-    const { kind, kindWord = null, name, color, symbol = '', symbolKind = null, facts: f, origin = null, place = origin, milestonesTitle = ui('facts.milestones'), mapNote = '', curveId = '', wars = [], lineage = null, empireMap = false, empireId = null, year = null, places = [], factsKey = '' } = opts;
+    const { kind, kindWord = null, name, color, symbol = '', symbolKind = null, facts: f, origin = null, place = origin, milestonesTitle = ui('facts.milestones'), mapNote = '', curveId = '', wars = [], lineage = null, empireMap = false, empireId = null, year = null, places = [], factsKey = '', focusCard = false } = opts;
     const fall = empireId ? this.empireTourFor?.(empireId) : null; // rikets fall som tur (#499)
     // Rikets krig (#76): krig som anger riket i empires, i tidsordning; bara de som syns enligt granskningsstatusen
     const shownWars = wars.filter(w => isVisibleReview(w.review));
@@ -978,7 +1003,7 @@ export class Panel {
     this.bindReviewInfo();
     if (report) this.bindReport(report.year);
     this.detail.querySelector('[data-tour]')?.addEventListener('click', ev => this.onTour?.(ev.currentTarget.dataset.tour, ev.currentTarget));
-    if (hadFocus) this.detail.querySelector('[data-close]').focus({ preventScroll: true });
+    if (hadFocus || focusCard) this.detail.querySelector('[data-close]').focus({ preventScroll: true });
   }
 
   /**

@@ -175,7 +175,7 @@ body {
 .globe-canvas:focus-visible { outline-offset: -3px; }
 .glabel-hover { z-index: 1; border-color: var(--label-hover-border); }
 .globe-canvas.on-marker { cursor: pointer; }
-.globe-canvas.on-place:not(.dragging) { cursor: pointer; } /* handen över en plats med kort (#1161) */
+.globe-canvas.on-place:not(.dragging), .globe-canvas.on-empire:not(.dragging) { cursor: pointer; } /* plats eller rike med kort */
 .glabel .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
 @media (max-width: 760px) {
   /* Etiketten får samma 44 px träffyta som övriga mobilkontroller utan att täcka kartan visuellt. */
@@ -1543,7 +1543,7 @@ html.calm .year-tip { animation: none; }
 .flat-box { position: absolute; left: 0; right: 0; top: 70px; height: calc(100% - 200px); overflow: hidden; }
 .flat-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .flat-canvas.dragging { cursor: grabbing; }
-.flat-canvas.on-marker:not(.dragging), .flat-canvas.on-place:not(.dragging) { cursor: pointer; }
+.flat-canvas.on-marker:not(.dragging), .flat-canvas.on-place:not(.dragging), .flat-canvas.on-empire:not(.dragging) { cursor: pointer; }
 /* Händelsernas klungor och etiketter i Platt vy (#313): samma knappar som på globen, ovanpå kartan */
 .flat-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .flat-canvas:focus-visible { outline: 2px solid var(--brass); outline-offset: -3px; }
@@ -2479,6 +2479,18 @@ details.used-by summary:hover { color: var(--parchment); }
 .route-pop .rp-src { font-size: 12px; color: var(--parchment-dim); }
 .route-pop .rp-src a { color: var(--brass); }
 .route-pop .rp-src a:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.empire-area-pop { width: min(280px, calc(100% - 16px)); }
+.empire-area-pop .rp-head { margin: 0 20px 6px 0; }
+.empire-area-choices { max-height: min(52vh, 360px); margin: 4px 0 0; padding: 0; overflow-y: auto; list-style: none; }
+.empire-area-choice {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 7px 8px;
+  border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--parchment);
+  font: inherit; text-align: left; cursor: pointer;
+}
+.empire-area-choice:hover { background: var(--night-3); }
+.empire-area-choice:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+.empire-area-choice .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.empire-area-tip { max-width: 240px; }
 @media (max-width: 760px) {
   /* smalare än rubrikens högra grannar (knapparna uppe till höger), 44 px hög tryckyta, borta när panelen är öppen */
   .religion-legend { max-width: 172px; font-size: 11px; padding-top: 0; padding-bottom: 0; }

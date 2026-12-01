@@ -67,17 +67,26 @@ export function createFacts(app) {
   // än rutans källor (#138), så rutan säger det.
   // polity = ett rike i gruppen med egen faktaruta (polityFacts, #301), till exempel Bysantinska riket; då visas
   // rikets egen ruta med dess symbol och kartdata för just det riket.
-  function showEmpireFacts(id, polity = null) {
+  function showEmpireFacts(id, polity = null, options = {}) {
     const focus = state.focus;
     const g = data.empireGroups.find(x => x.id === id);
     const own = polity && g?.polityFacts?.[polity.id];
     // Rikenas faktarutor laddas vid första klicket (#337); hasFacts säger att riket har en
     if (!own?.facts && g?.hasFacts && !g.facts) {
-      loadEmpireFacts().then(() => showEmpireFacts(id, polity)).catch(err => console.error(err));
+      loadEmpireFacts().then(() => showEmpireFacts(id, polity, options)).catch(err => console.error(err));
       return true;
     }
     const facts = own?.facts ?? g?.facts;
-    if (!facts) return false;
+    if (!facts) {
+      if (!g?.file) return false;
+      const period = options.period;
+      app.store.setSelected(null);
+      panel.showEmpireBoundaryCard({ name: t(g.name), color: g.color,
+        span: formatYearSpan(period?.start ?? g.from, period?.end ?? g.to), focus: !!options.focus });
+      app.surfaces.closeAll({ narrow: app.narrow.matches });
+      app.refresh();
+      return true;
+    }
     app.store.setSelected(null);
     // Ramen följer rikets tidsålder och platsen globen riktas mot i fokus
     const place = focus?.type === 'empire' && focus.id === id ? { start: g.from, _lat: focus.center[0], _lon: focus.center[1] } : null;
@@ -107,6 +116,7 @@ export function createFacts(app) {
     });
     panel.showFacts({ kind, kindWord: areaKindWord(g.areaKind), name: t(own ? polity.name : g.name), color: g.color, facts, place, curveId, empireId: own || g.areaKind ? null : g.id, year: Math.round(timeline.year),
       symbol: sym, symbolKind, wars, lineage, places: placesFor(loadedPlaces()), factsKey: cardKey,
+      focusCard: !!options.focus,
       empireMap: !!g.file,
       report: { type: lineage ? 'vanished-country' : 'empire', id: own ? polity.id : g.id, label: t(own ? polity.name : g.name), year: Math.round(timeline.year) },
       mapNote: g.file ? `${ui('facts.mapNote', { source: g.borderSource ?? 'Cliopatria', span: formatYearSpan(from, to) })}${note ? ` ${note}` : ''}` : note });
