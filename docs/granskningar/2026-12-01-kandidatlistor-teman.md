@@ -12,6 +12,28 @@ Frågan: hur många poster finns det i Wikidata per period och världsdel för v
 - **Världsdel** räknas med `region()` ur `tools/tackningsrapport.py`, samma som `js/model.js`. Perioderna är som i `tools/tackning.py` (astronomiskt år).
 - **Datum med låg precision** (till exempel århundrade) ingår. Se `precision` i listfilerna (9 = år, 7 = århundrade).
 
+## Slutsatser (skrivna för hand efter körningen)
+
+| Tema | Poster | Europas andel | Duger som underlag? |
+|---|---:|---:|---|
+| Personer (#161) | 11 288 (kvinnor 2 016, män 9 255) | 54 % | **Ja.** Störst slagsida i tidigmodern tid (88 % Europa) och medeltid (76 %). Afrika har 5 poster före 1500, Oceanien 0 före 1800-talet. Kvot per världsdel och kön måste vara en regel, inte ett resultat. |
+| Universitet, bibliotek, akademier (#482) | 2 160 | 35 % | **Ja.** Minst slagsida av alla. Före 1500 finns bara 37 poster, så temat blir i praktiken 1800- och 1900-tal med några få äldre. |
+| Politisk historia (#461) | 1 390 (465 utan plats) | 47 % | **Delvis.** Var tredje post saknar plats och måste placeras av en agent. Före 1800 är det 80–83 % Europa, och Afrika har 0 poster före 1800. |
+| Byggnadsverk (#162) | 748 (bara världsarv och byggnader före 1900) | 53 % | **Delvis.** Frågorna för byggnader från 1901 och framåt gav timeout, så siffrorna är en nedre gräns. Världsarvslistan ger en jämn fördelning (Asien och Amerika väl företrädda). |
+| Medicin (#85) | 16 | – | **Nej.** Wikidata har ingen användbar klass för medicinska framsteg med datum. Kandidater måste tas ur öppna referensverk, inte Wikidata. |
+| Teknik (#1111) | 19 | – | **Nej.** Samma sak för uppfinningar. |
+
+**Vad det betyder för valet av tema**
+- **Personer** och **universitet och bibliotek** har bäst underlag i Wikidata. Personerna kräver kvoter för att nå balans; utbildning ger redan en jämn fördelning.
+- **Medicin och teknik** går inte att räkna fram ur Wikidata. Där behövs en agent som tar fram kandidater ur öppna referensverk, med källa per uppgift. Det är mer arbete per händelse än för de andra.
+- **Afrika och Oceanien är nästan tomma före 1800** i alla teman. Det är ett resultat om Wikidata (och Wikipedia), inte om historien. Balans i de perioderna kräver andra källor.
+
+**Begränsningar i körningen**
+- Bara direkta instanser av varje klass räknas. Frågor med subklasser tog över Wikidatas 60 sekunder och gav trasig JSON. Siffrorna är därför en nedre gräns.
+- Språkversioner är ett mått på hur känd en post är. Gränserna är satta per tema (personer 50, byggnader 30, utbildning 8, politik 5), och de lutar mot Europa.
+- Byggnadsverk saknar skivorna 1901–1950 och 1951– (timeout och 429). Kör om med `python3 tools/temakandidater.py --tema byggnadsverk` när Wikidata är återställd, eller i Actions (`temakandidater.yml`).
+- Kön kommer från P21 (kvinnor 18 % av personerna). Det är Wikidatas egen slagsida.
+
 ## Universitet, bibliotek och akademier (#482)
 
 **Urval:** utbildning: university, library, academy of sciences, minst 8 språkversioner, datum P571. 
@@ -96,17 +118,17 @@ Frågan: hur många poster finns det i Wikidata per period och världsdel för v
 ## Arkitektur och byggnadsverk (#162)
 
 **Urval:** struktur: built structure, building, church building, monument, lighthouse, monastery, stadium, minst 30 språkversioner, datum P571; varldsarv: World Heritage Site, minst 1 språkversioner, datum P571. 
-**Poster:** 621 totalt, 616 med plats, 547 med datum på årsnivå eller bättre.
-**Obs:** SAKNAS struktur (taket på 40 000 rader nåddes, eller en tidsskiva gav inte svar); siffrorna är en nedre gräns.
+**Poster:** 748 totalt, 743 med plats, 637 med datum på årsnivå eller bättre.
+**Obs:** SAKNAS struktur (1901, 1951), SAKNAS struktur (1951, None) (taket på 40 000 rader nåddes, eller en tidsskiva gav inte svar); siffrorna är en nedre gräns.
 
 | Period | Europa | Asien | Afrika | Amerika | Oceanien | Utan plats | Europas andel |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Förhistoria (före 3000 f.Kr.) | 4 | 6 | 0 | 1 | 0 | 0 | 36 % |
-| Antiken (3000 f.Kr.–500) | 14 | 14 | 5 | 7 | 0 | 1 | 35 % |
-| Medeltid (501–1500) | 72 | 24 | 12 | 3 | 0 | 0 | 65 % |
-| Tidigmodern tid (1501–1799) | 50 | 23 | 3 | 25 | 0 | 2 | 50 % |
-| 1800-tal | 28 | 7 | 1 | 12 | 1 | 1 | 57 % |
+| Antiken (3000 f.Kr.–500) | 21 | 19 | 6 | 7 | 0 | 1 | 40 % |
+| Medeltid (501–1500) | 128 | 37 | 13 | 3 | 0 | 0 | 71 % |
+| Tidigmodern tid (1501–1799) | 70 | 25 | 4 | 26 | 0 | 2 | 56 % |
+| 1800-tal | 46 | 7 | 1 | 13 | 2 | 1 | 67 % |
 | 1900-tal | 116 | 34 | 32 | 74 | 13 | 1 | 43 % |
 | 2000-tal | 11 | 6 | 7 | 6 | 5 | 0 | 31 % |
-| **Alla perioder** | **295** | **114** | **60** | **128** | **19** | **5** | **48 %** |
+| **Alla perioder** | **396** | **134** | **63** | **130** | **20** | **5** | **53 %** |
 
