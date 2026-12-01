@@ -78,6 +78,8 @@ for f in img/flags/*.svg; do copy "$f"; done
 for f in events funfacts missuppfattningar quiz perioder teman platser intro uppdrag sources land land-10m borders styles religions religions-polities upptackt upptackt-europa bildlager vyer version spridning; do
   copy "data/$f.json"
 done
+# Videokanalernas register kontrolleras av validate-site.py (#2619); det används inte i gränssnittet ännu.
+copy data/watch-kanaler.json
 copy data/licenses.json
 
 # Ortnamn för regionvyn (#1643): en fil per plats, skriven av tools/ortnamn.py

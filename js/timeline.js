@@ -148,6 +148,7 @@ export class Timeline extends EventTarget {
     // Finns det mer att visa när tiden står i slutet? Den som lyssnar sätter den, till exempel
     // när ett krigs slutkort ännu inte har visats (#232). Annars blir knappen "Spela igen".
     this.hasMore = () => false;
+    this.playEnd = null; // valfritt slutår för uppspelningen; reglagets spann ändras inte
     this.focus = null; // { from, to, fine }: tidslinjen inzoomad på ett spann (fokusläge, #109)
     this.range = null; // tidsintervallet { from, to } (#755), eller null
     this.focusLocked = false; // lektionsläget (#795) låser spannet: ett datum i årshoppet släpper det inte
@@ -781,8 +782,13 @@ export class Timeline extends EventTarget {
       if (this.locked && this.lockReason) b.title = this.lockReason; // låset visar sin förklaring (#1322)
     }
   }
-  /** I slutet (fokusets slut eller sista året) och utan något kvar att visa börjar nästa uppspelning om. */
-  get atEnd() { return !this.playing && this._year >= (this.focus ? this.focus.to : this.domain.to) && !this.hasMore(); } // slutet av allt, inte av reglaget som syns (#1958)
+  /** Slutåret för uppspelningen kan vara tidigare än fokusets hela spann. */
+  get playbackEnd() {
+    const end = this.playEnd?.();
+    return Number.isFinite(end) ? clampYear(end, this.focus ?? this.domain) : this.focus ? this.focus.to : this.domain.to;
+  }
+  /** I slutet och utan något kvar att visa börjar nästa uppspelning om. */
+  get atEnd() { return !this.playing && this._year >= this.playbackEnd && !this.hasMore(); } // slutet av allt, inte av reglaget som syns (#1958)
   /** Sant efter en automatisk paus, när nästa uppspelning fortsätter där tiden stannade. */
   get resumable() { return this._resume; }
   /** Spelknappens ikon och namn: "Pausa", "Fortsätt" (efter automatisk paus), "Spela igen" (i slutet, #232)
@@ -806,9 +812,9 @@ export class Timeline extends EventTarget {
    */
   play({ byUser = false } = {}) {
     // Den som lyssnar kan ta över (preventDefault), till exempel för att visa nästa stopp i ett krig (#217)
-    if (!this.dispatchEvent(new CustomEvent('beforeplay', { cancelable: true }))) return;
+    if (!this.dispatchEvent(new CustomEvent('beforeplay', { cancelable: true, detail: { byUser } }))) return;
     const resumed = this._resume;
-    const end = this.focus ? this.focus.to : this.domain.to; // uppspelningen går över gränsen mellan reglagen utan att stanna (#1958)
+    const end = this.playbackEnd; // uppspelningen går över gränsen mellan reglagen utan att stanna (#1958)
     // Börja om bara från slutet, och då har knappen hetat "Spela igen" (#232); från början av reglaget som syns
     if (this._year >= end) this.year = this.focus ? this.focus.from : this.scale.from;
     this.playing = true;
@@ -832,6 +838,33 @@ export class Timeline extends EventTarget {
       requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
+  }
+  /**
+   * Spela en kort övergång till ett år utan att anropa beforeplay igen. Används av platsfokusets händelseföljd.
+   * Med reducerad rörelse blir övergången ett direkt hopp.
+   */
+  playTo(target, { duration = 0, byUser = false } = {}) {
+    const resumed = this._resume;
+    const from = this._year;
+    const to = clampYear(target, this.focus ?? this.domain);
+    const milliseconds = Number.isFinite(duration) ? Math.max(0, duration) : 0;
+    this.playing = true;
+    this._resume = false;
+    this._showNote(null);
+    const run = this._run = (this._run ?? 0) + 1;
+    this.playBtn.setAttribute('aria-pressed', 'true');
+    this._labelPlay();
+    if (byUser) this.dispatchEvent(new CustomEvent('userplay', { detail: { resumed } }));
+    const started = performance.now();
+    const step = now => {
+      if (!this.playing || run !== this._run) return;
+      const progress = milliseconds ? Math.min(1, (now - started) / milliseconds) : 1;
+      this.year = from + (to - from) * progress;
+      if (!this.playing || run !== this._run) return;
+      if (progress < 1) requestAnimationFrame(step);
+      else this.pause();
+    };
+    step(started);
   }
   /**
    * Ett bildrutesteg i uppspelningen: flyttar året yf fram dt sekunder och sätter året. I förhistorien är året hela tusental eller hundratal

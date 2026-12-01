@@ -1,0 +1,410 @@
+{
+  "schema": "historia-globen/events@1",
+  "status": "förslag",
+  "notes": "FÖRSLAG ur Wikidata, inte källkontrollerat. Varje post är review \"draft\" och saknar summary. Öppna en källa om händelsen (till exempel Wikipedia-sidan i kandidat.wikipedia), jämför år och plats med Wikidata, skriv en egen sammanfattning på svenska och sätt category själv; kandidat.kategoriForslag är bara en gissning ur klassen (P31). Är källorna oense: \"Källorna skiljer sig\" i note. Programmet sätter aldrig two-sources. Ta bort fältet kandidat och flytta posten till data/handelser/<period>.json enligt docs/kallor.md. Appen läser inte den här filen. start/end är astronomiska år (Wikidatas JSON har inget år 0, så N f.Kr. är omräknat till 1 - N).",
+  "generated": {
+    "date": "2026-11-30",
+    "tool": "tools/faktakandidater.py",
+    "urval": {
+      "period": "tidigmodern",
+      "region": [
+        "Asien"
+      ],
+      "land": null,
+      "antal": 40,
+      "grundade": false
+    },
+    "traffar": 1082,
+    "finnsRedan": 17,
+    "kandidater": 743,
+    "troligaDubbletter": 27,
+    "valda": 40,
+    "bortsorterade": {
+      "annan världsdel enligt region()": 286,
+      "utanför perioden": 14,
+      "saknar etikett på svenska och engelska": 22
+    },
+    "perVarldsdel": {
+      "Asien": 40
+    },
+    "perKategoriForslag": {
+      "krig": 10,
+      "okänd": 14,
+      "katastrofer": 16
+    },
+    "krig": 10
+  },
+  "duplicates": [
+    {
+      "wikidata": "Q288045",
+      "titel": "Fujis utbrott under Hōei-eran",
+      "start": 1707,
+      "finns": [
+        {
+          "id": "hoei-utbrottet-1707",
+          "skal": "0 km, namnet"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q484256",
+      "titel": "Battle of Okpo",
+      "start": 1592,
+      "finns": [
+        {
+          "id": "slaget-vid-chungju-1592",
+          "skal": "namnet"
+        },
+        {
+          "id": "sjoslaget-vid-hansan",
+          "skal": "22 km, namnet"
+        },
+        {
+          "id": "slaget-vid-haengju",
+          "skal": "namnet"
+        },
+        {
+          "id": "slaget-vid-tondibi",
+          "skal": "namnet"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q497348",
+      "titel": "Siege of Dongnae",
+      "start": 1592,
+      "finns": [
+        {
+          "id": "imjinkriget",
+          "skal": "5 km"
+        },
+        {
+          "id": "belagringen-av-busan-1592",
+          "skal": "5 km"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q1047445",
+      "titel": "Battle of Dadaejin",
+      "start": 1592,
+      "finns": [
+        {
+          "id": "imjinkriget",
+          "skal": "7 km"
+        },
+        {
+          "id": "belagringen-av-busan-1592",
+          "skal": "7 km"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q4187960",
+      "titel": "Battle of Inō",
+      "start": 1556,
+      "finns": [
+        {
+          "id": "andra-slaget-vid-panipat",
+          "skal": "namnet"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q626291",
+      "titel": "Battle of Dangpo",
+      "start": 1592,
+      "finns": [
+        {
+          "id": "sjoslaget-vid-hansan",
+          "skal": "12 km"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q6051642",
+      "titel": "1766 Istanbul earthquake",
+      "start": 1766,
+      "finns": [
+        {
+          "id": "osmanska-riket",
+          "skal": "23 km"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q7510150",
+      "titel": "Siege of Kanie",
+      "start": 1584,
+      "finns": [
+        {
+          "id": "slaget-vid-komaki-nagakute",
+          "skal": "25 km"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q15197330",
+      "titel": "Battle of Manila",
+      "start": 1574,
+      "finns": [
+        {
+          "id": "manilagaleonerna",
+          "skal": "2 km"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q20050713",
+      "titel": "Raid on Manila",
+      "start": 1798,
+      "finns": [
+        {
+          "id": "manilagaleonerna",
+          "skal": "10 km, namnet"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q17081667",
+      "titel": "Siege of Tabriz",
+      "start": 1501,
+      "finns": [
+        {
+          "id": "safaviderna-tar-makten-1501",
+          "skal": "2 km"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q4871658",
+      "titel": "Battle of Manila",
+      "start": 1570,
+      "finns": [
+        {
+          "id": "manilagaleonerna",
+          "skal": "2 km"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q7510134",
+      "titel": "Siege of Kajiki",
+      "start": 1549,
+      "finns": [
+        {
+          "id": "francis-xavier-i-japan",
+          "skal": "20 km"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q21060235",
+      "titel": "Battle of Pyongyang",
+      "start": 1592,
+      "finns": [
+        {
+          "id": "belagringen-av-pyongyang-1593",
+          "skal": "2 km"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q11437035",
+      "titel": "Siege of Okawachi Castle",
+      "start": 1569,
+      "finns": [
+        {
+          "id": "ise-helgedomen-byggs-om",
+          "skal": "25 km"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q113648919",
+      "titel": "Battle of Suez",
+      "start": 1541,
+      "finns": [
+        {
+          "id": "slaget-vid-wofla",
+          "skal": "namnet"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q11474459",
+      "titel": "Siege of Iwasaki Castle",
+      "start": 1584,
+      "finns": [
+        {
+          "id": "slaget-vid-komaki-nagakute",
+          "skal": "5 km"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q8733",
+      "titel": "Qingdynastin",
+      "start": 1636,
+      "finns": [
+        {
+          "id": "ming",
+          "skal": "namnet"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q184963",
+      "titel": "Edoperioden",
+      "start": 1603,
+      "finns": [
+        {
+          "id": "kabuki-borjar-1603",
+          "skal": "21 km"
+        },
+        {
+          "id": "stora-sillperioden",
+          "skal": "namnet"
+        },
+        {
+          "id": "malawisjon-kallare-1570-1820",
+          "skal": "namnet"
+        },
+        {
+          "id": "meijirestaurationen",
+          "skal": "22 km"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q3076765",
+      "titel": "Osmanska Syrien",
+      "start": 1516,
+      "finns": [
+        {
+          "id": "armeniska-folkmordet",
+          "skal": "namnet"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q2617813",
+      "titel": "Battle of Manila",
+      "start": 1762,
+      "finns": [
+        {
+          "id": "manilagaleonerna",
+          "skal": "2 km"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q559069",
+      "titel": "British occupation of Manila",
+      "start": 1762,
+      "finns": [
+        {
+          "id": "manilagaleonerna",
+          "skal": "3 km"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q3420016",
+      "titel": "Siege of Pyongyang",
+      "start": 1592,
+      "finns": [
+        {
+          "id": "belagringen-av-pyongyang-1593",
+          "skal": "0 km, namnet"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q484475",
+      "titel": "Battle of Sacheon",
+      "start": 1598,
+      "finns": [
+        {
+          "id": "sjoslaget-vid-noryang",
+          "skal": "18 km"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q128996486",
+      "titel": "Sack of Delhi",
+      "start": 1757,
+      "finns": [
+        {
+          "id": "afghansk-marathiska-kriget",
+          "skal": "namnet"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q7258510",
+      "titel": "Puente de España",
+      "start": 1630,
+      "finns": [
+        {
+          "id": "manilagaleonerna",
+          "skal": "0 km"
+        }
+      ]
+    },
+    {
+      "wikidata": "Q11450471",
+      "titel": "Battle of Anjō",
+      "start": 1540,
+      "finns": [
+        {
+          "id": "slaget-vid-wofla",
+          "skal": "namnet"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {"id": "wd-q1628477", "start": 1509, "end": 1509, "precision": 11, "edtf": "1509", "location": {"type": "Point", "coordinates": [71, 20]}, "title": {"sv": "Sjöslaget vid Diu", "en": "Battle of Diu"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q1628477", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "krig", "klasser": ["Q1261499"], "datumEgenskap": "P585", "wikidataTid": "+1509-02-03T00:00:00Z", "land": null, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Battle_of_Diu", "sv": "https://sv.wikipedia.org/wiki/Sj%C3%B6slaget_vid_Diu"}, "sprakversioner": 27, "arHandelse": true, "dubbletter": [], "kontroll": ["datum i gregoriansk kalender före 1583: kontrollera kalendern i källan"]}},
+    {"id": "wd-q745110", "start": 1514, "end": 1514, "precision": 11, "edtf": "1514", "location": {"type": "Point", "coordinates": [44.327, 39.0889]}, "title": {"en": "Battle of Chaldiran"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q745110", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "krig", "klasser": ["Q178561"], "datumEgenskap": "P585", "wikidataTid": "+1514-08-23T00:00:00Z", "land": {"sv": "Safavidiska riket", "en": "Safavid Iran"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Battle_of_Chaldiran"}, "sprakversioner": 44, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Safavidiska riket (i dag)", "en": "Safavid Iran (today)"}},
+    {"id": "wd-q971248", "start": 1516, "end": 1516, "precision": 11, "edtf": "1516", "location": {"type": "Point", "coordinates": [37.275, 36.545]}, "title": {"en": "Battle of Marj Dabiq"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q971248", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "krig", "klasser": ["Q178561"], "datumEgenskap": "P585", "wikidataTid": "+1516-08-24T00:00:00Z", "land": {"sv": "Syrien", "en": "Syria"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Battle_of_Marj_Dabiq"}, "sprakversioner": 29, "arHandelse": true, "dubbletter": [], "kontroll": ["datum i gregoriansk kalender före 1583: kontrollera kalendern i källan"]}, "place": {"sv": "Syrien (i dag)", "en": "Syria (today)"}},
+    {"id": "wd-q349422", "start": 1560, "end": 1560, "precision": 11, "edtf": "1560", "location": {"type": "Point", "coordinates": [136.9808, 35.06]}, "title": {"en": "Battle of Okehazama"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q349422", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "krig", "klasser": ["Q178561"], "datumEgenskap": "P585", "wikidataTid": "+1560-06-12T00:00:00Z", "land": {"sv": "Japan", "en": "Japan"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Battle_of_Okehazama"}, "sprakversioner": 28, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Japan (i dag)", "en": "Japan (today)"}},
+    {"id": "wd-q428369", "start": 1575, "end": 1575, "precision": 11, "edtf": "1575", "location": {"type": "Point", "coordinates": [137.5251, 34.9215]}, "title": {"en": "Battle of Nagashino"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q428369", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "krig", "klasser": ["Q178561"], "datumEgenskap": "P585", "wikidataTid": "+1575-06-28T00:00:00Z", "land": {"sv": "Japan", "en": "Japan"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Battle_of_Nagashino"}, "sprakversioner": 30, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Japan (i dag)", "en": "Japan (today)"}},
+    {"id": "wd-q169598", "start": 1582, "end": 1582, "precision": 11, "edtf": "1582", "location": {"type": "Point", "coordinates": [135.7539, 35.0058]}, "title": {"en": "Honnō-ji Incident"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q169598", "kandidat": {"varldsdel": "Asien", "kategoriForslag": null, "klasser": ["Q45382", "Q2166722"], "datumEgenskap": "P585", "wikidataTid": "+1582-06-21T00:00:00Z", "land": {"sv": "Japan", "en": "Japan"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Honn%C5%8D-ji_Incident"}, "sprakversioner": 25, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Japan (i dag)", "en": "Japan (today)"}},
+    {"id": "wd-q11442711", "start": 1586, "end": 1586, "precision": 11, "edtf": "1586", "location": {"type": "Point", "coordinates": [136.8, 35]}, "title": {"en": "1586 Tenshō earthquake"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q11442711", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "katastrofer", "klasser": ["Q7944"], "datumEgenskap": "P585", "wikidataTid": "+1586-01-18T00:00:00Z", "land": {"sv": "Japan", "en": "Japan"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/1586_Tensh%C5%8D_earthquake"}, "sprakversioner": 9, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Japan (i dag)", "en": "Japan (today)"}},
+    {"id": "wd-q11495186", "start": 1596, "end": 1596, "precision": 11, "edtf": "1596", "location": {"type": "Point", "coordinates": [135.6, 34.65]}, "title": {"en": "1596 Fushimi earthquake"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q11495186", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "katastrofer", "klasser": ["Q7944", "Q3839081", "Q8065"], "datumEgenskap": "P585", "wikidataTid": "+1596-09-05T00:00:00Z", "land": {"sv": "Japan", "en": "Japan"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/1596_Keich%C5%8D%E2%80%93Fushimi_earthquake"}, "sprakversioner": 7, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Japan (i dag)", "en": "Japan (today)"}},
+    {"id": "wd-q234188", "start": 1600, "end": 1600, "precision": 11, "edtf": "1600", "location": {"type": "Point", "coordinates": [136.4616, 35.3705]}, "title": {"sv": "Slaget vid Sekigahara", "en": "Battle of Sekigahara"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q234188", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "krig", "klasser": ["Q178561"], "datumEgenskap": "P585", "wikidataTid": "+1600-10-21T00:00:00Z", "land": {"sv": "Japan", "en": "Japan"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Battle_of_Sekigahara", "sv": "https://sv.wikipedia.org/wiki/Slaget_vid_Sekigahara"}, "sprakversioner": 47, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Japan (i dag)", "en": "Japan (today)"}},
+    {"id": "wd-q3388870", "start": 1611, "end": 1611, "precision": 11, "edtf": "1611", "location": {"type": "Point", "coordinates": [144.4, 39]}, "title": {"en": "1611 Keicho Sanriku earthquake"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q3388870", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "katastrofer", "klasser": ["Q7446977"], "datumEgenskap": "P585", "wikidataTid": "+1611-12-02T00:00:00Z", "land": {"sv": "Japan", "en": "Japan"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/1611_Sanriku_earthquake"}, "sprakversioner": 9, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Japan (i dag)", "en": "Japan (today)"}},
+    {"id": "wd-q475780", "start": 1614, "end": 1615, "precision": 11, "edtf": "1614/1615", "location": {"type": "Point", "coordinates": [135.52, 34.64]}, "title": {"sv": "Slaget om Osaka", "en": "Siege of Osaka"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q475780", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "krig", "klasser": ["Q188055"], "datumEgenskap": "P580", "wikidataTid": "+1614-11-08T00:00:00Z", "land": {"sv": "Japan", "en": "Japan"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Siege_of_Osaka", "sv": "https://sv.wikipedia.org/wiki/Slaget_om_Osaka"}, "sprakversioner": 32, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Japan (i dag)", "en": "Japan (today)"}},
+    {"id": "wd-q3114717", "start": 1622, "end": 1622, "precision": 11, "edtf": "1622", "location": {"type": "Point", "coordinates": [129.8717, 32.7544]}, "title": {"en": "Great Genna Martyrdom"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q3114717", "kandidat": {"varldsdel": "Asien", "kategoriForslag": null, "klasser": ["Q46999986", "Q554482"], "datumEgenskap": "P585", "wikidataTid": "+1622-09-10T00:00:00Z", "land": {"sv": "Japan", "en": "Japan"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Great_Genna_Martyrdom"}, "sprakversioner": 8, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Japan (i dag)", "en": "Japan (today)"}},
+    {"id": "wd-q126017034", "start": 1623, "end": 1623, "precision": 11, "edtf": "1623", "location": {"type": "Point", "coordinates": [139.7422, 35.6447]}, "title": {"en": "Great Martyrdom of Edo"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q126017034", "kandidat": {"varldsdel": "Asien", "kategoriForslag": null, "klasser": ["Q46999986", "Q468455"], "datumEgenskap": "P585", "wikidataTid": "+1623-12-04T00:00:00Z", "land": {"sv": "Tokugawa", "en": "Tokugawa shogunate"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Great_Martyrdom_of_Edo"}, "sprakversioner": 3, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Tokugawa (i dag)", "en": "Tokugawa shogunate (today)"}},
+    {"id": "wd-q7219226", "start": 1626, "end": 1626, "precision": 11, "edtf": "1626", "location": {"type": "Point", "coordinates": [116.3653, 39.9022]}, "title": {"en": "Wanggongchang Explosion"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q7219226", "kandidat": {"varldsdel": "Asien", "kategoriForslag": null, "klasser": ["Q179057"], "datumEgenskap": "P585", "wikidataTid": "+1626-05-30T00:00:00Z", "land": {"sv": "Mingdynastin", "en": "Ming dynasty"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Wanggongchang_Explosion"}, "sprakversioner": 11, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Mingdynastin (i dag)", "en": "Ming dynasty (today)"}},
+    {"id": "wd-q5968311", "start": 1636, "end": 1636, "precision": 10, "edtf": "1636", "location": {"type": "Point", "coordinates": [120.3719, 22.34]}, "title": {"en": "Lamey Island Massacre"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q5968311", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "katastrofer", "klasser": ["Q3199915"], "datumEgenskap": "P580", "wikidataTid": "+1636-04-00T00:00:00Z", "land": {"sv": "Konungariket Nederländerna", "en": "Kingdom of the Netherlands"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Lamey_Island_Massacre"}, "sprakversioner": 10, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Konungariket Nederländerna (i dag)", "en": "Kingdom of the Netherlands (today)"}},
+    {"id": "wd-q2257955", "start": 1653, "end": 1653, "precision": 11, "edtf": "1653", "location": {"type": "Point", "coordinates": [76.2581, 9.9613]}, "title": {"en": "Coonan Cross Oath"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q2257955", "kandidat": {"varldsdel": "Asien", "kategoriForslag": null, "klasser": ["Q2648051", "Q381045"], "datumEgenskap": "P585", "wikidataTid": "+1653-01-03T00:00:00Z", "land": {"sv": "Indien", "en": "India"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Coonan_Cross_Oath"}, "sprakversioner": 8, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Indien (i dag)", "en": "India (today)"}},
+    {"id": "wd-q7556212", "start": 1654, "end": 1654, "precision": 11, "edtf": "1654", "location": {"type": "Point", "coordinates": [42.5, 41.7]}, "title": {"en": "solar eclipse of August 12, 1654"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q7556212", "kandidat": {"varldsdel": "Asien", "kategoriForslag": null, "klasser": ["Q3887", "Q11086064"], "datumEgenskap": "P585", "wikidataTid": "+1654-08-12T00:00:00Z", "land": null, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Solar_eclipse_of_August_12,_1654"}, "sprakversioner": 12, "arHandelse": true, "dubbletter": [], "kontroll": []}},
+    {"id": "wd-q1336847", "start": 1657, "end": 1657, "precision": 10, "edtf": "1657", "location": {"type": "Point", "coordinates": [139.7351, 35.7357]}, "title": {"en": "Great Fire of Meireki"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q1336847", "kandidat": {"varldsdel": "Asien", "kategoriForslag": null, "klasser": ["Q3149858"], "datumEgenskap": "P585", "wikidataTid": "+1657-03-00T00:00:00Z", "land": {"sv": "Tokugawa", "en": "Tokugawa shogunate"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Great_Fire_of_Meireki"}, "sprakversioner": 22, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Tokugawa (i dag)", "en": "Tokugawa shogunate (today)"}},
+    {"id": "wd-q4551686", "start": 1667, "end": 1667, "precision": 11, "edtf": "1667", "location": {"type": "Point", "coordinates": [48.6, 40.6]}, "title": {"en": "1667 Shamakhi earthquake"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q4551686", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "katastrofer", "klasser": ["Q7944", "Q8065", "Q3839081"], "datumEgenskap": "P585", "wikidataTid": "+1667-11-25T00:00:00Z", "land": {"en": "Safavid Shirvan"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/1667_Shamakhi_earthquake"}, "sprakversioner": 12, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"en": "Safavid Shirvan (today)"}},
+    {"id": "wd-q15935778", "start": 1668, "end": 1668, "precision": 11, "edtf": "1668", "location": {"type": "Point", "coordinates": [118.6, 35.3]}, "title": {"sv": "Jordbävningen i Shandong 1668", "en": "1668 Shandong earthquake"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q15935778", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "katastrofer", "klasser": ["Q7944"], "datumEgenskap": "P585", "wikidataTid": "+1668-07-25T00:00:00Z", "land": {"sv": "Qingdynastin", "en": "Qing dynasty"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/1668_Shandong_earthquake"}, "sprakversioner": 18, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Qingdynastin (i dag)", "en": "Qing dynasty (today)"}},
+    {"id": "wd-q85719776", "start": 1668, "end": 1668, "precision": 11, "edtf": "1668", "location": {"type": "Point", "coordinates": [36, 40.9]}, "title": {"sv": "Jordbävningen i Norra Anatolien 1668", "en": "1668 North Anatolia earthquake"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q85719776", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "katastrofer", "klasser": ["Q7944"], "datumEgenskap": "P585", "wikidataTid": "+1668-08-17T00:00:00Z", "land": {"sv": "Osmanska riket", "en": "Ottoman Empire"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/1668_North_Anatolia_earthquake"}, "sprakversioner": 17, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Osmanska riket (i dag)", "en": "Ottoman Empire (today)"}},
+    {"id": "wd-q106859969", "start": 1674, "end": 1674, "precision": 11, "edtf": "1674", "location": {"type": "Point", "coordinates": [127.75, -3.75]}, "title": {"en": "1674 Ambon earthquake and megatsunami"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q106859969", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "katastrofer", "klasser": ["Q7944", "Q583313"], "datumEgenskap": "P585", "wikidataTid": "+1674-02-17T00:00:00Z", "land": {"sv": "Indonesien", "en": "Indonesia"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/1674_Ambon_earthquake_and_megatsunami"}, "sprakversioner": 7, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Indonesien (i dag)", "en": "Indonesia (today)"}},
+    {"id": "wd-q4551791", "start": 1679, "end": 1679, "precision": 11, "edtf": "1679", "location": {"type": "Point", "coordinates": [44.7, 40.2]}, "title": {"sv": "Jordbävningen i Armenien 1679", "en": "1679 Armenia earthquake"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q4551791", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "katastrofer", "klasser": ["Q7944", "Q8065", "Q3839081"], "datumEgenskap": "P585", "wikidataTid": "+1679-06-04T00:00:00Z", "land": {"sv": "Armenien", "en": "Armenia"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/1679_Armenia_earthquake", "sv": "https://sv.wikipedia.org/wiki/Jordb%C3%A4vningen_i_Armenien_1679"}, "sprakversioner": 16, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Armenien (i dag)", "en": "Armenia (today)"}},
+    {"id": "wd-q11672248", "start": 1694, "end": 1694, "precision": 11, "edtf": "1694", "location": {"type": "Point", "coordinates": [139.7153, 35.7115]}, "title": {"en": "Duel at Takadanobaba"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q11672248", "kandidat": {"varldsdel": "Asien", "kategoriForslag": null, "klasser": ["Q191503"], "datumEgenskap": "P585", "wikidataTid": "+1694-03-06T00:00:00Z", "land": {"sv": "Japan", "en": "Japan"}, "wikipedia": null, "sprakversioner": 3, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Japan (i dag)", "en": "Japan (today)"}},
+    {"id": "wd-q140615379", "start": 1699, "end": 1699, "precision": 9, "edtf": "1699", "location": {"type": "Point", "coordinates": [68.0761, 27.4353]}, "title": {"en": "Battle of Gerelo"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q140615379", "kandidat": {"varldsdel": "Asien", "kategoriForslag": null, "klasser": ["Q180684"], "datumEgenskap": "P585", "wikidataTid": "+1699-00-00T00:00:00Z", "land": null, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Battle_of_Gerelo"}, "sprakversioner": 3, "arHandelse": true, "dubbletter": [], "kontroll": []}},
+    {"id": "wd-q7556665", "start": 1699, "end": 1699, "precision": 11, "edtf": "1699", "location": {"type": "Point", "coordinates": [40.7, 41.8]}, "title": {"en": "solar eclipse of September 23, 1699"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q7556665", "kandidat": {"varldsdel": "Asien", "kategoriForslag": null, "klasser": ["Q3887", "Q28339417"], "datumEgenskap": "P585", "wikidataTid": "+1699-09-23T00:00:00Z", "land": null, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Solar_eclipse_of_September_23,_1699"}, "sprakversioner": 7, "arHandelse": true, "dubbletter": [], "kontroll": []}},
+    {"id": "wd-q770728", "start": 1703, "end": 1703, "precision": 11, "edtf": "1703", "location": {"type": "Point", "coordinates": [139.8, 34.7]}, "title": {"en": "1703 Genroku earthquake"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q770728", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "katastrofer", "klasser": ["Q24039748"], "datumEgenskap": "P585", "wikidataTid": "+1703-12-31T00:00:00Z", "land": {"sv": "Japan", "en": "Japan"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/1703_Genroku_earthquake"}, "sprakversioner": 12, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Japan (i dag)", "en": "Japan (today)"}},
+    {"id": "wd-q822472", "start": 1703, "end": 1703, "precision": 11, "edtf": "1703", "location": {"type": "Point", "coordinates": [139.7362, 35.6375]}, "title": {"en": "Akō Incident"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q822472", "kandidat": {"varldsdel": "Asien", "kategoriForslag": null, "klasser": ["Q44342", "Q11499675"], "datumEgenskap": "P585", "wikidataTid": "+1703-01-30T00:00:00Z", "land": {"sv": "Japan", "en": "Japan"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Forty-seven_r%C5%8Dnin"}, "sprakversioner": 40, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Japan (i dag)", "en": "Japan (today)"}},
+    {"id": "wd-q2001581", "start": 1707, "end": 1707, "precision": 11, "edtf": "1707", "location": {"type": "Point", "coordinates": [135.9, 33.2]}, "title": {"sv": "Hōeijordbävningen 1707", "en": "1707 Hōei earthquake"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q2001581", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "katastrofer", "klasser": ["Q6963731"], "datumEgenskap": "P585", "wikidataTid": "+1707-10-28T00:00:00Z", "land": {"sv": "Japan", "en": "Japan"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/1707_H%C5%8Dei_earthquake", "sv": "https://sv.wikipedia.org/wiki/H%C5%8Deijordb%C3%A4vningen_1707"}, "sprakversioner": 20, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Japan (i dag)", "en": "Japan (today)"}},
+    {"id": "wd-q28155290", "start": 1721, "end": 1721, "precision": 11, "edtf": "1721", "location": {"type": "Point", "coordinates": [48.6414, 40.6303]}, "title": {"sv": "Plundringen av Şamaxı", "en": "Sack of Shamakhi"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q28155290", "kandidat": {"varldsdel": "Asien", "kategoriForslag": null, "klasser": ["Q192623"], "datumEgenskap": "P585", "wikidataTid": "+1721-08-18T00:00:00Z", "land": {"sv": "Safavidiska riket", "en": "Safavid Iran"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Sack_of_Shamakhi", "sv": "https://sv.wikipedia.org/wiki/Plundringen_av_%C5%9Eamax%C4%B1"}, "sprakversioner": 11, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Safavidiska riket (i dag)", "en": "Safavid Iran (today)"}},
+    {"id": "wd-q4552537", "start": 1721, "end": 1721, "precision": 11, "edtf": "1721", "location": {"type": "Point", "coordinates": [46.3, 38]}, "title": {"en": "1721 Tabriz earthquake"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q4552537", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "katastrofer", "klasser": ["Q7944", "Q8065", "Q3839081"], "datumEgenskap": "P585", "wikidataTid": "+1721-04-26T00:00:00Z", "land": {"sv": "Iran", "en": "Iran"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/1721_Tabriz_earthquake"}, "sprakversioner": 8, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Iran (i dag)", "en": "Iran (today)"}},
+    {"id": "wd-q1150578", "start": 1740, "end": 1740, "precision": 9, "edtf": "1740", "location": {"type": "Point", "coordinates": [106.7991, -6.1308]}, "title": {"sv": "Massakern i Batavia (1740)", "en": "1740 Batavia massacre"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q1150578", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "katastrofer", "klasser": ["Q750215"], "datumEgenskap": "P585", "wikidataTid": "+1740-00-00T00:00:00Z", "land": {"sv": "Nederländska Ostindien", "en": "Dutch East Indies"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/1740_Batavia_massacre", "sv": "https://sv.wikipedia.org/wiki/Massakern_i_Batavia_1740"}, "sprakversioner": 25, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Nederländska Ostindien (i dag)", "en": "Dutch East Indies (today)"}},
+    {"id": "wd-q4552908", "start": 1754, "end": 1754, "precision": 9, "edtf": "1754", "location": {"type": "Point", "coordinates": [136.6686, 35.147]}, "title": {"en": "1754 Hōreki River incident"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q4552908", "kandidat": {"varldsdel": "Asien", "kategoriForslag": null, "klasser": ["Q1190554"], "datumEgenskap": "P585", "wikidataTid": "+1754-00-00T00:00:00Z", "land": {"sv": "Japan", "en": "Japan"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/1754_H%C5%8Dreki_River_incident"}, "sprakversioner": 5, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Japan (i dag)", "en": "Japan (today)"}},
+    {"id": "wd-q1202492", "start": 1756, "end": 1756, "precision": 11, "edtf": "1756", "location": {"type": "Point", "coordinates": [88.348, 22.5734]}, "title": {"en": "Black Hole of Calcutta"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q1202492", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "katastrofer", "klasser": ["Q89753", "Q3199915"], "datumEgenskap": "P585", "wikidataTid": "+1756-06-20T00:00:00Z", "land": {"sv": "Indien", "en": "India"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Black_Hole_of_Calcutta"}, "sprakversioner": 26, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Indien (i dag)", "en": "India (today)"}},
+    {"id": "wd-q2355467", "start": 1764, "end": 1764, "precision": 11, "edtf": "1764", "location": {"type": "Point", "coordinates": [83.9833, 25.5667]}, "title": {"en": "Battle of Buxar"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q2355467", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "krig", "klasser": ["Q178561"], "datumEgenskap": "P585", "wikidataTid": "+1764-11-06T00:00:00Z", "land": null, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Battle_of_Buxar"}, "sprakversioner": 34, "arHandelse": true, "dubbletter": [], "kontroll": []}},
+    {"id": "wd-q617321", "start": 1767, "end": 1799, "precision": 9, "edtf": "1767/1799", "location": {"type": "Point", "coordinates": [77, 13]}, "title": {"en": "Anglo-Mysore wars"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q617321", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "krig", "klasser": ["Q104212151"], "datumEgenskap": "P580", "wikidataTid": "+1767-00-00T00:00:00Z", "land": {"sv": "Indien", "en": "India"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Anglo-Mysore_wars"}, "sprakversioner": 29, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Indien (i dag)", "en": "India (today)"}},
+    {"id": "wd-q1620408", "start": 1770, "end": 1770, "precision": 11, "edtf": "1770", "location": {"type": "Point", "coordinates": [26.29, 38.33]}, "title": {"en": "Battle of Chesma"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q1620408", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "krig", "klasser": ["Q1261499"], "datumEgenskap": "P585", "wikidataTid": "+1770-07-07T00:00:00Z", "land": {"sv": "Turkiet", "en": "Turkey"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Battle_of_Chesma"}, "sprakversioner": 32, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Turkiet (i dag)", "en": "Turkey (today)"}},
+    {"id": "wd-q4553097", "start": 1771, "end": 1771, "precision": 11, "edtf": "1771", "location": {"type": "Point", "coordinates": [124.3, 24]}, "title": {"en": "1771 Great Yaeyama Tsunami"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q4553097", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "katastrofer", "klasser": ["Q7850171", "Q8070", "Q1117987", "Q7944"], "datumEgenskap": "P585", "wikidataTid": "+1771-04-24T00:00:00Z", "land": {"sv": "Kungariket Ryukyu", "en": "Ryukyu Kingdom"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/1771_Great_Yaeyama_Tsunami"}, "sprakversioner": 8, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Kungariket Ryukyu (i dag)", "en": "Ryukyu Kingdom (today)"}},
+    {"id": "wd-q106959236", "start": 1783, "end": 1783, "precision": 9, "edtf": "1783", "location": {"type": "Point", "coordinates": [138.5231, 36.4064]}, "title": {"en": "Tenmei eruption"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q106959236", "kandidat": {"varldsdel": "Asien", "kategoriForslag": null, "klasser": ["Q747501"], "datumEgenskap": "P585", "wikidataTid": "+1783-00-00T00:00:00Z", "land": {"sv": "Japan", "en": "Japan"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/Tenmei_eruption"}, "sprakversioner": 9, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Japan (i dag)", "en": "Japan (today)"}},
+    {"id": "wd-q3591486", "start": 1792, "end": 1792, "precision": 11, "edtf": "1792", "location": {"type": "Point", "coordinates": [130.3, 32.8]}, "title": {"en": "1792 eruption of Mount Unzen"}, "sources": ["wikidata"], "review": "draft", "wikidata": "Q3591486", "kandidat": {"varldsdel": "Asien", "kategoriForslag": "katastrofer", "klasser": ["Q7692360", "Q3541302", "Q106797758", "Q17992244"], "datumEgenskap": "P585", "wikidataTid": "+1792-05-21T00:00:00Z", "land": {"sv": "Japan", "en": "Japan"}, "wikipedia": {"en": "https://en.wikipedia.org/wiki/1792_Unzen_landslide_and_tsunami"}, "sprakversioner": 12, "arHandelse": true, "dubbletter": [], "kontroll": []}, "place": {"sv": "Japan (i dag)", "en": "Japan (today)"}}
+  ]
+}
