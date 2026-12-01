@@ -16,19 +16,24 @@
     "P575",
     "P571"
    ],
-   "minSprakversioner": 8
+   "minSprakversioner": 2
   }
  ],
- "antalTotalt": 10,
- "antalMedPlats": 0,
+ "antalTotalt": 19,
+ "antalMedPlats": 4,
  "taket_nadda": [],
- "antal": {},
- "utanPlats": {
-  "1800": 6,
-  "tidigmodern": 3,
-  "1900": 1
+ "antal": {
+  "1900|Europa": 2,
+  "2000|Afrika": 1,
+  "tidigmodern|Europa": 1
  },
- "listan": "de 10 mest kända av 10",
+ "utanPlats": {
+  "1800": 9,
+  "tidigmodern": 3,
+  "2000": 1,
+  "1900": 2
+ },
+ "listan": "de 19 mest kända av 19",
  "kandidater": [
   {
    "qid": "Q68",
@@ -127,6 +132,112 @@
    "sitelinks": 8,
    "klass": [
     "Q3099911"
+   ],
+   "del": "teknik"
+  },
+  {
+   "qid": "Q9065697",
+   "year": 1901,
+   "precision": 9,
+   "sitelinks": 5,
+   "klass": [
+    "Q3099911"
+   ],
+   "del": "teknik"
+  },
+  {
+   "qid": "Q2324510",
+   "year": 1783,
+   "precision": 11,
+   "sitelinks": 3,
+   "lon": 5.55,
+   "lat": 52.317,
+   "region": "Europa",
+   "platsKalla": "land",
+   "klass": [
+    "Q3099911"
+   ],
+   "del": "teknik"
+  },
+  {
+   "qid": "Q3049326",
+   "year": 1821,
+   "precision": 9,
+   "sitelinks": 3,
+   "klass": [
+    "Q3099911"
+   ],
+   "del": "teknik"
+  },
+  {
+   "qid": "Q7661746",
+   "year": 1819,
+   "precision": 9,
+   "sitelinks": 3,
+   "klass": [
+    "Q3099911"
+   ],
+   "del": "teknik"
+  },
+  {
+   "qid": "Q107640321",
+   "year": 1879,
+   "precision": 9,
+   "sitelinks": 2,
+   "klass": [
+    "Q11019"
+   ],
+   "del": "teknik"
+  },
+  {
+   "qid": "Q140326804",
+   "year": 2025,
+   "precision": 11,
+   "sitelinks": 2,
+   "lon": -6.0,
+   "lat": 8.0,
+   "region": "Afrika",
+   "platsKalla": "land",
+   "klass": [
+    "Q39546"
+   ],
+   "del": "teknik"
+  },
+  {
+   "qid": "Q141212414",
+   "year": 1931,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": -2.255,
+   "lat": 43.298,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q11019"
+   ],
+   "del": "teknik"
+  },
+  {
+   "qid": "Q21573302",
+   "year": 1998,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": -3.5,
+   "lat": 40.2,
+   "region": "Europa",
+   "platsKalla": "land",
+   "klass": [
+    "Q39546"
+   ],
+   "del": "teknik"
+  },
+  {
+   "qid": "Q2979456",
+   "year": 2000,
+   "precision": 9,
+   "sitelinks": 2,
+   "klass": [
+    "Q11019"
    ],
    "del": "teknik"
   }
