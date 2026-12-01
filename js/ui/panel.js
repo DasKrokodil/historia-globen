@@ -768,11 +768,11 @@ export class Panel {
    * Kortet för ett urval (tema eller plats). empires (#1448, bara platser med periods): { title, note, follow, rows }, där en rad är
    * { years, name, label, run } (run saknas i en tur: raden är då bara text) eller { gap } (en lucka, en läsbar rad).
    */
-  showSelection({ label, name, lead = '', today = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, onGlossary = null, placeId = null }) {
+  showSelection({ label, name, lead = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, onGlossary = null, placeId = null }) {
     this.selectedId = null;
     // Ingen tidsålderns ram (#1713, punkt 4): plats- och temakortet är en ruta för läsning, i samma neutrala mörka kort som rikes-, religions-
     // och krigskorten. Ramen efter första händelsens epok gav olika kort för Skåne (grotta, 3,46:1) och Grönland (papyrus) och ockra text under AA.
-    this.detail.className = `detail detail-card detail-selection${aboutLabel ? ' detail-place' : ''}`;
+    this.detail.className = `detail detail-card detail-selection${aboutLabel ? ' detail-place' : ''}${countryCard ? ' detail-country' : ''}`;
     // detail-selection: main.js läser upp etiketten (Plats, Tema), också när inget Fokus pågår (#1163). detail-place: platskortet, som är
     // en egen yta i stängregistret (kort, #1865)
     const shown = (emblems ?? []).filter(em => flagUrl(em));
@@ -817,27 +817,28 @@ export class Panel {
     const credits = shown.filter(em => !needsCredit(em)).map(em => `<p class="place-credit">${esc(t(em.caption))}: ${esc(em.credit)} · ${esc(em.license)}</p>`).join('');
     // Kartanteckningarna om landets rikesperioder och kontur (#2353) står först i Om kartan och källor, inte i inledningen: knappen Visa på kartan ska synas i kortets första skärm
     const introNotesHtml = placeCard && introNotes ? `<p class="theme-filter-note place-intro-notes"${langAttr(introNotes)}>${esc(t(introNotes))}</p>` : '';
-    const todayHtml = placeCard && today ? `<p class="place-today">${esc(today)}</p>` : '';
     const mapNoteHtml = mapNote ? `<p class="place-map-note">${esc(mapNote)}</p>` : '';
     const introHtml = `<p class="place-intro">${esc(t(intro))}</p>`;
-    const countryMapHtml = countryCard ? todayHtml + mapNoteHtml + introHtml : '';
+    const countryIntro = countryCard
+      ? `<p class="place-intro place-card-intro"${langAttr(intro)}>${esc(t(intro))}</p><p class="theme-filter-note place-sample">${esc(ui('place.sample'))}</p>`
+      : '';
+
     const aboutHtml = placeCard ? `<details class="theme-event-list place-about">
         <summary>${esc(aboutLabel)}</summary>
         ${onGlossary ? `<button type="button" class="link-btn" data-place-glossary aria-controls="help">${esc(ui('help.glossary.title'))}</button>` : ''}
-        ${countryMapHtml}${introNotesHtml}${credits}${notesHtml}${srcs.length ? srcLine(srcs, false) : ''}
+        ${introNotesHtml}${credits}${notesHtml}${srcs.length ? srcLine(srcs, false) : ''}
       </details>` : '';
-    const body = placeCard ? [actionHtml, eventsHtml, empireHtml, aboutHtml, exitHtml] : [actionHtml, notesHtml, exitHtml, empireHtml, eventsHtml];
+    const body = placeCard ? [countryCard ? '' : actionHtml, eventsHtml, empireHtml, aboutHtml, exitHtml] : [actionHtml, notesHtml, exitHtml, empireHtml, eventsHtml];
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
       <div class="story-label">${esc(label)}</div>
-      ${placeCard ? `<div class="place-head"><h3 tabindex="-1">${esc(t(name))}</h3>${headEmblems}</div>` : `<h3>${esc(t(name))}</h3>`}
+      ${placeCard ? `<div class="place-head"><h3 tabindex="-1">${esc(t(name))}</h3>${headEmblems}${countryCard ? actionHtml : ''}</div>` : `<h3>${esc(t(name))}</h3>`}
       ${banner ? `<p class="theme-filter-note place-banner">${esc(banner)}</p>` : ''}
       <div class="story">${emblemCredits}${lead ? `<p class="place-type">${esc(lead)}</p>` : ''}
-      ${countryCard ? '' : todayHtml}
       ${placeCard ? `<p class="place-state" data-place-state${state ? '' : ' hidden'}>${esc(state)}</p>` : ''}
       ${countryCard ? '' : mapNoteHtml}
       ${emblemHtml}
-      ${countryCard ? '' : introHtml}
+      ${countryCard ? countryIntro : introHtml}
       ${body.filter(Boolean).join('\n      ')}</div>
       ${!placeCard && srcs.length ? srcLine(srcs, false) : ''}`;
     this.detail.scrollTop = 0;

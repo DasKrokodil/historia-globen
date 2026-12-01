@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { placeEmpireRows, placeTodayLine, placeStateLine } from '../js/focus/place.js';
+import { placeEmpireRows, placeStateLine } from '../js/focus/place.js';
 import { Panel } from '../js/ui/panel.js';
 import { ui } from '../js/i18n.js';
 
@@ -372,13 +372,6 @@ test('franska har hårt mellanrum före kolon i de nya texterna', () => {
 const sverige = places.find(p => p.id === 'sverige'), aotearoa = places.find(p => p.id === 'aotearoa'), skane = places.find(p => p.id === 'skane');
 const firstFrom = Math.min(...sverige.periods.map(p => p.from));
 
-test('den fasta raden finns bara på ett land, och säger bara något om rikena när kortet har några', () => {
-  assert.equal(placeTodayLine(sverige, true), 'Det här är dagens Sverige. Rikena visar var området hörde hemma då.');
-  assert.equal(placeTodayLine(aotearoa, false), 'Det här är dagens Nya Zeeland (Aotearoa).', 'utan riken pekar raden inte på en lista som saknas');
-  assert.equal(placeTodayLine(skane, false), '', 'ett landskap har ingen rad om dagens land');
-  assert.equal(placeTodayLine(places.find(p => p.id === 'gronland'), false), '');
-});
-
 test('tillståndsraden: före första rikesperioden och för år utan händelser, annars tom', () => {
   assert.equal(placeStateLine(sverige, firstFrom - 1, null, groups), 'Landet fanns inte i dagens form det här året.');
   assert.equal(placeStateLine(sverige, firstFrom, null, groups), '', 'första periodens år är inte före landets form');
@@ -401,18 +394,15 @@ test('en period med status visar märkningen som text, i knappens namn och i sam
   const el = { addEventListener() {}, focus() {} };
   const panel = { detail: { set innerHTML(v) { html.push(v); }, querySelector: () => el, querySelectorAll: () => [] }, styles: json('data/styles.json'), srcById: {}, setDetailOpen() {}, onSelect() {} };
   const row = { years: '1–2', name: { sv: 'Riket' }, status: ui('place.status.tolkat'), label: 'x', run: () => {} };
-  Panel.prototype.showSelection.call(panel, { label: 'Plats', name: { sv: 'Sverige' }, intro: { sv: 'x' }, summary: 's', events: [], aboutLabel: 'Om', today: 'Det här är dagens Sverige.', state: 'Landet fanns inte i dagens form det här året.',
+  Panel.prototype.showSelection.call(panel, { label: 'Plats', name: { sv: 'Sverige' }, intro: { sv: 'x' }, summary: 's', events: [], aboutLabel: 'Om', state: 'Landet fanns inte i dagens form det här året.',
     empires: { title: 't', note: 'n', follow: 'Följ riket', rows: [row] } });
   const out = html.at(-1);
   assert.match(out, /<span class="place-empire-status">\(tolkat\)<\/span>/);
-  assert.match(out, /<p class="place-today">Det här är dagens Sverige\.<\/p>/);
   assert.match(out, /<p class="place-state" data-place-state>Landet fanns inte i dagens form det här året\.<\/p>/);
   assert.match(out, /<h3 tabindex="-1">Sverige<\/h3>/, 'rubriken kan ta fokus');
-  assert.ok(out.indexOf('place-today') < out.indexOf('<details'), 'raden står före listorna, på första skärmen');
   // Tom tillståndsrad är dold men finns kvar, så att den kan fyllas när året byts
   Panel.prototype.showSelection.call(panel, { label: 'Plats', name: { sv: 'Sverige' }, intro: { sv: 'x' }, summary: 's', events: [], aboutLabel: 'Om' });
   assert.match(html.at(-1), /<p class="place-state" data-place-state hidden><\/p>/);
-  assert.ok(!html.at(-1).includes('place-today'));
 });
 
 test('fokus går till rubriken i platskortet och till Stäng i övriga kort', () => {
@@ -443,6 +433,7 @@ test('de nya texterna för landkortet finns på alla fem språken med samma plat
 test('landkortets inledning är kort och rikesstyckena ligger i introNotes (#2353)', () => {
   for (const pl of places) {
     for (const lang of LANGS) {
+      if (pl.type === 'country') assert.equal(pl.intro[lang].split('\n').filter(Boolean).length, 2, `${pl.id}: två rader i ${lang}`);
       assert.ok(pl.intro[lang].length <= 400, `${pl.id}: inledningen (${lang}) är ${pl.intro[lang].length} tecken, högst 400`);
       if (pl.introNotes) assert.ok(pl.introNotes[lang]?.trim(), `${pl.id}: introNotes saknar ${lang}`);
     }

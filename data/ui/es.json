@@ -387,6 +387,7 @@
   "place.types.landskap": "Provincias históricas",
   "place.typeOf": "{type} {of}",
   "place.borderNote": "La línea del mapa muestra la frontera actual, no la de aquella época.",
+  "place.sample": "Es una selección, no una historia completa.",
   "place.mapContext": "Frontera, costa y nombres de lugares, todos actuales.",
   "place.eventsWithin": ["{count} acontecimiento dentro de la frontera actual", "{count} acontecimientos dentro de la frontera actual"],
   "place.filters": "Se muestran todos los acontecimientos dentro de la frontera, sin importar las categorías que haya elegido.",
