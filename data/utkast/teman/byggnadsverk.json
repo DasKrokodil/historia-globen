@@ -1,0 +1,8784 @@
+{
+ "schema": "historia-globen/temakandidater@1",
+ "tema": "byggnadsverk",
+ "issue": 162,
+ "hamtad": "2026-12-01",
+ "not": "Bara Q-id, år, precision, plats, världsdel och antal språkversioner. Ingen text. Kandidater, aldrig source-checked: en agent öppnar källan före allt som visas (docs/granskningar/2026-12-01-kandidatlistor-teman.md).",
+ "urval": [
+  {
+   "del": "struktur",
+   "klasser": [
+    "Q811979",
+    "Q41176",
+    "Q16970",
+    "Q4989906",
+    "Q39715",
+    "Q44613",
+    "Q483110"
+   ],
+   "datum": [
+    "P571"
+   ],
+   "minSprakversioner": 30
+  },
+  {
+   "del": "varldsarv",
+   "klasser": [],
+   "datum": [
+    "P571"
+   ],
+   "minSprakversioner": 1
+  }
+ ],
+ "antalTotalt": 748,
+ "antalMedPlats": 743,
+ "taket_nadda": [
+  "SAKNAS struktur (1901, 1951)",
+  "SAKNAS struktur (1951, None)"
+ ],
+ "antal": {
+  "1800|Afrika": 1,
+  "1800|Amerika": 13,
+  "1800|Asien": 7,
+  "1800|Europa": 46,
+  "1800|Oceanien": 2,
+  "1900|Afrika": 32,
+  "1900|Amerika": 74,
+  "1900|Asien": 34,
+  "1900|Europa": 116,
+  "1900|Oceanien": 13,
+  "2000|Afrika": 7,
+  "2000|Amerika": 6,
+  "2000|Asien": 6,
+  "2000|Europa": 11,
+  "2000|Oceanien": 5,
+  "antiken|Afrika": 6,
+  "antiken|Amerika": 7,
+  "antiken|Asien": 19,
+  "antiken|Europa": 21,
+  "forhistoria|Amerika": 1,
+  "forhistoria|Asien": 6,
+  "forhistoria|Europa": 4,
+  "medeltid|Afrika": 13,
+  "medeltid|Amerika": 3,
+  "medeltid|Asien": 37,
+  "medeltid|Europa": 128,
+  "tidigmodern|Afrika": 4,
+  "tidigmodern|Amerika": 26,
+  "tidigmodern|Asien": 25,
+  "tidigmodern|Europa": 70
+ },
+ "utanPlats": {
+  "1800": 1,
+  "tidigmodern": 2,
+  "1900": 1,
+  "antiken": 1
+ },
+ "listan": "de 748 mest kända av 748",
+ "kandidater": [
+  {
+   "qid": "Q237",
+   "year": 1929,
+   "precision": 11,
+   "sitelinks": 343,
+   "lon": 12.453,
+   "lat": 41.904,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2844",
+   "year": 1960,
+   "precision": 11,
+   "sitelinks": 226,
+   "lon": -47.883,
+   "lat": -15.794,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3551",
+   "year": 1146,
+   "precision": 9,
+   "sitelinks": 191,
+   "lon": -6.841,
+   "lat": 34.021,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q9141",
+   "year": 1631,
+   "precision": 9,
+   "sitelinks": 186,
+   "lon": 78.042,
+   "lat": 27.175,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q23800",
+   "year": 1566,
+   "precision": 9,
+   "sitelinks": 181,
+   "lon": 14.512,
+   "lat": 35.898,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2900",
+   "year": 1534,
+   "precision": 11,
+   "sitelinks": 181,
+   "lon": -78.513,
+   "lat": -0.22,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q9202",
+   "year": 1886,
+   "precision": 9,
+   "sitelinks": 159,
+   "lon": -74.044,
+   "lat": 40.689,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q10285",
+   "year": 82,
+   "precision": 9,
+   "sitelinks": 148,
+   "lon": 12.492,
+   "lat": 41.89,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q483110"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q66485",
+   "year": 1727,
+   "precision": 9,
+   "sitelinks": 146,
+   "lon": 75.82,
+   "lat": 26.915,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2028",
+   "year": -549,
+   "precision": 9,
+   "sitelinks": 142,
+   "lon": 10.993,
+   "lat": 45.439,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q36947",
+   "year": 1549,
+   "precision": 9,
+   "sitelinks": 138,
+   "lon": -38.493,
+   "lat": -12.983,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q39671",
+   "year": -3000,
+   "precision": 7,
+   "sitelinks": 136,
+   "lon": -1.826,
+   "lat": 51.179,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q4989906"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q7341",
+   "year": 1940,
+   "precision": 11,
+   "sitelinks": 129,
+   "lon": 19.178,
+   "lat": 50.036,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q23513",
+   "year": 2001,
+   "precision": 9,
+   "sitelinks": 126,
+   "lon": 106.15,
+   "lat": 17.533,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q22647",
+   "year": -2999,
+   "precision": 9,
+   "sitelinks": 123,
+   "lon": 26.239,
+   "lat": 39.958,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q5582862",
+   "year": 1534,
+   "precision": 11,
+   "sitelinks": 117,
+   "lon": -71.979,
+   "lat": -13.517,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q5788",
+   "year": -799,
+   "precision": 9,
+   "sitelinks": 117,
+   "lon": 35.44,
+   "lat": 30.329,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q351",
+   "year": 1872,
+   "precision": 11,
+   "sitelinks": 116,
+   "lon": -110.5,
+   "lat": 44.6,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q22889",
+   "year": 43,
+   "precision": 9,
+   "sitelinks": 112,
+   "lon": -2.36,
+   "lat": 51.381,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q48435",
+   "year": 1882,
+   "precision": 11,
+   "sitelinks": 110,
+   "lon": 2.174,
+   "lat": 41.404,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q5859",
+   "year": 455,
+   "precision": 9,
+   "sitelinks": 110,
+   "lon": -88.569,
+   "lat": 20.683,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q80344",
+   "year": 1938,
+   "precision": 9,
+   "sitelinks": 110,
+   "lon": 22.35,
+   "lat": 40.083,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2946",
+   "year": 1661,
+   "precision": 9,
+   "sitelinks": 109,
+   "lon": 2.12,
+   "lat": 48.805,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q120730",
+   "year": 1868,
+   "precision": 11,
+   "sitelinks": 106,
+   "lon": 135.756,
+   "lat": 35.021,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q129072",
+   "year": -510,
+   "precision": 8,
+   "sitelinks": 104,
+   "lon": 52.89,
+   "lat": 29.935,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q12192963",
+   "year": 710,
+   "precision": 9,
+   "sitelinks": 103,
+   "lon": 35.236,
+   "lat": 31.776,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q126084",
+   "year": -1499,
+   "precision": 9,
+   "sitelinks": 103,
+   "lon": 35.084,
+   "lat": 32.926,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q131416",
+   "year": 438,
+   "precision": 9,
+   "sitelinks": 101,
+   "lon": 48.289,
+   "lat": 42.058,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q45178",
+   "year": 1973,
+   "precision": 9,
+   "sitelinks": 99,
+   "lon": 151.215,
+   "lat": -33.857,
+   "region": "Oceanien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q131013",
+   "year": -500,
+   "precision": 7,
+   "sitelinks": 97,
+   "lon": 23.726,
+   "lat": 37.972,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q43244",
+   "year": -278,
+   "precision": 9,
+   "sitelinks": 96,
+   "lon": 29.885,
+   "lat": 31.214,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "klass": [
+    "Q39715"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q62378",
+   "year": 1066,
+   "precision": 9,
+   "sitelinks": 88,
+   "lon": -0.076,
+   "lat": 51.508,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q172077",
+   "year": 691,
+   "precision": 9,
+   "sitelinks": 87,
+   "lon": 35.235,
+   "lat": 31.778,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q180402",
+   "year": 1890,
+   "precision": 11,
+   "sitelinks": 87,
+   "lon": -119.537,
+   "lat": 37.742,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q54898",
+   "year": 1496,
+   "precision": 9,
+   "sitelinks": 87,
+   "lon": -16.317,
+   "lat": 28.485,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q179046",
+   "year": 1569,
+   "precision": 9,
+   "sitelinks": 86,
+   "lon": 77.661,
+   "lat": 27.091,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q4176",
+   "year": 1248,
+   "precision": 9,
+   "sitelinks": 86,
+   "lon": 6.958,
+   "lat": 50.941,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q35045",
+   "year": 1545,
+   "precision": 9,
+   "sitelinks": 85,
+   "lon": -65.753,
+   "lat": -19.589,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q173532",
+   "year": -8000,
+   "precision": 6,
+   "sitelinks": 83,
+   "lon": 35.647,
+   "lat": 34.12,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q184427",
+   "year": -200,
+   "precision": 7,
+   "sitelinks": 83,
+   "lon": 75.7,
+   "lat": 20.553,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q57357",
+   "year": 122,
+   "precision": 9,
+   "sitelinks": 82,
+   "lon": -2.292,
+   "lat": 55.024,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q179570",
+   "year": 670,
+   "precision": 9,
+   "sitelinks": 81,
+   "lon": 10.1,
+   "lat": 35.683,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q569766",
+   "year": -700,
+   "precision": 7,
+   "sitelinks": 81,
+   "lon": 66.833,
+   "lat": 39.05,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q180773",
+   "year": -3999,
+   "precision": 9,
+   "sitelinks": 80,
+   "lon": 48.256,
+   "lat": 32.189,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q200200",
+   "year": -2499,
+   "precision": 9,
+   "sitelinks": 80,
+   "lon": 43.263,
+   "lat": 35.457,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q214944",
+   "year": -9999,
+   "precision": 6,
+   "sitelinks": 80,
+   "lon": 38.922,
+   "lat": 37.223,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q29317",
+   "year": 200,
+   "precision": 7,
+   "sitelinks": 80,
+   "lon": 94.86,
+   "lat": 21.172,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q172613",
+   "year": -179,
+   "precision": 9,
+   "sitelinks": 79,
+   "lon": -98.844,
+   "lat": 19.692,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q223589",
+   "year": 1925,
+   "precision": 9,
+   "sitelinks": 79,
+   "lon": 29.5,
+   "lat": -0.5,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q171857",
+   "year": 1565,
+   "precision": 9,
+   "sitelinks": 78,
+   "lon": 78.021,
+   "lat": 27.18,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q18068",
+   "year": 1386,
+   "precision": 9,
+   "sitelinks": 78,
+   "lon": 9.191,
+   "lat": 45.464,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q188754",
+   "year": 1347,
+   "precision": 9,
+   "sitelinks": 78,
+   "lon": 134.694,
+   "lat": 34.839,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q11812902",
+   "year": 1940,
+   "precision": 9,
+   "sitelinks": 77,
+   "lon": 34.6,
+   "lat": -2.4,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q192764",
+   "year": 1905,
+   "precision": 9,
+   "sitelinks": 77,
+   "lon": 93.35,
+   "lat": 26.667,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q133575",
+   "year": -13000,
+   "precision": 6,
+   "sitelinks": 76,
+   "lon": -4.12,
+   "lat": 43.377,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q4989906"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q187702",
+   "year": 335,
+   "precision": 9,
+   "sitelinks": 76,
+   "lon": 35.23,
+   "lat": 31.778,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q45957",
+   "year": 1648,
+   "precision": 9,
+   "sitelinks": 76,
+   "lon": 77.24,
+   "lat": 28.656,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q44112",
+   "year": -629,
+   "precision": 9,
+   "sitelinks": 75,
+   "lon": 21.85,
+   "lat": 32.817,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q180274",
+   "year": 1145,
+   "precision": 9,
+   "sitelinks": 73,
+   "lon": 1.488,
+   "lat": 48.448,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q47721",
+   "year": 850,
+   "precision": 9,
+   "sitelinks": 73,
+   "lon": 110.491,
+   "lat": -7.752,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q231140",
+   "year": 1915,
+   "precision": 11,
+   "sitelinks": 72,
+   "lon": 132.454,
+   "lat": 34.396,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q189849",
+   "year": 1949,
+   "precision": 11,
+   "sitelinks": 71,
+   "lon": 15.616,
+   "lat": 44.88,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q191763",
+   "year": 593,
+   "precision": 9,
+   "sitelinks": 71,
+   "lon": 132.32,
+   "lat": 34.296,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q192522",
+   "year": -7499,
+   "precision": 9,
+   "sitelinks": 71,
+   "lon": 32.828,
+   "lat": 37.667,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q235004",
+   "year": 1572,
+   "precision": 9,
+   "sitelinks": 71,
+   "lon": 120.387,
+   "lat": 17.575,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q189648",
+   "year": 1560,
+   "precision": 9,
+   "sitelinks": 70,
+   "lon": 77.251,
+   "lat": 28.593,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q192518",
+   "year": 1600,
+   "precision": 7,
+   "sitelinks": 70,
+   "lon": 48.627,
+   "lat": 15.927,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q274131",
+   "year": 1947,
+   "precision": 11,
+   "sitelinks": 70,
+   "lon": -80.688,
+   "lat": 25.312,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q191504",
+   "year": -700,
+   "precision": 7,
+   "sitelinks": 69,
+   "lon": 14.292,
+   "lat": 32.637,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q193093",
+   "year": -386,
+   "precision": 9,
+   "sitelinks": 69,
+   "lon": 23.708,
+   "lat": 37.992,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q811979"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1217726",
+   "year": 1959,
+   "precision": 9,
+   "sitelinks": 68,
+   "lon": 35.46,
+   "lat": -3.21,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q184429",
+   "year": 1991,
+   "precision": 9,
+   "sitelinks": 68,
+   "lon": 29.5,
+   "lat": 45.2,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2620036",
+   "year": -199,
+   "precision": 9,
+   "sitelinks": 68,
+   "lon": -75.135,
+   "lat": -14.697,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q4519",
+   "year": 1591,
+   "precision": 9,
+   "sitelinks": 68,
+   "lon": 51.677,
+   "lat": 32.658,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q181427",
+   "year": -225,
+   "precision": 9,
+   "sitelinks": 67,
+   "lon": -92.046,
+   "lat": 17.484,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q184534",
+   "year": 1575,
+   "precision": 9,
+   "sitelinks": 67,
+   "lon": 26.559,
+   "lat": 41.678,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q4520",
+   "year": 1980,
+   "precision": 9,
+   "sitelinks": 67,
+   "lon": 119.577,
+   "lat": -8.652,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q189657",
+   "year": 1979,
+   "precision": 11,
+   "sitelinks": 66,
+   "lon": 132.52,
+   "lat": -13.005,
+   "region": "Oceanien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q205136",
+   "year": 801,
+   "precision": 7,
+   "sitelinks": 66,
+   "lon": -8.544,
+   "lat": 42.881,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q4516",
+   "year": 1997,
+   "precision": 9,
+   "sitelinks": 65,
+   "lon": 137.833,
+   "lat": -4.75,
+   "region": "Oceanien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q5908",
+   "year": 801,
+   "precision": 7,
+   "sitelinks": 64,
+   "lon": 6.084,
+   "lat": 50.775,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q830054",
+   "year": 1011,
+   "precision": 9,
+   "sitelinks": 64,
+   "lon": 30.514,
+   "lat": 50.453,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q178124",
+   "year": 1963,
+   "precision": 11,
+   "sitelinks": 63,
+   "lon": -20.605,
+   "lat": 63.304,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q189417",
+   "year": -311,
+   "precision": 9,
+   "sitelinks": 63,
+   "lon": 12.533,
+   "lat": 41.841,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q191583",
+   "year": 1739,
+   "precision": 11,
+   "sitelinks": 63,
+   "lon": 18.052,
+   "lat": 59.366,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q41176"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q192666",
+   "year": 1932,
+   "precision": 9,
+   "sitelinks": 63,
+   "lon": 23.95,
+   "lat": 52.75,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q107370",
+   "year": 2004,
+   "precision": 9,
+   "sitelinks": 62,
+   "lon": -21.125,
+   "lat": 64.258,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q134905",
+   "year": 1992,
+   "precision": 9,
+   "sitelinks": 62,
+   "lon": 153.15,
+   "lat": -25.24,
+   "region": "Oceanien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q194504",
+   "year": 327,
+   "precision": 9,
+   "sitelinks": 62,
+   "lon": 35.208,
+   "lat": 31.704,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q220289",
+   "year": 1919,
+   "precision": 9,
+   "sitelinks": 62,
+   "lon": -112.122,
+   "lat": 36.055,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q33200",
+   "year": 786,
+   "precision": 9,
+   "sitelinks": 62,
+   "lon": -4.78,
+   "lat": 37.879,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q457304",
+   "year": 1992,
+   "precision": 9,
+   "sitelinks": 62,
+   "lon": 28.5,
+   "lat": 2.0,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q188856",
+   "year": 1758,
+   "precision": 9,
+   "sitelinks": 61,
+   "lon": 2.346,
+   "lat": 48.846,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q215992",
+   "year": 1937,
+   "precision": 11,
+   "sitelinks": 61,
+   "lon": -73.234,
+   "lat": -50.331,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q28785",
+   "year": 1875,
+   "precision": 9,
+   "sitelinks": 61,
+   "lon": 2.343,
+   "lat": 48.887,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q715124",
+   "year": 1954,
+   "precision": 11,
+   "sitelinks": 61,
+   "lon": -16.618,
+   "lat": 28.265,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1075023",
+   "year": 1973,
+   "precision": 9,
+   "sitelinks": 60,
+   "lon": 84.333,
+   "lat": 27.5,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q237128",
+   "year": 1906,
+   "precision": 9,
+   "sitelinks": 60,
+   "lon": -108.494,
+   "lat": 37.26,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q308893",
+   "year": 1938,
+   "precision": 9,
+   "sitelinks": 60,
+   "lon": 29.25,
+   "lat": 4.0,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q679891",
+   "year": 1954,
+   "precision": 11,
+   "sitelinks": 60,
+   "lon": -12.722,
+   "lat": 13.074,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q189764",
+   "year": 50,
+   "precision": 7,
+   "sitelinks": 59,
+   "lon": 4.535,
+   "lat": 43.947,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q208559",
+   "year": 1699,
+   "precision": 9,
+   "sitelinks": 59,
+   "lon": 17.886,
+   "lat": 59.322,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q211778",
+   "year": 1951,
+   "precision": 11,
+   "sitelinks": 59,
+   "lon": -3.167,
+   "lat": 54.5,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2211959",
+   "year": 1976,
+   "precision": 9,
+   "sitelinks": 59,
+   "lon": 86.693,
+   "lat": 27.891,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q501344",
+   "year": 1968,
+   "precision": 11,
+   "sitelinks": 59,
+   "lon": -3.591,
+   "lat": 8.822,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q151545",
+   "year": 1067,
+   "precision": 9,
+   "sitelinks": 58,
+   "lon": 10.306,
+   "lat": 50.966,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q41176"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q215897",
+   "year": 1240,
+   "precision": 11,
+   "sitelinks": 58,
+   "lon": 16.271,
+   "lat": 41.085,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q328488",
+   "year": 1970,
+   "precision": 9,
+   "sitelinks": 58,
+   "lon": 21.0,
+   "lat": -2.0,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q532440",
+   "year": 1984,
+   "precision": 9,
+   "sitelinks": 58,
+   "lon": 88.75,
+   "lat": 21.75,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q71279",
+   "year": 1270,
+   "precision": 9,
+   "sitelinks": 58,
+   "lon": 19.028,
+   "lat": 54.04,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q834893",
+   "year": 1964,
+   "precision": 9,
+   "sitelinks": 58,
+   "lon": 116.65,
+   "lat": 6.15,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q106934",
+   "year": 1220,
+   "precision": 9,
+   "sitelinks": 57,
+   "lon": 2.302,
+   "lat": 49.895,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1244337",
+   "year": 1962,
+   "precision": 11,
+   "sitelinks": 57,
+   "lon": -61.795,
+   "lat": 5.319,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q214827",
+   "year": 427,
+   "precision": 9,
+   "sitelinks": 57,
+   "lon": -89.142,
+   "lat": 14.838,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q22720",
+   "year": 1080,
+   "precision": 9,
+   "sitelinks": 57,
+   "lon": 8.443,
+   "lat": 49.317,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q235878",
+   "year": 1971,
+   "precision": 9,
+   "sitelinks": 57,
+   "lon": 77.517,
+   "lat": 27.167,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q4111",
+   "year": 1978,
+   "precision": 9,
+   "sitelinks": 57,
+   "lon": 103.9,
+   "lat": 33.2,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q752091",
+   "year": 1201,
+   "precision": 7,
+   "sitelinks": 57,
+   "lon": 86.095,
+   "lat": 19.887,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q223385",
+   "year": -7350,
+   "precision": 8,
+   "sitelinks": 56,
+   "lon": -70.667,
+   "lat": -47.15,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2268839",
+   "year": 1922,
+   "precision": 9,
+   "sitelinks": 56,
+   "lon": 37.4,
+   "lat": -9.0,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q457324",
+   "year": 1970,
+   "precision": 9,
+   "sitelinks": 56,
+   "lon": 28.759,
+   "lat": -2.315,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q189358",
+   "year": 1585,
+   "precision": 9,
+   "sitelinks": 55,
+   "lon": 12.622,
+   "lat": 56.039,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q205367",
+   "year": 1519,
+   "precision": 9,
+   "sitelinks": 55,
+   "lon": 1.517,
+   "lat": 47.616,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q205952",
+   "year": 1916,
+   "precision": 9,
+   "sitelinks": 55,
+   "lon": -155.124,
+   "lat": 19.401,
+   "region": "Oceanien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q244952",
+   "year": 1401,
+   "precision": 7,
+   "sitelinks": 55,
+   "lon": 9.171,
+   "lat": 45.466,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q275",
+   "year": 1890,
+   "precision": 9,
+   "sitelinks": 55,
+   "lon": -3.388,
+   "lat": 55.998,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q372093",
+   "year": 1938,
+   "precision": 11,
+   "sitelinks": 55,
+   "lon": -123.75,
+   "lat": 47.7,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q4522",
+   "year": 1980,
+   "precision": 9,
+   "sitelinks": 55,
+   "lon": 105.333,
+   "lat": -6.75,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q503823",
+   "year": 1495,
+   "precision": 9,
+   "sitelinks": 55,
+   "lon": -0.044,
+   "lat": 16.29,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q503835",
+   "year": 1979,
+   "precision": 11,
+   "sitelinks": 55,
+   "lon": 21.5,
+   "lat": 8.5,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q504315",
+   "year": 1969,
+   "precision": 9,
+   "sitelinks": 55,
+   "lon": 38.067,
+   "lat": 13.183,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q744420",
+   "year": 1221,
+   "precision": 9,
+   "sitelinks": 55,
+   "lon": -3.704,
+   "lat": 42.341,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q4989906"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q1256501",
+   "year": 841,
+   "precision": 9,
+   "sitelinks": 54,
+   "lon": 51.685,
+   "lat": 32.67,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1292442",
+   "year": 1748,
+   "precision": 9,
+   "sitelinks": 54,
+   "lon": 24.984,
+   "lat": 60.144,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q242681",
+   "year": 1941,
+   "precision": 11,
+   "sitelinks": 54,
+   "lon": -86.101,
+   "lat": 37.187,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q333661",
+   "year": 1050,
+   "precision": 9,
+   "sitelinks": 54,
+   "lon": -90.064,
+   "lat": 38.654,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q464913",
+   "year": 1462,
+   "precision": 9,
+   "sitelinks": 54,
+   "lon": -23.604,
+   "lat": 14.917,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q464942",
+   "year": 1981,
+   "precision": 11,
+   "sitelinks": 54,
+   "lon": -17.237,
+   "lat": 28.126,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q61757",
+   "year": 1973,
+   "precision": 9,
+   "sitelinks": 54,
+   "lon": 21.157,
+   "lat": 47.595,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q208181",
+   "year": 1705,
+   "precision": 9,
+   "sitelinks": 53,
+   "lon": -1.361,
+   "lat": 51.841,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q245151",
+   "year": 100,
+   "precision": 7,
+   "sitelinks": 53,
+   "lon": -8.406,
+   "lat": 43.386,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q39715",
+    "Q4989906"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q272781",
+   "year": 1502,
+   "precision": 9,
+   "sitelinks": 53,
+   "lon": -9.206,
+   "lat": 38.698,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q277540",
+   "year": 850,
+   "precision": 9,
+   "sitelinks": 53,
+   "lon": -79.075,
+   "lat": -8.111,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q391215",
+   "year": -399,
+   "precision": 9,
+   "sitelinks": 53,
+   "lon": -5.563,
+   "lat": 34.04,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q391338",
+   "year": 1922,
+   "precision": 11,
+   "sitelinks": 53,
+   "lon": -112.983,
+   "lat": 59.383,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q45949",
+   "year": 893,
+   "precision": 9,
+   "sitelinks": 53,
+   "lon": 104.68,
+   "lat": 14.391,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q463141",
+   "year": 1969,
+   "precision": 11,
+   "sitelinks": 53,
+   "lon": -6.44,
+   "lat": 37.02,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q499285",
+   "year": 1215,
+   "precision": 9,
+   "sitelinks": 53,
+   "lon": 44.819,
+   "lat": 40.14,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970",
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q679979",
+   "year": 1106,
+   "precision": 9,
+   "sitelinks": 53,
+   "lon": 42.768,
+   "lat": 42.295,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q210957",
+   "year": 142,
+   "precision": 9,
+   "sitelinks": 52,
+   "lon": -4.067,
+   "lat": 55.967,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q328577",
+   "year": 1972,
+   "precision": 9,
+   "sitelinks": 52,
+   "lon": -7.12,
+   "lat": 5.75,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q332381",
+   "year": 1980,
+   "precision": 9,
+   "sitelinks": 52,
+   "lon": -62.617,
+   "lat": -2.17,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q651314",
+   "year": 1962,
+   "precision": 11,
+   "sitelinks": 52,
+   "lon": 23.488,
+   "lat": 41.672,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1771696",
+   "year": 1591,
+   "precision": 9,
+   "sitelinks": 51,
+   "lon": 78.475,
+   "lat": 17.362,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q4989906"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q207945",
+   "year": 946,
+   "precision": 9,
+   "sitelinks": 51,
+   "lon": 23.34,
+   "lat": 42.134,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q207985",
+   "year": 1195,
+   "precision": 9,
+   "sitelinks": 51,
+   "lon": 2.399,
+   "lat": 47.082,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q273195",
+   "year": 1930,
+   "precision": 11,
+   "sitelinks": 51,
+   "lon": -104.444,
+   "lat": 32.175,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q318181",
+   "year": 1966,
+   "precision": 9,
+   "sitelinks": 51,
+   "lon": 49.389,
+   "lat": 40.106,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q44562",
+   "year": 1377,
+   "precision": 9,
+   "sitelinks": 51,
+   "lon": 9.992,
+   "lat": 48.399,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q464004",
+   "year": 1934,
+   "precision": 11,
+   "sitelinks": 51,
+   "lon": -83.425,
+   "lat": 35.611,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q474205",
+   "year": 1934,
+   "precision": 11,
+   "sitelinks": 51,
+   "lon": -54.455,
+   "lat": -25.683,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q500367",
+   "year": 1007,
+   "precision": 9,
+   "sitelinks": 51,
+   "lon": 4.793,
+   "lat": 35.814,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q506511",
+   "year": 1990,
+   "precision": 9,
+   "sitelinks": 51,
+   "lon": 90.933,
+   "lat": 26.717,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q721817",
+   "year": 550,
+   "precision": 7,
+   "sitelinks": 51,
+   "lon": 12.196,
+   "lat": 44.421,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur",
+   "struktur": true
+  },
+  {
+   "qid": "Q738015",
+   "year": 1818,
+   "precision": 9,
+   "sitelinks": 51,
+   "lon": 24.952,
+   "lat": 60.17,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q824602",
+   "year": 1999,
+   "precision": 11,
+   "sitelinks": 51,
+   "lon": 118.917,
+   "lat": 10.167,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q276553",
+   "year": 980,
+   "precision": 7,
+   "sitelinks": 50,
+   "lon": 23.266,
+   "lat": 42.645,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q46069",
+   "year": 1400,
+   "precision": 7,
+   "sitelinks": 50,
+   "lon": 68.271,
+   "lat": 43.298,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q539518",
+   "year": 1976,
+   "precision": 9,
+   "sitelinks": 50,
+   "lon": -16.109,
+   "lat": 20.235,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q593870",
+   "year": 1995,
+   "precision": 9,
+   "sitelinks": 50,
+   "lon": 60.15,
+   "lat": 65.067,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q61535",
+   "year": 1974,
+   "precision": 9,
+   "sitelinks": 50,
+   "lon": 114.812,
+   "lat": 4.043,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1294648",
+   "year": 303,
+   "precision": 9,
+   "sitelinks": 49,
+   "lon": 44.291,
+   "lat": 40.162,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q205558",
+   "year": 1200,
+   "precision": 7,
+   "sitelinks": 49,
+   "lon": 20.768,
+   "lat": 49.001,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q209705",
+   "year": 1201,
+   "precision": 7,
+   "sitelinks": 49,
+   "lon": 12.08,
+   "lat": 55.643,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q210678",
+   "year": 1101,
+   "precision": 7,
+   "sitelinks": 49,
+   "lon": 7.322,
+   "lat": 61.298,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q211962",
+   "year": 1337,
+   "precision": 9,
+   "sitelinks": 49,
+   "lon": 38.131,
+   "lat": 56.31,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q319296",
+   "year": 710,
+   "precision": 7,
+   "sitelinks": 49,
+   "lon": 27.119,
+   "lat": 43.277,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q385086",
+   "year": -7000,
+   "precision": 6,
+   "sitelinks": 49,
+   "lon": 33.344,
+   "lat": 34.797,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q391229",
+   "year": 1101,
+   "precision": 7,
+   "sitelinks": 49,
+   "lon": 3.389,
+   "lat": 50.607,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q817250",
+   "year": 800,
+   "precision": 7,
+   "sitelinks": 49,
+   "lon": 75.815,
+   "lat": 15.951,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1353292",
+   "year": 2008,
+   "precision": 11,
+   "sitelinks": 48,
+   "lon": -17.0,
+   "lat": 64.5,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1405154",
+   "year": 1991,
+   "precision": 9,
+   "sitelinks": 48,
+   "lon": 44.75,
+   "lat": -18.667,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q155188",
+   "year": 1541,
+   "precision": 9,
+   "sitelinks": 48,
+   "lon": 73.576,
+   "lat": 32.965,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q155743",
+   "year": 1911,
+   "precision": 9,
+   "sitelinks": 48,
+   "lon": 17.077,
+   "lat": 51.107,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q157229",
+   "year": 1726,
+   "precision": 9,
+   "sitelinks": 48,
+   "lon": 13.742,
+   "lat": 51.052,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q202845",
+   "year": 1887,
+   "precision": 9,
+   "sitelinks": 48,
+   "lon": 175.583,
+   "lat": -39.2,
+   "region": "Oceanien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3046409",
+   "year": 1859,
+   "precision": 9,
+   "sitelinks": 48,
+   "lon": 103.816,
+   "lat": 1.315,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q330136",
+   "year": 1885,
+   "precision": 9,
+   "sitelinks": 48,
+   "lon": 144.983,
+   "lat": -37.82,
+   "region": "Oceanien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q483110"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q379080",
+   "year": 1593,
+   "precision": 11,
+   "sitelinks": 48,
+   "lon": 39.682,
+   "lat": -4.071,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q46313",
+   "year": 1244,
+   "precision": 9,
+   "sitelinks": 48,
+   "lon": 19.04,
+   "lat": 47.496,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q500397",
+   "year": 1991,
+   "precision": 9,
+   "sitelinks": 48,
+   "lon": 29.717,
+   "lat": -1.05,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q508634",
+   "year": 1738,
+   "precision": 7,
+   "sitelinks": 48,
+   "lon": 75.825,
+   "lat": 26.925,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q645157",
+   "year": 1150,
+   "precision": 9,
+   "sitelinks": 48,
+   "lon": 1.083,
+   "lat": 41.381,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q647777",
+   "year": 1981,
+   "precision": 11,
+   "sitelinks": 48,
+   "lon": -43.133,
+   "lat": -2.483,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q679568",
+   "year": 1987,
+   "precision": 9,
+   "sitelinks": 48,
+   "lon": 128.546,
+   "lat": -17.449,
+   "region": "Oceanien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q756790",
+   "year": 1973,
+   "precision": 9,
+   "sitelinks": 48,
+   "lon": 37.367,
+   "lat": -3.067,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q842822",
+   "year": 1200,
+   "precision": 7,
+   "sitelinks": 48,
+   "lon": 49.837,
+   "lat": 40.366,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q4989906"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q924276",
+   "year": 1944,
+   "precision": 9,
+   "sitelinks": 48,
+   "lon": -8.391,
+   "lat": 7.603,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q122082",
+   "year": 1948,
+   "precision": 11,
+   "sitelinks": 47,
+   "lon": 27.072,
+   "lat": 44.111,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q208811",
+   "year": -328,
+   "precision": 9,
+   "sitelinks": 47,
+   "lon": 23.741,
+   "lat": 37.968,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q4989906"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q219279",
+   "year": -2600,
+   "precision": 7,
+   "sitelinks": 47,
+   "lon": -77.52,
+   "lat": -10.894,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q251999",
+   "year": 1958,
+   "precision": 11,
+   "sitelinks": 47,
+   "lon": 130.986,
+   "lat": -25.322,
+   "region": "Oceanien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q267394",
+   "year": 1979,
+   "precision": 9,
+   "sitelinks": 47,
+   "lon": -42.55,
+   "lat": -8.667,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q270725",
+   "year": 1524,
+   "precision": 9,
+   "sitelinks": 47,
+   "lon": 37.557,
+   "lat": 55.726,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q330564",
+   "year": 1845,
+   "precision": 9,
+   "sitelinks": 47,
+   "lon": 2.324,
+   "lat": 48.87,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q390028",
+   "year": 1753,
+   "precision": 9,
+   "sitelinks": 47,
+   "lon": -75.15,
+   "lat": 39.949,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q390264",
+   "year": 1973,
+   "precision": 11,
+   "sitelinks": 47,
+   "lon": -71.66,
+   "lat": -12.14,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q391391",
+   "year": 1976,
+   "precision": 9,
+   "sitelinks": 47,
+   "lon": -125.852,
+   "lat": 61.597,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q43277",
+   "year": -500,
+   "precision": 7,
+   "sitelinks": 47,
+   "lon": 58.368,
+   "lat": 29.117,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q457453",
+   "year": 1930,
+   "precision": 9,
+   "sitelinks": 47,
+   "lon": 16.616,
+   "lat": 49.207,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q499517",
+   "year": 712,
+   "precision": 9,
+   "sitelinks": 47,
+   "lon": 36.587,
+   "lat": 31.802,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q51177",
+   "year": 1294,
+   "precision": 9,
+   "sitelinks": 47,
+   "lon": 11.263,
+   "lat": 43.768,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q719422",
+   "year": 1583,
+   "precision": 11,
+   "sitelinks": 47,
+   "lon": 26.692,
+   "lat": 53.223,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q733676",
+   "year": 1971,
+   "precision": 11,
+   "sitelinks": 47,
+   "lon": -16.274,
+   "lat": 16.358,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q838928",
+   "year": 1991,
+   "precision": 9,
+   "sitelinks": 47,
+   "lon": 29.95,
+   "lat": 0.4,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q873358",
+   "year": 2008,
+   "precision": 9,
+   "sitelinks": 47,
+   "lon": 118.052,
+   "lat": 28.952,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q138170",
+   "year": 1982,
+   "precision": 9,
+   "sitelinks": 46,
+   "lon": 146.173,
+   "lat": -42.596,
+   "region": "Oceanien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q257598",
+   "year": 2005,
+   "precision": 11,
+   "sitelinks": 46,
+   "lon": -57.738,
+   "lat": 49.689,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q277683",
+   "year": 1995,
+   "precision": 9,
+   "sitelinks": 46,
+   "lon": 127.362,
+   "lat": 61.107,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q740288",
+   "year": 1537,
+   "precision": 9,
+   "sitelinks": 46,
+   "lon": -74.425,
+   "lat": 9.239,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q752181",
+   "year": 1982,
+   "precision": 9,
+   "sitelinks": 46,
+   "lon": -84.73,
+   "lat": 15.25,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q753383",
+   "year": -3599,
+   "precision": 9,
+   "sitelinks": 46,
+   "lon": 14.269,
+   "lat": 36.049,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q839603",
+   "year": 1979,
+   "precision": 9,
+   "sitelinks": 46,
+   "lon": -78.333,
+   "lat": -1.833,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q155699",
+   "year": 719,
+   "precision": 9,
+   "sitelinks": 45,
+   "lon": 9.377,
+   "lat": 47.423,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q156308",
+   "year": 1815,
+   "precision": 9,
+   "sitelinks": 45,
+   "lon": 14.723,
+   "lat": 51.548,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q156675",
+   "year": 1754,
+   "precision": 9,
+   "sitelinks": 45,
+   "lon": 10.9,
+   "lat": 47.681,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q157886",
+   "year": 1147,
+   "precision": 9,
+   "sitelinks": 45,
+   "lon": 8.813,
+   "lat": 49.001,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q1639468",
+   "year": 1949,
+   "precision": 9,
+   "sitelinks": 45,
+   "lon": 37.337,
+   "lat": -0.124,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q239028",
+   "year": 1905,
+   "precision": 9,
+   "sitelinks": 45,
+   "lon": 4.416,
+   "lat": 50.835,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q500444",
+   "year": 1100,
+   "precision": 7,
+   "sitelinks": 45,
+   "lon": 23.636,
+   "lat": 38.013,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q650710",
+   "year": 1979,
+   "precision": 11,
+   "sitelinks": 45,
+   "lon": -60.847,
+   "lat": -14.23,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q848397",
+   "year": 1110,
+   "precision": 9,
+   "sitelinks": 45,
+   "lon": 29.004,
+   "lat": 41.021,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q39715",
+    "Q4989906"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q849489",
+   "year": 1001,
+   "precision": 7,
+   "sitelinks": 45,
+   "lon": 28.939,
+   "lat": 41.031,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q143042",
+   "year": 1186,
+   "precision": 9,
+   "sitelinks": 44,
+   "lon": 20.532,
+   "lat": 43.487,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q147881",
+   "year": 1586,
+   "precision": 9,
+   "sitelinks": 44,
+   "lon": 37.618,
+   "lat": 55.751,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q4989906"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q157550",
+   "year": 764,
+   "precision": 9,
+   "sitelinks": 44,
+   "lon": 8.569,
+   "lat": 49.654,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q213988",
+   "year": 1920,
+   "precision": 9,
+   "sitelinks": 44,
+   "lon": 18.099,
+   "lat": 59.276,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q289466",
+   "year": 1955,
+   "precision": 9,
+   "sitelinks": 44,
+   "lon": -111.485,
+   "lat": 50.762,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q339489",
+   "year": -3499,
+   "precision": 9,
+   "sitelinks": 44,
+   "lon": -6.449,
+   "lat": 53.693,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q375634",
+   "year": 1978,
+   "precision": 9,
+   "sitelinks": 44,
+   "lon": 80.28,
+   "lat": 6.24,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q503387",
+   "year": 13,
+   "precision": 9,
+   "sitelinks": 44,
+   "lon": 25.988,
+   "lat": 43.696,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q543419",
+   "year": 500,
+   "precision": 7,
+   "sitelinks": 44,
+   "lon": 77.185,
+   "lat": 28.525,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q683112",
+   "year": 1883,
+   "precision": 11,
+   "sitelinks": 44,
+   "lon": -2.23,
+   "lat": 53.789,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q483110"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q726842",
+   "year": 1878,
+   "precision": 9,
+   "sitelinks": 44,
+   "lon": 9.536,
+   "lat": 45.597,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q732554",
+   "year": -1200,
+   "precision": 7,
+   "sitelinks": 44,
+   "lon": -77.178,
+   "lat": -9.593,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q741636",
+   "year": 1992,
+   "precision": 9,
+   "sitelinks": 44,
+   "lon": -81.79,
+   "lat": 7.48,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q936884",
+   "year": 1681,
+   "precision": 9,
+   "sitelinks": 44,
+   "lon": 16.01,
+   "lat": 59.969,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1026431",
+   "year": 1863,
+   "precision": 9,
+   "sitelinks": 43,
+   "lon": 87.685,
+   "lat": 23.678,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q147875",
+   "year": 1733,
+   "precision": 9,
+   "sitelinks": 43,
+   "lon": 37.618,
+   "lat": 55.751,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q4989906"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q153951",
+   "year": 1891,
+   "precision": 9,
+   "sitelinks": 43,
+   "lon": 13.335,
+   "lat": 52.505,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q174779",
+   "year": 1386,
+   "precision": 9,
+   "sitelinks": 43,
+   "lon": -8.826,
+   "lat": 39.659,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2592613",
+   "year": 1975,
+   "precision": 9,
+   "sitelinks": 43,
+   "lon": 24.032,
+   "lat": 49.842,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q367395",
+   "year": 1876,
+   "precision": 11,
+   "sitelinks": 43,
+   "lon": 19.071,
+   "lat": 47.511,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q48153",
+   "year": 2001,
+   "precision": 11,
+   "sitelinks": 43,
+   "lon": -74.858,
+   "lat": 20.497,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q643063",
+   "year": 1986,
+   "precision": 9,
+   "sitelinks": 43,
+   "lon": 149.6,
+   "lat": -29.6,
+   "region": "Oceanien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q733069",
+   "year": 1687,
+   "precision": 9,
+   "sitelinks": 43,
+   "lon": 24.007,
+   "lat": 45.169,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q917369",
+   "year": 1975,
+   "precision": 11,
+   "sitelinks": 43,
+   "lon": -77.4,
+   "lat": -9.4,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1144626",
+   "year": 601,
+   "precision": 7,
+   "sitelinks": 42,
+   "lon": 44.576,
+   "lat": 39.878,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q252575",
+   "year": 1220,
+   "precision": 9,
+   "sitelinks": 42,
+   "lon": -1.082,
+   "lat": 53.962,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q2605019",
+   "year": 1977,
+   "precision": 9,
+   "sitelinks": 42,
+   "lon": 88.312,
+   "lat": 27.656,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q305169",
+   "year": 1974,
+   "precision": 11,
+   "sitelinks": 42,
+   "lon": -77.15,
+   "lat": 7.8,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q310719",
+   "year": 2000,
+   "precision": 10,
+   "sitelinks": 42,
+   "lon": 32.5,
+   "lat": -28.0,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q4243",
+   "year": 1334,
+   "precision": 9,
+   "sitelinks": 42,
+   "lon": 48.291,
+   "lat": 38.249,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q435829",
+   "year": 1763,
+   "precision": 9,
+   "sitelinks": 42,
+   "lon": 25.184,
+   "lat": 62.25,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q542070",
+   "year": 401,
+   "precision": 7,
+   "sitelinks": 42,
+   "lon": 12.493,
+   "lat": 41.894,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q642557",
+   "year": 1899,
+   "precision": 11,
+   "sitelinks": 42,
+   "lon": -1.501,
+   "lat": 53.411,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q483110"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q660082",
+   "year": 1089,
+   "precision": 9,
+   "sitelinks": 42,
+   "lon": 15.331,
+   "lat": 48.228,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q719794",
+   "year": 1568,
+   "precision": 9,
+   "sitelinks": 42,
+   "lon": 12.48,
+   "lat": 41.896,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q742315",
+   "year": 1939,
+   "precision": 11,
+   "sitelinks": 42,
+   "lon": -53.95,
+   "lat": -25.5,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q747875",
+   "year": 1981,
+   "precision": 9,
+   "sitelinks": 42,
+   "lon": 143.101,
+   "lat": -33.618,
+   "region": "Oceanien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q926729",
+   "year": 1597,
+   "precision": 9,
+   "sitelinks": 42,
+   "lon": -44.715,
+   "lat": -23.219,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1077596",
+   "year": 1980,
+   "precision": 9,
+   "sitelinks": 41,
+   "lon": 34.883,
+   "lat": -14.033,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q162052",
+   "year": 1870,
+   "precision": 9,
+   "sitelinks": 41,
+   "lon": 10.961,
+   "lat": 47.572,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q208709",
+   "year": 1899,
+   "precision": 11,
+   "sitelinks": 41,
+   "lon": -4.309,
+   "lat": 55.853,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q483110"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q217452",
+   "year": 801,
+   "precision": 7,
+   "sitelinks": 41,
+   "lon": 3.748,
+   "lat": 47.466,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q2914326",
+   "year": 238,
+   "precision": 9,
+   "sitelinks": 41,
+   "lon": 10.707,
+   "lat": 35.296,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q34562",
+   "year": 1515,
+   "precision": 9,
+   "sitelinks": 41,
+   "lon": -16.316,
+   "lat": 28.489,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "klass": [
+    "Q4989906"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q408847",
+   "year": 1716,
+   "precision": 9,
+   "sitelinks": 41,
+   "lon": 16.372,
+   "lat": 48.198,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q48608",
+   "year": 1980,
+   "precision": 9,
+   "sitelinks": 41,
+   "lon": -77.547,
+   "lat": 7.736,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q593147",
+   "year": 1187,
+   "precision": 9,
+   "sitelinks": 41,
+   "lon": -8.979,
+   "lat": 39.549,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q787425",
+   "year": 2006,
+   "precision": 11,
+   "sitelinks": 41,
+   "lon": -170.5,
+   "lat": 25.5,
+   "region": "Oceanien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q837627",
+   "year": 1280,
+   "precision": 8,
+   "sitelinks": 41,
+   "lon": -4.277,
+   "lat": 53.14,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q13220079",
+   "year": 1980,
+   "precision": 11,
+   "sitelinks": 40,
+   "lon": 9.655,
+   "lat": 37.123,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3076575",
+   "year": 1992,
+   "precision": 9,
+   "sitelinks": 40,
+   "lon": 72.12,
+   "lat": 38.741,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q334303",
+   "year": 598,
+   "precision": 9,
+   "sitelinks": 40,
+   "lon": 1.088,
+   "lat": 51.278,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q391973",
+   "year": 1431,
+   "precision": 9,
+   "sitelinks": 40,
+   "lon": 15.889,
+   "lat": 43.736,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q464918",
+   "year": 1118,
+   "precision": 9,
+   "sitelinks": 40,
+   "lon": 4.389,
+   "lat": 47.64,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q573558",
+   "year": 1966,
+   "precision": 9,
+   "sitelinks": 40,
+   "lon": 55.737,
+   "lat": -4.329,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q581641",
+   "year": 1229,
+   "precision": 9,
+   "sitelinks": 40,
+   "lon": 38.122,
+   "lat": 39.371,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q598892",
+   "year": 1545,
+   "precision": 9,
+   "sitelinks": 40,
+   "lon": 11.881,
+   "lat": 45.4,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q606763",
+   "year": 1006,
+   "precision": 9,
+   "sitelinks": 40,
+   "lon": 55.169,
+   "lat": 37.258,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q645105",
+   "year": 553,
+   "precision": 9,
+   "sitelinks": 40,
+   "lon": 13.594,
+   "lat": 45.229,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q742362",
+   "year": 1715,
+   "precision": 9,
+   "sitelinks": 40,
+   "lon": 17.25,
+   "lat": 49.594,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q843147",
+   "year": 1987,
+   "precision": 9,
+   "sitelinks": 40,
+   "lon": 12.983,
+   "lat": 3.017,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q936285",
+   "year": 901,
+   "precision": 7,
+   "sitelinks": 40,
+   "lon": 17.761,
+   "lat": 47.553,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1137661",
+   "year": 1315,
+   "precision": 9,
+   "sitelinks": 39,
+   "lon": 21.193,
+   "lat": 42.598,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1544213",
+   "year": 1984,
+   "precision": 9,
+   "sitelinks": 39,
+   "lon": 77.951,
+   "lat": 31.804,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1763364",
+   "year": 1935,
+   "precision": 11,
+   "sitelinks": 39,
+   "lon": -109.349,
+   "lat": -27.073,
+   "region": "Oceanien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1975614",
+   "year": 901,
+   "precision": 7,
+   "sitelinks": 39,
+   "lon": 44.666,
+   "lat": 41.087,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q211252",
+   "year": 1000,
+   "precision": 7,
+   "sitelinks": 39,
+   "lon": -4.868,
+   "lat": 37.886,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2423898",
+   "year": 901,
+   "precision": 7,
+   "sitelinks": 39,
+   "lon": 44.712,
+   "lat": 41.094,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q56004",
+   "year": 801,
+   "precision": 7,
+   "sitelinks": 39,
+   "lon": 9.409,
+   "lat": 51.779,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q5901",
+   "year": 1352,
+   "precision": 9,
+   "sitelinks": 39,
+   "lon": 4.4,
+   "lat": 51.22,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q595802",
+   "year": 1877,
+   "precision": 9,
+   "sitelinks": 39,
+   "lon": 4.398,
+   "lat": 51.218,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q727809",
+   "year": 1201,
+   "precision": 7,
+   "sitelinks": 39,
+   "lon": 24.109,
+   "lat": 56.947,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q736676",
+   "year": 350,
+   "precision": 7,
+   "sitelinks": 39,
+   "lon": 28.981,
+   "lat": 41.01,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur",
+   "struktur": true
+  },
+  {
+   "qid": "Q828212",
+   "year": 1932,
+   "precision": 9,
+   "sitelinks": 39,
+   "lon": -113.904,
+   "lat": 48.996,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q838256",
+   "year": 1398,
+   "precision": 9,
+   "sitelinks": 39,
+   "lon": 38.568,
+   "lat": 59.956,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q844841",
+   "year": 901,
+   "precision": 7,
+   "sitelinks": 39,
+   "lon": 22.746,
+   "lat": 38.395,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q849517",
+   "year": 1335,
+   "precision": 9,
+   "sitelinks": 39,
+   "lon": 20.266,
+   "lat": 42.547,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q852032",
+   "year": 1100,
+   "precision": 7,
+   "sitelinks": 39,
+   "lon": 75.25,
+   "lat": 42.746,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q924335",
+   "year": 1874,
+   "precision": 9,
+   "sitelinks": 39,
+   "lon": 4.88,
+   "lat": 52.358,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q41176"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1143171",
+   "year": 1400,
+   "precision": 7,
+   "sitelinks": 38,
+   "lon": 19.939,
+   "lat": 50.062,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1453427",
+   "year": 1380,
+   "precision": 9,
+   "sitelinks": 38,
+   "lon": 14.423,
+   "lat": 50.088,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q156067",
+   "year": 1864,
+   "precision": 9,
+   "sitelinks": 38,
+   "lon": 25.925,
+   "lat": 48.297,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1643788",
+   "year": 1965,
+   "precision": 11,
+   "sitelinks": 38,
+   "lon": 57.064,
+   "lat": 53.044,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q174139",
+   "year": 1527,
+   "precision": 9,
+   "sitelinks": 38,
+   "lon": 132.438,
+   "lat": 35.107,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q175874",
+   "year": 1205,
+   "precision": 9,
+   "sitelinks": 38,
+   "lon": -5.567,
+   "lat": 42.599,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q4989906"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q557337",
+   "year": 1200,
+   "precision": 7,
+   "sitelinks": 38,
+   "lon": -4.133,
+   "lat": 40.953,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q5920",
+   "year": 1235,
+   "precision": 9,
+   "sitelinks": 38,
+   "lon": 6.643,
+   "lat": 49.756,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q752318",
+   "year": 1719,
+   "precision": 9,
+   "sitelinks": 38,
+   "lon": 15.942,
+   "lat": 49.58,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q753721",
+   "year": 1050,
+   "precision": 7,
+   "sitelinks": 38,
+   "lon": 10.925,
+   "lat": 44.646,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q828071",
+   "year": 2003,
+   "precision": 9,
+   "sitelinks": 38,
+   "lon": -49.55,
+   "lat": 69.15,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q903792",
+   "year": 1847,
+   "precision": 9,
+   "sitelinks": 38,
+   "lon": -95.656,
+   "lat": 18.613,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q909755",
+   "year": 1985,
+   "precision": 9,
+   "sitelinks": 38,
+   "lon": -77.633,
+   "lat": 19.883,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q941412",
+   "year": 1983,
+   "precision": 11,
+   "sitelinks": 38,
+   "lon": -77.25,
+   "lat": -7.75,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1142337",
+   "year": 1259,
+   "precision": 9,
+   "sitelinks": 37,
+   "lon": 20.423,
+   "lat": 43.119,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1262226",
+   "year": 501,
+   "precision": 7,
+   "sitelinks": 37,
+   "lon": 44.733,
+   "lat": 41.838,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1335201",
+   "year": 1722,
+   "precision": 9,
+   "sitelinks": 37,
+   "lon": -0.127,
+   "lat": 51.509,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1541665",
+   "year": 2005,
+   "precision": 9,
+   "sitelinks": 37,
+   "lon": 113.628,
+   "lat": -22.739,
+   "region": "Oceanien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q157543",
+   "year": 1780,
+   "precision": 7,
+   "sitelinks": 37,
+   "lon": 12.281,
+   "lat": 51.864,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1648266",
+   "year": 1982,
+   "precision": 9,
+   "sitelinks": 37,
+   "lon": 79.85,
+   "lat": 30.419,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q19479",
+   "year": 1400,
+   "precision": 8,
+   "sitelinks": 37,
+   "lon": 8.808,
+   "lat": 53.076,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q200521",
+   "year": 1987,
+   "precision": 9,
+   "sitelinks": 37,
+   "lon": -62.836,
+   "lat": 17.347,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2860546",
+   "year": 1838,
+   "precision": 11,
+   "sitelinks": 37,
+   "lon": -43.191,
+   "lat": -22.907,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "klass": [
+    "Q41176"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q295844",
+   "year": 1646,
+   "precision": 9,
+   "sitelinks": 37,
+   "lon": 2.335,
+   "lat": 48.851,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q477051",
+   "year": 1785,
+   "precision": 9,
+   "sitelinks": 37,
+   "lon": -5.993,
+   "lat": 37.385,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q513821",
+   "year": 1400,
+   "precision": 7,
+   "sitelinks": 37,
+   "lon": 15.288,
+   "lat": 49.962,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q554947",
+   "year": 801,
+   "precision": 7,
+   "sitelinks": 37,
+   "lon": 46.25,
+   "lat": 39.379,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q573881",
+   "year": 400,
+   "precision": 7,
+   "sitelinks": 37,
+   "lon": 11.254,
+   "lat": 43.775,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur",
+   "struktur": true
+  },
+  {
+   "qid": "Q689454",
+   "year": 600,
+   "precision": 7,
+   "sitelinks": 37,
+   "lon": 9.487,
+   "lat": 54.477,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q74736",
+   "year": 1334,
+   "precision": 9,
+   "sitelinks": 37,
+   "lon": 24.107,
+   "lat": 56.947,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q41176"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q757067",
+   "year": 701,
+   "precision": 7,
+   "sitelinks": 37,
+   "lon": 10.448,
+   "lat": 46.629,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q804881",
+   "year": 1969,
+   "precision": 9,
+   "sitelinks": 37,
+   "lon": 39.75,
+   "lat": 6.75,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1135808",
+   "year": 1988,
+   "precision": 9,
+   "sitelinks": 36,
+   "lon": 145.8,
+   "lat": -17.2,
+   "region": "Oceanien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1144576",
+   "year": 526,
+   "precision": 9,
+   "sitelinks": 36,
+   "lon": 28.972,
+   "lat": 41.003,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1356828",
+   "year": 2004,
+   "precision": 9,
+   "sitelinks": 36,
+   "lon": 29.276,
+   "lat": -2.528,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q135779",
+   "year": 100,
+   "precision": 7,
+   "sitelinks": 36,
+   "lon": 27.334,
+   "lat": 37.912,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q158324",
+   "year": 1010,
+   "precision": 9,
+   "sitelinks": 36,
+   "lon": 9.944,
+   "lat": 52.153,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q170152",
+   "year": 1853,
+   "precision": 9,
+   "sitelinks": 36,
+   "lon": 11.571,
+   "lat": 48.15,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q41176"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q2580451",
+   "year": 1990,
+   "precision": 9,
+   "sitelinks": 36,
+   "lon": 16.333,
+   "lat": 2.667,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q258908",
+   "year": 701,
+   "precision": 7,
+   "sitelinks": 36,
+   "lon": 13.047,
+   "lat": 47.798,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q269654",
+   "year": 1226,
+   "precision": 9,
+   "sitelinks": 36,
+   "lon": 4.36,
+   "lat": 50.848,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q318660",
+   "year": 1300,
+   "precision": 7,
+   "sitelinks": 36,
+   "lon": 12.483,
+   "lat": 41.894,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q573920",
+   "year": 1382,
+   "precision": 9,
+   "sitelinks": 36,
+   "lon": 19.097,
+   "lat": 50.812,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q5938",
+   "year": 1300,
+   "precision": 7,
+   "sitelinks": 36,
+   "lon": 11.804,
+   "lat": 51.155,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q613788",
+   "year": 1201,
+   "precision": 7,
+   "sitelinks": 36,
+   "lon": 24.743,
+   "lat": 59.436,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q629436",
+   "year": 1975,
+   "precision": 9,
+   "sitelinks": 36,
+   "lon": -61.283,
+   "lat": 15.267,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q642979",
+   "year": 1300,
+   "precision": 7,
+   "sitelinks": 36,
+   "lon": 39.04,
+   "lat": 12.029,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q685476",
+   "year": 1911,
+   "precision": 9,
+   "sitelinks": 36,
+   "lon": 9.813,
+   "lat": 51.984,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q72895",
+   "year": 1984,
+   "precision": 9,
+   "sitelinks": 36,
+   "lon": -116.48,
+   "lat": 51.425,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q730019",
+   "year": 601,
+   "precision": 7,
+   "sitelinks": 36,
+   "lon": 22.948,
+   "lat": 40.639,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q794643",
+   "year": 1988,
+   "precision": 9,
+   "sitelinks": 36,
+   "lon": 9.0,
+   "lat": 18.0,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q863593",
+   "year": 1620,
+   "precision": 9,
+   "sitelinks": 36,
+   "lon": 12.494,
+   "lat": 41.905,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q867329",
+   "year": 1638,
+   "precision": 10,
+   "sitelinks": 36,
+   "lon": 12.491,
+   "lat": 41.902,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q914231",
+   "year": 1924,
+   "precision": 9,
+   "sitelinks": 36,
+   "lon": 5.148,
+   "lat": 52.085,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1130266",
+   "year": 1435,
+   "precision": 9,
+   "sitelinks": 35,
+   "lon": -0.12,
+   "lat": 51.496,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1144673",
+   "year": 1822,
+   "precision": 9,
+   "sitelinks": 35,
+   "lon": -0.152,
+   "lat": 51.523,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q811979"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q118618",
+   "year": 1878,
+   "precision": 9,
+   "sitelinks": 35,
+   "lon": 12.402,
+   "lat": 47.86,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q122026",
+   "year": 1847,
+   "precision": 9,
+   "sitelinks": 35,
+   "lon": 7.044,
+   "lat": 51.486,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1419157",
+   "year": 386,
+   "precision": 9,
+   "sitelinks": 35,
+   "lon": 39.658,
+   "lat": 40.69,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1472360",
+   "year": 1401,
+   "precision": 7,
+   "sitelinks": 35,
+   "lon": 37.568,
+   "lat": 49.028,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1774129",
+   "year": 1001,
+   "precision": 7,
+   "sitelinks": 35,
+   "lon": 0.866,
+   "lat": 46.565,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2603196",
+   "year": 1989,
+   "precision": 9,
+   "sitelinks": 35,
+   "lon": -72.805,
+   "lat": 0.701,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q477462",
+   "year": 1714,
+   "precision": 9,
+   "sitelinks": 35,
+   "lon": 35.223,
+   "lat": 62.068,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q613619",
+   "year": 1577,
+   "precision": 9,
+   "sitelinks": 35,
+   "lon": 14.513,
+   "lat": 35.898,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q631128",
+   "year": 1985,
+   "precision": 11,
+   "sitelinks": 35,
+   "lon": -66.369,
+   "lat": 48.111,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q638283",
+   "year": 1518,
+   "precision": 9,
+   "sitelinks": 35,
+   "lon": 12.475,
+   "lat": 41.9,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q666935",
+   "year": 1800,
+   "precision": 7,
+   "sitelinks": 35,
+   "lon": 13.737,
+   "lat": 51.053,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q685940",
+   "year": 325,
+   "precision": 9,
+   "sitelinks": 35,
+   "lon": 12.516,
+   "lat": 41.888,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur",
+   "struktur": true
+  },
+  {
+   "qid": "Q834511",
+   "year": 1201,
+   "precision": 7,
+   "sitelinks": 35,
+   "lon": 24.748,
+   "lat": 59.441,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q840812",
+   "year": 1898,
+   "precision": 11,
+   "sitelinks": 35,
+   "lon": 37.613,
+   "lat": 55.76,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q41176"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q869513",
+   "year": 1099,
+   "precision": 9,
+   "sitelinks": 35,
+   "lon": 12.476,
+   "lat": 41.911,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1338207",
+   "year": 1532,
+   "precision": 9,
+   "sitelinks": 34,
+   "lon": 2.345,
+   "lat": 48.863,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q278908",
+   "year": 1744,
+   "precision": 9,
+   "sitelinks": 34,
+   "lon": 11.579,
+   "lat": 49.944,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3197288",
+   "year": 1773,
+   "precision": 9,
+   "sitelinks": 34,
+   "lon": 9.483,
+   "lat": 55.357,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q420494",
+   "year": 1894,
+   "precision": 9,
+   "sitelinks": 34,
+   "lon": 2.412,
+   "lat": 48.826,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q483110"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q48605",
+   "year": 1860,
+   "precision": 9,
+   "sitelinks": 34,
+   "lon": -86.878,
+   "lat": 12.435,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q7971367",
+   "year": 1200,
+   "precision": 7,
+   "sitelinks": 34,
+   "lon": 39.041,
+   "lat": 12.032,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q828291",
+   "year": 1937,
+   "precision": 11,
+   "sitelinks": 34,
+   "lon": -71.899,
+   "lat": -42.807,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1152972",
+   "year": 1001,
+   "precision": 7,
+   "sitelinks": 33,
+   "lon": 44.721,
+   "lat": 41.842,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1304121",
+   "year": 1806,
+   "precision": 9,
+   "sitelinks": 33,
+   "lon": 37.613,
+   "lat": 55.75,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q41176"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1362222",
+   "year": 1600,
+   "precision": 7,
+   "sitelinks": 33,
+   "lon": 39.596,
+   "lat": -3.932,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1579525",
+   "year": 601,
+   "precision": 7,
+   "sitelinks": 33,
+   "lon": 44.31,
+   "lat": 40.167,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1642003",
+   "year": 2012,
+   "precision": 9,
+   "sitelinks": 33,
+   "lon": 16.196,
+   "lat": 61.707,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1982506",
+   "year": 1001,
+   "precision": 7,
+   "sitelinks": 33,
+   "lon": 26.548,
+   "lat": 37.309,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q239560",
+   "year": 1221,
+   "precision": 9,
+   "sitelinks": 33,
+   "lon": 17.105,
+   "lat": 48.142,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q540237",
+   "year": 1132,
+   "precision": 9,
+   "sitelinks": 33,
+   "lon": -1.581,
+   "lat": 54.11,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q636194",
+   "year": 1000,
+   "precision": 7,
+   "sitelinks": 33,
+   "lon": 15.631,
+   "lat": 60.605,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q7263",
+   "year": 1888,
+   "precision": 11,
+   "sitelinks": 33,
+   "lon": 100.778,
+   "lat": -0.683,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q754560",
+   "year": 1745,
+   "precision": 9,
+   "sitelinks": 33,
+   "lon": 50.009,
+   "lat": 40.416,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q41176"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q832278",
+   "year": 505,
+   "precision": 9,
+   "sitelinks": 33,
+   "lon": 12.205,
+   "lat": 44.417,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q852546",
+   "year": 2000,
+   "precision": 11,
+   "sitelinks": 33,
+   "lon": -100.242,
+   "lat": 19.606,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q9055979",
+   "year": 2002,
+   "precision": 9,
+   "sitelinks": 33,
+   "lon": 12.63,
+   "lat": 0.088,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q969482",
+   "year": 1143,
+   "precision": 9,
+   "sitelinks": 33,
+   "lon": 14.389,
+   "lat": 50.086,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1059946",
+   "year": 401,
+   "precision": 7,
+   "sitelinks": 32,
+   "lon": 35.331,
+   "lat": 31.705,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1187606",
+   "year": 1300,
+   "precision": 9,
+   "sitelinks": 32,
+   "lon": 22.279,
+   "lat": 60.452,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1229008",
+   "year": 1502,
+   "precision": 9,
+   "sitelinks": 32,
+   "lon": 12.484,
+   "lat": 41.906,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1352282",
+   "year": 1867,
+   "precision": 11,
+   "sitelinks": 32,
+   "lon": -3.689,
+   "lat": 40.424,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q4989906"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q170402",
+   "year": 1401,
+   "precision": 7,
+   "sitelinks": 32,
+   "lon": 12.373,
+   "lat": 51.339,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q199234",
+   "year": 1615,
+   "precision": 9,
+   "sitelinks": 32,
+   "lon": -1.173,
+   "lat": 45.586,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q39715"
+   ],
+   "del": "struktur",
+   "varldsarv": true
+  },
+  {
+   "qid": "Q206194",
+   "year": 1820,
+   "precision": 9,
+   "sitelinks": 32,
+   "lon": -72.244,
+   "lat": 19.574,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q27265",
+   "year": 1622,
+   "precision": 9,
+   "sitelinks": 32,
+   "lon": 13.048,
+   "lat": 47.797,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q41176"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q281465",
+   "year": 1872,
+   "precision": 10,
+   "sitelinks": 32,
+   "lon": -0.178,
+   "lat": 51.502,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q4989906"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q911953",
+   "year": 1500,
+   "precision": 9,
+   "sitelinks": 32,
+   "lon": -102.379,
+   "lat": 22.608,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q937320",
+   "year": 1201,
+   "precision": 7,
+   "sitelinks": 32,
+   "lon": 24.739,
+   "lat": 59.437,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1246842",
+   "year": 848,
+   "precision": 9,
+   "sitelinks": 31,
+   "lon": -5.866,
+   "lat": 43.379,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1499912",
+   "year": 1525,
+   "precision": 9,
+   "sitelinks": 31,
+   "lon": -4.126,
+   "lat": 40.95,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q4989906"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1511206",
+   "year": 1400,
+   "precision": 7,
+   "sitelinks": 31,
+   "lon": 44.62,
+   "lat": 42.662,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1534288",
+   "year": 701,
+   "precision": 7,
+   "sitelinks": 31,
+   "lon": -5.843,
+   "lat": 43.363,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970",
+    "Q4989906"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1551411",
+   "year": 1602,
+   "precision": 9,
+   "sitelinks": 31,
+   "lon": 113.541,
+   "lat": 22.197,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur",
+   "struktur": true,
+   "varldsarv": true
+  },
+  {
+   "qid": "Q197094",
+   "year": 1136,
+   "precision": 9,
+   "sitelinks": 31,
+   "lon": 28.957,
+   "lat": 41.02,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970",
+    "Q44613"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q198106",
+   "year": 1833,
+   "precision": 9,
+   "sitelinks": 31,
+   "lon": 8.681,
+   "lat": 50.111,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1984562",
+   "year": 1974,
+   "precision": 9,
+   "sitelinks": 31,
+   "lon": 113.781,
+   "lat": 3.814,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q28416",
+   "year": 1810,
+   "precision": 9,
+   "sitelinks": 31,
+   "lon": -103.337,
+   "lat": 20.677,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q389210",
+   "year": 1394,
+   "precision": 9,
+   "sitelinks": 31,
+   "lon": -1.641,
+   "lat": 42.82,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970",
+    "Q4989906"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q425622",
+   "year": 1195,
+   "precision": 9,
+   "sitelinks": 31,
+   "lon": 9.991,
+   "lat": 53.547,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q562765",
+   "year": 700,
+   "precision": 7,
+   "sitelinks": 31,
+   "lon": 129.219,
+   "lat": 35.835,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q811979"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q657118",
+   "year": 1270,
+   "precision": 9,
+   "sitelinks": 31,
+   "lon": 18.065,
+   "lat": 59.325,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q866896",
+   "year": 1698,
+   "precision": 9,
+   "sitelinks": 31,
+   "lon": -74.012,
+   "lat": 40.708,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1202019",
+   "year": 1070,
+   "precision": 9,
+   "sitelinks": 30,
+   "lon": 105.836,
+   "lat": 21.029,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "klass": [
+    "Q4989906"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1354756",
+   "year": 1131,
+   "precision": 9,
+   "sitelinks": 30,
+   "lon": 14.023,
+   "lat": 38.04,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1429312",
+   "year": 1185,
+   "precision": 9,
+   "sitelinks": 30,
+   "lon": -0.11,
+   "lat": 51.513,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1465674",
+   "year": 1650,
+   "precision": 9,
+   "sitelinks": 30,
+   "lon": 12.48,
+   "lat": 41.899,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1582758",
+   "year": 1528,
+   "precision": 9,
+   "sitelinks": 30,
+   "lon": -4.42,
+   "lat": 36.72,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q4989906"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q280268",
+   "year": 1520,
+   "precision": 9,
+   "sitelinks": 30,
+   "lon": 12.098,
+   "lat": 49.019,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q2918723",
+   "year": -18,
+   "precision": 9,
+   "sitelinks": 30,
+   "lon": 35.228,
+   "lat": 31.775,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q530208",
+   "year": 1260,
+   "precision": 9,
+   "sitelinks": 30,
+   "lon": 6.643,
+   "lat": 49.756,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q57341",
+   "year": 1239,
+   "precision": 9,
+   "sitelinks": 30,
+   "lon": 8.685,
+   "lat": 50.111,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q586568",
+   "year": 501,
+   "precision": 7,
+   "sitelinks": 30,
+   "lon": 28.95,
+   "lat": 41.02,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q63863168",
+   "year": 1968,
+   "precision": 11,
+   "sitelinks": 30,
+   "lon": -123.998,
+   "lat": 41.374,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q679101",
+   "year": 1380,
+   "precision": 9,
+   "sitelinks": 30,
+   "lon": 13.407,
+   "lat": 52.521,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q917183",
+   "year": 1210,
+   "precision": 9,
+   "sitelinks": 30,
+   "lon": 3.224,
+   "lat": 51.205,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q933903",
+   "year": 1343,
+   "precision": 9,
+   "sitelinks": 30,
+   "lon": 18.653,
+   "lat": 54.35,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q975925",
+   "year": 1853,
+   "precision": 9,
+   "sitelinks": 30,
+   "lon": 5.371,
+   "lat": 43.284,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "klass": [
+    "Q16970"
+   ],
+   "del": "struktur"
+  },
+  {
+   "qid": "Q1422898",
+   "year": 1524,
+   "precision": 11,
+   "sitelinks": 29,
+   "lon": -86.618,
+   "lat": 12.401,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q263883",
+   "year": 1935,
+   "precision": 9,
+   "sitelinks": 29,
+   "lon": 14.9,
+   "lat": 0.8,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q601223",
+   "year": 1781,
+   "precision": 9,
+   "sitelinks": 29,
+   "lon": 5.544,
+   "lat": 53.187,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q830805",
+   "year": 1936,
+   "precision": 9,
+   "sitelinks": 29,
+   "lon": 35.128,
+   "lat": 32.704,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q841896",
+   "year": 601,
+   "precision": 7,
+   "sitelinks": 29,
+   "lon": 45.473,
+   "lat": 38.979,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2328849",
+   "year": 1925,
+   "precision": 9,
+   "sitelinks": 28,
+   "lon": 4.434,
+   "lat": 51.923,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2707216",
+   "year": 1772,
+   "precision": 9,
+   "sitelinks": 28,
+   "lon": -8.377,
+   "lat": 41.555,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q616912",
+   "year": 2001,
+   "precision": 9,
+   "sitelinks": 28,
+   "lon": 8.033,
+   "lat": 46.5,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q934627",
+   "year": 2000,
+   "precision": 9,
+   "sitelinks": 28,
+   "lon": 150.0,
+   "lat": -33.7,
+   "region": "Oceanien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1069411",
+   "year": 1100,
+   "precision": 7,
+   "sitelinks": 27,
+   "lon": 105.987,
+   "lat": 38.435,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q130025",
+   "year": 1954,
+   "precision": 9,
+   "sitelinks": 27,
+   "lon": -99.188,
+   "lat": 19.332,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1505447",
+   "year": 1909,
+   "precision": 11,
+   "sitelinks": 27,
+   "lon": 17.994,
+   "lat": 67.567,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q20048515",
+   "year": 1811,
+   "precision": 9,
+   "sitelinks": 27,
+   "lon": -43.187,
+   "lat": -22.897,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q38278862",
+   "year": -419,
+   "precision": 9,
+   "sitelinks": 27,
+   "lon": 21.9,
+   "lat": 37.43,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q465960",
+   "year": 1609,
+   "precision": 11,
+   "sitelinks": 27,
+   "lon": -55.532,
+   "lat": -27.255,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q476801",
+   "year": 1150,
+   "precision": 7,
+   "sitelinks": 27,
+   "lon": 35.532,
+   "lat": 33.325,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q899302",
+   "year": 1985,
+   "precision": 9,
+   "sitelinks": 27,
+   "lon": -4.116,
+   "lat": 43.383,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1046414",
+   "year": 1998,
+   "precision": 11,
+   "sitelinks": 26,
+   "lon": -99.192,
+   "lat": 19.411,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2196869",
+   "year": 1166,
+   "precision": 9,
+   "sitelinks": 26,
+   "lon": -0.876,
+   "lat": 41.655,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2465016",
+   "year": 1740,
+   "precision": 9,
+   "sitelinks": 26,
+   "lon": 28.759,
+   "lat": 55.486,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3301928",
+   "year": 1984,
+   "precision": 9,
+   "sitelinks": 26,
+   "lon": -53.19,
+   "lat": 46.632,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q422995",
+   "year": 1974,
+   "precision": 9,
+   "sitelinks": 26,
+   "lon": 98.917,
+   "lat": 15.333,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2015257",
+   "year": 1994,
+   "precision": 9,
+   "sitelinks": 25,
+   "lon": 57.0,
+   "lat": 19.7,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3821829",
+   "year": 2006,
+   "precision": 11,
+   "sitelinks": 25,
+   "lon": -113.917,
+   "lat": 32.0,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q513893",
+   "year": 1171,
+   "precision": 9,
+   "sitelinks": 25,
+   "lon": -1.107,
+   "lat": 40.344,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q930795",
+   "year": 1813,
+   "precision": 9,
+   "sitelinks": 25,
+   "lon": -72.219,
+   "lat": 19.605,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1042821",
+   "year": 1200,
+   "precision": 7,
+   "sitelinks": 24,
+   "lon": 20.741,
+   "lat": 49.001,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1051873",
+   "year": 1999,
+   "precision": 9,
+   "sitelinks": 24,
+   "lon": -44.224,
+   "lat": -15.111,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1595417",
+   "year": 1757,
+   "precision": 9,
+   "sitelinks": 24,
+   "lon": -43.861,
+   "lat": -20.508,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2034331",
+   "year": 1677,
+   "precision": 9,
+   "sitelinks": 24,
+   "lon": 8.932,
+   "lat": 44.411,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2149114",
+   "year": 1488,
+   "precision": 9,
+   "sitelinks": 24,
+   "lon": 113.531,
+   "lat": 22.186,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2402267",
+   "year": -9600,
+   "precision": 7,
+   "sitelinks": 24,
+   "lon": 35.445,
+   "lat": 31.872,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q502518",
+   "year": 1300,
+   "precision": 7,
+   "sitelinks": 24,
+   "lon": 40.017,
+   "lat": -3.309,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1138108",
+   "year": 1938,
+   "precision": 11,
+   "sitelinks": 23,
+   "lon": 68.5,
+   "lat": 37.25,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1269931",
+   "year": 1400,
+   "precision": 7,
+   "sitelinks": 23,
+   "lon": -3.563,
+   "lat": 10.31,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q256160",
+   "year": 1871,
+   "precision": 9,
+   "sitelinks": 23,
+   "lon": 11.113,
+   "lat": 47.42,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q6744547",
+   "year": 2013,
+   "precision": 9,
+   "sitelinks": 23,
+   "lon": 29.394,
+   "lat": -29.466,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q863815",
+   "year": 2008,
+   "precision": 9,
+   "sitelinks": 23,
+   "lon": -172.857,
+   "lat": -3.65,
+   "region": "Oceanien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3529269",
+   "year": -600,
+   "precision": 7,
+   "sitelinks": 22,
+   "lon": 2.441,
+   "lat": 36.595,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q5853681",
+   "year": 1998,
+   "precision": 11,
+   "sitelinks": 22,
+   "lon": -97.399,
+   "lat": 18.211,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q63524",
+   "year": 1101,
+   "precision": 7,
+   "sitelinks": 22,
+   "lon": 5.84,
+   "lat": 45.753,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q679114",
+   "year": 724,
+   "precision": 9,
+   "sitelinks": 22,
+   "lon": 9.062,
+   "lat": 47.699,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q9850285",
+   "year": 1943,
+   "precision": 9,
+   "sitelinks": 22,
+   "lon": -43.974,
+   "lat": -19.852,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q26721344",
+   "year": 1958,
+   "precision": 9,
+   "sitelinks": 21,
+   "lon": -55.766,
+   "lat": -34.744,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1100749",
+   "year": 1680,
+   "precision": 9,
+   "sitelinks": 20,
+   "lon": -64.309,
+   "lat": 45.109,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2045115",
+   "year": 1724,
+   "precision": 9,
+   "sitelinks": 20,
+   "lon": 77.216,
+   "lat": 28.627,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2942708",
+   "year": 1129,
+   "precision": 9,
+   "sitelinks": 20,
+   "lon": -7.558,
+   "lat": 43.009,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q50711",
+   "year": 1691,
+   "precision": 9,
+   "sitelinks": 20,
+   "lon": 11.332,
+   "lat": 50.979,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q702477",
+   "year": 1835,
+   "precision": 9,
+   "sitelinks": 20,
+   "lon": 13.093,
+   "lat": 52.408,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1822397",
+   "year": 1927,
+   "precision": 9,
+   "sitelinks": 19,
+   "lon": 2.891,
+   "lat": 50.852,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2004104",
+   "year": 1194,
+   "precision": 9,
+   "sitelinks": 19,
+   "lon": 11.298,
+   "lat": 44.479,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2524402",
+   "year": 1101,
+   "precision": 7,
+   "sitelinks": 19,
+   "lon": 30.555,
+   "lat": 50.437,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q301684",
+   "year": 1750,
+   "precision": 9,
+   "sitelinks": 19,
+   "lon": 13.095,
+   "lat": 52.414,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q314730",
+   "year": 1899,
+   "precision": 9,
+   "sitelinks": 19,
+   "lon": 8.667,
+   "lat": 49.875,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3364446",
+   "year": 1952,
+   "precision": 9,
+   "sitelinks": 19,
+   "lon": 19.037,
+   "lat": 43.153,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3678597",
+   "year": 1580,
+   "precision": 9,
+   "sitelinks": 19,
+   "lon": 23.259,
+   "lat": 50.721,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q4071782",
+   "year": 1837,
+   "precision": 9,
+   "sitelinks": 19,
+   "lon": 49.119,
+   "lat": 55.791,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1512159",
+   "year": 2011,
+   "precision": 9,
+   "sitelinks": 18,
+   "lon": -10.983,
+   "lat": 7.5,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q4411008",
+   "year": 1555,
+   "precision": 9,
+   "sitelinks": 18,
+   "lon": 48.652,
+   "lat": 55.77,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q8038519",
+   "year": 1957,
+   "precision": 11,
+   "sitelinks": 18,
+   "lon": -111.617,
+   "lat": 49.082,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q905848",
+   "year": 1377,
+   "precision": 9,
+   "sitelinks": 18,
+   "lon": 3.227,
+   "lat": 51.208,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q130019294",
+   "year": 2021,
+   "precision": 11,
+   "sitelinks": 17,
+   "lon": 32.8,
+   "lat": -26.5,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q220951",
+   "year": 1528,
+   "precision": 9,
+   "sitelinks": 17,
+   "lon": 37.671,
+   "lat": 55.667,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q27969085",
+   "year": 1300,
+   "precision": 7,
+   "sitelinks": 17,
+   "lon": 4.041,
+   "lat": 49.243,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q4130614",
+   "year": 1587,
+   "precision": 9,
+   "sitelinks": 17,
+   "lon": 113.54,
+   "lat": 22.195,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q705054",
+   "year": 1920,
+   "precision": 9,
+   "sitelinks": 17,
+   "lon": 5.424,
+   "lat": 49.208,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3162464",
+   "year": 1624,
+   "precision": 9,
+   "sitelinks": 16,
+   "lon": 2.108,
+   "lat": 48.808,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3320354",
+   "year": 1600,
+   "precision": 7,
+   "sitelinks": 16,
+   "lon": 21.63,
+   "lat": 39.725,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q4680630",
+   "year": 1938,
+   "precision": 11,
+   "sitelinks": 16,
+   "lon": 23.285,
+   "lat": 45.037,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q15727412",
+   "year": 1980,
+   "precision": 9,
+   "sitelinks": 15,
+   "lon": 36.482,
+   "lat": 32.518,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2263092",
+   "year": 501,
+   "precision": 7,
+   "sitelinks": 15,
+   "lon": 48.274,
+   "lat": 42.053,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2494499",
+   "year": 1222,
+   "precision": 9,
+   "sitelinks": 15,
+   "lon": 40.443,
+   "lat": 56.417,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q27134534",
+   "year": 2016,
+   "precision": 11,
+   "sitelinks": 15,
+   "lon": 128.25,
+   "lat": 26.75,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3058143",
+   "year": 1766,
+   "precision": 11,
+   "sitelinks": 15,
+   "lon": 17.885,
+   "lat": 59.323,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q838085",
+   "year": 1617,
+   "precision": 9,
+   "sitelinks": 15,
+   "lon": 113.542,
+   "lat": 22.197,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q999100",
+   "year": 1881,
+   "precision": 9,
+   "sitelinks": 15,
+   "lon": 35.232,
+   "lat": 31.78,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1106554",
+   "year": 1844,
+   "precision": 9,
+   "sitelinks": 14,
+   "lon": 113.542,
+   "lat": 22.194,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q16963755",
+   "year": -749,
+   "precision": 9,
+   "sitelinks": 14,
+   "lon": 22.323,
+   "lat": 40.478,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1708620",
+   "year": 1930,
+   "precision": 9,
+   "sitelinks": 14,
+   "lon": 2.852,
+   "lat": 51.032,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2942242",
+   "year": 1559,
+   "precision": 9,
+   "sitelinks": 14,
+   "lon": -71.978,
+   "lat": -13.516,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3847588",
+   "year": 1305,
+   "precision": 9,
+   "sitelinks": 14,
+   "lon": -5.366,
+   "lat": 35.571,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q564199",
+   "year": 1844,
+   "precision": 9,
+   "sitelinks": 14,
+   "lon": 13.096,
+   "lat": 52.425,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q7081911",
+   "year": 1937,
+   "precision": 9,
+   "sitelinks": 14,
+   "lon": -82.14,
+   "lat": 30.738,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1661800",
+   "year": 1128,
+   "precision": 9,
+   "sitelinks": 13,
+   "lon": 28.781,
+   "lat": 55.504,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1753664",
+   "year": 650,
+   "precision": 9,
+   "sitelinks": 13,
+   "lon": 80.192,
+   "lat": 12.617,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q31866622",
+   "year": 1997,
+   "precision": 9,
+   "sitelinks": 13,
+   "lon": 34.972,
+   "lat": 29.431,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q454078",
+   "year": 1900,
+   "precision": 7,
+   "sitelinks": 13,
+   "lon": 13.059,
+   "lat": 52.419,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q5572706",
+   "year": 1549,
+   "precision": 9,
+   "sitelinks": 13,
+   "lon": -38.5,
+   "lat": -12.967,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q56695607",
+   "year": 1995,
+   "precision": 9,
+   "sitelinks": 13,
+   "lon": -43.545,
+   "lat": -23.024,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q14942956",
+   "year": 1961,
+   "precision": 9,
+   "sitelinks": 12,
+   "lon": -43.245,
+   "lat": -22.963,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1808872",
+   "year": 1884,
+   "precision": 9,
+   "sitelinks": 12,
+   "lon": 8.932,
+   "lat": 44.412,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1861419",
+   "year": 1932,
+   "precision": 11,
+   "sitelinks": 12,
+   "lon": 2.686,
+   "lat": 50.051,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2369533",
+   "year": 1917,
+   "precision": 10,
+   "sitelinks": 12,
+   "lon": 2.999,
+   "lat": 50.888,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3271236",
+   "year": 1560,
+   "precision": 9,
+   "sitelinks": 12,
+   "lon": 113.537,
+   "lat": 22.191,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3919081",
+   "year": 1542,
+   "precision": 9,
+   "sitelinks": 12,
+   "lon": 25.0,
+   "lat": 53.697,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q9395907",
+   "year": 1926,
+   "precision": 9,
+   "sitelinks": 12,
+   "lon": 18.539,
+   "lat": 54.52,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q122745617",
+   "year": 2023,
+   "precision": 9,
+   "sitelinks": 11,
+   "lon": 11.029,
+   "lat": 50.979,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q7444209",
+   "year": 1953,
+   "precision": 9,
+   "sitelinks": 11,
+   "lon": 76.801,
+   "lat": 30.761,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q878986",
+   "year": 900,
+   "precision": 7,
+   "sitelinks": 11,
+   "lon": 9.082,
+   "lat": 47.689,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q15725130",
+   "year": 1991,
+   "precision": 9,
+   "sitelinks": 10,
+   "lon": 98.917,
+   "lat": 15.333,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2744878",
+   "year": 1766,
+   "precision": 11,
+   "sitelinks": 10,
+   "lon": -77.023,
+   "lat": -12.041,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2904503",
+   "year": 800,
+   "precision": 7,
+   "sitelinks": 10,
+   "lon": 17.543,
+   "lat": 59.335,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q315105",
+   "year": 1833,
+   "precision": 9,
+   "sitelinks": 10,
+   "lon": 13.093,
+   "lat": 52.405,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q4579079",
+   "year": 1728,
+   "precision": 9,
+   "sitelinks": 10,
+   "lon": 113.537,
+   "lat": 22.192,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q65041035",
+   "year": 1540,
+   "precision": 8,
+   "sitelinks": 10,
+   "lon": 77.246,
+   "lat": 28.592,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q985595",
+   "year": 1976,
+   "precision": 11,
+   "sitelinks": 10,
+   "lon": 179.4,
+   "lat": 71.233,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q122730699",
+   "year": 2023,
+   "precision": 9,
+   "sitelinks": 9,
+   "lon": 10.389,
+   "lat": 44.38,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2404214",
+   "year": 1546,
+   "precision": 9,
+   "sitelinks": 9,
+   "lon": -77.027,
+   "lat": -12.045,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q25386203",
+   "year": 2013,
+   "precision": 9,
+   "sitelinks": 9,
+   "lon": 116.811,
+   "lat": -20.575,
+   "region": "Oceanien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2972667",
+   "year": 1915,
+   "precision": 10,
+   "sitelinks": 9,
+   "lon": 1.623,
+   "lat": 50.535,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3319986",
+   "year": 1638,
+   "precision": 9,
+   "sitelinks": 9,
+   "lon": -77.029,
+   "lat": -12.049,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3320500",
+   "year": 1958,
+   "precision": 9,
+   "sitelinks": 9,
+   "lon": 113.538,
+   "lat": 22.192,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q555360",
+   "year": 1502,
+   "precision": 9,
+   "sitelinks": 9,
+   "lon": -8.502,
+   "lat": 33.257,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q14752597",
+   "year": 106,
+   "precision": 9,
+   "sitelinks": 8,
+   "lon": 23.159,
+   "lat": 47.181,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q15106167",
+   "year": 1979,
+   "precision": 9,
+   "sitelinks": 8,
+   "lon": 6.083,
+   "lat": 50.775,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1850310",
+   "year": 1919,
+   "precision": 9,
+   "sitelinks": 8,
+   "lon": 2.754,
+   "lat": 50.342,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2052596",
+   "year": 1778,
+   "precision": 9,
+   "sitelinks": 8,
+   "lon": 11.334,
+   "lat": 50.975,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2200748",
+   "year": 1792,
+   "precision": 9,
+   "sitelinks": 8,
+   "lon": 113.539,
+   "lat": 22.194,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2972644",
+   "year": 1920,
+   "precision": 11,
+   "sitelinks": 8,
+   "lon": 2.719,
+   "lat": 50.401,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3329487",
+   "year": 1952,
+   "precision": 9,
+   "sitelinks": 8,
+   "lon": 15.007,
+   "lat": 40.423,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3331815",
+   "year": 1981,
+   "precision": 11,
+   "sitelinks": 8,
+   "lon": -72.583,
+   "lat": -13.117,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3896939",
+   "year": 1911,
+   "precision": 9,
+   "sitelinks": 8,
+   "lon": -1.108,
+   "lat": 40.342,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q4350430",
+   "year": 1923,
+   "precision": 9,
+   "sitelinks": 8,
+   "lon": 2.941,
+   "lat": 50.899,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q5694278",
+   "year": 1593,
+   "precision": 9,
+   "sitelinks": 8,
+   "lon": -100.976,
+   "lat": 22.152,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q6730196",
+   "year": 1560,
+   "precision": 9,
+   "sitelinks": 8,
+   "lon": 113.539,
+   "lat": 22.199,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q124402010",
+   "year": 1704,
+   "precision": 9,
+   "sitelinks": 7,
+   "lon": -61.76,
+   "lat": 17.005,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1363576",
+   "year": 1881,
+   "precision": 9,
+   "sitelinks": 7,
+   "lon": 5.492,
+   "lat": 50.675,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q15933552",
+   "year": 1994,
+   "precision": 9,
+   "sitelinks": 7,
+   "lon": 138.717,
+   "lat": -19.083,
+   "region": "Oceanien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q24937319",
+   "year": 1853,
+   "precision": 9,
+   "sitelinks": 7,
+   "lon": 48.296,
+   "lat": 42.061,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3623078",
+   "year": 1837,
+   "precision": 9,
+   "sitelinks": 7,
+   "lon": 7.687,
+   "lat": 45.071,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q4587786",
+   "year": 1586,
+   "precision": 9,
+   "sitelinks": 7,
+   "lon": 113.538,
+   "lat": 22.192,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q499242",
+   "year": 1987,
+   "precision": 9,
+   "sitelinks": 7,
+   "lon": 15.0,
+   "lat": 37.765,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q54430642",
+   "year": 1778,
+   "precision": 9,
+   "sitelinks": 7,
+   "lon": 8.931,
+   "lat": 44.412,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q625586",
+   "year": 1543,
+   "precision": 9,
+   "sitelinks": 7,
+   "lon": 128.58,
+   "lat": 36.926,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q85764284",
+   "year": 1276,
+   "precision": 9,
+   "sitelinks": 7,
+   "lon": -4.992,
+   "lat": 34.057,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q8773463",
+   "year": 1827,
+   "precision": 9,
+   "sitelinks": 7,
+   "lon": -82.349,
+   "lat": 23.14,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q954262",
+   "year": 1440,
+   "precision": 9,
+   "sitelinks": 7,
+   "lon": -0.577,
+   "lat": 44.838,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q107675480",
+   "year": 2021,
+   "precision": 9,
+   "sitelinks": 6,
+   "lon": -3.687,
+   "lat": 40.414,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q13528892",
+   "year": 1928,
+   "precision": 10,
+   "sitelinks": 6,
+   "lon": 2.756,
+   "lat": 51.137,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1469828",
+   "year": 2010,
+   "precision": 9,
+   "sitelinks": 6,
+   "lon": 2.851,
+   "lat": 50.608,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q15813904",
+   "year": 1533,
+   "precision": 9,
+   "sitelinks": 6,
+   "lon": -66.119,
+   "lat": 18.464,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2215301",
+   "year": 1918,
+   "precision": 9,
+   "sitelinks": 6,
+   "lon": 5.093,
+   "lat": 49.334,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2782982",
+   "year": 1932,
+   "precision": 11,
+   "sitelinks": 6,
+   "lon": 2.761,
+   "lat": 50.287,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3313058",
+   "year": 1865,
+   "precision": 9,
+   "sitelinks": 6,
+   "lon": 113.55,
+   "lat": 22.197,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3457508",
+   "year": 2006,
+   "precision": 9,
+   "sitelinks": 6,
+   "lon": 69.581,
+   "lat": -49.14,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3643852",
+   "year": 1960,
+   "precision": 11,
+   "sitelinks": 6,
+   "lon": -47.883,
+   "lat": -15.794,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q42827777",
+   "year": 1735,
+   "precision": 11,
+   "sitelinks": 6,
+   "lon": -71.978,
+   "lat": -13.516,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q5117179",
+   "year": 1611,
+   "precision": 9,
+   "sitelinks": 6,
+   "lon": -98.198,
+   "lat": 19.047,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q5142854",
+   "year": 1499,
+   "precision": 11,
+   "sitelinks": 6,
+   "lon": -3.363,
+   "lat": 40.483,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q950155",
+   "year": 1583,
+   "precision": 9,
+   "sitelinks": 6,
+   "lon": 23.741,
+   "lat": 52.218,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q107719670",
+   "year": 2021,
+   "precision": 11,
+   "sitelinks": 5,
+   "lon": -4.115,
+   "lat": 53.121,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q110026434",
+   "year": 1127,
+   "precision": 9,
+   "sitelinks": 5,
+   "lon": 35.195,
+   "lat": 33.27,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q16507500",
+   "year": 1923,
+   "precision": 9,
+   "sitelinks": 5,
+   "lon": 2.776,
+   "lat": 50.573,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1854219",
+   "year": 1930,
+   "precision": 11,
+   "sitelinks": 5,
+   "lon": 3.015,
+   "lat": 50.137,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1874283",
+   "year": 1917,
+   "precision": 10,
+   "sitelinks": 5,
+   "lon": 2.764,
+   "lat": 50.377,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2167127",
+   "year": 1917,
+   "precision": 9,
+   "sitelinks": 5,
+   "lon": 2.683,
+   "lat": 50.061,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2202630",
+   "year": 1790,
+   "precision": 8,
+   "sitelinks": 5,
+   "lon": 11.336,
+   "lat": 50.971,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2326014",
+   "year": 1915,
+   "precision": 10,
+   "sitelinks": 5,
+   "lon": 2.883,
+   "lat": 50.737,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2463638",
+   "year": -200,
+   "precision": 7,
+   "sitelinks": 5,
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2544355",
+   "year": 1938,
+   "precision": 11,
+   "sitelinks": 5,
+   "lon": 2.513,
+   "lat": 49.887,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2686894",
+   "year": 1915,
+   "precision": 10,
+   "sitelinks": 5,
+   "lon": 2.882,
+   "lat": 50.738,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2873119",
+   "year": 1924,
+   "precision": 9,
+   "sitelinks": 5,
+   "lon": 4.542,
+   "lat": 49.219,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3848197",
+   "year": 1995,
+   "precision": 9,
+   "sitelinks": 5,
+   "lon": -9.434,
+   "lat": 38.788,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3890188",
+   "year": 1623,
+   "precision": 9,
+   "sitelinks": 5,
+   "lon": 8.93,
+   "lat": 44.414,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q4505008",
+   "year": 1860,
+   "precision": 9,
+   "sitelinks": 5,
+   "lon": 48.287,
+   "lat": 42.057,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q7252830",
+   "year": 1914,
+   "precision": 10,
+   "sitelinks": 5,
+   "lon": 2.899,
+   "lat": 50.744,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q138719954",
+   "year": 1300,
+   "precision": 9,
+   "sitelinks": 4,
+   "lon": 59.373,
+   "lat": 22.698,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q15107508",
+   "year": 900,
+   "precision": 7,
+   "sitelinks": 4,
+   "lon": 15.616,
+   "lat": 60.6,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q17494587",
+   "year": 2004,
+   "precision": 11,
+   "sitelinks": 4,
+   "lon": 126.182,
+   "lat": 6.74,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q17651474",
+   "year": -400,
+   "precision": 8,
+   "sitelinks": 4,
+   "lon": 15.292,
+   "lat": 37.064,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2292418",
+   "year": 1914,
+   "precision": 10,
+   "sitelinks": 4,
+   "lon": 4.019,
+   "lat": 50.292,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2299768",
+   "year": 1914,
+   "precision": 10,
+   "sitelinks": 4,
+   "lon": 2.881,
+   "lat": 50.733,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2331354",
+   "year": 1917,
+   "precision": 9,
+   "sitelinks": 4,
+   "lon": 2.765,
+   "lat": 50.376,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2374137",
+   "year": 1926,
+   "precision": 9,
+   "sitelinks": 4,
+   "lon": 2.813,
+   "lat": 50.024,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2384108",
+   "year": 1914,
+   "precision": 10,
+   "sitelinks": 4,
+   "lon": 2.9,
+   "lat": 50.737,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2478266",
+   "year": 1930,
+   "precision": 11,
+   "sitelinks": 4,
+   "lon": 2.772,
+   "lat": 50.461,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2482169",
+   "year": 1917,
+   "precision": 10,
+   "sitelinks": 4,
+   "lon": 2.749,
+   "lat": 50.351,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2674251",
+   "year": 1932,
+   "precision": 11,
+   "sitelinks": 4,
+   "lon": 2.76,
+   "lat": 50.287,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2751673",
+   "year": 1914,
+   "precision": 10,
+   "sitelinks": 4,
+   "lon": 2.901,
+   "lat": 50.736,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2872987",
+   "year": 1931,
+   "precision": 11,
+   "sitelinks": 4,
+   "lon": 2.882,
+   "lat": 50.738,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2921152",
+   "year": 1893,
+   "precision": 9,
+   "sitelinks": 4,
+   "lon": 5.014,
+   "lat": 52.372,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3361305",
+   "year": 1671,
+   "precision": 9,
+   "sitelinks": 4,
+   "lon": 8.931,
+   "lat": 44.411,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3890209",
+   "year": 1610,
+   "precision": 9,
+   "sitelinks": 4,
+   "lon": 8.93,
+   "lat": 44.411,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q52989504",
+   "year": 2000,
+   "precision": 7,
+   "sitelinks": 4,
+   "lon": 7.216,
+   "lat": 47.956,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q5680019",
+   "year": 266,
+   "precision": 9,
+   "sitelinks": 4,
+   "lon": 51.576,
+   "lat": 29.78,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q5944106",
+   "year": 1916,
+   "precision": 10,
+   "sitelinks": 4,
+   "lon": 2.65,
+   "lat": 50.078,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q6062995",
+   "year": 1978,
+   "precision": 9,
+   "sitelinks": 4,
+   "lon": -87.067,
+   "lat": 5.533,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q6378098",
+   "year": 1981,
+   "precision": 11,
+   "sitelinks": 4,
+   "lon": -92.046,
+   "lat": 17.484,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q6931339",
+   "year": 1917,
+   "precision": 11,
+   "sitelinks": 4,
+   "lon": 2.898,
+   "lat": 50.742,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q784656",
+   "year": 1367,
+   "precision": 9,
+   "sitelinks": 4,
+   "lon": 6.084,
+   "lat": 50.775,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q108379504",
+   "year": 1995,
+   "precision": 11,
+   "sitelinks": 3,
+   "lon": -81.6,
+   "lat": 4.0,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q110524059",
+   "year": 1543,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": -3.363,
+   "lat": 40.483,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q113501274",
+   "year": 1769,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": -68.934,
+   "lat": 12.104,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q124310652",
+   "year": 1804,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": -61.762,
+   "lat": 17.01,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q125208063",
+   "year": 2020,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": 10.902,
+   "lat": 5.733,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q125688587",
+   "year": 1971,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": 23.658,
+   "lat": 52.084,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q125696456",
+   "year": 1971,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": 23.656,
+   "lat": 52.082,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1681300",
+   "year": 2011,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": 7.865,
+   "lat": 50.252,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q17652439",
+   "year": 1987,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": 22.5,
+   "lat": 38.482,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q18005365",
+   "year": 1921,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": 2.905,
+   "lat": 49.997,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q19407143",
+   "year": 1870,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": 6.194,
+   "lat": 49.134,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q20749195",
+   "year": 1923,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": 7.0,
+   "lat": 48.348,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q20973811",
+   "year": 1915,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": 5.606,
+   "lat": 49.065,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q21707224",
+   "year": 1692,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": 10.503,
+   "lat": 51.705,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2226435",
+   "year": 1915,
+   "precision": 10,
+   "sitelinks": 3,
+   "lon": 2.873,
+   "lat": 50.871,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2333369",
+   "year": 1917,
+   "precision": 10,
+   "sitelinks": 3,
+   "lon": 2.912,
+   "lat": 50.878,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2353463",
+   "year": 1916,
+   "precision": 10,
+   "sitelinks": 3,
+   "lon": 2.761,
+   "lat": 50.287,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2518785",
+   "year": 1915,
+   "precision": 10,
+   "sitelinks": 3,
+   "lon": 2.504,
+   "lat": 50.089,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2618490",
+   "year": 1920,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": 2.813,
+   "lat": 50.024,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2658699",
+   "year": 1916,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": 2.91,
+   "lat": 49.998,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2664077",
+   "year": 1915,
+   "precision": 10,
+   "sitelinks": 3,
+   "lon": 2.914,
+   "lat": 50.819,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2685191",
+   "year": 1915,
+   "precision": 10,
+   "sitelinks": 3,
+   "lon": 2.915,
+   "lat": 50.822,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q28406792",
+   "year": 1280,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": 5.62,
+   "lat": 6.332,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2904568",
+   "year": 1915,
+   "precision": 10,
+   "sitelinks": 3,
+   "lon": 2.891,
+   "lat": 50.829,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2927858",
+   "year": 1915,
+   "precision": 10,
+   "sitelinks": 3,
+   "lon": 2.913,
+   "lat": 50.821,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2947778",
+   "year": 1917,
+   "precision": 10,
+   "sitelinks": 3,
+   "lon": 2.9,
+   "lat": 50.741,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2972661",
+   "year": 1918,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": 3.841,
+   "lat": 49.188,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3232521",
+   "year": 1935,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": 3.409,
+   "lat": 49.214,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3890206",
+   "year": 1611,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": 8.929,
+   "lat": 44.412,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q4681068",
+   "year": 1917,
+   "precision": 10,
+   "sitelinks": 3,
+   "lon": 2.777,
+   "lat": 50.36,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q4985980",
+   "year": 1917,
+   "precision": 10,
+   "sitelinks": 3,
+   "lon": 2.917,
+   "lat": 50.876,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q5055056",
+   "year": 1989,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": -44.05,
+   "lat": -14.9,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q5686125",
+   "year": 266,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": 51.577,
+   "lat": 29.78,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q6488772",
+   "year": 1915,
+   "precision": 10,
+   "sitelinks": 3,
+   "lon": 2.923,
+   "lat": 50.828,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q665878",
+   "year": 1897,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": -8.611,
+   "lat": 41.141,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q78095797",
+   "year": 1653,
+   "precision": 9,
+   "sitelinks": 3,
+   "lon": -71.978,
+   "lat": -13.517,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q8514477",
+   "year": 1917,
+   "precision": 10,
+   "sitelinks": 3,
+   "lon": 3.015,
+   "lat": 50.137,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q97352832",
+   "year": 1800,
+   "precision": 7,
+   "sitelinks": 3,
+   "lon": 16.251,
+   "lat": 43.517,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q100242002",
+   "year": 1810,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": -72.221,
+   "lat": 19.605,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q107554678",
+   "year": 1945,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": -71.978,
+   "lat": -13.51,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q123577871",
+   "year": 1745,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": -61.761,
+   "lat": 17.0,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q130421295",
+   "year": 1527,
+   "precision": 9,
+   "sitelinks": 2,
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q130751645",
+   "year": 1570,
+   "precision": 8,
+   "sitelinks": 2,
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1357004",
+   "year": 1851,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": 10.191,
+   "lat": 51.796,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1614027",
+   "year": 1820,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": 7.592,
+   "lat": 50.374,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1701137",
+   "year": 1812,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": 12.291,
+   "lat": 51.825,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q18785988",
+   "year": 1967,
+   "precision": 11,
+   "sitelinks": 2,
+   "lon": 35.711,
+   "lat": 65.025,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q1878989",
+   "year": 1918,
+   "precision": 10,
+   "sitelinks": 2,
+   "lon": 3.633,
+   "lat": 50.256,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q19366647",
+   "year": 1769,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": 13.019,
+   "lat": 52.407,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q19407109",
+   "year": 1950,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": 3.667,
+   "lat": 49.443,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q19407145",
+   "year": 1920,
+   "precision": 10,
+   "sitelinks": 2,
+   "lon": 3.092,
+   "lat": 49.529,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q19407152",
+   "year": 1922,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": 7.034,
+   "lat": 48.742,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q19407153",
+   "year": 1919,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": 6.774,
+   "lat": 48.37,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q19945178",
+   "year": 1924,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": 3.773,
+   "lat": 49.432,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q20895234",
+   "year": 1922,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": 7.15,
+   "lat": 47.859,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q20973864",
+   "year": 1915,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": 7.118,
+   "lat": 48.089,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q20973867",
+   "year": 1920,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": 5.704,
+   "lat": 49.415,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q20973913",
+   "year": 1923,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": 5.075,
+   "lat": 49.196,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q21570189",
+   "year": 1915,
+   "precision": 11,
+   "sitelinks": 2,
+   "lon": 4.51,
+   "lat": 49.183,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q22997159",
+   "year": 1938,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": 5.421,
+   "lat": 49.206,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q2767343",
+   "year": 1917,
+   "precision": 10,
+   "sitelinks": 2,
+   "lon": 2.882,
+   "lat": 50.887,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q28663704",
+   "year": 2015,
+   "precision": 11,
+   "sitelinks": 2,
+   "lon": -58.465,
+   "lat": -34.537,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q3993208",
+   "year": 1917,
+   "precision": 10,
+   "sitelinks": 2,
+   "lon": 2.893,
+   "lat": 50.884,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q47531644",
+   "year": 1499,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": -3.363,
+   "lat": 40.483,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q542923",
+   "year": 1351,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": 100.558,
+   "lat": 14.359,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q55598898",
+   "year": 1922,
+   "precision": 11,
+   "sitelinks": 2,
+   "lon": 4.994,
+   "lat": 49.189,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q5567396",
+   "year": 1931,
+   "precision": 10,
+   "sitelinks": 2,
+   "lon": 2.684,
+   "lat": 50.051,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q56200323",
+   "year": 1960,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": -37.205,
+   "lat": -11.014,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q56694099",
+   "year": 1969,
+   "precision": 11,
+   "sitelinks": 2,
+   "lon": -50.14,
+   "lat": -15.935,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q56718530",
+   "year": 1929,
+   "precision": 11,
+   "sitelinks": 2,
+   "lon": 5.424,
+   "lat": 49.207,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q59297166",
+   "year": 1920,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": 7.144,
+   "lat": 48.079,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q62069250",
+   "year": 1973,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": 10.286,
+   "lat": 48.983,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q64746144",
+   "year": 1996,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": 157.83,
+   "lat": 52.0,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q64969671",
+   "year": 1905,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": -71.982,
+   "lat": -13.513,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q70111851",
+   "year": 1919,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": -71.976,
+   "lat": -13.516,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q81668984",
+   "year": 1934,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": -71.981,
+   "lat": -13.527,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q97278042",
+   "year": 1950,
+   "precision": 8,
+   "sitelinks": 2,
+   "lon": -99.194,
+   "lat": 19.326,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q97974477",
+   "year": 1943,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": 34.86,
+   "lat": 31.884,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q101667705",
+   "year": 1914,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": -70.382,
+   "lat": -34.083,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q101684208",
+   "year": 1945,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": -70.384,
+   "lat": -34.084,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q102180829",
+   "year": 1940,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": -70.382,
+   "lat": -34.084,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q102181050",
+   "year": 1919,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": -70.383,
+   "lat": -34.084,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q102186675",
+   "year": 1958,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": -70.382,
+   "lat": -34.084,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q102219675",
+   "year": 1944,
+   "precision": 9,
+   "sitelinks": 1,
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q102220257",
+   "year": 1916,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": -70.382,
+   "lat": -34.085,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q102221250",
+   "year": 1945,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": -70.382,
+   "lat": -34.085,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q102250259",
+   "year": 1938,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": -70.381,
+   "lat": -34.084,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q102318293",
+   "year": 1914,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": -70.382,
+   "lat": -34.085,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q102547773",
+   "year": 1917,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": -70.383,
+   "lat": -34.085,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q103815020",
+   "year": 1927,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": -70.382,
+   "lat": -34.085,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q103920762",
+   "year": 1936,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": -70.383,
+   "lat": -34.085,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q104056953",
+   "year": 1936,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": -70.383,
+   "lat": -34.085,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q104099708",
+   "year": 1932,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": -70.382,
+   "lat": -34.085,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q111148688",
+   "year": 1875,
+   "precision": 9,
+   "sitelinks": 1,
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q115181308",
+   "year": 1901,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": 8.668,
+   "lat": 49.876,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q118371878",
+   "year": 1662,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": -3.363,
+   "lat": 40.483,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q122808656",
+   "year": 1916,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": 7.127,
+   "lat": 48.16,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q122819132",
+   "year": 1921,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": 6.508,
+   "lat": 48.504,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q127413732",
+   "year": 1977,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": -3.363,
+   "lat": 40.483,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q131436506",
+   "year": 1836,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": 47.838,
+   "lat": -19.008,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q139917146",
+   "year": 1469,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": -4.697,
+   "lat": 40.656,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q139917220",
+   "year": 1500,
+   "precision": 7,
+   "sitelinks": 1,
+   "lon": -4.697,
+   "lat": 40.656,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q139919437",
+   "year": 1475,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": -4.697,
+   "lat": 40.656,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q139962517",
+   "year": 1300,
+   "precision": 7,
+   "sitelinks": 1,
+   "lon": -4.697,
+   "lat": 40.656,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q141298543",
+   "year": 1979,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": 32.61,
+   "lat": 25.721,
+   "region": "Afrika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q16522830",
+   "year": 1538,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": -65.26,
+   "lat": -19.048,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q17208861",
+   "year": 2005,
+   "precision": 11,
+   "sitelinks": 1,
+   "lon": 144.95,
+   "lat": 43.933,
+   "region": "Asien",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q20970719",
+   "year": 1914,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": 6.835,
+   "lat": 48.841,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q49787421",
+   "year": 1374,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": -0.876,
+   "lat": 41.655,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q59281347",
+   "year": 1915,
+   "precision": 10,
+   "sitelinks": 1,
+   "lon": 7.173,
+   "lat": 47.853,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q60042743",
+   "year": 1914,
+   "precision": 10,
+   "sitelinks": 1,
+   "lon": 6.711,
+   "lat": 48.692,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q60162677",
+   "year": 1920,
+   "precision": 10,
+   "sitelinks": 1,
+   "lon": 2.885,
+   "lat": 49.569,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
+   "qid": "Q94984797",
+   "year": 1651,
+   "precision": 9,
+   "sitelinks": 1,
+   "lon": 15.295,
+   "lat": 37.06,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  }
+ ]
+}
