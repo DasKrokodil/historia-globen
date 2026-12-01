@@ -362,7 +362,7 @@ def main(argv=None):
     if resultat and not a.tema:
         sok = Path(a.rapport)
         sok.write_text(rapport(resultat, tak) + ('\n**Saknas (frågan gav timeout eller 429):** ' + ', '.join(saknas) + '\n' if saknas else '\n'), encoding='utf-8')
-        log(f'skrev {sok.relative_to(ROOT) if sok.is_relative_to(ROOT) else sok}')
+        log(f'skrev {sok}')
     return 0
 
 
