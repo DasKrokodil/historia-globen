@@ -69,10 +69,10 @@
   "tidigmodern|Europa": 70
  },
  "utanPlats": {
-  "1800": 1,
-  "tidigmodern": 2,
+  "antiken": 1,
   "1900": 1,
-  "antiken": 1
+  "1800": 1,
+  "tidigmodern": 2
  },
  "listan": "de 748 mest kända av 748",
  "kandidater": [
@@ -3004,6 +3004,17 @@
    "del": "varldsarv"
   },
   {
+   "qid": "Q305169",
+   "year": 1974,
+   "precision": 11,
+   "sitelinks": 43,
+   "lon": -77.15,
+   "lat": 7.8,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
    "qid": "Q367395",
    "year": 1876,
    "precision": 11,
@@ -3094,17 +3105,6 @@
    "lon": 88.312,
    "lat": 27.656,
    "region": "Asien",
-   "platsKalla": "egen",
-   "del": "varldsarv"
-  },
-  {
-   "qid": "Q305169",
-   "year": 1974,
-   "precision": 11,
-   "sitelinks": 42,
-   "lon": -77.15,
-   "lat": 7.8,
-   "region": "Amerika",
    "platsKalla": "egen",
    "del": "varldsarv"
   },
@@ -4595,6 +4595,17 @@
    "struktur": true
   },
   {
+   "qid": "Q828291",
+   "year": 1937,
+   "precision": 11,
+   "sitelinks": 35,
+   "lon": -71.899,
+   "lat": -42.807,
+   "region": "Amerika",
+   "platsKalla": "egen",
+   "del": "varldsarv"
+  },
+  {
    "qid": "Q834511",
    "year": 1201,
    "precision": 7,
@@ -4649,6 +4660,17 @@
     "Q16970"
    ],
    "del": "struktur"
+  },
+  {
+   "qid": "Q1642003",
+   "year": 2012,
+   "precision": 9,
+   "sitelinks": 34,
+   "lon": 16.196,
+   "lat": 61.707,
+   "region": "Europa",
+   "platsKalla": "egen",
+   "del": "varldsarv"
   },
   {
    "qid": "Q278908",
@@ -4716,17 +4738,6 @@
    "del": "struktur"
   },
   {
-   "qid": "Q828291",
-   "year": 1937,
-   "precision": 11,
-   "sitelinks": 34,
-   "lon": -71.899,
-   "lat": -42.807,
-   "region": "Amerika",
-   "platsKalla": "egen",
-   "del": "varldsarv"
-  },
-  {
    "qid": "Q1152972",
    "year": 1001,
    "precision": 7,
@@ -4778,17 +4789,6 @@
     "Q16970"
    ],
    "del": "struktur"
-  },
-  {
-   "qid": "Q1642003",
-   "year": 2012,
-   "precision": 9,
-   "sitelinks": 33,
-   "lon": 16.196,
-   "lat": 61.707,
-   "region": "Europa",
-   "platsKalla": "egen",
-   "del": "varldsarv"
   },
   {
    "qid": "Q1982506",
