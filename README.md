@@ -174,6 +174,7 @@ tools/riken.py        bygger rikesfilerna ur Cliopatria (kräver shapely >= 2.1 
 tools/cliopatria_ar.py Cliopatrias f.Kr.-år: -N läses som N f.Kr. och räknas om till astronomiska år, delas av riken.py, religioner.py och religioner_riken.py (#1989)
 tools/bild_hamta.py   hämtar metadata för en riktig bild (Wikimedia Commons, Library of Congress), bedömer licensen och bygger källpost och webp, med paus vid 429 (#2118, docs/bilder-riktiga.md)
 tools/bildkandidater.py föreslår fria bildkandidater till händelser utan bild, en fil per världsdel och period i data/utkast/bildkandidater/ (arbetsflödet bildkandidater.yml öppnar en pull request med förslag, #2119, #2183)
+tools/kalla_hamta.py  gemensam hämtning av källfakta med cache, batch-hämtning ur Wikidata och jämförelse mellan utkast och källa (#2631, #2630)
 tools/licens_commons.py en gemensam licensklassning för Commons som bild_hamta.py och bildkandidater.py delar (#2183)
 tools/bildbatch.py    granskningslista per bildomgång i data/utkast/bildbatch/: kandidater, licens och flaggor, väljer aldrig bild (#2183)
 tools/riken_bevara.py det riken.py behåller vid ombyggnad: handskrivna fält som flags och översatta namn (#1220)

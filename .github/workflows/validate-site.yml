@@ -62,6 +62,8 @@ jobs:
         run: python3 -I tests/bildkandidater-test.py
       - name: Kontrollera att bildbatch.py flaggar och ordnar kandidater, skriver granskningslistan och bara skriver under data/utkast/ (#2183)
         run: python3 -I tests/bildbatch-test.py
+      - name: Kontrollera att kalla_hamta.py cachar, hämtar i batch, räknar år utan år 0 och jämför utkast mot källa (#2631)
+        run: python3 -I tests/kalla-hamta-test.py
       - name: Kontrollera att pipelinegrenar bara ändrar data/utkast/ och att faktautkast är draft utan text (#2183)
         env:
           GITHUB_HEAD_REF: ${{ github.head_ref }}
