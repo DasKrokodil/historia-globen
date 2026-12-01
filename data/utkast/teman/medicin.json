@@ -1,0 +1,224 @@
+{
+ "schema": "historia-globen/temakandidater@1",
+ "tema": "medicin",
+ "issue": 85,
+ "hamtad": "2026-12-01",
+ "not": "Bara Q-id, år, precision, plats, världsdel och antal språkversioner. Ingen text. Kandidater, aldrig source-checked: en agent öppnar källan före allt som visas (docs/granskningar/2026-12-01-kandidatlistor-teman.md).",
+ "urval": [
+  {
+   "del": "medicin",
+   "klasser": [
+    "Q134808",
+    "Q12140",
+    "Q796194",
+    "Q6554101"
+   ],
+   "datum": [
+    "P575",
+    "P571"
+   ],
+   "minSprakversioner": 2
+  }
+ ],
+ "antalTotalt": 16,
+ "antalMedPlats": 6,
+ "taket_nadda": [],
+ "antal": {
+  "1900|Amerika": 3,
+  "1900|Asien": 2,
+  "tidigmodern|Europa": 1
+ },
+ "utanPlats": {
+  "antiken": 1,
+  "1900": 6,
+  "1800": 1,
+  "2000": 2
+ },
+ "listan": "de 16 mest kända av 16",
+ "kandidater": [
+  {
+   "qid": "Q228036",
+   "year": -319,
+   "precision": 9,
+   "sitelinks": 85,
+   "klass": [
+    "Q796194"
+   ],
+   "del": "medicin"
+  },
+  {
+   "qid": "Q86901049",
+   "year": 2020,
+   "precision": 9,
+   "sitelinks": 54,
+   "klass": [
+    "Q796194"
+   ],
+   "del": "medicin"
+  },
+  {
+   "qid": "Q11831723",
+   "year": 1974,
+   "precision": 9,
+   "sitelinks": 31,
+   "klass": [
+    "Q6554101"
+   ],
+   "del": "medicin"
+  },
+  {
+   "qid": "Q3245302",
+   "year": 1955,
+   "precision": 9,
+   "sitelinks": 16,
+   "lon": -98.579,
+   "lat": 39.828,
+   "region": "Amerika",
+   "platsKalla": "land",
+   "klass": [
+    "Q12140"
+   ],
+   "del": "medicin"
+  },
+  {
+   "qid": "Q28453531",
+   "year": 1871,
+   "precision": 9,
+   "sitelinks": 9,
+   "klass": [
+    "Q12140"
+   ],
+   "del": "medicin"
+  },
+  {
+   "qid": "Q1820048",
+   "year": 1696,
+   "precision": 9,
+   "sitelinks": 8,
+   "lon": 4.353,
+   "lat": 50.847,
+   "region": "Europa",
+   "platsKalla": "land",
+   "klass": [
+    "Q12140"
+   ],
+   "del": "medicin"
+  },
+  {
+   "qid": "Q3553500",
+   "year": 1906,
+   "precision": 9,
+   "sitelinks": 3,
+   "klass": [
+    "Q12140"
+   ],
+   "del": "medicin"
+  },
+  {
+   "qid": "Q7852695",
+   "year": 1930,
+   "precision": 9,
+   "sitelinks": 3,
+   "klass": [
+    "Q12140"
+   ],
+   "del": "medicin"
+  },
+  {
+   "qid": "Q116167015",
+   "year": 1983,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": -98.579,
+   "lat": 39.828,
+   "region": "Amerika",
+   "platsKalla": "land",
+   "klass": [
+    "Q6554101"
+   ],
+   "del": "medicin"
+  },
+  {
+   "qid": "Q130395434",
+   "year": 2024,
+   "precision": 10,
+   "sitelinks": 2,
+   "klass": [
+    "Q6554101"
+   ],
+   "del": "medicin"
+  },
+  {
+   "qid": "Q1334517",
+   "year": 1923,
+   "precision": 9,
+   "sitelinks": 2,
+   "klass": [
+    "Q12140"
+   ],
+   "del": "medicin"
+  },
+  {
+   "qid": "Q16498358",
+   "year": 1910,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": -53.0,
+   "lat": -14.0,
+   "region": "Amerika",
+   "platsKalla": "land",
+   "klass": [
+    "Q12140"
+   ],
+   "del": "medicin"
+  },
+  {
+   "qid": "Q18456210",
+   "year": 1954,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": 105.85,
+   "lat": 21.033,
+   "region": "Asien",
+   "platsKalla": "land",
+   "klass": [
+    "Q12140"
+   ],
+   "del": "medicin"
+  },
+  {
+   "qid": "Q4164297",
+   "year": 1994,
+   "precision": 9,
+   "sitelinks": 2,
+   "lon": 83.0,
+   "lat": 22.8,
+   "region": "Asien",
+   "platsKalla": "land",
+   "klass": [
+    "Q12140"
+   ],
+   "del": "medicin"
+  },
+  {
+   "qid": "Q4363358",
+   "year": 1950,
+   "precision": 8,
+   "sitelinks": 2,
+   "klass": [
+    "Q12140"
+   ],
+   "del": "medicin"
+  },
+  {
+   "qid": "Q4445899",
+   "year": 1924,
+   "precision": 10,
+   "sitelinks": 2,
+   "klass": [
+    "Q12140"
+   ],
+   "del": "medicin"
+  }
+ ]
+}

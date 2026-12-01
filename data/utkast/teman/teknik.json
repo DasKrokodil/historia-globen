@@ -1,0 +1,134 @@
+{
+ "schema": "historia-globen/temakandidater@1",
+ "tema": "teknik",
+ "issue": 1111,
+ "hamtad": "2026-12-01",
+ "not": "Bara Q-id, år, precision, plats, världsdel och antal språkversioner. Ingen text. Kandidater, aldrig source-checked: en agent öppnar källan före allt som visas (docs/granskningar/2026-12-01-kandidatlistor-teman.md).",
+ "urval": [
+  {
+   "del": "teknik",
+   "klasser": [
+    "Q3099911",
+    "Q11019",
+    "Q39546"
+   ],
+   "datum": [
+    "P575",
+    "P571"
+   ],
+   "minSprakversioner": 8
+  }
+ ],
+ "antalTotalt": 10,
+ "antalMedPlats": 0,
+ "taket_nadda": [],
+ "antal": {},
+ "utanPlats": {
+  "1800": 6,
+  "tidigmodern": 3,
+  "1900": 1
+ },
+ "listan": "de 10 mest kända av 10",
+ "kandidater": [
+  {
+   "qid": "Q68",
+   "year": 1945,
+   "precision": 9,
+   "sitelinks": 300,
+   "klass": [
+    "Q11019"
+   ],
+   "del": "teknik"
+  },
+  {
+   "qid": "Q211959",
+   "year": 1874,
+   "precision": 9,
+   "sitelinks": 47,
+   "klass": [
+    "Q39546"
+   ],
+   "del": "teknik"
+  },
+  {
+   "qid": "Q14946576",
+   "year": 1631,
+   "precision": 9,
+   "sitelinks": 38,
+   "klass": [
+    "Q3099911"
+   ],
+   "del": "teknik"
+  },
+  {
+   "qid": "Q2224989",
+   "year": 1712,
+   "precision": 9,
+   "sitelinks": 26,
+   "klass": [
+    "Q11019"
+   ],
+   "del": "teknik"
+  },
+  {
+   "qid": "Q575941",
+   "year": 1865,
+   "precision": 9,
+   "sitelinks": 25,
+   "klass": [
+    "Q3099911"
+   ],
+   "del": "teknik"
+  },
+  {
+   "qid": "Q978234",
+   "year": 1799,
+   "precision": 9,
+   "sitelinks": 16,
+   "klass": [
+    "Q11019"
+   ],
+   "del": "teknik"
+  },
+  {
+   "qid": "Q143885",
+   "year": 1849,
+   "precision": 9,
+   "sitelinks": 13,
+   "klass": [
+    "Q3099911"
+   ],
+   "del": "teknik"
+  },
+  {
+   "qid": "Q808267",
+   "year": 1839,
+   "precision": 9,
+   "sitelinks": 11,
+   "klass": [
+    "Q11019"
+   ],
+   "del": "teknik"
+  },
+  {
+   "qid": "Q2916210",
+   "year": 1876,
+   "precision": 9,
+   "sitelinks": 10,
+   "klass": [
+    "Q11019"
+   ],
+   "del": "teknik"
+  },
+  {
+   "qid": "Q3455860",
+   "year": 1885,
+   "precision": 9,
+   "sitelinks": 8,
+   "klass": [
+    "Q3099911"
+   ],
+   "del": "teknik"
+  }
+ ]
+}
