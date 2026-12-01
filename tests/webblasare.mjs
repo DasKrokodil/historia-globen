@@ -401,7 +401,7 @@ async function run(browser, vp) {
         const open = ids.filter(id => { const el = document.getElementById(id); return el && !el.hidden && el.getClientRects().length; });
         const menu = document.querySelector('.top-actions')?.classList.contains('more-open') ? ', Meny öppen' : '';
         return `läge: år ${document.getElementById('year-big')?.textContent.trim()}, fokus ${focus}, öppna: ${open.join(' ') || 'inga'}${menu}`;
-      }, ['jump-pop', 'help', 'layer-menu', 'focus-menu', 'empire-legend', 'detail', 'panel', 'sources-dialog', 'search-pop', 'flat-view', 'tour-card']).catch(() => '');
+      }, ['jump-pop', 'help', 'layer-menu', 'focus-menu', 'empire-legend', 'empire-pop', 'detail', 'panel', 'sources-dialog', 'search-pop', 'flat-view', 'tour-card']).catch(() => '');
       results.push({ name, ok: false, ms: Date.now() - t0, note: [failNote(e), state].filter(Boolean).join(' · ') });
       console.log(`  ✗ ${name}: ${results.at(-1).note}`);
       await shot(`FEL-${name.replace(/[^a-zåäö0-9]+/gi, '-')}`).catch(() => {});
@@ -4979,6 +4979,210 @@ async function run(browser, vp) {
       if (!x.sea) throw new Error(`${year}: Nordsjön träffar ett religionsområde`);
     }
     return `Köpenhamn: ${Object.values(r.empires).map(a => a[0]).join(', ')}; religionslagret: ${Object.values(r.religion).map(x => x.here[0]).join(', ')}`;
+  });
+
+  // #2574: klick på rikenas kartytor går genom samma prioriterade klickvägar som markörer, vägar, religioner och platser.
+  await check('Rikets yta öppnar kort på globen och i Platt karta (#2574)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    const clickViewOn = async selector => {
+      if (await tp.isHidden(selector) && await tp.isVisible('#more-toggle')) await tp.click('#more-toggle');
+      if (await tp.isHidden(selector) && await tp.isVisible('#btn-more')) await tp.click('#btn-more');
+      await tp.click(selector);
+    };
+    const closeDetail = async () => {
+      if (await tp.isVisible('#detail [data-close]')) await tp.click('#detail [data-close]');
+    };
+    try {
+      await tp.addInitScript(() => localStorage.removeItem('hg-empire-area-hint'));
+      const marker = '// Riket på just den platsen (#194): rikenas gränser laddas vid det första klicket.';
+      const mainSrc = fs.readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
+      if (!mainSrc.includes(marker)) throw new Error('main.js har flyttat kommentaren som testet använder för att ansluta till klickflödet');
+      const patched = mainSrc.replace(marker, `window.__empireAreaTest = { app, globe, flatMap, areas, routes, religions, empireChoicesAt, pickEmpireArea };\n  ${marker}`);
+      await tp.route(/\/js\/main\.js(\?.*)?$/, route => route.fulfill({ status: 200, contentType: 'application/javascript', body: patched }));
+      await tp.goto(`${BASE}#y=1000&l=areas,events`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForFunction(() => window.__empireAreaTest?.areas.active.some(a => a.polity.group === 'ghaznaviderna'), null, { timeout: T.load });
+
+      const pointFor = async (year, groupId = null) => {
+        await tp.evaluate(y => { window.__empireAreaTest.app.timeline.year = y; }, year);
+        await tp.waitForFunction(({ year, groupId }) => window.__empireAreaTest.areas.year === year
+          && window.__empireAreaTest.areas.active.some(a => !groupId || a.polity.group === groupId), { year, groupId }, { timeout: T.load });
+        const point = await tp.evaluate(({ year, groupId }) => {
+          const T = window.__empireAreaTest;
+          const hasPriority = ll => !!(
+            T.routes.enabled && T.routes.active.length && T.routes.hitTest(ll.lon, ll.lat)
+            || T.religions.enabled && !T.app.state.faded.has('religions') && T.religions.active.length && T.religions.hitTest(ll.lon, ll.lat)
+            || T.app.places.canTapAt(ll)
+          );
+          const candidates = T.areas.active.filter(a => !groupId || a.polity.group === groupId);
+          for (const a of candidates) {
+            const pairs = value => Array.isArray(value) && typeof value[0] === 'number' ? [value] : Array.isArray(value) ? value.flatMap(pairs) : [];
+            const coords = [a.period.label, ...pairs(a.period.geometry?.coordinates)];
+            for (const coord of coords) {
+              if (!Array.isArray(coord) || coord.length < 2 || !coord.every(Number.isFinite)) continue;
+              const ll = { lon: coord[0], lat: coord[1] };
+              const choices = T.empireChoicesAt(ll);
+              if (choices.length === 1 && (!groupId || choices[0].group.id === groupId) && !hasPriority(ll)) {
+                return { ...ll, groupId: choices[0].group.id, name: choices[0].label };
+              }
+            }
+          }
+          return null;
+        }, { year, groupId });
+        if (!point) throw new Error(`hittade ingen träff utan högre klickprioritet för ${groupId ?? 'ett rike'} år ${year}`);
+        await tp.waitForFunction(y => window.__empireAreaTest.areas.year === y, year, { timeout: T.step });
+        return point;
+      };
+      const clickGlobe = async ll => {
+        await tp.evaluate(point => {
+          const T = window.__empireAreaTest;
+          T.globe.pick = () => null;
+          T.globe.pickLatLon = () => point;
+          T.globe.onClick(640, 450, 'mouse');
+        }, ll);
+      };
+      const clickFlat = async ll => tp.evaluate(point => window.__empireAreaTest.flatMap.onMapClick(point, 320, 260, 'mouse'), ll);
+      const waitForCard = async name => {
+        await tp.waitForFunction(want => {
+          const card = document.querySelector('#detail:not([hidden]) h3');
+          return card?.textContent.trim().includes(want);
+        }, name, { timeout: T.step });
+      };
+
+      for (const year of [1000, 1325, 1500]) {
+        await clickViewOn('#btn-flat');
+        await tp.waitForSelector('#flat-view:not([hidden])', { timeout: T.step });
+        await tp.evaluate(() => window.__empireAreaTest.flatMap.setView(0, 0, 2));
+        await tp.waitForFunction(() => window.__empireAreaTest.app.state.labels?.placeHints, null, { timeout: T.step });
+        await tp.evaluate(() => window.__empireAreaTest.app.places.ensure());
+        const ll = await pointFor(year, year === 1000 ? 'ghaznaviderna' : null);
+        await clickViewOn('#btn-globe');
+        await clickGlobe(ll);
+        await waitForCard(ll.name);
+        await closeDetail();
+        await clickViewOn('#btn-flat');
+        await tp.waitForSelector('#flat-view:not([hidden])', { timeout: T.step });
+        await tp.evaluate(point => window.__empireAreaTest.flatMap.setView(point.lat, point.lon, 2), ll);
+        const hover = await tp.evaluate(point => {
+          const map = window.__empireAreaTest.flatMap, p = map._toScreen(point.lat, point.lon), r = map.canvas.getBoundingClientRect();
+          return { x: r.left + p.x, y: r.top + p.y };
+        }, ll);
+        await tp.mouse.move(hover.x, hover.y);
+        await tp.waitForFunction(() => document.getElementById('flat-canvas').classList.contains('on-empire'), null, { timeout: T.step });
+        if (year === 1000) {
+          const hint = await tp.textContent('#empire-area-tip');
+          if (hint.trim() !== 'Tryck på ett rike för att läsa mer') throw new Error(`förstatipset har fel synlig text: "${hint.trim()}"`);
+        }
+        await clickFlat(ll);
+        await waitForCard(ll.name);
+        if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${year}: horisontell scroll i ${tp.viewportSize()?.width}px`);
+        await closeDetail();
+        await clickViewOn('#btn-globe');
+      }
+
+      const song = await pointFor(1000, 'songdynastin');
+      await clickGlobe(song);
+      await waitForCard(song.name);
+      await closeDetail();
+
+      await clickViewOn('#btn-flat');
+      await tp.waitForSelector('#flat-view:not([hidden])', { timeout: T.step });
+      await tp.evaluate(() => window.__empireAreaTest.flatMap.setView(0, 0, 2));
+      await tp.waitForFunction(() => window.__empireAreaTest.app.state.labels?.placeHints, null, { timeout: T.step });
+      await tp.evaluate(() => window.__empireAreaTest.app.places.ensure());
+      const chola = await pointFor(1000, 'chola-empire');
+      await tp.evaluate(point => window.__empireAreaTest.flatMap.setView(point.lat, point.lon, 2), chola);
+      await clickFlat(chola);
+      await tp.waitForSelector('#detail .empire-about-sources', { state: 'visible', timeout: T.step });
+      const fallback = await tp.evaluate(() => ({
+        title: document.querySelector('#detail h3')?.textContent.trim(),
+        mapData: document.querySelector('#detail .facts-year')?.textContent.trim(),
+        note: document.querySelector('#detail .detail-note')?.textContent.trim(),
+        sources: document.querySelector('#detail .empire-about-sources')?.textContent.trim(),
+        raw: /empire\.(?:mapData|approxBoundary|aboutSources)/.test(document.querySelector('#detail')?.textContent ?? ''),
+      }));
+      if (fallback.title !== chola.name || !fallback.mapData.startsWith('Kartdata:') || fallback.note !== 'Gränsen är ungefärlig, källa Cliopatria.' || fallback.sources !== 'Om källorna' || fallback.raw) {
+        throw new Error(`reservkortet visar inte bara namn, kartår, källnot och länk: ${JSON.stringify(fallback)}`);
+      }
+      await tp.click('#detail .empire-about-sources');
+      await tp.waitForSelector('#sources-dialog:not([hidden])', { timeout: T.step });
+      await tp.click('#sources-close');
+      await closeDetail();
+
+      const eventId = await tp.evaluate(() => window.__empireAreaTest.app.data.events.find(e => e.review !== 'draft')?.id);
+      if (!eventId) throw new Error('hittade ingen granskad händelse för kontroll av klickordningen');
+      await clickViewOn('#btn-globe');
+      await tp.evaluate(({ id, point }) => {
+        const T = window.__empireAreaTest;
+        const event = T.app.data.byId[id];
+        T.globe.pick = () => ({ userData: { event } });
+        T.globe.pickLatLon = () => point;
+        T.globe.onClick(640, 450, 'mouse');
+      }, { id: eventId, point: chola });
+      await tp.waitForFunction(id => window.__empireAreaTest.app.state.selectedId === id, eventId, { timeout: T.step });
+      if (await tp.isVisible('#detail .empire-about-sources')) throw new Error('händelsemarkören fick inte företräde framför rikets yta');
+      await closeDetail();
+
+      await clickViewOn('#btn-globe');
+      await tp.evaluate(() => { window.__empireAreaTest.app.timeline.year = 1500; });
+      await tp.waitForFunction(() => window.__empireAreaTest.areas.active.some(a => a.polity.group === 'habsburgska-riket'), null, { timeout: T.load });
+      const overlap = await tp.evaluate(() => {
+        const T = window.__empireAreaTest;
+        const priority = ll => !!(
+          T.routes.enabled && T.routes.active.length && T.routes.hitTest(ll.lon, ll.lat)
+          || T.religions.enabled && !T.app.state.faded.has('religions') && T.religions.active.length && T.religions.hitTest(ll.lon, ll.lat)
+          || T.app.places.canTapAt(ll)
+        );
+        for (const a of T.areas.active) {
+          const c = a.period.label;
+          if (!c) continue;
+          const ll = { lon: c[0], lat: c[1] };
+          if (T.empireChoicesAt(ll).length > 1 && !priority(ll)) return ll;
+        }
+        for (let lat = -80; lat <= 80; lat += 2) for (let lon = -178; lon <= 178; lon += 2) {
+          const ll = { lon, lat };
+          if (T.empireChoicesAt(ll).length > 1 && !priority(ll)) return ll;
+        }
+        return null;
+      });
+      if (!overlap) throw new Error('hittade ingen överlappande yta utan högre klickprioritet år 1500');
+      await tp.evaluate(point => {
+        const T = window.__empireAreaTest;
+        T.globe.pick = () => null;
+        T.globe.pickLatLon = () => point;
+        T.globe.onClick(640, 450, 'mouse');
+      }, overlap);
+      const choices = tp.locator('#empire-pop .empire-area-choice');
+      await tp.waitForSelector('#empire-pop:not([hidden])', { timeout: T.step });
+      if (await choices.count() < 2) throw new Error('överlappet visar inte flera riken att välja mellan');
+      await choices.first().focus();
+      await tp.keyboard.press('Enter');
+      await tp.waitForSelector('#detail:not([hidden]) h3', { timeout: T.step });
+      if (!(await tp.evaluate(() => document.activeElement?.closest('#detail') != null))) throw new Error('tangentbordsvalet flyttade inte fokus till faktarutan');
+      await closeDetail();
+
+      await pointFor(1000, 'chola-empire');
+      await clickViewOn('#btn-focus');
+      await tp.waitForSelector('#focus-menu:not([hidden])', { timeout: T.step });
+      await tp.locator('#focus-menu .focus-search').fill('Cholariket');
+      const focusChoice = tp.locator('#focus-menu [data-key="empire:chola-empire"]');
+      await focusChoice.waitFor({ state: 'visible', timeout: T.step });
+      await focusChoice.focus();
+      await tp.keyboard.press('Enter');
+      await tp.waitForSelector('#detail .empire-about-sources', { state: 'visible', timeout: T.step });
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`fokus-kortet orsakar horisontell scroll i ${tp.viewportSize()?.width}px`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `Ghaznaviderna, ett rike år 1325 och ett år 1500 öppnas på globen och i Platt karta; Chola-reservkort, källlänk, överlappsväljare, Fokus med Enter, pekare och första hjälpen fungerar`;
+    } finally {
+      try {
+        if (await tp.isVisible('#sources-dialog:not([hidden])')) await tp.click('#sources-close');
+        if (await tp.isVisible('#detail [data-close]')) await tp.click('#detail [data-close]');
+        if (await tp.isVisible('#focus-exit')) await tp.click('#focus-exit');
+        if (await tp.isVisible('#flat-view:not([hidden])')) await clickViewOn('#btn-globe');
+      } finally {
+        await tctx.close();
+      }
+    }
   });
 
   await check('platskortets händelselista: stängt förval, tangentbord och eget sessionsval per plats (#2552)', async () => {

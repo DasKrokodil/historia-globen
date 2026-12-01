@@ -139,7 +139,7 @@ test('rike: kontrollen för gamla länkar, faktarutan och knappen Fakta', async 
   assert.equal(empire.exists('finns-inte'), false);
   assert.equal(await empire.load('finns-inte'), null);
   assert.equal(empire.facts.has({ id: withFacts.id }), true);
-  if (without) assert.equal(empire.facts.has({ id: without.id }), false);
+  if (without) assert.equal(empire.facts.has({ id: without.id }), !!without.file);
   assert.equal(empire.facts.has({ id: 'finns-inte' }), false);
   empire.start({ id: withFacts.id });
   assert.deepEqual(app.calls, [['showEmpireFacts', withFacts.id]]);
