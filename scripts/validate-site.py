@@ -39,6 +39,7 @@ import sys
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlsplit
 
 DIST = Path(sys.argv[1] if len(sys.argv) > 1 else 'dist').resolve()
 ROOT = Path(__file__).resolve().parent.parent
@@ -134,11 +135,51 @@ def schema_errors(value, schema, path='$', root=None):
         for name, child in schema.get('properties', {}).items():
             if name in value:
                 found += schema_errors(value[name], child, f'{path}.{name}', root)
-    elif isinstance(value, list) and len(value) < schema.get('minItems', 0):
-        found.append(f"{path}: ska ha minst {schema['minItems']} post{'er' if schema['minItems'] > 1 else ''}")
+    if isinstance(value, list):
+        if len(value) < schema.get('minItems', 0):
+            found.append(f"{path}: ska ha minst {schema['minItems']} post{'er' if schema['minItems'] > 1 else ''}")
+        if 'maxItems' in schema and len(value) > schema['maxItems']:
+            found.append(f"{path}: ska ha högst {schema['maxItems']} {'post' if schema['maxItems'] == 1 else 'poster'}")
     if isinstance(value, list) and 'items' in schema:
         for i, item in enumerate(value):
             found += schema_errors(item, schema['items'], f'{path}[{i}]', root)
+    return found
+
+
+def watch_problems(event_id, watch, channel_ids):
+    if not isinstance(watch, list):
+        return []
+    found = []
+    swedish = [
+        index for index, video in enumerate(watch)
+        if isinstance(video, dict) and isinstance(video.get('lang'), str)
+        and video['lang'].split('-')[0].lower() == 'sv'
+    ]
+    if swedish and swedish[0] != 0:
+        found.append(f"data/events.json ({event_id}): svenska watch-videon ska ligga först")
+    for index, video in enumerate(watch):
+        if not isinstance(video, dict):
+            continue
+        where = f"data/events.json ({event_id}, watch[{index}])"
+        channel = video.get('channel')
+        if isinstance(channel, str) and channel not in channel_ids:
+            found.append(f"{where}: kanal-id {channel!r} finns inte i data/watch-kanaler.json")
+        url = video.get('url')
+        if isinstance(url, str):
+            try:
+                parts = urlsplit(url)
+            except ValueError:
+                found.append(f'{where}: url ska vara en HTTPS-länk med värdnamn och utan inloggningsuppgifter')
+            else:
+                if parts.scheme != 'https' or not parts.hostname or parts.username is not None \
+                        or parts.password is not None:
+                    found.append(f'{where}: url ska vara en HTTPS-länk med värdnamn och utan inloggningsuppgifter')
+        checked = video.get('checked')
+        if isinstance(checked, str):
+            try:
+                date.fromisoformat(checked)
+            except ValueError:
+                found.append(f'{where}: checked ska vara ett giltigt datum')
     return found
 
 
@@ -268,6 +309,10 @@ for f in (routes_index or {}).get('files', []):
             routes += [(path, r) for r in doc['routes']]
 
 events = load('data/events.json') or {'events': []}
+watch_channels = load('data/watch-kanaler.json')
+watch_channel_list = watch_channels.get('channels') if isinstance(watch_channels, dict) else None
+watch_channel_ids = {channel for channel in watch_channel_list if isinstance(channel, str)} \
+    if isinstance(watch_channel_list, list) else set()
 icons = {}
 for e in events['events']:
     if e.get('image', {}).get('file'):
@@ -327,6 +372,8 @@ for e in events['events']:
     # ligger i, och markören visar bara var området finns. Då är platsen ungefärlig; att punkten ligger i en plats kontrolleras under 8f
     if e.get('scope') == 'wide' and e.get('locationPrecision') not in ('region', 'country'):
         err(f"data/events.json ({e['id']}): scope \"wide\" kräver locationPrecision region eller country (markören visar bara var området finns)")
+    for problem in watch_problems(e['id'], e.get('watch'), watch_channel_ids):
+        err(problem)
     for s in e.get('sources', []) + (e.get('story') or {}).get('sources', []):
         if s not in src_ids:
             err(f"data/events.json ({e['id']}): källan {s} finns inte i sources.json")
@@ -483,6 +530,7 @@ for g in (empires or {}).get('groups', []):
 
 # 8b. JSON Schema (#391): schemana ligger utanför dist/ och används bara vid bygg och kontroll.
 validate_schema_file('data/events.json', events, 'event.schema.json')
+validate_schema_file('data/watch-kanaler.json', watch_channels, 'watch-channels.schema.json')
 validate_schema_file('data/sources.json', sources, 'source.schema.json')
 validate_schema_file('data/empires/index.json', empires or {}, 'empire-index.schema.json')
 validate_schema_file('data/routes/index.json', routes_index or {}, 'routes-index.schema.json')

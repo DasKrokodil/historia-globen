@@ -1,0 +1,12 @@
+{
+  "schema": "historia-globen/watch-channels@1",
+  "channels": [
+    "ur",
+    "svt",
+    "museum",
+    "university",
+    "nasa",
+    "national-archive",
+    "other-education"
+  ]
+}
