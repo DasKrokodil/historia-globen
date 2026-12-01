@@ -5744,6 +5744,19 @@
     {"id": "wp-khafajah", "title": "Khafajah – Wikipedia", "url": "https://en.wikipedia.org/wiki/Khafajah", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
     {"id": "wp-history-of-sport", "title": "History of sport – Wikipedia", "url": "https://en.wikipedia.org/wiki/History_of_sport", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
     {"id": "wp-shulgi", "title": "Shulgi – Wikipedia", "url": "https://en.wikipedia.org/wiki/Shulgi", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
-    {"id": "wp-nippur", "title": "Nippur – Wikipedia", "url": "https://en.wikipedia.org/wiki/Nippur", "license": "CC BY-SA 4.0", "checked": "2026-11-30"}
+    {"id": "wp-nippur", "title": "Nippur – Wikipedia", "url": "https://en.wikipedia.org/wiki/Nippur", "license": "CC BY-SA 4.0", "checked": "2026-11-30"},
+    {"id": "bolliger-ploca-micov-grad", "title": "Bolliger m.fl.: Dendroarchaeology at Lake Ohrid, dateringar av träpålar vid Ploča Mičov Grad", "url": "https://zenodo.org/records/7882159", "license": "CC BY 4.0", "checked": "2026-12-01"},
+    {"id": "holguin-ploca-micov-grad", "title": "Holguin m.fl.: Living by the lake, växtfynd och fyndplatsen Ploča Mičov Grad", "url": "https://eprints.whiterose.ac.uk/id/eprint/225136/", "license": "CC BY 2.5", "checked": "2026-12-01"},
+    {"id": "eu-nordmakedonien-utvidgning", "title": "Europeiska kommissionen: North Macedonia, vägen till EU-medlemskap", "url": "https://enlargement.ec.europa.eu/enlargement-policy/north-macedonia_en", "license": "CC BY 4.0", "checked": "2026-12-01"},
+    {"id": "geonames-skopje", "title": "GeoNames: Skopje", "url": "https://www.geonames.org/785842", "license": "CC BY 4.0", "checked": "2026-12-01"},
+    {"id": "wd-q1261206", "title": "Wikidata: Church of St. Panteleimon", "url": "https://www.wikidata.org/wiki/Q1261206", "license": "CC0", "checked": "2026-12-01"},
+    {"id": "wd-q1267418", "title": "Wikidata: Mustafa Paşa Mosque", "url": "https://www.wikidata.org/wiki/Q1267418", "license": "CC0", "checked": "2026-12-01"},
+    {"id": "wd-q1290184", "title": "Wikidata: Congress of Monastir", "url": "https://www.wikidata.org/wiki/Q1290184", "license": "CC0", "checked": "2026-12-01"},
+    {"id": "wd-q157246", "title": "Wikidata: Bitola", "url": "https://www.wikidata.org/wiki/Q157246", "license": "CC0", "checked": "2026-12-01"},
+    {"id": "wd-q3364519", "title": "Wikidata: Pelister National Park", "url": "https://www.wikidata.org/wiki/Q3364519", "license": "CC0", "checked": "2026-12-01"},
+    {"id": "wd-q578179", "title": "Wikidata: 1963 Skopje earthquake", "url": "https://www.wikidata.org/wiki/Q578179", "license": "CC0", "checked": "2026-12-01"},
+    {"id": "wd-q3329592", "title": "Wikidata: Museum of Contemporary Art Skopje", "url": "https://www.wikidata.org/wiki/Q3329592", "license": "CC0", "checked": "2026-12-01"},
+    {"id": "wd-q3097759", "title": "Wikidata: Skopje Train Station", "url": "https://www.wikidata.org/wiki/Q3097759", "license": "CC0", "checked": "2026-12-01"},
+    {"id": "wd-q1529083", "title": "Wikidata: State University of Tetova", "url": "https://www.wikidata.org/wiki/Q1529083", "license": "CC0", "checked": "2026-12-01"}
   ]
 }
