@@ -2637,7 +2637,7 @@ async function run(browser, vp) {
       if (tour !== tourWant) throw new Error(`från turen: "${tour}", väntat "${tourWant}"`);
       await sp.waitForSelector('#sources-body .src-list a', { timeout: T.load });
       const first = await sp.evaluate(() => {
-        const body = document.getElementById('sources-body'), method = body.querySelector('.src-method');
+        const body = document.getElementById('sources-body'), method = body.querySelector('.src-method:not(.src-news)');
         return { closed: !method.open, sourcesFirst: !!(body.querySelector('.src-list').compareDocumentPosition(method) & Node.DOCUMENT_POSITION_FOLLOWING) };
       });
       if (!first.closed || !first.sourcesFirst) throw new Error(`källorna visas inte före den hopfällda metodtexten: ${JSON.stringify(first)}`);
@@ -3519,8 +3519,8 @@ async function run(browser, vp) {
       await lp.click('#btn-sources');
       // Raden ligger i "Hur vi kontrollerar källor" (details.src-method), som är ihopfälld från början sedan "Visa aktuella källor först" (afd020b):
       // besökaren fäller ut den innan raden syns (#1973)
-      await lp.waitForSelector('#sources-dialog:not([hidden]) .src-method', { timeout: T.step });
-      if (!(await lp.locator('.src-method').evaluate(el => el.open))) await lp.locator('.src-method > summary').click();
+      await lp.waitForSelector('#sources-dialog:not([hidden]) .src-method:not(.src-news)', { timeout: T.step });
+      if (!(await lp.locator('.src-method:not(.src-news)').evaluate(el => el.open))) await lp.locator('.src-method:not(.src-news) > summary').click();
       await lp.waitForSelector('#sources-dialog:not([hidden]) .src-about', { timeout: T.step });
       const about = await lp.evaluate(() => { const p = document.querySelector('#sources-body .src-about'); return { text: p.textContent, links: [...p.querySelectorAll('a')].map(a => a.href), button: !!p.querySelector('[data-open-feedback]') }; });
       if (!/GPL-3\.0/.test(about.text) || !/CC BY 4\.0/.test(about.text)) throw new Error('raden om projektet nämner inte licenserna');
@@ -12673,7 +12673,7 @@ async function run(browser, vp) {
     // Om urvalet (#916): rubriken och de fem styckena finns, och ingen rå textnyckel syns
     const urval = page.locator('.src-urval');
     await urval.waitFor({ state: 'attached', timeout: T.step });
-    if (await page.locator('.src-method').evaluate(el => el.open)) throw new Error('Hur vi kontrollerar källor är öppen från början');
+    if (await page.locator('.src-method:not(.src-news)').evaluate(el => el.open)) throw new Error('Hur vi kontrollerar källor är öppen från början');
     // Raden om projektet (#1575) står sist i avsnittet men är inget stycke om urvalet
     if (await urval.locator('p:not(.src-about)').count() !== 5) throw new Error('Om urvalet har inte fem stycken');
     if (/sources\.urval/.test(await urval.textContent())) throw new Error('Om urvalet visar en rå textnyckel');
