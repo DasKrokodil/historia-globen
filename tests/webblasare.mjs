@@ -6139,6 +6139,47 @@ async function run(browser, vp) {
   // #2514: ett landskap som får platsens karta öppnar den av sig själv när man börjar följa det, och fokusraden har en genväg dit och tillbaka.
   // Sverige (ett land) öppnar ingen vy. En adress (f=place:<id>) öppnar ingen vy heller: länken sätter kameran själv efteråt och kan inte
   // säga att vyn ska vara öppen. På en yta som är för liten (640 × 360, liggande telefon) faller det tillbaka till Platt vy, med besked.
+  await check('platsens karta: rubrik och tidsrad går fria från kartans ruta (#2696)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    const gap = async () => tp.evaluate(() => {
+      const note = document.getElementById('year-segment'), chip = document.getElementById('flat-region');
+      const text = note.getBoundingClientRect(), card = chip.getBoundingClientRect();
+      return { space: card.top - text.bottom, font: parseFloat(getComputedStyle(note).fontSize), top: card.top };
+    });
+    try {
+      // 1280 px återskapar rapportens datorbild, och 400 px är samma smala vy som övriga prov.
+      await tp.setViewportSize({ width: vp.width > 760 ? 1280 : 400, height: vp.height });
+      await tp.goto(`${BASE}#y=1680&f=place:blekinge`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.locator('#focus-bar').waitFor({ state: 'visible', timeout: T.step });
+      if (await tp.locator('#detail').isVisible()) { await tp.locator('#detail [data-close]').click(); await tp.locator('#detail').waitFor({ state: 'hidden' }); }
+      await tp.locator('#focus-region').click();
+      await tp.waitForFunction(() => document.getElementById('flat-view').dataset.region === 'blekinge' && document.getElementById('flat-view').dataset.regionSharp, null, { timeout: T.step * 2 });
+      await regionSettled(tp);
+      let measured = await gap();
+      if (measured.space < measured.font) throw new Error(`för tätt mellan tidsraden och rutans kant: ${JSON.stringify(measured)}`);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-2696-efter.png`) });
+      if (vp.width > 760) {
+        // Radbruten gränssnittstext ska också få plats, som tidsraden i #2695.
+        const original = await tp.locator('#year-segment').boundingBox();
+        const wrapStyle = await tp.addStyleTag({ content: '#year-segment { max-width: 160px !important; }' });
+        await tp.evaluate(() => dispatchEvent(new Event('resize')));
+        await tp.waitForFunction(() => {
+          const note = document.getElementById('year-segment');
+          return document.getElementById('flat-region').getBoundingClientRect().top - note.getBoundingClientRect().bottom >= parseFloat(getComputedStyle(note).fontSize);
+        }, null, { timeout: T.step });
+        measured = await gap();
+        if ((await tp.locator('#year-segment').boundingBox()).height <= original.height) throw new Error('testtexten radbröts inte');
+        await wrapStyle.evaluate(el => el.remove());
+        await tp.evaluate(() => dispatchEvent(new Event('resize')));
+      }
+      await tp.locator('#flat-region-back').click();
+      await tp.waitForFunction(() => !document.getElementById('app').classList.contains('region-view'), null, { timeout: T.step });
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `mellanrum ${Math.round(measured.space)} px, relativt textens storlek; lång text och återgång`;
+    } finally { await tctx.close(); }
+  });
   await check('landskap öppnar platsens karta av sig själva, genvägen i fokusraden tar dit och tillbaka, och Sverige och adressen öppnar ingen vy (#2514)', async () => {
     const sv = JSON.parse(fs.readFileSync(new URL('../data/ui/sv.json', import.meta.url), 'utf8'));
     const { tp, tctx, errs } = await touchPage(vp);
