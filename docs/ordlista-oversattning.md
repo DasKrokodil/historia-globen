@@ -275,6 +275,16 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Bamanariket (Ségou) | Ségou Empire | Bamana-Reich (Ségou) | Imperio bambara (Ségou) | Empire bambara (Ségou) | 2026-12-02: Cliopatria/WD Q762084; de också Bambara-Reich, fr också Empire bambara de Ségou (inte kontrollerat) |
 | Massinariket (Hamdullahi) | Massina Empire | Massina-Reich (Hamdullahi) | Imperio de Masina (Hamdullahi) | Empire du Macina (Hamdullahi) | 2026-12-02: Cliopatria/WD Q635394; de också Macina-Reich |
 | Majeerteensultanatet | Majeerteen Sultanate | Sultanat der Majeerteen | Sultanato de Majeerteen | Sultanat des Majeerteen | 2026-12-02: Cliopatria/WD Q2257830 |
+| Krimkhanatet | Crimean Khanate | Krim-Khanat | Kanato de Crimea | Khanat de Crimée | 2026-12-02: Cliopatria/WD Q160440; namn granskade av sprak-xx |
+| Första Toungooriket | First Toungoo Empire | Erstes Toungoo-Reich | Primer Imperio Toungoo | Premier Empire Toungoo | 2026-12-02: Cliopatria; fr och de inte jämförda med fr/de-Wikipedia |
+| Lan Xang | Lan Xang | Lan Xang | Lan Xang | Lan Xang | 2026-12-02: Cliopatria/WD Q853477 |
+| Zanddynastin | Zand dynasty | Zand-Dynastie | Dinastía Zand | Dynastie Zand | 2026-12-02: Cliopatria |
+| Afsharidernas Iran | Afsharid Iran | Afschariden | Irán afsárida | Iran afcharide | 2026-12-02: Cliopatria; de-namnet är ett antagande, kontrollera mot de.wikipedia |
+| Sur-riket | Sur Empire | Sur-Reich | Imperio Sur | Empire Sur | 2026-12-02: Cliopatria/WD Q373650 |
+| Bijapursultanatet | Bijapur Sultanate | Sultanat Bijapur | Sultanato de Bijapur | Sultanat de Bijapur | 2026-12-02: Cliopatria/WD Q83821 |
+| Golcondasultanatet | Golconda Sultanate | Sultanat Golkonda | Sultanato de Golconda | Sultanat de Golconda | 2026-12-02: Cliopatria/WD Q1148042 |
+| Kungariket Gorkha | Gorkha Kingdom | Königreich Gorkha | Reino de Gorkha | Royaume de Gorkha | 2026-12-02: Cliopatria/WD Q3332217 |
+| Konbaungdynastin | Konbaung dynasty | Konbaung-Dynastie | Dinastía Konbaung | Dynastie Konbaung | 2026-12-02: Cliopatria/WD Q1062422 |
 
 Personnamnen i rutorna Om kartan följer engelska Wikipedia och är inte kontrollerade mot målspråkens Wikipedia, utom de tyska *Raschiden* (de.wikipedia "Āl Raschīd") och den franska *Al Rachid* (fr.wikipedia "Émirat de Haïl"). Patronymen skrivs *ibn* på svenska och tyska, *bin* på engelska och spanska och *ben* på franska. Huvudstaden skrivs *Hail* (sv, en, de, es) och *Haïl* (fr).
 
