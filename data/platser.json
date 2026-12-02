@@ -12403,16 +12403,32 @@
    ],
    "sources": [
     "natural-earth-countries",
-    "snl-new-zealands-historie"
+    "snl-new-zealands-historie",
+    "cliopatria",
+    "natural-earth-ortnamn"
    ],
    "review": "source-checked",
    "introNotes": {
-    "sv": "Följ Aotearoa/Nya Zeeland i tidsordning: händelserna på globen som ligger inom dagens gräns, från maoriernas ankomst till nutiden.",
-    "en": "Follow Aotearoa/New Zealand in order of time: the events on the globe that lie within today’s border, from the arrival of the Māori to the present.",
-    "de": "Verfolgen Sie Aotearoa/Neuseeland in zeitlicher Reihenfolge: die Ereignisse auf dem Globus innerhalb der heutigen Grenze, von der Ankunft der Māori bis zur Gegenwart.",
-    "es": "Siga Aotearoa/Nueva Zelanda en orden cronológico: los acontecimientos del globo situados dentro de la frontera actual, desde la llegada de los maoríes hasta hoy.",
-    "fr": "Suivez Aotearoa/la Nouvelle-Zélande dans l’ordre chronologique : les événements du globe situés à l’intérieur de la frontière actuelle, de l’arrivée des Maoris à nos jours."
-   }
+    "sv": "Följ Aotearoa/Nya Zeeland i tidsordning: händelserna på globen som ligger inom dagens gräns, från maoriernas ankomst till nutiden.\nRikeslistan följer Wellington. Det första året anger när kartans rikespolygon börjar täcka punkten. Händelserna på kortet går längre tillbaka.",
+    "en": "Follow Aotearoa/New Zealand in order of time: the events on the globe that lie within today’s border, from the arrival of the Māori to the present.\nThe list of realms follows Wellington. The first year marks the point when a realm on the map begins to cover that location. The events on the card reach further back.",
+    "de": "Verfolgen Sie Aotearoa/Neuseeland in zeitlicher Reihenfolge: die Ereignisse auf dem Globus innerhalb der heutigen Grenze, von der Ankunft der Māori bis zur Gegenwart.\nDie Liste der Reiche folgt Wellington. Das erste Jahr gibt an, ab wann ein Reich auf der Karte diesen Ort umfasst. Die Ereignisse auf der Karte reichen weiter zurück.",
+    "es": "Siga Aotearoa/Nueva Zelanda en orden cronológico: los acontecimientos del globo situados dentro de la frontera actual, desde la llegada de los maoríes hasta hoy.\nLa lista de reinos toma Wellington como referencia. El primer año indica cuándo un reino del mapa empieza a abarcar ese lugar. La ficha incluye acontecimientos anteriores.",
+    "fr": "Suivez Aotearoa/la Nouvelle-Zélande dans l’ordre chronologique : les événements du globe situés à l’intérieur de la frontière actuelle, de l’arrivée des Maoris à nos jours.\nLa liste des empires prend Wellington comme point de référence. La première année indique à partir de quand un empire de la carte couvre ce lieu. La fiche présente aussi des événements antérieurs."
+   },
+   "periods": [
+    {
+     "empire": "brittiska-imperiet",
+     "polity": "brittiska-imperiet",
+     "from": 1853,
+     "to": 1947
+    },
+    {
+     "empire": "nya-zeeland",
+     "polity": "nya-zeeland",
+     "from": 1948,
+     "to": 2024
+    }
+   ]
   },
   {
    "id": "sverige",
