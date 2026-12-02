@@ -93,6 +93,8 @@ export function createRender(app) {
     const fade = Math.min(1, Math.max(0, (mag - 5) / 5)); // 0 vid mag 5 (zoom ca 2,3), 1 vid max
     return [Math.round(scale * 20) / 20, Math.round((1 - 0.5 * fade) * 20) / 20];
   }
+  // Platt karta (#2572): rikesnamn, medaljer och händelsernas sken räknas i skärmpixlar och följer därför kartans skala. 0 = globen
+  const flatPx = () => ($('flat-view').hidden ? 0 : flatMap.scale);
   let nameTimer = 0;
   const syncNameScale = () => {
     clearTimeout(nameTimer);
@@ -101,6 +103,7 @@ export function createRender(app) {
       const l = state.labels;
       // Ny zoomnivå (#358) ändrar vilka rikesnamn och medaljer som får plats
       if (l.scale !== sc || l.alpha !== al || l.religionNames !== religionNames() || l.empireNames !== empireNames() || l.modernFlags !== modernFlags() || l.placeHints !== placeHints() || (placeLine(l) && Math.abs(Math.log(l.placePx / placePx())) > 0.12)
+        || (!l.flatPx !== !flatPx() || (l.flatPx && Math.abs(Math.log(l.flatPx / flatPx())) > 0.12))
         || areas.view.level !== zoomLevel(pxPerImg(globe, flatMap))) refresh();
     }, 150);
   };
@@ -116,6 +119,8 @@ export function createRender(app) {
   globe.detail.setLayers((ctx, W, H, drawFaded) => registry.draw(ctx, W, H, state, drawFaded, globeView()));
   // Regionvyns skarpa karta i Platt vy (#1641): bara lagren som räknar i skärmpixlar (`region` i posten), unit = bildpunkter per skärmpixel
   flatMap.setRegionLayers((ctx, W, H, drawFaded, unit) => registry.draw(ctx, W, H, state, drawFaded, { region: true, unit }));
+  // Den skarpa kartan vid inzoomning i Platt karta (#2572): alla lager, i skärmens upplösning, unit = bildpunkter per skärmpixel
+  flatMap.setSharpLayers((ctx, W, H, drawFaded, unit) => registry.draw(ctx, W, H, state, drawFaded, { sharp: true, unit }));
   let overlayRaf = 0;
   function drawOverlay() {
     cancelAnimationFrame(overlayRaf); overlayRaf = 0;
@@ -143,7 +148,7 @@ export function createRender(app) {
     const focus = state.focus;
     // Namn och symboler på lagerbilden efter zoom och vy (#154, #271, #301)
     const [scale, alpha] = nameStyle();
-    state.labels = { scale, alpha, religionNames: religionNames(), empireNames: empireNames(), modernFlags: modernFlags(), placeHints: placeHints(), placePx: placePx() };
+    state.labels = { scale, alpha, religionNames: religionNames(), empireNames: empireNames(), modernFlags: modernFlags(), placeHints: placeHints(), placePx: placePx(), flatPx: flatPx() };
     if (state.labels.placeHints) app.places.ensure(); // platsernas gränser (165 kB) laddas först när man har zoomat in
     // I fokusläget för korta krig är året ett decimaltal (#204). Händelser och krig får då sina
     // datum ur edtf (span), medan riken, religioner och fun facts får det hela året som förut.

@@ -21,6 +21,12 @@
 // grad i öst–väst ritas cos(mittbredden) gånger så bred (`kx`), så att platsen får sin form på marken. Den skarpa bilden
 // ritas om när vyn har stått still en stund (SHARP_DELAY); under tiden flyttas och skalas den förra.
 //
+// Skarp karta vid inzoomning (#2572): samma teknik som regionvyn används också i vanlig Platt karta så snart 4096-bilden skulle
+// förstoras (SHARP_FROM enhetspixlar per bildpixel): grundkartan och alla lager ritas för det som syns, i skärmens upplösning
+// (`setSharpLayers`, registry.draw med view.sharp). Lagren räknar då sina mått som på 4096-bilden (bara skarpare), utom rikenas
+// gränser, namn och medaljer och händelsernas sken, som har tak i skärmpixlar (view.unit). Under tiden den skarpa kartan ritas
+// om ligger 4096-bilden under, så att inget blir tomt när man panorerar.
+//
 // Regionvyns markörer (#1642): i stället för medaljerna får platsens händelser numrerade markörer (numret är raden i listan
 // "Händelser på platsen"), brickan "Hela Skåne" och högar som fälls ut, och ortnamnen ritas för orientering (js/ui/region-marks.js).
 import { regionFrame } from '../region-frame.js';
@@ -41,6 +47,10 @@ const SHARP_DELAY = 120; // ms efter sista rörelsen innan regionvyns skarpa kar
 // Hur långt man kan zooma ut och in i regionvyn, räknat från ramen. Längre in stämmer varken kantlinjen (platsens gräns i datan)
 // eller 1:10m-kusten med varandra
 const REGION_ZOOM_OUT = 2.5, REGION_ZOOM_IN = 3;
+// Skarp karta i vanlig Platt karta (#2572) när en bildpixel i 4096-bilden blir minst så många enhetspixlar på skärmen
+const SHARP_FROM = 1.05;
+// Från så många skärmpixlar per bildpixel hämtas den finare kusten (1:10m, cirka 5 MB) för den skarpa kartan
+const FINE_FROM = 2.5;
 
 export class FlatMap {
   constructor({ root, box, canvas, labels, zoomIn, zoomOut, reset, sources, base, onToggle, onSelect, labelText, fillLabel }) {
@@ -62,6 +72,7 @@ export class FlatMap {
     this.kx = 1;          // öst–västskalan: cos(mittbredden) i regionvyn (#1641), tonad cos(mittbredden) vid inzoomning (#2573), annars 1
     this._region = null;  // regionvyn: { id, bounds, free, fitScale, moved } (#1641); moved: man har panorerat eller zoomat själv
     this._regionLayers = null; // (ctx, W, H, drawFaded, unit) ritar lagren i regionvyns skarpa karta
+    this._sharpLayers = null;  // (ctx, W, H, drawFaded, unit) ritar alla lager i den skarpa kartan vid inzoomning (#2572)
     this._sharp = null;   // regionvyns skarpa karta som den senast ritades: { canvas, X0, Y0, sx, sy, w, h, dpr, dirty }
     this._sharpTimer = 0;
     this.onRegion = null; // (id eller null, förra id, { quiet }) när regionvyn börjar eller slutar (controllers/region.js)
@@ -348,9 +359,15 @@ export class FlatMap {
   /** Lagren i regionvyns skarpa karta: (ctx, W, H, drawFaded, unit), unit = bildpunkter per skärmpixel (render.js). */
   setRegionLayers(fn) { this._regionLayers = fn; }
 
-  /** Lagren eller grundkartan har ändrats (nytt år, nya val, finare kust): regionvyns skarpa karta ritas om när det blir stilla. */
+  /** Alla lager i den skarpa kartan vid inzoomning (#2572): (ctx, W, H, drawFaded, unit), samma anrop som setRegionLayers. */
+  setSharpLayers(fn) { this._sharpLayers = fn; }
+
+  /** Ritas kartan skarpt just nu: i regionvyn, och i vanlig Platt karta när 4096-bilden skulle förstoras (#2572). */
+  get sharp() { return !!this._region || (!!this._sharpLayers && this.scale * this.dpr >= SHARP_FROM); }
+
+  /** Lagren eller grundkartan har ändrats (nytt år, nya val, finare kust): den skarpa kartan ritas om när det blir stilla. */
   regionLayersChanged() {
-    if (!this._region || !this._sharp) return;
+    if (!this._sharp) return;
     this._sharp.dirty = true;
     this._scheduleSharp();
   }
@@ -425,10 +442,11 @@ export class FlatMap {
     this._sharpTimer = setTimeout(() => this._paintSharp(), SHARP_DELAY);
   }
 
-  /** Ritar regionvyns skarpa karta för vyn just nu: grundkartan och lagren i skärmens upplösning. */
+  /** Ritar den skarpa kartan för vyn just nu (regionvyn eller inzoomad Platt karta): grundkartan och lagren i skärmens upplösning. */
   _paintSharp() {
     this._sharpTimer = 0;
-    if (!this._region || this.hidden || !this.w || !this.h) return;
+    if (!this.sharp || this.hidden || !this.w || !this.h) return;
+    const t0 = performance.now(), region = !!this._region;
     const dpr = this.dpr, sx = this.sx, sy = this.scale;
     const X0 = this.cx - this.w / 2 / sx, Y0 = this.cy - this.h / 2 / sy;
     const c = this._sharp?.canvas ?? document.createElement('canvas');
@@ -452,30 +470,44 @@ export class FlatMap {
       g.save();
       g.setTransform(1, 0, 0, 1, left, top);
       // Linjerna i grundkartan i skärmpixlar, som i globens skarpa utsnitt
-      this.base?.(g, W, H, { grid: dpr, equator: 1.4 * dpr, coast: 1.3 * dpr });
-      this._regionLayers?.(g, W, H, drawFaded, dpr);
+      this.base?.(g, W, H, { grid: dpr, equator: 1.4 * dpr, coast: 1.3 * dpr, fine: region || sy >= FINE_FROM });
+      (region ? this._regionLayers : this._sharpLayers)?.(g, W, H, drawFaded, dpr);
       g.restore();
     }
-    this._sharp = { canvas: c, X0, Y0, sx, sy, w: this.w, h: this.h, dpr, dirty: false };
-    this.root.dataset.regionSharp = `${c.width}x${c.height}`;
-    this.root.dataset.regionPaints = String(++this._paints);
+    this._sharp = { canvas: c, X0, Y0, sx, sy, w: this.w, h: this.h, dpr, dirty: false, region };
+    const size = `${c.width}x${c.height}`;
+    if (region) {
+      this.root.dataset.regionSharp = size;
+      this.root.dataset.regionPaints = String(++this._paints);
+    } else {
+      // Renderingsstatus (#2572): den skarpa kartans storlek och hur länge den tog att rita
+      this.root.dataset.flatSharp = size;
+      this.root.dataset.flatSharpMs = String(Math.round(performance.now() - t0));
+    }
     this.draw();
   }
 
-  /** Regionvyn: den skarpa kartan, flyttad och skalad till vyn om den ritades för en annan; annars ritas den om strax. */
-  _renderRegion(ctx) {
+  /** Den skarpa kartan, flyttad och skalad till vyn om den ritades för en annan, och omritad när det blir stilla. under ritas först
+   *  (4096-bilden i vanlig Platt karta), så att en kant som den förra skarpa kartan inte täcker inte blir tom. */
+  _drawSharp(ctx, under) {
     const dpr = this.dpr, sx = this.sx, sy = this.scale;
     const X0 = this.cx - this.w / 2 / sx, Y0 = this.cy - this.h / 2 / sy;
-    const r = this._sharp;
+    const r = this._sharp?.region === !!this._region ? this._sharp : null;
+    if (!r || r.dirty || r.sx !== sx || r.sy !== sy || r.X0 !== X0 || r.Y0 !== Y0) under();
     if (r) {
       const dxImg = ((r.X0 - X0 + IMG_W / 2) % IMG_W + IMG_W) % IMG_W - IMG_W / 2; // närmaste varvet
       ctx.drawImage(r.canvas, dxImg * sx * dpr, (r.Y0 - Y0) * sy * dpr, r.canvas.width / r.sx * sx, r.canvas.height / r.sy * sy);
-    } else {
-      this._blit(ctx, this.sources().slice(0, 1)); // tills den skarpa kartan finns: bara grundkartan, uppförstorad
     }
     const same = r && !r.dirty && r.w === this.w && r.h === this.h && r.dpr === dpr && Math.abs(r.sx / sx - 1) < 1e-6 && Math.abs(r.sy / sy - 1) < 1e-6
       && Math.abs((r.X0 - X0) * sx) < 0.25 && Math.abs((r.Y0 - Y0) * sy) < 0.25;
     if (!same && !this._sharpTimer) this._scheduleSharp();
+  }
+
+  /** Regionvyn: den skarpa kartan, flyttad och skalad till vyn om den ritades för en annan; annars ritas den om strax. */
+  _renderRegion(ctx) {
+    const sx = this.sx, sy = this.scale;
+    // Tills den skarpa kartan finns: bara grundkartan, uppförstorad
+    this._drawSharp(ctx, () => { if (!this._sharp) this._blit(ctx, this.sources().slice(0, 1)); });
     // Renderingsstatus för webbläsartestet: platsens ruta på skärmen och skärmpixlar per grad
     const b = this._region.bounds, a = this._toScreen(b.north, b.west, this.w);
     const z = { x: a.x + (b.east - b.west) / 360 * IMG_W * sx, y: this._toScreen(b.south, b.west).y };
@@ -536,7 +568,12 @@ export class FlatMap {
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     if (this._region) this._renderRegion(ctx);
-    else this._blit(ctx, this.sources());
+    else if (this.sharp) this._drawSharp(ctx, () => this._blit(ctx, this.sources())); // inzoomat: skarpt (#2572)
+    else {
+      if (this._sharp) { clearTimeout(this._sharpTimer); this._sharpTimer = 0; this._sharp = null; } // utzoomat räcker 4096-bilden
+      delete this.root.dataset.flatSharp;
+      this._blit(ctx, this.sources());
+    }
     // Markörerna ritas ovanpå, i CSS-pixlar (lagret ovanpå kartan, #313)
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     this._renderArcs(ctx);
@@ -668,7 +705,8 @@ export class FlatMap {
     const named = singles.filter(it => labeled?.has(it.e.id));
     const seen = new Set();
     // Rikesnamnen ritas inte i regionvyn (#1641): där finns inget att vika för
-    const soft = this._region ? [] : empireBlocks(this.obstacles, (lat, lon) => this._toScreen(lat, lon, this.w), 2 * s);
+    // Rutorna är i kartbildens grundmått; i öst–väst gäller kartans öst–västskala kx (#2573)
+    const soft = this._region ? [] : empireBlocks(this.obstacles.map(b => ({ ...b, hw: b.hw * this.kx })), (lat, lon) => this._toScreen(lat, lon, this.w), 2 * s);
     // Pågående krig får lägga sin etikett över rikesnamn när inget annat ryms (#1022), som på globen
     const placed = placeLabels(named, { W: this.w, H: this.h, hoverId, markers, badges, soft, priority: it => it.e.kind === 'war' && it.u?.info?.when === 'now', text: this.labelText, pxOf: e => pxOf.get(e.id) });
     for (const { e, text, x, y } of placed) {
