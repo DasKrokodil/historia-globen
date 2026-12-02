@@ -1039,5 +1039,6 @@
   "sources.spacePlace": "Platsen på månen: {name} ({title})",
   "sources.moonMap": "Månkartan i månvyn",
   "space.eventWhen": "Händelsen: {when}",
-  "jump.onThisDay": "Idag i historien – {date}: {count} händelser"
+  "jump.onThisDay": "Idag i historien – {date}: {count} händelser",
+  "news.title": "Nytt på sidan"
 }

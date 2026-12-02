@@ -162,6 +162,8 @@ Bara pull requests mot `production` får dessutom kontrollen **"Release kommer f
 
 `.github/workflows/release.yml`, **Skapa release**, körs för hand från grenen `production` (Actions → Skapa release → Run workflow, "Use workflow from: production", versionsnummer `vX.Y.Z`). Den bygger och validerar `production`, kontrollerar att numret har rätt form och inte redan finns, kontrollerar med `scripts/production-i-main.sh` att `production` bara innehåller det som finns i `main`, och skapar sedan taggen och en GitHub Release med automatiska anteckningar. Den ändrar inget innehåll i `production` och publicerar inget; publiceringen har redan skett när release-PR:en slogs ihop.
 
+Besökarnas ändringslogg under Om källorna skrivs i release-PR:en: lägg 3–6 punkter på alla fem språk i `data/nytt.json`, bara om det som faktiskt ingår. Se [Nytt på sidan](nytt-pa-sidan.md) för format och kontroller (#553).
+
 ### Kontroll efter publicering (#400)
 
 `.github/workflows/production-check.yml`, **Kontrollera produktionen**, anropas automatiskt när **Skapa release** är klar och kan även köras för hand under Actions. Jobbet läser bara `https://historiagloben.se` och ändrar ingenting. Det
