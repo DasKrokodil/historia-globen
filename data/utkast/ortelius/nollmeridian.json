@@ -1,0 +1,8 @@
+{
+ "om": "Kartans nollmeridian, uppmätt på kartans egna längdgradstal (förstudie #249). Kartans längd = Greenwichlängd + forskjutning_grader. Kartans mittmeridian är den raka, lodräta linjen vid x = 1914,9 i tumnageln (3840 px bred). Talen längs 70° S står direkt väster om den punkt där deras meridian korsar parallellen: ... 340, 350, 360 | 10, 20, 30 ... Mittmeridianen är alltså kartans 360/0. På kartan går den genom de östligaste öarna i Azorerna och i Kap Verde-öarna. Enligt Natural Earth 1:10m ligger Azorernas två östligaste öar på 25,9–25,0° V och Kap Verde-öarnas östra öar på 23,3–22,7° V. Förskjutningen sätts till mitten av spannet, 24,5°, med osäkerheten ±1,5°.",
+ "forskjutning_grader": 24.5,
+ "osakerhet_grader": 1.5,
+ "kartans_vastkant_kartlon": -180,
+ "kartlon": "längd räknad från kartans mittmeridian, öster positiv: kartans tal 10–180 blir 10–180, talen 190–350 blir -170 till -10",
+ "bild": "tumnageln 3840 × 2615 px av Commons-filen OrteliusWorldMap1570.jpg (originalet 5816 × 3961); pixel i originalet = pixel i tumnageln × 5816/3840"
+}

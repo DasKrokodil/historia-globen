@@ -1,0 +1,124 @@
+{
+ "om": "Dagens koordinater för kustpunkterna, beräknade som ytterpunkter ur data/land-10m.json (Natural Earth 1:10m land via world-atlas 2.0.2, public domain; källpost natural-earth). Upplösningen i filen är 0,1 pixel av 4096, cirka 0,01 grad. Förstudie #249, läses inte av appen.",
+ "punkter": [
+  {
+   "id": "afrika-syd",
+   "namn": "Afrikas sydspets (Kap Agulhas; Ortelius: C. de bona Speranza)",
+   "lon": 20.013,
+   "lat": -34.822,
+   "ytterpunkt": "minlat"
+  },
+  {
+   "id": "afrika-vast",
+   "namn": "Afrikas västspets (Kap Verde-halvön)",
+   "lon": -17.534,
+   "lat": 14.757,
+   "ytterpunkt": "minlon"
+  },
+  {
+   "id": "afrika-ost",
+   "namn": "Afrikas horn, östspetsen (Ras Hafun)",
+   "lon": 51.416,
+   "lat": 10.45,
+   "ytterpunkt": "maxlon"
+  },
+  {
+   "id": "iberien-syd",
+   "namn": "Europas sydspets vid Gibraltarsundet (Tarifa)",
+   "lon": -5.607,
+   "lat": 36.009,
+   "ytterpunkt": "minlat"
+  },
+  {
+   "id": "iberien-vast",
+   "namn": "Europas västspets (Cabo da Roca)",
+   "lon": -9.501,
+   "lat": 38.786,
+   "ytterpunkt": "minlon"
+  },
+  {
+   "id": "italien-syd",
+   "namn": "Italiens tå (Kalabriens sydspets)",
+   "lon": 15.996,
+   "lat": 37.916,
+   "ytterpunkt": "minlat"
+  },
+  {
+   "id": "jylland-nord",
+   "namn": "Jyllands nordspets (Skagen)",
+   "lon": 10.564,
+   "lat": 57.753,
+   "ytterpunkt": "maxlat"
+  },
+  {
+   "id": "arabien-ost",
+   "namn": "Arabiens östspets (Ras al-Hadd)",
+   "lon": 59.845,
+   "lat": 22.447,
+   "ytterpunkt": "maxlon"
+  },
+  {
+   "id": "indien-syd",
+   "namn": "Indiens sydspets (Kanyakumari)",
+   "lon": 77.511,
+   "lat": 8.077,
+   "ytterpunkt": "minlat"
+  },
+  {
+   "id": "malacka-syd",
+   "namn": "Malackahalvöns sydspets",
+   "lon": 103.518,
+   "lat": 1.274,
+   "ytterpunkt": "minlat"
+  },
+  {
+   "id": "sri-lanka-syd",
+   "namn": "Sri Lankas sydspets",
+   "lon": 80.604,
+   "lat": 5.924,
+   "ytterpunkt": "minlat"
+  },
+  {
+   "id": "madagaskar-syd",
+   "namn": "Madagaskars sydspets",
+   "lon": 45.167,
+   "lat": -25.603,
+   "ytterpunkt": "minlat"
+  },
+  {
+   "id": "florida-syd",
+   "namn": "Floridahalvöns sydspets (fastlandet)",
+   "lon": -81.088,
+   "lat": 25.119,
+   "ytterpunkt": "minlat"
+  },
+  {
+   "id": "baja-syd",
+   "namn": "Kaliforniska halvöns sydspets",
+   "lon": -109.934,
+   "lat": 22.869,
+   "ytterpunkt": "minlat"
+  },
+  {
+   "id": "brasilien-ost",
+   "namn": "Sydamerikas östspets (Brasilien)",
+   "lon": -34.796,
+   "lat": -7.163,
+   "ytterpunkt": "maxlon"
+  },
+  {
+   "id": "sydamerika-syd",
+   "namn": "Sydamerikas fastlands sydspets vid Magellans sund",
+   "lon": -71.288,
+   "lat": -53.886,
+   "ytterpunkt": "minlat"
+  },
+  {
+   "id": "gronland-syd",
+   "namn": "Grönlands sydspets (huvudön)",
+   "lon": -44.596,
+   "lat": 59.985,
+   "ytterpunkt": "minlat"
+  }
+ ]
+}
