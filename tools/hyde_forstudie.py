@@ -5,7 +5,9 @@ Skriptet laddar INTE ner hela datamängden (5,3 GB zip, 77,8 GB uppackad). Det l
 zip-filernas centralkatalog med HTTP Range-anrop och hämtar bara de poster som behövs:
 odlad mark (cropland), bete (grazing) och dess två delar (pasture, rangeland) för sju
 grova tidssteg. Allt nedladdat hamnar i en arbetskatalog UTANFÖR repot (standard
-/tmp/hyde-ra/). Bara standardbiblioteket, numpy och pillow används.
+/tmp/hyde-ra/). Bara standardbiblioteket, numpy och pillow används. Posterna är packade med
+Deflate64; skriptet har en egen uppackare (CRC32-kontrollerad). Reserv om den krånglar: packa
+upp enskilda filer ur en nedladdad zip med 7z eller bsdtar. Fil-id:n gäller DANS version 2.0.
 
 Steg:
   python3 -I tools/hyde_forstudie.py lista   [--arbete /tmp/hyde-ra]
