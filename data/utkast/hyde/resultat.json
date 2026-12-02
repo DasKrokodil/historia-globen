@@ -1,0 +1,540 @@
+{
+ "kalla": "HYDE 3.2.1 baseline, Klein Goldewijk m.fl. 2017, DANS 10.17026/DANS-25G-GEZ3",
+ "enhet_indata": "km2 per ruta (5 bågminuter), enligt readme_release_HYDE3.2.1.txt",
+ "andel": "summa km2 i 0,5°-rutan / rutans totala yta (garea_cr.asc)",
+ "klassgranser_andel": [
+  0.01,
+  0.05,
+  0.2,
+  0.5
+ ],
+ "global_yta_km2_garea": 135189324.32998002,
+ "global_max_landyta_km2": 129930555.18807402,
+ "steg": [
+  {
+   "steg": "8000BC",
+   "hyde_ar": -8000,
+   "cropland_Mha": 0.0,
+   "cropland_rutor_per_klass_05": [
+    259200,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cropland_max_andel_05": 0.002,
+   "grazing_Mha": 1.0,
+   "grazing_rutor_per_klass_05": [
+    259072,
+    128,
+    0,
+    0,
+    0
+   ],
+   "grazing_max_andel_05": 0.04,
+   "pasture_Mha": 0.0,
+   "rangeland_Mha": 0.7,
+   "cropland_Mha_hyde_txt_total": 0.0,
+   "grazing_Mha_hyde_txt_total": 1.0,
+   "pasture_Mha_hyde_txt_total": 0.0,
+   "rangeland_Mha_hyde_txt_total": 0.7
+  },
+  {
+   "steg": "4000BC",
+   "hyde_ar": -4000,
+   "cropland_Mha": 20.6,
+   "cropland_rutor_per_klass_05": [
+    257611,
+    1249,
+    285,
+    52,
+    3
+   ],
+   "cropland_max_andel_05": 0.575,
+   "grazing_Mha": 41.4,
+   "grazing_rutor_per_klass_05": [
+    254183,
+    4819,
+    198,
+    0,
+    0
+   ],
+   "grazing_max_andel_05": 0.109,
+   "pasture_Mha": 0.1,
+   "rangeland_Mha": 33.4,
+   "cropland_Mha_hyde_txt_total": 20.6,
+   "grazing_Mha_hyde_txt_total": 41.4,
+   "pasture_Mha_hyde_txt_total": 0.1,
+   "rangeland_Mha_hyde_txt_total": 33.4
+  },
+  {
+   "steg": "0AD",
+   "hyde_ar": 0,
+   "cropland_Mha": 145.1,
+   "cropland_rutor_per_klass_05": [
+    252635,
+    3495,
+    2289,
+    622,
+    159
+   ],
+   "cropland_max_andel_05": 0.936,
+   "grazing_Mha": 198.8,
+   "grazing_rutor_per_klass_05": [
+    245942,
+    8288,
+    4469,
+    501,
+    0
+   ],
+   "grazing_max_andel_05": 0.427,
+   "pasture_Mha": 17.5,
+   "rangeland_Mha": 147.5,
+   "cropland_Mha_hyde_txt_total": 145.1,
+   "grazing_Mha_hyde_txt_total": 198.8,
+   "pasture_Mha_hyde_txt_total": 17.5,
+   "rangeland_Mha_hyde_txt_total": 147.5
+  },
+  {
+   "steg": "1000AD",
+   "hyde_ar": 1000,
+   "cropland_Mha": 161.5,
+   "cropland_rutor_per_klass_05": [
+    249949,
+    5386,
+    3144,
+    683,
+    38
+   ],
+   "cropland_max_andel_05": 0.733,
+   "grazing_Mha": 365.6,
+   "grazing_rutor_per_klass_05": [
+    243075,
+    8124,
+    6007,
+    1960,
+    34
+   ],
+   "grazing_max_andel_05": 0.64,
+   "pasture_Mha": 55.1,
+   "rangeland_Mha": 253.0,
+   "cropland_Mha_hyde_txt_total": 161.5,
+   "grazing_Mha_hyde_txt_total": 365.6,
+   "pasture_Mha_hyde_txt_total": 55.1,
+   "rangeland_Mha_hyde_txt_total": 253.0
+  },
+  {
+   "steg": "1500AD",
+   "hyde_ar": 1500,
+   "cropland_Mha": 255.8,
+   "cropland_rutor_per_klass_05": [
+    247743,
+    6223,
+    3696,
+    1287,
+    251
+   ],
+   "cropland_max_andel_05": 0.937,
+   "grazing_Mha": 515.4,
+   "grazing_rutor_per_klass_05": [
+    239769,
+    7583,
+    9038,
+    2502,
+    308
+   ],
+   "grazing_max_andel_05": 0.857,
+   "pasture_Mha": 105.3,
+   "rangeland_Mha": 344.5,
+   "cropland_Mha_hyde_txt_total": 255.8,
+   "grazing_Mha_hyde_txt_total": 515.4,
+   "pasture_Mha_hyde_txt_total": 105.3,
+   "rangeland_Mha_hyde_txt_total": 344.5
+  },
+  {
+   "steg": "1800AD",
+   "hyde_ar": 1800,
+   "cropland_Mha": 428.8,
+   "cropland_rutor_per_klass_05": [
+    243005,
+    7390,
+    5917,
+    2509,
+    379
+   ],
+   "cropland_max_andel_05": 0.993,
+   "grazing_Mha": 914.9,
+   "grazing_rutor_per_klass_05": [
+    232046,
+    8805,
+    11639,
+    6326,
+    384
+   ],
+   "grazing_max_andel_05": 0.754,
+   "pasture_Mha": 188.5,
+   "rangeland_Mha": 624.7,
+   "cropland_Mha_hyde_txt_total": 428.8,
+   "grazing_Mha_hyde_txt_total": 914.9,
+   "pasture_Mha_hyde_txt_total": 188.5,
+   "rangeland_Mha_hyde_txt_total": 624.7
+  },
+  {
+   "steg": "2000AD",
+   "hyde_ar": 2000,
+   "cropland_Mha": 1531.2,
+   "cropland_rutor_per_klass_05": [
+    230274,
+    7393,
+    9665,
+    7732,
+    4136
+   ],
+   "cropland_max_andel_05": 0.994,
+   "grazing_Mha": 3322.7,
+   "grazing_rutor_per_klass_05": [
+    222175,
+    6057,
+    9417,
+    10429,
+    11122
+   ],
+   "grazing_max_andel_05": 1.0,
+   "pasture_Mha": 783.5,
+   "rangeland_Mha": 2211.7,
+   "cropland_Mha_hyde_txt_total": 1531.2,
+   "grazing_Mha_hyde_txt_total": 3322.7,
+   "pasture_Mha_hyde_txt_total": 783.5,
+   "rangeland_Mha_hyde_txt_total": 2211.7
+  }
+ ],
+ "filhuvuden": {
+  "garea_cr.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "cropland8000BC.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "grazing8000BC.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "pasture8000BC.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "rangeland8000BC.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "cropland4000BC.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "grazing4000BC.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "pasture4000BC.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "rangeland4000BC.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "cropland0AD.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "grazing0AD.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "pasture0AD.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "rangeland0AD.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "cropland1000AD.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "grazing1000AD.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "pasture1000AD.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "rangeland1000AD.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "cropland1500AD.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "grazing1500AD.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "pasture1500AD.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "rangeland1500AD.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "cropland1800AD.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "grazing1800AD.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "pasture1800AD.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "rangeland1800AD.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "cropland2000AD.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "grazing2000AD.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "pasture2000AD.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  },
+  "rangeland2000AD.asc": {
+   "ncols": 4320.0,
+   "nrows": 2160.0,
+   "xllcorner": -180.0,
+   "yllcorner": -90.0,
+   "cellsize": 0.0833333,
+   "nodata_value": -9999.0
+  }
+ },
+ "storlekar_byte": {
+  "odling_8000BC_720.webp": 50,
+  "odling_8000BC_720.png": 1648,
+  "odling_8000BC_4096.webp": 392,
+  "odling_8000BC_4096.png": 37843,
+  "cropland_8000BC_05.bin": 259200,
+  "cropland_8000BC_1.bin": 64800,
+  "bete_8000BC_720.webp": 164,
+  "bete_8000BC_720.png": 1789,
+  "bete_8000BC_4096.webp": 910,
+  "bete_8000BC_4096.png": 38209,
+  "grazing_8000BC_05.bin": 259200,
+  "grazing_8000BC_1.bin": 64800,
+  "forhandsbild_8000BC.webp": 18380,
+  "odling_4000BC_720.webp": 1092,
+  "odling_4000BC_720.png": 3916,
+  "odling_4000BC_4096.webp": 3410,
+  "odling_4000BC_4096.png": 41228,
+  "cropland_4000BC_05.bin": 259200,
+  "cropland_4000BC_1.bin": 64800,
+  "bete_4000BC_720.webp": 1506,
+  "bete_4000BC_720.png": 4895,
+  "bete_4000BC_4096.webp": 4284,
+  "bete_4000BC_4096.png": 43868,
+  "grazing_4000BC_05.bin": 259200,
+  "grazing_4000BC_1.bin": 64800,
+  "forhandsbild_4000BC.webp": 20518,
+  "odling_0AD_720.webp": 3290,
+  "odling_0AD_720.png": 9203,
+  "odling_0AD_4096.webp": 7978,
+  "odling_0AD_4096.png": 48568,
+  "cropland_0AD_05.bin": 259200,
+  "cropland_0AD_1.bin": 64800,
+  "bete_0AD_720.webp": 4164,
+  "bete_0AD_720.png": 12023,
+  "bete_0AD_4096.webp": 9712,
+  "bete_0AD_4096.png": 54727,
+  "grazing_0AD_05.bin": 259200,
+  "grazing_0AD_1.bin": 64800,
+  "forhandsbild_0AD.webp": 23300,
+  "odling_1000AD_720.webp": 4208,
+  "odling_1000AD_720.png": 11655,
+  "odling_1000AD_4096.webp": 9850,
+  "odling_1000AD_4096.png": 51902,
+  "cropland_1000AD_05.bin": 259200,
+  "cropland_1000AD_1.bin": 64800,
+  "bete_1000AD_720.webp": 5542,
+  "bete_1000AD_720.png": 15722,
+  "bete_1000AD_4096.webp": 12686,
+  "bete_1000AD_4096.png": 60293,
+  "grazing_1000AD_05.bin": 259200,
+  "grazing_1000AD_1.bin": 64800,
+  "forhandsbild_1000AD.webp": 24432,
+  "odling_1500AD_720.webp": 4986,
+  "odling_1500AD_720.png": 13574,
+  "odling_1500AD_4096.webp": 11482,
+  "odling_1500AD_4096.png": 54458,
+  "cropland_1500AD_05.bin": 259200,
+  "cropland_1500AD_1.bin": 64800,
+  "bete_1500AD_720.webp": 6612,
+  "bete_1500AD_720.png": 18491,
+  "bete_1500AD_4096.webp": 14814,
+  "bete_1500AD_4096.png": 64922,
+  "grazing_1500AD_05.bin": 259200,
+  "grazing_1500AD_1.bin": 64800,
+  "forhandsbild_1500AD.webp": 24990,
+  "odling_1800AD_720.webp": 5948,
+  "odling_1800AD_720.png": 15039,
+  "odling_1800AD_4096.webp": 12814,
+  "odling_1800AD_4096.png": 56693,
+  "cropland_1800AD_05.bin": 259200,
+  "cropland_1800AD_1.bin": 64800,
+  "bete_1800AD_720.webp": 9486,
+  "bete_1800AD_720.png": 25287,
+  "bete_1800AD_4096.webp": 20678,
+  "bete_1800AD_4096.png": 77155,
+  "grazing_1800AD_05.bin": 259200,
+  "grazing_1800AD_1.bin": 64800,
+  "forhandsbild_1800AD.webp": 26270,
+  "odling_2000AD_720.webp": 10196,
+  "odling_2000AD_720.png": 24917,
+  "odling_2000AD_4096.webp": 21186,
+  "odling_2000AD_4096.png": 71191,
+  "cropland_2000AD_05.bin": 259200,
+  "cropland_2000AD_1.bin": 64800,
+  "bete_2000AD_720.webp": 13698,
+  "bete_2000AD_720.png": 33783,
+  "bete_2000AD_4096.webp": 29158,
+  "bete_2000AD_4096.png": 94745,
+  "grazing_2000AD_05.bin": 259200,
+  "grazing_2000AD_1.bin": 64800,
+  "forhandsbild_2000AD.webp": 29082,
+  "klasser_05_alla_steg.json": 1822137,
+  "klasser_05_alla_steg.json.gz": 74283
+ }
+}
