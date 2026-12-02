@@ -246,7 +246,13 @@ export class FlatMap {
     const free = getComputedStyle(actions).visibility === 'hidden' && !!actions.closest('.app.region-view');
     // I datorns platskarta når årtal och tidsrad ibland längre ned än knapparna (#2696).
     const headingBottom = this._region && innerWidth > 760 ? document.querySelector('.masthead').getBoundingClientRect().bottom : 0;
-    const top = free ? 0 : Math.max(actions.getBoundingClientRect().bottom, headingBottom) + 8;
+    let top = free ? 0 : Math.max(actions.getBoundingClientRect().bottom, headingBottom) + 8;
+    // I mobilens platskarta ligger rutan en bit under kartans överkant (css: .flat-region { top }). Den ska ligga minst en teckenstorlek under
+    // tidsraden, så kartan flyttas bara ned så mycket som saknas, inte hela rubrikytan (#2720; hela rubrikytan bröt regionvyns ramning, #1713).
+    if (this._region && !free && innerWidth <= 760) {
+      const note = document.getElementById('year-segment'), chip = document.getElementById('flat-region');
+      if (note && chip && !chip.hidden) top = Math.max(top, Math.ceil(note.getBoundingClientRect().bottom + parseFloat(getComputedStyle(note).fontSize) - (parseFloat(getComputedStyle(chip).top) || 0)));
+    }
     const bottom = document.querySelector('.timebar .controls').getBoundingClientRect().top - 8;
     return { top: Math.round(top), height: Math.max(120, Math.round(bottom - top)) };
   }
