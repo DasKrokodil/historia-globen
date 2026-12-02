@@ -384,9 +384,11 @@ export class FlatMap {
   }
 
   enterRegion(id, bounds, free) {
-    this.relayout();
-    if (!this.w || !this.h) return;
+    // _region sätts före omräkningen så att överkanten (#2696) tar med rubrikytan redan vid första öppningen
+    const before = this._region;
     this._region = { id, bounds, free, fitScale: 0, moved: false };
+    this.relayout();
+    if (!this.w || !this.h) { this._region = before; return; }
     this._sharp = null;
     this.fitRegion();
     this.root.dataset.region = id;
