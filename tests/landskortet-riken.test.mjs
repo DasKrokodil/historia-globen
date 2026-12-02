@@ -62,7 +62,7 @@ test('rikets egen rad Om kartan står vid raden bara när gruppen har en enda de
 });
 
 test('Skåne (landskap) och platser utan beslut har inga perioder', () => {
-  for (const pl of places.filter(p => !['sverige', 'danmark', 'norge', 'finland', 'estland', 'island', 'lettland', 'litauen', 'storbritannien', 'irland', 'frankrike', 'belgien', 'nederlanderna', 'luxemburg', 'tyskland', 'osterrike', 'schweiz', 'polen', 'tjeckien', 'slovakien', 'ungern', 'grekland', 'italien', 'bosnien-och-hercegovina', 'serbien', 'spanien', 'portugal', 'slovenien', 'kroatien', 'montenegro', 'nordmakedonien', 'albanien', 'bulgarien'].includes(p.id))) assert.equal(pl.periods, undefined, pl.id);
+  for (const pl of places.filter(p => !['sverige', 'danmark', 'norge', 'finland', 'estland', 'island', 'lettland', 'litauen', 'storbritannien', 'irland', 'frankrike', 'belgien', 'nederlanderna', 'luxemburg', 'tyskland', 'osterrike', 'schweiz', 'polen', 'tjeckien', 'slovakien', 'ungern', 'grekland', 'italien', 'bosnien-och-hercegovina', 'serbien', 'spanien', 'portugal', 'slovenien', 'kroatien', 'montenegro', 'nordmakedonien', 'albanien', 'bulgarien', 'aotearoa', 'kina', 'indien'].includes(p.id))) assert.equal(pl.periods, undefined, pl.id);
 });
 
 test('raderna får rikets eget namn ur indexet och en lucka för år som ingen period täcker', () => {
@@ -80,7 +80,7 @@ test('raderna får rikets eget namn ur indexet och en lucka för år som ingen p
 });
 
 test('luckorna i Sverige, Danmark, Finland, Estland, Island, Lettland, Litauen, Storbritannien, Irland, Frankrike, Belgien, Nederländerna, Luxemburg, Tyskland, Österrike, Schweiz, Polen, Tjeckien, Slovakien, Ungern, Grekland, Italien, Bosnien och Hercegovina, Serbien , Spanien och Portugal räknas ur datan: inga av de listade delarna täcker luckans år', () => {
-  for (const id of ['sverige', 'danmark', 'finland', 'estland', 'island', 'lettland', 'litauen', 'storbritannien', 'irland', 'frankrike', 'belgien', 'nederlanderna', 'luxemburg', 'tyskland', 'osterrike', 'schweiz', 'polen', 'tjeckien', 'slovakien', 'ungern', 'grekland', 'italien', 'bosnien-och-hercegovina', 'serbien', 'spanien', 'portugal', 'slovenien', 'kroatien', 'montenegro', 'nordmakedonien', 'albanien', 'bulgarien']) {
+  for (const id of ['sverige', 'danmark', 'finland', 'estland', 'island', 'lettland', 'litauen', 'storbritannien', 'irland', 'frankrike', 'belgien', 'nederlanderna', 'luxemburg', 'tyskland', 'osterrike', 'schweiz', 'polen', 'tjeckien', 'slovakien', 'ungern', 'grekland', 'italien', 'bosnien-och-hercegovina', 'serbien', 'spanien', 'portugal', 'slovenien', 'kroatien', 'montenegro', 'nordmakedonien', 'albanien', 'bulgarien', 'aotearoa', 'kina', 'indien']) {
     const pl = places.find(p => p.id === id);
     const rows = placeEmpireRows(pl, groups);
     assert.equal(rows.filter(r => r.kind === 'empire').length, pl.periods.length, `${id}: alla perioder blir rader`);
@@ -379,8 +379,8 @@ test('tillståndsraden: före första rikesperioden och för år utan händelser
   // Utan händelser står den färdiga texten från render.js efter (med nästa händelse), också tillsammans med det första fallet
   assert.equal(placeStateLine(sverige, 1700, 'Inga händelser på platsen det här året.', groups), 'Inga händelser på platsen det här året.');
   assert.equal(placeStateLine(sverige, firstFrom - 1, 'Inga händelser på platsen det här året.', groups), 'Landet fanns inte i dagens form det här året. Inga händelser på platsen det här året.');
-  // Ett land utan perioder (Aotearoa) och ett landskap påstår aldrig att landet saknades: ingen uppgift om när landet fick sin form
-  assert.equal(placeStateLine(aotearoa, -1000, null, groups), '');
+  // Ett land utan perioder och ett landskap påstår aldrig att landet saknades: ingen uppgift om när landet fick sin form
+  assert.equal(placeStateLine({ ...aotearoa, periods: [] }, -1000, null, groups), '');
   assert.equal(placeStateLine({ ...skane, periods: sverige.periods }, firstFrom - 1, null, groups), '', 'bara typen land');
 });
 

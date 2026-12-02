@@ -11,6 +11,9 @@
 import { Z } from './registry.js';
 import { traceRing, hasSeam } from './area-style.js';
 
+/** Grannlandskapens linje i platsens karta (drawSiblings, #2698): mått i skärmpixlar, färger som i drawHints men svagare. */
+export const SIBLING = { core: 1.5, dash: 7, gap: 5, line: 'rgba(246,230,190,0.7)', casing: 'rgba(12,24,44,0.8)' };
+
 export function entry() {
   const layer = new PlacesLayer();
   return {
@@ -94,6 +97,7 @@ export class PlacesLayer {
       outside.addPath(fill);
       ctx.fillStyle = 'rgba(6,12,20,0.25)';
       ctx.fill(outside, 'evenodd');
+      if (view.unit != null) this.drawSiblings(ctx, W, H, unit, place);
     } else {
       ctx.fillStyle = 'rgba(214,168,79,0.16)';
       ctx.fill(fill, 'evenodd');
@@ -103,6 +107,29 @@ export class PlacesLayer {
       ctx.strokeStyle = color;
       ctx.lineWidth = w;
       ctx.stroke(edge);
+    }
+    ctx.restore();
+  }
+
+  /**
+   * Grannlandskapens konturer i platsens karta (#2698, steg 2 av #2509): platsens syskon (`_siblings`, js/place-geo.js; Skåne och
+   * Småland runt Blekinge) som en tunn, prickad linje med mörk kant under, i skärmpixlar, så att man ser var grannen tar vid. Samma
+   * linjespråk som de prickade platskonturerna (drawHints, #1161) men tunnare och svagare, och prickad där platsens egen kant är hel
+   * och kraftigare: de två går alltså att skilja åt också där de ligger på samma sträcka (grannens linje ritas först, platsens egen
+   * kant ovanpå). Ingen fyllning, inga namn och inga klickytor; bara i regionvyns skarpa karta (view.unit), inte på globen.
+   * Färgerna är de i drawHints; kontrasten mot havet och mot platsens kant är mätt i docs/forstudier (se pull requesten).
+   */
+  drawSiblings(ctx, W, H, unit, place) {
+    const siblings = (place._siblings ?? []).filter(s => s.boundary?.geometry);
+    if (!siblings.length) return;
+    ctx.save();
+    ctx.lineJoin = 'round';
+    ctx.setLineDash([SIBLING.dash * unit, SIBLING.gap * unit]);
+    const core = Math.max(1, SIBLING.core * unit);
+    for (const [color, w] of [[SIBLING.casing, core + 2 * unit], [SIBLING.line, core]]) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = w;
+      for (const s of siblings) ctx.stroke(this.path(s, W, H).edge);
     }
     ctx.restore();
   }
