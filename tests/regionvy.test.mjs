@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { placeBounds } from '../js/place-geo.js';
-import { regionSize, regionEligible, regionFrame, freeArea, REGION_MAX_DEG, REGION_FILL } from '../js/region-frame.js';
+import { regionSize, regionEligible, regionFrame, freeArea, hasRoom, REGION_MAX_DEG, REGION_FILL } from '../js/region-frame.js';
 import { PlacesLayer, entry } from '../js/layers/places.js';
 import { LayerRegistry } from '../js/layers/registry.js';
 
@@ -160,4 +160,21 @@ test('regionvyn: omgivningen tonas ned utanför platsen och måttet kommer från
   assert.match(fills[0][1], /0\.25\)$/, 'omgivningen nedtonad cirka 25 %');
   assert.equal(fills[0][2], 'evenodd');
   close(log.filter(l => l[0] === 'stroke')[1][2], 5, 1e-9, 'kärnan 2,5 skärmpixlar · 2 bildpunkter per skärmpixel');
+});
+
+// #2697: Öland (0,4 × 1,14 grader på marken) är högt och smalt. Den giriga remsan vid sidan av rutan var störst i skala men bara
+// 96 px bred, under vyns minsta yta, så mobil föll tillbaka till Platt karta fast den breda ytan under rutan rymde vyn.
+test('ett högt och smalt landskap får en yta som rymmer vyn när en sådan finns (Öland i mobil, #2697)', () => {
+  const view = { w: 400, h: 440 };
+  const shape = regionSize(placeBounds(place('oland')));
+  const covers = [
+    { x0: 0, y0: 0, x1: 304, y1: 214 },    // rutan uppe till vänster
+    { x0: 304, y0: 0, x1: 400, y1: 214 },  // zoomknapparna uppe till höger
+    { x0: 0, y0: 389, x1: 400, y1: 440 },  // fokusraden nertill
+  ];
+  const free = freeArea(view, covers, shape);
+  assert.ok(hasRoom(free), `ytan ${free.w} × ${free.h} rymmer inte vyn`);
+  // Inga rutor över platsens yta, och en plats som inte är hög och smal väljer som förut
+  for (const c of covers) assert.ok(c.x1 <= free.x || c.x0 >= free.x + free.w || c.y1 <= free.y || c.y0 >= free.y + free.h, JSON.stringify([free, c]));
+  assert.ok(!hasRoom(freeArea({ w: 400, h: 200 }, [{ x0: 0, y0: 0, x1: 400, y1: 120 }], shape)), 'finns ingen yta som rymmer vyn gäller reserven');
 });

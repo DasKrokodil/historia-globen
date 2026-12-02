@@ -174,9 +174,9 @@ export class FlatMap {
       this.draw();
     });
 
-    // Ytan mäts om när fönstret, knapparna uppe eller tidslinjen ändrar storlek
+    // Ytan mäts om när fönstret, knapparna, rubrikytan eller tidslinjen ändrar storlek (#2696)
     const ro = new ResizeObserver(() => { if (!this.hidden) this._layout(); });
-    for (const sel of ['#app', '.top-actions', '.timebar']) ro.observe(document.querySelector(sel));
+    for (const sel of ['#app', '.top-actions', '.masthead', '.timebar']) ro.observe(document.querySelector(sel));
   }
 
   get hidden() { return this.root.hidden; }
@@ -244,7 +244,9 @@ export class FlatMap {
     // Regionvyn i en låg liggande yta (#1952): knapparna uppe är dolda (css/style.css), så kartan börjar vid sidans överkant i stället
     // för 125 px ned, och regionvyn får en yta att rama in platsen i
     const free = getComputedStyle(actions).visibility === 'hidden' && !!actions.closest('.app.region-view');
-    const top = free ? 0 : actions.getBoundingClientRect().bottom + 8;
+    // I datorns platskarta når årtal och tidsrad ibland längre ned än knapparna (#2696).
+    const headingBottom = this._region && innerWidth > 760 ? document.querySelector('.masthead').getBoundingClientRect().bottom : 0;
+    const top = free ? 0 : Math.max(actions.getBoundingClientRect().bottom, headingBottom) + 8;
     const bottom = document.querySelector('.timebar .controls').getBoundingClientRect().top - 8;
     return { top: Math.round(top), height: Math.max(120, Math.round(bottom - top)) };
   }
@@ -382,9 +384,11 @@ export class FlatMap {
   }
 
   enterRegion(id, bounds, free) {
-    this.relayout();
-    if (!this.w || !this.h) return;
+    // _region sätts före omräkningen så att överkanten (#2696) tar med rubrikytan redan vid första öppningen
+    const before = this._region;
     this._region = { id, bounds, free, fitScale: 0, moved: false };
+    this.relayout();
+    if (!this.w || !this.h) { this._region = before; return; }
     this._sharp = null;
     this.fitRegion();
     this.root.dataset.region = id;

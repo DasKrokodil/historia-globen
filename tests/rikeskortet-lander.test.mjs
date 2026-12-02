@@ -20,7 +20,7 @@ test('länderna kommer ur platsernas periods: Sverige, Norge (Sverige-Norge), Fi
   assert.deepEqual(ids('norgesvaldet'), ['norge', 'island']);
   assert.deepEqual(ids('romarriket'), ['storbritannien', 'frankrike', 'belgien', 'nederlanderna', 'luxemburg', 'tyskland', 'osterrike', 'schweiz', 'ungern', 'italien', 'grekland', 'bosnien-och-hercegovina', 'serbien', 'spanien', 'portugal', 'slovenien', 'kroatien', 'montenegro', 'nordmakedonien', 'albanien', 'bulgarien']);
   assert.deepEqual(ids('nya-zeeland'), ['aotearoa']);
-  assert.deepEqual(ids('brittiska-imperiet'), ['aotearoa', 'storbritannien', 'irland', 'tyskland']);
+  assert.deepEqual(ids('brittiska-imperiet'), ['aotearoa', 'storbritannien', 'irland', 'tyskland', 'indien']);
   assert.deepEqual(ids('kungariket-england'), ['storbritannien', 'irland', 'frankrike']);
   assert.deepEqual(ids('kungariket-man'), ['irland']);
   assert.deepEqual(ids('irland'), ['irland']);
