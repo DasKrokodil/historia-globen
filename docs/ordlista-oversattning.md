@@ -268,6 +268,13 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Kazankhanatet | Khanate of Kazan | Khanat Kasan | Kanato de Kazán | Khanat de Kazan | 2026-11-20: WD Q186537; en en.wikipedia "Khanate of Kazan" (WD "Khanate of Qazan") |
 | Astrachankhanatet | Astrakhan Khanate | Khanat Astrachan | Kanato de Astracán | Khanat d’Astrakhan | 2026-11-20: WD Q210163 |
 | Nogajhorden | Nogai Horde | Nogaier-Horde | Horda de Nogái | Horde Nogaï | 2026-11-20: WD Q631210; fr också fr.wikipedia "Horde Nogaï" (titeln) |
+| Lilla nogajhorden | Lesser Nogai Horde | Kleine Nogaier-Horde | Pequeña Horda de Nogái | Petite Horde nogaï | 2026-12-02: namn granskade av sprak-xx; Cliopatrias Small Horde, inget eget Wikidata-id (Cliopatria pekar på Nogajhordens Q631210) |
+| Lundariket | Lunda Empire | Lunda-Reich | Imperio lunda | Empire lunda | 2026-12-02: Cliopatria/WD Q1796223; namn granskade av sprak-xx, inte jämförda med de-, es- och fr-Wikipedia |
+| Karamanlidynastin i Tripoli | Karamanli dynasty | Karamanli-Dynastie | Dinastía Karamanli | Dynastie Karamanli | 2026-12-02: Cliopatria/WD Q1929987; es kan också stavas caramanlí (inte kontrollerat) |
+| Regentskapet Alger | Regency of Algiers | Regentschaft Algier | Regencia de Argel | Régence d’Alger | 2026-12-02: Cliopatria/WD Q3045696 |
+| Bamanariket (Ségou) | Ségou Empire | Bamana-Reich (Ségou) | Imperio bambara (Ségou) | Empire bambara (Ségou) | 2026-12-02: Cliopatria/WD Q762084; de också Bambara-Reich, fr också Empire bambara de Ségou (inte kontrollerat) |
+| Massinariket (Hamdullahi) | Massina Empire | Massina-Reich (Hamdullahi) | Imperio de Masina (Hamdullahi) | Empire du Macina (Hamdullahi) | 2026-12-02: Cliopatria/WD Q635394; de också Macina-Reich |
+| Majeerteensultanatet | Majeerteen Sultanate | Sultanat der Majeerteen | Sultanato de Majeerteen | Sultanat des Majeerteen | 2026-12-02: Cliopatria/WD Q2257830 |
 
 Personnamnen i rutorna Om kartan följer engelska Wikipedia och är inte kontrollerade mot målspråkens Wikipedia, utom de tyska *Raschiden* (de.wikipedia "Āl Raschīd") och den franska *Al Rachid* (fr.wikipedia "Émirat de Haïl"). Patronymen skrivs *ibn* på svenska och tyska, *bin* på engelska och spanska och *ben* på franska. Huvudstaden skrivs *Hail* (sv, en, de, es) och *Haïl* (fr).
 
