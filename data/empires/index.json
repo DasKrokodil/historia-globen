@@ -49104,6 +49104,446 @@
    }
   },
   {
+   "id": "krimkhanatet",
+   "name": {
+    "sv": "Krimkhanatet",
+    "en": "Crimean Khanate",
+    "de": "Krim-Khanat",
+    "es": "Kanato de Crimea",
+    "fr": "Khanat de Crimée"
+   },
+   "color": "#6a8f9f",
+   "from": 1450,
+   "to": 1782,
+   "file": "data/empires/krimkhanatet.json",
+   "polities": [
+    {
+     "id": "krimkhanatet",
+     "name": {
+      "sv": "Krimkhanatet",
+      "en": "Crimean Khanate",
+      "de": "Krim-Khanat",
+      "es": "Kanato de Crimea",
+      "fr": "Khanat de Crimée"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Enligt Wikipedia var Krimkhanatet en krimtatarisk stat som grundades av Hacı I Giray och fanns 1441–1783. Under första hälften av 1500-talet var makten störst, från Bessarabien i väst till Nordkaukasus i öst. Ryssland annekterade khanatet 1783. Cliopatria har det 1450–1782; gränsen överlappar Lilla nogajhorden 1564–1571 och ritas i båda. Gränserna är Cliopatrias uppskattning och inga kända statsgränser. Cliopatrias polygon för 1572–1578 har en smal korridor norrut till cirka 55,6° N, söder om Moskva; orsaken är okänd.",
+     "en": "According to Wikipedia, the Crimean Khanate was a Crimean Tatar state established by Hacı I Giray and existing from 1441 to 1783. In the first half of the 16th century it was at its most powerful, from Bessarabia in the west to the North Caucasus in the east. The Russian Empire annexed the khanate in 1783. Cliopatria dates it to 1450–1782; its border overlaps the Lesser Nogai Horde in 1564–1571 and is drawn in both. The borders are Cliopatria’s estimates, not known state borders. Cliopatria’s polygon for 1572–1578 has a narrow corridor running north to about 55.6° N, south of Moscow; the reason is unknown.",
+     "de": "Laut Wikipedia war das Krim-Khanat ein krimtatarischer Staat, den Hacı I. Giray gründete und der von 1441 bis 1783 bestand. In der ersten Hälfte des 16. Jahrhunderts war seine Macht am größten, von Bessarabien im Westen bis zum Nordkaukasus im Osten. Das Russische Reich annektierte das Khanat 1783. Cliopatria führt es 1450–1782; die Grenze überschneidet sich 1564–1571 mit der Kleinen Nogaier-Horde und wird in beiden gezeichnet. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen. Cliopatrias Polygon für 1572–1578 hat einen schmalen Korridor nach Norden bis etwa 55,6° N, südlich von Moskau; der Grund ist unbekannt.",
+     "es": "Según Wikipedia, el Kanato de Crimea fue un Estado tártaro de Crimea fundado por Hacı I Giray que existió de 1441 a 1783. En la primera mitad del siglo XVI su poder alcanzó su punto máximo, desde Besarabia en el oeste hasta el Cáucaso Norte en el este. El Imperio ruso anexionó el kanato en 1783. Cliopatria lo sitúa en 1450–1782; su frontera se solapa con la Pequeña Horda de Nogái en 1564–1571 y se dibuja en ambos. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas. El polígono de Cliopatria para 1572–1578 tiene un estrecho corredor hacia el norte hasta unos 55,6° N, al sur de Moscú; se desconoce el motivo.",
+     "fr": "Selon Wikipédia, le khanat de Crimée était un État tatar de Crimée fondé par Hacı Ier Giray et qui exista de 1441 à 1783. Dans la première moitié du XVIe siècle, sa puissance atteignit son apogée, de la Bessarabie à l’ouest au Caucase du Nord à l’est. L’Empire russe annexa le khanat en 1783. Cliopatria le situe de 1450 à 1782 ; sa frontière chevauche la Petite Horde nogaï de 1564 à 1571 et est dessinée dans les deux. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues. Le polygone de Cliopatria pour 1572–1578 comporte un étroit couloir vers le nord jusqu’à environ 55,6° N, au sud de Moscou ; la raison est inconnue."
+    },
+    "sources": [
+     "wp-en-crimean-khanate",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "forsta-toungoo-riket",
+   "name": {
+    "sv": "Första Toungooriket",
+    "en": "First Toungoo Empire",
+    "de": "Erstes Toungoo-Reich",
+    "es": "Primer Imperio Toungoo",
+    "fr": "Premier Empire Toungoo"
+   },
+   "color": "#b0703a",
+   "from": 1502,
+   "to": 1756,
+   "file": "data/empires/forsta-toungoo-riket.json",
+   "polities": [
+    {
+     "id": "forsta-toungoo-riket",
+     "name": {
+      "sv": "Första Toungooriket",
+      "en": "First Toungoo Empire",
+      "de": "Erstes Toungoo-Reich",
+      "es": "Primer Imperio Toungoo",
+      "fr": "Premier Empire Toungoo"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Enligt Wikipedia var Första Toungooriket den dominerande makten på det sydostasiatiska fastlandet under andra hälften av 1500-talet och som störst det största riket i Sydostasiens historia. Det växte fram ur furstendömet Toungoo, en liten vasall under Ava till 1510; under Tabinshwehti blev det på 1530-talet och framåt det största riket i Myanmar sedan Pagan, och Bayinnaung hade 1565 erövrat stora delar av fastlandet. Cliopatria har det 1502–1756, alltså längre än den tid Wikipedia beskriver det som dominerande. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "According to Wikipedia, the First Toungoo Empire was the dominant power in mainland Southeast Asia in the second half of the 16th century and at its peak the largest empire in the history of Southeast Asia. It grew out of the principality of Toungoo, a minor vassal of Ava until 1510; under Tabinshwehti it rose from the 1530s into the largest polity in Myanmar since Pagan, and Bayinnaung conquered much of the mainland by 1565. Cliopatria dates it to 1502–1756, so for longer than the time Wikipedia describes it as dominant. The borders are Cliopatria’s estimates, not known state borders.",
+     "de": "Laut Wikipedia war das Erste Toungoo-Reich in der zweiten Hälfte des 16. Jahrhunderts die vorherrschende Macht auf dem südostasiatischen Festland und auf seinem Höhepunkt das größte Reich der Geschichte Südostasiens. Es entstand aus dem Fürstentum Toungoo, einem kleinen Vasallenstaat von Ava (bis 1510); unter Tabinshwehti wurde es ab den 1530er Jahren zum größten Staat Myanmars seit Pagan, und Bayinnaung hatte bis 1565 große Teile des Festlands erobert. Cliopatria führt es 1502–1756, also länger als die Zeit, in der die Wikipedia es als vorherrschend beschreibt. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Según Wikipedia, el Primer Imperio Toungoo fue la potencia dominante del sudeste asiático continental en la segunda mitad del siglo XVI y, en su apogeo, el mayor imperio de la historia del sudeste asiático. Surgió del principado de Toungoo, un pequeño vasallo de Ava hasta 1510; bajo Tabinshwehti creció desde la década de 1530 hasta convertirse en el mayor Estado de Myanmar desde Pagan, y Bayinnaung había conquistado gran parte del continente en 1565. Cliopatria lo sitúa en 1502–1756, es decir, más tiempo que el periodo en que Wikipedia lo describe como dominante. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Selon Wikipédia, le Premier Empire Toungoo fut la puissance dominante de l’Asie du Sud-Est continentale dans la seconde moitié du XVIe siècle et, à son apogée, le plus grand empire de l’histoire de l’Asie du Sud-Est. Il est né de la principauté de Toungoo, petit vassal d’Ava jusqu’en 1510 ; sous Tabinshwehti, il devint à partir des années 1530 le plus grand État du Myanmar depuis Pagan, et Bayinnaung avait conquis une grande partie du continent en 1565. Cliopatria le situe de 1502 à 1756, soit plus longtemps que la période où Wikipédia le décrit comme dominant. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-en-first-toungoo-empire",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "lan-xang",
+   "name": {
+    "sv": "Lan Xang",
+    "en": "Lan Xang",
+    "de": "Lan Xang",
+    "es": "Lan Xang",
+    "fr": "Lan Xang"
+   },
+   "color": "#a85a6a",
+   "from": 1363,
+   "to": 1708,
+   "file": "data/empires/lan-xang.json",
+   "polities": [
+    {
+     "id": "lan-xang",
+     "name": {
+      "sv": "Lan Xang",
+      "en": "Lan Xang",
+      "de": "Lan Xang",
+      "es": "Lan Xang",
+      "fr": "Lan Xang"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Enligt Wikipedia var Lan Xang ett laotiskt kungarike som höll området i dagens Laos 1353–1707 och var ett av Sydostasiens största riken. Huvudstaden var Luang Prabang till 1560 och därefter Vientiane. Burma invaderade riket på 1500-talet, och 1707 delades det i kungadömena Luang Prabang, Vientiane och Champasak. Cliopatria har det 1363–1708. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "According to Wikipedia Lan Xang was a Lao kingdom that held the area of present-day Laos from 1353 to 1707 and was one of the largest kingdoms in Southeast Asia. Its capital was Luang Prabang until 1560 and Vientiane thereafter. Burma invaded it in the 16th century, and in 1707 it was partitioned into the kingdoms of Luang Prabang, Vientiane and Champasak. Cliopatria dates it to 1363–1708. The borders are Cliopatria’s estimates, not known state borders.",
+     "de": "Laut Wikipedia war Lan Xang ein laotisches Königreich, das von 1353 bis 1707 das Gebiet des heutigen Laos umfasste und eines der größten Königreiche Südostasiens war. Hauptstadt war bis 1560 Luang Prabang, danach Vientiane. Birma fiel im 16. Jahrhundert in das Reich ein, und 1707 wurde das Reich in die Königreiche Luang Prabang, Vientiane und Champasak geteilt. Cliopatria führt es 1363–1708. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Según Wikipedia, Lan Xang fue un reino lao que ocupó el territorio del actual Laos de 1353 a 1707 y fue uno de los mayores reinos del sudeste asiático. Su capital fue Luang Prabang hasta 1560 y después Vientián. Birmania lo invadió en el siglo XVI y en 1707 se dividió en los reinos de Luang Prabang, Vientián y Champasak. Cliopatria lo sitúa en 1363–1708. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Selon Wikipédia, le Lan Xang était un royaume lao qui tint la région du Laos actuel de 1353 à 1707 et fut l’un des plus grands royaumes d’Asie du Sud-Est. Sa capitale fut Luang Prabang jusqu’en 1560, puis Vientiane. La Birmanie l’envahit au XVIe siècle, et en 1707 il fut partagé en trois royaumes : Luang Prabang, Vientiane et Champassak. Cliopatria le situe de 1363 à 1708. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-en-lan-xang",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "zanddynastin",
+   "name": {
+    "sv": "Zanddynastin",
+    "en": "Zand dynasty",
+    "de": "Zand-Dynastie",
+    "es": "Dinastía Zand",
+    "fr": "Dynastie Zand"
+   },
+   "color": "#6a9a7a",
+   "from": 1748,
+   "to": 1793,
+   "file": "data/empires/zanddynastin.json",
+   "polities": [
+    {
+     "id": "zanddynastin",
+     "name": {
+      "sv": "Zanddynastin",
+      "en": "Zand dynasty",
+      "de": "Zand-Dynastie",
+      "es": "Dinastía Zand",
+      "fr": "Dynastie Zand"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Enligt Wikipedia var Zanddynastin en iransk dynasti som grundades av Karim Khan Zand (regerade 1751–1779) av laks-stammen Zand och styrde Zand-Iran. Inledningen anger inga årtal för dynastin själv. Cliopatria har den 1748–1793. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "According to Wikipedia, the Zand dynasty was an Iranian dynasty founded by Karim Khan Zand (r. 1751–1779) of the Zand tribe of the Laks, ruling over Zand Iran. The introduction gives no years for the dynasty itself. Cliopatria dates it to 1748–1793. The borders are Cliopatria’s estimates, not known state borders.",
+     "de": "Laut Wikipedia war die Zand-Dynastie eine iranische Dynastie, gegründet von Karim Khan Zand (reg. 1751–1779) vom Stamm der Zand unter den Laken, die über das Zand-Iran herrschte. Die Einleitung nennt keine Jahre für die Dynastie selbst. Cliopatria führt sie 1748–1793. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Según Wikipedia, la dinastía Zand fue una dinastía iraní fundada por Karim Khan Zand (r. 1751–1779), de la tribu zand de los laks, que gobernó el Irán zand. La introducción no indica años para la propia dinastía. Cliopatria la sitúa en 1748–1793. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Selon Wikipédia, la dynastie Zand était une dynastie iranienne fondée par Karim Khan Zand (r. 1751–1779), de la tribu zand des Laks, qui gouverna l’Iran zand. L’introduction ne donne pas d’années pour la dynastie elle-même. Cliopatria la situe de 1748 à 1793. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-en-zand-dynasty",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "afsharidernas-iran",
+   "name": {
+    "sv": "Afsharidernas Iran",
+    "en": "Afsharid Iran",
+    "de": "Afschariden",
+    "es": "Irán afsárida",
+    "fr": "Iran afcharide"
+   },
+   "color": "#7a7ab0",
+   "from": 1734,
+   "to": 1756,
+   "file": "data/empires/afsharidernas-iran.json",
+   "polities": [
+    {
+     "id": "afsharidernas-iran",
+     "name": {
+      "sv": "Afsharidernas Iran",
+      "en": "Afsharid Iran",
+      "de": "Afschariden",
+      "es": "Irán afsárida",
+      "fr": "Iran afcharide"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Enligt Wikipedia var Afsharidynastin en iransk dynasti som grundades av Nader Shah (regerade 1736–1747) av qirqlu-klanen i den turkmenska afshar-stammen och styrde Afsharidernas Iran. Inledningen anger inga årtal för dynastin själv. Cliopatria har den 1734–1756; gränsen överlappar Mogulriket 1738–1740 och Buchara 1748–1756 något. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "According to Wikipedia, the Afsharid dynasty was an Iranian dynasty founded by Nader Shah (r. 1736–1747) of the Qirqlu clan of the Turkoman Afshar tribe, ruling over Afsharid Iran. The introduction gives no years for the dynasty itself. Cliopatria dates it to 1734–1756; its border overlaps the Mughal Empire in 1738–1740 and Bukhara in 1748–1756 slightly. The borders are Cliopatria’s estimates, not known state borders.",
+     "de": "Laut Wikipedia war die Afschariden-Dynastie eine iranische Dynastie, gegründet von Nadir Schah (reg. 1736–1747) aus dem Qirqlu-Clan des turkmenischen Stammes der Afschar, die über Iran herrschte. Die Einleitung nennt keine Jahre für die Dynastie selbst. Cliopatria führt sie 1734–1756; die Grenze überschneidet sich 1738–1740 mit dem Mogulreich und 1748–1756 mit Buchara jeweils geringfügig. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Según Wikipedia, la dinastía afsárida fue una dinastía iraní fundada por Nader Shah (r. 1736–1747), del clan qirqlu de la tribu turcomana afshar, que gobernó el Irán afsárida. La introducción no indica años para la propia dinastía. Cliopatria la sitúa en 1734–1756; su frontera se solapa ligeramente con el Imperio mogol en 1738–1740 y con Bujará en 1748–1756. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Selon Wikipédia, la dynastie des Afcharides était une dynastie iranienne fondée par Nader Shah (r. 1736–1747), du clan qirqlu de la tribu turkmène afchar, qui gouverna l’Iran afcharide. L’introduction ne donne pas d’années pour la dynastie elle-même. Cliopatria la situe de 1734 à 1756 ; sa frontière chevauche légèrement l’Empire moghol de 1738 à 1740 et Boukhara de 1748 à 1756. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-en-afsharid-dynasty",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sur-riket",
+   "name": {
+    "sv": "Sur-riket",
+    "en": "Sur Empire",
+    "de": "Sur-Reich",
+    "es": "Imperio Sur",
+    "fr": "Empire Sur"
+   },
+   "color": "#b08a4a",
+   "from": 1540,
+   "to": 1556,
+   "file": "data/empires/sur-riket.json",
+   "polities": [
+    {
+     "id": "sur-riket",
+     "name": {
+      "sv": "Sur-riket",
+      "en": "Sur Empire",
+      "de": "Sur-Reich",
+      "es": "Imperio Sur",
+      "fr": "Empire Sur"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Enligt Wikipedia var Sur-riket ett rike styrt av den afghanska Surdynastin i norra Indien 1538/1540–1556, med Sasaram i Bihar som huvudstad, grundat av Sher Shah Suri. Det kontrollerade nästan hela Mogulrikets tidigare område längs Indus–Gangesslätten. Kartan visar det 1540–1556; Cliopatria har poster fram till 1594. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "According to Wikipedia, the Sur Empire was an empire ruled by the Afghan Sur dynasty in northern India between 1538/1540 and 1556, with Sasaram in Bihar as its capital, founded by Sher Shah Suri. It controlled nearly all the then territories of the Mughal Empire along the Indo-Gangetic Plain. The map shows it in 1540–1556; Cliopatria has entries up to 1594. The borders are Cliopatria’s estimates, not known state borders.",
+     "de": "Laut Wikipedia war das Sur-Reich ein von der afghanischen Sur-Dynastie in Nordindien zwischen 1538/1540 und 1556 beherrschtes Reich mit Sasaram in Bihar als Hauptstadt, gegründet von Sher Shah Suri. Es kontrollierte fast das gesamte frühere Gebiet des Mogulreichs entlang der Indus-Ganges-Ebene. Die Karte zeigt es 1540–1556; Cliopatria hat Einträge bis 1594. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Según Wikipedia, el Imperio Sur fue un imperio gobernado por la dinastía afgana Sur en el norte de la India entre 1538/1540 y 1556, con Sasaram, en Bihar, como capital, fundado por Sher Shah Suri. Controlaba casi todos los territorios del entonces Imperio mogol a lo largo de la llanura indogangética. El mapa lo muestra en 1540–1556; Cliopatria tiene entradas hasta 1594. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Selon Wikipédia, l’Empire Sur était un empire gouverné par la dynastie afghane des Sur dans le nord de l’Inde entre 1538/1540 et 1556, avec Sasaram, au Bihar, pour capitale, fondé par Sher Shah Suri. Il contrôlait presque tout l’ancien territoire de l’Empire moghol le long de la plaine indo-gangétique. La carte le montre de 1540 à 1556 ; Cliopatria a des entrées jusqu’en 1594. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-en-sur-empire",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "bijapursultanatet",
+   "name": {
+    "sv": "Bijapursultanatet",
+    "en": "Bijapur Sultanate",
+    "de": "Sultanat Bijapur",
+    "es": "Sultanato de Bijapur",
+    "fr": "Sultanat de Bijapur"
+   },
+   "color": "#8a5a9a",
+   "from": 1492,
+   "to": 1686,
+   "file": "data/empires/bijapursultanatet.json",
+   "polities": [
+    {
+     "id": "bijapursultanatet",
+     "name": {
+      "sv": "Bijapursultanatet",
+      "en": "Bijapur Sultanate",
+      "de": "Sultanat Bijapur",
+      "es": "Sultanato de Bijapur",
+      "fr": "Sultanat de Bijapur"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Enligt Wikipedia var Bijapursultanatet ett sultanat i sydvästra Deccan, styrt av Adil Shah-dynastin. Det blev de facto självständigt 1490 och formellt 1518 när Bahmaniriket föll. Mogulerna erövrade det 1686 under Aurangzeb. Cliopatria har det 1492–1686 under namnet Adil Shahi-dynastin. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "According to Wikipedia, the Bijapur Sultanate was a sultanate in the southwestern Deccan, ruled by the Adil Shahi dynasty. It became de facto independent in 1490 and formally independent in 1518 with the collapse of the Bahmani Sultanate. The Mughals conquered it in 1686 under Aurangzeb. Cliopatria dates it to 1492–1686 under the name Adil Shahi dynasty. The borders are Cliopatria’s estimates, not known state borders.",
+     "de": "Laut Wikipedia war das Sultanat Bijapur ein Sultanat im südwestlichen Dekkan, regiert von der Adil-Shahi-Dynastie. Es wurde 1490 de facto und 1518 mit dem Zusammenbruch des Bahmani-Sultanats formell unabhängig. Die Moguln eroberten es 1686 unter Aurangzeb. Cliopatria führt es 1492–1686 unter dem Namen Adil-Shahi-Dynastie. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Según Wikipedia, el Sultanato de Bijapur fue un sultanato del suroeste del Decán, gobernado por la dinastía Adil Shahi. Se hizo independiente de facto en 1490 y formalmente en 1518 con el colapso del Sultanato bahmaní. Los mogoles lo conquistaron en 1686 bajo Aurangzeb. Cliopatria lo sitúa en 1492–1686 con el nombre de dinastía Adil Shahi. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Selon Wikipédia, le sultanat de Bijapur était un sultanat du sud-ouest du Deccan, gouverné par la dynastie Adil Shahi. Il devint indépendant de fait en 1490 et officiellement en 1518 avec l’effondrement du sultanat bahmanide. Les Moghols le conquirent en 1686 sous Aurangzeb. Cliopatria le situe de 1492 à 1686 sous le nom de dynastie Adil Shahi. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-en-bijapur-sultanate",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "golcondasultanatet",
+   "name": {
+    "sv": "Golcondasultanatet",
+    "en": "Golconda Sultanate",
+    "de": "Sultanat Golkonda",
+    "es": "Sultanato de Golconda",
+    "fr": "Sultanat de Golconda"
+   },
+   "color": "#5a8aa8",
+   "from": 1519,
+   "to": 1686,
+   "file": "data/empires/golcondasultanatet.json",
+   "polities": [
+    {
+     "id": "golcondasultanatet",
+     "name": {
+      "sv": "Golcondasultanatet",
+      "en": "Golconda Sultanate",
+      "de": "Sultanat Golkonda",
+      "es": "Sultanato de Golconda",
+      "fr": "Sultanat de Golconda"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Enligt Wikipedia grundades Golcondasultanatet 1518 av Quli Qutb Shah i sydöstra Deccan och styrdes av Qutb Shah-dynastin. Mogulkejsar Shah Jahan tvingade 1636 dynastin att erkänna mogulerna som överherrar, och dynastin tog slut 1687 när Aurangzeb tog Golconda. Cliopatria har det 1519–1686 under namnet Qutb Shahi-dynastin. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "According to Wikipedia, the Golconda Sultanate was established in 1518 by Quli Qutb Shah in the southeastern Deccan and ruled by the Qutb Shahi dynasty. In 1636 the Mughal emperor Shah Jahan forced the dynasty to recognise Mughal suzerainty, and the dynasty ended in 1687 when Aurangzeb took Golconda. Cliopatria dates it to 1519–1686 under the name Qutb Shahi dynasty. The borders are Cliopatria’s estimates, not known state borders.",
+     "de": "Laut Wikipedia wurde das Sultanat Golkonda 1518 von Quli Qutb Shah im südöstlichen Dekkan gegründet und von der Qutb-Shahi-Dynastie regiert. 1636 zwang der Mogulkaiser Shah Jahan die Dynastie, die Oberhoheit der Moguln anzuerkennen, und die Dynastie endete 1687, als Aurangzeb Golkonda einnahm. Cliopatria führt es 1519–1686 unter dem Namen Qutb-Shahi-Dynastie. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Según Wikipedia, el Sultanato de Golconda fue fundado en 1518 por Quli Qutb Shah en el sureste del Decán y gobernado por la dinastía Qutb Shahi. En 1636 el emperador mogol Shah Jahan obligó a la dinastía a reconocer la suzeranía mogola, y la dinastía terminó en 1687, cuando Aurangzeb tomó Golconda. Cliopatria lo sitúa en 1519–1686 con el nombre de dinastía Qutb Shahi. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Selon Wikipédia, le sultanat de Golconde fut fondé en 1518 par Quli Qutb Shah dans le sud-est du Deccan et gouverné par la dynastie Qutb Shahi. En 1636, l’empereur moghol Shah Jahan força la dynastie à reconnaître la suzeraineté moghole, et la dynastie prit fin en 1687, quand Aurangzeb prit Golconde. Cliopatria le situe de 1519 à 1686 sous le nom de dynastie Qutb Shahi. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-en-golconda-sultanate",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "gorkha",
+   "name": {
+    "sv": "Kungariket Gorkha",
+    "en": "Gorkha Kingdom",
+    "de": "Königreich Gorkha",
+    "es": "Reino de Gorkha",
+    "fr": "Royaume de Gorkha"
+   },
+   "color": "#9a6a4a",
+   "from": 1588,
+   "to": 1787,
+   "file": "data/empires/gorkha.json",
+   "polities": [
+    {
+     "id": "gorkha",
+     "name": {
+      "sv": "Kungariket Gorkha",
+      "en": "Gorkha Kingdom",
+      "de": "Königreich Gorkha",
+      "es": "Reino de Gorkha",
+      "fr": "Royaume de Gorkha"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Enligt Wikipedia var Kungariket Gorkha ett självständigt furstendöme i centrala Himalaya i dagens Nepal, grundat 1559 av Dravya Shah. Under Prithvi Narayan Shah erövrade det 1768–1769 Katmandudalen och blev Kungariket Nepal. Wikipedias ruta låter riket sluta 1768, medan Cliopatria har Gorkha 1588–1787. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "According to Wikipedia, the Gorkha Kingdom was an independent hill principality in the central Himalayas of present-day Nepal, established in 1559 by Dravya Shah. Under Prithvi Narayan Shah it conquered the Kathmandu Valley in 1768–1769 and became the Kingdom of Nepal. Wikipedia’s infobox ends the kingdom in 1768, while Cliopatria dates Gorkha to 1588–1787. The borders are Cliopatria’s estimates, not known state borders.",
+     "de": "Laut Wikipedia war das Königreich Gorkha ein unabhängiges Fürstentum im zentralen Himalaya des heutigen Nepal, 1559 von Dravya Shah gegründet. Unter Prithvi Narayan Shah eroberte es 1768–1769 das Kathmandutal und wurde zum Königreich Nepal. Die Infobox der Wikipedia lässt das Königreich 1768 enden, während Cliopatria Gorkha 1588–1787 führt. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Según Wikipedia, el Reino de Gorkha fue un principado montañés independiente en el Himalaya central del actual Nepal, fundado en 1559 por Dravya Shah. Bajo Prithvi Narayan Shah conquistó el valle de Katmandú en 1768–1769 y se convirtió en el Reino de Nepal. El cuadro de Wikipedia termina el reino en 1768, mientras que Cliopatria sitúa a Gorkha en 1588–1787. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Selon Wikipédia, le royaume de Gorkha était une principauté indépendante de l’Himalaya central, dans le Népal actuel, fondée en 1559 par Dravya Shah. Sous Prithvi Narayan Shah, il conquit la vallée de Katmandou de 1768 à 1769 et devint le royaume du Népal. L’infobox de Wikipédia termine le royaume en 1768, tandis que Cliopatria situe Gorkha de 1588 à 1787. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-en-gorkha-kingdom",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "konbaungdynastin",
+   "name": {
+    "sv": "Konbaungdynastin",
+    "en": "Konbaung dynasty",
+    "de": "Konbaung-Dynastie",
+    "es": "Dinastía Konbaung",
+    "fr": "Dynastie Konbaung"
+   },
+   "color": "#c08a5a",
+   "from": 1741,
+   "to": 1819,
+   "file": "data/empires/konbaungdynastin.json",
+   "polities": [
+    {
+     "id": "konbaungdynastin",
+     "name": {
+      "sv": "Konbaungdynastin",
+      "en": "Konbaung dynasty",
+      "de": "Konbaung-Dynastie",
+      "es": "Dinastía Konbaung",
+      "fr": "Dynastie Konbaung"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Enligt Wikipedia var Konbaungdynastin den sista dynastin som styrde Burma, 1752–1885, och skapade det näst största riket i burmesisk historia. Britterna besegrade burmeserna i tre krig 1824–1885. Cliopatria har dynastin 1741–1819; gränsen överlappar Qingdynastin 1769–1793 (som mest cirka en sjättedel av ytan) och ritas i båda. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "According to Wikipedia, the Konbaung dynasty was the last dynasty to rule Burma, from 1752 to 1885, and created the second-largest empire in Burmese history. The British defeated the Burmese in three wars between 1824 and 1885. Cliopatria dates the dynasty to 1741–1819; its border overlaps the Qing dynasty in 1769–1793 (at most about a sixth of its area) and is drawn in both. The borders are Cliopatria’s estimates, not known state borders.",
+     "de": "Laut Wikipedia war die Konbaung-Dynastie die letzte Dynastie, die über Birma herrschte, von 1752 bis 1885, und schuf das zweitgrößte Reich der birmanischen Geschichte. Die Briten besiegten die Birmanen in drei Kriegen zwischen 1824 und 1885. Cliopatria führt die Dynastie 1741–1819; die Grenze überschneidet sich 1769–1793 mit der Qing-Dynastie (höchstens etwa ein Sechstel der Fläche) und wird in beiden gezeichnet. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Según Wikipedia, la dinastía Konbaung fue la última dinastía que gobernó Birmania, de 1752 a 1885, y creó el segundo mayor imperio de la historia birmana. Los británicos derrotaron a los birmanos en tres guerras en 1824–1885. Cliopatria sitúa la dinastía en 1741–1819; su frontera se solapa con la dinastía Qing en 1769–1793 (como máximo una sexta parte de su superficie) y se dibuja en ambas. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Selon Wikipédia, la dynastie Konbaung fut la dernière dynastie à régner sur la Birmanie, de 1752 à 1885, et créa le deuxième plus grand empire de l’histoire birmane. Les Britanniques vainquirent les Birmans dans trois guerres de 1824 à 1885. Cliopatria situe la dynastie de 1741 à 1819 ; sa frontière chevauche la dynastie Qing de 1769 à 1793 (au plus environ un sixième de sa surface) et est dessinée dans les deux. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-en-konbaung-dynasty",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
    "id": "wattasiddynastin",
    "name": {
     "sv": "Wattasiddynastin",
