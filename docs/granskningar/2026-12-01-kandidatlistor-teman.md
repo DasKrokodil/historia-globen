@@ -19,7 +19,7 @@ Frågan: hur många poster finns det i Wikidata per period och världsdel för v
 | Personer (#161) | 11 288 (kvinnor 2 016, män 9 255) | 54 % | **Ja.** Störst slagsida i tidigmodern tid (88 % Europa) och medeltid (76 %). Afrika har 5 poster före 1500, Oceanien 0 före 1800-talet. Kvot per världsdel och kön måste vara en regel, inte ett resultat. |
 | Universitet, bibliotek, akademier (#482) | 2 160 | 35 % | **Ja.** Minst slagsida av alla. Före 1500 finns bara 37 poster, så temat blir i praktiken 1800- och 1900-tal med några få äldre. |
 | Politisk historia (#461) | 1 390 (465 utan plats) | 47 % | **Delvis.** Var tredje post saknar plats och måste placeras av en agent. Före 1800 är det 80–83 % Europa, och Afrika har 0 poster före 1800. |
-| Byggnadsverk (#162) | 900 | 53 % | **Ja, med förbehåll.** Bara direkta instanser av sju klasser plus världsarv. Före 1800 är 56–71 % europeiska utom i antiken (40 %). Afrika har 71 poster totalt. Världsarvslistan ger jämnast fördelning. |
+| Byggnadsverk (#162) | 900 | 53 % | **Ja, med förbehåll.** Bara direkta instanser av sju klasser plus världsarv. Medeltid till 1800-tal är 56–71 % europeiska, antiken och förhistorien 36–40 %. Afrika har 71 poster totalt. Världsarvslistan ger jämnast fördelning. |
 | Medicin (#85) | 16 | – | **Nej.** Wikidata har ingen användbar klass för medicinska framsteg med datum. Kandidater måste tas ur öppna referensverk, inte Wikidata. |
 | Teknik (#1111) | 19 | – | **Nej.** Samma sak för uppfinningar. |
 
