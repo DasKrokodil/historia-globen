@@ -48796,6 +48796,314 @@
    }
   },
   {
+   "id": "lilla-nogajhorden",
+   "name": {
+    "sv": "Lilla nogajhorden",
+    "en": "Lesser Nogai Horde",
+    "de": "Kleine Nogaier-Horde",
+    "es": "Pequeña Horda de Nogái",
+    "fr": "Petite Horde Nogaï"
+   },
+   "color": "#b09a6a",
+   "from": 1564,
+   "to": 1737,
+   "file": "data/empires/lilla-nogajhorden.json",
+   "polities": [
+    {
+     "id": "lilla-nogajhorden",
+     "name": {
+      "sv": "Lilla nogajhorden",
+      "en": "Lesser Nogai Horde",
+      "de": "Kleine Nogaier-Horde",
+      "es": "Pequeña Horda de Nogái",
+      "fr": "Petite Horde Nogaï"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Enligt Wikipedia grundade Nogai Nur-al-Din Qazi Mirza 1557 den lilla nogajhorden på stäppen i norra Kaukasus efter en strid med Ismael Beg, och på 1600-talet bröts hordet ner av kalmyckernas angrepp. Cliopatria kallar den Small Horde och har den 1564–1737, med Wikipedias artikel om Nogajhorden som länk; något eget slutår anger Wikipedia inte i inledningen. Cliopatrias gräns överlappar Ryska tsardömet 1564–1635 (som mest cirka en fjärdedel av ytan) och ritas i båda. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "According to Wikipedia, Nogai Nur-al-Din Qazi Mirza founded the Lesser Nogai Horde in 1557 on the steppe of the North Caucasus after a quarrel with Ismael Beg, and in the 17th century the horde broke down under the Kalmyks’ onslaught. Cliopatria calls it Small Horde and has it in 1564–1737, linking Wikipedia’s article on the Nogai Horde; Wikipedia gives no separate end year in its introduction. Cliopatria’s border overlaps the Tsardom of Russia in 1564–1635 (at most about a quarter of its area) and is drawn in both. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Laut Wikipedia gründete Nogai Nur-al-Din Qazi Mirza 1557 nach einem Streit mit Ismael Beg die Kleine Nogaier-Horde in der Steppe des Nordkaukasus, und im 17. Jahrhundert zerfiel die Horde unter dem Ansturm der Kalmücken. Cliopatria nennt sie Small Horde und führt sie 1564–1737, mit dem Wikipedia-Artikel zur Nogaier-Horde als Verweis; ein eigenes Endjahr nennt die Wikipedia in der Einleitung nicht. Cliopatrias Grenze überschneidet sich 1564–1635 mit dem Russischen Zarentum (höchstens etwa ein Viertel der Fläche) und wird in beiden gezeichnet. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Según Wikipedia, Nogai Nur-al-Din Qazi Mirza fundó en 1557 la Pequeña Horda de Nogái en la estepa del Cáucaso Norte tras una disputa con Ismael Beg, y en el siglo XVII la horda se disgregó bajo el empuje de los calmucos. Cliopatria la llama Small Horde y la tiene en 1564–1737, con el artículo de Wikipedia sobre la Horda de Nogái como enlace; Wikipedia no da un año final propio en la introducción. La frontera de Cliopatria se solapa con el Zarato ruso en 1564–1635 (como máximo un cuarto de su superficie) y se dibuja en ambos. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Selon Wikipédia, Nogaï Nur-al-Din Qazi Mirza fonda en 1557 la Petite Horde Nogaï dans la steppe du Caucase du Nord après une querelle avec Ismaël Beg, et au XVIIe siècle la horde se disloqua sous les assauts des Kalmouks. Cliopatria l’appelle Small Horde et la situe en 1564–1737, avec l’article de Wikipédia sur la Horde Nogaï comme lien ; Wikipédia ne donne pas d’année de fin propre dans l’introduction. La frontière de Cliopatria chevauche le tsarat de Russie en 1564–1635 (au plus environ un quart de sa surface) et est dessinée dans les deux. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-en-nogai-horde",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "lundariket",
+   "name": {
+    "sv": "Lundariket",
+    "en": "Lunda Empire",
+    "de": "Lunda-Reich",
+    "es": "Imperio lunda",
+    "fr": "Empire Lunda"
+   },
+   "color": "#8a6a3a",
+   "from": 1709,
+   "to": 1889,
+   "file": "data/empires/lundariket.json",
+   "polities": [
+    {
+     "id": "lundariket",
+     "name": {
+      "sv": "Lundariket",
+      "en": "Lunda Empire",
+      "de": "Lunda-Reich",
+      "es": "Imperio lunda",
+      "fr": "Empire Lunda"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Enligt Wikipedia var Lundariket en sammanslutning av stater i dagens Kongo-Kinshasa, nordöstra Angola och nordvästra Zambia, med huvudstaten i Katanga; det grundades på 1600-talet och upplöstes 1887. Cliopatria har det 1709–1889, alltså med senare början och två år längre slut. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "According to Wikipedia the Lunda Empire was a confederation of states in what is now the Democratic Republic of the Congo, north-eastern Angola and north-western Zambia, with its central state in Katanga; it was established in the 17th century and disestablished in 1887. Cliopatria has it in 1709–1889, so starting later and ending two years later. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Laut Wikipedia war das Lunda-Reich ein Staatenbund im heutigen Kongo-Kinshasa, Nordost-Angola und Nordwest-Sambia mit dem Zentralstaat in Katanga; es entstand im 17. Jahrhundert und wurde 1887 aufgelöst. Cliopatria führt es 1709–1889, also mit späterem Beginn und zwei Jahre längerem Ende. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Según Wikipedia, el Imperio lunda fue una confederación de Estados en la actual República Democrática del Congo, el noreste de Angola y el noroeste de Zambia, con su Estado central en Katanga; se estableció en el siglo XVII y se disolvió en 1887. Cliopatria lo tiene en 1709–1889, es decir, con un comienzo posterior y un final dos años más tarde. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Selon Wikipédia, l’Empire Lunda était une confédération d’États dans l’actuelle République démocratique du Congo, le nord-est de l’Angola et le nord-ouest de la Zambie, avec son État central au Katanga ; il fut établi au XVIIe siècle et dissous en 1887. Cliopatria le situe en 1709–1889, donc avec un début plus tardif et une fin deux ans plus tard. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-en-lunda-empire",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "karamanlidynastin",
+   "name": {
+    "sv": "Karamanlidynastin i Tripoli",
+    "en": "Karamanli dynasty",
+    "de": "Karamanli-Dynastie",
+    "es": "Dinastía Karamanli",
+    "fr": "Dynastie Karamanli"
+   },
+   "color": "#9a7a4a",
+   "from": 1713,
+   "to": 1839,
+   "file": "data/empires/karamanlidynastin.json",
+   "polities": [
+    {
+     "id": "karamanlidynastin",
+     "name": {
+      "sv": "Karamanlidynastin i Tripoli",
+      "en": "Karamanli dynasty",
+      "de": "Karamanli-Dynastie",
+      "es": "Dinastía Karamanli",
+      "fr": "Dynastie Karamanli"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Karamanlidynastin styrde enligt Wikipedia det osmanska Tripolitanien 1711–1835, med Tripoli som bas och inflytande ända till Cyrenaika och Fezzan. Den mest kände härskaren var Yusuf ibn Ali Karamanli (1795–1832), som förde krig mot USA 1801–1805. Cliopatria har dynastin 1713–1839, alltså med två år senare början och fyra år senare slut. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "According to Wikipedia the Karamanli dynasty ruled Ottoman Tripolitania in 1711–1835, based in Tripoli with influence reaching Cyrenaica and Fezzan. The best-known ruler was Yusuf ibn Ali Karamanli (1795–1832), who fought a war with the United States in 1801–1805. Cliopatria has the dynasty in 1713–1839, so starting two years later and ending four years later. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Die Karamanli-Dynastie herrschte laut Wikipedia 1711–1835 über das osmanische Tripolitanien, mit Tripolis als Basis und Einfluss bis in die Kyrenaika und den Fessan. Der bekannteste Herrscher war Yusuf ibn Ali Karamanli (1795–1832), der 1801–1805 Krieg gegen die USA führte. Cliopatria führt die Dynastie 1713–1839, also mit zwei Jahren späterem Beginn und vier Jahren späterem Ende. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Según Wikipedia, la dinastía Karamanli gobernó la Tripolitania otomana en 1711–1835, con base en Trípoli e influencia hasta Cirenaica y Fezzan. El gobernante más conocido fue Yusuf ibn Ali Karamanli (1795–1832), que libró una guerra con Estados Unidos en 1801–1805. Cliopatria tiene la dinastía en 1713–1839, es decir, con un comienzo dos años posterior y un final cuatro años posterior. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Selon Wikipédia, la dynastie Karamanli gouverna la Tripolitaine ottomane en 1711–1835, avec Tripoli pour base et une influence allant jusqu’à la Cyrénaïque et au Fezzan. Le souverain le plus connu fut Yusuf ibn Ali Karamanli (1795–1832), qui mena une guerre contre les États-Unis en 1801–1805. Cliopatria situe la dynastie en 1713–1839, donc avec un début de deux ans plus tard et une fin de quatre ans plus tard. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-en-karamanli-dynasty",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "regentskapet-alger",
+   "name": {
+    "sv": "Regentskapet Alger",
+    "en": "Regency of Algiers",
+    "de": "Regentschaft Algier",
+    "es": "Regencia de Argel",
+    "fr": "Régence d'Alger"
+   },
+   "color": "#4a8a6a",
+   "from": 1706,
+   "to": 1829,
+   "file": "data/empires/regentskapet-alger.json",
+   "polities": [
+    {
+     "id": "regentskapet-alger",
+     "name": {
+      "sv": "Regentskapet Alger",
+      "en": "Regency of Algiers",
+      "de": "Regentschaft Algier",
+      "es": "Regencia de Argel",
+      "fr": "Régence d'Alger"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Regentskapet Alger var enligt Wikipedia en halvt självständig osmansk gränsprovins och vasallstat på Berberkusten 1516–1830, grundad av kapar­bröderna Aruj och Hayreddin Reis. Cliopatria har det 1706–1845; kartan visar det bara 1706–1829, eftersom Wikipedia låter det sluta 1830 och Cliopatrias poster därefter följer den franska erövringen. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "According to Wikipedia the Regency of Algiers was a semi-independent Ottoman frontier province and vassal state on the Barbary Coast in 1516–1830, founded by the privateer brothers Aruj and Hayreddin Reis. Cliopatria has it in 1706–1845; the map shows it only in 1706–1829, because Wikipedia ends it in 1830 and Cliopatria’s entries after that follow the French conquest. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Die Regentschaft Algier war laut Wikipedia 1516–1830 eine halbunabhängige osmanische Grenzprovinz und ein Vasallenstaat an der Barbareskenküste, gegründet von den Korsarenbrüdern Aruj und Hayreddin Reis. Cliopatria führt sie 1706–1845; die Karte zeigt sie nur 1706–1829, weil die Wikipedia sie 1830 enden lässt und Cliopatrias Einträge danach der französischen Eroberung folgen. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Según Wikipedia, la Regencia de Argel fue una provincia fronteriza otomana semiindependiente y un Estado vasallo en la costa berberisca en 1516–1830, fundada por los hermanos corsarios Aruj y Hayreddin Reis. Cliopatria la tiene en 1706–1845; el mapa la muestra solo en 1706–1829, porque Wikipedia la termina en 1830 y las entradas de Cliopatria posteriores siguen la conquista francesa. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Selon Wikipédia, la Régence d’Alger était une province frontalière ottomane semi-indépendante et un État vassal sur la côte barbaresque en 1516–1830, fondée par les frères corsaires Aruj et Hayreddin Reis. Cliopatria la situe en 1706–1845 ; la carte ne la montre qu’en 1706–1829, car Wikipédia la termine en 1830 et les entrées de Cliopatria ultérieures suivent la conquête française. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-en-regency-of-algiers",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "segou-riket",
+   "name": {
+    "sv": "Bamanariket (Ségou)",
+    "en": "Ségou Empire",
+    "de": "Bamana-Reich (Ségou)",
+    "es": "Imperio bambara (Ségou)",
+    "fr": "Empire bambara (Ségou)"
+   },
+   "color": "#a87a5a",
+   "from": 1713,
+   "to": 1821,
+   "file": "data/empires/segou-riket.json",
+   "polities": [
+    {
+     "id": "segou-riket",
+     "name": {
+      "sv": "Bamanariket (Ségou)",
+      "en": "Ségou Empire",
+      "de": "Bamana-Reich (Ségou)",
+      "es": "Imperio bambara (Ségou)",
+      "fr": "Empire bambara (Ségou)"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Enligt Wikipedia (Ségou Empire, även kallat bambara- eller bamanariket) var det ett av Västafrikas största stater på 1700-talet; det byggde på ett äldre kungadöme från 1640 och fanns som centraliserad stat från 1712 till den toucouleurska erövringen 1861. Cliopatria kallar det Bamana Empire och har det 1713–1821, alltså med ett år senare början och 40 år tidigare slut. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "According to Wikipedia (Ségou Empire, also called the Bambara or Bamana Empire) it was one of the largest states of West Africa in the 18th century; it was based on an earlier kingdom from 1640 and existed as a centralised state from 1712 until the Toucouleur conquest in 1861. Cliopatria calls it Bamana Empire and has it in 1713–1821, so starting one year later and ending 40 years earlier. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Laut Wikipedia (Ségou-Reich, auch Bambara- oder Bamana-Reich) war es einer der größten Staaten Westafrikas im 18. Jahrhundert; es beruhte auf einem älteren Königreich von 1640 und bestand als zentralisierter Staat von 1712 bis zur Eroberung durch die Toucouleur 1861. Cliopatria nennt es Bamana Empire und führt es 1713–1821, also mit einem Jahr späterem Beginn und 40 Jahre früherem Ende. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Según Wikipedia (Imperio de Ségou, también llamado imperio bambara o bamana), fue uno de los mayores Estados de África Occidental en el siglo XVIII; se basaba en un reino anterior de 1640 y existió como Estado centralizado de 1712 hasta la conquista tucolor en 1861. Cliopatria lo llama Bamana Empire y lo tiene en 1713–1821, es decir, con un comienzo un año posterior y un final 40 años anterior. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Selon Wikipédia (Empire de Ségou, aussi appelé empire bambara ou bamana), c’était l’un des plus grands États d’Afrique de l’Ouest au XVIIIe siècle ; il reposait sur un royaume plus ancien de 1640 et exista comme État centralisé de 1712 jusqu’à la conquête toucouleur en 1861. Cliopatria l’appelle Bamana Empire et le situe en 1713–1821, donc avec un début d’un an plus tard et une fin 40 ans plus tôt. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-en-segou-empire",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "massinariket",
+   "name": {
+    "sv": "Massinariket (Hamdullahi)",
+    "en": "Massina Empire",
+    "de": "Massina-Reich (Hamdullahi)",
+    "es": "Imperio de Masina (Hamdullahi)",
+    "fr": "Empire du Macina (Hamdullahi)"
+   },
+   "color": "#7a9a6a",
+   "from": 1820,
+   "to": 1861,
+   "file": "data/empires/massinariket.json",
+   "polities": [
+    {
+     "id": "massinariket",
+     "name": {
+      "sv": "Massinariket (Hamdullahi)",
+      "en": "Massina Empire",
+      "de": "Massina-Reich (Hamdullahi)",
+      "es": "Imperio de Masina (Hamdullahi)",
+      "fr": "Empire du Macina (Hamdullahi)"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Enligt Wikipedia var Massinariket (kalifatet Hamdullahi) ett sunnitiskt kalifat i Inre Nigerdeltat i dagens Mali, grundat 1818 av Seku Amadu efter segern över bambarariket vid Noukouma. Kring 1853 var det på tillbakagång och det förstördes till sist av Omar Saidou Tall. Cliopatria har det 1820–1861. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "According to Wikipedia the Massina Empire (Caliphate of Hamdullahi) was a Sunni caliphate in the Inner Niger Delta in what is now Mali, founded in 1818 by Seku Amadu after defeating the Bambara Empire at Noukouma. By 1853 it was in decline and it was ultimately destroyed by Omar Saidou Tall. Cliopatria has it in 1820–1861. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Laut Wikipedia war das Massina-Reich (Kalifat von Hamdullahi) ein sunnitisches Kalifat im Binnendelta des Niger im heutigen Mali, 1818 von Seku Amadu nach dem Sieg über das Bambara-Reich bei Noukouma gegründet. Um 1853 war es im Niedergang und wurde schließlich von Omar Saidou Tall zerstört. Cliopatria führt es 1820–1861. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Según Wikipedia, el Imperio de Masina (Califato de Hamdullahi) fue un califato suní en el Delta Interior del Níger, en el actual Malí, fundado en 1818 por Seku Amadu tras derrotar al Imperio bambara en Noukouma. Hacia 1853 estaba en declive y fue destruido finalmente por Omar Saidou Tall. Cliopatria lo tiene en 1820–1861. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Selon Wikipédia, l’Empire du Macina (califat de Hamdullahi) était un califat sunnite dans le delta intérieur du Niger, dans l’actuel Mali, fondé en 1818 par Seku Amadu après sa victoire sur l’Empire bambara à Noukouma. Vers 1853 il était en déclin et il fut finalement détruit par Omar Saidou Tall. Cliopatria le situe en 1820–1861. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-en-caliphate-of-hamdullahi",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "majeerteen",
+   "name": {
+    "sv": "Majeerteensultanatet",
+    "en": "Majeerteen Sultanate",
+    "de": "Sultanat der Majeerteen",
+    "es": "Sultanato de Majeerteen",
+    "fr": "Sultanat des Majeerteen"
+   },
+   "color": "#9a8a4a",
+   "from": 1856,
+   "to": 1889,
+   "file": "data/empires/majeerteen.json",
+   "polities": [
+    {
+     "id": "majeerteen",
+     "name": {
+      "sv": "Majeerteensultanatet",
+      "en": "Majeerteen Sultanate",
+      "de": "Sultanat der Majeerteen",
+      "es": "Sultanato de Majeerteen",
+      "fr": "Sultanat des Majeerteen"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Enligt Wikipedia var Majeerteensultanatet ett somaliskt kungadöme på Afrikas horn vars första omnämnande är från slutet av 1400-talet eller 1500-talet; det blev ett italienskt protektorat den 7 april 1889 och gick senare upp i Italienska Somaliland. Cliopatria har det 1856–1889, alltså med mycket senare början. Puntland förvaltar i dag större delen av det forna området. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "According to Wikipedia the Majeerteen Sultanate was a Somali kingdom in the Horn of Africa whose earliest mention is from the late 15th or 16th century; it became an Italian protectorate on 7 April 1889 and was later integrated into Italian Somaliland. Cliopatria has it in 1856–1889, so with a much later start. Puntland now administers most of the former territory. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Laut Wikipedia war das Sultanat der Majeerteen ein somalisches Königreich am Horn von Afrika, dessen früheste Erwähnung aus dem späten 15. oder 16. Jahrhundert stammt; es wurde am 7. April 1889 italienisches Protektorat und später in Italienisch-Somaliland eingegliedert. Cliopatria führt es 1856–1889, also mit deutlich späterem Beginn. Puntland verwaltet heute den größten Teil des früheren Gebiets. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Según Wikipedia, el Sultanato de Majeerteen fue un reino somalí en el Cuerno de África cuya primera mención es de finales del siglo XV o del XVI; se convirtió en protectorado italiano el 7 de abril de 1889 y más tarde se integró en la Somalia Italiana. Cliopatria lo tiene en 1856–1889, es decir, con un comienzo mucho más tardío. Puntlandia administra hoy la mayor parte del antiguo territorio. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Selon Wikipédia, le sultanat des Majeerteen était un royaume somali de la Corne de l’Afrique dont la plus ancienne mention date de la fin du XVe ou du XVIe siècle ; il devint un protectorat italien le 7 avril 1889 et fut ensuite intégré à la Somalie italienne. Cliopatria le situe en 1856–1889, donc avec un début bien plus tardif. Le Puntland administre aujourd’hui l’essentiel de l’ancien territoire. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-en-majeerteen-sultanate",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
    "id": "wattasiddynastin",
    "name": {
     "sv": "Wattasiddynastin",
