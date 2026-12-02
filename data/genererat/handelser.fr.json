@@ -956,6 +956,8 @@
 "panteleimonkyrkan-i-gorno-nerezi":{"place":{"fr":"Gorno Nerezi"},"title":{"fr":"Construction de l’église Saint-Panteleimon"}},
 "mustafa-pashas-moske-i-skopje":{"place":{"fr":"Skopje"},"title":{"fr":"Construction de la mosquée Mustafa-Pacha"}},
 "motet-i-lezhe":{"place":{"fr":"Lezhë"},"title":{"fr":"Une alliance à Lezhë"},"note":{"title":{"fr":"Les sources divergent"}}},
+"tangdynastin-grundas":{"place":{"fr":"Taiyuan, Shanxi, Chine (où Li Yuan était gouverneur ; la capitale fut Chang’an)"},"title":{"fr":"Fondation de la dynastie Tang"}},
+"kejsarkanalen-fullbordas":{"place":{"fr":"Yangzhou, Jiangsu, Chine (sur le canal ; le marqueur représente tout le canal)"},"title":{"fr":"Le Grand Canal est prolongé et achevé"}},
 "jokkmokks-marknad-1605":{"place":{"fr":"Jokkmokk, Suède"},"title":{"fr":"Le marché d’hiver de Jokkmokk commence"},"note":{"title":{"fr":"À propos de l’année"}}},
 "nasafjall-silvergruva-1635":{"place":{"fr":"Nasafjäll, commune d’Arjeplog, Suède"},"title":{"fr":"La mine d’argent de Nasafjäll est en exploitation"},"note":{"title":{"fr":"Un seul article"}}},
 "boras-far-stadsprivilegier":{"place":{"fr":"Borås, Västergötland, Suède"},"title":{"fr":"Borås reçoit ses privilèges de ville"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -1164,6 +1166,7 @@
 "brottning-i-koojar-1795":{"place":{"fr":"Koojar, ville frontière du royaume de Wuli (le repère est dans le district de Wuli, en Gambie ; l’emplacement exact de Koojar est inconnu)"},"title":{"fr":"Lutte mandingue à Koojar"},"note":{"title":{"fr":"Une source"}}},
 "boxning-och-oxkapplopning-i-siam-1687":{"place":{"fr":"Royaume de Siam (le repère est à Ayutthaya, la capitale)"},"title":{"fr":"Boxe aux mains cordées au Siam"},"note":{"title":{"fr":"Une source"}}},
 "brottare-vid-hovet-i-vientiane-1641":{"place":{"fr":"Vientiane, Laos"},"title":{"fr":"Démonstration de lutteurs et d’escrimeurs à la cour de Vientiane"},"note":{"title":{"fr":"Une source"}}},
+"qingdynastin-i-peking":{"place":{"fr":"Pékin, Chine (le marqueur est à la ville d’où les Qing ont d’abord gouverné, en 1644)"},"title":{"fr":"La dynastie Qing s’installe à Pékin"},"note":{"title":{"fr":"Les sources divergent"}}},
 "grundlagen-i-cadiz":{"place":{"fr":"Cadix, Espagne"},"title":{"fr":"La Constitution de Cadix"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"fr":"Lima"},"title":{"fr":"L'indépendance du Pérou est proclamée"}},
 "forsta-opiumkriget":{"place":{"fr":"Côte chinoise, du fleuve des Perles au Yangtsé (début à Kowloon, dans l’actuel Hong Kong)"},"title":{"fr":"La première guerre de l’opium"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -1779,6 +1782,8 @@
 "universitetet-i-tirana":{"place":{"fr":"Tirana"},"title":{"fr":"Fondation de l’université de Tirana"}},
 "konstutbildning-i-tirana":{"place":{"fr":"Tirana"},"title":{"fr":"Études supérieures d’art à Tirana"}},
 "naturskydd-i-pirin":{"place":{"fr":"Pirin"},"title":{"fr":"Protection de la nature dans le Pirin"}},
+"kinas-reform-och-oppningspolitik":{"place":{"fr":"Chine"},"title":{"fr":"La Chine lance la politique de réforme et d’ouverture"}},
+"slaget-vid-chamdo-1950":{"place":{"fr":"Chamdo (Qamdo), Tibet, Chine"},"title":{"fr":"La bataille de Chamdo"},"note":{"title":{"fr":"Les sources divergent"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"fr":"Cusco et Machu Picchu, région de Cusco"},"title":{"fr":"Cusco et Machu Picchu sont inscrits au patrimoine mondial"}},
 "uluru-aterlamnas-1985":{"place":{"fr":"Uluru–Kata Tjuta, Territoire du Nord"},"title":{"fr":"Uluru est restitué aux Anangu"},"note":{"title":{"fr":"Les sources divergent"}}},
 "sipan-graven-upptacks-1987":{"place":{"fr":"Huaca Rajada, près de Sipán, dans la vallée de Lambayeque"},"title":{"fr":"Les tombes de Sipán sont découvertes"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -1924,5 +1929,10 @@
 "sofias-tunnelbana":{"place":{"fr":"Sofia"},"title":{"fr":"Ouverture du métro de Sofia"}},
 "bulgarien-gar-med-i-eu":{"place":{"fr":"Bulgarie"},"title":{"fr":"La Bulgarie rejoint l’UE"}},
 "plovdiv-kulturhuvudstad":{"place":{"fr":"Plovdiv"},"title":{"fr":"Plovdiv devient capitale européenne de la culture"}},
-"bulgarien-infor-euron":{"place":{"fr":"Bulgarie"},"title":{"fr":"La Bulgarie adopte l’euro"}}
+"bulgarien-infor-euron":{"place":{"fr":"Bulgarie"},"title":{"fr":"La Bulgarie adopte l’euro"}},
+"ettbarnspolitiken-i-kina":{"place":{"fr":"Chine"},"title":{"fr":"La Chine impose une limite quasi universelle d’un enfant"}},
+"sarskilda-ekonomiska-zoner-i-kina":{"place":{"fr":"Shenzhen, Guangdong, Chine (l’une des quatre premières zones)"},"title":{"fr":"La Chine crée ses premières zones économiques spéciales"}},
+"kinas-wto-medlemskap":{"place":{"fr":"Chine"},"title":{"fr":"La Chine rejoint l’Organisation mondiale du commerce"}},
+"xinjiang-fn-rapport-2022":{"place":{"fr":"Xinjiang, Chine (le marqueur est à Ürümqi)"},"title":{"fr":"Le Haut-Commissariat aux droits de l’homme publie un rapport sur le Xinjiang"},"note":{"title":{"fr":"Les sources divergent"}}},
+"chang-e-4-landar-pa-manens-baksida":{"place":{"fr":"Centre de lancement de satellites de Xichang, Sichuan, Chine (le site de lancement)"},"title":{"fr":"Chang’e 4 se pose sur la face cachée de la Lune"}}
 }}
