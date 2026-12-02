@@ -351,10 +351,22 @@ def summera(a, f):
 
 # Grova klasser för andel av rutans yta (0,5°). Klass 0 = ingen eller försumbar.
 KLASSGRANSER = [0.01, 0.05, 0.20, 0.50]  # 1 %, 5 %, 20 %, 50 %
-# Färger (förslag, sRGB): odling = mässing/ockra, bete = grågrön. Alfa stiger med klass.
-FARG_ODLING = (176, 120, 40)
-FARG_BETE = (96, 128, 88)
-ALFA = [0, 70, 120, 175, 230]
+# Färger (förslag, sRGB): odling = mörk rödbrun (#7a3a12), bete = mörk blågrön (#2f5d50),
+# bete dessutom skrafferat. Alfa stiger med klass. Ljusare färger (ockra, grågrön) gav under
+# 2:1 i kontrast mot landfärgen --land (#c8b48a) och valdes bort.
+FARG_ODLING = (0x7a, 0x3a, 0x12)
+FARG_BETE = (0x2f, 0x5d, 0x50)
+ALFA = [0, 90, 140, 190, 235]
+# Grova rutor för slagsidekontrollen (väst, öst, syd, nord). Överlappar delvis; bara en indikation.
+OMRADEN = {
+    "Amerika": (-170, -30, -60, 75),
+    "Afrika söder om Sahara": (-20, 52, -36, 15),
+    "Europa": (-12, 40, 35, 72),
+    "Östasien (Kina)": (100, 135, 18, 45),
+    "Sydasien": (66, 92, 6, 36),
+    "Mellanöstern och Nordafrika": (-17, 62, 15, 40),
+    "Nya Guinea och Oceanien": (110, 180, -50, 0),
+}
 
 
 def klassa(andel):
@@ -417,6 +429,16 @@ def cmd_rakna(arbete, ut):
                 klasser[v] = k
                 rad[v + "_rutor_per_klass_05"] = [int((k == i).sum()) for i in range(len(KLASSGRANSER) + 1)]
                 rad[v + "_max_andel_05"] = round(float(andel.max()), 3)
+                lon = np.arange(720) * 0.5 - 179.75
+                lat = 89.75 - np.arange(360) * 0.5
+                omr = {}
+                for namn_o, (x0, x1, y0, y1) in OMRADEN.items():
+                    m = (lon[None, :] >= x0) & (lon[None, :] < x1) & (lat[:, None] >= y0) & (lat[:, None] < y1)
+                    omr[namn_o] = {"Mha": round(float(s05[m].sum()) / 1e4, 2),
+                                   "max_andel": round(float(andel[m].max()), 3),
+                                   "rutor_over_0": int((s05[m] > 0).sum()),
+                                   "rutor_minst_1_procent": int((andel[m] >= 0.01).sum())}
+                rad[v + "_omraden_05"] = omr
                 s1 = summera(a, 12)
                 andel1 = np.divide(s1, yta1, out=np.zeros_like(s1), where=yta1 > 0)
                 k1 = klassa(andel1)
@@ -442,14 +464,26 @@ def cmd_rakna(arbete, ut):
         # Liten förhandsbild per steg: hav, land (pergament), bete skrafferat, odling överst
         if klasser:
             hav = np.zeros((360, 720, 4), dtype=np.uint8)
-            hav[...] = (20, 36, 64, 255)
+            hav[...] = (0x13, 0x32, 0x4a, 255)  # --ocean i css
             land = land05 > 0
-            hav[land] = (214, 196, 156, 255)
+            hav[land] = (0xc8, 0xb4, 0x8a, 255)  # --land i css
             bas = Image.fromarray(hav, "RGBA")
             if "grazing" in klasser:
                 bas = Image.alpha_composite(bas, bild(klasser["grazing"], FARG_BETE, True))
             if "cropland" in klasser:
                 bas = Image.alpha_composite(bas, bild(klasser["cropland"], FARG_ODLING))
+            # Lagret som bildlagret skulle läsa: bete och odling i en genomskinlig bild
+            lag = Image.new("RGBA", (720, 360))
+            if "grazing" in klasser:
+                lag = Image.alpha_composite(lag, bild(klasser["grazing"], FARG_BETE, True))
+            if "cropland" in klasser:
+                lag = Image.alpha_composite(lag, bild(klasser["cropland"], FARG_ODLING))
+            q = ut / "raster" / f"lager_{steg}_720.webp"
+            lag.save(q, lossless=True)
+            storlekar[q.name] = q.stat().st_size
+            q = stora / f"lager_{steg}_4096.webp"
+            lag.resize((4096, 2048), Image.NEAREST).save(q, lossless=True)
+            storlekar[q.name] = q.stat().st_size
             q = ut / f"forhandsbild_{steg}.webp"
             bas.convert("RGB").save(q, quality=80)
             storlekar[q.name] = q.stat().st_size

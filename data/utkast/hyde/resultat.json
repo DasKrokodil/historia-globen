@@ -23,6 +23,50 @@
     0
    ],
    "cropland_max_andel_05": 0.002,
+   "cropland_omraden_05": {
+    "Amerika": {
+     "Mha": 0.0,
+     "max_andel": 0.0,
+     "rutor_over_0": 0,
+     "rutor_minst_1_procent": 0
+    },
+    "Afrika söder om Sahara": {
+     "Mha": 0.0,
+     "max_andel": 0.0,
+     "rutor_over_0": 0,
+     "rutor_minst_1_procent": 0
+    },
+    "Europa": {
+     "Mha": 0.0,
+     "max_andel": 0.001,
+     "rutor_over_0": 30,
+     "rutor_minst_1_procent": 0
+    },
+    "Östasien (Kina)": {
+     "Mha": 0.0,
+     "max_andel": 0.0,
+     "rutor_over_0": 82,
+     "rutor_minst_1_procent": 0
+    },
+    "Sydasien": {
+     "Mha": 0.0,
+     "max_andel": 0.0,
+     "rutor_over_0": 0,
+     "rutor_minst_1_procent": 0
+    },
+    "Mellanöstern och Nordafrika": {
+     "Mha": 0.01,
+     "max_andel": 0.002,
+     "rutor_over_0": 845,
+     "rutor_minst_1_procent": 0
+    },
+    "Nya Guinea och Oceanien": {
+     "Mha": 0.0,
+     "max_andel": 0.0,
+     "rutor_over_0": 0,
+     "rutor_minst_1_procent": 0
+    }
+   },
    "grazing_Mha": 1.0,
    "grazing_rutor_per_klass_05": [
     259072,
@@ -32,6 +76,50 @@
     0
    ],
    "grazing_max_andel_05": 0.04,
+   "grazing_omraden_05": {
+    "Amerika": {
+     "Mha": 0.0,
+     "max_andel": 0.0,
+     "rutor_over_0": 0,
+     "rutor_minst_1_procent": 0
+    },
+    "Afrika söder om Sahara": {
+     "Mha": 0.0,
+     "max_andel": 0.0,
+     "rutor_over_0": 0,
+     "rutor_minst_1_procent": 0
+    },
+    "Europa": {
+     "Mha": 0.06,
+     "max_andel": 0.007,
+     "rutor_over_0": 317,
+     "rutor_minst_1_procent": 0
+    },
+    "Östasien (Kina)": {
+     "Mha": 0.0,
+     "max_andel": 0.0,
+     "rutor_over_0": 0,
+     "rutor_minst_1_procent": 0
+    },
+    "Sydasien": {
+     "Mha": 0.0,
+     "max_andel": 0.0,
+     "rutor_over_0": 0,
+     "rutor_minst_1_procent": 0
+    },
+    "Mellanöstern och Nordafrika": {
+     "Mha": 0.36,
+     "max_andel": 0.026,
+     "rutor_over_0": 1468,
+     "rutor_minst_1_procent": 19
+    },
+    "Nya Guinea och Oceanien": {
+     "Mha": 0.0,
+     "max_andel": 0.0,
+     "rutor_over_0": 0,
+     "rutor_minst_1_procent": 0
+    }
+   },
    "pasture_Mha": 0.0,
    "rangeland_Mha": 0.7,
    "cropland_Mha_hyde_txt_total": 0.0,
@@ -51,6 +139,50 @@
     3
    ],
    "cropland_max_andel_05": 0.575,
+   "cropland_omraden_05": {
+    "Amerika": {
+     "Mha": 1.09,
+     "max_andel": 0.144,
+     "rutor_over_0": 5764,
+     "rutor_minst_1_procent": 90
+    },
+    "Afrika söder om Sahara": {
+     "Mha": 0.27,
+     "max_andel": 0.006,
+     "rutor_over_0": 4593,
+     "rutor_minst_1_procent": 0
+    },
+    "Europa": {
+     "Mha": 4.85,
+     "max_andel": 0.495,
+     "rutor_over_0": 2645,
+     "rutor_minst_1_procent": 432
+    },
+    "Östasien (Kina)": {
+     "Mha": 2.68,
+     "max_andel": 0.091,
+     "rutor_over_0": 1743,
+     "rutor_minst_1_procent": 366
+    },
+    "Sydasien": {
+     "Mha": 1.3,
+     "max_andel": 0.026,
+     "rutor_over_0": 1579,
+     "rutor_minst_1_procent": 64
+    },
+    "Mellanöstern och Nordafrika": {
+     "Mha": 13.11,
+     "max_andel": 0.575,
+     "rutor_over_0": 2886,
+     "rutor_minst_1_procent": 844
+    },
+    "Nya Guinea och Oceanien": {
+     "Mha": 0.06,
+     "max_andel": 0.02,
+     "rutor_over_0": 716,
+     "rutor_minst_1_procent": 1
+    }
+   },
    "grazing_Mha": 41.4,
    "grazing_rutor_per_klass_05": [
     254183,
@@ -60,6 +192,50 @@
     0
    ],
    "grazing_max_andel_05": 0.109,
+   "grazing_omraden_05": {
+    "Amerika": {
+     "Mha": 0.0,
+     "max_andel": 0.0,
+     "rutor_over_0": 0,
+     "rutor_minst_1_procent": 0
+    },
+    "Afrika söder om Sahara": {
+     "Mha": 13.85,
+     "max_andel": 0.06,
+     "rutor_over_0": 6132,
+     "rutor_minst_1_procent": 1266
+    },
+    "Europa": {
+     "Mha": 2.27,
+     "max_andel": 0.044,
+     "rutor_over_0": 3816,
+     "rutor_minst_1_procent": 103
+    },
+    "Östasien (Kina)": {
+     "Mha": 1.89,
+     "max_andel": 0.042,
+     "rutor_over_0": 2073,
+     "rutor_minst_1_procent": 128
+    },
+    "Sydasien": {
+     "Mha": 0.5,
+     "max_andel": 0.01,
+     "rutor_over_0": 837,
+     "rutor_minst_1_procent": 0
+    },
+    "Mellanöstern och Nordafrika": {
+     "Mha": 6.89,
+     "max_andel": 0.065,
+     "rutor_over_0": 3441,
+     "rutor_minst_1_procent": 908
+    },
+    "Nya Guinea och Oceanien": {
+     "Mha": 0.06,
+     "max_andel": 0.005,
+     "rutor_over_0": 552,
+     "rutor_minst_1_procent": 0
+    }
+   },
    "pasture_Mha": 0.1,
    "rangeland_Mha": 33.4,
    "cropland_Mha_hyde_txt_total": 20.6,
@@ -79,6 +255,50 @@
     159
    ],
    "cropland_max_andel_05": 0.936,
+   "cropland_omraden_05": {
+    "Amerika": {
+     "Mha": 7.37,
+     "max_andel": 0.406,
+     "rutor_over_0": 7470,
+     "rutor_minst_1_procent": 616
+    },
+    "Afrika söder om Sahara": {
+     "Mha": 4.07,
+     "max_andel": 0.09,
+     "rutor_over_0": 4702,
+     "rutor_minst_1_procent": 339
+    },
+    "Europa": {
+     "Mha": 45.42,
+     "max_andel": 0.928,
+     "rutor_over_0": 4029,
+     "rutor_minst_1_procent": 2156
+    },
+    "Östasien (Kina)": {
+     "Mha": 47.23,
+     "max_andel": 0.936,
+     "rutor_over_0": 2161,
+     "rutor_minst_1_procent": 1143
+    },
+    "Sydasien": {
+     "Mha": 19.07,
+     "max_andel": 0.381,
+     "rutor_over_0": 1492,
+     "rutor_minst_1_procent": 1061
+    },
+    "Mellanöstern och Nordafrika": {
+     "Mha": 27.79,
+     "max_andel": 0.811,
+     "rutor_over_0": 2937,
+     "rutor_minst_1_procent": 1249
+    },
+    "Nya Guinea och Oceanien": {
+     "Mha": 0.73,
+     "max_andel": 0.099,
+     "rutor_over_0": 765,
+     "rutor_minst_1_procent": 79
+    }
+   },
    "grazing_Mha": 198.8,
    "grazing_rutor_per_klass_05": [
     245942,
@@ -88,6 +308,50 @@
     0
    ],
    "grazing_max_andel_05": 0.427,
+   "grazing_omraden_05": {
+    "Amerika": {
+     "Mha": 0.0,
+     "max_andel": 0.0,
+     "rutor_over_0": 0,
+     "rutor_minst_1_procent": 0
+    },
+    "Afrika söder om Sahara": {
+     "Mha": 66.31,
+     "max_andel": 0.427,
+     "rutor_over_0": 6184,
+     "rutor_minst_1_procent": 2729
+    },
+    "Europa": {
+     "Mha": 24.18,
+     "max_andel": 0.287,
+     "rutor_over_0": 4317,
+     "rutor_minst_1_procent": 2557
+    },
+    "Östasien (Kina)": {
+     "Mha": 13.37,
+     "max_andel": 0.145,
+     "rutor_over_0": 2456,
+     "rutor_minst_1_procent": 1432
+    },
+    "Sydasien": {
+     "Mha": 7.24,
+     "max_andel": 0.092,
+     "rutor_over_0": 1897,
+     "rutor_minst_1_procent": 425
+    },
+    "Mellanöstern och Nordafrika": {
+     "Mha": 42.93,
+     "max_andel": 0.4,
+     "rutor_over_0": 3860,
+     "rutor_minst_1_procent": 1910
+    },
+    "Nya Guinea och Oceanien": {
+     "Mha": 0.51,
+     "max_andel": 0.028,
+     "rutor_over_0": 832,
+     "rutor_minst_1_procent": 47
+    }
+   },
    "pasture_Mha": 17.5,
    "rangeland_Mha": 147.5,
    "cropland_Mha_hyde_txt_total": 145.1,
@@ -107,6 +371,50 @@
     38
    ],
    "cropland_max_andel_05": 0.733,
+   "cropland_omraden_05": {
+    "Amerika": {
+     "Mha": 14.58,
+     "max_andel": 0.555,
+     "rutor_over_0": 7709,
+     "rutor_minst_1_procent": 1037
+    },
+    "Afrika söder om Sahara": {
+     "Mha": 16.92,
+     "max_andel": 0.348,
+     "rutor_over_0": 5133,
+     "rutor_minst_1_procent": 1391
+    },
+    "Europa": {
+     "Mha": 47.74,
+     "max_andel": 0.66,
+     "rutor_over_0": 4064,
+     "rutor_minst_1_procent": 2680
+    },
+    "Östasien (Kina)": {
+     "Mha": 26.38,
+     "max_andel": 0.683,
+     "rutor_over_0": 2148,
+     "rutor_minst_1_procent": 1083
+    },
+    "Sydasien": {
+     "Mha": 30.0,
+     "max_andel": 0.634,
+     "rutor_over_0": 1501,
+     "rutor_minst_1_procent": 1133
+    },
+    "Mellanöstern och Nordafrika": {
+     "Mha": 26.38,
+     "max_andel": 0.733,
+     "rutor_over_0": 2978,
+     "rutor_minst_1_procent": 1235
+    },
+    "Nya Guinea och Oceanien": {
+     "Mha": 1.21,
+     "max_andel": 0.126,
+     "rutor_over_0": 795,
+     "rutor_minst_1_procent": 145
+    }
+   },
    "grazing_Mha": 365.6,
    "grazing_rutor_per_klass_05": [
     243075,
@@ -116,6 +424,50 @@
     34
    ],
    "grazing_max_andel_05": 0.64,
+   "grazing_omraden_05": {
+    "Amerika": {
+     "Mha": 0.0,
+     "max_andel": 0.0,
+     "rutor_over_0": 0,
+     "rutor_minst_1_procent": 0
+    },
+    "Afrika söder om Sahara": {
+     "Mha": 154.18,
+     "max_andel": 0.511,
+     "rutor_over_0": 6507,
+     "rutor_minst_1_procent": 4306
+    },
+    "Europa": {
+     "Mha": 57.64,
+     "max_andel": 0.64,
+     "rutor_over_0": 4375,
+     "rutor_minst_1_procent": 2773
+    },
+    "Östasien (Kina)": {
+     "Mha": 13.27,
+     "max_andel": 0.257,
+     "rutor_over_0": 2446,
+     "rutor_minst_1_procent": 1160
+    },
+    "Sydasien": {
+     "Mha": 10.12,
+     "max_andel": 0.196,
+     "rutor_over_0": 1948,
+     "rutor_minst_1_procent": 834
+    },
+    "Mellanöstern och Nordafrika": {
+     "Mha": 58.09,
+     "max_andel": 0.494,
+     "rutor_over_0": 4084,
+     "rutor_minst_1_procent": 2100
+    },
+    "Nya Guinea och Oceanien": {
+     "Mha": 0.76,
+     "max_andel": 0.045,
+     "rutor_over_0": 837,
+     "rutor_minst_1_procent": 122
+    }
+   },
    "pasture_Mha": 55.1,
    "rangeland_Mha": 253.0,
    "cropland_Mha_hyde_txt_total": 161.5,
@@ -135,6 +487,50 @@
     251
    ],
    "cropland_max_andel_05": 0.937,
+   "cropland_omraden_05": {
+    "Amerika": {
+     "Mha": 25.47,
+     "max_andel": 0.81,
+     "rutor_over_0": 8238,
+     "rutor_minst_1_procent": 1287
+    },
+    "Afrika söder om Sahara": {
+     "Mha": 29.1,
+     "max_andel": 0.787,
+     "rutor_over_0": 5125,
+     "rutor_minst_1_procent": 2308
+    },
+    "Europa": {
+     "Mha": 76.66,
+     "max_andel": 0.894,
+     "rutor_over_0": 4066,
+     "rutor_minst_1_procent": 3135
+    },
+    "Östasien (Kina)": {
+     "Mha": 58.3,
+     "max_andel": 0.937,
+     "rutor_over_0": 2132,
+     "rutor_minst_1_procent": 1253
+    },
+    "Sydasien": {
+     "Mha": 35.85,
+     "max_andel": 0.782,
+     "rutor_over_0": 1485,
+     "rutor_minst_1_procent": 1015
+    },
+    "Mellanöstern och Nordafrika": {
+     "Mha": 22.36,
+     "max_andel": 0.737,
+     "rutor_over_0": 2747,
+     "rutor_minst_1_procent": 938
+    },
+    "Nya Guinea och Oceanien": {
+     "Mha": 2.06,
+     "max_andel": 0.161,
+     "rutor_over_0": 811,
+     "rutor_minst_1_procent": 279
+    }
+   },
    "grazing_Mha": 515.4,
    "grazing_rutor_per_klass_05": [
     239769,
@@ -144,6 +540,50 @@
     308
    ],
    "grazing_max_andel_05": 0.857,
+   "grazing_omraden_05": {
+    "Amerika": {
+     "Mha": 0.06,
+     "max_andel": 0.019,
+     "rutor_over_0": 29,
+     "rutor_minst_1_procent": 12
+    },
+    "Afrika söder om Sahara": {
+     "Mha": 212.3,
+     "max_andel": 0.541,
+     "rutor_over_0": 6705,
+     "rutor_minst_1_procent": 5333
+    },
+    "Europa": {
+     "Mha": 81.88,
+     "max_andel": 0.857,
+     "rutor_over_0": 4380,
+     "rutor_minst_1_procent": 3212
+    },
+    "Östasien (Kina)": {
+     "Mha": 24.99,
+     "max_andel": 0.349,
+     "rutor_over_0": 2447,
+     "rutor_minst_1_procent": 1814
+    },
+    "Sydasien": {
+     "Mha": 16.04,
+     "max_andel": 0.176,
+     "rutor_over_0": 1947,
+     "rutor_minst_1_procent": 956
+    },
+    "Mellanöstern och Nordafrika": {
+     "Mha": 59.81,
+     "max_andel": 0.531,
+     "rutor_over_0": 4268,
+     "rutor_minst_1_procent": 2057
+    },
+    "Nya Guinea och Oceanien": {
+     "Mha": 1.68,
+     "max_andel": 0.086,
+     "rutor_over_0": 1021,
+     "rutor_minst_1_procent": 313
+    }
+   },
    "pasture_Mha": 105.3,
    "rangeland_Mha": 344.5,
    "cropland_Mha_hyde_txt_total": 255.8,
@@ -163,6 +603,50 @@
     379
    ],
    "cropland_max_andel_05": 0.993,
+   "cropland_omraden_05": {
+    "Amerika": {
+     "Mha": 24.28,
+     "max_andel": 0.482,
+     "rutor_over_0": 10648,
+     "rutor_minst_1_procent": 1820
+    },
+    "Afrika söder om Sahara": {
+     "Mha": 41.07,
+     "max_andel": 0.417,
+     "rutor_over_0": 5828,
+     "rutor_minst_1_procent": 2822
+    },
+    "Europa": {
+     "Mha": 129.74,
+     "max_andel": 0.993,
+     "rutor_over_0": 4301,
+     "rutor_minst_1_procent": 3724
+    },
+    "Östasien (Kina)": {
+     "Mha": 79.54,
+     "max_andel": 0.796,
+     "rutor_over_0": 2302,
+     "rutor_minst_1_procent": 1855
+    },
+    "Sydasien": {
+     "Mha": 90.99,
+     "max_andel": 0.705,
+     "rutor_over_0": 1570,
+     "rutor_minst_1_procent": 1421
+    },
+    "Mellanöstern och Nordafrika": {
+     "Mha": 30.87,
+     "max_andel": 0.861,
+     "rutor_over_0": 3194,
+     "rutor_minst_1_procent": 1471
+    },
+    "Nya Guinea och Oceanien": {
+     "Mha": 3.3,
+     "max_andel": 0.239,
+     "rutor_over_0": 2743,
+     "rutor_minst_1_procent": 407
+    }
+   },
    "grazing_Mha": 914.9,
    "grazing_rutor_per_klass_05": [
     232046,
@@ -172,6 +656,50 @@
     384
    ],
    "grazing_max_andel_05": 0.754,
+   "grazing_omraden_05": {
+    "Amerika": {
+     "Mha": 63.54,
+     "max_andel": 0.368,
+     "rutor_over_0": 11847,
+     "rutor_minst_1_procent": 4389
+    },
+    "Afrika söder om Sahara": {
+     "Mha": 324.3,
+     "max_andel": 0.678,
+     "rutor_over_0": 6717,
+     "rutor_minst_1_procent": 6219
+    },
+    "Europa": {
+     "Mha": 91.58,
+     "max_andel": 0.754,
+     "rutor_over_0": 4408,
+     "rutor_minst_1_procent": 3466
+    },
+    "Östasien (Kina)": {
+     "Mha": 63.41,
+     "max_andel": 0.483,
+     "rutor_over_0": 2442,
+     "rutor_minst_1_procent": 2162
+    },
+    "Sydasien": {
+     "Mha": 40.73,
+     "max_andel": 0.437,
+     "rutor_over_0": 1947,
+     "rutor_minst_1_procent": 1344
+    },
+    "Mellanöstern och Nordafrika": {
+     "Mha": 101.51,
+     "max_andel": 0.544,
+     "rutor_over_0": 4344,
+     "rutor_minst_1_procent": 2774
+    },
+    "Nya Guinea och Oceanien": {
+     "Mha": 2.86,
+     "max_andel": 0.11,
+     "rutor_over_0": 2197,
+     "rutor_minst_1_procent": 367
+    }
+   },
    "pasture_Mha": 188.5,
    "rangeland_Mha": 624.7,
    "cropland_Mha_hyde_txt_total": 428.8,
@@ -191,6 +719,50 @@
     4136
    ],
    "cropland_max_andel_05": 0.994,
+   "cropland_omraden_05": {
+    "Amerika": {
+     "Mha": 391.07,
+     "max_andel": 0.983,
+     "rutor_over_0": 12272,
+     "rutor_minst_1_procent": 8514
+    },
+    "Afrika söder om Sahara": {
+     "Mha": 199.72,
+     "max_andel": 0.852,
+     "rutor_over_0": 6403,
+     "rutor_minst_1_procent": 4594
+    },
+    "Europa": {
+     "Mha": 233.29,
+     "max_andel": 0.9,
+     "rutor_over_0": 4425,
+     "rutor_minst_1_procent": 3963
+    },
+    "Östasien (Kina)": {
+     "Mha": 119.36,
+     "max_andel": 0.689,
+     "rutor_over_0": 2194,
+     "rutor_minst_1_procent": 2047
+    },
+    "Sydasien": {
+     "Mha": 211.01,
+     "max_andel": 0.994,
+     "rutor_over_0": 1636,
+     "rutor_minst_1_procent": 1527
+    },
+    "Mellanöstern och Nordafrika": {
+     "Mha": 100.65,
+     "max_andel": 0.9,
+     "rutor_over_0": 3192,
+     "rutor_minst_1_procent": 2007
+    },
+    "Nya Guinea och Oceanien": {
+     "Mha": 65.69,
+     "max_andel": 0.855,
+     "rutor_over_0": 1962,
+     "rutor_minst_1_procent": 1401
+    }
+   },
    "grazing_Mha": 3322.7,
    "grazing_rutor_per_klass_05": [
     222175,
@@ -200,6 +772,50 @@
     11122
    ],
    "grazing_max_andel_05": 1.0,
+   "grazing_omraden_05": {
+    "Amerika": {
+     "Mha": 805.29,
+     "max_andel": 1.0,
+     "rutor_over_0": 13381,
+     "rutor_minst_1_procent": 10173
+    },
+    "Afrika söder om Sahara": {
+     "Mha": 733.23,
+     "max_andel": 0.929,
+     "rutor_over_0": 6660,
+     "rutor_minst_1_procent": 6362
+    },
+    "Europa": {
+     "Mha": 115.18,
+     "max_andel": 0.916,
+     "rutor_over_0": 4400,
+     "rutor_minst_1_procent": 3526
+    },
+    "Östasien (Kina)": {
+     "Mha": 163.59,
+     "max_andel": 1.0,
+     "rutor_over_0": 2422,
+     "rutor_minst_1_procent": 2139
+    },
+    "Sydasien": {
+     "Mha": 109.5,
+     "max_andel": 0.899,
+     "rutor_over_0": 1934,
+     "rutor_minst_1_procent": 1792
+    },
+    "Mellanöstern och Nordafrika": {
+     "Mha": 407.74,
+     "max_andel": 1.0,
+     "rutor_over_0": 3607,
+     "rutor_minst_1_procent": 3034
+    },
+    "Nya Guinea och Oceanien": {
+     "Mha": 384.38,
+     "max_andel": 1.0,
+     "rutor_over_0": 3231,
+     "rutor_minst_1_procent": 2697
+    }
+   },
    "pasture_Mha": 783.5,
    "rangeland_Mha": 2211.7,
    "cropland_Mha_hyde_txt_total": 1531.2,
@@ -452,88 +1068,102 @@
   "bete_8000BC_720.webp": 164,
   "bete_8000BC_720.png": 1789,
   "bete_8000BC_4096.webp": 910,
-  "bete_8000BC_4096.png": 38209,
+  "bete_8000BC_4096.png": 38211,
   "grazing_8000BC_05.bin": 259200,
   "grazing_8000BC_1.bin": 64800,
-  "forhandsbild_8000BC.webp": 18380,
+  "lager_8000BC_720.webp": 164,
+  "lager_8000BC_4096.webp": 910,
+  "forhandsbild_8000BC.webp": 18286,
   "odling_4000BC_720.webp": 1092,
-  "odling_4000BC_720.png": 3916,
+  "odling_4000BC_720.png": 3808,
   "odling_4000BC_4096.webp": 3410,
-  "odling_4000BC_4096.png": 41228,
+  "odling_4000BC_4096.png": 41159,
   "cropland_4000BC_05.bin": 259200,
   "cropland_4000BC_1.bin": 64800,
-  "bete_4000BC_720.webp": 1506,
-  "bete_4000BC_720.png": 4895,
-  "bete_4000BC_4096.webp": 4284,
-  "bete_4000BC_4096.png": 43868,
+  "bete_4000BC_720.webp": 1508,
+  "bete_4000BC_720.png": 4956,
+  "bete_4000BC_4096.webp": 4286,
+  "bete_4000BC_4096.png": 43714,
   "grazing_4000BC_05.bin": 259200,
   "grazing_4000BC_1.bin": 64800,
-  "forhandsbild_4000BC.webp": 20518,
+  "lager_4000BC_720.webp": 2730,
+  "lager_4000BC_4096.webp": 7502,
+  "forhandsbild_4000BC.webp": 21276,
   "odling_0AD_720.webp": 3290,
-  "odling_0AD_720.png": 9203,
+  "odling_0AD_720.png": 8842,
   "odling_0AD_4096.webp": 7978,
-  "odling_0AD_4096.png": 48568,
+  "odling_0AD_4096.png": 48337,
   "cropland_0AD_05.bin": 259200,
   "cropland_0AD_1.bin": 64800,
-  "bete_0AD_720.webp": 4164,
-  "bete_0AD_720.png": 12023,
-  "bete_0AD_4096.webp": 9712,
-  "bete_0AD_4096.png": 54727,
+  "bete_0AD_720.webp": 4162,
+  "bete_0AD_720.png": 11672,
+  "bete_0AD_4096.webp": 9710,
+  "bete_0AD_4096.png": 54536,
   "grazing_0AD_05.bin": 259200,
   "grazing_0AD_1.bin": 64800,
-  "forhandsbild_0AD.webp": 23300,
+  "lager_0AD_720.webp": 7838,
+  "lager_0AD_4096.webp": 16562,
+  "forhandsbild_0AD.webp": 24590,
   "odling_1000AD_720.webp": 4208,
-  "odling_1000AD_720.png": 11655,
+  "odling_1000AD_720.png": 10950,
   "odling_1000AD_4096.webp": 9850,
-  "odling_1000AD_4096.png": 51902,
+  "odling_1000AD_4096.png": 51494,
   "cropland_1000AD_05.bin": 259200,
   "cropland_1000AD_1.bin": 64800,
   "bete_1000AD_720.webp": 5542,
-  "bete_1000AD_720.png": 15722,
-  "bete_1000AD_4096.webp": 12686,
-  "bete_1000AD_4096.png": 60293,
+  "bete_1000AD_720.png": 15426,
+  "bete_1000AD_4096.webp": 12662,
+  "bete_1000AD_4096.png": 59976,
   "grazing_1000AD_05.bin": 259200,
   "grazing_1000AD_1.bin": 64800,
-  "forhandsbild_1000AD.webp": 24432,
+  "lager_1000AD_720.webp": 10318,
+  "lager_1000AD_4096.webp": 20988,
+  "forhandsbild_1000AD.webp": 25408,
   "odling_1500AD_720.webp": 4986,
-  "odling_1500AD_720.png": 13574,
+  "odling_1500AD_720.png": 13088,
   "odling_1500AD_4096.webp": 11482,
-  "odling_1500AD_4096.png": 54458,
+  "odling_1500AD_4096.png": 54157,
   "cropland_1500AD_05.bin": 259200,
   "cropland_1500AD_1.bin": 64800,
-  "bete_1500AD_720.webp": 6612,
-  "bete_1500AD_720.png": 18491,
-  "bete_1500AD_4096.webp": 14814,
-  "bete_1500AD_4096.png": 64922,
+  "bete_1500AD_720.webp": 6624,
+  "bete_1500AD_720.png": 18075,
+  "bete_1500AD_4096.webp": 14864,
+  "bete_1500AD_4096.png": 64566,
   "grazing_1500AD_05.bin": 259200,
   "grazing_1500AD_1.bin": 64800,
-  "forhandsbild_1500AD.webp": 24990,
+  "lager_1500AD_720.webp": 12168,
+  "lager_1500AD_4096.webp": 24692,
+  "forhandsbild_1500AD.webp": 26218,
   "odling_1800AD_720.webp": 5948,
-  "odling_1800AD_720.png": 15039,
+  "odling_1800AD_720.png": 14462,
   "odling_1800AD_4096.webp": 12814,
-  "odling_1800AD_4096.png": 56693,
+  "odling_1800AD_4096.png": 56388,
   "cropland_1800AD_05.bin": 259200,
   "cropland_1800AD_1.bin": 64800,
-  "bete_1800AD_720.webp": 9486,
-  "bete_1800AD_720.png": 25287,
+  "bete_1800AD_720.webp": 9478,
+  "bete_1800AD_720.png": 24686,
   "bete_1800AD_4096.webp": 20678,
-  "bete_1800AD_4096.png": 77155,
+  "bete_1800AD_4096.png": 76737,
   "grazing_1800AD_05.bin": 259200,
   "grazing_1800AD_1.bin": 64800,
-  "forhandsbild_1800AD.webp": 26270,
+  "lager_1800AD_720.webp": 15564,
+  "lager_1800AD_4096.webp": 30862,
+  "forhandsbild_1800AD.webp": 27824,
   "odling_2000AD_720.webp": 10196,
-  "odling_2000AD_720.png": 24917,
+  "odling_2000AD_720.png": 23214,
   "odling_2000AD_4096.webp": 21186,
-  "odling_2000AD_4096.png": 71191,
+  "odling_2000AD_4096.png": 70659,
   "cropland_2000AD_05.bin": 259200,
   "cropland_2000AD_1.bin": 64800,
-  "bete_2000AD_720.webp": 13698,
-  "bete_2000AD_720.png": 33783,
-  "bete_2000AD_4096.webp": 29158,
-  "bete_2000AD_4096.png": 94745,
+  "bete_2000AD_720.webp": 13702,
+  "bete_2000AD_720.png": 33453,
+  "bete_2000AD_4096.webp": 29156,
+  "bete_2000AD_4096.png": 94417,
   "grazing_2000AD_05.bin": 259200,
   "grazing_2000AD_1.bin": 64800,
-  "forhandsbild_2000AD.webp": 29082,
+  "lager_2000AD_720.webp": 23598,
+  "lager_2000AD_4096.webp": 45036,
+  "forhandsbild_2000AD.webp": 29846,
   "klasser_05_alla_steg.json": 1822137,
   "klasser_05_alla_steg.json.gz": 74283
  }
