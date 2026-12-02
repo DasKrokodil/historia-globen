@@ -537,6 +537,7 @@ validate_schema_file('data/routes/index.json', routes_index or {}, 'routes-index
 for path, route in routes:
     validate_schema_file(path, {'routes': [route]}, 'route.schema.json')
 validate_schema_file('data/funfacts.json', funfacts, 'funfact.schema.json')
+validate_schema_file('data/nytt.json', load('data/nytt.json'), 'nytt.schema.json')
 if space:
     validate_schema_file('data/rymd.json', space, 'rymd.schema.json')  # rymden (#1527)
 validate_schema_file('data/turer/index.json', tours_index or {}, 'tours-index.schema.json')

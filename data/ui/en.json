@@ -1195,5 +1195,6 @@
   "sources.spacePlace": "Site on the Moon: {name} ({title})",
   "sources.moonMap": "The map in the Moon view",
   "space.eventWhen": "The event: {when}",
-  "jump.onThisDay": "On this day – {date}: {count} events"
+  "jump.onThisDay": "On this day – {date}: {count} events",
+  "news.title": "What’s new"
 }

@@ -1755,6 +1755,8 @@ html.calm .year-tip { animation: none; }
 .check-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
 /* Grupper, granskningsläge och sökning (#141) */
 .src-intro { color: var(--parchment-dim); }
+.src-news > summary { min-height: 44px; padding: 10px 0; cursor: pointer; }
+.src-news li { overflow-wrap: anywhere; }
 .sheet-body .src-version { color: var(--parchment-dim); font-size: .85rem; margin: 24px 0 0; overflow-wrap: anywhere; text-align: center; }
 
 .src-version a { color: var(--brass); }
