@@ -135,6 +135,8 @@ DasKrokodil beslutade 2026-11-29 att kartan följer Cliopatrias linje längs Don
 - **Cliopatria:** Srinagar hör till Indien, Muzaffarabad och Gilgit till Pakistan, och Aksai Chin till Kina (2013–2024).
 - **Gjort (2026-11-06):** Cliopatrias linjer behålls. Rutan Om kartan för Indien och Pakistan säger att gränsen är omstridd, att kartan visar vem som kontrollerar områdena och inte vem de tillhör, och att Sverige inte har någon uttalad hållning som vi hittat. UD:s två reseavrådan står som källor.
 
+- **Landskortet för Indien (#2527, 2026-12-02):** DasKrokodil sa ja 2026-11-30 till att ingen sida väljs. Kortets kontur är Natural Earth admin 0 (1:50m) som den är. Punktprov mot den inlästa konturen visar att Srinagar och Leh (Jammu och Kashmir, Ladakh) och Tawang och Itanagar (Arunachal Pradesh) ligger innanför, medan Muzaffarabad och Gilgit (den Pakistan-förvaltade delen av Kashmir), Aksai Chin och Siachen-glaciären ligger utanför (Siachen ritas som eget område i kartdatan). Noten i `introNotes` använder formuleringen från Japan ("kortet visar den linje kartdatan visar, alltså vem som kontrollerar områdena och inte vem de tillhör") och säger vad som ingår och inte ingår. Gränsen mot Kina (Aksai Chin, som Kina förvaltar och Indien gör anspråk på, och Arunachal Pradesh söder om McMahonlinjen, som Indien förvaltar) nämns i samma not; källan är [Sino-Indian border dispute, Wikipedia](https://en.wikipedia.org/wiki/Sino-Indian_border_dispute) (sekundärkälla, öppnad 2026-12-02), och ingen svensk hållning har hittats. Inga händelser ligger på de omstridda områdena (kontrollerat mot alla händelser i `data/events.json`).
+
 ### 12. Nagorno-Karabach
 - **Sveriges hållning:** UD skriver att Azerbajdzjan hösten 2023 genomförde en militär operation i Nagorno-Karabach och återupprättade sin kontroll över området, att regionens armeniska befolkning flydde till Armenien, och att parterna enades om ett utkast till fredsavtal 13 mars 2025.
 - **Källor:** [Azerbajdzjan](https://www.regeringen.se/sveriges-regering/utrikesdepartementet/sveriges-forbindelser-med-omvarlden/europa-och-centralasien/azerbajdzjan/) och [Armenien](https://www.regeringen.se/sveriges-regering/utrikesdepartementet/sveriges-forbindelser-med-omvarlden/europa-och-centralasien/armenien/), regeringen.se, kontrollerade 2026-11-06.
@@ -168,6 +170,19 @@ DasKrokodil beslutade 2026-11-29 att kartan följer Cliopatrias linje längs Don
 - **Vad vi ritar:** ett punktprov mot Japans kontur (2026-11-28) visar att Dokdo/Takeshima (131,87° Ö, 37,24° N) ligger utanför Japan. Konturen för Sydkorea är inte inläst ännu, så var klipporna ligger i den datan är inte kontrollerat.
 - **Förslag:** som fall 15: konturen behålls, en not på Japans kort (och på Sydkoreas när det läggs in), inga händelser på klipporna.
 - **Beslut av DasKrokodil:** som fall 15.
+
+### 19. Tibet och Xinjiang (Kina, #2528, 2026-12-02)
+- **Sveriges hållning:** ingen uttalad hållning om områdenas status hittad. [UD:s sida om Kina](https://www.regeringen.se/sveriges-regering/utrikesdepartementet/sveriges-forbindelser-med-omvarlden/asien-och-oceanien/kina/) (kontrollerad 2026-11-14) är den källa som redan fanns i `data/sources.json` (`ud-kina`); någon ny uttalad hållning har inte sökts fram.
+- **Beslut av DasKrokodil 2026-11-30 (#2528):** Tibet och Xinjiang är med i Kinas kontur (Natural Earth); frågor om självbestämmande och övergrepp finns beskrivna i källorna men avgörs inte på kortet. Händelser om dem tas bara ur källor som anger vem som påstår vad och skrivs "enligt …" där källorna skiljer sig.
+- **Gjort:** noten i `introNotes` säger det. `slaget-vid-chamdo-1950` återger engelska Wikipedia (start 6 eller 7 oktober, öppet i `note`) och avgör inte Tibets status; `xinjiang-fn-rapport-2022` återger FN:s människorättskontors slutsatser och Kinas svar, båda sidor i texten och i `note`. FN-rapporten själv (OHCHR) gick inte att öppna 2026-12-02 (403), så uppgifterna kommer via [Persecution of Uyghurs in China](https://en.wikipedia.org/wiki/Persecution_of_Uyghurs_in_China) (sekundärkälla); en granskare bör öppna rapporten före release.
+
+### 20. Sydkinesiska havet (Kina, #2528, 2026-12-02)
+- **Sveriges hållning:** inte undersökt.
+- **Beslut av DasKrokodil 2026-11-30 (#2528):** inga händelser läggs på de omstridda öarna och reven.
+- **Gjort:** Kinas kontur (Natural Earth 1:50m) innehåller bara Hainan i havet; punktprov visar att Woody Island (Paracelöarna, 112,33 Ö, 16,83 N) och en punkt vid Spratlyöarna ligger utanför. Noten säger det, och ingen händelse ligger där.
+
+### 21. Gränsen mellan Kina och Indien (Aksai Chin, Arunachal Pradesh) och Hongkong, Macao och Taiwan i Kinas kontur (#2528, 2026-12-02)
+- Punktprov mot Kinas kontur: Aksai Chin ligger innanför (Kina förvaltar området, Indien gör anspråk på det), Tawang i Arunachal Pradesh utanför, och Hongkong, Macao och Taipei utanför (de ritas som egna områden i Natural Earth). Noten på kortet säger det öppet och att kortet visar den linje kartdatan visar, alltså vem som kontrollerar områdena och inte vem de tillhör. Källa för gränsfrågan: [Sino-Indian border dispute, Wikipedia](https://en.wikipedia.org/wiki/Sino-Indian_border_dispute) (sekundärkälla). Taiwan har eget kort längre fram (fall 10).
 
 ## Ockupation och inbördeskrig (#1332, beslut 2026-11-13)
 
