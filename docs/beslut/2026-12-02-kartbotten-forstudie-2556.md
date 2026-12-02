@@ -9,17 +9,16 @@
 3. **Samordning** med #2509 (landskapsvyn), #1420 (växlande grundkarta), #1954 (kartan först) och #397 (Jordens historia), så att samma sak inte byggs tre gånger.
 4. **Nytt beroende eller ändrad arkitektur kräver DasKrokodils ok.** Det gäller också en ny datakälla för terräng eller gamla kartor.
 
-## Inte beslutat
+## Beslut 2026-12-02 (DasKrokodil: Gör som rekommenderat i PR #2693)
 
-Rapporten rekommenderar alternativ C (papperskartans yta och vatten i platsens karta, utan ny källa), platsens karta för länderna mellan 5 och 15 grader, en pilot med terräng (A) för tre platser efter källkontroll och karta från tiden (B) bara som märkt valbar bakgrund senare. **Inget alternativ är valt och inget bygge är godkänt genom den här filen.** Kartan i appen ändras inte.
+DasKrokodil skrev "Gör som rekommenderat" i PR #2693 (kommentar 10:39 UTC). Det gäller rapportens rekommendation:
 
-## Frågor till DasKrokodil
-
-1. Ska alternativ C byggas som första steg?
-2. Ska länderna mellan 5 och 15 grader (Polen, Egypten och tio till) få platsens karta?
-3. Ska domänerna i rapportens lista släppas på, så att källorna för terräng och gamla kartor kan kontrolleras?
-4. Ska den del av #1420 som gäller regionala skivor (`kind: grund` med `bounds`) tidigareläggas från version 8?
+1. **Alternativ C byggs nu:** papperskartans yta och vatten i platsens karta. Issue #2699.
+2. **Länderna mellan 5 och 15 grader** får platsens karta. Issue #2700, samordnas med #2509 och #2572.
+3. **Pilot med terräng (A)** för Öland, Polen och Egypten efter källkontroll, byggd som `kind: grund` enligt #1420. Issues: #2701 (källkontroll höjddata), #2702 (kind: grund med regionala skivor; den regionala delen av #1420 tidigareläggs från version 8, avgränsad till platsens karta) och #2703 (pilot). En ny datakälla och ett eventuellt verktygsberoende kräver fortfarande DasKrokodils ok på det som hittas.
+4. **Karta från tiden (B)** blir bara en märkt valbar bakgrund för en eller två platser, efter piloten. Den blir aldrig förval och aldrig ersättning. Först kommer undersökningen #2704. Piloten för en plats skapas som eget issue när #2704 och #2702 är klara.
+5. **Domänerna i rapportens lista** behöver släppas på i nätverksinställningarna för #2701 och #2704. Det gör DasKrokodil.
 
 ## Berör
 
-#2556, #2509, #1420, #1954, #397, #2572, #1421, #1521, `docs/forstudier/`.
+#2556, #2509, #1420, #1954, #397, #2572, #1421, #1521, #2699, #2700, #2701, #2702, #2703, #2704, `docs/forstudier/`.
