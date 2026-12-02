@@ -10,7 +10,7 @@
 ## Beslut
 
 1. **Inramningstexten blir historikerns:** "Den visar dåtidens kunskap, inte dagens. Därför ligger vissa kuster fel." Den ersätter issuets "inte en felaktig karta". Texterna på fem språk följer rapportens avsnitt 9.
-2. **Tillägget i bildlagret blir ett eget issue:** reglage för genomskinlighet, fast tidsskiva "kartans år 1570" som inte följer tidsreglaget, kreditrad och mobilbild (2048×1024). Issuet skapas av dirigenten.
+2. **Tillägget i bildlagret blir ett eget issue:** reglage för genomskinlighet, fast tidsskiva "kartans år 1570" som inte följer tidsreglaget, kreditrad och mobilbild (2048×1024). Issuet är [#2694](https://github.com/DasKrokodil/historia-globen/issues/2694).
 3. **Den härledda, georefererade bilden får licensen CC BY 4.0**, som övriga `data/` (beslut 10). Originalet är public domain.
 4. **Bygg smalt** enligt rapportens rekommendation: ett lager, bara Ortelius 1570, med den täta inpassningen och den breda kantmasken. Före bygget hämtas originalfilen igen och sha1 kontrolleras, när Commons tillåter det.
 
@@ -21,6 +21,7 @@ Förstudien visade att licensen är klar och att inpassningen håller inne på k
 ## Berör
 
 - issue #249
+- issue [#2694](https://github.com/DasKrokodil/historia-globen/issues/2694) (tillägget i bildlagret)
 - [docs/granskningar/2026-12-02-forstudie-ortelius-1570.md](../granskningar/2026-12-02-forstudie-ortelius-1570.md)
 - `js/layers/images.js`
 - `schemas/bildlager.schema.json`
