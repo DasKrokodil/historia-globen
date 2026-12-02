@@ -2,11 +2,14 @@
 """Visar att JSON Schema-kontrollen stoppar ett avsiktligt fel (#391)."""
 import copy
 import json
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / 'dist'
@@ -34,6 +37,29 @@ def rejects(fixture, expected):
 
 rejects(FIXTURE, "obligatoriska fältet 'title' saknas")
 rejects(EVIDENCE_FIXTURE, "evidence.date använder källan cliopatria, som saknas i händelsens sources")
+
+# Resetecken (#2598): mode är frivilligt och första versionen tillåter bara källbelagt skepp.
+with tempfile.TemporaryDirectory() as tmp:
+    site = Path(tmp) / 'dist'
+    shutil.copytree(DIST, site)
+    route_path = site / 'data' / 'routes' / 'columbus.json'
+    original = json.loads(route_path.read_text(encoding='utf-8'))
+
+    doc = copy.deepcopy(original)
+    legs = doc['routes'][0]['legs']
+    legs[0]['mode'] = 'ship'
+    legs[1]['mode'] = 'camel'
+    route_path.write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')
+    result = subprocess.run(
+        [sys.executable, '-I', 'scripts/validate-site.py', str(site)],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+    )
+    if result.returncode == 0 or "'camel' finns inte i enum" not in result.stderr \
+            or "'ship' finns inte i enum" in result.stderr:
+        raise SystemExit(f'ruttens mode "ship" ska godkännas och okänt värde underkännas:\n{result.stderr}')
+
 # Bildlager (#1325): exempelfilen övar hela formatet (grund, vektor, bounds), som riktig data ännu inte gör.
 # Den ska godkännas, och varje avsiktligt fel ska underkännas av rätt skäl.
 IMAGE_FIXTURE = ROOT / 'tests' / 'fixtures' / 'bildlager-exempel.json'
@@ -122,5 +148,52 @@ with tempfile.TemporaryDirectory() as tmp:
         if expected not in result.stderr:
             raise SystemExit(f'Ortnamn, {name}: underkändes av fel skäl:\n{result.stderr}')
 
-print(f'validate-schema-test: ok (saknad title och ogiltig evidence underkänns; bildlagrets exempel godkänns och {len(cases)} avsiktliga fel underkänns; '
-      f'{len(ortnamn_cases())} fel i ortnamnen underkänns)')
+validator_source = (ROOT / 'scripts' / 'validate-site.py').read_text(encoding='utf-8')
+helpers = {'date': date, 're': re, 'urlsplit': urlsplit}
+exec(validator_source[validator_source.index('def type_matches'):validator_source.index('\n\ndef load_schema')], helpers)
+schema_errors = helpers['schema_errors']
+watch_problems = helpers['watch_problems']
+event_schema = json.loads((ROOT / 'schemas' / 'event.schema.json').read_text(encoding='utf-8'))
+event_doc = json.loads((ROOT / 'data' / 'events.json').read_text(encoding='utf-8'))
+watch_channels = json.loads((ROOT / 'data' / 'watch-kanaler.json').read_text(encoding='utf-8'))['channels']
+
+
+def video(lang='en', channel='ur', url='https://example.test/video', checked='2026-12-01'):
+    return {'url': url, 'title': 'Example video', 'channel': channel, 'lang': lang, 'checked': checked}
+
+
+valid_watch = [video('sv'), video('en')]
+valid_doc = copy.deepcopy(event_doc)
+valid_doc['events'][0]['watch'] = valid_watch
+if schema_errors(valid_doc, event_schema):
+    raise SystemExit('Giltiga filmtips ska godkännas av händelseschemat.')
+if watch_problems(valid_doc['events'][0]['id'], valid_watch, set(watch_channels)):
+    raise SystemExit('Giltiga filmtips ska godkännas av watch-valideringen.')
+
+watch_cases = [
+    ('tre videor', [video(), video(), video()], 'ska ha högst 2 poster'),
+    ('saknat checked', [{key: value for key, value in video().items() if key != 'checked'}],
+     "obligatoriska fältet 'checked' saknas"),
+    ('HTTP-länk', [video(url='http://example.test/video')], 'matchar inte pattern'),
+]
+for name, watch, expected in watch_cases:
+    invalid_doc = copy.deepcopy(event_doc)
+    invalid_doc['events'][0]['watch'] = watch
+    problems = schema_errors(invalid_doc, event_schema)
+    if not any(expected in problem for problem in problems):
+        raise SystemExit(f'Filmtips, {name}: schemat underkändes inte av rätt skäl: {problems}')
+
+watch_validation_cases = [
+    ('okänd kanal', [video(channel='not-approved')], "kanal-id 'not-approved' finns inte i data/watch-kanaler.json"),
+    ('ogiltigt datum', [video(checked='2026-02-31')], 'checked ska vara ett giltigt datum'),
+    ('svenska sist', [video('en'), video('sv')], 'svenska watch-videon ska ligga först'),
+]
+for name, watch, expected in watch_validation_cases:
+    problems = watch_problems('exempel', watch, set(watch_channels))
+    if not any(expected in problem for problem in problems):
+        raise SystemExit(f'Filmtips, {name}: valideringen underkändes inte av rätt skäl: {problems}')
+
+print(f'validate-schema-test: ok (saknad title och ogiltig evidence underkänns; ruttens mode ship godkänns och okänt värde underkänns; '
+      f'bildlagrets exempel godkänns och {len(cases)} avsiktliga fel underkänns; '
+      f'{len(ortnamn_cases())} fel i ortnamnen underkänns; giltiga filmtips godkänns och '
+      f'{len(watch_cases) + len(watch_validation_cases)} filmtipsfel underkänns)')

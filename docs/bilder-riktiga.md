@@ -52,6 +52,7 @@ Tillåtet ([referens/bilder.md](referens/bilder.md), punkt 1): public domain, CC
 - **Märk senare avbildningar** ("Målning från 1800-talet av ett slag 1066"), **propaganda**, **teckningar och karikatyrer** och **fantasibilder** ("visar inte hur personen såg ut"). En bild av dokumentet eller platsen i dag säger det ("Nutida foto av ...").
 - Profeten Muhammed avbildas aldrig. Reglerna om respekt i [referens/bilder.md](referens/bilder.md), punkt 4, gäller.
 - Skriv bildtexten på svenska först, och översätt den till en, de, es och fr i samma pull request (CLAUDE.md, Språk). Översättningen ändrar aldrig fakta.
+- I faktarutan är första raden en kort, avklippt förhandsvisning av den befintliga bildtexten. Hela texten och källuppgifterna visas i den hopfällda rutan ”Om bilden och källan”; upphovsperson och CC BY/CC BY-SA-licens står kvar direkt under bilden.
 
 ## Standard sedan 2026-11-22 (beslut 2026-11-22, bildpipelinen som standard)
 

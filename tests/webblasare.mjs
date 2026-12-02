@@ -3703,9 +3703,8 @@ async function run(browser, vp) {
     }
   });
 
-  // #1571 (steg 4): en lång sammanfattning står i korta stycken (samma ord, bara radbrytning), och kredit och licens för våra egna
-  // illustrationer ligger i Källor och osäkerhet, medan märkningen "inte en historisk bild" och krediten för historiska bilder syns vid bilden.
-  await check('faktarutan: korta stycken och bildens kredit på rätt nivå (#1571)', async () => {
+  // #1571 och #2551: kort bildrad, synlig märkning och CC-attribution; resten ligger hopfällt.
+  await check('faktarutan: kort bildrad, märkning, källruta och kredit (#1571, #2551)', async () => {
     const lp = await context.newPage();
     try {
       if (THREE_LOCAL) {
@@ -3715,6 +3714,10 @@ async function run(browser, vp) {
       }
       const narrow = (lp.viewportSize()?.width ?? 1400) <= 760;
       const open = async (year, id) => {
+        if (await lp.isVisible('#detail [data-close]')) {
+          await lp.click('#detail [data-close]');
+          await lp.waitForSelector('#detail', { state: 'hidden', timeout: T.step });
+        }
         await lp.goto(`${BASE}?ny=1571#y=${year}`);
         await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
         if (await lp.isHidden('#panel')) await lp.click('#btn-panel');
@@ -3723,26 +3726,165 @@ async function run(browser, vp) {
         await ev.waitFor({ state: 'visible', timeout: T.step });
         await ev.click();
         await lp.waitForSelector('#detail details.detail-about', { state: 'visible', timeout: T.step });
-        await lp.waitForSelector('#detail .detail-fig figcaption', { state: narrow ? 'attached' : 'visible', timeout: T.step }); // i mobilens ark är bilden dold tills arket är halvt
+        if (narrow && await lp.locator('#detail').getAttribute('data-sheet') !== 'full') {
+          await lp.click('#detail .sheet-handle');
+          await lp.waitForFunction(() => document.getElementById('detail').dataset.sheet === 'full', null, { timeout: T.step });
+        }
+        await lp.waitForSelector('#detail .detail-fig figcaption', { state: 'visible', timeout: T.step });
       };
-      // Egen illustration (Sjöslaget vid Noryang, AI-genererad): märkningen syns, krediten ligger i Källor och osäkerhet
+      // Illustration: märkningen syns, attributionen står kvar direkt vid bilden och resten är hopfällt.
       await open(1598, 'sjoslaget-vid-noryang');
       const para = await lp.$$eval('#detail > p', ps => ps.filter(p => p.textContent.trim().length > 60).map(p => p.textContent.trim()));
       if (para.length < 2) throw new Error(`den långa sammanfattningen står i ${para.length} stycke`);
       if (para.some(p => p.length > 330)) throw new Error('ett stycke är fortfarande en vägg av text (över 330 tecken)');
-      const caption = (await lp.textContent('#detail .fig-caption')).trim();
+      const caption = (await lp.textContent('#detail .fig-caption')).replace(/\s+/g, ' ').trim();
       if (!/inte en historisk bild/i.test(caption)) throw new Error(`märkningen "inte en historisk bild" syns inte: ${caption}`);
-      if (await lp.locator('#detail .fig-credit').count()) throw new Error('krediten för den egna illustrationen står kvar vid bilden');
-      if (await lp.locator('#detail .detail-image-credit').isVisible()) throw new Error('bildkrediten syns medan Källor och osäkerhet är hopfälld');
-      await lp.locator('#detail details.detail-about > summary').click();
-      const credit = (await lp.locator('#detail .detail-image-credit').textContent()).trim();
-      if (!/CC BY 4\.0/.test(credit)) throw new Error(`licensen saknas i bildkrediten: ${credit}`);
-      // Historisk bild (Plassey): krediten och licensen står kvar vid bilden, och ingen extra rad i Källor och osäkerhet
+      const about = lp.locator('#detail details.detail-image-about');
+      const aboutSummary = about.locator(':scope > summary');
+      if (await about.evaluate(d => d.open)) throw new Error('Om bilden och källan är öppen från början');
+      if ((await aboutSummary.textContent()).trim() !== 'Om bilden och källan') throw new Error('rubriken för bildens källruta saknas eller är en rå nyckel');
+      if (await lp.locator('#detail .fig-caption-full').isVisible()) throw new Error('hela bildtexten visas medan källrutan är hopfälld');
+      const touch = await aboutSummary.boundingBox();
+      if (!touch || touch.height < 44) throw new Error(`bildrutans träffyta är ${touch?.height} px hög, minst 44 px krävs`);
+      const illustrationCredit = lp.locator('#detail .detail-fig > figcaption > .fig-credit');
+      if (!(await illustrationCredit.isVisible()) || !/CC BY 4\.0/.test(await illustrationCredit.textContent())) throw new Error('illustrationens CC BY-kredit syns inte direkt under bilden');
+      await aboutSummary.focus();
+      if (!(await aboutSummary.evaluate(el => document.activeElement === el))) throw new Error('tangentbordsfokus hamnade inte på bildrutans rubrik');
+      await lp.keyboard.press('Enter');
+      await lp.waitForFunction(() => document.querySelector('#detail details.detail-image-about')?.open, null, { timeout: T.step });
+      if (!(await lp.locator('#detail .fig-caption-full').isVisible())) throw new Error('hela bildtexten visas inte när källrutan öppnas');
+
+      // Foto med lång rekonstruktionsmärkning: den korta raden behåller märkningen och CC BY-SA-krediten.
+      await open(1938, 'karnklyvningen-upptacks');
+      const photoLine = (await lp.textContent('#detail .fig-caption')).replace(/\s+/g, ' ').trim();
+      if (Array.from(photoLine).length > 80) throw new Error(`bildraden är ${Array.from(photoLine).length} tecken, högst cirka 80 ska visas`);
+      if (!/rekonstruktion/i.test(photoLine)) throw new Error(`rekonstruktionsmärkningen saknas på den korta raden: ${photoLine}`);
+      const photoCredit = lp.locator('#detail .detail-fig > figcaption > .fig-credit');
+      if (!(await photoCredit.isVisible()) || !/CC BY-SA 2\.0/.test(await photoCredit.textContent())) throw new Error('fotots CC BY-SA-kredit syns inte direkt under bilden');
+      const photoDetails = lp.locator('#detail details.detail-image-about');
+      const sourceLink = photoDetails.locator('.fig-credit a');
+      if (await sourceLink.count() !== 1 || await sourceLink.isVisible()) throw new Error('filsidans länk ska finnas men vara hopfälld');
+      await photoDetails.locator(':scope > summary').focus();
+      await lp.keyboard.press('Enter');
+      if (!(await sourceLink.isVisible())) throw new Error('filsidans länk visas inte när bildrutan öppnas');
+      const fullPhotoCaption = (await lp.textContent('#detail .fig-caption-full')).replace(/\s+/g, ' ').trim();
+      if (!/inte från upptäckten/i.test(fullPhotoCaption)) throw new Error('den fullständiga bildtexten med tidsmarkering saknas i källrutan');
+
+      // Rekonstruktionsteckning: ordet rekonstruktion måste finnas kvar i förhandsraden.
+      await open(-260, 'fyren-pa-faros');
+      const reconstructionLine = (await lp.textContent('#detail .fig-caption')).replace(/\s+/g, ' ').trim();
+      if (Array.from(reconstructionLine).length > 80 || !/rekonstruktion/i.test(reconstructionLine)) throw new Error(`rekonstruktionen är inte tydligt märkt på en kort rad: ${reconstructionLine}`);
+      const reconstructionDetails = lp.locator('#detail details.detail-image-about');
+      if (await reconstructionDetails.evaluate(d => d.open)) throw new Error('rekonstruktionens källruta är öppen från början');
+      if (await lp.locator('#detail .fig-credit').isVisible()) throw new Error('public-domain-krediten visas utanför den hopfällda källrutan');
+
+      // Historisk målning (Plassey): även lång information om upphov och licens kan fällas ut.
       await open(1757, 'slaget-vid-plassey');
-      if (!(await lp.locator('#detail .fig-credit').count()) || (!narrow && !(await lp.locator('#detail .fig-credit').isVisible()))) throw new Error('krediten för den historiska bilden står inte vid bilden');
-      if (await lp.locator('#detail .detail-image-credit').count()) throw new Error('en historisk bild har kredit i Källor och osäkerhet');
+      const publicDomainCredit = lp.locator('#detail details.detail-image-about .fig-credit');
+      if (!(await publicDomainCredit.count()) || await publicDomainCredit.isVisible()) throw new Error('public-domain-krediten ska ligga i den hopfällda bildrutan');
+      if (await lp.locator('#detail .detail-fig > figcaption > .fig-credit').count()) throw new Error('public-domain-bilden visar en onödig synlig kreditrad');
       if (await lp.evaluate(() => document.scrollingElement.scrollWidth > innerWidth + 1)) throw new Error('faktarutan ger horisontell scroll');
-      return `${para.length} stycken, märkningen och krediten på rätt nivå`;
+      return `${para.length} stycken; illustration, foto och rekonstruktion har korta rader och rätt kreditläge`;
+    } finally {
+      await lp.close();
+    }
+  });
+
+  // #2661: uppläsningen startar bara på knapptryck, använder en röst för sidans språk och saknar knapp utan röst.
+  await check('faktarutan: röstuppläsning följer valt språk och går att stoppa (#2661)', async () => {
+    const lp = await context.newPage();
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await lp.route(u => isFont(u.href), r => r.abort());
+      }
+      await lp.addInitScript(() => {
+        const voices = [], calls = { spoken: [], cancelled: 0 }, synth = new EventTarget();
+        synth.getVoices = () => voices;
+        synth.cancel = () => { calls.cancelled++; };
+        synth.speak = utterance => {
+          calls.spoken.push({ text: utterance.text, lang: utterance.lang, voice: utterance.voice?.lang });
+          calls.lastUtterance = utterance;
+        };
+        Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: synth });
+        Object.defineProperty(window, 'SpeechSynthesisUtterance', {
+          configurable: true, value: class { constructor(text) { this.text = text; this.lang = ''; this.voice = null; } },
+        });
+        window.__hgSpeechTest = { voices, calls, synth };
+      });
+      const locales = { sv: 'sv-SE', en: 'en-GB', de: 'de-DE', es: 'es-ES', fr: 'fr-FR' };
+      const testEvent = JSON.parse(fs.readFileSync(new URL('../data/handelser/fkr.json', import.meta.url), 'utf8'))
+        .events.find(e => e.id === 'cheopspyramiden');
+      if (!testEvent) throw new Error('testhändelsen cheopspyramiden saknas i data/handelser/fkr.json');
+      const reports = [];
+      for (const [lang, locale] of Object.entries(locales)) {
+        await lp.goto(`${BASE}?lang=${lang}#y=${testEvent.start}`);
+        await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        if (await lp.isHidden('#panel')) await lp.click('#btn-panel');
+        const event = await panelEvent(lp, { id: 'cheopspyramiden' });
+        await event.waitFor({ state: 'visible', timeout: T.step });
+        await event.click();
+        await lp.waitForSelector('#detail [data-read-aloud]', { state: 'attached', timeout: T.step });
+        const button = lp.locator('#detail [data-read-aloud]');
+        if (lp.viewportSize().width <= 760 && await lp.locator('#detail').getAttribute('data-sheet') !== 'full') {
+          await lp.click('#detail .sheet-handle');
+          await lp.waitForFunction(() => document.getElementById('detail').dataset.sheet === 'full', null, { timeout: T.step });
+        }
+        if (await button.isVisible()) throw new Error(`${lang}: knappen visas innan en röst har laddats`);
+        const label = (await button.textContent()).trim();
+        if (!label || /^detail\./.test(label)) throw new Error(`${lang}: knappen saknar översatt text: "${label}"`);
+        const title = (await lp.textContent('#detail h3')).trim();
+        const summary = (await lp.locator('#detail > p').allTextContents()).join(' ').replace(/\s+/g, ' ').trim();
+        if (!summary) throw new Error(`${lang}: händelsens sammanfattning saknas`);
+        if ((await lp.evaluate(() => window.__hgSpeechTest.calls.spoken.length)) !== 0) throw new Error(`${lang}: uppläsningen startade automatiskt`);
+
+        await lp.evaluate(([name, voiceLang]) => {
+          const test = window.__hgSpeechTest;
+          test.voices.push({ name, lang: voiceLang, default: true });
+          test.synth.dispatchEvent(new Event('voiceschanged'));
+        }, [lang, locale]);
+        await button.waitFor({ state: 'visible', timeout: T.step });
+        const box = await button.boundingBox();
+        if (!box || box.height < 44) throw new Error(`${lang}: knappens träffyta är ${box?.height}px, minst 44px krävs`);
+        await button.focus();
+        await lp.keyboard.press('Enter');
+        const spoken = await lp.evaluate(() => window.__hgSpeechTest.calls.spoken.at(-1));
+        if (spoken?.lang !== locale || spoken?.voice !== locale) throw new Error(`${lang}: fel röst ${JSON.stringify(spoken)}`);
+        if (!spoken.text.includes(title) || !spoken.text.includes(summary.slice(0, 24))) throw new Error(`${lang}: uppläst text saknar rubrik eller sammanfattning`);
+        if (await button.getAttribute('aria-pressed') !== 'true') throw new Error(`${lang}: knappen visar inte att uppläsning pågår`);
+        await lp.evaluate(() => window.__hgSpeechTest.calls.lastUtterance.onerror({ error: 'synthesis-failed' }));
+        const status = (await lp.textContent('#detail [data-read-aloud-status]')).trim();
+        if (!status || /^detail\./.test(status)) throw new Error(`${lang}: talfelet förklaras inte med en översatt statusrad`);
+        await button.focus();
+        await lp.keyboard.press('Enter');
+        if (await button.getAttribute('aria-pressed') !== 'true') throw new Error(`${lang}: uppläsningen startade inte igen efter ett fel`);
+        await lp.keyboard.press('Enter');
+        if (await button.getAttribute('aria-pressed') !== 'false') throw new Error(`${lang}: uppläsningen stoppades inte med tangentbordet`);
+        await lp.evaluate(() => {
+          const test = window.__hgSpeechTest;
+          test.voices.length = 0;
+          test.synth.dispatchEvent(new Event('voiceschanged'));
+        });
+        if (await button.isVisible()) throw new Error(`${lang}: knappen visas fortfarande när rösten saknas`);
+        if (await lp.evaluate(() => document.scrollingElement.scrollWidth > innerWidth + 1)) throw new Error(`${lang}: faktarutan ger horisontell scroll`);
+        await lp.evaluate(([name, voiceLang]) => {
+          const test = window.__hgSpeechTest;
+          test.voices.push({ name, lang: voiceLang, default: true });
+          test.synth.dispatchEvent(new Event('voiceschanged'));
+        }, [lang, locale]);
+        await button.waitFor({ state: 'visible', timeout: T.step });
+        await button.focus();
+        await lp.keyboard.press('Enter');
+        if (await button.getAttribute('aria-pressed') !== 'true') throw new Error(`${lang}: uppläsningen startade inte inför stängning`);
+        const cancelledBeforeClose = await lp.evaluate(() => window.__hgSpeechTest.calls.cancelled);
+        await lp.click('#detail [data-close]');
+        await lp.waitForFunction(() => document.getElementById('detail').hidden, null, { timeout: T.step });
+        const cancelledAfterClose = await lp.evaluate(() => window.__hgSpeechTest.calls.cancelled);
+        if (cancelledAfterClose <= cancelledBeforeClose) throw new Error(`${lang}: uppläsningen fortsatte när faktarutan stängdes`);
+        reports.push(`${lang} (${locale})`);
+      }
+      return `tangentbord, synlig stoppstatus och saknad röst kontrollerade i ${reports.join(', ')} vid ${lp.viewportSize().width}px`;
     } finally {
       await lp.close();
     }
@@ -4533,7 +4675,7 @@ async function run(browser, vp) {
       if (order.join() !== want.join()) throw new Error(`världsdelarna står ${order.join(', ')}, inte i Samtidigts ordning ${want.join(', ')}`);
       if (tree.regions.some(r => r.expanded !== 'true')) throw new Error('en världsdel är ihopfälld från början');
       const europa = tree.regions.find(r => r.id === 'Europa');
-      if (europa?.rows.join() !== 'place:belgien,place:bosnien-och-hercegovina,place:danmark,place:estland,place:finland,place:frankrike,place:grekland,place:irland,place:island,place:italien,place:kroatien,place:lettland,place:litauen,place:luxemburg,place:montenegro,place:nederlanderna,place:nordmakedonien,place:norge,place:polen,place:portugal,place:schweiz,place:serbien,place:slovakien,place:slovenien,place:spanien,place:storbritannien,place:sverige,place:tjeckien,place:tyskland,place:ungern,place:osterrike') throw new Error(`Europa visar ${europa?.rows.join(', ')}, inte Belgien, Bosnien och Hercegovina, Danmark, Estland, Finland, Frankrike, Grekland, Irland, Island, Italien, Lettland, Litauen, Luxemburg, Nederländerna, Norge, Polen, Portugal, Schweiz, Slovakien, Storbritannien, Sverige, Tjeckien, Tyskland, Ungern och Österrike i namnordning`);
+      if (europa?.rows.join() !== 'place:albanien,place:belgien,place:bosnien-och-hercegovina,place:danmark,place:estland,place:finland,place:frankrike,place:grekland,place:irland,place:island,place:italien,place:kroatien,place:lettland,place:litauen,place:luxemburg,place:montenegro,place:nederlanderna,place:nordmakedonien,place:norge,place:polen,place:portugal,place:schweiz,place:serbien,place:slovakien,place:slovenien,place:spanien,place:storbritannien,place:sverige,place:tjeckien,place:tyskland,place:ungern,place:osterrike') throw new Error(`Europa visar ${europa?.rows.join(', ')}, inte Albanien, Belgien, Bosnien och Hercegovina, Danmark, Estland, Finland, Frankrike, Grekland, Irland, Island, Italien, Lettland, Litauen, Luxemburg, Nederländerna, Norge, Polen, Portugal, Schweiz, Slovakien, Storbritannien, Sverige, Tjeckien, Tyskland, Ungern och Österrike i namnordning`);
       if (tree.regions.find(r => r.id === 'Amerika')?.rows.join() !== 'place:gronland,place:mexiko,place:peru,place:usa') throw new Error('Grönland, Mexiko, Peru och USA står inte under Amerika (som i Samtidigt)');
       // Landskapen är ihopfällda under sitt land, och knappen säger landets namn ur datan
       const kids = tp.locator('#focus-menu [data-node="c:sverige:landskap"]');
@@ -4584,7 +4726,7 @@ async function run(browser, vp) {
       const at = () => tp.evaluate(() => { const a = document.activeElement; return a?.dataset.key ?? (a?.dataset.node ? `nod ${a.dataset.node}` : a?.className); });
       const walk = async keys => { const out = []; for (const k of keys) { await tp.keyboard.press(k); out.push(await at()); } return out; };
       await tp.locator('#focus-menu [data-node="r:Europa"]').focus();
-      const want = ['place:belgien', 'place:bosnien-och-hercegovina', 'place:danmark', 'place:estland', 'place:finland', 'place:frankrike', 'place:grekland', 'place:irland', 'place:island', 'place:italien', 'place:kroatien', 'place:lettland', 'place:litauen', 'place:luxemburg', 'place:montenegro', 'place:nederlanderna', 'place:nordmakedonien', 'place:norge', 'place:polen', 'place:portugal', 'place:schweiz', 'place:serbien', 'place:slovakien', 'place:slovenien', 'place:spanien', 'place:storbritannien', 'place:sverige', 'nod c:sverige:landskap', 'place:tjeckien', 'place:tyskland', 'place:ungern', 'place:osterrike', 'nod r:Asien', 'place:japan'];
+      const want = ['place:albanien', 'place:belgien', 'place:bosnien-och-hercegovina', 'place:danmark', 'place:estland', 'place:finland', 'place:frankrike', 'place:grekland', 'place:irland', 'place:island', 'place:italien', 'place:kroatien', 'place:lettland', 'place:litauen', 'place:luxemburg', 'place:montenegro', 'place:nederlanderna', 'place:nordmakedonien', 'place:norge', 'place:polen', 'place:portugal', 'place:schweiz', 'place:serbien', 'place:slovakien', 'place:slovenien', 'place:spanien', 'place:storbritannien', 'place:sverige', 'nod c:sverige:landskap', 'place:tjeckien', 'place:tyskland', 'place:ungern', 'place:osterrike', 'nod r:Asien', 'place:japan'];
       const down = await walk(Array(want.length).fill('ArrowDown'));
       if (down.join() !== want.join()) throw new Error(`pil ner gick ${down.join(' → ')}, inte ${want.join(' → ')} (Skåne är ihopfällt och ska hoppas över)`);
       // Fäll ut landskapen med Enter: nu kommer Skåne efter knappen
@@ -8670,6 +8812,126 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return `pausade vid första händelsen (${first.start}): ${pause}; Skåne: ${stops.join(" → ")}; byte till Sverige 1658: ${swapped.length} stopp`;
     } finally { await tctx.close(); }
+  });
+
+  // #2554: glesa platser går igenom alla händelser, med kort automatisk paus och stegknappar som fungerar med tangentbord.
+  await check('gles platsuppspelning stegar mellan händelser (#2554)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    let reduced = null;
+    const cleanup = async pg => {
+      await pg.evaluate(() => {
+        document.querySelector('#detail [data-close]')?.click();
+        document.getElementById('focus-exit')?.click();
+      }).catch(() => {});
+    };
+    const nextPauseTitle = async pg => {
+      const text = (await pg.locator('#next-pause').textContent()).trim();
+      const title = text.replace(/^\s*(?:Nästa paus:\s*)?/, '').replace(/\s+\([^)]*\)\s*$/, '');
+      if (!title) throw new Error(`nästa platsstopp saknar synlig text: "${text}"`);
+      return title;
+    };
+    try {
+      await tctx.addInitScript(() => { try { localStorage.removeItem('hg-speed-ars'); } catch { /* utan lagring */ } });
+      const places = [
+        { id: 'oland', name: 'Öland' },
+        { id: 'gotland', name: 'Gotland' },
+        { id: 'sverige', name: 'Sverige' },
+      ];
+      const counts = {};
+      for (const place of places) {
+        await tp.goto(`${BASE}?lang=sv#y=1325&f=place:${place.id}`);
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForFunction(name => document.getElementById('focus-title').textContent.includes(name), place.name, { timeout: T.step });
+        await tp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.step });
+        const summary = await tp.locator('#detail .theme-event-list > summary').first().textContent();
+        const count = Number(/\((\d+)\)/.exec(summary ?? '')?.[1]);
+        if (!Number.isFinite(count)) throw new Error(`${place.name}: kunde inte läsa antalet händelser: "${summary}"`);
+        counts[place.id] = count;
+        const visible = await tp.locator('#focus-next-event').isVisible();
+        const shouldSequence = count >= 2 && count < 12;
+        if (visible !== shouldSequence) throw new Error(`${place.name}: ${count} händelser, stegknappar synliga=${visible}`);
+        if (shouldSequence) {
+          const labels = await tp.locator('#focus-prev-event, #focus-next-event').allTextContents();
+          if (labels.some(text => !text.trim() || /focus\.(prevEvent|nextEvent)/.test(text))) throw new Error(`${place.name}: rå eller tom knapptext ${labels}`);
+        }
+        await cleanup(tp);
+      }
+      if (!Object.values(counts).some(count => count >= 2 && count < 12) || !Object.values(counts).some(count => count >= 12)) {
+        throw new Error(`testunderlaget saknar både gles och tät plats: ${JSON.stringify(counts)}`);
+      }
+
+      await tp.goto(`${BASE}?lang=sv#y=1325&f=place:oland`);
+      await tp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.step });
+      await tp.locator('#detail [data-close]').click();
+      const min = Number(await tp.getAttribute('#track', 'aria-valuemin'));
+      await tp.evaluate(y => { location.hash = `#y=${y}&f=place:oland`; }, min);
+      await tp.waitForFunction(y => Number(document.querySelector('#track').getAttribute('aria-valuenow')) === y, min, { timeout: T.step });
+      if (await tp.getAttribute('#focus-prev-event', 'aria-disabled') !== 'true' || await tp.getAttribute('#focus-next-event', 'aria-disabled') !== 'false') {
+        throw new Error('vid första händelsen visar inte knapparna rätt riktning');
+      }
+      if (vp.width <= 760) {
+        const nextBox = await tp.locator('#focus-next-event').boundingBox();
+        if (!nextBox || nextBox.height < 44) throw new Error(`Nästa händelse är bara ${nextBox?.height} px hög i mobil`);
+      }
+      const beforeNext = await tp.getAttribute('#track', 'aria-valuenow');
+      await tp.locator('#focus-next-event').click();
+      await tp.waitForFunction(before => document.querySelector('#track').getAttribute('aria-valuenow') !== before, beforeNext, { timeout: T.step });
+      const nextYear = await tp.getAttribute('#track', 'aria-valuenow');
+      if (!await tp.locator('#pause-countdown').evaluate(el => el.hidden)) throw new Error('manuell stegning startade en automatisk nedräkning');
+      await tp.locator('#focus-prev-event').focus();
+      await tp.keyboard.press('Enter');
+      await tp.waitForFunction(y => Number(document.querySelector('#track').getAttribute('aria-valuenow')) === y, min, { timeout: T.step });
+      await tp.locator('#focus-next-event').focus();
+      await tp.keyboard.press('Enter');
+      await tp.waitForFunction(y => document.querySelector('#track').getAttribute('aria-valuenow') === y, nextYear, { timeout: T.step });
+      const max = Number(await tp.getAttribute('#track', 'aria-valuemax'));
+      await tp.evaluate(y => { location.hash = `#y=${y}&f=place:oland`; }, max);
+      await tp.waitForFunction(y => Number(document.querySelector('#track').getAttribute('aria-valuenow')) === y, max, { timeout: T.step });
+      if (await tp.getAttribute('#focus-next-event', 'aria-disabled') !== 'true') throw new Error('Nästa är inte markerad som otillgänglig efter sista händelsen');
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) throw new Error('glesa platsknappar ger horisontell scroll');
+
+      await tp.evaluate(y => { location.hash = `#y=${y}&f=place:oland`; }, min);
+      await tp.waitForFunction(y => Number(document.querySelector('#track').getAttribute('aria-valuenow')) === y, min, { timeout: T.step });
+      await tp.locator('#focus-action').click();
+      await tp.waitForFunction(() => /Pausad vid/.test(document.getElementById('pause-text').textContent), null, { timeout: T.step });
+      const nextTitle = await nextPauseTitle(tp);
+      const autoStart = Date.now();
+      await tp.waitForFunction(title => document.getElementById('pause-text').textContent.includes(title), nextTitle, { timeout: 5000 });
+      const autoMs = Date.now() - autoStart;
+      if (await tp.getAttribute('#focus-action', 'data-action') === 'pause') {
+        throw new Error(`nästa händelse pausade inte efter den korta övergången (${autoMs} ms)`);
+      }
+
+      reduced = await touchPage(vp, { reducedMotion: 'reduce' });
+      const { tp: rp, tctx: rctx, errs: rerrs } = reduced;
+      await rctx.addInitScript(() => { try { localStorage.removeItem('hg-speed-ars'); } catch { /* utan lagring */ } });
+      await rp.goto(`${BASE}?lang=sv#y=1325&f=place:oland`);
+      await rp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.step });
+      const reducedMin = Number(await rp.getAttribute('#track', 'aria-valuemin'));
+      await rp.evaluate(y => { location.hash = `#y=${y}&f=place:oland`; }, reducedMin);
+      await rp.waitForFunction(y => Number(document.querySelector('#track').getAttribute('aria-valuenow')) === y, reducedMin, { timeout: T.step });
+      await rp.evaluate(() => {
+        window.__placeYearChanges = 0;
+        new MutationObserver(records => {
+          window.__placeYearChanges += records.filter(record => record.attributeName === 'aria-valuenow').length;
+        }).observe(document.querySelector('#track'), { attributes: true, attributeFilter: ['aria-valuenow'] });
+      });
+      await rp.locator('#focus-action').click();
+      await rp.waitForFunction(() => /Pausad vid/.test(document.getElementById('pause-text').textContent), null, { timeout: T.step });
+      const reducedTitle = await nextPauseTitle(rp);
+      await rp.waitForFunction(title => document.getElementById('pause-text').textContent.includes(title), reducedTitle, { timeout: 3500 });
+      const yearChanges = await rp.evaluate(() => window.__placeYearChanges);
+      if (yearChanges > 1) throw new Error(`reducerad rörelse gav ${yearChanges} mellanliggande årsändringar`);
+      if (errs.length || rerrs.length) throw new Error(`fel i konsolen: ${[...errs, ...rerrs].join(' | ')}`);
+      return `Öland ${counts.oland}, Gotland ${counts.gotland}, Sverige ${counts.sverige} händelser; tangentbord och gles uppspelning fungerar (${autoMs} ms); reducerad rörelse: ${yearChanges} årsändring`;
+    } finally {
+      await cleanup(tp);
+      await tctx.close();
+      if (reduced) {
+        await cleanup(reduced.tp);
+        await reduced.tctx.close();
+      }
+    }
   });
 
   // #706: i mobil hamnade Samtidigt-kortets knapprad (Källor, Nästa) under kortets nederkant, bakom tidslinjen.

@@ -152,6 +152,7 @@ docs/                 dokumentation: referens/ (det som flyttats ut ur CLAUDE.md
 data/LICENSE          licens för data: CC BY 4.0
 data/handelser/       händelserna, en redigeringsfil per period; här redigeras händelser (#394)
 data/events.json      alla händelser i en fil, byggd ur data/handelser/ (redigeras inte)
+data/watch-kanaler.json godkända kanal-id:n för valfria filmtips på händelser (#2619)
 data/funfacts.json    fun facts, kopplade till händelser
 data/missuppfattningar.json  vanliga historiska missuppfattningar och var de kom ifrån (#838); visas i faktarutan för händelserna i events och i quizet (Sant eller myt?, #846)
 data/quiz.json        quizets tidsfrågor (Vad kom först?, Vad låg närmast?, #846); pekar bara på händelser med id, svaret räknas ur deras årtal
@@ -365,5 +366,7 @@ Bildkällor till språk och skrift (#2462): [Narmerpaletten](https://commons.wik
 På Kroatiens landskort används Natural Earth och de gemensamma [Cliopatria-gränserna](https://zenodo.org/records/23128623) mot Slovenien och längs Donau mot Serbien. [McClure med flera](https://doi.org/10.1371/journal.pone.0202807) har undersökt fettrester i dalmatiska lerkärl. De nya moderna händelserna bygger på Europeiska kommissionens uppgifter. De nya ortskoordinaterna kommer från GeoNames (CC BY 4.0). Adresser och licenser finns i källregistret.
 
 På Montenegros landskort kommer dateringen av stenredskapen vid Crvena Stijena från [Sonja Kačars studie](https://doi.org/10.2218/jls.9510). Både den och PLOS-studien med fyndplatsens koordinater är publicerade med CC BY. För övriga markörer används koordinater från GeoNames (CC BY 4.0) och Wikidata (CC0). Europeiska kommissionen är källa för självständigheten, EU-förhandlingarna och skolorna i Podgorica (CC BY 4.0).
+
+För Albaniens landskort kommer dateringen av träpålen vid Lin 3 från [Yermokhin m.fl.](https://doi.org/10.1016/j.dendro.2025.126295) (CC BY 4.0). Uppgifterna om den grekiskspråkiga tidningen Llaiko Vima kommer från [Olieta Polo](https://eujournal.org/index.php/esj/article/view/2496) (CC BY 4.0). Övriga händelser och ortpunkter bygger på Library of Congress (public domain), Wikidata (CC0), GeoNames och Europeiska kommissionen (CC BY 4.0).
 
 För Nordmakedoniens landskort kommer dateringen av träpålarna vid Ohridsjön från [Bolliger m.fl.](https://zenodo.org/records/7882159) (CC BY 4.0) och fyndplatsens läge från [Holguin m.fl.](https://eprints.whiterose.ac.uk/id/eprint/225136/) (CC BY). Kortets övriga nya händelser bygger på Wikidata (CC0) och Europeiska kommissionen (CC BY 4.0). GeoNames punkt för Skopje (CC BY 4.0) används för landsomfattande händelser och urvalet av rikesperioder.

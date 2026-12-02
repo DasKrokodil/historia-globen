@@ -793,6 +793,8 @@ body {
 .detail .review-badge, .detail .war-link, .detail .war-list .meta { color: var(--card-dim); }
 .detail .war-list h4 { color: var(--card-accent); }
 .detail-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+.detail .detail-speech { min-height: 44px; margin: 4px 0; }
+.detail-speech-status:not(:empty) { display: block; margin: 4px 0; color: var(--card-dim, var(--parchment-dim)); font-size: 12px; }
 /* Rikets fördjupning är hopfällbar, så att den korta orienteringen ryms i mobilens första läge (#359). */
 .facts-section { margin: 10px 0; border-top: 1px solid var(--line); padding-top: 8px; }
 .facts-section > summary { cursor: pointer; color: var(--card-accent, var(--brass)); font: 600 12px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; }
@@ -1986,6 +1988,7 @@ details.used-by summary:hover { color: var(--parchment); }
   border: 1px solid var(--brass); border-radius: 999px; padding: 7px 11px; cursor: pointer; white-space: nowrap;
 }
 .focus-action:hover { background: var(--brass-light); }
+.focus-event-step[aria-disabled="true"] { opacity: .58; }
 .focus-notice {
   position: absolute; z-index: var(--z-fokus); left: 50%; bottom: 118px; transform: translateX(-50%);
   max-width: min(520px, calc(100vw - 32px)); margin: 0; padding: 9px 13px;
@@ -2127,6 +2130,7 @@ details.used-by summary:hover { color: var(--parchment); }
   .focus-state { font-size: 10px; }
   .focus-action { padding: 7px 10px; font-size: 12px; }
   .focus-bar .chip-btn { white-space: nowrap; padding: 7px 10px; font-size: 12px; }
+  #focus-bar .focus-event-step { min-height: 44px; }
   /* Datumet i fokusläget för korta krig (#289) är bredare och har nedstaplar (j i "jun"): mindre och med luft,
      så att det inte når fokusraden under. Året får bryta till en egen rad om det inte ryms. */
   .year-jump.fine { flex-wrap: wrap; column-gap: 8px; row-gap: 0; }
@@ -2152,8 +2156,15 @@ details.used-by summary:hover { color: var(--parchment); }
 .detail-fig.is-missing { margin-top: 6px; margin-bottom: 6px; }
 .fig-missing { margin: 0; padding: 8px 12px; background: var(--night-3); font: 400 12px/1.4 var(--f-mono); color: var(--card-dim); }
 .detail-fig figcaption { padding: 5px 12px 0; font: 400 11px/1.35 var(--f-mono); color: var(--card-dim); }
-.fig-caption { display: block; color: var(--card-ink); font-style: italic; }
+.fig-caption { display: flex; align-items: baseline; gap: 4px; max-width: 100%; overflow: hidden; color: var(--card-ink); font-style: italic; white-space: nowrap; }
+.fig-caption-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.fig-caption-marker { flex: 0 0 auto; color: var(--card-accent); font-style: normal; }
+.fig-credit { display: block; padding-top: 3px; }
 .fig-credit a { color: var(--card-accent); }
+.detail-image-about { margin-top: 4px; border-top: 1px solid var(--card-line); }
+.detail-image-about > summary { display: flex; min-height: 44px; align-items: center; cursor: pointer; color: var(--card-accent); }
+.detail-image-about > summary:focus-visible { outline: 2px solid var(--card-accent); outline-offset: -2px; border-radius: 3px; }
+.fig-caption-full { margin: 0 0 8px; overflow-wrap: anywhere; white-space: normal; }
 .fig-badge {
   position: absolute; left: 10px; top: 10px; z-index: 1;
   padding: 4px 8px; border-radius: 4px;
@@ -2292,9 +2303,6 @@ details.used-by summary:hover { color: var(--parchment); }
 /* "Om uppgifterna" (#1571): källor, hur vi vet, status, kopiera och rapportera i ett hopfällt avsnitt sist i kortet */
 .detail-about { margin: 10px 0 0; border-top: 1px solid var(--card-line, var(--line)); }
 .detail-about > summary { text-transform: none; letter-spacing: normal; font: 600 12.5px/1.3 var(--f-body); }
-/* Kredit och licens för våra egna illustrationer (#1571): en rad i Källor och osäkerhet; kredit för historiska bilder står vid bilden */
-.detail-image-credit { margin: 6px 0; font: 400 12px/1.4 var(--f-mono); color: var(--card-dim); }
-.detail-image-credit a { color: var(--card-accent); }
 /* Vanlig missuppfattning i faktarutan (#838): samma ruta som anteckningen, med fet etikett före varje stycke */
 .detail-myth p { margin: 4px 0 0; }
 .detail-myth b { font-weight: 600; }
