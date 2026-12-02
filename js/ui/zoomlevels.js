@@ -41,10 +41,11 @@ export function pxPerImg(globe, flatMap) {
 }
 
 /** Det AreasLayer.setView behöver om zoomen: nivån, skärmpixlar per bildpunkt och 3D-medaljens minsta storlek
- *  (bara på globen; i Platt vy ritas medaljen på kartbilden och har ingen minsta storlek). */
+ *  (bara på globen; i Platt vy ritas medaljen på kartbilden och har ingen minsta storlek), och om det är Platt vy. */
 export function zoomView(globe, flatMap) {
   const px = pxPerImg(globe, flatMap);
-  return { level: zoomLevel(px), pxPerImg: px, minMedalPx: flatMap.hidden ? MEDAL_MIN_PX : 0 };
+  // flat (#2572): i Platt karta räknas rikesnamnen och medaljerna i skärmpixlar, och en bildpunkt i öst–väst är kx gånger så bred (#2573)
+  return { level: zoomLevel(px), pxPerImg: px, minMedalPx: flatMap.hidden ? MEDAL_MIN_PX : 0, flat: !flatMap.hidden, kx: flatMap.hidden ? 1 : flatMap.kx };
 }
 
 /** Hur många av de viktigaste händelserna vars markörer rikesnamnen och medaljerna håller sig borta från

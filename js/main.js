@@ -91,7 +91,11 @@ async function start() {
     zoomIn: $('flat-in'), zoomOut: $('flat-out'), reset: $('flat-reset'),
     sources: () => [globe.baseCanvas, globe.overlayCanvas],
     // Regionvyns skarpa grundkarta (#1641): samma ritning som globens utsnitt, med den finare kusten när den har laddats
-    base: (ctx, W, H, widths) => { const land = globe.detail.fineLand ?? globe._land; if (land) paintBase(ctx, W, H, land, widths); },
+    // I den skarpa kartan vid stark inzoomning (#2572, widths.fine) hämtas den finare kusten första gången och kartan ritas om med den
+    base: (ctx, W, H, widths) => {
+      if (widths.fine && !globe.detail.fineLand) globe.detail.loadFineLand()?.then(land => { if (land) flatMap.regionLayersChanged(); });
+      const land = globe.detail.fineLand ?? globe._land; if (land) paintBase(ctx, W, H, land, widths);
+    },
     onToggle: open => {
       app.viewMode?.sync();
       globe.setFlatView(open); // Platt vy behåller 4096 × 2048 även när mobilens glob är mindre (#390)

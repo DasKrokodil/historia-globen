@@ -20,6 +20,8 @@
 //               4096 × 2048, och ett lager som räknar sina mått i bildpunkter (linjer, sken, namn: W / 2048) skulle bli
 //               grovt; bara lager som räknar i skärmpixlar anmäler sig. drawOverlay får då ett fjärde argument,
 //               view = { region: true, unit }, där unit är bildpunkter per skärmpixel
+//               I Platt kartas skarpa karta vid inzoomning (#2572) ritas alla lager, med view = { sharp: true, unit }; ett lager som
+//               inte bryr sig om view ritas som på 4096-bilden, bara i högre upplösning
 //   fade        { name, own(focus) }: lagret dämpas i fokusläget när det inte hör till det man följer (#235)
 //   legend(s)   del av teckenförklaringen, till exempel { items } eller { war }; delarna slås ihop
 //   markers(s)  uppdaterar lagrets 3D-markörer när det är känt vilka lager som är dämpade
