@@ -379,6 +379,8 @@ Grova områden år 4000 f.Kr. (rutor med minst 1 % odlat): Mellanöstern och Nor
 
 ## Rekommendation till DasKrokodil
 
+Beslutat 2026-12-02: se [docs/beslut/2026-12-02-odlingsmark-hyde-bygg-smalare.md](../beslut/2026-12-02-odlingsmark-hyde-bygg-smalare.md).
+
 **Bygg smalare.** Du avgör. Alla fyra experterna stöder det.
 
 1. **Bygg odlad mark som ett märkt bildlager**, "Odlad mark (uppskattning)", i sex steg från 4000 f.Kr. till 2000, eventuellt med 1900 och 1950. Lagret visar närmaste steg utan toning, i grova klasser och nedtonat före 1 e.Kr. Bilderna är små, och det behövs inga nya beroenden och ingen ny lagertyp. Det som ändras i koden är bara en utökad swatch-lista i schemat och två CSS-klasser. Siffrorna stämmer med artikeln.
