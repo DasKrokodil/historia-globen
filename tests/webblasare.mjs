@@ -5800,37 +5800,48 @@ async function run(browser, vp) {
       // Punkten är inte fast (#2425): landskapen inom Sverige (#1847) blir egna platser med egna händelser, så en fast punkt hamnar
       // förr eller senare i ett landskap eller under en markör. Trycket följer då den minsta platsen under punkten (placeAt),
       // Sverige eller ett landskap, och provet kräver just den platsen.
-      const toScreen = (lat0, lon0) => tp.evaluate(([la, lo]) => {
+      // Öst–västskalan kx (#2573) gör en grad i sidled smalare vid inzoomning; samma funktion som kartan använder (js/flat-kx.js)
+      const toScreen = (lat0, lon0) => tp.evaluate(async ([la, lo]) => {
+        const { flatKx } = await import('./js/flat-kx.js');
         const [lat, lon, zoom] = document.getElementById('flat-view').dataset.view.split(',').map(Number);
         const r = document.getElementById('flat-canvas').getBoundingClientRect(), scale = Math.max(r.width / 4096, r.height / 2048) * zoom;
-        const x = r.left + r.width / 2 + (lo - lon) / 360 * 4096 * scale, y = r.top + r.height / 2 + (lat - la) / 180 * 2048 * scale;
+        const x = r.left + r.width / 2 + (lo - lon) / 360 * 4096 * scale * flatKx(zoom, lat), y = r.top + r.height / 2 + (lat - la) / 180 * 2048 * scale;
         return x > r.left + 8 && x < r.right - 8 && y > r.top + 8 && y < r.bottom - 8 && document.elementFromPoint(x, y)?.id === 'flat-canvas' ? { x, y } : null;
       }, [lat0, lon0]);
-      let spot = null;
-      for (const lat of [62.5, 63.5, 64.5, 61.5, 65.5, 60.5, 59.5, 58.5, 66.5]) {
+      // Händelsemarkörer har företräde, och med finger är träffytan större än med mus (minst 22 px, #38). Handen (on-place) visas bara över
+      // platsen, så en punkt nära en markör kan ändå öppna händelsen. Provet trycker därför på punkterna i tur och ordning, stänger det som
+      // öppnades av misstag och går vidare, tills ett tryck öppnar den plats som punkten ligger i.
+      const idAt = (lat, lon) => tp.evaluate(async ([la, lo]) => {
+        // Platsen under punkten enligt samma regel som appen (placeAt: den minsta platsen vars gräns innehåller punkten). Den ska vara
+        // Sverige eller en del av Sverige (ett landskap)
+        const { placeAt } = await import('./js/place-geo.js');
+        const { places } = await (await fetch('data/platser.json')).json();
+        const p = placeAt(places.filter(q => q.review !== 'draft'), lo, la);
+        return p && (p.id === 'sverige' || p.partOf === 'sverige') ? p.id : null;
+      }, [lat, lon]);
+      let spot = null, id = null, tried = 0, sawHand = 0;
+      search: for (const lat of [62.5, 63.5, 64.5, 61.5, 65.5, 60.5, 59.5, 58.5, 66.5]) {
         for (const lon of [15, 16, 17, 14, 18, 19, 13, 20]) {
           const at = await toScreen(lat, lon);
           if (!at) continue;
           await tp.mouse.move(at.x, at.y);
-          if (await tp.evaluate(() => new Promise(res => requestAnimationFrame(() => res(document.getElementById('flat-canvas').classList.contains('on-place')))))) { spot = { ...at, lat, lon }; break; }
+          if (!(await tp.evaluate(() => new Promise(res => requestAnimationFrame(() => res(document.getElementById('flat-canvas').classList.contains('on-place'))))))) continue;
+          sawHand++;
+          const want = await idAt(lat, lon);
+          if (!want) continue;
+          tried++;
+          // Trycket med finger väntar ett ögonblick på ett dubbeltryck. Adressen kan en kort stund visa platsen man nyss lämnade, så
+          // väntan gäller just den förväntade platsen
+          await tp.touchscreen.tap(at.x, at.y);
+          const opened = await tp.waitForFunction(pid => !document.getElementById('focus-bar').hidden && !!document.querySelector('#detail .place-type')
+            && new RegExp(`[#&]f=place:${pid}(&|$)`).test(location.hash), want, { timeout: 2500 }).then(() => true, () => false);
+          if (opened) { spot = { ...at, lat, lon }; id = want; break search; }
+          // En händelse (eller en annan plats) öppnades: stäng den och försök med nästa punkt
+          await tp.evaluate(() => (document.querySelector('#detail [data-end-theme]') ?? document.querySelector('#detail [data-close]'))?.click());
+          await tp.waitForFunction(() => document.getElementById('focus-bar').hidden && !document.querySelector('#detail .place-type'), null, { timeout: T.step }).catch(() => {});
         }
-        if (spot) break;
       }
-      if (!spot) throw new Error('ingen punkt i Sverige gav handen över en plats med kort i Platt vy');
-      // Platsen under punkten enligt samma regel som appen (placeAt: den minsta platsen vars gräns innehåller punkten). Den ska vara
-      // Sverige eller en del av Sverige (ett landskap)
-      const id = await tp.evaluate(async ([lat, lon]) => {
-        const { placeAt } = await import('./js/place-geo.js');
-        const { places } = await (await fetch('data/platser.json')).json();
-        const p = placeAt(places.filter(q => q.review !== 'draft'), lon, lat);
-        return p && (p.id === 'sverige' || p.partOf === 'sverige') ? p.id : null;
-      }, [spot.lat, spot.lon]);
-      if (!id) throw new Error(`${spot.lat}° N ${spot.lon}° Ö ligger inte i Sverige eller ett svenskt landskap`);
-      // Trycket med finger väntar ett ögonblick på ett dubbeltryck. Adressen kan en kort stund visa platsen man nyss lämnade, så
-      // väntan gäller just den förväntade platsen
-      await tp.touchscreen.tap(spot.x, spot.y);
-      await tp.waitForFunction(pid => !document.getElementById('focus-bar').hidden && !!document.querySelector('#detail .place-type')
-        && new RegExp(`[#&]f=place:${pid}(&|$)`).test(location.hash), id, { timeout: T.step });
+      if (!spot) throw new Error(sawHand ? `${tried} punkter i Sverige gav handen över en plats, men inget tryck öppnade platsen (markörer ligger före)` : 'ingen punkt i Sverige gav handen över en plats med kort i Platt vy');
       if ((await tp.getAttribute('#btn-flat', 'aria-pressed')) !== 'true') throw new Error('Platt vy stängdes av trycket');
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return `inramad: mitt ${f.lat},${f.lon}, zoom ${f.zoom}; trycket på ${spot.lat}° N ${spot.lon}° Ö följde ${id}`;
