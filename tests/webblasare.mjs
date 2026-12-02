@@ -6160,8 +6160,8 @@ async function run(browser, vp) {
       let measured = await gap();
       if (measured.space < measured.font) throw new Error(`för tätt mellan tidsraden och rutans kant: ${JSON.stringify(measured)}`);
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-2696-efter.png`) });
-      if (vp.width > 760) {
-        // Radbruten gränssnittstext ska också få plats, som tidsraden i #2695.
+      {
+        // Radbruten gränssnittstext ska också få plats, som tidsraden i #2695, i dator och mobil (#2720).
         const original = await tp.locator('#year-segment').boundingBox();
         const wrapStyle = await tp.addStyleTag({ content: '#year-segment { max-width: 160px !important; }' });
         await tp.evaluate(() => dispatchEvent(new Event('resize')));
