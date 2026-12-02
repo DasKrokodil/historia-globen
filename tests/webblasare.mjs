@@ -6214,6 +6214,57 @@ async function run(browser, vp) {
       return `${wide ? 'dator' : 'mobil'}: Blekinge och Skåne öppnar platsens karta, genvägen lämnar och öppnar den, Sverige och adressen öppnar ingen vy`;
     } finally { await tctx.close(); }
   });
+  await check('platsens karta ritar grannlandskapens konturer tunt och nedtonat i skärmpixlar, under platsens egen kant, och inte på globen (#2698)', async () => {
+    const { tp, tctx, errs } = await touchPage(vp);
+    try {
+      await tp.goto(`${BASE}?ny=2698#y=1680&f=place:blekinge`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(1500);
+      // Räkna ritningarna av grannkonturerna i den riktiga platsens karta
+      await tp.evaluate(async () => {
+        const { PlacesLayer } = await import('./js/layers/places.js');
+        const original = PlacesLayer.prototype.drawSiblings;
+        window.__siblingDraws = [];
+        PlacesLayer.prototype.drawSiblings = function (ctx, W, H, unit, place) {
+          window.__siblingDraws.push({ place: place.id, unit, ids: (place._siblings ?? []).map(s => s.id) });
+          return original.call(this, ctx, W, H, unit, place);
+        };
+      });
+      if (await tp.locator('#detail').isVisible()) { await tp.click('#detail [data-close]'); await tp.waitForSelector('#detail', { state: 'hidden', timeout: T.step }); }
+      await tp.click('#focus-region');
+      await tp.waitForFunction(() => { const d = document.getElementById('flat-view').dataset; return !document.getElementById('flat-view').hidden && d.region === 'blekinge' && !!d.regionSharp; }, null, { timeout: T.step });
+      await regionSettled(tp);
+      const draws = await tp.evaluate(() => window.__siblingDraws);
+      if (!draws.length) throw new Error('platsens karta ritade inga grannkonturer');
+      const last = draws[draws.length - 1];
+      if (last.place !== 'blekinge' || !last.ids.includes('skane') || !last.ids.includes('smaland') || !(last.unit > 0)) throw new Error(`grannkonturerna gäller fel plats eller saknar Skåne och Småland: ${JSON.stringify(last)}`);
+      // På riktiga platsdata: grannarna ger fler ritade bildpunkter än utan, och ingenting ritas utan skärmmått (globens regionvy)
+      const px = await tp.evaluate(async () => {
+        const { PlacesLayer } = await import('./js/layers/places.js');
+        const { loadPlaces } = await import('./js/model.js');
+        const place = (await loadPlaces()).find(p => p.id === 'blekinge');
+        const b = place.boundary.geometry;
+        const cs = (b.type === 'Polygon' ? [b.coordinates] : b.coordinates).flat(2);
+        const lon0 = Math.min(...cs.map(c => c[0])) - 2, lat0 = Math.max(...cs.map(c => c[1])) + 1;
+        // Ett utsnitt runt Blekinge ur en värld som är 60 gånger större än 1400 × 700, så att landskapet fyller utsnittet
+        const W = 1400 * 60, H = 700 * 60, cw = 900, ch = 500;
+        const draw = (unit, siblings) => {
+          const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+          const g = c.getContext('2d', { willReadFrequently: true });
+          g.translate(-((lon0 + 180) / 360 * W), -((90 - lat0) / 180 * H));
+          new PlacesLayer().drawPlace(g, W, H, { region: true, unit }, { ...place, _siblings: siblings ? place._siblings : [] });
+          return g.getImageData(0, 0, cw, ch).data;
+        };
+        const diff = (a, b) => { let n = 0; for (let i = 0; i < a.length; i += 4) if (a[i] !== b[i] || a[i + 1] !== b[i + 1] || a[i + 2] !== b[i + 2]) n++; return n; };
+        return { withUnit: diff(draw(1, true), draw(1, false)), globe: diff(draw(undefined, true), draw(undefined, false)) };
+      });
+      if (px.withUnit < 200) throw new Error(`grannkonturerna syns inte i platsens karta: ${JSON.stringify(px)}`);
+      if (px.globe !== 0) throw new Error(`grannkonturerna ritas också utan skärmmått (globen): ${JSON.stringify(px)}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `${vp.width > 760 ? 'dator' : 'mobil'}: Blekinges karta ritar ${last.ids.length} grannlandskap (${px.withUnit} bildpunkter i provutsnittet), globens regionvy inga`;
+    } finally { await tctx.close(); }
+  });
   await check('landskap på en låg liggande yta (640 × 360): platsens karta eller Platt vy med besked, aldrig halvvägs (#2514)', async () => {
     const sv = JSON.parse(fs.readFileSync(new URL('../data/ui/sv.json', import.meta.url), 'utf8'));
     const { tp, tctx, errs } = await touchPage({ width: 640, height: 360 });
