@@ -5774,6 +5774,17 @@
     {"id": "wd-q6974484", "title": "Wikidata: National Museum of Medieval Art", "url": "https://www.wikidata.org/wiki/Q6974484", "license": "CC0", "checked": "2026-12-01"},
     {"id": "wd-q13039148", "title": "Wikidata: Fototeka Marubi", "url": "https://www.wikidata.org/wiki/Q13039148", "license": "CC0", "checked": "2026-12-01"},
     {"id": "geonames-783148", "title": "GeoNames: Gjirokastër", "url": "https://www.geonames.org/783148", "license": "CC BY 4.0", "checked": "2026-12-01"},
-    {"id": "polo-llaiko-vima", "title": "Olieta Polo: The historic background of “Llaiko Vima” newspaper (1945–2012)", "url": "https://eujournal.org/index.php/esj/article/view/2496", "license": "CC BY 4.0", "checked": "2026-12-01"}
+    {"id": "polo-llaiko-vima", "title": "Olieta Polo: The historic background of “Llaiko Vima” newspaper (1945–2012)", "url": "https://eujournal.org/index.php/esj/article/view/2496", "license": "CC BY 4.0", "checked": "2026-12-01"},
+    {"id": "geonames-725993", "title": "GeoNames: Veliko Tŭrnovo", "url": "https://www.geonames.org/725993", "license": "CC BY 4.0", "checked": "2026-12-02"},
+    {"id": "geonames-727011", "title": "GeoNames: Sofia", "url": "https://www.geonames.org/727011", "license": "CC BY 4.0", "checked": "2026-12-02"},
+    {"id": "geonames-728193", "title": "GeoNames: Plovdiv", "url": "https://www.geonames.org/728193", "license": "CC BY 4.0", "checked": "2026-12-02"},
+    {"id": "geonames-731549", "title": "GeoNames: Gabrovo", "url": "https://www.geonames.org/731549", "license": "CC BY 4.0", "checked": "2026-12-02"},
+    {"id": "loc-landstudie-bulgarien", "title": "Library of Congress, Federal Research Division: Bulgaria, a country study", "url": "https://www.loc.gov/item/93010955/", "license": "Public domain", "checked": "2026-12-02"},
+    {"id": "eu-landprofil-bulgarien", "title": "Europeiska unionen: Bulgaria", "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/bulgaria_en", "license": "CC BY 4.0", "checked": "2026-12-02"},
+    {"id": "eu-kulturhuvudstader-2019", "title": "Europeiska kommissionen: 2019 European Capitals of Culture, Plovdiv and Matera", "url": "https://culture.ec.europa.eu/cs/news/2019-european-capitals-of-culture-plovdiv-and-matera", "license": "CC BY 4.0", "checked": "2026-12-02"},
+    {"id": "wd-q841581", "title": "Wikidata: Sofia University", "url": "https://www.wikidata.org/wiki/Q841581", "license": "CC0", "checked": "2026-12-02"},
+    {"id": "wd-q942127", "title": "Wikidata: Central Synagogue of Sofia", "url": "https://www.wikidata.org/wiki/Q942127", "license": "CC0", "checked": "2026-12-02"},
+    {"id": "wd-q651314", "title": "Wikidata: Pirin National Park", "url": "https://www.wikidata.org/wiki/Q651314", "license": "CC0", "checked": "2026-12-02"},
+    {"id": "wd-q234707", "title": "Wikidata: Sofia Metro", "url": "https://www.wikidata.org/wiki/Q234707", "license": "CC0", "checked": "2026-12-02"}
   ]
 }
