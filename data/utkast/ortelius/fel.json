@@ -27,77 +27,169 @@
  "reservpunkter_tps": [
   {
    "id": "gp70m100",
-   "fel_km": 132.5
+   "lat": 70.0,
+   "kartlon": -100.0,
+   "fel_km": 132.5,
+   "fel_px_4096": 39.6
   },
   {
    "id": "gp70p050",
-   "fel_km": 366.1
+   "lat": 70.0,
+   "kartlon": 50.0,
+   "fel_km": 366.1,
+   "fel_px_4096": 109.4
   },
   {
    "id": "gp50m120",
-   "fel_km": 292.7
+   "lat": 50.0,
+   "kartlon": -120.0,
+   "fel_km": 292.7,
+   "fel_px_4096": 46.6
   },
   {
    "id": "gp50p020",
-   "fel_km": 188.8
+   "lat": 50.0,
+   "kartlon": 20.0,
+   "fel_km": 188.8,
+   "fel_px_4096": 30.0
   },
   {
    "id": "gp30m150",
-   "fel_km": 105.7
+   "lat": 30.0,
+   "kartlon": -150.0,
+   "fel_km": 105.7,
+   "fel_px_4096": 12.5
   },
   {
    "id": "gp30p000",
-   "fel_km": 210.6
+   "lat": 30.0,
+   "kartlon": 0.0,
+   "fel_km": 210.6,
+   "fel_px_4096": 24.9
   },
   {
    "id": "gp30p150",
-   "fel_km": 62.7
+   "lat": 30.0,
+   "kartlon": 150.0,
+   "fel_km": 62.7,
+   "fel_px_4096": 7.4
   },
   {
    "id": "gp10m070",
-   "fel_km": 207.5
+   "lat": 10.0,
+   "kartlon": -70.0,
+   "fel_km": 207.5,
+   "fel_px_4096": 21.6
   },
   {
    "id": "gp10p080",
-   "fel_km": 98.9
+   "lat": 10.0,
+   "kartlon": 80.0,
+   "fel_km": 98.9,
+   "fel_px_4096": 10.3
   },
   {
    "id": "gm10m100",
-   "fel_km": 164.8
+   "lat": -10.0,
+   "kartlon": -100.0,
+   "fel_km": 164.8,
+   "fel_px_4096": 17.1
   },
   {
    "id": "gm10p050",
-   "fel_km": 78.3
+   "lat": -10.0,
+   "kartlon": 50.0,
+   "fel_km": 78.3,
+   "fel_px_4096": 8.1
   },
   {
    "id": "gm30m170",
-   "fel_km": 185.4
+   "lat": -30.0,
+   "kartlon": -170.0,
+   "fel_km": 185.4,
+   "fel_px_4096": 21.9
   },
   {
    "id": "gm30m020",
-   "fel_km": 198.6
+   "lat": -30.0,
+   "kartlon": -20.0,
+   "fel_km": 198.6,
+   "fel_px_4096": 23.5
   },
   {
    "id": "gm30p130",
-   "fel_km": 122.8
+   "lat": -30.0,
+   "kartlon": 130.0,
+   "fel_km": 122.8,
+   "fel_px_4096": 14.5
   },
   {
    "id": "gm50m050",
-   "fel_km": 452.4
+   "lat": -50.0,
+   "kartlon": -50.0,
+   "fel_km": 452.4,
+   "fel_px_4096": 72.1
   },
   {
    "id": "gm50p100",
-   "fel_km": 246.4
+   "lat": -50.0,
+   "kartlon": 100.0,
+   "fel_km": 246.4,
+   "fel_px_4096": 39.2
   },
   {
    "id": "gm70m120",
-   "fel_km": 128.5
+   "lat": -70.0,
+   "kartlon": -120.0,
+   "fel_km": 128.5,
+   "fel_px_4096": 38.4
   },
   {
    "id": "gm70p010",
-   "fel_km": 207.8
+   "lat": -70.0,
+   "kartlon": 10.0,
+   "fel_km": 207.8,
+   "fel_px_4096": 62.1
   }
  ],
+ "inpassning_reserv_tps_per_band": {
+  "0-30": {
+   "antal": 10,
+   "rms_km": 153.1,
+   "median_km": 143.8,
+   "max_km": 210.6,
+   "rms_px_4096": 17.3,
+   "max_px_4096": 24.9
+  },
+  "30-60": {
+   "antal": 4,
+   "rms_km": 310.9,
+   "median_km": 269.5,
+   "max_km": 452.4,
+   "rms_px_4096": 49.5,
+   "max_px_4096": 72.1
+  },
+  "60-80": {
+   "antal": 4,
+   "rms_km": 229.8,
+   "median_km": 170.2,
+   "max_km": 366.1,
+   "rms_px_4096": 68.7,
+   "max_px_4096": 109.4
+  },
+  "kanten_170-180": {
+   "antal": 1,
+   "rms_km": 185.4,
+   "median_km": 185.4,
+   "max_km": 185.4,
+   "rms_px_4096": 21.9,
+   "max_px_4096": 21.9
+  }
+ },
+ "inpassning_reserv_tps_px_4096": {
+  "rms": 41.9,
+  "max": 109.4
+ },
  "inpassning_lamna_en_utanfor_tps": {
   "antal": 55,
   "rms_km": 201.0,
@@ -106,8 +198,8 @@
  },
  "ortelius_kust": {
   "antal": 14,
-  "rms_km": 608.0,
-  "median_km": 317.5,
+  "rms_km": 603.7,
+  "median_km": 306.5,
   "max_km": 1082.0
  },
  "kustpunkter": [
@@ -147,13 +239,13 @@
   {
    "id": "iberien-syd",
    "namn": "Europas sydspets vid Gibraltarsundet (Tarifa)",
-   "ortelius_lon": -10.12,
-   "ortelius_lat": 37.57,
+   "ortelius_lon": -9.44,
+   "ortelius_lat": 36.17,
    "nutid_lon": -5.607,
    "nutid_lat": 36.009,
-   "dlon_grader": -4.5,
-   "dlat_grader": 1.6,
-   "fel_km": 438.0
+   "dlon_grader": -3.8,
+   "dlat_grader": 0.2,
+   "fel_km": 345.0
   },
   {
    "id": "iberien-vast",

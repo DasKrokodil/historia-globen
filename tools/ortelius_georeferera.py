@@ -210,6 +210,15 @@ def _prov(mork, xs, ys):
     return bilinjar(mork[..., None], xs, ys)[..., 0]
 
 
+# Kantpunkter avlästa för hand i förstorade utsnitt (bandets mitt där parallellen korsar gradskalan), ±8 px
+KANT_MANUELL = [
+    (-180, -50, 163.0, 1852.8),
+    (-180, -60, 243.5, 1959.0),
+    (-180, -70, 352.0, 2064.5),
+    (-180, -80, 516.0, 2172.4),
+]
+
+
 def gradnat(args):
     """Hittar parallellerna (raka, vågräta) och meridianerna (kurvor) och deras korsningar.
 
@@ -249,11 +258,14 @@ def gradnat(args):
     # Mittmeridianen: den starkaste linjen inom 60 px från bildens mitt
     xc = max((t for t in mt if abs(t[0] - W / 2) < 60), key=lambda t: t[1])[0]
     start = {0: xc}
+    # Ovalens inre kantlinje är kartans ±180 (gradskalan ligger utanför den). Den är svagare i medelprofilen, så den
+    # söks med lägre tröskel (k = 18).
+    mt_svag = [(_parabel(mhp, i), mhp[i]) for i in _toppar(mhp, 4, 6)]
     for riktning in (1, -1):
         x = xc
-        for k in range(1, 18):
+        for k in range(1, 19):
             pred = x + riktning * args.steg_x
-            nara = [t[0] for t in mt if abs(t[0] - pred) < 16]
+            nara = [t[0] for t in (mt if k < 18 else mt_svag) if abs(t[0] - pred) < 16]
             if nara:
                 x = min(nara, key=lambda t: abs(t - pred))
                 start[riktning * k * 10] = x
@@ -310,10 +322,19 @@ def gradnat(args):
                     break  # linjen tappades (land, text eller kanten): sluta följa meridianen här i stället för att gissa
                 alla.append({'kartlon': lon, 'lat': L, 'x': round(float(xb), 2), 'y': round(float(yb_lok), 2), 'kontrast': round(kv, 1)})
                 spar.append((yb_lok, xb))
+    # 4b. Ovalens kant (kartans ±180) följs som en vanlig meridian. Kanten är en gradskala, ett band mellan två linjer
+    #     6–9 px isär, och spårningen hamnar ibland på den yttre, ibland på den inre linjen (osäkerhet ±5 px). Där
+    #     spårningen tappar kanten (sydväst om 40° S) läggs kantpunkter som lästs av för hand (KANT_MANUELL).
+    for lon, L, x, y in KANT_MANUELL:
+        if not any(a['kartlon'] == lon and a['lat'] == L for a in alla):
+            alla.append({'kartlon': lon, 'lat': L, 'x': x, 'y': y, 'kontrast': 99.0, 'metod': 'manuell'})
     # 5. Kontroll per parallell: x som jämn funktion av längden (polynom av grad 5, robust). En punkt som avviker mer än
     #    10 px har troligen hoppat till en annan linje eller en kustlinje och markeras (inte rättad).
+    for r in alla:
+        r.setdefault('avvikelse_px', 0.0)
+        r.setdefault('metod', 'spårning')
     for L in sorted({r['lat'] for r in alla}):
-        rr = [r for r in alla if r['lat'] == L]
+        rr = [r for r in alla if r['lat'] == L and abs(r['kartlon']) < 180]
         lam = np.array([r['kartlon'] for r in rr], float) / 180
         xs = np.array([r['x'] for r in rr])
         ok = np.ones(len(rr), bool)
@@ -327,7 +348,7 @@ def gradnat(args):
             r['avvikelse_px'] = round(float(x), 1)
     os.makedirs(UT, exist_ok=True)
     with open(os.path.join(UT, 'gradnat-alla.csv'), 'w', encoding='utf-8', newline='') as fh:
-        w = csv.DictWriter(fh, fieldnames=['kartlon', 'lat', 'x', 'y', 'kontrast', 'avvikelse_px'])
+        w = csv.DictWriter(fh, fieldnames=['kartlon', 'lat', 'x', 'y', 'kontrast', 'avvikelse_px', 'metod'])
         w.writeheader()
         w.writerows(alla)
     print('korsningar:', len(alla))
@@ -408,7 +429,26 @@ def passa(args):
         d = km(m(pix[~fit]), geo[~fit])
         ut['inpassning_reserv'][namn] = statistik(d)
         if namn == 'tps':
-            ut['reservpunkter_tps'] = [{'id': r['id'], 'fel_km': round(float(x), 1)} for r, x in zip([r for r, f in zip(pk, fit) if not f], d)]
+            pred = m(pix[~fit])
+            # Fel i pixlar på den platta 4096-bilden (4096/360 px per grad i både längd och latitud, utan cos-skalning)
+            dl = (pred[:, 0] - geo[~fit][:, 0] + 180) % 360 - 180
+            px = np.hypot(dl, pred[:, 1] - geo[~fit][:, 1]) * 4096 / 360
+            res = [r for r, f in zip(pk, fit) if not f]
+            ut['reservpunkter_tps'] = [{'id': r['id'], 'lat': r['lat'], 'kartlon': r['kartlon'], 'fel_km': round(float(x), 1),
+                                        'fel_px_4096': round(float(q), 1)} for r, x, q in zip(res, d, px)]
+            lat = np.abs(geo[~fit][:, 1])
+            band = {}
+            for lo, hi in ((0, 30), (30, 60), (60, 80)):
+                v = (lat > lo) & (lat <= hi) if lo else (lat <= hi)
+                if v.any():
+                    band[f'{lo}-{hi}'] = dict(statistik(d[v]), rms_px_4096=round(float(np.sqrt((px[v] ** 2).mean())), 1),
+                                              max_px_4096=round(float(px[v].max()), 1))
+            kant = np.abs(geo[~fit][:, 0]) >= 170
+            if kant.any():
+                band['kanten_170-180'] = dict(statistik(d[kant]), rms_px_4096=round(float(np.sqrt((px[kant] ** 2).mean())), 1),
+                                              max_px_4096=round(float(px[kant].max()), 1))
+            ut['inpassning_reserv_tps_per_band'] = band
+            ut['inpassning_reserv_tps_px_4096'] = {'rms': round(float(np.sqrt((px ** 2).mean())), 1), 'max': round(float(px.max()), 1)}
     # Kontroll: lämna-en-utanför över alla punkter (TPS)
     loo = []
     for i in range(len(pk)):
@@ -457,7 +497,7 @@ def bilinjar(src, x, y):
 def warpa(args):
     from PIL import Image
     nm = las_nollmeridian()
-    off, vast, latmax, kant = nm['forskjutning_grader'], nm['kartans_vastkant_kartlon'], args.latmax, args.kant
+    off, vast, latmax = nm['forskjutning_grader'], nm['kartans_vastkant_kartlon'], args.latmax
     pk = las_punkter(os.path.join(UT, args.punkter))
     pix = np.array([[r['x'], r['y']] for r in pk])
     geo = np.array([[r['kartlon'], r['lat']] for r in pk])
@@ -468,10 +508,12 @@ def warpa(args):
     lat = 90 - (np.arange(H) + 0.5) * 180 / H
     LON, LAT = np.meshgrid(lon, lat)
     kl = (LON + off - vast) % 360 + vast  # kartans längd, inom kartans egna 360 grader
-    alfa = ((np.abs(LAT) <= latmax) & (kl >= vast + kant) & (kl <= vast + 360 - kant)).astype(np.float32)
-    # Mjuk kant på en halv grad, så att maskens gräns inte blir trappsteg
-    mjuk = 0.5
-    alfa *= np.clip((latmax - np.abs(LAT)) / mjuk, 0, 1) * np.clip((kl - vast - kant) / mjuk, 0, 1) * np.clip((vast + 360 - kant - kl) / mjuk, 0, 1)
+    # Kantmasken växer med latituden: args.kant grader upp till args.kant_fran, sedan linjärt till args.kant_hog vid
+    # latmax. Där står kontrollpunkterna glest och inpassningen är sämst (geografens granskning 2026-12-02).
+    K = args.kant + np.clip((np.abs(LAT) - args.kant_fran) / (latmax - args.kant_fran), 0, 1) * (args.kant_hog - args.kant)
+    mjuk = 0.5  # mjuk kant på en halv grad, så att maskens gräns inte blir trappsteg
+    alfa = (np.clip((latmax - np.abs(LAT)) / mjuk, 0, 1) * np.clip((kl - vast - K) / mjuk, 0, 1)
+            * np.clip((vast + 360 - K - kl) / mjuk, 0, 1)).astype(np.float32)
     rgb = np.zeros((H, W, 3), np.float32)
     inne = alfa > 0
     xy = inv(np.column_stack([kl[inne], LAT[inne]]))
@@ -566,7 +608,9 @@ def main():
     w.add_argument('--ut', default=UT)
     w.add_argument('--punkter', default='kontrollpunkter-tata.csv')
     w.add_argument('--latmax', type=float, default=80, help='maska bort polerna norr och söder om denna latitud')
-    w.add_argument('--kant', type=float, default=1.5, help='grader som maskas vid ovalens väst- och östkant')
+    w.add_argument('--kant', type=float, default=2.5, help='grader som maskas vid ovalens väst- och östkant')
+    w.add_argument('--kant-fran', type=float, default=50, help='latitud där kantmasken börjar växa')
+    w.add_argument('--kant-hog', type=float, default=8, help='kantmaskens bredd i grader vid latmax')
     w.add_argument('--kvalitet', type=int, nargs='+', default=[50, 65, 80])
     f = sub.add_parser('forhandsbild')
     f.add_argument('--webp', required=True, help='en av de georefererade bilderna')

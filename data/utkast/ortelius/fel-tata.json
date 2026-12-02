@@ -2,628 +2,1177 @@
  "om": "Felmått för förstudien #249. Inpassningsfel: gradnätets reservpunkter (inte med i anpassningen), storcirkelavstånd mellan kartans egna gradtal och modellens läge. Orteliusfel: kustpunkter på den georefererade kartan jämförda med dagens koordinater (Natural Earth 1:10m).",
  "punkter": "kontrollpunkter-tata.csv",
  "forskjutning_grader": 24.5,
- "antal_anpassning": 295,
- "antal_reserv": 147,
+ "antal_anpassning": 316,
+ "antal_reserv": 157,
  "inpassning_reserv": {
   "tps": {
-   "antal": 147,
-   "rms_km": 32.7,
-   "median_km": 16.7,
-   "max_km": 115.3
+   "antal": 157,
+   "rms_km": 37.2,
+   "median_km": 17.6,
+   "max_km": 222.5
   },
   "polynom2": {
-   "antal": 147,
-   "rms_km": 666.4,
-   "median_km": 548.4,
-   "max_km": 1620.0
+   "antal": 157,
+   "rms_km": 732.7,
+   "median_km": 564.3,
+   "max_km": 1775.1
   },
   "polynom3": {
-   "antal": 147,
-   "rms_km": 305.1,
-   "median_km": 219.2,
-   "max_km": 1056.6
+   "antal": 157,
+   "rms_km": 326.7,
+   "median_km": 232.9,
+   "max_km": 1022.6
   }
  },
  "reservpunkter_tps": [
   {
-   "id": "gp80m140",
-   "fel_km": 42.2
+   "id": "gp80m150",
+   "lat": 80.0,
+   "kartlon": -150.0,
+   "fel_km": 12.0,
+   "fel_px_4096": 7.1
   },
   {
-   "id": "gp80m020",
-   "fel_km": 2.2
+   "id": "gp80m030",
+   "lat": 80.0,
+   "kartlon": -30.0,
+   "fel_km": 4.4,
+   "fel_px_4096": 2.6
+  },
+  {
+   "id": "gp80p000",
+   "lat": 80.0,
+   "kartlon": 0.0,
+   "fel_km": 14.2,
+   "fel_px_4096": 8.3
   },
   {
    "id": "gp80p010",
-   "fel_km": 2.1
+   "lat": 80.0,
+   "kartlon": 10.0,
+   "fel_km": 14.0,
+   "fel_px_4096": 8.1
   },
   {
-   "id": "gp80p020",
-   "fel_km": 13.6
+   "id": "gp80p030",
+   "lat": 80.0,
+   "kartlon": 30.0,
+   "fel_km": 5.6,
+   "fel_px_4096": 3.3
   },
   {
-   "id": "gp80p040",
-   "fel_km": 13.5
+   "id": "gp80p100",
+   "lat": 80.0,
+   "kartlon": 100.0,
+   "fel_km": 72.1,
+   "fel_px_4096": 42.5
   },
   {
-   "id": "gp80p120",
-   "fel_km": 61.4
+   "id": "gp70m140",
+   "lat": 70.0,
+   "kartlon": -140.0,
+   "fel_km": 38.2,
+   "fel_px_4096": 10.6
   },
   {
-   "id": "gp70m120",
-   "fel_km": 20.4
+   "id": "gp70m130",
+   "lat": 70.0,
+   "kartlon": -130.0,
+   "fel_km": 30.8,
+   "fel_px_4096": 8.6
   },
   {
-   "id": "gp70m100",
-   "fel_km": 8.2
+   "id": "gp70m090",
+   "lat": 70.0,
+   "kartlon": -90.0,
+   "fel_km": 29.4,
+   "fel_px_4096": 8.6
+  },
+  {
+   "id": "gp70m080",
+   "lat": 70.0,
+   "kartlon": -80.0,
+   "fel_km": 52.8,
+   "fel_px_4096": 15.5
   },
   {
    "id": "gp70m070",
-   "fel_km": 46.7
+   "lat": 70.0,
+   "kartlon": -70.0,
+   "fel_km": 55.9,
+   "fel_px_4096": 16.5
   },
   {
-   "id": "gp70m050",
-   "fel_km": 107.4
+   "id": "gp70m030",
+   "lat": 70.0,
+   "kartlon": -30.0,
+   "fel_km": 53.5,
+   "fel_px_4096": 16.0
   },
   {
-   "id": "gp70m040",
-   "fel_km": 72.2
+   "id": "gp70m020",
+   "lat": 70.0,
+   "kartlon": -20.0,
+   "fel_km": 98.2,
+   "fel_px_4096": 29.4
   },
   {
    "id": "gp70m010",
-   "fel_km": 87.0
+   "lat": 70.0,
+   "kartlon": -10.0,
+   "fel_km": 157.8,
+   "fel_px_4096": 47.2
   },
   {
-   "id": "gp70p000",
-   "fel_km": 15.5
+   "id": "gp70p020",
+   "lat": 70.0,
+   "kartlon": 20.0,
+   "fel_km": 29.4,
+   "fel_px_4096": 8.8
   },
   {
-   "id": "gp70p010",
-   "fel_km": 8.3
+   "id": "gp70p070",
+   "lat": 70.0,
+   "kartlon": 70.0,
+   "fel_km": 37.6,
+   "fel_px_4096": 11.3
   },
   {
-   "id": "gp70p040",
-   "fel_km": 23.7
+   "id": "gp70p100",
+   "lat": 70.0,
+   "kartlon": 100.0,
+   "fel_km": 51.1,
+   "fel_px_4096": 15.2
   },
   {
-   "id": "gp60m130",
-   "fel_km": 12.3
+   "id": "gp70p120",
+   "lat": 70.0,
+   "kartlon": 120.0,
+   "fel_km": 28.1,
+   "fel_px_4096": 7.9
+  },
+  {
+   "id": "gp70p180",
+   "lat": 70.0,
+   "kartlon": 180.0,
+   "fel_km": 222.5,
+   "fel_px_4096": 66.2
+  },
+  {
+   "id": "gp60m180",
+   "lat": 60.0,
+   "kartlon": -180.0,
+   "fel_km": 14.2,
+   "fel_px_4096": 1.8
   },
   {
    "id": "gp60m120",
-   "fel_km": 15.6
+   "lat": 60.0,
+   "kartlon": -120.0,
+   "fel_km": 9.8,
+   "fel_px_4096": 1.9
   },
   {
-   "id": "gp60m100",
-   "fel_km": 40.3
+   "id": "gp60m080",
+   "lat": 60.0,
+   "kartlon": -80.0,
+   "fel_km": 11.6,
+   "fel_px_4096": 2.0
   },
   {
-   "id": "gp60m090",
-   "fel_km": 29.9
-  },
-  {
-   "id": "gp60m070",
-   "fel_km": 22.3
-  },
-  {
-   "id": "gp60m030",
-   "fel_km": 5.1
+   "id": "gp60m040",
+   "lat": 60.0,
+   "kartlon": -40.0,
+   "fel_km": 11.5,
+   "fel_px_4096": 2.3
   },
   {
    "id": "gp60p000",
-   "fel_km": 15.3
+   "lat": 60.0,
+   "kartlon": 0.0,
+   "fel_km": 16.9,
+   "fel_px_4096": 3.5
   },
   {
-   "id": "gp60p040",
-   "fel_km": 31.5
+   "id": "gp60p020",
+   "lat": 60.0,
+   "kartlon": 20.0,
+   "fel_km": 41.7,
+   "fel_px_4096": 8.5
+  },
+  {
+   "id": "gp60p030",
+   "lat": 60.0,
+   "kartlon": 30.0,
+   "fel_km": 23.2,
+   "fel_px_4096": 4.8
+  },
+  {
+   "id": "gp60p050",
+   "lat": 60.0,
+   "kartlon": 50.0,
+   "fel_km": 41.0,
+   "fel_px_4096": 8.4
   },
   {
    "id": "gp60p070",
-   "fel_km": 49.0
-  },
-  {
-   "id": "gp60p080",
-   "fel_km": 8.1
-  },
-  {
-   "id": "gp60p100",
-   "fel_km": 31.6
+   "lat": 60.0,
+   "kartlon": 70.0,
+   "fel_km": 27.4,
+   "fel_px_4096": 5.6
   },
   {
    "id": "gp60p120",
-   "fel_km": 27.9
+   "lat": 60.0,
+   "kartlon": 120.0,
+   "fel_km": 18.0,
+   "fel_px_4096": 3.6
+  },
+  {
+   "id": "gp60p180",
+   "lat": 60.0,
+   "kartlon": 180.0,
+   "fel_km": 115.4,
+   "fel_px_4096": 23.6
   },
   {
    "id": "gp50m140",
-   "fel_km": 5.4
+   "lat": 50.0,
+   "kartlon": -140.0,
+   "fel_km": 1.1,
+   "fel_px_4096": 0.1
   },
   {
-   "id": "gp50m010",
-   "fel_km": 36.4
+   "id": "gp50m130",
+   "lat": 50.0,
+   "kartlon": -130.0,
+   "fel_km": 5.8,
+   "fel_px_4096": 0.9
   },
   {
-   "id": "gp50p000",
-   "fel_km": 10.8
+   "id": "gp50m090",
+   "lat": 50.0,
+   "kartlon": -90.0,
+   "fel_km": 6.8,
+   "fel_px_4096": 0.8
   },
   {
    "id": "gp50p050",
-   "fel_km": 9.2
+   "lat": 50.0,
+   "kartlon": 50.0,
+   "fel_km": 33.0,
+   "fel_px_4096": 5.2
   },
   {
-   "id": "gp50p110",
-   "fel_km": 18.8
+   "id": "gp40m170",
+   "lat": 40.0,
+   "kartlon": -170.0,
+   "fel_km": 16.2,
+   "fel_px_4096": 2.1
+  },
+  {
+   "id": "gp40m130",
+   "lat": 40.0,
+   "kartlon": -130.0,
+   "fel_km": 13.9,
+   "fel_px_4096": 1.9
+  },
+  {
+   "id": "gp40m080",
+   "lat": 40.0,
+   "kartlon": -80.0,
+   "fel_km": 11.5,
+   "fel_px_4096": 1.4
   },
   {
    "id": "gp40m050",
-   "fel_km": 19.9
+   "lat": 40.0,
+   "kartlon": -50.0,
+   "fel_km": 15.8,
+   "fel_px_4096": 2.0
   },
   {
-   "id": "gp40m020",
-   "fel_km": 12.7
+   "id": "gp40m010",
+   "lat": 40.0,
+   "kartlon": -10.0,
+   "fel_km": 12.2,
+   "fel_px_4096": 1.4
   },
   {
-   "id": "gp40p010",
-   "fel_km": 17.7
+   "id": "gp40p000",
+   "lat": 40.0,
+   "kartlon": 0.0,
+   "fel_km": 11.2,
+   "fel_px_4096": 1.5
   },
   {
    "id": "gp40p030",
-   "fel_km": 11.0
+   "lat": 40.0,
+   "kartlon": 30.0,
+   "fel_km": 17.8,
+   "fel_px_4096": 2.3
   },
   {
-   "id": "gp40p070",
-   "fel_km": 20.1
+   "id": "gp40p060",
+   "lat": 40.0,
+   "kartlon": 60.0,
+   "fel_km": 27.5,
+   "fel_px_4096": 3.7
   },
   {
    "id": "gp40p080",
-   "fel_km": 17.9
+   "lat": 40.0,
+   "kartlon": 80.0,
+   "fel_km": 31.7,
+   "fel_px_4096": 4.2
   },
   {
-   "id": "gp40p110",
-   "fel_km": 8.7
+   "id": "gp40p090",
+   "lat": 40.0,
+   "kartlon": 90.0,
+   "fel_km": 3.5,
+   "fel_px_4096": 0.4
   },
   {
-   "id": "gp40p140",
-   "fel_km": 35.1
+   "id": "gp40p150",
+   "lat": 40.0,
+   "kartlon": 150.0,
+   "fel_km": 36.8,
+   "fel_px_4096": 4.9
   },
   {
    "id": "gp40p160",
-   "fel_km": 4.4
-  },
-  {
-   "id": "gp40p170",
-   "fel_km": 19.9
-  },
-  {
-   "id": "gp30m090",
-   "fel_km": 20.7
+   "lat": 40.0,
+   "kartlon": 160.0,
+   "fel_km": 2.3,
+   "fel_px_4096": 0.3
   },
   {
    "id": "gp30m080",
-   "fel_km": 17.0
+   "lat": 30.0,
+   "kartlon": -80.0,
+   "fel_km": 3.1,
+   "fel_px_4096": 0.4
+  },
+  {
+   "id": "gp30m070",
+   "lat": 30.0,
+   "kartlon": -70.0,
+   "fel_km": 8.4,
+   "fel_px_4096": 1.0
+  },
+  {
+   "id": "gp30m020",
+   "lat": 30.0,
+   "kartlon": -20.0,
+   "fel_km": 7.4,
+   "fel_px_4096": 0.9
+  },
+  {
+   "id": "gp30p000",
+   "lat": 30.0,
+   "kartlon": 0.0,
+   "fel_km": 20.9,
+   "fel_px_4096": 2.4
+  },
+  {
+   "id": "gp30p010",
+   "lat": 30.0,
+   "kartlon": 10.0,
+   "fel_km": 5.2,
+   "fel_px_4096": 0.6
   },
   {
    "id": "gp30p020",
-   "fel_km": 17.4
+   "lat": 30.0,
+   "kartlon": 20.0,
+   "fel_km": 15.9,
+   "fel_px_4096": 1.9
   },
   {
-   "id": "gp30p030",
-   "fel_km": 3.1
+   "id": "gp30p070",
+   "lat": 30.0,
+   "kartlon": 70.0,
+   "fel_km": 1.8,
+   "fel_px_4096": 0.2
   },
   {
    "id": "gp30p080",
-   "fel_km": 34.2
-  },
-  {
-   "id": "gp30p100",
-   "fel_km": 6.6
+   "lat": 30.0,
+   "kartlon": 80.0,
+   "fel_km": 34.9,
+   "fel_px_4096": 4.1
   },
   {
    "id": "gp30p110",
-   "fel_km": 4.9
+   "lat": 30.0,
+   "kartlon": 110.0,
+   "fel_km": 6.9,
+   "fel_px_4096": 0.8
   },
   {
-   "id": "gp30p120",
-   "fel_km": 23.5
+   "id": "gp30p150",
+   "lat": 30.0,
+   "kartlon": 150.0,
+   "fel_km": 23.4,
+   "fel_px_4096": 2.8
   },
   {
-   "id": "gp30p170",
-   "fel_km": 35.3
+   "id": "gp30p180",
+   "lat": 30.0,
+   "kartlon": 180.0,
+   "fel_km": 27.3,
+   "fel_px_4096": 3.2
   },
   {
    "id": "gp20m150",
-   "fel_km": 27.1
+   "lat": 20.0,
+   "kartlon": -150.0,
+   "fel_km": 21.7,
+   "fel_px_4096": 2.4
+  },
+  {
+   "id": "gp20m130",
+   "lat": 20.0,
+   "kartlon": -130.0,
+   "fel_km": 21.5,
+   "fel_px_4096": 2.3
   },
   {
    "id": "gp20m120",
-   "fel_km": 15.5
+   "lat": 20.0,
+   "kartlon": -120.0,
+   "fel_km": 22.6,
+   "fel_px_4096": 2.5
   },
   {
    "id": "gp20m070",
-   "fel_km": 15.5
-  },
-  {
-   "id": "gp20m040",
-   "fel_km": 14.6
+   "lat": 20.0,
+   "kartlon": -70.0,
+   "fel_km": 4.4,
+   "fel_px_4096": 0.5
   },
   {
    "id": "gp20m020",
-   "fel_km": 3.3
+   "lat": 20.0,
+   "kartlon": -20.0,
+   "fel_km": 3.2,
+   "fel_px_4096": 0.3
   },
   {
-   "id": "gp20p010",
-   "fel_km": 8.3
+   "id": "gp20p000",
+   "lat": 20.0,
+   "kartlon": 0.0,
+   "fel_km": 24.7,
+   "fel_px_4096": 2.7
   },
   {
-   "id": "gp20p050",
-   "fel_km": 1.2
+   "id": "gp20p040",
+   "lat": 20.0,
+   "kartlon": 40.0,
+   "fel_km": 6.4,
+   "fel_px_4096": 0.7
   },
   {
-   "id": "gp20p100",
-   "fel_km": 4.7
+   "id": "gp20p070",
+   "lat": 20.0,
+   "kartlon": 70.0,
+   "fel_km": 13.3,
+   "fel_px_4096": 1.4
   },
   {
    "id": "gp20p120",
-   "fel_km": 16.2
+   "lat": 20.0,
+   "kartlon": 120.0,
+   "fel_km": 16.6,
+   "fel_px_4096": 1.8
   },
   {
-   "id": "gp20p160",
-   "fel_km": 13.3
+   "id": "gp20p140",
+   "lat": 20.0,
+   "kartlon": 140.0,
+   "fel_km": 25.3,
+   "fel_px_4096": 2.7
+  },
+  {
+   "id": "gp20p150",
+   "lat": 20.0,
+   "kartlon": 150.0,
+   "fel_km": 6.0,
+   "fel_px_4096": 0.6
+  },
+  {
+   "id": "gp20p180",
+   "lat": 20.0,
+   "kartlon": 180.0,
+   "fel_km": 27.4,
+   "fel_px_4096": 3.0
+  },
+  {
+   "id": "gp10m170",
+   "lat": 10.0,
+   "kartlon": -170.0,
+   "fel_km": 63.1,
+   "fel_px_4096": 6.6
   },
   {
    "id": "gp10m150",
-   "fel_km": 42.9
+   "lat": 10.0,
+   "kartlon": -150.0,
+   "fel_km": 31.3,
+   "fel_px_4096": 3.3
+  },
+  {
+   "id": "gp10m140",
+   "lat": 10.0,
+   "kartlon": -140.0,
+   "fel_km": 2.8,
+   "fel_px_4096": 0.3
   },
   {
    "id": "gp10m110",
-   "fel_km": 8.9
+   "lat": 10.0,
+   "kartlon": -110.0,
+   "fel_km": 13.9,
+   "fel_px_4096": 1.4
   },
   {
-   "id": "gp10m090",
-   "fel_km": 30.4
+   "id": "gp10m080",
+   "lat": 10.0,
+   "kartlon": -80.0,
+   "fel_km": 23.8,
+   "fel_px_4096": 2.5
   },
   {
-   "id": "gp10m050",
-   "fel_km": 15.7
+   "id": "gp10m070",
+   "lat": 10.0,
+   "kartlon": -70.0,
+   "fel_km": 30.6,
+   "fel_px_4096": 3.2
   },
   {
-   "id": "gp10m030",
-   "fel_km": 22.8
+   "id": "gp10m060",
+   "lat": 10.0,
+   "kartlon": -60.0,
+   "fel_km": 31.3,
+   "fel_px_4096": 3.3
+  },
+  {
+   "id": "gp10m040",
+   "lat": 10.0,
+   "kartlon": -40.0,
+   "fel_km": 9.1,
+   "fel_px_4096": 0.9
   },
   {
    "id": "gp10m010",
-   "fel_km": 8.6
-  },
-  {
-   "id": "gp10p030",
-   "fel_km": 7.4
+   "lat": 10.0,
+   "kartlon": -10.0,
+   "fel_km": 7.8,
+   "fel_px_4096": 0.8
   },
   {
    "id": "gp10p060",
-   "fel_km": 2.1
+   "lat": 10.0,
+   "kartlon": 60.0,
+   "fel_km": 3.6,
+   "fel_px_4096": 0.4
   },
   {
-   "id": "gp10p080",
-   "fel_km": 20.3
+   "id": "gp10p110",
+   "lat": 10.0,
+   "kartlon": 110.0,
+   "fel_km": 17.6,
+   "fel_px_4096": 1.8
   },
   {
-   "id": "gp10p100",
-   "fel_km": 13.6
+   "id": "gp10p120",
+   "lat": 10.0,
+   "kartlon": 120.0,
+   "fel_km": 38.0,
+   "fel_px_4096": 3.9
   },
   {
-   "id": "gp10p130",
-   "fel_km": 36.9
+   "id": "gp10p170",
+   "lat": 10.0,
+   "kartlon": 170.0,
+   "fel_km": 33.0,
+   "fel_px_4096": 3.4
   },
   {
-   "id": "gm10m130",
-   "fel_km": 6.3
+   "id": "gm10m170",
+   "lat": -10.0,
+   "kartlon": -170.0,
+   "fel_km": 17.8,
+   "fel_px_4096": 1.9
   },
   {
-   "id": "gm10m110",
-   "fel_km": 5.6
+   "id": "gm10m140",
+   "lat": -10.0,
+   "kartlon": -140.0,
+   "fel_km": 2.9,
+   "fel_px_4096": 0.3
+  },
+  {
+   "id": "gm10m120",
+   "lat": -10.0,
+   "kartlon": -120.0,
+   "fel_km": 11.9,
+   "fel_px_4096": 1.2
+  },
+  {
+   "id": "gm10m100",
+   "lat": -10.0,
+   "kartlon": -100.0,
+   "fel_km": 13.2,
+   "fel_px_4096": 1.4
   },
   {
    "id": "gm10m090",
-   "fel_km": 15.6
-  },
-  {
-   "id": "gm10m070",
-   "fel_km": 11.1
-  },
-  {
-   "id": "gm10m060",
-   "fel_km": 7.5
-  },
-  {
-   "id": "gm10m040",
-   "fel_km": 22.3
-  },
-  {
-   "id": "gm10m020",
-   "fel_km": 5.6
+   "lat": -10.0,
+   "kartlon": -90.0,
+   "fel_km": 29.2,
+   "fel_px_4096": 3.0
   },
   {
    "id": "gm10p010",
-   "fel_km": 9.6
+   "lat": -10.0,
+   "kartlon": 10.0,
+   "fel_km": 7.3,
+   "fel_px_4096": 0.8
+  },
+  {
+   "id": "gm10p020",
+   "lat": -10.0,
+   "kartlon": 20.0,
+   "fel_km": 7.9,
+   "fel_px_4096": 0.8
+  },
+  {
+   "id": "gm10p030",
+   "lat": -10.0,
+   "kartlon": 30.0,
+   "fel_km": 15.1,
+   "fel_px_4096": 1.6
   },
   {
    "id": "gm10p050",
-   "fel_km": 83.3
+   "lat": -10.0,
+   "kartlon": 50.0,
+   "fel_km": 87.8,
+   "fel_px_4096": 9.1
+  },
+  {
+   "id": "gm10p060",
+   "lat": -10.0,
+   "kartlon": 60.0,
+   "fel_km": 3.1,
+   "fel_px_4096": 0.3
   },
   {
    "id": "gm10p070",
-   "fel_km": 17.0
+   "lat": -10.0,
+   "kartlon": 70.0,
+   "fel_km": 5.6,
+   "fel_px_4096": 0.6
   },
   {
    "id": "gm10p080",
-   "fel_km": 48.2
+   "lat": -10.0,
+   "kartlon": 80.0,
+   "fel_km": 25.4,
+   "fel_px_4096": 2.6
   },
   {
-   "id": "gm10p170",
-   "fel_km": 17.4
+   "id": "gm10p120",
+   "lat": -10.0,
+   "kartlon": 120.0,
+   "fel_km": 17.4,
+   "fel_px_4096": 1.8
   },
   {
-   "id": "gm20m160",
-   "fel_km": 6.3
+   "id": "gm10p140",
+   "lat": -10.0,
+   "kartlon": 140.0,
+   "fel_km": 15.3,
+   "fel_px_4096": 1.6
   },
   {
-   "id": "gm20m130",
-   "fel_km": 14.2
+   "id": "gm20m180",
+   "lat": -20.0,
+   "kartlon": -180.0,
+   "fel_km": 5.6,
+   "fel_px_4096": 0.6
   },
   {
-   "id": "gm20m100",
-   "fel_km": 25.6
+   "id": "gm20m110",
+   "lat": -20.0,
+   "kartlon": -110.0,
+   "fel_km": 8.8,
+   "fel_px_4096": 1.0
   },
   {
-   "id": "gm20m060",
-   "fel_km": 1.7
+   "id": "gm20m090",
+   "lat": -20.0,
+   "kartlon": -90.0,
+   "fel_km": 27.6,
+   "fel_px_4096": 3.0
   },
   {
-   "id": "gm20m040",
-   "fel_km": 12.8
+   "id": "gm20m070",
+   "lat": -20.0,
+   "kartlon": -70.0,
+   "fel_km": 10.9,
+   "fel_px_4096": 1.2
   },
   {
-   "id": "gm20p000",
-   "fel_km": 30.7
+   "id": "gm20m050",
+   "lat": -20.0,
+   "kartlon": -50.0,
+   "fel_km": 5.6,
+   "fel_px_4096": 0.6
   },
   {
-   "id": "gm20p040",
-   "fel_km": 24.4
-  },
-  {
-   "id": "gm20p080",
-   "fel_km": 47.8
-  },
-  {
-   "id": "gm20p090",
-   "fel_km": 15.4
-  },
-  {
-   "id": "gm20p100",
-   "fel_km": 12.1
+   "id": "gm20p120",
+   "lat": -20.0,
+   "kartlon": 120.0,
+   "fel_km": 1.7,
+   "fel_px_4096": 0.2
   },
   {
    "id": "gm20p150",
-   "fel_km": 12.1
+   "lat": -20.0,
+   "kartlon": 150.0,
+   "fel_km": 3.9,
+   "fel_px_4096": 0.4
   },
   {
-   "id": "gm20p160",
-   "fel_km": 22.7
+   "id": "gm20p180",
+   "lat": -20.0,
+   "kartlon": 180.0,
+   "fel_km": 17.6,
+   "fel_px_4096": 1.9
+  },
+  {
+   "id": "gm30m170",
+   "lat": -30.0,
+   "kartlon": -170.0,
+   "fel_km": 22.6,
+   "fel_px_4096": 2.7
   },
   {
    "id": "gm30m120",
-   "fel_km": 9.3
+   "lat": -30.0,
+   "kartlon": -120.0,
+   "fel_km": 6.5,
+   "fel_px_4096": 0.7
   },
   {
    "id": "gm30m100",
-   "fel_km": 8.6
+   "lat": -30.0,
+   "kartlon": -100.0,
+   "fel_km": 2.7,
+   "fel_px_4096": 0.3
   },
   {
-   "id": "gm30m040",
-   "fel_km": 16.3
+   "id": "gm30m060",
+   "lat": -30.0,
+   "kartlon": -60.0,
+   "fel_km": 4.8,
+   "fel_px_4096": 0.5
   },
   {
-   "id": "gm30m020",
-   "fel_km": 12.7
+   "id": "gm30m050",
+   "lat": -30.0,
+   "kartlon": -50.0,
+   "fel_km": 19.6,
+   "fel_px_4096": 2.3
   },
   {
-   "id": "gm30p010",
-   "fel_km": 16.7
+   "id": "gm30m010",
+   "lat": -30.0,
+   "kartlon": -10.0,
+   "fel_km": 9.5,
+   "fel_px_4096": 1.0
   },
   {
-   "id": "gm30p080",
-   "fel_km": 26.8
+   "id": "gm30p110",
+   "lat": -30.0,
+   "kartlon": 110.0,
+   "fel_km": 16.3,
+   "fel_px_4096": 1.9
   },
   {
    "id": "gm30p120",
-   "fel_km": 17.0
+   "lat": -30.0,
+   "kartlon": 120.0,
+   "fel_km": 27.4,
+   "fel_px_4096": 3.2
   },
   {
-   "id": "gm30p140",
-   "fel_km": 20.0
+   "id": "gm40m180",
+   "lat": -40.0,
+   "kartlon": -180.0,
+   "fel_km": 28.1,
+   "fel_px_4096": 3.7
   },
   {
-   "id": "gm30p170",
-   "fel_km": 14.7
-  },
-  {
-   "id": "gm40m170",
-   "fel_km": 9.1
+   "id": "gm40m160",
+   "lat": -40.0,
+   "kartlon": -160.0,
+   "fel_km": 19.6,
+   "fel_px_4096": 2.6
   },
   {
    "id": "gm40m150",
-   "fel_km": 3.1
+   "lat": -40.0,
+   "kartlon": -150.0,
+   "fel_km": 8.0,
+   "fel_px_4096": 1.1
   },
   {
-   "id": "gm40m130",
-   "fel_km": 9.7
+   "id": "gm40m080",
+   "lat": -40.0,
+   "kartlon": -80.0,
+   "fel_km": 32.7,
+   "fel_px_4096": 4.4
   },
   {
-   "id": "gm40m110",
-   "fel_km": 5.5
+   "id": "gm40m060",
+   "lat": -40.0,
+   "kartlon": -60.0,
+   "fel_km": 16.8,
+   "fel_px_4096": 2.2
   },
   {
    "id": "gm40m050",
-   "fel_km": 3.2
+   "lat": -40.0,
+   "kartlon": -50.0,
+   "fel_km": 3.1,
+   "fel_px_4096": 0.3
   },
   {
-   "id": "gm40m020",
-   "fel_km": 2.6
+   "id": "gm40p100",
+   "lat": -40.0,
+   "kartlon": 100.0,
+   "fel_km": 5.1,
+   "fel_px_4096": 0.7
   },
   {
-   "id": "gm40p020",
-   "fel_km": 53.8
+   "id": "gm40p120",
+   "lat": -40.0,
+   "kartlon": 120.0,
+   "fel_km": 4.0,
+   "fel_px_4096": 0.5
   },
   {
-   "id": "gm40p140",
-   "fel_km": 10.9
-  },
-  {
-   "id": "gm40p150",
-   "fel_km": 9.9
+   "id": "gm40p160",
+   "lat": -40.0,
+   "kartlon": 160.0,
+   "fel_km": 5.3,
+   "fel_px_4096": 0.7
   },
   {
    "id": "gm40p170",
-   "fel_km": 23.4
+   "lat": -40.0,
+   "kartlon": 170.0,
+   "fel_km": 8.2,
+   "fel_px_4096": 1.1
   },
   {
    "id": "gm50m160",
-   "fel_km": 2.3
+   "lat": -50.0,
+   "kartlon": -160.0,
+   "fel_km": 2.6,
+   "fel_px_4096": 0.4
   },
   {
-   "id": "gm50m120",
-   "fel_km": 19.3
+   "id": "gm50m150",
+   "lat": -50.0,
+   "kartlon": -150.0,
+   "fel_km": 4.9,
+   "fel_px_4096": 0.6
   },
   {
-   "id": "gm50p000",
-   "fel_km": 60.1
+   "id": "gm50m140",
+   "lat": -50.0,
+   "kartlon": -140.0,
+   "fel_km": 10.0,
+   "fel_px_4096": 1.6
   },
   {
-   "id": "gm50p090",
-   "fel_km": 21.3
+   "id": "gm50m100",
+   "lat": -50.0,
+   "kartlon": -100.0,
+   "fel_km": 16.4,
+   "fel_px_4096": 2.6
+  },
+  {
+   "id": "gm50p060",
+   "lat": -50.0,
+   "kartlon": 60.0,
+   "fel_km": 14.1,
+   "fel_px_4096": 1.9
+  },
+  {
+   "id": "gm50p070",
+   "lat": -50.0,
+   "kartlon": 70.0,
+   "fel_km": 17.6,
+   "fel_px_4096": 2.8
+  },
+  {
+   "id": "gm50p120",
+   "lat": -50.0,
+   "kartlon": 120.0,
+   "fel_km": 13.1,
+   "fel_px_4096": 2.0
   },
   {
    "id": "gm50p130",
-   "fel_km": 5.4
-  },
-  {
-   "id": "gm50p140",
-   "fel_km": 23.6
-  },
-  {
-   "id": "gm50p150",
-   "fel_km": 17.8
+   "lat": -50.0,
+   "kartlon": 130.0,
+   "fel_km": 16.4,
+   "fel_px_4096": 2.6
   },
   {
    "id": "gm50p170",
-   "fel_km": 8.9
+   "lat": -50.0,
+   "kartlon": 170.0,
+   "fel_km": 23.8,
+   "fel_px_4096": 3.7
   },
   {
-   "id": "gm60m160",
-   "fel_km": 30.9
+   "id": "gm50p180",
+   "lat": -50.0,
+   "kartlon": 180.0,
+   "fel_km": 23.5,
+   "fel_px_4096": 3.1
   },
   {
    "id": "gm60m140",
-   "fel_km": 43.4
+   "lat": -60.0,
+   "kartlon": -140.0,
+   "fel_km": 16.1,
+   "fel_px_4096": 2.8
   },
   {
    "id": "gm60m130",
-   "fel_km": 55.5
+   "lat": -60.0,
+   "kartlon": -130.0,
+   "fel_km": 26.3,
+   "fel_px_4096": 5.4
   },
   {
    "id": "gm60m120",
-   "fel_km": 48.6
+   "lat": -60.0,
+   "kartlon": -120.0,
+   "fel_km": 31.1,
+   "fel_px_4096": 6.3
   },
   {
    "id": "gm60m080",
-   "fel_km": 8.2
+   "lat": -60.0,
+   "kartlon": -80.0,
+   "fel_km": 51.9,
+   "fel_px_4096": 10.6
   },
   {
    "id": "gm60m070",
-   "fel_km": 28.9
+   "lat": -60.0,
+   "kartlon": -70.0,
+   "fel_km": 33.8,
+   "fel_px_4096": 6.9
   },
   {
-   "id": "gm60p060",
-   "fel_km": 17.7
+   "id": "gm60m060",
+   "lat": -60.0,
+   "kartlon": -60.0,
+   "fel_km": 24.8,
+   "fel_px_4096": 5.1
   },
   {
-   "id": "gm60p100",
-   "fel_km": 16.4
+   "id": "gm60p070",
+   "lat": -60.0,
+   "kartlon": 70.0,
+   "fel_km": 3.8,
+   "fel_px_4096": 0.8
   },
   {
-   "id": "gm60p150",
-   "fel_km": 6.9
+   "id": "gm60p080",
+   "lat": -60.0,
+   "kartlon": 80.0,
+   "fel_km": 21.4,
+   "fel_px_4096": 4.3
+  },
+  {
+   "id": "gm60p140",
+   "lat": -60.0,
+   "kartlon": 140.0,
+   "fel_km": 22.0,
+   "fel_px_4096": 4.5
+  },
+  {
+   "id": "gm60p180",
+   "lat": -60.0,
+   "kartlon": 180.0,
+   "fel_km": 21.0,
+   "fel_px_4096": 2.2
   },
   {
    "id": "gm70m160",
-   "fel_km": 50.6
+   "lat": -70.0,
+   "kartlon": -160.0,
+   "fel_km": 27.9,
+   "fel_px_4096": 8.1
+  },
+  {
+   "id": "gm70m150",
+   "lat": -70.0,
+   "kartlon": -150.0,
+   "fel_km": 25.7,
+   "fel_px_4096": 7.7
   },
   {
    "id": "gm70m120",
-   "fel_km": 17.6
+   "lat": -70.0,
+   "kartlon": -120.0,
+   "fel_km": 42.7,
+   "fel_px_4096": 12.7
   },
   {
    "id": "gm70m080",
-   "fel_km": 19.3
-  },
-  {
-   "id": "gm70m040",
-   "fel_km": 75.4
+   "lat": -70.0,
+   "kartlon": -80.0,
+   "fel_km": 15.7,
+   "fel_px_4096": 4.6
   },
   {
    "id": "gm70m020",
-   "fel_km": 59.7
+   "lat": -70.0,
+   "kartlon": -20.0,
+   "fel_km": 23.0,
+   "fel_px_4096": 6.9
+  },
+  {
+   "id": "gm70p080",
+   "lat": -70.0,
+   "kartlon": 80.0,
+   "fel_km": 27.1,
+   "fel_px_4096": 8.0
   },
   {
    "id": "gm70p160",
-   "fel_km": 64.3
+   "lat": -70.0,
+   "kartlon": 160.0,
+   "fel_km": 66.1,
+   "fel_px_4096": 19.3
   },
   {
-   "id": "gm80m120",
-   "fel_km": 115.3
+   "id": "gm80m180",
+   "lat": -80.0,
+   "kartlon": -180.0,
+   "fel_km": 131.9,
+   "fel_px_4096": 77.9
   },
   {
-   "id": "gm80m070",
-   "fel_km": 10.8
+   "id": "gm80m040",
+   "lat": -80.0,
+   "kartlon": -40.0,
+   "fel_km": 30.7,
+   "fel_px_4096": 18.0
   },
   {
    "id": "gm80m020",
-   "fel_km": 54.8
+   "lat": -80.0,
+   "kartlon": -20.0,
+   "fel_km": 0.9,
+   "fel_px_4096": 0.5
   },
   {
-   "id": "gm80m010",
-   "fel_km": 83.2
-  },
-  {
-   "id": "gm80p010",
-   "fel_km": 38.3
+   "id": "gm80p020",
+   "lat": -80.0,
+   "kartlon": 20.0,
+   "fel_km": 20.3,
+   "fel_px_4096": 12.0
   },
   {
    "id": "gm80p090",
-   "fel_km": 3.6
+   "lat": -80.0,
+   "kartlon": 90.0,
+   "fel_km": 26.7,
+   "fel_px_4096": 15.2
+  },
+  {
+   "id": "gm80p100",
+   "lat": -80.0,
+   "kartlon": 100.0,
+   "fel_km": 54.1,
+   "fel_px_4096": 31.2
   },
   {
    "id": "gm80p130",
-   "fel_km": 11.4
+   "lat": -80.0,
+   "kartlon": 130.0,
+   "fel_km": 62.6,
+   "fel_px_4096": 35.9
   },
   {
-   "id": "gm80p160",
-   "fel_km": 68.1
-  },
-  {
-   "id": "gm80p170",
-   "fel_km": 113.9
+   "id": "gm80p140",
+   "lat": -80.0,
+   "kartlon": 140.0,
+   "fel_km": 62.1,
+   "fel_px_4096": 35.8
   }
  ],
+ "inpassning_reserv_tps_per_band": {
+  "0-30": {
+   "antal": 66,
+   "rms_km": 22.1,
+   "median_km": 14.5,
+   "max_km": 87.8,
+   "rms_px_4096": 2.4,
+   "max_px_4096": 9.1
+  },
+  "30-60": {
+   "antal": 57,
+   "rms_km": 25.8,
+   "median_km": 16.4,
+   "max_km": 115.4,
+   "rms_px_4096": 4.8,
+   "max_px_4096": 23.6
+  },
+  "60-80": {
+   "antal": 34,
+   "rms_km": 65.7,
+   "median_km": 30.8,
+   "max_km": 222.5,
+   "rms_px_4096": 25.5,
+   "max_px_4096": 77.9
+  },
+  "kanten_170-180": {
+   "antal": 18,
+   "rms_km": 71.0,
+   "median_km": 23.7,
+   "max_km": 222.5,
+   "rms_px_4096": 24.9,
+   "max_px_4096": 77.9
+  }
+ },
+ "inpassning_reserv_tps_px_4096": {
+  "rms": 12.3,
+  "max": 77.9
+ },
  "inpassning_lamna_en_utanfor_tps": {
-  "antal": 442,
-  "rms_km": 24.0,
-  "median_km": 13.4,
-  "max_km": 141.2
+  "antal": 473,
+  "rms_km": 25.0,
+  "median_km": 13.8,
+  "max_km": 141.6
  },
  "ortelius_kust": {
   "antal": 14,
-  "rms_km": 609.8,
-  "median_km": 347.0,
+  "rms_km": 605.4,
+  "median_km": 311.5,
   "max_km": 1109.0
  },
  "kustpunkter": [
@@ -663,13 +1212,13 @@
   {
    "id": "iberien-syd",
    "namn": "Europas sydspets vid Gibraltarsundet (Tarifa)",
-   "ortelius_lon": -9.88,
-   "ortelius_lat": 37.64,
+   "ortelius_lon": -9.17,
+   "ortelius_lat": 36.23,
    "nutid_lon": -5.607,
    "nutid_lat": 36.009,
-   "dlon_grader": -4.3,
-   "dlat_grader": 1.6,
-   "fel_km": 422.0
+   "dlon_grader": -3.6,
+   "dlat_grader": 0.2,
+   "fel_km": 321.0
   },
   {
    "id": "iberien-vast",
