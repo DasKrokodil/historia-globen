@@ -6214,6 +6214,58 @@ async function run(browser, vp) {
       return `${wide ? 'dator' : 'mobil'}: Blekinge och Skåne öppnar platsens karta, genvägen lämnar och öppnar den, Sverige och adressen öppnar ingen vy`;
     } finally { await tctx.close(); }
   });
+  // #2697: Öland är ett högt och smalt landskap. I mobil (400 × 800) gav både genvägen i fokusraden och knappen i kortet Platt karta
+  // ("Platt karta öppen med Öland i bild.") i stället för platsens karta, medan Blekinge i samma storlek öppnade den.
+  await check('Öland öppnar platsens karta, inte Platt karta, av sig själv, från genvägen i fokusraden och från knappen i kortet (#2697)', async () => {
+    const sv = JSON.parse(fs.readFileSync(new URL('../data/ui/sv.json', import.meta.url), 'utf8'));
+    const { tp, tctx, errs } = await touchPage(vp);
+    const regionIs = () => tp.evaluate(() => { const d = document.getElementById('flat-view').dataset; return !document.getElementById('flat-view').hidden && d.region ? d.region : ''; });
+    const status = () => tp.textContent('#screen-reader-status');
+    const follow = async id => {
+      if (await tp.isHidden('#btn-focus') && await tp.isVisible('#more-toggle')) await tp.click('#more-toggle');
+      if (await tp.isHidden('#btn-focus') && await tp.isVisible('#btn-more')) await tp.click('#btn-more');
+      if (!(await tp.locator('#focus-menu').isVisible())) await tp.click('#btn-focus');
+      await tp.click('#focus-menu [data-tab="Platser"]');
+      await tp.locator('#focus-menu [data-key="place:danmark"]').waitFor({ state: 'visible', timeout: T.step });
+      const kids = tp.locator('#focus-menu [data-node="c:sverige:landskap"]');
+      if ((await kids.getAttribute('aria-expanded')) === 'false') await kids.click();
+      await tp.locator(`#focus-menu [data-key="place:${id}"]`).click();
+    };
+    /** Vänta tills ramen står still och kontrollera att platsens karta (inte Platt karta) är öppen. */
+    const expectRegion = async what => {
+      await tp.waitForTimeout(2500);
+      await regionSettled(tp);
+      const said = await status(), open = await regionIs();
+      if (said === sv['place.flatShown'].replace('{place}', 'Öland')) throw new Error(`${what}: Platt karta öppnades i stället för platsens karta ("${said}")`);
+      if (open !== 'oland') throw new Error(`${what}: platsens karta är inte öppen (vy: "${open}", status: "${said}")`);
+    };
+    try {
+      await tp.goto(`${BASE}?ny=2697#y=1680`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      // 1. Följ Öland: platsens karta öppnas av sig själv
+      await follow('oland');
+      await expectRegion('följ Öland');
+      // 2. Genvägen i fokusraden lämnar vyn och öppnar den igen (kortet stängs först: med det öppet har kortet sin egen knapp)
+      if (await tp.locator('#detail').isVisible()) { await tp.click('#detail [data-close]'); await tp.waitForSelector('#detail', { state: 'hidden', timeout: T.step }); }
+      await tp.click('#focus-region');
+      await tp.waitForFunction(() => !document.getElementById('app').classList.contains('region-view'), null, { timeout: T.step });
+      await tp.click('#focus-region');
+      await expectRegion('genvägen i fokusraden');
+      // 3. Knappen i kortet: lämna vyn, öppna kortet och tryck på knappen. Den ska lova platsens karta och ge den.
+      await tp.click('#focus-region');
+      await tp.waitForFunction(() => !document.getElementById('app').classList.contains('region-view'), null, { timeout: T.step });
+      await tp.click('#focus-facts');
+      const button = tp.locator('#detail [data-selection-action]');
+      await button.waitFor({ state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(800);
+      const label = (await button.textContent()).trim();
+      if (label !== sv['place.regionMap']) throw new Error(`knappen i kortet säger "${label}", inte "${sv['place.regionMap']}"`);
+      await button.click();
+      await expectRegion('knappen i kortet');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `${vp.width > 760 ? 'dator' : 'mobil'}: Öland öppnar platsens karta av sig själv, från genvägen och från knappen i kortet`;
+    } finally { await tctx.close(); }
+  });
   await check('landskap på en låg liggande yta (640 × 360): platsens karta eller Platt vy med besked, aldrig halvvägs (#2514)', async () => {
     const sv = JSON.parse(fs.readFileSync(new URL('../data/ui/sv.json', import.meta.url), 'utf8'));
     const { tp, tctx, errs } = await touchPage({ width: 640, height: 360 });
