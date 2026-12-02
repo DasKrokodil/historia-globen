@@ -1923,6 +1923,32 @@ GROUPS = {
     'saadi-sultanatet': ('Saadiska sultanatet', 'Saadi Sultanate', [
         ('Saadi Sultanate', 'saadi-sultanatet', 'Saadiska sultanatet', '#6a9a5a', {'en': 'Saadi Sultanate', 'wikidata': 'Q1136188'}),
     ]),
+    # Omgång 3 (#1331, 2026-12-02). Små nogajhorden är Cliopatrias Small Horde 1564–1737 (Wikipedia: Lesser Nogai Horde,
+    # utbruten omkring 1557); Cliopatrias Wikidata-id för den är Nogajhordens (Q631210), så inget id anges här.
+    # Regentskapet Alger visas bara till 1829: Wikipedia anger 1516–1830, och Cliopatrias poster 1830–1845 följer den
+    # franska erövringen. Karamanlidynastin, Ségou (Cliopatrias Bamana Empire), Massina och Majeerteen visas med
+    # Cliopatrias år; Wikipedias år står i respektive faktaruta.
+    'lilla-nogajhorden': ('Lilla nogajhorden', 'Lesser Nogai Horde', [
+        ('Small Horde', 'lilla-nogajhorden', 'Lilla nogajhorden', '#b09a6a', {'en': 'Lesser Nogai Horde'}),
+    ]),
+    'lundariket': ('Lundariket', 'Lunda Empire', [
+        ('Kingdom of Lunda', 'lundariket', 'Lundariket', '#8a6a3a', {'en': 'Lunda Empire', 'wikidata': 'Q1796223'}),
+    ]),
+    'karamanlidynastin': ('Karamanlidynastin i Tripoli', 'Karamanli dynasty', [
+        ('Karamanli Dynasty', 'karamanlidynastin', 'Karamanlidynastin i Tripoli', '#9a7a4a', {'en': 'Karamanli dynasty', 'wikidata': 'Q1929987'}),
+    ]),
+    'regentskapet-alger': ('Regentskapet Alger', 'Regency of Algiers', [
+        ('Regency of Algiers', 'regentskapet-alger', 'Regentskapet Alger', '#4a8a6a', {'en': 'Regency of Algiers', 'wikidata': 'Q3045696', 'years': (1706, 1829)}),
+    ]),
+    'segou-riket': ('Bamanariket (Ségou)', 'Ségou Empire', [
+        ('Bamana Empire', 'segou-riket', 'Bamanariket (Ségou)', '#a87a5a', {'en': 'Ségou Empire', 'wikidata': 'Q762084'}),
+    ]),
+    'massinariket': ('Massinariket (Hamdullahi)', 'Massina Empire', [
+        ('Massina Empire', 'massinariket', 'Massinariket (Hamdullahi)', '#7a9a6a', {'en': 'Massina Empire', 'wikidata': 'Q635394'}),
+    ]),
+    'majeerteen': ('Majeerteensultanatet', 'Majeerteen Sultanate', [
+        ('Majeerteen Sultanate', 'majeerteen', 'Majeerteensultanatet', '#9a8a4a', {'en': 'Majeerteen Sultanate', 'wikidata': 'Q2257830'}),
+    ]),
     'wattasiddynastin': ('Wattasiddynastin', 'Wattasid dynasty', [
         ('Wattasid dynasty', 'wattasiddynastin', 'Wattasiddynastin', '#9a8a4a', {'en': 'Wattasid dynasty', 'wikidata': 'Q970799'}),
     ]),
