@@ -1196,5 +1196,6 @@
   "sources.moonMap": "The map in the Moon view",
   "space.eventWhen": "The event: {when}",
   "jump.onThisDay": "On this day – {date}: {count} events",
-  "news.title": "What’s new"
+  "news.title": "What’s new",
+  "time.followPlaceMap": "Following {name} · shows events that have started by {year}"
 }

@@ -235,7 +235,10 @@ export function createRender(app) {
     $('year-era').textContent = era;
     fitYear();
     $('year-jump').classList.toggle('fine', fine);
+    // Platsens karta visar påbörjade händelser till och med kartans år, inte fokusfönstret (#2695).
+    const placeMap = focus?.type === 'place' && (app.region?.globeOpen || (!flatMap.hidden && flatMap.region));
     $('year-segment').textContent = range ? ui('range.segment')
+      : placeMap ? ui('time.followPlaceMap', { name: focus.short, year: formatYear(areaYear) })
       : focus ? pluralUi(fine ? 'time.followDays' : 'time.followYears', fine ? Math.round(window * 365.25) : Math.round(window), { name: focus.short })
       : asym ? ui('time.windowYearsAsym', { where: formatWindowYear(year), ...spanVars })
       // Tidsfönstret ska vara begripligt också på skärmen, inte bara i den dolda skärmläsartexten (#1307).
