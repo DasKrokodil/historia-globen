@@ -1195,5 +1195,6 @@
   "sources.spacePlace": "Lugar en la Luna: {name} ({title})",
   "sources.moonMap": "El mapa de la vista de la Luna",
   "space.eventWhen": "El acontecimiento: {when}",
-  "jump.onThisDay": "Tal día como hoy – {date}: {count} acontecimientos"
+  "jump.onThisDay": "Tal día como hoy – {date}: {count} acontecimientos",
+  "news.title": "Novedades"
 }
