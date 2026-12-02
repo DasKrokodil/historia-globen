@@ -1645,6 +1645,9 @@
 "durand-cup-borjar-1888":{"place":{"de":"Annadale, Shimla, Himachal Pradesh, Indien"},"title":{"de":"Der Durand Cup, Asiens ältestes Fußballturnier, beginnt"},"note":{"title":{"de":"Die Quellen weichen ab"}}},
 "singapore-cricket-club-grundas-1852":{"place":{"de":"Padang, Singapur"},"title":{"de":"Der Singapore Cricket Club wird gegründet"},"note":{"title":{"de":"Die Quellen weichen ab"}}},
 "mesonjetorja-i-korce":{"place":{"de":"Korçë"},"title":{"de":"Eine Schule in Korçë"}},
+"skolan-i-gabrovo":{"place":{"de":"Gabrowo"},"title":{"de":"Unterricht auf Bulgarisch in Gabrowo"}},
+"grundlagen-i-tarnovo":{"place":{"de":"Veliko Tarnovo"},"title":{"de":"Eine Verfassung in Tarnowo"}},
+"universitetet-i-sofia":{"place":{"de":"Sofia"},"title":{"de":"Hochschulbildung in Sofia"}},
 "white-australia-politiken":{"place":{"de":"Ganz Australien (Einwanderungsrecht)"},"title":{"de":"Die White-Australia-Politik: Gesetz 1901, Abbau bis 1973"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "kvinnor-far-rostratt-1902":{"place":{"de":"Ganz Australien (Bundesgesetz)"},"title":{"de":"Australische Frauen erhalten das Wahlrecht, die Aborigines nicht"}},
 "kiruna-grundas-1900":{"place":{"de":"Kiruna, Schweden"},"title":{"de":"Kiruna wird gegründet"},"note":{"title":{"de":"Zum Datum"}}},
@@ -1881,6 +1884,7 @@
 "alfabetskongressen-i-bitola":{"place":{"de":"Bitola"},"title":{"de":"Ein Kongress zum albanischen Alphabet"}},
 "albaniens-sjalvstandighet":{"place":{"de":"Albanien"},"title":{"de":"Albanien erklärt seine Unabhängigkeit"}},
 "llaiko-vima-i-gjirokaster":{"place":{"de":"Gjirokastër"},"title":{"de":"Eine Wochenzeitung auf Griechisch"}},
+"synagogan-i-sofia":{"place":{"de":"Sofia"},"title":{"de":"Die Zentralsynagoge von Sofia"}},
 "kvinnor-rostar-1946":{"place":{"de":"Ganz Japan (Reichstagswahl im ganzen Land)"},"title":{"de":"Japanerinnen wählen zum ersten Mal"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "japans-konstitution-1947":{"place":{"de":"Ganz Japan (die Verfassung gilt für das ganze Land)"},"title":{"de":"Japans neue Verfassung tritt in Kraft"}},
 "snowy-mountains-scheme-bors":{"place":{"de":"Adaminaby, New South Wales (Arbeiten in den Snowy Mountains)"},"title":{"de":"Das Snowy Mountains Scheme beginnt"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
@@ -2077,6 +2081,7 @@
 "tiranastationen-oppnar":{"place":{"de":"Tirana"},"title":{"de":"Ein Bahnhof für Tirana"}},
 "universitetet-i-tirana":{"place":{"de":"Tirana"},"title":{"de":"Die Universität Tirana wird gegründet"}},
 "konstutbildning-i-tirana":{"place":{"de":"Tirana"},"title":{"de":"Kunststudium in Tirana"}},
+"naturskydd-i-pirin":{"place":{"de":"Pirin"},"title":{"de":"Naturschutz im Pirin"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"de":"Cusco und Machu Picchu, Region Cusco"},"title":{"de":"Cusco und Machu Picchu werden Welterbe"}},
 "uluru-aterlamnas-1985":{"place":{"de":"Uluru–Kata Tjuta, Northern Territory"},"title":{"de":"Uluru wird den Anangu zurückgegeben"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "sipan-graven-upptacks-1987":{"place":{"de":"Huaca Rajada bei Sipán im Lambayeque-Tal"},"title":{"de":"Die Gräber von Sipán werden entdeckt"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
@@ -2287,5 +2292,9 @@
 "medeltidskonst-i-korce":{"place":{"de":"Korçë"},"title":{"de":"Ein Museum für mittelalterliche Kunst"}},
 "albanien-kandidatland-i-eu":{"place":{"de":"Albanien"},"title":{"de":"Albanien wird EU-Beitrittskandidat"}},
 "marubis-fotomuseum-oppnar":{"place":{"de":"Shkodër"},"title":{"de":"Das Fotomuseum Marubi öffnet"}},
-"albaniens-eu-forhandlingar":{"place":{"de":"Albanien"},"title":{"de":"Verhandlungen über den EU-Beitritt"}}
+"albaniens-eu-forhandlingar":{"place":{"de":"Albanien"},"title":{"de":"Verhandlungen über den EU-Beitritt"}},
+"sofias-tunnelbana":{"place":{"de":"Sofia"},"title":{"de":"Die Metro Sofia nimmt den Betrieb auf"}},
+"bulgarien-gar-med-i-eu":{"place":{"de":"Bulgarien"},"title":{"de":"Bulgarien tritt der EU bei"}},
+"plovdiv-kulturhuvudstad":{"place":{"de":"Plowdiw"},"title":{"de":"Plowdiw wird Europäische Kulturhauptstadt"}},
+"bulgarien-infor-euron":{"place":{"de":"Bulgarien"},"title":{"de":"Bulgarien führt den Euro ein"}}
 }}

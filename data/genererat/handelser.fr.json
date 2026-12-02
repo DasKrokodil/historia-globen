@@ -1342,6 +1342,9 @@
 "durand-cup-borjar-1888":{"place":{"fr":"Annadale, Shimla, Himachal Pradesh, Inde"},"title":{"fr":"Début de la Coupe Durand, le plus ancien tournoi de football d’Asie"},"note":{"title":{"fr":"Les sources divergent"}}},
 "singapore-cricket-club-grundas-1852":{"place":{"fr":"Padang, Singapour"},"title":{"fr":"Fondation du Singapore Cricket Club"},"note":{"title":{"fr":"Les sources divergent"}}},
 "mesonjetorja-i-korce":{"place":{"fr":"Korçë"},"title":{"fr":"Une école à Korçë"}},
+"skolan-i-gabrovo":{"place":{"fr":"Gabrovo"},"title":{"fr":"Enseigner en bulgare à Gabrovo"}},
+"grundlagen-i-tarnovo":{"place":{"fr":"Veliko Tarnovo"},"title":{"fr":"Une constitution à Tarnovo"}},
+"universitetet-i-sofia":{"place":{"fr":"Sofia"},"title":{"fr":"Enseignement supérieur à Sofia"}},
 "white-australia-politiken":{"place":{"fr":"Toute l'Australie (législation sur l'immigration)"},"title":{"fr":"La politique de l'Australie blanche : loi de 1901, démantelée vers 1973"},"note":{"title":{"fr":"Les sources divergent"}}},
 "kvinnor-far-rostratt-1902":{"place":{"fr":"Toute l'Australie (loi fédérale)"},"title":{"fr":"Les Australiennes obtiennent le droit de vote, mais pas les Aborigènes"}},
 "kiruna-grundas-1900":{"place":{"fr":"Kiruna, Suède"},"title":{"fr":"Fondation de Kiruna"},"note":{"title":{"fr":"À propos de la date"}}},
@@ -1578,6 +1581,7 @@
 "alfabetskongressen-i-bitola":{"place":{"fr":"Bitola"},"title":{"fr":"Un congrès sur l’alphabet albanais"}},
 "albaniens-sjalvstandighet":{"place":{"fr":"Albanie"},"title":{"fr":"L’Albanie proclame son indépendance"}},
 "llaiko-vima-i-gjirokaster":{"place":{"fr":"Gjirokastër"},"title":{"fr":"Un hebdomadaire en grec"}},
+"synagogan-i-sofia":{"place":{"fr":"Sofia"},"title":{"fr":"La synagogue centrale de Sofia"}},
 "kvinnor-rostar-1946":{"place":{"fr":"Tout le Japon (élections à la Diète dans tout le pays)"},"title":{"fr":"Les Japonaises votent pour la première fois"},"note":{"title":{"fr":"Les sources divergent"}}},
 "japans-konstitution-1947":{"place":{"fr":"Tout le Japon (la constitution s'applique à tout le pays)"},"title":{"fr":"La nouvelle constitution du Japon entre en vigueur"}},
 "snowy-mountains-scheme-bors":{"place":{"fr":"Adaminaby, Nouvelle-Galles du Sud (travaux dans les Snowy Mountains)"},"title":{"fr":"Le Snowy Mountains Scheme démarre"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -1774,6 +1778,7 @@
 "tiranastationen-oppnar":{"place":{"fr":"Tirana"},"title":{"fr":"Une gare pour Tirana"}},
 "universitetet-i-tirana":{"place":{"fr":"Tirana"},"title":{"fr":"Fondation de l’université de Tirana"}},
 "konstutbildning-i-tirana":{"place":{"fr":"Tirana"},"title":{"fr":"Études supérieures d’art à Tirana"}},
+"naturskydd-i-pirin":{"place":{"fr":"Pirin"},"title":{"fr":"Protection de la nature dans le Pirin"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"fr":"Cusco et Machu Picchu, région de Cusco"},"title":{"fr":"Cusco et Machu Picchu sont inscrits au patrimoine mondial"}},
 "uluru-aterlamnas-1985":{"place":{"fr":"Uluru–Kata Tjuta, Territoire du Nord"},"title":{"fr":"Uluru est restitué aux Anangu"},"note":{"title":{"fr":"Les sources divergent"}}},
 "sipan-graven-upptacks-1987":{"place":{"fr":"Huaca Rajada, près de Sipán, dans la vallée de Lambayeque"},"title":{"fr":"Les tombes de Sipán sont découvertes"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -1915,5 +1920,9 @@
 "medeltidskonst-i-korce":{"place":{"fr":"Korçë"},"title":{"fr":"Un musée d’art médiéval"}},
 "albanien-kandidatland-i-eu":{"place":{"fr":"Albanie"},"title":{"fr":"L’Albanie devient candidate à l’adhésion à l’UE"}},
 "marubis-fotomuseum-oppnar":{"place":{"fr":"Shkodër"},"title":{"fr":"Ouverture du musée de la photographie Marubi"}},
-"albaniens-eu-forhandlingar":{"place":{"fr":"Albanie"},"title":{"fr":"Négociations d’adhésion à l’UE"}}
+"albaniens-eu-forhandlingar":{"place":{"fr":"Albanie"},"title":{"fr":"Négociations d’adhésion à l’UE"}},
+"sofias-tunnelbana":{"place":{"fr":"Sofia"},"title":{"fr":"Ouverture du métro de Sofia"}},
+"bulgarien-gar-med-i-eu":{"place":{"fr":"Bulgarie"},"title":{"fr":"La Bulgarie rejoint l’UE"}},
+"plovdiv-kulturhuvudstad":{"place":{"fr":"Plovdiv"},"title":{"fr":"Plovdiv devient capitale européenne de la culture"}},
+"bulgarien-infor-euron":{"place":{"fr":"Bulgarie"},"title":{"fr":"La Bulgarie adopte l’euro"}}
 }}
