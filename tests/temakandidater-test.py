@@ -86,6 +86,14 @@ kolla(all(k in t.KLASSER for tema in t.TEMAN.values() for dl in tema['delar'] fo
 rap = t.rapport({'personer': list(p.values())}, {})
 kolla('| Europas andel |' in rap and '## Personer' in rap, 'rapporten har tabell och rubrik')
 
+# 6. Byggnadsverk: från 1901 en fråga per klass (frågan med alla klasser gav 504), tidigare skivor oförändrade
+anrop = []
+t.sparql = lambda klient, fraga, log: (anrop.append(fraga), {'results': {'bindings': []}})[1]
+t.kor_tema(None, 'byggnadsverk', region, lambda m: None)
+kolla(len(anrop) == 5 + 2 * 7 + 1, f'byggnadsverk ska ge 20 frågor, gav {len(anrop)}')
+sena = [q for q in anrop if 'YEAR(?d) >= 1901' in q or 'YEAR(?d) >= 1951' in q]
+kolla(len(sena) == 14 and all(q.count('wd:Q') == 1 for q in sena), 'efter 1900 ska varje fråga ha en klass')
+
 if fel:
     print('FEL i temakandidater:\n  ' + '\n  '.join(fel))
     sys.exit(1)
