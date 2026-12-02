@@ -1,0 +1,47 @@
+{
+ "om": "Filstorlekar för förstudien #249 (webp med alfa, Pillow, method 6).",
+ "filer": [
+  {
+   "fil": "ortelius-1570-4096x2048-q50.webp",
+   "bredd": 4096,
+   "hojd": 2048,
+   "kvalitet": 50,
+   "kB": 1224
+  },
+  {
+   "fil": "ortelius-1570-4096x2048-q65.webp",
+   "bredd": 4096,
+   "hojd": 2048,
+   "kvalitet": 65,
+   "kB": 1439
+  },
+  {
+   "fil": "ortelius-1570-4096x2048-q80.webp",
+   "bredd": 4096,
+   "hojd": 2048,
+   "kvalitet": 80,
+   "kB": 1907
+  },
+  {
+   "fil": "ortelius-1570-2048x1024-q50.webp",
+   "bredd": 2048,
+   "hojd": 1024,
+   "kvalitet": 50,
+   "kB": 417
+  },
+  {
+   "fil": "ortelius-1570-2048x1024-q65.webp",
+   "bredd": 2048,
+   "hojd": 1024,
+   "kvalitet": 65,
+   "kB": 493
+  },
+  {
+   "fil": "ortelius-1570-2048x1024-q80.webp",
+   "bredd": 2048,
+   "hojd": 1024,
+   "kvalitet": 80,
+   "kB": 647
+  }
+ ]
+}

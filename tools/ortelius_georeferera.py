@@ -129,7 +129,7 @@ class TPS:
         sol = np.linalg.solve(A, b)
         self.s, self.w, self.a = s, sol[:n], sol[n:]
 
-    def __call__(self, p, bit=200_000):
+    def __call__(self, p, bit=20_000):
         p = (np.asarray(p, float) - self.mu) / self.sd
         ut = np.empty((len(p), 2))
         for i in range(0, len(p), bit):
@@ -187,6 +187,194 @@ def oppna_bild(sokvag):
     return Image.open(sokvag).convert('RGB')
 
 
+# ---------------------------------------------------------------- gradnätet i originalbilden
+
+def _toppar(prof, avstand, troskel):
+    """Lokala maxima i en profil, minst `avstand` isär och över `troskel`."""
+    return [i for i in range(avstand, len(prof) - avstand)
+            if prof[i] == prof[i - avstand:i + avstand + 1].max() and prof[i] > troskel]
+
+
+def _parabel(prof, i):
+    """Toppens läge med delpixel (parabel genom tre punkter)."""
+    if 0 < i < len(prof) - 1:
+        a, b, c = prof[i - 1], prof[i], prof[i + 1]
+        den = a - 2 * b + c
+        if den < 0:
+            return i + 0.5 * (a - c) / den
+    return float(i)
+
+
+def _prov(mork, xs, ys):
+    """Bilinjärt prov av mörkerbilden i (xs, ys)."""
+    return bilinjar(mork[..., None], xs, ys)[..., 0]
+
+
+def gradnat(args):
+    """Hittar parallellerna (raka, vågräta) och meridianerna (kurvor) och deras korsningar.
+
+    1. Parallellerna: medianprofil av mörkret över ett band i mitten. Topparna ligger cirka 107 px isär (10 grader).
+       Ekvatorn är en dubbellinje med gradskala och används inte som kontrollpunkt (tvetydig).
+    2. Meridianerna: startläge nära ekvatorn ur medelprofilen av raderna mellan 10° N och 10° S (där meridianerna är
+       nästan lodräta). Mittmeridianen (kartans 360/0) är den närmast bildens mitt.
+    3. Varje meridian följs parallell för parallell: mellan två paralleller söks den raka sträcka (korda) som har störst
+       kontrast mot sträckor 5 px åt sidan. Kordans ändpunkt på parallellen är korsningen.
+    4. Parallellens exakta y vid korsningen mäts lokalt (mörkaste raden i en remsa bredvid meridianen).
+    Skriver data/utkast/ortelius/gradnat-alla.csv med alla korsningar och deras kontrast (kvalitet).
+    """
+    from PIL import ImageFilter
+    bild = oppna_bild(args.bild).convert('L').filter(ImageFilter.GaussianBlur(1.2))
+    mork = 255 - np.asarray(bild, dtype=np.float32)
+    H, W = mork.shape
+    # 1. Parallellerna
+    prof = np.median(mork[:, int(W * 0.40):int(W * 0.60)], axis=1)
+    hp = prof - (np.roll(prof, 6) + np.roll(prof, -6)) / 2
+    toppar = [_parabel(hp, i) for i in _toppar(hp, 8, 30)]
+    yeq = args.ekvator_y
+    par = {}
+    for lat in range(80, -90, -10):
+        if lat == 0:
+            continue
+        pred = yeq - lat / 10 * args.steg_y
+        nara = [t for t in toppar if abs(t - pred) < args.steg_y * 0.2]
+        if nara:
+            par[lat] = min(nara, key=lambda t: abs(t - pred))
+    print('paralleller (y i mitten):', {k: round(v, 1) for k, v in par.items()})
+    # 2. Startlägen för meridianerna nära ekvatorn
+    y1, y2 = par[10], par[-10]
+    rader = np.r_[int(y1) + 12:int(yeq) - 14, int(yeq) + 14:int(y2) - 12]
+    mp = np.median(mork[rader], axis=0)
+    mhp = mp - (np.roll(mp, 5) + np.roll(mp, -5)) / 2
+    mt = [(_parabel(mhp, i), mhp[i]) for i in _toppar(mhp, 6, 25)]
+    # Mittmeridianen: den starkaste linjen inom 60 px från bildens mitt
+    xc = max((t for t in mt if abs(t[0] - W / 2) < 60), key=lambda t: t[1])[0]
+    start = {0: xc}
+    for riktning in (1, -1):
+        x = xc
+        for k in range(1, 18):
+            pred = x + riktning * args.steg_x
+            nara = [t[0] for t in mt if abs(t[0] - pred) < 16]
+            if nara:
+                x = min(nara, key=lambda t: abs(t - pred))
+                start[riktning * k * 10] = x
+            else:
+                x = pred  # linjen syns inte här (land eller text): hoppa över, fortsätt med förutsägelsen
+    print('meridianer vid ekvatorn:', len(start), 'mittmeridian x =', round(xc, 1))
+
+    def kontrast(xa, ya, xb, yb):
+        n = max(int(abs(yb - ya)) - 16, 4)
+        t = np.linspace(0, 1, n)
+        ys = ya + np.sign(yb - ya) * 8 + t * (yb - ya - np.sign(yb - ya) * 16)
+        xs = xa + (ys - ya) / (yb - ya) * (xb - xa)
+        mitt = _prov(mork, xs, ys).mean()
+        sidor = (_prov(mork, xs - 5, ys).mean() + _prov(mork, xs + 5, ys).mean()) / 2
+        return mitt - sidor
+
+    def lokal_y(x, ynom):
+        cols = np.r_[int(x) - 45:int(x) - 8, int(x) + 9:int(x) + 46]
+        cols = cols[(cols >= 0) & (cols < W)]
+        rr = np.arange(int(ynom) - 9, int(ynom) + 10)
+        p = mork[np.ix_(rr, cols)].mean(1)
+        i = int(p.argmax())
+        return rr[0] + _parabel(p, i)
+
+    # 3. Följ varje meridian mot polerna
+    alla = []
+    for lon, x0 in sorted(start.items()):
+        for riktning in (1, -1):  # 1 = norrut
+            # Första kordan går från ekvatorns nominella y till 10° N/S. Förutsägelsen för nästa korsning är en andragradskurva
+            # genom de tre senaste punkterna (meridianerna böjer av mot polen).
+            spar = [(yeq, x0)]
+            for lat in range(10, 90, 10):
+                L = lat * riktning
+                if L not in par:
+                    break
+                xa, ya = spar[-1][1], spar[-1][0]
+                yb = par[L]
+                if len(spar) >= 3:
+                    yy, xx = zip(*spar[-3:])
+                    pred = float(np.polyval(np.polyfit(yy, xx, 2), yb))
+                elif len(spar) == 2:
+                    pred = xa + (xa - spar[0][1]) * (yb - ya) / (ya - spar[0][0])
+                else:
+                    pred = xa
+                sok = args.sok * 1.5 if lat <= 40 else args.sok  # nära ekvatorn är förutsägelsen sämre men linjerna glesare
+                kand = np.arange(pred - sok, pred + sok + 0.01, 0.5)
+                k = np.array([kontrast(xa, ya, xb, yb) for xb in kand])
+                xb = kand[int(k.argmax())]
+                yb_lok = lokal_y(xb, yb)
+                # en gång till med den lokala parallellen
+                k2 = np.array([kontrast(xa, ya, x, yb_lok) for x in kand])
+                xb, kv = kand[int(k2.argmax())], float(k2.max())
+                if kv < args.min_kontrast or abs(xb - pred) > sok - 1:
+                    break  # linjen tappades (land, text eller kanten): sluta följa meridianen här i stället för att gissa
+                alla.append({'kartlon': lon, 'lat': L, 'x': round(float(xb), 2), 'y': round(float(yb_lok), 2), 'kontrast': round(kv, 1)})
+                spar.append((yb_lok, xb))
+    # 5. Kontroll per parallell: x som jämn funktion av längden (polynom av grad 5, robust). En punkt som avviker mer än
+    #    10 px har troligen hoppat till en annan linje eller en kustlinje och markeras (inte rättad).
+    for L in sorted({r['lat'] for r in alla}):
+        rr = [r for r in alla if r['lat'] == L]
+        lam = np.array([r['kartlon'] for r in rr], float) / 180
+        xs = np.array([r['x'] for r in rr])
+        ok = np.ones(len(rr), bool)
+        for _ in range(3):
+            if ok.sum() < 8:
+                break
+            c = np.polyfit(lam[ok], xs[ok], 5)
+            res = xs - np.polyval(c, lam)
+            ok = np.abs(res) < 10
+        for r, x in zip(rr, res if len(rr) >= 8 else np.zeros(len(rr))):
+            r['avvikelse_px'] = round(float(x), 1)
+    os.makedirs(UT, exist_ok=True)
+    with open(os.path.join(UT, 'gradnat-alla.csv'), 'w', encoding='utf-8', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=['kartlon', 'lat', 'x', 'y', 'kontrast', 'avvikelse_px'])
+        w.writeheader()
+        w.writerows(alla)
+    print('korsningar:', len(alla))
+
+
+def valj(args):
+    """Väljer kontrollpunkterna ur gradnat-alla.csv: ett glest, jämnt spritt rutnät (var 20:e latitud, var 50:e längd,
+    förskjutet varannan rad), bara punkter med god kontrast och utan avvikelse. Var tredje punkt blir reserv.
+    Saknas en punkt tas grannmeridianen (±10°) om den är godkänd."""
+    rader = list(csv.DictReader(open(os.path.join(UT, 'gradnat-alla.csv'), encoding='utf-8')))
+    godkand = {(int(r['kartlon']), int(r['lat'])): r for r in rader
+               if float(r['kontrast']) >= args.min_kontrast and abs(float(r['avvikelse_px'])) < 10}
+    uteslut = {tuple(map(int, u.split(':'))) for u in args.uteslut}
+    valda = []
+    for i, lat in enumerate((70, 50, 30, 10, -10, -30, -50, -70)):
+        lons = (-150, -100, -50, 0, 50, 100, 150) if i % 2 == 0 else (-170, -120, -70, -20, 30, 80, 130)
+        for lon in lons:
+            for alt in (lon, lon + 10, lon - 10, lon + 20, lon - 20):
+                if (alt, lat) in godkand and (alt, lat) not in uteslut and -170 <= alt <= 170:
+                    valda.append(godkand[(alt, lat)])
+                    break
+            else:
+                print('ingen godkänd punkt nära', lon, lat)
+    ut = []
+    for j, r in enumerate(valda):
+        ut.append({'id': f"g{int(r['lat']):+03d}{int(r['kartlon']):+04d}".replace('+', 'p').replace('-', 'm'),
+                   'x': r['x'], 'y': r['y'], 'kartlon': r['kartlon'], 'lat': r['lat'],
+                   'roll': 'reserv' if j % 3 == 1 else 'anpassning', 'kontrast': r['kontrast']})
+    with open(os.path.join(UT, 'kontrollpunkter.csv'), 'w', encoding='utf-8', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=['id', 'x', 'y', 'kartlon', 'lat', 'roll', 'kontrast'])
+        w.writeheader()
+        w.writerows(ut)
+    print(len(ut), 'punkter,', sum(r['roll'] == 'reserv' for r in ut), 'reserv')
+    # Tät variant: alla godkända korsningar, en slumpad tredjedel (fast frö) som reserv
+    alla = sorted(godkand.values(), key=lambda r: (-int(r['lat']), int(r['kartlon'])))
+    alla = [r for r in alla if (int(r['kartlon']), int(r['lat'])) not in uteslut]
+    reserv = set(np.random.default_rng(249).permutation(len(alla))[:len(alla) // 3].tolist())
+    with open(os.path.join(UT, 'kontrollpunkter-tata.csv'), 'w', encoding='utf-8', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=['id', 'x', 'y', 'kartlon', 'lat', 'roll', 'kontrast'])
+        w.writeheader()
+        for j, r in enumerate(alla):
+            w.writerow({'id': f"g{int(r['lat']):+03d}{int(r['kartlon']):+04d}".replace('+', 'p').replace('-', 'm'),
+                        'x': r['x'], 'y': r['y'], 'kartlon': r['kartlon'], 'lat': r['lat'],
+                        'roll': 'reserv' if j in reserv else 'anpassning', 'kontrast': r['kontrast']})
+    print(len(alla), 'punkter i den täta varianten,', len(reserv), 'reserv')
+
+
 # ---------------------------------------------------------------- anpassning och felmått
 
 def las_nollmeridian():
@@ -205,14 +393,14 @@ def modeller(pix, geo):
 def passa(args):
     nm = las_nollmeridian()
     off = nm['forskjutning_grader']
-    pk = las_punkter(os.path.join(UT, 'kontrollpunkter.csv'))
+    pk = las_punkter(os.path.join(UT, args.punkter))
     pix = np.array([[r['x'], r['y']] for r in pk])
     geo = np.array([[r['kartlon'], r['lat']] for r in pk])
     fit = np.array([r['roll'] == 'anpassning' for r in pk])
     ut = {'om': 'Felmått för förstudien #249. Inpassningsfel: gradnätets reservpunkter (inte med i anpassningen), '
                 'storcirkelavstånd mellan kartans egna gradtal och modellens läge. Orteliusfel: kustpunkter på den '
                 'georefererade kartan jämförda med dagens koordinater (Natural Earth 1:10m).',
-          'forskjutning_grader': off, 'antal_anpassning': int(fit.sum()), 'antal_reserv': int((~fit).sum())}
+          'punkter': args.punkter, 'forskjutning_grader': off, 'antal_anpassning': int(fit.sum()), 'antal_reserv': int((~fit).sum())}
 
     # 1. Inpassningsfelet: modellerna anpassas på anpassningspunkterna, felet mäts på reserven
     ut['inpassning_reserv'] = {}
@@ -246,7 +434,7 @@ def passa(args):
                         'dlat_grader': round(float(la - n['lat']), 1), 'fel_km': round(float(d), 0)})
         ut['ortelius_kust'] = statistik([r['fel_km'] for r in rad])
         ut['kustpunkter'] = rad
-    with open(os.path.join(UT, 'fel.json'), 'w', encoding='utf-8') as fh:
+    with open(os.path.join(UT, args.ut), 'w', encoding='utf-8') as fh:
         json.dump(ut, fh, ensure_ascii=False, indent=1)
         fh.write('\n')
     print(json.dumps({k: v for k, v in ut.items() if k not in ('kustpunkter', 'reservpunkter_tps')}, ensure_ascii=False, indent=1))
@@ -270,7 +458,7 @@ def warpa(args):
     from PIL import Image
     nm = las_nollmeridian()
     off, vast, latmax, kant = nm['forskjutning_grader'], nm['kartans_vastkant_kartlon'], args.latmax, args.kant
-    pk = las_punkter(os.path.join(UT, 'kontrollpunkter.csv'))
+    pk = las_punkter(os.path.join(UT, args.punkter))
     pix = np.array([[r['x'], r['y']] for r in pk])
     geo = np.array([[r['kartlon'], r['lat']] for r in pk])
     inv = TPS(geo, pix)  # kartans (lon, lat) → pixel i originalet, anpassad på alla gradnätspunkter
@@ -305,6 +493,35 @@ def warpa(args):
         fh.write('\n')
 
 
+def forhandsbild(args):
+    """Förhandsbild: den georefererade kartan på mörkblå botten med dagens kust (Natural Earth 1:10m) som tunn linje,
+    gradnät var 30:e grad och kustpunkterna (vit: i dag, röd: Ortelius). Bara för rapporten."""
+    from PIL import Image, ImageDraw
+    W, H = 1600, 800
+    bas = Image.new('RGBA', (W, H), (16, 28, 52, 255))
+    karta = Image.open(args.webp).convert('RGBA').resize((W, H), Image.LANCZOS)
+    bas.alpha_composite(karta)
+    d = ImageDraw.Draw(bas)
+    px = lambda lon, lat: ((lon + 180) / 360 * W, (90 - lat) / 180 * H)
+    for lon in range(-180, 181, 30):
+        d.line([px(lon, 90), px(lon, -90)], fill=(214, 176, 106, 90), width=1)
+    for lat in range(-60, 61, 30):
+        d.line([px(-180, lat), px(180, lat)], fill=(214, 176, 106, 90), width=1)
+    for ring in las_ringar(os.path.join(ROT, 'data', 'land-10m.json')):
+        if len(ring) < 20:
+            continue
+        pts = [px(lo, la) for lo, la in ring[::3]]
+        d.line(pts + [pts[0]], fill=(255, 255, 255, 200), width=1)
+    fel = json.load(open(os.path.join(UT, args.fel), encoding='utf-8'))
+    for r in fel.get('kustpunkter', []):
+        a, b = px(r['nutid_lon'], r['nutid_lat']), px(r['ortelius_lon'], r['ortelius_lat'])
+        d.line([a, b], fill=(255, 80, 80, 255), width=2)
+        d.ellipse((a[0] - 3, a[1] - 3, a[0] + 3, a[1] + 3), fill=(255, 255, 255, 255))
+        d.ellipse((b[0] - 3, b[1] - 3, b[0] + 3, b[1] + 3), fill=(255, 80, 80, 255))
+    bas.convert('RGB').save(args.ut, 'WEBP', quality=80, method=6)
+    print(args.ut, round(os.path.getsize(args.ut) / 1024), 'kB')
+
+
 # ---------------------------------------------------------------- rita punkter på ett utsnitt
 
 def rita(args):
@@ -331,13 +548,30 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='kommando', required=True)
     sub.add_parser('kust')
-    sub.add_parser('passa')
+    pa = sub.add_parser('passa')
+    pa.add_argument('--punkter', default='kontrollpunkter.csv')
+    pa.add_argument('--ut', default='fel.json')
+    v = sub.add_parser('valj')
+    v.add_argument('--min-kontrast', type=float, default=8)
+    v.add_argument('--uteslut', nargs='*', default=[], help='kartlon:lat som underkänts vid den visuella kontrollen')
+    g = sub.add_parser('gradnat')
+    g.add_argument('--bild', required=True)
+    g.add_argument('--ekvator-y', type=float, default=1310, help='ekvatorns ungefärliga y (dubbellinjen), bara som start')
+    g.add_argument('--steg-y', type=float, default=107.2, help='ungefärligt avstånd mellan parallellerna i pixel (10 grader)')
+    g.add_argument('--steg-x', type=float, default=106, help='ungefärligt avstånd mellan meridianerna vid ekvatorn')
+    g.add_argument('--sok', type=float, default=16, help='sökbredd i pixel kring förutsagt läge')
+    g.add_argument('--min-kontrast', type=float, default=6, help='lägsta kontrast för att fortsätta följa en meridian')
     w = sub.add_parser('warpa')
     w.add_argument('--bild', required=True)
     w.add_argument('--ut', default=UT)
+    w.add_argument('--punkter', default='kontrollpunkter-tata.csv')
     w.add_argument('--latmax', type=float, default=80, help='maska bort polerna norr och söder om denna latitud')
-    w.add_argument('--kant', type=float, default=0.5, help='grader som maskas vid ovalens väst- och östkant')
-    w.add_argument('--kvalitet', type=int, nargs='+', default=[60, 75, 85])
+    w.add_argument('--kant', type=float, default=1.5, help='grader som maskas vid ovalens väst- och östkant')
+    w.add_argument('--kvalitet', type=int, nargs='+', default=[50, 65, 80])
+    f = sub.add_parser('forhandsbild')
+    f.add_argument('--webp', required=True, help='en av de georefererade bilderna')
+    f.add_argument('--fel', default='fel-tata.json')
+    f.add_argument('--ut', default=os.path.join(UT, 'forhandsbild.webp'))
     r = sub.add_parser('rita')
     r.add_argument('--bild', required=True)
     r.add_argument('--ruta', type=int, nargs=4, required=True, metavar=('X0', 'Y0', 'X1', 'Y1'))
@@ -345,7 +579,8 @@ def main():
     r.add_argument('--skala', type=float, default=1)
     r.add_argument('--ut', required=True)
     args = ap.parse_args()
-    {'kust': kust, 'passa': passa, 'warpa': warpa, 'rita': rita}[args.kommando](args)
+    {'kust': kust, 'gradnat': gradnat, 'valj': valj, 'passa': passa, 'warpa': warpa, 'forhandsbild': forhandsbild,
+     'rita': rita}[args.kommando](args)
 
 
 if __name__ == '__main__':

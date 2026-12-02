@@ -1,0 +1,269 @@
+{
+ "om": "Felmått för förstudien #249. Inpassningsfel: gradnätets reservpunkter (inte med i anpassningen), storcirkelavstånd mellan kartans egna gradtal och modellens läge. Orteliusfel: kustpunkter på den georefererade kartan jämförda med dagens koordinater (Natural Earth 1:10m).",
+ "punkter": "kontrollpunkter.csv",
+ "forskjutning_grader": 24.5,
+ "antal_anpassning": 37,
+ "antal_reserv": 18,
+ "inpassning_reserv": {
+  "tps": {
+   "antal": 18,
+   "rms_km": 215.0,
+   "median_km": 187.1,
+   "max_km": 452.4
+  },
+  "polynom2": {
+   "antal": 18,
+   "rms_km": 746.5,
+   "median_km": 755.5,
+   "max_km": 1135.7
+  },
+  "polynom3": {
+   "antal": 18,
+   "rms_km": 298.1,
+   "median_km": 236.0,
+   "max_km": 649.9
+  }
+ },
+ "reservpunkter_tps": [
+  {
+   "id": "gp70m100",
+   "fel_km": 132.5
+  },
+  {
+   "id": "gp70p050",
+   "fel_km": 366.1
+  },
+  {
+   "id": "gp50m120",
+   "fel_km": 292.7
+  },
+  {
+   "id": "gp50p020",
+   "fel_km": 188.8
+  },
+  {
+   "id": "gp30m150",
+   "fel_km": 105.7
+  },
+  {
+   "id": "gp30p000",
+   "fel_km": 210.6
+  },
+  {
+   "id": "gp30p150",
+   "fel_km": 62.7
+  },
+  {
+   "id": "gp10m070",
+   "fel_km": 207.5
+  },
+  {
+   "id": "gp10p080",
+   "fel_km": 98.9
+  },
+  {
+   "id": "gm10m100",
+   "fel_km": 164.8
+  },
+  {
+   "id": "gm10p050",
+   "fel_km": 78.3
+  },
+  {
+   "id": "gm30m170",
+   "fel_km": 185.4
+  },
+  {
+   "id": "gm30m020",
+   "fel_km": 198.6
+  },
+  {
+   "id": "gm30p130",
+   "fel_km": 122.8
+  },
+  {
+   "id": "gm50m050",
+   "fel_km": 452.4
+  },
+  {
+   "id": "gm50p100",
+   "fel_km": 246.4
+  },
+  {
+   "id": "gm70m120",
+   "fel_km": 128.5
+  },
+  {
+   "id": "gm70p010",
+   "fel_km": 207.8
+  }
+ ],
+ "inpassning_lamna_en_utanfor_tps": {
+  "antal": 55,
+  "rms_km": 201.0,
+  "median_km": 106.6,
+  "max_km": 423.4
+ },
+ "ortelius_kust": {
+  "antal": 14,
+  "rms_km": 608.0,
+  "median_km": 317.5,
+  "max_km": 1082.0
+ },
+ "kustpunkter": [
+  {
+   "id": "afrika-syd",
+   "namn": "Afrikas sydspets (Kap Agulhas; Ortelius: C. de bona Speranza)",
+   "ortelius_lon": 22.5,
+   "ortelius_lat": -35.5,
+   "nutid_lon": 20.013,
+   "nutid_lat": -34.822,
+   "dlon_grader": 2.5,
+   "dlat_grader": -0.7,
+   "fel_km": 238.0
+  },
+  {
+   "id": "afrika-vast",
+   "namn": "Afrikas västspets (Kap Verde-halvön)",
+   "ortelius_lon": -19.12,
+   "ortelius_lat": 12.94,
+   "nutid_lon": -17.534,
+   "nutid_lat": 14.757,
+   "dlon_grader": -1.6,
+   "dlat_grader": -1.8,
+   "fel_km": 265.0
+  },
+  {
+   "id": "afrika-ost",
+   "namn": "Afrikas horn, östspetsen (Ras Hafun)",
+   "ortelius_lon": 57.03,
+   "ortelius_lat": 9.66,
+   "nutid_lon": 51.416,
+   "nutid_lat": 10.45,
+   "dlon_grader": 5.6,
+   "dlat_grader": -0.8,
+   "fel_km": 621.0
+  },
+  {
+   "id": "iberien-syd",
+   "namn": "Europas sydspets vid Gibraltarsundet (Tarifa)",
+   "ortelius_lon": -10.12,
+   "ortelius_lat": 37.57,
+   "nutid_lon": -5.607,
+   "nutid_lat": 36.009,
+   "dlon_grader": -4.5,
+   "dlat_grader": 1.6,
+   "fel_km": 438.0
+  },
+  {
+   "id": "iberien-vast",
+   "namn": "Europas västspets (Cabo da Roca)",
+   "ortelius_lon": -11.87,
+   "ortelius_lat": 37.76,
+   "nutid_lon": -9.501,
+   "nutid_lat": 38.786,
+   "dlon_grader": -2.4,
+   "dlat_grader": -1.0,
+   "fel_km": 236.0
+  },
+  {
+   "id": "italien-syd",
+   "namn": "Italiens tå (Kalabriens sydspets)",
+   "ortelius_lon": 19.01,
+   "ortelius_lat": 37.58,
+   "nutid_lon": 15.996,
+   "nutid_lat": 37.916,
+   "dlon_grader": 3.0,
+   "dlat_grader": -0.3,
+   "fel_km": 268.0
+  },
+  {
+   "id": "jylland-nord",
+   "namn": "Jyllands nordspets (Skagen)",
+   "ortelius_lon": 7.8,
+   "ortelius_lat": 57.99,
+   "nutid_lon": 10.564,
+   "nutid_lat": 57.753,
+   "dlon_grader": -2.8,
+   "dlat_grader": 0.2,
+   "fel_km": 166.0
+  },
+  {
+   "id": "arabien-ost",
+   "namn": "Arabiens östspets (Ras al-Hadd)",
+   "ortelius_lon": 70.33,
+   "ortelius_lat": 23.0,
+   "nutid_lon": 59.845,
+   "nutid_lat": 22.447,
+   "dlon_grader": 10.5,
+   "dlat_grader": 0.6,
+   "fel_km": 1077.0
+  },
+  {
+   "id": "indien-syd",
+   "namn": "Indiens sydspets (Kanyakumari)",
+   "ortelius_lon": 87.3,
+   "ortelius_lat": 7.26,
+   "nutid_lon": 77.511,
+   "nutid_lat": 8.077,
+   "dlon_grader": 9.8,
+   "dlat_grader": -0.8,
+   "fel_km": 1082.0
+  },
+  {
+   "id": "malacka-syd",
+   "namn": "Malackahalvöns sydspets",
+   "ortelius_lon": 110.23,
+   "ortelius_lat": 3.53,
+   "nutid_lon": 103.518,
+   "nutid_lat": 1.274,
+   "dlon_grader": 6.7,
+   "dlat_grader": 2.3,
+   "fel_km": 787.0
+  },
+  {
+   "id": "sri-lanka-syd",
+   "namn": "Sri Lankas sydspets",
+   "ortelius_lon": 90.11,
+   "ortelius_lat": 4.45,
+   "nutid_lon": 80.604,
+   "nutid_lat": 5.924,
+   "dlon_grader": 9.5,
+   "dlat_grader": -1.5,
+   "fel_km": 1065.0
+  },
+  {
+   "id": "madagaskar-syd",
+   "namn": "Madagaskars sydspets",
+   "ortelius_lon": 47.04,
+   "ortelius_lat": -24.18,
+   "nutid_lon": 45.167,
+   "nutid_lat": -25.603,
+   "dlon_grader": 1.9,
+   "dlat_grader": 1.4,
+   "fel_km": 246.0
+  },
+  {
+   "id": "florida-syd",
+   "namn": "Floridahalvöns sydspets (fastlandet)",
+   "ortelius_lon": -84.57,
+   "ortelius_lat": 26.16,
+   "nutid_lon": -81.088,
+   "nutid_lat": 25.119,
+   "dlon_grader": -3.5,
+   "dlat_grader": 1.0,
+   "fel_km": 367.0
+  },
+  {
+   "id": "brasilien-ost",
+   "namn": "Sydamerikas östspets (Brasilien)",
+   "ortelius_lon": -35.62,
+   "ortelius_lat": -5.64,
+   "nutid_lon": -34.796,
+   "nutid_lat": -7.163,
+   "dlon_grader": -0.8,
+   "dlat_grader": 1.5,
+   "fel_km": 192.0
+  }
+ ]
+}

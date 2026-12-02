@@ -1,0 +1,785 @@
+{
+ "om": "Felmått för förstudien #249. Inpassningsfel: gradnätets reservpunkter (inte med i anpassningen), storcirkelavstånd mellan kartans egna gradtal och modellens läge. Orteliusfel: kustpunkter på den georefererade kartan jämförda med dagens koordinater (Natural Earth 1:10m).",
+ "punkter": "kontrollpunkter-tata.csv",
+ "forskjutning_grader": 24.5,
+ "antal_anpassning": 295,
+ "antal_reserv": 147,
+ "inpassning_reserv": {
+  "tps": {
+   "antal": 147,
+   "rms_km": 32.7,
+   "median_km": 16.7,
+   "max_km": 115.3
+  },
+  "polynom2": {
+   "antal": 147,
+   "rms_km": 666.4,
+   "median_km": 548.4,
+   "max_km": 1620.0
+  },
+  "polynom3": {
+   "antal": 147,
+   "rms_km": 305.1,
+   "median_km": 219.2,
+   "max_km": 1056.6
+  }
+ },
+ "reservpunkter_tps": [
+  {
+   "id": "gp80m140",
+   "fel_km": 42.2
+  },
+  {
+   "id": "gp80m020",
+   "fel_km": 2.2
+  },
+  {
+   "id": "gp80p010",
+   "fel_km": 2.1
+  },
+  {
+   "id": "gp80p020",
+   "fel_km": 13.6
+  },
+  {
+   "id": "gp80p040",
+   "fel_km": 13.5
+  },
+  {
+   "id": "gp80p120",
+   "fel_km": 61.4
+  },
+  {
+   "id": "gp70m120",
+   "fel_km": 20.4
+  },
+  {
+   "id": "gp70m100",
+   "fel_km": 8.2
+  },
+  {
+   "id": "gp70m070",
+   "fel_km": 46.7
+  },
+  {
+   "id": "gp70m050",
+   "fel_km": 107.4
+  },
+  {
+   "id": "gp70m040",
+   "fel_km": 72.2
+  },
+  {
+   "id": "gp70m010",
+   "fel_km": 87.0
+  },
+  {
+   "id": "gp70p000",
+   "fel_km": 15.5
+  },
+  {
+   "id": "gp70p010",
+   "fel_km": 8.3
+  },
+  {
+   "id": "gp70p040",
+   "fel_km": 23.7
+  },
+  {
+   "id": "gp60m130",
+   "fel_km": 12.3
+  },
+  {
+   "id": "gp60m120",
+   "fel_km": 15.6
+  },
+  {
+   "id": "gp60m100",
+   "fel_km": 40.3
+  },
+  {
+   "id": "gp60m090",
+   "fel_km": 29.9
+  },
+  {
+   "id": "gp60m070",
+   "fel_km": 22.3
+  },
+  {
+   "id": "gp60m030",
+   "fel_km": 5.1
+  },
+  {
+   "id": "gp60p000",
+   "fel_km": 15.3
+  },
+  {
+   "id": "gp60p040",
+   "fel_km": 31.5
+  },
+  {
+   "id": "gp60p070",
+   "fel_km": 49.0
+  },
+  {
+   "id": "gp60p080",
+   "fel_km": 8.1
+  },
+  {
+   "id": "gp60p100",
+   "fel_km": 31.6
+  },
+  {
+   "id": "gp60p120",
+   "fel_km": 27.9
+  },
+  {
+   "id": "gp50m140",
+   "fel_km": 5.4
+  },
+  {
+   "id": "gp50m010",
+   "fel_km": 36.4
+  },
+  {
+   "id": "gp50p000",
+   "fel_km": 10.8
+  },
+  {
+   "id": "gp50p050",
+   "fel_km": 9.2
+  },
+  {
+   "id": "gp50p110",
+   "fel_km": 18.8
+  },
+  {
+   "id": "gp40m050",
+   "fel_km": 19.9
+  },
+  {
+   "id": "gp40m020",
+   "fel_km": 12.7
+  },
+  {
+   "id": "gp40p010",
+   "fel_km": 17.7
+  },
+  {
+   "id": "gp40p030",
+   "fel_km": 11.0
+  },
+  {
+   "id": "gp40p070",
+   "fel_km": 20.1
+  },
+  {
+   "id": "gp40p080",
+   "fel_km": 17.9
+  },
+  {
+   "id": "gp40p110",
+   "fel_km": 8.7
+  },
+  {
+   "id": "gp40p140",
+   "fel_km": 35.1
+  },
+  {
+   "id": "gp40p160",
+   "fel_km": 4.4
+  },
+  {
+   "id": "gp40p170",
+   "fel_km": 19.9
+  },
+  {
+   "id": "gp30m090",
+   "fel_km": 20.7
+  },
+  {
+   "id": "gp30m080",
+   "fel_km": 17.0
+  },
+  {
+   "id": "gp30p020",
+   "fel_km": 17.4
+  },
+  {
+   "id": "gp30p030",
+   "fel_km": 3.1
+  },
+  {
+   "id": "gp30p080",
+   "fel_km": 34.2
+  },
+  {
+   "id": "gp30p100",
+   "fel_km": 6.6
+  },
+  {
+   "id": "gp30p110",
+   "fel_km": 4.9
+  },
+  {
+   "id": "gp30p120",
+   "fel_km": 23.5
+  },
+  {
+   "id": "gp30p170",
+   "fel_km": 35.3
+  },
+  {
+   "id": "gp20m150",
+   "fel_km": 27.1
+  },
+  {
+   "id": "gp20m120",
+   "fel_km": 15.5
+  },
+  {
+   "id": "gp20m070",
+   "fel_km": 15.5
+  },
+  {
+   "id": "gp20m040",
+   "fel_km": 14.6
+  },
+  {
+   "id": "gp20m020",
+   "fel_km": 3.3
+  },
+  {
+   "id": "gp20p010",
+   "fel_km": 8.3
+  },
+  {
+   "id": "gp20p050",
+   "fel_km": 1.2
+  },
+  {
+   "id": "gp20p100",
+   "fel_km": 4.7
+  },
+  {
+   "id": "gp20p120",
+   "fel_km": 16.2
+  },
+  {
+   "id": "gp20p160",
+   "fel_km": 13.3
+  },
+  {
+   "id": "gp10m150",
+   "fel_km": 42.9
+  },
+  {
+   "id": "gp10m110",
+   "fel_km": 8.9
+  },
+  {
+   "id": "gp10m090",
+   "fel_km": 30.4
+  },
+  {
+   "id": "gp10m050",
+   "fel_km": 15.7
+  },
+  {
+   "id": "gp10m030",
+   "fel_km": 22.8
+  },
+  {
+   "id": "gp10m010",
+   "fel_km": 8.6
+  },
+  {
+   "id": "gp10p030",
+   "fel_km": 7.4
+  },
+  {
+   "id": "gp10p060",
+   "fel_km": 2.1
+  },
+  {
+   "id": "gp10p080",
+   "fel_km": 20.3
+  },
+  {
+   "id": "gp10p100",
+   "fel_km": 13.6
+  },
+  {
+   "id": "gp10p130",
+   "fel_km": 36.9
+  },
+  {
+   "id": "gm10m130",
+   "fel_km": 6.3
+  },
+  {
+   "id": "gm10m110",
+   "fel_km": 5.6
+  },
+  {
+   "id": "gm10m090",
+   "fel_km": 15.6
+  },
+  {
+   "id": "gm10m070",
+   "fel_km": 11.1
+  },
+  {
+   "id": "gm10m060",
+   "fel_km": 7.5
+  },
+  {
+   "id": "gm10m040",
+   "fel_km": 22.3
+  },
+  {
+   "id": "gm10m020",
+   "fel_km": 5.6
+  },
+  {
+   "id": "gm10p010",
+   "fel_km": 9.6
+  },
+  {
+   "id": "gm10p050",
+   "fel_km": 83.3
+  },
+  {
+   "id": "gm10p070",
+   "fel_km": 17.0
+  },
+  {
+   "id": "gm10p080",
+   "fel_km": 48.2
+  },
+  {
+   "id": "gm10p170",
+   "fel_km": 17.4
+  },
+  {
+   "id": "gm20m160",
+   "fel_km": 6.3
+  },
+  {
+   "id": "gm20m130",
+   "fel_km": 14.2
+  },
+  {
+   "id": "gm20m100",
+   "fel_km": 25.6
+  },
+  {
+   "id": "gm20m060",
+   "fel_km": 1.7
+  },
+  {
+   "id": "gm20m040",
+   "fel_km": 12.8
+  },
+  {
+   "id": "gm20p000",
+   "fel_km": 30.7
+  },
+  {
+   "id": "gm20p040",
+   "fel_km": 24.4
+  },
+  {
+   "id": "gm20p080",
+   "fel_km": 47.8
+  },
+  {
+   "id": "gm20p090",
+   "fel_km": 15.4
+  },
+  {
+   "id": "gm20p100",
+   "fel_km": 12.1
+  },
+  {
+   "id": "gm20p150",
+   "fel_km": 12.1
+  },
+  {
+   "id": "gm20p160",
+   "fel_km": 22.7
+  },
+  {
+   "id": "gm30m120",
+   "fel_km": 9.3
+  },
+  {
+   "id": "gm30m100",
+   "fel_km": 8.6
+  },
+  {
+   "id": "gm30m040",
+   "fel_km": 16.3
+  },
+  {
+   "id": "gm30m020",
+   "fel_km": 12.7
+  },
+  {
+   "id": "gm30p010",
+   "fel_km": 16.7
+  },
+  {
+   "id": "gm30p080",
+   "fel_km": 26.8
+  },
+  {
+   "id": "gm30p120",
+   "fel_km": 17.0
+  },
+  {
+   "id": "gm30p140",
+   "fel_km": 20.0
+  },
+  {
+   "id": "gm30p170",
+   "fel_km": 14.7
+  },
+  {
+   "id": "gm40m170",
+   "fel_km": 9.1
+  },
+  {
+   "id": "gm40m150",
+   "fel_km": 3.1
+  },
+  {
+   "id": "gm40m130",
+   "fel_km": 9.7
+  },
+  {
+   "id": "gm40m110",
+   "fel_km": 5.5
+  },
+  {
+   "id": "gm40m050",
+   "fel_km": 3.2
+  },
+  {
+   "id": "gm40m020",
+   "fel_km": 2.6
+  },
+  {
+   "id": "gm40p020",
+   "fel_km": 53.8
+  },
+  {
+   "id": "gm40p140",
+   "fel_km": 10.9
+  },
+  {
+   "id": "gm40p150",
+   "fel_km": 9.9
+  },
+  {
+   "id": "gm40p170",
+   "fel_km": 23.4
+  },
+  {
+   "id": "gm50m160",
+   "fel_km": 2.3
+  },
+  {
+   "id": "gm50m120",
+   "fel_km": 19.3
+  },
+  {
+   "id": "gm50p000",
+   "fel_km": 60.1
+  },
+  {
+   "id": "gm50p090",
+   "fel_km": 21.3
+  },
+  {
+   "id": "gm50p130",
+   "fel_km": 5.4
+  },
+  {
+   "id": "gm50p140",
+   "fel_km": 23.6
+  },
+  {
+   "id": "gm50p150",
+   "fel_km": 17.8
+  },
+  {
+   "id": "gm50p170",
+   "fel_km": 8.9
+  },
+  {
+   "id": "gm60m160",
+   "fel_km": 30.9
+  },
+  {
+   "id": "gm60m140",
+   "fel_km": 43.4
+  },
+  {
+   "id": "gm60m130",
+   "fel_km": 55.5
+  },
+  {
+   "id": "gm60m120",
+   "fel_km": 48.6
+  },
+  {
+   "id": "gm60m080",
+   "fel_km": 8.2
+  },
+  {
+   "id": "gm60m070",
+   "fel_km": 28.9
+  },
+  {
+   "id": "gm60p060",
+   "fel_km": 17.7
+  },
+  {
+   "id": "gm60p100",
+   "fel_km": 16.4
+  },
+  {
+   "id": "gm60p150",
+   "fel_km": 6.9
+  },
+  {
+   "id": "gm70m160",
+   "fel_km": 50.6
+  },
+  {
+   "id": "gm70m120",
+   "fel_km": 17.6
+  },
+  {
+   "id": "gm70m080",
+   "fel_km": 19.3
+  },
+  {
+   "id": "gm70m040",
+   "fel_km": 75.4
+  },
+  {
+   "id": "gm70m020",
+   "fel_km": 59.7
+  },
+  {
+   "id": "gm70p160",
+   "fel_km": 64.3
+  },
+  {
+   "id": "gm80m120",
+   "fel_km": 115.3
+  },
+  {
+   "id": "gm80m070",
+   "fel_km": 10.8
+  },
+  {
+   "id": "gm80m020",
+   "fel_km": 54.8
+  },
+  {
+   "id": "gm80m010",
+   "fel_km": 83.2
+  },
+  {
+   "id": "gm80p010",
+   "fel_km": 38.3
+  },
+  {
+   "id": "gm80p090",
+   "fel_km": 3.6
+  },
+  {
+   "id": "gm80p130",
+   "fel_km": 11.4
+  },
+  {
+   "id": "gm80p160",
+   "fel_km": 68.1
+  },
+  {
+   "id": "gm80p170",
+   "fel_km": 113.9
+  }
+ ],
+ "inpassning_lamna_en_utanfor_tps": {
+  "antal": 442,
+  "rms_km": 24.0,
+  "median_km": 13.4,
+  "max_km": 141.2
+ },
+ "ortelius_kust": {
+  "antal": 14,
+  "rms_km": 609.8,
+  "median_km": 347.0,
+  "max_km": 1109.0
+ },
+ "kustpunkter": [
+  {
+   "id": "afrika-syd",
+   "namn": "Afrikas sydspets (Kap Agulhas; Ortelius: C. de bona Speranza)",
+   "ortelius_lon": 23.0,
+   "ortelius_lat": -35.62,
+   "nutid_lon": 20.013,
+   "nutid_lat": -34.822,
+   "dlon_grader": 3.0,
+   "dlat_grader": -0.8,
+   "fel_km": 286.0
+  },
+  {
+   "id": "afrika-vast",
+   "namn": "Afrikas västspets (Kap Verde-halvön)",
+   "ortelius_lon": -19.5,
+   "ortelius_lat": 13.01,
+   "nutid_lon": -17.534,
+   "nutid_lat": 14.757,
+   "dlon_grader": -2.0,
+   "dlat_grader": -1.7,
+   "fel_km": 288.0
+  },
+  {
+   "id": "afrika-ost",
+   "namn": "Afrikas horn, östspetsen (Ras Hafun)",
+   "ortelius_lon": 57.01,
+   "ortelius_lat": 9.66,
+   "nutid_lon": 51.416,
+   "nutid_lat": 10.45,
+   "dlon_grader": 5.6,
+   "dlat_grader": -0.8,
+   "fel_km": 619.0
+  },
+  {
+   "id": "iberien-syd",
+   "namn": "Europas sydspets vid Gibraltarsundet (Tarifa)",
+   "ortelius_lon": -9.88,
+   "ortelius_lat": 37.64,
+   "nutid_lon": -5.607,
+   "nutid_lat": 36.009,
+   "dlon_grader": -4.3,
+   "dlat_grader": 1.6,
+   "fel_km": 422.0
+  },
+  {
+   "id": "iberien-vast",
+   "namn": "Europas västspets (Cabo da Roca)",
+   "ortelius_lon": -11.76,
+   "ortelius_lat": 37.83,
+   "nutid_lon": -9.501,
+   "nutid_lat": 38.786,
+   "dlon_grader": -2.3,
+   "dlat_grader": -1.0,
+   "fel_km": 223.0
+  },
+  {
+   "id": "italien-syd",
+   "namn": "Italiens tå (Kalabriens sydspets)",
+   "ortelius_lon": 18.35,
+   "ortelius_lat": 37.55,
+   "nutid_lon": 15.996,
+   "nutid_lat": 37.916,
+   "dlon_grader": 2.4,
+   "dlat_grader": -0.4,
+   "fel_km": 211.0
+  },
+  {
+   "id": "jylland-nord",
+   "namn": "Jyllands nordspets (Skagen)",
+   "ortelius_lon": 6.28,
+   "ortelius_lat": 57.93,
+   "nutid_lon": 10.564,
+   "nutid_lat": 57.753,
+   "dlon_grader": -4.3,
+   "dlat_grader": 0.2,
+   "fel_km": 254.0
+  },
+  {
+   "id": "arabien-ost",
+   "namn": "Arabiens östspets (Ras al-Hadd)",
+   "ortelius_lon": 70.64,
+   "ortelius_lat": 23.04,
+   "nutid_lon": 59.845,
+   "nutid_lat": 22.447,
+   "dlon_grader": 10.8,
+   "dlat_grader": 0.6,
+   "fel_km": 1109.0
+  },
+  {
+   "id": "indien-syd",
+   "namn": "Indiens sydspets (Kanyakumari)",
+   "ortelius_lon": 87.06,
+   "ortelius_lat": 7.13,
+   "nutid_lon": 77.511,
+   "nutid_lat": 8.077,
+   "dlon_grader": 9.5,
+   "dlat_grader": -0.9,
+   "fel_km": 1057.0
+  },
+  {
+   "id": "malacka-syd",
+   "namn": "Malackahalvöns sydspets",
+   "ortelius_lon": 110.27,
+   "ortelius_lat": 3.49,
+   "nutid_lon": 103.518,
+   "nutid_lat": 1.274,
+   "dlon_grader": 6.7,
+   "dlat_grader": 2.2,
+   "fel_km": 789.0
+  },
+  {
+   "id": "sri-lanka-syd",
+   "namn": "Sri Lankas sydspets",
+   "ortelius_lon": 89.83,
+   "ortelius_lat": 4.3,
+   "nutid_lon": 80.604,
+   "nutid_lat": 5.924,
+   "dlon_grader": 9.2,
+   "dlat_grader": -1.6,
+   "fel_km": 1038.0
+  },
+  {
+   "id": "madagaskar-syd",
+   "namn": "Madagaskars sydspets",
+   "ortelius_lon": 47.7,
+   "ortelius_lat": -24.16,
+   "nutid_lon": 45.167,
+   "nutid_lat": -25.603,
+   "dlon_grader": 2.5,
+   "dlat_grader": 1.4,
+   "fel_km": 302.0
+  },
+  {
+   "id": "florida-syd",
+   "namn": "Floridahalvöns sydspets (fastlandet)",
+   "ortelius_lon": -84.84,
+   "ortelius_lat": 26.11,
+   "nutid_lon": -81.088,
+   "nutid_lat": 25.119,
+   "dlon_grader": -3.8,
+   "dlat_grader": 1.0,
+   "fel_km": 392.0
+  },
+  {
+   "id": "brasilien-ost",
+   "namn": "Sydamerikas östspets (Brasilien)",
+   "ortelius_lon": -35.27,
+   "ortelius_lat": -5.68,
+   "nutid_lon": -34.796,
+   "nutid_lat": -7.163,
+   "dlon_grader": -0.5,
+   "dlat_grader": 1.5,
+   "fel_km": 173.0
+  }
+ ]
+}
