@@ -64,19 +64,40 @@ export function regionFrame(bounds, view, free, fill = REGION_FILL) {
  * nertill, och regionvyns ruta en remsa till vänster eller upptill, efter platsens form. Ger rektangeln som blir kvar.
  */
 export function freeArea(view, rects, shape = null) {
-  let x0 = 0, y0 = 0, x1 = view.w, y1 = view.h;
   const score = (w, h) => (shape ? Math.min(w / Math.max(shape.wide, 1e-3), h / Math.max(shape.high, 1e-3)) : w * h);
+  // De fyra sätten att skära bort rektangeln r ur det som är kvar (a = { x0, y0, x1, y1 }); tomma remsor räknas inte
+  const cutsOf = (a, r) => [
+    { w: r.x0 - a.x0, h: a.y1 - a.y0, next: { ...a, x1: r.x0 } },
+    { w: a.x1 - r.x1, h: a.y1 - a.y0, next: { ...a, x0: r.x1 } },
+    { w: a.x1 - a.x0, h: a.y1 - r.y1, next: { ...a, y0: r.y1 } },
+    { w: a.x1 - a.x0, h: r.y0 - a.y0, next: { ...a, y1: r.y0 } },
+  ].filter(c => c.w > 0 && c.h > 0);
+  const outside = (a, r) => !r || r.x1 <= a.x0 || r.x0 >= a.x1 || r.y1 <= a.y0 || r.y0 >= a.y1; // utanför det som är kvar
+  const box = a => ({ x: a.x0, y: a.y0, w: Math.max(1, a.x1 - a.x0), h: Math.max(1, a.y1 - a.y0) });
+  // Girig väg: varje rektangel tar den remsa som ger störst skala just då
+  let a = { x0: 0, y0: 0, x1: view.w, y1: view.h };
   for (const r of rects) {
-    if (!r || r.x1 <= x0 || r.x0 >= x1 || r.y1 <= y0 || r.y0 >= y1) continue; // utanför det som är kvar
-    const cuts = [
-      { w: r.x0 - x0, h: y1 - y0, apply: () => { x1 = r.x0; } },
-      { w: x1 - r.x1, h: y1 - y0, apply: () => { x0 = r.x1; } },
-      { w: x1 - x0, h: y1 - r.y1, apply: () => { y0 = r.y1; } },
-      { w: x1 - x0, h: r.y0 - y0, apply: () => { y1 = r.y0; } },
-    ].filter(c => c.w > 0 && c.h > 0).sort((a, b) => score(b.w, b.h) - score(a.w, a.h));
-    cuts[0]?.apply();
+    if (outside(a, r)) continue;
+    const best = cutsOf(a, r).sort((p, q) => score(q.w, q.h) - score(p.w, p.h))[0];
+    if (best) a = best.next;
   }
-  return { x: x0, y: y0, w: Math.max(1, x1 - x0), h: Math.max(1, y1 - y0) };
+  const greedy = box(a);
+  // Ett högt och smalt landskap (Öland, #2697) kan få en smal remsa vid sidan av rutan, som är störst i skala men för liten för vyn,
+  // fast en bred yta under rutan rymmer den. Rymmer den giriga ytan inte vyn prövas alla sätt att skära, och det som rymmer vyn och
+  // ger störst skala vinner. Ryms den inte med något sätt är det den giriga ytan som gäller (och reserven Platt vy, controllers/region.js).
+  if (!shape || hasRoom(greedy)) return greedy;
+  let found = null, foundScore = -1;
+  const walk = (area, i) => {
+    while (i < rects.length && outside(area, rects[i])) i++;
+    if (i >= rects.length) {
+      const b = box(area);
+      if (hasRoom(b) && score(b.w, b.h) > foundScore) { found = b; foundScore = score(b.w, b.h); }
+      return;
+    }
+    for (const c of cutsOf(area, rects[i])) walk(c.next, i + 1);
+  };
+  walk({ x0: 0, y0: 0, x1: view.w, y1: view.h }, 0);
+  return found ?? greedy;
 }
 
 // ---- Regionvy steg 2 (#1644): globen flyger in för stora platser -------------------------------------------------------------
