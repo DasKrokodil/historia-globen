@@ -951,7 +951,7 @@ export class Panel {
     const aboutHtml = placeCard ? `<details class="theme-event-list place-about">
         <summary>${esc(aboutLabel)}</summary>
         ${onGlossary ? `<button type="button" class="link-btn" data-place-glossary aria-controls="help">${esc(ui('help.glossary.title'))}</button>` : ''}
-        ${introNotesHtml}${credits}${notesHtml}${srcs.length ? srcLine(srcs, false) : ''}
+        ${countryCard ? mapNoteHtml : ''}${introNotesHtml}${credits}${notesHtml}${srcs.length ? srcLine(srcs, false) : ''}
       </details>` : '';
     const body = placeCard ? [countryCard ? '' : actionHtml, eventsHtml, empireHtml, aboutHtml, exitHtml] : [actionHtml, notesHtml, exitHtml, empireHtml, eventsHtml];
     this.detail.innerHTML = `
