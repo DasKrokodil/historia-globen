@@ -3234,7 +3234,7 @@ async function run(browser, vp) {
           const img = document.querySelector('#detail .detail-fig img');
           const ok = await fetch(img.getAttribute('src')).then(r => r.ok, () => false);
           return { src: img.getAttribute('src'), alt: img.alt, ok, title: document.querySelector('#detail h3')?.textContent.trim(),
-            caption: document.querySelector('#detail .fig-caption')?.textContent.trim() ?? '', credit: document.querySelector('#detail .fig-credit')?.textContent.trim() ?? '' };
+            caption: document.querySelector('#detail .fig-caption-full')?.textContent.trim() ?? '', credit: document.querySelector('#detail .fig-credit')?.textContent.trim() ?? '' };
         });
         if (!w.src.endsWith(`images/events/${id}.webp`)) throw new Error(`steget ${step}: bilden är ${w.src}, inte händelsens`);
         if (!w.ok) throw new Error(`steget ${step}: ${w.src} laddas inte`);
@@ -3277,7 +3277,7 @@ async function run(browser, vp) {
           const img = document.querySelector('#detail .detail-fig img');
           const ok = await fetch(img.getAttribute('src')).then(r => r.ok, () => false);
           return { src: img.getAttribute('src'), ok, title: document.querySelector('#detail h3')?.textContent.trim(),
-            caption: document.querySelector('#detail .fig-caption')?.textContent.trim() ?? '', credit: document.querySelector('#detail .fig-credit')?.textContent.trim() ?? '' };
+            caption: document.querySelector('#detail .fig-caption-full')?.textContent.trim() ?? '', credit: document.querySelector('#detail .fig-credit')?.textContent.trim() ?? '' };
         });
         if (!w.src.endsWith(`images/events/${id}.webp`)) throw new Error(`${tour}/${step}: bilden är ${w.src}, inte händelsens`);
         if (!w.ok) throw new Error(`${tour}/${step}: ${w.src} laddas inte`);
