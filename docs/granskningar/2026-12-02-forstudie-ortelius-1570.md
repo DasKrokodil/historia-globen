@@ -254,6 +254,8 @@ I bildlagrets skiva ska det också stå att bilden är **härledd**: "Härledd b
 
 ## Rekommendation till DasKrokodil
 
+Beslutat 2026-12-02: se [docs/beslut/2026-12-02-ortelius-1570-bygg-smalt.md](../beslut/2026-12-02-ortelius-1570-bygg-smalt.md).
+
 **Bygg smalt: ett lager, bara Ortelius 1570, med den täta inpassningen och den breda kantmasken.** DasKrokodil avgör.
 
 Varför:
