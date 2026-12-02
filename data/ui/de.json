@@ -1195,5 +1195,6 @@
   "sources.spacePlace": "Ort auf dem Mond: {name} ({title})",
   "sources.moonMap": "Die Karte in der Mondansicht",
   "space.eventWhen": "Das Ereignis: {when}",
-  "jump.onThisDay": "Heute in der Geschichte – {date}: {count} Ereignisse"
+  "jump.onThisDay": "Heute in der Geschichte – {date}: {count} Ereignisse",
+  "news.title": "Neu auf der Seite"
 }

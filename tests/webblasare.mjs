@@ -1636,6 +1636,64 @@ async function run(browser, vp) {
     }
     return { tp, tctx, errs };
   };
+  await check('Nytt på sidan: fem språk, tom logg och återförsök (#553)', async () => {
+    const labels = { sv: 'Nytt på sidan', en: 'What’s new', de: 'Neu auf der Seite', es: 'Novedades', fr: 'Nouveautés' };
+    const point = n => Object.fromEntries(Object.keys(labels).map(lang => [lang, `${lang}: testpunkt ${n} <b>text</b>`]));
+    const releases = { schema: 'historia-globen/nytt@1', releases: [
+      { version: '1.0.0', date: '2026-01-01', points: [point(1), point(2), point(3)] },
+      { version: '1.1.0', date: '2026-02-01', points: [point(4), point(5), point(6), point(7)] },
+    ] };
+    for (const [lang, label] of Object.entries(labels)) {
+      const { tp, tctx, errs } = await touchPage();
+      try {
+        let hits = 0;
+        await tp.route('**/data/nytt.json', r => { hits++; return r.fulfill({ json: releases }); });
+        await tp.goto(`${BASE}?lang=${lang}`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        if (hits) throw new Error('ändringsloggen hämtas redan före Om källorna');
+        if (!await tp.locator('#btn-sources').isVisible()) await tp.locator(await tp.locator('#more-toggle').isVisible() ? '#more-toggle' : '#btn-more').click();
+        await tp.locator('#btn-sources').click();
+        const row = tp.locator('[data-news]');
+        await row.waitFor({ state: 'visible', timeout: T.load });
+        if ((await row.locator('summary').boundingBox()).height < 44) throw new Error('rubrikens tryckyta är mindre än 44 px');
+        if (!hits || await row.locator('summary').innerText() !== label) throw new Error(`${lang}: fel rubrik eller ingen styrd hämtning`);
+        await row.locator('summary').focus(); await tp.keyboard.press('Enter');
+        const sections = row.locator('section');
+        if (await sections.count() !== 2 || !(await sections.first().locator('h3').innerText()).startsWith('1.1.0')) throw new Error('nyaste release står inte först');
+        const lines = await sections.first().locator('li').allTextContents();
+        if (lines.length !== 4 || lines[0] !== releases.releases[1].points[0][lang] || await row.locator('b').count()) throw new Error(`${lang}: fel språk eller text tolkas som HTML`);
+        if (await sections.first().locator('time').getAttribute('datetime') !== '2026-02-01') throw new Error('fel releasedatum');
+        if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth || document.querySelector('#sources-dialog .sheet-body').scrollWidth > document.querySelector('#sources-dialog .sheet-body').clientWidth)) throw new Error('sidledsrullning');
+        if (lang === 'sv') { await row.scrollIntoViewIfNeeded(); await tp.screenshot({ path: path.join(OUT, `${vp.name}-nytt-pa-sidan.png`) }); }
+        await tp.locator('#sources-close').click();
+        await tp.locator('#sources-dialog').waitFor({ state: 'hidden' });
+        const focusVisible = await tp.evaluate(() => document.activeElement?.getClientRects().length > 0);
+        if (!focusVisible || errs.length) throw new Error(`fel efter stängning: ${errs.join(' | ')}`);
+      } finally { await tctx.close(); }
+    }
+    // Ett tillfälligt nätfel får inte ta bort källregistret. Ny öppning försöker igen;
+    // en giltig tom logg hålls därefter dold och behöver inte hämtas om.
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      let hits = 0;
+      await tp.route('**/data/nytt.json', r => ++hits === 1 ? r.fulfill({ status: 503, body: 'testfel' }) : r.fulfill({ json: { schema: 'historia-globen/nytt@1', releases: [] } }));
+      await tp.goto(BASE, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        if (!await tp.locator('#btn-sources').isVisible()) await tp.locator(await tp.locator('#more-toggle').isVisible() ? '#more-toggle' : '#btn-more').click();
+        const response = attempt < 3 ? tp.waitForResponse(r => r.url().endsWith('/data/nytt.json')) : null;
+        await tp.locator('#btn-sources').click();
+        if (response) await response;
+        await tp.locator('#src-q').waitFor({ state: 'visible', timeout: T.load });
+        // Vänta in Promise-kedjan efter JSON-svaret innan rutan stängs.
+        await tp.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        if (await tp.locator('[data-news]').isVisible() || hits !== Math.min(attempt, 2)) throw new Error('tom/felaktig logg syns eller återförsök saknas');
+        await tp.locator('#sources-close').click();
+      }
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+    return 'sv/en/de/es/fr, datum, ordning, ren text, tangentbord, stängning, tomt och nätfel/återförsök';
+  });
   await check('Idag i historien: säkra årsdagar och hopp till faktarutan (#489)', async () => {
     const events = JSON.parse(fs.readFileSync(new URL('../data/events.json', import.meta.url))).events.filter(e => e.review !== 'draft');
     const days = [...new Set(events.map(e => /^(\d{4})-(\d{2}-\d{2})/.exec(e.edtf ?? '')?.[2]).filter(Boolean))];
@@ -4939,7 +4997,7 @@ async function run(browser, vp) {
               tabScroll: tabs.scrollWidth > tabs.clientWidth, wide: document.documentElement.scrollWidth > innerWidth, sort: getComputedStyle(menu.querySelector('.focus-sort')).display };
           });
           const where = `${size.width} × ${size.height}`;
-          if (m.key !== 'place:belgien') throw new Error(`${where}: första landet är ${m.key}, inte Belgien`);
+          if (m.key !== 'place:albanien') throw new Error(`${where}: första landet är ${m.key}, inte Albanien`);
           if (m.scrollTop !== 0) throw new Error(`${where}: listan var rullad (${m.scrollTop} px)`);
           if (m.bottom > Math.min(m.bodyBottom, m.menuBottom, size.height) + 1 || m.top < m.bodyTop - 1) throw new Error(`${where}: första landet ligger ${Math.round(m.top)}–${Math.round(m.bottom)} px, utanför listan (${Math.round(m.bodyTop)}–${Math.round(Math.min(m.bodyBottom, size.height))})`);
           if (m.tabRows !== 1) throw new Error(`${where}: flikarna ligger på ${m.tabRows} rader, inte en rullrad`);
@@ -4953,7 +5011,7 @@ async function run(browser, vp) {
           await tp.locator('#focus-menu .menu-x').click({ timeout: T.step });
           await tp.waitForSelector('#focus-menu', { state: 'hidden', timeout: T.step });
           if (errs.length) throw new Error(`${where}: fel i konsolen: ${errs.join(' | ')}`);
-          out.push(`${where}: Belgien ${Math.round(m.top)}–${Math.round(m.bottom)} px`);
+          out.push(`${where}: Albanien ${Math.round(m.top)}–${Math.round(m.bottom)} px`);
         } finally { await tctx.close(); }
       }
       return out.join('; ');

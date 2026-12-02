@@ -37,7 +37,7 @@ GitHub-milstolparna är huvudkällan; den här filen beskriver ordningen. Flytta
 | 7.1 Människoarter | Människoarter (#11), bildlager v2 (#1325), fokustyper som poster (#1327) och förhistorien utöver människans spridning (#1338) |
 | 7.2 Lärarstöd för förhistorien | Epoker för förhistorien (#1343, beslutsfil 2026-11-13) och lärarstöd. Version 7 som helhet följer riktningen 2026-11-10 (docs/beslut/2026-11-10-version-7-riktning.md): människans läge cirka 100 000 år bakåt, jordens historia först i version 8; "förhistorien högst cirka 10 % av reglaget" är ersatt av två reglage (docs/beslut/2026-11-19-tva-reglage-1958.md, #1958) |
 | 8 Jordens historia | Eget läge med geologisk tidslinje och forntida kartor (#397, #51–#53). Designen är beslutad 2026-11-14 (docs/beslut/2026-11-14-jordens-historia-design.md): karta för fanerozoikum först, PaleoCoastlines som kartkälla, tid som år före nutid, och de osynliga grundstegen först (#1511–#1513, #1420); delissues #1510–#1521 |
-| 9 Atlas och jämförelse | Jämför två tider (#248), historiska kartor (#249), skolatlasens bildlager (#8, #9, #55) |
+| 9 Atlas och jämförelse | Jämför två tider (#248), en historisk karta, Ortelius 1570, som förstudie (#249), odlingsmark och bete över tid ur HYDE (#8). Klimatzoner (#55) är parkerade och olja, gas och mineraler ingår inte (beslut 2026-12-02) |
 
 Löpande spår och parkerade milstolpar (utan release, görs bredvid huvudversionerna):
 - **Löpande: Språk: översättning** (#63, #670–#679): i den ordning texterna syns (viktiga händelser och turer, rikesnamn, etiketter, sedan löptext), med högst en av fyra platser för pull requests per person.

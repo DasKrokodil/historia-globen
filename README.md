@@ -101,7 +101,8 @@ js/ui/level-switch.js nivåväxlaren: en rad knappar för nivåer i ordning med 
 js/ui/status.js       gemensam statusrad för skärmläsare med prioritet för faktarutans rubrik (#1419)
 js/ui/panel.js        "Samtidigt i världen" per världsdel, kategorifilter och detaljvy
 js/ui/funfact.js      Visste du?-kortet (fun facts, när ett krig bröt ut) och bågar på globen
-js/ui/sources.js      sidan Om källorna (knappen Källor)
+js/ui/sources.js      sidan Om källorna (knappen Källor), inklusive Nytt på sidan
+js/release-notes.js   kontrollerar och ordnar besökarnas releasepunkter (#553)
 js/ui/moon.js         månvyn: Visa på månen öppnar en platt månkarta i en dialog (#1527)
 js/ui/help.js         kort hjälp i tre steg för nya besökare (knappen Hjälp)
 js/ui/teacher.js      "För lärare" under Mer: lektioner, utskrift, quiz, jakt och knapp för presentationsläget (#1315)
@@ -166,6 +167,7 @@ data/uppdrag.json     elevuppdragen (Samtidighetsjakten): år, spann, antal vär
 data/turer/           guidade turer: index.json och en fil per tur med steg (år, kamera, text, lager, händelse, källor) (#47)
 data/sources.json     källregister
 data/version.json     versionsnummer och länk till releaserna
+data/nytt.json        3–6 releasepunkter på fem språk, skrivs i release-PR:en (#553)
 data/licenses.json    genererat register över källornas licensuppgifter
 images/turer/         bilder till steg i guidade turer, <namn>.webp, 800 × 600 (#1794)
 images/licenses.json  genererat register över händelse- och turbildernas licenser (#393)
