@@ -9,6 +9,8 @@
 3. **Kartans utseende** (att landskapet är en platt pergamentyta) hör till #2556 och ska inte lösas en gång till här. Platsens karta är den ritväg där en ny kartbotten skulle hamna, så de två spåren delar arbetet.
 4. **Rekommendation:** stäng förstudien med alternativ A nedan (småfixarna och grannkonturerna). Vänta med allt som rör kartbotten tills #2556 är beslutat.
 
+**Beslutat 2026-12-02:** se docs/beslut/2026-12-02-landskapsvy-2509-alternativ-a.md.
+
 ## Skärmbilder av nuläget (2026-12-02)
 
 Alla bilder är tagna av mig, i Chromium utan Googles typsnitt (de spärras i miljön, så rubriktypsnittet är ett reservtypsnitt). Bilderna ligger bredvid rapporten.
