@@ -4,11 +4,26 @@
 
 **Regel som gäller:** bara data med licens som går ihop med CC BY 4.0 (CC0, CC BY, public domain, och GPL för gränsdata). Inte CC BY-NC, inte "all rights reserved", inte oklara villkor. NC-källor får bara länkas för att kontrollera uppgifter (beslut 2026-10-29). Varje licens nedan är läst på en sida jag öppnade 2026-11-30. **Det som står som "ej verifierad" fick jag inte fram, och används inte.** Inget är skrivet ur minnet.
 
+## Rättelser och uppföljning 2026-12-02
+
+**Rättelse #55 (klimatzoner).** Rapporten nedan bygger på den äldre Köppen-Geiger-datamängden (Beck m.fl. 2018, 1980–2016 och en prognos). En nyare finns: [figshare 21789074 v2](https://api.figshare.com/v2/articles/21789074), CC BY 4.0, utgiven 2026-01-14, med kartor för 30-årsperioderna **1901–1930, 1931–1960, 1961–1990 och 1991–2020** samt scenarier för 2041–2070 och 2071–2100 (filförteckningen läst ur zip-filens katalog; varje 0,5°-fil cirka 21 kB). Påståendet längre ned att det "inte finns något historiskt klimat" gäller därför bara 2018-versionen. **Före 1901 finns fortfarande inget.** Den andra rapporten ([sex-kalluckor](2026-11-30-sex-kalluckor.md)) hade rätt version.
+
+**Rättelse #2345 (krig i Oceanien före 1500).** Avsnittet nedan säger att inga händelser fanns och att kandidaterna bara fanns i Wikipedia. Det stämde inte på `main`: en parallell körning tog issuet 2026-11-30 och lade in `samoier-driver-ut-tui-tonga` och `niutao-slar-tillbaka-krigare-fran-tonga` (båda märkta "muntlig tradition", `source-checked`, med noten "Bara en källa", [#2563](https://github.com/DasKrokodil/historia-globen/pull/2563)), och Lapaha-fortet (radiokoldaterat till cirka 1300–1400, Parton m.fl. 2018, CC BY 4.0) nämns i `tui-tonga-riket` ([#2569](https://github.com/DasKrokodil/historia-globen/pull/2569)). DasKrokodil bad 2026-12-02 om "2–3 händelser, tydligt märkta". Det är redan gjort, så inga nya händelser skrevs.
+
+**Expertgranskning 2026-12-02** (på DasKrokodils begäran; fullständiga svar i kommentarerna i respektive issue). Granskarna öppnade i huvudsak inte datamängderna själva och bygger delvis på de två källrapporterna.
+
+| Issue | Läraren | UI/UX | Historikern | Geografen | Antropologen | Min sammanfattning |
+|---|---|---|---|---|---|---|
+| [#55](https://github.com/DasKrokodil/historia-globen/issues/55) Klimatzoner | **Stryk** | **Bygg smalare** | – | – | – | Oeniga. Alla vill ha fem huvudgrupper, märkning "nutid" och inte i huvudflödet. Jag föreslår att parkera |
+| [#8](https://github.com/DasKrokodil/historia-globen/issues/8) Naturresurser | **Bygg smalare** | – | **Bygg smalare** | – | – | Bara odlingsmark och bete (HYDE), märkt "modellerad uppskattning", grova steg. Stryk mineralen |
+| [#249](https://github.com/DasKrokodil/historia-globen/issues/249) Historisk karta | **Bygg smalare** | – | **Bygg smalare** | **Bygg smalare** | – | En karta, Ortelius 1570, georefererad i förväg, fast tidsskiva, mätt fel redovisat |
+| [#2544](https://github.com/DasKrokodil/historia-globen/issues/2544) Urfolksområden | – | – | **Stryk** TIGER-lagret | **Bygg smalare** | **Bygg smalare** | Inget TIGER-lager nu. Länkpost per nation och avtalshändelser. Inga historiska polygoner |
+
 ## Sammanfattning
 
 | Issue | Behov | Utfall | Kan byggas? |
 |---|---|---|---|
-| [#55](https://github.com/DasKrokodil/historia-globen/issues/55) | Klimatzoner | **Källa hittad:** Köppen-Geiger-kartor (Beck m.fl. 2018), CC BY 4.0. Bara nutid (1980–2016) och en framtidsprognos (2071–2100) | Ja, som nutidslager. Följer inte tidsreglaget |
+| [#55](https://github.com/DasKrokodil/historia-globen/issues/55) | Klimatzoner | **Källa hittad:** Köppen-Geiger-kartor (Beck m.fl. 2018), CC BY 4.0. Bara nutid (1980–2016) och en framtidsprognos (2071–2100). *Se rättelsen ovan: en nyare version har 1901–2020* | Ja, som nutidslager. Följer inte tidsreglaget |
 | [#8](https://github.com/DasKrokodil/historia-globen/issues/8) | Naturresurser | **Delvis:** odlingsmark och bete över tid ur HYDE 3.2 (CC0 på dataposten), mineralfyndigheter ur USGS MRDS (US Public Domain, ej uppdaterad sedan 2011). **Olja och gas: ingen verifierad licens** | Odlingsmark ja (följer tidsreglaget). Mineral ja, statiskt. Olja och gas nej |
 | [#58](https://github.com/DasKrokodil/historia-globen/issues/58) | Sjöfart | **Ingen verifierad källa.** IMF PortWatch är uteslutet (bara personligt, icke-kommersiellt bruk). Övriga kandidater: licensen inte läst | Nej, inte nu |
 | [#249](https://github.com/DasKrokodil/historia-globen/issues/249) | Historisk världskarta | **Källa hittad:** Library of Congress, Waldseemüllers världskarta 1507 ("free to use and reuse", ingen Rights Advisory). Allmaps georeferensdata är CC0 | Ja i princip. Georefereringen av en karta från 1507 är det svåra, se nedan |
@@ -30,7 +45,7 @@
 **Vad datan visar:** nutida klimatzoner för perioden **1980–2016**, och en prognos för **2071–2100** under scenariot RCP8.5 (ensemble av 32 klimatmodeller). Artikeln varnar för att framtidskartan inte ska likställas med biom. Kartorna är i WGS 84, och passar därför den ekvirektangulära canvasen. 0,5°- eller 0,083°-versionen räcker för en jordglob.
 
 **Begränsningar som DasKrokodil behöver känna till:**
-- Det finns **inget historiskt klimat** i datan. Lagret kan inte följa tidsreglaget, eftersom bara "nutid" och "scenario 2071–2100" finns. Arkitekturregeln "ett år styr allt" (CLAUDE.md, punkt 3) måste därför tolkas för ett lager som inte beror på året. Det är ett beslut för DasKrokodil.
+- *(Gäller 2018-versionen, se rättelsen överst.)* Det finns **inget historiskt klimat** i datan. Lagret kan inte följa tidsreglaget, eftersom bara "nutid" och "scenario 2071–2100" finns. Arkitekturregeln "ett år styr allt" (CLAUDE.md, punkt 3) måste därför tolkas för ett lager som inte beror på året. Det är ett beslut för DasKrokodil.
 - Framtidskartan är en prognos. Om den visas ska den märkas som scenario, inte som fakta.
 - Klimatzoner för äldre tider (till exempel för Jordens historia) ingår inte och har inte undersökts här.
 
