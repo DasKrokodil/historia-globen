@@ -5885,6 +5885,19 @@
     {"id": "wp-en-irish-famine-1740", "title": "Irish Famine (1740–1741) – engelska Wikipedia", "url": "https://en.wikipedia.org/wiki/Irish_Famine_%281740%E2%80%931741%29", "license": "CC BY-SA 4.0", "checked": "2026-12-03"},
     {"id": "cp-millan-rodrigo-sahel-2014", "title": "Millán och Rodrigo: Climatic information of Western Sahel (1535–1793 AD) in original documentary sources – Climate of the Past Discussions (preprint)", "url": "https://cp.copernicus.org/preprints/cp-2014-125/", "license": "CC BY 3.0", "checked": "2026-12-03"},
     {"id": "wp-en-droughts-in-the-sahel", "title": "Droughts in the Sahel – engelska Wikipedia", "url": "https://en.wikipedia.org/wiki/Droughts_in_the_Sahel", "license": "CC BY-SA 4.0", "checked": "2026-12-03"},
-    {"id": "wp-en-doji-bara-famine", "title": "Doji bara famine – engelska Wikipedia", "url": "https://en.wikipedia.org/wiki/Doji_bara_famine", "license": "CC BY-SA 4.0", "checked": "2026-12-03"}
+    {"id": "wp-en-doji-bara-famine", "title": "Doji bara famine – engelska Wikipedia", "url": "https://en.wikipedia.org/wiki/Doji_bara_famine", "license": "CC BY-SA 4.0", "checked": "2026-12-03"},
+    {"id": "geonames-665087", "title": "GeoNames: Timişoara", "url": "https://www.geonames.org/665087", "license": "CC BY 4.0", "checked": "2026-12-02"},
+    {"id": "geonames-681619", "title": "GeoNames: Cârcea", "url": "https://www.geonames.org/681619", "license": "CC BY 4.0", "checked": "2026-12-02"},
+    {"id": "geonames-683506", "title": "GeoNames: Bucharest", "url": "https://www.geonames.org/683506", "license": "CC BY 4.0", "checked": "2026-12-02"},
+    {"id": "hervella-neolitikum-rumanien", "title": "Hervella m.fl., Ancient DNA from South-East Europe Reveals Different Events during Early and Middle Neolithic Influencing the European Genetic Heritage", "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0128810", "license": "CC BY 4.0", "checked": "2026-12-02"},
+    {"id": "eu-landprofil-rumanien", "title": "Europeiska unionen: Romania", "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/romania_en", "license": "CC BY 4.0", "checked": "2026-12-02"},
+    {"id": "eu-kulturhuvudstader-2023", "title": "Europeiska kommissionen: Three new Capitals of Culture for 2023", "url": "https://culture.ec.europa.eu/whats-new/news/three-new-capitals-of-culture-for-2023", "license": "CC BY 4.0", "checked": "2026-12-02"},
+    {"id": "wd-q1151535", "title": "Wikidata: Curtea de Argeș Monastery", "url": "https://www.wikidata.org/wiki/Q1151535", "license": "CC0", "checked": "2026-12-02"},
+    {"id": "wd-q1503441", "title": "Wikidata: Mogoșoaia Palace", "url": "https://www.wikidata.org/wiki/Q1503441", "license": "CC0", "checked": "2026-12-02"},
+    {"id": "wd-q850207", "title": "Wikidata: Brukenthal National Museum", "url": "https://www.wikidata.org/wiki/Q850207", "license": "CC0", "checked": "2026-12-02"},
+    {"id": "wd-q1523902", "title": "Wikidata: Alexandru Ioan Cuza University", "url": "https://www.wikidata.org/wiki/Q1523902", "license": "CC0", "checked": "2026-12-02"},
+    {"id": "wd-q1956214", "title": "Wikidata: Dimitrie Gusti National Village Museum in Bucharest", "url": "https://www.wikidata.org/wiki/Q1956214", "license": "CC0", "checked": "2026-12-02"},
+    {"id": "wd-q14509616", "title": "Wikidata: State Jewish Theater", "url": "https://www.wikidata.org/wiki/Q14509616", "license": "CC0", "checked": "2026-12-02"},
+    {"id": "wd-q622884", "title": "Wikidata: Bucharest Metro", "url": "https://www.wikidata.org/wiki/Q622884", "license": "CC0", "checked": "2026-12-02"}
   ]
 }
