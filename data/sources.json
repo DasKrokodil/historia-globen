@@ -5880,6 +5880,11 @@
     {"id": "wp-en-grande-seca", "title": "Grande Seca – engelska Wikipedia", "url": "https://en.wikipedia.org/wiki/Grande_Seca", "license": "CC BY-SA 4.0", "checked": "2026-12-03"},
     {"id": "wp-en-great-famine-1876-1878", "title": "Great Famine of 1876–1878 – engelska Wikipedia", "url": "https://en.wikipedia.org/wiki/Great_Famine_of_1876%E2%80%931878", "license": "CC BY-SA 4.0", "checked": "2026-12-03"},
     {"id": "wp-en-federation-drought", "title": "Federation drought – engelska Wikipedia", "url": "https://en.wikipedia.org/wiki/Federation_Drought", "license": "CC BY-SA 4.0", "checked": "2026-12-03"},
-    {"id": "wp-en-el-nino-1877-1878", "title": "1877–1878 El Niño event – engelska Wikipedia", "url": "https://en.wikipedia.org/wiki/1877%E2%80%931878_El_Ni%C3%B1o_event", "license": "CC BY-SA 4.0", "checked": "2026-12-03"}
+    {"id": "wp-en-el-nino-1877-1878", "title": "1877–1878 El Niño event – engelska Wikipedia", "url": "https://en.wikipedia.org/wiki/1877%E2%80%931878_El_Ni%C3%B1o_event", "license": "CC BY-SA 4.0", "checked": "2026-12-03"},
+    {"id": "eid-megadrought-mexico", "title": "Megadrought and Megadeath in 16th Century Mexico – Emerging Infectious Diseases 8(4), 2002 (CDC)", "url": "https://wwwnc.cdc.gov/eid/article/8/4/01-0175", "license": "Ingen licens angiven på sidan (CDC-tidskrift; bara länkad, ingen text kopierad)", "checked": "2026-12-03"},
+    {"id": "wp-en-irish-famine-1740", "title": "Irish Famine (1740–1741) – engelska Wikipedia", "url": "https://en.wikipedia.org/wiki/Irish_Famine_%281740%E2%80%931741%29", "license": "CC BY-SA 4.0", "checked": "2026-12-03"},
+    {"id": "cp-millan-rodrigo-sahel-2014", "title": "Millán och Rodrigo: Climatic information of Western Sahel (1535–1793 AD) in original documentary sources – Climate of the Past Discussions (preprint)", "url": "https://cp.copernicus.org/preprints/cp-2014-125/", "license": "CC BY 3.0", "checked": "2026-12-03"},
+    {"id": "wp-en-droughts-in-the-sahel", "title": "Droughts in the Sahel – engelska Wikipedia", "url": "https://en.wikipedia.org/wiki/Droughts_in_the_Sahel", "license": "CC BY-SA 4.0", "checked": "2026-12-03"},
+    {"id": "wp-en-doji-bara-famine", "title": "Doji bara famine – engelska Wikipedia", "url": "https://en.wikipedia.org/wiki/Doji_bara_famine", "license": "CC BY-SA 4.0", "checked": "2026-12-03"}
   ]
 }
