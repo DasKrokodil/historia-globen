@@ -9327,8 +9327,13 @@ async function run(browser, vp) {
       await tp.locator('#focus-action').click();
       await tp.waitForFunction(() => /Pausad vid/.test(document.getElementById('pause-text').textContent), null, { timeout: T.step });
       const nextTitle = await nextPauseTitle(tp);
+      // Den korta övergången mäts med appens egen regel, nedräkningen (secs = 2 i playback.js), och inte med väggklockan: lokalt tar den 2,4–3,3 s, och i
+      // en belastad körning räckte inte en fast gräns på 5 s (#2554). Kravet är oförändrat: övergången är kort och sker utan tryck.
+      await tp.waitForFunction(() => !document.getElementById('pause-countdown').hidden, null, { timeout: T.step });
+      const countdownSecs = Number(/\d+/.exec(await tp.textContent('#pause-countdown'))?.[0]);
+      if (!(countdownSecs >= 1 && countdownSecs <= 3)) throw new Error(`nedräkningen till nästa händelse börjar på ${countdownSecs} s, en kort övergång är högst 3 s`);
       const autoStart = Date.now();
-      await tp.waitForFunction(title => document.getElementById('pause-text').textContent.includes(title), nextTitle, { timeout: 5000 });
+      await tp.waitForFunction(title => document.getElementById('pause-text').textContent.includes(title), nextTitle, { timeout: T.step });
       const autoMs = Date.now() - autoStart;
       if (await tp.getAttribute('#focus-action', 'data-action') === 'pause') {
         throw new Error(`nästa händelse pausade inte efter den korta övergången (${autoMs} ms)`);
