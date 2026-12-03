@@ -5,8 +5,16 @@
 //
 // Byggt: raster över hela världen eller ett utsnitt (bounds), flera rader samtidigt, och rensning av bilder som
 // inte visas. En skiva med caveat (till exempel istidens kust, #1096) står i teckenförklaringen med sin rubrik, osäkerheten
-// i text och sina källor, så att en tolkning aldrig bara syns som färg (#1095). Inte byggt: format "vektor" och kind
-// "grund" (version 8); de hoppas över.
+// i text och sina källor, så att en tolkning aldrig bara syns som färg (#1095). Inte byggt: format "vektor"; det hoppas över.
+//
+// Regionala skivor för platsens karta (#2702, del av #1420): en rad med kind "grund" är en annan kartbotten (terräng, en karta från
+// tiden) för ett utsnitt av jorden. Den ritas bara i platsens karta i Platt vy (regionvyn, #1641), som den första bilden ovanpå
+// grundkartan och under alla lager, och bara skivor med bounds läses: en världsbild räcker inte i landskapsskala (förstudien #2556).
+// Skivan väljs efter året och efter platsen: den skiva vars ruta täcker mest av platsens ruta (groundSliceFor). Raden är en egen rad
+// i Lager, avslagen från början (en karta från tiden är aldrig förval), och dess label står alltid i platsens ruta tillsammans med
+// källorna och licensen (js/controllers/ground.js). Bilden laddas först när platsens karta är öppen och släpps när den stängs, när
+// året lämnar skivans period och när raden slås av (#1421, #1521). Växlingen av hela grundkartan på globen (#1420, #397) är inte byggd;
+// en grund-skiva utan bounds hoppas därför över.
 import { Z } from './registry.js';
 import { t, loadSources, sourcesReady } from '../model.js';
 import { spanOf } from '../layer-coverage.js';
@@ -17,6 +25,56 @@ export function imageRows(doc) {
     .filter(row => row.kind === 'lager')
     .map(row => ({ ...row, slices: (row.slices ?? []).filter(x => x.format === 'raster' && x.review !== 'draft') }))
     .filter(row => row.slices.length);
+}
+
+/** Kartbottnarna för platsens karta (#2702): kind "grund" med minst en rasterskiva som har giltiga bounds och inte är utkast. */
+export function groundRows(doc) {
+  return (doc?.layers ?? [])
+    .filter(row => row.kind === 'grund' && row.label)
+    .map(row => ({ ...row, slices: (row.slices ?? []).filter(x => x.format === 'raster' && x.review !== 'draft' && validBounds(x.bounds)) }))
+    .filter(row => row.slices.length);
+}
+
+/**
+ * Är bounds en giltig ruta [väst, syd, öst, nord] i grader? Fyra ändliga tal, väst < öst inom ±180 och syd < nord inom ±90.
+ * En ruta över datumlinjen (väst > öst) är inte giltig än; den delas i två skivor. Samma regel står i scripts/validate-site.py.
+ */
+export function validBounds(b) {
+  if (!Array.isArray(b) || b.length !== 4 || !b.every(v => typeof v === 'number' && Number.isFinite(v))) return false;
+  const [west, south, east, north] = b;
+  return west >= -180 && east <= 180 && west < east && south >= -90 && north <= 90 && south < north;
+}
+
+/** Hur stor del (0–1) av platsens ruta { west, south, east, north } som skivans bounds täcker. */
+export function boundsCover(bounds, place) {
+  if (!validBounds(bounds) || !place) return 0;
+  const [west, south, east, north] = bounds;
+  const w = place.east - place.west, h = place.north - place.south;
+  if (!(w > 0 && h > 0)) return 0;
+  // Platsens ruta kan gå förbi ±180 (placeBounds räknar längden runt platsens mitt): pröva också ett varv åt varje håll
+  let best = 0;
+  for (const k of [-360, 0, 360]) {
+    const x = Math.min(east, place.east + k) - Math.max(west, place.west + k), y = Math.min(north, place.north) - Math.max(south, place.south);
+    if (x > 0 && y > 0) best = Math.max(best, (x * y) / (w * h));
+  }
+  return best;
+}
+
+/**
+ * Skivan för året och platsen (#2702): bland skivorna som gäller året den som täcker mest av platsens ruta, och vid lika täckning den
+ * minsta (den mest detaljerade). En skiva som inte når platsen alls väljs aldrig. Utan plats (platsens karta är stängd) ingen skiva.
+ */
+export function groundSliceFor(slices, year, place) {
+  if (!place || year == null) return null;
+  let best = null, bestCover = 0, bestArea = Infinity;
+  for (const x of slices) {
+    if (!(year >= x.from && (x.to == null || year <= x.to))) continue;
+    const cover = boundsCover(x.bounds, place);
+    if (cover <= 0) continue;
+    const area = (x.bounds[2] - x.bounds[0]) * (x.bounds[3] - x.bounds[1]);
+    if (cover > bestCover + 1e-9 || (Math.abs(cover - bestCover) <= 1e-9 && area < bestArea)) { best = x; bestCover = cover; bestArea = area; }
+  }
+  return best;
 }
 
 /** Äldre lager-id → radens id (aliases), för delade länkar som skrevs före formatet (l=images). */
@@ -59,8 +117,15 @@ export function imageNotes(built, srcById = {}) {
   }));
 }
 
-/** En post i lagerregistret per rad. Raderna ritas i filens ordning, alla på bildlagrens plats (Z.images). */
-export function entries({ data, refreshSoon }) {
+/**
+ * En post i lagerregistret per rad. Raderna ritas i filens ordning, alla på bildlagrens plats (Z.images). Kartbottnarna för
+ * platsens karta (kind "grund", #2702) kommer sist, en post per rad (groundEntries).
+ */
+export function entries(env) {
+  return [...imageEntries(env), ...groundEntries(env)];
+}
+
+function imageEntries({ data, refreshSoon }) {
   const built = [];
   // Alla rader ger samma lista till teckenförklaringen (registry.legend slår ihop delarna), så den blir hel oavsett ordning
   const legend = () => { const notes = imageNotes(built, data.srcById); return { images: notes.length ? notes : null }; };
@@ -79,6 +144,29 @@ export function entries({ data, refreshSoon }) {
       apply: s => { if (s.on?.[row.id] && row.slices.some(x => x.caveat) && !sourcesReady()) loadSources().then(refreshSoon).catch(err => console.error(err)); },
       legend,
       drawOverlay: (ctx, W, H) => layer.drawOverlay(ctx, W, H),
+    };
+  });
+}
+
+/**
+ * En post per kartbotten (kind "grund", #2702). Posten är en rad i Lager (avslagen från början) och ritas på Z.ground, under alla
+ * lager, men bara i platsens karta i Platt vy: där ger registret view = { region: true, unit } (controllers/render.js). Platsen sätts av
+ * js/controllers/ground.js (layer.setPlace) när platsens karta öppnas och stängs; utan plats laddas ingen bild.
+ */
+export function groundEntries({ data, refreshSoon }) {
+  return groundRows(data.imageLayers).map(row => {
+    const layer = new GroundLayer(row.slices);
+    layer.onLoad = refreshSoon;
+    layer.row = row;
+    return {
+      id: row.id, name: t(row.name), group: row.group ?? 'perspective', layer, ground: true,
+      menu: { on: false, note: row.note ? t(row.note) : '' }, z: Z.ground,
+      enabled: s => s.layers[row.id],
+      update: s => layer.update(s.areaYear),
+      coverage: s => ({ year: s.areaYear ?? s.wholeYear, span: sliceCoverage(row.slices) }),
+      // Ritas i regionvyns skarpa karta (#1641); utanför den ritar lagret inget (GroundLayer.drawOverlay)
+      region: true,
+      drawOverlay: (ctx, W, H, view) => layer.drawOverlay(ctx, W, H, view),
     };
   });
 }
@@ -117,5 +205,37 @@ export class ImageLayer {
     if (!image?.complete || !image.naturalWidth) return;
     const r = boundsRect(item.bounds, W, H);
     ctx.save(); ctx.globalAlpha = item.opacity ?? 1; ctx.drawImage(image, r.x, r.y, r.w, r.h); ctx.restore();
+  }
+}
+
+/**
+ * Kartbotten för platsens karta (#2702): samma laddning och rensning som ImageLayer, men skivan väljs efter året och platsens ruta,
+ * och den ritas bara i platsens karta i Platt vy (view.region med unit). onActive(skiva eller null) säger till när skivan byts, så
+ * att platsens ruta kan visa märkningen.
+ */
+export class GroundLayer extends ImageLayer {
+  constructor(slices = [], makeImage) {
+    super(slices, makeImage);
+    this.place = null; this.year = null; this.onActive = () => {};
+  }
+  /** Platsens ruta { west, south, east, north } när platsens karta är öppen, annars null (då släpps bilden direkt). */
+  setPlace(place) {
+    this.place = place ?? null;
+    return this.update(this.year);
+  }
+  update(year) {
+    this.year = year ?? null;
+    const before = this.active;
+    this.active = this.enabled ? groundSliceFor(this.slices, this.year, this.place) : null;
+    this._purge(this.active?.file);
+    if (this.active) this._load(this.active.file);
+    if (this.active !== before) this.onActive(this.active);
+    return this.active;
+  }
+  /** Antalet bilder som lagret håller i minnet (renderingsstatus för testerna). */
+  get held() { return this.images.size; }
+  drawOverlay(ctx, W, H, view = null) {
+    if (!view?.region || view.unit == null) return; // bara platsens karta i Platt vy: en regional skiva är för liten för 4096-bilden
+    super.drawOverlay(ctx, W, H);
   }
 }

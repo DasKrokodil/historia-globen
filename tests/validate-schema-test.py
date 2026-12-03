@@ -87,6 +87,10 @@ def image_layer_cases():
         ('bounds på vektor', lambda d: part(d, 0, 1).update(bounds=[0, 0, 1, 1]), 'bounds gäller bara format "raster"'),
         ('to före from', lambda d: part(d).update(to=1400), 'to (1400) är före from (1500)'),
         ('överlappande skivor', lambda d: part(d, 0, 1).update({'from': 1550}), 'överlappar i tid'),
+        # Kartbottnar för platsens karta (#2702): regionala skivor med bounds; två platser får dela tid, men inte samma ruta
+        ('bounds med fem tal', lambda d: part(d, 1, 1).update(bounds=[12, 55, 14, 56, 0]), 'ska ha högst 4 poster'),
+        ('grund-raster utan bounds', lambda d: part(d, 1, 1).pop('bounds'), 'kräver bounds'),
+        ('grund-skivor som möts i tid och på kartan', lambda d: part(d, 1, 2).update(bounds=[14, 55.5, 17, 57]), 'överlappar i tid och på kartan'),
     ]
 
 

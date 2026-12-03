@@ -8,6 +8,7 @@ import { placeSuggestions, eventsNear, RADIUS_KM } from './place-search.js';
 import { applyStatic, setupLangPicker, takeReturnYear, LANG_INFO, ui } from './i18n.js';
 import { bindStatus, say } from './ui/status.js';
 import { Globe, paintBase } from './globe.js';
+import { paintRegionBase, loadWater, waterLoaded } from './region-paper.js';
 import { Timeline, setupYearJump } from './timeline.js';
 import { LevelSwitch } from './ui/level-switch.js';
 import { LAYERS } from './layers/index.js';
@@ -43,6 +44,7 @@ import { createRange } from './controllers/range.js';
 import { createLabels } from './controllers/labels.js';
 import { createPlaces } from './controllers/places.js';
 import { createRegion } from './controllers/region.js';
+import { createGround } from './controllers/ground.js';
 import { createAddress } from './controllers/address.js';
 import { createJumpBack } from './controllers/jump-back.js';
 import { createLinkNotice } from './controllers/link-notice.js';
@@ -94,7 +96,10 @@ async function start() {
     // I den skarpa kartan vid stark inzoomning (#2572, widths.fine) hämtas den finare kusten första gången och kartan ritas om med den
     base: (ctx, W, H, widths) => {
       if (widths.fine && !globe.detail.fineLand) globe.detail.loadFineLand()?.then(land => { if (land) flatMap.regionLayersChanged(); });
-      const land = globe.detail.fineLand ?? globe._land; if (land) paintBase(ctx, W, H, land, widths);
+      // Platsens karta (#2699): papperskartans yta och vatten; sjöarna och floderna hämtas första gången och kartan ritas om med dem
+      if (widths.region && !waterLoaded()) loadWater().then(w => { if (w) flatMap.regionLayersChanged(); });
+      const land = globe.detail.fineLand ?? globe._land;
+      if (land) (widths.region ? paintRegionBase : paintBase)(ctx, W, H, land, widths);
     },
     onToggle: open => {
       app.viewMode?.sync();
@@ -361,6 +366,7 @@ async function start() {
   app.places = createPlaces(app);
   // Regionvyn (#1641): Visa i Platt karta för en liten plats ger en skarp, inzoomad karta med kantlinje
   app.region = createRegion(app);
+  createGround(app); // kartbotten i platsens karta (kind grund i data/bildlager.json, #2702)
 
   panel.onSelect = (...a) => app.select(...a);
   panel.onFocus = id => app.startFocus(`war:${id}`);
