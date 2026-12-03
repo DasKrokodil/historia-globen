@@ -22,6 +22,17 @@ Villkor: poängen räknas av skript ur öppnade källor (inga värden ur minnet)
 
 Förkastade alternativ: ren rangordning efter Wikipedia-mått (ger den slagsida vi vill undvika) och rangordning per fält (en kvot i förklädnad).
 
+**Maxantal (DasKrokodil 2026-12-03: globen får inte bli plottrig).** Bedömt av `ux-tillganglighet`, `larare` och `historiker`. Siffrorna är uppskattningar, ingen täthet är mätt. Rekommendation, väntar på DasKrokodils ok:
+
+1. **Tak i datan: 100 i första omgången, 150 som övre gräns.** Alla tre är överens. Ett lägre tak än så blir i praktiken en kvot i förklädnad och slår hårdast mot de tunna delarna (före 1500 har Afrika 53 kandidater och Oceanien 0 i kandidatrapporten, [docs/granskningar/2026-12-01-kandidatlistor-teman.md](../granskningar/2026-12-01-kandidatlistor-teman.md)).
+2. **Taket klipper inte rangordningen.** Tröskeln avgör vilka som kommer med. Klarar fler tröskeln än taket tillåter höjs tröskeln, och DasKrokodil beslutar. Klarar färre den blir det färre personer. Den regionala vägen in räknas utanför tröskeln så att den inte konkurrerar om platserna.
+3. **Visningstak per år, inte utgallring.** Plottrighet uppstår vid ett visst år, där livsspann överlappar (till exempel 1500–1900), och inte av det totala antalet. Personer med högst poäng visas först och resten fälls ihop ("+ N till") eller nås via sök och en lista "Personer vid detta år". Ingen person tas bort ur datan.
+4. **Experterna skiljer sig om siffran för synliga personer:** UX och läraren förordar högst 5 samtidigt på globen (högst 3 i regionvy eller tur, för åk 4–6), läraren högst 8–10 för åk 7–9 och vuxna, historikern 12–15. Förslag: **5 som standard**, fler i utfällt läge eller regionvy. Siffran provas på riktiga data innan den fastställs.
+5. **Personer avstängda som standard eller högst 5 synliga**, eget tema "Personer" med filter per fält (vetenskap, konst, politik, religion, idéer), och en egen markörform så att färg inte är den enda skillnaden.
+6. **Kärnlista** på cirka 30–40 namn som alltid visas, förslagsvis ur befintliga turer och perioder. DasKrokodil beslutar vilka som ingår. Lärarförslaget om kursplanens namn är inte kontrollerat mot Skolverkets text.
+
+**Observera inför urvalet:** kandidatlistan filtrerar inte bort levande personer (den kräver bara födelsedatum). De måste tas bort före poängsättningen, eftersom beslut 1 säger bara avlidna.
+
 **Datamodellen.** Rekommendation: **en person är en vanlig händelse** i `data/handelser/` med livet som spann (`start` = födelseår, `end` = dödsår, `edtf` med osäkerhet), `location` där livsverket gjordes, och personen ingår i temat Personer i `data/teman.json`. Det kräver ett nytt värde `kind: "person"` och två valfria fält för födelse- och dödsort (`born`, `died`, var och en `{ location, place }`), som behöver DasKrokodils ok, ett schema och [datamodell.md](../datamodell.md) i samma pull request som de första personerna (#2644). "Levde samtidigt som …" genereras då ur datan som **förslag** (spann som överlappar minst tio år, olika världsdelar) i `data/utkast/`. Ett förslag blir ett Samtidigt-kort först när det har skrivits och kontrollerats som vanligt, med källa för alla led.
 
 ## Varför
