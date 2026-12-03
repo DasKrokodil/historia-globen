@@ -12725,8 +12725,14 @@ async function run(browser, vp) {
   });
 
   await check('tidsfönstret skiljer avslutade och pågående krig', async () => {
-    await page.keyboard.press('Escape');
-    await hidden('#layer-menu');
+    // Escape stänger Lager om menyn är öppen, men annars Platt vy (js/main.js, "Escape stänger Platt vy"). Kontrollen mäter etiketterna i
+    // Platt vy, så Escape trycks bara när menyn är öppen, och Platt vy öppnas om den inte redan är det (#2591, #2684).
+    if (await page.locator('#layer-menu').isVisible()) {
+      await page.keyboard.press('Escape');
+      await hidden('#layer-menu');
+    }
+    if (!(await page.locator('#flat-view').isVisible())) await clickView('#btn-flat');
+    await visible('#flat-view');
     await jumpTo(2026);
     await page.click('#btn-panel');
     await visible('#panel');
