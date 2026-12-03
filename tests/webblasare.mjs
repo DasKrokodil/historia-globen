@@ -3317,7 +3317,8 @@ async function run(browser, vp) {
           aboutOpen: about.open,
           aboutNotes: about.querySelectorAll('.theme-filter-note').length,
           credit: about.querySelector('.place-credit')?.textContent ?? '',
-          notesOutside: [...document.querySelectorAll('#detail .theme-filter-note')].filter(n => !n.closest('.place-about') && !n.matches('.place-sample')).length,
+          // Rikeslistans egen förklaring (#1448) hör till listan och står under den, inte i Om kartan och källor. Aotearoa har rikeslista sedan #2708 (#2591).
+          notesOutside: [...document.querySelectorAll('#detail .theme-filter-note')].filter(n => !n.closest('.place-about') && !n.closest('.place-empire-list') && !n.matches('.place-sample')).length,
           sample: q('#detail .story > .place-sample')?.textContent.trim(),
           facts: q('#focus-facts').textContent.trim(),
         };
@@ -3628,7 +3629,8 @@ async function run(browser, vp) {
         await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
         await lp.route(u => isFont(u.href), r => r.abort());
       }
-      await lp.goto(`${BASE}?ny=1584#y=1420&l=areas,events`);
+      // Kameran står över Europa och Mellanasien (c=lat,lon,zoom): startkameran ligger i Atlanten, och i smal skärm syns då bara ett riksmärke (#2591)
+      await lp.goto(`${BASE}?ny=1584#y=1420&l=areas,events&c=45,40,1`);
       await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await lp.waitForFunction(() => document.querySelectorAll('.gempire:not([hidden])').length >= 2, null, { timeout: T.step });
       await lp.waitForTimeout(800);
