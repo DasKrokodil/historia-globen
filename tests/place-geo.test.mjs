@@ -385,3 +385,18 @@ test('Kroatien delar kartlinjerna med Sloveniens och Serbiens landskort (#1834)'
     assert.equal(inGeometry(place(id).boundary.geometry, lon, lat), !iKroatien);
   }
 });
+
+test('Ukrainas landskort följer kartbesluten om Krim och de fyra regionerna (#1843)', () => {
+  const { geometry, neighbours } = place('ukraina').boundary;
+  const russia = neighbours.find(n => n.ne === '643').geometry;
+  // Ortspunkter ur Natural Earth Populated Places 1:10m, avrundade till tre decimaler.
+  for (const [town, lon, lat] of [
+    ['Sevastopol', 33.524, 44.604], ['Simferopol', 34.099, 44.949],
+    ['Donetsk', 37.828, 48.002], ['Luhansk', 39.334, 48.570],
+    ['Cherson', 32.601, 46.633], ['Zaporizjzja', 35.175, 47.859],
+  ]) {
+    assert.ok(inGeometry(geometry, lon, lat), town);
+    assert.equal(inGeometry(russia, lon, lat), false, town);
+  }
+  assert.equal(inGeometry(geometry, 39.000, 45.020), false, 'Krasnodar');
+});
