@@ -13,8 +13,8 @@ import { Z } from './registry.js';
 import { ui } from '../i18n.js';
 
 /** Ringarnas fördröjning i förhållande till varandra (andelar av tiden) och hur långt de når. */
-const RINGS = [0, 0.18, 0.36];
-const RING_SPAN = 0.64; // en ring lever så här stor andel av `duration`
+const RINGS = [0, 0.16, 0.32, 0.48];
+const RING_SPAN = 0.52; // en ring lever så här stor andel av `duration`
 
 export function entry({ data, refresh }) {
   const layer = new MomentsLayer(data, refresh);
@@ -97,7 +97,7 @@ export class MomentsLayer {
     }
     // Måtten räknas i skärmpixlar: registret ger bildpunkter per skärmpixel (Platt kartas skarpa bild), annars gäller 4096-bilden
     // (cirka fyra bildpunkter per skärmpixel på globen, W / 1024)
-    const u = view?.unit ?? W / 1024, R = 36 * u;
+    const u = view?.unit ?? W / 1024, R = 70 * u;
     const x = (at[0] + 180) / 360 * W, y = (90 - at[1]) / 180 * H;
     ctx.save();
     for (const dx of [0, -W, W]) { // en ring nära datumlinjen fortsätter på andra sidan bilden
@@ -108,26 +108,35 @@ export class MomentsLayer {
     ctx.restore();
   }
 
-  /** Tre ringar som sprider sig från platsen och bleknar; alla färdiga när tiden är ute. */
+  /** Fyra ringar som sprider sig från platsen och bleknar, med ett mjukt sken i mitten; alla färdiga när tiden är ute (kraftigare på DasKrokodils begäran, #2605). */
   drawPulse(ctx, x, y, R, p, w) {
+    // Skenet i mitten: starkast i början och borta när sista ringen har nått ut
+    const glow = Math.max(0, 1 - p) * 0.55;
+    if (glow > 0) {
+      const g = ctx.createRadialGradient(x, y, 0, x, y, R * 0.8);
+      g.addColorStop(0, `rgba(255,236,170,${glow.toFixed(3)})`); g.addColorStop(1, 'rgba(255,236,170,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R * 0.8, 0, Math.PI * 2); ctx.fill();
+    }
     for (const delay of RINGS) {
       const q = (p - delay) / RING_SPAN;
       if (q <= 0 || q >= 1) continue;
       const ease = 1 - (1 - q) * (1 - q);
-      const alpha = 0.85 * (1 - q);
+      const alpha = 1 - q * q;
       ctx.beginPath(); ctx.arc(x, y, Math.max(1, R * ease), 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(12,24,44,${(alpha * 0.7).toFixed(3)})`; ctx.lineWidth = 5 * w; ctx.stroke();
-      ctx.strokeStyle = `rgba(240,208,128,${alpha.toFixed(3)})`; ctx.lineWidth = 2.4 * w; ctx.stroke();
+      ctx.strokeStyle = `rgba(12,24,44,${(alpha * 0.8).toFixed(3)})`; ctx.lineWidth = 8 * w; ctx.stroke();
+      ctx.strokeStyle = `rgba(255,226,140,${alpha.toFixed(3)})`; ctx.lineWidth = 4 * w; ctx.stroke();
     }
-    ctx.beginPath(); ctx.arc(x, y, 3.2 * w, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(240,208,128,0.95)'; ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, 5 * w, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,226,140,1)'; ctx.fill();
   }
 
   /** Efteråt: en stilla ring runt platsen, med mörk kant under så att den syns mot både land och hav. */
   drawStill(ctx, x, y, R, w) {
-    const r = R * 0.42;
+    const r = R * 0.45;
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(12,24,44,0.6)'; ctx.lineWidth = 5 * w; ctx.stroke();
-    ctx.strokeStyle = 'rgba(240,208,128,0.9)'; ctx.lineWidth = 2.4 * w; ctx.stroke();
+    ctx.strokeStyle = 'rgba(12,24,44,0.75)'; ctx.lineWidth = 8 * w; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,226,140,1)'; ctx.lineWidth = 4 * w; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, 4 * w, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,226,140,1)'; ctx.fill();
   }
 }
