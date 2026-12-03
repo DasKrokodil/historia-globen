@@ -377,6 +377,8 @@ För Indiens landskort bygger de nya händelserna och kortets not om omstridda g
 
 För Bulgariens landskort kommer uppgifterna om skolan i Gabrovo och grundlagen i Tarnovo från [Library of Congress](https://www.loc.gov/item/93010955/) (public domain). Övriga nya händelser och ortpunkter bygger på Wikidata (CC0), GeoNames och Europeiska kommissionen (CC BY 4.0).
 
+För Rumäniens landskort kommer den arkeologiska dateringen av boplatsen vid Cârcea från [Hervella m.fl.](https://doi.org/10.1371/journal.pone.0128810) (CC BY 4.0). Övriga händelser och ortpunkter bygger på Wikidata (CC0), GeoNames, Europeiska unionen och Europeiska kommissionen (CC BY 4.0).
+
 För Albaniens landskort kommer dateringen av träpålen vid Lin 3 från [Yermokhin m.fl.](https://doi.org/10.1016/j.dendro.2025.126295) (CC BY 4.0). Uppgifterna om den grekiskspråkiga tidningen Llaiko Vima kommer från [Olieta Polo](https://eujournal.org/index.php/esj/article/view/2496) (CC BY 4.0). Övriga händelser och ortpunkter bygger på Library of Congress (public domain), Wikidata (CC0), GeoNames och Europeiska kommissionen (CC BY 4.0).
 
 För Nordmakedoniens landskort kommer dateringen av träpålarna vid Ohridsjön från [Bolliger m.fl.](https://zenodo.org/records/7882159) (CC BY 4.0) och fyndplatsens läge från [Holguin m.fl.](https://eprints.whiterose.ac.uk/id/eprint/225136/) (CC BY). Kortets övriga nya händelser bygger på Wikidata (CC0) och Europeiska kommissionen (CC BY 4.0). GeoNames punkt för Skopje (CC BY 4.0) används för landsomfattande händelser och urvalet av rikesperioder.
