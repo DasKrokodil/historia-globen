@@ -171,6 +171,32 @@
           "license": "CC BY 4.0 (Wilmes m.fl. 2023 och Gowan 2019; bearbetad: torrlagda ytor, kustlinje och inlandsis ritade med tools/istidens_kust.py)"
         }
       ]
+    },
+    {
+      "id": "ortelius-1570",
+      "kind": "lager",
+      "group": "perspective",
+      "opacityControl": true,
+      "name": {"sv": "Ortelius världskarta 1570 (historisk karta)", "en": "Ortelius world map, 1570 (historical map)", "de": "Weltkarte von Ortelius, 1570 (historische Karte)", "es": "Mapamundi de Ortelius, 1570 (mapa histórico)", "fr": "Carte du monde d’Ortelius, 1570 (carte historique)"},
+      "slices": [
+        {
+          "id": "ortelius-1570",
+          "title": {"sv": "Ortelius världskarta 1570 (historisk karta)", "en": "Ortelius world map, 1570 (historical map)", "de": "Weltkarte von Ortelius, 1570 (historische Karte)", "es": "Mapamundi de Ortelius, 1570 (mapa histórico)", "fr": "Carte du monde d’Ortelius, 1570 (carte historique)"},
+          "format": "raster",
+          "file": "images/lager/ortelius-1570.webp",
+          "width": 4096,
+          "height": 2048,
+          "small": { "file": "images/lager/ortelius-1570-2048.webp", "width": 2048, "height": 1024 },
+          "from": 1570,
+          "fixed": true,
+          "opacity": 0.6,
+          "caveat": {"sv": "Så ritade Ortelius världen 1570. Den visar dåtidens kunskap, inte dagens. Därför ligger vissa kuster fel. Kartan är europeisk: den visar vad europeiska kartmakare kände till och de namn de använde. Många områden som ser tomma eller okända ut var inte tomma. Där bodde människor med egna namn, kunskaper och handelsvägar.", "en": "This is how Ortelius drew the world in 1570. It shows the knowledge of its time, not of ours. That is why some coasts are in the wrong place. The map is European: it shows what European mapmakers knew and the names they used. Many areas that look empty or unknown were not empty. People lived there with their own names, knowledge and trade routes.", "de": "So zeichnete Ortelius die Welt im Jahr 1570. Die Karte zeigt das Wissen ihrer Zeit, nicht das heutige. Deshalb liegen manche Küsten an der falschen Stelle. Sie ist europäisch: Sie zeigt, was europäische Kartografen wussten, und die Namen, die sie verwendeten. Viele Gebiete, die leer oder unbekannt wirken, waren nicht leer. Dort lebten Menschen mit eigenen Namen, eigenem Wissen und eigenen Handelswegen.", "es": "Así dibujó Ortelius el mundo en 1570. Muestra los conocimientos de su época, no los de hoy. Por eso algunas costas están en el lugar equivocado. El mapa es europeo: muestra lo que conocían los cartógrafos europeos y los nombres que usaban. Muchas zonas que parecen vacías o desconocidas no estaban vacías. Allí vivían personas con sus propios nombres, conocimientos y rutas comerciales.", "fr": "Voici comment Ortelius dessinait le monde en 1570. La carte montre les connaissances de son époque, pas celles d’aujourd’hui. C’est pourquoi certaines côtes ne sont pas à leur place. Elle est européenne : elle montre ce que savaient les cartographes européens et les noms qu’ils employaient. Beaucoup de régions qui paraissent vides ou inconnues ne l’étaient pas. Des peuples y vivaient, avec leurs propres noms, savoirs et routes commerciales."},
+          "credit": {"sv": "Abraham Ortelius, Typus Orbis Terrarum, Antwerpen 1570, graverad av Frans Hogenberg. Library of Congress, Parallel Histories: Spain, the United States, and the American Frontier (via Wikimedia Commons), originalet är public domain. Inpassad på globen av Historia-globen; den inpassade bilden har licensen CC BY 4.0. Läget avviker i snitt cirka 20–30 km från kartans eget gradnät, mer nära ovalens kant och polerna.", "en": "Abraham Ortelius, Typus Orbis Terrarum, Antwerp 1570, engraved by Frans Hogenberg. Library of Congress, Parallel Histories: Spain, the United States, and the American Frontier (via Wikimedia Commons), the original is in the public domain. Fitted to the globe by Historia-globen; the fitted image is licensed CC BY 4.0. The position differs on average by about 20–30 km from the map’s own grid, more near the edge of the oval and the poles.", "de": "Abraham Ortelius, Typus Orbis Terrarum, Antwerpen 1570, gestochen von Frans Hogenberg. Library of Congress, Parallel Histories: Spain, the United States, and the American Frontier (über Wikimedia Commons), das Original ist gemeinfrei. Von Historia-globen auf den Globus eingepasst; das eingepasste Bild steht unter der Lizenz CC BY 4.0. Die Lage weicht im Mittel um etwa 20–30 km vom Gradnetz der Karte ab, mehr am Rand des Ovals und nahe den Polen.", "es": "Abraham Ortelius, Typus Orbis Terrarum, Amberes 1570, grabado por Frans Hogenberg. Library of Congress, Parallel Histories: Spain, the United States, and the American Frontier (a través de Wikimedia Commons), el original es de dominio público. Ajustado al globo por Historia-globen; la imagen ajustada tiene la licencia CC BY 4.0. La posición se desvía de media unos 20–30 km de la cuadrícula del propio mapa, más cerca del borde del óvalo y de los polos.", "fr": "Abraham Ortelius, Typus Orbis Terrarum, Anvers 1570, gravé par Frans Hogenberg. Library of Congress, Parallel Histories: Spain, the United States, and the American Frontier (via Wikimedia Commons), l’original est dans le domaine public. Ajustée au globe par Historia-globen ; l’image ajustée est sous licence CC BY 4.0. La position s’écarte en moyenne d’environ 20 à 30 km du quadrillage de la carte elle-même, davantage près du bord de l’ovale et des pôles."},
+          "sources": ["ortelius-1570-typus", "loc-theatrum-1570"],
+          "review": "source-checked",
+          "license": "CC BY 4.0 för den härledda bilden (beslut 2026-12-02); originalet är public domain. Härledd bild: Historia-globen har passat in originalets pixlar i ekvirektangulär projektion med tools/ortelius_georeferera.py (thin-plate spline på 473 korsningar i kartans gradnät och längs ovalens kant, förskjutning 24,5° till Greenwich). Bilden är omsamplad, beskuren och maskad (polerna och ovalens kant), och färgerna kommer från tumnageln på 3 840 px. Den är inte originalet."
+        }
+      ]
     }
   ]
 }

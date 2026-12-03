@@ -185,6 +185,7 @@ const identicalUiExceptions = {
   'space.coord': ['en', 'de', 'es', 'fr'], // Bara platshållare och gradtecken (#1527).
   'space.north': ['en', 'de', 'es', 'fr'], // N för nord på alla fem språken (#1527).
   'space.south': ['en', 'de', 'es', 'fr'], // S för syd på alla fem språken (#1527).
+  'layers.opacityValue': ['de', 'es', 'fr'], // Bara platshållare, hårt mellanrum och procenttecken (#2694); engelskan har inget mellanrum.
 };
 
 const properNameExceptions = [

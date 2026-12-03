@@ -91,6 +91,15 @@ def image_layer_cases():
         ('bounds med fem tal', lambda d: part(d, 1, 1).update(bounds=[12, 55, 14, 56, 0]), 'ska ha högst 4 poster'),
         ('grund-raster utan bounds', lambda d: part(d, 1, 1).pop('bounds'), 'kräver bounds'),
         ('grund-skivor som möts i tid och på kartan', lambda d: part(d, 1, 2).update(bounds=[14, 55.5, 17, 57]), 'överlappar i tid och på kartan'),
+        # Historisk karta (#2694): fast tidsskiva, mindre bild för smal skärm och reglage för genomskinlighet
+        ('fast skiva bland flera', lambda d: part(d).update(fixed=True), 'ska vara radens enda skiva'),
+        ('fast skiva med to', lambda d: row(d).update(slices=[part(d)]) or part(d).update(fixed=True), 'har bara kartans år i from, inte to'),
+        ('fixed som inte är sant eller falskt', lambda d: part(d).update(fixed='ja'), 'ska vara boolean'),
+        ('small större än bilden', lambda d: part(d)['small'].update(width=4096, height=2048), 'ska vara mindre än bilden'),
+        ('small utan fil', lambda d: part(d)['small'].update(file='images/lager/finns-inte.webp'), 'finns-inte.webp saknas i dist/'),
+        ('small utan storlek', lambda d: part(d)['small'].pop('width'), "obligatoriska fältet 'width' saknas"),
+        ('credit utan franska', lambda d: part(d)['credit'].pop('fr'), "obligatoriska fältet 'fr' saknas"),
+        ('reglage på en kartbotten', lambda d: row(d, 1).update(opacityControl=True), 'opacityControl gäller bara kind "lager"'),
     ]
 
 
