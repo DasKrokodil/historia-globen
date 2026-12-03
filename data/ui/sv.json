@@ -321,6 +321,7 @@
   "panel.groupHappened": "Hände {at}",
   "panel.groupInside": "Pågick då",
   "panel.groupNear": "Strax före eller efter",
+  "panel.groupNearWide": "Före eller efter, inom ±{n} år",
   "panel.tabLabel": ["{region}, {count} händelse", "{region}, {count} händelser"],
   "panel.regionsLabel": "Världsdel",
   "panel.filterAll": "Kategorier: alla {total}",

@@ -1208,6 +1208,23 @@ async function run(browser, vp) {
     return 'Hände, Pågick då och Strax före eller efter; rätt år, rätt världsdel och varje rad räknad en gång';
   });
 
+  // #2158 (beslut 2026-12-03): före 10 000 f.Kr. är fönstret tusentals år och "Strax" kan läsas som samtidigt. Då står talet i rubriken.
+  await check('rubriken över det nära i tid är neutral i förhistorien men "Strax före eller efter" annars (#1320, #2158)', async () => {
+    const headings = async () => page.evaluate(() => [...document.querySelectorAll('#event-list .panel-sec-near')].map(h => h.firstChild.textContent.trim()));
+    await jumpTo(-40050);
+    if (await page.locator('#panel').isHidden()) await page.click('#btn-panel');
+    await page.waitForSelector('#event-list .panel-sec', { state: 'attached', timeout: T.step });
+    const early = await headings();
+    if (!early.length) throw new Error('inga nära-rubriker år 40 000 f.Kr.');
+    if (early.some(h => !/^Före eller efter, inom ±\d[\d\s\u00a0\u202f]* år$/.test(h))) throw new Error(`förhistoriens rubrik är inte neutral: ${JSON.stringify(early)}`);
+    await jumpTo(1889);
+    await page.waitForSelector('#event-list .panel-sec', { state: 'attached', timeout: T.step });
+    const later = await headings();
+    if (!later.length || later.some(h => h !== 'Strax före eller efter')) throw new Error(`rubriken år 1889 ska vara oförändrad: ${JSON.stringify(later)}`);
+    await page.click('#panel-close');
+    return `${early[0]} år 40 000 f.Kr.; ${later[0]} år 1889`;
+  });
+
   // #1304: några kategorier av och noll träffar. Raden säger att urvalet kan dölja händelser, och knappen visar alla igen.
   await check('några kategorier av och noll träffar: raden säger det, och Visa alla kategorier ger träffarna tillbaka (#1304)', async () => {
     await jumpTo(1325);
