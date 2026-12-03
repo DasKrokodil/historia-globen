@@ -1196,5 +1196,6 @@
   "sources.moonMap": "El mapa de la vista de la Luna",
   "space.eventWhen": "El acontecimiento: {when}",
   "jump.onThisDay": "Tal día como hoy – {date}: {count} acontecimientos",
-  "news.title": "Novedades"
+  "news.title": "Novedades",
+  "time.followPlaceMap": "Siguiendo {name} · muestra acontecimientos que han comenzado hasta {year}"
 }

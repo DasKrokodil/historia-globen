@@ -6139,6 +6139,40 @@ async function run(browser, vp) {
   // #2514: ett landskap som får platsens karta öppnar den av sig själv när man börjar följa det, och fokusraden har en genväg dit och tillbaka.
   // Sverige (ett land) öppnar ingen vy. En adress (f=place:<id>) öppnar ingen vy heller: länken sätter kameran själv efteråt och kan inte
   // säga att vyn ska vara öppen. På en yta som är för liten (640 × 360, liggande telefon) faller det tillbaka till Platt vy, med besked.
+  await check('platsens karta: tidsraden följer kartans år och återgår till fokusfönstret (#2695)', async () => {
+    for (const lang of ['sv', 'en']) for (const id of ['blekinge', 'aotearoa']) {
+      const dict = JSON.parse(fs.readFileSync(new URL(`../data/ui/${lang}.json`, import.meta.url)));
+      const { tp, tctx, errs } = await touchPage();
+      try {
+        await tp.goto(`${BASE}?lang=${lang}#y=1680&f=place:${id}`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.locator('#focus-bar').waitFor({ state: 'visible', timeout: T.step });
+        if (await tp.locator('#detail').isVisible()) { await tp.locator('#detail [data-close]').click(); await tp.locator('#detail').waitFor({ state: 'hidden' }); }
+        const initial = await tp.locator('#year-segment').textContent();
+        const suffixes = dict['time.followYears'].map(text => text.split('{n}').at(-1));
+        if (!suffixes.some(suffix => initial.endsWith(suffix))) throw new Error(`${id}: fokusfönstret saknas före kartan: ${initial}`);
+        if (id === 'blekinge' && lang === 'sv') await tp.screenshot({ path: path.join(OUT, `${vp.name}-2695-fore.png`) });
+        await tp.locator('#focus-region').click();
+        const mode = id === 'aotearoa' ? 'globe' : 'flat';
+        await tp.locator(`#${mode}-region-back`).waitFor({ state: 'visible', timeout: T.step });
+        const expected = async () => tp.evaluate(async () => {
+          const { ui } = await import('./js/i18n.js'); const { formatYear } = await import('./js/model.js');
+          const year = Math.floor(Number(document.getElementById('track').getAttribute('aria-valuenow')));
+          return ui('time.followPlaceMap', { name: document.getElementById('focus-title').textContent.split(' · ')[0], year: formatYear(year) });
+        });
+        await tp.waitForFunction(text => document.getElementById('year-segment').textContent === text, await expected(), { timeout: T.step });
+        if (id === 'blekinge' && lang === 'sv') await tp.screenshot({ path: path.join(OUT, `${vp.name}-2695-efter.png`) });
+        const year = Number(await tp.locator('#track').getAttribute('aria-valuenow'));
+        await tp.locator('#track').focus(); await tp.keyboard.press('ArrowRight');
+        await tp.waitForFunction(old => Number(document.getElementById('track').getAttribute('aria-valuenow')) > old, year, { timeout: T.step });
+        await tp.waitForFunction(text => document.getElementById('year-segment').textContent === text, await expected(), { timeout: T.step });
+        await tp.locator(`#${mode}-region-back`).click();
+        await tp.waitForFunction(suffixes => suffixes.some(s => document.getElementById('year-segment').textContent.endsWith(s)), suffixes, { timeout: T.step });
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally { await tctx.close(); }
+    }
+    return 'sv/en, Platt och globens platskarta, öppna/ändra år/lämna; vanlig fokusrad återställs';
+  });
   await check('platsens karta: rubrik och tidsrad går fria från kartans ruta (#2696)', async () => {
     // Första öppningen utan pekläge (#2696): där kom ingen senare storleksändring som räknade om överkanten, så kartan fick det gamla avståndet.
     const { tp, tctx, errs } = await touchPage(vp, { hasTouch: false });
