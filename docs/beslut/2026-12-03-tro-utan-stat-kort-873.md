@@ -1,6 +1,6 @@
 # Tro utan stat: korten, fälten och statusreglerna före bygget (#873, #2613)
 
-**Datum:** 2026-12-03 (förslag; det som redan är beslutat är från DasKrokodil 2026-11-13, [#873](https://github.com/DasKrokodil/historia-globen/issues/873))
+**Datum:** 2026-12-03 (DasKrokodil: "ja till rekommendationerna" 2026-12-03 på de fem förslagen; det som redan var beslutat är från 2026-11-13, [#873](https://github.com/DasKrokodil/historia-globen/issues/873))
 
 **Underlag:** expertgranskningen `docs/granskningar/2026-11-13-expertgranskning-873.md` (gren `claude/zealous-cori-p4cckm`) och [fokustyper som poster](2026-11-13-fokustyper-som-poster.md) (#1327).
 
@@ -9,7 +9,7 @@
 2. **Kort i stället för områden:** korten är tidlösa poster utan polygon. Ordet "regionkort" används inte.
 3. Nutida religioner och återupplivad tro (till exempel Ásatrú) kommer i ett andra steg, med eget stycke och egen källa.
 
-## Förslag att besluta (frågor till DasKrokodil)
+## Beslutat 2026-12-03 (DasKrokodil: ja till rekommendationerna)
 1. **Var korten bor:** i `data/religions.json`, som poster utan `snapshots`. Asatro blir `facts` på den befintliga posten `germansk` i stället för en dubblett, och Inuit och Yoruba blir nya poster. Kortet är tidlöst och lyssnar inte på tidslinjens `change`. Det som går att datera, till exempel när Eddan skrevs ned, är vanliga händelser som följer året. Kortet har en rad "Tidsram" med källa och räknas aldrig som "samtidigt" (#1311). Det avviker öppet från regeln "kortet följer året" (#579). En ny nyckel eller egen fil väljs bara om `religions.json` visar sig för trång. Det beslutas då i en ny beslutsfil.
 2. **Två nya fält på posten:**
    - `status` (obligatoriskt för korten): `living`, `historical` eller `revived`, så att levande tro aldrig beskrivs som förlorad.
