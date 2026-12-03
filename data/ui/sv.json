@@ -1027,6 +1027,7 @@
   "moment.playLabel": "Spela ögonblick: {title}",
   "moment.sayPlaying": "Ögonblicket spelas på kartan: {title}",
   "moment.sayDone": "Ögonblicket är klart. Platsen står markerad på kartan: {title}",
+  "moment.hint": "Ringen visar var det hände. Välj en annan händelse eller stäng rutan för att ta bort den.",
   "layer.moments": "Ögonblick",
   "layer.momentsNote": "ett kort sken på kartan vid vissa händelser, som du startar själv i faktarutan",
   "space.band": "Månen · en plats utanför jorden",

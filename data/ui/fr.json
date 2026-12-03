@@ -1182,6 +1182,7 @@
   "moment.playLabel": "Lancer l’instant : {title}",
   "moment.sayPlaying": "L’instant se déroule sur la carte : {title}",
   "moment.sayDone": "L’instant est terminé. Le lieu reste marqué sur la carte : {title}",
+  "moment.hint": "L’anneau montre où cela s’est passé. Choisissez un autre événement ou fermez la fiche pour le retirer.",
   "layer.moments": "Instants",
   "layer.momentsNote": "un bref éclat sur la carte pour certains événements, que vous lancez vous-même dans la fiche de l’événement",
   "space.band": "La Lune · un lieu hors de la Terre",

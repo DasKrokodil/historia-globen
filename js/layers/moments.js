@@ -132,11 +132,11 @@ export class MomentsLayer {
 
   /** Efteråt: en stilla ring runt platsen, med mörk kant under så att den syns mot både land och hav. */
   drawStill(ctx, x, y, R, w) {
-    const r = R * 0.45;
+    // Streckad och svagare än klungornas och den valda händelsens hela mässingsring, så att den inte tas för en markering (UX-granskningen)
+    const r = R * 0.32;
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(12,24,44,0.75)'; ctx.lineWidth = 8 * w; ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,226,140,1)'; ctx.lineWidth = 4 * w; ctx.stroke();
-    ctx.beginPath(); ctx.arc(x, y, 4 * w, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255,226,140,1)'; ctx.fill();
+    ctx.setLineDash([]); ctx.strokeStyle = 'rgba(12,24,44,0.55)'; ctx.lineWidth = 6 * w; ctx.stroke();
+    ctx.setLineDash([7 * w, 5 * w]); ctx.strokeStyle = 'rgba(255,226,140,0.85)'; ctx.lineWidth = 3 * w; ctx.stroke();
+    ctx.setLineDash([]);
   }
 }

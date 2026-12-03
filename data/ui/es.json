@@ -1182,6 +1182,7 @@
   "moment.playLabel": "Reproducir instante: {title}",
   "moment.sayPlaying": "El instante se reproduce en el mapa: {title}",
   "moment.sayDone": "El instante ha terminado. El lugar sigue marcado en el mapa: {title}",
+  "moment.hint": "El anillo muestra dónde ocurrió. Elija otro suceso o cierre la ficha para quitarlo.",
   "layer.moments": "Instantes",
   "layer.momentsNote": "un breve destello en el mapa en algunos hechos, que inicia usted mismo en la ficha del hecho",
   "space.band": "La Luna · un lugar fuera de la Tierra",

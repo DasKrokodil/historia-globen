@@ -21,6 +21,10 @@ export function momentView(e, { state = 'idle', replay = true } = {}) {
   const disabled = state === 'playing' || (state === 'still' && !replay);
   return { text, label: state === 'idle' ? ui('moment.playLabel', { title: t(e.title) }) : text, disabled };
 }
+/** Raden som säger vad den stilla ringen betyder och hur den försvinner; syns bara när ringen står kvar. */
+function momentHint(m) {
+  return `<p class="moment-hint scale-note" data-moment-hint${m.state === 'still' ? '' : ' hidden'}>${esc(ui('moment.hint'))}</p>`;
+}
 function momentButton(e, m) {
   const v = momentView(e, m);
   return `<button type="button" class="chip-btn moment-btn" data-moment data-state="${esc(m.state ?? 'idle')}" aria-label="${esc(v.label)}"${v.disabled ? ' aria-disabled="true"' : ''}><span class="moment-btn-icon" aria-hidden="true"></span><span class="moment-btn-text">${esc(v.text)}</span></button>`;
@@ -1188,6 +1192,8 @@ export class Panel {
     b.setAttribute('aria-label', v.label);
     if (v.disabled) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
     b.querySelector('.moment-btn-text').textContent = v.text;
+    const hint = this.detail.querySelector('[data-moment-hint]');
+    if (hint) hint.hidden = m.state !== 'still';
   }
 
   /** Faktarutan är ett eget kort (#112). show = false markerar händelsen utan att visa kortet. */
@@ -1235,6 +1241,12 @@ export class Panel {
       <div class="meta meta-where"><span class="meta-place">${esc(placeText)}</span>${evidence.marker('location')} · ${esc(t(CAT[e.category]?.name))}</div>
       ${tagMarks(e, this.tags)}
       ${this.onShowPlace ? `<button type="button" class="place-row" data-show-place aria-label="${esc(ui('detail.showPlaceLabel', { place: t(e.place) }))}"><span class="place-pin" aria-hidden="true"></span><span class="place-go">${esc(ui('detail.showPlace'))}</span></button>` : ''}
+      ${(() => {
+        // Spela ögonblick (#2605) och Visa på månen (#1527) delar en rad, högt i kortet så att den syns utan rullning (UX-granskningen, #2605), och så att de två knapparna aldrig ligger över varandra (apollo-11 har båda)
+        const moment = this.momentFor?.(e) ? momentButton(e, this.momentFor(e)) : '', moon = this.moonFor?.(e)
+          ? `<button type="button" class="chip-btn moon-btn" data-moon aria-label="${esc(ui('space.showLabel', { title: t(e.title) }))}"><span class="moon-btn-icon" aria-hidden="true"></span>${esc(ui('space.show'))}</button>` : '';
+        return moment || moon ? `<div class="detail-chips">${moment}${moon}</div>${moment ? momentHint(this.momentFor(e)) : ''}` : '';
+      })()}
       ${figure(e, this.srcById, evidence.marker('image'))}
       ${loading ? loadingHtml() : paras(summaryText, evidence.marker('summary'), langAttr(e.summary))}
       ${loading ? '' : `<button type="button" class="chip-btn detail-speech" data-read-aloud aria-pressed="false" hidden>${esc(ui('detail.readAloud'))}</button>`}
@@ -1247,12 +1259,6 @@ export class Panel {
         `<li><button type="button" class="link-btn" data-goto="${esc(b.id)}">${esc(t(b.title))}</button> <span class="meta">${esc(formatEventTime(b))}</span></li>`).join('')}</ol></div>` : ''}
       ${empireList(e._empires ?? e._war?._empires)}
       ${(() => { const h = this.huntFor?.(e); return h ? `<button type="button" class="chip-btn hunt-add" data-hunt${h.disabled ? ' disabled' : ''}>${esc(h.label)}</button>` : ''; })()}
-      ${(() => {
-        // Spela ögonblick (#2605) och Visa på månen (#1527) delar en rad, så att de två knapparna aldrig ligger över varandra (apollo-11 har båda)
-        const moment = this.momentFor?.(e) ? momentButton(e, this.momentFor(e)) : '', moon = this.moonFor?.(e)
-          ? `<button type="button" class="chip-btn moon-btn" data-moon aria-label="${esc(ui('space.showLabel', { title: t(e.title) }))}"><span class="moon-btn-icon" aria-hidden="true"></span>${esc(ui('space.show'))}</button>` : '';
-        return moment || moon ? `<div class="detail-chips">${moment}${moon}</div>` : '';
-      })()}
       <details class="detail-about"${aboutOpen ? ' open' : ''}><summary>${esc(String(ui('detail.aboutData')[srcs.length === 1 ? 0 : 1]).replace('{n}', srcs.length))} · ${esc(reviewLabel(e.review, 'Händelsen'))}</summary>
         ${unc}
         ${placeLong ? `<p class="detail-place-full"><b>${esc(ui('place.label'))}:</b> ${esc(placeText)}</p>` : ''}

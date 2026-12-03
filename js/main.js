@@ -894,7 +894,7 @@ async function start() {
   // layers/moments.js, på globen och i Platt vy) och lämnar en stilla markering. Inget startar av sig självt, Lugn rörelse ger bara
   // markeringen, och raden Ögonblick i Lager stänger av både knappen och ringen. Knappen delar rad med Visa på månen (.detail-chips).
   const moments = registry.get('moments');
-  const momentOf = id => { const m = moments.momentFor(id); return m && { state: moments.eventId === id ? moments.state : 'idle', replay: m.replay }; };
+  const momentOf = id => { const m = moments.momentFor(id); return m && { state: moments.eventId === id ? moments.state : 'idle', replay: m.replay && !state.calm }; };
   panel.momentFor = e => momentOf(e.id);
   const shownEvent = () => { const id = $('detail').dataset.eventId; return id && !$('detail').hidden ? data.byId[id] : null; };
   const redrawCard = () => { const e = shownEvent(); if (e && (moments.items.has(e.id) || $('detail').querySelector('[data-moment]'))) panel.showDetail(e); }; // knappen kommer eller går när datan laddats eller lagret slagits av eller på

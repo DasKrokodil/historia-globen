@@ -1182,6 +1182,7 @@
   "moment.playLabel": "Play moment: {title}",
   "moment.sayPlaying": "The moment is playing on the map: {title}",
   "moment.sayDone": "The moment is over. The place stays marked on the map: {title}",
+  "moment.hint": "The ring shows where it happened. Choose another event or close the card to remove it.",
   "layer.moments": "Moments",
   "layer.momentsNote": "a short glow on the map for some events, which you start yourself in the fact card",
   "space.band": "The Moon · a place beyond Earth",

@@ -18069,6 +18069,37 @@ async function run(browser, vp) {
     }
   });
 
+  // UX-granskningen av #2605: knappen ligger högt i kortet, så att den syns utan rullning även för Cheopspyramiden (som har bild och långa
+  // stycken), och raden som förklarar den stilla ringen visas bara medan ringen står kvar.
+  await check('ögonblick: knappen syns utan rullning i kortet och förklaringsraden följer ringen (#2605)', async () => {
+    const { mp, mpAw, errs, open } = await moonPage('ogonblick-synlig', false, 'y=-2599&l=events,moments');
+    try {
+      await open('cheopspyramiden');
+      const geom = () => mp.evaluate(() => {
+        const d = document.querySelector('#detail').getBoundingClientRect(), b = document.querySelector('#detail [data-moment]')?.getBoundingClientRect();
+        const h = document.querySelector('#detail [data-moment-hint]');
+        return { detailBottom: d.bottom, top: b?.top, bottom: b?.bottom, hint: h ? !h.hidden : null, hintText: h?.textContent.trim() };
+      });
+      let g = await geom();
+      if (g.top === undefined) throw new Error('Cheopspyramiden saknar knappen Spela ögonblick');
+      if (g.bottom > g.detailBottom - 4) throw new Error(`knappen ligger under kortets underkant (${Math.round(g.bottom)} mot ${Math.round(g.detailBottom)}): den syns inte utan rullning`);
+      if (g.hint !== false) throw new Error(`förklaringsraden ska finnas men vara dold innan ögonblicket spelats: ${g.hint}`);
+      await mp.evaluate(() => document.querySelector('#detail [data-moment]').click());
+      await mp.waitForFunction(() => document.querySelector('#detail [data-moment]')?.dataset.state === 'still', null, { timeout: 8000 });
+      g = await geom();
+      if (!g.hint || !g.hintText) throw new Error(`förklaringsraden syns inte när ringen står kvar: ${JSON.stringify(g)}`);
+      await mp.evaluate(() => document.querySelector('#detail [data-close]').click());
+      await open('cheopspyramiden');
+      g = await geom();
+      if (g.hint !== false) throw new Error('förklaringsraden låg kvar när kortet stängts och öppnats igen');
+      errs.push(...mpAw.settle());
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'knappen ligger inom kortets synfält, och förklaringsraden visas bara medan den stilla ringen står kvar';
+    } finally {
+      await mp.close();
+    }
+  });
+
   // Platt vy ritar samma lagerbild: ringen syns medan ögonblicket spelas och en stilla markering står kvar. Giza ligger i mobilens utsnitt
   // av Platt vy (Kennedy Space Center ligger utanför det), så provet görs där; pixlarna jämförs med #flat-canvas.
   await check('ögonblick: ringen och den stilla markeringen syns i Platt vy (#2605)', async () => {
