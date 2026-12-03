@@ -43,6 +43,7 @@ import { createRange } from './controllers/range.js';
 import { createLabels } from './controllers/labels.js';
 import { createPlaces } from './controllers/places.js';
 import { createRegion } from './controllers/region.js';
+import { createGround } from './controllers/ground.js';
 import { createAddress } from './controllers/address.js';
 import { createJumpBack } from './controllers/jump-back.js';
 import { createLinkNotice } from './controllers/link-notice.js';
@@ -361,6 +362,7 @@ async function start() {
   app.places = createPlaces(app);
   // Regionvyn (#1641): Visa i Platt karta för en liten plats ger en skarp, inzoomad karta med kantlinje
   app.region = createRegion(app);
+  createGround(app); // kartbotten i platsens karta (kind grund i data/bildlager.json, #2702)
 
   panel.onSelect = (...a) => app.select(...a);
   panel.onFocus = id => app.startFocus(`war:${id}`);

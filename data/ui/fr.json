@@ -427,6 +427,7 @@
   "regionView.placeCut": [" près de ", " aux environs de ", " au nord de ", " à l’ouest de ", " à l’est de ", " au sud de ", " et ", " entre ", " à côté de "],
   "regionView.placePrefix": ["au nord de ", "à l’ouest de ", "à l’est de ", "au sud de ", "près de ", "aux environs de "],
   "regionView.legend": "Anneau en pointillé : lieu approximatif",
+  "regionView.groundSource": "Source :",
   "regionView.pileApprox": ["dont {n} au lieu approximatif", "dont {n} au lieu approximatif"],
   "regionView.pileApproxPlace": "Lieu approximatif : {place}",
   "regionView.fanOpen": ["Déployé : {name}, {n} événement", "Déployé : {name}, {n} événements"],

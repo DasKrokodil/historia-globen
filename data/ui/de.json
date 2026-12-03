@@ -427,6 +427,7 @@
   "regionView.placeCut": [" nahe ", " bei ", " außerhalb ", " nördlich von ", " westlich von ", " östlich von ", " südlich von ", " und ", " zwischen "],
   "regionView.placePrefix": ["nördlich von ", "westlich von ", "östlich von ", "südlich von ", "nahe ", "bei "],
   "regionView.legend": "Gestrichelter Ring: ungefährer Ort",
+  "regionView.groundSource": "Quelle:",
   "regionView.pileApprox": ["davon {n} mit ungefährem Ort", "davon {n} mit ungefährem Ort"],
   "regionView.pileApproxPlace": "Ungefährer Ort: {place}",
   "regionView.fanOpen": ["{name} aufgefächert, {n} Ereignis", "{name} aufgefächert, {n} Ereignisse"],

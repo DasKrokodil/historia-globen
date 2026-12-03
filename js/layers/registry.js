@@ -22,6 +22,8 @@
 //               view = { region: true, unit }, där unit är bildpunkter per skärmpixel
 //               I Platt kartas skarpa karta vid inzoomning (#2572) ritas alla lager, med view = { sharp: true, unit }; ett lager som
 //               inte bryr sig om view ritas som på 4096-bilden, bara i högre upplösning
+//   ground      sant för en kartbotten i platsens karta (kind "grund" i data/bildlager.json, #2702); controllers/ground.js ger den
+//               platsens ruta när platsens karta öppnas och null när den stängs
 //   fade        { name, own(focus) }: lagret dämpas i fokusläget när det inte hör till det man följer (#235)
 //   legend(s)   del av teckenförklaringen, till exempel { items } eller { war }; delarna slås ihop
 //   markers(s)  uppdaterar lagrets 3D-markörer när det är känt vilka lager som är dämpade
@@ -39,6 +41,7 @@ import { outsideCoverage } from '../layer-coverage.js';
 
 /** Ritordningen nedifrån och upp. Luckorna gör att ett nytt lager kan läggas in mellan två andra. */
 export const Z = {
+  ground: -10,    // kartbotten i platsens karta (kind "grund" i data/bildlager.json, #2702): direkt på grundkartan, under alla lager
   paper: 0,       // upptäcktsvyns papperskarta (#101)
   images: 5,      // tidsstyrda rasterbilder, till exempel nattljus (#54)
   areas: 10,      // riken

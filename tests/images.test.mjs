@@ -14,7 +14,7 @@ const fakeCtx = () => { const calls = []; return { calls, save() {}, restore() {
 
 test('bara rader med kind lager och rasterskivor som inte är utkast visas', () => {
   const rows = imageRows(example);
-  assert.deepEqual(rows.map(r => r.id), ['exempel-kallkarta'], 'kind grund läses inte förrän version 8');
+  assert.deepEqual(rows.map(r => r.id), ['exempel-kallkarta'], 'kind grund är kartbotten för platsens karta (#2702), inte ett bildlager');
   assert.deepEqual(rows[0].slices.map(s => s.id), ['exempel-utsnitt'], 'vektor (och utkast) hoppas över');
   const drafts = { layers: [{ id: 'x', kind: 'lager', slices: [slice({ review: 'draft' })] }] };
   assert.deepEqual(imageRows(drafts), [], 'en rad med bara utkast får ingen rad i Lager');
