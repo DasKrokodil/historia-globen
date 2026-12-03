@@ -52,6 +52,7 @@ js/layers/lines.js    linjelager: vägar och resor som ritas fram över tiden (#
 js/layers/images.js   bildlager: tidsstyrda rasterbilder ur data/bildlager.json på kartans lagerbild (#54, #1325)
 js/layers/discovery.js upptäcktsvyn: gammal kartstil, havsmonster och dimma som resorna lyfter (#101)
 js/layers/spread.js   människans spridning: antagna områden och vågor i förhistorien som tolkningar (#1094)
+js/layers/moments.js  ögonblick: ringen som spelas på lagerbilden vid en händelse och den stilla markeringen efteråt, på globen och i Platt vy (#2605)
 js/ui/clusters.js     klustring av händelser som ligger nära varandra
 js/ui/focusmenu.js    fokusmenyn: välj ett krig, rike eller en religion att följa
 js/ui/help.js         kort hjälp i tre steg för nya besökare (knappen Hjälp)
@@ -124,6 +125,7 @@ data/ortnamn/         ortnamn för regionvyn (#1643): en fil per plats med orter
 data/vatten.json      sjöar och floder för platsens karta (#2699): Natural Earth 1:10m, public domain, banor i bildrymden 4096 × 2048; laddas först när platsens karta öppnas; skrivs av tools/vatten.py, redigeras inte för hand
 data/spridning.json   människans spridning: områden och vågor med platser ur händelser och Wikidata (#1094)
 data/rymd.json        platser på andra himlakroppar (händelse, punkt på månen, källor) och månkartan, schema i schemas/rymd.schema.json (#1527)
+data/moments.json     ögonblick (händelse, typ pulse, längd, replay), inga fakta eller texter, schema i schemas/moments.schema.json (#2605)
 data/vyer.json        grupperna och de förinställda vyerna i Lager (#357)
 data/ui/              gränssnittets texter: sprak.json (språken, vem som översatte och granskade) och en fil per språk (#63)
 data/religions.json   religioner som områden (statsreligion per rike ur Cliopatria) och faktarutor

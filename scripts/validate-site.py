@@ -183,6 +183,28 @@ def watch_problems(event_id, watch, channel_ids):
     return found
 
 
+def perspective_problems(event, src_ids):
+    """Perspektiv (#558, #2609): bara på krig, varje källa finns, och start ligger inte efter end."""
+    perspectives = event.get('perspectives')
+    if not isinstance(perspectives, list):
+        return []
+    found = []
+    eid = event.get('id', '?')
+    if event.get('kind') != 'war':
+        found.append(f"data/events.json ({eid}): perspectives finns bara på krig (kind war)")
+    for index, p in enumerate(perspectives):
+        if not isinstance(p, dict):
+            continue  # JSON Schema ger ett tydligare formfel.
+        where = f"data/events.json ({eid}, perspectives[{index}])"
+        for s in p.get('sources') or []:
+            if isinstance(s, str) and s not in src_ids:
+                found.append(f"{where}: källan {s} finns inte i sources.json")
+        start, end = p.get('start'), p.get('end')
+        if isinstance(start, int) and isinstance(end, int) and start > end:
+            found.append(f"{where}: start ({start}) ligger efter end ({end})")
+    return found
+
+
 def load_schema(name):
     path = ROOT / 'schemas' / name
     try:
@@ -262,7 +284,7 @@ for f in sorted(set(graph) - seen):
     err(f'{f} importeras inte från js/main.js (onödig fil i dist/, eller saknas importen?)')
 
 # 6. Datafiler som laddas med getJSON('…'). Valfria filer (sidan klarar sig utan dem) får saknas: data/rymd.json (#1527)
-OPTIONAL_DATA = {'data/rymd.json'}
+OPTIONAL_DATA = {'data/rymd.json', 'data/moments.json'}
 for p in sorted(DIST.rglob('*.js')):
     for path in re.findall(r'''getJSON\(\s*['"]([^'"]+)['"]''', p.read_text(encoding='utf-8')):
         if path in OPTIONAL_DATA and not (DIST / path).exists():
@@ -376,6 +398,8 @@ for e in events['events']:
         err(f"data/events.json ({e['id']}): scope \"wide\" kräver locationPrecision region eller country (markören visar bara var området finns)")
     for problem in watch_problems(e['id'], e.get('watch'), watch_channel_ids):
         err(problem)
+    for problem in perspective_problems(e, src_ids):
+        err(problem)
     for s in e.get('sources', []) + (e.get('story') or {}).get('sources', []):
         if s not in src_ids:
             err(f"data/events.json ({e['id']}): källan {s} finns inte i sources.json")
@@ -464,6 +488,20 @@ if space:
             err(f'data/rymd.json ({iid}): coord ska vara [längd, bredd] inom −180–180 och −90–90, är {c!r}')
         if item.get('review') == 'two-sources' and len(set(item.get('coordSources', []))) < 2:
             err(f'data/rymd.json ({iid}): two-sources kräver minst två källor i coordSources')
+# Ögonblick (#2605): varje händelse finns i events.json och har en punkt, och en händelse har högst ett ögonblick. Schemat prövas i 8b.
+moments = load('data/moments.json') if (DIST / 'data/moments.json').is_file() else None  # valfri: utan filen finns ingen knapp Spela ögonblick
+if moments:
+    seen_moments = set()
+    events_by_id = {e.get('id'): e for e in events['events']}
+    for m in moments.get('moments', []):
+        mid = m.get('event')
+        if mid in seen_moments:
+            err(f'data/moments.json: händelsen {mid} har flera ögonblick')
+        seen_moments.add(mid)
+        if mid not in ev_ids:
+            err(f'data/moments.json: händelsen {mid} finns inte i events.json')
+        elif not isinstance((events_by_id.get(mid) or {}).get('location', {}).get('coordinates'), list):
+            err(f'data/moments.json: händelsen {mid} saknar punkt (location) att rita ögonblicket på')
 funfacts = load('data/funfacts.json') or {'funfacts': []}
 for f in funfacts['funfacts']:
     for i in f.get('events', []):
@@ -542,6 +580,8 @@ validate_schema_file('data/funfacts.json', funfacts, 'funfact.schema.json')
 validate_schema_file('data/nytt.json', load('data/nytt.json'), 'nytt.schema.json')
 if space:
     validate_schema_file('data/rymd.json', space, 'rymd.schema.json')  # rymden (#1527)
+if moments:
+    validate_schema_file('data/moments.json', moments, 'moments.schema.json')  # ögonblick (#2605)
 validate_schema_file('data/turer/index.json', tours_index or {}, 'tours-index.schema.json')
 for path, tour in tours:
     validate_schema_file(path, tour, 'tour.schema.json')

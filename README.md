@@ -82,6 +82,7 @@ js/layers/area-transition.js  mjuk övergång när ett rike byter period, delas 
 js/layers/borders.js  lager: dagens landsgränser (av som standard)
 js/layers/places.js   lager: konturen av platsen man följer i Fokus (#579) och de prickade konturerna runt platser med kort när man har zoomat in (#1161)
 js/layers/spread.js   lager: människans spridning, antagna områden och vågor i förhistorien (#1094)
+js/layers/moments.js  lager: ögonblick, en ring som spelas på kartan vid en händelse när man trycker Spela ögonblick (#2605)
 js/area-kind.js      områden som inte är en stat (stadsstäder och kulturer, `areaKind` på en grupp i data/empires/index.json): typordet som visas i stället för "rike" (#1300)
 js/area-lookup.js    punkt mot rike med marginal: vilket rike eller religionsområde en punkt ligger i, annars det närmaste inom 0,05 grader (#1524), delas med testerna
 js/place-geo.js       vilka händelser som ligger inom en plats gräns, platsen under en punkt vid tryck och gränsrutan för inramning i Platt vy, delas med testerna (#579, #1161)
@@ -208,6 +209,7 @@ data/ortnamn-komplettering.json orter som Natural Earth saknar, med namn och pun
 data/upptackt.json    upptäcktsvyn: perspektivraden, den åldrade kartstilen, dimmans täckning och korridorens bredd, dekorationernas platser
 data/spridning.json   människans spridning: antagna områden och vågor som tolkningar av källorna (#1094)
 data/rymd.json        platser på andra himlakroppar: Apollo 11:s landningsplats på månen och månkartan (#1527)
+data/moments.json     ögonblick: tre händelser (Giza, Xi'an, Kennedy Space Center) som har ett kort sken på kartan, utan egna fakta eller texter (#2605)
 data/upptackt-europa.json Europa som hemregion i upptäcktsvyn, lyft från början (#872); byggs med tools/europa_dimma.py ur Natural Earth
 data/vyer.json        grupperna och de förinställda vyerna i Lager (#357)
 data/ui/              gränssnittets texter: sprak.json och en fil per språk (#63)
@@ -377,6 +379,8 @@ För Kinas landskort bygger de nya händelserna och kortets not om omstridda fr�
 För Indiens landskort bygger de nya händelserna och kortets not om omstridda gränser på engelska Wikipedia (CC BY-SA 4.0), med egna korta sammanfattningar och inga kopierade texter. Polioförklaringen 2014 kontrollerades också mot [WHO:s pressmeddelande](https://www.who.int/southeastasia/news/detail/27-03-2014-who-south-east-asia-region-certified-polio-free) (CC BY-NC-SA 3.0 IGO, bara länkat). Konturen kommer ur Natural Earth (public domain) och rikesperioderna ur Cliopatria (CC BY 4.0).
 
 För Bulgariens landskort kommer uppgifterna om skolan i Gabrovo och grundlagen i Tarnovo från [Library of Congress](https://www.loc.gov/item/93010955/) (public domain). Övriga nya händelser och ortpunkter bygger på Wikidata (CC0), GeoNames och Europeiska kommissionen (CC BY 4.0).
+
+För Rumäniens landskort kommer den arkeologiska dateringen av boplatsen vid Cârcea från [Hervella m.fl.](https://doi.org/10.1371/journal.pone.0128810) (CC BY 4.0). Övriga händelser och ortpunkter bygger på Wikidata (CC0), GeoNames, Europeiska unionen och Europeiska kommissionen (CC BY 4.0).
 
 För Albaniens landskort kommer dateringen av träpålen vid Lin 3 från [Yermokhin m.fl.](https://doi.org/10.1016/j.dendro.2025.126295) (CC BY 4.0). Uppgifterna om den grekiskspråkiga tidningen Llaiko Vima kommer från [Olieta Polo](https://eujournal.org/index.php/esj/article/view/2496) (CC BY 4.0). Övriga händelser och ortpunkter bygger på Library of Congress (public domain), Wikidata (CC0), GeoNames och Europeiska kommissionen (CC BY 4.0).
 

@@ -1843,6 +1843,13 @@ details.used-by summary:hover { color: var(--parchment); }
 /* Knappen Visa på månen i faktarutan (js/ui/panel.js): minst 44 px, en liten skära framför texten */
 .detail .moon-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 10px 0 2px; }
 .moon-btn-icon { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset -4px 0 0 0 var(--parchment); flex: none; }
+/* Rad för knapparna under faktarutans text (#2605): Spela ögonblick och Visa på månen ligger bredvid varandra och bryts till en ny rad
+   i smal ruta, med luft mellan, så att de aldrig krockar (apollo-11 har båda) */
+.detail .detail-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 10px 0 2px; }
+.detail .detail-chips .moon-btn, .detail .detail-chips .moment-btn { margin: 0; }
+.detail .moment-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.detail .moment-btn[aria-disabled="true"] { opacity: 0.7; cursor: default; }
+.moment-btn-icon { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--brass); background: radial-gradient(circle, var(--brass) 0 2px, transparent 3px); flex: none; }
 /* Dialogen (js/ui/moon.js): ett ark som Om källorna, med bandet överst och Tillbaka till jorden underst. Ingen flygning eller zoom
    mellan kloten, bara en kort toning, som stängs av vid prefers-reduced-motion och Lugn rörelse (.calm). */
 .moon-sheet:not([hidden]) { animation: moon-fade .28s ease-out; }

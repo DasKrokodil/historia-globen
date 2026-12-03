@@ -58,6 +58,22 @@ def decode(topo):
     return arcs
 
 
+def krim_till_ukraina(topo):
+    """Följ kartbeslutets fall 1 även för landskorten och deras grannar (#1843).
+    I world-atlas 2.0.2 består halvön av den gemensamma landbågen (282 baklänges)
+    och kustbågen (639). Ersätt landbågen med kusten i Ukrainas ytterring.
+    """
+    lander = topo['objects']['countries']['geometries']
+    ukraina = next(g for g in lander if g.get('id') == '804')
+    ryssland = next(g for g in lander if g.get('id') == '643')
+    fastlandet = ukraina['arcs'][0][0]
+    halvon = [[~282, 639]]
+    if fastlandet.count(282) != 1 or halvon not in ryssland['arcs']:
+        raise ValueError('Kontrollera Krims kust och landgräns i world-atlas')
+    fastlandet[fastlandet.index(282)] = 639
+    ryssland['arcs'].remove(halvon)
+
+
 def serbien_donau(arcs):
     """Donausträckan mot Kroatien enligt beslutet i #1836. Övriga gränser följer Natural Earth.
     I world-atlas 2.0.2 går den gemensamma bågen 488 från Bosnien till Ungern, förbi Ilok vid punkt 18.
@@ -448,6 +464,7 @@ def main():
         sys.exit(f"--plats: okänd plats {', '.join(sorted(only - {p['id'] for p in doc['places']}))}")
     with urllib.request.urlopen(URL, timeout=60) as r:
         topo = json.load(r)
+    krim_till_ukraina(topo)
     arcs = decode(topo)
     olivenza_grans(arcs)
     countries = load_countries(topo, arcs)
