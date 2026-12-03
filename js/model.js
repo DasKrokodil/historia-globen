@@ -857,6 +857,17 @@ export function loadSpace() {
     .then(doc => (DATA.space = doc));
   return spacePromise;
 }
+/**
+ * Ögonblick (data/moments.json, #2605): händelser som har ett kort sken på kartan som besökaren själv startar. Filen är liten
+ * och laddas efter starten. Saknas den eller går den inte att läsa finns inga ögonblick och ingen knapp ({ moments: [] }).
+ */
+let momentsPromise = null;
+export function loadMoments() {
+  momentsPromise ??= getJSON('data/moments.json').catch(err => { console.warn(err.message); return { moments: [] }; })
+    .then(doc => (DATA.moments = doc));
+  return momentsPromise;
+}
+
 /** Händelsens post för en himlakropp (#1527), eller null. Bara poster som inte är utkast visas, som för händelserna. */
 export function spaceFor(eventId, body = 'moon') {
   const item = DATA.space?.items?.find(x => x.eventId === eventId && x.body === body);

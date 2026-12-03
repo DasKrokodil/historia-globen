@@ -721,6 +721,19 @@ Rymden, etapp 1 ([beslut 2026-11-14](beslut/2026-11-14-rymden-forsta-steget.md))
 - `scripts/validate-site.py` kontrollerar schemat, att händelsen, källorna och kartfilen finns, att `id` är unika, att `coord` ligger inom kartan och att `two-sources` har två källor i `coordSources`. `scripts/build-site.sh` kopierar filen och kartbilden. `tools/oversattning.py` räknar texterna.
 - I tillståndet och adressen är himlakroppen reserverad (`body` och `b`), men skrivs inte i etapp 1; se docs/arkitektur.md, Tillståndet i adressen.
 
+## `moments.json`: ögonblick (#454, #2605)
+
+Ögonblick ([beslut 2026-12-03](beslut/2026-12-03-ogonblick-pulse.md)): några händelser har ett kort sken på kartan som besökaren själv startar med knappen **Spela ögonblick** i faktarutan. Kopplingen ligger i den här filen och inte som fält på händelsen, som `rymd.json`. Filen innehåller **inga fakta och inga texter**: plats och årtal kommer ur händelsen i `events.json`, knapptexterna ur `data/ui/<språk>.json` (`moment.*`, `layer.moments`, `layer.momentsNote`). Tas filen bort försvinner knappen och ringen, och bygget fungerar som förut (valfri fil). Schema: `schemas/moments.schema.json`.
+
+- `schema`: `historia-globen/moments@1`. `notes`: en text om vad filen är.
+- `moments[]`, en post per händelse (högst en):
+  - `event`: händelsens id i `events.json`; händelsen ska ha en punkt (`location`) att rita på.
+  - `type`: `pulse` (ringar som sprider sig från platsen och en stilla ring efteråt). `reveal` och `portrait` finns inte än.
+  - `duration`: hur länge ringen spelas, i millisekunder (500–4000). Efter tiden står en stilla markering kvar.
+  - `replay`: om ögonblicket går att spela om (knappen heter då Spela om ögonblicket i stället för att vara inaktiv).
+- Prototypens tre händelser, från tre världsdelar: `cheopspyramiden` (Giza, Afrika), `terrakottaarmen` (Lintong vid Xi'an, Asien) och `apollo-11` (Kennedy Space Center, Nordamerika). Apollo 11 har också Visa på månen (`rymd.json`); de två knapparna ligger bredvid varandra.
+- `scripts/validate-site.py` kontrollerar schemat, att varje `event` finns i `events.json` och har en punkt, och att en händelse bara har ett ögonblick. `scripts/build-site.sh` kopierar filen om den finns.
+
 ## `upptackt.json`: upptäcktsvyn (#101)
 
 Upptäcktsvyn slås på i Lager. Filen styr allt den visar (ritas av `js/layers/discovery.js`):

@@ -53,6 +53,7 @@ export const Z = {
   routes: 50,     // vägar och resor (#38)
   wars: 60,       // krigsområden (#27)
   events: 70,     // händelsernas sken
+  moments: 80,    // ögonblick: ringen som spelas vid en händelse och den stilla markeringen efteråt (#2605)
 };
 
 /** Hur starkt ett dämpat lager ritas (#235): religionernas fyllning blir då cirka 18 procent, rikenas cirka 11. */
