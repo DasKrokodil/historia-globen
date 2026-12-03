@@ -3,7 +3,7 @@
 # release-PR mot production använder dessutom Firefox och WebKit, liksom en pull request mot main med etiketten
 # alla-webbläsare (#702), så att en rättning för Firefox eller WebKit kan provas före releasen. Etiketten gäller
 # från nästa push, inte i det ögonblick den sätts. Testskriptet är tests/webblasare.mjs.
-# Chromium körs i parallella jobb (#864, #1005): tung (lektion och utskrift), dator övrigt, dator länkar och intervall, dator fem språk, dator platser och förhistoriens reglage och dator fokus och kort (#1649), mobil, mobil platser, fokus och länkar (#1665) och kombinationsmatris. Jobben står i
+# Chromium körs i parallella jobb (#864, #1005): tung (lektion och utskrift), dator övrigt, dator övrigt del 2 (#2726), dator länkar och intervall, dator fem språk, dator platser och förhistoriens reglage och dator fokus och kort (#1649), mobil, mobil platser, fokus och länkar (#1665) och kombinationsmatris. Jobben står i
 # tests/jobb.json och styrs med BREDD, ENDAST och UTAN; scripts/kontrolltackning.mjs stoppar om en kontroll skulle
 # ligga i noll eller flera jobb. Firefox och WebKit körs med samma elva jobb som Chromium (#2171, beslutet
 # docs/beslut/2026-11-22-firefox-webkit-delas-2171.md); före det tog dator-omgången ensam i WebKit över 60 minuter.
