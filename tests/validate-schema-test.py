@@ -197,7 +197,32 @@ for name, watch, expected in watch_validation_cases:
     if not any(expected in problem for problem in problems):
         raise SystemExit(f'Filmtips, {name}: valideringen underkändes inte av rätt skäl: {problems}')
 
+# Perspektiv (#2609): fältet godkänns på ett krig och underkänns av rätt skäl.
+perspective_problems = helpers['perspective_problems']
+src_ids = {s['id'] for s in json.loads((ROOT / 'data' / 'sources.json').read_text(encoding='utf-8'))['sources']}
+war = copy.deepcopy(next(e for e in event_doc['events'] if e.get('kind') == 'war'))
+known = war['sources'][0]
+war['perspectives'] = [{'side': {'sv': 'Exempelsidan'}, 'title': {'sv': 'Exempelkriget'}, 'start': war['start'], 'end': war['end'],
+                        'sources': [known]}]
+if schema_errors({'schema': event_doc['schema'], 'events': [war]}, event_schema) or perspective_problems(war, src_ids):
+    raise SystemExit('Ett giltigt perspektiv ska godkännas av schemat och valideringen.')
+not_war = copy.deepcopy(next(e for e in event_doc['events'] if e.get('kind') != 'war'))
+not_war['perspectives'] = copy.deepcopy(war['perspectives'])
+bad_source = copy.deepcopy(war); bad_source['perspectives'][0]['sources'] = ['finns-inte']
+reversed_years = copy.deepcopy(war); reversed_years['perspectives'][0].update(start=2000, end=1900)
+no_title = copy.deepcopy(war); del no_title['perspectives'][0]['title']
+perspective_cases = [
+    ('inte krig', perspective_problems(not_war, src_ids), 'perspectives finns bara på krig'),
+    ('okänd källa', perspective_problems(bad_source, src_ids), 'källan finns-inte finns inte i sources.json'),
+    ('omvända år', perspective_problems(reversed_years, src_ids), 'start (2000) ligger efter end (1900)'),
+    ('saknad title', schema_errors({'schema': event_doc['schema'], 'events': [no_title]}, event_schema), "obligatoriska fältet 'title' saknas"),
+]
+for name, problems, expected in perspective_cases:
+    if not any(expected in problem for problem in problems):
+        raise SystemExit(f'Perspektiv, {name}: underkändes inte av rätt skäl: {problems}')
+
 print(f'validate-schema-test: ok (saknad title och ogiltig evidence underkänns; ruttens mode ship godkänns och okänt värde underkänns; '
       f'bildlagrets exempel godkänns och {len(cases)} avsiktliga fel underkänns; '
       f'{len(ortnamn_cases())} fel i ortnamnen underkänns; giltiga filmtips godkänns och '
-      f'{len(watch_cases) + len(watch_validation_cases)} filmtipsfel underkänns)')
+      f'{len(watch_cases) + len(watch_validation_cases)} filmtipsfel underkänns; ett perspektiv godkänns och '
+      f'{len(perspective_cases)} perspektivfel underkänns)')
