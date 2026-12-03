@@ -3326,7 +3326,7 @@ async function run(browser, vp) {
       if (card.exit !== 'Sluta följa platsen' || !card.exitIsLink) throw new Error(`utgången är "${card.exit}" (länk: ${card.exitIsLink})`);
       if (!card.order || card.eventsOpen) throw new Error(`ordningen är inte knapp, händelselista, Om kartan och källor, Sluta följa (listan öppen: ${card.eventsOpen})`);
       if (card.aboutOpen || card.aboutNotes !== 3 || card.notesOutside !== 0) throw new Error(`Om kartan och källor: öppen ${card.aboutOpen}, ${card.aboutNotes} anteckningar i raden, ${card.notesOutside} utanför`);
-      if (card.sample !== 'Det är ett urval, inte en heltäckande historia.') throw new Error('urvalsraden ligger inte direkt i landskortet');
+      if (card.sample !== 'Du ser ett urval av händelser inom dagens gränser, även från tiden innan staten fanns.') throw new Error('urvalsraden ligger inte direkt i landskortet');
       if (!/Wikimedia Commons/.test(card.credit)) throw new Error(`flaggans källa ligger inte i raden: "${card.credit}"`);
       if (card.facts !== 'Om platsen') throw new Error(`fokusknappen heter "${card.facts}"`);
       // #1977: flaggan är liten (cirka 24 px) och står på namnets rad, och knappen syns i kortets första skärm (i mobil i det halva arket, ovanför fokusraden).
