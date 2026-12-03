@@ -1943,7 +1943,9 @@ async function run(browser, vp) {
   }
 
   await check('en guidad tur går att spela steg för steg och återställer lagren (#47)', async () => {
-    const layersOn = () => page.evaluate(() => [...document.querySelectorAll('#layer-menu input[data-layer]')].filter(i => i.checked).map(i => i.dataset.layer).sort().join(','));
+    // Raderna i gruppen Mina lager (data-group="settings", till exempel Ögonblick #2605 och Behåll mina lager) är inställningar som en tur inte styr
+    // (registry.viewLayers), så de räknas inte med: bara lagren som turens steg slår på och av (#2755)
+    const layersOn = () => page.evaluate(() => [...document.querySelectorAll('#layer-menu input[data-layer]')].filter(i => i.checked && !i.closest('[data-group="settings"]')).map(i => i.dataset.layer).sort().join(','));
     const before = await layersOn();
     await clickView('#btn-tour');
     await visible('#tour-menu');
@@ -3895,7 +3897,8 @@ async function run(browser, vp) {
         const label = (await button.textContent()).trim();
         if (!label || /^detail\./.test(label)) throw new Error(`${lang}: knappen saknar översatt text: "${label}"`);
         const title = (await lp.textContent('#detail h3')).trim();
-        const summary = (await lp.locator('#detail > p').allTextContents()).join(' ').replace(/\s+/g, ' ').trim();
+        // Ögonblickets ledtråd (p[data-moment-hint], dold tills ögonblicket spelats, #2605) hör inte till sammanfattningen och läses inte upp
+        const summary = (await lp.locator('#detail > p:not([data-moment-hint])').allTextContents()).join(' ').replace(/\s+/g, ' ').trim();
         if (!summary) throw new Error(`${lang}: händelsens sammanfattning saknas`);
         if ((await lp.evaluate(() => window.__hgSpeechTest.calls.spoken.length)) !== 0) throw new Error(`${lang}: uppläsningen startade automatiskt`);
 
@@ -5269,6 +5272,9 @@ async function run(browser, vp) {
           const map = window.__empireAreaTest.flatMap, p = map._toScreen(point.lat, point.lon), r = map.canvas.getBoundingClientRect();
           return { x: r.left + p.x, y: r.top + p.y };
         }, ll);
+        // Platsen centreras på samma skärmpunkt varje varv, så musen står redan där: Chromium skickar då ingen pointermove (bara pointerleave och
+        // pointerenter när kartan ritas om) och hovringen räknas aldrig om. Flytta därför bort pekaren först, som en besökare gör (#2755).
+        await tp.mouse.move(hover.x + 40, hover.y + 40);
         await tp.mouse.move(hover.x, hover.y);
         await tp.waitForFunction(() => document.getElementById('flat-canvas').classList.contains('on-empire'), null, { timeout: T.step });
         if (year === 1000) {
