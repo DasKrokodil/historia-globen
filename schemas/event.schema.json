@@ -60,6 +60,7 @@
             }
           },
           "watch": { "type": "array", "maxItems": 2, "items": { "$ref": "#/$defs/watchVideo" } },
+          "perspectives": { "description": "Valfritt (#558, #2609): samma krig sett från olika sidor, bara på krig (kind war). Namn och periodisering per sida med egen källa; inga anspråk eller tolkningar och inga förskjutna fakta. Visas inte förrän #2610.", "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/perspective" } },
           "review": { "type": "string", "enum": ["draft", "source-checked", "two-sources"] },
           "lasting": { "description": "Valfritt (#1311): true när händelsen är ett långt tillstånd (något som pågick, till exempel ett rike eller en kultur), inte något som hände. Sätts med källa, i omgångar.", "type": "boolean", "const": true }
         }
@@ -67,6 +68,18 @@
     }
   },
   "$defs": {
+    "perspective": {
+      "type": "object",
+      "required": ["side", "title", "sources"],
+      "properties": {
+        "side": { "type": "object", "required": ["sv"], "properties": { "sv": { "type": "string", "pattern": ".+" } } },
+        "title": { "type": "object", "required": ["sv"], "properties": { "sv": { "type": "string", "pattern": ".+" } } },
+        "start": { "type": "integer" },
+        "end": { "type": "integer" },
+        "note": { "type": "object", "required": ["sv"], "properties": { "sv": { "type": "string", "pattern": ".+" } } },
+        "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": ".+" } }
+      }
+    },
     "takeaway": {
       "type": "object",
       "required": ["status", "text", "sources"],
