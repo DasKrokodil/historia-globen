@@ -599,7 +599,6 @@
   "detail.beforeScale": "El acontecimiento comienza antes del inicio de la línea de tiempo ({year}), por lo que el control no puede mostrar su primer año.",
   "detail.yearsAgo": "Años atrás y a. C.: «hace … años» se cuenta desde hoy (redondeado a miles) y la fecha se cuenta desde el año 1. Por eso {year} equivale a ≈ hace {n} años.",
   "detail.yearsAgoShort": "≈ hace {n} años",
-  "detail.yearsAgoInfo": "Explicar años atrás y a. C.",
   "detail.evidence.ref": "Fuente {n}",
   "detail.evidence.date": "Fecha",
   "detail.evidence.text": "Texto",

@@ -1223,7 +1223,7 @@ export class Panel {
     const unc = uncertaintyRow(e, this.uncertainty, evidence.marker('uncertainty'));
     // Datumraden i två rader (#1792): rad 1 är datumet med en enda markering för det osäkra (och hur länge sedan, för djup tid), rad 2 platsen
     // (kort, klippt till två rader i CSS) och kategorin. Hela platstexten, skalnoten och Historisk osäkerhet ligger i raden Källor och osäkerhet.
-    // "≈ 42 000 år sedan" räknas ur årtalet (i dag minus årtalet, avrundat till tusental), som reglagets text; (i) förklarar f.Kr. mot år sedan (#1979)
+    // "≈ 42 000 år sedan" räknas ur årtalet (i dag minus årtalet, avrundat till tusental), som reglagets text. Förklaringen av f.Kr. mot år sedan står som vanlig text i Källor och osäkerhet, inte som eget (i) (#2772, skiss A i #2158)
     // Med öppen start (edtf "../", som neandertalarna) är startåret bara tidslinjens kant och inte källans: då räknas
     // "år sedan" ur slutåret, samma år som datumraden visar ("till cirka 37 000 f.Kr."), #2156
     const agoYear = (e.edtf ?? '').startsWith('../') ? e.end : e.start;
@@ -1236,8 +1236,7 @@ export class Panel {
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
       <h3${langAttr(e.title)}>${esc(t(e.title))}</h3>
-      <div class="meta meta-when">${esc(formatEventTime(e))}${evidence.marker('date')}${mark}${ago ? ` · <span class="meta-ago">${esc(ago)}</span><button type="button" class="review-info ago-info" data-ago-info aria-expanded="false" aria-controls="detail-ago-help" aria-label="${esc(ui('detail.yearsAgoInfo'))}" title="${esc(ui('detail.yearsAgoInfo'))}">i</button>` : ''}</div>
-      ${ago ? `<p class="scale-note" id="detail-ago-help" hidden>${esc(ui('detail.yearsAgo', { year: formatYear(agoYear), n: agoN }))}</p>` : ''}
+      <div class="meta meta-when">${esc(formatEventTime(e))}${evidence.marker('date')}${mark}${ago ? ` · <span class="meta-ago">${esc(ago)}</span>` : ''}</div>
       <div class="meta meta-where"><span class="meta-place">${esc(placeText)}</span>${evidence.marker('location')} · ${esc(t(CAT[e.category]?.name))}</div>
       ${tagMarks(e, this.tags)}
       ${this.onShowPlace ? `<button type="button" class="place-row" data-show-place aria-label="${esc(ui('detail.showPlaceLabel', { place: t(e.place) }))}"><span class="place-pin" aria-hidden="true"></span><span class="place-go">${esc(ui('detail.showPlace'))}</span></button>` : ''}
@@ -1262,6 +1261,7 @@ export class Panel {
       <details class="detail-about"${aboutOpen ? ' open' : ''}><summary>${esc(String(ui('detail.aboutData')[srcs.length === 1 ? 0 : 1]).replace('{n}', srcs.length))} · ${esc(reviewLabel(e.review, 'Händelsen'))}</summary>
         ${unc}
         ${placeLong ? `<p class="detail-place-full"><b>${esc(ui('place.label'))}:</b> ${esc(placeText)}</p>` : ''}
+        ${ago ? `<p class="scale-note ago-explain" id="detail-ago-help">${esc(ui('detail.yearsAgo', { year: formatYear(agoYear), n: agoN }))}</p>` : ''}
         ${beforeTimelineStart(e) ? `<p class="scale-note">${esc(ui('detail.beforeScale', { year: formatYear(MIN_YEAR) }))}</p>` : ''}
         ${evidence.sources || srcLine(srcs, pending)}
         ${pending ? '' : howWeKnowRow(srcs, e.review, sourcesDisagree(e), this.howTour?.())}
@@ -1291,9 +1291,6 @@ export class Panel {
       const h = this.huntFor?.(e);
       if (h) { ev.currentTarget.textContent = h.label; ev.currentTarget.disabled = h.disabled; }
     });
-    // (i) efter "≈ N år sedan" fäller ut förklaringen av f.Kr. mot år sedan (#1979)
-    const agoBtn = this.detail.querySelector('[data-ago-info]'), agoHelp = this.detail.querySelector('#detail-ago-help');
-    agoBtn?.addEventListener('click', () => { agoHelp.hidden = !agoHelp.hidden; agoBtn.setAttribute('aria-expanded', String(!agoHelp.hidden)); });
     // Markeringen i datumraden visar förklaringen och flyttar fokus dit (#606)
     this.detail.querySelector('[data-unc-mark]')?.addEventListener('click', () => {
       this.detail.querySelector('details.detail-about')?.setAttribute('open', ''); // raden ligger i Källor och osäkerhet (#1792)

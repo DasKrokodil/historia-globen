@@ -365,7 +365,6 @@
   "detail.beforeScale": "Händelsen börjar före tidslinjens början ({year}), så reglaget kan inte visa dess första år.",
   "detail.yearsAgo": "Skillnaden mellan år sedan och f.Kr.: ”år sedan” räknas från i dag (avrundat till tusental) och årtalet räknas från år 1. {year} är därför ≈ {n} år sedan.",
   "detail.yearsAgoShort": "≈ {n} år sedan",
-  "detail.yearsAgoInfo": "Förklara år sedan och f.Kr.",
   "detail.evidence.ref": "Källa {n}",
   "detail.evidence.date": "Datum",
   "detail.evidence.text": "Text",

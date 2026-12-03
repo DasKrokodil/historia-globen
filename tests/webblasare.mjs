@@ -3983,7 +3983,7 @@ async function run(browser, vp) {
         if (await marks.count() !== 1) throw new Error(`${lang}: datumraden har ${await marks.count()} märken för osäkerhet, väntade ett`);
         // Märket är ett (i) med namn; ordet "osäkert" står inte i datumraden, och det ungefärliga uttrycks högst en gång (i datumet självt)
         if (!norm(await marks.first().getAttribute('aria-label'))) throw new Error(`${lang}: märket för osäkerhet saknar namn`);
-        const whenText = norm(await lp.locator('#detail .meta-when').evaluate(el => { const c = el.cloneNode(true); c.querySelectorAll('[data-ago-info], [data-unc-mark]').forEach(b => b.remove()); return c.textContent; }));
+        const whenText = norm(await lp.locator('#detail .meta-when').evaluate(el => { const c = el.cloneNode(true); c.querySelectorAll('[data-unc-mark]').forEach(b => b.remove()); return c.textContent; }));
         const unsure = { sv: /osäker/gi, en: /uncertain/gi, de: /unsicher/gi, es: /incierto/gi, fr: /incertain/gi }[lang];
         if ((whenText.match(unsure) ?? []).length) throw new Error(`${lang}: datumraden har ordet för osäkert vid sidan av märket: ${whenText}`);
         const approx = (whenText.replace(/\b(?:a\.\s?C\.|J\.-C\.)/g, '').match(/cirka|circa|about|approx|\bc\.|\bca\.|\bum |etwa|ungefähr|aproximad|hacia|unos |environ|vers /gi) ?? []).length;
@@ -3991,17 +3991,13 @@ async function run(browser, vp) {
         seenWhen.push(`${lang}: ${whenText}`);
         const ago = norm(await lp.locator('#detail .meta-ago').textContent());
         if (!want[lang].test(ago)) throw new Error(`${lang}: "≈ N år sedan" blev "${ago}"`);
-        // (i) förklarar f.Kr. mot år sedan: dold från början, ut- och ihopfälld, och nämner både årtalet och siffran
-        const info = lp.locator('#detail [data-ago-info]'), help = lp.locator('#detail-ago-help');
-        if (await help.isVisible()) throw new Error(`${lang}: förklaringen av år sedan syns från början`);
-        if (await info.getAttribute('aria-expanded') !== 'false') throw new Error(`${lang}: (i) saknar aria-expanded=false`);
-        await info.click();
-        if (!(await help.isVisible()) || await info.getAttribute('aria-expanded') !== 'true') throw new Error(`${lang}: (i) fäller inte ut förklaringen`);
+        // #2772: "år sedan" är vanlig text utan eget (i); förklaringen av f.Kr. mot år sedan står i Källor och osäkerhet och nämner både årtalet och siffran
+        if (await lp.locator('#detail [data-ago-info]').count()) throw new Error(`${lang}: "år sedan" har fortfarande ett eget (i)`);
+        const help = lp.locator('#detail details.detail-about #detail-ago-help');
+        if (await help.count() !== 1) throw new Error(`${lang}: förklaringen av år sedan saknas i Källor och osäkerhet`);
+        if (await lp.locator('#detail .meta-when #detail-ago-help').count()) throw new Error(`${lang}: förklaringen ligger i datumraden`);
         const helpText = norm(await help.textContent());
         if (!/40[ .,]000/.test(helpText) || !/42[ .,]000/.test(helpText) || /^detail\./.test(helpText)) throw new Error(`${lang}: förklaringen saknar årtalet (40 000 f.Kr., som i datumet) och siffran: ${helpText}`);
-        await info.click();
-        if (await help.isVisible()) throw new Error(`${lang}: (i) fäller inte ihop förklaringen`);
-        if (await lp.locator('#detail details.detail-about .scale-note').count()) throw new Error(`${lang}: gamla anteckningen om år sedan ligger kvar i Källor och osäkerhet`);
         // Platsen på rad 2 är klippt till två rader; hela texten ligger i Källor och osäkerhet, som är hopfälld med antal källor och status
         if (await lp.locator('#detail .meta-place').evaluate(el => getComputedStyle(el).webkitLineClamp) !== '2') throw new Error(`${lang}: platsen är inte klippt till två rader`);
         if (await about.evaluate(d => d.open)) throw new Error(`${lang}: Källor och osäkerhet är öppen från början`);
