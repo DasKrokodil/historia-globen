@@ -48,7 +48,7 @@
           "uncertain": true,
           "places": [
             { "at": [29.9, 31.2], "name": { "sv": "Alexandria", "en": "Alexandria", "de": "Alexandria", "fr": "Alexandrie", "es": "Alejandría" } },
-            { "at": [32.8, 26.0], "name": { "sv": "Koptos (nuvarande Qift) vid Nilen", "en": "Coptos (modern Qift) on the Nile", "de": "Koptos (heute Qift) am Nil", "fr": "Coptos (actuelle Qift) sur le Nil", "es": "Coptos (actual Qift), junto al Nilo" } },
+            { "at": [32.8, 26.0], "name": { "sv": "Koptos (nuvarande Qift) vid Nilen", "en": "Coptos (modern Qift) on the Nile", "de": "Koptos (heute Qift) am Nil", "fr": "Coptos (aujourd’hui Qift) sur le Nil", "es": "Coptos (actual Qift), junto al Nilo" } },
             { "at": [34.2, 26.2], "name": { "sv": "Myos Hormos (troligen Quseir al-Qadim)", "en": "Myos Hormos (probably Quseir al-Qadim)", "de": "Myos Hormos (wahrscheinlich Quseir al-Qadim)", "fr": "Myos Hormos (probablement Quseir al-Qadim)", "es": "Myos Hormos (probablemente Quseir al-Qadim)" } }
           ],
           "sources": ["wp-indo-roman-trade", "wp-spice-trade", "wikidata"]
@@ -71,7 +71,7 @@
           "path": [[45.0, 12.7],[50.0, 14.0],[60.0, 18.0],[68.0, 20.5],[71.0, 20.4],[72.4, 21.0],[72.6, 21.6],[73.0, 21.7]],
           "uncertain": true,
           "places": [
-            { "at": [73.0, 21.7], "name": { "sv": "Barygaza (nuvarande Bharuch)", "en": "Barygaza (modern Bharuch)", "de": "Barygaza (heute Bharuch)", "fr": "Barygaza (actuelle Bharuch)", "es": "Barygaza (actual Bharuch)" } }
+            { "at": [73.0, 21.7], "name": { "sv": "Barygaza (nuvarande Bharuch)", "en": "Barygaza (modern Bharuch)", "de": "Barygaza (heute Bharuch)", "fr": "Barygaza (aujourd’hui Bharuch)", "es": "Barygaza (actual Bharuch)" } }
           ],
           "sources": ["wp-indo-roman-trade", "wikidata"]
         }
@@ -284,7 +284,7 @@
         "text": {
           "sv": "Linjen visar den vanliga utresan, den inre vägen genom Moçambiquekanalen, och den yttre hemvägen öster om Madagaskar som alla hemvändande flottor skulle ta 1525–1579. Slutåret 1650 är slutet på den period för vilken källan räknar avresorna (1 033 fartyg från Lisabon 1497–1650); vägen runt Godahoppsudden användes sedan av holländare och engelsmän fram till Suezkanalen 1869. Portugiserna förlorade Malacka till holländarna 1641.",
           "en": "The line shows the usual outward voyage, the inner route through the Mozambique Channel, and the outer return route east of Madagascar that all returning fleets were to take in 1525–1579. The end year 1650 is the end of the period for which the source counts the departures (1,033 ships from Lisbon in 1497–1650); the route around the Cape of Good Hope was then used by the Dutch and the English until the Suez Canal in 1869. The Portuguese lost Malacca to the Dutch in 1641.",
-          "de": "Die Linie zeigt die übliche Ausreise, den inneren Weg durch die Straße von Mosambik, und den äußeren Heimweg östlich von Madagaskar, den alle heimkehrenden Flotten 1525–1579 nehmen sollten. Das Endjahr 1650 ist das Ende des Zeitraums, für den die Quelle die Abreisen zählt (1 033 Schiffe von Lissabon 1497–1650); der Weg um das Kap der Guten Hoffnung wurde danach von Holländern und Engländern bis zum Suezkanal 1869 benutzt. Die Portugiesen verloren Malakka 1641 an die Holländer.",
+          "de": "Die Linie zeigt die übliche Ausreise, den inneren Weg durch die Straße von Mosambik, und den äußeren Heimweg östlich von Madagaskar, den alle heimkehrenden Flotten 1525–1579 nehmen sollten. Das Endjahr 1650 ist das Ende des Zeitraums, für den die Quelle die Abreisen zählt (1.033 Schiffe von Lissabon 1497–1650); der Weg um das Kap der Guten Hoffnung wurde danach von Holländern und Engländern bis zum Suezkanal 1869 benutzt. Die Portugiesen verloren Malakka 1641 an die Holländer.",
           "fr": "La ligne montre l’aller habituel, la route intérieure par le canal du Mozambique, et la route extérieure de retour à l’est de Madagascar, que toutes les flottes de retour devaient prendre en 1525–1579. L’année de fin 1650 correspond à la fin de la période pour laquelle la source compte les départs (1 033 navires partis de Lisbonne en 1497–1650) ; la route par le cap de Bonne-Espérance fut ensuite utilisée par les Hollandais et les Anglais jusqu’au canal de Suez, en 1869. Les Portugais perdirent Malacca au profit des Hollandais en 1641.",
           "es": "La línea muestra el viaje de ida habitual, la ruta interior por el canal de Mozambique, y la ruta exterior de regreso al este de Madagascar, que todas las flotas de vuelta debían tomar en 1525–1579. El año final 1650 es el final del periodo para el que la fuente cuenta las salidas (1033 barcos desde Lisboa en 1497–1650); la ruta por el cabo de Buena Esperanza la usaron después holandeses e ingleses hasta el canal de Suez, en 1869. Los portugueses perdieron Malaca ante los holandeses en 1641."
         }
