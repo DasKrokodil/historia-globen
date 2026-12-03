@@ -717,8 +717,8 @@ export class FlatMap {
     // Rikesnamnen ritas inte i regionvyn (#1641): där finns inget att vika för
     // Rutorna är i kartbildens grundmått; i öst–väst gäller kartans öst–västskala kx (#2573)
     const soft = this._region ? [] : empireBlocks(this.obstacles.map(b => ({ ...b, hw: b.hw * this.kx })), (lat, lon) => this._toScreen(lat, lon, this.w), 2 * s);
-    // Pågående krig får lägga sin etikett över rikesnamn när inget annat ryms (#1022), som på globen
-    const placed = placeLabels(named, { W: this.w, H: this.h, hoverId, markers, badges, soft, priority: it => it.e.kind === 'war' && it.u?.info?.when === 'now', text: this.labelText, pxOf: e => pxOf.get(e.id) });
+    // Pågående krig och den valda händelsen får lägga sin etikett över rikesnamn när inget annat ryms (#1022, #2733), som på globen
+    const placed = placeLabels(named, { W: this.w, H: this.h, hoverId, markers, badges, soft, priority: it => it.e.id === selectedId || (it.e.kind === 'war' && it.u?.info?.when === 'now'), text: this.labelText, pxOf: e => pxOf.get(e.id) });
     for (const { e, text, x, y } of placed) {
       let el = this._labelPool.get(e.id);
       if (!el) {
