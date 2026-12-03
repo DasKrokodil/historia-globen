@@ -6759,6 +6759,73 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  // #2702: kartbotten i platsens karta (kind "grund" med bounds i data/bildlager.json, del av #1420). Den riktiga filen har ingen
+  // kartbotten än, så testet lägger till en rad i svaret på data/bildlager.json och en enfärgad testbild (genererad här, inte i repot).
+  // Raden är avslagen från början; påslagen i Lager ritas bilden i Skånes ruta under platsens linje, märkningen står i platsens ruta
+  // med källa och licens, och när platsens karta stängs släpps bilden (data-ground-held 0) och märkningen försvinner (#1421, #1521).
+  await check('kartbotten i platsens karta: en regional skiva ritas i Skåne med märkning och släpps när vyn stängs (#2702)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      const text = s => Object.fromEntries(['sv', 'en', 'de', 'es', 'fr'].map(l => [l, `${s} (${l})`]));
+      const COLOR = [200, 40, 160];
+      const png = new PNG({ width: 64, height: 32 });
+      for (let i = 0; i < png.data.length; i += 4) png.data.set([...COLOR, 255], i);
+      await tp.route(u => u.pathname.endsWith('/images/test/grund-2702.png'), r => r.fulfill({ status: 200, contentType: 'image/png', body: PNG.sync.write(png) }));
+      await tp.route(u => u.pathname.endsWith('/data/bildlager.json'), async r => {
+        const doc = await (await r.fetch()).json();
+        doc.layers.push({ id: 'test-grund', kind: 'grund', group: 'perspective', name: text('Testkarta'), note: text('Bara i testet'), label: text('Testkarta, bara i testet'),
+          slices: [{ id: 'test-grund-skane', format: 'raster', file: 'images/test/grund-2702.png', width: 64, height: 32, from: 1600, to: 1900,
+            bounds: [12, 55, 15, 57], sources: ['natural-earth'], review: 'source-checked', license: 'Testlicens' }] });
+        await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(doc) });
+      });
+      await tp.goto(`${BASE}?ny=grund2702#y=1827&f=place:skane`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#detail .place-type', { state: 'visible', timeout: T.step });
+      await openRegion(tp, 'skane');
+      await regionSettled(tp);
+      /** Testbildens färg i platsens ruta, i skärmpixlar av kartans canvas, och renderingsstatusen. */
+      const state = () => tp.evaluate(c => {
+        const canvas = document.getElementById('flat-canvas'), dpr = canvas.width / canvas.getBoundingClientRect().width, fv = document.getElementById('flat-view').dataset;
+        const [x0, y0, x1, y1] = (fv.regionBox ?? '0,0,0,0').split(',').map(v => Math.round(Number(v) * dpr));
+        const d = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+        let hit = 0, n = 0;
+        for (let y = Math.max(0, y0); y < Math.min(canvas.height, y1); y += 3) for (let x = Math.max(0, x0); x < Math.min(canvas.width, x1); x += 3) {
+          const i = (y * canvas.width + x) * 4; n++;
+          if (Math.abs(d[i] - c[0]) < 20 && Math.abs(d[i + 1] - c[1]) < 25 && Math.abs(d[i + 2] - c[2]) < 20) hit++;
+        }
+        const line = document.getElementById('flat-region-ground');
+        return { share: n ? hit / n : 0, ground: fv.ground ?? null, held: fv.groundHeld ?? null, region: fv.region ?? null,
+          line: line.hidden ? null : line.textContent, links: [...line.querySelectorAll('a')].map(a => a.href) };
+      }, COLOR);
+      const off = await state();
+      if (off.share > 0.01 || off.ground || off.line) throw new Error(`kartbottnen syns fast raden är avslagen: ${JSON.stringify(off)}`);
+      // Raden i Lager slås på medan platsens karta är öppen
+      await tp.evaluate(() => document.querySelector('#layer-menu input[data-layer="test-grund"]').click());
+      await tp.waitForFunction(() => document.getElementById('flat-view').dataset.ground === 'test-grund-skane', null, { timeout: T.step });
+      await tp.waitForFunction(() => /Natural Earth/.test(document.getElementById('flat-region-ground').textContent), null, { timeout: T.step });
+      await regionSettled(tp);
+      const on = await state();
+      // Utanför platsens gräns tonas kartan ned (#1641), så bara landet inne i Skåne har testbildens fulla färg: cirka hälften av rutan
+      if (on.share < 0.3) throw new Error(`testbilden täcker bara ${(on.share * 100).toFixed(0)} % av platsens ruta: ${JSON.stringify(on)}`);
+      if (on.held !== '1') throw new Error(`kartbottnen håller ${on.held} bilder, väntade 1`);
+      if (!/Testkarta, bara i testet \(sv\)/.test(on.line) || !/Källa:/.test(on.line) || !/Testlicens/.test(on.line)) throw new Error(`märkningen säger ${on.line}`);
+      if (!on.links.length) throw new Error('källan är ingen länk');
+      const box = await tp.evaluate(() => {
+        const r = document.getElementById('flat-region-ground').getBoundingClientRect();
+        return { w: r.width, h: r.height, right: r.right, scroll: document.documentElement.scrollWidth > innerWidth };
+      });
+      if (!(box.w > 0 && box.h > 0) || box.right > vp.width || box.scroll) throw new Error(`märkningen syns inte hel: ${JSON.stringify(box)}`);
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-kartbotten-2702.png`) });
+      // Platsens karta stängs: bilden släpps och märkningen försvinner
+      await tp.click('#flat-region-back');
+      await tp.waitForFunction(() => !document.getElementById('flat-view').dataset.region, null, { timeout: T.step });
+      const after = await state();
+      if (after.ground || after.held !== '0' || after.line) throw new Error(`efter Lämna platsens karta: ${JSON.stringify(after)}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `testbilden täcker ${(on.share * 100).toFixed(0)} % av Skånes ruta, märkningen "${on.line}", släppt efter Lämna platsens karta`;
+    } finally { await tctx.close(); }
+  });
+
   // #1642: regionvyns markörer. Platsens händelser får numrerade markörer (numret är raden i listan "Händelser på platsen"), händelser
   // som gäller hela platsen står i brickan "Hela Skåne", markörer på samma ställe i en hög som fälls ut som en solfjäder, och ortnamnen
   // ritas för orientering. Kontrollerna läser knapparna i .region-marks, raderna i kortet och renderingsstatusen på #flat-view

@@ -568,7 +568,8 @@ def image_layer_problems(doc, reserved, groups):
             names[name] = rid
         if groups and row.get('group') is not None and row['group'] not in groups:
             found.append(f"({rid}): gruppen {row['group']!r} finns inte i data/vyer.json")
-        if row.get('kind') == 'grund' and 'label' not in row:
+        ground = row.get('kind') == 'grund'
+        if ground and 'label' not in row:
             found.append(f'({rid}): kind "grund" kräver label (en växlande grundkarta är alltid märkt)')
         spans = []
         for part in row.get('slices', []) if isinstance(row.get('slices'), list) else []:
@@ -589,6 +590,9 @@ def image_layer_problems(doc, reserved, groups):
                     found.append(f'({sid}): format "raster" kräver width och height')
                 elif w * h > IMAGE_MAX_PIXELS:
                     found.append(f'({sid}): bilden är {w} × {h}, mer än {IMAGE_MAX_PIXELS} bildpunkter')
+                # Kartbotten för platsens karta (#2702): bara regionala skivor läses; en världsbild räcker inte i landskapsskala
+                if ground and 'bounds' not in part:
+                    found.append(f'({sid}): en rasterskiva med kind "grund" kräver bounds (platsens karta läser bara regionala skivor, #2702)')
             elif fmt == 'vektor':
                 if not file.endswith('.json'):
                     found.append(f'({sid}): format "vektor" ska peka på en JSON-fil, inte {file}')
@@ -604,12 +608,27 @@ def image_layer_problems(doc, reserved, groups):
             if isinstance(start, int):
                 if isinstance(end, int) and end < start:
                     found.append(f'({sid}): to ({end}) är före from ({start})')
-                spans.append((start, end if isinstance(end, int) else float('inf'), sid))
-        spans.sort()
-        for (_, end, a), (start, _, b) in zip(spans, spans[1:]):
-            if start <= end:
-                found.append(f'({rid}): skivorna {a} och {b} överlappar i tid')
+                box = b if isinstance(b, list) and len(b) == 4 and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in b) else None
+                spans.append((start, end if isinstance(end, int) else float('inf'), sid, box))
+        spans.sort(key=lambda s: (s[0], s[1], s[2]))
+        if ground:
+            # Kartbottnar (#2702): skivor för olika platser får gälla samma tid; bara skivor vars rutor möts får inte överlappa i tid
+            for i, (s1, e1, a, box_a) in enumerate(spans):
+                for s2, e2, b, box_b in spans[i + 1:]:
+                    if s2 <= e1 and s1 <= e2 and boxes_meet(box_a, box_b):
+                        found.append(f'({rid}): skivorna {a} och {b} överlappar i tid och på kartan')
+        else:
+            for (_, end, a, _), (start, _, b, _) in zip(spans, spans[1:]):
+                if start <= end:
+                    found.append(f'({rid}): skivorna {a} och {b} överlappar i tid')
     return found
+
+
+def boxes_meet(a, b):
+    """Möts två rutor [väst, syd, öst, nord]? En skiva utan ruta täcker hela jorden."""
+    if a is None or b is None:
+        return True
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
 
 if image_layers is not None:

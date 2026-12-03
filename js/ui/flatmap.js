@@ -399,6 +399,7 @@ export class FlatMap {
     this.fitRegion();
     this.root.dataset.region = id;
     this.onRegion?.(id);
+    this.root.dispatchEvent(new CustomEvent('hg:region', { detail: { id, bounds } })); // kartbotten för platsen (controllers/ground.js, #2702)
   }
 
   /** Har man panorerat eller zoomat själv sedan regionvyn ramade in platsen? Då ramas den inte in igen av sig själv. */
@@ -440,6 +441,7 @@ export class FlatMap {
     this._sharp = null;
     this.regionMarks.clear();
     for (const key of ['region', 'regionBox', 'regionPpd', 'regionSharp', 'regionPaints']) delete this.root.dataset[key];
+    this.root.dispatchEvent(new CustomEvent('hg:region', { detail: { id: null, previous: id } })); // kartbottnens bild släpps (#2702)
     this._clamp();
     this.draw();
     this.onZoom?.();

@@ -50,6 +50,33 @@
           "sources": ["nasa-black-marble-2016"],
           "review": "source-checked",
           "license": "Bara för testet"
+        },
+        {
+          "id": "exempel-grund-skane",
+          "title": { "sv": "Skåne (exempel)", "en": "Scania (example)", "de": "Schonen (Beispiel)", "es": "Escania (ejemplo)", "fr": "Scanie (exemple)" },
+          "format": "raster",
+          "file": "images/lager/nattljus-2016.jpg",
+          "width": 3600,
+          "height": 1800,
+          "from": 1600,
+          "to": 1700,
+          "bounds": [12.4, 55.3, 14.6, 56.5],
+          "sources": ["nasa-black-marble-2016"],
+          "review": "source-checked",
+          "license": "Bara för testet"
+        },
+        {
+          "id": "exempel-grund-oland",
+          "format": "raster",
+          "file": "images/lager/nattljus-2016.jpg",
+          "width": 3600,
+          "height": 1800,
+          "from": 1600,
+          "to": 1700,
+          "bounds": [16.3, 56.1, 17.2, 57.4],
+          "sources": ["nasa-black-marble-2016"],
+          "review": "source-checked",
+          "license": "Bara för testet"
         }
       ]
     }
