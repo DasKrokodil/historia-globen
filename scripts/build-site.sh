@@ -167,6 +167,8 @@ for layer in json.load(open('data/bildlager.json')).get('layers', []):
             print(part['file'])
         if part.get('mask'):  # masken för spridningslagret (#1565)
             print(part['mask'])
+        if isinstance(part.get('small'), dict) and part['small'].get('file'):  # mindre bild för smal skärm (#2694)
+            print(part['small']['file'])
 PY
 )
 

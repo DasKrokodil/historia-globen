@@ -379,6 +379,8 @@ for row, part in image_slices:
     exists(str(part.get('file', '')), f"data/bildlager.json ({part.get('id')}, file)")
     if part.get('mask'):  # masken för spridningslagret (#1565)
         exists(str(part['mask']), f"data/bildlager.json ({part.get('id')}, mask)")
+    if isinstance(part.get('small'), dict):  # mindre bild för smal skärm (#2694)
+        exists(str(part['small'].get('file', '')), f"data/bildlager.json ({part.get('id')}, small.file)")
 
 # 8. Källor och fun facts
 sources = load('data/sources.json') or {'sources': []}
@@ -585,9 +587,9 @@ for path, tour in tours:
     validate_schema_file(path, tour, 'tour.schema.json')
 
 # 8b2. Bildlager (#54, formatet @2 i #1325): schemat och det som den lilla schemakontrollen inte kan uttrycka.
-IMAGE_ROW_KEYS = {'id', 'kind', 'aliases', 'group', 'name', 'note', 'label', 'keys', 'slices'}
-IMAGE_SLICE_KEYS = {'id', 'title', 'format', 'file', 'mask', 'width', 'height', 'from', 'to', 'bounds', 'opacity',
-                    'caveat', 'sources', 'review', 'license'}
+IMAGE_ROW_KEYS = {'id', 'kind', 'aliases', 'group', 'name', 'note', 'label', 'keys', 'opacityControl', 'slices'}
+IMAGE_SLICE_KEYS = {'id', 'title', 'format', 'file', 'mask', 'width', 'height', 'small', 'from', 'to', 'fixed', 'bounds',
+                    'opacity', 'caveat', 'credit', 'sources', 'review', 'license'}
 IMAGE_MAX_PIXELS = 4096 * 2048  # en avkodad bild på 4096 × 2048 tar cirka 32 MB i minnet
 
 
@@ -611,6 +613,19 @@ def image_layer_problems(doc, reserved, groups):
         ground = row.get('kind') == 'grund'
         if ground and 'label' not in row:
             found.append(f'({rid}): kind "grund" kräver label (en växlande grundkarta är alltid märkt)')
+        if ground and row.get('opacityControl'):
+            found.append(f'({rid}): opacityControl gäller bara kind "lager" (reglaget står i Lager, #2694)')
+        parts = [x for x in row['slices'] if isinstance(x, dict)] if isinstance(row.get('slices'), list) else []
+        # Fast tidsskiva (#2694): bilden visas vid alla år, så den ska vara radens enda skiva och sakna slutår
+        for part in parts:
+            if part.get('fixed') is True:
+                fid = part.get('id', '?')
+                if len(parts) > 1:
+                    found.append(f'({fid}): en fast skiva (fixed) ska vara radens enda skiva')
+                if 'to' in part:
+                    found.append(f'({fid}): en fast skiva (fixed) har bara kartans år i from, inte to')
+                if ground:
+                    found.append(f'({fid}): fixed gäller bara kind "lager"')
         spans = []
         for part in row.get('slices', []) if isinstance(row.get('slices'), list) else []:
             if not isinstance(part, dict):
@@ -630,6 +645,11 @@ def image_layer_problems(doc, reserved, groups):
                     found.append(f'({sid}): format "raster" kräver width och height')
                 elif w * h > IMAGE_MAX_PIXELS:
                     found.append(f'({sid}): bilden är {w} × {h}, mer än {IMAGE_MAX_PIXELS} bildpunkter')
+                small = part.get('small')
+                if isinstance(small, dict) and isinstance(w, int) and isinstance(h, int):
+                    sw, sh = small.get('width'), small.get('height')
+                    if isinstance(sw, int) and isinstance(sh, int) and (sw >= w or sh >= h):
+                        found.append(f'({sid}): small ({sw} × {sh}) ska vara mindre än bilden ({w} × {h})')
                 # Kartbotten för platsens karta (#2702): bara regionala skivor läses; en världsbild räcker inte i landskapsskala
                 if ground and 'bounds' not in part:
                     found.append(f'({sid}): en rasterskiva med kind "grund" kräver bounds (platsens karta läser bara regionala skivor, #2702)')

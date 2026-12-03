@@ -12554,6 +12554,174 @@ async function run(browser, vp) {
     } finally { await kp.close(); }
   });
 
+  // Historisk karta (#2694): Ortelius världskarta 1570 som bildlager med fast tidsskiva, reglage för genomskinlighet, kreditrad och
+  // inramning. Texterna läses ur datan och språkfilerna; testet hittar inte på några egna. Pixlarna mäts på Platt vys karta.
+  const orteliusRow = JSON.parse(fs.readFileSync(new URL('../data/bildlager.json', import.meta.url), 'utf8')).layers.find(r => r.id === 'ortelius-1570');
+  const uiText = lang => JSON.parse(fs.readFileSync(new URL(`../data/ui/${lang}.json`, import.meta.url), 'utf8'));
+  const openOrtelius = async (op, aw, url) => {
+    if (THREE_LOCAL) {
+      const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+      await op.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      await op.route(u => isFont(u.href), r => r.abort());
+    }
+    await aw.goto(url);
+    await op.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+    await op.waitForFunction(() => document.querySelector('#layer-menu input[data-layer="ortelius-1570"]')?.checked, null, { timeout: T.step });
+  };
+  const orteliusMenu = async op => {
+    const click = async sel => {
+      if (await op.isHidden(sel) && await op.isVisible('#more-toggle')) await op.click('#more-toggle');
+      if (await op.isHidden(sel) && await op.isVisible('#btn-more')) await op.click('#btn-more');
+      await op.click(sel);
+    };
+    if (await op.isHidden('#layer-menu')) { await click('#btn-layers'); await op.waitForSelector('#layer-menu', { state: 'visible', timeout: T.step }); }
+    const box = op.locator('#layer-menu input[data-layer="ortelius-1570"]');
+    if (await box.isHidden() && await op.locator('#layer-custom').isHidden()) await op.click('#layer-customize');
+    await box.evaluate(el => el.closest('details.layer-sect')?.setAttribute('open', ''));
+    await box.waitFor({ state: 'visible', timeout: T.step });
+    return { click, box };
+  };
+
+  await check('Ortelius 1570: reglaget ändrar genomskinligheten, kartan står still när året ändras, kreditrad och inramning syns (#2694)', async () => {
+    if (!orteliusRow) throw new Error('raden ortelius-1570 saknas i data/bildlager.json');
+    const op = await context.newPage();
+    const opAw = abortWatch(op);
+    const errs = [];
+    op.on('pageerror', e => { if (!opAw.defer(e.message)) errs.push(e.message); });
+    const x = orteliusRow.slices[0], sv = uiText('sv');
+    try {
+      await openOrtelius(op, opAw, `${BASE}#y=1570&l=ortelius-1570`);
+      // Mobilbilden (2048 × 1024) i smal skärm, 4096 × 2048 på dator, och bara den ena
+      const want = vp.width <= 760 ? x.small.file : x.file, other = vp.width <= 760 ? x.file : x.small.file;
+      await op.waitForFunction(f => performance.getEntriesByType('resource').some(e => e.name.endsWith(f)), want, { timeout: T.load });
+      if (await op.evaluate(f => performance.getEntriesByType('resource').some(e => e.name.endsWith(f)), other)) throw new Error(`både ${want} och ${other} laddades`);
+      // Raden i Lager: kartans år och reglaget med etikett, namn och värde i text
+      const { click } = await orteliusMenu(op);
+      const fixedText = sv['layers.fixedYear'].replace('{year}', String(x.from));
+      const row = await op.evaluate(() => {
+        const input = document.querySelector('#layer-menu input[data-layer="ortelius-1570"]');
+        const slider = document.getElementById('layer-opacity-ortelius-1570');
+        const r = slider?.getBoundingClientRect();
+        return { label: input.closest('label').textContent, hasSlider: !!slider, visible: !!slider && !slider.closest('[hidden]') && r.width > 0,
+          height: r?.height ?? 0, aria: slider?.getAttribute('aria-label'), valuetext: slider?.getAttribute('aria-valuetext'), value: slider?.value,
+          labelFor: document.querySelector('label[for="layer-opacity-ortelius-1570"]')?.textContent, coverage: !!document.querySelector('#layer-coverage-ortelius-1570:not([hidden])') };
+      });
+      if (!row.label.includes(fixedText)) throw new Error(`raden i Lager saknar "${fixedText}": ${row.label}`);
+      if (!row.hasSlider || !row.visible) throw new Error('reglaget för genomskinlighet syns inte när lagret är på');
+      if (row.height < (vp.width <= 760 ? 44 : 24)) throw new Error(`reglagets träffyta är ${row.height} px hög`);
+      if (row.labelFor !== sv['layers.opacity']) throw new Error(`reglagets synliga etikett är "${row.labelFor}"`);
+      if (row.aria !== sv['layers.opacityLabel'].replace('{name}', orteliusRow.name.sv)) throw new Error(`reglagets namn är "${row.aria}"`);
+      if (row.value !== String(Math.round((1 - x.opacity) * 100)) || !/^40\s%$/.test(row.valuetext ?? '')) throw new Error(`reglaget börjar på ${row.value} (${row.valuetext})`);
+      await op.screenshot({ path: path.join(OUT, `${vp.name}-8-ortelius-1570-lager.png`) });
+      // Platt vy: där mäts kartans bildpunkter. Lager stängs först och öppnas sedan igen.
+      await op.keyboard.press('Escape');
+      await op.waitForSelector('#layer-menu', { state: 'hidden', timeout: T.step });
+      await op.evaluate(installPixelHelpers);
+      await click('#btn-flat');
+      await op.waitForSelector('#flat-view', { state: 'visible', timeout: T.step });
+      const stable = async () => op.waitForFunction(() => {
+        const px = window.__hgTestPixels, now = px.now(), prev = window.__hgTestPrev;
+        window.__hgTestPrev = now;
+        if (prev && px.diff(prev, now) < 20) { window.__hgTestBase = now; return true; }
+        return false;
+      }, null, { polling: 250, timeout: T.step });
+      await stable();
+      await op.evaluate(() => { window.__ort40 = window.__hgTestBase; });
+      // Tangentbordet: End, Home och pil höger, och värdet i text följer med
+      await orteliusMenu(op);
+      const slider = op.locator('#layer-opacity-ortelius-1570');
+      await slider.focus();
+      await op.keyboard.press('End');
+      if (await slider.inputValue() !== '100' || !/^100\s%$/.test(await slider.getAttribute('aria-valuetext'))) throw new Error('End ger inte 100 %');
+      await op.waitForFunction(() => window.__hgTestPixels.diff(window.__ort40, window.__hgTestPixels.now()) > 20000, null, { polling: 250, timeout: T.step });
+      await stable();
+      const hidden100 = await op.evaluate(() => window.__hgTestPixels.diff(window.__ort40, window.__hgTestBase));
+      await op.keyboard.press('Home');
+      await op.keyboard.press('ArrowRight');
+      if (await slider.inputValue() !== '5') throw new Error(`Home och pil höger ger ${await slider.inputValue()}, väntade 5`);
+      await op.waitForFunction(() => window.__hgTestPixels.diff(window.__ort40, window.__hgTestPixels.now()) > 20000, null, { polling: 250, timeout: T.step });
+      // Tillbaka till 40 %: samma bild som från början
+      for (let i = 0; i < 7; i++) await op.keyboard.press('ArrowRight');
+      if (await slider.inputValue() !== '40') throw new Error(`reglaget står på ${await slider.inputValue()}, väntade 40`);
+      await op.waitForFunction(() => window.__hgTestPixels.diff(window.__ort40, window.__hgTestPixels.now()) < 2000, null, { polling: 250, timeout: T.step });
+      await op.keyboard.press('Escape');
+      await op.waitForSelector('#layer-menu', { state: 'hidden', timeout: T.step });
+      await op.screenshot({ path: path.join(OUT, `${vp.name}-8-ortelius-1570-platt.png`) });
+      // Kartan står still när året ändras: samma bild 500 f.Kr. och 2000, och ingen rad om data som saknas
+      for (const year of [-499, 2000]) {
+        await op.click('#year-jump');
+        await op.waitForSelector('#jump-input', { state: 'visible', timeout: T.step });
+        await op.fill('#jump-input', year < 1 ? `${1 - year} f.Kr.` : String(year));
+        await op.press('#jump-input', 'Enter');
+        await op.waitForFunction(v => document.getElementById('year-big').textContent.replace(/\s/g, '') === v, String(year < 1 ? 1 - year : year), { timeout: T.step });
+        await stable();
+        const moved = await op.evaluate(() => window.__hgTestPixels.diff(window.__ort40, window.__hgTestBase));
+        if (moved > 2000) throw new Error(`kartan ändrades när året blev ${year}: ${moved} bildpunkter`);
+        if (await op.locator('#layer-coverage-ortelius-1570:not([hidden])').count()) throw new Error(`Lager säger att data saknas år ${year}`);
+      }
+      // Teckenförklaringen: kartans år, inramningen, kreditraden och källorna, utfälld också i mobil
+      const legendSel = '#religion-legend [data-image-note="ortelius-1570"]';
+      await op.waitForSelector(legendSel, { state: 'attached', timeout: T.step });
+      if (await op.getAttribute('#religion-legend .rl-toggle', 'aria-expanded') !== 'true') await op.click('#religion-legend .rl-toggle');
+      await op.waitForSelector(`${legendSel} [data-image-credit]`, { state: 'visible', timeout: T.step });
+      const legend = await op.evaluate(sel => {
+        const n = document.querySelector(sel);
+        return { fixed: n.querySelector('[data-image-fixed]')?.textContent, text: n.querySelector('.rl-image-text')?.textContent ?? '',
+          credit: n.querySelector('[data-image-credit]')?.textContent, links: n.querySelectorAll('a[href^="https://"]').length };
+      }, legendSel);
+      if (legend.fixed !== fixedText) throw new Error(`teckenförklaringen saknar kartans år: "${legend.fixed}"`);
+      if (!legend.text.includes(x.caveat.sv)) throw new Error(`teckenförklaringen saknar inramningen: "${legend.text.slice(0, 120)}"`);
+      if (legend.credit !== x.credit.sv) throw new Error(`kreditraden stämmer inte: "${legend.credit}"`);
+      if (legend.links !== x.sources.length) throw new Error(`teckenförklaringen har ${legend.links} källänkar, väntade ${x.sources.length}`);
+      await op.screenshot({ path: path.join(OUT, `${vp.name}-8-ortelius-1570-teckenforklaring.png`) });
+      const overflow = await op.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (overflow > 0) throw new Error(`sidledsscroll: ${overflow} px`);
+      errs.push(...opAw.settle());
+      if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
+      return `${want.split('/').pop()} laddad; reglaget 40 % → 100 % ändrar ${hidden100} bildpunkter, tangentbordet End/Home/pil fungerar; samma karta 500 f.Kr. och 2000; kartans år, inramning, kreditrad och ${legend.links} källor i teckenförklaringen`;
+    } finally { await op.close(); }
+  });
+
+  await check('Ortelius 1570 på fem språk: namn, kartans år, reglage, inramning och kreditrad (#2694)', async () => {
+    if (!orteliusRow) throw new Error('raden ortelius-1570 saknas i data/bildlager.json');
+    const x = orteliusRow.slices[0], done = [];
+    for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
+      const op = await context.newPage();
+      const opAw = abortWatch(op);
+      const errs = [];
+      op.on('pageerror', e => { if (!opAw.defer(e.message)) errs.push(e.message); });
+      try {
+        await openOrtelius(op, opAw, `${BASE}?lang=${lang}#y=1570&l=ortelius-1570`);
+        await orteliusMenu(op);
+        const dict = uiText(lang);
+        await op.waitForSelector('#religion-legend [data-image-note="ortelius-1570"] [data-image-credit]', { state: 'attached', timeout: T.step });
+        const got = await op.evaluate(() => ({
+          row: document.querySelector('#layer-menu input[data-layer="ortelius-1570"]').closest('label').textContent,
+          sliderLabel: document.querySelector('label[for="layer-opacity-ortelius-1570"]')?.textContent,
+          aria: document.getElementById('layer-opacity-ortelius-1570')?.getAttribute('aria-label'),
+          note: document.querySelector('#religion-legend [data-image-note="ortelius-1570"]')?.textContent ?? '',
+          menu: document.getElementById('layer-menu').textContent,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        }));
+        const fixedText = dict['layers.fixedYear'].replace('{year}', String(x.from));
+        if (!got.row.includes(orteliusRow.name[lang])) throw new Error(`${lang}: namnet saknas i Lager: ${got.row}`);
+        if (!got.row.includes(fixedText)) throw new Error(`${lang}: kartans år saknas i Lager: ${got.row}`);
+        if (got.sliderLabel !== dict['layers.opacity']) throw new Error(`${lang}: reglagets etikett är "${got.sliderLabel}"`);
+        if (got.aria !== dict['layers.opacityLabel'].replace('{name}', orteliusRow.name[lang])) throw new Error(`${lang}: reglagets namn är "${got.aria}"`);
+        for (const [what, text] of [['kartans år', fixedText], ['inramningen', x.caveat[lang]], ['kreditraden', x.credit[lang]]]) {
+          if (!got.note.includes(text)) throw new Error(`${lang}: teckenförklaringen saknar ${what}`);
+        }
+        if (/layers\.(fixedYear|opacity)/.test(got.menu + got.note)) throw new Error(`${lang}: rå textnyckel`);
+        if (got.overflow > 0) throw new Error(`${lang}: sidledsscroll ${got.overflow} px`);
+        if (lang === 'fr') await op.screenshot({ path: path.join(OUT, `${vp.name}-8-ortelius-1570-fr.png`) });
+        errs.push(...opAw.settle());
+        if (errs.length) throw new Error(`${lang}: sidfel: ${errs[0]}`);
+        done.push(lang);
+      } finally { await op.close(); }
+    }
+    return `namn, kartans år, reglagets etikett och namn, inramning och kreditrad på ${done.join(', ')}`;
+  });
+
   await check('tidsfönstret skiljer avslutade och pågående krig', async () => {
     await page.keyboard.press('Escape');
     await hidden('#layer-menu');

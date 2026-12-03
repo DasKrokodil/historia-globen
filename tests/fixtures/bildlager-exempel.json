@@ -6,6 +6,7 @@
       "kind": "lager",
       "aliases": ["gammalt-namn"],
       "group": "perspective",
+      "opacityControl": true,
       "name": { "sv": "Exempel: källkarta", "en": "Example: source map", "de": "Beispiel: Quellenkarte", "es": "Ejemplo: mapa de fuente", "fr": "Exemple : carte source" },
       "note": { "sv": "Bara för testet", "en": "Test only", "de": "Nur für den Test", "es": "Solo para la prueba", "fr": "Pour le test uniquement" },
       "slices": [
@@ -15,11 +16,13 @@
           "file": "images/lager/nattljus-2016.jpg",
           "width": 3600,
           "height": 1800,
+          "small": { "file": "images/lager/istidens-land-20ka.webp", "width": 2048, "height": 1024 },
           "from": 1500,
           "to": 1599,
           "bounds": [-30, 30, 60, 75],
           "opacity": 0.8,
           "caveat": { "sv": "Ungefärlig", "en": "Approximate", "de": "Ungefähr", "es": "Aproximado", "fr": "Approximatif" },
+          "credit": { "sv": "Kredit", "en": "Credit", "de": "Nachweis", "es": "Crédito", "fr": "Crédit" },
           "sources": ["nasa-black-marble-2016"],
           "review": "source-checked",
           "license": "Bara för testet"

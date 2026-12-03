@@ -15,9 +15,19 @@
 // källorna och licensen (js/controllers/ground.js). Bilden laddas först när platsens karta är öppen och släpps när den stängs, när
 // året lämnar skivans period och när raden slås av (#1421, #1521). Växlingen av hela grundkartan på globen (#1420, #397) är inte byggd;
 // en grund-skiva utan bounds hoppas därför över.
+//
+// Historisk karta (#2694, först Ortelius 1570): en skiva med fixed följer inte tidsreglaget utan visas vid alla år, och from är
+// kartans eget år. Raden i Lager säger "Kartans år: 1570. Den följer inte tidsreglaget." och har ingen rad om data som saknas.
+// Raden kan ha ett reglage för genomskinlighet (opacityControl), som registret bygger under raden (menu.opacity); reglaget
+// ändrar bara hur starkt bilden ritas på lagerbilden. En skiva med small har en mindre bild som laddas i smal skärm, och
+// credit står som kreditrad i teckenförklaringen tillsammans med caveat (inramningen) och kartans år.
 import { Z } from './registry.js';
-import { t, loadSources, sourcesReady } from '../model.js';
+import { t, loadSources, sourcesReady, formatYear } from '../model.js';
 import { spanOf } from '../layer-coverage.js';
+import { ui } from '../i18n.js';
+
+/** Smal skärm, samma gräns som resten av sidan: där laddas skivans mindre bild (small, #2694). */
+const narrowScreen = () => typeof matchMedia === 'function' && matchMedia('(max-width: 760px)').matches;
 
 /** Raderna som sidan visar: kind "lager" med minst en rasterskiva som inte är utkast. */
 export function imageRows(doc) {
@@ -84,17 +94,29 @@ export function imageAliases(doc) {
   return out;
 }
 
-/** Skivan som gäller året; to saknas när skivan gäller tills vidare. */
+/** Skivan som gäller året; to saknas när skivan gäller tills vidare. En fast skiva (fixed, #2694) gäller alla år. */
 export function sliceAt(slices, year) {
-  return slices.find(x => year >= x.from && (x.to == null || year <= x.to)) ?? null;
+  return slices.find(x => x.fixed || (year >= x.from && (x.to == null || year <= x.to))) ?? null;
 }
 
 /**
  * Var radens skivor finns i tiden (#1960): från tidigaste `from` till senaste `to` (spanOf), som sliceAt läser dem.
  * En skiva med caveat är en tolkning med ungefärliga gränser (modellsteg), och då blir gränsen "cirka".
+ * En rad med en fast skiva (#2694) har ingen gräns i tiden: null, så Lager visar aldrig raden om data som saknas.
  */
 export function sliceCoverage(slices) {
+  if (slices.some(x => x.fixed)) return null;
   return spanOf(slices.map(x => ({ from: x.from, to: x.to, approxFrom: !!x.caveat, approxTo: !!x.caveat })));
+}
+
+/** Filen som ska laddas för skivan: den mindre bilden (small) i smal skärm när skivan har en, annars file (#2694). */
+export function sliceFile(x, narrow = false) {
+  return narrow && x?.small?.file ? x.small.file : x?.file;
+}
+
+/** Raden om kartans år för en fast skiva (#2694): "Kartans år: 1570. Den följer inte tidsreglaget." Annars tom. */
+export function fixedYearText(x) {
+  return x?.fixed ? ui('layers.fixedYear', { year: formatYear(x.from) }) : '';
 }
 
 /** Rutan på en ekvirektangulär bild W × H för bounds = [väst, syd, öst, nord]; utan bounds hela bilden. */
@@ -107,10 +129,12 @@ export function boundsRect(bounds, W, H) {
 /**
  * Teckenförklaringen för bildlagren: en post per rad som syns och vars skiva har caveat, med skivans rubrik
  * (annars radens namn), osäkerheten i text och källorna (titel och adress ur källregistret, när det är laddat).
+ * En fast skiva (#2694) har också raden om kartans år (fixed) och kreditraden (credit); annars är de tomma.
  */
 export function imageNotes(built, srcById = {}) {
   return built.filter(b => b.layer.active?.caveat).map(({ row, layer: { active: x } }) => ({
     id: row.id, title: t(x.title ?? row.name), text: t(x.caveat),
+    ...(x.fixed ? { fixed: fixedYearText(x) } : {}), ...(x.credit ? { credit: t(x.credit) } : {}),
     // Radens tecken (#1564): en rad per ytstil i bilden, till exempel torrlagt land och inlandsis
     keys: (row.keys ?? []).map(k => ({ swatch: k.swatch, text: t(k.text) })),
     sources: (x.sources ?? []).map(id => srcById[id]).filter(Boolean).map(src => ({ title: src.title, url: src.url })),
@@ -130,12 +154,16 @@ function imageEntries({ data, refreshSoon }) {
   // Alla rader ger samma lista till teckenförklaringen (registry.legend slår ihop delarna), så den blir hel oavsett ordning
   const legend = () => { const notes = imageNotes(built, data.srcById); return { images: notes.length ? notes : null }; };
   return imageRows(data.imageLayers).map(row => {
-    const layer = new ImageLayer(row.slices);
+    const layer = new ImageLayer(row.slices, undefined, narrowScreen);
     layer.onLoad = refreshSoon;
     built.push({ row, layer });
+    // En fast skiva (#2694) säger i raden att kartan har ett eget år och inte följer tidsreglaget
+    const fixed = fixedYearText(row.slices.find(x => x.fixed));
+    const menu = { on: false, note: [row.note ? t(row.note) : '', fixed].filter(Boolean).join(' · ') };
+    if (row.opacityControl) menu.opacity = opacityControl(row, layer, refreshSoon);
     return {
       id: row.id, name: t(row.name), group: row.group ?? 'perspective', layer,
-      menu: { on: false, note: row.note ? t(row.note) : '' }, z: Z.images,
+      menu, z: Z.images,
       enabled: s => s.layers[row.id],
       // En bild är ett tillstånd, som rikena: i ett tidsintervall visas slutåret (#756)
       update: s => layer.update(s.areaYear),
@@ -146,6 +174,22 @@ function imageEntries({ data, refreshSoon }) {
       drawOverlay: (ctx, W, H) => layer.drawOverlay(ctx, W, H),
     };
   });
+}
+
+/**
+ * Reglaget för genomskinlighet i Lager (#2694): registret bygger reglaget under raden (menu.opacity i registry.buildMenu).
+ * Värdet är genomskinligheten i procent (0 = täckande, 100 = osynlig) och börjar på skivans opacity (0,6 ger 40 %).
+ */
+export function opacityControl(row, layer, refreshSoon = () => {}) {
+  const start = row.slices.find(x => x.opacity != null)?.opacity ?? 1;
+  const name = t(row.name);
+  return {
+    value: Math.round((1 - start) * 100),
+    label: ui('layers.opacity'),
+    aria: ui('layers.opacityLabel', { name }),
+    valueText: v => ui('layers.opacityValue', { n: v }),
+    set: v => { layer.opacity = 1 - Math.min(100, Math.max(0, v)) / 100; refreshSoon(); },
+  };
 }
 
 /**
@@ -172,15 +216,20 @@ export function groundEntries({ data, refreshSoon }) {
 }
 
 export class ImageLayer {
-  /** makeImage skapar bildobjektet; byts ut i testerna, där Image inte finns. */
-  constructor(slices = [], makeImage = () => new Image()) {
+  /**
+   * makeImage skapar bildobjektet; byts ut i testerna, där Image inte finns. narrow() säger om skärmen är smal, så att skivans
+   * mindre bild (small) laddas i stället (#2694). opacity är reglagets värde (0–1) när raden har ett reglage, annars null.
+   */
+  constructor(slices = [], makeImage = () => new Image(), narrow = () => false) {
     this.slices = slices; this.enabled = false; this.active = null; this.images = new Map();
-    this.onLoad = () => {}; this.makeImage = makeImage;
+    this.onLoad = () => {}; this.makeImage = makeImage; this.narrow = narrow; this.file = null; this.opacity = null;
   }
   update(year) {
     this.active = this.enabled ? sliceAt(this.slices, year) : null;
-    this._purge(this.active?.file);
-    if (this.active) this._load(this.active.file);
+    // Bara en storlek hålls i minnet: byter skärmen bredd släpps den andra bilden (#2694)
+    this.file = this.active ? sliceFile(this.active, this.narrow()) : null;
+    this._purge(this.file);
+    if (this.active) this._load(this.file);
     return this.active;
   }
   /** Släpper bilder som inte visas: ett avstängt lager och en skiva vars period är över håller inget minne. */
@@ -201,10 +250,10 @@ export class ImageLayer {
     this.images.set(file, image);
   }
   drawOverlay(ctx, W, H) {
-    const item = this.active, image = item && this.images.get(item.file);
+    const item = this.active, image = item && this.images.get(this.file ?? item.file);
     if (!image?.complete || !image.naturalWidth) return;
     const r = boundsRect(item.bounds, W, H);
-    ctx.save(); ctx.globalAlpha = item.opacity ?? 1; ctx.drawImage(image, r.x, r.y, r.w, r.h); ctx.restore();
+    ctx.save(); ctx.globalAlpha = this.opacity ?? item.opacity ?? 1; ctx.drawImage(image, r.x, r.y, r.w, r.h); ctx.restore();
   }
 }
 

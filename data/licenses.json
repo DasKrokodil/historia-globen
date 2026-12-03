@@ -5806,6 +5806,12 @@
       ]
     },
     {
+      "license": "Public domain (Commons: PD-Art, PD-old-auto-expired; Library of Congress: public domain, free to use and reuse)",
+      "sourceIds": [
+        "ortelius-1570-typus"
+      ]
+    },
+    {
       "license": "Public domain (Emerging Infectious Diseases, CDC)",
       "sourceIds": [
         "eid-acuna-soto-2002"
@@ -6526,6 +6532,12 @@
       "license": "Public domain (verket); Wikisources text CC BY-SA 4.0",
       "sourceIds": [
         "wikisource-lee-1829-ibn-batuta"
+      ]
+    },
+    {
+      "license": "Public domain enligt Library of Congress",
+      "sourceIds": [
+        "loc-theatrum-1570"
       ]
     },
     {
