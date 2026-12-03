@@ -4,8 +4,12 @@
 // Kartan är fortfarande ekvirektangulär (beslut 1), men lokalt: en grad i öst–väst ritas cos(mittbredden) gånger så bred
 // som en grad i nord–syd, så att platsen får sin form på marken. Utan det ser Skåne (56° N) ut 1,8 gånger för bred.
 
-/** Platser upp till så här många grader på marken (största av bredd · cos(mittbredd) och höjd) får regionvyn. */
-export const REGION_MAX_DEG = 5;
+/** Platser upp till så här många grader på marken (största av bredd · cos(mittbredd) och höjd) får regionvyn. Gränsen var 5 grader
+ *  (landskap, Danmark); #2700 höjde den till 15, så att länderna däremellan (Polen, Egypten, Tyskland, Frankrike, Sverige och
+ *  Etiopien med flera) också får platsens karta i stället för bara globens zoom. Den är samma tal som GLOBE_MIN_DEG: en plats får
+ *  antingen platsens karta (högst 15) eller globflyget (över 15), aldrig båda. Ramningen är oförändrad och räknas på den fria ytan,
+ *  så en större plats ger bara lägre skala; liggande telefon och arket prövas av MIN_FREE som förut. */
+export const REGION_MAX_DEG = 15;
 /** Hur stor del av den fria ytan platsen fyller; resten är den närmaste omgivningen. */
 export const REGION_FILL = 0.65;
 
@@ -22,7 +26,7 @@ export function regionSize({ west, east, south, north }) {
   return { lat0, kx, wide, high, ground: Math.max(wide, high) };
 }
 
-/** Får platsen regionvyn? Bara små platser (Skåne, Danmark); större behåller Platt vys vanliga inramning. */
+/** Får platsen regionvyn? Platser upp till REGION_MAX_DEG (landskap och länder som Polen och Egypten); större får globflyget (globeRegionEligible). */
 export function regionEligible(bounds) {
   const { ground } = regionSize(bounds);
   return Number.isFinite(ground) && ground > 0 && ground <= REGION_MAX_DEG;
@@ -106,9 +110,10 @@ export function freeArea(view, rects, shape = null) {
 // projektion med mitten i platsen: sfären ger platsen rätt form. Ramningen är samma regel som i Platt vy (platsen fyller REGION_FILL av
 // den fria ytan och ligger mitt i den), räknad på klotet i stället för på kartan.
 
-/** Platser större än så här (grader på marken, regionSize) får globflyget. Sverige (13,7) väntar på DasKrokodils bedömning efter
- *  steg 1 (beslut 2026-11-15) och ligger därför under gränsen; Aotearoa (18,1) och Grönland (23,8) ligger över. Mellan
- *  REGION_MAX_DEG och den här gränsen ramas platsen in i Platt vy som förut. Obs: Aotearoa ligger över gränsen tack vare de
+/** Platser större än så här (grader på marken, regionSize) får globflyget. Aotearoa (18,1) och Grönland (23,8) ligger över. Sverige
+ *  (13,7) väntade länge på DasKrokodils bedömning (beslut 2026-11-15) och ligger under gränsen; sedan #2700 (beslut 2026-12-02) får
+ *  alla platser upp till den platsens karta, också Sverige. Gränserna REGION_MAX_DEG och GLOBE_MIN_DEG är nu samma tal, så ingen plats
+ *  ramas längre in i Platt vy utan regionvy (utom när den fria ytan är för liten, MIN_FREE). Obs: Aotearoa ligger över gränsen tack vare de
  *  subantarktiska öarna (Campbellön sätter sydgränsen, 52,6° S); utan dem och Aucklandöarna vore höjden cirka 13 grader, under 15.
  *  Ändras gränsen i data/platser.json ska regeln prövas igen (geografens granskning 2026-11-15). */
 export const GLOBE_MIN_DEG = 15;

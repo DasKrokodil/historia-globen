@@ -85,7 +85,7 @@ js/layers/spread.js   lager: människans spridning, antagna områden och vågor 
 js/area-kind.js      områden som inte är en stat (stadsstäder och kulturer, `areaKind` på en grupp i data/empires/index.json): typordet som visas i stället för "rike" (#1300)
 js/area-lookup.js    punkt mot rike med marginal: vilket rike eller religionsområde en punkt ligger i, annars det närmaste inom 0,05 grader (#1524), delas med testerna
 js/place-geo.js       vilka händelser som ligger inom en plats gräns, platsen under en punkt vid tryck och gränsrutan för inramning i Platt vy, delas med testerna (#579, #1161)
-js/region-frame.js    regionvyns ramning: vilka platser som får den (högst 5 grader på marken i Platt vy, 15–60 grader på globen), den fria ytan och när den ryms (MIN_FREE, texten på knappen i platskortet, #1692), skalan med cos(mittbredden) och globflygets ram, delas med testerna (#1641, #1644)
+js/region-frame.js    regionvyns ramning: vilka platser som får den (högst 15 grader på marken i Platt vy sedan #2700, 15–60 grader på globen), den fria ytan och när den ryms (MIN_FREE, texten på knappen i platskortet, #1692), skalan med cos(mittbredden) och globflygets ram, delas med testerna (#1641, #1644)
 js/region-markers.js  regionvyns markörer: numrering i listans ordning, brickan för hela platsen, högar, solfjäder och ortnamn utan krockar, delas med testerna (#1642)
 js/region-paper.js    platsens kartas papperskarta och vatten (#2699): paintRegionBase ritar korn, fläckar, vattenlinjer, sjöar och floder ovanpå paintBase
 js/layers/religions.js lager: religioner som områden, med symboler i områdena (#271)

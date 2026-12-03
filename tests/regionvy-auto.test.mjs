@@ -27,8 +27,15 @@ test('länder: Sverige, Aotearoa, Grönland och Danmark öppnar ingen vy av sig 
   assert.equal(globeRegionEligible(placeBounds(by('gronland'))), true, 'Grönland får vyn på globen (men öppnas med knappen)');
 });
 
-test('Lappland ligger över gränsen på 5 grader och öppnar ingen vy (gränsen ändras inte i #2514)', () => {
-  assert.equal(open(places.find(p => p.id === 'lappland')), false);
+test('Lappland (5,18 grader) låg strax över den gamla gränsen på 5 grader och öppnar sedan #2700 platsens karta av sig själv', () => {
+  assert.equal(open(places.find(p => p.id === 'lappland')), true);
+});
+
+test('länder öppnar aldrig platsens karta av sig själva, hur små de än är (Polen, Egypten, Sverige har knappen i kortet)', () => {
+  for (const id of ['polen', 'egypten', 'sverige', 'osterrike', 'danmark']) {
+    assert.equal(open(places.find(p => p.id === id)), false, id);
+    assert.equal(regionEligible(placeBounds(places.find(p => p.id === id))), true, `${id} får ändå platsens karta med knappen`);
+  }
 });
 
 test('okänd gräns eller typ ger nej', () => {

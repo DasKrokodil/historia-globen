@@ -35,10 +35,15 @@ test('Skåne och Danmark: regionvyn när ytan ryms, Platt karta när den inte g�
   }
 });
 
-test('Sverige har alltid Platt karta och en stor plats (Grönland, Aotearoa) alltid regionvyn, hur liten ytan än är', () => {
+test('USA har alltid Platt karta, en stor plats (Grönland, Aotearoa) alltid regionvyn hur liten ytan än är, och länder som Polen och Sverige regionvyn när ytan ryms (#2700)', () => {
   const tiny = { x: 0, y: 0, w: 10, h: 10 }, big = { x: 0, y: 0, w: 900, h: 600 };
-  assert.equal(regionButtonKey(bounds('sverige'), big), FLAT);
-  assert.equal(regionButtonKey(bounds('sverige'), tiny), FLAT);
+  assert.equal(regionButtonKey(bounds('usa'), big), FLAT);
+  assert.equal(regionButtonKey(bounds('usa'), tiny), FLAT);
+  for (const id of ['polen', 'egypten', 'sverige', 'osterrike', 'lappland']) {
+    assert.equal(regionButtonKey(bounds(id), big), REGION, `${id}: ryms`);
+    assert.equal(regionButtonKey(bounds(id), { x: 0, y: 0, w: 300, h: 120 }), FLAT, `${id}: liggande telefon`);
+    assert.equal(regionButtonKey(bounds(id), tiny), FLAT, id);
+  }
   for (const id of ['gronland', 'aotearoa']) {
     assert.equal(regionButtonKey(bounds(id), tiny), REGION, `${id}: regionvyn på globen har ingen gräns för ytan`);
     assert.equal(regionButtonKey(bounds(id), big), REGION, id);
