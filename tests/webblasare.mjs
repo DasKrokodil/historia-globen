@@ -1224,6 +1224,8 @@ async function run(browser, vp) {
     const topBefore = await page.locator('#detail .empire-places h4').evaluate(el => Math.round(el.getBoundingClientRect().top));
     await jump.click();
     await page.waitForFunction(() => document.activeElement?.closest('#empire-places') && document.activeElement.tagName === 'H4', null, { timeout: T.step });
+    // Rullningen är mjuk (utom vid reducerad rörelse): vänta tills avsnittet ligger i fönstret
+    await page.waitForFunction(() => { const t = document.querySelector('#detail .empire-places h4').getBoundingClientRect().top; return t >= 0 && t < innerHeight * 0.6; }, null, { timeout: T.step }).catch(() => {});
     const topAfter = await page.locator('#detail .empire-places h4').evaluate(el => Math.round(el.getBoundingClientRect().top));
     const vh = await page.evaluate(() => innerHeight);
     if (!(topAfter >= 0 && topAfter < vh)) throw new Error(`Dagens länder syns inte efter hoppet (top ${topAfter}, fönster ${vh})`);
