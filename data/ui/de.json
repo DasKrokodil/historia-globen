@@ -558,6 +558,7 @@
   "panel.groupHappened": "Geschah {at}",
   "panel.groupInside": "Lief zu dieser Zeit",
   "panel.groupNear": "Kurz davor oder danach",
+  "panel.groupNearWide": "Davor oder danach, innerhalb von ±{n} Jahren",
   "panel.tabLabel": ["{region}, {count} Ereignis", "{region}, {count} Ereignisse"],
   "panel.regionsLabel": "Erdteil",
   "panel.filterAll": "Kategorien: alle {total}",

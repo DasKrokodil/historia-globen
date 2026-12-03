@@ -748,12 +748,14 @@ export class Panel {
     this.pickedId = this.selectedId;
     const focusedTab = this.tabs?.contains(document.activeElement) ? document.activeElement.dataset.tab : null;
     const CAP = 6; // fler än så ligger bakom "Visa N till"
+    // Före 10 000 f.Kr. är fönstret tusentals år, och "Strax" kan få en elev att tro att det hände samtidigt: över 1 000 år står talet i rubriken (#2158, beslut 2026-12-03)
+    const wideNear = roundWindow(window) > 1000;
     const section = (name, kind, vs) => {
       const items = vs.filter(v => panelTimeGroup(v, { range, fine: !!labels?.fine }) === kind);
       if (!items.length) return '';
       const open = this.expandedRegions.has(`${name}|${kind}`), shown = open ? items : items.slice(0, CAP), rest = items.length - shown.length;
       const more = items.length > CAP ? `<button type="button" class="link-btn panel-more" data-region="${esc(name)}" data-kind="${kind}" aria-expanded="${open}" aria-label="${esc(open ? ui('panel.showLessIn', { label: copy('showLess'), region: regionName(name) }) : copy('showMore').replace('{count}', rest).replace('{region}', regionName(name)))}">${esc(open ? copy('showLess') : copy('showMore').replace('{count}', rest).replace('{region}', regionName(name)))}</button>` : '';
-      return `<h3 class="panel-sec panel-sec-${kind}">${esc(ui(kind === 'happened' ? 'panel.groupHappened' : kind === 'inside' ? 'panel.groupInside' : 'panel.groupNear', { at }))} <span class="region-count">${items.length}</span></h3>
+      return `<h3 class="panel-sec panel-sec-${kind}">${esc(ui(kind === 'happened' ? 'panel.groupHappened' : kind === 'inside' ? 'panel.groupInside' : wideNear ? 'panel.groupNearWide' : 'panel.groupNear', { at, n: groupDigits(roundWindow(window)) }))} <span class="region-count">${items.length}</span></h3>
         <ol>${shown.map(v => row(v, name)).join('')}</ol>${more}`;
     };
     const panes = present.map(([name, vs]) => {

@@ -558,6 +558,7 @@
   "panel.groupHappened": "A eu lieu {at}",
   "panel.groupInside": "En cours à ce moment-là",
   "panel.groupNear": "Peu avant ou après",
+  "panel.groupNearWide": "Avant ou après, à ±{n} ans près",
   "panel.tabLabel": ["{region}, {count} événement", "{region}, {count} événements"],
   "panel.regionsLabel": "Continent",
   "panel.filterAll": "Catégories : toutes ({total})",
