@@ -9262,7 +9262,8 @@ async function run(browser, vp) {
       ];
       const counts = {};
       for (const place of places) {
-        await tp.goto(`${BASE}?lang=sv#y=1325&f=place:${place.id}`);
+        // Egen sidladdning per plats (?p=): med bara ny # lämnar förra platsens stängning kvar adressändringar som kan skriva över den nya platsen (#2591)
+        await tp.goto(`${BASE}?lang=sv&p=${place.id}#y=1325&f=place:${place.id}`);
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
         await tp.waitForFunction(name => document.getElementById('focus-title').textContent.includes(name), place.name, { timeout: T.step });
         await tp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.step });
@@ -9283,7 +9284,7 @@ async function run(browser, vp) {
         throw new Error(`testunderlaget saknar både gles och tät plats: ${JSON.stringify(counts)}`);
       }
 
-      await tp.goto(`${BASE}?lang=sv#y=1325&f=place:oland`);
+      await tp.goto(`${BASE}?lang=sv&p=steg#y=1325&f=place:oland`);
       await tp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.step });
       await tp.locator('#detail [data-close]').click();
       const min = Number(await tp.getAttribute('#track', 'aria-valuemin'));
