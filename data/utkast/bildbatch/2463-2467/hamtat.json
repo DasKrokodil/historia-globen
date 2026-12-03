@@ -1,0 +1,207 @@
+[
+  {
+    "ref": "File:1588 First Welsh Bible.jpg",
+    "kalla": "commons",
+    "handelse": "walesiska-bibeln-1588",
+    "status": "klar",
+    "skal": [],
+    "todo": [
+      "liten källbild (733 × 1169 px): bilden förstoras till 800 × 600",
+      "image innehåller TODO: fyll i före incheckning"
+    ],
+    "underlag": {
+      "filsida": "https://commons.wikimedia.org/wiki/File:1588_First_Welsh_Bible.jpg",
+      "titel": "1588 First Welsh Bible",
+      "upphovsperson": "William Morgan (1545-1604)",
+      "credit_rad_i_metadata": "This digital image can be seen in its original context here This image is available from the National Library of Wales",
+      "datum": "1588 date QS:P571,+1588-00-00T00:00:00Z/9",
+      "beskrivning_i_metadata": "Title page from the First Welsh Bible. Translated into Welsh by William Morgan (1545-1604).",
+      "mime": "image/jpeg",
+      "bredd": 733,
+      "hojd": 1169,
+      "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/e/ed/1588_First_Welsh_Bible.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "licens_api": "CC0",
+      "licensmallar": [
+        "Cc-zero"
+      ]
+    },
+    "sources_post": {
+      "id": "commons-bild-walesiska-bibeln-1588",
+      "title": "1588 First Welsh Bible – William Morgan (1545-1604) (Wikimedia Commons, filsida)",
+      "url": "https://commons.wikimedia.org/wiki/File:1588_First_Welsh_Bible.jpg",
+      "license": "CC0",
+      "checked": "2026-12-03"
+    },
+    "image": {
+      "file": "images/events/walesiska-bibeln-1588.webp",
+      "kind": "historisk",
+      "style": "TODO",
+      "caption": {
+        "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC0.",
+        "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC0.",
+        "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC0.",
+        "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC0.",
+        "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC0."
+      },
+      "credit": "William Morgan (1545-1604) / Wikimedia Commons",
+      "license": "CC0",
+      "source": "commons-bild-walesiska-bibeln-1588"
+    },
+    "bildlogg_post": {
+      "kind": "historisk",
+      "style": "TODO",
+      "caption": {
+        "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC0.",
+        "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC0.",
+        "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC0.",
+        "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC0.",
+        "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC0."
+      },
+      "credit": "William Morgan (1545-1604) / Wikimedia Commons",
+      "license": "CC0",
+      "source": "commons-bild-walesiska-bibeln-1588",
+      "id": "walesiska-bibeln-1588"
+    },
+    "webp": {
+      "fil": "data/utkast/bildbatch/2463-2467/walesiska-bibeln-1588.webp",
+      "bytes": 80094
+    }
+  },
+  {
+    "ref": "File:Auksa altorius cirillics.jpg",
+    "kalla": "commons",
+    "handelse": "tryckforbudet-i-litauen",
+    "status": "klar",
+    "skal": [],
+    "todo": [
+      "credit: upphovsperson saknas i metadata",
+      "liten källbild (428 × 696 px): bilden förstoras till 800 × 600",
+      "image innehåller TODO: fyll i före incheckning"
+    ],
+    "underlag": {
+      "filsida": "https://commons.wikimedia.org/wiki/File:Auksa_altorius_cirillics.jpg",
+      "titel": "Auksa altorius cirillics",
+      "upphovsperson": "",
+      "credit_rad_i_metadata": "Cropped from PowerPoint presentation by Giedrius Subačius, Associate Professor at the University of Illinois",
+      "datum": "1866",
+      "beskrivning_i_metadata": "Popular Lithuanian prayer book \"Auksa altorius\" (Golden Altar) published in Cirillics by Tsarist authorities when Lithuanian press ban was instituted",
+      "mime": "image/jpeg",
+      "bredd": 428,
+      "hojd": 696,
+      "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Auksa_altorius_cirillics.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "licens_api": "Public domain",
+      "licensmallar": [
+        "PD-old"
+      ]
+    },
+    "sources_post": {
+      "id": "commons-bild-tryckforbudet-i-litauen",
+      "title": "Auksa altorius cirillics (Wikimedia Commons, filsida)",
+      "url": "https://commons.wikimedia.org/wiki/File:Auksa_altorius_cirillics.jpg",
+      "license": "Public domain",
+      "checked": "2026-12-03"
+    },
+    "image": {
+      "file": "images/events/tryckforbudet-i-litauen.webp",
+      "kind": "historisk",
+      "style": "TODO",
+      "caption": {
+        "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+        "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+        "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+        "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+        "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+      },
+      "credit": "TODO: upphovsperson (skriv Okänd fotograf eller Okänd konstnär om filsidan säger det) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": "commons-bild-tryckforbudet-i-litauen"
+    },
+    "bildlogg_post": {
+      "kind": "historisk",
+      "style": "TODO",
+      "caption": {
+        "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+        "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+        "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+        "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+        "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+      },
+      "credit": "TODO: upphovsperson (skriv Okänd fotograf eller Okänd konstnär om filsidan säger det) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": "commons-bild-tryckforbudet-i-litauen",
+      "id": "tryckforbudet-i-litauen"
+    },
+    "webp": {
+      "fil": "data/utkast/bildbatch/2463-2467/tryckforbudet-i-litauen.webp",
+      "bytes": 39442
+    }
+  },
+  {
+    "ref": "File:Abckiria.jpg",
+    "kalla": "commons",
+    "handelse": "agricolas-abc-bok",
+    "status": "klar",
+    "skal": [],
+    "todo": [
+      "liten källbild (650 × 900 px): bilden förstoras till 800 × 600",
+      "image innehåller TODO: fyll i före incheckning"
+    ],
+    "underlag": {
+      "filsida": "https://commons.wikimedia.org/wiki/File:Abckiria.jpg",
+      "titel": "Abckiria",
+      "upphovsperson": "Mikael Agricola",
+      "credit_rad_i_metadata": "https://web.archive.org/web/20050218163549/http://www.hel.fi/kaumuseo/koulumuseo/yla_aste.html",
+      "datum": "1543",
+      "beskrivning_i_metadata": "Abckiria , the first Finnish ABC book by Mikael Agricola , 1543. Front page.",
+      "mime": "image/jpeg",
+      "bredd": 650,
+      "hojd": 900,
+      "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/4/49/Abckiria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "licens_api": "Public domain",
+      "licensmallar": [
+        "PD-art"
+      ]
+    },
+    "sources_post": {
+      "id": "commons-bild-agricolas-abc-bok",
+      "title": "Abckiria – Mikael Agricola (Wikimedia Commons, filsida)",
+      "url": "https://commons.wikimedia.org/wiki/File:Abckiria.jpg",
+      "license": "Public domain",
+      "checked": "2026-12-03"
+    },
+    "image": {
+      "file": "images/events/agricolas-abc-bok.webp",
+      "kind": "historisk",
+      "style": "TODO",
+      "caption": {
+        "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+        "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+        "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+        "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+        "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+      },
+      "credit": "Mikael Agricola / Wikimedia Commons",
+      "license": "Public domain",
+      "source": "commons-bild-agricolas-abc-bok"
+    },
+    "bildlogg_post": {
+      "kind": "historisk",
+      "style": "TODO",
+      "caption": {
+        "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+        "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+        "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+        "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+        "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+      },
+      "credit": "Mikael Agricola / Wikimedia Commons",
+      "license": "Public domain",
+      "source": "commons-bild-agricolas-abc-bok",
+      "id": "agricolas-abc-bok"
+    },
+    "webp": {
+      "fil": "data/utkast/bildbatch/2463-2467/agricolas-abc-bok.webp",
+      "bytes": 64978
+    }
+  }
+]
