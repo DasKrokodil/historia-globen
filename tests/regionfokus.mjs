@@ -11,7 +11,8 @@ const base = `http://127.0.0.1:${port}/`;
 const browser = await chromium.launch({ headless: true });
 const cases = [
   { place: 'skane', target: 'flat-region-back' },
-  { place: 'sverige', target: 'flat-canvas' },
+  { place: 'usa', target: 'flat-canvas' }, // #2736: Sverige får numera regionvyn, USA är det som behåller Platt karta
+  { place: 'sverige', target: 'flat-region-back' },
   { place: 'gronland', target: 'globe-region-back', motion: 'no-preference' },
   { place: 'gronland', target: 'globe-region-back', motion: 'reduce' },
 ];
