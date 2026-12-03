@@ -273,6 +273,7 @@
         "commons-bild-spanskamerikanska-sjalvstandighetskrigen",
         "commons-bild-vanuatu-blir-sjalvstandigt",
         "commons-bild-vinkallaren-i-areni-1",
+        "cp-millan-rodrigo-sahel-2014",
         "cramp-2014-mjolk"
       ]
     },
@@ -1864,7 +1865,9 @@
         "wp-en-bijapur-sultanate",
         "wp-en-caliphate-of-hamdullahi",
         "wp-en-crimean-khanate",
+        "wp-en-doji-bara-famine",
         "wp-en-donguibogam",
+        "wp-en-droughts-in-the-sahel",
         "wp-en-egtved-girl",
         "wp-en-eu-folkomrostning-1994",
         "wp-en-eu-utvidgning-1995",
@@ -1876,6 +1879,7 @@
         "wp-en-gorkha-kingdom",
         "wp-en-gota-canal",
         "wp-en-gujin-tushu-jicheng",
+        "wp-en-irish-famine-1740",
         "wp-en-kabuki",
         "wp-en-kaitai-shinsho",
         "wp-en-kangxi-dictionary",
@@ -5166,6 +5170,12 @@
         "overhogdal-by-tapeten",
         "samer-se-vivallen",
         "sametinget-promemoria-n-2021-02"
+      ]
+    },
+    {
+      "license": "Ingen licens angiven på sidan (CDC-tidskrift; bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "eid-megadrought-mexico"
       ]
     },
     {
