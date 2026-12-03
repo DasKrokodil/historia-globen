@@ -9274,7 +9274,7 @@ async function run(browser, vp) {
         await tp.goto(`${BASE}?lang=sv&p=${place.id}#y=1325&f=place:${place.id}`);
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
         await tp.waitForFunction(name => document.getElementById('focus-title').textContent.includes(name), place.name, { timeout: T.step });
-        await tp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.step });
+        await tp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.load }); // första kortet efter en ny sidladdning väntar på data/platser.json (4,3 MB), så det är laddningsberoende (T.load), inte ett steg (#2759)
         const summary = await tp.locator('#detail .theme-event-list > summary').first().textContent();
         const count = Number(/\((\d+)\)/.exec(summary ?? '')?.[1]);
         if (!Number.isFinite(count)) throw new Error(`${place.name}: kunde inte läsa antalet händelser: "${summary}"`);
@@ -9293,7 +9293,7 @@ async function run(browser, vp) {
       }
 
       await tp.goto(`${BASE}?lang=sv&p=steg#y=1325&f=place:oland`);
-      await tp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.step });
+      await tp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.load }); // första kortet efter en ny sidladdning väntar på data/platser.json (4,3 MB), så det är laddningsberoende (T.load), inte ett steg (#2759)
       await tp.locator('#detail [data-close]').click();
       const min = Number(await tp.getAttribute('#track', 'aria-valuemin'));
       await tp.evaluate(y => { location.hash = `#y=${y}&f=place:oland`; }, min);
@@ -9343,7 +9343,7 @@ async function run(browser, vp) {
       const { tp: rp, tctx: rctx, errs: rerrs } = reduced;
       await rctx.addInitScript(() => { try { localStorage.removeItem('hg-speed-ars'); } catch { /* utan lagring */ } });
       await rp.goto(`${BASE}?lang=sv#y=1325&f=place:oland`);
-      await rp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.step });
+      await rp.locator('#detail .place-type').waitFor({ state: 'visible', timeout: T.load }); // se ovan (#2759)
       const reducedMin = Number(await rp.getAttribute('#track', 'aria-valuemin'));
       await rp.evaluate(y => { location.hash = `#y=${y}&f=place:oland`; }, reducedMin);
       await rp.waitForFunction(y => Number(document.querySelector('#track').getAttribute('aria-valuenow')) === y, reducedMin, { timeout: T.step });
