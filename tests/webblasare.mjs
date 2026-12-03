@@ -1211,7 +1211,12 @@ async function run(browser, vp) {
   // #2158 (beslut 2026-12-03): före 10 000 f.Kr. är fönstret tusentals år och "Strax" kan läsas som samtidigt. Då står talet i rubriken.
   await check('rubriken över det nära i tid är neutral i förhistorien men "Strax före eller efter" annars (#1320, #2158)', async () => {
     const headings = async () => page.evaluate(() => [...document.querySelectorAll('#event-list .panel-sec-near')].map(h => h.firstChild.textContent.trim()));
-    await jumpTo(-40050);
+    // jumpTo väntar på exakt årtal, men i förhistorien visas året avrundat till tusental (#1320): hoppa här och vänta på panelen i stället.
+    await page.click('#year-jump');
+    await visible('#jump-input');
+    await page.fill('#jump-input', '40000 f.Kr.');
+    await page.press('#jump-input', 'Enter');
+    await page.waitForFunction(() => document.getElementById('year-big').textContent.replace(/\s/g, '') === '40000', null, { timeout: T.step });
     if (await page.locator('#panel').isHidden()) await page.click('#btn-panel');
     await page.waitForSelector('#event-list .panel-sec', { state: 'attached', timeout: T.step });
     const early = await headings();
