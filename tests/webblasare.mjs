@@ -1208,6 +1208,33 @@ async function run(browser, vp) {
     return 'Hände, Pågick då och Strax före eller efter; rätt år, rätt världsdel och varje rad räknad en gång';
   });
 
+  // #2770 (pilot ur #2158): en rad högst upp i rikeskortet hoppar till Dagens länder, som ligger flera skärmhöjder ner. Bara när riket har länder.
+  await check('rikeskortet har en rad högst upp som hoppar till Dagens länder (#1448, #2770)', async () => {
+    const hashTo = async h => { await page.evaluate(x => { location.hash = x; }, h); await page.waitForSelector('#detail .detail-close', { state: 'visible', timeout: T.step }); };
+    await hashTo('#y=1600&f=empire:osmanska-riket');
+    await page.waitForSelector('#detail .empire-places', { state: 'attached', timeout: T.step });
+    const jump = page.locator('#detail [data-jump-places]');
+    if (await jump.count() !== 1) throw new Error('raden som hoppar till Dagens länder saknas');
+    const label = (await jump.textContent() ?? '').replace(/\s+/g, ' ').trim();
+    const rows = await page.locator('#detail .empire-places li').count();
+    if (!label.includes(`(${rows})`) || !/Dagens länder/.test(label)) throw new Error(`raden säger "${label}", väntade Dagens länder (${rows})`);
+    // Raden ligger före avsnittet Kortfattat i kortet
+    const before = await page.evaluate(() => { const j = document.querySelector('#detail [data-jump-places]'), p = document.querySelector('#detail .empire-places'); return !!(j.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING); });
+    if (!before) throw new Error('raden ligger inte före avsnittet Dagens länder');
+    const topBefore = await page.locator('#detail .empire-places h4').evaluate(el => Math.round(el.getBoundingClientRect().top));
+    await jump.click();
+    await page.waitForFunction(() => document.activeElement?.closest('#empire-places') && document.activeElement.tagName === 'H4', null, { timeout: T.step });
+    const topAfter = await page.locator('#detail .empire-places h4').evaluate(el => Math.round(el.getBoundingClientRect().top));
+    const vh = await page.evaluate(() => innerHeight);
+    if (!(topAfter >= 0 && topAfter < vh)) throw new Error(`Dagens länder syns inte efter hoppet (top ${topAfter}, fönster ${vh})`);
+    if (await page.locator('#detail .empire-places [data-follow-place]').first().isHidden()) throw new Error('länkarna i Dagens länder syns inte efter hoppet');
+    // Ett rike utan länder får ingen rad
+    await hashTo('#y=1100&f=empire:khmerriket');
+    await page.waitForFunction(() => /Khmer/i.test(document.querySelector('#detail h3')?.textContent ?? ''), null, { timeout: T.step });
+    if (await page.locator('#detail [data-jump-places]').count()) throw new Error('ett rike utan länder har en hopprad');
+    return `${label}: avsnittet från ${topBefore} px till ${topAfter} px; Khmerriket utan rad`;
+  });
+
   // #2158 (beslut 2026-12-03): före 10 000 f.Kr. är fönstret tusentals år och "Strax" kan läsas som samtidigt. Då står talet i rubriken.
   await check('rubriken över det nära i tid är neutral i förhistorien men "Strax före eller efter" annars (#1320, #2158)', async () => {
     const headings = async () => page.evaluate(() => [...document.querySelectorAll('#event-list .panel-sec-near')].map(h => h.firstChild.textContent.trim()));
