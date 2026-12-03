@@ -1,5 +1,5 @@
 // Regionvyn i Platt vy (#1641): ramningen av en liten plats (js/region-frame.js). Ramen räknas ur platsens gräns i
-// data/platser.json (placeBounds), skalan i öst–väst är cos(mittbredden), och bara platser upp till cirka 5 grader på marken
+// data/platser.json (placeBounds), skalan i öst–väst är cos(mittbredden), och bara platser upp till 15 grader på marken (REGION_MAX_DEG; 5 före #2700)
 // får vyn. Ritningen och knapparna prövas av webbläsartestet (tests/webblasare.mjs, "regionvyn").
 // Kör: node --test 'tests/*.test.mjs'
 import test from 'node:test';
@@ -29,13 +29,13 @@ test('skalan i öst–väst är cos(mittbredden), så att platsen får sin form 
   close(regionSize({ west: -1, east: 1, south: -1, north: 1 }).kx, 1, 1e-12, 'ekvatorn');
 });
 
-test('Skåne och Danmark får regionvyn; Sverige, Aotearoa och Grönland behåller Platt vys inramning', () => {
-  for (const id of ['skane', 'danmark']) {
+test('Skåne, Danmark och länderna upp till 15 grader (#2700) får regionvyn; Aotearoa, Grönland och USA behåller sin inramning', () => {
+  for (const id of ['skane', 'danmark', 'osterrike', 'lappland', 'polen', 'grekland', 'tyskland', 'frankrike', 'finland', 'italien', 'storbritannien', 'egypten', 'sverige', 'etiopien']) {
     const b = placeBounds(place(id));
     assert.ok(regionEligible(b), `${id} ska få regionvyn: ${JSON.stringify(regionSize(b))}`);
     assert.ok(regionSize(b).ground <= REGION_MAX_DEG);
   }
-  for (const id of ['sverige', 'aotearoa', 'gronland']) {
+  for (const id of ['aotearoa', 'gronland', 'usa']) {
     const b = placeBounds(place(id));
     assert.ok(!regionEligible(b), `${id} är större än ${REGION_MAX_DEG} grader och ska inte få regionvyn: ${regionSize(b).ground.toFixed(1)}`);
   }

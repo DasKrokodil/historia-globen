@@ -148,7 +148,7 @@ export function createPlaces(app) {
   // ---- knappen "Visa på Platt karta" i platsens kort --------------------------------------------------------------
   /**
    * Byt till Platt karta och ram in platsen. Kameran på globen flyger inte, och inget eget läge börjar. En liten plats (upp till
-   * cirka 5 grader, Skåne och Danmark) får regionvyn i stället (#1641, controllers/region.js): en skarp, inzoomad karta.
+   * högst 15 grader, Skåne, Danmark, Polen) får regionvyn i stället (#1641, controllers/region.js): en skarp, inzoomad karta.
    */
   function showInFlat(place) {
     // Regionvyn kommer ihåg vyn och kameran man kommer från, innan vyn byts, så att Lämna regionvyn kan ställa tillbaka dem (#1864)

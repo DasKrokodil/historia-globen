@@ -16,16 +16,24 @@ const close = (a, b, eps, msg) => assert.ok(Math.abs(a - b) <= eps, `${msg}: ${a
 /** Den fria ytan i dator (1280 × 800, kortet till höger) och i mobil (400 × 800, arket nertill). */
 const DESKTOP = { x: 0, y: 0, w: 844, h: 640 }, MOBILE = { x: 0, y: 60, w: 400, h: 400 };
 
-test('Aotearoa och Grönland får globflyget; Sverige väntar (beslut 2026-11-15), Skåne och Danmark har Platt vys regionvy', () => {
+test('Aotearoa och Grönland får globflyget; Sverige, Skåne och Danmark har Platt vys regionvy (gränsen 15 grader, #2700)', () => {
   for (const id of ['aotearoa', 'gronland']) {
     const b = placeBounds(place(id));
     assert.ok(globeRegionEligible(b), `${id} ska få globflyget: ${regionSize(b).ground.toFixed(1)} grader`);
     assert.ok(!regionEligible(b), `${id} ska inte också få Platt vys regionvy`);
   }
-  // Sverige ingår inte i steg 2: platsen ligger under gränsen och behåller Platt vys inramning som i dag
+  // Sverige (13,7 grader) låg under globgränsen och väntade; sedan #2700 får det platsens karta, som alla länder upp till 15 grader
   const se = placeBounds(place('sverige'));
-  assert.ok(!globeRegionEligible(se) && !regionEligible(se), `Sverige ska vara oförändrat: ${regionSize(se).ground.toFixed(1)} grader`);
+  assert.ok(regionEligible(se) && !globeRegionEligible(se), `Sverige ska ha platsens karta: ${regionSize(se).ground.toFixed(1)} grader`);
   assert.ok(regionSize(se).ground < GLOBE_MIN_DEG);
+  // Gränserna är samma tal: ingen plats får både eller ingetdera, utom de över 60 grader (USA, hela klotet)
+  assert.equal(REGION_MAX_DEG, GLOBE_MIN_DEG);
+  for (const p of places.filter(p => p.boundary?.geometry)) {
+    const b = placeBounds(p), g = regionSize(b).ground;
+    assert.ok(!(regionEligible(b) && globeRegionEligible(b)), `${p.id} får inte båda`);
+    if (g > 0 && g <= 60) assert.ok(regionEligible(b) || globeRegionEligible(b), `${p.id} (${g.toFixed(1)} grader) får ingen regionvy`);
+  }
+  assert.ok(!regionEligible(placeBounds(place('usa'))) && !globeRegionEligible(placeBounds(place('usa'))), 'USA (över 60 grader) får bara globen');
   for (const id of ['skane', 'danmark']) {
     const b = placeBounds(place(id));
     assert.ok(regionEligible(b) && !globeRegionEligible(b), `${id} ska ha Platt vys regionvy och inget globflyg`);

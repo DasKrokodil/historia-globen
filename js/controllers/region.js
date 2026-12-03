@@ -1,6 +1,6 @@
-// Regionvyn (#1641, steg 1a av #1627): knappen "Visa i regionvy" i kortet för en liten plats (upp till cirka 5 grader på marken,
-// i dag Skåne och Danmark; js/region-frame.js) ger en skarp, inzoomad karta över platsen och den närmaste omgivningen, med en
-// sluten kantlinje i skärmpixlar och omgivningen nedtonad. Större platser ramas in i Platt vy som förut (controllers/places.js).
+// Regionvyn (#1641, steg 1a av #1627): knappen "Visa i regionvy" i kortet för en liten plats (upp till 15 grader på marken sedan #2700,
+// landskapen och länder som Danmark, Polen, Egypten och Sverige; js/region-frame.js) ger en skarp, inzoomad karta över platsen och den närmaste omgivningen, med en
+// sluten kantlinje i skärmpixlar och omgivningen nedtonad. Större platser får globflyget (över 15 grader) eller ramas in i Platt vy som förut (USA, controllers/places.js).
 //
 // Vyn hör till platsen man följer: den lämnas med knappen "Lämna regionvyn", med Escape (när inget ligger ovanpå: menyer,
 // dialoger, kortet), när man slutar följa platsen, när en tur eller adress ställer kartan och när Platt vy stängs. Återställ
@@ -343,7 +343,7 @@ export function createRegion(app) {
     return [pluralUi('regionView.count', items.length), ...(whole ? [pluralUi('regionView.whole', whole, { place: name })] : [])].join(', ');
   }
 
-  /** Får platsen regionvyn? I Platt vy när den är liten nog, på globen när den är stor (region-frame.js). Sverige ingen av dem. */
+  /** Får platsen regionvyn? I Platt vy när den är liten nog (högst 15 grader), på globen när den är större (region-frame.js). Bara USA och platser över 60 grader ingen av dem. */
   const eligible = p => !!p?.boundary?.geometry && (regionEligible(placeBounds(p)) || globeRegionEligible(placeBounds(p)));
   const onGlobe = p => !!p?.boundary?.geometry && globeRegionEligible(placeBounds(p));
 

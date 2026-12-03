@@ -5761,42 +5761,46 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
-  // Sverige (#1644): sedan regionvy steg 2 flyger globen in för Grönland och Aotearoa, medan Sverige väntar på DasKrokodils bedömning
-  // och har kvar Visa i Platt karta. Provet gällde förut Grönland; det prövar nu att Sverige är oförändrat
-  const followsSweden = pg => pg.waitForFunction(() => !document.getElementById('focus-bar').hidden && /Sverige/.test(document.getElementById('focus-title').textContent)
+  // USA (#1644, #2700): regionvy finns sedan #2700 för alla platser upp till 15 grader (Sverige, Polen) och globflyg upp till 60 (Grönland,
+  // Aotearoa). USA (över 60 grader) har ensam kvar Visa i Platt karta med inramning, så provet av den vägen använder USA
+  const followsUsa = pg => pg.waitForFunction(() => !document.getElementById('focus-bar').hidden && /USA|Förenta/.test(document.getElementById('focus-title').textContent)
     && !!document.querySelector('#detail .place-type'), null, { timeout: T.step });
   await check('Visa i Platt karta ramar in platsen, och ett tryck i Platt vy öppnar kortet (#1161)', async () => {
-    const { tp, tctx, errs } = await placeTapPage('#y=1000&f=place:sverige', 'platstryck3');
+    const { tp, tctx, errs } = await placeTapPage('#y=1000&f=place:usa', 'platstryck3');
     try {
-      await followsSweden(tp);
+      await followsUsa(tp);
       const button = tp.locator('#detail [data-selection-action]');
       await button.waitFor({ state: 'visible', timeout: T.step });
       if (!/Visa på kartan/.test(await button.textContent())) throw new Error(`knappen heter ${await button.textContent()}`);
-      if (!/Sverige/.test(await button.getAttribute('aria-label'))) throw new Error('knappens aria-label nämner inte platsen');
+      if (!/USA/.test(await button.getAttribute('aria-label'))) throw new Error('knappens aria-label nämner inte platsen');
       if (!(await tp.isHidden('#flat-view'))) throw new Error('Platt vy var öppen före knappen');
       await button.click();
       await tp.waitForFunction(() => !document.getElementById('flat-view').hidden, null, { timeout: T.step });
-      // Vyn byts utan eget läge: Platt karta är vald, platsen följs fortfarande och kartan är inramad på Sverige, utan regionvy
+      // Vyn byts utan eget läge: Platt karta är vald, platsen följs fortfarande och kartan är inramad på USA, utan regionvy
       if ((await tp.getAttribute('#btn-flat', 'aria-pressed')) !== 'true') throw new Error('Platt karta är inte vald i Vy');
-      if (!/Sverige/.test(await tp.textContent('#focus-title'))) throw new Error('platsen följs inte längre');
-      if (await tp.evaluate(() => !!document.getElementById('flat-view').dataset.region || !document.getElementById('globe-region').hidden)) throw new Error('Sverige fick en regionvy');
+      if (!/USA/.test(await tp.textContent('#focus-title'))) throw new Error('platsen följs inte längre');
+      if (await tp.evaluate(() => !!document.getElementById('flat-view').dataset.region || !document.getElementById('globe-region').hidden)) throw new Error('USA fick en regionvy');
       const frame = async () => tp.evaluate(() => {
         const [lat, lon, zoom] = document.getElementById('flat-view').dataset.view.split(',').map(Number);
         const r = document.getElementById('flat-canvas').getBoundingClientRect(), base = Math.max(r.width / 4096, r.height / 2048), scale = base * zoom;
         return { lat, lon, zoom, halfLon: r.width / 2 / scale / 4096 * 360, halfLat: r.height / 2 / scale / 2048 * 180 };
       });
       // data-view skrivs först när kartan har ritats; i Firefox saknas den en stund, och väntan ska då fortsätta i stället för att kasta (#2171)
-      await tp.waitForFunction(() => Number((document.getElementById('flat-view').dataset.view ?? '').split(',')[2]) > 1.2, null, { timeout: T.step });
+      await tp.waitForFunction(() => Number((document.getElementById('flat-view').dataset.view ?? '').split(',')[2]) >= 1, null, { timeout: T.step });
       const f = await frame();
-      // Hela Sverige (11° Ö–24° Ö, 55° N–69° N) ryms i kartans ruta
-      if (f.lon - f.halfLon > 11 || f.lon + f.halfLon < 24 || f.lat - f.halfLat > 55 || f.lat + f.halfLat < 69) throw new Error(`Sverige ryms inte i kartan: mitt ${f.lat},${f.lon}, halva ${f.halfLat}×${f.halfLon} grader`);
-      if (f.halfLon > 90) throw new Error(`kartan är inte inzoomad: halva bredden ${f.halfLon} grader`);
+      // De sammanhängande staterna (125° V–72° V, 25° N–49° N) ryms i kartans ruta (i smal mobil är det hela världens bredd som ryms, och Maine ligger längst ut)
+      if (f.lon - f.halfLon > -125 || f.lon + f.halfLon < -72 || f.lat - f.halfLat > 25 || f.lat + f.halfLat < 49) throw new Error(`USA ryms inte i kartan: mitt ${f.lat},${f.lon}, halva ${f.halfLat}×${f.halfLon} grader`);
+      // USA är bredare än 90 grader på marken (med Aleuterna), så kartan är bara inramad, inte särskilt inzoomad
+      if (f.halfLon > 180) throw new Error(`kartan är inte inramad: halva bredden ${f.halfLon} grader`);
       // Skärmläsaren får veta vad som hände
-      if (!/Platt karta öppen med Sverige i bild/.test(await tp.textContent('#screen-reader-status'))) throw new Error('statusraden säger inte att platsen visas');
+      if (!/Platt karta öppen med USA i bild/.test(await tp.textContent('#screen-reader-status'))) throw new Error('statusraden säger inte att platsen visas');
       // Avsluta platsen, och tryck sedan på konturen i Platt vy (kartan står kvar inramad, konturen syns därför)
       const focusLeft = async () => { await tp.evaluate(() => document.querySelector('#detail [data-end-theme]')?.click()); await tp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step }); };
       await focusLeft();
-      // En punkt inne i Sverige där handen visas (en plats med kort, ingen markör under pekaren), räknad ur kartans mitt och zoom.
+      // I smal mobil ligger hela världen i bild (USA är över 60 grader) och kontur, ark och fokusrad täcker varandra, så trycket på konturen
+      // prövas bara i dator; trycket på en plats i Platt vy prövas i mobil av kontrollen före (Grönland, #1161) och av #2697
+      if (vp.width <= 760) return `inramad: mitt ${f.lat},${f.lon}, zoom ${f.zoom}; trycket på konturen prövas i dator`;
+      // En punkt inne i USA där handen visas (en plats med kort, ingen markör under pekaren), räknad ur kartans mitt och zoom.
       // Punkten är inte fast (#2425): landskapen inom Sverige (#1847) blir egna platser med egna händelser, så en fast punkt hamnar
       // förr eller senare i ett landskap eller under en markör. Trycket följer då den minsta platsen under punkten (placeAt),
       // Sverige eller ett landskap, och provet kräver just den platsen.
@@ -5813,15 +5817,15 @@ async function run(browser, vp) {
       // öppnades av misstag och går vidare, tills ett tryck öppnar den plats som punkten ligger i.
       const idAt = (lat, lon) => tp.evaluate(async ([la, lo]) => {
         // Platsen under punkten enligt samma regel som appen (placeAt: den minsta platsen vars gräns innehåller punkten). Den ska vara
-        // Sverige eller en del av Sverige (ett landskap)
+        // USA eller en del av USA
         const { placeAt } = await import('./js/place-geo.js');
         const { places } = await (await fetch('data/platser.json')).json();
         const p = placeAt(places.filter(q => q.review !== 'draft'), lo, la);
-        return p && (p.id === 'sverige' || p.partOf === 'sverige') ? p.id : null;
+        return p && (p.id === 'usa' || p.partOf === 'usa') ? p.id : null;
       }, [lat, lon]);
       let spot = null, id = null, tried = 0, sawHand = 0;
-      search: for (const lat of [62.5, 63.5, 64.5, 61.5, 65.5, 60.5, 59.5, 58.5, 66.5]) {
-        for (const lon of [15, 16, 17, 14, 18, 19, 13, 20]) {
+      search: for (const lat of [39.5, 38.5, 40.5, 37.5, 41.5, 36.5, 35.5, 42.5, 44.5, 33.5, 31.5, 46.5]) {
+        for (const lon of [-98, -97, -96, -99, -95, -100, -94, -101, -90, -85, -105, -110, -80, -115]) {
           const at = await toScreen(lat, lon);
           if (!at) continue;
           await tp.mouse.move(at.x, at.y);
@@ -5841,7 +5845,7 @@ async function run(browser, vp) {
           await tp.waitForFunction(() => document.getElementById('focus-bar').hidden && !document.querySelector('#detail .place-type'), null, { timeout: T.step }).catch(() => {});
         }
       }
-      if (!spot) throw new Error(sawHand ? `${tried} punkter i Sverige gav handen över en plats, men inget tryck öppnade platsen (markörer ligger före)` : 'ingen punkt i Sverige gav handen över en plats med kort i Platt vy');
+      if (!spot) throw new Error(sawHand ? `${tried} punkter i USA gav handen över en plats, men inget tryck öppnade platsen (markörer ligger före)` : 'ingen punkt i USA gav handen över en plats med kort i Platt vy');
       if ((await tp.getAttribute('#btn-flat', 'aria-pressed')) !== 'true') throw new Error('Platt vy stängdes av trycket');
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return `inramad: mitt ${f.lat},${f.lon}, zoom ${f.zoom}; trycket på ${spot.lat}° N ${spot.lon}° Ö följde ${id}`;
@@ -6566,6 +6570,52 @@ async function run(browser, vp) {
     }
   });
 
+  // #2700: länder mellan 5 och 15 grader på marken (Polen, Egypten, Sverige, Etiopien, Österrike) och Lappland (5,18) får platsens karta
+  // från knappen i kortet, med hela platsen inramad utanför kortet, ortnamn och markörer; USA (över 60 grader) får fortfarande bara Platt karta
+  await check('länder mellan 5 och 15 grader (Polen, Egypten, Österrike, Lappland) får platsens karta: ramad utanför kortet, med ortnamn, och USA inte (#2700)', async () => {
+    const out = [];
+    for (const [id, year, name] of [['polen', 1000, 'Polen'], ['egypten', -1250, 'Egypten'], ['osterrike', 1683, 'Österrike'], ['lappland', 1700, 'Lappland'], ['sverige', 1700, 'Sverige']]) {
+      const { tp, tctx, errs } = await placeTapPage(`#y=${year}&f=place:${id}`, `land2700${id}`);
+      try {
+        await tp.waitForSelector('#detail .place-type', { state: 'visible', timeout: T.step });
+        const label = (await tp.textContent('#detail [data-selection-action]')).trim();
+        if (/Platt karta/.test(label)) throw new Error(`${name}: knappen heter "${label}"`);
+        await openRegion(tp, id);
+        await regionSettled(tp);
+        await tp.waitForFunction(() => Number(document.getElementById('flat-view').dataset.regionNames ?? 0) >= 2, null, { timeout: T.step });
+        const m = await tp.evaluate(() => {
+          const d = document.getElementById('flat-view').dataset, c = document.getElementById('flat-canvas').getBoundingClientRect();
+          const [x0, y0, x1, y1] = d.regionBox.split(',').map(Number);
+          const card = document.getElementById('detail'), cr = card && !card.hidden ? card.getBoundingClientRect() : null;
+          const hit = cr && cr.width > 0 && x1 + c.left > cr.left && x0 + c.left < cr.right && y1 + c.top > cr.top && y0 + c.top < cr.bottom;
+          return { box: [x0, y0, x1, y1], w: c.width, h: c.height, ppd: Number(d.regionPpd), names: Number(d.regionNames), hit: !!hit,
+            status: document.getElementById('screen-reader-status').textContent.trim(), wide: document.documentElement.scrollWidth > innerWidth + 1 };
+        });
+        const [x0, y0, x1, y1] = m.box;
+        if (x0 < -2 || y0 < -2 || x1 > m.w + 2 || y1 > m.h + 2) throw new Error(`${name}: platsen ryms inte på kartan: ${m.box.join(',')} i ${m.w}×${m.h}`);
+        if (m.hit) throw new Error(`${name}: kortet täcker platsens ruta ${m.box.join(',')}`);
+        if (x1 - x0 < 60 || y1 - y0 < 60) throw new Error(`${name}: rutan är för liten: ${(x1 - x0).toFixed(0)}×${(y1 - y0).toFixed(0)} px`);
+        if (m.wide) throw new Error(`${name}: horisontell scroll`);
+        if (!new RegExp(`^Platsens karta: ${name}[.,]`).test(m.status)) throw new Error(`${name}: statusraden säger "${m.status}"`);
+        if (await tp.textContent('#flat-region-name') !== `Platsens karta: ${name}`) throw new Error(`${name}: rutan säger ${await tp.textContent('#flat-region-name')}`);
+        await tp.screenshot({ path: path.join(OUT, `${vp.name}-2700-${id}.png`) });
+        if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+        out.push(`${name} ${(x1 - x0).toFixed(0)}×${(y1 - y0).toFixed(0)} px, ${m.ppd} px/grad, ${m.names} ortnamn`);
+      } finally { await tctx.close(); }
+    }
+    // USA är över 60 grader: knappen visar Platt karta med inramning, ingen platsens karta
+    const { tp, tctx, errs } = await placeTapPage('#y=1900&f=place:usa', 'land2700usa');
+    try {
+      await tp.waitForSelector('#detail .place-type', { state: 'visible', timeout: T.step });
+      await tp.click('#detail [data-selection-action]');
+      await tp.waitForFunction(() => !document.getElementById('flat-view').hidden, null, { timeout: T.step });
+      await tp.waitForTimeout(500);
+      if (await tp.evaluate(() => !!document.getElementById('flat-view').dataset.region || !document.getElementById('flat-region').hidden)) throw new Error('USA fick platsens karta');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+    } finally { await tctx.close(); }
+    return `${vp.width > 760 ? 'dator' : 'mobil'}: ${out.join('; ')}; USA bara Platt karta`;
+  });
+
   await check('regionvyn: Visa i regionvy ger Skåne skarpt och inzoomat med sluten kantlinje i skärmpixlar, utanför kortet (#1641)', async () => {
     const { tp, tctx, errs } = await placeTapPage('#y=1827&f=place:skane', 'region1');
     try {
@@ -6639,7 +6689,7 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
-  await check('regionvyn: Lämna platsens karta och Escape går tillbaka till vyn man kom från (globen), Danmark får vyn och Sverige inte (#1641, #1864)', async () => {
+  await check('regionvyn: Lämna platsens karta och Escape går tillbaka till vyn man kom från (globen), Danmark får vyn och USA inte (#1641, #1864)', async () => {
     const { tp, tctx, errs } = await placeTapPage('#y=1827&f=place:skane', 'region2');
     try {
       const flatView = () => tp.evaluate(() => ({ open: !document.getElementById('flat-view').hidden, region: document.getElementById('flat-view').dataset.region ?? null,
@@ -6670,7 +6720,7 @@ async function run(browser, vp) {
       await regionOff();
       v = await flatView();
       if (v.open || !v.following) throw new Error(`Escape gjorde mer än att lämna regionvyn och gå tillbaka till globen: ${JSON.stringify(v)}`);
-      // Danmark får regionvyn, Sverige (större än 5 grader, väntar på DasKrokodils bedömning, #1644) ramas in som förut
+      // Danmark får regionvyn, USA (över 60 grader, hela klotet är bättre, #1644) ramas in som förut
       await tp.goto(`${BASE}?ny=region3#y=1827&f=place:danmark`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await tp.waitForSelector('#detail .place-type', { state: 'visible', timeout: T.step });
@@ -6680,16 +6730,16 @@ async function run(browser, vp) {
       await tp.click('#focus-exit');
       await tp.waitForFunction(() => !document.getElementById('flat-view').dataset.region && document.getElementById('flat-region').hidden, null, { timeout: T.step });
       if ((await flatView()).open) throw new Error('att sluta följa platsen gick inte tillbaka till globen (#1949)');
-      await tp.goto(`${BASE}?ny=region4#y=1000&f=place:sverige`);
+      await tp.goto(`${BASE}?ny=region4#y=1000&f=place:usa`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await tp.waitForSelector('#detail .place-type', { state: 'visible', timeout: T.step });
       await tp.click('#detail [data-selection-action]');
       await tp.waitForFunction(() => !document.getElementById('flat-view').hidden, null, { timeout: T.step });
       await tp.waitForTimeout(400);
       v = await flatView();
-      if (v.region || v.chip) throw new Error(`Sverige fick regionvyn: ${JSON.stringify(v)}`);
+      if (v.region || v.chip) throw new Error(`USA fick regionvyn: ${JSON.stringify(v)}`);
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
-      return 'Lämna platsens karta, Escape (efter kortet) och att sluta följa lämnar vyn; Danmark får den, Sverige inte';
+      return 'Lämna platsens karta, Escape (efter kortet) och att sluta följa lämnar vyn; Danmark får den, USA (över 60 grader) inte';
     } finally { await tctx.close(); }
   });
 
@@ -7361,11 +7411,11 @@ async function run(browser, vp) {
         out.push(`${name}: ${room ? 'regionvy' : 'Platt karta'}`);
         await stang(tctx); // en globe med WebGL per storlek ska inte stå kvar öppen när nästa startar
       }
-      // 2. Sverige får aldrig regionvyn och Grönland alltid (regionvyn på globen), också på en låg skärm
+      // 2. USA får aldrig regionvyn (Platt karta) och Grönland alltid (regionvyn på globen), också på en låg skärm
       {
-        const sv = await open(1280, 800, '#y=1827&f=place:sverige');
+        const sv = await open(1280, 800, '#y=1827&f=place:usa');
         const b = await button(sv.tp);
-        if (b.text !== MAP) throw new Error(`Sverige: knappen heter "${b.text}"`);
+        if (b.text !== MAP) throw new Error(`USA: knappen heter "${b.text}"`);
         await stang(sv.tctx);
         const g = await open(800, 360, '#y=1721&f=place:gronland', { isMobile: true });
         const gb = await button(g.tp);
@@ -8574,14 +8624,14 @@ async function run(browser, vp) {
     };
     // 1. Platsen följs: stäng kortet, och Enter på globen öppnar det igen. Samma på Platt karta. Sverige, vars knapp öppnar Platt karta
     // (Grönland flyger in på globen sedan #1644)
-    const a = await placeTapPage('#y=1000&f=place:sverige', 'platsenter1');
+    const a = await placeTapPage('#y=1000&f=place:usa', 'platsenter1');
     try {
-      await followsSweden(a.tp);
+      await followsUsa(a.tp);
       await a.tp.click('#detail [data-close]');
       await a.tp.waitForSelector('#detail', { state: 'hidden', timeout: T.step });
       await a.tp.focus('#globe-canvas');
       await a.tp.keyboard.press('Enter');
-      await followsSweden(a.tp);
+      await followsUsa(a.tp);
       if (!(await a.tp.isVisible('#detail .place-type'))) throw new Error('Enter öppnade inte platskortet igen på globen');
       // Platt karta: knappen i kortet byter vy, kortet stängs, och Enter på kartan öppnar det igen
       await a.tp.click('#detail [data-selection-action]');
@@ -8590,7 +8640,7 @@ async function run(browser, vp) {
       await a.tp.waitForSelector('#detail', { state: 'hidden', timeout: T.step });
       await a.tp.focus('#flat-canvas');
       await a.tp.keyboard.press('Enter');
-      await followsSweden(a.tp);
+      await followsUsa(a.tp);
       if ((await a.tp.getAttribute('#btn-flat', 'aria-pressed')) !== 'true') throw new Error('Platt vy stängdes av Enter');
       if (a.errs.length) throw new Error(`fel i konsolen: ${a.errs.join(' | ')}`);
     } finally { await a.tctx.close(); }
