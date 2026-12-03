@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Historia-globen: Dagens citat (#566, #2616)",
+  "description": "data/citat.json (finns inte än; rutan byggs i #2617 och första batchen skrivs i #2618). Det som schemat inte kan uttrycka (person eller verk, att källor och händelser finns, längden på korta citat, att tillskrivna citat har ett skäl och att ingen översättning ligger på originalets språk) kontrolleras i scripts/validate-site.py (citat_problems).",
+  "type": "object",
+  "required": ["schema", "citat"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "type": "string", "pattern": "^historia-globen/citat@1$" },
+    "notes": { "type": "string" },
+    "citat": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/quote" }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "object",
+      "required": ["sv"],
+      "properties": {
+        "sv": { "type": "string", "pattern": ".+" },
+        "en": { "type": "string", "pattern": ".+" },
+        "de": { "type": "string", "pattern": ".+" },
+        "es": { "type": "string", "pattern": ".+" },
+        "fr": { "type": "string", "pattern": ".+" }
+      }
+    },
+    "quote": {
+      "type": "object",
+      "required": ["id", "original", "year", "sources", "rights", "review"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "original": {
+          "type": "object",
+          "required": ["lang", "text"],
+          "additionalProperties": false,
+          "description": "Ordalydelsen på originalspråket, exakt som i källan. Visas alltid.",
+          "properties": {
+            "lang": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$", "description": "Språkkod (BCP 47), till exempel en, la, grc, zh-Hant." },
+            "text": { "type": "string", "pattern": ".+" },
+            "transliteration": { "type": "string", "pattern": ".+", "description": "Valfri omskrift med latinska bokstäver när originalet har en annan skrift." }
+          }
+        },
+        "translation": {
+          "$ref": "#/$defs/text",
+          "description": "Historia-globens egen översättning per språk, alltid märkt som översättning. Skyddade översättningar kopieras inte. Inget språk här får vara originalets."
+        },
+        "person": { "$ref": "#/$defs/text", "description": "Personen som sa eller skrev citatet. Person, verk eller båda krävs (validate-site.py)." },
+        "work": { "$ref": "#/$defs/text", "description": "Verket, talet eller dokumentet citatet kommer ur." },
+        "year": { "type": "integer", "description": "Astronomisk årsräkning, som händelserna (0 = 1 f.Kr.)." },
+        "edtf": { "type": "string", "pattern": ".+", "description": "Osäkert eller ungefärligt datum i EDTF, som händelserna." },
+        "event": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Valfritt id i events.json. Ett klick på citatet hoppar dit." },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "locator"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": ".+", "description": "Id i sources.json." },
+              "locator": { "type": "string", "pattern": ".+", "description": "Exakt plats i källan: sida, vers, rad, tidpunkt i inspelningen eller avsnitt." }
+            }
+          }
+        },
+        "rights": {
+          "enum": ["public-domain", "short-quote"],
+          "description": "public-domain: verket är fritt. short-quote: kort citat med källhänvisning enligt citaträtten (högst 300 tecken i original.text)."
+        },
+        "attributed": {
+          "type": "object",
+          "required": ["reason"],
+          "additionalProperties": false,
+          "description": "Finns bara när citatet tillskrivs personen men inte kan beläggas. Visas öppet som 'tillskrivs' med skälet.",
+          "properties": {
+            "reason": { "$ref": "#/$defs/text" }
+          }
+        },
+        "note": { "$ref": "#/$defs/text", "description": "Öppen not om osäker ordalydelse eller datum, till exempel att källorna skiljer sig." },
+        "context": { "$ref": "#/$defs/text", "description": "Kort kontextrad, krävs för citat från en omstridd person." },
+        "review": { "enum": ["draft", "source-checked", "two-sources"] }
+      }
+    }
+  }
+}

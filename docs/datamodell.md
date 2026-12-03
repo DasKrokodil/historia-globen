@@ -721,6 +721,25 @@ Rymden, etapp 1 ([beslut 2026-11-14](beslut/2026-11-14-rymden-forsta-steget.md))
 - `scripts/validate-site.py` kontrollerar schemat, att händelsen, källorna och kartfilen finns, att `id` är unika, att `coord` ligger inom kartan och att `two-sources` har två källor i `coordSources`. `scripts/build-site.sh` kopierar filen och kartbilden. `tools/oversattning.py` räknar texterna.
 - I tillståndet och adressen är himlakroppen reserverad (`body` och `b`), men skrivs inte i etapp 1; se docs/arkitektur.md, Tillståndet i adressen.
 
+## `citat.json`: Dagens citat (#566, #2616)
+
+Datamodellen för Dagens citat ([beslut 2026-12-03](beslut/2026-12-03-dagens-citat-datamodell.md)). **Filen finns inte än:** rutan byggs i #2617 och de första citaten skrivs i #2618. Schema: `schemas/citat.schema.json`. När filen finns kontrollerar `scripts/validate-site.py` schemat och reglerna nedan (`citat_problems`).
+
+- `schema`: `historia-globen/citat@1`. `notes`: valfri text om filen.
+- `citat[]`, en post per citat:
+  - `id`: unikt, gemener, siffror och bindestreck.
+  - `original`: `{ lang, text, transliteration? }`. Ordalydelsen på originalspråket, exakt som i källan, med språkkod (BCP 47). Originalet visas alltid. `transliteration` är en valfri omskrift med latinska bokstäver.
+  - `translation`: valfri, per språk (`sv` först). Historia-globens egen översättning, som alltid märks som översättning. Skyddade översättningar kopieras inte. Originalets språk får inte stå här.
+  - `person` och `work` (text per språk): vem som sa eller skrev det, och ur vilket verk, tal eller dokument. Minst ett av dem krävs.
+  - `year`: astronomisk årsräkning som händelserna; `edtf` vid osäkert eller ungefärligt datum.
+  - `event`: valfritt id i `events.json`. Ett klick på citatet hoppar till året och öppnar faktarutan.
+  - `sources[]`: minst en `{ id, locator }`. `id` finns i `sources.json`, och `locator` är den exakta platsen i källan (sida, vers, rad, tidpunkt i inspelningen, avsnitt).
+  - `rights`: `public-domain` (verket är fritt) eller `short-quote` (kort citat med källhänvisning enligt citaträtten, högst 300 tecken i `original.text`).
+  - `attributed`: `{ reason }`, bara när citatet tillskrivs personen men inte kan beläggas. Det visas öppet som "tillskrivs" med skälet och kan inte få `two-sources`. Hellre utesluts citatet.
+  - `note`: öppen not om osäker ordalydelse eller datum, till exempel "Källorna skiljer sig".
+  - `context`: en kort kontextrad. Den krävs för citat från en omstridd person.
+  - `review`: `draft`, `source-checked` eller `two-sources`, som övrig data. `draft` visas inte.
+
 ## `moments.json`: ögonblick (#454, #2605)
 
 Ögonblick ([beslut 2026-12-03](beslut/2026-12-03-ogonblick-pulse.md)): några händelser har ett kort sken på kartan som besökaren själv startar med knappen **Spela ögonblick** i faktarutan. Kopplingen ligger i den här filen och inte som fält på händelsen, som `rymd.json`. Filen innehåller **inga fakta och inga texter**: plats och årtal kommer ur händelsen i `events.json`, knapptexterna ur `data/ui/<språk>.json` (`moment.*`, `layer.moments`, `layer.momentsNote`). Tas filen bort försvinner knappen och ringen, och bygget fungerar som förut (valfri fil). Schema: `schemas/moments.schema.json`.
