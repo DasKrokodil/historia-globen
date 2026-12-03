@@ -166,7 +166,7 @@ export function createRegion(app) {
     probe.style.pointerEvents = 'none';
     const text = (sel, value) => { const el = probe.querySelector(sel); if (el) el.textContent = value; };
     text('.flat-region-name', ui('regionView.title', { place: t(p.name) }));
-    text('.flat-region-note', `${ui('regionView.note')} ${ui('regionView.tap')}`);
+    text('.flat-region-note', `${ui('regionView.note')} ${ui('regionView.paper')} ${ui('regionView.tap')}`);
     text('.flat-region-context', ui('place.mapContext'));
     text('.flat-region-tap', ui('regionView.tap'));
     text('.flat-region-legend > span:last-child', ui('regionView.legend'));
@@ -396,7 +396,9 @@ export function createRegion(app) {
   function showChip(p, w) {
     const c = chips[w], name = t(p.name);
     c.title.textContent = ui('regionView.title', { place: name });
-    c.note.textContent = layerNote.textContent = `${ui('regionView.note')} ${ui('regionView.tap')}`; // och hur man får fakta (#1791)
+    layerNote.textContent = `${ui('regionView.note')} ${ui('regionView.tap')}`;
+    // Platt vy ritar också sjöar och floder i papperskartans stil (#2699): det står i rutan, eftersom stilen ser gammal ut men datan är dagens
+    c.note.textContent = w === 'flat' ? `${ui('regionView.note')} ${ui('regionView.paper')} ${ui('regionView.tap')}` : layerNote.textContent; // och hur man får fakta (#1791)
     c.back.textContent = ui('regionView.leave');
     // Förklaringen till den streckade ringen runt markörer med ungefärlig plats (#1642), också i mobil
     c.context.textContent = ui('place.mapContext'); // kort och synlig också där den långa raden är dold (#1956)

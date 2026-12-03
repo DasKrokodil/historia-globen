@@ -61,6 +61,8 @@
   --discovery-land: #c39f62;         /* landet i mörkare, varmare pergament */
   --discovery-stain: #a57b45;        /* fläckar i pappret */
   --discovery-edge: #6b4a22;         /* mörkare kanter mot polerna och datumlinjen */
+  --region-water: #2d5f84;           /* sjöar och floder i platsens karta (#2699): havets blå, något ljusare så att de syns mot pergamentet */
+  --region-sea-line: rgba(214,190,140,0.07); /* vattenlinjer i havet längs kusten i platsens karta (#2699) */
   --discovery-rhumb-half: #4d6b3c;   /* portolanlinjer: halvvindar i grönt */
   --discovery-rhumb-quarter: #9a3b2b;/* portolanlinjer: kvartsvindar i rött */
   /* Kapitel över tidslinjen i fokusläget (#244): ur story.chapters, och neutrala band mellan stora händelser */

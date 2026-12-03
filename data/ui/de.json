@@ -406,6 +406,7 @@
   "place.flatShown": "Flache Karte geöffnet, {place} im Bild.",
   "regionView.title": "Karte des Ortes: {place}",
   "regionView.note": "Grenze, Küste und Ortsnamen von heute. Hier werden nur die Grenze und die Ereignisse des Ortes gezeigt.",
+  "regionView.paper": "Seen und Flüsse sind im Stil alter Karten gezeichnet, zeigen aber das heutige Gewässer.",
   "regionView.next": "Hier hat noch kein Ereignis begonnen. Als Nächstes: {next}.",
   "regionView.tap": "Markierung oder Ort antippen für Fakten.",
   "regionView.leave": "Karte des Ortes verlassen",

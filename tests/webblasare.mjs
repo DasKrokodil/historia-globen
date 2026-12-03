@@ -6341,6 +6341,64 @@ async function run(browser, vp) {
       return `${vp.width > 760 ? 'dator' : 'mobil'}: Blekinges karta ritar ${last.ids.length} grannlandskap (${px.withUnit} bildpunkter i provutsnittet), globens regionvy inga`;
     } finally { await tctx.close(); }
   });
+  // #2699: platsens karta ritar papperskartans yta och vattnet (sjöar och floder ur data/vatten.json) ovanpå grundkartan. Provet öppnar
+  // Blekinges karta, väntar in vattnet och räknar vattenblå bildpunkter inne på landet i den riktiga kartan; sedan ritas samma utsnitt
+  // med och utan vatten, och globen och vanlig Platt karta ska rita grundkartan som förut.
+  await check('platsens karta ritar papperskartans yta och vatten (sjöar och floder) i skärmpixlar, bara i platsens karta (#2699)', async () => {
+    const { tp, tctx, errs } = await touchPage(vp);
+    try {
+      await tp.goto(`${BASE}?ny=2699#y=1680&f=place:blekinge`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(1500);
+      if (await tp.locator('#detail').isVisible()) { await tp.click('#detail [data-close]'); await tp.waitForSelector('#detail', { state: 'hidden', timeout: T.step }); }
+      const isOpen = () => tp.evaluate(() => { const d = document.getElementById('flat-view').dataset; return !document.getElementById('flat-view').hidden && d.region === 'blekinge' && !!d.regionSharp; });
+      if (!(await isOpen())) await tp.click('#focus-region');
+      await tp.waitForFunction(() => { const d = document.getElementById('flat-view').dataset; return !document.getElementById('flat-view').hidden && d.region === 'blekinge' && !!d.regionSharp; }, null, { timeout: T.step });
+      // Vattnet hämtas när platsens karta öppnas, och kartan ritas om med det
+      await tp.waitForFunction(async () => (await import('./js/region-paper.js')).waterLoaded(), null, { timeout: T.step });
+      await regionSettled(tp);
+      const flat = await tp.evaluate(async () => {
+        const water = await (await fetch('data/vatten.json')).json();
+        return { bytes: JSON.stringify(water).length, lakes: water.lakes.length, rivers: Object.keys(water.rivers), schema: water.schema };
+      });
+      if (flat.schema !== 'historia-globen/vatten@1' || flat.lakes < 1000 || flat.rivers.join() !== 'major,mid,minor') throw new Error(`vattenfilen har fel innehåll: ${JSON.stringify(flat)}`);
+      if (flat.bytes > 1_500_000) throw new Error(`vattenfilen är för stor: ${flat.bytes} byte`);
+      // Den riktiga kartan: vattenblå bildpunkter (g ≥ 68, b ≥ 95 och b − r ≥ 60; havet har b ≤ 85, också när omgivningen är nedtonad) på skärmen
+      const buf = await tp.locator('#flat-canvas').screenshot();
+      const png = PNG.sync.read(buf);
+      let blue = 0;
+      for (let i = 0; i < png.data.length; i += 4) if (png.data[i + 1] >= 68 && png.data[i + 2] >= 95 && png.data[i + 2] - png.data[i] >= 60) blue++;
+      if (blue < 300) throw new Error(`platsens karta visar inget vatten på landet (${blue} vattenblå bildpunkter)`);
+      // Samma utsnitt ritat med och utan vatten, direkt: papperskartans yta och vattnet ändrar bildpunkter, grundkartan inte
+      const px = await tp.evaluate(async () => {
+        const { paintRegionBase, loadWater } = await import('./js/region-paper.js');
+        const { paintBase } = await import('./js/globe.js');
+        await loadWater();
+        const land = await (await fetch('data/land-10m.json')).json();
+        const W = 60000, H = 60000, cw = 900, ch = 500, lon0 = 14, lat0 = 56.9;
+        const draw = (fn, widths) => {
+          const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+          const g = c.getContext('2d', { willReadFrequently: true });
+          g.translate(-((lon0 + 180) / 360 * W), -((90 - lat0) / 180 * H));
+          const t0 = performance.now();
+          fn(g, W, H, land, widths);
+          const ms = Math.round(performance.now() - t0);
+          const d = g.getImageData(0, 0, cw, ch).data;
+          let water = 0;
+          for (let i = 0; i < d.length; i += 4) if (d[i + 1] >= 68 && d[i + 2] >= 95 && d[i + 2] - d[i] >= 60) water++;
+          return { water, ms };
+        };
+        const widths = { grid: 1, equator: 1.4, coast: 1.3, fine: true };
+        return { paper: draw(paintRegionBase, widths), plain: draw(paintBase, widths) };
+      });
+      if (px.plain.water !== 0) throw new Error(`grundkartan ritar vatten på land: ${JSON.stringify(px)}`);
+      if (px.paper.water < 300) throw new Error(`papperskartan ritar för lite vatten i provutsnittet: ${JSON.stringify(px)}`);
+      if (px.paper.ms > 3000) throw new Error(`papperskartan tar för lång tid att rita: ${JSON.stringify(px)}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `${vp.width > 760 ? 'dator' : 'mobil'}: ${blue} vattenblå bildpunkter i Blekinges karta, ${px.paper.water} i provutsnittet (${px.paper.ms} ms mot ${px.plain.ms} ms utan), vattenfilen ${(flat.bytes / 1024).toFixed(0)} kB`;
+    } finally { await tctx.close(); }
+  });
   // #2697: Öland är ett högt och smalt landskap. I mobil (400 × 800) gav både genvägen i fokusraden och knappen i kortet Platt karta
   // ("Platt karta öppen med Öland i bild.") i stället för platsens karta, medan Blekinge i samma storlek öppnade den.
   await check('Öland öppnar platsens karta, inte Platt karta, av sig själv, från genvägen i fokusraden och från knappen i kortet (#2697)', async () => {
