@@ -18061,8 +18061,11 @@ async function run(browser, vp) {
   // Månvyn (#1527, beslut 2026-11-14-rymden-forsta-steget.md): Visa på månen finns bara för händelser med en post i data/rymd.json, och
   // dialogen öppnas och stängs med Escape och Tillbaka till jorden på samma sätt. Egen sida, så att den delade sidan inte påverkas.
   // Kontrollerna ligger i jobbet matris (tests/jobb.json), som kör både dator och mobil (400 px).
-  const moonPage = async (name, broken = false, hash = 'y=1969&l=events', reduced = false) => {
+  // freshCalm: Lugn rörelse sparas i localStorage (hg-calm), som delas av alla sidor i kontexten, och "Platt vy stängs" slår på den i mobil. En kontroll som
+  // kräver att en animation spelas (Spela ögonblick, #2605: med Lugn rörelse hoppar den direkt till den stilla markeringen) nollställer valet vid första laddningen (#2755).
+  const moonPage = async (name, broken = false, hash = 'y=1969&l=events', reduced = false, freshCalm = false) => {
     const mp = await context.newPage();
+    if (freshCalm) await mp.addInitScript(() => { try { if (!sessionStorage.getItem('hg-test-calm-reset')) { localStorage.removeItem('hg-calm'); sessionStorage.setItem('hg-test-calm-reset', '1'); } } catch { /* utan lagring */ } });
     if (reduced) await mp.emulateMedia({ reducedMotion: 'reduce' }); // Lugn rörelse följer webbläsarens val tills besökaren väljer själv (#246)
     const mpAw = abortWatch(mp);
     const errs = [];
@@ -18194,7 +18197,7 @@ async function run(browser, vp) {
   // data/moments.json (Giza, Xi'an, Kennedy Space Center), ringen på lagerbilden (syns i Platt vy), den stilla markeringen efteråt,
   // Lugn rörelse, raden Ögonblick i Lager och att knappen inte krockar med Visa på månen (apollo-11 har båda).
   await check('ögonblick: Spela ögonblick spelas först på knapptryck, lämnar en stilla markering och krockar inte med Visa på månen (#2605)', async () => {
-    const { mp, mpAw, errs, open } = await moonPage('ogonblick', false, 'y=1969&l=events,moments');
+    const { mp, mpAw, errs, open } = await moonPage('ogonblick', false, 'y=1969&l=events,moments', false, true);
     try {
       await open('apollo-11');
       const geom = () => mp.evaluate(() => {
@@ -18286,7 +18289,7 @@ async function run(browser, vp) {
   // Platt vy ritar samma lagerbild: ringen syns medan ögonblicket spelas och en stilla markering står kvar. Giza ligger i mobilens utsnitt
   // av Platt vy (Kennedy Space Center ligger utanför det), så provet görs där; pixlarna jämförs med #flat-canvas.
   await check('ögonblick: ringen och den stilla markeringen syns i Platt vy (#2605)', async () => {
-    const { mp, mpAw, errs, open } = await moonPage('ogonblick-platt', false, 'y=-2599&l=events,moments');
+    const { mp, mpAw, errs, open } = await moonPage('ogonblick-platt', false, 'y=-2599&l=events,moments', false, true);
     try {
       await open('cheopspyramiden');
       await mp.evaluate(() => document.getElementById('btn-flat').click());
