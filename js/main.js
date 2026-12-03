@@ -2,7 +2,7 @@
 // tidsreglaget skickar ut året → lagret väljer händelser → globen och panelen ritar om.
 // Ansvaret ligger i js/controllers/ (#402): val av händelse, fokusläget, faktarutor om riken och religioner,
 // omritningen, uppspelningens pauser, krigets berättelse och etiketterna. Här skapas delarna och kopplas ihop.
-import { loadAll, loadAllEventDetails, loadReligionPolities, loadRoutes, loadSources, loadSpace, spaceFor, t, formatYear, formatEventTime, isVisibleReview, CAT } from './model.js';
+import { loadAll, loadAllEventDetails, loadMoments, loadReligionPolities, loadRoutes, loadSources, loadSpace, spaceFor, t, formatYear, formatEventTime, isVisibleReview, CAT } from './model.js';
 import { buildIndex, search as searchIndex } from './search-index.js';
 import { placeSuggestions, eventsNear, RADIUS_KM } from './place-search.js';
 import { applyStatic, setupLangPicker, takeReturnYear, LANG_INFO, ui } from './i18n.js';
@@ -890,6 +890,24 @@ async function start() {
     const id = $('detail').dataset.eventId, e = id && data.byId[id];
     if (e && !$('detail').hidden && spaceFor(id, 'moon') && !moonButton() && panel.selectedId === id) panel.showDetail(e);
   });
+  // Ögonblick (#2605, beslut 2026-12-03-ogonblick-pulse.md): knappen Spela ögonblick i faktarutan spelar ringen på kartan (lagret
+  // layers/moments.js, på globen och i Platt vy) och lämnar en stilla markering. Inget startar av sig självt, Lugn rörelse ger bara
+  // markeringen, och raden Ögonblick i Lager stänger av både knappen och ringen. Knappen delar rad med Visa på månen (.detail-chips).
+  const moments = registry.get('moments');
+  const momentOf = id => { const m = moments.momentFor(id); return m && { state: moments.eventId === id ? moments.state : 'idle', replay: m.replay }; };
+  panel.momentFor = e => momentOf(e.id);
+  const shownEvent = () => { const id = $('detail').dataset.eventId; return id && !$('detail').hidden ? data.byId[id] : null; };
+  const redrawCard = () => { const e = shownEvent(); if (e && (moments.items.has(e.id) || $('detail').querySelector('[data-moment]'))) panel.showDetail(e); }; // knappen kommer eller går när datan laddats eller lagret slagits av eller på
+  moments.onChange = st => {
+    const e = shownEvent(), m = e && momentOf(e.id);
+    if (e && m) panel.refreshMoment(e, m);
+    const title = e ? t(e.title) : '';
+    if (e && st === 'playing') say(ui('moment.sayPlaying', { title }), 'ogonblick', { priority: 1, immediate: true });
+    else if (e && st === 'still' && moments.eventId === e.id) say(ui('moment.sayDone', { title }), 'ogonblick', { priority: 1, immediate: true });
+  };
+  moments.onToggle = redrawCard;
+  panel.onMoment = e => moments.play(e.id, { calm: state.calm });
+  loadMoments().then(doc => { moments.load(doc); redrawCard(); });
   surfaces.watch('hunt', $('hunt'), 'uppdrag', refocus => hunt.end(refocus !== false), { opener: $('btn-teacher') });
   surfaces.register('tours', 'meny', () => tour.closeMenu(), { isOpen: () => !$('tour-menu').hidden, opener: $('btn-tour'), central: true });
   document.addEventListener('keydown', e => {

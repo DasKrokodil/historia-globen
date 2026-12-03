@@ -10,6 +10,21 @@ import { eventCitation } from './citation.js';
 import { splitParagraphs } from '../paragraphs.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/**
+ * Texten och tillståndet för knappen Spela ögonblick (#2605) efter ögonblickets läge: 'idle' (Spela ögonblick), 'playing'
+ * (Ögonblicket spelas, knappen är inte tryckbar men behåller fokus) och 'still' (Spela om ögonblicket när posten har replay,
+ * annars Ögonblicket är spelat).
+ */
+export function momentView(e, { state = 'idle', replay = true } = {}) {
+  const text = ui(state === 'playing' ? 'moment.playing' : state === 'still' ? (replay ? 'moment.replay' : 'moment.played') : 'moment.play');
+  const disabled = state === 'playing' || (state === 'still' && !replay);
+  return { text, label: state === 'idle' ? ui('moment.playLabel', { title: t(e.title) }) : text, disabled };
+}
+function momentButton(e, m) {
+  const v = momentView(e, m);
+  return `<button type="button" class="chip-btn moment-btn" data-moment data-state="${esc(m.state ?? 'idle')}" aria-label="${esc(v.label)}"${v.disabled ? ' aria-disabled="true"' : ''}><span class="moment-btn-icon" aria-hidden="true"></span><span class="moment-btn-text">${esc(v.text)}</span></button>`;
+}
 // Gränssnittets texter hämtas med ui() ur data/ui/<språk>.json (#670). Ett antal [en, flera] väljs med plural().
 const plural = (key, n, vars = {}) => String(ui(key)[n === 1 ? 0 : 1]).replace(/\{(\w+)\}/g, (m, k) => (k === 'count' ? n : vars[k] ?? m));
 /** Långa faktatexter i korta stycken (#1571): samma ord, bara radbrytning mellan meningar. tail (källhänvisningen) hamnar sist i sista stycket. */
@@ -1164,6 +1179,17 @@ export class Panel {
     });
   }
 
+  /** Knappen Spela ögonblick följer ögonblickets läge (#2605) utan att faktarutan ritas om och utan att fokus flyttas. */
+  refreshMoment(e, m) {
+    const b = this.detail.querySelector('[data-moment]');
+    if (!b || this.detail.dataset.eventId !== e.id) return;
+    const v = momentView(e, m);
+    b.dataset.state = m.state;
+    b.setAttribute('aria-label', v.label);
+    if (v.disabled) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
+    b.querySelector('.moment-btn-text').textContent = v.text;
+  }
+
   /** Faktarutan är ett eget kort (#112). show = false markerar händelsen utan att visa kortet. */
   showDetail(e, show = true) {
     this.selectedId = e?.id ?? null;
@@ -1221,7 +1247,12 @@ export class Panel {
         `<li><button type="button" class="link-btn" data-goto="${esc(b.id)}">${esc(t(b.title))}</button> <span class="meta">${esc(formatEventTime(b))}</span></li>`).join('')}</ol></div>` : ''}
       ${empireList(e._empires ?? e._war?._empires)}
       ${(() => { const h = this.huntFor?.(e); return h ? `<button type="button" class="chip-btn hunt-add" data-hunt${h.disabled ? ' disabled' : ''}>${esc(h.label)}</button>` : ''; })()}
-      ${this.moonFor?.(e) ? `<button type="button" class="chip-btn moon-btn" data-moon aria-label="${esc(ui('space.showLabel', { title: t(e.title) }))}"><span class="moon-btn-icon" aria-hidden="true"></span>${esc(ui('space.show'))}</button>` : ''}
+      ${(() => {
+        // Spela ögonblick (#2605) och Visa på månen (#1527) delar en rad, så att de två knapparna aldrig ligger över varandra (apollo-11 har båda)
+        const moment = this.momentFor?.(e) ? momentButton(e, this.momentFor(e)) : '', moon = this.moonFor?.(e)
+          ? `<button type="button" class="chip-btn moon-btn" data-moon aria-label="${esc(ui('space.showLabel', { title: t(e.title) }))}"><span class="moon-btn-icon" aria-hidden="true"></span>${esc(ui('space.show'))}</button>` : '';
+        return moment || moon ? `<div class="detail-chips">${moment}${moon}</div>` : '';
+      })()}
       <details class="detail-about"${aboutOpen ? ' open' : ''}><summary>${esc(String(ui('detail.aboutData')[srcs.length === 1 ? 0 : 1]).replace('{n}', srcs.length))} · ${esc(reviewLabel(e.review, 'Händelsen'))}</summary>
         ${unc}
         ${placeLong ? `<p class="detail-place-full"><b>${esc(ui('place.label'))}:</b> ${esc(placeText)}</p>` : ''}
@@ -1246,6 +1277,8 @@ export class Panel {
     this.detail.querySelector('[data-show-place]')?.addEventListener('click', () => this.onShowPlace(e));
     // Visa på månen (#1527): bara händelser med en post i data/rymd.json har knappen (moonFor, main.js); månvyn är en dialog
     this.detail.querySelector('[data-moon]')?.addEventListener('click', ev => this.onMoon?.(e, ev.currentTarget));
+    // Spela ögonblick (#2605): startar ringen på kartan; main.js (onMoment) spelar den och håller knappen i takt med läget
+    this.detail.querySelector('[data-moment]')?.addEventListener('click', ev => { if (ev.currentTarget.getAttribute('aria-disabled') !== 'true') this.onMoment?.(e); });
     // Samtidighetsjakten (#741): lägg händelsen i jakten; knappen visar resultatet
     this.detail.querySelector('[data-hunt]')?.addEventListener('click', ev => {
       this.onHunt?.(e);

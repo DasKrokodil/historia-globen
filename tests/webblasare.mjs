@@ -17878,8 +17878,9 @@ async function run(browser, vp) {
   // Månvyn (#1527, beslut 2026-11-14-rymden-forsta-steget.md): Visa på månen finns bara för händelser med en post i data/rymd.json, och
   // dialogen öppnas och stängs med Escape och Tillbaka till jorden på samma sätt. Egen sida, så att den delade sidan inte påverkas.
   // Kontrollerna ligger i jobbet matris (tests/jobb.json), som kör både dator och mobil (400 px).
-  const moonPage = async (name, broken = false) => {
+  const moonPage = async (name, broken = false, hash = 'y=1969&l=events', reduced = false) => {
     const mp = await context.newPage();
+    if (reduced) await mp.emulateMedia({ reducedMotion: 'reduce' }); // Lugn rörelse följer webbläsarens val tills besökaren väljer själv (#246)
     const mpAw = abortWatch(mp);
     const errs = [];
     mp.on('pageerror', e => { if (!mpAw.defer(e.message)) errs.push(`sidfel: ${e.message}`); });
@@ -17894,7 +17895,7 @@ async function run(browser, vp) {
       await mp.route(u => isFont(u.href), r => r.abort());
     }
     if (broken) await mp.route(u => /images\/rymd\//.test(u.href), r => r.abort());
-    await mpAw.goto(`${BASE}?manen=${name}#y=1969&l=events`);
+    await mpAw.goto(`${BASE}?manen=${name}#${hash}`);
     await mp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
     const open = async id => {
       if (await mp.isHidden('#panel')) await mp.click('#btn-panel');
@@ -18004,6 +18005,133 @@ async function run(browser, vp) {
     } finally {
       await mp.close();
     }
+  });
+
+  // Ögonblick (#454, #2605, beslut 2026-12-03-ogonblick-pulse.md): knappen Spela ögonblick i faktarutan för de tre händelserna i
+  // data/moments.json (Giza, Xi'an, Kennedy Space Center), ringen på lagerbilden (syns i Platt vy), den stilla markeringen efteråt,
+  // Lugn rörelse, raden Ögonblick i Lager och att knappen inte krockar med Visa på månen (apollo-11 har båda).
+  await check('ögonblick: Spela ögonblick spelas först på knapptryck, lämnar en stilla markering och krockar inte med Visa på månen (#2605)', async () => {
+    const { mp, mpAw, errs, open } = await moonPage('ogonblick', false, 'y=1969&l=events,moments');
+    try {
+      await open('apollo-11');
+      const geom = () => mp.evaluate(() => {
+        const r = el => { const b = el.getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom, h: b.height }; };
+        const m = document.querySelector('#detail [data-moment]'), moon = document.querySelector('#detail [data-moon]');
+        return { moment: m && r(m), moon: moon && r(moon), state: m?.dataset.state, text: m?.textContent.trim(), overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      });
+      let g = await geom();
+      if (!g.moment || !g.moon) throw new Error(`apollo-11 ska ha både Spela ögonblick och Visa på månen: ${JSON.stringify(g)}`);
+      if (g.text !== 'Spela ögonblick') throw new Error(`knapptexten är "${g.text}"`);
+      if (g.moment.h < 43.5 || g.moon.h < 43.5) throw new Error(`knapparna är för låga: ${g.moment.h}, ${g.moon.h}`);
+      const overlap = !(g.moment.r <= g.moon.l + 1 || g.moon.r <= g.moment.l + 1 || g.moment.b <= g.moon.t + 1 || g.moon.b <= g.moment.t + 1);
+      if (overlap) throw new Error(`knapparna ligger över varandra: ${JSON.stringify(g)}`);
+      if (g.overflow > 0) throw new Error(`horisontell scroll: ${g.overflow}`);
+      // Inget startar av sig självt
+      await mp.waitForTimeout(2200);
+      if ((await geom()).state !== 'idle') throw new Error('ögonblicket startade av sig självt');
+      // Tryck: ringen spelas och blir en stilla markering, och knappen byter text
+      await mp.evaluate(() => document.querySelector('#detail [data-moment]').click());
+      await mp.waitForFunction(() => document.querySelector('#detail [data-moment]')?.dataset.state === 'playing', null, { timeout: T.step });
+      g = await geom();
+      if (g.text !== 'Ögonblicket spelas') throw new Error(`knappen medan ögonblicket spelas heter "${g.text}"`);
+      await mp.waitForFunction(() => document.querySelector('#detail [data-moment]')?.dataset.state === 'still', null, { timeout: 8000 });
+      g = await geom();
+      if (g.text !== 'Spela om ögonblicket') throw new Error(`knappen efter ögonblicket heter "${g.text}"`);
+      // Spela om
+      await mp.evaluate(() => document.querySelector('#detail [data-moment]').click());
+      await mp.waitForFunction(() => document.querySelector('#detail [data-moment]')?.dataset.state === 'playing', null, { timeout: T.step });
+      await mp.waitForFunction(() => document.querySelector('#detail [data-moment]')?.dataset.state === 'still', null, { timeout: 8000 });
+      // Visa på månen fungerar som förut medan markeringen står kvar, och fokus går tillbaka
+      await mp.evaluate(() => document.querySelector('#detail [data-moon]').click());
+      await mp.waitForSelector('#moon-dialog:not([hidden])', { timeout: T.step });
+      await mp.click('#moon-back');
+      await mp.waitForSelector('#moon-dialog', { state: 'hidden', timeout: T.step });
+      if (!(await mp.locator('#detail [data-moment]').count())) throw new Error('knappen Spela ögonblick försvann efter månvyn');
+      // Raden Ögonblick i Lager stänger av knappen och markeringen, och på sätter tillbaka knappen
+      const setLayer = on => mp.evaluate(v => { const i = document.querySelector('#layer-menu input[data-layer="moments"]'); if (i.checked !== v) i.click(); return i.checked; }, on);
+      if (!(await mp.locator('#layer-menu input[data-layer="moments"]').count())) throw new Error('raden Ögonblick saknas i Lager');
+      await setLayer(false);
+      await mp.waitForFunction(() => !document.querySelector('#detail [data-moment]'), null, { timeout: T.step });
+      if (!(await mp.locator('#detail [data-moon]').count())) throw new Error('Visa på månen försvann när ögonblicken stängdes av');
+      await setLayer(true);
+      await mp.waitForFunction(() => document.querySelector('#detail [data-moment]')?.dataset.state === 'idle', null, { timeout: T.step });
+      // En händelse utan ögonblick har ingen knapp
+      await mp.evaluate(() => document.querySelector('#detail [data-close]').click());
+      const others = await mp.evaluate(() => [...document.querySelectorAll('#event-list .event-btn[data-id]')].map(b => b.dataset.id).filter(i => !['apollo-11', 'cheopspyramiden', 'terrakottaarmen'].includes(i)));
+      if (!others.length) throw new Error('ingen annan händelse att jämföra med');
+      await open(others[0]);
+      if (await mp.locator('#detail [data-moment]').count()) throw new Error(`${others[0]} har knappen Spela ögonblick utan post i data/moments.json`);
+      errs.push(...mpAw.settle());
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'knapparna ligger bredvid varandra, inget startar av sig självt, ögonblicket går att spela om, och raden i Lager styr knappen';
+    } finally {
+      await mp.close();
+    }
+  });
+
+  // Platt vy ritar samma lagerbild: ringen syns medan ögonblicket spelas och en stilla markering står kvar. Giza ligger i mobilens utsnitt
+  // av Platt vy (Kennedy Space Center ligger utanför det), så provet görs där; pixlarna jämförs med #flat-canvas.
+  await check('ögonblick: ringen och den stilla markeringen syns i Platt vy (#2605)', async () => {
+    const { mp, mpAw, errs, open } = await moonPage('ogonblick-platt', false, 'y=-2599&l=events,moments');
+    try {
+      await open('cheopspyramiden');
+      await mp.evaluate(() => document.getElementById('btn-flat').click());
+      await mp.waitForSelector('#flat-view', { state: 'visible', timeout: T.step });
+      await mp.evaluate(installPixelHelpers);
+      await mp.waitForTimeout(900);
+      // Bilderna sparas i sidan (hela kartan är miljontals värden), bara antalet ändrade pixlar kommer tillbaka
+      const pix = name => mp.evaluate(n => { (window.__hgSnaps ??= {})[n] = window.__hgTestPixels.now().slice(); return n; }, name);
+      const diff = (a, b) => mp.evaluate(([x, y]) => window.__hgTestPixels.diff(window.__hgSnaps[x], window.__hgSnaps[y]), [a, b]);
+      await pix('before');
+      await mp.evaluate(() => document.querySelector('#detail [data-moment]').click());
+      await mp.waitForFunction(() => document.querySelector('#detail [data-moment]')?.dataset.state === 'playing', null, { timeout: T.step });
+      await mp.waitForTimeout(450);
+      await pix('during');
+      await mp.waitForFunction(() => document.querySelector('#detail [data-moment]')?.dataset.state === 'still', null, { timeout: 8000 });
+      await mp.waitForTimeout(500);
+      await pix('still');
+      const dDuring = await diff('before', 'during'), dStill = await diff('before', 'still'), dBetween = await diff('during', 'still');
+      if (dDuring < 20) throw new Error(`ringen syns inte i Platt vy medan ögonblicket spelas (${dDuring} ändrade pixlar)`);
+      if (dStill < 20) throw new Error(`ingen stilla markering i Platt vy efteråt (${dStill} ändrade pixlar)`);
+      if (dBetween < 20) throw new Error('ringen och den stilla markeringen ser likadana ut');
+      await mp.waitForTimeout(700);
+      await pix('later');
+      if (await diff('still', 'later') > 0) throw new Error('den stilla markeringen ritas om efter att ögonblicket är slut');
+      // Stängs faktarutan försvinner markeringen
+      await mp.evaluate(() => document.querySelector('#detail [data-close]').click());
+      await mp.waitForTimeout(900);
+      await pix('closed');
+      if (await diff('still', 'closed') < 20) throw new Error('markeringen står kvar när faktarutan har stängts');
+      errs.push(...mpAw.settle());
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `ringen ändrar ${dDuring} pixlar medan den spelas, den stilla markeringen ${dStill}, och den försvinner när faktarutan stängs`;
+    } finally {
+      await mp.close();
+    }
+  });
+
+  await check('ögonblick: Giza och Xi’an har knappen, och Lugn rörelse ger bara den stilla markeringen (#2605)', async () => {
+    for (const [id, hash] of [['cheopspyramiden', 'y=-2599&l=events,moments'], ['terrakottaarmen', 'y=-230&l=events,moments']]) {
+      const { mp, mpAw, errs, open } = await moonPage(`ogonblick-${id}`, false, hash, true);
+      try {
+        await open(id);
+        const btn = mp.locator('#detail [data-moment]');
+        if (!(await btn.count())) throw new Error(`${id} saknar knappen Spela ögonblick`);
+        if (await mp.locator('#detail [data-moon]').count()) throw new Error(`${id} har Visa på månen`);
+        await mp.evaluate(() => { window.__momentStates = []; new MutationObserver(() => window.__momentStates.push(document.querySelector('#detail [data-moment]')?.dataset.state)).observe(document.getElementById('detail'), { subtree: true, attributes: true, attributeFilter: ['data-state'] }); });
+        await mp.evaluate(() => document.querySelector('#detail [data-moment]').click());
+        await mp.waitForFunction(() => document.querySelector('#detail [data-moment]')?.dataset.state === 'still', null, { timeout: T.step });
+        await mp.waitForTimeout(300);
+        const seen = await mp.evaluate(() => window.__momentStates);
+        if (seen.includes('playing')) throw new Error(`Lugn rörelse spelade ändå ringen: ${seen.join(',')}`);
+        if (await mp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth) > 0) throw new Error('horisontell scroll');
+        errs.push(...mpAw.settle());
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally {
+        await mp.close();
+      }
+    }
+    return 'Giza och Xi’an har knappen, och med Lugn rörelse går knappen direkt till den stilla markeringen utan att ringen spelas';
   });
 
   // #2491: i en låg liggande yta (800 × 360) visade första synfältet bara kartans överkant. Hela kartan ska ligga ovanför Tillbaka-raden

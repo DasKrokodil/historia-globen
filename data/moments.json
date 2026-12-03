@@ -1,0 +1,9 @@
+{
+  "schema": "historia-globen/moments@1",
+  "notes": "Ögonblick (#454, #2605): ett kort sken på kartan vid en händelse, som besökaren själv startar med knappen Spela ögonblick i faktarutan. Filen innehåller inga fakta och inga texter: händelsens plats och årtal kommer ur events.json, knapptexterna ur data/ui/. Typen pulse är en ring som sprider sig från platsen; duration är hur många millisekunder den pågår och replay om den går att spela igen. Prototypen har tre händelser från tre världsdelar.",
+  "moments": [
+    { "event": "cheopspyramiden", "type": "pulse", "duration": 1800, "replay": true },
+    { "event": "terrakottaarmen", "type": "pulse", "duration": 1800, "replay": true },
+    { "event": "apollo-11", "type": "pulse", "duration": 1800, "replay": true }
+  ]
+}
