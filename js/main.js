@@ -8,6 +8,7 @@ import { placeSuggestions, eventsNear, RADIUS_KM } from './place-search.js';
 import { applyStatic, setupLangPicker, takeReturnYear, LANG_INFO, ui } from './i18n.js';
 import { bindStatus, say } from './ui/status.js';
 import { Globe, paintBase } from './globe.js';
+import { paintRegionBase, loadWater, waterLoaded } from './region-paper.js';
 import { Timeline, setupYearJump } from './timeline.js';
 import { LevelSwitch } from './ui/level-switch.js';
 import { LAYERS } from './layers/index.js';
@@ -94,7 +95,10 @@ async function start() {
     // I den skarpa kartan vid stark inzoomning (#2572, widths.fine) hämtas den finare kusten första gången och kartan ritas om med den
     base: (ctx, W, H, widths) => {
       if (widths.fine && !globe.detail.fineLand) globe.detail.loadFineLand()?.then(land => { if (land) flatMap.regionLayersChanged(); });
-      const land = globe.detail.fineLand ?? globe._land; if (land) paintBase(ctx, W, H, land, widths);
+      // Platsens karta (#2699): papperskartans yta och vatten; sjöarna och floderna hämtas första gången och kartan ritas om med dem
+      if (widths.region && !waterLoaded()) loadWater().then(w => { if (w) flatMap.regionLayersChanged(); });
+      const land = globe.detail.fineLand ?? globe._land;
+      if (land) (widths.region ? paintRegionBase : paintBase)(ctx, W, H, land, widths);
     },
     onToggle: open => {
       app.viewMode?.sync();

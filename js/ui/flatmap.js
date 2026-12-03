@@ -480,7 +480,7 @@ export class FlatMap {
       g.save();
       g.setTransform(1, 0, 0, 1, left, top);
       // Linjerna i grundkartan i skärmpixlar, som i globens skarpa utsnitt
-      this.base?.(g, W, H, { grid: dpr, equator: 1.4 * dpr, coast: 1.3 * dpr, fine: region || sy >= FINE_FROM });
+      this.base?.(g, W, H, { grid: dpr, equator: 1.4 * dpr, coast: 1.3 * dpr, fine: region || sy >= FINE_FROM, region });
       (region ? this._regionLayers : this._sharpLayers)?.(g, W, H, drawFaded, dpr);
       g.restore();
     }
