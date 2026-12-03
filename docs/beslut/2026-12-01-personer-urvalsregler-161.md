@@ -11,7 +11,16 @@
 6. **Kvinnors historia** (#481) byggs som en vy ovanpå det här temat, inte som en egen datafil.
 
 ## Inte beslutat (frågor till DasKrokodil)
-**Urvalsmetod utan kvoter.** Kvotförslaget (högst en tredjedel per världsdel, högst två tredjedelar per kön) är struket. Historikern ska ta fram ett annat förslag som både håller fast vid att de viktigaste personerna kommer med och ger ett urval som går att försvara.
+**Urvalsmetod utan kvoter.** Kvotförslaget (högst en tredjedel per världsdel, högst två tredjedelar per kön) är struket. Historikerns förslag (rekommenderas, väntar på DasKrokodils ok):
+
+1. **Global tröskel.** Varje avliden kandidat ur #2584 får en poäng som skript räknar ur Wikidata (CC0), till exempel antal språkversioner, plus antal oberoende uppslagsverk med egen artikel. Alla som klarar tröskeln kommer alltid med. Ingen tas bort av regionala skäl.
+2. **Regional väg in.** Wikipedias poäng speglar Wikipedias egen slagsida. Därför kommer också den med som ligger i topp inom sin egen kulturkrets och har egen artikel i minst två oberoende uppslagsverk, gärna regionala (till exempel Encyclopaedia Iranica eller Dictionary of African Biography). Ett uppslagsverk som inte går att öppna eller har oklar licens räknas inte, och det skrivs ut.
+3. **Öppen redovisning, ingen kvot.** Poäng, källor och fördelning per världsdel, kön och period redovisas i #2643. Fördelningen styr inte urvalet. Avviker den kraftigt görs en kontrollrunda bland dem som precis missade tröskeln, med samma mått, och tillägg föreslås med skäl. DasKrokodil beslutar.
+4. **Samtidighet som skiljekriterium.** Vid lika poäng väljs den vars livsspann överlappar flest andra regioners personer och händelser. Det är aldrig inträdeskrav.
+
+Villkor: poängen räknas av skript ur öppnade källor (inga värden ur minnet), tröskeln fastställs av DasKrokodil på ett provurval om ungefär 20 namn innan listan körs, och alla personer får högst `source-checked` tills två källor stämmer. Svagheten är mer arbete för agenten och att regionala uppslagsverk ibland inte går att nå.
+
+Förkastade alternativ: ren rangordning efter Wikipedia-mått (ger den slagsida vi vill undvika) och rangordning per fält (en kvot i förklädnad).
 
 **Datamodellen.** Rekommendation: **en person är en vanlig händelse** i `data/handelser/` med livet som spann (`start` = födelseår, `end` = dödsår, `edtf` med osäkerhet), `location` där livsverket gjordes, och personen ingår i temat Personer i `data/teman.json`. Det kräver ett nytt värde `kind: "person"` och två valfria fält för födelse- och dödsort (`born`, `died`, var och en `{ location, place }`), som behöver DasKrokodils ok, ett schema och [datamodell.md](../datamodell.md) i samma pull request som de första personerna (#2644). "Levde samtidigt som …" genereras då ur datan som **förslag** (spann som överlappar minst tio år, olika världsdelar) i `data/utkast/`. Ett förslag blir ett Samtidigt-kort först när det har skrivits och kontrollerats som vanligt, med källa för alla led.
 
