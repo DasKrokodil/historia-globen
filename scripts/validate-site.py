@@ -205,6 +205,43 @@ def perspective_problems(event, src_ids):
     return found
 
 
+QUOTE_SHORT_MAX = 300  # tecken i original.text för rights short-quote (citaträtten, #566)
+
+
+def citat_problems(doc, src_ids, event_ids):
+    """Dagens citat (#566, #2616): det som den lilla schemakontrollen inte kan uttrycka."""
+    found = []
+    seen = set()
+    for index, q in enumerate((doc or {}).get('citat') or []):
+        if not isinstance(q, dict):
+            continue  # JSON Schema ger ett tydligare formfel.
+        qid = q.get('id', f'[{index}]')
+        where = f'data/citat.json ({qid})'
+        if qid in seen:
+            found.append(f'{where}: id finns flera gånger')
+        seen.add(qid)
+        if 'person' not in q and 'work' not in q:
+            found.append(f'{where}: person eller work (verk) krävs')
+        for s in q.get('sources') or []:
+            sid = s.get('id') if isinstance(s, dict) else None
+            if isinstance(sid, str) and sid not in src_ids:
+                found.append(f'{where}: källan {sid} finns inte i sources.json')
+        event = q.get('event')
+        if isinstance(event, str) and event not in event_ids:
+            found.append(f'{where}: händelsen {event} finns inte i events.json')
+        original = q.get('original') if isinstance(q.get('original'), dict) else {}
+        text = original.get('text')
+        if q.get('rights') == 'short-quote' and isinstance(text, str) and len(text) > QUOTE_SHORT_MAX:
+            found.append(f'{where}: ett kort citat (short-quote) får vara högst {QUOTE_SHORT_MAX} tecken, är {len(text)}')
+        lang = original.get('lang')
+        translation = q.get('translation')
+        if isinstance(lang, str) and isinstance(translation, dict) and lang.split('-')[0] in translation:
+            found.append(f'{where}: translation har originalets språk ({lang}); originalet visas i stället')
+        attributed = q.get('attributed')
+        if isinstance(attributed, dict) and q.get('review') == 'two-sources':
+            found.append(f'{where}: ett tillskrivet citat kan inte ha two-sources')
+    return found
+
 def load_schema(name):
     path = ROOT / 'schemas' / name
     try:
@@ -582,6 +619,16 @@ if space:
     validate_schema_file('data/rymd.json', space, 'rymd.schema.json')  # rymden (#1527)
 if moments:
     validate_schema_file('data/moments.json', moments, 'moments.schema.json')  # ögonblick (#2605)
+# Dagens citat (#566, #2616): data/citat.json finns inte än. Den läses ur repot (inte dist/) tills rutan byggs i #2617.
+if (ROOT / 'data/citat.json').is_file():
+    try:
+        quotes = json.loads((ROOT / 'data/citat.json').read_text(encoding='utf-8'))
+    except ValueError as e:
+        err(f'data/citat.json: går inte att läsa ({e})')
+    else:
+        validate_schema_file('data/citat.json', quotes, 'citat.schema.json')
+        for problem in citat_problems(quotes, src_ids, ev_ids):
+            err(problem)
 validate_schema_file('data/turer/index.json', tours_index or {}, 'tours-index.schema.json')
 for path, tour in tours:
     validate_schema_file(path, tour, 'tour.schema.json')

@@ -148,7 +148,7 @@ images/karta/         upptäcktsvyns detaljer ur gamla kartor (havsmonster och k
 images/lager/         bildlagrens bilder: nattljus 2016 (NASA), istidens kust, en bild per modellsteg 10 000–80 000 år sedan (#1096), och Ortelius världskarta 1570 inpassad på globen, 4096 och 2048 bildpunkter bred (#2694)
 images/rymd/          månkartan i månvyn (LROC WAC, 2048 × 1024, #1527)
 images/incoming/      nya bilder innan de konverteras
-schemas/              JSON Schema för innehållsformaten, bland annat händelser, riken, turer, teman, platser, bildlager och rymden
+schemas/              JSON Schema för innehållsformaten, bland annat händelser, riken, turer, teman, platser, bildlager, rymden och Dagens citat (#2616)
 tools/                hjälpskript som körs för hand (Python): riken, religioner, bildpromptar, bildkonvertering och licensmanifest
 docs/                 dokumentation: referens/ (det som flyttats ut ur CLAUDE.md, AGENTS.md och .orchestra/project.md 2026-11-23: filstruktur, versionsplan, arbetssätt, bilder m.m.), arkitektur, datamodell, beslutslogg, källarbete, bildpromptar, omstridda gränser och Sveriges hållning (omstridda-granser.md, #644); docs/bilder/ har skärmbilderna i README; docs/granskningar/ tar emot externa granskningar
 .orchestra/           arbetsflödet dirigenten och orkestern (MIT-licens)

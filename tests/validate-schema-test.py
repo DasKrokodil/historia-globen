@@ -230,8 +230,42 @@ for name, problems, expected in perspective_cases:
     if not any(expected in problem for problem in problems):
         raise SystemExit(f'Perspektiv, {name}: underkändes inte av rätt skäl: {problems}')
 
+# Dagens citat (#2616): ett påhittat testexempel (inga riktiga citat) godkänns, och fel underkänns av rätt skäl.
+citat_problems = helpers['citat_problems']
+citat_schema = json.loads((ROOT / 'schemas' / 'citat.schema.json').read_text(encoding='utf-8'))
+quote = {'id': 'testcitat', 'original': {'lang': 'en', 'text': 'Example words.'}, 'translation': {'sv': 'Exempelord.'},
+         'person': {'sv': 'Exempelperson'}, 'year': -99, 'event': event_doc['events'][0]['id'],
+         'sources': [{'id': known, 'locator': 's. 1'}], 'rights': 'short-quote', 'review': 'draft'}
+quote_doc = {'schema': 'historia-globen/citat@1', 'citat': [quote]}
+if schema_errors(quote_doc, citat_schema) or citat_problems(quote_doc, src_ids, {e['id'] for e in event_doc['events']}):
+    raise SystemExit('Ett giltigt citat ska godkännas av schemat och valideringen.')
+def quote_variant(**changes):
+    q = copy.deepcopy(quote)
+    for key, value in changes.items():
+        if value is None:
+            del q[key]
+        else:
+            q[key] = value
+    return {'schema': 'historia-globen/citat@1', 'citat': [q]}
+quote_ev_ids = {e['id'] for e in event_doc['events']}
+citat_cases = [
+    ('utan källa', schema_errors(quote_variant(sources=[]), citat_schema), 'minst 1 post'),
+    ('utan plats i källan', schema_errors(quote_variant(sources=[{'id': known}]), citat_schema), "obligatoriska fältet 'locator' saknas"),
+    ('okänd rätt', schema_errors(quote_variant(rights='fair-use'), citat_schema), 'finns inte i enum'),
+    ('utan person och verk', citat_problems(quote_variant(person=None), src_ids, quote_ev_ids), 'person eller work'),
+    ('okänd källa', citat_problems(quote_variant(sources=[{'id': 'finns-inte', 'locator': 's. 1'}]), src_ids, quote_ev_ids), 'källan finns-inte'),
+    ('okänd händelse', citat_problems(quote_variant(event='finns-inte'), src_ids, quote_ev_ids), 'händelsen finns-inte'),
+    ('för långt kort citat', citat_problems(quote_variant(original={'lang': 'en', 'text': 'x' * 301}), src_ids, quote_ev_ids), 'högst 300 tecken'),
+    ('översättning på originalspråket', citat_problems(quote_variant(translation={'sv': 'Exempelord.', 'en': 'Example.'}), src_ids, quote_ev_ids), 'originalets språk'),
+    ('tillskrivet utan skäl', schema_errors(quote_variant(attributed={}), citat_schema), "obligatoriska fältet 'reason' saknas"),
+    ('tillskrivet med two-sources', citat_problems(quote_variant(attributed={'reason': {'sv': 'Skäl.'}}, review='two-sources'), src_ids, quote_ev_ids), 'two-sources'),
+]
+for name, problems, expected in citat_cases:
+    if not any(expected in problem for problem in problems):
+        raise SystemExit(f'Citat, {name}: underkändes inte av rätt skäl: {problems}')
+
 print(f'validate-schema-test: ok (saknad title och ogiltig evidence underkänns; ruttens mode ship godkänns och okänt värde underkänns; '
       f'bildlagrets exempel godkänns och {len(cases)} avsiktliga fel underkänns; '
       f'{len(ortnamn_cases())} fel i ortnamnen underkänns; giltiga filmtips godkänns och '
       f'{len(watch_cases) + len(watch_validation_cases)} filmtipsfel underkänns; ett perspektiv godkänns och '
-      f'{len(perspective_cases)} perspektivfel underkänns)')
+      f'{len(perspective_cases)} perspektivfel underkänns; ett citat godkänns och {len(citat_cases)} citatfel underkänns)')
