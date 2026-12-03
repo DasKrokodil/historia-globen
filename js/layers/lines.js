@@ -26,11 +26,16 @@ import { spanOf } from '../layer-coverage.js';
  */
 export function entry({ refresh }) {
   const layer = new LinesLayer();
+  // PROV (#2604): ?flow=N slår på N partiklar längs slavhandelns vägar; globalThis.__flow styr provet från mätskriptet
+  const n = Number(new URLSearchParams(globalThis.location?.search ?? '').get('flow'));
+  layer.flow.count = Number.isFinite(n) ? n : 0;
+  globalThis.__flow = { layer, refresh };
   loadRoutes().then(list => { layer.setRoutes(list); refresh(); });
   return {
     id: 'routes', name: ui('layer.routes'), group: 'movement', menu: { on: true, note: ui('layer.routesNote') }, layer, z: Z.routes,
     enabled: s => s.focus?.type === 'route' || s.layers.routes,
     apply: s => { layer.shipStyle = s.on.discovery ? 'ship' : 'dot'; layer.onlyRoute = s.focusRoute?.id ?? null; },
+    animating: () => layer.flowAnimating(), // PROV (#2604): partiklar kräver ny lagerbild varje bildruta
     update: s => layer.update({ year: s.year, fine: s.fine, window: s.window, windowBefore: s.windowBefore, windowAfter: s.windowAfter, filters: s.filters }),
     coverage: s => ({ year: s.year, span: layer.coverage() }), // vägarna finns från första etappens början till sista slutet (#1960)
     marks: s => layer.marks(s),
@@ -180,6 +185,7 @@ export class LinesLayer {
     this.enabled = true;
     this.shipStyle = 'dot'; // 'ship' i upptäcktsvyn (#101)
     this.onlyRoute = null;  // resan i Fokus (#376)
+    this.flow = { count: 0, force: false, seed: 1, period: 14, size: 6, built: null, frames: 0, ms: 0 }; // PROV (#2604)
     this.active = []; // [{ route, alpha, legs: [{ leg, pts, dashed }], ships: [[lon, lat, dir], ...] }]
     this.setRoutes(routes);
   }
@@ -273,6 +279,59 @@ export class LinesLayer {
     return out;
   }
 
+  // ---------- PROV (#2604): partiklar längs slavhandelns vägar, ritade på lagerbilden ----------
+  /** Ritas bara för vägar vars id börjar på "slavhandel" och som syns just nu. Tabell per etapp: 512 punkter i bildens enhetsmått. */
+  _flowTables() {
+    const key = this.active.map(a => a.route.id).join('|');
+    if (this.flow.built?.key === key) return this.flow.built;
+    const tables = [];
+    for (const { route, legs } of this.active) {
+      if (!route.id.startsWith('slavhandel')) continue;
+      for (const { pts } of legs) {
+        const line = unwrap(pts).map(([lon, lat]) => [(lon + 180) / 360, (90 - lat) / 180]);
+        const cum = [0];
+        for (let i = 1; i < line.length; i++) cum.push(cum[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
+        const len = cum.at(-1), N = 512, xs = new Float32Array(N), ys = new Float32Array(N);
+        let j = 1;
+        for (let i = 0; i < N; i++) {
+          const d = len * i / (N - 1);
+          while (j < cum.length - 1 && cum[j] < d) j++;
+          const f = cum[j] > cum[j - 1] ? (d - cum[j - 1]) / (cum[j] - cum[j - 1]) : 1;
+          xs[i] = line[j - 1][0] + (line[j][0] - line[j - 1][0]) * f; ys[i] = line[j - 1][1] + (line[j][1] - line[j - 1][1]) * f;
+        }
+        tables.push({ xs, ys, len });
+      }
+    }
+    const total = tables.reduce((a, t) => a + t.len, 0) || 1;
+    this.flow.built = { key, tables, total };
+    return this.flow.built;
+  }
+
+  flowAnimating() { return (this.flow.count > 0 || this.flow.force) && this.enabled && this.active.some(a => a.route.id.startsWith('slavhandel')); }
+
+  _drawFlow(ctx, W, H) {
+    const f = this.flow, t0 = performance.now(), { tables, total } = this._flowTables();
+    if (!tables.length || f.count <= 0) { f.frames++; return; }
+    const k = W / 2048, size = f.size * k, now = t0 / 1000;
+    ctx.save();
+    ctx.globalAlpha = 0.95; ctx.fillStyle = '#ffc857';
+    let seed = f.seed >>> 0;
+    const rnd = () => { seed = (seed + 0x6D2B79F5) >>> 0; let x = seed; x = Math.imul(x ^ x >>> 15, x | 1); x ^= x + Math.imul(x ^ x >>> 7, x | 61); return ((x ^ x >>> 14) >>> 0) / 4294967296; };
+    ctx.beginPath();
+    for (const tb of tables) {
+      const n = Math.round(f.count * tb.len / total);
+      for (let i = 0; i < n; i++) {
+        const u = (rnd() + now / f.period * (0.7 + 0.6 * rnd())) % 1, idx = (u * 511) | 0;
+        let x = tb.xs[idx] * W; const y = tb.ys[idx] * H;
+        x = ((x % W) + W) % W;
+        ctx.rect(x - size / 2, y - size / 2, size, size);
+      }
+    }
+    ctx.fill();
+    ctx.restore();
+    f.frames++; f.ms += performance.now() - t0;
+  }
+
   drawOverlay(ctx, W, H) {
     if (!this.enabled || !this.active.length) return;
     const k = W / 2048; // samma mått som krigsområdena och händelsernas sken
@@ -314,6 +373,7 @@ export class LinesLayer {
       }
     }
     ctx.restore();
+    this._drawFlow(ctx, W, H);
   }
 
   /** Vägen under en punkt (lon, lat), inom HIT_DEG grader från en synlig linje: { route, leg } eller null. */
