@@ -1,0 +1,544 @@
+{
+  "schema": "historia-globen/bildbatch@1",
+  "status": "förslag",
+  "namn": "2463-2467",
+  "datum": "2026-12-03",
+  "urval": "ids=24 licens=strikt",
+  "redan_bild_eller_utkast": [],
+  "handelser": [
+    {
+      "id": "cascajalblocket",
+      "titel": "Cascajalblocket med okända tecken",
+      "start": -899,
+      "plats": "Lomas de Tacamichapan i kommunen Jáltipan, nära San Lorenzo (Veracruz, Mexiko)",
+      "wikidata": "Q1046912",
+      "kandidater": [
+        {
+          "fil": "File:Cascajal-text.svg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Cascajal-text.svg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY 3.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/3.0",
+          "upphovsperson": "Cascajal-text.jpg : Michael Everson derivative work: Jon C ( talk )",
+          "datum": "2012-01-18 01:02",
+          "datum_original": "2012-01-18 01:02",
+          "datum_fil": "2022-01-31 16:45:36",
+          "kredit": "This file was derived from: Cascajal-text.jpg :",
+          "beskrivning": "A drawing of the Cascajal block. This high-resolution image was drawn by me, based loosely on a the low-resolution greyscale image published by \"Science\" and re-published by a number of other news providers, such as the \"National Geographic\".",
+          "bredd": 1057,
+          "hojd": 1761,
+          "mime": "image/svg+xml",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Cascajal-text.svg/960px-Cascajal-text.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Cascajal Block",
+            "Mesoamerican writing",
+            "Undeciphered writing systems"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|Cc-by-3.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "egypten"
+    },
+    {
+      "id": "runorna-fran-vimose",
+      "titel": "Runorna från Vimose",
+      "start": 160,
+      "plats": "Vimose, nordvästra Fyn, Danmark",
+      "wikidata": "Q1465016",
+      "kandidater": [
+        {
+          "fil": "File:Kam-med-runer-fra-Vimose DO-4148 2000.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Kam-med-runer-fra-Vimose_DO-4148_2000.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Nationalmuseet, Roberto Fortuna og Kira Ursem",
+          "datum": "2007-01-01",
+          "datum_original": "2007-01-01",
+          "datum_fil": "2016-03-01 11:35:42",
+          "kredit": "http://samlinger.natmus.dk/DO/4148",
+          "beskrivning": "Crest with runes HARJA. From Vimose, Næsbyhoved-Broby parish. It transliterates: \"harja\" (ᚺᚨᚱᛃᚨ), a male name. It translates: \"warrior\".",
+          "bredd": 2000,
+          "hojd": 1616,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Kam-med-runer-fra-Vimose_DO-4148_2000.jpg/960px-Kam-med-runer-fra-Vimose_DO-4148_2000.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ancient Germanic combs",
+            "Elder Futhark inscriptions",
+            "Medieval objects in the Nationalmuseet, Copenhagen",
+            "Objects made of antler",
+            "Vimose"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "motsägelse: filsidans mallar ({{cc-by-sa-2.5}}) och API:et (\"CC BY-SA 3.0\") anger olika licens"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-03): {{cc-by-sa-2.5}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". De anger olika licens; kontrollera filsidan för hand.",
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-2.5"
+            ]
+          }
+        },
+        {
+          "fil": "File:Kam-med-runer-fra-Vimose DO-4148 2000 (cropped).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Kam-med-runer-fra-Vimose_DO-4148_2000_(cropped).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Nationalmuseet, Roberto Fortuna og Kira Ursem",
+          "datum": "2007-01-01",
+          "datum_original": "2007-01-01",
+          "datum_fil": "2024-02-04 13:57:02",
+          "kredit": "http://samlinger.natmus.dk/DO/4148",
+          "beskrivning": "Crest with runes HARJA. From Vimose, Næsbyhoved-Broby parish. It transliterates: \"harja\" (ᚺᚨᚱᛃᚨ), a male name. It translates: \"warrior\".",
+          "bredd": 1275,
+          "hojd": 1125,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Kam-med-runer-fra-Vimose_DO-4148_2000_%28cropped%29.jpg/960px-Kam-med-runer-fra-Vimose_DO-4148_2000_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ancient Germanic combs",
+            "Elder Futhark inscriptions",
+            "Medieval objects in the Nationalmuseet, Copenhagen",
+            "Objects made of antler",
+            "Vimose"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "motsägelse: filsidans mallar ({{cc-by-sa-2.5}}) och API:et (\"CC BY-SA 3.0\") anger olika licens"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-03): {{cc-by-sa-2.5}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". De anger olika licens; kontrollera filsidan för hand.",
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-2.5"
+            ]
+          }
+        },
+        {
+          "fil": "File:Antler comb from Vimose, Funen, Denmark (DR 207).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Antler_comb_from_Vimose,_Funen,_Denmark_(DR_207).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Bloodofox",
+          "datum": "2008-05-28 20:45:22",
+          "datum_original": null,
+          "datum_fil": "2008-05-28 20:45:22",
+          "kredit": "Own work",
+          "beskrivning": "A comb made of antler from around 150 to 200 CE and was found in Vimose on the island of Funen, Denmark. The Elder Futhark inscription reads \"Harja\", a male name. This is the oldest known runic inscription. The comb is housed at the National Museum of Denmark .",
+          "bredd": 1000,
+          "hojd": 816,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Antler_comb_from_Vimose%2C_Funen%2C_Denmark_%28DR_207%29.jpg/960px-Antler_comb_from_Vimose%2C_Funen%2C_Denmark_%28DR_207%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ancient Germanic combs",
+            "Danish prehistory objects in the Nationalmuseet, Copenhagen",
+            "Elder Futhark inscriptions",
+            "Objects made of antler"
+          ],
+          "smal": false,
+          "flaggor": [
+            "datum-osakert",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-03): {{self|cc-by-sa-3.0}}, {{self|GFDL}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0.",
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0",
+              "self|GFDL"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "antik"
+    },
+    {
+      "id": "maori-officiellt-sprak",
+      "titel": "Maori blir officiellt språk",
+      "start": 1987,
+      "plats": "Nya Zeeland",
+      "wikidata": "Q1164759",
+      "kandidater": [
+        {
+          "fil": "File:Another Puff from Whakaari (153818).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Another_Puff_from_Whakaari_(153818).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA Earth Observatory image by Michala Garrison, using Landsat data from the U.S. Geological Survey. Story by Adam Voiland.",
+          "datum": "Taken on 7 January 2025",
+          "datum_original": "Taken on 7 January 2025",
+          "datum_fil": "2025-10-25 22:39:03",
+          "kredit": "This image or video was catalogued by Goddard Space Flight Center of the United States National Aeronautics and Space Administration (NASA) under Photo ID: 153818 .",
+          "beskrivning": "The partially submerged volcano in New Zealand’s Bay of Plenty is called Whakaari/White Island. It’s a fitting name for the perpetually puffing and occasionally explosive stratovolcano offshore from North Island. The volcano’s name is a combination of Te Puia o Whakaari (a Māori phrase for “dramatic volcano”) and White Island, which the British explorer James Cook started calling the feature in 1769 after noticing that it puffed steam almost continuously. Conditions were on the calm side when the OLI-2 (Operational Land Imager-2) on Landsat 9 captured this image of the volcano on January 7, 2025. In an update on January 13, the local hazards monitoring group GeoNet noted that the volcano was undergoing a period of “heightened unrest” and has been emitting weak-to-moderate steam and gas plume emissions and “small amounts of ash” for the past two-to-three weeks. Due to the ash, authorities have elevated the aviation color code to orange. “Currently, this activity is not affecting air traffic as the dominant wind is blowing the ash away from the mainland and the plume is very low elevation—a few thousand feet,” said Craig Miller, a geophysicist at GNS Science. He added that while this type of passive ash emission is technically an eruption, events need to be more explosive to be classified as a minor eruption (level 3 on the regional system for Volcanic Alert Levels). GeoNet geologists think magma is quite close to the surface based on high vent temperatures. When magma is near the surface, it becomes easier for rising gases to pull small bits of cooled magma into the plume as ash fragments, he said. Sometimes hot gases rising through the vent also cause bits of the crater wall to flake off into the plume and become an additional source of ash, he added. NASA Earth Observatory image by Michala Garrison, using Landsat data from the U.S. Geological Survey. Story by Adam Voiland.",
+          "bredd": 1308,
+          "hojd": 872,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Another_Puff_from_Whakaari_%28153818%29.jpg/960px-Another_Puff_from_Whakaari_%28153818%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Landsat images of New Zealand",
+            "NASA Earth Observatory in 2025",
+            "Satellite pictures by Landsat 9",
+            "Satellite pictures of Whakaari/White Island"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-NASA"
+            ]
+          }
+        },
+        {
+          "fil": "File:Mount Taranaki’s Ring of Forest (153342).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Mount_Taranaki%E2%80%99s_Ring_of_Forest_(153342).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA Earth Observatory image by Wanmei Liang, using Landsat data from the U.S. Geological Survey. Photo by Kathrin & Stefan Marks, used under the Creative Commons Attribution-Noncommercial-Noderivs 2.0 Generic. Story by Lindsey Doermann.",
+          "datum": "Taken on 10 June 2023",
+          "datum_original": "Taken on 10 June 2023",
+          "datum_fil": "2025-11-28 23:14:58",
+          "kredit": "This image or video was catalogued by Goddard Space Flight Center of the United States National Aeronautics and Space Administration (NASA) under Photo ID: 153342 .",
+          "beskrivning": "On New Zealand’s North Island, a conical snow-capped volcano ringed by dark green forest rises above dairy pasture. The often-snowcapped peak of Mount Taranaki (dubbed Mount Egmont by Captain Cook) is the centerpiece of Egmont National Park. A circular piece of land—with a 9.6-kilometer (6-mile) radius from the volcano’s summit—was first formally protected as a forest reserve in 1881. With some subsequent additions, it became New Zealand’s second national park in 1900. The OLI (Operational Land Imager) on Landsat 8 acquired this image of Mount Taranaki in June 2023. Two older and extinct volcanoes, Kaitake and Pouakai, lie to the northwest of its peak. At 2,518 meters (8,261 feet) tall, Taranaki is the second-highest peak on New Zealand’s North Island after Ruapehu. At the widest part of the ring around the mountain, forests of rimu and kāmahi, tall evergreen trees native to New Zealand, dominate. Stands of kāmahi have also found a niche at higher elevations in what’s known as the “Goblin Forest.” Here, they grow gnarled and twisted around trees that have been destroyed in volcanic eruptions. Moving higher, forests give way to progressively smaller bands of subalpine and alpine habitat. Despite its neat appearance from above, the volcano has a history of dramatic change. By one count, the mountain’s edifice has collapsed and rebuilt 16 times, with each cycle sending large debris avalanches down its flanks. Steep slopes, loose sediments, high rainfall rates, and buried faults all contribute to its tendency to collapse. Avalanche deposits have accumulated to form the peninsula on which the mountain sits, and debris has even been found to extend up to 8 kilometers (5 miles) offshore. Mount Taranaki’s last volcanic eruption was over 200 years ago, and scientists give it a 30 to 50 percent chance of erupting in the next 50 years. Hazards such as mudflows, or lahars, are still present and have occurred occasionally in the past several decades. A present-day eruption could have serious and costly consequences, researchers say, as the region is home to more than 110,000 people and economic activities such as farming, manufacturing, and energy production. Despite its inherent threats, the towering, symmetrical cone has become iconic in New Zealand culture. It has served not only as an inspiration for artwork but also as a symbol depicted on product labels, postage stamps, and even the country’s currency. In 2017, the mountain attained a new level of protection when it was granted the same legal rights as a person, according to news reports. The status is an acknowledgment of the Indigenous Māori people’s relationship to the mountain and means that harming the mountain has the same legal implications as harming the tribe. NASA Earth Observatory image by Wanmei Liang, using Landsat data from the U.S. Geological Survey. Photo by Kathrin & Stefan Marks, used under the Creative Commons Attribution-Noncommercial-Noderivs 2.0 Generic. Story by Lindsey Doermann.",
+          "bredd": 1658,
+          "hojd": 1105,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Mount_Taranaki%E2%80%99s_Ring_of_Forest_%28153342%29.jpg/960px-Mount_Taranaki%E2%80%99s_Ring_of_Forest_%28153342%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2023 satellite pictures",
+            "Landsat images of New Zealand",
+            "Mount Taranaki in 2023",
+            "NASA Earth Observatory in 2024",
+            "Satellite pictures by Landsat 8",
+            "Satellite pictures of Mount Taranaki"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-NASA"
+            ]
+          }
+        },
+        {
+          "fil": "File:Submission on the New Zealand Sign Language Bill (16984050221).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Submission_on_the_New_Zealand_Sign_Language_Bill_(16984050221).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "Archives New Zealand from New Zealand",
+          "datum": "2015-03-31 15:22",
+          "datum_original": "2015-03-31 15:22",
+          "datum_fil": "2016-09-08 21:10:06",
+          "kredit": "Submission on the New Zealand Sign Language Bill",
+          "beskrivning": "In April 2006, New Zealand Sign Language (NZSL) became an official language of New Zealand, joining English and Te Reo Māori. The parliamentary bill to approve this passed its third reading on 6 April 2006, and received Royal Assent, a constitutional formality, on 10 April 2006. NZSL became an official language of New Zealand the day after Royal Assent. The use of NZSL as a valid medium of instruction has not always been accepted by the government, the Association of Teachers of the Deaf, or many parents of deaf children. However, in light of much research into its validity as a language and much advocacy by deaf adults, parents of deaf children (both hearing and deaf), and educationalists, NZSL has since become part of the bilingual/ bicultural approach used in New Zealand public schools. The importance of NZSL to children is shown in this anonymous submission to the Justice and Electoral Committee. It comes from a larger record of submissions on the bill, including two delivered in video format from Kelston Day Education Centre and Freyberg High School. Archives Reference: ABGX W5397 16127 Box 388/ JE 2/8/2 Part 1 archway.archives.govt.nz/ViewFullItem.do?code=23617572 For updates on our On This Day series and news from Archives New Zealand, follow us on Twitter www.twitter.com/ArchivesNZ Material from Archives New Zealand",
+          "bredd": 2419,
+          "hojd": 3448,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Submission_on_the_New_Zealand_Sign_Language_Bill_%2816984050221%29.jpg/960px-Submission_on_the_New_Zealand_Sign_Language_Bill_%2816984050221%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2006 documents of New Zealand",
+            "April 2006 in New Zealand",
+            "New Zealand Sign Language"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-2.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "rymdalder"
+    }
+  ],
+  "utan_kandidat": [
+    {
+      "id": "zapotekisk-skrift",
+      "titel": "Zapotekisk skrift i San José Mogote",
+      "start": -649,
+      "plats": "San José Mogote, Oaxaca, Mexiko",
+      "wikidata": "Q11681575",
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "egypten"
+    },
+    {
+      "id": "ogham-inskrifterna",
+      "titel": "Oghaminskrifterna på sten",
+      "start": 301,
+      "plats": "Irland och västra Britannien, mest i Munster (markören vid Dunloes oghamstenar, County Kerry)",
+      "wikidata": null,
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "antik"
+    },
+    {
+      "id": "armeniska-alfabetet",
+      "titel": "Mesrop Masjtots skapar det armeniska alfabetet",
+      "start": 405,
+      "plats": "Armenien (markören i Vagharshapat; skapandets plats anges inte i källan)",
+      "wikidata": null,
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "antik"
+    },
+    {
+      "id": "tibetansk-skrift",
+      "titel": "Den tibetanska skriften skapas",
+      "start": 620,
+      "plats": "Tibet (traditionen nämner Pabonka-eremitaget)",
+      "wikidata": null,
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "tidig-medeltid"
+    },
+    {
+      "id": "kyrilliska-skriften",
+      "titel": "Kyrilliska skriften växer fram i Preslav",
+      "start": 893,
+      "plats": "Preslav, första bulgariska riket",
+      "wikidata": null,
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "tidig-medeltid"
+    },
+    {
+      "id": "hangul-skapas",
+      "titel": "Hangul skapas i Korea",
+      "start": 1443,
+      "plats": "Joseonriket, hovet i nuvarande Seoul (källan anger inte platsen)",
+      "wikidata": "Q8222",
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "korea-joseon"
+    },
+    {
+      "id": "forsta-boktryckeriet-i-amerika",
+      "titel": "Det första boktryckeriet i Amerika",
+      "start": 1539,
+      "plats": "Mexico City, Nya Spanien",
+      "wikidata": null,
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "aztekisk-kodex"
+    },
+    {
+      "id": "agricolas-abc-bok",
+      "titel": "Agricolas ABC-bok, den första boken på finska",
+      "start": 1543,
+      "plats": "Åbo (Turku), Finland, där Agricola var rektor för katedralskolan; markören vid domkyrkan",
+      "wikidata": null,
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "renassans"
+    },
+    {
+      "id": "walesiska-bibeln-1588",
+      "titel": "Bibeln på walesiska",
+      "start": 1588,
+      "plats": "Wales (markören vid katedralen i St Asaph, där ett original visas)",
+      "wikidata": null,
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "renassans"
+    },
+    {
+      "id": "bibeln-oversatts-till-lettiska",
+      "titel": "Bibeln översätts till lettiska",
+      "start": 1694,
+      "plats": "Alūksne (Marienburg), Vidzeme, Lettland",
+      "wikidata": null,
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "barock"
+    },
+    {
+      "id": "cherokeeskriften",
+      "titel": "Sequoyah skapar cherokeeskriften",
+      "start": 1821,
+      "plats": "Cherokee-nationen (markören i Willstown, Alabama)",
+      "wikidata": "Q26549",
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "champollion-laser-hieroglyferna",
+      "titel": "Champollion tyder hieroglyferna",
+      "start": 1822,
+      "plats": "Paris, Frankrike (Académie des Inscriptions et Belles-Lettres)",
+      "wikidata": null,
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "tryckforbudet-i-litauen",
+      "titel": "Förbud mot litauiska med latinska bokstäver",
+      "start": 1864,
+      "plats": "Litauen (markören i Vilnius)",
+      "wikidata": null,
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "latgaliskan-forbjuds-i-tryck",
+      "titel": "Latgaliskan förbjuds i tryck",
+      "start": 1865,
+      "plats": "Latgale, östra Lettland",
+      "wikidata": null,
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "hawaiianska-forbjuds-som-undervisningssprak",
+      "titel": "Engelska blir enda undervisningsspråk på Hawaii",
+      "start": 1896,
+      "plats": "Honolulu, Hawaii (lagen gällde hela Hawaii)",
+      "wikidata": null,
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "stilla-havet-gravyr"
+    },
+    {
+      "id": "linear-b-tydd",
+      "titel": "Michael Ventris tyder Linear B",
+      "start": 1952,
+      "plats": "Knossos, Kreta (tavlorna kommer från Knossos och Pylos; Ventris arbetade i Storbritannien)",
+      "wikidata": null,
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "mayaskriften-tydd",
+      "titel": "Mayaskriften börjar läsas",
+      "start": 1952,
+      "plats": "Piedras Negras (1959) och Palenque (1973); markören i Palenque",
+      "wikidata": null,
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "ned-maddrell-dor",
+      "titel": "Ned Maddrell dör, manx lever vidare",
+      "start": 1974,
+      "plats": "Cregneash, södra Isle of Man",
+      "wikidata": null,
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "punana-leo-forsta-forskolan",
+      "titel": "Första hawaiianska språkbadsförskolan",
+      "start": 1984,
+      "plats": "Kekaha, Kauaʻi, Hawaii",
+      "wikidata": null,
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "tevfik-esenc-dor",
+      "titel": "Tevfik Esenç dör, ubychiskan utdöd",
+      "start": 1992,
+      "plats": "Hacıosman nära Manyas, nordvästra Turkiet (markören i Manyas)",
+      "wikidata": null,
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "marie-smith-jones-dor",
+      "titel": "Marie Smith Jones dör, eyak utan modersmålstalare",
+      "start": 2008,
+      "plats": "Cordova, södra Alaska (eyakernas område; hon dog i Anchorage)",
+      "wikidata": null,
+      "kandidater": [],
+      "anmarkning": "inte med i kandidatlistan: kör tools/bildkandidater.py för händelsen",
+      "stil": "rymdalder"
+    }
+  ]
+}
