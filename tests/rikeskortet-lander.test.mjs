@@ -96,7 +96,7 @@ test('kortet visar länderna som knappar med namn för skärmläsare, och i lekt
   const panel = make({ onFollowPlace() {} });
   Panel.prototype.showFacts.call(panel, opts);
   const out = html.at(-1);
-  assert.match(out, /<h4>Dagens länder<\/h4>/);
+  assert.match(out, /<h4[^>]*>Dagens länder<\/h4>/);
   assert.match(out, /<button type="button" class="link-btn" data-follow-place="sverige" aria-label="Följ Sverige">▶ Sverige<\/button> <span class="meta">1402–1501, 1521–1525<\/span>/);
   assert.match(out, /<details class="facts-section" open><summary>/, 'Kortfattat öppnas när det bara finns länderna');
   assert.equal(panel.detail.dataset.facts, 'kalmarunionen:', 'kortet säger vilket rike det visar, så att det ritas om när platserna kommer');
