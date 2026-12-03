@@ -1097,7 +1097,7 @@ export class Panel {
     // står därför alltid först, medan utveckling och kartans underlag öppnas vid behov (#359).
     const isEmpire = kind === 'empire' || kind === 'vanished' || kind === 'area';
     // Dagens länder (#1955): länder vars kort nämner riket, med årtalen ur landskortet; knappen följer landet, utom i lektionsläget
-    const placesHtml = places.length ? `<div class="war-list empire-places"><h4>${esc(ui('facts.places'))}</h4><ul>${places.map(p =>
+    const placesHtml = places.length ? `<div class="war-list empire-places" id="empire-places"><h4 tabindex="-1">${esc(ui('facts.places'))}</h4><ul>${places.map(p =>
       `<li>${this.onFollowPlace && !this.followLocked?.() ? `<button type="button" class="link-btn" data-follow-place="${esc(p.id)}" aria-label="${esc(ui('facts.followPlaceLabel', { name: p.name }))}">▶ ${esc(p.name)}</button>` : esc(p.name)} <span class="meta">${esc(p.years)}</span></li>`).join('')}</ul><p class="meta empire-places-note">${esc(ui('facts.placesNote'))}</p></div>` : '';
     const overview = `${lineage ? lineageHtml(lineage) : ''}
       <dl class="religion-facts">${(f.items ?? []).map(it => `<dt>${esc(t(it.label))}</dt><dd>${esc(t(it.text))}</dd>`).join('')}</dl>${placesHtml}`;
@@ -1136,11 +1136,19 @@ export class Panel {
       ${symbol && symbolKind && symbolKind !== 'symbol' ? `<p class="symbol-kind" data-symbol-kind="${esc(symbolKind)}">${esc(ui(`facts.symbolKind.${symbolKind}`))}</p>` : ''}
       ${paras(t(f.summary))}
       ${fall ? `<button type="button" class="story-tour" data-tour="${esc(fall.id)}">${esc(fall.label)}</button>` : ''}
+      ${isEmpire && places.length ? `<p class="places-jump"><button type="button" class="link-btn" data-jump-places aria-controls="empire-places">${esc(ui('facts.placesJump', { n: places.length }))} <span aria-hidden="true">↓</span></button></p>` : ''}
       ${body}`;
     this.setDetailOpen(true);
     if (factsKey) this.detail.dataset.facts = factsKey;
     this.detail.scrollTop = 0; // efter hidden, annars behåller kortet förra läget
     this.detail.querySelector('[data-close]').addEventListener('click', () => this.onSelect(null));
+    // Pilot (#2770, ur #2158): raden högst upp hoppar till Dagens länder, som annars ligger flera skärmhöjder ner. Avsnittet fälls ut om det är hopfällt.
+    this.detail.querySelector('[data-jump-places]')?.addEventListener('click', () => {
+      const box = this.detail.querySelector('#empire-places');
+      box?.closest('details')?.setAttribute('open', '');
+      box?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      box?.querySelector('h4')?.focus({ preventScroll: true });
+    });
     for (const b of this.detail.querySelectorAll('[data-follow-place]')) b.addEventListener('click', () => this.onFollowPlace?.(b.dataset.followPlace));
     for (const b of this.detail.querySelectorAll('[data-goto]')) b.addEventListener('click', () => this.onSelect(b.dataset.goto));
     for (const b of this.detail.querySelectorAll('[data-year]')) b.addEventListener('click', () => this.onYear(Number(b.dataset.year)));

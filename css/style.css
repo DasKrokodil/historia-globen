@@ -1917,6 +1917,8 @@ details.used-by summary:hover { color: var(--parchment); }
 .war-list ol { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.6; }
 .war-list .meta { font: 400 11px/1 var(--f-mono); color: var(--parchment-dim); }
 /* Dagens länder i rikeskortet (#1955): knappen har ▶ som tecken, så listan har inga punkter; förklaringen kan vara flera rader */
+.places-jump { margin: 6px 0 10px; font-size: 13px; }
+.empire-places h4:focus-visible { outline: 2px solid var(--card-accent, var(--brass)); outline-offset: 2px; }
 .empire-places ul { margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.6; }
 .war-list .empire-places-note { margin: 4px 0 0; line-height: 1.45; }
 /* Krig och riken (#76): rikena i kriget som knappar med rikets färg, rikets krig med årtal */
@@ -3493,7 +3495,7 @@ span.theme-event:hover { background: none; outline: none; }
   .facts-section > summary, .help-card details > summary, .detail-myth .myth-origin > summary, .detail-selection .theme-event-list > summary,
   .place-about > summary, .detail .rp-disc > summary { min-height: 44px; padding-block: 14px; }
   /* Länkarna ligger tätt (24 px mellan raderna) och en osynlig förlängning räcker inte när grannen ligger över: raden själv är 44 px */
-  .detail .war-list .link-btn, .detail .empire-list .link-btn { min-height: 44px; }
+  .detail .war-list .link-btn, .detail .empire-list .link-btn, .detail .places-jump .link-btn { min-height: 44px; }
   .detail .evidence-group li > a { min-height: 44px; padding-block: 14px; }
   .detail-actions { row-gap: 20px; }
   /* Hjälpkortets två länkar (24 px höga) har 44 px yta var: med 8 px mellan raderna överlappade ytorna cirka 5 px (#1713, uppföljning) */

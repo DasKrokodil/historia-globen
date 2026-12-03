@@ -653,6 +653,7 @@
   "facts.aboutMap": "About the map",
   "facts.aboutMapInline": "About the map:",
   "facts.places": "Present-day countries",
+  "facts.placesJump": "Present-day countries ({n})",
   "facts.placesNote": "Countries whose card on this site shows the realm, with the years in which the realm covers the country on the map. The realm may have had other borders than the country has today.",
   "facts.followPlaceLabel": "Follow {name}",
   "facts.wars": "Wars",

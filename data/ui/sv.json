@@ -418,6 +418,7 @@
   "facts.aboutMap": "Om kartan",
   "facts.aboutMapInline": "Om kartan:",
   "facts.places": "Dagens länder",
+  "facts.placesJump": "Dagens länder ({n})",
   "facts.placesNote": "Länder vars kort på sidan visar riket, med åren då riket täcker landet på kartan. Riket kan ha haft andra gränser än landet har i dag.",
   "facts.followPlaceLabel": "Följ {name}",
   "facts.wars": "Krig",
