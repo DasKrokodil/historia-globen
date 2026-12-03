@@ -1949,6 +1949,39 @@ GROUPS = {
     'majeerteen': ('Majeerteensultanatet', 'Majeerteen Sultanate', [
         ('Majeerteen Sultanate', 'majeerteen', 'Majeerteensultanatet', '#9a8a4a', {'en': 'Majeerteen Sultanate', 'wikidata': 'Q2257830'}),
     ]),
+    # Omgång 4 (#1331, 2026-12-02): Eurasiens stäpp, Sydostasien, Indien, Persien och Himalaya 1500–1800. Cliopatrias Wikidata-id
+    # för First Toungoo Empire, Zand Dynasty och Afsharid Iran anges inte (ovanliga id som inte har kontrollerats).
+    # Sur-riket visas bara 1540–1556: Wikipedia anger 1538/1540–1556, medan Cliopatrias poster går till 1594.
+    'krimkhanatet': ('Krimkhanatet', 'Crimean Khanate', [
+        ('Crimean Khanate', 'krimkhanatet', 'Krimkhanatet', '#6a8f9f', {'en': 'Crimean Khanate', 'wikidata': 'Q160440'}),
+    ]),
+    'forsta-toungoo-riket': ('Första Toungooriket', 'First Toungoo Empire', [
+        ('First Toungoo Empire', 'forsta-toungoo-riket', 'Första Toungooriket', '#b0703a', {'en': 'First Toungoo Empire'}),
+    ]),
+    'lan-xang': ('Lan Xang', 'Lan Xang', [
+        ('Lan Xang', 'lan-xang', 'Lan Xang', '#a85a6a', {'en': 'Lan Xang', 'wikidata': 'Q853477'}),
+    ]),
+    'zanddynastin': ('Zanddynastin', 'Zand dynasty', [
+        ('Zand Dynasty', 'zanddynastin', 'Zanddynastin', '#6a9a7a', {'en': 'Zand dynasty'}),
+    ]),
+    'afsharidernas-iran': ('Afsharidernas Iran', 'Afsharid Iran', [
+        ('Afsharid Iran', 'afsharidernas-iran', 'Afsharidernas Iran', '#7a7ab0', {'en': 'Afsharid Iran'}),
+    ]),
+    'sur-riket': ('Sur-riket', 'Sur Empire', [
+        ('Sur Empire', 'sur-riket', 'Sur-riket', '#b08a4a', {'en': 'Sur Empire', 'wikidata': 'Q373650', 'years': (1540, 1556)}),
+    ]),
+    'bijapursultanatet': ('Bijapursultanatet', 'Bijapur Sultanate', [
+        ('Bijapur Sultanate', 'bijapursultanatet', 'Bijapursultanatet', '#8a5a9a', {'en': 'Bijapur Sultanate', 'wikidata': 'Q83821'}),
+    ]),
+    'golcondasultanatet': ('Golcondasultanatet', 'Golconda Sultanate', [
+        ('Golconda Sultanate', 'golcondasultanatet', 'Golcondasultanatet', '#5a8aa8', {'en': 'Golconda Sultanate', 'wikidata': 'Q1148042'}),
+    ]),
+    'gorkha': ('Kungariket Gorkha', 'Gorkha Kingdom', [
+        ('Gorkha Kingdom', 'gorkha', 'Kungariket Gorkha', '#9a6a4a', {'en': 'Gorkha Kingdom', 'wikidata': 'Q3332217'}),
+    ]),
+    'konbaungdynastin': ('Konbaungdynastin', 'Konbaung dynasty', [
+        ('Konbaung Dynasty', 'konbaungdynastin', 'Konbaungdynastin', '#c08a5a', {'en': 'Konbaung dynasty', 'wikidata': 'Q1062422'}),
+    ]),
     'wattasiddynastin': ('Wattasiddynastin', 'Wattasid dynasty', [
         ('Wattasid dynasty', 'wattasiddynastin', 'Wattasiddynastin', '#9a8a4a', {'en': 'Wattasid dynasty', 'wikidata': 'Q970799'}),
     ]),

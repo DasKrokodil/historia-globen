@@ -1040,5 +1040,6 @@
   "sources.moonMap": "Månkartan i månvyn",
   "space.eventWhen": "Händelsen: {when}",
   "jump.onThisDay": "Idag i historien – {date}: {count} händelser",
-  "news.title": "Nytt på sidan"
+  "news.title": "Nytt på sidan",
+  "time.followPlaceMap": "Följer {name} · visar händelser som har börjat senast {year}"
 }
