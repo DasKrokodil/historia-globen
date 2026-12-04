@@ -6331,6 +6331,16 @@
     {"id": "wd-kamakura-shogunate", "title": "Kamakura shogunate (Q736839) – Wikidata", "url": "https://www.wikidata.org/wiki/Q736839", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-volga-bulgaria", "title": "Volga Bulgaria (Q185488) – Wikidata", "url": "https://www.wikidata.org/wiki/Q185488", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-zengid-dynasty", "title": "Zengid dynasty (Q189545) – Wikidata", "url": "https://www.wikidata.org/wiki/Q189545", "license": "CC0", "checked": "2026-12-04"},
-    {"id": "wd-paramara-dynasty", "title": "Paramara dynasty (Q7135130) – Wikidata", "url": "https://www.wikidata.org/wiki/Q7135130", "license": "CC0", "checked": "2026-12-04"}
+    {"id": "wd-paramara-dynasty", "title": "Paramara dynasty (Q7135130) – Wikidata", "url": "https://www.wikidata.org/wiki/Q7135130", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-liang-dynasty", "title": "Liang dynasty (Q1069868) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1069868", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-hamdanid-dynasty", "title": "Hamdanid dynasty (Q837187) – Wikidata", "url": "https://www.wikidata.org/wiki/Q837187", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-shan-states", "title": "Shan States (Q4765854) – Wikidata", "url": "https://www.wikidata.org/wiki/Q4765854", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-eastern-ganga-dynasty", "title": "Eastern Ganga dynasty (Q250515) – Wikidata", "url": "https://www.wikidata.org/wiki/Q250515", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-maitraka-dynasty", "title": "Maitraka dynasty (Q6737189) – Wikidata", "url": "https://www.wikidata.org/wiki/Q6737189", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-sultanate-of-bengal", "title": "Sultanate of Bengal (Q4083686) – Wikidata", "url": "https://www.wikidata.org/wiki/Q4083686", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-chenla", "title": "Zhenla (Q1057118) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1057118", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-sena-dynasty", "title": "Sena dynasty (Q2428714) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2428714", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-sunda-kingdom", "title": "Sunda Kingdom (Q1469742) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1469742", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-kakatiya-dynasty", "title": "Kakatiya dynasty (Q2086556) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2086556", "license": "CC0", "checked": "2026-12-04"}
   ]
 }

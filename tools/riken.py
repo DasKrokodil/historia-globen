@@ -2565,6 +2565,49 @@ GROUPS = {
     'paramaradynastin': ('Paramaradynastin', 'Paramara dynasty', [
         ('Paramara Dynasty', 'paramaradynastin', 'Paramaradynastin', '#5a7aa0', {'en': 'Paramara dynasty', 'wikidata': 'Q7135130'}),
     ]),
+    # Medeltidens luckor, steg 3 omgång 2 (#645, 2026-12-04): de största luckorna 500–1500 med provår vart 25:e år, som i omgång 1.
+    # Wikidata-id ur Special:EntityData 2026-12-04. Cliopatrias id för Liang Dynasty (Q783489) är Senare Liang 907–923; rätt är
+    # Q1069868 (Liangdynastin, Södra dynastierna), funnen via engelska Wikipedias titel "Liang dynasty" som Cliopatria anger.
+    # Hamdanid Emirates fortsätter i Cliopatria till 1259, men Wikidata anger 890–1004 för dynastin; delen stannar vid 1004 (perioderna
+    # efter 1027, upp till 1,1 miljoner km², överlappar bland annat Seldjukiska riket 1075–1125). Svenska namn: Liangdynastin,
+    # Chenla, Sundariket och Kakatiya-dynastin är Wikidatas svenska etiketter; övriga saknar svensk etikett och svensk artikel
+    # (sitelinks), så namnet är det engelska med typordet översatt, som Khaldjidynastin (#1702). Väntar: Kashmir (Cliopatrias id
+    # Q43100 är regionen, och Cliopatria ritar samtidigt Karkota Dynasty och Lohara Dynasty över samma område), Chauhan Dynasty
+    # (Q1068371 är klanen; vilket kungarike posten avser går inte att avgöra ur Cliopatria), White Horde och Blue Horde (överlappar
+    # Gyllene horden i regionen ryssland-sibirien), (Five Dynasties and Ten Kingdoms) och Scandinavian minor kingdoms (en period och
+    # en samlingspost, inte stater). Chenla tas som delen, inte sammanslagningen (Chenla), som har samma gränser. Eastern Ganga, Sena och
+    # Bengalsultanatet, som väntade i omgång 1, är med: namn som saknar etikett är egna översättningar (docs/ordlista-oversattning.md 9.8),
+    # och att Wikidata inte anger några år för Sena dynasty står öppet i rutan Om kartan.
+    'liangdynastin': ('Liangdynastin', 'Liang dynasty', [
+        ('Liang Dynasty', 'liangdynastin', 'Liangdynastin', '#6a9a8a', {'en': 'Liang dynasty', 'wikidata': 'Q1069868'}),
+    ]),
+    'hamdaniddynastin': ('Hamdaniddynastin', 'Hamdanid dynasty', [
+        ('Hamdanid Emirates', 'hamdaniddynastin', 'Hamdaniddynastin', '#9a7a5a', {'en': 'Hamdanid dynasty', 'wikidata': 'Q837187', 'years': (936, 1004)}),
+    ]),
+    'shanstaterna': ('Shanstaterna', 'Shan States', [
+        ('Shan States', 'shanstaterna', 'Shanstaterna', '#8a9a5a', {'en': 'Shan States', 'wikidata': 'Q4765854'}),
+    ]),
+    'ostra-gangadynastin': ('Östra Gangadynastin', 'Eastern Ganga dynasty', [
+        ('Eastern Ganga Kingdom', 'ostra-gangadynastin', 'Östra Gangadynastin', '#b07a5a', {'en': 'Eastern Ganga dynasty', 'wikidata': 'Q250515'}),
+    ]),
+    'maitrakadynastin': ('Maitrakadynastin', 'Maitraka dynasty', [
+        ('Maitraka Dynasty', 'maitrakadynastin', 'Maitrakadynastin', '#7a6aa0', {'en': 'Maitraka dynasty', 'wikidata': 'Q6737189'}),
+    ]),
+    'bengalsultanatet': ('Bengalsultanatet', 'Sultanate of Bengal', [
+        ('Sultanate of Bengal', 'bengalsultanatet', 'Bengalsultanatet', '#4a8a6a', {'en': 'Sultanate of Bengal', 'wikidata': 'Q4083686'}),
+    ]),
+    'chenla': ('Chenla', 'Chenla', [
+        ('Chenla', 'chenla', 'Chenla', '#a08a4a', {'en': 'Chenla', 'wikidata': 'Q1057118'}),
+    ]),
+    'senadynastin': ('Senadynastin', 'Sena dynasty', [
+        ('Sena Dynasty', 'senadynastin', 'Senadynastin', '#a06a7a', {'en': 'Sena dynasty', 'wikidata': 'Q2428714'}),
+    ]),
+    'sundariket': ('Sundariket', 'Sunda Kingdom', [
+        ('Sunda Kingdom', 'sundariket', 'Sundariket', '#5a9aa0', {'en': 'Sunda Kingdom', 'wikidata': 'Q1469742'}),
+    ]),
+    'kakatiya-dynastin': ('Kakatiya-dynastin', 'Kakatiya dynasty', [
+        ('Kakatiya Dynasty', 'kakatiya-dynastin', 'Kakatiya-dynastin', '#9a8a6a', {'en': 'Kakatiya dynasty', 'wikidata': 'Q2086556'}),
+    ]),
 }
 
 # Huvudlandet i utspridda välden (#74): moderlandet ritas med kraftigare kant och en stjärna och får

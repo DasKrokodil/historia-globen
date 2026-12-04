@@ -56826,6 +56826,446 @@
     ],
     "review": "source-checked"
    }
+  },
+  {
+   "id": "liangdynastin",
+   "name": {
+    "sv": "Liangdynastin",
+    "en": "Liang dynasty",
+    "de": "Liang-Dynastie",
+    "es": "Dinastía Liang",
+    "fr": "Dynastie Liang"
+   },
+   "color": "#6a9a8a",
+   "from": 510,
+   "to": 560,
+   "file": "data/empires/liangdynastin.json",
+   "polities": [
+    {
+     "id": "liangdynastin",
+     "name": {
+      "sv": "Liangdynastin",
+      "en": "Liang dynasty",
+      "de": "Liang-Dynastie",
+      "es": "Dinastía Liang",
+      "fr": "Dynastie Liang"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Liangdynastin 510–560, med en yta mellan cirka 1,9 och 2,4 miljoner km². Wikidata anger 502–587 (beskrivningen säger 502–557), så Cliopatria börjar åtta år senare och slutar 27 år före 587.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Liang dynasty for 510–560, with an area between about 1.9 and 2.4 million km². Wikidata gives 502–587 (its description says 502–557), so Cliopatria starts eight years later and ends 27 years before 587.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Liang-Dynastie 510–560, mit einer Fläche zwischen etwa 1,9 und 2,4 Millionen km². Wikidata nennt 502–587 (die Beschreibung nennt 502–557), Cliopatria beginnt also acht Jahre später und endet 27 Jahre vor 587.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía Liang en 510–560, con una superficie de entre unos 1,9 y 2,4 millones de km². Wikidata indica 502–587 (su descripción dice 502–557), así que Cliopatria empieza ocho años después y termina 27 años antes de 587.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie Liang en 510–560, avec une surface comprise entre environ 1,9 et 2,4 millions de km². Wikidata indique 502–587 (sa description dit 502–557) ; Cliopatria commence donc huit ans plus tard et s’arrête 27 ans avant 587."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-liang-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "hamdaniddynastin",
+   "name": {
+    "sv": "Hamdaniddynastin",
+    "en": "Hamdanid dynasty",
+    "de": "Hamdaniden",
+    "es": "Dinastía hamdánida",
+    "fr": "Hamdanides"
+   },
+   "color": "#9a7a5a",
+   "from": 936,
+   "to": 1004,
+   "file": "data/empires/hamdaniddynastin.json",
+   "polities": [
+    {
+     "id": "hamdaniddynastin",
+     "name": {
+      "sv": "Hamdaniddynastin",
+      "en": "Hamdanid dynasty",
+      "de": "Hamdaniden",
+      "es": "Dinastía hamdánida",
+      "fr": "Hamdanides"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar hamdanidernas rike 936–1004, med en yta mellan cirka 211 000 och 482 000 km². Wikidata anger 890–1004, så Cliopatria börjar 46 år senare. Cliopatria fortsätter under samma namn till 1259, med gränser på upp till cirka 1,1 miljoner km²; kartan stannar vid Wikidatas slutår 1004, och vad Cliopatrias senare perioder avser avgörs inte här.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Hamdanid realm for 936–1004, with an area between about 211,000 and 482,000 km². Wikidata gives 890–1004, so Cliopatria starts 46 years later. Cliopatria continues under the same name until 1259, with borders of up to about 1.1 million km²; the map stops at Wikidata’s end year 1004, and what Cliopatria’s later periods refer to is not decided here.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich der Hamdaniden 936–1004, mit einer Fläche zwischen etwa 211.000 und 482.000 km². Wikidata nennt 890–1004, Cliopatria beginnt also 46 Jahre später. Cliopatria führt den Namen bis 1259 weiter, mit Grenzen von bis zu etwa 1,1 Millionen km²; die Karte endet mit dem Endjahr 1004 von Wikidata, und worauf sich die späteren Zeiträume von Cliopatria beziehen, wird hier nicht entschieden.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino hamdánida en 936–1004, con una superficie de entre unos 211 000 y 482 000 km². Wikidata indica 890–1004, así que Cliopatria empieza 46 años después. Cliopatria continúa con el mismo nombre hasta 1259, con fronteras de hasta unos 1,1 millones de km²; el mapa se detiene en 1004, el año final según Wikidata, y aquí no se decide a qué se refieren los periodos posteriores de Cliopatria.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume des Hamdanides en 936–1004, avec une surface comprise entre environ 211 000 et 482 000 km². Wikidata indique 890–1004 ; Cliopatria commence donc 46 ans plus tard. Cliopatria continue sous le même nom jusqu’en 1259, avec des frontières atteignant environ 1,1 million de km² ; la carte s’arrête en 1004, l’année de fin selon Wikidata, et ce que désignent les périodes ultérieures de Cliopatria n’est pas tranché ici."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-hamdanid-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "shanstaterna",
+   "name": {
+    "sv": "Shanstaterna",
+    "en": "Shan States",
+    "de": "Shan-Staaten",
+    "es": "Estados Shan",
+    "fr": "États Shan"
+   },
+   "color": "#8a9a5a",
+   "from": 1294,
+   "to": 1563,
+   "file": "data/empires/shanstaterna.json",
+   "polities": [
+    {
+     "id": "shanstaterna",
+     "name": {
+      "sv": "Shanstaterna",
+      "en": "Shan States",
+      "de": "Shan-Staaten",
+      "es": "Estados Shan",
+      "fr": "États Shan"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Shanstaterna var flera små kungadömen, som Cliopatria ritar som ett område. Kartan visar dem 1294–1563, med en yta mellan cirka 274 000 och 388 000 km². Wikidata anger 1215–1563, så Cliopatria börjar 79 år senare och slutar samma år.",
+     "en": "The border is Cliopatria’s estimate. The Shan States were several minor kingdoms, which Cliopatria draws as one area. The map shows them for 1294–1563, with an area between about 274,000 and 388,000 km². Wikidata gives 1215–1563, so Cliopatria starts 79 years later and ends in the same year.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Shan-Staaten waren mehrere kleine Königreiche, die Cliopatria als ein Gebiet zeichnet. Die Karte zeigt sie 1294–1563, mit einer Fläche zwischen etwa 274.000 und 388.000 km². Wikidata nennt 1215–1563, Cliopatria beginnt also 79 Jahre später und endet im selben Jahr.",
+     "es": "La frontera es una estimación de Cliopatria. Los Estados Shan eran varios reinos menores, que Cliopatria dibuja como una sola zona. El mapa los muestra en 1294–1563, con una superficie de entre unos 274 000 y 388 000 km². Wikidata indica 1215–1563, así que Cliopatria empieza 79 años después y termina el mismo año.",
+     "fr": "La frontière est une estimation de Cliopatria. Les États Shan étaient plusieurs petits royaumes, que Cliopatria dessine comme une seule zone. La carte les montre en 1294–1563, avec une surface comprise entre environ 274 000 et 388 000 km². Wikidata indique 1215–1563 ; Cliopatria commence donc 79 ans plus tard et s’arrête la même année."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-shan-states"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "ostra-gangadynastin",
+   "name": {
+    "sv": "Östra Gangadynastin",
+    "en": "Eastern Ganga dynasty",
+    "de": "Östliche Ganga-Dynastie",
+    "es": "Dinastía Ganga Oriental",
+    "fr": "Dynastie Ganga orientale"
+   },
+   "color": "#b07a5a",
+   "from": 1056,
+   "to": 1351,
+   "file": "data/empires/ostra-gangadynastin.json",
+   "polities": [
+    {
+     "id": "ostra-gangadynastin",
+     "name": {
+      "sv": "Östra Gangadynastin",
+      "en": "Eastern Ganga dynasty",
+      "de": "Östliche Ganga-Dynastie",
+      "es": "Dinastía Ganga Oriental",
+      "fr": "Dynastie Ganga orientale"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Östra Gangadynastins rike 1056–1351, med en yta mellan cirka 151 000 och 206 000 km². Wikidata anger 1078–1434, så Cliopatria börjar 22 år tidigare och slutar 83 år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Eastern Ganga realm for 1056–1351, with an area between about 151,000 and 206,000 km². Wikidata gives 1078–1434, so Cliopatria starts 22 years earlier and ends 83 years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich der Östlichen Ganga-Dynastie 1056–1351, mit einer Fläche zwischen etwa 151.000 und 206.000 km². Wikidata nennt 1078–1434, Cliopatria beginnt also 22 Jahre früher und endet 83 Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino de la dinastía Ganga Oriental en 1056–1351, con una superficie de entre unos 151 000 y 206 000 km². Wikidata indica 1078–1434, así que Cliopatria empieza 22 años antes y termina 83 años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume de la dynastie Ganga orientale en 1056–1351, avec une surface comprise entre environ 151 000 et 206 000 km². Wikidata indique 1078–1434 ; Cliopatria commence donc 22 ans plus tôt et s’arrête 83 ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-eastern-ganga-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "maitrakadynastin",
+   "name": {
+    "sv": "Maitrakadynastin",
+    "en": "Maitraka dynasty",
+    "de": "Maitraka-Dynastie",
+    "es": "Dinastía Maitraka",
+    "fr": "Dynastie Maitraka"
+   },
+   "color": "#7a6aa0",
+   "from": 476,
+   "to": 731,
+   "file": "data/empires/maitrakadynastin.json",
+   "polities": [
+    {
+     "id": "maitrakadynastin",
+     "name": {
+      "sv": "Maitrakadynastin",
+      "en": "Maitraka dynasty",
+      "de": "Maitraka-Dynastie",
+      "es": "Dinastía Maitraka",
+      "fr": "Dynastie Maitraka"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Maitrakadynastins rike 476–731, med en yta mellan cirka 145 000 och 304 000 km². Wikidata anger 475–767, så Cliopatria börjar ett år senare och slutar 36 år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Maitraka realm for 476–731, with an area between about 145,000 and 304,000 km². Wikidata gives 475–767, so Cliopatria starts one year later and ends 36 years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich der Maitraka-Dynastie 476–731, mit einer Fläche zwischen etwa 145.000 und 304.000 km². Wikidata nennt 475–767, Cliopatria beginnt also ein Jahr später und endet 36 Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino Maitraka en 476–731, con una superficie de entre unos 145 000 y 304 000 km². Wikidata indica 475–767, así que Cliopatria empieza un año después y termina 36 años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume des Maitraka en 476–731, avec une surface comprise entre environ 145 000 et 304 000 km². Wikidata indique 475–767 ; Cliopatria commence donc un an plus tard et s’arrête 36 ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-maitraka-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "bengalsultanatet",
+   "name": {
+    "sv": "Bengalsultanatet",
+    "en": "Sultanate of Bengal",
+    "de": "Sultanat von Bengalen",
+    "es": "Sultanato de Bengala",
+    "fr": "Sultanat du Bengale"
+   },
+   "color": "#4a8a6a",
+   "from": 1344,
+   "to": 1533,
+   "file": "data/empires/bengalsultanatet.json",
+   "polities": [
+    {
+     "id": "bengalsultanatet",
+     "name": {
+      "sv": "Bengalsultanatet",
+      "en": "Sultanate of Bengal",
+      "de": "Sultanat von Bengalen",
+      "es": "Sultanato de Bengala",
+      "fr": "Sultanat du Bengale"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Bengalsultanatet 1344–1533. Åren 1344–1351 är Cliopatrias gräns bara cirka 5 000 km², därefter mellan cirka 306 000 och 361 000 km². Wikidata anger 1352–1576, så Cliopatria börjar åtta år tidigare och slutar 43 år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Sultanate of Bengal for 1344–1533. In 1344–1351 Cliopatria’s border covers only about 5,000 km², and after that between about 306,000 and 361,000 km². Wikidata gives 1352–1576, so Cliopatria starts eight years earlier and ends 43 years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Sultanat von Bengalen 1344–1533. In den Jahren 1344–1351 umfasst die Grenze von Cliopatria nur etwa 5.000 km², danach zwischen etwa 306.000 und 361.000 km². Wikidata nennt 1352–1576, Cliopatria beginnt also acht Jahre früher und endet 43 Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el Sultanato de Bengala en 1344–1533. En 1344–1351 la frontera de Cliopatria abarca solo unos 5000 km², y después entre unos 306 000 y 361 000 km². Wikidata indica 1352–1576, así que Cliopatria empieza ocho años antes y termina 43 años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le Sultanat du Bengale en 1344–1533. En 1344–1351, la frontière de Cliopatria ne couvre qu’environ 5 000 km², puis entre environ 306 000 et 361 000 km². Wikidata indique 1352–1576 ; Cliopatria commence donc huit ans plus tôt et s’arrête 43 ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-sultanate-of-bengal"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "chenla",
+   "name": {
+    "sv": "Chenla",
+    "en": "Chenla",
+    "de": "Chenla",
+    "es": "Reino de Chenla",
+    "fr": "Chenla"
+   },
+   "color": "#a08a4a",
+   "from": 555,
+   "to": 717,
+   "file": "data/empires/chenla.json",
+   "polities": [
+    {
+     "id": "chenla",
+     "name": {
+      "sv": "Chenla",
+      "en": "Chenla",
+      "de": "Chenla",
+      "es": "Reino de Chenla",
+      "fr": "Chenla"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Chenla 555–717, med en yta mellan cirka 184 000 och 427 000 km². Wikidata anger 550–706, så Cliopatria börjar fem år senare och slutar elva år senare. Cliopatria har också posten Water Chenla 718–805 med samma Wikidata-id; den visas inte här.",
+     "en": "The border is Cliopatria’s estimate. The map shows Chenla for 555–717, with an area between about 184,000 and 427,000 km². Wikidata gives 550–706, so Cliopatria starts five years later and ends eleven years later. Cliopatria also has an entry Water Chenla for 718–805 with the same Wikidata ID; it is not shown here.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Chenla 555–717, mit einer Fläche zwischen etwa 184.000 und 427.000 km². Wikidata nennt 550–706, Cliopatria beginnt also fünf Jahre später und endet elf Jahre später. Cliopatria hat außerdem einen Eintrag Water Chenla für 718–805 mit derselben Wikidata-ID; er wird hier nicht gezeigt.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Chenla en 555–717, con una superficie de entre unos 184 000 y 427 000 km². Wikidata indica 550–706, así que Cliopatria empieza cinco años después y termina once años después. Cliopatria tiene además una entrada Water Chenla para 718–805 con el mismo identificador de Wikidata; aquí no se muestra.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre Chenla en 555–717, avec une surface comprise entre environ 184 000 et 427 000 km². Wikidata indique 550–706 ; Cliopatria commence donc cinq ans plus tard et s’arrête onze ans plus tard. Cliopatria a aussi une entrée Water Chenla pour 718–805 avec le même identifiant Wikidata ; elle n’est pas montrée ici."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-chenla"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "senadynastin",
+   "name": {
+    "sv": "Senadynastin",
+    "en": "Sena dynasty",
+    "de": "Sena-Dynastie",
+    "es": "Dinastía Sena",
+    "fr": "Dynastie Sena"
+   },
+   "color": "#a06a7a",
+   "from": 1072,
+   "to": 1235,
+   "file": "data/empires/senadynastin.json",
+   "polities": [
+    {
+     "id": "senadynastin",
+     "name": {
+      "sv": "Senadynastin",
+      "en": "Sena dynasty",
+      "de": "Sena-Dynastie",
+      "es": "Dinastía Sena",
+      "fr": "Dynastie Sena"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Senadynastins rike 1072–1235, med en yta mellan cirka 254 000 och 257 000 km². Wikidata anger inga årtal för dynastin, så Cliopatrias år går inte att jämföra med en andra källa.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Sena realm for 1072–1235, with an area between about 254,000 and 257,000 km². Wikidata gives no years for the dynasty, so Cliopatria’s years cannot be compared with a second source.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich der Sena-Dynastie 1072–1235, mit einer Fläche zwischen etwa 254.000 und 257.000 km². Wikidata nennt keine Jahre für die Dynastie, die Jahre von Cliopatria lassen sich also nicht mit einer zweiten Quelle vergleichen.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino Sena en 1072–1235, con una superficie de entre unos 254 000 y 257 000 km². Wikidata no indica años para la dinastía, así que los años de Cliopatria no se pueden comparar con una segunda fuente.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume des Sena en 1072–1235, avec une surface comprise entre environ 254 000 et 257 000 km². Wikidata n’indique aucune année pour la dynastie ; les années de Cliopatria ne peuvent donc pas être comparées avec une deuxième source."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-sena-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sundariket",
+   "name": {
+    "sv": "Sundariket",
+    "en": "Sunda Kingdom",
+    "de": "Königreich Sunda",
+    "es": "Reino de la Sonda",
+    "fr": "Royaume de Sunda"
+   },
+   "color": "#5a9aa0",
+   "from": 674,
+   "to": 1578,
+   "file": "data/empires/sundariket.json",
+   "polities": [
+    {
+     "id": "sundariket",
+     "name": {
+      "sv": "Sundariket",
+      "en": "Sunda Kingdom",
+      "de": "Königreich Sunda",
+      "es": "Reino de la Sonda",
+      "fr": "Royaume de Sunda"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Sundariket 674–1578, med en yta som växlar mellan cirka 22 000 och 121 000 km². Wikidata anger 669–1579, så Cliopatria börjar fem år senare och slutar ett år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Sunda Kingdom for 674–1578, with an area that varies between about 22,000 and 121,000 km². Wikidata gives 669–1579, so Cliopatria starts five years later and ends one year earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich Sunda 674–1578, mit einer Fläche, die zwischen etwa 22.000 und 121.000 km² wechselt. Wikidata nennt 669–1579, Cliopatria beginnt also fünf Jahre später und endet ein Jahr früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el Reino de la Sonda en 674–1578, con una superficie que varía entre unos 22 000 y 121 000 km². Wikidata indica 669–1579, así que Cliopatria empieza cinco años después y termina un año antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume de Sunda en 674–1578, avec une surface qui varie entre environ 22 000 et 121 000 km². Wikidata indique 669–1579 ; Cliopatria commence donc cinq ans plus tard et s’arrête un an plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-sunda-kingdom"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kakatiya-dynastin",
+   "name": {
+    "sv": "Kakatiya-dynastin",
+    "en": "Kakatiya dynasty",
+    "de": "Kakatiya-Dynastie",
+    "es": "Dinastía Kakatiya",
+    "fr": "Dynastie Kâkâtiya"
+   },
+   "color": "#9a8a6a",
+   "from": 1177,
+   "to": 1325,
+   "file": "data/empires/kakatiya-dynastin.json",
+   "polities": [
+    {
+     "id": "kakatiya-dynastin",
+     "name": {
+      "sv": "Kakatiya-dynastin",
+      "en": "Kakatiya dynasty",
+      "de": "Kakatiya-Dynastie",
+      "es": "Dinastía Kakatiya",
+      "fr": "Dynastie Kâkâtiya"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Kakatiya-dynastins rike 1177–1325, med en yta mellan cirka 255 000 och 298 000 km². Wikidata anger 1163–1323, så Cliopatria börjar 14 år senare och slutar två år senare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Kakatiya realm for 1177–1325, with an area between about 255,000 and 298,000 km². Wikidata gives 1163–1323, so Cliopatria starts 14 years later and ends two years later.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich der Kakatiya-Dynastie 1177–1325, mit einer Fläche zwischen etwa 255.000 und 298.000 km². Wikidata nennt 1163–1323, Cliopatria beginnt also 14 Jahre später und endet zwei Jahre später.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino Kakatiya en 1177–1325, con una superficie de entre unos 255 000 y 298 000 km². Wikidata indica 1163–1323, así que Cliopatria empieza 14 años después y termina dos años después.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume des Kakatiya en 1177–1325, avec une surface comprise entre environ 255 000 et 298 000 km². Wikidata indique 1163–1323 ; Cliopatria commence donc 14 ans plus tard et s’arrête deux ans plus tard."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kakatiya-dynasty"
+    ],
+    "review": "source-checked"
+   }
   }
  ]
 }

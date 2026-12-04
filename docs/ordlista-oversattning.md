@@ -482,6 +482,25 @@ Grupperna i `data/empires/index.json`. "WD" är Wikidatas etikett (Special:Entit
 
 Termer i rutorna Om kartan: *Västturkiska khaganatet* och *Östturkiska khaganatet* (de *Westliches* och *Östliches Türk-Kaganat*, es *Kanato túrquico occidental/oriental*, fr *Khaganat turc occidental/oriental*), *Korea under Joseon* och *Heianperiodens Japan* med gruppernas namn i `index.json`, *saffaridernas rike*, *zengidernas rike* och *paramaradynastins rike* (de *Reich der Paramara-Dynastie*, es *reino safárida*, *reino zanguí*, *reino Paramara*). Kontrolleras av sprak-* före release.
 
+### 9.8 Medeltidens luckor, steg 3 omgång 2 (#645)
+
+Grupperna i `data/empires/index.json`. "WD" är Wikidatas etikett (Special:EntityData 2026-12-04); "versal" betyder att etiketten fick versal först (avsnitt 3); "egen" är en egen översättning där etikett och artikel saknas: det engelska namnet med typordet översatt, som Khaldjidynastin och Dinastía Chaulukya (avsnitt 9.4). Svenska Wikipedia kontrollerades bara genom språklänkarna i Wikidata. Inte granskade av sprak-* än.
+
+| Svenska | Engelska | Tyska | Spanska | Franska | Kontrollerad |
+|---|---|---|---|---|---|
+| Liangdynastin | Liang dynasty | Liang-Dynastie | Dinastía Liang | Dynastie Liang | 2026-12-04: WD Q1069868 (sv också sv.wikipedias titel); fr versal. Inte Senare Liang (Q783489, som Cliopatria anger) |
+| Hamdaniddynastin | Hamdanid dynasty | Hamdaniden | Dinastía hamdánida | Hamdanides | 2026-12-04: WD Q837187; es versal; sv egen (etikett och artikel saknas, #1702) |
+| Shanstaterna | Shan States | Shan-Staaten | Estados Shan | États Shan | 2026-12-04: WD Q4765854 (en, fr); es es.wikipedias titel (etikett saknas); sv och de egen (etikett och artikel saknas) |
+| Östra Gangadynastin | Eastern Ganga dynasty | Östliche Ganga-Dynastie | Dinastía Ganga Oriental | Dynastie Ganga orientale | 2026-12-04: WD Q250515 (en, es); fr fr.wikipedias titel (WD "Dynastie Ganga Orientale"); sv och de egen (etikett och artikel saknas), *Östra*/*Östliche* som Östra Wu |
+| Maitrakadynastin | Maitraka dynasty | Maitraka-Dynastie | Dinastía Maitraka | Dynastie Maitraka | 2026-12-04: WD Q6737189 (en; es versal); sv, de och fr egen (etikett och artikel saknas) |
+| Bengalsultanatet | Sultanate of Bengal | Sultanat von Bengalen | Sultanato de Bengala | Sultanat du Bengale | 2026-12-04: WD Q4083686 (en.wikipedias titel är "Bengal Sultanate"); fr versal; sv egen (etikett och artikel saknas), som Bahmanisultanatet |
+| Chenla | Chenla | Chenla | Reino de Chenla | Chenla | 2026-12-04: WD Q1057118 (sv också sv.wikipedias titel); en en.wikipedias titel och Cliopatrias namn (WD "Zhenla") |
+| Senadynastin | Sena dynasty | Sena-Dynastie | Dinastía Sena | Dynastie Sena | 2026-12-04: WD Q2428714; es och fr versal; sv egen (etikett och artikel saknas) |
+| Sundariket | Sunda Kingdom | Königreich Sunda | Reino de la Sonda | Royaume de Sunda | 2026-12-04: WD Q1469742 (sv också sv.wikipedias titel); de egen efter de.wikipedias titel "Sunda (Königreich)" (WD "Sunda"), som Königreich Sukhothai |
+| Kakatiya-dynastin | Kakatiya dynasty | Kakatiya-Dynastie | Dinastía Kakatiya | Dynastie Kâkâtiya | 2026-12-04: WD Q2086556 (sv också sv.wikipedias titel); es egen (etikett och artikel saknas); fr typordet tillagt (WD och fr.wikipedia "Kâkâtiya"), som Dinastía Chaulukya |
+
+Termer i rutorna Om kartan: *hamdanidernas rike* (de *Reich der Hamdaniden*, es *reino hamdánida*, fr *royaume des Hamdanides*), *Östra Gangadynastins rike*, *Maitrakadynastins rike*, *Senadynastins rike* och *Kakatiya-dynastins rike* (en *the Eastern Ganga/Maitraka/Sena/Kakatiya realm*, de *Reich der …-Dynastie*, es *reino Maitraka/Sena/Kakatiya*, fr *royaume des Maitraka/Sena/Kakatiya*), *små kungadömen* om Shanstaterna (en *minor kingdoms*, de *kleine Königreiche*, es *reinos menores*, fr *petits royaumes*) och *Water Chenla* på alla språk (Cliopatrias namn på posten). Kontrolleras av sprak-* före release.
+
 ## 10. Kontrollera innan en pull request öppnas
 
 1. Tilltalet är artigt överallt (avsnitt 1).
