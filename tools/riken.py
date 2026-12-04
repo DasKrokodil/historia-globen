@@ -2189,6 +2189,30 @@ GROUPS = {
     'hertigdomet-akvitanien': ('Hertigdömet Akvitanien', 'Duchy of Aquitaine', [
         ('Duchy of Aquitaine', 'hertigdomet-akvitanien', 'Hertigdömet Akvitanien', '#a07a9a', {'en': 'Duchy of Aquitaine'}),
     ]),
+    # Omgång 13 (#1331): Etrusker, saxare (kultur/stamförbund, areaKind sätts för hand), Furstendömet Ungern, Kungariket Arles,
+    # Hertigdömet Sandomierz, Kappadokien och Neapel. Scandinavian minor kingdoms (Cliopatria länkar till Vendeltiden och
+    # vikingatiden, två arkeologiska perioder) och Gothia (Wikidata-länken är en förgreningssida) väntar.
+    'etrusker': ('Etrusker', 'Etruscans', [
+        ('Etruscans', 'etrusker', 'Etrusker', '#b0805a', {'en': 'Etruscans', 'wikidata': 'Q17161'}),
+    ]),
+    'saxare': ('Saxare', 'Saxons', [
+        ('Saxons', 'saxare', 'Saxare', '#7a9a6a', {'en': 'Saxons', 'wikidata': 'Q101985'}),
+    ]),
+    'furstendomet-ungern': ('Furstendömet Ungern', 'Principality of Hungary', [
+        ('Principality of Hungary', 'furstendomet-ungern', 'Furstendömet Ungern', '#5a9a7a', {'en': 'Principality of Hungary', 'wikidata': 'Q2899771'}),
+    ]),
+    'kungariket-arles': ('Kungariket Arles', 'Kingdom of Arles', [
+        ('Kingdom of Arles', 'kungariket-arles', 'Kungariket Arles', '#9a7ab0', {'en': 'Kingdom of Arles', 'wikidata': 'Q3271735', 'years': (936, 1033)}),
+    ]),
+    'hertigdomet-sandomierz': ('Hertigdömet Sandomierz', 'Duchy of Sandomierz', [
+        ('Duchy of Sandomierz', 'hertigdomet-sandomierz', 'Hertigdömet Sandomierz', '#b06a7a', {'en': 'Duchy of Sandomierz', 'wikidata': 'Q16933165'}),
+    ]),
+    'kungariket-kappadokien': ('Kungariket Kappadokien', 'Kingdom of Cappadocia', [
+        ('Kingdom of Cappadocia', 'kungariket-kappadokien', 'Kungariket Kappadokien', '#a0805a', {'en': 'Kingdom of Cappadocia', 'wikidata': 'Q29654286'}),
+    ]),
+    'kungariket-neapel': ('Kungariket Neapel', 'Kingdom of Naples', [
+        ('Kingdom of Naples', 'kungariket-neapel', 'Kungariket Neapel', '#c0705a', {'en': 'Kingdom of Naples', 'wikidata': 'Q173065'}),
+    ]),
     'wattasiddynastin': ('Wattasiddynastin', 'Wattasid dynasty', [
         ('Wattasid dynasty', 'wattasiddynastin', 'Wattasiddynastin', '#9a8a4a', {'en': 'Wattasid dynasty', 'wikidata': 'Q970799'}),
     ]),
