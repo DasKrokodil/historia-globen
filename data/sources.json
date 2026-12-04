@@ -6567,6 +6567,9 @@
     {"id": "wp-later-zhou", "title": "Later Zhou – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Later_Zhou", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "wd-jin-later-tang-precursor", "title": "Jin (Q6201794) – Wikidata", "url": "https://www.wikidata.org/wiki/Q6201794", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wp-ray-iran", "title": "Ray, Iran – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Ray,_Iran", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
-    {"id": "wp-karakum-desert", "title": "Karakum Desert – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Karakum_Desert", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
+    {"id": "wp-karakum-desert", "title": "Karakum Desert – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Karakum_Desert", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-history-of-jews-in-switzerland", "title": "History of the Jews in Switzerland – Wikipedia", "url": "https://en.wikipedia.org/wiki/History_of_the_Jews_in_Switzerland", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-bergier-commission", "title": "Bergier commission – Wikipedia", "url": "https://en.wikipedia.org/wiki/Bergier_commission", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wd-bern-coord", "title": "Bern (Q70) – Wikidata (bara koordinaten)", "url": "https://www.wikidata.org/wiki/Q70", "license": "CC0", "checked": "2026-12-04"}
   ]
 }
