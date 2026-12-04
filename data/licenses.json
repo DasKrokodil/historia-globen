@@ -4268,6 +4268,7 @@
         "wp-sv-siam",
         "wp-sv-sigurdsristningen",
         "wp-sv-sillperiod",
+        "wp-sv-sjukforsakring-i-sverige",
         "wp-sv-skane",
         "wp-sv-skane-lan",
         "wp-sv-skanes-historia",
@@ -5582,6 +5583,12 @@
       "sourceIds": [
         "loc-bild-belagringen-av-yorktown",
         "loc-bild-slaget-vid-saratoga"
+      ]
+    },
+    {
+      "license": "Offentlig handling; länkad som källa, text kopieras inte",
+      "sourceIds": [
+        "prop-1954-60-sjukforsakring"
       ]
     },
     {
