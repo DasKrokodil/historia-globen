@@ -1991,6 +1991,7 @@
         "wp-en-grande-seca",
         "wp-en-great-famine-1876-1878",
         "wp-en-gujin-tushu-jicheng",
+        "wp-en-hermannsdenkmal",
         "wp-en-irish-famine-1740",
         "wp-en-kabuki",
         "wp-en-kaitai-shinsho",
@@ -5595,6 +5596,8 @@
       "license": "Länkad som källa; texten kopieras inte",
       "sourceIds": [
         "brandenberger-master-narrative-summary",
+        "dhm-bandel-hermannsdenkmal",
+        "ingenieur-hermannsdenkmal-baugeschichte",
         "museo-civilta-romana-mostra-augustea",
         "yale-stalins-master-narrative"
       ]
