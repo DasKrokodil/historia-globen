@@ -6007,6 +6007,9 @@
     {"id": "wp-ho-chi-minh-city", "title": "Ho Chi Minh City – Wikipedia", "url": "https://en.wikipedia.org/wiki/Ho_Chi_Minh_City", "license": "CC BY-SA 4.0", "checked": "2026-12-03"},
     {"id": "wp-gevorgian-seminary", "title": "Gevorgian Seminary – Wikipedia", "url": "https://en.wikipedia.org/wiki/Gevorgian_Seminary", "license": "CC BY-SA 4.0", "checked": "2026-12-03"},
     {"id": "wp-anatolian-railway", "title": "Anatolian Railway – Wikipedia", "url": "https://en.wikipedia.org/wiki/Anatolian_Railway", "license": "CC BY-SA 4.0", "checked": "2026-12-03"},
-    {"id": "wp-haydarpasa-terminal", "title": "Haydarpaşa Terminal – Wikipedia", "url": "https://en.wikipedia.org/wiki/Haydarpa%C5%9Fa_Terminal", "license": "CC BY-SA 4.0", "checked": "2026-12-03"}
+    {"id": "wp-haydarpasa-terminal", "title": "Haydarpaşa Terminal – Wikipedia", "url": "https://en.wikipedia.org/wiki/Haydarpa%C5%9Fa_Terminal", "license": "CC BY-SA 4.0", "checked": "2026-12-03"},
+    {"id": "wd-jagiellonian-dynasty", "title": "Jagiellonian dynasty (Q194355) – Wikidata", "url": "https://www.wikidata.org/wiki/Q194355", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-polish-lithuanian-commonwealth", "title": "Polish–Lithuanian Commonwealth (Q172107) – Wikidata", "url": "https://www.wikidata.org/wiki/Q172107", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-peru-bolivian-confederation", "title": "Peru–Bolivian Confederation (Q899706) – Wikidata", "url": "https://www.wikidata.org/wiki/Q899706", "license": "CC0", "checked": "2026-12-04"}
   ]
 }
