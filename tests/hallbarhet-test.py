@@ -122,9 +122,8 @@ else:
             check(any('(provland)' in x and 'synliga händelser' in x for x in rader),
                   f'provland ska varnas för antalet händelser: {rader}')
             # Bosnien och Hercegovina (#1835) och Serbien (#1836) når femhändelsekravet men ligger under riktvärdet tolv.
-            # Ukraina (#1843): tolv av nitton händelser är krig (63 %, riktvärdet är högst 50 %); varningen är känd.
-            kanda_tunna = ('(bosnien-och-hercegovina)', '(serbien)', '(slovenien)', '(kroatien)', '(montenegro)',
-                           '(ukraina)')
+            # Ukraina (#1843, #2790): krigsandelen sänktes under 50 % med nio händelser som inte är krig, så landet varnas inte längre.
+            kanda_tunna = ('(bosnien-och-hercegovina)', '(serbien)', '(slovenien)', '(kroatien)', '(montenegro)')
             check(all('(provland)' in x or any(k in x for k in kanda_tunna) for x in rader),
                   f'bara provland och kända tunna länder ska varnas (övriga länder håller riktlinjen i dag): {rader}')
             # En plats av en annan typ varnas inte, hur få händelser den än har
