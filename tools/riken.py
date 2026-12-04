@@ -2372,6 +2372,53 @@ GROUPS = {
     'staten-wey': ('Staten Wey', 'Wey (state)', [
         ('Wey', 'staten-wey', 'Staten Wey', '#5a7a6a', {'en': 'Wey (state)', 'wikidata': 'Q1147897'}),
     ]),
+    # Antiken omgång 4 (#646): störst lucka före 500 enligt tools/tackning_riken.py. Namnen är Wikidatas svenska etiketter (Pallava,
+    # Tabal, Södra Yan, Xia, Södra Liang); Staten Zheng (etiketten "Zheng") har typordet som Staten Lu. Östra Kushan, Södra Xiongnu,
+    # Tidiga Pandyariket, Tidiga Cholariket, Tidiga Cherariket, Jin (Korea) och Kungariket Bithynien saknar svensk etikett och är egna
+    # avledningar (ordlistan 9.11). Östra Kushan och Södra Xiongnu har samma Wikidata-id som Kushan och Xiongnu (Cliopatria delar
+    # rikena efter 237 och 50) och är egna grupper; de befintliga grupperna ändras inte. Cliopatrias id för Xia (Q7427) är Xixia och
+    # för Southern Liang (Q1069868) Liangdynastin, så id:na här är Wikidatas poster för De sexton kungadömenas Xia (Q546282) och
+    # Södra Liang (Q1330290). Early Cheras har Wikidatas post för hela Cheradynastin (Q877155), vilket står i noten. Western Kushans
+    # (238–259), Western Liang och Dongye (id:na är förgreningssidor) och Gojoseon (väntar på DasKrokodils beslut) väntar.
+    'ostra-kushan': ('Östra Kushan', 'Eastern Kushans', [
+        ('Eastern Kushans', 'ostra-kushan', 'Östra Kushan', '#8a6ab0', {'en': 'Eastern Kushans', 'wikidata': 'Q25979'}),
+    ]),
+    'sodra-xiongnu': ('Södra Xiongnu', 'Southern Xiongnu', [
+        ('Southern Xiongnu', 'sodra-xiongnu', 'Södra Xiongnu', '#9a7a4a', {'en': 'Southern Xiongnu', 'wikidata': 'Q188836'}),
+    ]),
+    'tidiga-pandyariket': ('Tidiga Pandyariket', 'Early Pandyan kingdom', [
+        ('Early Pandyas', 'tidiga-pandyariket', 'Tidiga Pandyariket', '#b06a5a', {'en': 'Early Pandyan kingdom', 'wikidata': 'Q3532152'}),
+    ]),
+    'tidiga-cholariket': ('Tidiga Cholariket', 'Early Cholas', [
+        ('Early Cholas', 'tidiga-cholariket', 'Tidiga Cholariket', '#5a8a6a', {'en': 'Early Cholas', 'wikidata': 'Q3532146'}),
+    ]),
+    'tidiga-cherariket': ('Tidiga Cherariket', 'Early Cheras', [
+        ('Early Cheras', 'tidiga-cherariket', 'Tidiga Cherariket', '#a09a4a', {'en': 'Early Cheras', 'wikidata': 'Q877155'}),
+    ]),
+    'jin-korea': ('Jin (Korea)', 'Jin (Korean state)', [
+        ('Korean Jin', 'jin-korea', 'Jin (Korea)', '#6a7ab0', {'en': 'Jin (Korean state)', 'wikidata': 'Q1155101'}),
+    ]),
+    'pallava': ('Pallava', 'Pallava dynasty', [
+        ('Late Pallava Empire', 'pallava', 'Pallava', '#9a4a6a', {'en': 'Pallava dynasty', 'wikidata': 'Q466803'}),
+    ]),
+    'tabal': ('Tabal', 'Tabal', [
+        ('Tabal Kingdom', 'tabal', 'Tabal', '#7a6a4a', {'en': 'Tabal', 'wikidata': 'Q727710'}),
+    ]),
+    'kungariket-bithynien': ('Kungariket Bithynien', 'Kingdom of Bithynia', [
+        ('Kingdom of Bithynia', 'kungariket-bithynien', 'Kungariket Bithynien', '#4a7aa0', {'en': 'Kingdom of Bithynia', 'wikidata': 'Q3762571'}),
+    ]),
+    'staten-zheng': ('Staten Zheng', 'Zheng (state)', [
+        ('Zheng', 'staten-zheng', 'Staten Zheng', '#a07a6a', {'en': 'Zheng (state)', 'wikidata': 'Q197598'}),
+    ]),
+    'sodra-yan': ('Södra Yan', 'Southern Yan', [
+        ('Southern Yan', 'sodra-yan', 'Södra Yan', '#6a9aa0', {'en': 'Southern Yan', 'wikidata': 'Q1329439'}),
+    ]),
+    'xia-sexton-kungadomena': ('Xia', 'Xia', [
+        ('Xia', 'xia-sexton-kungadomena', 'Xia', '#8a5a4a', {'en': 'Xia', 'wikidata': 'Q546282'}),
+    ]),
+    'sodra-liang': ('Södra Liang', 'Southern Liang', [
+        ('Southern Liang', 'sodra-liang', 'Södra Liang', '#7a9a5a', {'en': 'Southern Liang', 'wikidata': 'Q1330290'}),
+    ]),
     # Omgång 15 (#1331): de svagaste nivåerna 3400–1600 f.Kr. (Sumer, Induskulturen, Hyksos, Egyptens mellanperiod, Sjölandsdynastin).
     # Cliopatrias Wikidata-id för Sumerian City-States (Q2345840) är en historieartikel, så id:t är Wikipedias post för Sumer.
     'sumer': ('Sumer', 'Sumer', [
