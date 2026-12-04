@@ -306,6 +306,15 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Sultanatet Jambi | Jambi Sultanate | Sultanat von Jambi | Sultanato de Jambi | Sultanat de Jambi | 2026-12-04: Cliopatria/WD Q1679856; granskade av sprak-xx |
 | Sultanatet Maguindanao | Sultanate of Maguindanao | Sultanat von Maguindanao | Sultanato de Maguindánao | Sultanat de Maguindanao | 2026-12-04: Cliopatria/WD Q248572; granskade av sprak-xx |
 | Kungariket Thonburi | Thonburi Kingdom | Königreich Thonburi | Reino de Thonburi | Royaume de Thonburi | 2026-12-04: Cliopatria/WD Q1115291; granskade av sprak-xx |
+| Mediska riket | Median Kingdom | Medisches Reich | Reino de Media | Royaume mède | 2026-12-04: Cliopatria/WD Q1183338; granskade av sprak-xx |
+| Skythien | Scythia | Skythien | Escitia | Scythie | 2026-12-04: Cliopatria/WD Q131802; granskade av sprak-xx |
+| Yuezhi | Yuezhi | Yuezhi | Yuezhi | Yuezhi | 2026-12-04: Cliopatria/WD Q467985; granskade av sprak-xx |
+| Hettiterna | Hittites | Hethiter | Hititas | Hittites | 2026-12-04: Cliopatria/WD Q5406; granskade av sprak-xx |
+| Xianbei | Xianbei | Xianbei | Xianbei | Xianbei | 2026-12-04: Cliopatria/WD Q861054; granskade av sprak-xx |
+| Hunnerna | Huns | Hunnen | Hunos | Huns | 2026-12-04: Cliopatria/WD Q45813; granskade av sprak-xx |
+| Indoskyterna | Indo-Scythians | Indoskythen | Indoescitas | Indo-Scythes | 2026-12-04: Cliopatria/WD Q240123; granskade av sprak-xx |
+| Avarkhanatet | Avar Khaganate | Awarisches Khaganat | Kaganato ávaro | Khaganat avar | 2026-12-04: Cliopatria/WD Q68962; granskade av sprak-xx |
+| Lysimachos rike | Kingdom of Lysimachus | Reich des Lysimachos | Reino de Lisímaco | Royaume de Lysimaque | 2026-12-04: Cliopatria/WD Q32133; granskade av sprak-xx |
 | Etrusker | Etruscans | Etrusker | Etruscos | Étrusques | 2026-12-04: Cliopatria/WD Q17161; granskade av sprak-xx |
 | Saxare | Saxons | Sachsen (Stamm) | Sajones | Saxons | 2026-12-04: Cliopatria/WD Q101985; granskade av sprak-xx |
 | Furstendömet Ungern | Principality of Hungary | Fürstentum Ungarn | Principado de Hungría | Principauté de Hongrie | 2026-12-04: Cliopatria/WD Q2899771; granskade av sprak-xx |
