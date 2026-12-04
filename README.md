@@ -382,6 +382,8 @@ För Indiens landskort bygger de nya händelserna och kortets not om omstridda g
 
 För Bulgariens landskort kommer uppgifterna om skolan i Gabrovo och grundlagen i Tarnovo från [Library of Congress](https://www.loc.gov/item/93010955/) (public domain). Övriga nya händelser och ortpunkter bygger på Wikidata (CC0), GeoNames och Europeiska kommissionen (CC BY 4.0).
 
+På Belarus landskort bygger uppgifterna om lerkärlet vid Lučyn Barok på [Courel m.fl.](https://doi.org/10.1098/rsos.192016), [deras dateringsbilaga](https://doi.org/10.6084/m9.figshare.12128772.v2) och [fyndplatsdata från Dolbunova m.fl.](https://doi.org/10.5281/zenodo.6619101) (CC BY 4.0). De övriga nya händelsernas årtal och kartpunkter kommer från Wikidata (CC0).
+
 För Rumäniens landskort kommer den arkeologiska dateringen av boplatsen vid Cârcea från [Hervella m.fl.](https://doi.org/10.1371/journal.pone.0128810) (CC BY 4.0). Övriga händelser och ortpunkter bygger på Wikidata (CC0), GeoNames, Europeiska unionen och Europeiska kommissionen (CC BY 4.0).
 
 För Albaniens landskort kommer dateringen av träpålen vid Lin 3 från [Yermokhin m.fl.](https://doi.org/10.1016/j.dendro.2025.126295) (CC BY 4.0). Uppgifterna om den grekiskspråkiga tidningen Llaiko Vima kommer från [Olieta Polo](https://eujournal.org/index.php/esj/article/view/2496) (CC BY 4.0). Övriga händelser och ortpunkter bygger på Library of Congress (public domain), Wikidata (CC0), GeoNames och Europeiska kommissionen (CC BY 4.0).
