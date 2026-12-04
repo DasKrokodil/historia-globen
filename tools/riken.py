@@ -2748,10 +2748,10 @@ GROUPS = {
     # Hoysala, Ghassaniderna, Kartiderna, Hertigdömet Bretagne med versal); Kungariket Ava, Kashmirsultanatet, Chandelariket,
     # Gahadavaladynastin och Maukharidynastin saknar svensk etikett och svensk artikel (sitelinks), så namnet är engelska Wikipedias
     # eller Cliopatrias namn med typordet översatt, som Khaldjidynastin (docs/ordlista-oversattning.md 9.12). Väntar eller fälls:
-    # Harsha's Empire (id:t Q216895 är kejsaren Harsha, en människa), Bavarians (Q13048507 är folket), Shirvan (Q638064 är regionen),
+    # Harsha's Empire (id:t Q216895 är kejsaren Harsha, en människa), Bavarians (Q13048507 är folket), Shirvan (Q638064 beskrivs som region),
     # Mahdids (Wikidata 1159–1174, Cliopatria 1169–1506), Aquitaine (Q1179 är regionen), Magyars (folket), Barghawata Conference
     # (id:t är staden Casablanca), Water Chenla (samma id som Chenla, som vi har) och delarna av (Five Dynasties and Ten Kingdoms):
-    # tillsammans den största luckan, men sjutton poster vars år följer Cliopatrias provår (till exempel Later Zhou 960–969, Wikidata
+    # tillsammans den största luckan, men arton poster vars år följer Cliopatrias provår (till exempel Later Zhou bara 960, Wikidata
     # 951–960), så de behöver en egen omgång. Kashmir, Lohara Dynasty och Karkota Dynasty väntar som förut (Kashmirs id är regionen).
     'pandyas': ('Pandyas', 'Pandya dynasty', [
         (['Pandya Dynasty', 'Pandya Empire'], 'pandyas', 'Pandyas', '#a07a4a', {'en': 'Pandya dynasty', 'wikidata': 'Q844910'}),
@@ -4112,6 +4112,7 @@ MAKE_VALID.add('grekiska-stadsstater')  # 32 perioder med självskärande ringar
 MAKE_VALID.add('staten-han')  # tre perioder 337–231 f.Kr. med självskärande ringar efter förenklingen (antiken omgång 3, #646)
 MAKE_VALID.add('staten-zhao')  # två perioder blir ogiltiga vid avrundningen till 0,1 grad (omgång 14, #1331)
 MAKE_VALID.add('norra-qidynastin')  # 555–560: en inre ring med för få punkter efter avrundningen till 0,1 grad (medeltiden omgång 3, #645)
+MAKE_VALID.add('maukharidynastin')  # 555–611: en spets utan yta vid 88,2° Ö 22,1° N efter förenklingen gör polygonen ogiltig (medeltiden omgång 4, #645)
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
 # små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,
 # öst, nord) klipps havet bort efter förenklingen: allt som ligger längre än KUST_MARGINAL grader från land i Natural Earth 1:10m
