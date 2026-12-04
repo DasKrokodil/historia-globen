@@ -2130,6 +2130,33 @@ GROUPS = {
     'vladimir-suzdal': ('Vladimir-Suzdal', 'Vladimir-Suzdal', [
         ('Principality of Vladimir-Suzdal', 'vladimir-suzdal', 'Vladimir-Suzdal', '#6a7ab0', {'en': 'Vladimir-Suzdal', 'years': (1294, 1462), 'label': (39.5, 57.8)}),
     ]),
+    'mediska-riket': ('Mediska riket', 'Median Kingdom', [
+        ('Median Kingdom', 'mediska-riket', 'Mediska riket', '#8a7a9a', {'en': 'Median Kingdom', 'wikidata': 'Q1183338'}),
+    ]),
+    'skythien': ('Skythien', 'Scythia', [
+        ('Scythia', 'skythien', 'Skythien', '#b08a4a', {'en': 'Scythia', 'wikidata': 'Q131802'}),
+    ]),
+    'yuezhi': ('Yuezhi', 'Yuezhi', [
+        ('Yuezhi', 'yuezhi', 'Yuezhi', '#6a8a7a', {'en': 'Yuezhi', 'wikidata': 'Q467985'}),
+    ]),
+    'hettiterna': ('Hettiterna', 'Hittites', [
+        ('Hittites', 'hettiterna', 'Hettiterna', '#a06a4a', {'en': 'Hittites', 'wikidata': 'Q5406'}),
+    ]),
+    'xianbei': ('Xianbei', 'Xianbei', [
+        ('Xianbei', 'xianbei', 'Xianbei', '#7a9a6a', {'en': 'Xianbei', 'wikidata': 'Q861054'}),
+    ]),
+    'hunnerna': ('Hunnerna', 'Huns', [
+        ('Huns', 'hunnerna', 'Hunnerna', '#9a5a5a', {'en': 'Huns', 'wikidata': 'Q45813'}),
+    ]),
+    'indoskyterna': ('Indoskyterna', 'Indo-Scythians', [
+        ('Indo-Scythians', 'indoskyterna', 'Indoskyterna', '#5a7aa0', {'en': 'Indo-Scythians', 'wikidata': 'Q240123'}),
+    ]),
+    'avarkhanatet': ('Avarkhanatet', 'Avar Khaganate', [
+        ('Avar Khaganate', 'avarkhanatet', 'Avarkhanatet', '#a08a5a', {'en': 'Avar Khaganate', 'wikidata': 'Q68962'}),
+    ]),
+    'lysimachos-rike': ('Lysimachos rike', 'Kingdom of Lysimachus', [
+        ('Kingdom of Lysimachus', 'lysimachos-rike', 'Lysimachos rike', '#8a6a8a', {'en': 'Kingdom of Lysimachus', 'wikidata': 'Q32133'}),
+    ]),
     # Omgång 10 (#1331): medeltidens och antikens luckor i Europa, Indien, Främre Orienten och Centralamerika. Svenska namn är
     # Wikidatas svenska etiketter. First Spanish Republic (Cliopatria 1873–1876, 985 000 km²) väntar: ytan är större än Spanien och
     # verkar omfatta kolonierna. Kingdom of Italy (medeltiden), Kashmir, Sumerian City-States och Mycenaean Greece väntar på rätt
@@ -2161,6 +2188,30 @@ GROUPS = {
     ]),
     'hertigdomet-akvitanien': ('Hertigdömet Akvitanien', 'Duchy of Aquitaine', [
         ('Duchy of Aquitaine', 'hertigdomet-akvitanien', 'Hertigdömet Akvitanien', '#a07a9a', {'en': 'Duchy of Aquitaine'}),
+    ]),
+    # Omgång 13 (#1331): Etrusker, saxare (kultur/stamförbund, areaKind sätts för hand), Furstendömet Ungern, Kungariket Arles,
+    # Hertigdömet Sandomierz, Kappadokien och Neapel. Scandinavian minor kingdoms (Cliopatria länkar till Vendeltiden och
+    # vikingatiden, två arkeologiska perioder) och Gothia (Wikidata-länken är en förgreningssida) väntar.
+    'etrusker': ('Etrusker', 'Etruscans', [
+        ('Etruscans', 'etrusker', 'Etrusker', '#b0805a', {'en': 'Etruscans', 'wikidata': 'Q17161'}),
+    ]),
+    'saxare': ('Saxare', 'Saxons', [
+        ('Saxons', 'saxare', 'Saxare', '#7a9a6a', {'en': 'Saxons', 'wikidata': 'Q101985'}),
+    ]),
+    'furstendomet-ungern': ('Furstendömet Ungern', 'Principality of Hungary', [
+        ('Principality of Hungary', 'furstendomet-ungern', 'Furstendömet Ungern', '#5a9a7a', {'en': 'Principality of Hungary', 'wikidata': 'Q2899771'}),
+    ]),
+    'kungariket-arles': ('Kungariket Arles', 'Kingdom of Arles', [
+        ('Kingdom of Arles', 'kungariket-arles', 'Kungariket Arles', '#9a7ab0', {'en': 'Kingdom of Arles', 'wikidata': 'Q3271735', 'years': (936, 1033)}),
+    ]),
+    'hertigdomet-sandomierz': ('Hertigdömet Sandomierz', 'Duchy of Sandomierz', [
+        ('Duchy of Sandomierz', 'hertigdomet-sandomierz', 'Hertigdömet Sandomierz', '#b06a7a', {'en': 'Duchy of Sandomierz', 'wikidata': 'Q16933165'}),
+    ]),
+    'kungariket-kappadokien': ('Kungariket Kappadokien', 'Kingdom of Cappadocia', [
+        ('Kingdom of Cappadocia', 'kungariket-kappadokien', 'Kungariket Kappadokien', '#a0805a', {'en': 'Kingdom of Cappadocia', 'wikidata': 'Q29654286'}),
+    ]),
+    'kungariket-neapel': ('Kungariket Neapel', 'Kingdom of Naples', [
+        ('Kingdom of Naples', 'kungariket-neapel', 'Kungariket Neapel', '#c0705a', {'en': 'Kingdom of Naples', 'wikidata': 'Q173065'}),
     ]),
     'wattasiddynastin': ('Wattasiddynastin', 'Wattasid dynasty', [
         ('Wattasid dynasty', 'wattasiddynastin', 'Wattasiddynastin', '#9a8a4a', {'en': 'Wattasid dynasty', 'wikidata': 'Q970799'}),
