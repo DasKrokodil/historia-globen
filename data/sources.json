@@ -6291,6 +6291,10 @@
     {"id": "wd-early-dynastic-period-egypt", "title": "Early Dynastic Period of Egypt (Q187979) – Wikidata", "url": "https://www.wikidata.org/wiki/Q187979", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-akkadian-empire", "title": "Akkadian Empire (Q4461035) – Wikidata", "url": "https://www.wikidata.org/wiki/Q4461035", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-lower-egypt", "title": "Lower Egypt (Q463871) – Wikidata", "url": "https://www.wikidata.org/wiki/Q463871", "license": "CC0", "checked": "2026-12-04"},
-    {"id": "wd-upper-egypt", "title": "Upper Egypt (Q203751) – Wikidata", "url": "https://www.wikidata.org/wiki/Q203751", "license": "CC0", "checked": "2026-12-04"}
+    {"id": "wd-upper-egypt", "title": "Upper Egypt (Q203751) – Wikidata", "url": "https://www.wikidata.org/wiki/Q203751", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "pmc-fitzsimmons-2013-kampanska-askan", "title": "Fitzsimmons m.fl., The Campanian Ignimbrite eruption: new data on volcanic ash dispersal and its potential impact on human evolution, PLOS ONE 2013 (PMC3684589)", "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0065839", "license": "CC BY", "checked": "2026-12-04"},
+    {"id": "wp-kostjonki-borsjtjovo", "title": "Kostyonki–Borshchyovo archaeological complex – Wikipedia", "url": "https://en.wikipedia.org/wiki/Kostyonki%E2%80%93Borshchyovo_archaeological_complex", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "pmc-kosintsev-2021-prokosjevgrottan", "title": "Kosintsev m.fl., A New Mass Burial of Cave Bears (Ursus kanivetz) from the Middle Urals, Doklady Biological Sciences 2021 (PMC8423641)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8423641/", "license": "CC BY 4.0", "checked": "2026-12-04"},
+    {"id": "pmc-dussex-2020-berglarka", "title": "Dussex m.fl., Biomolecular analyses reveal the age, sex and species identity of a near-intact Pleistocene bird carcass, Communications Biology 2020 (PMC7035339)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7035339/", "license": "CC BY 4.0", "checked": "2026-12-04"}
   ]
 }
