@@ -2128,6 +2128,33 @@ GROUPS = {
     'vladimir-suzdal': ('Vladimir-Suzdal', 'Vladimir-Suzdal', [
         ('Principality of Vladimir-Suzdal', 'vladimir-suzdal', 'Vladimir-Suzdal', '#6a7ab0', {'en': 'Vladimir-Suzdal', 'years': (1294, 1462), 'label': (39.5, 57.8)}),
     ]),
+    'mediska-riket': ('Mediska riket', 'Median Kingdom', [
+        ('Median Kingdom', 'mediska-riket', 'Mediska riket', '#8a7a9a', {'en': 'Median Kingdom', 'wikidata': 'Q1183338'}),
+    ]),
+    'skythien': ('Skythien', 'Scythia', [
+        ('Scythia', 'skythien', 'Skythien', '#b08a4a', {'en': 'Scythia', 'wikidata': 'Q131802'}),
+    ]),
+    'yuezhi': ('Yuezhi', 'Yuezhi', [
+        ('Yuezhi', 'yuezhi', 'Yuezhi', '#6a8a7a', {'en': 'Yuezhi', 'wikidata': 'Q467985'}),
+    ]),
+    'hettiterna': ('Hettiterna', 'Hittites', [
+        ('Hittites', 'hettiterna', 'Hettiterna', '#a06a4a', {'en': 'Hittites', 'wikidata': 'Q5406'}),
+    ]),
+    'xianbei': ('Xianbei', 'Xianbei', [
+        ('Xianbei', 'xianbei', 'Xianbei', '#7a9a6a', {'en': 'Xianbei', 'wikidata': 'Q861054'}),
+    ]),
+    'hunnerna': ('Hunnerna', 'Huns', [
+        ('Huns', 'hunnerna', 'Hunnerna', '#9a5a5a', {'en': 'Huns', 'wikidata': 'Q45813'}),
+    ]),
+    'indoskyterna': ('Indoskyterna', 'Indo-Scythians', [
+        ('Indo-Scythians', 'indoskyterna', 'Indoskyterna', '#5a7aa0', {'en': 'Indo-Scythians', 'wikidata': 'Q240123'}),
+    ]),
+    'avarkhanatet': ('Avarkhanatet', 'Avar Khaganate', [
+        ('Avar Khaganate', 'avarkhanatet', 'Avarkhanatet', '#a08a5a', {'en': 'Avar Khaganate', 'wikidata': 'Q68962'}),
+    ]),
+    'lysimachos-rike': ('Lysimachos rike', 'Kingdom of Lysimachus', [
+        ('Kingdom of Lysimachus', 'lysimachos-rike', 'Lysimachos rike', '#8a6a8a', {'en': 'Kingdom of Lysimachus', 'wikidata': 'Q32133'}),
+    ]),
     'wattasiddynastin': ('Wattasiddynastin', 'Wattasid dynasty', [
         ('Wattasid dynasty', 'wattasiddynastin', 'Wattasiddynastin', '#9a8a4a', {'en': 'Wattasid dynasty', 'wikidata': 'Q970799'}),
     ]),

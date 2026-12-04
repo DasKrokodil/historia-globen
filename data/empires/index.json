@@ -51443,6 +51443,406 @@
    }
   },
   {
+   "id": "mediska-riket",
+   "name": {
+    "sv": "Mediska riket",
+    "en": "Median Kingdom",
+    "de": "Medisches Reich",
+    "es": "Reino de Media",
+    "fr": "Royaume mède"
+   },
+   "color": "#8a7a9a",
+   "from": -614,
+   "to": -550,
+   "file": "data/empires/mediska-riket.json",
+   "polities": [
+    {
+     "id": "mediska-riket",
+     "name": {
+      "sv": "Mediska riket",
+      "en": "Median Kingdom",
+      "de": "Medisches Reich",
+      "es": "Reino de Media",
+      "fr": "Royaume mède"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 615–551 f.Kr., med en yta mellan cirka 2 062 000 och 2 243 000 km². Wikidata beskriver posten som en forntida kungadynasti och anger inga årtal, så spannet har ingen jämförelse.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 615–551 BC, with an area between about 2,062,000 and 2,243,000 km². Wikidata describes the entry as an ancient royal dynasty and gives no dates, so the span has nothing to be compared with.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 615–551 v. Chr., mit einer Fläche zwischen etwa 2.062.000 und 2.243.000 km². Wikidata beschreibt den Eintrag als antike Königsdynastie und nennt keine Jahreszahlen, der Zeitraum lässt sich also nicht vergleichen.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 615–551 a. C., con una superficie de entre unos 2 062 000 y 2 243 000 km². Wikidata describe la entrada como dinastía real antigua y no indica fechas, así que el período no se puede comparar.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 615–551 av. J.-C., avec une surface comprise entre environ 2 062 000 et 2 243 000 km². Wikidata décrit l’entrée comme une ancienne dynastie royale et n’indique aucune date ; la période ne peut donc pas être comparée."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-median-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "skythien",
+   "name": {
+    "sv": "Skythien",
+    "en": "Scythia",
+    "de": "Skythien",
+    "es": "Escitia",
+    "fr": "Scythie"
+   },
+   "color": "#b08a4a",
+   "from": -649,
+   "to": -223,
+   "file": "data/empires/skythien.json",
+   "polities": [
+    {
+     "id": "skythien",
+     "name": {
+      "sv": "Skythien",
+      "en": "Scythia",
+      "de": "Skythien",
+      "es": "Escitia",
+      "fr": "Scythie"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar skyterna som kulturområde 650–224 f.Kr., alltså under mer än fyra hundra år, med en yta mellan cirka 365 000 och 1 688 000 km². Wikidata anger inga årtal.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Scythians as a culture area for 650–224 BC, that is for more than four hundred years, with an area between about 365,000 and 1,688,000 km². Wikidata gives no dates.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Skythen als Kulturraum 650–224 v. Chr., also über mehr als vierhundert Jahre, mit einer Fläche zwischen etwa 365.000 und 1.688.000 km². Wikidata nennt keine Jahreszahlen.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra a los escitas como área cultural en 650–224 a. C., es decir, durante más de cuatrocientos años, con una superficie de entre unos 365 000 y 1 688 000 km². Wikidata no indica fechas.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les Scythes comme aire culturelle en 650–224 av. J.-C., soit pendant plus de quatre cents ans, avec une surface comprise entre environ 365 000 et 1 688 000 km². Wikidata n’indique aucune date."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-scythians"
+    ],
+    "review": "source-checked"
+   },
+   "areaKind": "culture"
+  },
+  {
+   "id": "yuezhi",
+   "name": {
+    "sv": "Yuezhi",
+    "en": "Yuezhi",
+    "de": "Yuezhi",
+    "es": "Yuezhi",
+    "fr": "Yuezhi"
+   },
+   "color": "#6a8a7a",
+   "from": -403,
+   "to": 42,
+   "file": "data/empires/yuezhi.json",
+   "polities": [
+    {
+     "id": "yuezhi",
+     "name": {
+      "sv": "Yuezhi",
+      "en": "Yuezhi",
+      "de": "Yuezhi",
+      "es": "Yuezhi",
+      "fr": "Yuezhi"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar yuezhi som kulturområde 404 f.Kr.–42, alltså under mer än fyra hundra år, med en yta mellan cirka 161 000 och 916 000 km². Wikidata anger inga årtal.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Yuezhi as a culture area for 404 BC–42, that is for more than four hundred years, with an area between about 161,000 and 916,000 km². Wikidata gives no dates.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Yuezhi als Kulturraum 404 v. Chr.–42, also über mehr als vierhundert Jahre, mit einer Fläche zwischen etwa 161.000 und 916.000 km². Wikidata nennt keine Jahreszahlen.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra a los yuezhi como área cultural en 404 a. C.–42, es decir, durante más de cuatrocientos años, con una superficie de entre unos 161 000 y 916 000 km². Wikidata no indica fechas.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les Yuezhi comme aire culturelle en 404 av. J.-C.–42, soit pendant plus de quatre cents ans, avec une surface comprise entre environ 161 000 et 916 000 km². Wikidata n’indique aucune date."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-yuezhi"
+    ],
+    "review": "source-checked"
+   },
+   "areaKind": "culture"
+  },
+  {
+   "id": "hettiterna",
+   "name": {
+    "sv": "Hettiterna",
+    "en": "Hittites",
+    "de": "Hethiter",
+    "es": "Hititas",
+    "fr": "Hittites"
+   },
+   "color": "#a06a4a",
+   "from": -1599,
+   "to": -1150,
+   "file": "data/empires/hettiterna.json",
+   "polities": [
+    {
+     "id": "hettiterna",
+     "name": {
+      "sv": "Hettiterna",
+      "en": "Hittites",
+      "de": "Hethiter",
+      "es": "Hititas",
+      "fr": "Hittites"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar hettiterna 1600–1151 f.Kr., med en yta mellan cirka 58 000 och 322 000 km². Wikidata för dem som historisk etnisk grupp och anger 1700–1200 f.Kr., så Cliopatria börjar 100 år senare och slutar 49 år senare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Hittites for 1600–1151 BC, with an area between about 58,000 and 322,000 km². Wikidata lists them as a historical ethnic group and gives 1700–1200 BC, so Cliopatria starts 100 years later and ends 49 years later.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Hethiter 1600–1151 v. Chr., mit einer Fläche zwischen etwa 58.000 und 322.000 km². Wikidata führt sie als historische ethnische Gruppe und nennt 1700–1200 v. Chr., Cliopatria beginnt also 100 Jahre später und endet 49 Jahre später.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra a los hititas en 1600–1151 a. C., con una superficie de entre unos 58 000 y 322 000 km². Wikidata los clasifica como grupo étnico histórico e indica 1700–1200 a. C., así que Cliopatria empieza 100 años después y termina 49 años después.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les Hittites en 1600–1151 av. J.-C., avec une surface comprise entre environ 58 000 et 322 000 km². Wikidata les classe comme groupe ethnique historique et indique 1700–1200 av. J.-C. ; Cliopatria commence donc 100 ans plus tard et s’arrête 49 ans plus tard."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-hittites"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "xianbei",
+   "name": {
+    "sv": "Xianbei",
+    "en": "Xianbei",
+    "de": "Xianbei",
+    "es": "Xianbei",
+    "fr": "Xianbei"
+   },
+   "color": "#7a9a6a",
+   "from": 60,
+   "to": 237,
+   "file": "data/empires/xianbei.json",
+   "polities": [
+    {
+     "id": "xianbei",
+     "name": {
+      "sv": "Xianbei",
+      "en": "Xianbei",
+      "de": "Xianbei",
+      "es": "Xianbei",
+      "fr": "Xianbei"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är forskarnas modellerade utbredning, inte en känd statsgräns. Wikidata anger posten som historisk etnisk grupp, inte som stat. Kartan visar xianbei som kulturområde 60–237, alltså under nästan två hundra år, med en yta mellan cirka 625 000 och 5 221 000 km². Källorna skiljer sig: Wikidata anger 208 f.Kr. som början och 670 som slut (ett andra slutår, 234, är markerat som avvisat).",
+     "en": "The border is the researchers’ modelled extent, not a known state border. Wikidata lists the entry as a historical ethnic group, not as a state. The map shows the Xianbei as a culture area for 60–237, that is for nearly two hundred years, with an area between about 625,000 and 5,221,000 km². The sources differ: Wikidata gives 208 BC as the start and 670 as the end (a second end year, 234, is marked as deprecated).",
+     "de": "Die Grenze ist die von der Forschung modellierte Ausdehnung, keine bekannte Staatsgrenze. Wikidata führt den Eintrag als historische ethnische Gruppe, nicht als Staat. Die Karte zeigt die Xianbei als Kulturraum 60–237, also fast zweihundert Jahre lang, mit einer Fläche zwischen etwa 625.000 und 5.221.000 km². Die Quellen unterscheiden sich: Wikidata nennt 208 v. Chr. als Beginn und 670 als Ende (ein zweites Endjahr, 234, ist als abgelehnt markiert).",
+     "es": "La frontera es la extensión modelada por los investigadores, no una frontera estatal conocida. Wikidata clasifica la entrada como grupo étnico histórico, no como estado. El mapa muestra a los xianbei como área cultural en 60–237, es decir, durante casi doscientos años, con una superficie de entre unos 625 000 y 5 221 000 km². Las fuentes difieren: Wikidata indica 208 a. C. como comienzo y 670 como final (un segundo año final, 234, está marcado como rechazado).",
+     "fr": "La frontière est l’étendue modélisée par les chercheurs, non une frontière d’État connue. Wikidata classe l’entrée comme groupe ethnique historique, et non comme État. La carte montre les Xianbei comme aire culturelle en 60–237, soit pendant près de deux cents ans, avec une surface comprise entre environ 625 000 et 5 221 000 km². Les sources divergent : Wikidata indique 208 av. J.-C. comme début et 670 comme fin (une seconde année de fin, 234, est marquée comme rejetée)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-xianbei"
+    ],
+    "review": "source-checked"
+   },
+   "areaKind": "culture"
+  },
+  {
+   "id": "hunnerna",
+   "name": {
+    "sv": "Hunnerna",
+    "en": "Huns",
+    "de": "Hunnen",
+    "es": "Hunos",
+    "fr": "Huns"
+   },
+   "color": "#9a5a5a",
+   "from": 106,
+   "to": 425,
+   "file": "data/empires/hunnerna.json",
+   "polities": [
+    {
+     "id": "hunnerna",
+     "name": {
+      "sv": "Hunnerna",
+      "en": "Huns",
+      "de": "Hunnen",
+      "es": "Hunos",
+      "fr": "Huns"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är forskarnas modellerade utbredning, inte en känd statsgräns. Wikidata anger posten som historisk etnisk grupp, inte som stat. Kartan visar hunnerna som kulturområde 106–425, alltså under mer än tre hundra år, med en yta mellan cirka 58 000 och 1 463 000 km². Wikidata anger inga årtal.",
+     "en": "The border is the researchers’ modelled extent, not a known state border. Wikidata lists the entry as a historical ethnic group, not as a state. The map shows the Huns as a culture area for 106–425, that is for more than three hundred years, with an area between about 58,000 and 1,463,000 km². Wikidata gives no dates.",
+     "de": "Die Grenze ist die von der Forschung modellierte Ausdehnung, keine bekannte Staatsgrenze. Wikidata führt den Eintrag als historische ethnische Gruppe, nicht als Staat. Die Karte zeigt die Hunnen als Kulturraum 106–425, also über mehr als dreihundert Jahre, mit einer Fläche zwischen etwa 58.000 und 1.463.000 km². Wikidata nennt keine Jahreszahlen.",
+     "es": "La frontera es la extensión modelada por los investigadores, no una frontera estatal conocida. Wikidata clasifica la entrada como grupo étnico histórico, no como estado. El mapa muestra a los hunos como área cultural en 106–425, es decir, durante más de trescientos años, con una superficie de entre unos 58 000 y 1 463 000 km². Wikidata no indica fechas.",
+     "fr": "La frontière est l’étendue modélisée par les chercheurs, non une frontière d’État connue. Wikidata classe l’entrée comme groupe ethnique historique, et non comme État. La carte montre les Huns comme aire culturelle en 106–425, soit pendant plus de trois cents ans, avec une surface comprise entre environ 58 000 et 1 463 000 km². Wikidata n’indique aucune date."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-huns"
+    ],
+    "review": "source-checked"
+   },
+   "areaKind": "culture"
+  },
+  {
+   "id": "indoskyterna",
+   "name": {
+    "sv": "Indoskyterna",
+    "en": "Indo-Scythians",
+    "de": "Indoskythen",
+    "es": "Indoescitas",
+    "fr": "Indo-Scythes"
+   },
+   "color": "#5a7aa0",
+   "from": -143,
+   "to": 282,
+   "file": "data/empires/indoskyterna.json",
+   "polities": [
+    {
+     "id": "indoskyterna",
+     "name": {
+      "sv": "Indoskyterna",
+      "en": "Indo-Scythians",
+      "de": "Indoskythen",
+      "es": "Indoescitas",
+      "fr": "Indo-Scythes"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar indoskyterna 144 f.Kr.–282, med en yta mellan cirka 122 000 och 1 496 000 km². Wikidata anger historiskt land och etnisk grupp och 200 f.Kr.–400, så Cliopatria börjar 56 år senare och slutar 118 år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Indo-Scythians for 144 BC–282, with an area between about 122,000 and 1,496,000 km². Wikidata lists them as a historical country and an ethnic group and gives 200 BC–400, so Cliopatria starts 56 years later and ends 118 years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Indoskythen 144 v. Chr.–282, mit einer Fläche zwischen etwa 122.000 und 1.496.000 km². Wikidata führt sie als historisches Land und ethnische Gruppe und nennt 200 v. Chr.–400, Cliopatria beginnt also 56 Jahre später und endet 118 Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra a los indoescitas en 144 a. C.–282, con una superficie de entre unos 122 000 y 1 496 000 km². Wikidata los clasifica como país histórico y grupo étnico e indica 200 a. C.–400, así que Cliopatria empieza 56 años después y termina 118 años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les Indo-Scythes en 144 av. J.-C.–282, avec une surface comprise entre environ 122 000 et 1 496 000 km². Wikidata les classe comme pays historique et groupe ethnique et indique 200 av. J.-C.–400 ; Cliopatria commence donc 56 ans plus tard et s’arrête 118 ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-indo-scythians"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "avarkhanatet",
+   "name": {
+    "sv": "Avarkhanatet",
+    "en": "Avar Khaganate",
+    "de": "Awarenkhaganat",
+    "es": "Kaganato ávaro",
+    "fr": "Khaganat avar"
+   },
+   "color": "#a08a5a",
+   "from": 561,
+   "to": 805,
+   "file": "data/empires/avarkhanatet.json",
+   "polities": [
+    {
+     "id": "avarkhanatet",
+     "name": {
+      "sv": "Avarkhanatet",
+      "en": "Avar Khaganate",
+      "de": "Awarenkhaganat",
+      "es": "Kaganato ávaro",
+      "fr": "Khaganat avar"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar khanatet 561–805, med en yta mellan cirka 146 000 och 1 022 000 km². Wikidata-posten Pannonian Avars är en historisk etnisk grupp med 600–900, så Cliopatria börjar 39 år tidigare och slutar 95 år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the khaganate for 561–805, with an area between about 146,000 and 1,022,000 km². The Wikidata entry Pannonian Avars is a historical ethnic group with 600–900, so Cliopatria starts 39 years earlier and ends 95 years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Khaganat 561–805, mit einer Fläche zwischen etwa 146.000 und 1.022.000 km². Der Wikidata-Eintrag Pannonian Avars ist eine historische ethnische Gruppe mit 600–900, Cliopatria beginnt also 39 Jahre früher und endet 95 Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el kaganato en 561–805, con una superficie de entre unos 146 000 y 1 022 000 km². La entrada de Wikidata Pannonian Avars es un grupo étnico histórico con 600–900, así que Cliopatria empieza 39 años antes y termina 95 años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le khaganat en 561–805, avec une surface comprise entre environ 146 000 et 1 022 000 km². L’entrée Wikidata Pannonian Avars est un groupe ethnique historique avec 600–900 ; Cliopatria commence donc 39 ans plus tôt et s’arrête 95 ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-pannonian-avars"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "lysimachos-rike",
+   "name": {
+    "sv": "Lysimachos rike",
+    "en": "Kingdom of Lysimachus",
+    "de": "Reich des Lysimachos",
+    "es": "Reino de Lisímaco",
+    "fr": "Royaume de Lysimaque"
+   },
+   "color": "#8a6a8a",
+   "from": -322,
+   "to": -281,
+   "file": "data/empires/lysimachos-rike.json",
+   "polities": [
+    {
+     "id": "lysimachos-rike",
+     "name": {
+      "sv": "Lysimachos rike",
+      "en": "Kingdom of Lysimachus",
+      "de": "Reich des Lysimachos",
+      "es": "Reino de Lisímaco",
+      "fr": "Royaume de Lysimaque"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 323–282 f.Kr., med en yta mellan cirka 151 000 och 489 000 km². Wikidata-posten gäller härskaren Lysimachos (död 281 f.Kr.) och inte någon stat, så rikets årtal har ingen jämförelse.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 323–282 BC, with an area between about 151,000 and 489,000 km². The Wikidata entry is for the ruler Lysimachus (died 281 BC) and not for a state, so the kingdom’s years have nothing to be compared with.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 323–282 v. Chr., mit einer Fläche zwischen etwa 151.000 und 489.000 km². Der Wikidata-Eintrag betrifft den Herrscher Lysimachos (gestorben 281 v. Chr.) und keinen Staat, die Jahre des Reichs lassen sich also nicht vergleichen.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 323–282 a. C., con una superficie de entre unos 151 000 y 489 000 km². La entrada de Wikidata corresponde al gobernante Lisímaco (fallecido en 281 a. C.) y no a un estado, así que los años del reino no se pueden comparar.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 323–282 av. J.-C., avec une surface comprise entre environ 151 000 et 489 000 km². L’entrée Wikidata concerne le souverain Lysimaque (mort en 281 av. J.-C.) et non un État ; les années du royaume ne peuvent donc pas être comparées."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-lysimachus"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
    "id": "wattasiddynastin",
    "name": {
     "sv": "Wattasiddynastin",
