@@ -1,0 +1,4 @@
+# Ej hämtade av tools/bild_hamta.py; kör igen med --lista
+File:1588 First Welsh Bible.jpg	walesiska-bibeln-1588	passa-in
+File:Auksa altorius cirillics.jpg	tryckforbudet-i-litauen	passa-in
+File:Abckiria.jpg	agricolas-abc-bok	passa-in
