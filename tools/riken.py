@@ -2036,6 +2036,38 @@ GROUPS = {
     ]),
     # Omgång 7 (#1331, 2026-12-04): dekkansultanaten, Madurai, Mataram, Ya'rubi, Jambi, Maguindanao och Thonburi.
     # Årtalen är Cliopatrias och jämförda med Wikidata (P571/P576); skillnaderna står i varje grupps mapNote.
+    # Omgång 9 (#1331): antikens och nyare tidens luckor i Främre Orienten, Afrika och Amerika. Mayakulturen och zapotekerna är
+    # områden som inte är stater (areaKind, #1300, beslutet 2026-11-13); de märks för hand i index.json. Median Kingdom (Wikidata:
+    # en dynasti utan årtal), Gothia, Lysimachus (en person), Nabataeans och Haudenosaunee (folk) väntar på rätt Wikidata-post.
+    # New France och New Netherland är med inte: Cliopatrias polygoner är hela de franska respektive nederländska atlantkolonierna
+    # (Karibien, Guyana, Brasilien, Västafrika), inte bara Nordamerika, och skulle ge fel bild under de namnen.
+    'elam': ('Elam', 'Elam', [
+        ('Elam', 'elam', 'Elam', '#b07a4a', {'en': 'Elam'}),
+    ]),
+    'babylonien': ('Babylonien', 'Babylonia', [
+        ('Babylonia', 'babylonien', 'Babylonien', '#a0508a', {'en': 'Babylonia'}),
+    ]),
+    'frygien': ('Frygien', 'Phrygia', [
+        ('Phrygia', 'frygien', 'Frygien', '#9a8a5a', {'en': 'Phrygia'}),
+    ]),
+    'vandalriket': ('Vandalriket', 'Vandal Kingdom', [
+        ('Vandal Kingdom', 'vandalriket', 'Vandalriket', '#7a6ab0', {'en': 'Vandal Kingdom'}),
+    ]),
+    'republiken-natalia': ('Republiken Natalia', 'Natalia Republic', [
+        ('Natalia Republic', 'republiken-natalia', 'Republiken Natalia', '#c08a4a', {'en': 'Natalia Republic', 'years': (1840, 1843)}),
+    ]),
+    'sydafrikanska-republiken': ('Sydafrikanska republiken', 'South African Republic', [
+        ('South African Republic', 'sydafrikanska-republiken', 'Sydafrikanska republiken', '#5a9a5a', {'en': 'South African Republic'}),
+    ]),
+    'oranjefristaten': ('Oranjefristaten', 'Orange Free State', [
+        ('Free Orange State', 'oranjefristaten', 'Oranjefristaten', '#d08a3a', {'en': 'Orange Free State'}),
+    ]),
+    'mayakulturen': ('Mayakulturen', 'Maya civilization', [
+        (['Mayan City-States', 'Later Mayan City-States'], 'mayakulturen', 'Mayakulturen', '#6aa07a', {'en': 'Maya civilization', 'wikidata': 'Q28567'}),
+    ]),
+    'zapotec': ('Zapotec civilization', 'Zapotec civilization', [
+        ('Zapotec Civilization', 'zapotec', 'Zapotec civilization', '#a07a9a', {'en': 'Zapotec civilization', 'wikidata': 'Q844750'}),
+    ]),
     'sultanatet-ahmednagar': ('Ahmednagarsultanatet', 'Ahmadnagar Sultanate', [
         ('Ahmadnagar Sultanate', 'sultanatet-ahmednagar', 'Ahmednagarsultanatet', '#8a7a9a', {'en': 'Ahmadnagar Sultanate'}),
     ]),
@@ -2062,6 +2094,39 @@ GROUPS = {
     ]),
     'thonburi': ('Kungariket Thonburi', 'Thonburi Kingdom', [
         ('Thonburi Kingdom', 'thonburi', 'Kungariket Thonburi', '#6a8aa0', {'en': 'Thonburi Kingdom'}),
+    ]),
+    # Omgång 8 (#1331): medeltida Europa och några riken i Nordafrika, Sydostasien och Arabien. Portugal tas bara före 1502, då
+    # Portugisiska imperiet (som har Kingdom of Portugal som hemland) tar över; Anurādhapura, Hadhramaut och Avarerna väntar eftersom
+    # Cliopatrias Wikidata-id pekar på staden, regionen respektive folket.
+    'kungariket-portugal': ('Kungariket Portugal', 'Kingdom of Portugal', [
+        ('Kingdom of Portugal', 'kungariket-portugal', 'Kungariket Portugal', '#4aa070', {'en': 'Kingdom of Portugal', 'years': (1147, 1501)}),
+    ]),
+    'kungariket-kastilien': ('Kungariket Kastilien', 'Kingdom of Castile', [
+        ('Kingdom of Castile', 'kungariket-kastilien', 'Kungariket Kastilien', '#c0a04a', {'en': 'Kingdom of Castile'}),
+    ]),
+    'kungariket-leon': ('Kungariket León', 'Kingdom of León', [
+        ('Kingdom of León', 'kungariket-leon', 'Kungariket León', '#a07a4a', {'en': 'Kingdom of León'}),
+    ]),
+    'kyrkostaten': ('Kyrkostaten', 'Papal States', [
+        ('Papal States', 'kyrkostaten', 'Kyrkostaten', '#d0b04a', {'en': 'Papal States'}),
+    ]),
+    'valakiet': ('Valakiet', 'Wallachia', [
+        ('Principality of Wallachia', 'valakiet', 'Valakiet', '#b05a4a', {'en': 'Wallachia', 'wikidata': 'Q171393'}),
+    ]),
+    'zayyaniderna': ('Zayyaniderna', 'Zayyanid dynasty', [
+        ('Zayyanid dynasty', 'zayyaniderna', 'Zayyaniderna', '#5a9a6a', {'en': 'Zayyanid dynasty'}),
+    ]),
+    'champa': ('Champa', 'Champa', [
+        ('Chámpa', 'champa', 'Champa', '#c08a5a', {'en': 'Champa', 'wikidata': 'Q216786'}),
+    ]),
+    'pyu-stadsstaterna': ('Pyu city-states', 'Pyu city-states', [
+        ('Pyu City-States', 'pyu-stadsstaterna', 'Pyu city-states', '#9a7ab0', {'en': 'Pyu city-states'}),
+    ]),
+    'lachmiderna': ('Lachmiderna', 'Lakhmids', [
+        ('Lakhmid Kingdom', 'lachmiderna', 'Lachmiderna', '#7a9ab0', {'en': 'Lakhmids'}),
+    ]),
+    'vladimir-suzdal': ('Vladimir-Suzdal', 'Vladimir-Suzdal', [
+        ('Principality of Vladimir-Suzdal', 'vladimir-suzdal', 'Vladimir-Suzdal', '#6a7ab0', {'en': 'Vladimir-Suzdal', 'years': (1294, 1462), 'label': (39.5, 57.8)}),
     ]),
     'wattasiddynastin': ('Wattasiddynastin', 'Wattasid dynasty', [
         ('Wattasid dynasty', 'wattasiddynastin', 'Wattasiddynastin', '#9a8a4a', {'en': 'Wattasid dynasty', 'wikidata': 'Q970799'}),
@@ -3555,7 +3620,7 @@ DECIMALS = {'israel': 2, 'palestina': 2, 'osttyskland': 2, 'vasttyskland': 2, 't
 # Grupper vars avrundade gräns görs giltig med valid_rounded (make_valid), eftersom förenklingen och avrundningen annars ger
 # en gräns som korsar sig själv. Bara de här grupperna, så att övriga rikens filer blir exakt som förut: Aragoniska kronan
 # vid norra Sicilien (15,4° Ö 38,2° N) 1450–1458 och från 1507 (#645, geografens granskning av PR #2037)
-MAKE_VALID = {'aragoniska-kronan'}
+MAKE_VALID = {'aragoniska-kronan', 'zayyaniderna', 'vandalriket'}  # zayyaniderna: ett litet hål 1519–1520, vandalriket: 490–522; degenererade vid avrundningen till 0,1 grad
 
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
 # små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,
