@@ -1,0 +1,5 @@
+# Indata till python3 tools/bild_hamta.py --lista (#2183). En rad per händelse: referens, tabb, händelse-id.
+# Ta bort # på de rader som är godkända i granskningslistan; byt fil om en annan kandidat valdes.
+# File:Cascajal-text.svg	cascajalblocket
+# File:Kam-med-runer-fra-Vimose DO-4148 2000.jpg	runorna-fran-vimose
+# File:Another Puff from Whakaari (153818).jpg	maori-officiellt-sprak
