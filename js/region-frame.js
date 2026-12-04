@@ -90,7 +90,7 @@ export function freeArea(view, rects, shape = null) {
   // giriga vägen kan ta en smal remsa som är bäst i det första snittet men sämst efter det sista. Sverige (#2781) fick en remsa på 252 px
   // vänster om fokusraden, fast ytan mellan regionvyns ruta och zoomknapparna är 496 × 486 px. Ett högt och smalt landskap (Öland, #2697)
   // kan också få en smal remsa vid sidan av rutan, som är störst i skala men för liten för vyn, fast en bred yta under rutan rymmer den.
-  // Ryms den inte med något sätt är det den giriga ytan som gäller (och reserven Platt vy, controllers/region.js).
+  // Ryms den inte med något sätt gäller den yta som ger störst skala (och reserven Platt vy, controllers/region.js).
   if (!shape) return greedy;
   let found = null, foundScore = -1, best = null, bestScore = -1;
   const walk = (area, i) => {
