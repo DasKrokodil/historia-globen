@@ -327,7 +327,7 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Kidariterna | Kidarites | Kidariten | Reino kidarita | Royaume kidarite | 2026-12-04: Cliopatria/WD Q26996; sv som i INFLUENCE_NAMES (WD saknar sv), es efter eswiki (#646) |
 | Nanyue | Nanyue | Nan-Yue | Nanyue | Nanyue | 2026-12-04: Cliopatria/WD Q827040 (#646) |
 | Numidien | Kingdom of Numidia | Numidien | Numidia | Numidie | 2026-12-04: Cliopatria/WD Q102679; Cliopatrias id Q156173 är kungen Jugurtha (#646) |
-| Kaukasiska Albanien | Caucasian Albania | Albania | Albania caucásica | Albanie du Caucase | 2026-12-04: Cliopatria/WD Q177076 (#646) |
+| Kaukasiska Albanien | Caucasian Albania | Kaukasisches Albanien | Albania caucásica | Albanie du Caucase | 2026-12-04: Cliopatria/WD Q177076; de efter dewiki (alternativt namn i artikeln Albania; etiketten "Albania" är tvetydig mot landet) (#646) |
 | Atropatene | Atropatene | Atropatene | Atropatene | Atropatène | 2026-12-04: Cliopatria/WD Q260437 (#646) |
 | Mykenska kulturen | Mycenaean Greece | Mykenische Kultur | Civilización micénica | Civilisation mycénienne | 2026-12-04: Cliopatria/WD Q181264 (#646) |
 | Urartu | Urartu | Urartäisches Reich | Urartu | Royaume d’Ourartou | 2026-12-04: Cliopatria/WD Q185068 (#646) |

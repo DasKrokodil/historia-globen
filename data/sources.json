@@ -6297,6 +6297,13 @@
     {"id": "wd-atropatene", "title": "Atropatene (Q260437) – Wikidata", "url": "https://www.wikidata.org/wiki/Q260437", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-mycenaean-greece", "title": "Mycenaean Greece (Q181264) – Wikidata", "url": "https://www.wikidata.org/wiki/Q181264", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-urartu", "title": "Urartu (Q185068) – Wikidata", "url": "https://www.wikidata.org/wiki/Q185068", "license": "CC0", "checked": "2026-12-04"},
-    {"id": "wd-kingdom-of-iberia", "title": "Kingdom of Iberia (Q19083) – Wikidata", "url": "https://www.wikidata.org/wiki/Q19083", "license": "CC0", "checked": "2026-12-04"}
+    {"id": "wd-kingdom-of-iberia", "title": "Kingdom of Iberia (Q19083) – Wikidata", "url": "https://www.wikidata.org/wiki/Q19083", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wp-nanyue", "title": "Nanyue – Wikipedia", "url": "https://en.wikipedia.org/wiki/Nanyue", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-atropatene", "title": "Atropatene – Wikipedia", "url": "https://en.wikipedia.org/wiki/Atropatene", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-tushpa", "title": "Tushpa – Wikipedia (koordinater)", "url": "https://en.wikipedia.org/wiki/Tushpa", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-knossos", "title": "Knossos – Wikipedia (koordinater)", "url": "https://en.wikipedia.org/wiki/Knossos", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-pylos", "title": "Pylos – Wikipedia (Nestors palats, koordinater)", "url": "https://en.wikipedia.org/wiki/Pylos", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-cirta", "title": "Cirta – Wikipedia (koordinater)", "url": "https://en.wikipedia.org/wiki/Cirta", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-de-albania-kaukasus", "title": "Albania – Wikipedia (tyska; namnet kaukasisches Albanien)", "url": "https://de.wikipedia.org/wiki/Albania", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
   ]
 }
