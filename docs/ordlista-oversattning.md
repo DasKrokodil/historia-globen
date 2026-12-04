@@ -306,6 +306,15 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Sultanatet Jambi | Jambi Sultanate | Sultanat von Jambi | Sultanato de Jambi | Sultanat de Jambi | 2026-12-04: Cliopatria/WD Q1679856; granskade av sprak-xx |
 | Sultanatet Maguindanao | Sultanate of Maguindanao | Sultanat von Maguindanao | Sultanato de Maguindánao | Sultanat de Maguindanao | 2026-12-04: Cliopatria/WD Q248572; granskade av sprak-xx |
 | Kungariket Thonburi | Thonburi Kingdom | Königreich Thonburi | Reino de Thonburi | Royaume de Thonburi | 2026-12-04: Cliopatria/WD Q1115291; granskade av sprak-xx |
+| Khaldjidynastin | Khalji dynasty | Khalji-Dynastie | Dinastía Khalji | Dynastie Khalji | 2026-12-04: Cliopatria/WD Q919071; granskade av sprak-xx |
+| Andra bulgariska riket | Second Bulgarian Empire | Zweites Bulgarisches Reich | Segundo Imperio búlgaro | Second Empire bulgare | 2026-12-04: Cliopatria/WD Q420759; granskade av sprak-xx |
+| Furstendömet Smolensk | Principality of Smolensk | Fürstentum Smolensk | Principado de Smolensk | Principauté de Smolensk | 2026-12-04: Cliopatria/WD Q1483495; granskade av sprak-xx |
+| Republiken Venedig | Republic of Venice | Republik Venedig | República de Venecia | République de Venise | 2026-12-04: Cliopatria/WD Q4948; granskade av sprak-xx |
+| Kungariket Asturien | Kingdom of Asturias | Königreich Asturien | Reino de Asturias | Royaume des Asturies | 2026-12-04: Cliopatria/WD Q231392; granskade av sprak-xx |
+| Bosporanska riket | Bosporan Kingdom | Bosporanisches Reich | Reino del Bósforo | Royaume du Bosphore | 2026-12-04: Cliopatria/WD Q321371; granskade av sprak-xx |
+| Centralamerikanska federationen | Federal Republic of Central America | Zentralamerikanische Föderation | República Federal de Centro América | République fédérale d’Amérique centrale | 2026-12-04: Cliopatria/WD Q190025; granskade av sprak-xx |
+| Egyptens tjugosjätte dynasti | Twenty-sixth Dynasty of Egypt | Sechsundzwanzigste Dynastie Ägyptens | Dinastía XXVI de Egipto | XXVIe dynastie égyptienne | 2026-12-04: Cliopatria/WD Q662410; granskade av sprak-xx |
+| Hertigdömet Akvitanien | Duchy of Aquitaine | Herzogtum Aquitanien | Ducado de Aquitania | Duché d’Aquitaine | 2026-12-04: Cliopatria/WD Q7703611; granskade av sprak-xx |
 | Kungariket Portugal | Kingdom of Portugal | Königreich Portugal | Reino de Portugal | Royaume de Portugal | 2026-12-04: Cliopatria/WD Q45670; granskade av sprak-xx |
 | Kungariket Kastilien | Kingdom of Castile | Königreich Kastilien | Reino de Castilla | Royaume de Castille | 2026-12-04: Cliopatria/WD Q179293; granskade av sprak-xx |
 | Kungariket León | Kingdom of León | Königreich León | Reino de León | Royaume de León | 2026-12-04: Cliopatria/WD Q175276; granskade av sprak-xx |
