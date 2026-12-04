@@ -6066,6 +6066,13 @@
     {"id": "commons-vexilloid-roman-empire", "title": "Vexilloid of the Roman Empire.svg (Wikimedia Commons, filsida; märkt fiktiv, föreslagen eller inofficiell; bara länkad)", "url": "https://commons.wikimedia.org/wiki/File:Vexilloid_of_the_Roman_Empire.svg", "license": "Länkad som källa; filen och dess text kopieras inte", "checked": "2026-12-04"},
     {"id": "commons-flag-roman-empire", "title": "Flag of the Roman Empire.svg (Wikimedia Commons, filsida; märkt som fiktiv flagga; bara länkad)", "url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Roman_Empire.svg", "license": "Länkad som källa; filen och dess text kopieras inte", "checked": "2026-12-04"},
     {"id": "wd-holy-roman-empire", "title": "Holy Roman Empire (Q12548) – Wikidata", "url": "https://www.wikidata.org/wiki/Q12548", "license": "CC0", "checked": "2026-12-04"},
-    {"id": "wd-ottoman-empire", "title": "Ottoman Empire (Q12560) – Wikidata", "url": "https://www.wikidata.org/wiki/Q12560", "license": "CC0", "checked": "2026-12-04"}
+    {"id": "wd-ottoman-empire", "title": "Ottoman Empire (Q12560) – Wikidata", "url": "https://www.wikidata.org/wiki/Q12560", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-johor-sultanate", "title": "Johor Sultanate (Q1150344) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1150344", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-aceh-sultanate", "title": "Aceh Sultanate (Q1061057) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1061057", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-malacca-sultanate", "title": "Malacca sultanate (Q46652) – Wikidata", "url": "https://www.wikidata.org/wiki/Q46652", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-kingdom-of-mysore", "title": "Kingdom of Mysore (Q266923) – Wikidata", "url": "https://www.wikidata.org/wiki/Q266923", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-hotak-dynasty", "title": "Hotak dynasty (Q627449) – Wikidata", "url": "https://www.wikidata.org/wiki/Q627449", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-trinh-lords", "title": "Trịnh lords (Q2267508) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2267508", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-nguyen-lords", "title": "Nguyễn lords (Q2301908) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2301908", "license": "CC0", "checked": "2026-12-04"}
   ]
 }
