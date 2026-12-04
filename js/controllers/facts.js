@@ -104,6 +104,8 @@ export function createFacts(app) {
     const wars = own ? (g._wars ?? []).filter(w => w.end >= from && w.start <= to) : g._wars;
     // Ett försvunnet land (#72) har årtal, föregångare och efterträdare; ett land utan gräns visas som en punkt
     const lineage = g.vanished && !own ? { ...g.vanished, groups: data.empireGroups } : null;
+    // Släktband för ett rike som finns kvar som rike (#1116, lineage): föregångare och efterföljare utan att riket blir ett försvunnet land
+    const ties = !g.vanished && g.lineage && !own ? { ...g.lineage, groups: data.empireGroups } : null;
     // Område som inte är en stat (#1300): kortet säger typordet och aldrig "rike"; rapporten behåller typen empire (feedback-rules.js)
     const kind = lineage ? 'vanished' : g.areaKind ? 'area' : 'empire';
     // Dagens länder vars kort nämner riket (#1955). Platserna laddas första gången ett rikeskort öppnas; har de inte kommit än
@@ -115,7 +117,7 @@ export function createFacts(app) {
       if (placesFor(list).length && panel.detail.dataset.facts === cardKey && !panel.detail.hidden) showEmpireFacts(id, polity);
     });
     panel.showFacts({ kind, kindWord: areaKindWord(g.areaKind), name: t(own ? polity.name : g.name), color: g.color, facts, place, curveId, empireId: own || g.areaKind ? null : g.id, year: Math.round(timeline.year),
-      symbol: sym, symbolKind, wars, lineage, places: placesFor(loadedPlaces()), factsKey: cardKey,
+      symbol: sym, symbolKind, wars, lineage: lineage ?? ties, places: placesFor(loadedPlaces()), factsKey: cardKey,
       focusCard: !!options.focus,
       empireMap: !!g.file,
       report: { type: lineage ? 'vanished-country' : 'empire', id: own ? polity.id : g.id, label: t(own ? polity.name : g.name), year: Math.round(timeline.year) },
