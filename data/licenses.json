@@ -3957,6 +3957,7 @@
         "wp-spirit-cave-thailand",
         "wp-spiro-oklahoma",
         "wp-spis-castle",
+        "wp-spqr",
         "wp-sputnik",
         "wp-ss-ideal-x",
         "wp-st-elizabeths-flood-1421",
@@ -4538,6 +4539,7 @@
         "wp-vergina-sun",
         "wp-vertieres",
         "wp-vesuvius-79",
+        "wp-vexillum",
         "wp-vi-gia-dinh-bao",
         "wp-viceroyalty-of-peru",
         "wp-vichten",
@@ -5357,6 +5359,13 @@
         "kiruna-kommun-historia",
         "lansstyrelsen-gamla-marknadsplatsen-jokkmokk",
         "lansstyrelsen-laponia"
+      ]
+    },
+    {
+      "license": "Länkad som källa; filen och dess text kopieras inte",
+      "sourceIds": [
+        "commons-flag-roman-empire",
+        "commons-vexilloid-roman-empire"
       ]
     },
     {
