@@ -297,6 +297,15 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Golcondasultanatet | Golconda Sultanate | Sultanat Golkonda | Sultanato de Golconda | Sultanat de Golconda | 2026-12-02: Cliopatria/WD Q1148042 |
 | Kungariket Gorkha | Gorkha Kingdom | Königreich Gorkha | Reino de Gorkha | Royaume de Gorkha | 2026-12-02: Cliopatria/WD Q3332217 |
 | Konbaungdynastin | Konbaung dynasty | Konbaung-Dynastie | Dinastía Konbaung | Dynastie Konbaung | 2026-12-02: Cliopatria/WD Q1062422 |
+| Ahmednagarsultanatet | Ahmadnagar Sultanate | Sultanat von Ahmadnagar | Sultanato de Ahmednagar | Sultanat d’Ahmadnagar | 2026-12-04: Cliopatria/WD Q400998; granskade av sprak-xx |
+| Sultanatet Bidar | Bidar Sultanate | Sultanat von Bidar | Sultanato de Bidar | Sultanat de Bidar | 2026-12-04: Cliopatria/WD Q669317; granskade av sprak-xx |
+| Sultanatet Berar | Berar Sultanate | Sultanat von Berar | Sultanato de Berar | Sultanat de Berar | 2026-12-04: Cliopatria/WD Q818666; granskade av sprak-xx |
+| Madurai-nayakerna | Madurai Nayak dynasty | Nayak-Dynastie von Madurai | Dinastía Nayak de Madurai | Dynastie Nayak de Madurai | 2026-12-04: Cliopatria/WD Q1530838; granskade av sprak-xx |
+| Sultanatet Mataram | Mataram Sultanate | Sultanat Mataram | Sultanato de Mataram | Sultanat de Mataram | 2026-12-04: Cliopatria/WD Q402145; granskade av sprak-xx |
+| Yarubidynastin | Yaruba dynasty | Yaruba-Dynastie | Dinastía Yaruba | Dynastie Ya’ariba | 2026-12-04: Cliopatria/WD Q1752110; granskade av sprak-xx |
+| Sultanatet Jambi | Jambi Sultanate | Sultanat von Jambi | Sultanato de Jambi | Sultanat de Jambi | 2026-12-04: Cliopatria/WD Q1679856; granskade av sprak-xx |
+| Sultanatet Maguindanao | Sultanate of Maguindanao | Sultanat von Maguindanao | Sultanato de Maguindánao | Sultanat de Maguindanao | 2026-12-04: Cliopatria/WD Q248572; granskade av sprak-xx |
+| Kungariket Thonburi | Thonburi Kingdom | Königreich Thonburi | Reino de Thonburi | Royaume de Thonburi | 2026-12-04: Cliopatria/WD Q1115291; granskade av sprak-xx |
 | Sultanatet Palembang | Palembang Sultanate | Sultanat von Palembang | Sultanato de Palembang | Sultanat de Palembang | 2026-12-04: Cliopatria/WD Q3503555; granskade av sprak-xx |
 | Sultanatet Sulu | Sultanate of Sulu | Sultanat von Sulu | Sultanato de Joló | Sultanat de Soulou | 2026-12-04: Cliopatria/WD Q422065; granskade av sprak-xx |
 | Sultanatet Banjar | Sultanate of Banjar | Sultanat von Banjar | Sultanato de Banjar | Sultanat de Banjar | 2026-12-04: Cliopatria/WD Q1660566; granskade av sprak-xx |
