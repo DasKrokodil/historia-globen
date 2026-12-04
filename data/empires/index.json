@@ -43308,7 +43308,11 @@
     {
      "polity": "kungariket-frankrike",
      "name": {
-      "en": "Duchy of Aquitaine"
+      "sv": "Hertigdömet Akvitanien",
+      "en": "Duchy of Aquitaine",
+      "de": "Herzogtum Aquitanien",
+      "es": "Ducado de Aquitania",
+      "fr": "Duché d’Aquitaine"
      },
      "relation": "allegiance",
      "from": 990,
