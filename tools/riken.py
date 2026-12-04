@@ -2063,6 +2063,39 @@ GROUPS = {
     'thonburi': ('Kungariket Thonburi', 'Thonburi Kingdom', [
         ('Thonburi Kingdom', 'thonburi', 'Kungariket Thonburi', '#6a8aa0', {'en': 'Thonburi Kingdom'}),
     ]),
+    # Omgång 8 (#1331): medeltida Europa och några riken i Nordafrika, Sydostasien och Arabien. Portugal tas bara före 1502, då
+    # Portugisiska imperiet (som har Kingdom of Portugal som hemland) tar över; Anurādhapura, Hadhramaut och Avarerna väntar eftersom
+    # Cliopatrias Wikidata-id pekar på staden, regionen respektive folket.
+    'kungariket-portugal': ('Kungariket Portugal', 'Kingdom of Portugal', [
+        ('Kingdom of Portugal', 'kungariket-portugal', 'Kungariket Portugal', '#4aa070', {'en': 'Kingdom of Portugal', 'years': (1147, 1501)}),
+    ]),
+    'kungariket-kastilien': ('Kungariket Kastilien', 'Kingdom of Castile', [
+        ('Kingdom of Castile', 'kungariket-kastilien', 'Kungariket Kastilien', '#c0a04a', {'en': 'Kingdom of Castile'}),
+    ]),
+    'kungariket-leon': ('Kungariket León', 'Kingdom of León', [
+        ('Kingdom of León', 'kungariket-leon', 'Kungariket León', '#a07a4a', {'en': 'Kingdom of León'}),
+    ]),
+    'kyrkostaten': ('Kyrkostaten', 'Papal States', [
+        ('Papal States', 'kyrkostaten', 'Kyrkostaten', '#d0b04a', {'en': 'Papal States'}),
+    ]),
+    'valakiet': ('Valakiet', 'Wallachia', [
+        ('Principality of Wallachia', 'valakiet', 'Valakiet', '#b05a4a', {'en': 'Wallachia', 'wikidata': 'Q171393'}),
+    ]),
+    'zayyaniderna': ('Zayyaniderna', 'Zayyanid dynasty', [
+        ('Zayyanid dynasty', 'zayyaniderna', 'Zayyaniderna', '#5a9a6a', {'en': 'Zayyanid dynasty'}),
+    ]),
+    'champa': ('Champa', 'Champa', [
+        ('Chámpa', 'champa', 'Champa', '#c08a5a', {'en': 'Champa', 'wikidata': 'Q216786'}),
+    ]),
+    'pyu-stadsstaterna': ('Pyu city-states', 'Pyu city-states', [
+        ('Pyu City-States', 'pyu-stadsstaterna', 'Pyu city-states', '#9a7ab0', {'en': 'Pyu city-states'}),
+    ]),
+    'lachmiderna': ('Lachmiderna', 'Lakhmids', [
+        ('Lakhmid Kingdom', 'lachmiderna', 'Lachmiderna', '#7a9ab0', {'en': 'Lakhmids'}),
+    ]),
+    'vladimir-suzdal': ('Vladimir-Suzdal', 'Vladimir-Suzdal', [
+        ('Principality of Vladimir-Suzdal', 'vladimir-suzdal', 'Vladimir-Suzdal', '#6a7ab0', {'en': 'Vladimir-Suzdal'}),
+    ]),
     'wattasiddynastin': ('Wattasiddynastin', 'Wattasid dynasty', [
         ('Wattasid dynasty', 'wattasiddynastin', 'Wattasiddynastin', '#9a8a4a', {'en': 'Wattasid dynasty', 'wikidata': 'Q970799'}),
     ]),

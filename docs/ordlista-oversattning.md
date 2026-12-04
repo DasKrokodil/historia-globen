@@ -306,6 +306,16 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Sultanatet Jambi | Jambi Sultanate | Sultanat von Jambi | Sultanato de Jambi | Sultanat de Jambi | 2026-12-04: Cliopatria/WD Q1679856; granskade av sprak-xx |
 | Sultanatet Maguindanao | Sultanate of Maguindanao | Sultanat von Maguindanao | Sultanato de Maguindánao | Sultanat de Maguindanao | 2026-12-04: Cliopatria/WD Q248572; granskade av sprak-xx |
 | Kungariket Thonburi | Thonburi Kingdom | Königreich Thonburi | Reino de Thonburi | Royaume de Thonburi | 2026-12-04: Cliopatria/WD Q1115291; granskade av sprak-xx |
+| Kungariket Portugal | Kingdom of Portugal | Königreich Portugal | Reino de Portugal | Royaume de Portugal | 2026-12-04: Cliopatria/WD Q45670; granskade av sprak-xx |
+| Kungariket Kastilien | Kingdom of Castile | Königreich Kastilien | Reino de Castilla | Royaume de Castille | 2026-12-04: Cliopatria/WD Q179293; granskade av sprak-xx |
+| Kungariket León | Kingdom of León | Königreich León | Reino de León | Royaume de León | 2026-12-04: Cliopatria/WD Q175276; granskade av sprak-xx |
+| Kyrkostaten | Papal States | Kirchenstaat | Estados Pontificios | États pontificaux | 2026-12-04: Cliopatria/WD Q170174; granskade av sprak-xx |
+| Valakiet | Wallachia | Walachei | Valaquia | Valachie | 2026-12-04: Cliopatria/WD Q171393; granskade av sprak-xx |
+| Zayyaniderna | Zayyanid dynasty | Zayyaniden | Zayyánidas | Zianides | 2026-12-04: Cliopatria/WD Q307697; granskade av sprak-xx |
+| Champa | Champa | Champa | Champa | Champa | 2026-12-04: Cliopatria/WD Q216786; granskade av sprak-xx |
+| Pyu city-states | Pyu city-states | Pyu-Stadtstaaten | Ciudades-estado pyu | Cités-États pyu | 2026-12-04: Cliopatria/WD Q1627675; granskade av sprak-xx |
+| Lachmiderna | Lakhmids | Lachmiden | Lájmidas | Lakhmides | 2026-12-04: Cliopatria/WD Q943191; granskade av sprak-xx |
+| Vladimir-Suzdal | Vladimir-Suzdal | Wladimir-Susdal | Vladímir-Súzdal | Vladimir-Souzdal | 2026-12-04: Cliopatria/WD Q83546; granskade av sprak-xx |
 | Sultanatet Palembang | Palembang Sultanate | Sultanat von Palembang | Sultanato de Palembang | Sultanat de Palembang | 2026-12-04: Cliopatria/WD Q3503555; granskade av sprak-xx |
 | Sultanatet Sulu | Sultanate of Sulu | Sultanat von Sulu | Sultanato de Joló | Sultanat de Soulou | 2026-12-04: Cliopatria/WD Q422065; granskade av sprak-xx |
 | Sultanatet Banjar | Sultanate of Banjar | Sultanat von Banjar | Sultanato de Banjar | Sultanat de Banjar | 2026-12-04: Cliopatria/WD Q1660566; granskade av sprak-xx |

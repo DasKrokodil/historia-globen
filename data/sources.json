@@ -6112,6 +6112,16 @@
     {"id": "pmc-garcia-rivero-2020-dehesilla", "title": "García-Rivero m.fl. 2020: The exceptional finding of Locus 2 at Dehesilla Cave and the Middle Neolithic ritual funerary practices of the Iberian Peninsula, PLOS ONE (PMC7425899)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7425899/", "license": "CC BY 4.0", "checked": "2026-12-04"},
     {"id": "eswp-cueva-de-la-dehesilla", "title": "Cueva de la Dehesilla – Wikipedia på spanska", "url": "https://es.wikipedia.org/wiki/Cueva_de_la_Dehesilla", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "wp-algar-andalusia", "title": "Algar, Andalusia – Wikipedia", "url": "https://en.wikipedia.org/wiki/Algar,_Andalusia", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
-    {"id": "wp-hal-saflieni-hypogeum", "title": "Ħal Saflieni Hypogeum – Wikipedia", "url": "https://en.wikipedia.org/wiki/%C4%A6al_Saflieni_Hypogeum", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
+    {"id": "wp-hal-saflieni-hypogeum", "title": "Ħal Saflieni Hypogeum – Wikipedia", "url": "https://en.wikipedia.org/wiki/%C4%A6al_Saflieni_Hypogeum", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wd-kingdom-of-portugal", "title": "Kingdom of Portugal (Q45670) – Wikidata", "url": "https://www.wikidata.org/wiki/Q45670", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-kingdom-of-castile", "title": "Kingdom of Castile (Q179293) – Wikidata", "url": "https://www.wikidata.org/wiki/Q179293", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-kingdom-of-leon", "title": "Kingdom of Leon (Q175276) – Wikidata", "url": "https://www.wikidata.org/wiki/Q175276", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-papal-states", "title": "Papal States (Q170174) – Wikidata", "url": "https://www.wikidata.org/wiki/Q170174", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-wallachia", "title": "Wallachia (Q171393) – Wikidata", "url": "https://www.wikidata.org/wiki/Q171393", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-zayyanid-dynasty", "title": "Zayyanid Dynasty (Q307697) – Wikidata", "url": "https://www.wikidata.org/wiki/Q307697", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-champa", "title": "Champa (Q216786) – Wikidata", "url": "https://www.wikidata.org/wiki/Q216786", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-pyu-city-states", "title": "Pyu city-states (Q1627675) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1627675", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-lakhmids", "title": "Lakhmids (Q943191) – Wikidata", "url": "https://www.wikidata.org/wiki/Q943191", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-vladimir-suzdal", "title": "Grand Principality of Vladimir (Q83546) – Wikidata", "url": "https://www.wikidata.org/wiki/Q83546", "license": "CC0", "checked": "2026-12-04"}
   ]
 }

@@ -50604,6 +50604,446 @@
    }
   },
   {
+   "id": "kungariket-portugal",
+   "name": {
+    "sv": "Kungariket Portugal",
+    "en": "Kingdom of Portugal",
+    "de": "Königreich Portugal",
+    "es": "Reino de Portugal",
+    "fr": "Royaume de Portugal"
+   },
+   "color": "#4aa070",
+   "from": 1147,
+   "to": 1501,
+   "file": "data/empires/kungariket-portugal.json",
+   "polities": [
+    {
+     "id": "kungariket-portugal",
+     "name": {
+      "sv": "Kungariket Portugal",
+      "en": "Kingdom of Portugal",
+      "de": "Königreich Portugal",
+      "es": "Reino de Portugal",
+      "fr": "Royaume de Portugal"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 1147–1501; från 1502 visas Portugal som hemland i Portugisiska imperiet. Cliopatria har riket 1147–1911, medan Wikidata anger 1139–1910 (Cliopatrias första bild är alltså från 1147).",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 1147–1501; from 1502 Portugal is shown as the homeland of the Portuguese Empire. Cliopatria has the kingdom for 1147–1911, while Wikidata gives 1139–1910 (so Cliopatria’s first image is from 1147).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich 1147–1501; ab 1502 erscheint Portugal als Heimatland des Portugiesischen Reichs. Cliopatria führt das Königreich 1147–1911, Wikidata nennt 1139–1910 (Cliopatrias erstes Bild stammt also von 1147).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 1147–1501; desde 1502 Portugal aparece como territorio metropolitano del Imperio portugués. Cliopatria tiene el reino en 1147–1911, mientras que Wikidata indica 1139–1910 (la primera imagen de Cliopatria es, pues, de 1147).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 1147–1501 ; à partir de 1502, le Portugal figure comme métropole de l’Empire portugais. Cliopatria a le royaume en 1147–1911, tandis que Wikidata indique 1139–1910 (la première image de Cliopatria date donc de 1147)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kingdom-of-portugal"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kungariket-kastilien",
+   "name": {
+    "sv": "Kungariket Kastilien",
+    "en": "Kingdom of Castile",
+    "de": "Königreich Kastilien",
+    "es": "Reino de Castilla",
+    "fr": "Royaume de Castille"
+   },
+   "color": "#c0a04a",
+   "from": 961,
+   "to": 1235,
+   "file": "data/empires/kungariket-kastilien.json",
+   "polities": [
+    {
+     "id": "kungariket-kastilien",
+     "name": {
+      "sv": "Kungariket Kastilien",
+      "en": "Kingdom of Castile",
+      "de": "Königreich Kastilien",
+      "es": "Reino de Castilla",
+      "fr": "Royaume de Castille"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 961–1235, utan bild 1028–1039 och 1126–1138 (åren saknas i Cliopatria); från 1236 visas Kastilianska kronan. Wikidatas post anger 1065–1715 (och ett andra slutår, 1833), eftersom den också omfattar den senare kronan, så spannen är inte jämförbara.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 961–1235, with no image for 1028–1039 and 1126–1138 (the years are missing in Cliopatria); from 1236 the Crown of Castile is shown. Wikidata’s item gives 1065–1715 (and a second end year, 1833) because it also covers the later crown, so the spans are not comparable.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich 961–1235, ohne Bild für 1028–1039 und 1126–1138 (die Jahre fehlen in Cliopatria); ab 1236 erscheint die Krone von Kastilien. Der Eintrag in Wikidata nennt 1065–1715 (und ein zweites Endjahr, 1833), weil er auch die spätere Krone umfasst; die Zeiträume sind daher nicht vergleichbar.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 961–1235, sin imagen en 1028–1039 y 1126–1138 (los años faltan en Cliopatria); desde 1236 se muestra la Corona de Castilla. El elemento de Wikidata indica 1065–1715 (y un segundo año final, 1833), porque abarca también la corona posterior, así que los períodos no son comparables.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 961–1235, sans image pour 1028–1039 et 1126–1138 (ces années manquent dans Cliopatria) ; à partir de 1236, la Couronne de Castille est montrée. L’élément de Wikidata indique 1065–1715 (et une seconde année de fin, 1833), car il couvre aussi la couronne postérieure ; les périodes ne sont donc pas comparables."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kingdom-of-castile"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kungariket-leon",
+   "name": {
+    "sv": "Kungariket León",
+    "en": "Kingdom of León",
+    "de": "Königreich León",
+    "es": "Reino de León",
+    "fr": "Royaume de León"
+   },
+   "color": "#a07a4a",
+   "from": 911,
+   "to": 1235,
+   "file": "data/empires/kungariket-leon.json",
+   "polities": [
+    {
+     "id": "kungariket-leon",
+     "name": {
+      "sv": "Kungariket León",
+      "en": "Kingdom of León",
+      "de": "Königreich León",
+      "es": "Reino de León",
+      "fr": "Royaume de León"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 911–1235, utan bild 1034–1039, 1046–1065, 1072–1125 och 1139–1168 (åren saknas i Cliopatria). Wikidata anger 910–1833; slutåret 1833 gäller kronan i dess senare former, medan Cliopatria slutar 1235.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 911–1235, with no image for 1034–1039, 1046–1065, 1072–1125 and 1139–1168 (the years are missing in Cliopatria). Wikidata gives 910–1833; the end year 1833 applies to the crown in its later forms, whereas Cliopatria ends in 1235.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich 911–1235, ohne Bild für 1034–1039, 1046–1065, 1072–1125 und 1139–1168 (die Jahre fehlen in Cliopatria). Wikidata nennt 910–1833; das Endjahr 1833 gilt für die Krone in ihren späteren Formen, während Cliopatria 1235 endet.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 911–1235, sin imagen en 1034–1039, 1046–1065, 1072–1125 y 1139–1168 (los años faltan en Cliopatria). Wikidata indica 910–1833; el año final 1833 corresponde a la corona en sus formas posteriores, mientras que Cliopatria termina en 1235.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 911–1235, sans image pour 1034–1039, 1046–1065, 1072–1125 et 1139–1168 (ces années manquent dans Cliopatria). Wikidata indique 910–1833 ; l’année de fin 1833 vaut pour la couronne sous ses formes ultérieures, alors que Cliopatria s’arrête en 1235."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kingdom-of-leon"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kyrkostaten",
+   "name": {
+    "sv": "Kyrkostaten",
+    "en": "Papal States",
+    "de": "Kirchenstaat",
+    "es": "Estados Pontificios",
+    "fr": "États pontificaux"
+   },
+   "color": "#d0b04a",
+   "from": 755,
+   "to": 1870,
+   "file": "data/empires/kyrkostaten.json",
+   "polities": [
+    {
+     "id": "kyrkostaten",
+     "name": {
+      "sv": "Kyrkostaten",
+      "en": "Papal States",
+      "de": "Kirchenstaat",
+      "es": "Estados Pontificios",
+      "fr": "États pontificaux"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Kyrkostaten 755–1870, utan bild 1799 och 1811–1813 (åren saknas i Cliopatria). Ytan är liten, från cirka 13 till 42 tusen km². Wikidata anger 754–1870.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Papal States for 755–1870, with no image for 1799 and 1811–1813 (the years are missing in Cliopatria). The area is small, from about 13 to 42 thousand km². Wikidata gives 754–1870.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt den Kirchenstaat 755–1870, ohne Bild für 1799 und 1811–1813 (die Jahre fehlen in Cliopatria). Die Fläche ist klein, von etwa 13 bis 42 Tausend km². Wikidata nennt 754–1870.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra los Estados Pontificios en 755–1870, sin imagen en 1799 y 1811–1813 (los años faltan en Cliopatria). La superficie es pequeña, de unos 13 a 42 mil km². Wikidata indica 754–1870.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les États pontificaux en 755–1870, sans image pour 1799 et 1811–1813 (ces années manquent dans Cliopatria). La surface est petite, d’environ 13 à 42 milliers de km². Wikidata indique 754–1870."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-papal-states"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "valakiet",
+   "name": {
+    "sv": "Valakiet",
+    "en": "Wallachia",
+    "de": "Walachei",
+    "es": "Valaquia",
+    "fr": "Valachie"
+   },
+   "color": "#b05a4a",
+   "from": 1314,
+   "to": 1858,
+   "file": "data/empires/valakiet.json",
+   "polities": [
+    {
+     "id": "valakiet",
+     "name": {
+      "sv": "Valakiet",
+      "en": "Wallachia",
+      "de": "Walachei",
+      "es": "Valaquia",
+      "fr": "Valachie"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Valakiet 1314–1858, utan bild 1600–1601, 1772–1774, 1791, 1807–1811, 1828–1833 och 1849–1856 (åren saknas i Cliopatria). Ytan är cirka 74 tusen km² utom 1718–1740, då Cliopatria har cirka 50 tusen. Wikidatas post har inga bildande- eller upplösningsår.",
+     "en": "The border is Cliopatria’s estimate. The map shows Wallachia for 1314–1858, with no image for 1600–1601, 1772–1774, 1791, 1807–1811, 1828–1833 and 1849–1856 (the years are missing in Cliopatria). The area is about 74 thousand km² except in 1718–1740, when Cliopatria has about 50 thousand. Wikidata’s item has no founding or dissolution year.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Walachei 1314–1858, ohne Bild für 1600–1601, 1772–1774, 1791, 1807–1811, 1828–1833 und 1849–1856 (die Jahre fehlen in Cliopatria). Die Fläche beträgt etwa 74 Tausend km², außer 1718–1740, als Cliopatria etwa 50 Tausend hat. Der Wikidata-Eintrag hat kein Gründungs- oder Auflösungsjahr.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Valaquia en 1314–1858, sin imagen en 1600–1601, 1772–1774, 1791, 1807–1811, 1828–1833 y 1849–1856 (los años faltan en Cliopatria). La superficie es de unos 74 mil km², salvo en 1718–1740, cuando Cliopatria tiene unos 50 mil. El elemento de Wikidata no tiene año de fundación ni de disolución.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la Valachie en 1314–1858, sans image pour 1600–1601, 1772–1774, 1791, 1807–1811, 1828–1833 et 1849–1856 (ces années manquent dans Cliopatria). La surface est d’environ 74 milliers de km², sauf en 1718–1740, où Cliopatria en a environ 50 milliers. L’élément de Wikidata n’a pas d’année de fondation ni de dissolution."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-wallachia"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "zayyaniderna",
+   "name": {
+    "sv": "Zayyaniderna",
+    "en": "Zayyanid dynasty",
+    "de": "Zayyaniden",
+    "es": "Zayyánidas",
+    "fr": "Zianides"
+   },
+   "color": "#5a9a6a",
+   "from": 1236,
+   "to": 1555,
+   "file": "data/empires/zayyaniderna.json",
+   "polities": [
+    {
+     "id": "zayyaniderna",
+     "name": {
+      "sv": "Zayyaniderna",
+      "en": "Zayyanid dynasty",
+      "de": "Zayyaniden",
+      "es": "Zayyánidas",
+      "fr": "Zianides"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar dynastin 1236–1555, utan bild 1344–1362 (åren saknas i Cliopatria). Wikipedia kallar riket också Kungariket Tlemcen. Wikidata anger 1236–1556.",
+     "en": "The border is Cliopatria’s estimate. The map shows the dynasty for 1236–1555, with no image for 1344–1362 (the years are missing in Cliopatria). Wikipedia also calls the realm the Kingdom of Tlemcen. Wikidata gives 1236–1556.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Dynastie 1236–1555, ohne Bild für 1344–1362 (die Jahre fehlen in Cliopatria). Wikipedia nennt das Reich auch Königreich Tlemcen. Wikidata nennt 1236–1556.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía en 1236–1555, sin imagen en 1344–1362 (los años faltan en Cliopatria). Wikipedia llama también al reino Reino de Tremecén. Wikidata indica 1236–1556.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie en 1236–1555, sans image pour 1344–1362 (ces années manquent dans Cliopatria). Wikipédia appelle aussi le royaume royaume de Tlemcen. Wikidata indique 1236–1556."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-zayyanid-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "champa",
+   "name": {
+    "sv": "Champa",
+    "en": "Champa",
+    "de": "Champa",
+    "es": "Champa",
+    "fr": "Champa"
+   },
+   "color": "#c08a5a",
+   "from": 207,
+   "to": 1652,
+   "file": "data/empires/champa.json",
+   "polities": [
+    {
+     "id": "champa",
+     "name": {
+      "sv": "Champa",
+      "en": "Champa",
+      "de": "Champa",
+      "es": "Champa",
+      "fr": "Champa"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Champa 207–1652, utan bild 1206–1219 (åren saknas i Cliopatria). Från 1475 är ytan bara cirka 8 000 km² och ligger vid cirka 12° N; före dess är den 73–130 tusen km². Wikidata anger 192–1832, så Cliopatria slutar nästan två århundraden tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows Champa for 207–1652, with no image for 1206–1219 (the years are missing in Cliopatria). From 1475 the area is only about 8000 km² and lies at about 12° N; before that it is 73–130 thousand km². Wikidata gives 192–1832, so Cliopatria ends almost two centuries earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Champa 207–1652, ohne Bild für 1206–1219 (die Jahre fehlen in Cliopatria). Ab 1475 beträgt die Fläche nur etwa 8000 km² und liegt bei etwa 12° N; davor sind es 73–130 Tausend km². Wikidata nennt 192–1832, Cliopatria endet also fast zwei Jahrhunderte früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Champa en 207–1652, sin imagen en 1206–1219 (los años faltan en Cliopatria). Desde 1475 la superficie es de solo unos 8000 km² y se sitúa a unos 12° N; antes es de 73–130 mil km². Wikidata indica 192–1832, de modo que Cliopatria termina casi dos siglos antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le Champa en 207–1652, sans image pour 1206–1219 (ces années manquent dans Cliopatria). À partir de 1475, la surface n’est que d’environ 8000 km² et se situe vers 12° N ; avant, elle est de 73–130 milliers de km². Wikidata indique 192–1832, donc Cliopatria s’arrête près de deux siècles plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-champa"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "pyu-stadsstaterna",
+   "name": {
+    "sv": "Pyu city-states",
+    "en": "Pyu city-states",
+    "de": "Pyu-Stadtstaaten",
+    "es": "Ciudades-estado pyu",
+    "fr": "Cités-États pyu"
+   },
+   "color": "#9a7ab0",
+   "from": 84,
+   "to": 1045,
+   "file": "data/empires/pyu-stadsstaterna.json",
+   "polities": [
+    {
+     "id": "pyu-stadsstaterna",
+     "name": {
+      "sv": "Pyu city-states",
+      "en": "Pyu city-states",
+      "de": "Pyu-Stadtstaaten",
+      "es": "Ciudades-estado pyu",
+      "fr": "Cités-États pyu"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar stadsstaterna som en enda yta 84–1045, som krymper från cirka 116 till 77 tusen km². Wikidata anger cirka 200 f.Kr.–1050; Cliopatria börjar alltså drygt två århundraden senare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the city-states as a single area for 84–1045, shrinking from about 116 to 77 thousand km². Wikidata gives about 200 BC–1050, so Cliopatria starts more than two centuries later.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Stadtstaaten als eine einzige Fläche 84–1045, die von etwa 116 auf 77 Tausend km² schrumpft. Wikidata nennt etwa 200 v. Chr.–1050; Cliopatria beginnt also gut zwei Jahrhunderte später.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra las ciudades-estado como una sola superficie en 84–1045, que se reduce de unos 116 a unos 77 mil km². Wikidata indica hacia 200 a. C.–1050, así que Cliopatria empieza más de dos siglos después.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les cités-États comme une seule surface en 84–1045, qui passe d’environ 116 à 77 milliers de km². Wikidata indique vers 200 av. J.-C.–1050 ; Cliopatria commence donc plus de deux siècles plus tard."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-pyu-city-states"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "lachmiderna",
+   "name": {
+    "sv": "Lachmiderna",
+    "en": "Lakhmids",
+    "de": "Lachmiden",
+    "es": "Lájmidas",
+    "fr": "Lakhmides"
+   },
+   "color": "#7a9ab0",
+   "from": 270,
+   "to": 633,
+   "file": "data/empires/lachmiderna.json",
+   "polities": [
+    {
+     "id": "lachmiderna",
+     "name": {
+      "sv": "Lachmiderna",
+      "en": "Lakhmids",
+      "de": "Lachmiden",
+      "es": "Lájmidas",
+      "fr": "Lakhmides"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 270–601 och 629–633 (cirka 259 tusen km²); åren 602–628 saknas i Cliopatria. Wikidata anger 268–602, så Cliopatrias bild för 629–633 ligger efter Wikidatas slutår.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 270–601 and 629–633 (about 259 thousand km²); the years 602–628 are missing in Cliopatria. Wikidata gives 268–602, so Cliopatria’s image for 629–633 lies after Wikidata’s end year.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 270–601 und 629–633 (etwa 259 Tausend km²); die Jahre 602–628 fehlen in Cliopatria. Wikidata nennt 268–602, Cliopatrias Bild für 629–633 liegt also nach dem Endjahr von Wikidata.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 270–601 y 629–633 (unos 259 mil km²); los años 602–628 faltan en Cliopatria. Wikidata indica 268–602, así que la imagen de Cliopatria para 629–633 queda después del año final de Wikidata.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 270–601 et 629–633 (environ 259 milliers de km²) ; les années 602–628 manquent dans Cliopatria. Wikidata indique 268–602, l’image de Cliopatria pour 629–633 se situe donc après l’année de fin de Wikidata."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-lakhmids"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "vladimir-suzdal",
+   "name": {
+    "sv": "Vladimir-Suzdal",
+    "en": "Vladimir-Suzdal",
+    "de": "Wladimir-Susdal",
+    "es": "Vladímir-Súzdal",
+    "fr": "Vladimir-Souzdal"
+   },
+   "color": "#6a7ab0",
+   "from": 1294,
+   "to": 1486,
+   "file": "data/empires/vladimir-suzdal.json",
+   "polities": [
+    {
+     "id": "vladimir-suzdal",
+     "name": {
+      "sv": "Vladimir-Suzdal",
+      "en": "Vladimir-Suzdal",
+      "de": "Wladimir-Susdal",
+      "es": "Vladímir-Súzdal",
+      "fr": "Vladimir-Souzdal"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Vladimir-Suzdal 1294–1486 med en yta som krymper från cirka 215 till 3 tusen km². Wikidatas post (Storfurstendömet Vladimir) anger 1125–1389; åren 1125–1293 saknas i Cliopatria, och Wikidata slutar 97 år före Cliopatria.",
+     "en": "The border is Cliopatria’s estimate. The map shows Vladimir-Suzdal for 1294–1486 with an area shrinking from about 215 to 3 thousand km². Wikidata’s item (Grand Principality of Vladimir) gives 1125–1389; the years 1125–1293 are missing in Cliopatria, and Wikidata ends 97 years before Cliopatria.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Wladimir-Susdal 1294–1486 mit einer Fläche, die von etwa 215 auf 3 Tausend km² schrumpft. Der Wikidata-Eintrag (Großfürstentum Wladimir) nennt 1125–1389; die Jahre 1125–1293 fehlen in Cliopatria, und Wikidata endet 97 Jahre vor Cliopatria.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Vladímir-Súzdal en 1294–1486 con una superficie que se reduce de unos 215 a unos 3 mil km². El elemento de Wikidata (Gran Principado de Vladímir) indica 1125–1389; los años 1125–1293 faltan en Cliopatria, y Wikidata termina 97 años antes que Cliopatria.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre Vladimir-Souzdal en 1294–1486, avec une surface qui passe d’environ 215 à 3 milliers de km². L’élément de Wikidata (grand-principauté de Vladimir) indique 1125–1389 ; les années 1125–1293 manquent dans Cliopatria, et Wikidata s’arrête 97 ans avant Cliopatria."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-vladimir-suzdal"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
    "id": "wattasiddynastin",
    "name": {
     "sv": "Wattasiddynastin",
@@ -50642,66 +51082,6 @@
     },
     "sources": [
      "wp-wattasid-dynasty",
-     "cliopatria"
-    ],
-    "review": "source-checked"
-   }
-  },
-  {
-   "id": "ryssland-1917-1921",
-   "name": {
-    "sv": "Ryssland 1917–1921",
-    "en": "Russia 1917–1921",
-    "de": "Russland 1917–1921",
-    "es": "Rusia 1917–1921",
-    "fr": "Russie 1917–1921"
-   },
-   "color": "#b04a4a",
-   "from": 1917,
-   "to": 1921,
-   "file": "data/empires/ryssland-1917-1921.json",
-   "polities": [
-    {
-     "id": "ryska-republiken",
-     "name": {
-      "sv": "Ryska republiken",
-      "en": "Russian Republic",
-      "de": "Russische Republik",
-      "es": "República Rusa",
-      "fr": "République russe"
-     },
-     "sources": [
-      "cliopatria"
-     ],
-     "review": "source-checked"
-    },
-    {
-     "id": "sovjetryssland",
-     "name": {
-      "sv": "Sovjetryssland (RSFSR)",
-      "en": "Russian Soviet Federative Socialist Republic",
-      "de": "Russische Sozialistische Föderative Sowjetrepublik (RSFSR)",
-      "es": "República Socialista Federativa Soviética de Rusia (RSFSR)",
-      "fr": "République socialiste fédérative soviétique de Russie (RSFSR)"
-     },
-     "sources": [
-      "cliopatria"
-     ],
-     "review": "source-checked"
-    }
-   ],
-   "facts": {
-    "mapNote": {
-     "sv": "Cliopatria har Ryska republiken 1917–1919 och en post som heter Republics of the Soviet Union 1920–1921, som kartan visar som Sovjetryssland (RSFSR). Wikipedia: Ryska republiken proklamerades 14 september 1917; regeringen upplöstes 7 november 1917 och staten fanns de jure kvar till 25 januari 1918, då RSFSR proklamerades (sidan om RSFSR anger både 7 november 1917 och 25 januari 1918 som start). Cliopatria har Ryska republiken till 1919, längre än Wikipedias de jure-slut i januari 1918; Wikipedia säger att kontrollen de facto var omstridd, och kartan väljer inte sida i inbördeskriget. Ytan växlar mellan åren (22,2, 17,8 och 18,5 miljoner km² 1917–1919), Tjukotkas östra del, öster om datumlinjen, är tillagd ur Natural Earth (public domain), eftersom Cliopatrias polygon slutar vid 180°. Det är samma gräns som i dag och inte Cliopatrias. Andra stater i området (till exempel Ukrainska folkrepubliken och Armenien 1918–1919) finns inte på kartan än. Gränserna är Cliopatrias uppskattning.",
-     "en": "Cliopatria has the Russian Republic in 1917–1919 and an entry called Republics of the Soviet Union in 1920–1921, which the map shows as Soviet Russia (Russian SFSR). Wikipedia: the Russian Republic was proclaimed on 14 September 1917; the government was dissolved on 7 November 1917 and the state continued de jure until 25 January 1918, when the Russian SFSR was proclaimed (the page on the Russian SFSR gives both 7 November 1917 and 25 January 1918 as its start). Cliopatria has the Russian Republic until 1919, longer than Wikipedia’s de jure end in January 1918; Wikipedia says control de facto was contested, and the map does not take sides in the civil war. The area varies between the years (22.2, 17.8 and 18.5 million km² in 1917–1919), the eastern part of Chukotka, east of the date line, has been added from Natural Earth (public domain), because Cliopatria’s polygon ends at 180°. It follows today’s border and not Cliopatria’s. Other states in the area (for example the Ukrainian People’s Republic and Armenia in 1918–1919) are not on the map yet. The borders are Cliopatria’s estimate.",
-     "de": "Cliopatria führt die Russische Republik 1917–1919 und einen Eintrag namens Republics of the Soviet Union 1920–1921, den die Karte als Sowjetrussland (RSFSR) zeigt. Wikipedia: Die Russische Republik wurde am 14. September 1917 ausgerufen; die Regierung wurde am 7. November 1917 aufgelöst, und der Staat bestand de jure bis zum 25. Januar 1918 fort, als die RSFSR ausgerufen wurde (die Seite zur RSFSR nennt sowohl den 7. November 1917 als auch den 25. Januar 1918 als Beginn). Cliopatria führt die Russische Republik bis 1919, länger als das De-jure-Ende der Wikipedia im Januar 1918; die Wikipedia sagt, die Kontrolle de facto sei umstritten gewesen, und die Karte ergreift im Bürgerkrieg keine Partei. Die Fläche schwankt zwischen den Jahren (22,2, 17,8 und 18,5 Millionen km² 1917–1919), der östliche Teil Tschukotkas jenseits der Datumsgrenze wurde aus Natural Earth (gemeinfrei) ergänzt, weil das Polygon von Cliopatria bei 180° endet. Er folgt der heutigen Grenze und nicht der von Cliopatria. Andere Staaten in der Region (zum Beispiel die Ukrainische Volksrepublik und Armenien 1918–1919) sind noch nicht auf der Karte. Die Grenzen sind eine Schätzung von Cliopatria.",
-     "es": "Cliopatria tiene la República Rusa en 1917–1919 y una entrada llamada Republics of the Soviet Union en 1920–1921, que el mapa muestra como Rusia Soviética (RSFSR). Wikipedia: la República Rusa fue proclamada el 14 de septiembre de 1917; el Gobierno fue disuelto el 7 de noviembre de 1917 y el Estado continuó de iure hasta el 25 de enero de 1918, cuando se proclamó la RSFSR (la página de la RSFSR da tanto el 7 de noviembre de 1917 como el 25 de enero de 1918 como inicio). Cliopatria tiene la República Rusa hasta 1919, más tiempo que el final de iure de Wikipedia en enero de 1918; Wikipedia dice que el control de facto era discutido, y el mapa no toma partido en la guerra civil. La superficie varía entre los años (22,2, 17,8 y 18,5 millones de km² en 1917–1919), la parte oriental de Chukotka, al este de la línea de cambio de fecha, se ha añadido de Natural Earth (dominio público), porque el polígono de Cliopatria termina en 180°. Sigue la frontera actual y no la de Cliopatria. Otros Estados de la zona (por ejemplo la República Popular Ucraniana y Armenia en 1918–1919) todavía no están en el mapa. Las fronteras son una estimación de Cliopatria.",
-     "fr": "Cliopatria a la République russe en 1917–1919 et une entrée nommée Republics of the Soviet Union en 1920–1921, que la carte montre comme Russie soviétique (RSFSR). Wikipédia : la République russe fut proclamée le 14 septembre 1917 ; le gouvernement fut dissous le 7 novembre 1917 et l’État subsista de jure jusqu’au 25 janvier 1918, date de la proclamation de la RSFSR (la page de la RSFSR donne à la fois le 7 novembre 1917 et le 25 janvier 1918 comme début). Cliopatria a la République russe jusqu’en 1919, plus longtemps que la fin de jure de Wikipédia en janvier 1918 ; Wikipédia dit que le contrôle de facto était contesté, et la carte ne prend pas parti dans la guerre civile. La superficie varie selon les années (22,2, 17,8 et 18,5 millions de km² en 1917–1919), la partie orientale de la Tchoukotka, à l’est de la ligne de changement de date, a été ajoutée à partir de Natural Earth (domaine public), car le polygone de Cliopatria s’arrête à 180°. Elle suit la frontière actuelle et non celle de Cliopatria. D’autres États de la zone (par exemple la République populaire ukrainienne et l’Arménie en 1918–1919) ne sont pas encore sur la carte. Les frontières sont une estimation de Cliopatria."
-    },
-    "sources": [
-     "wp-russian-republic",
-     "wp-russian-sfsr",
-     "natural-earth-countries",
      "cliopatria"
     ],
     "review": "source-checked"
@@ -51142,6 +51522,66 @@
     },
     "sources": [
      "wp-azerbaijan-democratic-republic",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "ryssland-1917-1921",
+   "name": {
+    "sv": "Ryssland 1917–1921",
+    "en": "Russia 1917–1921",
+    "de": "Russland 1917–1921",
+    "es": "Rusia 1917–1921",
+    "fr": "Russie 1917–1921"
+   },
+   "color": "#b04a4a",
+   "from": 1917,
+   "to": 1921,
+   "file": "data/empires/ryssland-1917-1921.json",
+   "polities": [
+    {
+     "id": "ryska-republiken",
+     "name": {
+      "sv": "Ryska republiken",
+      "en": "Russian Republic",
+      "de": "Russische Republik",
+      "es": "República Rusa",
+      "fr": "République russe"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    },
+    {
+     "id": "sovjetryssland",
+     "name": {
+      "sv": "Sovjetryssland (RSFSR)",
+      "en": "Russian Soviet Federative Socialist Republic",
+      "de": "Russische Sozialistische Föderative Sowjetrepublik (RSFSR)",
+      "es": "República Socialista Federativa Soviética de Rusia (RSFSR)",
+      "fr": "République socialiste fédérative soviétique de Russie (RSFSR)"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Cliopatria har Ryska republiken 1917–1919 och en post som heter Republics of the Soviet Union 1920–1921, som kartan visar som Sovjetryssland (RSFSR). Wikipedia: Ryska republiken proklamerades 14 september 1917; regeringen upplöstes 7 november 1917 och staten fanns de jure kvar till 25 januari 1918, då RSFSR proklamerades (sidan om RSFSR anger både 7 november 1917 och 25 januari 1918 som start). Cliopatria har Ryska republiken till 1919, längre än Wikipedias de jure-slut i januari 1918; Wikipedia säger att kontrollen de facto var omstridd, och kartan väljer inte sida i inbördeskriget. Ytan växlar mellan åren (22,2, 17,8 och 18,5 miljoner km² 1917–1919), Tjukotkas östra del, öster om datumlinjen, är tillagd ur Natural Earth (public domain), eftersom Cliopatrias polygon slutar vid 180°. Det är samma gräns som i dag och inte Cliopatrias. Andra stater i området (till exempel Ukrainska folkrepubliken och Armenien 1918–1919) finns inte på kartan än. Gränserna är Cliopatrias uppskattning.",
+     "en": "Cliopatria has the Russian Republic in 1917–1919 and an entry called Republics of the Soviet Union in 1920–1921, which the map shows as Soviet Russia (Russian SFSR). Wikipedia: the Russian Republic was proclaimed on 14 September 1917; the government was dissolved on 7 November 1917 and the state continued de jure until 25 January 1918, when the Russian SFSR was proclaimed (the page on the Russian SFSR gives both 7 November 1917 and 25 January 1918 as its start). Cliopatria has the Russian Republic until 1919, longer than Wikipedia’s de jure end in January 1918; Wikipedia says control de facto was contested, and the map does not take sides in the civil war. The area varies between the years (22.2, 17.8 and 18.5 million km² in 1917–1919), the eastern part of Chukotka, east of the date line, has been added from Natural Earth (public domain), because Cliopatria’s polygon ends at 180°. It follows today’s border and not Cliopatria’s. Other states in the area (for example the Ukrainian People’s Republic and Armenia in 1918–1919) are not on the map yet. The borders are Cliopatria’s estimate.",
+     "de": "Cliopatria führt die Russische Republik 1917–1919 und einen Eintrag namens Republics of the Soviet Union 1920–1921, den die Karte als Sowjetrussland (RSFSR) zeigt. Wikipedia: Die Russische Republik wurde am 14. September 1917 ausgerufen; die Regierung wurde am 7. November 1917 aufgelöst, und der Staat bestand de jure bis zum 25. Januar 1918 fort, als die RSFSR ausgerufen wurde (die Seite zur RSFSR nennt sowohl den 7. November 1917 als auch den 25. Januar 1918 als Beginn). Cliopatria führt die Russische Republik bis 1919, länger als das De-jure-Ende der Wikipedia im Januar 1918; die Wikipedia sagt, die Kontrolle de facto sei umstritten gewesen, und die Karte ergreift im Bürgerkrieg keine Partei. Die Fläche schwankt zwischen den Jahren (22,2, 17,8 und 18,5 Millionen km² 1917–1919), der östliche Teil Tschukotkas jenseits der Datumsgrenze wurde aus Natural Earth (gemeinfrei) ergänzt, weil das Polygon von Cliopatria bei 180° endet. Er folgt der heutigen Grenze und nicht der von Cliopatria. Andere Staaten in der Region (zum Beispiel die Ukrainische Volksrepublik und Armenien 1918–1919) sind noch nicht auf der Karte. Die Grenzen sind eine Schätzung von Cliopatria.",
+     "es": "Cliopatria tiene la República Rusa en 1917–1919 y una entrada llamada Republics of the Soviet Union en 1920–1921, que el mapa muestra como Rusia Soviética (RSFSR). Wikipedia: la República Rusa fue proclamada el 14 de septiembre de 1917; el Gobierno fue disuelto el 7 de noviembre de 1917 y el Estado continuó de iure hasta el 25 de enero de 1918, cuando se proclamó la RSFSR (la página de la RSFSR da tanto el 7 de noviembre de 1917 como el 25 de enero de 1918 como inicio). Cliopatria tiene la República Rusa hasta 1919, más tiempo que el final de iure de Wikipedia en enero de 1918; Wikipedia dice que el control de facto era discutido, y el mapa no toma partido en la guerra civil. La superficie varía entre los años (22,2, 17,8 y 18,5 millones de km² en 1917–1919), la parte oriental de Chukotka, al este de la línea de cambio de fecha, se ha añadido de Natural Earth (dominio público), porque el polígono de Cliopatria termina en 180°. Sigue la frontera actual y no la de Cliopatria. Otros Estados de la zona (por ejemplo la República Popular Ucraniana y Armenia en 1918–1919) todavía no están en el mapa. Las fronteras son una estimación de Cliopatria.",
+     "fr": "Cliopatria a la République russe en 1917–1919 et une entrée nommée Republics of the Soviet Union en 1920–1921, que la carte montre comme Russie soviétique (RSFSR). Wikipédia : la République russe fut proclamée le 14 septembre 1917 ; le gouvernement fut dissous le 7 novembre 1917 et l’État subsista de jure jusqu’au 25 janvier 1918, date de la proclamation de la RSFSR (la page de la RSFSR donne à la fois le 7 novembre 1917 et le 25 janvier 1918 comme début). Cliopatria a la République russe jusqu’en 1919, plus longtemps que la fin de jure de Wikipédia en janvier 1918 ; Wikipédia dit que le contrôle de facto était contesté, et la carte ne prend pas parti dans la guerre civile. La superficie varie selon les années (22,2, 17,8 et 18,5 millions de km² en 1917–1919), la partie orientale de la Tchoukotka, à l’est de la ligne de changement de date, a été ajoutée à partir de Natural Earth (domaine public), car le polygone de Cliopatria s’arrête à 180°. Elle suit la frontière actuelle et non celle de Cliopatria. D’autres États de la zone (par exemple la République populaire ukrainienne et l’Arménie en 1918–1919) ne sont pas encore sur la carte. Les frontières sont une estimation de Cliopatria."
+    },
+    "sources": [
+     "wp-russian-republic",
+     "wp-russian-sfsr",
+     "natural-earth-countries",
      "cliopatria"
     ],
     "review": "source-checked"
