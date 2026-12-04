@@ -138,7 +138,9 @@ OVERRIDES = {'brittiska-imperiet': (0.3, 0.08, 0.08),
              # överlappar Purépecha med cirka 1 000 km² 1475–1520
              'aztekriket': (0.03, 0.02, 0.005), 'texcoco': (0.03, 0.02, 0.005),
              # Små stater ur Natural Earth (#722): nästan ingen förenkling, och alla öar behålls
-             **{g: (0.002, 0.02, 0) for g in SMALL_STATES}}
+             **{g: (0.002, 0.02, 0) for g in SMALL_STATES},
+             # Venedig (omgång 10, #1331): Istrien (cirka 60 km²) och öarna i lagunen tappas annars som för små delar
+             'republiken-venedig': (0.03, 0.02, 0)}
 
 # grupp: (svenskt namn, engelskt namn, [(Cliopatria-namn, id, svenskt namn, färg)])
 GROUPS = {
@@ -2110,7 +2112,7 @@ GROUPS = {
         ('Principality of Smolensk', 'furstendomet-smolensk', 'Furstendömet Smolensk', '#6a8ab0', {'en': 'Principality of Smolensk'}),
     ]),
     'republiken-venedig': ('Republiken Venedig', 'Republic of Venice', [
-        ('Republic of Venice', 'republiken-venedig', 'Republiken Venedig', '#c0504a', {'en': 'Republic of Venice'}),
+        ('Republic of Venice', 'republiken-venedig', 'Republiken Venedig', '#c0504a', {'en': 'Republic of Venice', 'label': [12.3, 45.5]}),
     ]),
     'kungariket-asturien': ('Kungariket Asturien', 'Kingdom of Asturias', [
         ('Kingdom of Asturias', 'kungariket-asturien', 'Kungariket Asturien', '#7a9a5a', {'en': 'Kingdom of Asturias'}),
@@ -3614,7 +3616,8 @@ def extend(by_name, ext):
 DECIMALS = {'israel': 2, 'palestina': 2, 'osttyskland': 2, 'vasttyskland': 2, 'tyskland': 2, 'nederlanderna': 2, 'polen': 2, 'fria-staden-danzig': 2, **{g: 3 for g in SMALL_STATES},
             'chimor': 2, 'purepecha': 2, 'inkariket': 2,  # #556
             'aztekriket': 2, 'texcoco': 2,  # #1443
-            'oyoriket': 2, 'ashantiriket': 2, 'gronland-koloni': 2, 'danska-indien': 3, 'danska-guldkusten': 3}  # #1388
+            'oyoriket': 2, 'ashantiriket': 2, 'gronland-koloni': 2, 'danska-indien': 3, 'danska-guldkusten': 3,
+            'republiken-venedig': 2}  # #1388; Venedig: omgång 10, #1331
 
 
 # Grupper vars avrundade gräns görs giltig med valid_rounded (make_valid), eftersom förenklingen och avrundningen annars ger
