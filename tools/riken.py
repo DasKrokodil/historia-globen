@@ -3770,6 +3770,8 @@ DECIMALS = {'israel': 2, 'palestina': 2, 'osttyskland': 2, 'vasttyskland': 2, 't
 MAKE_VALID = {'aragoniska-kronan', 'zayyaniderna', 'vandalriket'}  # zayyaniderna: ett litet hål 1519–1520, vandalriket: 490–522; degenererade vid avrundningen till 0,1 grad
 
 MAKE_VALID.add('republiken-venedig')  # små hål i lagunen blir degenererade vid avrundningen till 0,1 grad (omgång 10, #1331)
+OVERRIDES['sumer'] = (0.05, 0.02, 0.02)  # perioden 2100–2001 f.Kr. blev för stor över havet vid toleransen 0,2 (omgång 15, #1331)
+DECIMALS['sumer'] = 2
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
 # små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,
 # öst, nord) klipps havet bort efter förenklingen: allt som ligger längre än KUST_MARGINAL grader från land i Natural Earth 1:10m
