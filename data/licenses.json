@@ -7,6 +7,12 @@
   },
   "sourcesByLicense": [
     {
+      "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "nikolov-solnitsata-2016"
+      ]
+    },
+    {
       "license": "Bara länkad källa (Det Kongelige Bibliotek, licens inte läst)",
       "sourceIds": [
         "kb-guaman-poma"
@@ -274,7 +280,8 @@
         "commons-bild-vanuatu-blir-sjalvstandigt",
         "commons-bild-vinkallaren-i-areni-1",
         "cp-millan-rodrigo-sahel-2014",
-        "cramp-2014-mjolk"
+        "cramp-2014-mjolk",
+        "ia-warren-field-2013"
       ]
     },
     {
@@ -326,6 +333,7 @@
         "crevecoeur-2021-jebel-sahaba",
         "depaermentier-2026-hirs-polen",
         "dunbar-2017-oruanui",
+        "esurf-flimsskredet-2022",
         "eu-albanien-utvidgning",
         "eu-bosnien-grans-2026",
         "eu-konik-skolor",
@@ -407,6 +415,7 @@
         "piliciauskiene-2022-hastar-litauen",
         "pilo-2018-isfalt-norge",
         "pmc-abdullah-2021-perakmannen",
+        "pmc-betel-sulawesi-2026",
         "pmc-bigeum-8-2-ka",
         "pmc-boxleitner-2026-fergana",
         "pmc-bro-jorgensen-2025-gronlandssal",
@@ -422,6 +431,7 @@
         "pmc-gandini-2025-sahul",
         "pmc-garcia-rivero-2020-dehesilla",
         "pmc-garfinkel-2014-tel-tsaf",
+        "pmc-ghagha-2025",
         "pmc-ghalichi-2024-kaukasus",
         "pmc-gibaja-2024-marmotta",
         "pmc-goff-2017-aitape",
@@ -433,12 +443,14 @@
         "pmc-khvalynsk-gravfaltet",
         "pmc-kim-park-millet-rice-2020",
         "pmc-kohler-2017-abony",
+        "pmc-lepenski-vir-ams-2018",
         "pmc-maize-maya-droughts-2022",
         "pmc-maloney-2022-liang-tebo",
         "pmc-mannermaa-oleni-ostrov-2021",
         "pmc-matskorpor-vaxter",
         "pmc-michalec-2025-gobi",
         "pmc-moon-2026-imdang",
+        "pmc-nahal-hemar-2016",
         "pmc-naltjik-2024",
         "pmc-ngoepe-2023-victoriasjon",
         "pmc-oshea-2021-huron",
@@ -2250,6 +2262,8 @@
         "wp-flat-earth-myth",
         "wp-flemish-beguinages",
         "wp-flemish-movement",
+        "wp-flims",
+        "wp-flimsskredet",
         "wp-florence-cathedral",
         "wp-florentine-codex",
         "wp-florin",
@@ -2558,6 +2572,7 @@
         "wp-history-of-tonga",
         "wp-history-of-tuberculosis",
         "wp-history-of-vanuatu",
+        "wp-hjul-och-axel",
         "wp-hlboke",
         "wp-hlobane",
         "wp-hmt-empire-windrush",
@@ -3016,6 +3031,7 @@
         "wp-leith-links",
         "wp-lendbreen",
         "wp-lenggong",
+        "wp-lepenski-vir",
         "wp-let-them-eat-cake",
         "wp-letters-of-gediminas",
         "wp-lety-concentration-camp",
@@ -3051,6 +3067,8 @@
         "wp-liverpool-and-manchester-railway",
         "wp-livonian-coast",
         "wp-livonians",
+        "wp-ljubljanahjulet",
+        "wp-ljubljanska-barje",
         "wp-llanos-de-moxos-archaeology",
         "wp-lodz-ghetto",
         "wp-lonar-lake",
@@ -3291,6 +3309,7 @@
         "wp-nag-hammadi-library",
         "wp-nagapattinam",
         "wp-nagasaki",
+        "wp-nahal-hemar",
         "wp-naigani",
         "wp-nain-singh-rawat",
         "wp-naksa",
@@ -3407,6 +3426,7 @@
         "wp-occupation-of-the-rhineland",
         "wp-occupation-of-the-ruhr",
         "wp-october-revolution",
+        "wp-odai-yamamoto",
         "wp-oder-neisse-line",
         "wp-ogham",
         "wp-ohalo-ii",
@@ -3564,6 +3584,7 @@
         "wp-plimpton-322",
         "wp-plus-ultra",
         "wp-pnyx",
+        "wp-podpec-brezovica",
         "wp-poland-piast-dynasty",
         "wp-poland-russia-border",
         "wp-polish-lithuanian-commonwealth",
@@ -3983,6 +4004,7 @@
         "wp-sokoto-caliphate",
         "wp-solar-eclipse-1868",
         "wp-solidarity-trade-union",
+        "wp-solnitsata",
         "wp-solomonic-dynasty",
         "wp-solvay-conference",
         "wp-somme-1916",
@@ -4656,6 +4678,7 @@
         "wp-war-in-donbas",
         "wp-wari-empire",
         "wp-wari-site",
+        "wp-warren-field",
         "wp-wars-diadochi",
         "wp-wars-of-alexander",
         "wp-warsaw-confederation",
