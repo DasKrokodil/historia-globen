@@ -6567,6 +6567,15 @@
     {"id": "wp-later-zhou", "title": "Later Zhou – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Later_Zhou", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "wd-jin-later-tang-precursor", "title": "Jin (Q6201794) – Wikidata", "url": "https://www.wikidata.org/wiki/Q6201794", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wp-ray-iran", "title": "Ray, Iran – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Ray,_Iran", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
-    {"id": "wp-karakum-desert", "title": "Karakum Desert – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Karakum_Desert", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
+    {"id": "wp-karakum-desert", "title": "Karakum Desert – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Karakum_Desert", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wd-q830054", "title": "Wikidata: Saint Sophia Cathedral", "url": "https://www.wikidata.org/wiki/Q830054", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-q242711", "title": "Wikidata: Kyiv Pechersk Lavra", "url": "https://www.wikidata.org/wiki/Q242711", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-q43681674", "title": "Wikidata: Ostroh Academy", "url": "https://www.wikidata.org/wiki/Q43681674", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-q80207", "title": "Wikidata: Lviv University", "url": "https://www.wikidata.org/wiki/Q80207", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-q1458695", "title": "Wikidata: National University of Kharkiv", "url": "https://www.wikidata.org/wiki/Q1458695", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-q85449", "title": "Wikidata: Igor Sikorsky Kyiv Polytechnic Institute", "url": "https://www.wikidata.org/wiki/Q85449", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-q708096", "title": "Wikidata: Askania-Nova", "url": "https://www.wikidata.org/wiki/Q708096", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-q215871", "title": "Wikidata: Kyiv Metro", "url": "https://www.wikidata.org/wiki/Q215871", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-q10151", "title": "Wikidata: Eurovision Song Contest 2005", "url": "https://www.wikidata.org/wiki/Q10151", "license": "CC0", "checked": "2026-12-04"}
   ]
 }
