@@ -274,6 +274,9 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Regentskapet Alger | Regency of Algiers | Regentschaft Algier | Regencia de Argel | Régence d’Alger | 2026-12-02: Cliopatria/WD Q3045696 |
 | Bamanariket (Ségou) | Ségou Empire | Bamana-Reich (Ségou) | Imperio bambara (Ségou) | Empire bambara (Ségou) | 2026-12-02: Cliopatria/WD Q762084; de också Bambara-Reich, fr också Empire bambara de Ségou (inte kontrollerat) |
 | Massinariket (Hamdullahi) | Massina Empire | Massina-Reich (Hamdullahi) | Imperio de Masina (Hamdullahi) | Empire du Macina (Hamdullahi) | 2026-12-02: Cliopatria/WD Q635394; de också Macina-Reich |
+| Jagellonska ätten | Jagiellonian dynasty | Jagiellonen | Dinastía Jagellón | Maison Jagellon | 2026-12-04: Cliopatrias House of Jagiellon 1450–1571 (Polen–Litauen), WD Q194355 (dynastin, unionen saknar id); etiketterna är Wikidatas, granskade av sprak-xx |
+| Polsk-litauiska samväldet | Polish–Lithuanian Commonwealth | Polen-Litauen | República de las Dos Naciones | République des Deux Nations | 2026-12-04: WD Q172107; es kan också heta Mancomunidad de Polonia-Lituania (inte kontrollerat mot es.wikipedia) |
+| Peru-bolivianska konfederationen | Peru–Bolivian Confederation | Peruanisch-Bolivianische Konföderation | Confederación Perú-Boliviana | Confédération péruvio-bolivienne | 2026-12-04: WD Q899706 |
 | Majeerteensultanatet | Majeerteen Sultanate | Sultanat der Majeerteen | Sultanato de Majeerteen | Sultanat des Majeerteen | 2026-12-02: Cliopatria/WD Q2257830 |
 | Krimkhanatet | Crimean Khanate | Krim-Khanat | Kanato de Crimea | Khanat de Crimée | 2026-12-02: Cliopatria/WD Q160440; namn granskade av sprak-xx |
 | Första Toungooriket | First Toungoo Empire | Erstes Toungoo-Reich | Primer Imperio Toungoo | Premier Empire Toungoo | 2026-12-02: Cliopatria; fr och de inte jämförda med fr/de-Wikipedia |

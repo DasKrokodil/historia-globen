@@ -1930,6 +1930,21 @@ GROUPS = {
     'saadi-sultanatet': ('Saadiska sultanatet', 'Saadi Sultanate', [
         ('Saadi Sultanate', 'saadi-sultanatet', 'Saadiska sultanatet', '#6a9a5a', {'en': 'Saadi Sultanate', 'wikidata': 'Q1136188'}),
     ]),
+    # Omgång 2 av Riken (#1714, #1388, 2026-12-04): Polen–Litauen 1450–1793 och Peru-bolivianska konfederationen. Cliopatria
+    # ritar unionen 1450–1571 som `House of Jagiellon` (Wikidata Q194355, den jagellonska ätten; namnet är Wikidatas etikett,
+    # eftersom Cliopatria anger det id:t för posten) och 1572–1793 som `Polish-Lithuanian Commonwealth`. Polen och Litauen har egna delar
+    # till och med 1449 (kungariket-polen, storfurstendomet-litauen).
+    'jagellonska-atten': ('Jagellonska ätten', 'Jagiellonian dynasty', [
+        ('House of Jagiellon', 'jagellonska-atten', 'Jagellonska ätten', '#b0507a', {'en': 'Jagiellonian dynasty'}),
+    ]),
+    'polsk-litauiska-samvaldet': ('Polsk-litauiska samväldet', 'Polish–Lithuanian Commonwealth', [
+        ('Polish-Lithuanian Commonwealth', 'polsk-litauiska-samvaldet', 'Polsk-litauiska samväldet', '#c06a8a',
+         {'en': 'Polish–Lithuanian Commonwealth'}),
+    ]),
+    'peru-bolivianska-konfederationen': ('Peru-bolivianska konfederationen', 'Peru–Bolivian Confederation', [
+        ('Peru-Bolivian Confederation', 'peru-bolivianska-konfederationen', 'Peru-bolivianska konfederationen', '#a0704a',
+         {'en': 'Peru–Bolivian Confederation'}),
+    ]),
     # Omgång 3 (#1331, 2026-12-02). Små nogajhorden är Cliopatrias Small Horde 1564–1737 (Wikipedia: Lesser Nogai Horde,
     # utbruten omkring 1557); Cliopatrias Wikidata-id för den är Nogajhordens (Q631210), så inget id anges här.
     # Regentskapet Alger visas bara till 1829: Wikipedia anger 1516–1830, och Cliopatrias poster 1830–1845 följer den
