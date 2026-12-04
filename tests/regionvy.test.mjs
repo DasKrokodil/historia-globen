@@ -98,6 +98,18 @@ test('den fria ytan väljer den remsa som ger platsen störst skala', () => {
   assert.deepEqual(freeArea(view, [null, { x0: 1200, y0: 0, x1: 1300, y1: 10 }]), { x: 0, y: 0, w: 1000, h: 600 });
 });
 
+test('Sverige på dator (#2781): ytan mellan regionrutan och zoomknapparna väljs, inte en smal remsa vänster om fokusraden', () => {
+  // Mått från platsens karta för Sverige i 1280 × 800 med kortet öppet: kort, fokusrad, regionvyns ruta och zoomknappar (kartans pixlar)
+  const view = { w: 1280, h: 537 };
+  const rects = [{ x0: 870, y0: 0, x1: 1264, y1: 478 }, { x0: 252, y0: 486, x1: 1028, y1: 535 }, { x0: 16, y0: 16, x1: 296, y1: 200 }, { x0: 792, y0: 12, x1: 858, y1: 190 }];
+  const shape = regionSize({ west: 11, east: 24.2, south: 55.3, north: 69.1 });
+  // Den giriga vägen tog först remsan vänster om fokusraden (252 px bred, poäng 39 mot 35) och blev kvar med 252 × 337 px
+  assert.deepEqual(freeArea(view, rects, shape), { x: 296, y: 0, w: 496, h: 486 });
+  // Utan form är det fortfarande den giriga ytan (störst yta först)
+  const greedy = freeArea(view, rects);
+  assert.ok(greedy.w > 0 && greedy.h > 0);
+});
+
 test('platsens lager ritas i regionvyns skarpa karta, och bara lager som anmäler region', () => {
   const registry = new LayerRegistry();
   const calls = [];
