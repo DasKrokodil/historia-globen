@@ -306,6 +306,18 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Sultanatet Jambi | Jambi Sultanate | Sultanat von Jambi | Sultanato de Jambi | Sultanat de Jambi | 2026-12-04: Cliopatria/WD Q1679856; granskade av sprak-xx |
 | Sultanatet Maguindanao | Sultanate of Maguindanao | Sultanat von Maguindanao | Sultanato de Maguindánao | Sultanat de Maguindanao | 2026-12-04: Cliopatria/WD Q248572; granskade av sprak-xx |
 | Kungariket Thonburi | Thonburi Kingdom | Königreich Thonburi | Reino de Thonburi | Royaume de Thonburi | 2026-12-04: Cliopatria/WD Q1115291; granskade av sprak-xx |
+| Oghuzer | Oghuz Turks | Oghusen | Oguz | Oghouzes | 2026-12-04: Cliopatria/WD Q494462; granskade av sprak-xx |
+| Buyider | Buyid dynasty | Buyiden | Dinastía búyida | Bouyides | 2026-12-04: Cliopatria/WD Q273874; granskade av sprak-xx |
+| Heianperiodens Japan | Heian Japan | Japan in der Heian-Zeit | Japón en el período Heian | Japon de l’époque de Heian | 2026-12-04: Cliopatria/WD Q193292; granskade av sprak-xx |
+| Habbaridynastin | Habbari dynasty | Habbaridynastie | Dinastía Habbari | Dynastie des Hibbârîdes | 2026-12-04: Cliopatria/WD Q5636647; granskade av sprak-xx |
+| Kungariket Hadramawt | Kingdom of Hadhramaut | Königreich Hadramaut | Reino de Hadramaut | Royaume d’Hadramaout | 2026-12-04: Cliopatria/WD Q369778; granskade av sprak-xx |
+| Anuradhapurska kungariket | Anuradhapura Kingdom | Königreich Anuradhapura | Reino de Anuradhapura | Royaume d’Anuradhapura | 2026-12-04: Cliopatria/WD Q1965597; granskade av sprak-xx |
+| Turk Shahi | Turk Shahi | Turk-Schahi | Shahis turcos | Turcs shahis | 2026-12-04: Cliopatria/WD Q39047075; granskade av sprak-xx |
+| Indosasaniderna | Kushano-Sasanian Kingdom | Indo-Sassanidisches Königreich | Reino kushano-sasánida | Indo-Sassanides | 2026-12-04: Cliopatria/WD Q1661685; granskade av sprak-xx |
+| Medeltida Vietnam | Medieval Vietnam | Mittelalterliches Vietnam | Vietnam medieval | Vietnam médiéval | 2026-12-04: Cliopatria/WD Q703919/Q10841085/Q430309; granskade av sprak-xx |
+| Ngô-dynastin | Ngô dynasty | Ngô-Dynastie | Dinastía Ngô | Dynastie Ngô | 2026-12-04: Cliopatria/WD, se Medeltida Vietnam; granskade av sprak-xx |
+| Đại Cồ Việt | Đại Cồ Việt | Đại Cồ Việt | Đại Cồ Việt | Đại Cồ Việt | 2026-12-04: Cliopatria/WD, se Medeltida Vietnam; granskade av sprak-xx |
+| Đại Việt | Đại Việt | Đại Việt | Đại Việt | Đại Việt | 2026-12-04: Cliopatria/WD, se Medeltida Vietnam; granskade av sprak-xx |
 | Mediska riket | Median Kingdom | Medisches Reich | Reino de Media | Royaume mède | 2026-12-04: Cliopatria/WD Q1183338; granskade av sprak-xx |
 | Skythien | Scythia | Skythien | Escitia | Scythie | 2026-12-04: Cliopatria/WD Q131802; granskade av sprak-xx |
 | Yuezhi | Yuezhi | Yuezhi | Yuezhi | Yuezhi | 2026-12-04: Cliopatria/WD Q467985; granskade av sprak-xx |
