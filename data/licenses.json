@@ -5577,6 +5577,12 @@
       ]
     },
     {
+      "license": "Offentlig handling; länkad som källa, text kopieras inte",
+      "sourceIds": [
+        "prop-1954-60-sjukforsakring"
+      ]
+    },
+    {
       "license": "PNAS-licens (öppen via PMC, ingen CC-licens bekräftad; bara länkad, ingen text kopierad)",
       "sourceIds": [
         "pmc-braun-2019-ledi-geraru"
