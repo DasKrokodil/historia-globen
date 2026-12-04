@@ -1215,6 +1215,7 @@
   "sources.moonMap": "Die Karte in der Mondansicht",
   "space.eventWhen": "Das Ereignis: {when}",
   "jump.onThisDay": "Heute in der Geschichte – {date}: {count} Ereignisse",
+  "jump.onThisDay.one": "Heute in der Geschichte – {date}: 1 Ereignis",
   "news.title": "Neu auf der Seite",
   "time.followPlaceMap": "Folgt {name} · zeigt Ereignisse, die bis {year} begonnen haben"
 }
