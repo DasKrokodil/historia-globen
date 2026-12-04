@@ -2175,7 +2175,7 @@ GROUPS = {
         ('Principality of Hungary', 'furstendomet-ungern', 'Furstendömet Ungern', '#5a9a7a', {'en': 'Principality of Hungary', 'wikidata': 'Q2899771'}),
     ]),
     'kungariket-arles': ('Kungariket Arles', 'Kingdom of Arles', [
-        ('Kingdom of Arles', 'kungariket-arles', 'Kungariket Arles', '#9a7ab0', {'en': 'Kingdom of Arles', 'wikidata': 'Q3271735'}),
+        ('Kingdom of Arles', 'kungariket-arles', 'Kungariket Arles', '#9a7ab0', {'en': 'Kingdom of Arles', 'wikidata': 'Q3271735', 'years': (936, 1033)}),
     ]),
     'hertigdomet-sandomierz': ('Hertigdömet Sandomierz', 'Duchy of Sandomierz', [
         ('Duchy of Sandomierz', 'hertigdomet-sandomierz', 'Hertigdömet Sandomierz', '#b06a7a', {'en': 'Duchy of Sandomierz', 'wikidata': 'Q16933165'}),

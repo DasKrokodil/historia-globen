@@ -51983,7 +51983,7 @@
    },
    "color": "#9a7ab0",
    "from": 936,
-   "to": 1384,
+   "to": 1033,
    "file": "data/empires/kungariket-arles.json",
    "polities": [
     {
@@ -52003,11 +52003,11 @@
    ],
    "facts": {
     "mapNote": {
-     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar kungariket 936–1384, med en yta på cirka 117 000 km² till 1033 och cirka 18 000–21 000 km² från 1034; ytan är alltså mycket mindre i Cliopatria från 1034 (orsaken anges inte i källan). Wikidata anger 933–1378, så Cliopatria börjar tre år senare och slutar sex år senare.",
-     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 936–1384, with an area of about 117,000 km² to 1033 and about 18,000–21,000 km² from 1034; the area is thus much smaller in Cliopatria from 1034 (the source gives no reason). Wikidata gives 933–1378, so Cliopatria starts three years later and ends six years later.",
-     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich 936–1384, mit einer Fläche von etwa 117.000 km² bis 1033 und etwa 18.000–21.000 km² ab 1034; die Fläche ist in Cliopatria ab 1034 also viel kleiner (die Quelle nennt keinen Grund). Wikidata nennt 933–1378, Cliopatria beginnt also drei Jahre später und endet sechs Jahre später.",
-     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 936–1384, con una superficie de unos 117 000 km² hasta 1033 y de unos 18 000–21 000 km² desde 1034; la superficie es, pues, mucho menor en Cliopatria desde 1034 (la fuente no indica el motivo). Wikidata indica 933–1378, así que Cliopatria empieza tres años después y termina seis años después.",
-     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 936–1384, avec une surface d’environ 117 000 km² jusqu’en 1033 et d’environ 18 000–21 000 km² à partir de 1034 ; la surface est donc beaucoup plus petite dans Cliopatria à partir de 1034 (la source n’en donne pas la raison). Wikidata indique 933–1378 ; Cliopatria commence donc trois ans plus tard et s’arrête six ans plus tard."
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar kungariket 936–1033, med en yta på cirka 117 000 km². Cliopatria har posten till 1384, men från 1034 ritar den bara cirka 18 000–21 000 km² mellan 3,6 och 5,6° ö och 46,1–48,0° n, ett område som enligt koordinaterna ligger i dagens Bourgogne och inte i rikets Rhônedal, så kartan stannar vid 1033. Wikidata anger 933–1378, så Cliopatria börjar tre år senare och kartan slutar 345 år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 936–1033, with an area of about 117,000 km². Cliopatria has the entry until 1384, but from 1034 it draws only about 18,000–21,000 km² between 3.6° and 5.6° E and 46.1–48.0° N, an area that by its coordinates lies in present-day Burgundy and not in the kingdom’s Rhône valley, so the map stops at 1033. Wikidata gives 933–1378, so Cliopatria starts three years later and the map ends 345 years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich 936–1033, mit einer Fläche von etwa 117.000 km². Cliopatria führt den Eintrag bis 1384, zeichnet ab 1034 aber nur etwa 18.000–21.000 km² zwischen 3,6° und 5,6° Ost und 46,1–48,0° Nord, ein Gebiet, das nach seinen Koordinaten im heutigen Burgund und nicht im Rhonetal des Reichs liegt, daher endet die Karte 1033. Wikidata nennt 933–1378, Cliopatria beginnt also drei Jahre später und die Karte endet 345 Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 936–1033, con una superficie de unos 117 000 km². Cliopatria tiene la entrada hasta 1384, pero desde 1034 solo dibuja unos 18 000–21 000 km² entre 3,6° y 5,6° E y 46,1–48,0° N, una zona que por sus coordenadas está en la actual Borgoña y no en el valle del Ródano del reino, así que el mapa termina en 1033. Wikidata indica 933–1378, así que Cliopatria empieza tres años después y el mapa termina 345 años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 936–1033, avec une surface d’environ 117 000 km². Cliopatria a l’entrée jusqu’en 1384, mais à partir de 1034 elle ne dessine qu’environ 18 000–21 000 km² entre 3,6° et 5,6° E et 46,1–48,0° N, une zone qui, d’après ses coordonnées, se trouve dans la Bourgogne actuelle et non dans la vallée du Rhône du royaume ; la carte s’arrête donc en 1033. Wikidata indique 933–1378 ; Cliopatria commence donc trois ans plus tard et la carte s’arrête 345 ans plus tôt."
     },
     "sources": [
      "cliopatria",
