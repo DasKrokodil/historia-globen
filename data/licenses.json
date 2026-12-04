@@ -782,13 +782,8 @@
     {
       "license": "CC BY-SA 3.0 IGO (beskrivning, bara länkad)",
       "sourceIds": [
-        "unesco-bamiyan",
-        "unesco-joya-de-ceren",
         "unesco-meteora",
         "unesco-mostar",
-        "unesco-quanzhou",
-        "unesco-samarkand",
-        "unesco-sigiriya",
         "unesco-stecci",
         "unesco-visegrad",
         "unesco-vjetrenica"
@@ -2913,7 +2908,6 @@
         "wp-lake-ladoga",
         "wp-lake-maninjau",
         "wp-lake-mungo",
-        "wp-lake-naivasha",
         "wp-lake-rotoiti",
         "wp-lake-rotoma",
         "wp-lake-turkana",
@@ -3125,7 +3119,6 @@
         "wp-mbanza-kongo",
         "wp-meankieli",
         "wp-medellin-1968",
-        "wp-medieval-warm-period",
         "wp-medracen",
         "wp-meerut",
         "wp-meerut-mutiny",
@@ -4349,7 +4342,6 @@
         "wp-territory-of-western-samoa",
         "wp-test-cricket",
         "wp-tet-offensive",
-        "wp-tetracycline-antibiotics",
         "wp-tetzcoco",
         "wp-tevfik-esenc",
         "wp-texas-declaration",
@@ -6836,15 +6828,10 @@
     {
       "license": "© (bara länkad faktakälla)",
       "sourceIds": [
-        "bassett-1980-tetracycline",
-        "hather-kirch-1991-mangaia",
         "mactutor-brahmagupta",
-        "mckillop-2005-salt",
-        "nelson-2010-tetracycline",
         "to-visegrad-bron",
         "unesco-stecci-orter",
-        "unesco-stolac-forslag",
-        "verschuren-2000-naivasha"
+        "unesco-stolac-forslag"
       ]
     },
     {
