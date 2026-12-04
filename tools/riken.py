@@ -2251,6 +2251,35 @@ GROUPS = {
     'kungariket-neapel': ('Kungariket Neapel', 'Kingdom of Naples', [
         ('Kingdom of Naples', 'kungariket-neapel', 'Kungariket Neapel', '#c0705a', {'en': 'Kingdom of Naples', 'wikidata': 'Q173065'}),
     ]),
+    # Omgång 14 (#1331): svaga årtal 800, 700 och 400 f.Kr. (kinesiska staterna, Magadha, Egypten, Thrakien). Cliopatrias Wikidata-id för
+    # Jin, Wu, Qi, Yue, Wei och Zhao pekar på senare stater med samma namn (till exempel Cao Wei), så id:na här är Wikipedias poster för de gamla staterna.
+    'shaishunaga-dynastin': ('Shaishunaga-dynastin', 'Shaishunaga dynasty', [
+        ('Magadha - Shaishunaga dynasty', 'shaishunaga-dynastin', 'Shaishunaga-dynastin', '#8a9a5a', {'en': 'Shaishunaga dynasty', 'wikidata': 'Q972165'}),
+    ]),
+    'staten-jin': ('Staten Jin', 'Jin (state)', [
+        ('Jin', 'staten-jin', 'Staten Jin', '#b0705a', {'en': 'Jin (state)', 'wikidata': 'Q912043'}),
+    ]),
+    'staten-wu': ('Staten Wu', 'Wu (state)', [
+        ('Wu', 'staten-wu', 'Staten Wu', '#5a8aa0', {'en': 'Wu (state)', 'wikidata': 'Q912068'}),
+    ]),
+    'staten-qi': ('Staten Qi', 'Qi (state)', [
+        ('Qi', 'staten-qi', 'Staten Qi', '#a09a5a', {'en': 'Qi (state)', 'wikidata': 'Q837855'}),
+    ]),
+    'staten-yue': ('Staten Yue', 'Yue (state)', [
+        ('Yue', 'staten-yue', 'Staten Yue', '#5aa08a', {'en': 'Yue (state)', 'wikidata': 'Q1137403'}),
+    ]),
+    'staten-wei': ('Staten Wei', 'Wei (state)', [
+        ('Wei', 'staten-wei', 'Staten Wei', '#9a6a9a', {'en': 'Wei (state)', 'wikidata': 'Q912052'}),
+    ]),
+    'staten-zhao': ('Staten Zhao', 'Zhao (state)', [
+        ('Zhao', 'staten-zhao', 'Staten Zhao', '#a0805a', {'en': 'Zhao (state)', 'wikidata': 'Q197430'}),
+    ]),
+    'tjugoandra-dynastin': ('Egyptens tjugoandra dynasti', 'Twenty-second Dynasty of Egypt', [
+        ('Twenty-second Dynasty of Egypt', 'tjugoandra-dynastin', 'Egyptens tjugoandra dynasti', '#3a9aa0', {'en': 'Twenty-second Dynasty of Egypt', 'wikidata': 'Q737629'}),
+    ]),
+    'odrysiska-riket': ('Odrysiska riket', 'Odrysian Kingdom', [
+        ('Odrysian Kingdom', 'odrysiska-riket', 'Odrysiska riket', '#8a5a5a', {'en': 'Odrysian Kingdom', 'wikidata': 'Q870517'}),
+    ]),
     'wattasiddynastin': ('Wattasiddynastin', 'Wattasid dynasty', [
         ('Wattasid dynasty', 'wattasiddynastin', 'Wattasiddynastin', '#9a8a4a', {'en': 'Wattasid dynasty', 'wikidata': 'Q970799'}),
     ]),
@@ -3747,6 +3776,7 @@ DECIMALS = {'israel': 2, 'palestina': 2, 'osttyskland': 2, 'vasttyskland': 2, 't
 MAKE_VALID = {'aragoniska-kronan', 'zayyaniderna', 'vandalriket'}  # zayyaniderna: ett litet hål 1519–1520, vandalriket: 490–522; degenererade vid avrundningen till 0,1 grad
 
 MAKE_VALID.add('republiken-venedig')  # små hål i lagunen blir degenererade vid avrundningen till 0,1 grad (omgång 10, #1331)
+MAKE_VALID.add('staten-zhao')  # två perioder blir ogiltiga vid avrundningen till 0,1 grad (omgång 14, #1331)
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
 # små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,
 # öst, nord) klipps havet bort efter förenklingen: allt som ligger längre än KUST_MARGINAL grader från land i Natural Earth 1:10m
