@@ -6137,6 +6137,8 @@
     {"id": "wd-south-african-republic", "title": "South African Republic (Q550374) – Wikidata", "url": "https://www.wikidata.org/wiki/Q550374", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-orange-free-state", "title": "Orange Free State (Q218023) – Wikidata", "url": "https://www.wikidata.org/wiki/Q218023", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-maya-civilization", "title": "Maya civilization (Q28567) – Wikidata", "url": "https://www.wikidata.org/wiki/Q28567", "license": "CC0", "checked": "2026-12-04"},
-    {"id": "wd-zapotec-civilization", "title": "Zapotec (Q844750) – Wikidata", "url": "https://www.wikidata.org/wiki/Q844750", "license": "CC0", "checked": "2026-12-04"}
+    {"id": "wd-zapotec-civilization", "title": "Zapotec (Q844750) – Wikidata", "url": "https://www.wikidata.org/wiki/Q844750", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wp-sv-arbetarnas-bildningsforbund-sverige", "title": "Arbetarnas bildningsförbund (Sverige) – Wikipedia", "url": "https://sv.wikipedia.org/wiki/Arbetarnas_bildningsf%C3%B6rbund_(Sverige)", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-sv-brunnsviks-folkhogskola", "title": "Brunnsviks folkhögskola – Wikipedia (koordinater)", "url": "https://sv.wikipedia.org/wiki/Brunnsviks_folkh%C3%B6gskola", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
   ]
 }
