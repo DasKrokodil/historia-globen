@@ -49840,6 +49840,374 @@
    }
   },
   {
+   "id": "sultanatet-johor",
+   "name": {
+    "sv": "Sultanatet Johor",
+    "en": "Johor Sultanate",
+    "de": "Sultanat von Johor",
+    "es": "Sultanato de Johor",
+    "fr": "Sultanat de Johor"
+   },
+   "color": "#6a9a8a",
+   "from": 1529,
+   "to": 1884,
+   "file": "data/empires/sultanatet-johor.json",
+   "polities": [
+    {
+     "id": "sultanatet-johor",
+     "name": {
+      "sv": "Sultanatet Johor",
+      "en": "Johor Sultanate",
+      "de": "Sultanat von Johor",
+      "es": "Sultanato de Johor",
+      "fr": "Sultanat de Johor"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning och slutar 1884. Wikidata anger sultanatet 1528–1946, så kartan visar bara tiden fram till 1884.",
+     "en": "The border is Cliopatria’s estimate and ends in 1884. Wikidata gives the sultanate as 1528–1946, so the map shows only the time up to 1884.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria und endet 1884. Wikidata nennt das Sultanat 1528–1946, die Karte zeigt also nur die Zeit bis 1884.",
+     "es": "La frontera es una estimación de Cliopatria y termina en 1884. Wikidata indica el sultanato en 1528–1946, por lo que el mapa muestra solo el período hasta 1884.",
+     "fr": "La frontière est une estimation de Cliopatria et s’arrête en 1884. Wikidata indique le sultanat pour 1528–1946, la carte ne montre donc que la période jusqu’en 1884."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-johor-sultanate"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sultanatet-aceh",
+   "name": {
+    "sv": "Sultanatet Aceh",
+    "en": "Aceh Sultanate",
+    "de": "Sultanat von Aceh",
+    "es": "Sultanato de Aceh",
+    "fr": "Sultanat d’Aceh"
+   },
+   "color": "#8a6a9a",
+   "from": 1516,
+   "to": 1903,
+   "file": "data/empires/sultanatet-aceh.json",
+   "polities": [
+    {
+     "id": "sultanatet-aceh",
+     "name": {
+      "sv": "Sultanatet Aceh",
+      "en": "Aceh Sultanate",
+      "de": "Sultanat von Aceh",
+      "es": "Sultanato de Aceh",
+      "fr": "Sultanat d’Aceh"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar sultanatet 1516–1903; Wikidata anger bildandet som 1496 och upplösningen som 1903. Ytan växer till cirka 127 000 km² 1626–1639 och är sedan cirka 42 000 km² från 1640; hoppet är kartdatans modellering.",
+     "en": "The border is Cliopatria’s estimate. The map shows the sultanate for 1516–1903; Wikidata gives the founding as 1496 and the dissolution as 1903. The area grows to about 127,000 km² in 1626–1639 and is then about 42,000 km² from 1640; the jump is the map data’s modelling.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Sultanat 1516–1903; Wikidata nennt die Gründung 1496 und die Auflösung 1903. Die Fläche wächst 1626–1639 auf etwa 127 000 km² und beträgt ab 1640 etwa 42 000 km²; der Sprung ist die Modellierung der Kartendaten.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el sultanato en 1516–1903; Wikidata da la fundación en 1496 y la disolución en 1903. La superficie crece hasta unos 127 000 km² en 1626–1639 y luego es de unos 42 000 km² desde 1640; el salto es el modelado de los datos del mapa.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le sultanat en 1516–1903 ; Wikidata donne la fondation en 1496 et la dissolution en 1903. La surface atteint environ 127 000 km² en 1626–1639, puis environ 42 000 km² à partir de 1640 ; ce bond est la modélisation des données de la carte."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-aceh-sultanate"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sultanatet-banten",
+   "name": {
+    "sv": "Sultanatet Banten",
+    "en": "Banten Sultanate",
+    "de": "Sultanat von Banten",
+    "es": "Sultanato de Banten",
+    "fr": "Sultanat de Banten"
+   },
+   "color": "#9a8a6a",
+   "from": 1529,
+   "to": 1808,
+   "file": "data/empires/sultanatet-banten.json",
+   "polities": [
+    {
+     "id": "sultanatet-banten",
+     "name": {
+      "sv": "Sultanatet Banten",
+      "en": "Banten Sultanate",
+      "de": "Sultanat von Banten",
+      "es": "Sultanato de Banten",
+      "fr": "Sultanat de Banten"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ]
+  },
+  {
+   "id": "sultanatet-malacka",
+   "name": {
+    "sv": "Sultanatet Malacka",
+    "en": "Malacca Sultanate",
+    "de": "Sultanat von Malakka",
+    "es": "Sultanato de Malaca",
+    "fr": "Sultanat de Malacca"
+   },
+   "color": "#5a8aa0",
+   "from": 1459,
+   "to": 1511,
+   "file": "data/empires/sultanatet-malacka.json",
+   "polities": [
+    {
+     "id": "sultanatet-malacka",
+     "name": {
+      "sv": "Sultanatet Malacka",
+      "en": "Malacca Sultanate",
+      "de": "Sultanat von Malakka",
+      "es": "Sultanato de Malaca",
+      "fr": "Sultanat de Malacca"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning (cirka 6 900 km², en stadsstat). Kartan visar sultanatet 1459–1511; Wikidata anger bildandet som 1400 och upplösningen som 1511. Cliopatrias polygon ligger vid sydspetsen av Malackahalvön (omkring Singapore och Johor), inte vid själva staden Malacka, så kartan visar inte hela sultanatets område.",
+     "en": "The border is Cliopatria’s estimate (about 6,900 km², a city-state). The map shows the sultanate for 1459–1511; Wikidata gives the founding as 1400 and the dissolution as 1511. Cliopatria’s polygon lies at the southern tip of the Malay Peninsula (around Singapore and Johor), not at the city of Malacca itself, so the map does not show the whole extent of the sultanate.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria (etwa 6 900 km², ein Stadtstaat). Die Karte zeigt das Sultanat 1459–1511; Wikidata nennt die Gründung 1400 und die Auflösung 1511. Cliopatrias Polygon liegt an der Südspitze der Malaiischen Halbinsel (um Singapur und Johor), nicht bei der Stadt Malakka selbst, die Karte zeigt also nicht das gesamte Gebiet des Sultanats.",
+     "es": "La frontera es una estimación de Cliopatria (unos 6 900 km², una ciudad-estado). El mapa muestra el sultanato en 1459–1511; Wikidata da la fundación en 1400 y la disolución en 1511. El polígono de Cliopatria se sitúa en el extremo sur de la península malaya (en torno a Singapur y Johor), no en la ciudad de Malaca, por lo que el mapa no muestra toda la extensión del sultanato.",
+     "fr": "La frontière est une estimation de Cliopatria (environ 6 900 km², une cité-État). La carte montre le sultanat en 1459–1511 ; Wikidata donne la fondation en 1400 et la dissolution en 1511. Le polygone de Cliopatria se situe à la pointe sud de la péninsule malaise (autour de Singapour et de Johor), et non à la ville de Malacca elle-même ; la carte ne montre donc pas toute l’étendue du sultanat."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-malacca-sultanate"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "mrauk-u",
+   "name": {
+    "sv": "Mrauk U (Arakan)",
+    "en": "Kingdom of Mrauk U",
+    "de": "Königreich Mrauk U (Arakan)",
+    "es": "Reino de Mrauk U",
+    "fr": "Royaume de Mrauk U (Arakan)"
+   },
+   "color": "#a08a5a",
+   "from": 1429,
+   "to": 1787,
+   "file": "data/empires/mrauk-u.json",
+   "polities": [
+    {
+     "id": "mrauk-u",
+     "name": {
+      "sv": "Mrauk U (Arakan)",
+      "en": "Kingdom of Mrauk U",
+      "de": "Königreich Mrauk U (Arakan)",
+      "es": "Reino de Mrauk U",
+      "fr": "Royaume de Mrauk U (Arakan)"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ]
+  },
+  {
+   "id": "kungariket-mysore",
+   "name": {
+    "sv": "Kungariket Mysore",
+    "en": "Kingdom of Mysore",
+    "de": "Königreich Mysore",
+    "es": "Reino de Mysore",
+    "fr": "Royaume de Mysore"
+   },
+   "color": "#b07a5a",
+   "from": 1572,
+   "to": 1799,
+   "file": "data/empires/kungariket-mysore.json",
+   "polities": [
+    {
+     "id": "kungariket-mysore",
+     "name": {
+      "sv": "Kungariket Mysore",
+      "en": "Kingdom of Mysore",
+      "de": "Königreich Mysore",
+      "es": "Reino de Mysore",
+      "fr": "Royaume de Mysore"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning och slutar 1799. Wikidata anger Mysore 1399–1947, så kartan visar bara tiden fram till 1799.",
+     "en": "The border is Cliopatria’s estimate and ends in 1799. Wikidata gives Mysore as 1399–1947, so the map shows only the time up to 1799.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria und endet 1799. Wikidata nennt Mysore 1399–1947, die Karte zeigt also nur die Zeit bis 1799.",
+     "es": "La frontera es una estimación de Cliopatria y termina en 1799. Wikidata indica Mysore en 1399–1947, por lo que el mapa muestra solo el período hasta 1799.",
+     "fr": "La frontière est une estimation de Cliopatria et s’arrête en 1799. Wikidata indique Mysore pour 1399–1947, la carte ne montre donc que la période jusqu’en 1799."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kingdom-of-mysore"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "hotakidynastin",
+   "name": {
+    "sv": "Hotakidynastin",
+    "en": "Hotak dynasty",
+    "de": "Hotaki-Dynastie",
+    "es": "Dinastía Hotaki",
+    "fr": "Dynastie Hotaki"
+   },
+   "color": "#7a9a5a",
+   "from": 1709,
+   "to": 1737,
+   "file": "data/empires/hotakidynastin.json",
+   "polities": [
+    {
+     "id": "hotakidynastin",
+     "name": {
+      "sv": "Hotakidynastin",
+      "en": "Hotak dynasty",
+      "de": "Hotaki-Dynastie",
+      "es": "Dinastía Hotaki",
+      "fr": "Dynastie Hotaki"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning och visar en mycket stor yta 1727–1733 (omkring 1,9 miljoner km²). Enligt Wikipedia förlorade Hotakidynastin större delen av Persien 1729 och dynastin slutade 1738; Cliopatria slutar 1737 och Wikidata anger 1709–1738. Källorna skiljer sig alltså om hur stort riket var efter 1729.",
+     "en": "The border is Cliopatria’s estimate and shows a very large area in 1727–1733 (about 1.9 million km²). According to Wikipedia the Hotak dynasty lost most of Persia in 1729 and the dynasty ended in 1738; Cliopatria ends in 1737 and Wikidata gives 1709–1738. The sources thus differ on how large the realm was after 1729.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria und zeigt 1727–1733 eine sehr große Fläche (etwa 1,9 Millionen km²). Laut Wikipedia verlor die Hotaki-Dynastie 1729 den größten Teil Persiens, und die Dynastie endete 1738; Cliopatria endet 1737, Wikidata nennt 1709–1738. Die Quellen weichen also darin ab, wie groß das Reich nach 1729 war.",
+     "es": "La frontera es una estimación de Cliopatria y muestra una superficie muy grande en 1727–1733 (unos 1,9 millones de km²). Según Wikipedia, la dinastía hotaki perdió la mayor parte de Persia en 1729 y la dinastía terminó en 1738; Cliopatria termina en 1737 y Wikidata indica 1709–1738. Las fuentes difieren, pues, sobre el tamaño del reino después de 1729.",
+     "fr": "La frontière est une estimation de Cliopatria et montre une très grande surface en 1727–1733 (environ 1,9 million de km²). Selon Wikipédia, la dynastie hotaki perdit la plus grande partie de la Perse en 1729 et la dynastie prit fin en 1738 ; Cliopatria s’arrête en 1737 et Wikidata indique 1709–1738. Les sources divergent donc sur l’étendue du royaume après 1729."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-hotak-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "trinh-herrarna",
+   "name": {
+    "sv": "Trịnh-herrarna",
+    "en": "Trịnh lords",
+    "de": "Trịnh-Herren",
+    "es": "Señores Trịnh",
+    "fr": "Seigneurs Trịnh"
+   },
+   "color": "#a05a6a",
+   "from": 1572,
+   "to": 1787,
+   "file": "data/empires/trinh-herrarna.json",
+   "polities": [
+    {
+     "id": "trinh-herrarna",
+     "name": {
+      "sv": "Trịnh-herrarna",
+      "en": "Trịnh lords",
+      "de": "Trịnh-Herren",
+      "es": "Señores Trịnh",
+      "fr": "Seigneurs Trịnh"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Ytan hoppar 1775–1777 (från cirka 113 000 till cirka 158 000 km², sedan tillbaka); det är kartdatans modellering och inte en historisk händelse som vi har belagt. Cliopatria slutar 1787.",
+     "en": "The border is Cliopatria’s estimate. The area jumps in 1775–1777 (from about 113,000 to about 158,000 km², then back); that is the map data’s modelling and not a historical event that we have verified. Cliopatria ends in 1787.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Fläche springt 1775–1777 (von etwa 113 000 auf etwa 158 000 km² und wieder zurück); das ist die Modellierung der Kartendaten und kein von uns belegtes historisches Ereignis. Cliopatria endet 1787.",
+     "es": "La frontera es una estimación de Cliopatria. La superficie salta en 1775–1777 (de unos 113 000 a unos 158 000 km² y de vuelta); es el modelado de los datos del mapa y no un hecho histórico que hayamos comprobado. Cliopatria termina en 1787.",
+     "fr": "La frontière est une estimation de Cliopatria. La surface fait un bond en 1775–1777 (d’environ 113 000 à environ 158 000 km², puis retour) ; c’est la modélisation des données de la carte et non un événement historique que nous avons vérifié. Cliopatria s’arrête en 1787."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-trinh-lords"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "nguyen-herrarna",
+   "name": {
+    "sv": "Nguyễn-herrarna",
+    "en": "Nguyễn lords",
+    "de": "Nguyễn-Herren",
+    "es": "Señores Nguyễn",
+    "fr": "Seigneurs Nguyễn"
+   },
+   "color": "#5a9a7a",
+   "from": 1572,
+   "to": 1775,
+   "file": "data/empires/nguyen-herrarna.json",
+   "polities": [
+    {
+     "id": "nguyen-herrarna",
+     "name": {
+      "sv": "Nguyễn-herrarna",
+      "en": "Nguyễn lords",
+      "de": "Nguyễn-Herren",
+      "es": "Señores Nguyễn",
+      "fr": "Seigneurs Nguyễn"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Rikets sista period 1775 är bara cirka 8 400 km², mot cirka 102 000 km² året före; det är kartdatans modellering och inte en historisk händelse som vi har belagt. Wikidata anger Nguyễn-herrarna 1558–1802, Cliopatria slutar 1775. Mekongdeltat är bara fragmentariskt ritat i Cliopatria, och efter 1775 finns ingen yta för Nguyễn-herrarna alls.",
+     "en": "The border is Cliopatria’s estimate. The realm’s last period, 1775, is only about 8,400 km², against about 102,000 km² the year before; that is the map data’s modelling and not a historical event that we have verified. Wikidata gives the Nguyễn lords as 1558–1802, Cliopatria ends in 1775. The Mekong Delta is drawn only fragmentarily in Cliopatria, and after 1775 there is no area for the Nguyễn lords at all.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die letzte Periode des Reiches, 1775, umfasst nur etwa 8 400 km², gegenüber etwa 102 000 km² im Jahr davor; das ist die Modellierung der Kartendaten und kein von uns belegtes historisches Ereignis. Wikidata nennt die Nguyễn-Herren 1558–1802, Cliopatria endet 1775. Das Mekongdelta ist in Cliopatria nur bruchstückhaft gezeichnet, und nach 1775 gibt es überhaupt keine Fläche für die Nguyễn-Herren.",
+     "es": "La frontera es una estimación de Cliopatria. El último período del reino, 1775, es de solo unos 8 400 km², frente a unos 102 000 km² el año anterior; es el modelado de los datos del mapa y no un hecho histórico que hayamos comprobado. Wikidata da a los señores Nguyễn como 1558–1802; Cliopatria termina en 1775. El delta del Mekong está dibujado solo de forma fragmentaria en Cliopatria, y después de 1775 no hay ninguna superficie para los señores Nguyễn.",
+     "fr": "La frontière est une estimation de Cliopatria. La dernière période du royaume, 1775, ne couvre qu’environ 8 400 km², contre environ 102 000 km² l’année précédente ; c’est la modélisation des données de la carte et non un événement historique que nous avons vérifié. Wikidata donne les seigneurs Nguyễn pour 1558–1802, Cliopatria s’arrête en 1775. Le delta du Mékong n’est dessiné que de façon fragmentaire dans Cliopatria, et après 1775 il n’y a plus aucune surface pour les seigneurs Nguyễn."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-nguyen-lords"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
    "id": "wattasiddynastin",
    "name": {
     "sv": "Wattasiddynastin",
