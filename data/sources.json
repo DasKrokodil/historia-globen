@@ -6495,6 +6495,10 @@
     {"id": "wp-jingzhou", "title": "Jingzhou – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Jingzhou", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "wp-changsha", "title": "Changsha – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Changsha", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "wd-later-zhou", "title": "Later Zhou dynasty (Q1154556) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1154556", "license": "CC0", "checked": "2026-12-04"},
-    {"id": "wp-southern-wu", "title": "Southern Wu – Wikipedia (förgreningssida)", "url": "https://en.wikipedia.org/wiki/Southern_Wu", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
+    {"id": "wp-southern-wu", "title": "Southern Wu – Wikipedia (förgreningssida)", "url": "https://en.wikipedia.org/wiki/Southern_Wu", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-later-zhou", "title": "Later Zhou – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Later_Zhou", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wd-jin-later-tang-precursor", "title": "Jin (Q6201794) – Wikidata", "url": "https://www.wikidata.org/wiki/Q6201794", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wp-ray-iran", "title": "Ray, Iran – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Ray,_Iran", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-karakum-desert", "title": "Karakum Desert – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Karakum_Desert", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
   ]
 }
