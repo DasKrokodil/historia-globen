@@ -2430,6 +2430,8 @@ GROUPS = {
     # (bara engelsk etikett), Yaudheya Republic (Wikidata: konfederation, årtalen bara till århundradet), Thracian Kingdom (id:t är
     # en förgreningssida), Hunnic Empire (samma Wikidata-post som gruppen Hunnerna), Kingdom of the Suebi (till 585, medeltiden) och
     # Palmyrene Empire (Cliopatria 261–269, Wikidata 270–273: kartan skulle ligga helt utanför källans år).
+    # Galliska imperiet klipps till 274 (Wikidata och engelska Wikipedia 260–274, Aurelianus besegrade Tetricus I 274; Cliopatria
+    # har gränsen till 282). Övriga visar Cliopatrias år med öppen not, eftersom klippning ger hål mellan grannarna (historikerns granskning).
     'wang-mangs-interregnum': ('Wang Mangs interregnum', 'Xin dynasty', [
         ('Xin Dynasty', 'wang-mangs-interregnum', 'Wang Mangs interregnum', '#b0705a', {'en': 'Xin dynasty', 'wikidata': 'Q504769'}),
     ]),
@@ -2465,7 +2467,7 @@ GROUPS = {
         ('Former Liang', 'tidigare-liang', 'Tidigare Liang', '#6aa08a', {'en': 'Former Liang', 'wikidata': 'Q943392'}),
     ]),
     'galliska-imperiet': ('Galliska imperiet', 'Gallic Empire', [
-        ('Gallic Empire', 'galliska-imperiet', 'Galliska imperiet', '#b05a4a', {'en': 'Gallic Empire', 'wikidata': 'Q273025'}),
+        ('Gallic Empire', 'galliska-imperiet', 'Galliska imperiet', '#b05a4a', {'en': 'Gallic Empire', 'wikidata': 'Q273025', 'years': (261, 274)}),
     ]),
     # Omgång 15 (#1331): de svagaste nivåerna 3400–1600 f.Kr. (Sumer, Induskulturen, Hyksos, Egyptens mellanperiod, Sjölandsdynastin).
     # Cliopatrias Wikidata-id för Sumerian City-States (Q2345840) är en historieartikel, så id:t är Wikipedias post för Sumer.

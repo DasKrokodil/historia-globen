@@ -6489,6 +6489,8 @@
     {"id": "wp-trier", "title": "Trier – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Trier", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "wd-taxila", "title": "Taxila (Q156093) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q156093", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-linfen", "title": "Linfen (Q73156) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q73156", "license": "CC0", "checked": "2026-12-04"},
-    {"id": "wd-cologne", "title": "Cologne (Q365) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q365", "license": "CC0", "checked": "2026-12-04"}
+    {"id": "wd-cologne", "title": "Cologne (Q365) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q365", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wp-jinzhou", "title": "Jinzhou – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Jinzhou", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-longcheng-district", "title": "Longcheng District – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Longcheng_District", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
   ]
 }
