@@ -120,15 +120,18 @@ test('Del 2b: antiken har EDTF som stämmer, tre öppnade källor, nivån source
 
 const industri = doc.divisions.find(d => d.id === 'industrialiseringen');
 
-test('Del 2b: industrialiseringen är en egen indelning, cirka 1760–1840, märkt som förenkling och med omdiskuterade gränser öppet i note', () => {
+test('Del 2b: industrialiseringen är en egen indelning med den brittiska revolutionen (cirka 1760–1840) och Sverige (cirka 1800–1900), märkt som förenkling och med omdiskuterade gränser öppet i note', () => {
   // en.wikipedia (Industrial Revolution), öppnad 2026-11-08: "c. 1760 – c. 1840", "start and end ... debated among historians".
+  // Sverige (beslut DasKrokodil 2026-12-04, förslag A i #2392): årtalen är Lgr22:s för åk 4–6 (Skolverket); övriga länder har ingen period
+  // eftersom källorna bara anger en början utan slutår.
   assert.ok(industri);
   for (const key of ['name', 'simplification']) for (const l of LANGS) assert.ok(industri[key][l]?.length > 10, `${key}.${l}`);
   assert.match(industri.simplification.sv, /förenkling/);
-  // #978: perioden är den brittiska revolutionen, inte Sveriges industrialisering, och förenklingstexten säger det.
+  // #978: den brittiska perioden är inte Sveriges industrialisering, och förenklingstexten säger vad indelningen innehåller.
   for (const l of LANGS) assert.match(industri.name[l], /Storbritannien|Britain|Großbritannien|Gran Bretaña|Grande-Bretagne/, `name.${l}`);
-  assert.match(industri.simplification.sv, /inte Sveriges industrialisering/);
-  const [p] = industri.periods;
+  assert.match(industri.simplification.sv, /har ingen egen period här/);
+  const [p, se] = industri.periods;
+  assert.equal(industri.periods.length, 2);
   assert.deepEqual([p.id, p.start, p.end], ['industrialiseringen', 1760, 1840]);
   assert.equal(p.edtf, `${edtfYear(p.start)}~/${edtfYear(p.end)}~`);
   assert.deepEqual(p.sources, ['wp-industrial-revolution']);
@@ -136,4 +139,10 @@ test('Del 2b: industrialiseringen är en egen indelning, cirka 1760–1840, mär
   assert.equal(p.review, 'source-checked');
   for (const l of LANGS) { assert.ok(p.name[l].length > 5, `name.${l}`); assert.match(p.note[l], /1760/, `note.${l}`); }
   assert.match(p.note.sv, /diskuteras/);
+  assert.deepEqual([se.id, se.start, se.end, se.grades], ['industrialiseringen-sverige', 1800, 1900, '4–6']);
+  assert.equal(se.edtf, `${edtfYear(se.start)}~/${edtfYear(se.end)}~`);
+  assert.deepEqual(se.sources, ['skolverket-lgr22-historia', 'wp-industrial-revolution']);
+  assert.equal(se.review, 'source-checked');
+  for (const l of LANGS) { assert.ok(se.name[l].length > 5, `name.${l}`); assert.match(se.note[l], /1790/, `note.${l}`); }
+  assert.match(se.note.sv, /läroplanens period/);
 });

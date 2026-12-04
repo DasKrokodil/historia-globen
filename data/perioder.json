@@ -239,18 +239,18 @@
     {
       "id": "industrialiseringen",
       "name": {
-        "sv": "Den industriella revolutionen (Storbritannien)",
-        "en": "The Industrial Revolution (Britain)",
-        "de": "Die Industrielle Revolution (Großbritannien)",
-        "es": "La Revolución Industrial (Gran Bretaña)",
-        "fr": "La révolution industrielle (Grande-Bretagne)"
+        "sv": "Industrialiseringen (Storbritannien och Sverige)",
+        "en": "Industrialisation (Britain and Sweden)",
+        "de": "Die Industrialisierung (Großbritannien und Schweden)",
+        "es": "La industrialización (Gran Bretaña y Suecia)",
+        "fr": "L'industrialisation (Grande-Bretagne et Suède)"
       },
       "simplification": {
-        "sv": "Det här är den brittiska industriella revolutionen: den började i Storbritannien omkring 1760 och hade enligt källan spridit sig till Europa och USA omkring 1840. Det är inte Sveriges industrialisering, som Lgr22 tar upp senare (den tidiga industrialiseringen i Sverige i perioden cirka 1800–1900 för åk 4–6, och industrialiseringen i Europa och Sverige i åk 7–9 utan årtal). Årtalen är ungefärliga och historiker är inte överens om exakt när den började och slutade. Andra delar av världen industrialiserades vid andra tider, så indelningen är en förenkling.",
-        "en": "This is the British Industrial Revolution: it began in Britain around 1760 and, according to the source, had spread to Europe and the United States by about 1840. It is not Sweden’s industrialisation, which Lgr22 covers later (the early industrialisation of Sweden in the period c. 1800–1900 for grades 4–6, and industrialisation in Europe and Sweden in grades 7–9 without years). The years are approximate, and historians do not agree on exactly when it began and ended. Other parts of the world industrialised at other times, so the division is a simplification.",
-        "de": "Dies ist die britische Industrielle Revolution: Sie begann um 1760 in Großbritannien und hatte sich laut der Quelle um 1840 auf Europa und die USA ausgebreitet. Es ist nicht die Industrialisierung Schwedens, die Lgr22 später behandelt (die frühe Industrialisierung Schwedens im Zeitraum um 1800–1900 für die Klassen 4–6 und die Industrialisierung in Europa und Schweden in den Klassen 7–9 ohne Jahreszahlen). Die Jahreszahlen sind ungefähr, und die Historiker sind sich nicht einig, wann sie genau begann und endete. Andere Teile der Welt industrialisierten sich zu anderen Zeiten, daher ist die Einteilung eine Vereinfachung.",
-        "es": "Esta es la Revolución Industrial británica: comenzó en Gran Bretaña hacia 1760 y, según la fuente, se había extendido a Europa y a Estados Unidos hacia 1840. No es la industrialización de Suecia, que Lgr22 trata más adelante (la temprana industrialización de Suecia en el período de hacia 1800–1900 para los cursos 4–6, y la industrialización en Europa y Suecia en los cursos 7–9 sin años). Los años son aproximados, y los historiadores no coinciden en cuándo empezó y terminó exactamente. Otras partes del mundo se industrializaron en otros momentos, así que la división es una simplificación.",
-        "fr": "Il s’agit de la révolution industrielle britannique : elle a commencé en Grande-Bretagne vers 1760 et, selon la source, s’était étendue à l’Europe et aux États-Unis vers 1840. Ce n’est pas l’industrialisation de la Suède, que Lgr22 traite plus tard (la première industrialisation de la Suède dans la période de 1800 à 1900 environ pour les classes 4 à 6, et l’industrialisation en Europe et en Suède dans les classes 7 à 9, sans années). Les années sont approximatives, et les historiens ne s’accordent pas sur le moment exact de son début et de sa fin. D’autres régions du monde se sont industrialisées à d’autres moments ; cette division est donc une simplification."
+        "sv": "Indelningen har två perioder: den brittiska industriella revolutionen (cirka 1760–1840, enligt engelska Wikipedia) och den tidiga industrialiseringen i Sverige (cirka 1800–1900, årtalen ur Lgr22 för åk 4–6). Andra länder industrialiserades vid andra tider och har ingen egen period här: källorna anger för Belgien bara början (1820-talet), för USA bara att textilfabrikerna byggdes från 1790-talet och för Japan bara att den började omkring 1870, utan slutår. Årtalen är ungefärliga och historiker är inte överens om exakt när industrialiseringen började och slutade, så indelningen är en förenkling.",
+        "en": "The division has two periods: the British Industrial Revolution (about 1760–1840, according to English Wikipedia) and the early industrialisation of Sweden (about 1800–1900, the years from Lgr22 for grades 4–6). Other countries industrialised at other times and have no period of their own here: for Belgium the sources give only the beginning (the 1820s), for the USA only that textile factories were built from the 1790s, and for Japan only that it began around 1870, with no end year. The years are approximate and historians do not agree on exactly when industrialisation began and ended, so the division is a simplification.",
+        "de": "Die Einteilung hat zwei Perioden: die britische Industrielle Revolution (etwa 1760–1840, laut der englischen Wikipedia) und die frühe Industrialisierung Schwedens (etwa 1800–1900, die Jahre aus Lgr22 für die Klassen 4–6). Andere Länder industrialisierten sich zu anderen Zeiten und haben hier keine eigene Periode: Für Belgien nennen die Quellen nur den Beginn (die 1820er Jahre), für die USA nur, dass Textilfabriken ab den 1790er Jahren gebaut wurden, und für Japan nur, dass sie um 1870 begann, jeweils ohne Endjahr. Die Jahreszahlen sind ungefähr, und die Historiker sind sich nicht einig, wann die Industrialisierung genau begann und endete; die Einteilung ist daher eine Vereinfachung.",
+        "es": "La división tiene dos períodos: la Revolución Industrial británica (hacia 1760–1840, según la Wikipedia en inglés) y la temprana industrialización de Suecia (hacia 1800–1900, los años de Lgr22 para los cursos 4–6). Otros países se industrializaron en otros momentos y aquí no tienen período propio: para Bélgica las fuentes solo dan el comienzo (la década de 1820), para Estados Unidos solo que las fábricas textiles se construyeron desde la década de 1790 y para Japón solo que empezó hacia 1870, sin año final. Los años son aproximados y los historiadores no coinciden en cuándo empezó y terminó exactamente la industrialización, así que la división es una simplificación.",
+        "fr": "La répartition compte deux périodes : la révolution industrielle britannique (vers 1760–1840, selon Wikipédia en anglais) et l'industrialisation précoce de la Suède (vers 1800–1900, les années de Lgr22 pour les classes 4 à 6). D'autres pays se sont industrialisés à d'autres moments et n'ont pas de période propre ici : pour la Belgique, les sources ne donnent que le début (les années 1820), pour les États-Unis seulement que des usines textiles ont été construites à partir des années 1790 et pour le Japon seulement qu'elle a commencé vers 1870, sans année de fin. Les années sont approximatives et les historiens ne s'accordent pas sur le moment exact du début et de la fin de l'industrialisation ; la répartition est donc une simplification."
       },
       "periods": [
         {
@@ -273,6 +273,32 @@
             "fr": "Le début et la fin sont débattus parmi les historiens. Wikipédia en anglais indique de 1760 environ à 1840 environ (début en Grande-Bretagne, étendue à l’Europe et aux États-Unis vers 1840) et dit que le début et la fin exacts sont débattus. Ces années sont utilisées ici."
           },
           "sources": [
+            "wp-industrial-revolution"
+          ],
+          "review": "source-checked"
+        },
+        {
+          "id": "industrialiseringen-sverige",
+          "start": 1800,
+          "end": 1900,
+          "edtf": "1800~/1900~",
+          "grades": "4–6",
+          "name": {
+            "sv": "Tidig industrialisering i Sverige, cirka 1800–1900",
+            "en": "Early industrialisation in Sweden, c. 1800–1900",
+            "de": "Frühe Industrialisierung in Schweden, um 1800–1900",
+            "es": "Temprana industrialización de Suecia, hacia 1800–1900",
+            "fr": "Industrialisation précoce de la Suède, vers 1800–1900"
+          },
+          "note": {
+            "sv": "Årtalen är Lgr22:s för åk 4–6: rubriken ”Folkökning, ändrade maktförhållanden och emigration, cirka 1800–1900” tar översiktligt upp den tidiga industrialiseringen i Sverige (Skolverket). Det är alltså läroplanens period, inte ett exakt förlopp. Engelska Wikipedia beskriver Sveriges väg i etapper: små industrier på landsbygden 1790–1815, större och mer specialiserade industrier 1815–1850, snabb exportexpansion 1850–1890 och nya industrier för hemmamarknaden 1890–1930. Källorna ger alltså olika spann och årtalen är ungefärliga.",
+            "en": "The years are those of Lgr22 for grades 4–6: the heading “Population growth, changed power relations and emigration, c. 1800–1900” covers the early industrialisation of Sweden in outline (Skolverket). It is thus the curriculum's period, not an exact process. English Wikipedia describes Sweden's path in stages: small industries in the countryside 1790–1815, larger and more specialised industries 1815–1850, rapid export expansion 1850–1890 and new industries for the home market 1890–1930. So the sources give different spans and the years are approximate.",
+            "de": "Die Jahreszahlen sind die von Lgr22 für die Klassen 4–6: Die Überschrift „Bevölkerungswachstum, veränderte Machtverhältnisse und Auswanderung, um 1800–1900“ behandelt die frühe Industrialisierung Schwedens im Überblick (Skolverket). Es ist also der Zeitraum des Lehrplans, kein genauer Verlauf. Die englische Wikipedia beschreibt Schwedens Weg in Etappen: kleine Industrien auf dem Land 1790–1815, größere und spezialisiertere Industrien 1815–1850, rasche Exportausweitung 1850–1890 und neue Industrien für den Binnenmarkt 1890–1930. Die Quellen geben also verschiedene Zeiträume an, und die Jahreszahlen sind ungefähr.",
+            "es": "Los años son los de Lgr22 para los cursos 4–6: el epígrafe «Crecimiento de la población, cambios en las relaciones de poder y emigración, hacia 1800–1900» trata a grandes rasgos la temprana industrialización de Suecia (Skolverket). Es, pues, el período del currículo, no un proceso exacto. La Wikipedia en inglés describe el camino de Suecia por etapas: pequeñas industrias rurales 1790–1815, industrias mayores y más especializadas 1815–1850, rápida expansión de las exportaciones 1850–1890 y nuevas industrias para el mercado interior 1890–1930. Las fuentes dan, pues, intervalos distintos y los años son aproximados.",
+            "fr": "Les années sont celles de Lgr22 pour les classes 4 à 6 : la rubrique « Croissance démographique, changements dans les rapports de pouvoir et émigration, vers 1800–1900 » traite dans les grandes lignes de l'industrialisation précoce de la Suède (Skolverket). C'est donc la période du programme, non un processus exact. Wikipédia en anglais décrit le parcours de la Suède par étapes : petites industries rurales 1790–1815, industries plus grandes et plus spécialisées 1815–1850, forte expansion des exportations 1850–1890 et nouvelles industries pour le marché intérieur 1890–1930. Les sources donnent donc des intervalles différents et les années sont approximatives."
+          },
+          "sources": [
+            "skolverket-lgr22-historia",
             "wp-industrial-revolution"
           ],
           "review": "source-checked"
