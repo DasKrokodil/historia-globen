@@ -313,7 +313,7 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Xianbei | Xianbei | Xianbei | Xianbei | Xianbei | 2026-12-04: Cliopatria/WD Q861054; granskade av sprak-xx |
 | Hunnerna | Huns | Hunnen | Hunos | Huns | 2026-12-04: Cliopatria/WD Q45813; granskade av sprak-xx |
 | Indoskyterna | Indo-Scythians | Indoskythen | Indoescitas | Indo-Scythes | 2026-12-04: Cliopatria/WD Q240123; granskade av sprak-xx |
-| Avarkhanatet | Avar Khaganate | Awarenkhaganat | Kaganato ávaro | Khaganat avar | 2026-12-04: Cliopatria/WD Q68962; granskade av sprak-xx |
+| Avarkhanatet | Avar Khaganate | Awarisches Khaganat | Kaganato ávaro | Khaganat avar | 2026-12-04: Cliopatria/WD Q68962; granskade av sprak-xx |
 | Lysimachos rike | Kingdom of Lysimachus | Reich des Lysimachos | Reino de Lisímaco | Royaume de Lysimaque | 2026-12-04: Cliopatria/WD Q32133; granskade av sprak-xx |
 | Elam | Elam | Elam | Elam | Élam | 2026-12-04: Cliopatria/WD Q128904; granskade av sprak-xx |
 | Babylonien | Babylonia | Babylonien | Babilonia | Babylonie | 2026-12-04: Cliopatria/WD Q47690; granskade av sprak-xx |
