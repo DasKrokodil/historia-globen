@@ -1210,6 +1210,7 @@ async function run(browser, vp) {
 
   // #2770 (pilot ur #2158): en rad högst upp i rikeskortet hoppar till Dagens länder, som ligger flera skärmhöjder ner. Bara när riket har länder.
   await check('rikeskortet har en rad högst upp som hoppar till Dagens länder (#1448, #2770)', async () => {
+    try {
     const hashTo = async h => { await page.evaluate(x => { location.hash = x; }, h); await page.waitForSelector('#detail .detail-close', { state: 'visible', timeout: T.step }); };
     await hashTo('#y=1600&f=empire:osmanska-riket');
     await page.waitForSelector('#detail .empire-places', { state: 'attached', timeout: T.step });
@@ -1235,6 +1236,15 @@ async function run(browser, vp) {
     await page.waitForFunction(() => /Khmer/i.test(document.querySelector('#detail h3')?.textContent ?? ''), null, { timeout: T.step });
     if (await page.locator('#detail [data-jump-places]').count()) throw new Error('ett rike utan länder har en hopprad');
     return `${label}: avsnittet från ${topBefore} px till ${topAfter} px; Khmerriket utan rad`;
+    } finally {
+      // #2788: rikeskortet och rikesfokuset (f=empire:khmerriket) får inte stå kvar efter kontrollen. Stängs bara kortet ligger fokuset
+      // kvar i adressen och begränsar tidslinjen: nästa kontroll (#1304) hittade inte filterknapparna och hoppet till 1986 i #554
+      // landade på 1867. Nollställ därför adressen och vänta tills kortet är borta, också när kontrollen faller.
+      await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); }).catch(() => {});
+      await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step }).catch(() => {});
+      await page.evaluate(() => { location.hash = '#y=1325'; }).catch(() => {});
+      await page.waitForFunction(() => !/[&#]f=/.test(location.hash), null, { timeout: T.step }).catch(() => {});
+    }
   });
 
   // #2158 (beslut 2026-12-03): före 10 000 f.Kr. är fönstret tusentals år och "Strax" kan läsas som samtidigt. Då står talet i rubriken.
