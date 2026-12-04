@@ -6058,6 +6058,8 @@
     {"id": "wp-paynes-creek", "title": "Payne's Creek National Park – Wikipedia", "url": "https://en.wikipedia.org/wiki/Payne%27s_Creek_National_Park", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "wd-jagiellonian-dynasty", "title": "Jagiellonian dynasty (Q194355) – Wikidata", "url": "https://www.wikidata.org/wiki/Q194355", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-polish-lithuanian-commonwealth", "title": "Polish–Lithuanian Commonwealth (Q172107) – Wikidata", "url": "https://www.wikidata.org/wiki/Q172107", "license": "CC0", "checked": "2026-12-04"},
-    {"id": "wd-peru-bolivian-confederation", "title": "Peru–Bolivian Confederation (Q899706) – Wikidata", "url": "https://www.wikidata.org/wiki/Q899706", "license": "CC0", "checked": "2026-12-04"}
+    {"id": "wd-peru-bolivian-confederation", "title": "Peru–Bolivian Confederation (Q899706) – Wikidata", "url": "https://www.wikidata.org/wiki/Q899706", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-almohad-caliphate", "title": "Almohad Caliphate (Q199688) – Wikidata", "url": "https://www.wikidata.org/wiki/Q199688", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-marinid-dynasty", "title": "Marinid dynasty (Q582861) – Wikidata", "url": "https://www.wikidata.org/wiki/Q582861", "license": "CC0", "checked": "2026-12-04"}
   ]
 }
