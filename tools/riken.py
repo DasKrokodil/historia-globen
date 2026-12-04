@@ -2373,13 +2373,18 @@ GROUPS = {
         ('Wey', 'staten-wey', 'Staten Wey', '#5a7a6a', {'en': 'Wey (state)', 'wikidata': 'Q1147897'}),
     ]),
     # Antiken omgång 4 (#646): störst lucka före 500 enligt tools/tackning_riken.py. Namnen är Wikidatas svenska etiketter (Pallava,
-    # Tabal, Södra Yan, Xia, Södra Liang); Staten Zheng (etiketten "Zheng") har typordet som Staten Lu. Östra Kushan, Södra Xiongnu,
+    # Södra Yan, Xia, Södra Liang); Staten Zheng (etiketten "Zheng") har typordet som Staten Lu. Östra Kushan, Södra Xiongnu,
     # Tidiga Pandyariket, Tidiga Cholariket, Tidiga Cherariket, Jin (Korea) och Kungariket Bithynien saknar svensk etikett och är egna
     # avledningar (ordlistan 9.11). Östra Kushan och Södra Xiongnu har samma Wikidata-id som Kushan och Xiongnu (Cliopatria delar
     # rikena efter 237 och 50) och är egna grupper; de befintliga grupperna ändras inte. Cliopatrias id för Xia (Q7427) är Xixia och
     # för Southern Liang (Q1069868) Liangdynastin, så id:na här är Wikidatas poster för De sexton kungadömenas Xia (Q546282) och
-    # Södra Liang (Q1330290). Early Cheras har Wikidatas post för hela Cheradynastin (Q877155), vilket står i noten. Western Kushans
-    # (238–259), Western Liang och Dongye (id:na är förgreningssidor) och Gojoseon (väntar på DasKrokodils beslut) väntar.
+    # Södra Liang (Q1330290). Early Cheras har Wikidatas post för hela Cheradynastin (Q877155), vilket står i noten. Väntar:
+    # Western Kushans (238–259, samma Wikidata-post som Kushan och Östra Kushan och bara 22 år; en tredje grupp på samma post tas inte
+    # utan beslut), Western Liang och Dongye (id:na är förgreningssidor), Gojoseon (väntar på DasKrokodils beslut) och Burgundians
+    # (154–409; id:t Q13590051 är Wikidatas post för burgundernas kungarike 411–534, inte folket före riket, och Burgundian Kingdom
+    # med samma id fortsätter till 660, långt efter 500). Tabal Kingdom (Q727710, 900–701 f.Kr.) togs bort efter geografens
+    # granskning: Cliopatrias yta (34,5–38,1° Ö, 36,6–38,8° N) innehåller Adana och Tarsus men inte Kayseri, som engelska Wikipedia
+    # ("Tabal (state)") anger som kärnan, och Wikidata anger bara början till årtusendet; kartan skulle visa namnet på fel plats.
     'ostra-kushan': ('Östra Kushan', 'Eastern Kushans', [
         ('Eastern Kushans', 'ostra-kushan', 'Östra Kushan', '#8a6ab0', {'en': 'Eastern Kushans', 'wikidata': 'Q25979'}),
     ]),
@@ -2400,9 +2405,6 @@ GROUPS = {
     ]),
     'pallava': ('Pallava', 'Pallava dynasty', [
         ('Late Pallava Empire', 'pallava', 'Pallava', '#9a4a6a', {'en': 'Pallava dynasty', 'wikidata': 'Q466803'}),
-    ]),
-    'tabal': ('Tabal', 'Tabal', [
-        ('Tabal Kingdom', 'tabal', 'Tabal', '#7a6a4a', {'en': 'Tabal', 'wikidata': 'Q727710'}),
     ]),
     'kungariket-bithynien': ('Kungariket Bithynien', 'Kingdom of Bithynia', [
         ('Kingdom of Bithynia', 'kungariket-bithynien', 'Kungariket Bithynien', '#4a7aa0', {'en': 'Kingdom of Bithynia', 'wikidata': 'Q3762571'}),
