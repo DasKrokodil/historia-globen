@@ -6287,6 +6287,10 @@
     {"id": "wp-lake-elgygytgyn", "title": "Lake El'gygytgyn – Wikipedia (koordinater, kraterns storlek)", "url": "https://en.wikipedia.org/wiki/Lake_El%27gygytgyn", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "wp-nedslagskratrar-asien", "title": "List of impact craters in Asia and Russia – Wikipedia", "url": "https://en.wikipedia.org/wiki/List_of_impact_craters_in_Asia_and_Russia", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "nasa-eo-yilan-krater", "title": "NASA Earth Observatory: Young Impact Crater Uncovered in Yilan", "url": "https://science.nasa.gov/earth/earth-observatory/young-impact-crater-uncovered-in-yilan-149515", "license": "Public domain i USA enligt NASA:s riktlinjer", "checked": "2026-12-04"},
-    {"id": "wp-yilan-crater", "title": "Yilan crater – Wikipedia (koordinater)", "url": "https://en.wikipedia.org/wiki/Yilan_crater", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
+    {"id": "wp-yilan-crater", "title": "Yilan crater – Wikipedia (koordinater)", "url": "https://en.wikipedia.org/wiki/Yilan_crater", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wd-early-dynastic-period-egypt", "title": "Early Dynastic Period of Egypt (Q187979) – Wikidata", "url": "https://www.wikidata.org/wiki/Q187979", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-akkadian-empire", "title": "Akkadian Empire (Q4461035) – Wikidata", "url": "https://www.wikidata.org/wiki/Q4461035", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-lower-egypt", "title": "Lower Egypt (Q463871) – Wikidata", "url": "https://www.wikidata.org/wiki/Q463871", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-upper-egypt", "title": "Upper Egypt (Q203751) – Wikidata", "url": "https://www.wikidata.org/wiki/Q203751", "license": "CC0", "checked": "2026-12-04"}
   ]
 }
