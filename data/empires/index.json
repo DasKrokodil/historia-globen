@@ -59428,6 +59428,456 @@
     ],
     "review": "source-checked"
    }
+  },
+  {
+   "id": "pandyas",
+   "name": {
+    "sv": "Pandyas",
+    "en": "Pandya dynasty",
+    "de": "Pandya-Dynastie",
+    "es": "Dinastía Pandya",
+    "fr": "Empire Pandya"
+   },
+   "color": "#a07a4a",
+   "from": 592,
+   "to": 1325,
+   "file": "data/empires/pandyas.json",
+   "polities": [
+    {
+     "id": "pandyas",
+     "name": {
+      "sv": "Pandyas",
+      "en": "Pandya dynasty",
+      "de": "Pandya-Dynastie",
+      "es": "Dinastía Pandya",
+      "fr": "Empire Pandya"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Pandyas i två perioder: 592–921, med en yta på cirka 78 000 km², och 1216–1325, med en yta mellan cirka 25 000 och 220 000 km²; åren 922–1215 visas inte. Cliopatrias poster Pandya Dynasty och Pandya Empire har samma Wikidata-id och visas som ett rike. Wikidata anger 300 f.Kr.–1650 och engelska Wikipedia cirka 500 f.Kr.–1618, med två perioder som stormakt, 500-talet–900-talet och 1200-talet–1300-talet. Huvudstaden var Madurai. Enligt engelska Wikipedia styrde pandyas under andra hälften av 1200-talet också norra Sri Lanka genom lydriken; Cliopatrias gräns omfattar inte Sri Lanka.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Pandya dynasty in two periods: 592–921, with an area of about 78,000 km², and 1216–1325, with an area between about 25,000 and 220,000 km²; the years 922–1215 are not shown. Cliopatria’s entries Pandya Dynasty and Pandya Empire have the same Wikidata ID and are shown as one realm. Wikidata gives 300 BC–1650 and English Wikipedia about 500 BC–1618, with two periods as a major power, the 6th–10th and the 13th–14th centuries. The capital was Madurai. According to English Wikipedia the Pandyas also ruled northern Sri Lanka through vassal states in the second half of the 13th century; Cliopatria’s border does not include Sri Lanka.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Pandya-Dynastie in zwei Zeiträumen: 592–921, mit einer Fläche von etwa 78.000 km², und 1216–1325, mit einer Fläche zwischen etwa 25.000 und 220.000 km²; die Jahre 922–1215 werden nicht gezeigt. Die Einträge Pandya Dynasty und Pandya Empire von Cliopatria haben dieselbe Wikidata-ID und werden als ein Reich gezeigt. Wikidata nennt 300 v. Chr.–1650 und die englische Wikipedia etwa 500 v. Chr.–1618, mit zwei Zeiten als Großmacht, vom 6. bis 10. und vom 13. bis 14. Jahrhundert. Die Hauptstadt war Madurai. Laut der englischen Wikipedia beherrschten die Pandya in der zweiten Hälfte des 13. Jahrhunderts über Vasallenstaaten auch den Norden Sri Lankas; die Grenze von Cliopatria umfasst Sri Lanka nicht.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía Pandya en dos periodos: 592–921, con una superficie de unos 78 000 km², y 1216–1325, con una superficie de entre unos 25 000 y 220 000 km²; los años 922–1215 no se muestran. Las entradas Pandya Dynasty y Pandya Empire de Cliopatria tienen el mismo identificador de Wikidata y se muestran como un solo reino. Wikidata indica 300 a. C.–1650 y la Wikipedia en inglés hacia 500 a. C.–1618, con dos periodos como gran potencia, los siglos VI–X y XIII–XIV. La capital era Madurai. Según la Wikipedia en inglés, en la segunda mitad del siglo XIII los pandyas gobernaron también el norte de Sri Lanka a través de Estados vasallos; la frontera de Cliopatria no incluye Sri Lanka.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre l’Empire Pandya en deux périodes : 592–921, avec une surface d’environ 78 000 km², et 1216–1325, avec une surface comprise entre environ 25 000 et 220 000 km² ; les années 922–1215 ne sont pas montrées. Les entrées Pandya Dynasty et Pandya Empire de Cliopatria ont le même identifiant Wikidata et sont montrées comme un seul royaume. Wikidata indique 300 av. J.-C.–1650 et Wikipédia en anglais environ 500 av. J.-C.–1618, avec deux périodes de grande puissance, du VIe au Xe et du XIIIe au XIVe siècle. La capitale était Madurai. Selon Wikipédia en anglais, les Pandya dominaient aussi le nord du Sri Lanka par des États vassaux dans la seconde moitié du XIIIe siècle ; la frontière de Cliopatria n’inclut pas le Sri Lanka."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-pandya-dynasty",
+     "wp-pandya-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kungariket-ava",
+   "name": {
+    "sv": "Kungariket Ava",
+    "en": "Kingdom of Ava",
+    "de": "Königreich Ava",
+    "es": "Reino de Ava",
+    "fr": "Royaume d’Ava"
+   },
+   "color": "#6a9a6a",
+   "from": 1375,
+   "to": 1528,
+   "file": "data/empires/kungariket-ava.json",
+   "polities": [
+    {
+     "id": "kungariket-ava",
+     "name": {
+      "sv": "Kungariket Ava",
+      "en": "Kingdom of Ava",
+      "de": "Königreich Ava",
+      "es": "Reino de Ava",
+      "fr": "Royaume d’Ava"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Kungariket Ava 1375–1528, med en yta mellan cirka 114 000 och 194 000 km². Wikidata anger 1364–1555 och engelska Wikipedia 1365–1555, från grundandet till erövringen av Toungoo; artikelns text nämner också 1364 som året då riket grundades. Cliopatria visar alltså inte åren 1365–1374 och 1529–1555. Enligt engelska Wikipedia var Ava det ledande kungariket i Övre Burma (Myanmar). Enligt engelska Wikipedia började Shanstaternas period i Ava 1527, vilket kan förklara att Cliopatria slutar 1528 och inte visar åren därefter. Den förenklade gränsen överlappar Shanstaterna med cirka 4 000 km² 1429–1528 (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the Kingdom of Ava for 1375–1528, with an area between about 114,000 and 194,000 km². Wikidata gives 1364–1555 and English Wikipedia 1365–1555, from its founding to the Toungoo conquest; the article text also gives 1364 as the year the kingdom was founded. Cliopatria therefore does not show the years 1365–1374 and 1529–1555. According to English Wikipedia Ava was the dominant kingdom of Upper Burma (Myanmar). According to English Wikipedia the Shan period in Ava began in 1527, which may explain why Cliopatria ends in 1528 and does not show the years after. The simplified border overlaps the Shan States by about 4,000 km² in 1429–1528 (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich Ava 1375–1528, mit einer Fläche zwischen etwa 114.000 und 194.000 km². Wikidata nennt 1364–1555 und die englische Wikipedia 1365–1555, von der Gründung bis zur Eroberung durch Toungoo; der Artikeltext nennt auch 1364 als Gründungsjahr. Cliopatria zeigt also die Jahre 1365–1374 und 1529–1555 nicht. Laut der englischen Wikipedia war Ava das führende Königreich in Oberburma (Myanmar). Laut der englischen Wikipedia begann die Zeit der Shan-Staaten in Ava 1527, was erklären kann, warum Cliopatria 1528 endet und die Jahre danach nicht zeigt. Die vereinfachte Grenze überlappt die Shan-Staaten 1429–1528 um etwa 4.000 km² (die eigenen Grenzen von Cliopatria tun das nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el Reino de Ava en 1375–1528, con una superficie de entre unos 114 000 y 194 000 km². Wikidata indica 1364–1555 y la Wikipedia en inglés 1365–1555, desde su fundación hasta la conquista de Toungoo; el texto del artículo también da 1364 como año de fundación. Por tanto, Cliopatria no muestra los años 1365–1374 y 1529–1555. Según la Wikipedia en inglés, Ava fue el reino dominante de la Alta Birmania (Myanmar). Según la Wikipedia en inglés, el periodo de los Estados Shan en Ava comenzó en 1527, lo que puede explicar que Cliopatria termine en 1528 y no muestre los años posteriores. La frontera simplificada se superpone a los Estados Shan en unos 4 000 km² en 1429–1528 (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume d’Ava en 1375–1528, avec une surface comprise entre environ 114 000 et 194 000 km². Wikidata indique 1364–1555 et Wikipédia en anglais 1365–1555, de sa fondation à la conquête par Toungoo ; le texte de l’article donne aussi 1364 comme année de fondation. Cliopatria ne montre donc pas les années 1365–1374 et 1529–1555. Selon Wikipédia en anglais, Ava était le royaume dominant de la Haute-Birmanie (Myanmar). Selon Wikipédia en anglais, la période des États Shan à Ava commença en 1527, ce qui peut expliquer que Cliopatria s’arrête en 1528 et ne montre pas les années suivantes. La frontière simplifiée chevauche les États Shan d’environ 4 000 km² en 1429–1528 (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-ava-kingdom",
+     "wp-kingdom-of-ava"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kashmirsultanatet",
+   "name": {
+    "sv": "Kashmirsultanatet",
+    "en": "Kashmir Sultanate",
+    "de": "Sultanat Kaschmir",
+    "es": "Sultanato de Cachemira",
+    "fr": "Sultanat du Cachemire"
+   },
+   "color": "#5a8a7a",
+   "from": 1344,
+   "to": 1587,
+   "file": "data/empires/kashmirsultanatet.json",
+   "polities": [
+    {
+     "id": "kashmirsultanatet",
+     "name": {
+      "sv": "Kashmirsultanatet",
+      "en": "Kashmir Sultanate",
+      "de": "Sultanat Kaschmir",
+      "es": "Sultanato de Cachemira",
+      "fr": "Sultanat du Cachemire"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Kashmirsultanatet 1344–1587, med en yta mellan cirka 152 000 och 202 000 km². Wikidata anger 1320–1589; engelska Wikipedia anger 1320–1323 och 1339–1589, med Mogulrikets erövring 1586 och chakernas kapitulation 1589. Enligt engelska Wikipedia låg riket främst i Kashmirdalen, med Srinagar som huvudstad under största delen av tiden; Cliopatrias gräns når från cirka 73° till 80° Ö och från 31,6° till 36° N, mer än källan beskriver. Gränsen gäller ett medeltida rike och säger inget om dagens gränser i Kashmir, som är omstridda mellan Indien, Pakistan och Kina.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Kashmir Sultanate for 1344–1587, with an area between about 152,000 and 202,000 km². Wikidata gives 1320–1589; English Wikipedia gives 1320–1323 and 1339–1589, with the Mughal conquest in 1586 and the Chaks’ surrender in 1589. According to English Wikipedia the kingdom was primarily based in the Kashmir Valley, with Srinagar as its capital for most of the time; Cliopatria’s border reaches from about 73° to 80° E and from 31.6° to 36° N, which is more than the source describes. The border concerns a medieval kingdom and says nothing about today’s borders in Kashmir, which are disputed between India, Pakistan and China.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Sultanat Kaschmir 1344–1587, mit einer Fläche zwischen etwa 152.000 und 202.000 km². Wikidata nennt 1320–1589; die englische Wikipedia nennt 1320–1323 und 1339–1589, mit der Eroberung durch das Mogulreich 1586 und der Kapitulation der Chak 1589. Laut der englischen Wikipedia lag das Reich vor allem im Kaschmirtal, die meiste Zeit mit Srinagar als Hauptstadt; die Grenze von Cliopatria reicht von etwa 73° bis 80° O und von 31,6° bis 36° N, mehr, als die Quelle beschreibt. Die Grenze gilt einem mittelalterlichen Reich und sagt nichts über die heutigen Grenzen in Kaschmir, die zwischen Indien, Pakistan und China umstritten sind.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el Sultanato de Cachemira en 1344–1587, con una superficie de entre unos 152 000 y 202 000 km². Wikidata indica 1320–1589; la Wikipedia en inglés indica 1320–1323 y 1339–1589, con la conquista mogol en 1586 y la rendición de los chak en 1589. Según la Wikipedia en inglés, el reino estaba sobre todo en el valle de Cachemira, con Srinagar como capital la mayor parte del tiempo; la frontera de Cliopatria va de unos 73° a 80° E y de 31,6° a 36° N, más de lo que describe la fuente. La frontera se refiere a un reino medieval y no dice nada sobre las fronteras actuales en Cachemira, que están en disputa entre la India, Pakistán y China.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le sultanat du Cachemire en 1344–1587, avec une surface comprise entre environ 152 000 et 202 000 km². Wikidata indique 1320–1589 ; Wikipédia en anglais indique 1320–1323 et 1339–1589, avec la conquête moghole en 1586 et la reddition des Chak en 1589. Selon Wikipédia en anglais, le royaume se trouvait surtout dans la vallée du Cachemire, avec Srinagar pour capitale la plupart du temps ; la frontière de Cliopatria s’étend d’environ 73° à 80° E et de 31,6° à 36° N, soit plus que ce que décrit la source. La frontière concerne un royaume médiéval et ne dit rien des frontières actuelles au Cachemire, disputées entre l’Inde, le Pakistan et la Chine."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kashmir-sultanate",
+     "wp-kashmir-sultanate"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "chandelariket",
+   "name": {
+    "sv": "Chandelariket",
+    "en": "Chandela Empire",
+    "de": "Chandella-Dynastie",
+    "es": "Chandela",
+    "fr": "Chandela"
+   },
+   "color": "#a0605a",
+   "from": 960,
+   "to": 1313,
+   "file": "data/empires/chandelariket.json",
+   "polities": [
+    {
+     "id": "chandelariket",
+     "name": {
+      "sv": "Chandelariket",
+      "en": "Chandela Empire",
+      "de": "Chandella-Dynastie",
+      "es": "Chandela",
+      "fr": "Chandela"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Chandelariket 960–1313, med en yta mellan cirka 74 000 och 81 000 km². Wikidata anger 831–1311 och engelska Wikipedia cirka 831–1315. Enligt engelska Wikipedia var chandelas först lydfurstar under Gurjara-Pratihara och blev självständiga på 900-talet, och deras makt tog i praktiken slut kring början av 1200-talet efter angrepp från chahamanas och ghuriderna; Cliopatria visar riket till 1313. Huvudstäderna var Khajuraho, Kalinjar och Mahoba.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Chandela Empire for 960–1313, with an area between about 74,000 and 81,000 km². Wikidata gives 831–1311 and English Wikipedia about 831–1315. According to English Wikipedia the Chandelas first ruled as feudatories of the Gurjara-Pratiharas and became independent in the 10th century, and their power effectively ended around the beginning of the 13th century after Chahamana and Ghurid invasions; Cliopatria shows the realm until 1313. The capitals were Khajuraho, Kalinjar and Mahoba.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Chandella-Dynastie 960–1313, mit einer Fläche zwischen etwa 74.000 und 81.000 km². Wikidata nennt 831–1311 und die englische Wikipedia etwa 831–1315. Laut der englischen Wikipedia waren die Chandella zunächst Lehnsfürsten der Pratihara und wurden im 10. Jahrhundert unabhängig; ihre Macht endete praktisch um den Beginn des 13. Jahrhunderts nach Angriffen der Chahamana und der Ghuriden. Cliopatria zeigt das Reich bis 1313. Die Hauptstädte waren Khajuraho, Kalinjar und Mahoba.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino chandela en 960–1313, con una superficie de entre unos 74 000 y 81 000 km². Wikidata indica 831–1311 y la Wikipedia en inglés hacia 831–1315. Según la Wikipedia en inglés, los chandelas fueron primero feudatarios de los Gurjara-Pratihara y se independizaron en el siglo X, y su poder terminó en la práctica hacia comienzos del siglo XIII tras las invasiones de los chahamanas y los gúridas; Cliopatria muestra el reino hasta 1313. Las capitales fueron Khajuraho, Kalinjar y Mahoba.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume des Chandela en 960–1313, avec une surface comprise entre environ 74 000 et 81 000 km². Wikidata indique 831–1311 et Wikipédia en anglais environ 831–1315. Selon Wikipédia en anglais, les Chandela furent d’abord des feudataires des Pratihâra et devinrent indépendants au Xe siècle, et leur puissance prit fin en pratique vers le début du XIIIe siècle après les invasions des Chahamana et des Ghorides ; Cliopatria montre le royaume jusqu’en 1313. Les capitales étaient Khajuraho, Kalinjar et Mahoba."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-chandela",
+     "wp-chandela-empire"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "gahadavaladynastin",
+   "name": {
+    "sv": "Gahadavaladynastin",
+    "en": "Gahadavala dynasty",
+    "de": "Gahadavala-Dynastie",
+    "es": "Dinastía Gahadavala",
+    "fr": "Gahadavala"
+   },
+   "color": "#7a7aa0",
+   "from": 1085,
+   "to": 1201,
+   "file": "data/empires/gahadavaladynastin.json",
+   "polities": [
+    {
+     "id": "gahadavaladynastin",
+     "name": {
+      "sv": "Gahadavaladynastin",
+      "en": "Gahadavala dynasty",
+      "de": "Gahadavala-Dynastie",
+      "es": "Dinastía Gahadavala",
+      "fr": "Gahadavala"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Gahadavaladynastin 1085–1201, med en yta på cirka 217 000 km². Wikidata anger 1089–1197 och engelska Wikipedia 1072–1237. Enligt artikelns text grundade Chandradeva riket någon gång före 1090, ghuriderna besegrade Jayachandra 1194, och riket upphörde helt när Iltutmish (regerade 1211–1236) besegrade hans efterträdare. Huvudstaden var Varanasi, och en kort tid hade dynastin också Kannauj. Riket omfattade delar av dagens indiska delstater Uttar Pradesh och Bihar.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Gahadavala dynasty for 1085–1201, with an area of about 217,000 km². Wikidata gives 1089–1197 and English Wikipedia 1072–1237. According to the article text Chandradeva founded the kingdom sometime before 1090, the Ghurids defeated Jayachandra in 1194, and the kingdom ceased to exist when Iltutmish (r. 1211–1236) defeated his successors. The capital was Varanasi, and for a brief period the dynasty also held Kannauj. The kingdom covered parts of the present-day Indian states of Uttar Pradesh and Bihar.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Gahadavala-Dynastie 1085–1201, mit einer Fläche von etwa 217.000 km². Wikidata nennt 1089–1197 und die englische Wikipedia 1072–1237. Laut dem Artikeltext gründete Chandradeva das Reich irgendwann vor 1090, die Ghuriden besiegten Jayachandra 1194, und das Reich endete ganz, als Iltutmish (reg. 1211–1236) seine Nachfolger besiegte. Die Hauptstadt war Varanasi, und für kurze Zeit hielt die Dynastie auch Kannauj. Das Reich umfasste Teile der heutigen indischen Bundesstaaten Uttar Pradesh und Bihar.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía Gahadavala en 1085–1201, con una superficie de unos 217 000 km². Wikidata indica 1089–1197 y la Wikipedia en inglés 1072–1237. Según el texto del artículo, Chandradeva fundó el reino en algún momento antes de 1090, los gúridas derrotaron a Jayachandra en 1194 y el reino desapareció del todo cuando Iltutmish (reinó 1211–1236) derrotó a sus sucesores. La capital era Varanasi, y durante un breve periodo la dinastía también tuvo Kannauj. El reino abarcaba partes de los actuales estados indios de Uttar Pradesh y Bihar.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les Gahadavala en 1085–1201, avec une surface d’environ 217 000 km². Wikidata indique 1089–1197 et Wikipédia en anglais 1072–1237. Selon le texte de l’article, Chandradeva fonda le royaume quelque temps avant 1090, les Ghorides vainquirent Jayachandra en 1194, et le royaume disparut tout à fait quand Iltutmish (règne 1211–1236) vainquit ses successeurs. La capitale était Varanasi, et pendant une courte période la dynastie tint aussi Kannauj. Le royaume couvrait une partie des actuels États indiens de l’Uttar Pradesh et du Bihar."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-gahadavala",
+     "wp-gahadavala-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "maukharidynastin",
+   "name": {
+    "sv": "Maukharidynastin",
+    "en": "Maukhari dynasty",
+    "de": "Maukhari-Dynastie",
+    "es": "Dinastía Maukhari",
+    "fr": "Dynastie Maukhari"
+   },
+   "color": "#9a8a5a",
+   "from": 555,
+   "to": 611,
+   "file": "data/empires/maukharidynastin.json",
+   "polities": [
+    {
+     "id": "maukharidynastin",
+     "name": {
+      "sv": "Maukharidynastin",
+      "en": "Maukhari dynasty",
+      "de": "Maukhari-Dynastie",
+      "es": "Dinastía Maukhari",
+      "fr": "Dynastie Maukhari"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Maukharidynastin 555–611, med en yta på cirka 533 000 km². Wikidata och engelska Wikipedia anger cirka 510–606, så Cliopatria börjar senare än källorna. Enligt engelska Wikipedia blev maukharierna självständiga i mitten av 500-talet, styrde från Kannauj över stora delar av dagens Uttar Pradesh och Magadha och förlorade omkring 606 en stor del av riket till de senare guptas; Cliopatria visar riket till 611. Cliopatrias gräns når från cirka 78° till 90° Ö och söderut till 21° N, mer än källan beskriver.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Maukhari dynasty for 555–611, with an area of about 533,000 km². Wikidata and English Wikipedia give about 510–606, so Cliopatria begins later than the sources. According to English Wikipedia the Maukharis became independent in the mid-6th century, ruled much of present-day Uttar Pradesh and Magadha from Kannauj, and lost a large part of their realm to the Later Guptas around 606; Cliopatria shows the realm until 611. Cliopatria’s border reaches from about 78° to 90° E and south to 21° N, which is more than the source describes.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Maukhari-Dynastie 555–611, mit einer Fläche von etwa 533.000 km². Wikidata und die englische Wikipedia nennen etwa 510–606; Cliopatria beginnt also später als die Quellen. Laut der englischen Wikipedia wurden die Maukhari Mitte des 6. Jahrhunderts unabhängig, beherrschten von Kannauj aus große Teile des heutigen Uttar Pradesh und Magadha und verloren um 606 einen großen Teil ihres Reiches an die späteren Gupta; Cliopatria zeigt das Reich bis 611. Die Grenze von Cliopatria reicht von etwa 78° bis 90° O und nach Süden bis 21° N, mehr, als die Quelle beschreibt.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía Maukhari en 555–611, con una superficie de unos 533 000 km². Wikidata y la Wikipedia en inglés indican hacia 510–606, así que Cliopatria empieza más tarde que las fuentes. Según la Wikipedia en inglés, los maukharis se independizaron a mediados del siglo VI, gobernaron desde Kannauj gran parte de los actuales Uttar Pradesh y Magadha y hacia 606 perdieron una gran parte del reino ante los Guptas posteriores; Cliopatria muestra el reino hasta 611. La frontera de Cliopatria va de unos 78° a 90° E y llega al sur hasta 21° N, más de lo que describe la fuente.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie Maukhari en 555–611, avec une surface d’environ 533 000 km². Wikidata et Wikipédia en anglais indiquent environ 510–606 ; Cliopatria commence donc plus tard que les sources. Selon Wikipédia en anglais, les Maukhari devinrent indépendants au milieu du VIe siècle, gouvernèrent depuis Kannauj une grande partie de l’actuel Uttar Pradesh et du Magadha, et perdirent vers 606 une grande partie de leur royaume au profit des Gupta tardifs ; Cliopatria montre le royaume jusqu’en 611. La frontière de Cliopatria s’étend d’environ 78° à 90° E et au sud jusqu’à 21° N, soit plus que ce que décrit la source."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-maukhari",
+     "wp-maukharis-of-kannauj"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "ghassaniderna",
+   "name": {
+    "sv": "Ghassaniderna",
+    "en": "Ghassanids",
+    "de": "Ghassaniden",
+    "es": "Gasánidas",
+    "fr": "Ghassanides"
+   },
+   "color": "#b08a6a",
+   "from": 510,
+   "to": 633,
+   "file": "data/empires/ghassaniderna.json",
+   "polities": [
+    {
+     "id": "ghassaniderna",
+     "name": {
+      "sv": "Ghassaniderna",
+      "en": "Ghassanids",
+      "de": "Ghassaniden",
+      "es": "Gasánidas",
+      "fr": "Ghassanides"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar ghassaniderna 510–616 och 629–633, med en yta på cirka 265 000 km²; åren 617–628 visas inte. Wikidata och engelska Wikipedia anger 220–638. Enligt engelska Wikipedia var ghassaniderna ett kristet arabiskt kungarike, ett förbund av arabiska stammar i Levanten, och klienter till Romarriket som försvarade dess östgräns; huvudstaden var Jabiyah, och de besegrades vid Yarmuk 636. Enligt samma artikel upplöstes förbundet under kejsar Maurikios och återställdes efter två eller tre år; Cliopatria ritar riket utan avbrott under den tiden. Cliopatrias gräns sträcker sig från cirka 34,6° till 42,2° Ö och söderut till 27,4° N. Den omfattar inte huvudstaden Jabiyah, som enligt engelska Wikipedia låg mellan Hauran och Golanhöjderna, cirka 75 km väster om gränsens kant, och täcker främst öknen öster därom. Den förenklade gränsen överlappar Sasanidriket med cirka 2 700–3 300 km² 602–616 (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the Ghassanids for 510–616 and 629–633, with an area of about 265,000 km²; the years 617–628 are not shown. Wikidata and English Wikipedia give 220–638. According to English Wikipedia the Ghassanids were an Arab Christian kingdom, a confederation of Arab tribes in the Levant, and clients of the Roman Empire who defended its eastern frontier; the capital was Jabiyah, and they were defeated at the Yarmuk in 636. According to the same article the confederation was dissolved under Emperor Maurice and restored after two or three years; Cliopatria draws the realm without a break during that time. Cliopatria’s border reaches from about 34.6° to 42.2° E and south to 27.4° N. It does not include the capital Jabiyah, which according to English Wikipedia lay between the Hauran and the Golan Heights, about 75 km west of the border’s edge, and mainly covers the desert east of it. The simplified border overlaps the Sasanian Empire by about 2,700–3,300 km² in 602–616 (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Ghassaniden 510–616 und 629–633, mit einer Fläche von etwa 265.000 km²; die Jahre 617–628 werden nicht gezeigt. Wikidata und die englische Wikipedia nennen 220–638. Laut der englischen Wikipedia waren die Ghassaniden ein christliches arabisches Königreich, ein Bund arabischer Stämme in der Levante, und Vasallen bzw. Klientelstaat des Römischen Reiches, die dessen Ostgrenze verteidigten; die Hauptstadt war Dschabiya, und sie wurden 636 am Jarmuk besiegt. Laut demselben Artikel wurde der Bund unter Kaiser Maurikios aufgelöst und nach zwei oder drei Jahren wiederhergestellt; Cliopatria zeichnet das Reich in dieser Zeit ohne Unterbrechung. Die Grenze von Cliopatria reicht von etwa 34,6° bis 42,2° O und nach Süden bis 27,4° N. Sie umfasst die Hauptstadt Dschabiya nicht, die laut der englischen Wikipedia zwischen dem Hauran und den Golanhöhen lag, etwa 75 km westlich des Grenzrands, und deckt vor allem die Wüste östlich davon. Die vereinfachte Grenze überlappt das Sassanidenreich 602–616 um etwa 2.700–3.300 km² (die eigenen Grenzen von Cliopatria tun das nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra a los gasánidas en 510–616 y 629–633, con una superficie de unos 265 000 km²; los años 617–628 no se muestran. Wikidata y la Wikipedia en inglés indican 220–638. Según la Wikipedia en inglés, los gasánidas eran un reino árabe cristiano, una confederación de tribus árabes en el Levante, y clientes del Imperio romano que defendían su frontera oriental; la capital era Jabiyah, y fueron derrotados en el Yarmuk en 636. Según el mismo artículo, la confederación se disolvió bajo el emperador Mauricio y se restableció al cabo de dos o tres años; Cliopatria dibuja el reino sin interrupción durante ese tiempo. La frontera de Cliopatria va de unos 34,6° a 42,2° E y llega al sur hasta 27,4° N. No incluye la capital, Jabiyah, que según la Wikipedia en inglés estaba entre el Haurán y los Altos del Golán, a unos 75 km al oeste del borde de la frontera, y cubre sobre todo el desierto al este. La frontera simplificada se superpone al Imperio sasánida en unos 2 700–3 300 km² en 602–616 (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les Ghassanides en 510–616 et 629–633, avec une surface d’environ 265 000 km² ; les années 617–628 ne sont pas montrées. Wikidata et Wikipédia en anglais indiquent 220–638. Selon Wikipédia en anglais, les Ghassanides étaient un royaume arabe chrétien, une confédération de tribus arabes du Levant, et des clients de l’Empire romain qui défendaient sa frontière orientale ; la capitale était Jabiyah, et ils furent vaincus au Yarmouk en 636. Selon le même article, la confédération fut dissoute sous l’empereur Maurice et rétablie au bout de deux ou trois ans ; Cliopatria dessine le royaume sans interruption pendant cette période. La frontière de Cliopatria s’étend d’environ 34,6° à 42,2° E et au sud jusqu’à 27,4° N. Elle n’inclut pas la capitale, Jabiyah, qui selon Wikipédia en anglais se trouvait entre le Hauran et le plateau du Golan, à environ 75 km à l’ouest du bord de la frontière, et couvre surtout le désert à l’est. La frontière simplifiée chevauche l’Empire sassanide d’environ 2 700 à 3 300 km² en 602–616 (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-ghassanids",
+     "wp-ghassanids"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kartiderna",
+   "name": {
+    "sv": "Kartiderna",
+    "en": "Kartids",
+    "de": "Kartiden",
+    "es": "Kartíes",
+    "fr": "Kert"
+   },
+   "color": "#7a5a8a",
+   "from": 1344,
+   "to": 1384,
+   "file": "data/empires/kartiderna.json",
+   "polities": [
+    {
+     "id": "kartiderna",
+     "name": {
+      "sv": "Kartiderna",
+      "en": "Kartids",
+      "de": "Kartiden",
+      "es": "Kartíes",
+      "fr": "Kert"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar kartiderna 1344–1384, med en yta mellan cirka 474 000 och 576 000 km². Wikidata och engelska Wikipedia anger 1244–1381. Enligt engelska Wikipedia styrde dynastin från Herat över en stor del av Khorasan, först under ghuriderna och sedan som lydfurstar i Mongolriket; efter Ilkhanatets splittring 1335 utvidgade de sitt furstendöme, och Timurs invasion 1381 gjorde slut på dynastins ambitioner. Cliopatria visar bara tiden efter splittringen, 1344–1384, tre år längre än Wikidatas slutår. Engelska Wikipedia anger att den siste härskaren, Pir Ali, regerade till 1389. Den förenklade gränsen överlappar Timuridriket med cirka 4 500 km² 1375–1384 (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the Kartids for 1344–1384, with an area between about 474,000 and 576,000 km². Wikidata and English Wikipedia give 1244–1381. According to English Wikipedia the dynasty ruled a large part of Khorasan from Herat, first under the Ghurids and then as vassal princes within the Mongol Empire; after the fragmentation of the Ilkhanate in 1335 they expanded their principality, and Timur’s invasion in 1381 ended the dynasty’s ambitions. Cliopatria only shows the time after the fragmentation, 1344–1384, three years beyond Wikidata’s end year. English Wikipedia gives the last ruler, Pir Ali, as reigning until 1389. The simplified border overlaps the Timurid Empire by about 4,500 km² in 1375–1384 (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Kartiden 1344–1384, mit einer Fläche zwischen etwa 474.000 und 576.000 km². Wikidata und die englische Wikipedia nennen 1244–1381. Laut der englischen Wikipedia herrschte die Dynastie von Herat aus über einen großen Teil Chorasans, zuerst unter den Ghuriden und dann als Vasallenfürsten im Mongolischen Reich; nach dem Zerfall des Ilchanats 1335 erweiterten sie ihr Fürstentum, und Timurs Einfall 1381 beendete die Ambitionen der Dynastie. Cliopatria zeigt nur die Zeit nach dem Zerfall, 1344–1384, drei Jahre über das Endjahr von Wikidata hinaus. Die englische Wikipedia gibt an, dass der letzte Herrscher, Pir Ali, bis 1389 regierte. Die vereinfachte Grenze überlappt das Timuridenreich 1375–1384 um etwa 4.500 km² (die eigenen Grenzen von Cliopatria tun das nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra a los kartíes en 1344–1384, con una superficie de entre unos 474 000 y 576 000 km². Wikidata y la Wikipedia en inglés indican 1244–1381. Según la Wikipedia en inglés, la dinastía gobernó desde Herat una gran parte del Jorasán, primero bajo los gúridas y luego como príncipes vasallos del Imperio mongol; tras la fragmentación del Ilkanato en 1335 ampliaron su principado, y la invasión de Tamerlán en 1381 puso fin a las ambiciones de la dinastía. Cliopatria solo muestra la época posterior a la fragmentación, 1344–1384, tres años más allá del año final de Wikidata. La Wikipedia en inglés indica que el último gobernante, Pir Ali, reinó hasta 1389. La frontera simplificada se superpone al Imperio timúrida en unos 4 500 km² en 1375–1384 (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les Kert en 1344–1384, avec une surface comprise entre environ 474 000 et 576 000 km². Wikidata et Wikipédia en anglais indiquent 1244–1381. Selon Wikipédia en anglais, la dynastie gouvernait depuis Hérat une grande partie du Khorassan, d’abord sous les Ghorides puis comme princes vassaux de l’Empire mongol ; après l’éclatement de l’Ilkhanat en 1335, ils agrandirent leur principauté, et l’invasion de Tamerlan en 1381 mit fin aux ambitions de la dynastie. Cliopatria ne montre que l’époque après l’éclatement, 1344–1384, trois ans au-delà de l’année de fin de Wikidata. Wikipédia en anglais indique que le dernier souverain, Pir Ali, régna jusqu’en 1389. La frontière simplifiée chevauche l’Empire timouride d’environ 4 500 km² en 1375–1384 (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kartids",
+     "wp-kart-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "hoysala",
+   "name": {
+    "sv": "Hoysala",
+    "en": "Hoysala Empire",
+    "de": "Hoysala",
+    "es": "Hoysala",
+    "fr": "Hoysala"
+   },
+   "color": "#8a9a5a",
+   "from": 1111,
+   "to": 1351,
+   "file": "data/empires/hoysala.json",
+   "polities": [
+    {
+     "id": "hoysala",
+     "name": {
+      "sv": "Hoysala",
+      "en": "Hoysala Empire",
+      "de": "Hoysala",
+      "es": "Hoysala",
+      "fr": "Hoysala"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Hoysala 1111–1351, med en yta mellan cirka 55 000 och 111 000 km². Wikidata anger 1026–1343 och engelska Wikipedia 950–1346. Enligt artikelns text styrde dynastin det mesta av dagens Karnataka och delar av Tamil Nadu och Telangana mellan 1000-talet och 1300-talet, med huvudstaden först i Belur och sedan i Halebidu. Cliopatria börjar 1111, senare än källorna, och visar riket till 1351, efter båda källornas slutår. Den förenklade gränsen överlappar Cholariket med cirka 3 000 km² 1111–1125 och Tughlaqdynastin med cirka 3 000 km² 1333–1343 (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the Hoysala Empire for 1111–1351, with an area between about 55,000 and 111,000 km². Wikidata gives 1026–1343 and English Wikipedia 950–1346. According to the article text the dynasty ruled most of present-day Karnataka and parts of Tamil Nadu and Telangana between the 11th and 14th centuries, with the capital first at Belur and later at Halebidu. Cliopatria begins in 1111, later than the sources, and shows the realm until 1351, after both sources’ end years. The simplified border overlaps the Chola Empire by about 3,000 km² in 1111–1125 and the Tughlaq dynasty by about 3,000 km² in 1333–1343 (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Hoysala 1111–1351, mit einer Fläche zwischen etwa 55.000 und 111.000 km². Wikidata nennt 1026–1343 und die englische Wikipedia 950–1346. Laut dem Artikeltext beherrschte die Dynastie zwischen dem 11. und 14. Jahrhundert den größten Teil des heutigen Karnataka und Teile von Tamil Nadu und Telangana, mit der Hauptstadt zuerst in Belur und später in Halebidu. Cliopatria beginnt 1111, später als die Quellen, und zeigt das Reich bis 1351, nach den Endjahren beider Quellen. Die vereinfachte Grenze überlappt das Chola-Reich 1111–1125 um etwa 3.000 km² und die Tughluq-Dynastie 1333–1343 um etwa 3.000 km² (die eigenen Grenzen von Cliopatria tun das nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino hoysala en 1111–1351, con una superficie de entre unos 55 000 y 111 000 km². Wikidata indica 1026–1343 y la Wikipedia en inglés 950–1346. Según el texto del artículo, la dinastía gobernó la mayor parte del actual Karnataka y partes de Tamil Nadu y Telangana entre los siglos XI y XIV, con la capital primero en Belur y después en Halebidu. Cliopatria empieza en 1111, más tarde que las fuentes, y muestra el reino hasta 1351, después de los años finales de ambas fuentes. La frontera simplificada se superpone al Imperio Chola en unos 3 000 km² en 1111–1125 y a la dinastía tughlaq en unos 3 000 km² en 1333–1343 (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume hoysala en 1111–1351, avec une surface comprise entre environ 55 000 et 111 000 km². Wikidata indique 1026–1343 et Wikipédia en anglais 950–1346. Selon le texte de l’article, la dynastie gouvernait la plus grande partie de l’actuel Karnataka et une partie du Tamil Nadu et du Telangana entre le XIe et le XIVe siècle, avec la capitale d’abord à Belur puis à Halebidu. Cliopatria commence en 1111, plus tard que les sources, et montre le royaume jusqu’en 1351, après les années de fin des deux sources. La frontière simplifiée chevauche l’Empire Chola d’environ 3 000 km² en 1111–1125 et la dynastie des Tughlûq d’environ 3 000 km² en 1333–1343 (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-hoysala-empire",
+     "wp-hoysala-kingdom"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "hertigdomet-bretagne",
+   "name": {
+    "sv": "Hertigdömet Bretagne",
+    "en": "Duchy of Brittany",
+    "de": "Herzogtum Bretagne",
+    "es": "Ducado de Bretaña",
+    "fr": "Duché de Bretagne"
+   },
+   "color": "#4a7a9a",
+   "from": 947,
+   "to": 1491,
+   "file": "data/empires/hertigdomet-bretagne.json",
+   "polities": [
+    {
+     "id": "hertigdomet-bretagne",
+     "name": {
+      "sv": "Hertigdömet Bretagne",
+      "en": "Duchy of Brittany",
+      "de": "Herzogtum Bretagne",
+      "es": "Ducado de Bretaña",
+      "fr": "Duché de Bretagne"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Hertigdömet Bretagne 947–1491, med en yta mellan cirka 30 000 och 37 000 km²; åren 1188–1205 och 1429–1439 visas inte. Wikidata och engelska Wikipedia anger 939–1547. Enligt engelska Wikipedia var hertigdömet självständigt 939–942 och sedan en vasallstat, först under Västfrankiska riket och från 987 under Frankrike, fram till 1491, sedan en klientstat under Frankrike, och förenades med Frankrike 1547; Cliopatria slutar 1491. Åren 1344–1401 omfattar Cliopatrias gräns inte den västligaste delen av halvön, väster om cirka 4,1° V.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Duchy of Brittany for 947–1491, with an area between about 30,000 and 37,000 km²; the years 1188–1205 and 1429–1439 are not shown. Wikidata and English Wikipedia give 939–1547. According to English Wikipedia the duchy was independent in 939–942 and then a vassal state, first of West Francia and from 987 of France, until 1491, then a client state of France, and was united with France in 1547; Cliopatria ends in 1491. In 1344–1401 Cliopatria’s border does not include the westernmost part of the peninsula, west of about 4.1° W.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Herzogtum Bretagne 947–1491, mit einer Fläche zwischen etwa 30.000 und 37.000 km²; die Jahre 1188–1205 und 1429–1439 werden nicht gezeigt. Wikidata und die englische Wikipedia nennen 939–1547. Laut der englischen Wikipedia war das Herzogtum 939–942 unabhängig und dann bis 1491 ein Vasallenstaat, zuerst des Westfrankenreichs und ab 987 Frankreichs, dann ein Klientelstaat Frankreichs, und wurde 1547 mit Frankreich vereinigt; Cliopatria endet 1491. 1344–1401 umfasst die Grenze von Cliopatria den westlichsten Teil der Halbinsel westlich von etwa 4,1° W nicht.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el Ducado de Bretaña en 947–1491, con una superficie de entre unos 30 000 y 37 000 km²; los años 1188–1205 y 1429–1439 no se muestran. Wikidata y la Wikipedia en inglés indican 939–1547. Según la Wikipedia en inglés, el ducado fue independiente en 939–942 y luego un Estado vasallo, primero de Francia Occidental y desde 987 de Francia, hasta 1491, luego un Estado cliente de Francia, y se unió a Francia en 1547; Cliopatria termina en 1491. En 1344–1401 la frontera de Cliopatria no incluye la parte más occidental de la península, al oeste de unos 4,1° O.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le duché de Bretagne en 947–1491, avec une surface comprise entre environ 30 000 et 37 000 km² ; les années 1188–1205 et 1429–1439 ne sont pas montrées. Wikidata et Wikipédia en anglais indiquent 939–1547. Selon Wikipédia en anglais, le duché fut indépendant en 939–942, puis un État vassal, d’abord de la Francie occidentale puis, à partir de 987, de la France, jusqu’en 1491, ensuite un État client de la France, et fut uni à la France en 1547 ; Cliopatria s’arrête en 1491. En 1344–1401, la frontière de Cliopatria n’inclut pas la partie la plus occidentale de la péninsule, à l’ouest d’environ 4,1° O."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-duchy-of-brittany",
+     "wp-duchy-of-brittany"
+    ],
+    "review": "source-checked"
+   }
   }
  ]
 }
