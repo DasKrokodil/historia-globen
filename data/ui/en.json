@@ -1191,7 +1191,7 @@
   "moment.sayDone": "The moment is over. The place stays marked on the map: {title}",
   "moment.hint": "The ring shows where it happened. Choose another event or close the card to remove it.",
   "layer.moments": "Moments",
-  "layer.momentsNote": "a short glow on the map for some events, which you start yourself in the fact card",
+  "layer.momentsNote": "a short glow on the map for some events, which you start yourself in the fact box",
   "space.band": "The Moon · a place beyond Earth",
   "space.year": "The year is {year}, Earth time",
   "space.back": "Back to Earth",
