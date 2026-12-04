@@ -6576,6 +6576,14 @@
     {"id": "wd-q85449", "title": "Wikidata: Igor Sikorsky Kyiv Polytechnic Institute", "url": "https://www.wikidata.org/wiki/Q85449", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-q708096", "title": "Wikidata: Askania-Nova", "url": "https://www.wikidata.org/wiki/Q708096", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-q215871", "title": "Wikidata: Kyiv Metro", "url": "https://www.wikidata.org/wiki/Q215871", "license": "CC0", "checked": "2026-12-04"},
-    {"id": "wd-q10151", "title": "Wikidata: Eurovision Song Contest 2005", "url": "https://www.wikidata.org/wiki/Q10151", "license": "CC0", "checked": "2026-12-04"}
+    {"id": "wd-q10151", "title": "Wikidata: Eurovision Song Contest 2005", "url": "https://www.wikidata.org/wiki/Q10151", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wp-mogosoaia-palace", "title": "Mogoșoaia Palace – Wikipedia", "url": "https://en.wikipedia.org/wiki/Mogo%C8%99oaia_Palace", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-mesonjetorja", "title": "Mësonjëtorja – Wikipedia", "url": "https://en.wikipedia.org/wiki/M%C3%ABsonj%C3%ABtorja", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-sofia-university", "title": "Sofia University – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sofia_University", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-alexandru-ioan-cuza-university", "title": "Alexandru Ioan Cuza University – Wikipedia", "url": "https://en.wikipedia.org/wiki/Alexandru_Ioan_Cuza_University", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-durmitor", "title": "Durmitor – Wikipedia", "url": "https://en.wikipedia.org/wiki/Durmitor", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-pelister-national-park", "title": "Pelister National Park – Wikipedia", "url": "https://en.wikipedia.org/wiki/Pelister_National_Park", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-university-of-arts-tirana", "title": "University of Arts, Tirana – Wikipedia", "url": "https://en.wikipedia.org/wiki/University_of_Arts,_Tirana", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-sofia-metro", "title": "Sofia Metro – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sofia_Metro", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
   ]
 }
