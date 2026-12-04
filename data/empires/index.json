@@ -2883,6 +2883,66 @@
     ],
     "review": "source-checked"
    },
+   "lineage": {
+    "predecessors": [
+     {
+      "name": {
+       "sv": "Bysantinska riket",
+       "en": "Byzantine Empire",
+       "de": "Byzantinisches Reich",
+       "es": "Imperio bizantino",
+       "fr": "Empire byzantin"
+      },
+      "group": "romarriket",
+      "wikidata": "Q12544"
+     },
+     {
+      "name": {
+       "sv": "Osmans beylik",
+       "en": "Beylik of Osman",
+       "de": "Beylik von Osman",
+       "es": "Beylicato de Osman",
+       "fr": "Beylik d’Osman"
+      },
+      "wikidata": "Q4338046"
+     }
+    ],
+    "successors": [
+     {
+      "name": {
+       "sv": "Turkiet",
+       "en": "Turkey",
+       "de": "Türkei",
+       "es": "Turquía",
+       "fr": "Turquie"
+      },
+      "group": "turkiet",
+      "wikidata": "Q43"
+     },
+     {
+      "name": {
+       "sv": "Furstendömet Serbien",
+       "en": "Principality of Serbia",
+       "de": "Fürstentum Serbien",
+       "es": "Principado de Serbia",
+       "fr": "Principauté de Serbie"
+      },
+      "wikidata": "Q684030"
+     }
+    ],
+    "note": {
+     "sv": "Bara släktband som Wikidata (P1365/P1366) anger och som Wikipedias infobox har en motsvarighet till är med. Två är tolkningar: Osmans beylik (Wikidata) motsvarar Wikipedias ”Anatolian beyliks”, och Furstendömet Serbien (Wikidata) motsvarar Wikipedias ”Revolutionary Serbia”; Turkiet motsvarar Wikipedias ”State of Turkey”. Wikidata nämner dessutom bland annat Abbasidkalifatet, Beylik of Bafra och Maona av Chios och Foçaea som föregångare, och bland annat Stora nationalförsamlingens regering och ockupationen av Smyrna som efterföljare. Wikipedia har många fler (till exempel Trebizonds kejsardöme, Sultanatet Rum, Mamlukerna och Grekland), men de saknas i Wikidatas lista och är därför inte med. Bildandet anger Wikidata som 1299, 1300 eller 1302 (1302 är markerat som avrådd), Wikipedia som cirka 1299. Upplösningen anger Wikidata som 1922 och Wikipedia (infoboxen) som 1923; kartans grupp Turkiet börjar 1924, medan republiken utropades 1923.",
+     "en": "Only links that Wikidata (P1365/P1366) gives and that have a counterpart in Wikipedia’s infobox are included. Two are interpretations: the Beylik of Osman (Wikidata) corresponds to Wikipedia’s “Anatolian beyliks”, and the Principality of Serbia (Wikidata) corresponds to Wikipedia’s “Revolutionary Serbia”; Turkey corresponds to Wikipedia’s “State of Turkey”. Wikidata also lists, among others, the Abbasid Caliphate, the Beylik of Bafra and the Maona of Chios and Phocaea as predecessors, and, among others, the Government of the Grand National Assembly and the occupation of Smyrna as successors. Wikipedia has many more (for example the Empire of Trebizond, the Sultanate of Rum, the Mamluks and Greece), but they are missing from Wikidata’s list and are therefore not included. Wikidata gives the founding as 1299, 1300 or 1302 (1302 is marked as deprecated), Wikipedia as about 1299. Wikidata gives the dissolution as 1922 and Wikipedia (the infobox) as 1923; the Turkey group on the map starts in 1924, while the republic was proclaimed in 1923.",
+     "de": "Aufgeführt sind nur Verbindungen, die Wikidata (P1365/P1366) nennt und zu denen die Infobox von Wikipedia eine Entsprechung hat. Zwei sind Deutungen: das Beylik von Osman (Wikidata) entspricht Wikipedias „Anatolian beyliks“, und das Fürstentum Serbien (Wikidata) entspricht Wikipedias „Revolutionary Serbia“; die Türkei entspricht Wikipedias „State of Turkey“. Wikidata nennt außerdem unter anderem das Abbasidenkalifat, das Beylik von Bafra und die Maona von Chios und Phokaia als Vorgänger sowie unter anderem die Regierung der Großen Nationalversammlung und die Besetzung Smyrnas als Nachfolger. Wikipedia nennt viele weitere (zum Beispiel das Kaiserreich Trapezunt, das Sultanat der Rum-Seldschuken, die Mamluken und Griechenland), sie fehlen aber in der Liste von Wikidata und sind daher nicht aufgeführt. Die Gründung gibt Wikidata als 1299, 1300 oder 1302 an (1302 ist als nicht mehr empfohlen markiert), Wikipedia als etwa 1299. Die Auflösung gibt Wikidata als 1922 an, Wikipedia (Infobox) als 1923; die Gruppe Türkei auf der Karte beginnt 1924, während die Republik 1923 ausgerufen wurde.",
+     "es": "Solo se incluyen los vínculos que indica Wikidata (P1365/P1366) y que tienen un equivalente en la ficha de Wikipedia. Dos son interpretaciones: el Beylicato de Osman (Wikidata) corresponde a «Anatolian beyliks» de Wikipedia, y el Principado de Serbia (Wikidata) corresponde a «Revolutionary Serbia» de Wikipedia; Turquía corresponde al «State of Turkey» de Wikipedia. Wikidata menciona además, entre otros, el Califato abasí, el beylicato de Bafra y la Maona de Quíos y Focea como predecesores, y, entre otros, el Gobierno de la Gran Asamblea Nacional y la ocupación de Esmirna como sucesores. Wikipedia incluye muchos más (por ejemplo el Imperio de Trebisonda, el Sultanato de Rum, los mamelucos y Grecia), pero faltan en la lista de Wikidata y por eso no se incluyen. Wikidata da la fundación como 1299, 1300 o 1302 (1302 está marcado como desaconsejado), Wikipedia como hacia 1299. Wikidata da la disolución como 1922 y Wikipedia (la ficha) como 1923; el grupo Turquía del mapa empieza en 1924, mientras que la república se proclamó en 1923.",
+     "fr": "Seuls figurent les liens que Wikidata (P1365/P1366) indique et dont l’infobox de Wikipédia a un équivalent. Deux sont des interprétations : le beylik d’Osman (Wikidata) correspond aux « Anatolian beyliks » de Wikipédia, et la principauté de Serbie (Wikidata) correspond à la « Revolutionary Serbia » de Wikipédia ; la Turquie correspond au « State of Turkey » de Wikipédia. Wikidata cite en outre, entre autres, le califat abbasside, le beylik de Bafra et la Maona de Chios et Phocée comme prédécesseurs, et, entre autres, le gouvernement de la Grande Assemblée nationale et l’occupation de Smyrne comme successeurs. Wikipédia en cite beaucoup d’autres (par exemple l’Empire de Trébizonde, le sultanat de Roum, les Mamelouks et la Grèce), mais ils manquent dans la liste de Wikidata et ne figurent donc pas ici. Wikidata donne la fondation en 1299, 1300 ou 1302 (1302 est marqué comme déconseillé), Wikipédia vers 1299. Wikidata donne la dissolution en 1922 et Wikipédia (l’infobox) en 1923 ; le groupe Turquie de la carte commence en 1924, alors que la république a été proclamée en 1923."
+    },
+    "sources": [
+     "wp-ottoman",
+     "wd-ottoman-empire"
+    ],
+    "review": "source-checked"
+   },
    "flags": [
     {
      "file": "ottoman-eight-point-star",
@@ -8267,6 +8327,66 @@
      "wp-coat-of-arms-germany"
     ],
     "review": "two-sources"
+   },
+   "lineage": {
+    "predecessors": [
+     {
+      "name": {
+       "sv": "Östfrankiska riket",
+       "en": "East Francia",
+       "de": "Ostfrankenreich",
+       "es": "Reino de Francia Oriental",
+       "fr": "Francie orientale"
+      },
+      "wikidata": "Q153080"
+     }
+    ],
+    "successors": [
+     {
+      "name": {
+       "sv": "Rhenförbundet",
+       "en": "Confederation of the Rhine",
+       "de": "Rheinbund",
+       "es": "Confederación del Rin",
+       "fr": "Confédération du Rhin"
+      },
+      "wikidata": "Q154741"
+     },
+     {
+      "name": {
+       "sv": "Kungariket Preussen",
+       "en": "Kingdom of Prussia",
+       "de": "Königreich Preußen",
+       "es": "Reino de Prusia",
+       "fr": "Royaume de Prusse"
+      },
+      "group": "preussen",
+      "wikidata": "Q27306"
+     },
+     {
+      "name": {
+       "sv": "Kejsardömet Österrike",
+       "en": "Austrian Empire",
+       "de": "Kaisertum Österreich",
+       "es": "Imperio austríaco",
+       "fr": "Empire d’Autriche"
+      },
+      "group": "habsburgska-riket",
+      "wikidata": "Q131964"
+     }
+    ],
+    "note": {
+     "sv": "Bara släktband som både Wikidata och Wikipedia anger är med. Wikidata nämner dessutom Kungariket Tyskland som föregångare och fjorton mindre stater (till exempel Sachsen, Württemberg och Baden) som efterföljare; Wikipedia nämner Kungariket Italien och Karolingerriket som föregångare samt bland andra Gamla schweiziska edsförbundet, Sardinien och Savojen som efterföljare. Källorna skiljer sig alltså i urvalet, inte i det som står här.",
+     "en": "Only the links that both Wikidata and Wikipedia give are included. Wikidata also names the Kingdom of Germany as a predecessor and fourteen smaller states (for example Saxony, Württemberg and Baden) as successors; Wikipedia names the Kingdom of Italy and the Carolingian Empire as predecessors and, among others, the Old Swiss Confederacy, Sardinia and Savoy as successors. The sources thus differ in which links they select, not in the ones listed here.",
+     "de": "Aufgeführt sind nur die Verbindungen, die sowohl Wikidata als auch Wikipedia nennen. Wikidata nennt außerdem das Königreich Deutschland als Vorgänger und vierzehn kleinere Staaten (zum Beispiel Sachsen, Württemberg und Baden) als Nachfolger; Wikipedia nennt das Königreich Italien und das Karolingerreich als Vorgänger sowie unter anderem die Alte Eidgenossenschaft, Sardinien und Savoyen als Nachfolger. Die Quellen unterscheiden sich also in der Auswahl, nicht in dem, was hier steht.",
+     "es": "Solo se incluyen los vínculos que indican tanto Wikidata como Wikipedia. Wikidata menciona además el Reino de Alemania como predecesor y catorce estados menores (por ejemplo Sajonia, Wurtemberg y Baden) como sucesores; Wikipedia menciona el Reino de Italia y el Imperio carolingio como predecesores y, entre otros, la Antigua Confederación Suiza, Cerdeña y Saboya como sucesores. Las fuentes difieren, pues, en la selección, no en lo que figura aquí.",
+     "fr": "Seuls les liens indiqués à la fois par Wikidata et par Wikipédia figurent ici. Wikidata cite en outre le royaume de Germanie comme prédécesseur et quatorze petits États (par exemple la Saxe, le Wurtemberg et Bade) comme successeurs ; Wikipédia cite le royaume d’Italie et l’Empire carolingien comme prédécesseurs et, entre autres, l’ancienne Confédération suisse, la Sardaigne et la Savoie comme successeurs. Les sources diffèrent donc dans le choix, non dans ce qui figure ici."
+    },
+    "sources": [
+     "wp-holy-roman-empire",
+     "wd-holy-roman-empire"
+    ],
+    "review": "source-checked"
    },
    "symbol": "heraldic-eagle"
   },

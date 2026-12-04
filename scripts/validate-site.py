@@ -337,7 +337,8 @@ for g in (empires or {}).get('groups', []):
     if 'file' in g or not v.get('point'):
         exists(g.get('file', ''), f"data/empires/index.json ({g.get('id')})")
     # Föregångare och efterträdare som är riken pekar på en grupp som finns (#72)
-    for x in v.get('predecessors', []) + v.get('successors', []):
+    ln = g.get('lineage') or {}  # släktband för ett rike som finns kvar (#1116)
+    for x in v.get('predecessors', []) + v.get('successors', []) + ln.get('predecessors', []) + ln.get('successors', []):
         if x.get('group') and x['group'] not in group_ids:
             err(f"data/empires/index.json ({g.get('id')}): gruppen {x['group']} finns inte")
     # Område som inte är en stat (#1300, areaKind): faktarutan är obligatorisk, och inget som hör till en stat
@@ -597,6 +598,7 @@ for tid in (tours_index or {}).get('tours', []):
 # Rikenas faktarutor och försvunna länders årtal och efterträdare (#170, #72): källor och händelser finns
 for g in (empires or {}).get('groups', []):
     fa, v = g.get('facts') or {}, g.get('vanished') or {}
+    v = {**v, 'sources': v.get('sources', []) + (g.get('lineage') or {}).get('sources', [])}  # släktband (#1116)
     caps = [s for c in g.get('capitals', []) for s in c.get('sources', [])]  # huvudstäder (#474)
     for s in fa.get('sources', []) + [s for m in fa.get('milestones', []) for s in m.get('sources', [])] + v.get('sources', []) + caps:
         if s not in src_ids:

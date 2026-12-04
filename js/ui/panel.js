@@ -378,7 +378,8 @@ const empireList = groups => groups?.length ? `<div class="war-list empire-list"
   `<li><button type="button" class="link-btn" data-empire="${esc(g.id)}"><span class="swatch" style="background:${esc(g.color)}"></span>${esc(t(g.name))}</button></li>`).join('')}</ul></div>` : '';
 
 /**
- * Ett försvunnet lands årtal, föregångare och efterträdare (#72, vanished i empires/index.json). Ett land som finns
+ * Ett försvunnet lands årtal, föregångare och efterträdare (#72, vanished i empires/index.json), eller ett rikes
+ * föregångare och efterföljare utan årtal (#1116, lineage). Ett land som finns
  * som rike blir en knapp (data-empire) som börjar följa det riket. Källornas oenighet står öppet under listan.
  */
 function lineageHtml(v) {
@@ -388,12 +389,12 @@ function lineageHtml(v) {
   }).join(', ');
   const rv = REVIEW[v.review] ?? REVIEW.draft;
   return `<dl class="religion-facts lineage">
-      <dt>${esc(ui('facts.lineage.span'))}</dt><dd>${esc(formatEventTime({ start: v.founded, end: v.dissolved, edtf: '' }))}</dd>
+      ${Number.isFinite(v.founded) ? `<dt>${esc(ui('facts.lineage.span'))}</dt><dd>${esc(formatEventTime({ start: v.founded, end: v.dissolved, edtf: '' }))}</dd>` : ''}
       ${v.predecessors?.length ? `<dt>${esc(ui('facts.lineage.predecessors'))}</dt><dd>${names(v.predecessors)}</dd>` : ''}
       ${v.successors?.length ? `<dt>${esc(ui('facts.lineage.successors'))}</dt><dd>${names(v.successors)}</dd>` : ''}
     </dl>
     ${v.note ? `<p class="lineage-note">${esc(t(v.note))}</p>` : ''}
-    <p class="lineage-note"><span class="review-badge ${rv.cls}">${esc(reviewLabel(v.review, 'Årtal och efterträdare'))}</span></p>`;
+    <p class="lineage-note"><span class="review-badge ${rv.cls}">${esc(reviewLabel(v.review, Number.isFinite(v.founded) ? 'Årtal och efterträdare' : 'Föregångare och efterföljare'))}</span></p>`;
 }
 
 /**
