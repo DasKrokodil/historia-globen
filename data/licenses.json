@@ -140,6 +140,7 @@
     {
       "license": "CC BY",
       "sourceIds": [
+        "frontiers-andreev-2021-elgygytgyn",
         "frontiers-takarada-2020-aso4",
         "geoadria-donau-kroatien-serbien",
         "plos-crvena-stijena",
@@ -283,6 +284,7 @@
         "commons-bild-vanuatu-blir-sjalvstandigt",
         "commons-bild-vinkallaren-i-areni-1",
         "cp-millan-rodrigo-sahel-2014",
+        "cp-nowaczyk-2013-elgygytgyn",
         "cramp-2014-mjolk",
         "egu-schultze-2014-tenoumer",
         "ia-warren-field-2013"
@@ -3002,6 +3004,7 @@
         "wp-lake-agassiz",
         "wp-lake-chichancanab",
         "wp-lake-condah",
+        "wp-lake-elgygytgyn",
         "wp-lake-guatavita",
         "wp-lake-habbaniyah",
         "wp-lake-hayq",
@@ -3389,6 +3392,7 @@
         "wp-nearchus",
         "wp-nebra-sky-disc",
         "wp-ned-maddrell",
+        "wp-nedslagskratrar-asien",
         "wp-nelson-college",
         "wp-nelson-mandela",
         "wp-neo-assyrian-empire",
@@ -4817,6 +4821,7 @@
         "wp-yellow-turban",
         "wp-yellowstone",
         "wp-yemen-arab-republic",
+        "wp-yilan-crater",
         "wp-yinchuan",
         "wp-yinxu",
         "wp-yokohama",
@@ -6933,6 +6938,12 @@
       "license": "Public domain enligt Library of Congress",
       "sourceIds": [
         "loc-theatrum-1570"
+      ]
+    },
+    {
+      "license": "Public domain i USA enligt NASA:s riktlinjer",
+      "sourceIds": [
+        "nasa-eo-yilan-krater"
       ]
     },
     {
