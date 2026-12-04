@@ -2293,7 +2293,7 @@ GROUPS = {
     # och Nabataeans på folken, så id:na här är Wikipedias poster för staterna och kungarikena. Yan tas bara till 223 f.Kr.; Cliopatrias
     # senare Yan (208–204 f.Kr.) är ett av de arton kungarikena. (Spring and Autumn States) och (Warring States China) är
     # sammanslagningar av delarna, och delarna tas som i omgång 14. Gothia (förgreningssida) och Goths (folket, med en del i
-    # södra Sverige 30–153) väntar på ett beslut; Later Zhou (id:t är dynastin 951–960) och Wey (samma svenska namn som Staten Wei) väntar.
+    # södra Sverige 30–153) väntar på ett beslut; Later Zhou (id:t är dynastin 951–960) och Wey (WD sv "Weiguo", utan svensk artikel; namnet behöver skiljas från Staten Wei) väntar.
     'grekiska-stadsstater': ('Grekiska stadsstater', 'Greek city-states', [
         ('Greek City-States', 'grekiska-stadsstater', 'Grekiska stadsstater', '#6a8ab0', {'en': 'Greek city-states', 'wikidata': 'Q148837'}),
     ]),
@@ -3931,6 +3931,7 @@ MAKE_VALID.add('republiken-venedig')  # små hål i lagunen blir degenererade vi
 MAKE_VALID.update(('nedre-egypten', 'tidig-dynastisk-tid'))  # spik med noll bredd efter förenklingen gav självskärande ring (omgång 16, #1331)
 OVERRIDES['sumer'] = (0.05, 0.02, 0.02)  # perioden 2100–2001 f.Kr. blev för stor över havet vid toleransen 0,2 (omgång 15, #1331)
 DECIMALS['sumer'] = 2
+MAKE_VALID.add('grekiska-stadsstater')  # 32 perioder med självskärande ringar efter förenklingen (antiken omgång 2, #646)
 MAKE_VALID.add('staten-zhao')  # två perioder blir ogiltiga vid avrundningen till 0,1 grad (omgång 14, #1331)
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
 # små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,
