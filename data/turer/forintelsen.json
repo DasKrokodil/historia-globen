@@ -1,0 +1,749 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "forintelsen",
+  "group": "krig",
+  "title": {
+    "sv": "Förintelsen: en lektionstur",
+    "en": "The Holocaust: a lesson tour",
+    "de": "Der Holocaust: eine Lektionstour",
+    "es": "El Holocausto: un recorrido de lección",
+    "fr": "La Shoah : une visite-leçon"
+  },
+  "summary": {
+    "sv": "Femton händelser 1938–1948 som visar förföljelsen och mordet på Europas judar, och de som räddade, med frågor om hur vi vet.",
+    "en": "Fifteen events 1938–1948 that show the persecution and murder of Europe’s Jews, and those who rescued, with questions about how we know.",
+    "de": "Fünfzehn Ereignisse 1938–1948, die die Verfolgung und Ermordung der Juden Europas und die Retter zeigen, mit Fragen dazu, woher wir es wissen.",
+    "es": "Quince acontecimientos de 1938 a 1948 que muestran la persecución y el asesinato de los judíos de Europa, y a quienes los salvaron, con preguntas sobre cómo lo sabemos.",
+    "fr": "Quinze événements de 1938 à 1948 qui montrent la persécution et le meurtre des Juifs d’Europe, et ceux qui les ont sauvés, avec des questions sur la manière dont nous savons."
+  },
+  "review": "source-checked",
+  "lesson": {
+    "grades": "7-9",
+    "minutes": 45,
+    "curriculum": [
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, historia i årskurs 7–9, Imperialism och världskrig cirka 1850–1950: de båda världskrigen och deras orsaker och konsekvenser samt förtryck, folkfördrivningar och folkmord, Förintelsen och människors motstånd mot förtryck.",
+          "en": "Linked to Lgr22 (the Swedish compulsory school curriculum), history in years 7–9, Imperialism and world wars c. 1850–1950: the two world wars, their causes and consequences, and oppression, forced displacement and genocide, the Holocaust and people’s resistance to oppression.",
+          "de": "Bezogen auf Lgr22 (den schwedischen Lehrplan der Pflichtschule), Geschichte in den Klassen 7–9, Imperialismus und Weltkriege ca. 1850–1950: die beiden Weltkriege, ihre Ursachen und Folgen sowie Unterdrückung, Vertreibungen und Völkermorde, der Holocaust und der Widerstand von Menschen gegen Unterdrückung.",
+          "es": "Vinculado a Lgr22 (el currículo sueco de la escuela obligatoria), historia en los cursos 7–9, Imperialismo y guerras mundiales, c. 1850–1950: las dos guerras mundiales, sus causas y consecuencias, y opresión, desplazamientos forzosos y genocidios, el Holocausto y la resistencia de las personas a la opresión.",
+          "fr": "En lien avec Lgr22 (le programme suédois de l’école obligatoire), histoire en classes 7 à 9 (numérotation suédoise), Impérialisme et guerres mondiales, v. 1850–1950 : les deux guerres mondiales, leurs causes et leurs conséquences, ainsi que l’oppression, les déplacements forcés et les génocides, la Shoah et la résistance des personnes à l’oppression."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      },
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, historia i årskurs 7–9: att tolka historiska källor från tidsperioden och granska dem källkritiskt.",
+          "en": "Linked to Lgr22, history in years 7–9: interpreting historical sources from the period and examining them critically.",
+          "de": "Bezogen auf Lgr22, Geschichte in den Klassen 7–9: historische Quellen aus dem Zeitraum deuten und quellenkritisch prüfen.",
+          "es": "Vinculado a Lgr22, historia en los cursos 7–9: interpretar fuentes históricas del período y examinarlas con espíritu crítico.",
+          "fr": "En lien avec Lgr22, histoire en classes 7 à 9 : interpréter des sources historiques de la période et les examiner de façon critique."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "sv": "Eleverna behöver veta ungefär vad nazismen var och att andra världskriget pågick. Turen börjar 1938, mitt i förföljelsen, och förklarar inte hur nazisterna kom till makten.",
+      "en": "Pupils need to know roughly what Nazism was and that the Second World War was under way. The tour starts in 1938, in the middle of the persecution, and does not explain how the Nazis came to power.",
+      "de": "Die Lernenden müssen ungefähr wissen, was der Nationalsozialismus war und dass der Zweite Weltkrieg im Gange war. Die Tour beginnt 1938, mitten in der Verfolgung, und erklärt nicht, wie die Nationalsozialisten an die Macht kamen.",
+      "es": "El alumnado necesita saber más o menos qué fue el nazismo y que la Segunda Guerra Mundial estaba en marcha. El recorrido empieza en 1938, en plena persecución, y no explica cómo llegaron los nazis al poder.",
+      "fr": "Les élèves doivent savoir à peu près ce qu’était le nazisme et que la Seconde Guerre mondiale était en cours. La visite commence en 1938, en pleine persécution, et n’explique pas comment les nazis sont arrivés au pouvoir."
+    },
+    "teacher": {
+      "sv": "Förbered klassen först: ämnet är svårt, ingen behöver berätta något personligt, och nutida människor bär inte skuld för det som hände. Om någon säger något som kränker, förnekar eller relativiserar: stoppa lugnt, säg att det är en uppfattning som källorna motsäger och ta det efteråt med eleven. Bilden i steget om Auschwitz visar föremål som tillhört offren och är ett historiskt fotografi och ett belägg, inte en illustration. Bilden i steget om Danmark är ett nutida foto av en räddningsbåt på ett museum, inte ett foto från 1943. Turen visar inga bilder på människor som utsätts för våld eller på avlidna. Stegen skildrar inte våld grafiskt, men några innehåller dödstal och du kan hoppa över dem. Så här gör du: öppna För lärare, välj Starta som lektion och välj turen om Förintelsen. Visa den med knappen Presentationsläge eller låt eleverna gå igenom den två och två. Be eleverna säga var på globen varje steg utspelar sig. De steg som har en fråga (stegfrågorna visas i turen) är ställen att stanna och låta eleverna prata i par. Tid: hela turen tar längre än en lektion. För 45 minuter: 5 minuter start, 30 minuter tur och 10 minuter exit ticket, och välj sju steg: Anschluss, Novemberpogromen, Le Chambon, Warszawas getto, Danmark, Auschwitz och Folkmordskonventionen. Turen är ett urval och inte heltäckande. Förintelsen är mer än Auschwitz, och andra grupper förföljdes också; Aktion T4 och Paneriai är med för att visa det. Räddarna i Le Chambon och Danmark är två exempel i turen och inte vad de flesta gjorde. Flera steg visar också medhjälpare, till exempel i Lettland, Litauen, Slovakien och Frankrike; låt eleverna se att fler än de som gav order deltog. Frågor att lyfta: Vilka sorters källor finns om de här händelserna (dokument, vittnesmål, bilder, platser), och vad kan var och en säga och inte säga? Vems röst saknas i det vi har, och vad betyder det? Vad visar kartan om hur utbredd förföljelsen var, och vad visar den inte? Vilka val hade enskilda människor, och hur vet vi det? Varför kom en folkmordskonvention efter 1945? Svarsriktning (en riktlinje, inte facit): källorna ger inget facit på frågorna om vems röst som saknas; låt eleverna resonera utifrån stegets text och faktarutan. Skillnader i siffror kan komma av vem som räknar och vad som räknas med; faktarutan i varje steg säger var källorna skiljer sig. Folkmordskonventionens steg säger att Raphael Lemkin myntade ordet 1944 och att FN antog konventionen 1948. Källdetektiven finns i faktarutan: i Danmark anger Lex att fler än 7 000 räddades och att 481 fördes till Theresienstadt, medan engelska Wikipedia anger 7 500 räddade och 464 deporterade; i Novemberpogromen anger Wikipedia att tidiga rapporter gav 91 mördade judar och att antalet döda med senare dödsfall blir hundratals.",
+      "en": "Prepare the class first: the subject is difficult, nobody has to share anything personal, and people today do not carry guilt for what happened. If someone says something that offends, denies or relativises: stop calmly, say that it is a view the sources contradict, and take it up afterwards with the pupil. The picture in the step on Auschwitz shows objects that belonged to victims and is a historical photograph and evidence, not an illustration. The picture in the step on Denmark is a recent photo of a rescue boat in a museum, not a photo from 1943. The tour shows no pictures of people subjected to violence or of the dead. The steps do not depict violence graphically, but some contain death tolls and you can skip them. How to do it: open For teachers, choose Start as a lesson and choose the tour on the Holocaust. Use the Presentation mode button or let pupils go through the tour in pairs. Ask pupils to say where on the globe each step takes place. The steps that have a question (the step questions are shown in the tour) are places to stop and let pupils talk in pairs. Time: the whole tour takes longer than one lesson. For 45 minutes: 5 minutes start, 30 minutes tour and 10 minutes exit ticket, and choose seven steps: Anschluss, the November pogrom, Le Chambon, the Warsaw ghetto, Denmark, Auschwitz and the Genocide Convention. The tour is a selection and not comprehensive. The Holocaust is more than Auschwitz, and other groups were persecuted too; Aktion T4 and Paneriai are included to show that. The rescuers in Le Chambon and Denmark are two examples in the tour and not what most people did. Several steps also show collaborators, for example in Latvia, Lithuania, Slovakia and France; let pupils see that more people than those who gave orders took part. Questions to raise: What kinds of sources exist about these events (documents, testimony, pictures, places), and what can each say and not say? Whose voice is missing in what we have, and what does that mean? What does the map show about how widespread the persecution was, and what does it not show? What choices did individual people have, and how do we know? Why did a genocide convention come after 1945? Answer direction (a guideline, not a key): the sources give no key to the question about whose voice is missing; let pupils reason from the step text and the fact box. Differences in figures can come from who counts and what is counted; the fact box in each step says where the sources differ. The step on the Genocide Convention says that Raphael Lemkin coined the word in 1944 and that the UN adopted the convention in 1948. The source detective is in the fact box: for Denmark, Lex says more than 7,000 were saved and 481 were taken to Theresienstadt, while English Wikipedia says 7,500 were saved and 464 deported; for the November pogrom, Wikipedia says early reports gave 91 Jews murdered and that with later deaths the number of dead reaches the hundreds.",
+      "de": "Bereiten Sie die Klasse zuerst vor: Das Thema ist schwer, niemand muss etwas Persönliches erzählen, und heutige Menschen tragen keine Schuld an dem, was geschah. Wenn jemand etwas Verletzendes, Leugnendes oder Relativierendes sagt: Halten Sie ruhig inne, sagen Sie, dass die Quellen dieser Ansicht widersprechen, und sprechen Sie danach mit der Schülerin oder dem Schüler. Das Bild im Schritt zu Auschwitz zeigt Gegenstände, die Opfern gehörten, und ist eine historische Fotografie und ein Beleg, keine Illustration. Das Bild im Schritt zu Dänemark ist ein heutiges Foto eines Rettungsboots in einem Museum, kein Foto von 1943. Die Tour zeigt keine Bilder von Menschen, die Gewalt erleiden, oder von Toten. Die Schritte schildern Gewalt nicht drastisch, aber einige enthalten Todeszahlen, und Sie können sie überspringen. So gehen Sie vor: Öffnen Sie Für Lehrkräfte, wählen Sie Als Unterrichtsstunde starten und wählen Sie die Tour zum Holocaust. Zeigen Sie sie mit der Schaltfläche Präsentationsmodus oder lassen Sie die Lernenden sie zu zweit durchgehen. Lassen Sie die Lernenden sagen, wo auf dem Globus jeder Schritt spielt. Die Schritte mit einer Frage (die Schrittfragen werden in der Tour angezeigt) sind Stellen zum Anhalten, damit die Lernenden zu zweit sprechen. Zeit: Die ganze Tour dauert länger als eine Stunde. Für 45 Minuten: 5 Minuten Einstieg, 30 Minuten Tour und 10 Minuten Exit Ticket, und wählen Sie sieben Schritte: Anschluss, die Novemberpogrome, Le Chambon, das Warschauer Ghetto, Dänemark, Auschwitz und die Völkermordkonvention. Die Tour ist eine Auswahl und nicht vollständig. Der Holocaust ist mehr als Auschwitz, und auch andere Gruppen wurden verfolgt; die Aktion T4 und Paneriai sind aufgenommen, um das zu zeigen. Die Retter in Le Chambon und Dänemark sind zwei Beispiele in der Tour und nicht das, was die meisten taten. Mehrere Schritte zeigen auch Helfer der Täter, zum Beispiel in Lettland, Litauen, der Slowakei und Frankreich; lassen Sie die Lernenden sehen, dass mehr Menschen beteiligt waren als die, die Befehle gaben. Fragen zum Aufgreifen: Welche Arten von Quellen gibt es zu diesen Ereignissen (Dokumente, Zeugnisse, Bilder, Orte), und was kann jede sagen und nicht sagen? Wessen Stimme fehlt in dem, was wir haben, und was bedeutet das? Was zeigt die Karte darüber, wie weit verbreitet die Verfolgung war, und was zeigt sie nicht? Welche Entscheidungen hatten einzelne Menschen, und woher wissen wir das? Warum kam nach 1945 eine Völkermordkonvention? Antwortrichtung (eine Richtschnur, kein Lösungsschlüssel): Die Quellen geben keinen Schlüssel zur Frage, wessen Stimme fehlt; lassen Sie die Lernenden anhand des Schritttextes und des Faktenkastens überlegen. Unterschiede bei Zahlen können daher kommen, wer zählt und was mitgezählt wird; der Faktenkasten jedes Schritts sagt, wo die Quellen abweichen. Der Schritt zur Völkermordkonvention sagt, dass Raphael Lemkin das Wort 1944 prägte und die UNO die Konvention 1948 annahm. Der Quellendetektiv steht im Faktenkasten: Für Dänemark nennt Lex mehr als 7.000 Gerettete und 481 nach Theresienstadt Gebrachte, die englische Wikipedia 7.500 Gerettete und 464 Deportierte; für die Novemberpogrome nennt Wikipedia, dass frühe Berichte 91 ermordete Juden angaben und die Zahl der Toten mit späteren Todesfällen in die Hunderte geht.",
+      "es": "Prepare primero a la clase: el tema es difícil, nadie tiene que contar nada personal y las personas de hoy no cargan con la culpa de lo ocurrido. Si alguien dice algo que ofende, niega o relativiza: deténgase con calma, diga que es una opinión que las fuentes contradicen y hábleselo después a esa persona. La imagen del paso sobre Auschwitz muestra objetos que pertenecieron a las víctimas y es una fotografía histórica y una prueba, no una ilustración. La imagen del paso sobre Dinamarca es una foto actual de una barca de rescate en un museo, no una foto de 1943. El recorrido no muestra imágenes de personas sometidas a violencia ni de fallecidos. Los pasos no describen la violencia de forma gráfica, pero algunos contienen cifras de muertos y puede saltárselos. Cómo hacerlo: abra Para docentes, elija Iniciar como lección y elija el recorrido sobre el Holocausto. Muéstrelo con el botón Modo presentación o deje que el alumnado lo recorra por parejas. Pida al alumnado que diga dónde del globo ocurre cada paso. Los pasos con una pregunta (las preguntas se muestran en el recorrido) son lugares donde detenerse y dejar que el alumnado hable por parejas. Tiempo: el recorrido completo dura más de una clase. Para 45 minutos: 5 minutos de inicio, 30 minutos de recorrido y 10 minutos de boleto de salida, y elija siete pasos: Anschluss, el pogromo de noviembre, Le Chambon, el gueto de Varsovia, Dinamarca, Auschwitz y la Convención sobre el Genocidio. El recorrido es una selección y no es exhaustivo. El Holocausto es más que Auschwitz, y también se persiguió a otros grupos; la Aktion T4 y Paneriai se incluyen para mostrarlo. Los rescatadores de Le Chambon y de Dinamarca son dos ejemplos del recorrido y no lo que hizo la mayoría. Varios pasos muestran también colaboradores, por ejemplo en Letonia, Lituania, Eslovaquia y Francia; deje que el alumnado vea que participaron más personas que las que daban órdenes. Preguntas que puede plantear: ¿Qué tipos de fuentes existen sobre estos hechos (documentos, testimonios, imágenes, lugares), y qué puede decir y qué no puede decir cada una? ¿De quién falta la voz en lo que tenemos, y qué significa eso? ¿Qué muestra el mapa sobre lo extendida que estaba la persecución, y qué no muestra? ¿Qué decisiones tenían las personas, y cómo lo sabemos? ¿Por qué llegó una convención sobre el genocidio después de 1945? Orientación de respuesta (una pauta, no una clave): las fuentes no dan clave para la pregunta sobre de quién falta la voz; deje que el alumnado razone a partir del texto del paso y de la ficha. Las diferencias en las cifras pueden deberse a quién cuenta y qué se cuenta; la ficha de cada paso dice dónde difieren las fuentes. El paso sobre la Convención sobre el Genocidio dice que Raphael Lemkin acuñó la palabra en 1944 y que la ONU adoptó la convención en 1948. El detective de fuentes está en la ficha: para Dinamarca, Lex indica que se salvaron más de 7 000 personas y que 481 fueron llevadas a Theresienstadt, mientras que la Wikipedia en inglés indica 7 500 salvadas y 464 deportadas; para el pogromo de noviembre, Wikipedia indica que los primeros informes daban 91 judíos asesinados y que con las muertes posteriores el número de muertos llega a cientos.",
+      "fr": "Préparez d’abord la classe : le sujet est difficile, personne n’a à raconter quoi que ce soit de personnel, et les personnes d’aujourd’hui ne portent pas la faute de ce qui s’est passé. Si quelqu’un dit quelque chose d’offensant, de négationniste ou de relativisant : arrêtez-vous calmement, dites que c’est une opinion que les sources contredisent et reprenez-en avec l’élève ensuite. L’image de l’étape sur Auschwitz montre des objets ayant appartenu aux victimes et est une photographie historique et une preuve, non une illustration. L’image de l’étape sur le Danemark est une photo récente d’un bateau de sauvetage dans un musée, non une photo de 1943. La visite ne montre aucune image de personnes subissant la violence ni de morts. Les étapes ne décrivent pas la violence de façon crue, mais certaines contiennent des nombres de morts et vous pouvez les sauter. Comment faire : ouvrez Pour les enseignants, choisissez Démarrer comme leçon et choisissez la visite sur la Shoah. Présentez-la avec le bouton Mode présentation ou laissez les élèves la parcourir à deux. Demandez aux élèves de dire où sur le globe se passe chaque étape. Les étapes avec une question (les questions s’affichent dans la visite) sont des endroits où s’arrêter et laisser les élèves en discuter à deux. Durée : la visite entière dépasse une leçon. Pour 45 minutes : 5 minutes de lancement, 30 minutes de visite et 10 minutes de ticket de sortie, et choisissez sept étapes : l’Anschluss, le pogrom de novembre, Le Chambon, le ghetto de Varsovie, le Danemark, Auschwitz et la Convention sur le génocide. La visite est une sélection et n’est pas exhaustive. La Shoah, c’est plus qu’Auschwitz, et d’autres groupes furent aussi persécutés ; l’Aktion T4 et Paneriai y figurent pour le montrer. Les sauveteurs du Chambon et du Danemark sont deux exemples de la visite et non ce que fit la majorité. Plusieurs étapes montrent aussi des collaborateurs, par exemple en Lettonie, en Lituanie, en Slovaquie et en France ; laissez les élèves voir que plus de personnes que celles qui donnaient les ordres y ont participé. Questions à soulever : Quels types de sources existent sur ces événements (documents, témoignages, images, lieux), et que peut dire et ne pas dire chacun ? La voix de qui manque dans ce que nous avons, et qu’est-ce que cela signifie ? Que montre la carte de l’étendue de la persécution, et que ne montre-t-elle pas ? Quels choix avaient les personnes, et comment le savons-nous ? Pourquoi une convention sur le génocide est-elle venue après 1945 ? Piste de réponse (une indication, non un corrigé) : les sources ne donnent pas de corrigé pour la question sur la voix qui manque ; laissez les élèves raisonner à partir du texte de l’étape et de la fiche. Les écarts de chiffres peuvent venir de qui compte et de ce qui est compté ; la fiche de chaque étape dit où les sources divergent. L’étape sur la Convention sur le génocide dit que Raphael Lemkin a forgé le mot en 1944 et que l’ONU a adopté la convention en 1948. Le détective des sources se trouve dans la fiche : pour le Danemark, Lex indique que plus de 7 000 personnes furent sauvées et que 481 furent emmenées à Theresienstadt, tandis que Wikipédia en anglais indique 7 500 sauvées et 464 déportées ; pour le pogrom de novembre, Wikipédia indique que les premiers rapports donnaient 91 Juifs assassinés et qu’avec les décès ultérieurs le nombre de morts atteint des centaines."
+    },
+    "exitTicket": {
+      "sv": "Välj ett steg i turen. Skriv en mening om vad vi vet om händelsen och en mening om vad vi inte vet, och säg vilken sorts källa som skulle kunna svara på det.",
+      "en": "Choose a step in the tour. Write one sentence about what we know about the event and one sentence about what we do not know, and say what kind of source could answer it.",
+      "de": "Wählen Sie einen Schritt der Tour. Schreiben Sie einen Satz dazu, was wir über das Ereignis wissen, und einen Satz dazu, was wir nicht wissen, und sagen Sie, welche Art von Quelle das beantworten könnte.",
+      "es": "Elija un paso del recorrido. Escriba una frase sobre lo que sabemos del hecho y otra sobre lo que no sabemos, y diga qué tipo de fuente podría responderlo.",
+      "fr": "Choisissez une étape de la visite. Écrivez une phrase sur ce que nous savons de l’événement et une phrase sur ce que nous ne savons pas, et dites quel type de source pourrait y répondre."
+    },
+    "glossary": [
+      {
+        "term": {
+          "sv": "Förintelsen (Shoah)",
+          "en": "The Holocaust (Shoah)",
+          "de": "Der Holocaust (Schoah)",
+          "es": "El Holocausto (Shoá)",
+          "fr": "La Shoah"
+        },
+        "text": {
+          "sv": "Folkmordet på Europas judar under andra världskriget. Nazityskland och dess medhjälpare mördade systematiskt omkring sex miljoner judar. Det hebreiska ordet Shoah betyder ungefär ”katastrofal förstörelse” och syftar bara på de judiska offren.",
+          "en": "The genocide of European Jews during the Second World War. Nazi Germany and its collaborators systematically murdered about six million Jews. The Hebrew word Shoah means roughly “catastrophic destruction” and refers only to the Jewish victims.",
+          "de": "Der Völkermord an den Juden Europas im Zweiten Weltkrieg. Das nationalsozialistische Deutschland und seine Helfer ermordeten systematisch etwa sechs Millionen Juden. Das hebräische Wort Schoah bedeutet ungefähr „katastrophale Vernichtung“ und bezieht sich nur auf die jüdischen Opfer.",
+          "es": "El genocidio de los judíos de Europa durante la Segunda Guerra Mundial. La Alemania nazi y sus colaboradores asesinaron sistemáticamente a unos seis millones de judíos. La palabra hebrea Shoá significa aproximadamente «destrucción catastrófica» y se refiere solo a las víctimas judías.",
+          "fr": "Le génocide des Juifs d’Europe pendant la Seconde Guerre mondiale. L’Allemagne nazie et ses collaborateurs ont assassiné systématiquement environ six millions de Juifs. Le mot hébreu Shoah signifie à peu près « destruction catastrophique » et ne désigne que les victimes juives."
+        },
+        "sources": [
+          "wp-holocaust"
+        ]
+      },
+      {
+        "term": {
+          "sv": "Getto",
+          "en": "Ghetto",
+          "de": "Ghetto",
+          "es": "Gueto",
+          "fr": "Ghetto"
+        },
+        "text": {
+          "sv": "Ett avgränsat område i en stad där judar tvingades bo. De första nazistiska gettona inrättades 1939 och 1940. De största, som Warszawas och Łódźs, stängdes av med staket eller murar.",
+          "en": "A separated area of a town where Jews were forced to live. The first Nazi ghettos were set up in 1939 and 1940. The largest, such as those of Warsaw and Łódź, were closed off by fences or walls.",
+          "de": "Ein abgetrennter Stadtbezirk, in dem Juden leben mussten. Die ersten nationalsozialistischen Ghettos wurden 1939 und 1940 eingerichtet. Die größten, wie die von Warschau und Łódź, wurden mit Zäunen oder Mauern abgeriegelt.",
+          "es": "Una zona separada de una ciudad donde los judíos eran obligados a vivir. Los primeros guetos nazis se establecieron en 1939 y 1940. Los más grandes, como los de Varsovia y Łódź, se cerraron con vallas o muros.",
+          "fr": "Un quartier séparé d’une ville où les Juifs étaient contraints de vivre. Les premiers ghettos nazis ont été créés en 1939 et 1940. Les plus grands, comme ceux de Varsovie et de Łódź, étaient fermés par des clôtures ou des murs."
+        },
+        "sources": [
+          "wp-holocaust"
+        ]
+      },
+      {
+        "term": {
+          "sv": "Einsatzgruppen",
+          "en": "Einsatzgruppen",
+          "de": "Einsatzgruppen",
+          "es": "Einsatzgruppen",
+          "fr": "Einsatzgruppen"
+        },
+        "text": {
+          "sv": "Särskilda tyska enheter som följde armén. Inför invasionen av Sovjetunionen omorganiserades de för massmord. I Rumbula utfördes massakern av Einsatzgruppe A, med hjälp av lokala medhjälpare.",
+          "en": "Special German units that followed the army. Before the invasion of the Soviet Union they were reorganised for mass killings. At Rumbula the massacre was carried out by Einsatzgruppe A, with the help of local collaborators.",
+          "de": "Besondere deutsche Einheiten, die der Armee folgten. Vor dem Überfall auf die Sowjetunion wurden sie für Massenmorde umgebildet. In Rumbula verübte die Einsatzgruppe A das Massaker mit Hilfe örtlicher Helfer.",
+          "es": "Unidades alemanas especiales que seguían al ejército. Antes de la invasión de la Unión Soviética fueron reorganizadas para llevar a cabo asesinatos en masa. En Rumbula la masacre fue obra del Einsatzgruppe A, con ayuda de colaboradores locales.",
+          "fr": "Unités allemandes spéciales qui suivaient l’armée. Avant l’invasion de l’Union soviétique, elles furent réorganisées en vue de massacres de masse. À Rumbula, le massacre fut commis par l’Einsatzgruppe A, avec l’aide de collaborateurs locaux."
+        },
+        "sources": [
+          "wp-holocaust",
+          "wp-rumbula-massacre"
+        ]
+      },
+      {
+        "term": {
+          "sv": "Folkmord",
+          "en": "Genocide",
+          "de": "Völkermord",
+          "es": "Genocidio",
+          "fr": "Génocide"
+        },
+        "text": {
+          "sv": "Enligt FN:s konvention från 1948 handlingar som begås i avsikt att förgöra en nationell, etnisk, rasmässig eller religiös grupp helt eller delvis, till exempel att döda gruppens medlemmar.",
+          "en": "According to the UN convention of 1948, acts committed with intent to destroy, in whole or in part, a national, ethnic, racial or religious group, for example killing members of the group.",
+          "de": "Nach der UN-Konvention von 1948 Handlungen, die in der Absicht begangen werden, eine nationale, ethnische, rassische oder religiöse Gruppe ganz oder teilweise zu zerstören, zum Beispiel Mitglieder der Gruppe zu töten.",
+          "es": "Según la convención de la ONU de 1948, actos cometidos con la intención de destruir, total o parcialmente, a un grupo nacional, étnico, racial o religioso, por ejemplo matar a miembros del grupo.",
+          "fr": "Selon la convention de l’ONU de 1948, actes commis dans l’intention de détruire, en tout ou en partie, un groupe national, ethnique, racial ou religieux, par exemple le meurtre de membres du groupe."
+        },
+        "sources": [
+          "wp-genocide-convention"
+        ]
+      },
+      {
+        "term": {
+          "sv": "Rättfärdig bland nationerna",
+          "en": "Righteous Among the Nations",
+          "de": "Gerechter unter den Völkern",
+          "es": "Justo entre las Naciones",
+          "fr": "Juste parmi les Nations"
+        },
+        "text": {
+          "sv": "Yad Vashem i Israel hedrade 1990 hela orten Le Chambon-sur-Lignon som Rättfärdig bland nationerna, för att ha räddat judar i det nazistockuperade Europa.",
+          "en": "In 1990 Yad Vashem in Israel honoured the whole town of Le Chambon-sur-Lignon as Righteous Among the Nations, for saving Jews in Nazi-occupied Europe.",
+          "de": "Yad Vashem in Israel ehrte 1990 den ganzen Ort Le Chambon-sur-Lignon als Gerechten unter den Völkern, weil er im nationalsozialistisch besetzten Europa Juden gerettet hatte.",
+          "es": "En 1990 Yad Vashem, en Israel, honró a toda la localidad de Le Chambon-sur-Lignon como Justo entre las Naciones, por haber salvado a judíos en la Europa ocupada por los nazis.",
+          "fr": "En 1990, Yad Vashem, en Israël, a honoré toute la commune du Chambon-sur-Lignon comme Juste parmi les Nations, pour avoir sauvé des Juifs dans l’Europe occupée par les nazis."
+        },
+        "sources": [
+          "wp-le-chambon-sur-lignon"
+        ]
+      }
+    ],
+    "sourceDetective": [
+      {
+        "event": "raddningen-av-de-danska-judarna",
+        "questions": [
+          {
+            "sv": "Den extra rutan i faktarutan nämner två källor med olika siffror. Vilka källor är det, och vilka siffror anger var och en?",
+            "en": "The extra box in the fact box mentions two sources with different figures. Which sources are they, and what figures does each give?",
+            "de": "Der zusätzliche Kasten im Faktenfeld nennt zwei Quellen mit unterschiedlichen Zahlen. Welche Quellen sind es, und welche Zahlen nennt jede?",
+            "es": "El recuadro adicional de la ficha menciona dos fuentes con cifras distintas. ¿Qué fuentes son y qué cifras da cada una?",
+            "fr": "L’encadré supplémentaire de la fiche mentionne deux sources aux chiffres différents. Quelles sont ces sources, et quels chiffres donne chacune ?"
+          },
+          {
+            "sv": "Vad är källorna överens om?",
+            "en": "What do the sources agree on?",
+            "de": "Worin stimmen die Quellen überein?",
+            "es": "¿En qué coinciden las fuentes?",
+            "fr": "Sur quoi les sources sont-elles d’accord ?"
+          },
+          {
+            "sv": "Varför tror du att två källor kan komma fram till olika siffror för samma händelse?",
+            "en": "Why do you think two sources can arrive at different figures for the same event?",
+            "de": "Warum können zwei Quellen Ihrer Meinung nach für dasselbe Ereignis zu unterschiedlichen Zahlen kommen?",
+            "es": "¿Por qué cree usted que dos fuentes pueden llegar a cifras distintas para el mismo hecho?",
+            "fr": "Pourquoi, selon vous, deux sources peuvent-elles aboutir à des chiffres différents pour le même événement ?"
+          }
+        ]
+      },
+      {
+        "event": "novemberpogromen-1938",
+        "questions": [
+          {
+            "sv": "Den extra rutan i faktarutan säger att källorna skiljer sig om antalet döda. Vilket antal står i tidiga rapporter, och vad händer med siffran om man räknar med senare dödsfall?",
+            "en": "The extra box in the fact box says the sources differ on the number of dead. What number appears in early reports, and what happens to the figure if later deaths are counted?",
+            "de": "Der zusätzliche Kasten im Faktenfeld sagt, die Quellen unterscheiden sich in der Zahl der Toten. Welche Zahl steht in frühen Berichten, und was geschieht mit der Zahl, wenn man spätere Todesfälle mitzählt?",
+            "es": "El recuadro adicional de la ficha dice que las fuentes difieren en el número de muertos. ¿Qué cifra aparece en los primeros informes y qué ocurre con ella si se cuentan las muertes posteriores?",
+            "fr": "L’encadré supplémentaire de la fiche dit que les sources diffèrent sur le nombre de morts. Quel nombre figure dans les premiers rapports, et que devient le chiffre si l’on compte les décès ultérieurs ?"
+          },
+          {
+            "sv": "Vad räknas med i den högre siffran som inte räknas med i den tidiga?",
+            "en": "What is counted in the higher figure that is not counted in the early one?",
+            "de": "Was wird in der höheren Zahl mitgezählt, was in der frühen nicht mitgezählt wird?",
+            "es": "¿Qué se cuenta en la cifra más alta que no se cuenta en la primera?",
+            "fr": "Qu’est-ce qui est compté dans le chiffre le plus élevé et ne l’est pas dans le premier ?"
+          },
+          {
+            "sv": "Varför är det viktigt att en källa säger vad som räknas med i en siffra?",
+            "en": "Why is it important that a source says what is counted in a figure?",
+            "de": "Warum ist es wichtig, dass eine Quelle sagt, was in einer Zahl mitgezählt wird?",
+            "es": "¿Por qué es importante que una fuente diga qué se cuenta en una cifra?",
+            "fr": "Pourquoi est-il important qu’une source dise ce qui est compté dans un chiffre ?"
+          }
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "anschluss",
+      "at": 1938,
+      "camera": {
+        "lat": 48.2083,
+        "lon": 16.3725,
+        "zoom": 2.4
+      },
+      "title": {
+        "sv": "Anschluss: Nazityskland annekterar Österrike, 1938",
+        "en": "The Anschluss: Nazi Germany annexes Austria, 1938",
+        "de": "Der „Anschluss“: NS-Deutschland annektiert Österreich, 1938",
+        "es": "El Anschluss: la Alemania nazi se anexiona Austria, 1938",
+        "fr": "L’Anschluss : l’Allemagne nazie annexe l’Autriche, 1938"
+      },
+      "text": {
+        "sv": "Den 12 mars 1938 går tyska trupper in i Österrike utan att möta motstånd, och landet blir en del av Nazityskland. Förföljelsen av judarna börjar genast: de drivs genom Wiens gator, och deras hem och affärer plundras. Till slutet av 1941 lämnade 130 000 judar Wien.",
+        "en": "On 12 March 1938 German troops enter Austria without meeting resistance, and the country becomes part of Nazi Germany. The persecution of the Jews begins at once: they are driven through the streets of Vienna, and their homes and shops are plundered. By the end of 1941, 130,000 Jews had left Vienna.",
+        "de": "Am 12. März 1938 marschieren deutsche Truppen ohne Widerstand in Österreich ein, und das Land wird Teil des NS-Staates. Sofort beginnt die Verfolgung der Juden: Sie werden durch Wiens Straßen getrieben, ihre Wohnungen und Geschäfte geplündert. Bis Ende 1941 verließen 130.000 Juden Wien.",
+        "es": "El 12 de marzo de 1938, tropas alemanas entran en Austria sin resistencia, y el país pasa a la Alemania nazi. La persecución de los judíos empieza enseguida: los hacen desfilar por Viena y saquean sus casas y comercios. Hasta finales de 1941, 130 000 judíos dejaron Viena.",
+        "fr": "Le 12 mars 1938, les troupes allemandes entrent en Autriche sans résistance, et le pays est intégré à l’Allemagne nazie. La persécution des Juifs commence aussitôt : on les fait défiler dans Vienne, et leurs logements et commerces sont pillés. Fin 1941, 130 000 Juifs avaient quitté Vienne."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "anschluss-1938",
+      "sources": [
+        "wp-anschluss",
+        "wikidata",
+        "wp-sigmund-freud"
+      ],
+      "question": {
+        "sv": "Texten nämner att 130 000 judar lämnade Wien. Vem kan ha räknat dem, och vad får vi inte veta av siffran?",
+        "en": "The text says that 130,000 Jews left Vienna. Who could have counted them, and what do we not learn from the figure?",
+        "de": "Der Text nennt 130.000 Juden, die Wien verließen. Wer kann sie gezählt haben, und was erfahren wir aus der Zahl nicht?",
+        "es": "El texto menciona que 130 000 judíos abandonaron Viena. ¿Quién puede haberlos contado, y qué no llegamos a saber por la cifra?",
+        "fr": "Le texte mentionne que 130 000 Juifs ont quitté Vienne. Qui peut les avoir comptés, et que ne nous apprend pas ce chiffre ?"
+      }
+    },
+    {
+      "id": "mauthausen",
+      "at": 1938,
+      "camera": {
+        "lat": 48.256944,
+        "lon": 14.501111,
+        "zoom": 2.4
+      },
+      "title": {
+        "sv": "Koncentrationslägret Mauthausen, 1938",
+        "en": "Mauthausen concentration camp, 1938",
+        "de": "Das Konzentrationslager Mauthausen, 1938",
+        "es": "El campo de concentración de Mauthausen, 1938",
+        "fr": "Le camp de concentration de Mauthausen, 1938"
+      },
+      "text": {
+        "sv": "Den 8 augusti 1938 öppnar nazisterna lägret Mauthausen vid ett granitbrott öster om Linz. Fångarna fick slava i stenbrott och vapenfabriker, och av omkring 190 000 fångar i Mauthausen och dess nästan 100 underläger dog hälften. Amerikanska trupper befriade lägret den 5 maj 1945.",
+        "en": "On 8 August 1938 the Nazis open the Mauthausen camp by a granite quarry east of Linz. The prisoners were made to work as slaves in quarries and arms factories, and of some 190,000 prisoners in Mauthausen and its nearly 100 subcamps, half died. American troops liberated the camp on 5 May 1945.",
+        "de": "Am 8. August 1938 eröffnen die Nationalsozialisten das Lager Mauthausen bei einem Granitsteinbruch östlich von Linz. Die Häftlinge leisteten Sklavenarbeit, und von etwa 190.000 Häftlingen in Mauthausen und seinen fast 100 Außenlagern starb die Hälfte. US-Truppen befreiten es am 5. Mai 1945.",
+        "es": "El 8 de agosto de 1938, los nazis abren el campo de Mauthausen junto a una cantera de granito al este de Linz. Los presos hacían trabajo esclavo, y de unos 190 000 presos de Mauthausen y sus casi 100 subcampos murió la mitad. Tropas de EE. UU. lo liberaron el 5 de mayo de 1945.",
+        "fr": "Le 8 août 1938, les nazis ouvrent le camp de Mauthausen près d’une carrière de granit à l’est de Linz. Les détenus y furent réduits au travail forcé, et sur quelque 190 000 détenus de Mauthausen et de ses près de 100 camps annexes, la moitié moururent. Les Américains le libérèrent le 5 mai 1945."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "koncentrationslagret-mauthausen",
+      "sources": [
+        "wp-mauthausen",
+        "wikidata"
+      ]
+    },
+    {
+      "id": "novemberpogromen",
+      "at": 1938,
+      "camera": {
+        "lat": 52.52,
+        "lon": 13.405,
+        "zoom": 2.4
+      },
+      "title": {
+        "sv": "Novemberpogromen (kristallnatten), 1938",
+        "en": "The November pogrom (Kristallnacht), 1938",
+        "de": "Die Novemberpogrome 1938",
+        "es": "El pogromo de noviembre (Noche de los Cristales Rotos), 1938",
+        "fr": "Le pogrom de novembre (nuit de Cristal), 1938"
+      },
+      "text": {
+        "sv": "Den 9–10 november 1938 angriper SA, SS och civila judar i hela Nazityskland, medan myndigheterna ser på. Över 1 400 synagogor och bönerum förstörs, över 7 000 judiska affärer skadas och 30 000 judiska män förs till koncentrationsläger. Minst 91 mördas; med senare dödsfall blev de döda hundratals.",
+        "en": "On 9–10 November 1938 the SA, the SS and civilians attack Jews throughout Nazi Germany, and the authorities do not intervene. Over 1,400 synagogues and prayer rooms are destroyed, over 7,000 Jewish businesses damaged and 30,000 Jewish men sent to concentration camps. At least 91 are murdered; counting later deaths, the dead numbered hundreds.",
+        "de": "Am 9. und 10. November 1938 greifen SA, SS und Zivilisten im ganzen NS-Staat Juden an, und die Behörden schreiten nicht ein. Über 1.400 Synagogen und Betstuben werden zerstört, über 7.000 jüdische Geschäfte beschädigt und 30.000 jüdische Männer in Konzentrationslager verschleppt. Mindestens 91 werden ermordet; mit den späteren Todesfällen waren es Hunderte.",
+        "es": "Los días 9 y 10 de noviembre de 1938, las SA, las SS y civiles atacan a los judíos en toda la Alemania nazi, y las autoridades no intervienen. Se destruyen más de 1400 sinagogas y oratorios, más de 7000 comercios judíos sufren daños y 30 000 hombres judíos son enviados a campos de concentración. Al menos 91 son asesinados; con las muertes posteriores fueron cientos.",
+        "fr": "Les 9 et 10 novembre 1938, la SA, la SS et des civils attaquent les Juifs dans toute l’Allemagne nazie, et les autorités n’interviennent pas. Plus de 1 400 synagogues et salles de prière sont détruites, plus de 7 000 commerces juifs endommagés et 30 000 hommes juifs envoyés en camp de concentration. Au moins 91 sont assassinés ; avec les décès ultérieurs, il y en eut des centaines."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "novemberpogromen-1938",
+      "sources": [
+        "wp-kristallnacht",
+        "wp-history-of-the-jews-in-germany"
+      ],
+      "question": {
+        "sv": "Källorna räknar olika antal döda. Varför kan siffran vara ett spann och inte ett exakt tal, även när händelsen är väl känd?",
+        "en": "The sources count different numbers of dead. Why can the figure be a range rather than an exact number, even when the event is well known?",
+        "de": "Die Quellen zählen unterschiedlich viele Tote. Warum kann die Zahl eine Spanne statt einer genauen Zahl sein, auch wenn das Ereignis gut bekannt ist?",
+        "es": "Las fuentes cuentan un número distinto de muertos. ¿Por qué puede ser la cifra un intervalo y no un número exacto, incluso cuando el hecho es bien conocido?",
+        "fr": "Les sources comptent un nombre différent de morts. Pourquoi le chiffre peut-il être une fourchette et non un nombre exact, même quand l’événement est bien connu ?"
+      }
+    },
+    {
+      "id": "aktion-t4",
+      "at": 1939,
+      "camera": {
+        "lat": 52.51056,
+        "lon": 13.36889,
+        "zoom": 2.4
+      },
+      "title": {
+        "sv": "Aktion T4: mordet på människor med funktionsnedsättning, 1939",
+        "en": "Aktion T4: the murder of people with disabilities, 1939",
+        "de": "Aktion T4: der Mord an Menschen mit Behinderungen, 1939",
+        "es": "Aktion T4: el asesinato de personas con discapacidad, 1939",
+        "fr": "Aktion T4 : le meurtre de personnes handicapées, 1939"
+      },
+      "text": {
+        "sv": "I oktober 1939 skrev Hitler under ett inofficiellt brev, som gav läkare rätt att döda människor med funktionsnedsättning. Wikipedia anger 275 000–300 000 mördade, över 5 000 barn. Programmet, en föregångare till Förintelsen, slutade officiellt i augusti 1941; morden fortsatte till 1945.",
+        "en": "In October 1939 Hitler signed an unofficial letter, giving doctors the right to kill people with disabilities. Wikipedia gives 275,000–300,000 murdered, more than 5,000 of them children. The programme, a precursor of the Holocaust, officially ended in August 1941, but the killings continued until 1945.",
+        "de": "Im Oktober 1939 unterzeichnete Hitler ein inoffizielles Schreiben, das Ärzten das Recht gab, Menschen mit Behinderungen zu töten. Laut Wikipedia wurden 275.000–300.000 Menschen ermordet, über 5.000 davon Kinder. Das Programm, ein Vorläufer des Holocaust, endete im August 1941 offiziell, die Morde gingen aber bis 1945 weiter.",
+        "es": "En octubre de 1939 Hitler firmó una carta no oficial, que daba a los médicos derecho a matar a personas con discapacidad. Wikipedia indica 275 000–300 000 asesinados, más de 5000 de ellos niños. El programa, precursor del Holocausto, terminó oficialmente en agosto de 1941, pero los asesinatos continuaron hasta 1945.",
+        "fr": "En octobre 1939, Hitler signa une lettre non officielle, donnant aux médecins le droit de tuer des personnes handicapées. Wikipédia indique 275 000 à 300 000 personnes assassinées, dont plus de 5 000 enfants. Le programme, précurseur de la Shoah, prit officiellement fin en août 1941, mais les meurtres se poursuivirent jusqu’en 1945."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "aktion-t4-1939",
+      "sources": [
+        "wp-aktion-t4"
+      ],
+      "question": {
+        "sv": "Texten kallar programmet en föregångare till Förintelsen. Vad i texten tyder på det, och vad skulle du vilja jämföra för att veta säkert?",
+        "en": "The text calls the programme a precursor of the Holocaust. What in the text suggests that, and what would you want to compare to be sure?",
+        "de": "Der Text nennt das Programm einen Vorläufer des Holocaust. Was im Text deutet darauf hin, und was würden Sie vergleichen wollen, um sicher zu sein?",
+        "es": "El texto llama al programa un precursor del Holocausto. ¿Qué en el texto lo sugiere, y qué querría comparar usted para estar seguro?",
+        "fr": "Le texte appelle ce programme un précurseur de la Shoah. Qu’est-ce qui, dans le texte, le laisse penser, et que voudriez-vous comparer pour en être sûr ?"
+      }
+    },
+    {
+      "id": "paneriai",
+      "at": 1941,
+      "camera": {
+        "lat": 54.6264,
+        "lon": 25.1612,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "Massakern i Paneriai, 1941",
+        "en": "The Paneriai massacre, 1941",
+        "de": "Das Massaker von Paneriai, 1941",
+        "es": "La masacre de Paneriai, 1941",
+        "fr": "Le massacre de Paneriai, 1941"
+      },
+      "text": {
+        "sv": "Från juli 1941 till augusti 1944 skjuter tyska SS- och SD-enheter och den litauiska Ypatingasis būrys upp till 100 000 människor vid Paneriai utanför Vilnius, de flesta judar men också polacker och sovjetiska fångar. Omkring 90 procent av Litauens judar mördades under ockupationen.",
+        "en": "From July 1941 to August 1944 German SS and SD units and the Lithuanian Ypatingasis būrys shoot up to 100,000 people at Paneriai outside Vilnius, most of them Jews but also Poles and Soviet prisoners. About 90 per cent of Lithuania’s Jews were murdered during the occupation.",
+        "de": "Von Juli 1941 bis August 1944 erschießen deutsche SS- und SD-Einheiten und die litauische Ypatingasis būrys bei Paneriai nahe Vilnius bis zu 100.000 Menschen, die meisten Juden, aber auch Polen und sowjetische Gefangene. Etwa 90 Prozent der Juden Litauens wurden während der Besatzung ermordet.",
+        "es": "De julio de 1941 a agosto de 1944, unidades alemanas de las SS y el SD y el Ypatingasis būrys lituano fusilan a hasta 100 000 personas en Paneriai, a las afueras de Vilna, en su mayoría judíos pero también polacos y prisioneros soviéticos. Cerca del 90 % de los judíos de Lituania fue asesinado durante la ocupación.",
+        "fr": "De juillet 1941 à août 1944, des unités allemandes de la SS et du SD et l’Ypatingasis būrys lituanien fusillent jusqu’à 100 000 personnes à Paneriai, près de Vilnius, pour la plupart des Juifs, mais aussi des Polonais et des prisonniers soviétiques. Environ 90 % des Juifs de Lituanie furent assassinés pendant l’occupation."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "massakern-i-paneriai",
+      "sources": [
+        "wp-ponary-massacre",
+        "snl-litauens-historie"
+      ]
+    },
+    {
+      "id": "le-chambon",
+      "at": 1941,
+      "camera": {
+        "lat": 45.0617,
+        "lon": 4.3031,
+        "zoom": 2.4
+      },
+      "title": {
+        "sv": "Le Chambon-sur-Lignon tar emot flyktingar, 1941",
+        "en": "Le Chambon-sur-Lignon shelters refugees, 1941",
+        "de": "Le Chambon-sur-Lignon nimmt Flüchtlinge auf, 1941",
+        "es": "Le Chambon-sur-Lignon acoge a refugiados, 1941",
+        "fr": "Le Chambon-sur-Lignon accueille des réfugiés, 1941"
+      },
+      "text": {
+        "sv": "Från 1941 tog byn Le Chambon-sur-Lignon emot judiska barn och vuxna och andra flyktingar. Pastorerna André Trocmé och Édouard Theis ledde arbetet; i slutet av 1942 fanns sju barnhem med 240 barn. Hur många som räddades är osäkert: 800–1 000 judar är en vanlig uppskattning.",
+        "en": "From 1941 the village of Le Chambon-sur-Lignon took in Jewish children and adults and other refugees. The pastors André Trocmé and Édouard Theis led the work; by the end of 1942 there were seven children’s homes with 240 children. How many were rescued is uncertain: 800–1,000 Jews is a common estimate.",
+        "de": "Ab 1941 nahm das Dorf Le Chambon-sur-Lignon jüdische Kinder und Erwachsene und andere Flüchtlinge auf. Die Pastoren André Trocmé und Édouard Theis leiteten die Arbeit; Ende 1942 gab es sieben Kinderheime mit 240 Kindern. Wie viele gerettet wurden, ist unsicher: 800–1.000 Juden gelten als übliche Schätzung.",
+        "es": "Desde 1941 el pueblo de Le Chambon-sur-Lignon acogió a niños y adultos judíos y a otros refugiados. Los pastores André Trocmé y Édouard Theis dirigieron la labor; a finales de 1942 había siete hogares infantiles con 240 niños. Cuántos fueron rescatados es incierto: 800–1000 judíos es una estimación habitual.",
+        "fr": "À partir de 1941, le village du Chambon-sur-Lignon accueillit des enfants et des adultes juifs et d’autres réfugiés. Les pasteurs André Trocmé et Édouard Theis dirigèrent l’action ; fin 1942, il y avait sept maisons d’enfants accueillant 240 enfants. Le nombre de personnes sauvées est incertain : 800 à 1 000 Juifs est une estimation courante."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "le-chambon-sur-lignon-raddar-1941",
+      "sources": [
+        "wp-le-chambon-sur-lignon"
+      ],
+      "question": {
+        "sv": "Hur många som räddades är osäkert. Varför kan det vara svårt att veta, när det handlar om människor som hjälptes eller bara reste förbi?",
+        "en": "How many were saved is uncertain. Why can it be hard to know when the people were helped or merely passing through?",
+        "de": "Wie viele gerettet wurden, ist unsicher. Warum kann das schwer zu wissen sein, wenn es um Menschen geht, denen geholfen wurde oder die nur durchreisten?",
+        "es": "No se sabe con certeza cuántas personas se salvaron. ¿Por qué puede ser difícil saberlo cuando se trata de personas a las que se ayudó o que solo estaban de paso?",
+        "fr": "On ne sait pas avec certitude combien de personnes ont été sauvées. Pourquoi est-ce difficile à savoir quand il s’agit de personnes qui ont été aidées ou qui ne faisaient que passer ?"
+      }
+    },
+    {
+      "id": "theresienstadt",
+      "at": 1941,
+      "camera": {
+        "lat": 50.510278,
+        "lon": 14.149722,
+        "zoom": 2.4
+      },
+      "title": {
+        "sv": "Gettot i Theresienstadt, 1941",
+        "en": "The Theresienstadt Ghetto, 1941",
+        "de": "Das Ghetto Theresienstadt, 1941",
+        "es": "El gueto de Theresienstadt, 1941",
+        "fr": "Le ghetto de Theresienstadt, 1941"
+      },
+      "text": {
+        "sv": "I november 1941 görs fästningsstaden Terezín till ett getto, när de första tjeckiska judarna förs dit. Omkring 141 000 judar skickas till Theresienstadt, och omkring 33 000 dör där, mest av svält och sjukdomar. Över 88 000 deporteras vidare. Röda armén befriar gettot den 8 maj 1945.",
+        "en": "In November 1941 the fortress town of Terezín becomes a ghetto when the first Czech Jews are taken there. Some 141,000 Jews are sent to Theresienstadt, and about 33,000 die there, mostly of malnutrition and disease. More than 88,000 are deported onwards. The Red Army liberates the ghetto on 8 May 1945.",
+        "de": "Im November 1941 wird die Festungsstadt Terezín zum Ghetto, als die ersten tschechischen Juden dorthin gebracht werden. Etwa 141.000 Juden werden nach Theresienstadt geschickt, und etwa 33.000 sterben dort, meist an Hunger und Krankheiten. Über 88.000 werden weiter deportiert. Die Rote Armee befreit das Ghetto am 8. Mai 1945.",
+        "es": "En noviembre de 1941 la ciudad fortaleza de Terezín se convierte en gueto cuando llegan los primeros judíos checos. Unos 141 000 judíos son enviados a Theresienstadt, y unos 33 000 mueren allí, sobre todo de hambre y enfermedades. Más de 88 000 son deportados a otros lugares. El Ejército Rojo libera el gueto el 8 de mayo de 1945.",
+        "fr": "En novembre 1941, la ville fortifiée de Terezín devient un ghetto lorsque les premiers Juifs tchèques y sont conduits. Quelque 141 000 Juifs sont envoyés à Theresienstadt, et environ 33 000 y meurent, surtout de malnutrition et de maladies. Plus de 88 000 sont déportés ailleurs. L’Armée rouge libère le ghetto le 8 mai 1945."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "gettot-i-theresienstadt",
+      "sources": [
+        "wp-theresienstadt-ghetto",
+        "wikidata"
+      ]
+    },
+    {
+      "id": "rumbula",
+      "at": 1941,
+      "camera": {
+        "lat": 56.88556,
+        "lon": 24.24583,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "Massakern i Rumbula, 1941",
+        "en": "The Rumbula massacre, 1941",
+        "de": "Das Massaker von Rumbula, 1941",
+        "es": "La masacre de Rumbula, 1941",
+        "fr": "Le massacre de Rumbula, 1941"
+      },
+      "text": {
+        "sv": "Den 30 november och 8 december 1941 skjuter tyska Einsatzgruppe A, med hjälp av lettiska Arājs-kommandot, omkring 25 000 judar i Rumbulaskogen: cirka 24 000 från Rigas getto och 1 000 från Tyskland. Under den tyska ockupationen mördades omkring 90 procent av Lettlands judar.",
+        "en": "On 30 November and 8 December 1941 the German Einsatzgruppe A, helped by the Latvian Arājs Kommando, shoots about 25,000 Jews in the Rumbula forest: about 24,000 from the Riga ghetto and 1,000 from Germany. During the German occupation about 90 per cent of Latvia’s Jews were murdered.",
+        "de": "Am 30. November und 8. Dezember 1941 erschießt die deutsche Einsatzgruppe A mit Hilfe des lettischen Arājs-Kommandos etwa 25.000 Juden im Wald von Rumbula: etwa 24.000 aus dem Rigaer Ghetto und 1000 aus Deutschland. Während der deutschen Besatzung wurden etwa 90 Prozent der Juden Lettlands ermordet.",
+        "es": "El 30 de noviembre y el 8 de diciembre de 1941 el Einsatzgruppe A alemán, con ayuda del Comando Arājs letón, fusila a unos 25 000 judíos en el bosque de Rumbula: unos 24 000 del gueto de Riga y 1000 de Alemania. Durante la ocupación alemana fue asesinado cerca del 90 % de los judíos de Letonia.",
+        "fr": "Les 30 novembre et 8 décembre 1941, l’Einsatzgruppe A allemand, aidé du Kommando Arājs letton, fusille environ 25 000 Juifs dans la forêt de Rumbula : environ 24 000 du ghetto de Riga et 1 000 venus d’Allemagne. Sous l’occupation allemande, environ 90 % des Juifs de Lettonie furent assassinés."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "rumbulamassakern",
+      "sources": [
+        "wp-rumbula-massacre",
+        "snl-latvias-historie"
+      ]
+    },
+    {
+      "id": "slovakien",
+      "at": 1942,
+      "camera": {
+        "lat": 49.05944,
+        "lon": 20.2975,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "Deportationerna av Slovakiens judar, 1942",
+        "en": "The deportation of Slovakia’s Jews, 1942",
+        "de": "Die Deportation der slowakischen Juden, 1942",
+        "es": "La deportación de los judíos de Eslovaquia, 1942",
+        "fr": "La déportation des Juifs de Slovaquie, 1942"
+      },
+      "text": {
+        "sv": "Den 25 mars 1942 lämnar den första transporten Poprad med 1 000 ogifta judiska kvinnor till Auschwitz. Till den 20 oktober deporteras nästan 58 000 judar, två tredjedelar av landets judar. Slovakien betalar Tyskland 500 riksmark per person. Bara några hundra överlever kriget.",
+        "en": "On 25 March 1942 the first transport leaves Poprad for Auschwitz with 1,000 unmarried Jewish women. By 20 October almost 58,000 Jews, two-thirds of the country’s Jews, are deported. Slovakia pays Germany 500 Reichsmarks per person. Only a few hundred survive the war.",
+        "de": "Am 25. März 1942 verlässt der erste Transport mit 1.000 unverheirateten jüdischen Frauen Poprad nach Auschwitz. Bis zum 20. Oktober werden fast 58.000 Juden deportiert, zwei Drittel der Juden des Landes. Die Slowakei zahlt Deutschland 500 Reichsmark pro Person. Nur einige Hundert überleben den Krieg.",
+        "es": "El 25 de marzo de 1942 sale de Poprad hacia Auschwitz el primer transporte, con 1000 mujeres judías solteras. Hasta el 20 de octubre son deportados casi 58 000 judíos, dos tercios de los judíos del país. Eslovaquia paga a Alemania 500 marcos imperiales por persona. Solo unos cientos sobreviven a la guerra.",
+        "fr": "Le 25 mars 1942, le premier convoi quitte Poprad pour Auschwitz avec 1 000 femmes juives célibataires. Jusqu’au 20 octobre, près de 58 000 Juifs, les deux tiers des Juifs du pays, sont déportés. La Slovaquie verse à l’Allemagne 500 Reichsmarks par personne. Seules quelques centaines de personnes survivent à la guerre."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "deportationerna-fran-slovakien-1942",
+      "sources": [
+        "wp-holocaust-in-slovakia",
+        "wp-poprad"
+      ]
+    },
+    {
+      "id": "vel-dhiv",
+      "at": 1942,
+      "camera": {
+        "lat": 48.8538,
+        "lon": 2.2889,
+        "zoom": 2.4
+      },
+      "title": {
+        "sv": "Razzian vid Vel’ d’Hiv, 1942",
+        "en": "The Vel’ d’Hiv Roundup, 1942",
+        "de": "Die Razzia des Vel’ d’Hiv, 1942",
+        "es": "La redada del Velódromo de Invierno, 1942",
+        "fr": "La rafle du Vél’ d’Hiv, 1942"
+      },
+      "text": {
+        "sv": "Den 16–17 juli 1942 griper fransk polis på tyskarnas begäran 13 152 judar i Paris, bland dem över 4 000 barn. Många hålls dagar utan mat och vatten i cykelarenan Vélodrome d’Hiver och deporteras sedan, mest till Auschwitz. 1995 erkände president Jacques Chirac den franska statens ansvar.",
+        "en": "On 16–17 July 1942 French police, at the request of the German occupiers, arrest 13,152 Jews in Paris, among them more than 4,000 children. Many are held for days without food or water in the Vélodrome d’Hiver cycling arena and then deported, most to Auschwitz. In 1995 President Jacques Chirac acknowledged the French state’s responsibility.",
+        "de": "Am 16. und 17. Juli 1942 verhaftet die französische Polizei auf Verlangen der deutschen Besatzer 13.152 Juden in Paris, darunter über 4.000 Kinder. Viele werden tagelang ohne Essen und Wasser in der Radrennbahn Vélodrome d’Hiver festgehalten und dann deportiert, die meisten nach Auschwitz. 1995 erkannte Präsident Jacques Chirac die Verantwortung des französischen Staates an.",
+        "es": "El 16 y 17 de julio de 1942, la policía francesa, a petición de los ocupantes alemanes, detiene en París a 13 152 judíos, entre ellos más de 4000 niños. Muchos pasan días sin comida ni agua en el velódromo de invierno (Vélodrome d’Hiver) y luego son deportados, la mayoría a Auschwitz. En 1995, el presidente Jacques Chirac reconoció la responsabilidad del Estado francés.",
+        "fr": "Les 16 et 17 juillet 1942, la police française, à la demande de l’occupant allemand, arrête 13 152 Juifs à Paris, dont plus de 4 000 enfants. Beaucoup sont retenus des jours sans eau ni nourriture au Vélodrome d’Hiver, puis déportés, la plupart à Auschwitz. En 1995, le président Jacques Chirac reconnut la responsabilité de l’État français."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "razzian-vid-vel-dhiv",
+      "sources": [
+        "wp-vel-dhiv-roundup",
+        "wp-velodrome-dhiver"
+      ]
+    },
+    {
+      "id": "warszawa",
+      "at": 1943,
+      "camera": {
+        "lat": 52.24611,
+        "lon": 20.99583,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "Upproret i Warszawas getto, 1943",
+        "en": "The Warsaw Ghetto Uprising, 1943",
+        "de": "Der Aufstand im Warschauer Ghetto, 1943",
+        "es": "El levantamiento del gueto de Varsovia, 1943",
+        "fr": "Le soulèvement du ghetto de Varsovie, 1943"
+      },
+      "text": {
+        "sv": "Sommaren 1942 har över en kvarts miljon judar förts från Warszawas getto till Treblinka och mördats. Den 19 april 1943 gör de som är kvar väpnat motstånd när SS ska tömma gettot. Det förstörs kvarter för kvarter till den 16 maj. Det var den största enskilda judiska resningen mot nazisterna.",
+        "en": "In the summer of 1942 more than a quarter of a million Jews have been taken from the Warsaw Ghetto to Treblinka and murdered. On 19 April 1943 those who remain resist with weapons when the SS moves to empty the ghetto. It is destroyed block by block until 16 May. It was the largest single Jewish revolt against the Nazis.",
+        "de": "Im Sommer 1942 wurden über eine Viertelmillion Juden aus dem Warschauer Ghetto nach Treblinka gebracht und ermordet. Am 19. April 1943 leisten die Verbliebenen bewaffneten Widerstand, als die SS das Ghetto räumen will. Es wird bis zum 16. Mai Block für Block zerstört. Es war der größte einzelne jüdische Aufstand gegen die Nationalsozialisten.",
+        "es": "En el verano de 1942, más de un cuarto de millón de judíos fueron llevados del gueto de Varsovia a Treblinka y asesinados. El 19 de abril de 1943, los que quedan resisten con las armas cuando las SS intentan vaciar el gueto. Este es destruido manzana por manzana hasta el 16 de mayo. Fue la mayor revuelta judía individual contra los nazis.",
+        "fr": "À l’été 1942, plus d’un quart de million de Juifs ont été emmenés du ghetto de Varsovie à Treblinka et assassinés. Le 19 avril 1943, ceux qui restent opposent une résistance armée lorsque les SS veulent vider le ghetto. Il est détruit pâté de maisons par pâté de maisons jusqu’au 16 mai. Ce fut la plus grande révolte juive isolée contre les nazis."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "upproret-i-warszawas-getto",
+      "sources": [
+        "wp-warsaw-ghetto-uprising",
+        "wikidata"
+      ],
+      "question": {
+        "sv": "Vilka sorters källor kan finnas om ett uppror i ett getto, och vems berättelse är svårast att få fram?",
+        "en": "What kinds of sources can exist about an uprising in a ghetto, and whose story is hardest to get at?",
+        "de": "Welche Arten von Quellen kann es über einen Aufstand in einem Ghetto geben, und wessen Geschichte lässt sich am schwersten fassen?",
+        "es": "¿Qué tipos de fuentes pueden existir sobre un levantamiento en un gueto, y de quién es más difícil conocer la historia?",
+        "fr": "Quels types de sources peut-il exister sur un soulèvement dans un ghetto, et l’histoire de qui est la plus difficile à connaître ?"
+      }
+    },
+    {
+      "id": "danmark",
+      "at": 1943,
+      "camera": {
+        "lat": 55.6761,
+        "lon": 12.5689,
+        "zoom": 2.4
+      },
+      "title": {
+        "sv": "De danska judarna räddas till Sverige, 1943",
+        "en": "The Danish Jews are rescued to Sweden, 1943",
+        "de": "Die dänischen Juden werden nach Schweden gerettet, 1943",
+        "es": "Los judíos daneses son rescatados hacia Suecia, 1943",
+        "fr": "Les Juifs du Danemark sont sauvés vers la Suède, 1943"
+      },
+      "text": {
+        "sv": "Natten till den 2 oktober 1943 försöker den tyska ockupationsmakten gripa de danska judarna för att deportera dem. De flesta har blivit varnade och gömt sig. Med hjälp av motståndsrörelsen och många danskar förs fler än 7 000 med båt från Själlands kuster till det neutrala Sverige. Några hundra grips och förs till Theresienstadt.",
+        "en": "On the night of 1–2 October 1943 the German occupiers try to seize the Danish Jews in order to deport them. Most have been warned and have gone into hiding. With the help of the resistance and many Danes, more than 7,000 are taken by boat from the coasts of Zealand to neutral Sweden. A few hundred are caught and taken to Theresienstadt.",
+        "de": "In der Nacht zum 2. Oktober 1943 versucht die deutsche Besatzungsmacht, die dänischen Juden festzunehmen, um sie zu deportieren. Die meisten sind gewarnt worden und haben sich versteckt. Mit Hilfe des Widerstands und vieler Dänen werden mehr als 7.000 mit Booten von den Küsten Seelands ins neutrale Schweden gebracht. Einige Hundert werden gefasst und nach Theresienstadt gebracht.",
+        "es": "La noche del 1 al 2 de octubre de 1943 los ocupantes alemanes intentan detener a los judíos daneses para deportarlos. La mayoría ha sido avisada y se ha escondido. Con la ayuda de la resistencia y de muchos daneses, más de 7000 son llevados en barco desde las costas de Selandia a la Suecia neutral. Unos cientos son capturados y enviados a Theresienstadt.",
+        "fr": "Dans la nuit du 1er au 2 octobre 1943, l’occupant allemand tente d’arrêter les Juifs du Danemark pour les déporter. La plupart ont été prévenus et se sont cachés. Avec l’aide de la Résistance et de nombreux Danois, plus de 7 000 sont conduits en bateau des côtes du Seeland vers la Suède neutre. Quelques centaines sont arrêtés et envoyés à Theresienstadt."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "raddningen-av-de-danska-judarna",
+      "sources": [
+        "lex-jodeaktionen",
+        "wp-rescue-of-the-danish-jews",
+        "wd-raddningen-danska-judarna"
+      ],
+      "question": {
+        "sv": "Två källor ger lite olika siffror för hur många som räddades och hur många som greps. Vad kan förklara att de skiljer sig?",
+        "en": "Two sources give slightly different figures for how many were saved and how many were arrested. What could explain the difference?",
+        "de": "Zwei Quellen nennen leicht unterschiedliche Zahlen dafür, wie viele gerettet und wie viele verhaftet wurden. Was könnte den Unterschied erklären?",
+        "es": "Dos fuentes dan cifras algo distintas de cuántas personas se salvaron y cuántas fueron detenidas. ¿Qué podría explicar la diferencia?",
+        "fr": "Deux sources donnent des chiffres un peu différents pour le nombre de personnes sauvées et arrêtées. Qu’est-ce qui peut expliquer cette différence ?"
+      }
+    },
+    {
+      "id": "ungern",
+      "at": 1944,
+      "camera": {
+        "lat": 47.498889,
+        "lon": 19.064444,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "Förintelsen i Ungern, 1944",
+        "en": "The Holocaust in Hungary, 1944",
+        "de": "Der Holocaust in Ungarn, 1944",
+        "es": "El Holocausto en Hungría, 1944",
+        "fr": "La Shoah en Hongrie, 1944"
+      },
+      "text": {
+        "sv": "Efter Tysklands ockupation i mars 1944 deporteras från den 15 maj till den 9 juli över 434 000 judar, de flesta till Auschwitz. I Budapest stängs 70 000 judar in i ett getto från den 29 november tills sovjetiska trupper befriar det den 18 januari 1945. Över en halv miljon ungerska judar dog.",
+        "en": "After the German occupation in March 1944, more than 434,000 Jews are deported from Hungary between 15 May and 9 July, most of them to Auschwitz. In Budapest 70,000 Jews are shut into a ghetto from 29 November until Soviet troops liberate it on 18 January 1945. More than half a million Hungarian Jews died.",
+        "de": "Nach der deutschen Besetzung im März 1944 werden vom 15. Mai bis zum 9. Juli über 434.000 Juden aus Ungarn deportiert, die meisten nach Auschwitz. In Budapest werden ab dem 29. November 70.000 Juden in ein Ghetto gesperrt, bis sowjetische Truppen es am 18. Januar 1945 befreien. Über eine halbe Million ungarische Juden kamen ums Leben.",
+        "es": "Tras la ocupación alemana de marzo de 1944, entre el 15 de mayo y el 9 de julio se deporta desde Hungría a más de 434 000 judíos, la mayoría a Auschwitz. En Budapest se encierra a 70 000 judíos en un gueto desde el 29 de noviembre hasta que las tropas soviéticas lo liberan el 18 de enero de 1945. Murieron más de medio millón de judíos húngaros.",
+        "fr": "Après l’occupation allemande de mars 1944, plus de 434 000 Juifs sont déportés de Hongrie entre le 15 mai et le 9 juillet, la plupart à Auschwitz. À Budapest, 70 000 Juifs sont enfermés dans un ghetto à partir du 29 novembre, jusqu’à sa libération par les troupes soviétiques le 18 janvier 1945. Plus d’un demi-million de Juifs hongrois sont morts."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "forintelsen-i-ungern",
+      "sources": [
+        "wp-holocaust-in-hungary",
+        "wp-budapest-ghetto",
+        "wp-hungary"
+      ]
+    },
+    {
+      "id": "auschwitz",
+      "at": 1945,
+      "camera": {
+        "lat": 50.036,
+        "lon": 19.178,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "Auschwitz befrias, 1945",
+        "en": "Auschwitz is liberated, 1945",
+        "de": "Auschwitz wird befreit, 1945",
+        "es": "Auschwitz es liberado, 1945",
+        "fr": "Libération d'Auschwitz, 1945"
+      },
+      "text": {
+        "sv": "Den 27 januari 1945 befriar sovjetiska trupper Auschwitz, ett nazistiskt koncentrations- och förintelseläger. Minst 1,1 miljoner människor dog där, de flesta judar. Lägret blev en symbol för Förintelsen, där omkring sex miljoner judar mördades, och dagen är sedan 2005 internationell minnesdag för Förintelsens offer.",
+        "en": "On 27 January 1945 Soviet troops liberate Auschwitz, a Nazi concentration and extermination camp. At least 1.1 million people died there, most of them Jews. The camp became a symbol of the Holocaust, in which about six million Jews were murdered, and since 2005 the day has been the International Holocaust Remembrance Day.",
+        "de": "Am 27. Januar 1945 befreien sowjetische Truppen Auschwitz, ein nationalsozialistisches Konzentrations- und Vernichtungslager. Mindestens 1,1 Millionen Menschen starben dort, die meisten Juden. Das Lager wurde zum Symbol des Holocaust, in dem etwa sechs Millionen Juden ermordet wurden, und der Tag ist seit 2005 Internationaler Tag des Gedenkens an die Opfer des Holocaust.",
+        "es": "El 27 de enero de 1945, tropas soviéticas liberan Auschwitz, un campo nazi de concentración y exterminio. Allí murieron al menos 1,1 millones de personas, la mayoría judías. El campo se convirtió en un símbolo del Holocausto, en el que fueron asesinados unos seis millones de judíos, y desde 2005 ese día es la jornada internacional de conmemoración de las víctimas del Holocausto.",
+        "fr": "Le 27 janvier 1945, des troupes soviétiques libèrent Auschwitz, un camp de concentration et d'extermination nazi. Au moins 1,1 million de personnes y sont mortes, pour la plupart des Juifs. Le camp est devenu un symbole de la Shoah, au cours de laquelle environ six millions de Juifs furent assassinés, et depuis 2005, ce jour est la journée internationale de commémoration des victimes de la Shoah."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "auschwitz-befrias",
+      "sources": [
+        "wp-auschwitz",
+        "wp-holocaust",
+        "wikidata"
+      ],
+      "question": {
+        "sv": "Bilden i steget är ett historiskt fotografi. Vad kan en bild visa som en text inte kan, och vad kan den inte visa?",
+        "en": "The picture in this step is a historical photograph. What can a picture show that a text cannot, and what can it not show?",
+        "de": "Das Bild in diesem Schritt ist eine historische Fotografie. Was kann ein Bild zeigen, was ein Text nicht kann, und was kann es nicht zeigen?",
+        "es": "La imagen de este paso es una fotografía histórica. ¿Qué puede mostrar una imagen que un texto no puede, y qué no puede mostrar?",
+        "fr": "L’image de cette étape est une photographie historique. Que peut montrer une image qu’un texte ne peut pas montrer, et que ne peut-elle pas montrer ?"
+      }
+    },
+    {
+      "id": "folkmordskonventionen",
+      "at": 1948,
+      "camera": {
+        "lat": 48.86234,
+        "lon": 2.28807,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "FN antar folkmordskonventionen, 1948",
+        "en": "The UN adopts the Genocide Convention, 1948",
+        "de": "Die UNO verabschiedet die Völkermordkonvention, 1948",
+        "es": "La ONU aprueba la Convención sobre el Genocidio, 1948",
+        "fr": "L’ONU adopte la Convention sur le génocide, 1948"
+      },
+      "text": {
+        "sv": "Den 9 december 1948 antog FN enhälligt konventionen mot folkmord: försök att förgöra en nationell, etnisk, rasmässig eller religiös grupp helt eller delvis. Raphael Lemkin hade myntat ordet 1944. Den trädde i kraft 12 januari 1951; Wikipedia anger 154 parter i september 2026.",
+        "en": "On 9 December 1948 the UN General Assembly unanimously adopted the Genocide Convention: attempts to destroy a national, ethnical, racial or religious group in whole or in part. Raphael Lemkin had coined the word in 1944. The Convention entered into force on 12 January 1951; Wikipedia gives 154 parties in September 2026.",
+        "de": "Am 9. Dezember 1948 verabschiedete die UN-Generalversammlung einstimmig die Völkermordkonvention: der Versuch, eine nationale, ethnische, rassische oder religiöse Gruppe ganz oder teilweise zu zerstören. Raphael Lemkin hatte das Wort 1944 geprägt. Die Konvention trat am 12. Januar 1951 in Kraft; die Wikipedia nennt 154 Vertragsparteien im September 2026.",
+        "es": "El 9 de diciembre de 1948 la Asamblea General de la ONU aprobó por unanimidad la Convención sobre el Genocidio: el intento de destruir, total o parcialmente, un grupo nacional, étnico, racial o religioso. Raphael Lemkin había acuñado la palabra en 1944. La Convención entró en vigor el 12 de enero de 1951; Wikipedia indica 154 partes en septiembre de 2026.",
+        "fr": "Le 9 décembre 1948, l’Assemblée générale des Nations unies adopta à l’unanimité la Convention sur le génocide : tentative de détruire, en tout ou en partie, un groupe national, ethnique, racial ou religieux. Raphael Lemkin avait forgé le mot en 1944. La Convention entra en vigueur le 12 janvier 1951 ; Wikipédia indique 154 parties en septembre 2026."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "folkmordskonventionen-1948",
+      "sources": [
+        "wp-genocide-convention",
+        "wp-palais-de-chaillot"
+      ],
+      "question": {
+        "sv": "Varför tror du att världen ville ha ett eget ord och en konvention efter 1945?",
+        "en": "Why do you think the world wanted a word of its own and a convention after 1945?",
+        "de": "Warum wollte die Welt Ihrer Meinung nach nach 1945 ein eigenes Wort und eine Konvention?",
+        "es": "¿Por qué cree usted que el mundo quiso tener una palabra propia y una convención después de 1945?",
+        "fr": "Pourquoi, selon vous, le monde a-t-il voulu après 1945 un mot à part et une convention ?"
+      }
+    }
+  ]
+}

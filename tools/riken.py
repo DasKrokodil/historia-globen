@@ -2694,6 +2694,53 @@ GROUPS = {
     'kakatiya-dynastin': ('Kakatiya-dynastin', 'Kakatiya dynasty', [
         ('Kakatiya Dynasty', 'kakatiya-dynastin', 'Kakatiya-dynastin', '#9a8a6a', {'en': 'Kakatiya dynasty', 'wikidata': 'Q2086556'}),
     ]),
+    # Medeltidens luckor, steg 3 omgång 3 (#645, 2026-12-04): de största luckorna 500–1500 med provår vart 25:e år, som i omgång 1 och 2.
+    # Cliopatrias Wikidata-id är staten för alla elva (Special:EntityData 2026-12-04); Asuka Japan (Q210688) och Nara Japan (Q189178) är perioderna, som Heian Japan.
+    # Norra Kina 534–589 (Västra och Östra Wei, Norra Qi, Norra Zhou) och Chendynastin i söder saknades helt mellan Norra Wei (till 533),
+    # Liangdynastin (till 560) och Suidynastin (från 587); ingen av de elva överlappar ett rike vi har. Svenska namn är Wikidatas svenska
+    # etiketter (de fyra Wei-, Qi- och Zhoudynastierna, Chendynastin och Ashikaga-shogunatet). Kungariket Ganzhou, Kungariket Khotan och Enade
+    # Silla saknar svensk etikett och svensk artikel (sitelinks), så namnet är Cliopatrias eller engelska Wikipedias namn med typordet (Kingdom, Unified) översatt, som
+    # Khaldjidynastin; Asukaperiodens och Naraperiodens Japan är bildade som Heianperiodens Japan (docs/ordlista-oversattning.md 9.9). Ashikaga-shogunatet stannar
+    # vid 1467: Cliopatrias perioder 1468–1571 är cirka 900–1 100 km². Väntar: Lohara Dynasty (Cliopatrias gräns ligger norr och väster om
+    # Kashmirdalen, medan posten Kashmir samtidigt täcker dalen; vilken post som är staten går inte att avgöra ur Cliopatria), Ziyadid dynasty
+    # (Wikidata anger inga år, och Cliopatria fortsätter till 1138), Karkota Dynasty (Cliopatria ritar riket 592–625 i dagens norra
+    # Afghanistan, långt från Kashmir), Kingdom of Italy (Cliopatrias id Q172579 är kungariket 1861–1946; posterna 587–969 är både
+    # langobardernas rike och det medeltida kungariket) och Qara Qoyunlu och Jalayirid Sultanate (lydriken i INFLUENCE_NAMES).
+    'vastra-weidynastin': ('Västra Weidynastin', 'Western Wei', [
+        ('Western Wei', 'vastra-weidynastin', 'Västra Weidynastin', '#5a8aa8', {'en': 'Western Wei', 'wikidata': 'Q1143164'}),
+    ]),
+    'ostra-weidynastin': ('Östra Weidynastin', 'Eastern Wei', [
+        ('Eastern Wei', 'ostra-weidynastin', 'Östra Weidynastin', '#7a9a5a', {'en': 'Eastern Wei', 'wikidata': 'Q307069'}),
+    ]),
+    'norra-qidynastin': ('Norra Qidynastin', 'Northern Qi', [
+        ('Northern Qi', 'norra-qidynastin', 'Norra Qidynastin', '#a0805a', {'en': 'Northern Qi', 'wikidata': 'Q1143524'}),
+    ]),
+    'norra-zhoudynastin': ('Norra Zhoudynastin', 'Northern Zhou', [
+        ('Northern Zhou', 'norra-zhoudynastin', 'Norra Zhoudynastin', '#6a7aa8', {'en': 'Northern Zhou', 'wikidata': 'Q551067'}),
+    ]),
+    'chendynastin': ('Chendynastin', 'Chen dynasty', [
+        ('Chen Dynasty', 'chendynastin', 'Chendynastin', '#5a9a7a', {'en': 'Chen dynasty', 'wikidata': 'Q62454'}),
+    ]),
+    'kungariket-ganzhou': ('Kungariket Ganzhou', 'Ganzhou Uyghur Kingdom', [
+        ('Ganzhou Kingdom', 'kungariket-ganzhou', 'Kungariket Ganzhou', '#a09a5a', {'en': 'Ganzhou Uyghur Kingdom', 'wikidata': 'Q1000124'}),
+    ]),
+    'asukaperiodens-japan': ('Asukaperiodens Japan', 'Asuka Japan', [
+        ('Asuka Japan', 'asukaperiodens-japan', 'Asukaperiodens Japan', '#a05a6a', {'en': 'Asuka Japan', 'wikidata': 'Q210688'}),
+    ]),
+    # Nara Japan (Q189178, perioden) efter historikerns granskning: stänger luckan 710–792 mellan Asuka och Heian
+    'naraperiodens-japan': ('Naraperiodens Japan', 'Nara Japan', [
+        ('Nara Japan', 'naraperiodens-japan', 'Naraperiodens Japan', '#9a6a7a', {'en': 'Nara Japan', 'wikidata': 'Q189178'}),
+    ]),
+    'ashikaga-shogunatet': ('Ashikaga-shogunatet', 'Ashikaga shogunate', [
+        ('Ashikaga Shogunate', 'ashikaga-shogunatet', 'Ashikaga-shogunatet', '#8a5a9a',
+         {'en': 'Ashikaga shogunate', 'wikidata': 'Q1154406', 'years': (1344, 1467)}),
+    ]),
+    'kungariket-khotan': ('Kungariket Khotan', 'Kingdom of Khotan', [
+        ('Kingdom of Khotan', 'kungariket-khotan', 'Kungariket Khotan', '#5aa08a', {'en': 'Kingdom of Khotan', 'wikidata': 'Q914898'}),
+    ]),
+    'enade-silla': ('Enade Silla', 'Unified Silla', [
+        ('Unified Silla', 'enade-silla', 'Enade Silla', '#4a8aa0', {'en': 'Unified Silla', 'wikidata': 'Q715257'}),
+    ]),
 }
 
 # Huvudlandet i utspridda välden (#74): moderlandet ritas med kraftigare kant och en stjärna och får
@@ -4022,6 +4069,7 @@ DECIMALS['sumer'] = 2
 MAKE_VALID.add('grekiska-stadsstater')  # 32 perioder med självskärande ringar efter förenklingen (antiken omgång 2, #646)
 MAKE_VALID.add('staten-han')  # tre perioder 337–231 f.Kr. med självskärande ringar efter förenklingen (antiken omgång 3, #646)
 MAKE_VALID.add('staten-zhao')  # två perioder blir ogiltiga vid avrundningen till 0,1 grad (omgång 14, #1331)
+MAKE_VALID.add('norra-qidynastin')  # 555–560: en inre ring med för få punkter efter avrundningen till 0,1 grad (medeltiden omgång 3, #645)
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
 # små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,
 # öst, nord) klipps havet bort efter förenklingen: allt som ligger längre än KUST_MARGINAL grader från land i Natural Earth 1:10m
@@ -4191,13 +4239,15 @@ SHARED_REGIONS = {
     # Ryssland och Sibirien (#1743): Moskvariket från början (1294), Sibirkhanatet, Kazakkhanatet och deras grannar. Från
     # 1600 till 1793 (Polen–Litauen–Ryssland, #1765) ingår Storfurstendömet Litauen, Jagellonska ätten, Polsk-litauiska samväldet
     # och Krimkhanatet, så att Samväldet och Ryska tsardömet delar en gräns. Ryska imperiet (1721–) ingår inte: det når datumgränsen.
+    # Kungariket Frankrike ingår inte (steg 5 prövades och drogs tillbaka): med delad gräns når 1687–1690 inte Luxemburg (platser.json)
     # Kalmarunionen är med för Karelen (#1743); utan den överlappar Kalmarunionen och Moskvariket där upp till 0,24 kv.grader.
     # Toleransen 0,15: med 0,2 hamnar Köpenhamn utanför Kalmarunionen också med marginalen (tests/area-lookup.test.mjs, #1524)
     'ryssland-sibirien': {'groups': ('moskvariket', 'republiken-novgorod', ('ryska-imperiet', 'ryska-tsardomet'),
                                      ('mongolriket', 'gyllene-horden'), 'kazankhanatet', 'astrachankhanatet', 'nogajhorden',
                                      'sibirkhanatet', 'kazakkhanatet', 'mogulistan', 'timuridriket', 'buchara', 'khanatet-khiva',
                                      'kalmarunionen', 'storfurstendomet-litauen', 'jagellonska-atten', 'polsk-litauiska-samvaldet',
-                                     'krimkhanatet'),
+                                     'krimkhanatet', 'preussen', 'habsburgska-riket', 'svenska-stormaktsvaldet',
+                                     'konungariket-danmark', 'kungariket-ungern', 'republiken-venedig', 'kyrkostaten'),
                           'years': (1294, 1793), 'tol': 0.15, 'lat': 55},
 }
 SHARED_DECIMALS = 2  # alla perioder i täckningen avrundas lika (DECIMALS), annars flyttas en gemensam hörnpunkt olika

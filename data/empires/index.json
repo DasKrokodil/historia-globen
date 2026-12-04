@@ -1,6 +1,6 @@
 {
  "schema": "historia-globen/empires-index@1",
- "notes": "Riken som områden (lagertyp område), ett rike per fil. Utdrag ur Cliopatria, datafil cliopatria_polities_only_v021 (version 0.2.1, Seshat Global History Databank, CC BY 4.0, https://zenodo.org/records/23128623), byggt med tools/riken.py. Ändringar: geometrin är förenklad (Douglas-Peucker 0.2 grader, koordinater avrundade till 0.1 grad, öar under cirka 200 km2 borttagna) och på varandra följande perioder där gränsen ändras mindre än 2 procent är sammanslagna. Från 1800 slås perioder ändå inte ihop när en sammanhängande del av gränsändringen är större än 2000 km2 och 0.5 procent av riket (#1732), så att till exempel Hatay syns i Turkiet från 1939. Brittiska, spanska och portugisiska imperiet är förenklade hårdare (0.3 grader, 8 procent, öar under cirka 800 km2 borttagna), liksom Ryssland, Sovjetunionen, Japan och franska kolonialväldet (0.3 grader, 5 procent, öar under cirka 800 km2 borttagna) och nederländska kolonialväldet (0.3 grader, 8 procent). Rester i Cliopatria, perioder under 1 procent av postens största yta som till största delen ligger utanför postens övriga yta (till exempel Kingdom of Denmark 1402–1406, 73 km2 i Lappland), är borttagna (#1333). start/end är Cliopatrias årtal omräknade till astronomiska år: Cliopatria skriver N f.Kr. som -N (\"negative for BCE\", datan börjar -3400 = 3400BCE), här 1 - N, och Cliopatrias år 0, som bara är slutår före år 1, blir 0 (#1989). Namn inom parentes i Cliopatria, till exempel (British Empire), är Cliopatrias sammanslagning av ett imperiums alla delar. Bysantinska riket ingår i Romarriket som fortsättningen på Östromerska riket. index.json listar varje rike (grupp) med färg, tidsspann och fil; filen laddas först när riket behövs. areaKm2 är Cliopatrias yta för den första perioden i ett sammanslaget spann. label = [lon, lat] där namnet skrivs ut. Tysk-romerska riket efter 1458 är ihopbyggt av flera riken i Cliopatria, klippta mot rikets gräns 1458 utan Ungern och Tyska ordens Preussen (EXTEND i tools/riken.py, #336); där är areaKm2 räknad ur den byggda gränsen. Kolonialvälden och moderna imperier (R5, #71): parts listar Cliopatria-poster som är ihopslagna år för år till ett rike (Tyska riket med German Africa, Etiopiska kejsardömet med Ethiopia till 1974); då är areaKm2 summan av posternas ytor. homeland (#74) är moderlandet i ett utspritt välde: Cliopatria-posterna för moderlandet (polity.homeland) inom ett fönster runt moderlandet, och per period dess gräns (period.homeland); label står då i moderlandet. För Japan, där Cliopatria inte skiljer på Japan och kolonierna, är moderlandet huvudöarna och Ryukyuöarna, avgränsade med en polygon ur rikets eget område. index.json har då homeland.name, moderlandets namn. Försvunna länder (R6, #72): vanished är landets årtal enligt källorna (founded, dissolved), föregångare och efterträdare (predecessors, successors; group pekar på ett rike i den här filen, wikidata är kontrollerat). Preussen visas 1526–1863, men bara de år Cliopatria har en egen gräns för Kungariket Preussen (1702–1808, 1814–1847 och 1863); Berlin räknas 1809–1870 till Rhenförbundet, Tyska förbundet och Nordtyska förbundet (grupp tyska-forbunden, #2390). Europa 1792–1870 (#2390): Frankrike 1792–1814 (Första republiken, Direktoriet, Konsulatet och Första kejsardömet) ligger i franska-kolonialvaldet, och Österrikiska kejsardömet 1806–1867 i habsburgska-riket. Cliopatrias Första franska kejsardöme 1814 har ett hål vid Paris, där Cliopatria i stället ritar Storhertigdömet Berg (Grand Duchy of Berg), och Hamburg 1814–1870, Bayern, Württemberg, Baden, Sachsen, Hannover med flera tyska stater och Kyrkostaten har egna poster som kartan inte visar än. Neutrala Moresnet saknas i Cliopatria och har ingen fil, bara en punkt (vanished.point). Sverige (#70): Cliopatrias \"Swedish Empire\" 1612–1814 är delad i två delar med samma gränser, Svenska stormaktsväldet till och med 1721 (freden i Nystad) och Sverige 1722–1814. Inflytande (#75): polity.influence är områden som enligt Cliopatrias relationsposter (typ RELATION, \"Allegiance of A to B\" och \"Vassalage of A to B\") lydde under riket utan att höra till det: relationens område minus rikets eget område samma år, förenklat som riket, ytor under cirka 3 000 km2 borttagna. Lydriken som själva är delar av samma grupp (khanaten under Yuan) är inte med. index.json sammanfattar dem i influence. Osäker gräns (#73): uncertainBorder på gruppen i index.json skrivs för hand med källa (note, sources, review) och ger polity.uncertainBorder i rikets fil. Omstridda gränser i nutid (#644): följer Sveriges officiella hållning enligt UD (DISPUTED i tools/riken.py, docs/omstridda-granser.md). Krim och Sevastopol räknas till Ukraina även från 2014, och inte till Ryska federationen. Västbanken med Östra Jerusalem, Gaza och Golanhöjderna räknas inte till Israel från 1967; Staten Palestina (Västbanken med Östra Jerusalem och Gaza) visas från 2014, då Sverige erkände den. De gränserna kommer ur Natural Earth (ne_10m_admin_0_disputed_areas 5.1.1, public domain), och gruppen har då borderSource. Där är areaKm2 räknad ur den nya gränsen. Ockupation och inbördeskrig (#1332): där Cliopatria efter 1945 ritar en ockupationsmakt eller en part i ett inbördeskrig i stället för en stat, visas den internationellt erkända staten med sin egen gräns i Cliopatria ett närliggande år (fill i tools/riken.py), och makten klipps bort de åren; där är areaKm2 Cliopatrias yta för den gränsen. Källfel i Cliopatria, Tyskland 1920–1990 (#1706): Västberlin räknas inte till Femte franska republiken; Nazi Germanys småbitar i Sverige, ryska Karelen och Levanten, och före ockupationerna i Norge, Estland och på Naxos, är borttagna (DISPUTED i tools/riken.py). Västtyskland delas 1958, när Saarland kommer med i Cliopatria. Fortsättning (#1730): Saarområdet visas utan stat 1920–1934 (Nationernas förbund), Kehl hör inte till Frankrike från 1950, Selfkant och Elten hör till Västtyskland från 1963 (gränsen ur Natural Earth), gränsen mellan DDR och Västtyskland följer Västtysklands delstater i Natural Earth (ne_10m_admin_1_states_provinces 5.1.2), och Polen 1945–1952 visas med gränsen 1953. Områden med strict i DISPUTED klipps bort eller läggs till också efter förenklingen. Västberlin och Östberlin 1949–1990 (#1731): Västberlins gräns kommer ur Verlauf der Berliner Mauer, 1989 (Geoportal Berlin, Datenlizenz Deutschland – Zero 2.0, tools/vastberlin.py) och klipps ur DDR; Östberlin är hela Berlin i Natural Earth admin 1 minus Västberlin och räknas till DDR. Rättningar efter #1730 (#1750): Saarområdet är klippt mot Tysklands gräns i Natural Earth, gränsen mellan DDR (och den sovjetiska zonen 1945–1948) och Västtyskland följer delstaterna i Natural Earth på båda sidor, Tysklands gräns mot Nederländerna och Polen följer Natural Earth, och Kaliningradområdet har Sovjetunionens gräns 1960 i Cliopatria. Äldre gränsfel kring Tyskland (#1755): Saarområdet är klippt mot Saarlands gräns i Natural Earth; gränsen mellan Frankrike och Tyskland följer Natural Earth 1930–1939 och gränsen mellan Tjeckoslovakien (Tjeckien) och Tyskland från 1945; Nederländernas sida av gränsen mot Tyskland följer Natural Earth från 1950; Lindau ligger i Västtyskland från 1950 och i Tyskland; Kaliningradområdet har Rysslands gräns i Natural Earth från 1945. Områden med efter i DISPUTED klipps eller läggs till bara efter förenklingen. Bodensee, Basel, Vorarlberg, Kuriska näset och Ermland (#1771): gränserna mellan Tyskland, Schweiz, Österrike och Frankrike vid Bodensee och Basel och längs gränsen mellan Österrike och Tyskland följer Natural Earth från 1919; Polens och Litauens gränser mot Kaliningradområdet följer Natural Earth från 1945 (Polen utom det som Cliopatria räknar till Ryssland; Litauen från 1990, Kuriska näset i Sovjetunionen 1945–1989); gränsen mellan Frankrike och Schweiz följer Natural Earth från 1919 (Frankrikes sida 1919–1939 och från 1945); den amerikanska zonen (Bayern) och den sovjetiska (Sachsen och Thüringen) når 1945–1949 fram till gränserna mot Tjeckoslovakien, Polen och Österrike, och den franska (Baden-Württemberg) till Bodensee, med delstaternas gränser i Natural Earth. Sydsudan och Zanzibar (#1534): Sydsudan visas från självständigheten 2011 med sin gräns i Cliopatria 2014 (Cliopatria har landet först från 2014), Sudan 2011–2013 likaså med gränsen 2014, och gränsen mellan dem följer Cliopatrias ogenomskurna gränser; Unguja och Pemba (Zanzibar) hör till Tanzania från 1964, med öarnas gräns i Natural Earth. Östafrikas kust (#1787): Kenyas och Tanzanias land från Somalia till Rovuma och Unguja följer Natural Earth, och nära kusten också gränserna mellan Kenya och Tanzania och mot Somalia och Moçambique; marken går varje år till den stat som Cliopatria räknar den till, och kustremsan utanför Cliopatrias kust till den stat den har längst gräns mot (kust i DISPUTED). Sydkorea (#1500): Cliopatria räknar södra Korea till USA 1946–1966; kartan visar USA där bara 1946–1947 (den amerikanska militärregeringen till 15 augusti 1948) och Sydkorea från 1948, och gränsen mellan Sydkorea och Nordkorea följer Cliopatrias ogenomskurna gränser. Hainan (#1499): Cliopatria räknar ön till Republiken Kina (Taiwan) 1950–2023 och till Folkrepubliken Kina först från 1953; kartan visar ön som Folkrepubliken Kina från 1950, med Cliopatrias gräns för ön, och areaKm2 räknas med ändringen (yta i DISPUTED). Zhoushanön likaså (Folkrepubliken tog Zhoushan 17 maj 1950). Små stater (#722): tolv länder som Cliopatria saknar i nutid eller har fel gräns för har gränsen ur Natural Earth (ne_10m_admin_0_countries 5.1.1, public domain), från självständigheten, och polity.point = true: de visas som en punkt med namn. Kustriken (#1444, pilot): i chimor, dal-riata, almoravider, oman är havet som ligger mer än 0.05 grader från kusten i Natural Earth 1:10m (data/land-10m.json, public domain) bortklippt efter förenklingen (KUST_KLIPP i tools/riken.py, i Oman bara på Arabiska halvön), så att kuststäder och småöar nära kusten står kvar. areaKm2 är ändå Cliopatrias yta. Delade gränser (#1765): grannarna i en region förenklas tillsammans som en täckning (Visvalingam–Whyatt i shapely.coverage_simplify) i stället för var för sig, avrundade till 2 decimaler, så att de har samma linje där de möts (brittiska-oarna: wessex, mercia, northumbria, dal-riata, strathclyde, kungariket-skottland, kungariket-man, kungariket-england, nordsjovaldet, angevinska-riket, perioder som börjar 500–1708, tolerans 0.1; ryssland-sibirien: moskvariket, republiken-novgorod, ryska-imperiet (ryska-tsardomet), mongolriket (gyllene-horden), kazankhanatet, astrachankhanatet, nogajhorden, sibirkhanatet, kazakkhanatet, mogulistan, timuridriket, buchara, khanatet-khiva, kalmarunionen, storfurstendomet-litauen, jagellonska-atten, polsk-litauiska-samvaldet, krimkhanatet, perioder som börjar 1294–1793, tolerans 0.15, med x skalat med cos 55° före förenklingen). En yta som två riken i en region delar i Cliopatria (till exempel Isle of Man vissa år) blir en egen bit i täckningen och ritas i båda.",
+ "notes": "Riken som områden (lagertyp område), ett rike per fil. Utdrag ur Cliopatria, datafil cliopatria_polities_only_v021 (version 0.2.1, Seshat Global History Databank, CC BY 4.0, https://zenodo.org/records/23128623), byggt med tools/riken.py. Ändringar: geometrin är förenklad (Douglas-Peucker 0.2 grader, koordinater avrundade till 0.1 grad, öar under cirka 200 km2 borttagna) och på varandra följande perioder där gränsen ändras mindre än 2 procent är sammanslagna. Från 1800 slås perioder ändå inte ihop när en sammanhängande del av gränsändringen är större än 2000 km2 och 0.5 procent av riket (#1732), så att till exempel Hatay syns i Turkiet från 1939. Brittiska, spanska och portugisiska imperiet är förenklade hårdare (0.3 grader, 8 procent, öar under cirka 800 km2 borttagna), liksom Ryssland, Sovjetunionen, Japan och franska kolonialväldet (0.3 grader, 5 procent, öar under cirka 800 km2 borttagna) och nederländska kolonialväldet (0.3 grader, 8 procent). Rester i Cliopatria, perioder under 1 procent av postens största yta som till största delen ligger utanför postens övriga yta (till exempel Kingdom of Denmark 1402–1406, 73 km2 i Lappland), är borttagna (#1333). start/end är Cliopatrias årtal omräknade till astronomiska år: Cliopatria skriver N f.Kr. som -N (\"negative for BCE\", datan börjar -3400 = 3400BCE), här 1 - N, och Cliopatrias år 0, som bara är slutår före år 1, blir 0 (#1989). Namn inom parentes i Cliopatria, till exempel (British Empire), är Cliopatrias sammanslagning av ett imperiums alla delar. Bysantinska riket ingår i Romarriket som fortsättningen på Östromerska riket. index.json listar varje rike (grupp) med färg, tidsspann och fil; filen laddas först när riket behövs. areaKm2 är Cliopatrias yta för den första perioden i ett sammanslaget spann. label = [lon, lat] där namnet skrivs ut. Tysk-romerska riket efter 1458 är ihopbyggt av flera riken i Cliopatria, klippta mot rikets gräns 1458 utan Ungern och Tyska ordens Preussen (EXTEND i tools/riken.py, #336); där är areaKm2 räknad ur den byggda gränsen. Kolonialvälden och moderna imperier (R5, #71): parts listar Cliopatria-poster som är ihopslagna år för år till ett rike (Tyska riket med German Africa, Etiopiska kejsardömet med Ethiopia till 1974); då är areaKm2 summan av posternas ytor. homeland (#74) är moderlandet i ett utspritt välde: Cliopatria-posterna för moderlandet (polity.homeland) inom ett fönster runt moderlandet, och per period dess gräns (period.homeland); label står då i moderlandet. För Japan, där Cliopatria inte skiljer på Japan och kolonierna, är moderlandet huvudöarna och Ryukyuöarna, avgränsade med en polygon ur rikets eget område. index.json har då homeland.name, moderlandets namn. Försvunna länder (R6, #72): vanished är landets årtal enligt källorna (founded, dissolved), föregångare och efterträdare (predecessors, successors; group pekar på ett rike i den här filen, wikidata är kontrollerat). Preussen visas 1526–1863, men bara de år Cliopatria har en egen gräns för Kungariket Preussen (1702–1808, 1814–1847 och 1863); Berlin räknas 1809–1870 till Rhenförbundet, Tyska förbundet och Nordtyska förbundet (grupp tyska-forbunden, #2390). Europa 1792–1870 (#2390): Frankrike 1792–1814 (Första republiken, Direktoriet, Konsulatet och Första kejsardömet) ligger i franska-kolonialvaldet, och Österrikiska kejsardömet 1806–1867 i habsburgska-riket. Cliopatrias Första franska kejsardöme 1814 har ett hål vid Paris, där Cliopatria i stället ritar Storhertigdömet Berg (Grand Duchy of Berg), och Hamburg 1814–1870, Bayern, Württemberg, Baden, Sachsen, Hannover med flera tyska stater och Kyrkostaten har egna poster som kartan inte visar än. Neutrala Moresnet saknas i Cliopatria och har ingen fil, bara en punkt (vanished.point). Sverige (#70): Cliopatrias \"Swedish Empire\" 1612–1814 är delad i två delar med samma gränser, Svenska stormaktsväldet till och med 1721 (freden i Nystad) och Sverige 1722–1814. Inflytande (#75): polity.influence är områden som enligt Cliopatrias relationsposter (typ RELATION, \"Allegiance of A to B\" och \"Vassalage of A to B\") lydde under riket utan att höra till det: relationens område minus rikets eget område samma år, förenklat som riket, ytor under cirka 3 000 km2 borttagna. Lydriken som själva är delar av samma grupp (khanaten under Yuan) är inte med. index.json sammanfattar dem i influence. Osäker gräns (#73): uncertainBorder på gruppen i index.json skrivs för hand med källa (note, sources, review) och ger polity.uncertainBorder i rikets fil. Omstridda gränser i nutid (#644): följer Sveriges officiella hållning enligt UD (DISPUTED i tools/riken.py, docs/omstridda-granser.md). Krim och Sevastopol räknas till Ukraina även från 2014, och inte till Ryska federationen. Västbanken med Östra Jerusalem, Gaza och Golanhöjderna räknas inte till Israel från 1967; Staten Palestina (Västbanken med Östra Jerusalem och Gaza) visas från 2014, då Sverige erkände den. De gränserna kommer ur Natural Earth (ne_10m_admin_0_disputed_areas 5.1.1, public domain), och gruppen har då borderSource. Där är areaKm2 räknad ur den nya gränsen. Ockupation och inbördeskrig (#1332): där Cliopatria efter 1945 ritar en ockupationsmakt eller en part i ett inbördeskrig i stället för en stat, visas den internationellt erkända staten med sin egen gräns i Cliopatria ett närliggande år (fill i tools/riken.py), och makten klipps bort de åren; där är areaKm2 Cliopatrias yta för den gränsen. Källfel i Cliopatria, Tyskland 1920–1990 (#1706): Västberlin räknas inte till Femte franska republiken; Nazi Germanys småbitar i Sverige, ryska Karelen och Levanten, och före ockupationerna i Norge, Estland och på Naxos, är borttagna (DISPUTED i tools/riken.py). Västtyskland delas 1958, när Saarland kommer med i Cliopatria. Fortsättning (#1730): Saarområdet visas utan stat 1920–1934 (Nationernas förbund), Kehl hör inte till Frankrike från 1950, Selfkant och Elten hör till Västtyskland från 1963 (gränsen ur Natural Earth), gränsen mellan DDR och Västtyskland följer Västtysklands delstater i Natural Earth (ne_10m_admin_1_states_provinces 5.1.2), och Polen 1945–1952 visas med gränsen 1953. Områden med strict i DISPUTED klipps bort eller läggs till också efter förenklingen. Västberlin och Östberlin 1949–1990 (#1731): Västberlins gräns kommer ur Verlauf der Berliner Mauer, 1989 (Geoportal Berlin, Datenlizenz Deutschland – Zero 2.0, tools/vastberlin.py) och klipps ur DDR; Östberlin är hela Berlin i Natural Earth admin 1 minus Västberlin och räknas till DDR. Rättningar efter #1730 (#1750): Saarområdet är klippt mot Tysklands gräns i Natural Earth, gränsen mellan DDR (och den sovjetiska zonen 1945–1948) och Västtyskland följer delstaterna i Natural Earth på båda sidor, Tysklands gräns mot Nederländerna och Polen följer Natural Earth, och Kaliningradområdet har Sovjetunionens gräns 1960 i Cliopatria. Äldre gränsfel kring Tyskland (#1755): Saarområdet är klippt mot Saarlands gräns i Natural Earth; gränsen mellan Frankrike och Tyskland följer Natural Earth 1930–1939 och gränsen mellan Tjeckoslovakien (Tjeckien) och Tyskland från 1945; Nederländernas sida av gränsen mot Tyskland följer Natural Earth från 1950; Lindau ligger i Västtyskland från 1950 och i Tyskland; Kaliningradområdet har Rysslands gräns i Natural Earth från 1945. Områden med efter i DISPUTED klipps eller läggs till bara efter förenklingen. Bodensee, Basel, Vorarlberg, Kuriska näset och Ermland (#1771): gränserna mellan Tyskland, Schweiz, Österrike och Frankrike vid Bodensee och Basel och längs gränsen mellan Österrike och Tyskland följer Natural Earth från 1919; Polens och Litauens gränser mot Kaliningradområdet följer Natural Earth från 1945 (Polen utom det som Cliopatria räknar till Ryssland; Litauen från 1990, Kuriska näset i Sovjetunionen 1945–1989); gränsen mellan Frankrike och Schweiz följer Natural Earth från 1919 (Frankrikes sida 1919–1939 och från 1945); den amerikanska zonen (Bayern) och den sovjetiska (Sachsen och Thüringen) når 1945–1949 fram till gränserna mot Tjeckoslovakien, Polen och Österrike, och den franska (Baden-Württemberg) till Bodensee, med delstaternas gränser i Natural Earth. Sydsudan och Zanzibar (#1534): Sydsudan visas från självständigheten 2011 med sin gräns i Cliopatria 2014 (Cliopatria har landet först från 2014), Sudan 2011–2013 likaså med gränsen 2014, och gränsen mellan dem följer Cliopatrias ogenomskurna gränser; Unguja och Pemba (Zanzibar) hör till Tanzania från 1964, med öarnas gräns i Natural Earth. Östafrikas kust (#1787): Kenyas och Tanzanias land från Somalia till Rovuma och Unguja följer Natural Earth, och nära kusten också gränserna mellan Kenya och Tanzania och mot Somalia och Moçambique; marken går varje år till den stat som Cliopatria räknar den till, och kustremsan utanför Cliopatrias kust till den stat den har längst gräns mot (kust i DISPUTED). Sydkorea (#1500): Cliopatria räknar södra Korea till USA 1946–1966; kartan visar USA där bara 1946–1947 (den amerikanska militärregeringen till 15 augusti 1948) och Sydkorea från 1948, och gränsen mellan Sydkorea och Nordkorea följer Cliopatrias ogenomskurna gränser. Hainan (#1499): Cliopatria räknar ön till Republiken Kina (Taiwan) 1950–2023 och till Folkrepubliken Kina först från 1953; kartan visar ön som Folkrepubliken Kina från 1950, med Cliopatrias gräns för ön, och areaKm2 räknas med ändringen (yta i DISPUTED). Zhoushanön likaså (Folkrepubliken tog Zhoushan 17 maj 1950). Små stater (#722): tolv länder som Cliopatria saknar i nutid eller har fel gräns för har gränsen ur Natural Earth (ne_10m_admin_0_countries 5.1.1, public domain), från självständigheten, och polity.point = true: de visas som en punkt med namn. Kustriken (#1444, pilot): i chimor, dal-riata, almoravider, oman är havet som ligger mer än 0.05 grader från kusten i Natural Earth 1:10m (data/land-10m.json, public domain) bortklippt efter förenklingen (KUST_KLIPP i tools/riken.py, i Oman bara på Arabiska halvön), så att kuststäder och småöar nära kusten står kvar. areaKm2 är ändå Cliopatrias yta. Delade gränser (#1765): grannarna i en region förenklas tillsammans som en täckning (Visvalingam–Whyatt i shapely.coverage_simplify) i stället för var för sig, avrundade till 2 decimaler, så att de har samma linje där de möts (brittiska-oarna: wessex, mercia, northumbria, dal-riata, strathclyde, kungariket-skottland, kungariket-man, kungariket-england, nordsjovaldet, angevinska-riket, perioder som börjar 500–1708, tolerans 0.1; ryssland-sibirien: moskvariket, republiken-novgorod, ryska-imperiet (ryska-tsardomet), mongolriket (gyllene-horden), kazankhanatet, astrachankhanatet, nogajhorden, sibirkhanatet, kazakkhanatet, mogulistan, timuridriket, buchara, khanatet-khiva, kalmarunionen, storfurstendomet-litauen, jagellonska-atten, polsk-litauiska-samvaldet, krimkhanatet, preussen, habsburgska-riket, svenska-stormaktsvaldet, konungariket-danmark, kungariket-ungern, republiken-venedig, kyrkostaten, perioder som börjar 1294–1793, tolerans 0.15, med x skalat med cos 55° före förenklingen). En yta som två riken i en region delar i Cliopatria (till exempel Isle of Man vissa år) blir en egen bit i täckningen och ritas i båda.",
  "groups": [
   {
    "id": "romarriket",
@@ -43308,7 +43308,11 @@
     {
      "polity": "kungariket-frankrike",
      "name": {
-      "en": "Duchy of Aquitaine"
+      "sv": "Hertigdömet Akvitanien",
+      "en": "Duchy of Aquitaine",
+      "de": "Herzogtum Aquitanien",
+      "es": "Ducado de Aquitania",
+      "fr": "Duché d’Aquitaine"
      },
      "relation": "allegiance",
      "from": 990,
@@ -58380,6 +58384,506 @@
     "sources": [
      "cliopatria",
      "wd-kakatiya-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "vastra-weidynastin",
+   "name": {
+    "sv": "Västra Weidynastin",
+    "en": "Western Wei",
+    "de": "Westliche Wei-Dynastie",
+    "es": "Dinastía Wei del Oeste",
+    "fr": "Dynastie Wei de l’Ouest"
+   },
+   "color": "#5a8aa8",
+   "from": 534,
+   "to": 560,
+   "file": "data/empires/vastra-weidynastin.json",
+   "polities": [
+    {
+     "id": "vastra-weidynastin",
+     "name": {
+      "sv": "Västra Weidynastin",
+      "en": "Western Wei",
+      "de": "Westliche Wei-Dynastie",
+      "es": "Dinastía Wei del Oeste",
+      "fr": "Dynastie Wei de l’Ouest"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Västra Weidynastin 534–560, med en yta mellan cirka 542 000 och 866 000 km². Wikidata anger 535–557, så Cliopatria börjar ett år tidigare och slutar tre år senare. Enligt engelska Wikipedia tog dynastin slut 557, när Yuwen Hu avsatte kejsar Gong och Norra Zhoudynastin grundades; kartan visar Norra Zhou från 561. Redan från 536 omfattar Cliopatrias gräns Chengdu, som Liangdynastin har till och med 535; engelska Wikipedia säger att Västra Wei erövrade Sichuan men anger inget år.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Western Wei for 534–560, with an area between about 542,000 and 866,000 km². Wikidata gives 535–557, so Cliopatria starts one year earlier and ends three years later. According to English Wikipedia the dynasty ended in 557, when Yuwen Hu deposed Emperor Gong and the Northern Zhou was founded; the map shows the Northern Zhou from 561. From as early as 536 Cliopatria’s border includes Chengdu, which the Liang dynasty holds until 535; English Wikipedia says that the Western Wei conquered Sichuan but gives no year.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Westliche Wei-Dynastie 534–560, mit einer Fläche zwischen etwa 542.000 und 866.000 km². Wikidata nennt 535–557, Cliopatria beginnt also ein Jahr früher und endet drei Jahre später. Laut der englischen Wikipedia endete die Dynastie 557, als Yuwen Hu Kaiser Gong absetzte und die Nördliche Zhou-Dynastie gegründet wurde; die Karte zeigt die Nördliche Zhou ab 561. Bereits ab 536 umfasst die Grenze von Cliopatria Chengdu, das bis 535 zur Liang-Dynastie gehört; die englische Wikipedia schreibt, dass die Westliche Wei Sichuan eroberte, nennt aber kein Jahr.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía Wei del Oeste en 534–560, con una superficie de entre unos 542 000 y 866 000 km². Wikidata indica 535–557, así que Cliopatria empieza un año antes y termina tres años después. Según la Wikipedia en inglés, la dinastía terminó en 557, cuando Yuwen Hu depuso al emperador Gong y se fundó la dinastía Zhou del Norte; el mapa muestra los Zhou del Norte desde 561. Ya desde 536 la frontera de Cliopatria incluye Chengdu, que la dinastía Liang tiene hasta 535; la Wikipedia en inglés dice que los Wei del Oeste conquistaron Sichuan, pero no da ningún año.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie Wei de l’Ouest en 534–560, avec une surface comprise entre environ 542 000 et 866 000 km². Wikidata indique 535–557 ; Cliopatria commence donc un an plus tôt et s’arrête trois ans plus tard. Selon Wikipédia en anglais, la dynastie prit fin en 557, lorsque Yuwen Hu déposa l’empereur Gong et que la dynastie Zhou du Nord fut fondée ; la carte montre les Zhou du Nord à partir de 561. Dès 536, la frontière de Cliopatria inclut Chengdu, que la dynastie Liang détient jusqu’en 535 ; Wikipédia en anglais dit que les Wei de l’Ouest conquirent le Sichuan, mais ne donne pas d’année."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-western-wei",
+     "wp-western-wei",
+     "natural-earth-ortnamn"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "ostra-weidynastin",
+   "name": {
+    "sv": "Östra Weidynastin",
+    "en": "Eastern Wei",
+    "de": "Östliche Wei-Dynastie",
+    "es": "Dinastía Wei del Este",
+    "fr": "Dynastie Wei de l’Est"
+   },
+   "color": "#7a9a5a",
+   "from": 534,
+   "to": 554,
+   "file": "data/empires/ostra-weidynastin.json",
+   "polities": [
+    {
+     "id": "ostra-weidynastin",
+     "name": {
+      "sv": "Östra Weidynastin",
+      "en": "Eastern Wei",
+      "de": "Östliche Wei-Dynastie",
+      "es": "Dinastía Wei del Este",
+      "fr": "Dynastie Wei de l’Est"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Östra Weidynastin 534–554, med en yta på cirka 624 000 km². Wikidata anger 534–550, så Cliopatria börjar samma år men slutar fyra år senare. Enligt engelska Wikipedia avsatte Gao Yang kejsaren Yuan Shanjian 550 och grundade Norra Qidynastin; kartan visar Norra Qi från 555.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Eastern Wei for 534–554, with an area of about 624,000 km². Wikidata gives 534–550, so Cliopatria starts in the same year but ends four years later. According to English Wikipedia, Gao Yang deposed the emperor Yuan Shanjian in 550 and founded the Northern Qi; the map shows the Northern Qi from 555.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Östliche Wei-Dynastie 534–554, mit einer Fläche von etwa 624.000 km². Wikidata nennt 534–550, Cliopatria beginnt also im selben Jahr, endet aber vier Jahre später. Laut der englischen Wikipedia setzte Gao Yang 550 den Kaiser Yuan Shanjian ab und gründete die Nördliche Qi-Dynastie; die Karte zeigt die Nördliche Qi ab 555.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía Wei del Este en 534–554, con una superficie de unos 624 000 km². Wikidata indica 534–550, así que Cliopatria empieza el mismo año pero termina cuatro años después. Según la Wikipedia en inglés, Gao Yang depuso al emperador Yuan Shanjian en 550 y fundó la dinastía Qi del Norte; el mapa muestra los Qi del Norte desde 555.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie Wei de l’Est en 534–554, avec une surface d’environ 624 000 km². Wikidata indique 534–550 ; Cliopatria commence donc la même année mais s’arrête quatre ans plus tard. Selon Wikipédia en anglais, Gao Yang déposa l’empereur Yuan Shanjian en 550 et fonda la dynastie Qi du Nord ; la carte montre les Qi du Nord à partir de 555."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-eastern-wei",
+     "wp-eastern-wei"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "norra-qidynastin",
+   "name": {
+    "sv": "Norra Qidynastin",
+    "en": "Northern Qi",
+    "de": "Nördliche Qi-Dynastie",
+    "es": "Dinastía Qi del Norte",
+    "fr": "Dynastie Qi du Nord"
+   },
+   "color": "#a0805a",
+   "from": 555,
+   "to": 576,
+   "file": "data/empires/norra-qidynastin.json",
+   "polities": [
+    {
+     "id": "norra-qidynastin",
+     "name": {
+      "sv": "Norra Qidynastin",
+      "en": "Northern Qi",
+      "de": "Nördliche Qi-Dynastie",
+      "es": "Dinastía Qi del Norte",
+      "fr": "Dynastie Qi du Nord"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Norra Qidynastin 555–576, med en yta mellan cirka 618 000 och 841 000 km². Wikidata anger 550–577, så Cliopatria börjar fem år senare och slutar ett år tidigare. Enligt engelska Wikipedia erövrades riket av Norra Zhoudynastin 577.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Northern Qi for 555–576, with an area between about 618,000 and 841,000 km². Wikidata gives 550–577, so Cliopatria starts five years later and ends one year earlier. According to English Wikipedia the state was conquered by the Northern Zhou in 577.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Nördliche Qi-Dynastie 555–576, mit einer Fläche zwischen etwa 618.000 und 841.000 km². Wikidata nennt 550–577, Cliopatria beginnt also fünf Jahre später und endet ein Jahr früher. Laut der englischen Wikipedia wurde das Reich 577 von der Nördlichen Zhou-Dynastie erobert.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía Qi del Norte en 555–576, con una superficie de entre unos 618 000 y 841 000 km². Wikidata indica 550–577, así que Cliopatria empieza cinco años después y termina un año antes. Según la Wikipedia en inglés, el reino fue conquistado por los Zhou del Norte en 577.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie Qi du Nord en 555–576, avec une surface comprise entre environ 618 000 et 841 000 km². Wikidata indique 550–577 ; Cliopatria commence donc cinq ans plus tard et s’arrête un an plus tôt. Selon Wikipédia en anglais, le royaume fut conquis par les Zhou du Nord en 577."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-northern-qi",
+     "wp-northern-qi"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "norra-zhoudynastin",
+   "name": {
+    "sv": "Norra Zhoudynastin",
+    "en": "Northern Zhou",
+    "de": "Nördliche Zhou-Dynastie",
+    "es": "Zhou del Norte",
+    "fr": "Dynastie Zhou du Nord"
+   },
+   "color": "#6a7aa8",
+   "from": 561,
+   "to": 586,
+   "file": "data/empires/norra-zhoudynastin.json",
+   "polities": [
+    {
+     "id": "norra-zhoudynastin",
+     "name": {
+      "sv": "Norra Zhoudynastin",
+      "en": "Northern Zhou",
+      "de": "Nördliche Zhou-Dynastie",
+      "es": "Zhou del Norte",
+      "fr": "Dynastie Zhou du Nord"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Norra Zhoudynastin 561–586, med en yta mellan cirka 0,93 och 1,77 miljoner km². Wikidata anger 557–581, så Cliopatria börjar fyra år senare och slutar fem år senare. Enligt engelska Wikipedia besegrade Norra Zhou Norra Qi 577, och 581 abdikerade kejsar Jing till förmån för Yang Jian, som gav staten namnet Sui; kartan visar Suidynastin från 587.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Northern Zhou for 561–586, with an area between about 0.93 and 1.77 million km². Wikidata gives 557–581, so Cliopatria starts four years later and ends five years later. According to English Wikipedia the Northern Zhou destroyed the Northern Qi in 577, and in 581 Emperor Jing abdicated in favour of Yang Jian, who renamed the state Sui; the map shows the Sui dynasty from 587.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Nördliche Zhou-Dynastie 561–586, mit einer Fläche zwischen etwa 0,93 und 1,77 Millionen km². Wikidata nennt 557–581, Cliopatria beginnt also vier Jahre später und endet fünf Jahre später. Laut der englischen Wikipedia besiegte die Nördliche Zhou 577 die Nördliche Qi, und 581 dankte Kaiser Jing zugunsten von Yang Jian ab, der den Staat in Sui umbenannte; die Karte zeigt die Sui-Dynastie ab 587.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía Zhou del Norte en 561–586, con una superficie de entre unos 0,93 y 1,77 millones de km². Wikidata indica 557–581, así que Cliopatria empieza cuatro años después y termina cinco años después. Según la Wikipedia en inglés, los Zhou del Norte destruyeron a los Qi del Norte en 577, y en 581 el emperador Jing abdicó en favor de Yang Jian, que dio al Estado el nombre de Sui; el mapa muestra la dinastía Sui desde 587.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie Zhou du Nord en 561–586, avec une surface comprise entre environ 0,93 et 1,77 million de km². Wikidata indique 557–581 ; Cliopatria commence donc quatre ans plus tard et s’arrête cinq ans plus tard. Selon Wikipédia en anglais, les Zhou du Nord détruisirent les Qi du Nord en 577, et en 581 l’empereur Jing abdiqua en faveur de Yang Jian, qui donna à l’État le nom de Sui ; la carte montre la dynastie Sui à partir de 587."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-northern-zhou",
+     "wp-northern-zhou"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "chendynastin",
+   "name": {
+    "sv": "Chendynastin",
+    "en": "Chen dynasty",
+    "de": "Chen-Dynastie",
+    "es": "Dinastía Chen",
+    "fr": "Dynastie Chen"
+   },
+   "color": "#5a9a7a",
+   "from": 561,
+   "to": 591,
+   "file": "data/empires/chendynastin.json",
+   "polities": [
+    {
+     "id": "chendynastin",
+     "name": {
+      "sv": "Chendynastin",
+      "en": "Chen dynasty",
+      "de": "Chen-Dynastie",
+      "es": "Dinastía Chen",
+      "fr": "Dynastie Chen"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Chendynastin 561–591, med en yta på cirka 1,01 miljoner km². Wikidata anger 557–589, så Cliopatria börjar fyra år senare och slutar två år senare. Enligt engelska Wikipedia grundade Chen Baxian dynastin 557 med huvudstaden Jiankang, och Suidynastin erövrade den 589. Kartan visar Liangdynastin till 560. Åren 587–591 ritar Cliopatria både Chendynastin och Suidynastin, som grannar; på kartan överlappar de förenklade gränserna med cirka 5 000 km².",
+     "en": "The border is Cliopatria’s estimate. The map shows the Chen dynasty for 561–591, with an area of about 1.01 million km². Wikidata gives 557–589, so Cliopatria starts four years later and ends two years later. According to English Wikipedia, Chen Baxian founded the dynasty in 557 with its capital at Jiankang, and the Sui dynasty conquered it in 589. The map shows the Liang dynasty until 560. In 587–591 Cliopatria draws both the Chen and the Sui dynasty, as neighbours; on the map the simplified borders overlap by about 5,000 km².",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Chen-Dynastie 561–591, mit einer Fläche von etwa 1,01 Millionen km². Wikidata nennt 557–589, Cliopatria beginnt also vier Jahre später und endet zwei Jahre später. Laut der englischen Wikipedia gründete Chen Baxian die Dynastie 557 mit der Hauptstadt Jiankang, und die Sui-Dynastie eroberte sie 589. Die Karte zeigt die Liang-Dynastie bis 560. In den Jahren 587–591 zeichnet Cliopatria sowohl die Chen- als auch die Sui-Dynastie, als Nachbarn; auf der Karte überschneiden sich die vereinfachten Grenzen um etwa 5.000 km².",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía Chen en 561–591, con una superficie de unos 1,01 millones de km². Wikidata indica 557–589, así que Cliopatria empieza cuatro años después y termina dos años después. Según la Wikipedia en inglés, Chen Baxian fundó la dinastía en 557 con su capital en Jiankang, y la dinastía Sui la conquistó en 589. El mapa muestra la dinastía Liang hasta 560. En 587–591 Cliopatria dibuja tanto la dinastía Chen como la dinastía Sui, como vecinas; en el mapa las fronteras simplificadas se superponen en unos 5000 km².",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie Chen en 561–591, avec une surface d’environ 1,01 million de km². Wikidata indique 557–589 ; Cliopatria commence donc quatre ans plus tard et s’arrête deux ans plus tard. Selon Wikipédia en anglais, Chen Baxian fonda la dynastie en 557, avec pour capitale Jiankang, et la dynastie Sui la conquit en 589. La carte montre la dynastie Liang jusqu’en 560. En 587–591, Cliopatria dessine à la fois la dynastie Chen et la dynastie Sui, comme voisines ; sur la carte, les frontières simplifiées se chevauchent sur environ 5 000 km²."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-chen-dynasty",
+     "wp-chen-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kungariket-ganzhou",
+   "name": {
+    "sv": "Kungariket Ganzhou",
+    "en": "Ganzhou Uyghur Kingdom",
+    "de": "Reich der Gansu-Uiguren",
+    "es": "Reino uigur de Ganzhou",
+    "fr": "Ouïghours du Gansu"
+   },
+   "color": "#a09a5a",
+   "from": 860,
+   "to": 1039,
+   "file": "data/empires/kungariket-ganzhou.json",
+   "polities": [
+    {
+     "id": "kungariket-ganzhou",
+     "name": {
+      "sv": "Kungariket Ganzhou",
+      "en": "Ganzhou Uyghur Kingdom",
+      "de": "Reich der Gansu-Uiguren",
+      "es": "Reino uigur de Ganzhou",
+      "fr": "Ouïghours du Gansu"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar det uiguriska Kungariket Ganzhou 860–1039, med en yta på cirka 233 000 km². Wikidata anger 848–1036, så Cliopatria börjar tolv år senare och slutar tre år senare. Engelska Wikipedia anger 894–1036 och säger att tanguterna annekterade riket 1036. Den beskriver riket i Hexikorridoren i dagens Gansu, med huvudstaden Ganzhou (dagens Zhangye), men anger inga gränser; Cliopatrias gräns når från cirka 96° till 108,5° Ö.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Uyghur kingdom of Ganzhou for 860–1039, with an area of about 233,000 km². Wikidata gives 848–1036, so Cliopatria starts twelve years later and ends three years later. English Wikipedia gives 894–1036 and says the kingdom was annexed by the Tanguts in 1036. It places the kingdom in the Hexi Corridor in today’s Gansu, with its capital at Ganzhou (today’s Zhangye), but gives no borders; Cliopatria’s border reaches from about 96° to 108.5° E.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das uigurische Königreich Ganzhou (Reich der Gansu-Uiguren) 860–1039, mit einer Fläche von etwa 233.000 km². Wikidata nennt 848–1036, Cliopatria beginnt also zwölf Jahre später und endet drei Jahre später. Die englische Wikipedia nennt 894–1036 und schreibt, dass die Tanguten das Reich 1036 annektierten. Sie verortet das Reich im Hexi-Korridor im heutigen Gansu, mit der Hauptstadt Ganzhou (dem heutigen Zhangye), nennt aber keine Grenzen; die Grenze von Cliopatria reicht von etwa 96° bis 108,5° O.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino uigur de Ganzhou en 860–1039, con una superficie de unos 233 000 km². Wikidata indica 848–1036, así que Cliopatria empieza doce años después y termina tres años después. La Wikipedia en inglés indica 894–1036 y dice que los tangutos anexionaron el reino en 1036. Sitúa el reino en el corredor de Hexi, en la actual Gansu, con su capital en Ganzhou (la actual Zhangye), pero no da fronteras; la frontera de Cliopatria va de unos 96° a 108,5° E.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume ouïghour de Ganzhou en 860–1039, avec une surface d’environ 233 000 km². Wikidata indique 848–1036 ; Cliopatria commence donc douze ans plus tard et s’arrête trois ans plus tard. Wikipédia en anglais indique 894–1036 et dit que les Tangoutes annexèrent le royaume en 1036. Elle situe le royaume dans le corridor du Hexi, dans l’actuel Gansu, avec pour capitale Ganzhou (l’actuelle Zhangye), mais ne donne pas de frontières ; la frontière de Cliopatria s’étend d’environ 96° à 108,5° E."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-ganzhou-uyghur-kingdom",
+     "wp-ganzhou-uyghur-kingdom"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "asukaperiodens-japan",
+   "name": {
+    "sv": "Asukaperiodens Japan",
+    "en": "Asuka Japan",
+    "de": "Japan in der Asuka-Zeit",
+    "es": "Japón en el período Asuka",
+    "fr": "Japon de la période Asuka"
+   },
+   "color": "#a05a6a",
+   "from": 540,
+   "to": 709,
+   "file": "data/empires/asukaperiodens-japan.json",
+   "polities": [
+    {
+     "id": "asukaperiodens-japan",
+     "name": {
+      "sv": "Asukaperiodens Japan",
+      "en": "Asuka Japan",
+      "de": "Japan in der Asuka-Zeit",
+      "es": "Japón en el período Asuka",
+      "fr": "Japon de la période Asuka"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Japan under Asukaperioden 540–709, med en yta på cirka 230 000 km². Wikidata beskriver Asuka som en tidsperiod (538–710), inte som en stat, så Cliopatria börjar två år senare och slutar ett år tidigare. Enligt engelska Wikipedia utvecklades Yamatoriket mycket under perioden, och den slutade när huvudstaden flyttades till Nara 710. Cliopatrias gräns når i nordost till cirka 141° Ö och 38° N, nära dagens Sendai; det är Cliopatrias gräns och inte nödvändigtvis det område som styrdes på 600-talet. Från 710 visar kartan Naraperiodens Japan.",
+     "en": "The border is Cliopatria’s estimate. The map shows Japan during the Asuka period for 540–709, with an area of about 230,000 km². Wikidata describes Asuka as a historical period (538–710), not as a state, so Cliopatria starts two years later and ends one year earlier. According to English Wikipedia the Yamato polity evolved greatly during the period, which ended when the capital moved to Nara in 710. In the north-east Cliopatria’s border reaches about 141° E and 38° N, near today’s Sendai; this is Cliopatria’s border and not necessarily the area that was ruled in the 7th century. From 710 the map shows Nara Japan.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Japan in der Asuka-Zeit 540–709, mit einer Fläche von etwa 230.000 km². Wikidata beschreibt Asuka als Zeitraum (538–710), nicht als Staat, Cliopatria beginnt also zwei Jahre später und endet ein Jahr früher. Laut der englischen Wikipedia entwickelte sich das Yamato-Reich in dieser Zeit stark, und diese Zeit endete mit der Verlegung der Hauptstadt nach Nara 710. Im Nordosten reicht die Grenze von Cliopatria bis etwa 141° O und 38° N, nahe dem heutigen Sendai; das ist die Grenze von Cliopatria und nicht unbedingt das Gebiet, das im 7. Jahrhundert beherrscht wurde. Ab 710 zeigt die Karte Japan in der Nara-Zeit.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Japón durante el período Asuka en 540–709, con una superficie de unos 230 000 km². Wikidata describe Asuka como un período histórico (538–710), no como un Estado, así que Cliopatria empieza dos años después y termina un año antes. Según la Wikipedia en inglés, el Estado de Yamato se desarrolló mucho durante el período, que terminó cuando la capital se trasladó a Nara en 710. Al nordeste la frontera de Cliopatria llega a unos 141° E y 38° N, cerca de la actual Sendai; es la frontera de Cliopatria y no necesariamente el territorio gobernado en el siglo VII. Desde 710 el mapa muestra Japón en el período Nara.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le Japon de la période Asuka en 540–709, avec une surface d’environ 230 000 km². Wikidata décrit Asuka comme une période historique (538–710) et non comme un État ; Cliopatria commence donc deux ans plus tard et s’arrête un an plus tôt. Selon Wikipédia en anglais, l’État de Yamato se développa beaucoup pendant cette période, qui prit fin avec le transfert de la capitale à Nara en 710. Au nord-est, la frontière de Cliopatria atteint environ 141° E et 38° N, près de l’actuelle Sendai ; c’est la frontière de Cliopatria et pas nécessairement le territoire gouverné au VIIe siècle. À partir de 710, la carte montre le Japon de l’époque de Nara."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-asuka-period",
+     "wp-asuka-period",
+     "natural-earth-ortnamn"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "naraperiodens-japan",
+   "name": {
+    "sv": "Naraperiodens Japan",
+    "en": "Nara Japan",
+    "de": "Japan in der Nara-Zeit",
+    "es": "Japón en el período Nara",
+    "fr": "Japon de l’époque de Nara"
+   },
+   "color": "#9a6a7a",
+   "from": 710,
+   "to": 792,
+   "file": "data/empires/naraperiodens-japan.json",
+   "polities": [
+    {
+     "id": "naraperiodens-japan",
+     "name": {
+      "sv": "Naraperiodens Japan",
+      "en": "Nara Japan",
+      "de": "Japan in der Nara-Zeit",
+      "es": "Japón en el período Nara",
+      "fr": "Japon de l’époque de Nara"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Japan under Naraperioden 710–792, med en yta på cirka 230 000 km², samma gräns som under Asukaperioden. Wikidata beskriver Nara som en tidsperiod (710–794), inte som en stat, så Cliopatria börjar samma år och slutar två år tidigare. Enligt engelska Wikipedia grundade kejsarinnan Genmei huvudstaden Heijō-kyō, dagens Nara; kejsar Kanmu flyttade huvudstaden till Nagaoka-kyō 784 och till Heian-kyō 794, då perioden slutar. Från 793 visar kartan Heianperiodens Japan.",
+     "en": "The border is Cliopatria’s estimate. The map shows Japan during the Nara period for 710–792, with an area of about 230,000 km², the same border as in the Asuka period. Wikidata describes Nara as a historical period (710–794), not as a state, so Cliopatria starts in the same year and ends two years earlier. According to English Wikipedia, Empress Genmei established the capital Heijō-kyō, today’s Nara; Emperor Kanmu moved the capital to Nagaoka-kyō in 784 and to Heian-kyō in 794, when the period ends. From 793 the map shows Heian Japan.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Japan in der Nara-Zeit 710–792, mit einer Fläche von etwa 230.000 km², dieselbe Grenze wie in der Asuka-Zeit. Wikidata beschreibt Nara als Zeitraum (710–794), nicht als Staat, Cliopatria beginnt also im selben Jahr und endet zwei Jahre früher. Laut der englischen Wikipedia gründete Kaiserin Genmei die Hauptstadt Heijō-kyō, das heutige Nara; Kaiser Kanmu verlegte die Hauptstadt 784 nach Nagaoka-kyō und 794 nach Heian-kyō, womit die Zeit endet. Ab 793 zeigt die Karte Japan in der Heian-Zeit.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Japón durante el período Nara en 710–792, con una superficie de unos 230 000 km², la misma frontera que en el período Asuka. Wikidata describe Nara como un período histórico (710–794), no como un Estado, así que Cliopatria empieza el mismo año y termina dos años antes. Según la Wikipedia en inglés, la emperatriz Genmei fundó la capital Heijō-kyō, la actual Nara; el emperador Kanmu trasladó la capital a Nagaoka-kyō en 784 y a Heian-kyō en 794, cuando termina el período. Desde 793 el mapa muestra Japón en el período Heian.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le Japon de l’époque de Nara en 710–792, avec une surface d’environ 230 000 km², la même frontière qu’à la période Asuka. Wikidata décrit Nara comme une période historique (710–794) et non comme un État ; Cliopatria commence donc la même année et s’arrête deux ans plus tôt. Selon Wikipédia en anglais, l’impératrice Genmei fonda la capitale Heijō-kyō, l’actuelle Nara ; l’empereur Kanmu transféra la capitale à Nagaoka-kyō en 784 puis à Heian-kyō en 794, date de la fin de l’époque. À partir de 793, la carte montre le Japon de l’époque de Heian."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-nara-period",
+     "wp-nara-period"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "ashikaga-shogunatet",
+   "name": {
+    "sv": "Ashikaga-shogunatet",
+    "en": "Ashikaga shogunate",
+    "de": "Ashikaga-Shōgunat",
+    "es": "Shogunato Ashikaga",
+    "fr": "Shogunat Ashikaga"
+   },
+   "color": "#8a5a9a",
+   "from": 1344,
+   "to": 1467,
+   "file": "data/empires/ashikaga-shogunatet.json",
+   "polities": [
+    {
+     "id": "ashikaga-shogunatet",
+     "name": {
+      "sv": "Ashikaga-shogunatet",
+      "en": "Ashikaga shogunate",
+      "de": "Ashikaga-Shōgunat",
+      "es": "Shogunato Ashikaga",
+      "fr": "Shogunat Ashikaga"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Japan under Ashikaga-shogunatet 1344–1467, med en yta på cirka 321 000 km². Wikidata anger 1336–1573, så Cliopatria börjar åtta år senare. Cliopatria fortsätter till 1571, men från 1468 med bara cirka 900–1 100 km², så kartan stannar vid 1467. Enligt engelska Wikipedia började shogunatets sönderfall med Ōninkriget 1467, och därefter var det lite mer än en lokal politisk kraft i Kyoto. Åren 1333–1343, mellan shogunatet Kamakura och Ashikaga-shogunatet, visar kartan inget japanskt rike.",
+     "en": "The border is Cliopatria’s estimate. The map shows Japan under the Ashikaga shogunate for 1344–1467, with an area of about 321,000 km². Wikidata gives 1336–1573, so Cliopatria starts eight years later. Cliopatria continues until 1571, but from 1468 with only about 900–1,100 km², so the map stops at 1467. According to English Wikipedia the collapse of the shogunate began with the Ōnin War in 1467, after which it was little more than a local political force in Kyoto. For 1333–1343, between the Kamakura shogunate and the Ashikaga shogunate, the map shows no Japanese state.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Japan unter dem Ashikaga-Shōgunat 1344–1467, mit einer Fläche von etwa 321.000 km². Wikidata nennt 1336–1573, Cliopatria beginnt also acht Jahre später. Cliopatria führt es bis 1571 weiter, ab 1468 aber nur mit etwa 900–1.100 km², deshalb endet die Karte 1467. Laut der englischen Wikipedia begann der Zerfall des Shōgunats mit dem Ōnin-Krieg 1467, danach war es kaum mehr als eine lokale politische Macht in Kyōto. Für 1333–1343, zwischen dem Kamakura-Shōgunat und dem Ashikaga-Shōgunat, zeigt die Karte keinen japanischen Staat.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Japón bajo el shogunato Ashikaga en 1344–1467, con una superficie de unos 321 000 km². Wikidata indica 1336–1573, así que Cliopatria empieza ocho años después. Cliopatria continúa hasta 1571, pero desde 1468 con solo unos 900–1100 km², así que el mapa se detiene en 1467. Según la Wikipedia en inglés, el derrumbe del shogunato empezó con la guerra Ōnin en 1467, y después fue poco más que una fuerza política local en Kioto. En 1333–1343, entre el shogunato Kamakura y el shogunato Ashikaga, el mapa no muestra ningún Estado japonés.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le Japon sous le shogunat Ashikaga en 1344–1467, avec une surface d’environ 321 000 km². Wikidata indique 1336–1573 ; Cliopatria commence donc huit ans plus tard. Cliopatria continue jusqu’en 1571, mais à partir de 1468 avec seulement environ 900 à 1 100 km² ; la carte s’arrête donc en 1467. Selon Wikipédia en anglais, l’effondrement du shogunat commença avec la guerre d’Ōnin en 1467, après quoi il ne fut guère plus qu’une force politique locale à Kyoto. En 1333–1343, entre le shogunat de Kamakura et le shogunat Ashikaga, la carte ne montre aucun État japonais."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-ashikaga-shogunate",
+     "wp-ashikaga-shogunate"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kungariket-khotan",
+   "name": {
+    "sv": "Kungariket Khotan",
+    "en": "Kingdom of Khotan",
+    "de": "Königreich Khotan",
+    "es": "Reino de Jotán",
+    "fr": "Royaume de Khotan"
+   },
+   "color": "#5aa08a",
+   "from": 888,
+   "to": 1009,
+   "file": "data/empires/kungariket-khotan.json",
+   "polities": [
+    {
+     "id": "kungariket-khotan",
+     "name": {
+      "sv": "Kungariket Khotan",
+      "en": "Kingdom of Khotan",
+      "de": "Königreich Khotan",
+      "es": "Reino de Jotán",
+      "fr": "Royaume de Khotan"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Kungariket Khotan 888–1009, med en yta mellan cirka 297 000 och 303 000 km². Källorna skiljer sig om rikets tid: Wikidata anger 56–1006, engelska Wikipedia cirka 300 f.Kr.–1006 och svenska Wikipedia (artikeln om staden) 100–1000; Cliopatria har riket bara 888–1009. Enligt engelska Wikipedia erövrades riket 1006 av Khanatet Kara-Khanid. Wikipedia placerar riket vid Sidenvägen längs Taklamakanöknens södra kant och anger inga gränser; Cliopatrias gräns når från cirka 73° till 86,5° Ö och upp till cirka 42° N, alltså över stora delar av Tarimbäckenet, mer än källan beskriver.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Kingdom of Khotan for 888–1009, with an area between about 297,000 and 303,000 km². The sources differ on the kingdom’s dates: Wikidata gives 56–1006, English Wikipedia about 300 BC–1006 and Swedish Wikipedia (the article on the city) 100–1000; Cliopatria has the kingdom only for 888–1009. According to English Wikipedia the kingdom was conquered by the Kara-Khanid Khanate in 1006. Wikipedia places the kingdom on the Silk Road along the southern edge of the Taklamakan Desert and gives no borders; Cliopatria’s border reaches from about 73° to 86.5° E and up to about 42° N, across large parts of the Tarim Basin, which is more than the source describes.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich Khotan 888–1009, mit einer Fläche zwischen etwa 297.000 und 303.000 km². Die Quellen nennen unterschiedliche Zeiten für das Reich: Wikidata 56–1006, die englische Wikipedia etwa 300 v. Chr.–1006 und die schwedische Wikipedia (der Artikel über die Stadt) 100–1000; Cliopatria zeigt das Reich nur 888–1009. Laut der englischen Wikipedia wurde das Reich 1006 vom Karachaniden-Khanat erobert. Wikipedia verortet das Reich an der Seidenstraße am Südrand der Taklamakan-Wüste und nennt keine Grenzen; die Grenze von Cliopatria reicht von etwa 73° bis 86,5° O und bis etwa 42° N, also über große Teile des Tarimbeckens, mehr, als die Quelle beschreibt.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el Reino de Jotán en 888–1009, con una superficie de entre unos 297 000 y 303 000 km². Las fuentes difieren sobre la época del reino: Wikidata indica 56–1006, la Wikipedia en inglés hacia 300 a. C.–1006 y la Wikipedia en sueco (el artículo sobre la ciudad) 100–1000; Cliopatria tiene el reino solo en 888–1009. Según la Wikipedia en inglés, el reino fue conquistado por el kanato karajánida en 1006. Wikipedia sitúa el reino en la Ruta de la Seda, a lo largo del borde sur del desierto de Taklamakán, y no da fronteras; la frontera de Cliopatria va de unos 73° a 86,5° E y llega hasta unos 42° N, es decir, por gran parte de la cuenca del Tarim, más de lo que describe la fuente.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume de Khotan en 888–1009, avec une surface comprise entre environ 297 000 et 303 000 km². Les sources divergent sur l’époque du royaume : Wikidata indique 56–1006, Wikipédia en anglais environ 300 av. J.-C.–1006 et Wikipédia en suédois (l’article sur la ville) 100–1000 ; Cliopatria n’a le royaume qu’en 888–1009. Selon Wikipédia en anglais, le royaume fut conquis par le khanat qarakhanide en 1006. Wikipédia situe le royaume sur la route de la soie, le long de la bordure sud du désert du Taklamakan, et ne donne pas de frontières ; la frontière de Cliopatria s’étend d’environ 73° à 86,5° E et jusqu’à environ 42° N, sur une grande partie du bassin du Tarim, soit plus que ce que décrit la source."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kingdom-of-khotan",
+     "wp-kingdom-of-khotan",
+     "wp-sv-khotan"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "enade-silla",
+   "name": {
+    "sv": "Enade Silla",
+    "en": "Unified Silla",
+    "de": "Vereinigtes Silla",
+    "es": "Silla unificada",
+    "fr": "Silla unifié"
+   },
+   "color": "#4a8aa0",
+   "from": 682,
+   "to": 935,
+   "file": "data/empires/enade-silla.json",
+   "polities": [
+    {
+     "id": "enade-silla",
+     "name": {
+      "sv": "Enade Silla",
+      "en": "Unified Silla",
+      "de": "Vereinigtes Silla",
+      "es": "Silla unificada",
+      "fr": "Silla unifié"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Enade Silla 682–935, med en yta mellan cirka 38 000 och 150 000 km². Wikidata anger 668–935 (och 892 som ett andra slutår), så Cliopatria börjar 14 år senare och slutar samma år. Enligt engelska Wikipedia hade riket sin huvudstad i Seorabeol (dagens Gyeongju) och enade de centrala och södra delarna av Koreahalvön, medan Balhae styrde norr; 935 underkastade sig den siste kungen Gyeongsun Wang Geon i Koryo. Cliopatrias gräns når 682–910 upp till cirka 40,2° N och omfattar Pyongyang och Wonsan. Under de senare tre kungadömenas tid fanns enligt engelska Wikipedia Senare Baekje (Hubaekje, 892–936) och Taebong (901–918), men de visas inte på kartan, och 892–910 omfattar Cliopatrias gräns för Silla fortfarande Seoul, Kaesong och Pyongyang; från 911 visar Cliopatria bara cirka 38 000 km². Kartan visar Koryo från 922.",
+     "en": "The border is Cliopatria’s estimate. The map shows Unified Silla for 682–935, with an area between about 38,000 and 150,000 km². Wikidata gives 668–935 (and 892 as a second end year), so Cliopatria starts 14 years later and ends in the same year. According to English Wikipedia the kingdom’s capital was Seorabeol (today’s Gyeongju), and it unified the central and southern regions of the Korean Peninsula, while Balhae controlled the north; in 935 the last king, Gyeongsun, submitted to Wang Geon of Goryeo. In 682–910 Cliopatria’s border reaches up to about 40.2° N and includes Pyongyang and Wonsan. According to English Wikipedia, Later Paekche (892–936) and Taebong (901–918) existed during the Later Three Kingdoms period, but they are not shown on the map, and in 892–910 Cliopatria’s border for Silla still includes Seoul, Kaesong and Pyongyang; from 911 Cliopatria shows only about 38,000 km². The map shows Goryeo from 922.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Vereinigte Silla 682–935, mit einer Fläche zwischen etwa 38.000 und 150.000 km². Wikidata nennt 668–935 (und 892 als zweites Endjahr), Cliopatria beginnt also 14 Jahre später und endet im selben Jahr. Laut der englischen Wikipedia war die Hauptstadt Seorabeol (das heutige Gyeongju), und das Reich einte die mittleren und südlichen Teile der Koreanischen Halbinsel, während Balhae den Norden beherrschte; 935 unterwarf sich der letzte König Gyeongsun Wang Geon von Goryeo. In den Jahren 682–910 reicht die Grenze von Cliopatria bis etwa 40,2° N und umfasst Pjöngjang und Wŏnsan. In der Zeit der späteren Drei Reiche bestanden laut der englischen Wikipedia Später-Baekje (Hubaekje, 892–936) und Taebong (901–918), die auf der Karte aber nicht gezeigt werden, und 892–910 umfasst die Grenze von Silla bei Cliopatria weiterhin Seoul, Kaesŏng und Pjöngjang; ab 911 zeigt Cliopatria nur etwa 38.000 km². Die Karte zeigt Goryeo ab 922.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Silla unificada en 682–935, con una superficie de entre unos 38 000 y 150 000 km². Wikidata indica 668–935 (y 892 como segundo año final), así que Cliopatria empieza 14 años después y termina el mismo año. Según la Wikipedia en inglés, la capital del reino era Seorabeol (la actual Gyeongju) y el reino unificó las regiones central y meridional de la península de Corea, mientras que Balhae controlaba el norte; en 935 el último rey, Gyeongsun, se sometió a Wang Geon de Goryeo. En 682–910 la frontera de Cliopatria llega hasta unos 40,2° N e incluye Pionyang y Wonsan. Según la Wikipedia en inglés, en el período de los Tres Reinos Posteriores existían Baekje Posterior (Hubaekje, 892–936) y Taebong (901–918), pero no se muestran en el mapa, y en 892–910 la frontera de Silla en Cliopatria sigue incluyendo Seúl, Kaesong y Pionyang; desde 911 Cliopatria muestra solo unos 38 000 km². El mapa muestra Goryeo desde 922.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre Silla unifié en 682–935, avec une surface comprise entre environ 38 000 et 150 000 km². Wikidata indique 668–935 (et 892 comme seconde année de fin) ; Cliopatria commence donc 14 ans plus tard et s’arrête la même année. Selon Wikipédia en anglais, la capitale du royaume était Seorabeol (l’actuelle Gyeongju) et le royaume unifia les régions centrales et méridionales de la péninsule coréenne, tandis que Balhae contrôlait le nord ; en 935, le dernier roi, Gyeongsun, se soumit à Wang Geon de Goryeo. En 682–910, la frontière de Cliopatria atteint environ 40,2° N et inclut Pyongyang et Wonsan. Selon Wikipédia en anglais, Baekje postérieur (Hubaekje, 892–936) et Taebong (901–918) existaient pendant la période des Trois Royaumes postérieurs, mais ils ne sont pas montrés sur la carte, et en 892–910 la frontière de Silla chez Cliopatria inclut toujours Séoul, Kaesong et Pyongyang ; à partir de 911, Cliopatria ne montre qu’environ 38 000 km². La carte montre Goryeo à partir de 922."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-later-silla",
+     "wp-unified-silla",
+     "natural-earth-ortnamn",
+     "wp-kaesong"
     ],
     "review": "source-checked"
    }
