@@ -313,7 +313,7 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Kungariket Asturien | Kingdom of Asturias | Königreich Asturien | Reino de Asturias | Royaume des Asturies | 2026-12-04: Cliopatria/WD Q231392; granskade av sprak-xx |
 | Bosporanska riket | Bosporan Kingdom | Bosporanisches Reich | Reino del Bósforo | Royaume du Bosphore | 2026-12-04: Cliopatria/WD Q321371; granskade av sprak-xx |
 | Centralamerikanska federationen | Federal Republic of Central America | Zentralamerikanische Föderation | República Federal de Centro América | République fédérale d’Amérique centrale | 2026-12-04: Cliopatria/WD Q190025; granskade av sprak-xx |
-| Egyptens tjugosjätte dynasti | Twenty-sixth Dynasty of Egypt | Sechsundzwanzigste Dynastie Ägyptens | Dinastía XXVI de Egipto | XXVIe dynastie égyptienne | 2026-12-04: Cliopatria/WD Q662410; granskade av sprak-xx |
+| Egyptens tjugosjätte dynasti | Twenty-sixth Dynasty of Egypt | 26. Dynastie Ägyptens | Dinastía XXVI de Egipto | XXVIe dynastie égyptienne | 2026-12-04: Cliopatria/WD Q662410; granskade av sprak-xx |
 | Hertigdömet Akvitanien | Duchy of Aquitaine | Herzogtum Aquitanien | Ducado de Aquitania | Duché d’Aquitaine | 2026-12-04: Cliopatria/WD Q7703611; granskade av sprak-xx |
 | Kungariket Portugal | Kingdom of Portugal | Königreich Portugal | Reino de Portugal | Royaume de Portugal | 2026-12-04: Cliopatria/WD Q45670; granskade av sprak-xx |
 | Kungariket Kastilien | Kingdom of Castile | Königreich Kastilien | Reino de Castilla | Royaume de Castille | 2026-12-04: Cliopatria/WD Q179293; granskade av sprak-xx |
