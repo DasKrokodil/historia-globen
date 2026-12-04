@@ -306,6 +306,10 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Sultanatet Jambi | Jambi Sultanate | Sultanat von Jambi | Sultanato de Jambi | Sultanat de Jambi | 2026-12-04: Cliopatria/WD Q1679856; granskade av sprak-xx |
 | Sultanatet Maguindanao | Sultanate of Maguindanao | Sultanat von Maguindanao | Sultanato de Maguindánao | Sultanat de Maguindanao | 2026-12-04: Cliopatria/WD Q248572; granskade av sprak-xx |
 | Kungariket Thonburi | Thonburi Kingdom | Königreich Thonburi | Reino de Thonburi | Royaume de Thonburi | 2026-12-04: Cliopatria/WD Q1115291; granskade av sprak-xx |
+| Tidig dynastisk tid | Early Dynastic Period of Egypt | Frühdynastische Zeit Ägyptens | Período Dinástico Temprano de Egipto | Période thinite | 2026-12-04: Cliopatria/WD Q187979; granskade av sprak-xx |
+| Akkadiska riket | Akkadian Empire | Akkadisches Reich | Imperio acadio | Empire d’Akkad | 2026-12-04: Cliopatria/WD Q4461035; granskade av sprak-xx |
+| Nedre Egypten | Lower Egypt | Unterägypten | Bajo Egipto | Basse-Égypte | 2026-12-04: Cliopatria/WD Q463871; granskade av sprak-xx |
+| Övre Egypten | Upper Egypt | Oberägypten | Alto Egipto | Haute-Égypte | 2026-12-04: Cliopatria/WD Q203751; granskade av sprak-xx |
 | Sumer | Sumer | Sumer | Sumer | Sumer | 2026-12-04: Cliopatria/WD Q35355; granskade av sprak-xx |
 | Induskulturen | Indus Valley Civilisation | Indus-Kultur | Civilización del valle del Indo | Civilisation de la vallée de l’Indus | 2026-12-04: Cliopatria/WD Q42534; granskade av sprak-xx |
 | Hyksos | Hyksos | Hyksos | Hicsos | Hyksôs | 2026-12-04: Cliopatria/WD Q192319; granskade av sprak-xx |
