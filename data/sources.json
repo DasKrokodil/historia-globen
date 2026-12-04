@@ -6073,6 +6073,13 @@
     {"id": "wd-kingdom-of-mysore", "title": "Kingdom of Mysore (Q266923) – Wikidata", "url": "https://www.wikidata.org/wiki/Q266923", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-hotak-dynasty", "title": "Hotak dynasty (Q627449) – Wikidata", "url": "https://www.wikidata.org/wiki/Q627449", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-trinh-lords", "title": "Trịnh lords (Q2267508) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2267508", "license": "CC0", "checked": "2026-12-04"},
-    {"id": "wd-nguyen-lords", "title": "Nguyễn lords (Q2301908) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2301908", "license": "CC0", "checked": "2026-12-04"}
+    {"id": "wd-nguyen-lords", "title": "Nguyễn lords (Q2301908) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2301908", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-palembang-sultanate", "title": "Palembang Sultanate (Q3503555) – Wikidata", "url": "https://www.wikidata.org/wiki/Q3503555", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-sultanate-of-sulu", "title": "Sultanate of Sulu (Q422065) – Wikidata", "url": "https://www.wikidata.org/wiki/Q422065", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-sultanate-of-banjar", "title": "Sultanate of Banjar (Q1660566) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1660566", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-nguyen-dynasty", "title": "Nguyen dynasty (Q6500483) – Wikidata", "url": "https://www.wikidata.org/wiki/Q6500483", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-tay-son-dynasty", "title": "Tây Sơn dynasty (Q1034173) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1034173", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-nawab-of-bengal", "title": "Nawab of Bengal (Q2637089) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2637089", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-talpur-dynasty", "title": "Talpur dynasty (Q19569014) – Wikidata", "url": "https://www.wikidata.org/wiki/Q19569014", "license": "CC0", "checked": "2026-12-04"}
   ]
 }
