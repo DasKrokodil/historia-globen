@@ -307,7 +307,7 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Sultanatet Maguindanao | Sultanate of Maguindanao | Sultanat von Maguindanao | Sultanato de Maguindánao | Sultanat de Maguindanao | 2026-12-04: Cliopatria/WD Q248572; granskade av sprak-xx |
 | Kungariket Thonburi | Thonburi Kingdom | Königreich Thonburi | Reino de Thonburi | Royaume de Thonburi | 2026-12-04: Cliopatria/WD Q1115291; granskade av sprak-xx |
 | Etrusker | Etruscans | Etrusker | Etruscos | Étrusques | 2026-12-04: Cliopatria/WD Q17161; granskade av sprak-xx |
-| Saxare | Saxons | Sachsen (Stammesverband) | Sajones | Saxons | 2026-12-04: Cliopatria/WD Q101985; granskade av sprak-xx |
+| Saxare | Saxons | Sachsen (Stamm) | Sajones | Saxons | 2026-12-04: Cliopatria/WD Q101985; granskade av sprak-xx |
 | Furstendömet Ungern | Principality of Hungary | Fürstentum Ungarn | Principado de Hungría | Principauté de Hongrie | 2026-12-04: Cliopatria/WD Q2899771; granskade av sprak-xx |
 | Kungariket Arles | Kingdom of Arles | Königreich Arelat | Reino de Arlés | Royaume d’Arles | 2026-12-04: Cliopatria/WD Q3271735; granskade av sprak-xx |
 | Hertigdömet Sandomierz | Duchy of Sandomierz | Herzogtum Sandomierz | Ducado de Sandomierz | Duché de Sandomierz | 2026-12-04: Cliopatria/WD Q16933165; granskade av sprak-xx |
