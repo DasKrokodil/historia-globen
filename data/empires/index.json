@@ -53687,6 +53687,184 @@
    }
   },
   {
+   "id": "tidig-dynastisk-tid",
+   "name": {
+    "sv": "Tidig dynastisk tid",
+    "en": "Early Dynastic Period of Egypt",
+    "de": "Frühdynastische Zeit Ägyptens",
+    "es": "Período Dinástico Temprano de Egipto",
+    "fr": "Période thinite"
+   },
+   "color": "#b0a060",
+   "from": -2999,
+   "to": -2500,
+   "file": "data/empires/tidig-dynastisk-tid.json",
+   "polities": [
+    {
+     "id": "tidig-dynastisk-tid",
+     "name": {
+      "sv": "Tidig dynastisk tid",
+      "en": "Early Dynastic Period of Egypt",
+      "de": "Frühdynastische Zeit Ägyptens",
+      "es": "Período Dinástico Temprano de Egipto",
+      "fr": "Période thinite"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar perioden 3000–2501 f.Kr., med en yta på cirka 93 000 km². Wikidata anger 3100–2686 f.Kr., så Cliopatria börjar 100 år senare och slutar 185 år senare. Wikidata anger också posten som historisk period.",
+     "en": "The border is Cliopatria’s estimate. The map shows the period for 3000–2501 BC, with an area of about 93,000 km². Wikidata gives 3100–2686 BC, so Cliopatria starts 100 years later and ends 185 years later. Wikidata also lists the entry as a historical period.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Periode 3000–2501 v. Chr., mit einer Fläche von etwa 93.000 km². Wikidata nennt 3100–2686 v. Chr., Cliopatria beginnt 100 Jahre später und endet 185 Jahre später. Wikidata führt den Eintrag auch als historische Periode.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el período en 3000–2501 a. C., con una superficie de unos 93 000 km². Wikidata indica 3100–2686 a. C., así que Cliopatria empieza 100 años después y termina 185 años después. Wikidata clasifica la entrada también como período histórico.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la période en 3000–2501 av. J.-C., avec une surface d’environ 93 000 km². Wikidata indique 3100–2686 av. J.-C. ; Cliopatria commence 100 ans plus tard et s’arrête 185 ans plus tard. Wikidata classe aussi l’entrée comme période historique."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-early-dynastic-period-egypt"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "akkadiska-riket",
+   "name": {
+    "sv": "Akkadiska riket",
+    "en": "Akkadian Empire",
+    "de": "Akkadisches Reich",
+    "es": "Imperio acadio",
+    "fr": "Empire d’Akkad"
+   },
+   "color": "#a06a6a",
+   "from": -2299,
+   "to": -2100,
+   "file": "data/empires/akkadiska-riket.json",
+   "polities": [
+    {
+     "id": "akkadiska-riket",
+     "name": {
+      "sv": "Akkadiska riket",
+      "en": "Akkadian Empire",
+      "de": "Akkadisches Reich",
+      "es": "Imperio acadio",
+      "fr": "Empire d’Akkad"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 2300–2101 f.Kr., med en yta mellan cirka 296 000 och 527 000 km². Wikidata anger två värden för både början (2334 och 2270 f.Kr.) och slutet (2154 och 2083 f.Kr.); Cliopatrias år ligger inom båda spannen.",
+     "en": "The border is Cliopatria’s estimate. The map shows the empire for 2300–2101 BC, with an area between about 296,000 and 527,000 km². Wikidata gives two values for both the start (2334 and 2270 BC) and the end (2154 and 2083 BC); Cliopatria’s years lie within both ranges.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 2300–2101 v. Chr., mit einer Fläche zwischen etwa 296.000 und 527.000 km². Wikidata nennt für Beginn (2334 und 2270 v. Chr.) und Ende (2154 und 2083 v. Chr.) je zwei Werte; die Jahre von Cliopatria liegen innerhalb beider Spannen.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el imperio en 2300–2101 a. C., con una superficie de entre unos 296 000 y 527 000 km². Wikidata indica dos valores tanto para el comienzo (2334 y 2270 a. C.) como para el final (2154 y 2083 a. C.); los años de Cliopatria quedan dentro de ambos intervalos.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre l’empire en 2300–2101 av. J.-C., avec une surface comprise entre environ 296 000 et 527 000 km². Wikidata indique deux valeurs pour le début (2334 et 2270 av. J.-C.) comme pour la fin (2154 et 2083 av. J.-C.) ; les années de Cliopatria se situent dans les deux intervalles."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-akkadian-empire"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "nedre-egypten",
+   "name": {
+    "sv": "Nedre Egypten",
+    "en": "Lower Egypt",
+    "de": "Unterägypten",
+    "es": "Bajo Egipto",
+    "fr": "Basse-Égypte"
+   },
+   "color": "#6aa0a0",
+   "from": -2199,
+   "to": -2000,
+   "file": "data/empires/nedre-egypten.json",
+   "polities": [
+    {
+     "id": "nedre-egypten",
+     "name": {
+      "sv": "Nedre Egypten",
+      "en": "Lower Egypt",
+      "de": "Unterägypten",
+      "es": "Bajo Egipto",
+      "fr": "Basse-Égypte"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är forskarnas modellerade utbredning, inte en känd statsgräns. Kartan visar Nedre Egypten 2200–2001 f.Kr., med en yta mellan cirka 74 000 och 75 000 km². Wikidata anger posten som region, inte som stat, och saknar årtal. Cliopatrias Wikipedia-fält för perioderna är Old Kingdom of Egypt (2200–2101 f.Kr.) och First Intermediate Period of Egypt (2100–2001 f.Kr.).",
+     "en": "The border is the researchers’ modelled extent, not a known state border. The map shows Lower Egypt for 2200–2001 BC, with an area between about 74,000 and 75,000 km². Wikidata lists the entry as a region, not as a state, and gives no dates. Cliopatria’s Wikipedia field for the periods is Old Kingdom of Egypt (2200–2101 BC) and First Intermediate Period of Egypt (2100–2001 BC).",
+     "de": "Die Grenze ist die von der Forschung modellierte Ausdehnung, keine bekannte Staatsgrenze. Die Karte zeigt Unterägypten 2200–2001 v. Chr., mit einer Fläche zwischen etwa 74.000 und 75.000 km². Wikidata führt den Eintrag als Region, nicht als Staat, und nennt keine Jahreszahlen. Das Wikipedia-Feld von Cliopatria für die Perioden lautet Old Kingdom of Egypt (2200–2101 v. Chr.) und First Intermediate Period of Egypt (2100–2001 v. Chr.).",
+     "es": "La frontera es la extensión modelada por los investigadores, no una frontera estatal conocida. El mapa muestra el Bajo Egipto en 2200–2001 a. C., con una superficie de entre unos 74 000 y 75 000 km². Wikidata clasifica la entrada como región, no como estado, y no indica fechas. El campo de Wikipedia de Cliopatria para los períodos es Old Kingdom of Egypt (2200–2101 a. C.) y First Intermediate Period of Egypt (2100–2001 a. C.).",
+     "fr": "La frontière est l’étendue modélisée par les chercheurs, non une frontière d’État connue. La carte montre la Basse-Égypte en 2200–2001 av. J.-C., avec une surface comprise entre environ 74 000 et 75 000 km². Wikidata classe l’entrée comme région, et non comme État, et n’indique aucune date. Le champ Wikipédia de Cliopatria pour les périodes est Old Kingdom of Egypt (2200–2101 av. J.-C.) et First Intermediate Period of Egypt (2100–2001 av. J.-C.)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-lower-egypt"
+    ],
+    "review": "source-checked"
+   },
+   "areaKind": "culture"
+  },
+  {
+   "id": "ovre-egypten",
+   "name": {
+    "sv": "Övre Egypten",
+    "en": "Upper Egypt",
+    "de": "Oberägypten",
+    "es": "Alto Egipto",
+    "fr": "Haute-Égypte"
+   },
+   "color": "#a0a06a",
+   "from": -2199,
+   "to": -2000,
+   "file": "data/empires/ovre-egypten.json",
+   "polities": [
+    {
+     "id": "ovre-egypten",
+     "name": {
+      "sv": "Övre Egypten",
+      "en": "Upper Egypt",
+      "de": "Oberägypten",
+      "es": "Alto Egipto",
+      "fr": "Haute-Égypte"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är forskarnas modellerade utbredning, inte en känd statsgräns. Kartan visar Övre Egypten 2200–2001 f.Kr., med en yta på cirka 20 000 km². Wikidata anger posten som region, inte som stat, och saknar årtal. Cliopatrias Wikipedia-fält för perioderna är Old Kingdom of Egypt (2200–2101 f.Kr.) och First Intermediate Period of Egypt (2100–2001 f.Kr.).",
+     "en": "The border is the researchers’ modelled extent, not a known state border. The map shows Upper Egypt for 2200–2001 BC, with an area of about 20,000 km². Wikidata lists the entry as a region, not as a state, and gives no dates. Cliopatria’s Wikipedia field for the periods is Old Kingdom of Egypt (2200–2101 BC) and First Intermediate Period of Egypt (2100–2001 BC).",
+     "de": "Die Grenze ist die von der Forschung modellierte Ausdehnung, keine bekannte Staatsgrenze. Die Karte zeigt Oberägypten 2200–2001 v. Chr., mit einer Fläche von etwa 20.000 km². Wikidata führt den Eintrag als Region, nicht als Staat, und nennt keine Jahreszahlen. Das Wikipedia-Feld von Cliopatria für die Perioden lautet Old Kingdom of Egypt (2200–2101 v. Chr.) und First Intermediate Period of Egypt (2100–2001 v. Chr.).",
+     "es": "La frontera es la extensión modelada por los investigadores, no una frontera estatal conocida. El mapa muestra el Alto Egipto en 2200–2001 a. C., con una superficie de unos 20 000 km². Wikidata clasifica la entrada como región, no como estado, y no indica fechas. El campo de Wikipedia de Cliopatria para los períodos es Old Kingdom of Egypt (2200–2101 a. C.) y First Intermediate Period of Egypt (2100–2001 a. C.).",
+     "fr": "La frontière est l’étendue modélisée par les chercheurs, non une frontière d’État connue. La carte montre la Haute-Égypte en 2200–2001 av. J.-C., avec une surface d’environ 20 000 km². Wikidata classe l’entrée comme région, et non comme État, et n’indique aucune date. Le champ Wikipédia de Cliopatria pour les périodes est Old Kingdom of Egypt (2200–2101 av. J.-C.) et First Intermediate Period of Egypt (2100–2001 av. J.-C.)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-upper-egypt"
+    ],
+    "review": "source-checked"
+   },
+   "areaKind": "culture"
+  },
+  {
    "id": "wattasiddynastin",
    "name": {
     "sv": "Wattasiddynastin",

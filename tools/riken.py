@@ -2303,6 +2303,20 @@ GROUPS = {
     'odrysiska-riket': ('Odrysiska riket', 'Odrysian Kingdom', [
         ('Odrysian Kingdom', 'odrysiska-riket', 'Odrysiska riket', '#8a5a5a', {'en': 'Odrysian Kingdom', 'wikidata': 'Q870517'}),
     ]),
+    # Omgång 16 (#1331): de sista luckorna 3000–2100 f.Kr. (tidig dynastisk tid, Akkad, Nedre och Övre Egypten). Nedre och Övre Egypten
+    # är regioner i Wikidata (inte stater) och märks som områden för hand.
+    'tidig-dynastisk-tid': ('Tidig dynastisk tid', 'Early Dynastic Period of Egypt', [
+        ('Early Dynastic Period of Egypt', 'tidig-dynastisk-tid', 'Tidig dynastisk tid', '#b0a060', {'en': 'Early Dynastic Period of Egypt', 'wikidata': 'Q187979'}),
+    ]),
+    'akkadiska-riket': ('Akkadiska riket', 'Akkadian Empire', [
+        ('Akkadian Empire', 'akkadiska-riket', 'Akkadiska riket', '#a06a6a', {'en': 'Akkadian Empire', 'wikidata': 'Q4461035'}),
+    ]),
+    'nedre-egypten': ('Nedre Egypten', 'Lower Egypt', [
+        ('Lower Egypt', 'nedre-egypten', 'Nedre Egypten', '#6aa0a0', {'en': 'Lower Egypt', 'wikidata': 'Q463871'}),
+    ]),
+    'ovre-egypten': ('Övre Egypten', 'Upper Egypt', [
+        ('Upper Egypt', 'ovre-egypten', 'Övre Egypten', '#a0a06a', {'en': 'Upper Egypt', 'wikidata': 'Q203751'}),
+    ]),
     'wattasiddynastin': ('Wattasiddynastin', 'Wattasid dynasty', [
         ('Wattasid dynasty', 'wattasiddynastin', 'Wattasiddynastin', '#9a8a4a', {'en': 'Wattasid dynasty', 'wikidata': 'Q970799'}),
     ]),
