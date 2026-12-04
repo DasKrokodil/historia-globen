@@ -50208,6 +50208,404 @@
    }
   },
   {
+   "id": "elam",
+   "name": {
+    "sv": "Elam",
+    "en": "Elam",
+    "de": "Elam",
+    "es": "Elam",
+    "fr": "Élam"
+   },
+   "color": "#b07a4a",
+   "from": -3199,
+   "to": -600,
+   "file": "data/empires/elam.json",
+   "polities": [
+    {
+     "id": "elam",
+     "name": {
+      "sv": "Elam",
+      "en": "Elam",
+      "de": "Elam",
+      "es": "Elam",
+      "fr": "Élam"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Elam 3200–601 f.Kr., utan bild 2700–2201 f.Kr. och 630–616 f.Kr. (åren saknas i Cliopatria). Ytan varierar mellan cirka 5 000 och 215 000 km². Wikidata anger 2700–539 f.Kr.",
+     "en": "The border is Cliopatria’s estimate. The map shows Elam for 3200–601 BC, with no image for 2700–2201 BC and 630–616 BC (the years are missing in Cliopatria). The area varies between about 5,000 and 215,000 km². Wikidata gives 2700–539 BC.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Elam 3200–601 v. Chr., ohne Bild für 2700–2201 v. Chr. und 630–616 v. Chr. (die Jahre fehlen in Cliopatria). Die Fläche schwankt zwischen etwa 5000 und 215.000 km². Wikidata nennt 2700–539 v. Chr.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Elam en 3200–601 a. C., sin imagen en 2700–2201 a. C. y 630–616 a. C. (los años faltan en Cliopatria). La superficie varía entre unos 5000 y 215 000 km². Wikidata indica 2700–539 a. C.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre l’Élam en 3200–601 av. J.-C., sans image pour 2700–2201 av. J.-C. et 630–616 av. J.-C. (ces années manquent dans Cliopatria). La surface varie entre environ 5 000 et 215 000 km². Wikidata indique 2700–539 av. J.-C."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-elam"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "babylonien",
+   "name": {
+    "sv": "Babylonien",
+    "en": "Babylonia",
+    "de": "Babylonien",
+    "es": "Babilonia",
+    "fr": "Babylonie"
+   },
+   "color": "#a0508a",
+   "from": -1799,
+   "to": -600,
+   "file": "data/empires/babylonien.json",
+   "polities": [
+    {
+     "id": "babylonien",
+     "name": {
+      "sv": "Babylonien",
+      "en": "Babylonia",
+      "de": "Babylonien",
+      "es": "Babilonia",
+      "fr": "Babylonie"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Babylonien 1800–601 f.Kr., utan bild 1220–1201, 1150–1101, 800–651 och 630–616 f.Kr. (åren saknas i Cliopatria). Wikidata anger cirka 1900–539 f.Kr. Nybabyloniska riket (från 600 f.Kr.) är en egen grupp. Åren 650–631 f.Kr. ligger ytan nästan helt inom Assyriska rikets gräns på kartan, eftersom Cliopatria ritar båda.",
+     "en": "The border is Cliopatria’s estimate. The map shows Babylonia for 1800–601 BC, with no image for 1220–1201, 1150–1101, 800–651 and 630–616 BC (the years are missing in Cliopatria). Wikidata gives about 1900–539 BC. The Neo-Babylonian Empire (from 600 BC) is a separate group. In 650–631 BC the area lies almost entirely within the border of the Assyrian Empire on the map, because Cliopatria draws both.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Babylonien 1800–601 v. Chr., ohne Bild für 1220–1201, 1150–1101, 800–651 und 630–616 v. Chr. (die Jahre fehlen in Cliopatria). Wikidata nennt etwa 1900–539 v. Chr. Das Neubabylonische Reich (ab 600 v. Chr.) ist eine eigene Gruppe. In den Jahren 650–631 v. Chr. liegt die Fläche auf der Karte fast ganz innerhalb der Grenze des Assyrischen Reichs, da Cliopatria beide zeichnet.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Babilonia en 1800–601 a. C., sin imagen en 1220–1201, 1150–1101, 800–651 y 630–616 a. C. (los años faltan en Cliopatria). Wikidata indica hacia 1900–539 a. C. El Imperio neobabilónico (desde 600 a. C.) es un grupo aparte. En 650–631 a. C. la superficie queda en el mapa casi por completo dentro de la frontera del Imperio asirio, porque Cliopatria dibuja ambos.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la Babylonie en 1800–601 av. J.-C., sans image pour 1220–1201, 1150–1101, 800–651 et 630–616 av. J.-C. (ces années manquent dans Cliopatria). Wikidata indique vers 1900–539 av. J.-C. L’Empire néo-babylonien (à partir de 600 av. J.-C.) est un groupe distinct. En 650–631 av. J.-C., la surface se trouve sur la carte presque entièrement à l’intérieur de la frontière de l’Empire assyrien, car Cliopatria dessine les deux."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-babylonia"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "frygien",
+   "name": {
+    "sv": "Frygien",
+    "en": "Phrygia",
+    "de": "Phrygien",
+    "es": "Frigia",
+    "fr": "Phrygie"
+   },
+   "color": "#9a8a5a",
+   "from": -899,
+   "to": -675,
+   "file": "data/empires/frygien.json",
+   "polities": [
+    {
+     "id": "frygien",
+     "name": {
+      "sv": "Frygien",
+      "en": "Phrygia",
+      "de": "Phrygien",
+      "es": "Frigia",
+      "fr": "Phrygie"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Frygien 900–676 f.Kr., med en yta som växer från cirka 29 000 till 188 000 km². Wikidatas post har inga bildande- eller upplösningsår.",
+     "en": "The border is Cliopatria’s estimate. The map shows Phrygia for 900–676 BC, with an area growing from about 29,000 to 188,000 km². Wikidata’s item has no founding or dissolution year.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Phrygien 900–676 v. Chr., mit einer Fläche, die von etwa 29.000 auf 188.000 km² wächst. Der Wikidata-Eintrag hat kein Gründungs- oder Auflösungsjahr.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Frigia en 900–676 a. C., con una superficie que crece de unos 29 000 a unos 188 000 km². El elemento de Wikidata no tiene año de fundación ni de disolución.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la Phrygie en 900–676 av. J.-C., avec une surface qui passe d’environ 29 000 à 188 000 km². L’élément de Wikidata n’a pas d’année de fondation ni de dissolution."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-phrygia"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "vandalriket",
+   "name": {
+    "sv": "Vandalriket",
+    "en": "Vandal Kingdom",
+    "de": "Vandalenreich",
+    "es": "Reino vándalo",
+    "fr": "Royaume vandale"
+   },
+   "color": "#7a6ab0",
+   "from": 439,
+   "to": 533,
+   "file": "data/empires/vandalriket.json",
+   "polities": [
+    {
+     "id": "vandalriket",
+     "name": {
+      "sv": "Vandalriket",
+      "en": "Vandal Kingdom",
+      "de": "Vandalenreich",
+      "es": "Reino vándalo",
+      "fr": "Royaume vandale"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 439–533, med en yta mellan cirka 85 000 och 271 000 km². Wikidata anger 435–534.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 439–533, with an area between about 85,000 and 271,000 km². Wikidata gives 435–534.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 439–533, mit einer Fläche zwischen etwa 85.000 und 271.000 km². Wikidata nennt 435–534.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 439–533, con una superficie de entre unos 85 000 y 271 000 km². Wikidata indica 435–534.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 439–533, avec une surface comprise entre environ 85 000 et 271 000 km². Wikidata indique 435–534."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-vandal-kingdom"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "republiken-natalia",
+   "name": {
+    "sv": "Republiken Natalia",
+    "en": "Natalia Republic",
+    "de": "Republik Natalia",
+    "es": "República de Natalia",
+    "fr": "République de Natalia"
+   },
+   "color": "#c08a4a",
+   "from": 1840,
+   "to": 1843,
+   "file": "data/empires/republiken-natalia.json",
+   "polities": [
+    {
+     "id": "republiken-natalia",
+     "name": {
+      "sv": "Republiken Natalia",
+      "en": "Natalia Republic",
+      "de": "Republik Natalia",
+      "es": "República de Natalia",
+      "fr": "République de Natalia"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar republiken 1840–1843 (cirka 38 000 km²). Cliopatria fortsätter under samma namn till 1910, men Wikidata anger 1839–1843, så åren efter 1843 visas inte.",
+     "en": "The border is Cliopatria’s estimate. The map shows the republic for 1840–1843 (about 38,000 km²). Cliopatria continues under the same name to 1910, but Wikidata gives 1839–1843, so the years after 1843 are not shown.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Republik 1840–1843 (etwa 38.000 km²). Cliopatria führt sie unter demselben Namen bis 1910 weiter, Wikidata nennt aber 1839–1843, daher werden die Jahre nach 1843 nicht gezeigt.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la república en 1840–1843 (unos 38 000 km²). Cliopatria la continúa con el mismo nombre hasta 1910, pero Wikidata indica 1839–1843, por lo que los años posteriores a 1843 no se muestran.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la république en 1840–1843 (environ 38 000 km²). Cliopatria la prolonge sous le même nom jusqu’en 1910, mais Wikidata indique 1839–1843 ; les années après 1843 ne sont donc pas montrées."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-natalia-republic"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sydafrikanska-republiken",
+   "name": {
+    "sv": "Sydafrikanska republiken",
+    "en": "South African Republic",
+    "de": "Südafrikanische Republik",
+    "es": "República Sudafricana",
+    "fr": "République sud-africaine"
+   },
+   "color": "#5a9a5a",
+   "from": 1856,
+   "to": 1899,
+   "file": "data/empires/sydafrikanska-republiken.json",
+   "polities": [
+    {
+     "id": "sydafrikanska-republiken",
+     "name": {
+      "sv": "Sydafrikanska republiken",
+      "en": "South African Republic",
+      "de": "Südafrikanische Republik",
+      "es": "República Sudafricana",
+      "fr": "République sud-africaine"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar republiken 1856–1899, utan bild 1877–1884 (åren saknas i Cliopatria). Ytan är cirka 292 000–317 000 km². Wikidata anger 1852–1902, så Cliopatria börjar fyra år senare och slutar tre år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the republic for 1856–1899, with no image for 1877–1884 (the years are missing in Cliopatria). The area is about 292,000–317,000 km². Wikidata gives 1852–1902, so Cliopatria starts four years later and ends three years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Republik 1856–1899, ohne Bild für 1877–1884 (die Jahre fehlen in Cliopatria). Die Fläche beträgt etwa 292.000–317.000 km². Wikidata nennt 1852–1902, Cliopatria beginnt also vier Jahre später und endet drei Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la república en 1856–1899, sin imagen en 1877–1884 (los años faltan en Cliopatria). La superficie es de unos 292 000–317 000 km². Wikidata indica 1852–1902, así que Cliopatria empieza cuatro años después y termina tres años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la république en 1856–1899, sans image pour 1877–1884 (ces années manquent dans Cliopatria). La surface est d’environ 292 000–317 000 km². Wikidata indique 1852–1902 ; Cliopatria commence donc quatre ans plus tard et s’arrête trois ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-south-african-republic"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "oranjefristaten",
+   "name": {
+    "sv": "Oranjefristaten",
+    "en": "Orange Free State",
+    "de": "Oranje-Freistaat",
+    "es": "Estado Libre de Orange",
+    "fr": "État libre d’Orange"
+   },
+   "color": "#d08a3a",
+   "from": 1856,
+   "to": 1899,
+   "file": "data/empires/oranjefristaten.json",
+   "polities": [
+    {
+     "id": "oranjefristaten",
+     "name": {
+      "sv": "Oranjefristaten",
+      "en": "Orange Free State",
+      "de": "Oranje-Freistaat",
+      "es": "Estado Libre de Orange",
+      "fr": "État libre d’Orange"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar fristaten 1856–1899 (cirka 132 000 km²). Wikidata anger 1854–1902, så Cliopatria börjar två år senare och slutar tre år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the free state for 1856–1899 (about 132,000 km²). Wikidata gives 1854–1902, so Cliopatria starts two years later and ends three years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt den Freistaat 1856–1899 (etwa 132.000 km²). Wikidata nennt 1854–1902, Cliopatria beginnt also zwei Jahre später und endet drei Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el estado libre en 1856–1899 (unos 132 000 km²). Wikidata indica 1854–1902, así que Cliopatria empieza dos años después y termina tres años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre l’État libre en 1856–1899 (environ 132 000 km²). Wikidata indique 1854–1902 ; Cliopatria commence donc deux ans plus tard et s’arrête trois ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-orange-free-state"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "mayakulturen",
+   "name": {
+    "sv": "Mayakulturen",
+    "en": "Maya civilization",
+    "de": "Maya-Zivilisation",
+    "es": "Civilización maya",
+    "fr": "Civilisation maya"
+   },
+   "color": "#6aa07a",
+   "from": -246,
+   "to": 1546,
+   "file": "data/empires/mayakulturen.json",
+   "polities": [
+    {
+     "id": "mayakulturen",
+     "name": {
+      "sv": "Mayakulturen",
+      "en": "Maya civilization",
+      "de": "Maya-Zivilisation",
+      "es": "Civilización maya",
+      "fr": "Civilisation maya"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är forskarnas modellerade utbredning, inte en känd statsgräns. Wikidata anger flera typer för posten, bland annat civilisation och historiskt land, men inte stat i vanlig mening. Kartan visar mayakulturen som stadsstäder från 247 f.Kr. till 1546, alltså under närmare 1800 år, med en yta mellan cirka 135 000 och 379 000 km². Wikidata anger ungefär 2000 f.Kr.–1521. Cliopatria har två poster (Mayan City-States till 849 och Later Mayan City-States från 850) som är sammanslagna här.",
+     "en": "The border is the researchers’ modelled extent, not a known state border. Wikidata gives several types for the item, among them civilization and historical country, but not state in the ordinary sense. The map shows the Maya civilization as city-states from 247 BC to 1546, that is for almost 1,800 years, with an area between about 135,000 and 379,000 km². Wikidata gives roughly 2000 BC–1521. Cliopatria has two entries (Mayan City-States to 849 and Later Mayan City-States from 850), which are merged here.",
+     "de": "Die Grenze ist die modellierte Ausdehnung der Forschung, keine bekannte Staatsgrenze. Wikidata nennt für den Eintrag mehrere Typen, darunter Zivilisation und historisches Land, aber nicht Staat im gewöhnlichen Sinn. Die Karte zeigt die Maya-Zivilisation als Stadtstaaten von 247 v. Chr. bis 1546, also fast 1800 Jahre lang, mit einer Fläche zwischen etwa 135.000 und 379.000 km². Wikidata nennt ungefähr 2000 v. Chr.–1521. Cliopatria hat zwei Einträge (Mayan City-States bis 849 und Later Mayan City-States ab 850), die hier zusammengefasst sind.",
+     "es": "La frontera es la extensión modelada por los investigadores, no una frontera estatal conocida. Wikidata indica varios tipos para el elemento, entre ellos civilización y país histórico, pero no estado en el sentido habitual. El mapa muestra la civilización maya como ciudades-estado desde 247 a. C. hasta 1546, es decir, durante casi 1800 años, con una superficie de entre unos 135 000 y 379 000 km². Wikidata indica aproximadamente 2000 a. C.–1521. Cliopatria tiene dos entradas (Mayan City-States hasta 849 y Later Mayan City-States desde 850), que aquí están fusionadas.",
+     "fr": "La frontière est l’étendue modélisée par les chercheurs, non une frontière d’État connue. Wikidata indique plusieurs types pour l’élément, notamment civilisation et pays historique, mais non État au sens ordinaire. La carte montre la civilisation maya comme des cités-États de 247 av. J.-C. à 1546, soit pendant près de 1 800 ans, avec une surface comprise entre environ 135 000 et 379 000 km². Wikidata indique environ 2000 av. J.-C.–1521. Cliopatria a deux entrées (Mayan City-States jusqu’en 849 et Later Mayan City-States à partir de 850), qui sont fusionnées ici."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-maya-civilization"
+    ],
+    "review": "source-checked"
+   },
+   "areaKind": "city-states"
+  },
+  {
+   "id": "zapotec",
+   "name": {
+    "sv": "Zapotec civilization",
+    "en": "Zapotec civilization",
+    "de": "Zapotekische Zivilisation",
+    "es": "Civilización zapoteca",
+    "fr": "Civilisation zapotèque"
+   },
+   "color": "#a07a9a",
+   "from": -499,
+   "to": 895,
+   "file": "data/empires/zapotec.json",
+   "polities": [
+    {
+     "id": "zapotec",
+     "name": {
+      "sv": "Zapotec civilization",
+      "en": "Zapotec civilization",
+      "de": "Zapotekische Zivilisation",
+      "es": "Civilización zapoteca",
+      "fr": "Civilisation zapotèque"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är forskarnas modellerade utbredning, inte en känd statsgräns. Wikidata kallar posten en civilisation och anger början till ungefär 6700 f.Kr. och slutet till ungefär 1200-talet, vilket skiljer sig mycket från kartans årtal. Kartan visar den 499 f.Kr.–895, alltså under mer än tusen år, med en yta på cirka 6 000 km², som från 91 f.Kr. till 601 är cirka 70 000 km² och därefter cirka 9 000 km². Wikidatas svenska etikett saknas, därför står den engelska.",
+     "en": "The border is the researchers’ modelled extent, not a known state border. Wikidata calls the item a civilization and gives the start as roughly 6700 BC and the end as roughly the 13th century, which differs greatly from the years on the map. The map shows it for 499 BC–895, that is for more than a thousand years, with an area of about 6,000 km², which from 91 BC to 601 is about 70,000 km² and afterwards about 9,000 km². Wikidata has no Swedish label, so the Swedish text uses the English name.",
+     "de": "Die Grenze ist die modellierte Ausdehnung der Forschung, keine bekannte Staatsgrenze. Wikidata bezeichnet den Eintrag als Zivilisation und nennt den Beginn mit etwa 6700 v. Chr. und das Ende mit etwa dem 13. Jahrhundert, was sich stark von den Jahren auf der Karte unterscheidet. Die Karte zeigt sie 499 v. Chr.–895, also mehr als tausend Jahre lang, mit einer Fläche von etwa 6000 km², die von 91 v. Chr. bis 601 etwa 70.000 km² beträgt und danach etwa 9000 km². Wikidata hat keine schwedische Bezeichnung, daher steht im schwedischen Text die englische.",
+     "es": "La frontera es la extensión modelada por los investigadores, no una frontera estatal conocida. Wikidata llama al elemento una civilización e indica el comienzo hacia 6700 a. C. y el final hacia el siglo XIII, lo que difiere mucho de los años del mapa. El mapa la muestra en 499 a. C.–895, es decir, durante más de mil años, con una superficie de unos 6000 km², que de 91 a. C. a 601 es de unos 70 000 km² y después de unos 9000 km². Wikidata no tiene etiqueta en sueco, por lo que el texto sueco usa el nombre inglés.",
+     "fr": "La frontière est l’étendue modélisée par les chercheurs, non une frontière d’État connue. Wikidata appelle l’élément une civilisation et indique le début vers 6 700 av. J.-C. et la fin vers le XIIIe siècle, ce qui diffère beaucoup des années de la carte. La carte la montre en 499 av. J.-C.–895, soit pendant plus de mille ans, avec une surface d’environ 6 000 km², qui de 91 av. J.-C. à 601 est d’environ 70 000 km² et ensuite d’environ 9 000 km². Wikidata n’a pas de nom suédois, c’est pourquoi le texte suédois utilise le nom anglais."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-zapotec-civilization"
+    ],
+    "review": "source-checked"
+   },
+   "areaKind": "culture"
+  },
+  {
    "id": "sultanatet-ahmednagar",
    "name": {
     "sv": "Ahmednagarsultanatet",
@@ -50942,18 +51340,19 @@
    ],
    "facts": {
     "mapNote": {
-     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar stadsstaterna som en enda yta 84–1045, som krymper från cirka 116 000 till 77 000 km². Wikidata anger cirka 200 f.Kr.–1050; Cliopatria börjar alltså nästan tre århundraden senare. Wikidata har ingen svensk benämning, därför står den engelska.",
-     "en": "The border is Cliopatria’s estimate. The map shows the city-states as a single area for 84–1045, shrinking from about 116,000 to 77,000 km². Wikidata gives about 200 BC–1050, so Cliopatria starts almost three centuries later. Wikidata has no Swedish name, so the English name is used in the Swedish text.",
-     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Stadtstaaten als eine einzige Fläche 84–1045, die von etwa 116.000 auf 77.000 km² schrumpft. Wikidata nennt etwa 200 v. Chr.–1050; Cliopatria beginnt also fast drei Jahrhunderte später. Wikidata hat keine schwedische Bezeichnung, daher steht im schwedischen Text die englische.",
-     "es": "La frontera es una estimación de Cliopatria. El mapa muestra las ciudades-estado como una sola superficie en 84–1045, que se reduce de unos 116 000 a unos 77 000 km². Wikidata indica hacia 200 a. C.–1050, así que Cliopatria empieza casi tres siglos después. Wikidata no tiene denominación en sueco, por lo que en el texto sueco se usa la inglesa.",
-     "fr": "La frontière est une estimation de Cliopatria. La carte montre les cités-États comme une seule surface en 84–1045, qui passe d’environ 116 000 à 77 000 km². Wikidata indique vers 200 av. J.-C. à 1050 ; Cliopatria commence donc près de trois siècles plus tard. Wikidata n’a pas de nom suédois, c’est pourquoi le texte suédois utilise le nom anglais."
+     "sv": "Gränsen är forskarnas modellerade utbredning, inte en känd statsgräns. Wikidata anger flera typer för posten, bland annat civilisation och historiskt land, men inte stat i vanlig mening. Kartan visar stadsstaterna som en enda yta 84–1045, alltså under nästan tusen år, med en yta som krymper från cirka 116 000 till 77 000 km². Wikidata anger cirka 200 f.Kr.–1050, så Cliopatria börjar nästan tre århundraden senare. Wikidata har ingen svensk benämning, därför står den engelska.",
+     "en": "The border is the researchers’ modelled extent, not a known state border. Wikidata gives several types for the item, among them civilization and historical country, but not state in the ordinary sense. The map shows the city-states as a single area for 84–1045, that is for almost a thousand years, with an area shrinking from about 116,000 to 77,000 km². Wikidata gives about 200 BC–1050, so Cliopatria starts almost three centuries later. Wikidata has no Swedish name, so the Swedish text uses the English name.",
+     "de": "Die Grenze ist die modellierte Ausdehnung der Forschung, keine bekannte Staatsgrenze. Wikidata nennt für den Eintrag mehrere Typen, darunter Zivilisation und historisches Land, aber nicht Staat im gewöhnlichen Sinn. Die Karte zeigt die Stadtstaaten als eine einzige Fläche 84–1045, also fast tausend Jahre lang, mit einer Fläche, die von etwa 116.000 auf 77.000 km² schrumpft. Wikidata nennt etwa 200 v. Chr.–1050, Cliopatria beginnt also fast drei Jahrhunderte später. Wikidata hat keine schwedische Bezeichnung, daher steht im schwedischen Text die englische.",
+     "es": "La frontera es la extensión modelada por los investigadores, no una frontera estatal conocida. Wikidata indica varios tipos para el elemento, entre ellos civilización y país histórico, pero no estado en el sentido habitual. El mapa muestra las ciudades-estado como una sola superficie en 84–1045, es decir, durante casi mil años, con una superficie que se reduce de unos 116 000 a unos 77 000 km². Wikidata indica hacia 200 a. C.–1050, así que Cliopatria empieza casi tres siglos después. Wikidata no tiene etiqueta en sueco, por lo que el texto sueco usa el nombre inglés.",
+     "fr": "La frontière est l’étendue modélisée par les chercheurs, non une frontière d’État connue. Wikidata indique plusieurs types pour l’élément, notamment civilisation et pays historique, mais non État au sens ordinaire. La carte montre les cités-États comme une seule surface en 84–1045, soit pendant près de mille ans, avec une surface qui passe d’environ 116 000 à 77 000 km². Wikidata indique environ 200 av. J.-C.–1050 ; Cliopatria commence donc près de trois siècles plus tard. Wikidata n’a pas de nom suédois, c’est pourquoi le texte suédois utilise le nom anglais."
     },
     "sources": [
      "cliopatria",
      "wd-pyu-city-states"
     ],
     "review": "source-checked"
-   }
+   },
+   "areaKind": "city-states"
   },
   {
    "id": "lachmiderna",
