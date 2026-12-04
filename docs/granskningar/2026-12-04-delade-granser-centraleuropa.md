@@ -9,21 +9,25 @@ Regionen `ryssland-sibirien` i `SHARED_REGIONS` (`tools/riken.py`) får sju grup
 
 **Kungariket Frankrike ingår inte.** Filen `data/empires/kungariket-frankrike.json` skiljer sig redan i repot från vad verktyget bygger (handskrivna delar, översatta texter och perioder som Luxemburg pekar på). Ett nytt bygge hade tappat dem; det behöver rättas för sig.
 
-## Mått (Cliopatria v0.2.1; kvadratgrader gånger år, år 1294–1793)
+## Mått (kvadratgrader gånger år, klippt till regionens år 1294–1793; Cliopatria v0.2.1 för kolumnen "Källa", alla år)
 
-| Par | I Cliopatria | Före | Efter |
+| Par | Källa | Före | Efter |
 |---|---:|---:|---:|
 | Preussen och Polsk-litauiska samväldet | 0,2 | 95,6 | 0 |
 | Habsburg och Polsk-litauiska samväldet | 0 | 55,4 | 0 |
-| Habsburg och Republiken Venedig | 0,6 | 30,3 | 0,5 |
-| Preussen och Habsburg | 0 | 11,9 | 1,2 |
+| Habsburg och Republiken Venedig | 0,6 | 29,7 | 0 |
+| Preussen och Habsburg | 0 | 10,8 | 0 |
+| Polsk-litauiska samväldet och Svenska stormaktsväldet | 0 | 7,0 | 0 |
 | Preussen och Svenska stormaktsväldet | 0 | 6,3 | 0 |
-| Svenska stormaktsväldet och Habsburg | 0 | 2,5 | 0 |
-| Danmark och Svenska stormaktsväldet | 1,5 | 64,4 | 54,2 |
-| Venedig och Ungern | 1,1 | 22,1 | 14,8 |
+| Venedig och Kyrkostaten | 0 | 5,3 | 0 |
+| Venedig och Ungern | 1,1 | 7,5 | 0,2 |
+| Danmark och Svenska stormaktsväldet | 1,5 | 62,3 | 50,9 |
 | Habsburg och Kungariket Frankrike | 0,7 | 19,6 | 26,5 |
 
-Danmark–Sverige: det som finns kvar är 1363, då Cliopatria själv har en gemensam yta (4,3 kvadratgrader, Sverige under medeltiden och Danmark, ritas i båda). Venedig–Ungern: resten ligger före 1294 (1188), utanför regionens år. Habsburg–Frankrike blev något större eftersom Habsburg ritas om medan Frankrike står kvar (se ovan).
+Danmark–Sverige: det som finns kvar är mest 1363, då Cliopatria själv har en gemensam yta (4,3 kvadratgrader, Sverige under medeltiden och Danmark, ritas i båda). Habsburg–Frankrike blev större eftersom Habsburg ritas om medan Frankrike står kvar (se ovan). Siffrorna är kontrollräknade av geografen med eget skript.
+
+## Ytändringar (area gånger år, jämfört med före)
+Preussen +0,5 %, Habsburg +0,5 %, Sverige +0,5 %, Ungern +0,2 %, Danmark −0,1 %, Kyrkostaten +5,1 % (störst 0,66 kvadratgrader 1741), Venedig −6,7 % (störst 0,98 kvadratgrader 1502, mest för att överlappet mot Habsburg, Kyrkostaten och Ungern försvann). Inget rike tappar eller får orimligt mycket yta. Hål över 0,1 kvadratgrader mellan de nio rikena försvann nästan helt 1572–1792; nya hål uppstod bara 1778 (0,13 och 0,75, förra värdet 0,67), troligen kring Ryssland och Svarta havet.
 
 ## Filstorlek
 | | Före | Efter |
