@@ -2421,6 +2421,54 @@ GROUPS = {
     'sodra-liang': ('Södra Liang', 'Southern Liang', [
         ('Southern Liang', 'sodra-liang', 'Södra Liang', '#7a9a5a', {'en': 'Southern Liang', 'wikidata': 'Q1330290'}),
     ]),
+    # Antiken omgång 5 (#646): de största luckorna före 500 räknade år för år (otäckt yta × år), eftersom provåren var 100:e år i
+    # tools/tackning_riken.py hoppar över korta riken som Wang Mangs interregnum (Cliopatria 6–29) och Shu Han (224–262).
+    # Cliopatrias Wikidata-id är staten eller dynastin för alla tolv (Special:EntityData 2026-12-04). Svenska namn är svenska
+    # Wikipedias titlar (Tidigare Zhao; Wikidatas etikett är "Han Zhao") eller Wikidatas etiketter; Kanva och Indo-partiska riket
+    # saknar svensk etikett och artikel och är egna avledningar (ordlistan 9.14). Tidigare Qin har Cliopatrias id Q1471995, som
+    # gruppen qinriket inte använder (den har Q34756). Väntar: Later Zhao och Kingdom of Pergamon (nästa omgång), Haryanka dynasty
+    # (bara engelsk etikett), Yaudheya Republic (Wikidata: konfederation, årtalen bara till århundradet), Thracian Kingdom (id:t är
+    # en förgreningssida), Hunnic Empire (samma Wikidata-post som gruppen Hunnerna), Kingdom of the Suebi (till 585, medeltiden) och
+    # Palmyrene Empire (Cliopatria 261–269, Wikidata 270–273: kartan skulle ligga helt utanför källans år).
+    # Galliska imperiet klipps till 274 (Wikidata och engelska Wikipedia 260–274, Aurelianus besegrade Tetricus I 274; Cliopatria
+    # har gränsen till 282). Övriga visar Cliopatrias år med öppen not, eftersom klippning ger hål mellan grannarna (historikerns granskning).
+    'wang-mangs-interregnum': ('Wang Mangs interregnum', 'Xin dynasty', [
+        ('Xin Dynasty', 'wang-mangs-interregnum', 'Wang Mangs interregnum', '#b0705a', {'en': 'Xin dynasty', 'wikidata': 'Q504769'}),
+    ]),
+    'shu-han': ('Shu Han', 'Shu Han', [
+        ('Shu Han', 'shu-han', 'Shu Han', '#5a9a7a', {'en': 'Shu Han', 'wikidata': 'Q320925'}),
+    ]),
+    'tidigare-qin': ('Tidigare Qin', 'Former Qin', [
+        ('Former Qin', 'tidigare-qin', 'Tidigare Qin', '#6a7ac0', {'en': 'Former Qin', 'wikidata': 'Q1471995'}),
+    ]),
+    'trettionde-dynastin': ('Egyptens trettionde dynasti', 'Thirtieth Dynasty of Egypt', [
+        ('Thirtieth Dynasty of Egypt', 'trettionde-dynastin', 'Egyptens trettionde dynasti', '#3a90a0',
+         {'en': 'Thirtieth Dynasty of Egypt', 'wikidata': 'Q386303'}),
+    ]),
+    'nandariket': ('Nandariket', 'Nanda Empire', [
+        ('Nanda Empire', 'nandariket', 'Nandariket', '#a07a3a', {'en': 'Nanda Empire', 'wikidata': 'Q949268'}),
+    ]),
+    'kanva': ('Kanva', 'Kanva dynasty', [
+        ('Kanva Dynasty', 'kanva', 'Kanva', '#7aa05a', {'en': 'Kanva dynasty', 'wikidata': 'Q784974'}),
+    ]),
+    'indo-partiska-riket': ('Indo-partiska riket', 'Indo-Parthian kingdom', [
+        ('Indo-Parthians', 'indo-partiska-riket', 'Indo-partiska riket', '#8a8a3a', {'en': 'Indo-Parthian kingdom', 'wikidata': 'Q1255614'}),
+    ]),
+    'tidigare-yan': ('Tidigare Yan', 'Former Yan', [
+        ('Former Yan', 'tidigare-yan', 'Tidigare Yan', '#5a8ab0', {'en': 'Former Yan', 'wikidata': 'Q1472004'}),
+    ]),
+    'tidigare-zhao': ('Tidigare Zhao', 'Han-Zhao', [
+        ('Former Zhao', 'tidigare-zhao', 'Tidigare Zhao', '#a05a6a', {'en': 'Han-Zhao', 'wikidata': 'Q1574107'}),
+    ]),
+    'cheng-han': ('Cheng Han', 'Cheng Han', [
+        ('Cheng Han', 'cheng-han', 'Cheng Han', '#9a6a9a', {'en': 'Cheng Han', 'wikidata': 'Q1069905'}),
+    ]),
+    'tidigare-liang': ('Tidigare Liang', 'Former Liang', [
+        ('Former Liang', 'tidigare-liang', 'Tidigare Liang', '#6aa08a', {'en': 'Former Liang', 'wikidata': 'Q943392'}),
+    ]),
+    'galliska-imperiet': ('Galliska imperiet', 'Gallic Empire', [
+        ('Gallic Empire', 'galliska-imperiet', 'Galliska imperiet', '#b05a4a', {'en': 'Gallic Empire', 'wikidata': 'Q273025', 'years': (261, 274)}),
+    ]),
     # Omgång 15 (#1331): de svagaste nivåerna 3400–1600 f.Kr. (Sumer, Induskulturen, Hyksos, Egyptens mellanperiod, Sjölandsdynastin).
     # Cliopatrias Wikidata-id för Sumerian City-States (Q2345840) är en historieartikel, så id:t är Wikipedias post för Sumer.
     'sumer': ('Sumer', 'Sumer', [
@@ -4161,6 +4209,7 @@ MAKE_VALID.add('grekiska-stadsstater')  # 32 perioder med självskärande ringar
 MAKE_VALID.add('staten-han')  # tre perioder 337–231 f.Kr. med självskärande ringar efter förenklingen (antiken omgång 3, #646)
 MAKE_VALID.add('staten-zhao')  # två perioder blir ogiltiga vid avrundningen till 0,1 grad (omgång 14, #1331)
 MAKE_VALID.add('norra-qidynastin')  # 555–560: en inre ring med för få punkter efter avrundningen till 0,1 grad (medeltiden omgång 3, #645)
+MAKE_VALID.add('trettionde-dynastin')  # självskärande ring vid Syrtenbukten efter förenklingen (antiken omgång 5, #646)
 MAKE_VALID.add('maukharidynastin')  # 555–611: en spets utan yta vid 88,2° Ö 22,1° N efter förenklingen gör polygonen ogiltig (medeltiden omgång 4, #645)
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
 # små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,
