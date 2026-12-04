@@ -50636,9 +50636,9 @@
     "mapNote": {
      "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 1147–1501; från 1502 visas Portugal som hemland i Portugisiska imperiet. Cliopatria har riket 1147–1911, medan Wikidata anger 1139–1910 (Cliopatrias första bild är alltså från 1147).",
      "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 1147–1501; from 1502 Portugal is shown as the homeland of the Portuguese Empire. Cliopatria has the kingdom for 1147–1911, while Wikidata gives 1139–1910 (so Cliopatria’s first image is from 1147).",
-     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich 1147–1501; ab 1502 erscheint Portugal als Heimatland des Portugiesischen Reichs. Cliopatria führt das Königreich 1147–1911, Wikidata nennt 1139–1910 (Cliopatrias erstes Bild stammt also von 1147).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich 1147–1501; ab 1502 erscheint Portugal als Mutterland des Portugiesischen Reichs. Cliopatria führt das Königreich 1147–1911, Wikidata nennt 1139–1910 (Cliopatrias erstes Bild stammt also von 1147).",
      "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 1147–1501; desde 1502 Portugal aparece como territorio metropolitano del Imperio portugués. Cliopatria tiene el reino en 1147–1911, mientras que Wikidata indica 1139–1910 (la primera imagen de Cliopatria es, pues, de 1147).",
-     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 1147–1501 ; à partir de 1502, le Portugal figure comme métropole de l’Empire portugais. Cliopatria a le royaume en 1147–1911, tandis que Wikidata indique 1139–1910 (la première image de Cliopatria date donc de 1147)."
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 1147–1501 ; à partir de 1502, le Portugal figure comme métropole de l’Empire portugais. Cliopatria situe le royaume de 1147 à 1911, tandis que Wikidata indique 1139–1910 (la première image de Cliopatria date donc de 1147)."
     },
     "sources": [
      "cliopatria",
@@ -50766,11 +50766,11 @@
    ],
    "facts": {
     "mapNote": {
-     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Kyrkostaten 755–1870, utan bild 1799 och 1811–1813 (åren saknas i Cliopatria). Ytan är liten, från cirka 13 till 42 tusen km². Wikidata anger 754–1870.",
-     "en": "The border is Cliopatria’s estimate. The map shows the Papal States for 755–1870, with no image for 1799 and 1811–1813 (the years are missing in Cliopatria). The area is small, from about 13 to 42 thousand km². Wikidata gives 754–1870.",
-     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt den Kirchenstaat 755–1870, ohne Bild für 1799 und 1811–1813 (die Jahre fehlen in Cliopatria). Die Fläche ist klein, von etwa 13 bis 42 Tausend km². Wikidata nennt 754–1870.",
-     "es": "La frontera es una estimación de Cliopatria. El mapa muestra los Estados Pontificios en 755–1870, sin imagen en 1799 y 1811–1813 (los años faltan en Cliopatria). La superficie es pequeña, de unos 13 a 42 mil km². Wikidata indica 754–1870.",
-     "fr": "La frontière est une estimation de Cliopatria. La carte montre les États pontificaux en 755–1870, sans image pour 1799 et 1811–1813 (ces années manquent dans Cliopatria). La surface est petite, d’environ 13 à 42 milliers de km². Wikidata indique 754–1870."
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Kyrkostaten 755–1870, utan bild 1799 och 1811–1813 (åren saknas i Cliopatria). Ytan är liten, från cirka 13 000 till 42 000 km². Wikidata anger 754–1870.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Papal States for 755–1870, with no image for 1799 and 1811–1813 (the years are missing in Cliopatria). The area is small, from about 13,000 to 42,000 km². Wikidata gives 754–1870.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt den Kirchenstaat 755–1870, ohne Bild für 1799 und 1811–1813 (die Jahre fehlen in Cliopatria). Die Fläche ist klein, von etwa 13.000 bis 42.000 km². Wikidata nennt 754–1870.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra los Estados Pontificios en 755–1870, sin imagen en 1799 y 1811–1813 (los años faltan en Cliopatria). La superficie es pequeña, de unos 13 000 a 42 000 km². Wikidata indica 754–1870.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les États pontificaux en 755–1870, sans image pour 1799 et 1811–1813 (ces années manquent dans Cliopatria). La surface est petite, d’environ 13 000 à 42 000 km². Wikidata indique 754–1870."
     },
     "sources": [
      "cliopatria",
@@ -50810,11 +50810,11 @@
    ],
    "facts": {
     "mapNote": {
-     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Valakiet 1314–1858, utan bild 1600–1601, 1772–1774, 1791, 1807–1811, 1828–1833 och 1849–1856 (åren saknas i Cliopatria). Ytan är cirka 74 tusen km² utom 1718–1740, då Cliopatria har cirka 50 tusen. Wikidatas post har inga bildande- eller upplösningsår.",
-     "en": "The border is Cliopatria’s estimate. The map shows Wallachia for 1314–1858, with no image for 1600–1601, 1772–1774, 1791, 1807–1811, 1828–1833 and 1849–1856 (the years are missing in Cliopatria). The area is about 74 thousand km² except in 1718–1740, when Cliopatria has about 50 thousand. Wikidata’s item has no founding or dissolution year.",
-     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Walachei 1314–1858, ohne Bild für 1600–1601, 1772–1774, 1791, 1807–1811, 1828–1833 und 1849–1856 (die Jahre fehlen in Cliopatria). Die Fläche beträgt etwa 74 Tausend km², außer 1718–1740, als Cliopatria etwa 50 Tausend hat. Der Wikidata-Eintrag hat kein Gründungs- oder Auflösungsjahr.",
-     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Valaquia en 1314–1858, sin imagen en 1600–1601, 1772–1774, 1791, 1807–1811, 1828–1833 y 1849–1856 (los años faltan en Cliopatria). La superficie es de unos 74 mil km², salvo en 1718–1740, cuando Cliopatria tiene unos 50 mil. El elemento de Wikidata no tiene año de fundación ni de disolución.",
-     "fr": "La frontière est une estimation de Cliopatria. La carte montre la Valachie en 1314–1858, sans image pour 1600–1601, 1772–1774, 1791, 1807–1811, 1828–1833 et 1849–1856 (ces années manquent dans Cliopatria). La surface est d’environ 74 milliers de km², sauf en 1718–1740, où Cliopatria en a environ 50 milliers. L’élément de Wikidata n’a pas d’année de fondation ni de dissolution."
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Valakiet 1314–1858, utan bild 1600–1601, 1772–1774, 1791, 1807–1811, 1828–1833 och 1849–1856 (åren saknas i Cliopatria). Ytan är cirka 74 000 km² utom 1718–1740, då Cliopatria har cirka 50 000. Wikidatas post har inga bildande- eller upplösningsår.",
+     "en": "The border is Cliopatria’s estimate. The map shows Wallachia for 1314–1858, with no image for 1600–1601, 1772–1774, 1791, 1807–1811, 1828–1833 and 1849–1856 (the years are missing in Cliopatria). The area is about 74,000 km² except in 1718–1740, when Cliopatria has about 50,000. Wikidata’s item has no founding or dissolution year.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Walachei 1314–1858, ohne Bild für 1600–1601, 1772–1774, 1791, 1807–1811, 1828–1833 und 1849–1856 (die Jahre fehlen in Cliopatria). Die Fläche beträgt etwa 74.000 km², außer 1718–1740, als Cliopatria etwa 50.000 hat. Der Wikidata-Eintrag hat kein Gründungs- oder Auflösungsjahr.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Valaquia en 1314–1858, sin imagen en 1600–1601, 1772–1774, 1791, 1807–1811, 1828–1833 y 1849–1856 (los años faltan en Cliopatria). La superficie es de unos 74 000 km², salvo en 1718–1740, cuando Cliopatria tiene unos 50 000. El elemento de Wikidata no tiene año de fundación ni de disolución.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la Valachie en 1314–1858, sans image pour 1600–1601, 1772–1774, 1791, 1807–1811, 1828–1833 et 1849–1856 (ces années manquent dans Cliopatria). La surface est d’environ 74 000 km², sauf en 1718–1740, où Cliopatria en a environ 50 000. L’élément de Wikidata n’a pas d’année de fondation ni de dissolution."
     },
     "sources": [
      "cliopatria",
@@ -50858,7 +50858,7 @@
      "en": "The border is Cliopatria’s estimate. The map shows the dynasty for 1236–1555, with no image for 1344–1362 (the years are missing in Cliopatria). Wikipedia also calls the realm the Kingdom of Tlemcen. Wikidata gives 1236–1556.",
      "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Dynastie 1236–1555, ohne Bild für 1344–1362 (die Jahre fehlen in Cliopatria). Wikipedia nennt das Reich auch Königreich Tlemcen. Wikidata nennt 1236–1556.",
      "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía en 1236–1555, sin imagen en 1344–1362 (los años faltan en Cliopatria). Wikipedia también lo llama Reino de Tremecén. Wikidata indica 1236–1556.",
-     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie en 1236–1555, sans image pour 1344–1362 (ces années manquent dans Cliopatria). Wikipédia appelle aussi le royaume royaume de Tlemcen. Wikidata indique 1236–1556."
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie en 1236–1555, sans image pour 1344–1362 (ces années manquent dans Cliopatria). Wikipédia parle aussi du royaume de Tlemcen. Wikidata indique 1236–1556."
     },
     "sources": [
      "cliopatria",
@@ -50898,11 +50898,11 @@
    ],
    "facts": {
     "mapNote": {
-     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Champa 207–1652, utan bild 1206–1219 (åren saknas i Cliopatria). Från 1475 är ytan bara cirka 8 000 km² och ligger vid cirka 12° N; före dess är den 73–130 tusen km². Wikidata anger 192–1832, så Cliopatria slutar nästan två århundraden tidigare.",
-     "en": "The border is Cliopatria’s estimate. The map shows Champa for 207–1652, with no image for 1206–1219 (the years are missing in Cliopatria). From 1475 the area is only about 8000 km² and lies at about 12° N; before that it is 73–130 thousand km². Wikidata gives 192–1832, so Cliopatria ends almost two centuries earlier.",
-     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Champa 207–1652, ohne Bild für 1206–1219 (die Jahre fehlen in Cliopatria). Ab 1475 beträgt die Fläche nur etwa 8000 km² und liegt bei etwa 12° N; davor sind es 73–130 Tausend km². Wikidata nennt 192–1832, Cliopatria endet also fast zwei Jahrhunderte früher.",
-     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Champa en 207–1652, sin imagen en 1206–1219 (los años faltan en Cliopatria). Desde 1475 la superficie es de solo unos 8000 km² y se sitúa a unos 12° N; antes es de 73–130 mil km². Wikidata indica 192–1832, de modo que Cliopatria termina casi dos siglos antes.",
-     "fr": "La frontière est une estimation de Cliopatria. La carte montre le Champa en 207–1652, sans image pour 1206–1219 (ces années manquent dans Cliopatria). À partir de 1475, la surface n’est que d’environ 8000 km² et se situe vers 12° N ; avant, elle est de 73–130 milliers de km². Wikidata indique 192–1832, donc Cliopatria s’arrête près de deux siècles plus tôt."
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Champa 207–1652, utan bild 1206–1219 (åren saknas i Cliopatria). Från 1475 är ytan bara cirka 8 000 km² och ligger vid cirka 12° N; före dess är den 73 000–130 000 km². Wikidata anger 192–1832, så Cliopatria slutar nästan två århundraden tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows Champa for 207–1652, with no image for 1206–1219 (the years are missing in Cliopatria). From 1475 the area is only about 8,000 km² and lies at about 12° N; before that it is 73,000–130,000 km². Wikidata gives 192–1832, so Cliopatria ends almost two centuries earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Champa 207–1652, ohne Bild für 1206–1219 (die Jahre fehlen in Cliopatria). Ab 1475 umfasst das Gebiet nur noch etwa 8.000 km² und liegt bei etwa 12° N; davor sind es 73.000–130.000 km². Wikidata nennt 192–1832, Cliopatria endet also fast zwei Jahrhunderte früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Champa en 207–1652, sin imagen en 1206–1219 (los años faltan en Cliopatria). Desde 1475 la superficie es de solo unos 8000 km² y se sitúa a unos 12° N; antes es de 73 000–130 000 km². Wikidata indica 192–1832, de modo que Cliopatria termina casi dos siglos antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le Champa en 207–1652, sans image pour 1206–1219 (ces années manquent dans Cliopatria). À partir de 1475, la surface n’est que d’environ 8 000 km² et se situe vers 12° N ; avant, elle est de 73 000–130 000 km². Wikidata indique 192–1832, donc Cliopatria s’arrête près de deux siècles plus tôt."
     },
     "sources": [
      "cliopatria",
@@ -50942,11 +50942,11 @@
    ],
    "facts": {
     "mapNote": {
-     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar stadsstaterna som en enda yta 84–1045, som krymper från cirka 116 till 77 tusen km². Wikidata anger cirka 200 f.Kr.–1050; Cliopatria börjar alltså drygt två århundraden senare.",
-     "en": "The border is Cliopatria’s estimate. The map shows the city-states as a single area for 84–1045, shrinking from about 116 to 77 thousand km². Wikidata gives about 200 BC–1050, so Cliopatria starts more than two centuries later.",
-     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Stadtstaaten als eine einzige Fläche 84–1045, die von etwa 116 auf 77 Tausend km² schrumpft. Wikidata nennt etwa 200 v. Chr.–1050; Cliopatria beginnt also gut zwei Jahrhunderte später.",
-     "es": "La frontera es una estimación de Cliopatria. El mapa muestra las ciudades-estado como una sola superficie en 84–1045, que se reduce de unos 116 a unos 77 mil km². Wikidata indica hacia 200 a. C.–1050, así que Cliopatria empieza más de dos siglos después.",
-     "fr": "La frontière est une estimation de Cliopatria. La carte montre les cités-États comme une seule surface en 84–1045, qui passe d’environ 116 à 77 milliers de km². Wikidata indique vers 200 av. J.-C.–1050 ; Cliopatria commence donc plus de deux siècles plus tard."
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar stadsstaterna som en enda yta 84–1045, som krymper från cirka 116 000 till 77 000 km². Wikidata anger cirka 200 f.Kr.–1050; Cliopatria börjar alltså nästan tre århundraden senare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the city-states as a single area for 84–1045, shrinking from about 116,000 to 77,000 km². Wikidata gives about 200 BC–1050, so Cliopatria starts almost three centuries later.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Stadtstaaten als eine einzige Fläche 84–1045, die von etwa 116.000 auf 77.000 km² schrumpft. Wikidata nennt etwa 200 v. Chr.–1050; Cliopatria beginnt also fast drei Jahrhunderte später.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra las ciudades-estado como una sola superficie en 84–1045, que se reduce de unos 116 000 a unos 77 000 km². Wikidata indica hacia 200 a. C.–1050, así que Cliopatria empieza casi tres siglos después.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les cités-États comme une seule surface en 84–1045, qui passe d’environ 116 000 à 77 000 km². Wikidata indique vers 200 av. J.-C. à 1050 ; Cliopatria commence donc près de trois siècles plus tard."
     },
     "sources": [
      "cliopatria",
@@ -50986,11 +50986,11 @@
    ],
    "facts": {
     "mapNote": {
-     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 270–601 och 629–633 (cirka 259 tusen km²); åren 602–628 saknas i Cliopatria. Wikidata anger 268–602, så Cliopatrias bild för 629–633 ligger efter Wikidatas slutår.",
-     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 270–601 and 629–633 (about 259 thousand km²); the years 602–628 are missing in Cliopatria. Wikidata gives 268–602, so Cliopatria’s image for 629–633 lies after Wikidata’s end year.",
-     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 270–601 und 629–633 (etwa 259 Tausend km²); die Jahre 602–628 fehlen in Cliopatria. Wikidata nennt 268–602, Cliopatrias Bild für 629–633 liegt also nach dem Endjahr von Wikidata.",
-     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 270–601 y 629–633 (unos 259 mil km²); los años 602–628 faltan en Cliopatria. Wikidata indica 268–602, así que la imagen de Cliopatria para 629–633 queda después del año final de Wikidata.",
-     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 270–601 et 629–633 (environ 259 milliers de km²) ; les années 602–628 manquent dans Cliopatria. Wikidata indique 268–602, l’image de Cliopatria pour 629–633 se situe donc après l’année de fin de Wikidata."
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 270–601 och 629–633 (cirka 259 000 km²); åren 602–628 saknas i Cliopatria. Wikidata anger 268–602, så Cliopatrias bild för 629–633 ligger efter Wikidatas slutår.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 270–601 and 629–633 (about 259,000 km²); the years 602–628 are missing in Cliopatria. Wikidata gives 268–602, so Cliopatria’s image for 629–633 lies after Wikidata’s end year.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 270–601 und 629–633 (etwa 259.000 km²); die Jahre 602–628 fehlen in Cliopatria. Wikidata nennt 268–602; Cliopatrias Bild für 629–633 liegt also nach Wikidatas Endjahr.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 270–601 y 629–633 (unos 259 000 km²); los años 602–628 faltan en Cliopatria. Wikidata indica 268–602, así que la imagen de Cliopatria para 629–633 queda después del año final de Wikidata.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 270–601 et 629–633 (environ 259 000 km²) ; les années 602–628 manquent dans Cliopatria. Wikidata indique 268–602, l’image de Cliopatria pour 629–633 se situe donc après l’année de fin de Wikidata."
     },
     "sources": [
      "cliopatria",
@@ -51030,11 +51030,11 @@
    ],
    "facts": {
     "mapNote": {
-     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Vladimir-Suzdal 1294–1486 med en yta som krymper från cirka 215 till 3 tusen km². Wikidatas post (Storfurstendömet Vladimir) anger 1125–1389; åren 1125–1293 saknas i Cliopatria, och Wikidata slutar 97 år före Cliopatria.",
-     "en": "The border is Cliopatria’s estimate. The map shows Vladimir-Suzdal for 1294–1486 with an area shrinking from about 215 to 3 thousand km². Wikidata’s item (Grand Principality of Vladimir) gives 1125–1389; the years 1125–1293 are missing in Cliopatria, and Wikidata ends 97 years before Cliopatria.",
-     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Wladimir-Susdal 1294–1486 mit einer Fläche, die von etwa 215 auf 3 Tausend km² schrumpft. Der Wikidata-Eintrag (Großfürstentum Wladimir) nennt 1125–1389; die Jahre 1125–1293 fehlen in Cliopatria, und Wikidata endet 97 Jahre vor Cliopatria.",
-     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Vladímir-Súzdal en 1294–1486 con una superficie que se reduce de unos 215 a unos 3 mil km². El elemento de Wikidata (Gran Principado de Vladímir) indica 1125–1389; los años 1125–1293 faltan en Cliopatria, y Wikidata termina 97 años antes que Cliopatria.",
-     "fr": "La frontière est une estimation de Cliopatria. La carte montre Vladimir-Souzdal en 1294–1486, avec une surface qui passe d’environ 215 à 3 milliers de km². L’élément de Wikidata (grand-principauté de Vladimir) indique 1125–1389 ; les années 1125–1293 manquent dans Cliopatria, et Wikidata s’arrête 97 ans avant Cliopatria."
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Vladimir-Suzdal 1294–1486 med en yta som krymper från cirka 215 000 till 3000 km². Wikidatas post (Storfurstendömet Vladimir) anger 1125–1389; åren 1125–1293 saknas i Cliopatria, och Wikidata slutar 97 år före Cliopatria.",
+     "en": "The border is Cliopatria’s estimate. The map shows Vladimir-Suzdal for 1294–1486 with an area shrinking from about 215,000 to 3,000 km². Wikidata’s item (Grand Principality of Vladimir) gives 1125–1389; the years 1125–1293 are missing in Cliopatria, and Wikidata ends 97 years before Cliopatria.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Wladimir-Susdal 1294–1486 mit einer Fläche, die von etwa 215.000 auf 3.000 km² schrumpft. Der Wikidata-Eintrag (Großfürstentum Wladimir) nennt 1125–1389; die Jahre 1125–1293 fehlen in Cliopatria, und Wikidata endet 97 Jahre vor Cliopatria.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Vladímir-Súzdal en 1294–1486 con una superficie que se reduce de unos 215 000 a unos 3000 km². El elemento de Wikidata (Gran Principado de Vladímir) indica 1125–1389; los años 1125–1293 faltan en Cliopatria, y Wikidata termina 97 años antes que Cliopatria.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre Vladimir-Souzdal en 1294–1486, avec une surface qui passe d’environ 215 000 à 3 000 km². L’élément de Wikidata (grand-principauté de Vladimir) indique 1125–1389 ; les années 1125–1293 manquent dans Cliopatria, et Wikidata s’arrête 97 ans avant Cliopatria."
     },
     "sources": [
      "cliopatria",
