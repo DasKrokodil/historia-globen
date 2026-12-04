@@ -482,6 +482,26 @@ Grupperna i `data/empires/index.json`. "WD" är Wikidatas etikett (Special:Entit
 
 Termer i rutorna Om kartan: *Västturkiska khaganatet* och *Östturkiska khaganatet* (de *Westliches* och *Östliches Türk-Kaganat*, es *Kanato túrquico occidental/oriental*, fr *Khaganat turc occidental/oriental*), *Korea under Joseon* och *Heianperiodens Japan* med gruppernas namn i `index.json`, *saffaridernas rike*, *zengidernas rike* och *paramaradynastins rike* (de *Reich der Paramara-Dynastie*, es *reino safárida*, *reino zanguí*, *reino Paramara*). Kontrolleras av sprak-* före release.
 
+### 9.8 Antikens luckor, steg 3 omgång 2 (#646)
+
+Grupperna i `data/empires/index.json`. "WD" är Wikidatas etikett (Special:EntityData 2026-12-04); artikelns titel är Wikipedias titel på språket enligt språklänkarna i Wikidata (artiklarna själva är inte öppnade). Inga av namnen är granskade av sprak-* än.
+
+| Svenska | Engelska | Tyska | Spanska | Franska | Kontrollerad |
+|---|---|---|---|---|---|
+| Grekiska stadsstater | Greek city-states | Griechische Stadtstaaten | Ciudades-estado griegas | Cités-États grecques | 2026-12-04: Cliopatria (Greek City-States)/WD Q148837, som är begreppet *polis* (WD sv "polis", sv.wikipedia "Polis (antiken)"); etiketten betecknar en enskild stadsstat och *polis* är tvetydigt på svenska, så alla fem namnen är egna beskrivningar efter Cliopatrias namn, i samma form som Pyu city-states (#1702, som Khaldjidynastin) |
+| Minyue | Minyue | Min-Yue | Minyue | Minyue | 2026-12-04: Cliopatria/WD Q1936158; sv och es saknar etikett och artikel, samma translitterering som en och fr (som Nanyue) |
+| Saba | Sheba | Königreich Saba | Reino de Saba | Royaume de Saba | 2026-12-04: WD Q216068 (sv också sv.wikipedias titel; de.wikipedia "Saba (Antike)"); de granskat av sprak-de (WD "Saba"), i samma form som Königreich Sukhothai; fr versal. Cliopatrias id Q940785 (Sabaeans) är folket |
+| Senare Yan | Later Yan | Spätere Yan | Yan Posterior | Yan postérieur | 2026-12-04: Cliopatria/WD Q1534482; es saknar etikett, es.wikipedias titel |
+| Senare Qin | Later Qin | Spätere Qin | Qin Posterior | Qin postérieur | 2026-12-04: Cliopatria/WD Q1730130; es saknar etikett, es.wikipedias titel |
+| Staten Yan | Yan (state) | Staat Yan | Estado de Yan | État de Yan | 2026-12-04: WD Q1055713 ("Yan"; sv.wikipedia "Yan (stat)"; es "Estado Yan", fr "État Yan"); formen som Staten Jin. Cliopatrias id Q1472004 är Tidigare Yan |
+| Nabatea | Nabataean Kingdom | Nabatäerreich | Reino nabateo | Royaume nabatéen | 2026-12-04: WD Q11029653 (sv.wikipedia stavar "Nabataea"; en en.wikipedias titel, WD "Nabataean kingdom"; de granskat av sprak-de, WD-etiketten "Nabataia" byttes, de.wikipedia saknar artikel om riket); es och fr versal. Cliopatrias id Q220594 (Nabataeans) är folket |
+| Staten Lu | Lu (state) | Staat Lu | Estado de Lu | État de Lu | 2026-12-04: WD Q736936 ("Lu"; sv.wikipedia "Lu (stat)"); formen som Staten Jin. Cliopatrias id Q555994 är Aq Qoyunlu |
+| Staten Song | Song (state) | Staat Song | Estado de Song | État de Song | 2026-12-04: WD Q1065073 ("Song"; sv.wikipedia "Song (stat)"); formen som Staten Jin. Cliopatrias id Q7462 är Songdynastin |
+| Egyptens tjugotredje dynasti | Twenty-third Dynasty of Egypt | 23. Dynastie Ägyptens | Dinastía XXIII de Egipto | XXIIIe dynastie égyptienne | 2026-12-04: Cliopatria/WD Q748170; de i samma form som 22. Dynastie Ägyptens (WD "23. Dynastie") |
+| Olmeker | Olmecs | Olmeken | Cultura olmeca | Olmèques | 2026-12-04: Cliopatria/WD Q135364 (kulturområde); en en.wikipedias titel (WD "Olmecas"); es es.wikipedias titel (WD "Olmeca") |
+
+Termer i rutorna Om kartan: *Tidigare Yan* (WD Q1472004: en *Former Yan*, de *Frühere Yan*, es *Yan Anterior* efter es.wikipedia, fr *Yan antérieur*), *Aq Qoyunlu* på alla språk, *Songdynastin* (en *the Song dynasty*, de *die Song-Dynastie*, es *la dinastía Song*, fr *la dynastie Song*), *de arton kungarikena* (en *the Eighteen Kingdoms*, de *die Achtzehn Königreiche*, es *los Dieciocho Reinos*, fr *les Dix-huit Royaumes*; egen översättning) *Romerska kejsardömet*, *Makedoniska riket* (en *Macedonian Empire*, de *Makedonisches Reich*, es *Imperio macedonio*, fr *Empire macédonien*), *Pontus* (de *Königreich Pontos*, es *Reino del Ponto*, fr *royaume du Pont*) och *Aksumriket* (en *Kingdom of Aksum*, de *Reich von Aksum*, es *Reino de Aksum*, fr *royaume d’Aksoum*) med delarnas eller gruppernas namn i `index.json`; *Hauran* (es *Haurán*), *Ji*, *Qufu*, *Shangqiu* och stadsdelen *Suiyang*, *Petra*, *Bosra* och *San Lorenzo* på alla språk. Kontrolleras av sprak-* före release.
+
 ## 10. Kontrollera innan en pull request öppnas
 
 1. Tilltalet är artigt överallt (avsnitt 1).
