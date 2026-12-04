@@ -1633,7 +1633,9 @@ GROUPS = {
         ('Northern Wei', 'norra-wei', 'Norra Wei', '#5a7a9a', {'en': 'Northern Wei'}),
     ]),
     'kanem-bornu': ('Kanem-Bornu', 'Kanem-Bornu Empire', [
-        ('Bornu Empire', 'kanem-bornu', 'Kanem-Bornu', '#b09a4a', {'en': 'Kanem-Bornu Empire'}),
+        # Kanem 1072–1384 (Cliopatrias Empire of Kanem, två gränsperioder som slås ihop till en) och Bornu från 1385: samma stat enligt Wikipedia och
+        # Wikidata (Q1139762). Kanems gräns i Cliopatria är bara kärnområdet vid Tchadsjön (#2550).
+        (['Empire of Kanem', 'Bornu Empire'], 'kanem-bornu', 'Kanem-Bornu', '#b09a4a', {'en': 'Kanem-Bornu Empire'}),
     ]),
     'galizien-volynien': ('Furstendömet Galizien-Volynien', 'Principality of Galicia–Volhynia', [
         ('Halych-Volhynia occupation', 'galizien-volynien', 'Furstendömet Galizien-Volynien', '#7a5a9a',
