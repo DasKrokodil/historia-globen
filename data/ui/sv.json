@@ -719,6 +719,7 @@
   "sources.image": "Bild",
   "sources.funfact": "Fun fact: {text}",
   "sources.successors": "{name}: årtal och efterträdare",
+  "sources.lineage": "{name}: föregångare och efterföljare",
   "sources.uncertainBorder": "{name}: osäker gräns (mjuk kant)",
   "sources.factBox": "{name}: faktarutan",
   "sources.christianisation": "{name} (kristnandet)",

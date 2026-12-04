@@ -2004,8 +2004,62 @@ GROUPS = {
     'konbaungdynastin': ('Konbaungdynastin', 'Konbaung dynasty', [
         ('Konbaung Dynasty', 'konbaungdynastin', 'Konbaungdynastin', '#c08a5a', {'en': 'Konbaung dynasty', 'wikidata': 'Q1062422'}),
     ]),
+    # Omgång 5 (#1331, 2026-12-04): största kvarvarande luckor 1500–1800 i Sydostasien och Indien enligt mätningen 2026-12-04.
+    # Årtalen är Cliopatrias och jämförda med Wikidata (P571/P576); Malacka och Aceh begränsas med years eftersom
+    # Cliopatrias poster fortsätter efter det att sultanatet upphörde (Malacka 1511, Aceh 1903).
+    'sultanatet-johor': ('Sultanatet Johor', 'Johor Sultanate', [
+        ('Sultanate of Johor', 'sultanatet-johor', 'Sultanatet Johor', '#6a9a8a', {'en': 'Johor Sultanate'}),
+    ]),
+    'sultanatet-aceh': ('Sultanatet Aceh', 'Aceh Sultanate', [
+        ('Sultanate of Aceh', 'sultanatet-aceh', 'Sultanatet Aceh', '#8a6a9a', {'en': 'Aceh Sultanate', 'years': (1516, 1903)}),
+    ]),
+    'sultanatet-banten': ('Sultanatet Banten', 'Banten Sultanate', [
+        ('Sultanate of Banten', 'sultanatet-banten', 'Sultanatet Banten', '#9a8a6a', {'en': 'Banten Sultanate'}),
+    ]),
+    'sultanatet-malacka': ('Sultanatet Malacka', 'Malacca Sultanate', [
+        ('Sultanate of Malacca', 'sultanatet-malacka', 'Sultanatet Malacka', '#5a8aa0', {'en': 'Malacca Sultanate', 'years': (1459, 1511)}),
+    ]),
+    'mrauk-u': ('Mrauk U (Arakan)', 'Kingdom of Mrauk U', [
+        ('Kingdom of Mrauk U', 'mrauk-u', 'Mrauk U (Arakan)', '#a08a5a', {'en': 'Kingdom of Mrauk U'}),
+    ]),
+    'kungariket-mysore': ('Kungariket Mysore', 'Kingdom of Mysore', [
+        ('Kingdom of Mysore', 'kungariket-mysore', 'Kungariket Mysore', '#b07a5a', {'en': 'Kingdom of Mysore'}),
+    ]),
+    'hotakidynastin': ('Hotakidynastin', 'Hotak dynasty', [
+        ('Hotaki Dynasty', 'hotakidynastin', 'Hotakidynastin', '#7a9a5a', {'en': 'Hotak dynasty'}),
+    ]),
+    'trinh-herrarna': ('Trịnh-herrarna', 'Trịnh lords', [
+        ('Trịnh lords', 'trinh-herrarna', 'Trịnh-herrarna', '#a05a6a', {'en': 'Trịnh lords'}),
+    ]),
+    'nguyen-herrarna': ('Nguyễn-herrarna', 'Nguyễn lords', [
+        ('Nguyễn lords', 'nguyen-herrarna', 'Nguyễn-herrarna', '#5a9a7a', {'en': 'Nguyễn lords'}),
+    ]),
     'wattasiddynastin': ('Wattasiddynastin', 'Wattasid dynasty', [
         ('Wattasid dynasty', 'wattasiddynastin', 'Wattasiddynastin', '#9a8a4a', {'en': 'Wattasid dynasty', 'wikidata': 'Q970799'}),
+    ]),
+    # Omgång 6 (#1331, 2026-12-04): Sydostasien, Indien och Vietnam efter mätningen 2026-12-04. Årtalen är Cliopatrias och
+    # jämförda med Wikidata och Wikipedias infoboxar; Palembang (Wikipedia 1659–1823), Talpur och Tây Sơn begränsas med years (Talpur till 1839: Cliopatrias polygoner 1840–1845
+    # ligger i Karakoram–Kashmir, inte i Sindh). Vientiane, Luang Prabang och Champasak väntar: Cliopatrias Wikidata-id pekar på städerna.
+    'sultanatet-palembang': ('Sultanatet Palembang', 'Palembang Sultanate', [
+        ('Sultanate of Palembang', 'sultanatet-palembang', 'Sultanatet Palembang', '#7a8aa0', {'en': 'Palembang Sultanate', 'years': (1659, 1821)}),
+    ]),
+    'sultanatet-sulu': ('Sultanatet Sulu', 'Sultanate of Sulu', [
+        ('Sultanate of Sulu', 'sultanatet-sulu', 'Sultanatet Sulu', '#6a8a5a', {'en': 'Sultanate of Sulu'}),
+    ]),
+    'sultanatet-banjar': ('Sultanatet Banjar', 'Sultanate of Banjar', [
+        ('Sultanate of Banjar', 'sultanatet-banjar', 'Sultanatet Banjar', '#9a6a7a', {'en': 'Sultanate of Banjar'}),
+    ]),
+    'nguyendynastin': ('Nguyendynastin', 'Nguyen dynasty', [
+        ('Nguyễn dynasty', 'nguyendynastin', 'Nguyendynastin', '#b08a4a', {'en': 'Nguyen dynasty'}),
+    ]),
+    'tay-son-dynastin': ('Tây Sơn-dynastin', 'Tây Sơn dynasty', [
+        ('Tây Sơn dynasty', 'tay-son-dynastin', 'Tây Sơn-dynastin', '#a07a9a', {'en': 'Tây Sơn dynasty', 'years': (1778, 1802)}),
+    ]),
+    'bengalens-nawaber': ('Bengalens nawaber', 'Nawabs of Bengal', [
+        ('Nawabs of Bengal', 'bengalens-nawaber', 'Bengalens nawaber', '#8a9a4a', {'en': 'Nawabs of Bengal'}),
+    ]),
+    'talpurdynastin': ('Talpurdynastin', 'Talpur dynasty', [
+        ('Talpur Dynasty', 'talpurdynastin', 'Talpurdynastin', '#5a7a9a', {'en': 'Talpur dynasty', 'years': (1820, 1839)}),
     ]),
     'ukrainska-folkrepubliken': ('Ukrainska folkrepubliken', "Ukrainian People's Republic", [
         ("Ukrainian People's Republic", 'ukrainska-folkrepubliken', 'Ukrainska folkrepubliken', '#d4b43a', {'en': "Ukrainian People's Republic", 'wikidata': 'Q1508143'}),

@@ -277,6 +277,15 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Jagellonska ätten | Jagiellonian dynasty | Jagiellonen | Dinastía Jagellón | Maison Jagellon | 2026-12-04: Cliopatrias House of Jagiellon 1450–1571 (Polen–Litauen), WD Q194355 (dynastin, unionen saknar id); etiketterna är Wikidatas, granskade av sprak-xx |
 | Polsk-litauiska samväldet | Polish–Lithuanian Commonwealth | Polen-Litauen | República de las Dos Naciones | République des Deux Nations | 2026-12-04: WD Q172107; es kan också heta Mancomunidad de Polonia-Lituania (inte kontrollerat mot es.wikipedia) |
 | Peru-bolivianska konfederationen | Peru–Bolivian Confederation | Peruanisch-Bolivianische Konföderation | Confederación Perú-Boliviana | Confédération péruvio-bolivienne | 2026-12-04: WD Q899706 |
+| Sultanatet Johor | Johor Sultanate | Sultanat von Johor | Sultanato de Johor | Sultanat de Johor | 2026-12-04: Cliopatria/WD Q1150344; etiketter es och fr är Wikidatas |
+| Sultanatet Aceh | Aceh Sultanate | Sultanat von Aceh | Sultanato de Aceh | Sultanat d’Aceh | 2026-12-04: Cliopatria/WD Q1061057; etiketterna är Wikidatas |
+| Sultanatet Banten | Banten Sultanate | Sultanat von Banten | Sultanato de Banten | Sultanat de Banten | 2026-12-04: Cliopatria/WD Q734867; es och fr är Wikidatas |
+| Sultanatet Malacka | Malacca Sultanate | Sultanat von Malakka | Sultanato de Malaca | Sultanat de Malacca | 2026-12-04: Cliopatria/WD Q46652; etiketterna är Wikidatas |
+| Mrauk U (Arakan) | Kingdom of Mrauk U | Königreich Mrauk U (Arakan) | Reino de Mrauk U | Royaume de Mrauk U (Arakan) | 2026-12-04: Cliopatria/WD Q10791211; Wikidata har de: Arakan, fr: Royaume d’Arakan |
+| Kungariket Mysore | Kingdom of Mysore | Königreich Mysore | Reino de Mysore | Royaume de Mysore | 2026-12-04: Cliopatria/WD Q266923 |
+| Hotakidynastin | Hotak dynasty | Hotaki-Dynastie | Dinastía Hotaki | Dynastie Hotaki | 2026-12-04: Cliopatria/WD Q627449; fr: Wikidata Hotaki |
+| Trịnh-herrarna | Trịnh lords | Trịnh-Herren | Señores Trịnh | Seigneurs Trịnh | 2026-12-04: Cliopatria/WD Q2267508; de och es är inte Wikidatas (de Wikidata: Trịnh-Fürsten, ej gängse; es saknas) |
+| Nguyễn-herrarna | Nguyễn lords | Nguyễn-Herren | Señores Nguyễn | Seigneurs Nguyễn | 2026-12-04: Cliopatria/WD Q2301908; fr är Wikidatas, de och es parallella med Trịnh (Wikidata es: Señorío Nguyễn, de: Nguyễn-Fürsten) |
 | Majeerteensultanatet | Majeerteen Sultanate | Sultanat der Majeerteen | Sultanato de Majeerteen | Sultanat des Majeerteen | 2026-12-02: Cliopatria/WD Q2257830 |
 | Krimkhanatet | Crimean Khanate | Krim-Khanat | Kanato de Crimea | Khanat de Crimée | 2026-12-02: Cliopatria/WD Q160440; namn granskade av sprak-xx |
 | Första Toungooriket | First Toungoo Empire | Erstes Toungoo-Reich | Primer Imperio Toungoo | Premier Empire Toungoo | 2026-12-02: Cliopatria; fr och de inte jämförda med fr/de-Wikipedia |
@@ -288,6 +297,13 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Golcondasultanatet | Golconda Sultanate | Sultanat Golkonda | Sultanato de Golconda | Sultanat de Golconda | 2026-12-02: Cliopatria/WD Q1148042 |
 | Kungariket Gorkha | Gorkha Kingdom | Königreich Gorkha | Reino de Gorkha | Royaume de Gorkha | 2026-12-02: Cliopatria/WD Q3332217 |
 | Konbaungdynastin | Konbaung dynasty | Konbaung-Dynastie | Dinastía Konbaung | Dynastie Konbaung | 2026-12-02: Cliopatria/WD Q1062422 |
+| Sultanatet Palembang | Palembang Sultanate | Sultanat von Palembang | Sultanato de Palembang | Sultanat de Palembang | 2026-12-04: Cliopatria/WD Q3503555; granskade av sprak-xx |
+| Sultanatet Sulu | Sultanate of Sulu | Sultanat von Sulu | Sultanato de Joló | Sultanat de Soulou | 2026-12-04: Cliopatria/WD Q422065; granskade av sprak-xx |
+| Sultanatet Banjar | Sultanate of Banjar | Sultanat von Banjar | Sultanato de Banjar | Sultanat de Banjar | 2026-12-04: Cliopatria/WD Q1660566; granskade av sprak-xx |
+| Nguyendynastin | Nguyen dynasty | Nguyễn-Dynastie | Dinastía Nguyễn | Dynastie Nguyễn | 2026-12-04: Cliopatria/WD Q6500483; granskade av sprak-xx |
+| Tây Sơn-dynastin | Tây Sơn dynasty | Tây-Sơn-Dynastie | Dinastía Tây Sơn | Dynastie Tây Sơn | 2026-12-04: Cliopatria/WD Q1034173; granskade av sprak-xx |
+| Bengalens nawaber | Nawabs of Bengal | Nawabs von Bengalen | Nawabs de Bengala | Nababs du Bengale | 2026-12-04: Cliopatria/WD Q2637089; granskade av sprak-xx |
+| Talpurdynastin | Talpur dynasty | Talpur-Dynastie | Dinastía Talpur | Dynastie Talpur | 2026-12-04: Cliopatria/WD Q19569014; granskade av sprak-xx |
 
 Personnamnen i rutorna Om kartan följer engelska Wikipedia och är inte kontrollerade mot målspråkens Wikipedia, utom de tyska *Raschiden* (de.wikipedia "Āl Raschīd") och den franska *Al Rachid* (fr.wikipedia "Émirat de Haïl"). Patronymen skrivs *ibn* på svenska och tyska, *bin* på engelska och spanska och *ben* på franska. Huvudstaden skrivs *Hail* (sv, en, de, es) och *Haïl* (fr).
 
