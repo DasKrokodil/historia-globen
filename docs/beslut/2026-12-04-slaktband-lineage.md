@@ -7,7 +7,7 @@ Fältet `vanished` gör också att gruppen flyttas från fliken Riken till Förs
 
 ## Vad som ändrats
 - `lineage` (`predecessors`, `successors`, `note`, `sources`, `review`) behålls av `tools/riken.py` (`KEEP`), visas i faktarutan (`js/ui/panel.js`, `js/controllers/facts.js`), räknas i källistan (`js/ui/sources.js`) och kontrolleras av `scripts/validate-site.py`.
-- Första användningen: Tysk-romerska riket och Osmanska riket, med bara de släktband som både Wikidata (P1365/P1366) och Wikipedias infobox anger. Skillnaderna står öppet i `note` på fem språk.
+- Första användningen: Tysk-romerska riket och Osmanska riket, med bara de släktband som Wikidata (P1365/P1366) anger och som Wikipedias infobox har en motsvarighet till; tolkningar och källornas skillnader står öppet i `note`. Skillnaderna står öppet i `note` på fem språk.
 - Nya texter: `sources.lineage` och `review.subject.Föregångare och efterföljare` i `data/ui/` på fem språk.
 
 ## Inte ändrat
