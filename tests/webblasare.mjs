@@ -3966,15 +3966,17 @@ async function run(browser, vp) {
         const spoken = await lp.evaluate(() => window.__hgSpeechTest.calls.spoken.at(-1));
         if (spoken?.lang !== locale || spoken?.voice !== locale) throw new Error(`${lang}: fel röst ${JSON.stringify(spoken)}`);
         if (!spoken.text.includes(title) || !spoken.text.includes(summary.slice(0, 24))) throw new Error(`${lang}: uppläst text saknar rubrik eller sammanfattning`);
-        if (await button.getAttribute('aria-pressed') !== 'true') throw new Error(`${lang}: knappen visar inte att uppläsning pågår`);
+        if (await button.getAttribute('data-speaking') !== 'true') throw new Error(`${lang}: knappen visar inte att uppläsning pågår`);
+        if (await button.getAttribute('aria-pressed') !== null) throw new Error(`${lang}: knappen har både växlande etikett och aria-pressed (dubbel signal)`);
+        if (/\.\./.test(spoken.text.replace(/\.\.\./g, ''))) throw new Error(`${lang}: uppläst text har dubbelpunkt: ${spoken.text.slice(0, 80)}`);
         await lp.evaluate(() => window.__hgSpeechTest.calls.lastUtterance.onerror({ error: 'synthesis-failed' }));
         const status = (await lp.textContent('#detail [data-read-aloud-status]')).trim();
         if (!status || /^detail\./.test(status)) throw new Error(`${lang}: talfelet förklaras inte med en översatt statusrad`);
         await button.focus();
         await lp.keyboard.press('Enter');
-        if (await button.getAttribute('aria-pressed') !== 'true') throw new Error(`${lang}: uppläsningen startade inte igen efter ett fel`);
+        if (await button.getAttribute('data-speaking') !== 'true') throw new Error(`${lang}: uppläsningen startade inte igen efter ett fel`);
         await lp.keyboard.press('Enter');
-        if (await button.getAttribute('aria-pressed') !== 'false') throw new Error(`${lang}: uppläsningen stoppades inte med tangentbordet`);
+        if (await button.getAttribute('data-speaking') !== 'false') throw new Error(`${lang}: uppläsningen stoppades inte med tangentbordet`);
         await lp.evaluate(() => {
           const test = window.__hgSpeechTest;
           test.voices.length = 0;
@@ -3990,7 +3992,7 @@ async function run(browser, vp) {
         await button.waitFor({ state: 'visible', timeout: T.step });
         await button.focus();
         await lp.keyboard.press('Enter');
-        if (await button.getAttribute('aria-pressed') !== 'true') throw new Error(`${lang}: uppläsningen startade inte inför stängning`);
+        if (await button.getAttribute('data-speaking') !== 'true') throw new Error(`${lang}: uppläsningen startade inte inför stängning`);
         const cancelledBeforeClose = await lp.evaluate(() => window.__hgSpeechTest.calls.cancelled);
         await lp.click('#detail [data-close]');
         await lp.waitForFunction(() => document.getElementById('detail').hidden, null, { timeout: T.step });
@@ -4758,6 +4760,40 @@ async function run(browser, vp) {
       return 'Besökaren ser laddningsstatusen tills Norge öppnas';
     } finally {
       release();
+      await tctx.close();
+    }
+  });
+
+  // #2781: en delad platslänk när platserna inte går att hämta: beskedet har Försök igen och Stäng, täcker inte stegknapparna i mobil och
+  // försök igen öppnar platsen när nätet är tillbaka.
+  await check('Platsladdningsfel: beskedet har Försök igen och Stäng (44 px), ligger över tidsraden i mobil och försöket öppnar platsen (#2781)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    let fail = true;
+    try {
+      await tp.route('**/data/platser.json*', route => fail ? route.abort('failed') : route.continue());
+      tp.on('console', msg => {
+        const url = msg.location().url;
+        if (msg.type() === 'error' && !isFont(url) && !url.includes('/data/platser.json')) errs.push(msg.text());
+      });
+      await tp.goto(`${BASE}?ny=platsfel2781#y=1600&f=place:egypten`, { waitUntil: 'domcontentloaded' });
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const notice = tp.locator('#focus-notice');
+      await notice.waitFor({ state: 'visible', timeout: T.step });
+      const buttons = notice.locator('button');
+      if (await buttons.count() !== 2) throw new Error(`beskedet ska ha Försök igen och Stäng, har ${await buttons.count()} knappar`);
+      for (const b of await buttons.all()) {
+        const box = await b.boundingBox();
+        if (!box || box.height < 44) throw new Error(`knappen "${await b.textContent()}" är ${box?.height}px hög, minst 44 krävs`);
+      }
+      const box = await notice.boundingBox(), step = await tp.locator('.timebar .step').first().boundingBox();
+      if (tp.viewportSize().width <= 760 && step && box.y + box.height > step.y) throw new Error('beskedet täcker stegknapparna');
+      fail = false;
+      await buttons.first().click();
+      await tp.locator('#focus-bar').waitFor({ state: 'visible', timeout: T.step });
+      if (await notice.isVisible()) throw new Error('beskedet ligger kvar efter Försök igen');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'Försök igen öppnar Egypten; beskedet ligger över tidsraden';
+    } finally {
       await tctx.close();
     }
   });
