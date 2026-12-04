@@ -2701,6 +2701,7 @@
         "wp-issyk-kul",
         "wp-issyk-kurgan",
         "wp-istanbul",
+        "wp-it-mostra-augustea-della-romanita",
         "wp-it-virginia-tacci",
         "wp-italian-east-africa",
         "wp-italian-eritrea",
@@ -5534,10 +5535,22 @@
       ]
     },
     {
+      "license": "Länkad som källa; artikeln och dess text kopieras inte",
+      "sourceIds": [
+        "cambridge-marcello-2011-augustan-exhibition"
+      ]
+    },
+    {
       "license": "Länkad som källa; filen och dess text kopieras inte",
       "sourceIds": [
         "commons-flag-roman-empire",
         "commons-vexilloid-roman-empire"
+      ]
+    },
+    {
+      "license": "Länkad som källa; texten kopieras inte",
+      "sourceIds": [
+        "museo-civilta-romana-mostra-augustea"
       ]
     },
     {
