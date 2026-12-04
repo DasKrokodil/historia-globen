@@ -2741,6 +2741,50 @@ GROUPS = {
     'enade-silla': ('Enade Silla', 'Unified Silla', [
         ('Unified Silla', 'enade-silla', 'Enade Silla', '#4a8aa0', {'en': 'Unified Silla', 'wikidata': 'Q715257'}),
     ]),
+    # Medeltidens luckor, steg 3 omgång 4 (#645, 2026-12-04): de största luckorna 500–1500 med provår vart 25:e år, som i omgång 1–3.
+    # Cliopatrias Wikidata-id är staten eller dynastin för alla elva (Special:EntityData 2026-12-04). Pandya Dynasty (592–921) och
+    # Pandya Empire (1216–1325) har samma id (Q844910) och är en del. Svenska namn är Wikidatas svenska etiketter (Pandyas, Pallava,
+    # Hoysala, Ghassaniderna, Kartiderna, Hertigdömet Bretagne med versal); Kungariket Ava, Kashmirsultanatet, Chandelariket,
+    # Gahadavaladynastin och Maukharidynastin saknar svensk etikett och svensk artikel (sitelinks), så namnet är engelska Wikipedias
+    # eller Cliopatrias namn med typordet översatt, som Khaldjidynastin (docs/ordlista-oversattning.md 9.11). Väntar eller fälls:
+    # Harsha's Empire (id:t Q216895 är kejsaren Harsha, en människa), Bavarians (Q13048507 är folket), Shirvan (Q638064 är regionen),
+    # Mahdids (Wikidata 1159–1174, Cliopatria 1169–1506), Aquitaine (Q1179 är regionen), Magyars (folket), Barghawata Conference
+    # (id:t är staden Casablanca), Water Chenla (samma id som Chenla, som vi har) och delarna av (Five Dynasties and Ten Kingdoms):
+    # tillsammans den största luckan, men sjutton poster vars år följer Cliopatrias provår (till exempel Later Zhou 960–969, Wikidata
+    # 951–960), så de behöver en egen omgång. Kashmir, Lohara Dynasty och Karkota Dynasty väntar som förut (Kashmirs id är regionen).
+    'pandyas': ('Pandyas', 'Pandya dynasty', [
+        (['Pandya Dynasty', 'Pandya Empire'], 'pandyas', 'Pandyas', '#a07a4a', {'en': 'Pandya dynasty', 'wikidata': 'Q844910'}),
+    ]),
+    'kungariket-ava': ('Kungariket Ava', 'Kingdom of Ava', [
+        ('Ava Kingdom', 'kungariket-ava', 'Kungariket Ava', '#6a9a6a', {'en': 'Kingdom of Ava', 'wikidata': 'Q2500952'}),
+    ]),
+    'kashmirsultanatet': ('Kashmirsultanatet', 'Kashmir Sultanate', [
+        ('Kashmiri Sultanate', 'kashmirsultanatet', 'Kashmirsultanatet', '#5a8a7a', {'en': 'Kashmir Sultanate', 'wikidata': 'Q123027565'}),
+    ]),
+    'chandelariket': ('Chandelariket', 'Chandela Empire', [
+        ('Chandela Kingdom', 'chandelariket', 'Chandelariket', '#a0605a', {'en': 'Chandela Empire', 'wikidata': 'Q2039087'}),
+    ]),
+    'gahadavaladynastin': ('Gahadavaladynastin', 'Gahadavala dynasty', [
+        ('Gahadavala Dynasty', 'gahadavaladynastin', 'Gahadavaladynastin', '#7a7aa0', {'en': 'Gahadavala dynasty', 'wikidata': 'Q1147823'}),
+    ]),
+    'maukharidynastin': ('Maukharidynastin', 'Maukhari dynasty', [
+        ('Maukhari Dynasty', 'maukharidynastin', 'Maukharidynastin', '#9a8a5a', {'en': 'Maukhari dynasty', 'wikidata': 'Q12448145'}),
+    ]),
+    'ghassaniderna': ('Ghassaniderna', 'Ghassanids', [
+        ('Ghassanids', 'ghassaniderna', 'Ghassaniderna', '#b08a6a', {'en': 'Ghassanids', 'wikidata': 'Q733668'}),
+    ]),
+    'kartiderna': ('Kartiderna', 'Kartids', [
+        ('Kartids', 'kartiderna', 'Kartiderna', '#7a5a8a', {'en': 'Kartids', 'wikidata': 'Q1734616'}),
+    ]),
+    'pallava': ('Pallava', 'Pallava dynasty', [
+        ('Late Pallava Empire', 'pallava', 'Pallava', '#5a7a9a', {'en': 'Pallava dynasty', 'wikidata': 'Q466803'}),
+    ]),
+    'hoysala': ('Hoysala', 'Hoysala Empire', [
+        ('Hoysala Kingdom', 'hoysala', 'Hoysala', '#8a9a5a', {'en': 'Hoysala Empire', 'wikidata': 'Q466581'}),
+    ]),
+    'hertigdomet-bretagne': ('Hertigdömet Bretagne', 'Duchy of Brittany', [
+        ('Duchy of Brittany', 'hertigdomet-bretagne', 'Hertigdömet Bretagne', '#4a7a9a', {'en': 'Duchy of Brittany', 'wikidata': 'Q71747'}),
+    ]),
 }
 
 # Huvudlandet i utspridda välden (#74): moderlandet ritas med kraftigare kant och en stjärna och får
