@@ -6060,6 +6060,10 @@
     {"id": "wd-polish-lithuanian-commonwealth", "title": "Polish–Lithuanian Commonwealth (Q172107) – Wikidata", "url": "https://www.wikidata.org/wiki/Q172107", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-peru-bolivian-confederation", "title": "Peru–Bolivian Confederation (Q899706) – Wikidata", "url": "https://www.wikidata.org/wiki/Q899706", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-almohad-caliphate", "title": "Almohad Caliphate (Q199688) – Wikidata", "url": "https://www.wikidata.org/wiki/Q199688", "license": "CC0", "checked": "2026-12-04"},
-    {"id": "wd-marinid-dynasty", "title": "Marinid dynasty (Q582861) – Wikidata", "url": "https://www.wikidata.org/wiki/Q582861", "license": "CC0", "checked": "2026-12-04"}
+    {"id": "wd-marinid-dynasty", "title": "Marinid dynasty (Q582861) – Wikidata", "url": "https://www.wikidata.org/wiki/Q582861", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wp-glasnost", "title": "Glasnost – Wikipedia", "url": "https://en.wikipedia.org/wiki/Glasnost", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-2015-european-migrant-crisis", "title": "2015 European migrant crisis – Wikipedia", "url": "https://en.wikipedia.org/wiki/European_migrant_crisis", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-dayton-agreement", "title": "Dayton Agreement – Wikipedia", "url": "https://en.wikipedia.org/wiki/Dayton_Agreement", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-wright-patterson-afb", "title": "Wright-Patterson Air Force Base – Wikipedia (koordinater)", "url": "https://en.wikipedia.org/wiki/Wright-Patterson_Air_Force_Base", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
   ]
 }
