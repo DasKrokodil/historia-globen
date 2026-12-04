@@ -2034,6 +2034,35 @@ GROUPS = {
     'nguyen-herrarna': ('Nguyễn-herrarna', 'Nguyễn lords', [
         ('Nguyễn lords', 'nguyen-herrarna', 'Nguyễn-herrarna', '#5a9a7a', {'en': 'Nguyễn lords'}),
     ]),
+    # Omgång 7 (#1331, 2026-12-04): dekkansultanaten, Madurai, Mataram, Ya'rubi, Jambi, Maguindanao och Thonburi.
+    # Årtalen är Cliopatrias och jämförda med Wikidata (P571/P576); skillnaderna står i varje grupps mapNote.
+    'sultanatet-ahmednagar': ('Ahmednagarsultanatet', 'Ahmadnagar Sultanate', [
+        ('Ahmadnagar Sultanate', 'sultanatet-ahmednagar', 'Ahmednagarsultanatet', '#8a7a9a', {'en': 'Ahmadnagar Sultanate'}),
+    ]),
+    'sultanatet-bidar': ('Sultanatet Bidar', 'Bidar Sultanate', [
+        ('Bidar Sultanate', 'sultanatet-bidar', 'Sultanatet Bidar', '#7a9a8a', {'en': 'Bidar Sultanate'}),
+    ]),
+    'sultanatet-berar': ('Sultanatet Berar', 'Berar Sultanate', [
+        ('Berar Sultanate', 'sultanatet-berar', 'Sultanatet Berar', '#9a8a7a', {'en': 'Berar Sultanate'}),
+    ]),
+    'madurai-nayakerna': ('Madurai-nayakerna', 'Madurai Nayak dynasty', [
+        ('Nayaks of Madurai', 'madurai-nayakerna', 'Madurai-nayakerna', '#a07a6a', {'en': 'Madurai Nayak dynasty'}),
+    ]),
+    'sultanatet-mataram': ('Sultanatet Mataram', 'Mataram Sultanate', [
+        ('Mataram Sultanate', 'sultanatet-mataram', 'Sultanatet Mataram', '#6a9a9a', {'en': 'Mataram Sultanate'}),
+    ]),
+    'yarubidynastin': ('Yarubidynastin', 'Yaruba dynasty', [
+        ('Yarubid dynasty', 'yarubidynastin', 'Yarubidynastin', '#9a7a5a', {'en': 'Yaruba dynasty'}),
+    ]),
+    'sultanatet-jambi': ('Sultanatet Jambi', 'Jambi Sultanate', [
+        ('Sultanate of Jambi', 'sultanatet-jambi', 'Sultanatet Jambi', '#7a9a6a', {'en': 'Jambi Sultanate'}),
+    ]),
+    'sultanatet-maguindanao': ('Sultanatet Maguindanao', 'Sultanate of Maguindanao', [
+        ('Sultanate of Maguindanao', 'sultanatet-maguindanao', 'Sultanatet Maguindanao', '#a06a8a', {'en': 'Sultanate of Maguindanao'}),
+    ]),
+    'thonburi': ('Kungariket Thonburi', 'Thonburi Kingdom', [
+        ('Thonburi Kingdom', 'thonburi', 'Kungariket Thonburi', '#6a8aa0', {'en': 'Thonburi Kingdom'}),
+    ]),
     'wattasiddynastin': ('Wattasiddynastin', 'Wattasid dynasty', [
         ('Wattasid dynasty', 'wattasiddynastin', 'Wattasiddynastin', '#9a8a4a', {'en': 'Wattasid dynasty', 'wikidata': 'Q970799'}),
     ]),

@@ -50208,6 +50208,402 @@
    }
   },
   {
+   "id": "sultanatet-ahmednagar",
+   "name": {
+    "sv": "Ahmednagarsultanatet",
+    "en": "Ahmadnagar Sultanate",
+    "de": "Sultanat von Ahmadnagar",
+    "es": "Sultanato de Ahmednagar",
+    "fr": "Sultanat d’Ahmadnagar"
+   },
+   "color": "#8a7a9a",
+   "from": 1492,
+   "to": 1652,
+   "file": "data/empires/sultanatet-ahmednagar.json",
+   "polities": [
+    {
+     "id": "sultanatet-ahmednagar",
+     "name": {
+      "sv": "Ahmednagarsultanatet",
+      "en": "Ahmadnagar Sultanate",
+      "de": "Sultanat von Ahmadnagar",
+      "es": "Sultanato de Ahmednagar",
+      "fr": "Sultanat d’Ahmadnagar"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar sultanatet 1492–1652; Wikidata anger 1490–1636, så kartan fortsätter 16 år efter Wikidatas slut.",
+     "en": "The border is Cliopatria’s estimate. The map shows the sultanate for 1492–1652; Wikidata gives 1490–1636, so the map continues 16 years after Wikidata’s end.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Sultanat 1492–1652; Wikidata nennt 1490–1636, die Karte läuft also 16 Jahre über das Ende bei Wikidata hinaus.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el sultanato en 1492–1652; Wikidata indica 1490–1636, por lo que el mapa continúa 16 años después del final según Wikidata.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le sultanat en 1492–1652 ; Wikidata indique 1490–1636, la carte se prolonge donc de 16 ans après la fin selon Wikidata."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-ahmadnagar-sultanate"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sultanatet-bidar",
+   "name": {
+    "sv": "Sultanatet Bidar",
+    "en": "Bidar Sultanate",
+    "de": "Sultanat von Bidar",
+    "es": "Sultanato de Bidar",
+    "fr": "Sultanat de Bidar"
+   },
+   "color": "#7a9a8a",
+   "from": 1492,
+   "to": 1618,
+   "file": "data/empires/sultanatet-bidar.json",
+   "polities": [
+    {
+     "id": "sultanatet-bidar",
+     "name": {
+      "sv": "Sultanatet Bidar",
+      "en": "Bidar Sultanate",
+      "de": "Sultanat von Bidar",
+      "es": "Sultanato de Bidar",
+      "fr": "Sultanat de Bidar"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar sultanatet 1492–1618; Wikidata anger bildandet som 1527 och upplösningen som 1619, så kartan börjar 35 år före Wikidatas start.",
+     "en": "The border is Cliopatria’s estimate. The map shows the sultanate for 1492–1618; Wikidata gives the founding as 1527 and the dissolution as 1619, so the map begins 35 years before Wikidata’s start.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Sultanat 1492–1618; Wikidata nennt die Gründung 1527 und die Auflösung 1619, die Karte beginnt also 35 Jahre vor dem Beginn bei Wikidata.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el sultanato en 1492–1618; Wikidata da la fundación en 1527 y la disolución en 1619, por lo que el mapa empieza 35 años antes del inicio según Wikidata.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le sultanat en 1492–1618 ; Wikidata donne la fondation en 1527 et la dissolution en 1619, la carte commence donc 35 ans avant le début selon Wikidata."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-bidar-sultanate"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sultanatet-berar",
+   "name": {
+    "sv": "Sultanatet Berar",
+    "en": "Berar Sultanate",
+    "de": "Sultanat von Berar",
+    "es": "Sultanato de Berar",
+    "fr": "Sultanat de Berar"
+   },
+   "color": "#9a8a7a",
+   "from": 1492,
+   "to": 1578,
+   "file": "data/empires/sultanatet-berar.json",
+   "polities": [
+    {
+     "id": "sultanatet-berar",
+     "name": {
+      "sv": "Sultanatet Berar",
+      "en": "Berar Sultanate",
+      "de": "Sultanat von Berar",
+      "es": "Sultanato de Berar",
+      "fr": "Sultanat de Berar"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning med en enda yta. Kartan visar sultanatet 1492–1578; Wikidata anger 1490–1574.",
+     "en": "The border is Cliopatria’s estimate with a single area. The map shows the sultanate for 1492–1578; Wikidata gives 1490–1574.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria mit einer einzigen Fläche. Die Karte zeigt das Sultanat 1492–1578; Wikidata nennt 1490–1574.",
+     "es": "La frontera es una estimación de Cliopatria con una sola superficie. El mapa muestra el sultanato en 1492–1578; Wikidata indica 1490–1574.",
+     "fr": "La frontière est une estimation de Cliopatria avec une seule surface. La carte montre le sultanat en 1492–1578 ; Wikidata indique 1490–1574."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-berar-sultanate"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "madurai-nayakerna",
+   "name": {
+    "sv": "Madurai-nayakerna",
+    "en": "Madurai Nayak dynasty",
+    "de": "Nayak-Dynastie von Madurai",
+    "es": "Dinastía Nayak de Madurai",
+    "fr": "Dynastie Nayak de Madurai"
+   },
+   "color": "#a07a6a",
+   "from": 1529,
+   "to": 1737,
+   "file": "data/empires/madurai-nayakerna.json",
+   "polities": [
+    {
+     "id": "madurai-nayakerna",
+     "name": {
+      "sv": "Madurai-nayakerna",
+      "en": "Madurai Nayak dynasty",
+      "de": "Nayak-Dynastie von Madurai",
+      "es": "Dinastía Nayak de Madurai",
+      "fr": "Dynastie Nayak de Madurai"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning och visar dynastin 1529–1737. Wikidata saknar årtal för dynastin, så årtalen kommer bara från Cliopatria.",
+     "en": "The border is Cliopatria’s estimate and shows the dynasty for 1529–1737. Wikidata has no dates for the dynasty, so the years come only from Cliopatria.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria und zeigt die Dynastie 1529–1737. Wikidata hat keine Jahresangaben für die Dynastie, die Jahre stammen also nur von Cliopatria.",
+     "es": "La frontera es una estimación de Cliopatria y muestra la dinastía en 1529–1737. Wikidata no tiene fechas para la dinastía, por lo que los años proceden solo de Cliopatria.",
+     "fr": "La frontière est une estimation de Cliopatria et montre la dynastie en 1529–1737. Wikidata n’a pas de dates pour la dynastie, les années proviennent donc uniquement de Cliopatria."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-madurai-nayak-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sultanatet-mataram",
+   "name": {
+    "sv": "Sultanatet Mataram",
+    "en": "Mataram Sultanate",
+    "de": "Sultanat Mataram",
+    "es": "Sultanato de Mataram",
+    "fr": "Sultanat de Mataram"
+   },
+   "color": "#6a9a9a",
+   "from": 1588,
+   "to": 1743,
+   "file": "data/empires/sultanatet-mataram.json",
+   "polities": [
+    {
+     "id": "sultanatet-mataram",
+     "name": {
+      "sv": "Sultanatet Mataram",
+      "en": "Mataram Sultanate",
+      "de": "Sultanat Mataram",
+      "es": "Sultanato de Mataram",
+      "fr": "Sultanat de Mataram"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar sultanatet 1588–1743, med en lucka 1677–1682; Wikidata anger 1586–1755.",
+     "en": "The border is Cliopatria’s estimate. The map shows the sultanate for 1588–1743, with a gap in 1677–1682; Wikidata gives 1586–1755.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Sultanat 1588–1743, mit einer Lücke 1677–1682; Wikidata nennt 1586–1755.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el sultanato en 1588–1743, con un vacío en 1677–1682; Wikidata indica 1586–1755.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le sultanat en 1588–1743, avec une lacune en 1677–1682 ; Wikidata indique 1586–1755."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-mataram-sultanate"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "yarubidynastin",
+   "name": {
+    "sv": "Yarubidynastin",
+    "en": "Yaruba dynasty",
+    "de": "Yaruba-Dynastie",
+    "es": "Dinastía Yaruba",
+    "fr": "Dynastie Ya’ariba"
+   },
+   "color": "#9a7a5a",
+   "from": 1626,
+   "to": 1743,
+   "file": "data/empires/yarubidynastin.json",
+   "polities": [
+    {
+     "id": "yarubidynastin",
+     "name": {
+      "sv": "Yarubidynastin",
+      "en": "Yaruba dynasty",
+      "de": "Yaruba-Dynastie",
+      "es": "Dinastía Yaruba",
+      "fr": "Dynastie Ya’ariba"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar dynastin 1626–1743; Wikidata anger att den styrde Oman 1624–1742 (beskrivning) och upplöstes 1742. Namnet följer Wikidatas engelska etikett, ”Yaruba dynasty”, medan Cliopatria skriver ”Yarubid dynasty”.",
+     "en": "The border is Cliopatria’s estimate. The map shows the dynasty for 1626–1743; Wikidata says it ruled Oman in 1624–1742 (description) and was dissolved in 1742. The name follows Wikidata’s English label, “Yaruba dynasty”, whereas Cliopatria writes “Yarubid dynasty”.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Dynastie 1626–1743; Wikidata sagt, sie habe Oman 1624–1742 beherrscht (Beschreibung) und sei 1742 aufgelöst worden. Der Name folgt der englischen Bezeichnung bei Wikidata, „Yaruba dynasty“, während Cliopatria „Yarubid dynasty“ schreibt.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía en 1626–1743; Wikidata dice que gobernó Omán en 1624–1742 (descripción) y se disolvió en 1742. El nombre sigue la etiqueta inglesa de Wikidata, «Yaruba dynasty», mientras que Cliopatria escribe «Yarubid dynasty».",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie en 1626–1743 ; Wikidata dit qu’elle a gouverné Oman en 1624–1742 (description) et a été dissoute en 1742. Le nom suit le libellé anglais de Wikidata, « Yaruba dynasty », alors que Cliopatria écrit « Yarubid dynasty »."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-yaruba-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sultanatet-jambi",
+   "name": {
+    "sv": "Sultanatet Jambi",
+    "en": "Jambi Sultanate",
+    "de": "Sultanat von Jambi",
+    "es": "Sultanato de Jambi",
+    "fr": "Sultanat de Jambi"
+   },
+   "color": "#7a9a6a",
+   "from": 1670,
+   "to": 1904,
+   "file": "data/empires/sultanatet-jambi.json",
+   "polities": [
+    {
+     "id": "sultanatet-jambi",
+     "name": {
+      "sv": "Sultanatet Jambi",
+      "en": "Jambi Sultanate",
+      "de": "Sultanat von Jambi",
+      "es": "Sultanato de Jambi",
+      "fr": "Sultanat de Jambi"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar sultanatet 1670–1904; Wikidata anger 1615–1904, så kartan börjar 55 år efter Wikidatas start.",
+     "en": "The border is Cliopatria’s estimate. The map shows the sultanate for 1670–1904; Wikidata gives 1615–1904, so the map begins 55 years after Wikidata’s start.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Sultanat 1670–1904; Wikidata nennt 1615–1904, die Karte beginnt also 55 Jahre nach dem Beginn bei Wikidata.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el sultanato en 1670–1904; Wikidata indica 1615–1904, por lo que el mapa empieza 55 años después del inicio según Wikidata.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le sultanat en 1670–1904 ; Wikidata indique 1615–1904, la carte commence donc 55 ans après le début selon Wikidata."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-jambi-sultanate"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sultanatet-maguindanao",
+   "name": {
+    "sv": "Sultanatet Maguindanao",
+    "en": "Sultanate of Maguindanao",
+    "de": "Sultanat von Maguindanao",
+    "es": "Sultanato de Maguindánao",
+    "fr": "Sultanat de Maguindanao"
+   },
+   "color": "#a06a8a",
+   "from": 1521,
+   "to": 1852,
+   "file": "data/empires/sultanatet-maguindanao.json",
+   "polities": [
+    {
+     "id": "sultanatet-maguindanao",
+     "name": {
+      "sv": "Sultanatet Maguindanao",
+      "en": "Sultanate of Maguindanao",
+      "de": "Sultanat von Maguindanao",
+      "es": "Sultanato de Maguindánao",
+      "fr": "Sultanat de Maguindanao"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar sultanatet 1521–1852, men från 1612 är ytan bara en liten fläck (cirka 400 km²), vilket är kartdatans modellering och inte sultanatets verkliga storlek. Wikidata anger 1515–1889 (och ett andra slutår, 1926).",
+     "en": "The border is Cliopatria’s estimate. The map shows the sultanate for 1521–1852, but from 1612 the area is only a small spot (about 400 km²), which is the map data’s modelling and not the sultanate’s real size. Wikidata gives 1515–1889 (and a second end year, 1926).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Sultanat 1521–1852, aber ab 1612 ist die Fläche nur ein kleiner Fleck (etwa 400 km²), was die Modellierung der Kartendaten und nicht die wirkliche Größe des Sultanats ist. Wikidata nennt 1515–1889 (und ein zweites Endjahr, 1926).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el sultanato en 1521–1852, pero desde 1612 la superficie es solo una pequeña mancha (unos 400 km²), que es el modelado de los datos del mapa y no el tamaño real del sultanato. Wikidata indica 1515–1889 (y un segundo año final, 1926).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le sultanat en 1521–1852, mais à partir de 1612 la surface n’est qu’une petite tache (environ 400 km²), ce qui est la modélisation des données de la carte et non la taille réelle du sultanat. Wikidata indique 1515–1889 (et une seconde année de fin, 1926)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-maguindanao-sultanate"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "thonburi",
+   "name": {
+    "sv": "Kungariket Thonburi",
+    "en": "Thonburi Kingdom",
+    "de": "Königreich Thonburi",
+    "es": "Reino de Thonburi",
+    "fr": "Royaume de Thonburi"
+   },
+   "color": "#6a8aa0",
+   "from": 1769,
+   "to": 1782,
+   "file": "data/empires/thonburi.json",
+   "polities": [
+    {
+     "id": "thonburi",
+     "name": {
+      "sv": "Kungariket Thonburi",
+      "en": "Thonburi Kingdom",
+      "de": "Königreich Thonburi",
+      "es": "Reino de Thonburi",
+      "fr": "Royaume de Thonburi"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning med en enda yta (cirka 360 000 km²). Kartan visar riket 1769–1782; Wikidata anger 1768–1782.",
+     "en": "The border is Cliopatria’s estimate with a single area (about 360,000 km²). The map shows the kingdom for 1769–1782; Wikidata gives 1768–1782.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria mit einer einzigen Fläche (etwa 360 000 km²). Die Karte zeigt das Reich 1769–1782; Wikidata nennt 1768–1782.",
+     "es": "La frontera es una estimación de Cliopatria con una sola superficie (unos 360 000 km²). El mapa muestra el reino en 1769–1782; Wikidata indica 1768–1782.",
+     "fr": "La frontière est une estimation de Cliopatria avec une seule surface (environ 360 000 km²). La carte montre le royaume en 1769–1782 ; Wikidata indique 1768–1782."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-thonburi-kingdom"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
    "id": "wattasiddynastin",
    "name": {
     "sv": "Wattasiddynastin",

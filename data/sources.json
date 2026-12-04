@@ -6073,6 +6073,15 @@
     {"id": "wd-kingdom-of-mysore", "title": "Kingdom of Mysore (Q266923) – Wikidata", "url": "https://www.wikidata.org/wiki/Q266923", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-hotak-dynasty", "title": "Hotak dynasty (Q627449) – Wikidata", "url": "https://www.wikidata.org/wiki/Q627449", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-trinh-lords", "title": "Trịnh lords (Q2267508) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2267508", "license": "CC0", "checked": "2026-12-04"},
-    {"id": "wd-nguyen-lords", "title": "Nguyễn lords (Q2301908) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2301908", "license": "CC0", "checked": "2026-12-04"}
+    {"id": "wd-nguyen-lords", "title": "Nguyễn lords (Q2301908) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2301908", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-ahmadnagar-sultanate", "title": "Ahmadnagar Sultanate (Q400998) – Wikidata", "url": "https://www.wikidata.org/wiki/Q400998", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-bidar-sultanate", "title": "Bidar Sultanate (Q669317) – Wikidata", "url": "https://www.wikidata.org/wiki/Q669317", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-berar-sultanate", "title": "Berar Sultanate (Q818666) – Wikidata", "url": "https://www.wikidata.org/wiki/Q818666", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-madurai-nayak-dynasty", "title": "Madurai Nayak dynasty (Q1530838) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1530838", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-mataram-sultanate", "title": "Mataram Sultanate (Q402145) – Wikidata", "url": "https://www.wikidata.org/wiki/Q402145", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-yaruba-dynasty", "title": "Yaruba dynasty (Q1752110) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1752110", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-jambi-sultanate", "title": "Jambi Sultanate (Q1679856) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1679856", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-maguindanao-sultanate", "title": "Sultanate of Maguindanao (Q248572) – Wikidata", "url": "https://www.wikidata.org/wiki/Q248572", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-thonburi-kingdom", "title": "Thonburi Kingdom (Q1115291) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1115291", "license": "CC0", "checked": "2026-12-04"}
   ]
 }
