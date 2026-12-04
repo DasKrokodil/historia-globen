@@ -2742,11 +2742,12 @@ GROUPS = {
         ('Unified Silla', 'enade-silla', 'Enade Silla', '#4a8aa0', {'en': 'Unified Silla', 'wikidata': 'Q715257'}),
     ]),
     # Medeltidens luckor, steg 3 omgång 4 (#645, 2026-12-04): de största luckorna 500–1500 med provår vart 25:e år, som i omgång 1–3.
-    # Cliopatrias Wikidata-id är staten eller dynastin för alla elva (Special:EntityData 2026-12-04). Pandya Dynasty (592–921) och
-    # Pandya Empire (1216–1325) har samma id (Q844910) och är en del. Svenska namn är Wikidatas svenska etiketter (Pandyas, Pallava,
+    # Cliopatrias Wikidata-id är staten eller dynastin för alla tio (Special:EntityData 2026-12-04). Pallava (Late Pallava Empire,
+    # Q466803) tas i #646 omgång 4 (antikens luckor) och är därför inte med här. Pandya Dynasty (592–921) och
+    # Pandya Empire (1216–1325) har samma id (Q844910) och är en del. Svenska namn är Wikidatas svenska etiketter (Pandyas,
     # Hoysala, Ghassaniderna, Kartiderna, Hertigdömet Bretagne med versal); Kungariket Ava, Kashmirsultanatet, Chandelariket,
     # Gahadavaladynastin och Maukharidynastin saknar svensk etikett och svensk artikel (sitelinks), så namnet är engelska Wikipedias
-    # eller Cliopatrias namn med typordet översatt, som Khaldjidynastin (docs/ordlista-oversattning.md 9.11). Väntar eller fälls:
+    # eller Cliopatrias namn med typordet översatt, som Khaldjidynastin (docs/ordlista-oversattning.md 9.12). Väntar eller fälls:
     # Harsha's Empire (id:t Q216895 är kejsaren Harsha, en människa), Bavarians (Q13048507 är folket), Shirvan (Q638064 är regionen),
     # Mahdids (Wikidata 1159–1174, Cliopatria 1169–1506), Aquitaine (Q1179 är regionen), Magyars (folket), Barghawata Conference
     # (id:t är staden Casablanca), Water Chenla (samma id som Chenla, som vi har) och delarna av (Five Dynasties and Ten Kingdoms):
@@ -2775,9 +2776,6 @@ GROUPS = {
     ]),
     'kartiderna': ('Kartiderna', 'Kartids', [
         ('Kartids', 'kartiderna', 'Kartiderna', '#7a5a8a', {'en': 'Kartids', 'wikidata': 'Q1734616'}),
-    ]),
-    'pallava': ('Pallava', 'Pallava dynasty', [
-        ('Late Pallava Empire', 'pallava', 'Pallava', '#5a7a9a', {'en': 'Pallava dynasty', 'wikidata': 'Q466803'}),
     ]),
     'hoysala': ('Hoysala', 'Hoysala Empire', [
         ('Hoysala Kingdom', 'hoysala', 'Hoysala', '#8a9a5a', {'en': 'Hoysala Empire', 'wikidata': 'Q466581'}),

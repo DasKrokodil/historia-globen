@@ -59249,51 +59249,6 @@
    }
   },
   {
-   "id": "pallava",
-   "name": {
-    "sv": "Pallava",
-    "en": "Pallava dynasty",
-    "de": "Pallava",
-    "es": "Dinastía Pallava",
-    "fr": "Dynastie Pallava"
-   },
-   "color": "#5a7a9a",
-   "from": 283,
-   "to": 805,
-   "file": "data/empires/pallava.json",
-   "polities": [
-    {
-     "id": "pallava",
-     "name": {
-      "sv": "Pallava",
-      "en": "Pallava dynasty",
-      "de": "Pallava",
-      "es": "Dinastía Pallava",
-      "fr": "Dynastie Pallava"
-     },
-     "sources": [
-      "cliopatria"
-     ],
-     "review": "source-checked"
-    }
-   ],
-   "facts": {
-    "mapNote": {
-     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Pallava 283–805, med en yta mellan cirka 24 000 och 305 000 km² (den största 306–352). Wikidata och engelska Wikipedia anger 275–897. Enligt engelska Wikipedia var huvudstaden Kanchipuram, och pallavas blev en stormakt i södra Indien under Mahendravarman I (600–630) och Narasimhavarman I (630–668); de besegrades av cholahärskaren Aditya I på 800-talet. Cliopatria (posten Late Pallava Empire) visar inte åren 806–897.",
-     "en": "The border is Cliopatria’s estimate. The map shows the Pallava dynasty for 283–805, with an area between about 24,000 and 305,000 km² (the largest in 306–352). Wikidata and English Wikipedia give 275–897. According to English Wikipedia the capital was Kanchipuram, and the Pallavas became a major power in southern India under Mahendravarman I (600–630) and Narasimhavarman I (630–668); they were defeated by the Chola ruler Aditya I in the 9th century. Cliopatria (the entry Late Pallava Empire) does not show the years 806–897.",
-     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Pallava 283–805, mit einer Fläche zwischen etwa 24.000 und 305.000 km² (am größten 306–352). Wikidata und die englische Wikipedia nennen 275–897. Laut der englischen Wikipedia war die Hauptstadt Kanchipuram, und die Pallava wurden unter Mahendravarman I. (600–630) und Narasimhavarman I. (630–668) eine Großmacht in Südindien; sie wurden im 9. Jahrhundert vom Chola-Herrscher Aditya I. besiegt. Cliopatria (der Eintrag Late Pallava Empire) zeigt die Jahre 806–897 nicht.",
-     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía Pallava en 283–805, con una superficie de entre unos 24 000 y 305 000 km² (la mayor en 306–352). Wikidata y la Wikipedia en inglés indican 275–897. Según la Wikipedia en inglés, la capital era Kanchipuram, y los pallavas se convirtieron en una gran potencia del sur de la India con Mahendravarman I (600–630) y Narasimhavarman I (630–668); fueron derrotados por el gobernante chola Aditya I en el siglo IX. Cliopatria (la entrada Late Pallava Empire) no muestra los años 806–897.",
-     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie Pallava en 283–805, avec une surface comprise entre environ 24 000 et 305 000 km² (la plus grande en 306–352). Wikidata et Wikipédia en anglais indiquent 275–897. Selon Wikipédia en anglais, la capitale était Kanchipuram, et les Pallava devinrent une grande puissance du sud de l’Inde sous Mahendravarman Ier (600–630) et Narasimhavarman Ier (630–668) ; ils furent vaincus par le souverain chola Aditya Ier au IXe siècle. Cliopatria (l’entrée Late Pallava Empire) ne montre pas les années 806–897."
-    },
-    "sources": [
-     "cliopatria",
-     "wd-pallava-dynasty",
-     "wp-pallava-dynasty"
-    ],
-    "review": "source-checked"
-   }
-  },
-  {
    "id": "hoysala",
    "name": {
     "sv": "Hoysala",
