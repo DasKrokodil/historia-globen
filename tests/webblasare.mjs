@@ -1210,6 +1210,7 @@ async function run(browser, vp) {
 
   // #2770 (pilot ur #2158): en rad högst upp i rikeskortet hoppar till Dagens länder, som ligger flera skärmhöjder ner. Bara när riket har länder.
   await check('rikeskortet har en rad högst upp som hoppar till Dagens länder (#1448, #2770)', async () => {
+    try {
     const hashTo = async h => { await page.evaluate(x => { location.hash = x; }, h); await page.waitForSelector('#detail .detail-close', { state: 'visible', timeout: T.step }); };
     await hashTo('#y=1600&f=empire:osmanska-riket');
     await page.waitForSelector('#detail .empire-places', { state: 'attached', timeout: T.step });
@@ -1235,6 +1236,15 @@ async function run(browser, vp) {
     await page.waitForFunction(() => /Khmer/i.test(document.querySelector('#detail h3')?.textContent ?? ''), null, { timeout: T.step });
     if (await page.locator('#detail [data-jump-places]').count()) throw new Error('ett rike utan länder har en hopprad');
     return `${label}: avsnittet från ${topBefore} px till ${topAfter} px; Khmerriket utan rad`;
+    } finally {
+      // #2788: rikeskortet och rikesfokuset (f=empire:khmerriket) får inte stå kvar efter kontrollen. Stängs bara kortet ligger fokuset
+      // kvar i adressen och begränsar tidslinjen: nästa kontroll (#1304) hittade inte filterknapparna och hoppet till 1986 i #554
+      // landade på 1867. Nollställ därför adressen och vänta tills kortet är borta, också när kontrollen faller.
+      await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); }).catch(() => {});
+      await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step }).catch(() => {});
+      await page.evaluate(() => { location.hash = '#y=1325'; }).catch(() => {});
+      await page.waitForFunction(() => !/[&#]f=/.test(location.hash), null, { timeout: T.step }).catch(() => {});
+    }
   });
 
   // #2158 (beslut 2026-12-03): före 10 000 f.Kr. är fönstret tusentals år och "Strax" kan läsas som samtidigt. Då står talet i rubriken.
@@ -2035,7 +2045,7 @@ async function run(browser, vp) {
     const rows = await page.evaluate(() => [...document.querySelectorAll('#tour-list > li')].map(li => (
       li.querySelector('.tour-group-title') ? `#${li.querySelector('.tour-group-title').textContent.trim()}` : li.querySelector('.tour-pick')?.dataset.tour)));
     // Turerna ligger under rubriker (#1573): Källkritik, Krig, Samtidigt i världen och Hur föll det?, en tät rad per tur
-    const want = ['#Källkritik', 'hur-vet-vi-det-har', 'det-har-har-du-hort', 'vad-vet-vi-egentligen', '#Krig', 'andra-varldskriget', 'forsta-varldskriget',
+    const want = ['#Källkritik', 'hur-vet-vi-det-har', 'det-har-har-du-hort', 'historiebruk-1911-1938', 'vad-vet-vi-egentligen', '#Krig', 'andra-varldskriget', 'forintelsen', 'forsta-varldskriget',
       '#Samtidigt i världen', 'tre-platser-1325', 'vikingatiden-och-varlden', '#Hur föll det?', 'vastroms-fall', 'hanrikets-fall', 'songhairikets-fall'];
     if (rows.join() !== want.join()) throw new Error(`Turer-menyn har fel rubriker eller ordning: ${rows.join(', ')}`);
     if (await page.locator('#tour-list > li[role="presentation"]').count() !== 4) throw new Error('rubrikraderna ska vara role=presentation (fyra)');
@@ -3966,15 +3976,17 @@ async function run(browser, vp) {
         const spoken = await lp.evaluate(() => window.__hgSpeechTest.calls.spoken.at(-1));
         if (spoken?.lang !== locale || spoken?.voice !== locale) throw new Error(`${lang}: fel röst ${JSON.stringify(spoken)}`);
         if (!spoken.text.includes(title) || !spoken.text.includes(summary.slice(0, 24))) throw new Error(`${lang}: uppläst text saknar rubrik eller sammanfattning`);
-        if (await button.getAttribute('aria-pressed') !== 'true') throw new Error(`${lang}: knappen visar inte att uppläsning pågår`);
+        if (await button.getAttribute('data-speaking') !== 'true') throw new Error(`${lang}: knappen visar inte att uppläsning pågår`);
+        if (await button.getAttribute('aria-pressed') !== null) throw new Error(`${lang}: knappen har både växlande etikett och aria-pressed (dubbel signal)`);
+        if (/\.\./.test(spoken.text.replace(/\.\.\./g, ''))) throw new Error(`${lang}: uppläst text har dubbelpunkt: ${spoken.text.slice(0, 80)}`);
         await lp.evaluate(() => window.__hgSpeechTest.calls.lastUtterance.onerror({ error: 'synthesis-failed' }));
         const status = (await lp.textContent('#detail [data-read-aloud-status]')).trim();
         if (!status || /^detail\./.test(status)) throw new Error(`${lang}: talfelet förklaras inte med en översatt statusrad`);
         await button.focus();
         await lp.keyboard.press('Enter');
-        if (await button.getAttribute('aria-pressed') !== 'true') throw new Error(`${lang}: uppläsningen startade inte igen efter ett fel`);
+        if (await button.getAttribute('data-speaking') !== 'true') throw new Error(`${lang}: uppläsningen startade inte igen efter ett fel`);
         await lp.keyboard.press('Enter');
-        if (await button.getAttribute('aria-pressed') !== 'false') throw new Error(`${lang}: uppläsningen stoppades inte med tangentbordet`);
+        if (await button.getAttribute('data-speaking') !== 'false') throw new Error(`${lang}: uppläsningen stoppades inte med tangentbordet`);
         await lp.evaluate(() => {
           const test = window.__hgSpeechTest;
           test.voices.length = 0;
@@ -3990,7 +4002,7 @@ async function run(browser, vp) {
         await button.waitFor({ state: 'visible', timeout: T.step });
         await button.focus();
         await lp.keyboard.press('Enter');
-        if (await button.getAttribute('aria-pressed') !== 'true') throw new Error(`${lang}: uppläsningen startade inte inför stängning`);
+        if (await button.getAttribute('data-speaking') !== 'true') throw new Error(`${lang}: uppläsningen startade inte inför stängning`);
         const cancelledBeforeClose = await lp.evaluate(() => window.__hgSpeechTest.calls.cancelled);
         await lp.click('#detail [data-close]');
         await lp.waitForFunction(() => document.getElementById('detail').hidden, null, { timeout: T.step });
@@ -4758,6 +4770,40 @@ async function run(browser, vp) {
       return 'Besökaren ser laddningsstatusen tills Norge öppnas';
     } finally {
       release();
+      await tctx.close();
+    }
+  });
+
+  // #2781: en delad platslänk när platserna inte går att hämta: beskedet har Försök igen och Stäng, täcker inte stegknapparna i mobil och
+  // försök igen öppnar platsen när nätet är tillbaka.
+  await check('Platsladdningsfel: beskedet har Försök igen och Stäng (44 px), ligger över tidsraden i mobil och försöket öppnar platsen (#2781)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    let fail = true;
+    try {
+      await tp.route('**/data/platser.json*', route => fail ? route.abort('failed') : route.continue());
+      tp.on('console', msg => {
+        const url = msg.location().url;
+        if (msg.type() === 'error' && !isFont(url) && !url.includes('/data/platser.json')) errs.push(msg.text());
+      });
+      await tp.goto(`${BASE}?ny=platsfel2781#y=1600&f=place:egypten`, { waitUntil: 'domcontentloaded' });
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const notice = tp.locator('#focus-notice');
+      await notice.waitFor({ state: 'visible', timeout: T.step });
+      const buttons = notice.locator('button');
+      if (await buttons.count() !== 2) throw new Error(`beskedet ska ha Försök igen och Stäng, har ${await buttons.count()} knappar`);
+      for (const b of await buttons.all()) {
+        const box = await b.boundingBox();
+        if (!box || box.height < 44) throw new Error(`knappen "${await b.textContent()}" är ${box?.height}px hög, minst 44 krävs`);
+      }
+      const box = await notice.boundingBox(), step = await tp.locator('.timebar .step').first().boundingBox();
+      if (tp.viewportSize().width <= 760 && step && box.y + box.height > step.y) throw new Error('beskedet täcker stegknapparna');
+      fail = false;
+      await buttons.first().click();
+      await tp.locator('#focus-bar').waitFor({ state: 'visible', timeout: T.step });
+      if (await notice.isVisible()) throw new Error('beskedet ligger kvar efter Försök igen');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'Försök igen öppnar Egypten; beskedet ligger över tidsraden';
+    } finally {
       await tctx.close();
     }
   });
