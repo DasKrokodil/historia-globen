@@ -2255,7 +2255,8 @@ GROUPS = {
     # INFLUENCE_NAMES; Wikidata saknar svensk etikett). Cliopatrias Wikidata-id för Kingdom of Numidia (Q156173) är kungen Jugurtha, så id:t
     # är Wikipedias post för kungariket (Q102679). Mykensk kultur är ett kulturområde (areaKind sätts för hand). Greek City-States (id:t
     # är begreppet polis), Xionites, Sabaeans, Minaeans och Nabataeans (id:na är folkgrupper), Gothia (förgreningssida) och Minyue (Wikidata
-    # saknar svensk och spansk etikett) väntar.
+    # saknar svensk och spansk etikett) väntar. (Greek City-States, Sabaeans, Nabataeans och Minyue togs i omgång 2, Minaeans som Ma'in i
+    # omgång 3.)
     'akkadiska-riket': ('Akkadiska riket', 'Akkadian Empire', [
         ('Akkadian Empire', 'akkadiska-riket', 'Akkadiska riket', '#b08a4a', {'en': 'Akkadian Empire', 'wikidata': 'Q4461035'}),
     ]),
@@ -2335,7 +2336,9 @@ GROUPS = {
     # (Wikidatas slutår), inte Cliopatrias senare poster med samma namn 208–203 f.Kr. (Phoenician Empire) är en sammanslagning med bara delen
     # Phoenicia, som tas. Xionites och Wusun (folk, utan svensk etikett), Early Pandyas, Early Cholas och Early Cheras (ingen svensk
     # etikett), Eastern Kushans och Southern Xiongnu (fortsättningar på befintliga riken), Cao Cao (id:t är personen), Greek Dark Ages
-    # (en period) och Gutian Dynasty (id:t är en lista) väntar.
+    # (en period) och Gutian Dynasty (id:t är en lista) väntar. Zheng (Q197598, Wikidata 806–375 f.Kr.) är en kandidat till nästa omgång
+    # (rymdes inte i omgången); Gojoseon (Q28405, Cliopatria 197–92 f.Kr., Wikidata 2333–108 f.Kr.) väntar på ett beslut om hur den
+    # omstridda början ska visas.
     'main': ("Ma'in", "Ma'in", [
         ('Minaeans', 'main', "Ma'in", '#a07a4a', {'en': "Ma'in", 'wikidata': 'Q1177379'}),
     ]),
@@ -2360,8 +2363,8 @@ GROUPS = {
     'osrhoeniska-riket': ('Osrhoëniska riket', 'Osroene', [
         ('Kingdom of Osroene', 'osrhoeniska-riket', 'Osrhoëniska riket', '#6a9a7a', {'en': 'Osroene', 'wikidata': 'Q237234'}),
     ]),
-    'staten-han': ('Staten Han', 'Han (state)', [
-        ('Han', 'staten-han', 'Staten Han', '#a0605a', {'en': 'Han (state)', 'wikidata': 'Q1574130', 'years': (-500, -229)}),
+    'staten-han': ('Staten Han', 'Han (Warring States)', [
+        ('Han', 'staten-han', 'Staten Han', '#a0605a', {'en': 'Han (Warring States)', 'wikidata': 'Q1574130', 'years': (-500, -229)}),
     ]),
     'senare-liang': ('Senare Liang', 'Later Liang', [
         ('Later Liang', 'senare-liang', 'Senare Liang', '#8a8a5a', {'en': 'Later Liang', 'wikidata': 'Q2314869'}),
@@ -4017,6 +4020,7 @@ MAKE_VALID.update(('nedre-egypten', 'tidig-dynastisk-tid'))  # spik med noll bre
 OVERRIDES['sumer'] = (0.05, 0.02, 0.02)  # perioden 2100–2001 f.Kr. blev för stor över havet vid toleransen 0,2 (omgång 15, #1331)
 DECIMALS['sumer'] = 2
 MAKE_VALID.add('grekiska-stadsstater')  # 32 perioder med självskärande ringar efter förenklingen (antiken omgång 2, #646)
+MAKE_VALID.add('staten-han')  # tre perioder 337–231 f.Kr. med självskärande ringar efter förenklingen (antiken omgång 3, #646)
 MAKE_VALID.add('staten-zhao')  # två perioder blir ogiltiga vid avrundningen till 0,1 grad (omgång 14, #1331)
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
 # små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,
