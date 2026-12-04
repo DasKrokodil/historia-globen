@@ -10341,6 +10341,35 @@ async function run(browser, vp) {
     return `${before} → ${await year()}`;
   });
 
+  await check('tidslinjen går att flytta: ett tryck var som helst på reglaget hoppar till året, också över märkena och tipset', async () => {
+    // Märkena (tff, tdot, tspan) och engångstipset ligger över reglagets höjd; ett tryck på dem fastnade förut utan att hoppa. Tryck på
+    // 25 platser längs reglaget, på växlande höjd och i växlande ordning (ett uteblivet hopp lämnar förra årtalet kvar, som då bryter
+    // ordningen), och kräv att året följer platsen.
+    const box = await page.locator('#track').boundingBox();
+    if (!box) throw new Error('#track syns inte');
+    const N = 25, heights = [0.12, 0.3, 0.5, 0.7, 0.9], order = [];
+    for (let i = 0; i < N; i++) order.push(i % 2 ? N - 1 - (i >> 1) : i >> 1);
+    const years = new Array(N).fill(null), failed = []; let skipped = 0;
+    for (const [k, i] of order.entries()) {
+      const f = 0.02 + 0.96 * i / (N - 1), h = heights[k % heights.length];
+      Object.assign(box, await page.locator('#track').boundingBox()); // raden under reglaget kan ändra höjd mellan trycken
+      const before = await page.getAttribute('#track', 'aria-valuenow');
+      const hit = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e ? (e.id || String(e.className) || e.tagName) : null; }, [box.x + box.width * f, box.y + box.height * h]);
+      if (hit === 'timebar') { skipped++; continue; } // raden bakom reglaget, inte reglaget
+      await page.mouse.click(box.x + box.width * f, box.y + box.height * h);
+      await page.waitForFunction(v => document.getElementById('track').getAttribute('aria-valuenow') !== v, before, { timeout: 800 }).catch(() => {}); // året skrivs om vid nästa bildruta
+      const after = await page.getAttribute('#track', 'aria-valuenow');
+      years[i] = Number(after);
+      if (after === before) failed.push(`${Math.round(f * 100)} % (höjd ${Math.round(h * 100)} %, träffade ${hit})`);
+    }
+    const got = years.filter(y => y != null), unsorted = got.findIndex((y, i) => i > 0 && y < got[i - 1]);
+    if (failed.length || unsorted >= 0 || skipped > 6) {
+      const el = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e ? (e.id || e.className || e.tagName) : null; }, [box.x + box.width * 0.5, box.y + 2]);
+      throw new Error(`trycken som inte hoppade: ${failed.join(', ') || 'inga'}; årtalen i ordning längs reglaget: ${years.join(', ')}; punkter utanför reglaget: ${skipped}; översta elementet vid reglagets kant: ${el}`);
+    }
+    return `${N - skipped} tryck på växlande höjd hoppade alla till året (${got[0]} → ${got[got.length - 1]})`;
+  });
+
   await check('årshopp vrider bara globen vid behov', async () => {
     const globe = page.locator('#globe-canvas');
     // Begränsa provet till krig så att en långvarig plats vid polcirkeln inte blir årets första rad.
