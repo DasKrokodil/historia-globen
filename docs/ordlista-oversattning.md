@@ -326,6 +326,16 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Staten Zhao | Zhao (state) | Staat Zhao | Estado de Zhao | État de Zhao | 2026-12-04: Cliopatria/WD Q197430; granskade av sprak-xx |
 | Egyptens tjugoandra dynasti | Twenty-second Dynasty of Egypt | 22. Dynastie Ägyptens | Dinastía XXII de Egipto | XXIIe dynastie égyptienne | 2026-12-04: Cliopatria/WD Q737629; granskade av sprak-xx |
 | Odrysiska riket | Odrysian Kingdom | Odrysenreich | Reino de los odrisios | Royaume des Odryses | 2026-12-04: Cliopatria/WD Q870517; granskade av sprak-xx |
+| Akkadiska riket | Akkadian Empire | Reich von Akkad | Imperio acadio | Empire akkadien | 2026-12-04: Cliopatria/WD Q4461035 (#646) |
+| Indo-grekiska riken | Indo-Greek Kingdoms | Indo-Griechisches Königreich | Reino indogriego | Royaumes indo-grecs | 2026-12-04: Cliopatria/WD Q215643; plural som WD-etiketterna (#646) |
+| Kidariterna | Kidarites | Kidariten | Reino kidarita | Royaume kidarite | 2026-12-04: Cliopatria/WD Q26996; sv som i INFLUENCE_NAMES (WD saknar sv), es efter eswiki (#646) |
+| Nanyue | Nanyue | Nan-Yue | Nanyue | Nanyue | 2026-12-04: Cliopatria/WD Q827040 (#646) |
+| Numidien | Kingdom of Numidia | Numidien | Numidia | Numidie | 2026-12-04: Cliopatria/WD Q102679; Cliopatrias id Q156173 är kungen Jugurtha (#646) |
+| Kaukasiska Albanien | Caucasian Albania | Kaukasisches Albanien | Albania caucásica | Albanie du Caucase | 2026-12-04: Cliopatria/WD Q177076; de efter dewiki (alternativt namn i artikeln Albania; etiketten "Albania" är tvetydig mot landet) (#646) |
+| Atropatene | Atropatene | Atropatene | Atropatene | Atropatène | 2026-12-04: Cliopatria/WD Q260437 (#646) |
+| Mykenska kulturen | Mycenaean Greece | Mykenische Kultur | Civilización micénica | Civilisation mycénienne | 2026-12-04: Cliopatria/WD Q181264 (#646) |
+| Urartu | Urartu | Urartäisches Reich | Urartu | Royaume d’Ourartou | 2026-12-04: Cliopatria/WD Q185068 (#646) |
+| Kungadömet Iberien | Kingdom of Iberia | Iberien (Kaukasien) | Reino de Iberia | Royaume d’Ibérie | 2026-12-04: Cliopatria/WD Q19083; de efter dewiki (etiketten "Iberien" är tvetydig) (#646) |
 | Oghuzer | Oghuz Turks | Oghusen | Oguz | Oghouzes | 2026-12-04: Cliopatria/WD Q494462; granskade av sprak-xx |
 | Buyider | Buyid dynasty | Buyiden | Dinastía búyida | Bouyides | 2026-12-04: Cliopatria/WD Q273874; granskade av sprak-xx |
 | Heianperiodens Japan | Heian Japan | Japan in der Heian-Zeit | Japón en el período Heian | Japon de l’époque de Heian | 2026-12-04: Cliopatria/WD Q193292; granskade av sprak-xx |

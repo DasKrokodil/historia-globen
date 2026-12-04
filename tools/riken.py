@@ -2251,6 +2251,41 @@ GROUPS = {
     'kungariket-neapel': ('Kungariket Neapel', 'Kingdom of Naples', [
         ('Kingdom of Naples', 'kungariket-neapel', 'Kungariket Neapel', '#c0705a', {'en': 'Kingdom of Naples', 'wikidata': 'Q173065'}),
     ]),
+    # Antiken omgång 1 (#646): störst lucka före 500 enligt tools/tackning_riken.py. Namnen är Wikidatas etiketter (Kidariterna som i
+    # INFLUENCE_NAMES; Wikidata saknar svensk etikett). Cliopatrias Wikidata-id för Kingdom of Numidia (Q156173) är kungen Jugurtha, så id:t
+    # är Wikipedias post för kungariket (Q102679). Mykensk kultur är ett kulturområde (areaKind sätts för hand). Greek City-States (id:t
+    # är begreppet polis), Xionites, Sabaeans, Minaeans och Nabataeans (id:na är folkgrupper), Gothia (förgreningssida) och Minyue (Wikidata
+    # saknar svensk och spansk etikett) väntar.
+    'akkadiska-riket': ('Akkadiska riket', 'Akkadian Empire', [
+        ('Akkadian Empire', 'akkadiska-riket', 'Akkadiska riket', '#b08a4a', {'en': 'Akkadian Empire', 'wikidata': 'Q4461035'}),
+    ]),
+    'indo-grekiska-riken': ('Indo-grekiska riken', 'Indo-Greek Kingdoms', [
+        ('Indo-Greeks', 'indo-grekiska-riken', 'Indo-grekiska riken', '#5a7ab0', {'en': 'Indo-Greek Kingdoms', 'wikidata': 'Q215643'}),
+    ]),
+    'kidariterna': ('Kidariterna', 'Kidarites', [
+        ('Kidarites', 'kidariterna', 'Kidariterna', '#9a5a8a', {'en': 'Kidarites', 'wikidata': 'Q26996'}),
+    ]),
+    'nanyue': ('Nanyue', 'Nanyue', [
+        ('Nanyue', 'nanyue', 'Nanyue', '#4a9a6a', {'en': 'Nanyue', 'wikidata': 'Q827040'}),
+    ]),
+    'numidien': ('Numidien', 'Kingdom of Numidia', [
+        ('Kingdom of Numidia', 'numidien', 'Numidien', '#b07a5a', {'en': 'Kingdom of Numidia', 'wikidata': 'Q102679'}),
+    ]),
+    'kaukasiska-albanien': ('Kaukasiska Albanien', 'Caucasian Albania', [
+        ('Caucasian Albania', 'kaukasiska-albanien', 'Kaukasiska Albanien', '#7a9ab0', {'en': 'Caucasian Albania', 'wikidata': 'Q177076'}),
+    ]),
+    'atropatene': ('Atropatene', 'Atropatene', [
+        ('Atropatene', 'atropatene', 'Atropatene', '#a06a5a', {'en': 'Atropatene', 'wikidata': 'Q260437'}),
+    ]),
+    'mykenska-kulturen': ('Mykenska kulturen', 'Mycenaean Greece', [
+        ('Mycenaean Greece', 'mykenska-kulturen', 'Mykenska kulturen', '#c09a6a', {'en': 'Mycenaean Greece', 'wikidata': 'Q181264'}),
+    ]),
+    'urartu': ('Urartu', 'Urartu', [
+        ('Kingdom of Urartu', 'urartu', 'Urartu', '#8a7a4a', {'en': 'Urartu', 'wikidata': 'Q185068'}),
+    ]),
+    'kungadomet-iberien': ('Kungadömet Iberien', 'Kingdom of Iberia', [
+        ('Caucasian Iberia', 'kungadomet-iberien', 'Kungadömet Iberien', '#6a8a5a', {'en': 'Kingdom of Iberia', 'wikidata': 'Q19083'}),
+    ]),
     # Omgång 15 (#1331): de svagaste nivåerna 3400–1600 f.Kr. (Sumer, Induskulturen, Hyksos, Egyptens mellanperiod, Sjölandsdynastin).
     # Cliopatrias Wikidata-id för Sumerian City-States (Q2345840) är en historieartikel, så id:t är Wikipedias post för Sumer.
     'sumer': ('Sumer', 'Sumer', [
