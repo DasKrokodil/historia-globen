@@ -92,18 +92,21 @@ export function freeArea(view, rects, shape = null) {
   // kan också få en smal remsa vid sidan av rutan, som är störst i skala men för liten för vyn, fast en bred yta under rutan rymmer den.
   // Ryms den inte med något sätt är det den giriga ytan som gäller (och reserven Platt vy, controllers/region.js).
   if (!shape) return greedy;
-  let found = null, foundScore = -1;
+  let found = null, foundScore = -1, best = null, bestScore = -1;
   const walk = (area, i) => {
     while (i < rects.length && outside(area, rects[i])) i++;
     if (i >= rects.length) {
-      const b = box(area);
-      if (hasRoom(b) && score(b.w, b.h) > foundScore) { found = b; foundScore = score(b.w, b.h); }
+      const b = box(area), sc = score(b.w, b.h);
+      if (hasRoom(b) && sc > foundScore) { found = b; foundScore = sc; }
+      if (sc > bestScore) { best = b; bestScore = sc; }
       return;
     }
     for (const c of cutsOf(area, rects[i])) walk(c.next, i + 1);
   };
   walk({ x0: 0, y0: 0, x1: view.w, y1: view.h }, 0);
-  return found ?? greedy;
+  // Ryms vyn inte med något sätt (ett halvt ark över en liten skärm) är den yta som ger platsen störst skala bättre än den giriga remsan,
+  // som kan bli några pixlar bred och ligga under zoomknapparna (Sverige i mobil med utfällt ark, #2781)
+  return found ?? best ?? greedy;
 }
 
 // ---- Regionvy steg 2 (#1644): globen flyger in för stora platser -------------------------------------------------------------
