@@ -2255,7 +2255,8 @@ GROUPS = {
     # INFLUENCE_NAMES; Wikidata saknar svensk etikett). Cliopatrias Wikidata-id för Kingdom of Numidia (Q156173) är kungen Jugurtha, så id:t
     # är Wikipedias post för kungariket (Q102679). Mykensk kultur är ett kulturområde (areaKind sätts för hand). Greek City-States (id:t
     # är begreppet polis), Xionites, Sabaeans, Minaeans och Nabataeans (id:na är folkgrupper), Gothia (förgreningssida) och Minyue (Wikidata
-    # saknar svensk och spansk etikett) väntar.
+    # saknar svensk och spansk etikett) väntar. (Greek City-States, Sabaeans, Nabataeans och Minyue togs i omgång 2, Minaeans som Ma'in i
+    # omgång 3.)
     'akkadiska-riket': ('Akkadiska riket', 'Akkadian Empire', [
         ('Akkadian Empire', 'akkadiska-riket', 'Akkadiska riket', '#b08a4a', {'en': 'Akkadian Empire', 'wikidata': 'Q4461035'}),
     ]),
@@ -2326,6 +2327,50 @@ GROUPS = {
     ]),
     'olmeker': ('Olmeker', 'Olmecs', [
         ('Olmec Civilization', 'olmeker', 'Olmeker', '#9a8a5a', {'en': 'Olmecs', 'wikidata': 'Q135364'}),
+    ]),
+    # Antiken omgång 3 (#646): störst lucka före 500 enligt tools/tackning_riken.py. Namnen är Wikidatas svenska etiketter (Ma'in,
+    # Kadambariket, Norra Liang, Västra Qin, Senare Liang, Antigoniderna, Fenicien, Osrhoëniska riket); Kalabhradynastin (ingen svensk
+    # etikett) är en egen avledning som Khaldjidynastin, Staten Han (etiketten "Han") har typordet som Staten Lu, och Staten Wey (etiketten
+    # "Weiguo" skiljer den inte från Staten Wei) är en egen avledning med engelska Wikipedias stavning. Cliopatrias id för Han (Q1968654)
+    # är Beylik of Saruhan, så id:t här är Wikidatas post för den gamla staten (Q1574130, en del av Sanjin); Han tas bara till 230 f.Kr.
+    # (Wikidatas slutår), inte Cliopatrias senare poster med samma namn 208–203 f.Kr. (Phoenician Empire) är en sammanslagning med bara delen
+    # Phoenicia, som tas. Xionites och Wusun (folk, utan svensk etikett), Early Pandyas, Early Cholas och Early Cheras (ingen svensk
+    # etikett), Eastern Kushans och Southern Xiongnu (fortsättningar på befintliga riken), Cao Cao (id:t är personen), Greek Dark Ages
+    # (en period) och Gutian Dynasty (id:t är en lista) väntar. Zheng (Q197598, Wikidata 806–375 f.Kr.) är en kandidat till nästa omgång
+    # (rymdes inte i omgången); Gojoseon (Q28405, Cliopatria 197–92 f.Kr., Wikidata 2333–108 f.Kr.) väntar på ett beslut om hur den
+    # omstridda början ska visas.
+    'main': ("Ma'in", "Ma'in", [
+        ('Minaeans', 'main', "Ma'in", '#a07a4a', {'en': "Ma'in", 'wikidata': 'Q1177379'}),
+    ]),
+    'kadambariket': ('Kadambariket', 'Kadamba dynasty', [
+        ('Kadamba Empire', 'kadambariket', 'Kadambariket', '#7a9a4a', {'en': 'Kadamba dynasty', 'wikidata': 'Q1479952'}),
+    ]),
+    'kalabhradynastin': ('Kalabhradynastin', 'Kalabhra dynasty', [
+        ('Kalabhra Dynasty', 'kalabhradynastin', 'Kalabhradynastin', '#9a5a6a', {'en': 'Kalabhra dynasty', 'wikidata': 'Q2572901'}),
+    ]),
+    'norra-liang': ('Norra Liang', 'Northern Liang', [
+        ('Northern Liang', 'norra-liang', 'Norra Liang', '#6a8a9a', {'en': 'Northern Liang', 'wikidata': 'Q1539360'}),
+    ]),
+    'vastra-qin': ('Västra Qin', 'Western Qin', [
+        ('Western Qin', 'vastra-qin', 'Västra Qin', '#9a7a5a', {'en': 'Western Qin', 'wikidata': 'Q1668970'}),
+    ]),
+    'antigoniderna': ('Antigoniderna', 'Antigonid dynasty', [
+        ('Antigonid Macedonia', 'antigoniderna', 'Antigoniderna', '#5a6ab0', {'en': 'Antigonid dynasty', 'wikidata': 'Q237325'}),
+    ]),
+    'fenicien': ('Fenicien', 'Phoenicia', [
+        ('Phoenicia', 'fenicien', 'Fenicien', '#8a4a8a', {'en': 'Phoenicia', 'wikidata': 'Q41642'}),
+    ]),
+    'osrhoeniska-riket': ('Osrhoëniska riket', 'Osroene', [
+        ('Kingdom of Osroene', 'osrhoeniska-riket', 'Osrhoëniska riket', '#6a9a7a', {'en': 'Osroene', 'wikidata': 'Q237234'}),
+    ]),
+    'staten-han': ('Staten Han', 'Han (Warring States)', [
+        ('Han', 'staten-han', 'Staten Han', '#a0605a', {'en': 'Han (Warring States)', 'wikidata': 'Q1574130', 'years': (-500, -229)}),
+    ]),
+    'senare-liang': ('Senare Liang', 'Later Liang', [
+        ('Later Liang', 'senare-liang', 'Senare Liang', '#8a8a5a', {'en': 'Later Liang', 'wikidata': 'Q2314869'}),
+    ]),
+    'staten-wey': ('Staten Wey', 'Wey (state)', [
+        ('Wey', 'staten-wey', 'Staten Wey', '#5a7a6a', {'en': 'Wey (state)', 'wikidata': 'Q1147897'}),
     ]),
     # Omgång 15 (#1331): de svagaste nivåerna 3400–1600 f.Kr. (Sumer, Induskulturen, Hyksos, Egyptens mellanperiod, Sjölandsdynastin).
     # Cliopatrias Wikidata-id för Sumerian City-States (Q2345840) är en historieartikel, så id:t är Wikipedias post för Sumer.
@@ -4022,6 +4067,7 @@ MAKE_VALID.update(('nedre-egypten', 'tidig-dynastisk-tid'))  # spik med noll bre
 OVERRIDES['sumer'] = (0.05, 0.02, 0.02)  # perioden 2100–2001 f.Kr. blev för stor över havet vid toleransen 0,2 (omgång 15, #1331)
 DECIMALS['sumer'] = 2
 MAKE_VALID.add('grekiska-stadsstater')  # 32 perioder med självskärande ringar efter förenklingen (antiken omgång 2, #646)
+MAKE_VALID.add('staten-han')  # tre perioder 337–231 f.Kr. med självskärande ringar efter förenklingen (antiken omgång 3, #646)
 MAKE_VALID.add('staten-zhao')  # två perioder blir ogiltiga vid avrundningen till 0,1 grad (omgång 14, #1331)
 MAKE_VALID.add('norra-qidynastin')  # 555–560: en inre ring med för få punkter efter avrundningen till 0,1 grad (medeltiden omgång 3, #645)
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
