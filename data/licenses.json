@@ -4268,6 +4268,7 @@
         "wp-sv-siam",
         "wp-sv-sigurdsristningen",
         "wp-sv-sillperiod",
+        "wp-sv-sjukforsakring-i-sverige",
         "wp-sv-skane",
         "wp-sv-skane-lan",
         "wp-sv-skanes-historia",
@@ -4883,6 +4884,7 @@
         "wd-bohuslan",
         "wd-bolidengruvan",
         "wd-borgholms-slott",
+        "wd-bosporan-kingdom",
         "wd-buguldejka",
         "wd-byzantine-empire",
         "wd-cao-wei",
@@ -4907,6 +4909,7 @@
         "wd-danish-india",
         "wd-danmark",
         "wd-denmark-norway",
+        "wd-duchy-of-aquitaine",
         "wd-durrani-empire",
         "wd-dzungar-khanate",
         "wd-east-germany",
@@ -4927,6 +4930,7 @@
         "wd-falu-koppargruva",
         "wd-falun-och-kopparbergslagen",
         "wd-farjestaden",
+        "wd-federal-republic-of-central-america",
         "wd-federal-republic-of-yugoslavia",
         "wd-first-saudi-state",
         "wd-forsaringen",
@@ -5011,6 +5015,7 @@
         "wd-karlevistenen",
         "wd-karlstad",
         "wd-karlstadskonferensen",
+        "wd-khalji-dynasty",
         "wd-khanate-of-bukhara",
         "wd-khanate-of-kazan",
         "wd-khanate-of-khiva",
@@ -5019,6 +5024,7 @@
         "wd-khwarazmian-empire",
         "wd-kingdom-of-afghanistan",
         "wd-kingdom-of-armenia",
+        "wd-kingdom-of-asturias",
         "wd-kingdom-of-castile",
         "wd-kingdom-of-cusco",
         "wd-kingdom-of-hejaz",
@@ -5137,6 +5143,7 @@
         "wd-phrygia",
         "wd-polish-lithuanian-commonwealth",
         "wd-portuguese-empire",
+        "wd-principality-of-smolensk",
         "wd-prussia",
         "wd-pyu-city-states",
         "wd-q11171809",
@@ -5178,6 +5185,7 @@
         "wd-regalskeppet-kronan",
         "wd-regeringsformen-1809",
         "wd-republic-of-texas",
+        "wd-republic-of-venice",
         "wd-rhodesia",
         "wd-ribe",
         "wd-riksbanken",
@@ -5211,6 +5219,7 @@
         "wd-sarnate",
         "wd-schleswig-plebiscite",
         "wd-scythians",
+        "wd-second-bulgarian-empire",
         "wd-second-saudi-state",
         "wd-seongsan-ilchulbong",
         "wd-serbia-and-montenegro",
@@ -5283,6 +5292,7 @@
         "wd-tsardom-of-russia",
         "wd-tumat",
         "wd-tureholmsskatten",
+        "wd-twenty-sixth-dynasty-of-egypt",
         "wd-u-137",
         "wd-uddevallavarvet",
         "wd-ukraine",
@@ -5582,6 +5592,12 @@
       "sourceIds": [
         "loc-bild-belagringen-av-yorktown",
         "loc-bild-slaget-vid-saratoga"
+      ]
+    },
+    {
+      "license": "Offentlig handling; länkad som källa, text kopieras inte",
+      "sourceIds": [
+        "prop-1954-60-sjukforsakring"
       ]
     },
     {

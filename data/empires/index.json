@@ -1,6 +1,6 @@
 {
  "schema": "historia-globen/empires-index@1",
- "notes": "Riken som områden (lagertyp område), ett rike per fil. Utdrag ur Cliopatria, datafil cliopatria_polities_only_v021 (version 0.2.1, Seshat Global History Databank, CC BY 4.0, https://zenodo.org/records/23128623), byggt med tools/riken.py. Ändringar: geometrin är förenklad (Douglas-Peucker 0.2 grader, koordinater avrundade till 0.1 grad, öar under cirka 200 km2 borttagna) och på varandra följande perioder där gränsen ändras mindre än 2 procent är sammanslagna. Från 1800 slås perioder ändå inte ihop när en sammanhängande del av gränsändringen är större än 2000 km2 och 0.5 procent av riket (#1732), så att till exempel Hatay syns i Turkiet från 1939. Brittiska, spanska och portugisiska imperiet är förenklade hårdare (0.3 grader, 8 procent, öar under cirka 800 km2 borttagna), liksom Ryssland, Sovjetunionen, Japan och franska kolonialväldet (0.3 grader, 5 procent, öar under cirka 800 km2 borttagna) och nederländska kolonialväldet (0.3 grader, 8 procent). Rester i Cliopatria, perioder under 1 procent av postens största yta som till största delen ligger utanför postens övriga yta (till exempel Kingdom of Denmark 1402–1406, 73 km2 i Lappland), är borttagna (#1333). start/end är Cliopatrias årtal omräknade till astronomiska år: Cliopatria skriver N f.Kr. som -N (\"negative for BCE\", datan börjar -3400 = 3400BCE), här 1 - N, och Cliopatrias år 0, som bara är slutår före år 1, blir 0 (#1989). Namn inom parentes i Cliopatria, till exempel (British Empire), är Cliopatrias sammanslagning av ett imperiums alla delar. Bysantinska riket ingår i Romarriket som fortsättningen på Östromerska riket. index.json listar varje rike (grupp) med färg, tidsspann och fil; filen laddas först när riket behövs. areaKm2 är Cliopatrias yta för den första perioden i ett sammanslaget spann. label = [lon, lat] där namnet skrivs ut. Tysk-romerska riket efter 1458 är ihopbyggt av flera riken i Cliopatria, klippta mot rikets gräns 1458 utan Ungern och Tyska ordens Preussen (EXTEND i tools/riken.py, #336); där är areaKm2 räknad ur den byggda gränsen. Kolonialvälden och moderna imperier (R5, #71): parts listar Cliopatria-poster som är ihopslagna år för år till ett rike (Tyska riket med German Africa, Etiopiska kejsardömet med Ethiopia till 1974); då är areaKm2 summan av posternas ytor. homeland (#74) är moderlandet i ett utspritt välde: Cliopatria-posterna för moderlandet (polity.homeland) inom ett fönster runt moderlandet, och per period dess gräns (period.homeland); label står då i moderlandet. För Japan, där Cliopatria inte skiljer på Japan och kolonierna, är moderlandet huvudöarna och Ryukyuöarna, avgränsade med en polygon ur rikets eget område. index.json har då homeland.name, moderlandets namn. Försvunna länder (R6, #72): vanished är landets årtal enligt källorna (founded, dissolved), föregångare och efterträdare (predecessors, successors; group pekar på ett rike i den här filen, wikidata är kontrollerat). Preussen visas 1526–1863, men bara de år Cliopatria har en egen gräns för Kungariket Preussen (1702–1808, 1814–1847 och 1863); Berlin räknas 1809–1870 till Rhenförbundet, Tyska förbundet och Nordtyska förbundet (grupp tyska-forbunden, #2390). Europa 1792–1870 (#2390): Frankrike 1792–1814 (Första republiken, Direktoriet, Konsulatet och Första kejsardömet) ligger i franska-kolonialvaldet, och Österrikiska kejsardömet 1806–1867 i habsburgska-riket. Cliopatrias Första franska kejsardöme 1814 har ett hål vid Paris, där Cliopatria i stället ritar Storhertigdömet Berg (Grand Duchy of Berg), och Hamburg 1814–1870, Bayern, Württemberg, Baden, Sachsen, Hannover med flera tyska stater har egna poster som kartan inte visar än. Neutrala Moresnet saknas i Cliopatria och har ingen fil, bara en punkt (vanished.point). Sverige (#70): Cliopatrias \"Swedish Empire\" 1612–1814 är delad i två delar med samma gränser, Svenska stormaktsväldet till och med 1721 (freden i Nystad) och Sverige 1722–1814. Inflytande (#75): polity.influence är områden som enligt Cliopatrias relationsposter (typ RELATION, \"Allegiance of A to B\" och \"Vassalage of A to B\") lydde under riket utan att höra till det: relationens område minus rikets eget område samma år, förenklat som riket, ytor under cirka 3 000 km2 borttagna. Lydriken som själva är delar av samma grupp (khanaten under Yuan) är inte med. index.json sammanfattar dem i influence. Osäker gräns (#73): uncertainBorder på gruppen i index.json skrivs för hand med källa (note, sources, review) och ger polity.uncertainBorder i rikets fil. Omstridda gränser i nutid (#644): följer Sveriges officiella hållning enligt UD (DISPUTED i tools/riken.py, docs/omstridda-granser.md). Krim och Sevastopol räknas till Ukraina även från 2014, och inte till Ryska federationen. Västbanken med Östra Jerusalem, Gaza och Golanhöjderna räknas inte till Israel från 1967; Staten Palestina (Västbanken med Östra Jerusalem och Gaza) visas från 2014, då Sverige erkände den. De gränserna kommer ur Natural Earth (ne_10m_admin_0_disputed_areas 5.1.1, public domain), och gruppen har då borderSource. Där är areaKm2 räknad ur den nya gränsen. Ockupation och inbördeskrig (#1332): där Cliopatria efter 1945 ritar en ockupationsmakt eller en part i ett inbördeskrig i stället för en stat, visas den internationellt erkända staten med sin egen gräns i Cliopatria ett närliggande år (fill i tools/riken.py), och makten klipps bort de åren; där är areaKm2 Cliopatrias yta för den gränsen. Källfel i Cliopatria, Tyskland 1920–1990 (#1706): Västberlin räknas inte till Femte franska republiken; Nazi Germanys småbitar i Sverige, ryska Karelen och Levanten, och före ockupationerna i Norge, Estland och på Naxos, är borttagna (DISPUTED i tools/riken.py). Västtyskland delas 1958, när Saarland kommer med i Cliopatria. Fortsättning (#1730): Saarområdet visas utan stat 1920–1934 (Nationernas förbund), Kehl hör inte till Frankrike från 1950, Selfkant och Elten hör till Västtyskland från 1963 (gränsen ur Natural Earth), gränsen mellan DDR och Västtyskland följer Västtysklands delstater i Natural Earth (ne_10m_admin_1_states_provinces 5.1.2), och Polen 1945–1952 visas med gränsen 1953. Områden med strict i DISPUTED klipps bort eller läggs till också efter förenklingen. Västberlin och Östberlin 1949–1990 (#1731): Västberlins gräns kommer ur Verlauf der Berliner Mauer, 1989 (Geoportal Berlin, Datenlizenz Deutschland – Zero 2.0, tools/vastberlin.py) och klipps ur DDR; Östberlin är hela Berlin i Natural Earth admin 1 minus Västberlin och räknas till DDR. Rättningar efter #1730 (#1750): Saarområdet är klippt mot Tysklands gräns i Natural Earth, gränsen mellan DDR (och den sovjetiska zonen 1945–1948) och Västtyskland följer delstaterna i Natural Earth på båda sidor, Tysklands gräns mot Nederländerna och Polen följer Natural Earth, och Kaliningradområdet har Sovjetunionens gräns 1960 i Cliopatria. Äldre gränsfel kring Tyskland (#1755): Saarområdet är klippt mot Saarlands gräns i Natural Earth; gränsen mellan Frankrike och Tyskland följer Natural Earth 1930–1939 och gränsen mellan Tjeckoslovakien (Tjeckien) och Tyskland från 1945; Nederländernas sida av gränsen mot Tyskland följer Natural Earth från 1950; Lindau ligger i Västtyskland från 1950 och i Tyskland; Kaliningradområdet har Rysslands gräns i Natural Earth från 1945. Områden med efter i DISPUTED klipps eller läggs till bara efter förenklingen. Bodensee, Basel, Vorarlberg, Kuriska näset och Ermland (#1771): gränserna mellan Tyskland, Schweiz, Österrike och Frankrike vid Bodensee och Basel och längs gränsen mellan Österrike och Tyskland följer Natural Earth från 1919; Polens och Litauens gränser mot Kaliningradområdet följer Natural Earth från 1945 (Polen utom det som Cliopatria räknar till Ryssland; Litauen från 1990, Kuriska näset i Sovjetunionen 1945–1989); gränsen mellan Frankrike och Schweiz följer Natural Earth från 1919 (Frankrikes sida 1919–1939 och från 1945); den amerikanska zonen (Bayern) och den sovjetiska (Sachsen och Thüringen) når 1945–1949 fram till gränserna mot Tjeckoslovakien, Polen och Österrike, och den franska (Baden-Württemberg) till Bodensee, med delstaternas gränser i Natural Earth. Sydsudan och Zanzibar (#1534): Sydsudan visas från självständigheten 2011 med sin gräns i Cliopatria 2014 (Cliopatria har landet först från 2014), Sudan 2011–2013 likaså med gränsen 2014, och gränsen mellan dem följer Cliopatrias ogenomskurna gränser; Unguja och Pemba (Zanzibar) hör till Tanzania från 1964, med öarnas gräns i Natural Earth. Östafrikas kust (#1787): Kenyas och Tanzanias land från Somalia till Rovuma och Unguja följer Natural Earth, och nära kusten också gränserna mellan Kenya och Tanzania och mot Somalia och Moçambique; marken går varje år till den stat som Cliopatria räknar den till, och kustremsan utanför Cliopatrias kust till den stat den har längst gräns mot (kust i DISPUTED). Sydkorea (#1500): Cliopatria räknar södra Korea till USA 1946–1966; kartan visar USA där bara 1946–1947 (den amerikanska militärregeringen till 15 augusti 1948) och Sydkorea från 1948, och gränsen mellan Sydkorea och Nordkorea följer Cliopatrias ogenomskurna gränser. Hainan (#1499): Cliopatria räknar ön till Republiken Kina (Taiwan) 1950–2023 och till Folkrepubliken Kina först från 1953; kartan visar ön som Folkrepubliken Kina från 1950, med Cliopatrias gräns för ön, och areaKm2 räknas med ändringen (yta i DISPUTED). Zhoushanön likaså (Folkrepubliken tog Zhoushan 17 maj 1950). Små stater (#722): tolv länder som Cliopatria saknar i nutid eller har fel gräns för har gränsen ur Natural Earth (ne_10m_admin_0_countries 5.1.1, public domain), från självständigheten, och polity.point = true: de visas som en punkt med namn. Kustriken (#1444, pilot): i chimor, dal-riata, almoravider, oman är havet som ligger mer än 0.05 grader från kusten i Natural Earth 1:10m (data/land-10m.json, public domain) bortklippt efter förenklingen (KUST_KLIPP i tools/riken.py, i Oman bara på Arabiska halvön), så att kuststäder och småöar nära kusten står kvar. areaKm2 är ändå Cliopatrias yta. Delade gränser (#1765): grannarna i en region förenklas tillsammans som en täckning (Visvalingam–Whyatt i shapely.coverage_simplify) i stället för var för sig, avrundade till 2 decimaler, så att de har samma linje där de möts (brittiska-oarna: wessex, mercia, northumbria, dal-riata, strathclyde, kungariket-skottland, kungariket-man, kungariket-england, nordsjovaldet, angevinska-riket, perioder som börjar 500–1708, tolerans 0.1; ryssland-sibirien: moskvariket, republiken-novgorod, ryska-imperiet (ryska-tsardomet), mongolriket (gyllene-horden), kazankhanatet, astrachankhanatet, nogajhorden, sibirkhanatet, kazakkhanatet, mogulistan, timuridriket, buchara, khanatet-khiva, kalmarunionen, perioder som börjar 1294–1600, tolerans 0.15, med x skalat med cos 55° före förenklingen). En yta som två riken i en region delar i Cliopatria (till exempel Isle of Man vissa år) blir en egen bit i täckningen och ritas i båda.",
+ "notes": "Riken som områden (lagertyp område), ett rike per fil. Utdrag ur Cliopatria, datafil cliopatria_polities_only_v021 (version 0.2.1, Seshat Global History Databank, CC BY 4.0, https://zenodo.org/records/23128623), byggt med tools/riken.py. Ändringar: geometrin är förenklad (Douglas-Peucker 0.2 grader, koordinater avrundade till 0.1 grad, öar under cirka 200 km2 borttagna) och på varandra följande perioder där gränsen ändras mindre än 2 procent är sammanslagna. Från 1800 slås perioder ändå inte ihop när en sammanhängande del av gränsändringen är större än 2000 km2 och 0.5 procent av riket (#1732), så att till exempel Hatay syns i Turkiet från 1939. Brittiska, spanska och portugisiska imperiet är förenklade hårdare (0.3 grader, 8 procent, öar under cirka 800 km2 borttagna), liksom Ryssland, Sovjetunionen, Japan och franska kolonialväldet (0.3 grader, 5 procent, öar under cirka 800 km2 borttagna) och nederländska kolonialväldet (0.3 grader, 8 procent). Rester i Cliopatria, perioder under 1 procent av postens största yta som till största delen ligger utanför postens övriga yta (till exempel Kingdom of Denmark 1402–1406, 73 km2 i Lappland), är borttagna (#1333). start/end är Cliopatrias årtal omräknade till astronomiska år: Cliopatria skriver N f.Kr. som -N (\"negative for BCE\", datan börjar -3400 = 3400BCE), här 1 - N, och Cliopatrias år 0, som bara är slutår före år 1, blir 0 (#1989). Namn inom parentes i Cliopatria, till exempel (British Empire), är Cliopatrias sammanslagning av ett imperiums alla delar. Bysantinska riket ingår i Romarriket som fortsättningen på Östromerska riket. index.json listar varje rike (grupp) med färg, tidsspann och fil; filen laddas först när riket behövs. areaKm2 är Cliopatrias yta för den första perioden i ett sammanslaget spann. label = [lon, lat] där namnet skrivs ut. Tysk-romerska riket efter 1458 är ihopbyggt av flera riken i Cliopatria, klippta mot rikets gräns 1458 utan Ungern och Tyska ordens Preussen (EXTEND i tools/riken.py, #336); där är areaKm2 räknad ur den byggda gränsen. Kolonialvälden och moderna imperier (R5, #71): parts listar Cliopatria-poster som är ihopslagna år för år till ett rike (Tyska riket med German Africa, Etiopiska kejsardömet med Ethiopia till 1974); då är areaKm2 summan av posternas ytor. homeland (#74) är moderlandet i ett utspritt välde: Cliopatria-posterna för moderlandet (polity.homeland) inom ett fönster runt moderlandet, och per period dess gräns (period.homeland); label står då i moderlandet. För Japan, där Cliopatria inte skiljer på Japan och kolonierna, är moderlandet huvudöarna och Ryukyuöarna, avgränsade med en polygon ur rikets eget område. index.json har då homeland.name, moderlandets namn. Försvunna länder (R6, #72): vanished är landets årtal enligt källorna (founded, dissolved), föregångare och efterträdare (predecessors, successors; group pekar på ett rike i den här filen, wikidata är kontrollerat). Preussen visas 1526–1863, men bara de år Cliopatria har en egen gräns för Kungariket Preussen (1702–1808, 1814–1847 och 1863); Berlin räknas 1809–1870 till Rhenförbundet, Tyska förbundet och Nordtyska förbundet (grupp tyska-forbunden, #2390). Europa 1792–1870 (#2390): Frankrike 1792–1814 (Första republiken, Direktoriet, Konsulatet och Första kejsardömet) ligger i franska-kolonialvaldet, och Österrikiska kejsardömet 1806–1867 i habsburgska-riket. Cliopatrias Första franska kejsardöme 1814 har ett hål vid Paris, där Cliopatria i stället ritar Storhertigdömet Berg (Grand Duchy of Berg), och Hamburg 1814–1870, Bayern, Württemberg, Baden, Sachsen, Hannover med flera tyska stater och Kyrkostaten har egna poster som kartan inte visar än. Neutrala Moresnet saknas i Cliopatria och har ingen fil, bara en punkt (vanished.point). Sverige (#70): Cliopatrias \"Swedish Empire\" 1612–1814 är delad i två delar med samma gränser, Svenska stormaktsväldet till och med 1721 (freden i Nystad) och Sverige 1722–1814. Inflytande (#75): polity.influence är områden som enligt Cliopatrias relationsposter (typ RELATION, \"Allegiance of A to B\" och \"Vassalage of A to B\") lydde under riket utan att höra till det: relationens område minus rikets eget område samma år, förenklat som riket, ytor under cirka 3 000 km2 borttagna. Lydriken som själva är delar av samma grupp (khanaten under Yuan) är inte med. index.json sammanfattar dem i influence. Osäker gräns (#73): uncertainBorder på gruppen i index.json skrivs för hand med källa (note, sources, review) och ger polity.uncertainBorder i rikets fil. Omstridda gränser i nutid (#644): följer Sveriges officiella hållning enligt UD (DISPUTED i tools/riken.py, docs/omstridda-granser.md). Krim och Sevastopol räknas till Ukraina även från 2014, och inte till Ryska federationen. Västbanken med Östra Jerusalem, Gaza och Golanhöjderna räknas inte till Israel från 1967; Staten Palestina (Västbanken med Östra Jerusalem och Gaza) visas från 2014, då Sverige erkände den. De gränserna kommer ur Natural Earth (ne_10m_admin_0_disputed_areas 5.1.1, public domain), och gruppen har då borderSource. Där är areaKm2 räknad ur den nya gränsen. Ockupation och inbördeskrig (#1332): där Cliopatria efter 1945 ritar en ockupationsmakt eller en part i ett inbördeskrig i stället för en stat, visas den internationellt erkända staten med sin egen gräns i Cliopatria ett närliggande år (fill i tools/riken.py), och makten klipps bort de åren; där är areaKm2 Cliopatrias yta för den gränsen. Källfel i Cliopatria, Tyskland 1920–1990 (#1706): Västberlin räknas inte till Femte franska republiken; Nazi Germanys småbitar i Sverige, ryska Karelen och Levanten, och före ockupationerna i Norge, Estland och på Naxos, är borttagna (DISPUTED i tools/riken.py). Västtyskland delas 1958, när Saarland kommer med i Cliopatria. Fortsättning (#1730): Saarområdet visas utan stat 1920–1934 (Nationernas förbund), Kehl hör inte till Frankrike från 1950, Selfkant och Elten hör till Västtyskland från 1963 (gränsen ur Natural Earth), gränsen mellan DDR och Västtyskland följer Västtysklands delstater i Natural Earth (ne_10m_admin_1_states_provinces 5.1.2), och Polen 1945–1952 visas med gränsen 1953. Områden med strict i DISPUTED klipps bort eller läggs till också efter förenklingen. Västberlin och Östberlin 1949–1990 (#1731): Västberlins gräns kommer ur Verlauf der Berliner Mauer, 1989 (Geoportal Berlin, Datenlizenz Deutschland – Zero 2.0, tools/vastberlin.py) och klipps ur DDR; Östberlin är hela Berlin i Natural Earth admin 1 minus Västberlin och räknas till DDR. Rättningar efter #1730 (#1750): Saarområdet är klippt mot Tysklands gräns i Natural Earth, gränsen mellan DDR (och den sovjetiska zonen 1945–1948) och Västtyskland följer delstaterna i Natural Earth på båda sidor, Tysklands gräns mot Nederländerna och Polen följer Natural Earth, och Kaliningradområdet har Sovjetunionens gräns 1960 i Cliopatria. Äldre gränsfel kring Tyskland (#1755): Saarområdet är klippt mot Saarlands gräns i Natural Earth; gränsen mellan Frankrike och Tyskland följer Natural Earth 1930–1939 och gränsen mellan Tjeckoslovakien (Tjeckien) och Tyskland från 1945; Nederländernas sida av gränsen mot Tyskland följer Natural Earth från 1950; Lindau ligger i Västtyskland från 1950 och i Tyskland; Kaliningradområdet har Rysslands gräns i Natural Earth från 1945. Områden med efter i DISPUTED klipps eller läggs till bara efter förenklingen. Bodensee, Basel, Vorarlberg, Kuriska näset och Ermland (#1771): gränserna mellan Tyskland, Schweiz, Österrike och Frankrike vid Bodensee och Basel och längs gränsen mellan Österrike och Tyskland följer Natural Earth från 1919; Polens och Litauens gränser mot Kaliningradområdet följer Natural Earth från 1945 (Polen utom det som Cliopatria räknar till Ryssland; Litauen från 1990, Kuriska näset i Sovjetunionen 1945–1989); gränsen mellan Frankrike och Schweiz följer Natural Earth från 1919 (Frankrikes sida 1919–1939 och från 1945); den amerikanska zonen (Bayern) och den sovjetiska (Sachsen och Thüringen) når 1945–1949 fram till gränserna mot Tjeckoslovakien, Polen och Österrike, och den franska (Baden-Württemberg) till Bodensee, med delstaternas gränser i Natural Earth. Sydsudan och Zanzibar (#1534): Sydsudan visas från självständigheten 2011 med sin gräns i Cliopatria 2014 (Cliopatria har landet först från 2014), Sudan 2011–2013 likaså med gränsen 2014, och gränsen mellan dem följer Cliopatrias ogenomskurna gränser; Unguja och Pemba (Zanzibar) hör till Tanzania från 1964, med öarnas gräns i Natural Earth. Östafrikas kust (#1787): Kenyas och Tanzanias land från Somalia till Rovuma och Unguja följer Natural Earth, och nära kusten också gränserna mellan Kenya och Tanzania och mot Somalia och Moçambique; marken går varje år till den stat som Cliopatria räknar den till, och kustremsan utanför Cliopatrias kust till den stat den har längst gräns mot (kust i DISPUTED). Sydkorea (#1500): Cliopatria räknar södra Korea till USA 1946–1966; kartan visar USA där bara 1946–1947 (den amerikanska militärregeringen till 15 augusti 1948) och Sydkorea från 1948, och gränsen mellan Sydkorea och Nordkorea följer Cliopatrias ogenomskurna gränser. Hainan (#1499): Cliopatria räknar ön till Republiken Kina (Taiwan) 1950–2023 och till Folkrepubliken Kina först från 1953; kartan visar ön som Folkrepubliken Kina från 1950, med Cliopatrias gräns för ön, och areaKm2 räknas med ändringen (yta i DISPUTED). Zhoushanön likaså (Folkrepubliken tog Zhoushan 17 maj 1950). Små stater (#722): tolv länder som Cliopatria saknar i nutid eller har fel gräns för har gränsen ur Natural Earth (ne_10m_admin_0_countries 5.1.1, public domain), från självständigheten, och polity.point = true: de visas som en punkt med namn. Kustriken (#1444, pilot): i chimor, dal-riata, almoravider, oman är havet som ligger mer än 0.05 grader från kusten i Natural Earth 1:10m (data/land-10m.json, public domain) bortklippt efter förenklingen (KUST_KLIPP i tools/riken.py, i Oman bara på Arabiska halvön), så att kuststäder och småöar nära kusten står kvar. areaKm2 är ändå Cliopatrias yta. Delade gränser (#1765): grannarna i en region förenklas tillsammans som en täckning (Visvalingam–Whyatt i shapely.coverage_simplify) i stället för var för sig, avrundade till 2 decimaler, så att de har samma linje där de möts (brittiska-oarna: wessex, mercia, northumbria, dal-riata, strathclyde, kungariket-skottland, kungariket-man, kungariket-england, nordsjovaldet, angevinska-riket, perioder som börjar 500–1708, tolerans 0.1; ryssland-sibirien: moskvariket, republiken-novgorod, ryska-imperiet (ryska-tsardomet), mongolriket (gyllene-horden), kazankhanatet, astrachankhanatet, nogajhorden, sibirkhanatet, kazakkhanatet, mogulistan, timuridriket, buchara, khanatet-khiva, kalmarunionen, perioder som börjar 1294–1600, tolerans 0.15, med x skalat med cos 55° före förenklingen). En yta som två riken i en region delar i Cliopatria (till exempel Isle of Man vissa år) blir en egen bit i täckningen och ritas i båda.",
  "groups": [
   {
    "id": "romarriket",
@@ -51438,6 +51438,402 @@
     "sources": [
      "cliopatria",
      "wd-vladimir-suzdal"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "khaldjidynastin",
+   "name": {
+    "sv": "Khaldjidynastin",
+    "en": "Khalji dynasty",
+    "de": "Khalji-Dynastie",
+    "es": "Dinastía Khalji",
+    "fr": "Dynastie Khalji"
+   },
+   "color": "#b0605a",
+   "from": 1294,
+   "to": 1325,
+   "file": "data/empires/khaldjidynastin.json",
+   "polities": [
+    {
+     "id": "khaldjidynastin",
+     "name": {
+      "sv": "Khaldjidynastin",
+      "en": "Khalji dynasty",
+      "de": "Khalji-Dynastie",
+      "es": "Dinastía Khalji",
+      "fr": "Dynastie Khalji"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar dynastin 1294–1325, med en yta som växer från cirka 839 000 till 1,7 miljoner km². Wikidata anger 1290–1320, så Cliopatria ligger fyra år (början) och fem år (slutet) senare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the dynasty for 1294–1325, with an area growing from about 839,000 to 1.7 million km². Wikidata gives 1290–1320, so Cliopatria is four years later at the start and five years later at the end.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Dynastie 1294–1325, mit einer Fläche, die von etwa 839.000 auf 1,7 Millionen km² wächst. Wikidata nennt 1290–1320, Cliopatria liegt also vier Jahre (Beginn) und fünf Jahre (Ende) später.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía en 1294–1325, con una superficie que crece de unos 839 000 a 1,7 millones de km². Wikidata indica 1290–1320, así que Cliopatria empieza cuatro años después y termina cinco años después.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie en 1294–1325, avec une surface qui passe d’environ 839 000 km² à 1,7 million de km². Wikidata indique 1290–1320 ; Cliopatria commence donc quatre ans plus tard et s’arrête cinq ans plus tard."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-khalji-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "andra-bulgariska-riket",
+   "name": {
+    "sv": "Andra bulgariska riket",
+    "en": "Second Bulgarian Empire",
+    "de": "Zweites Bulgarisches Reich",
+    "es": "Segundo Imperio búlgaro",
+    "fr": "Second Empire bulgare"
+   },
+   "color": "#4a9a6a",
+   "from": 1188,
+   "to": 1394,
+   "file": "data/empires/andra-bulgariska-riket.json",
+   "polities": [
+    {
+     "id": "andra-bulgariska-riket",
+     "name": {
+      "sv": "Andra bulgariska riket",
+      "en": "Second Bulgarian Empire",
+      "de": "Zweites Bulgarisches Reich",
+      "es": "Segundo Imperio búlgaro",
+      "fr": "Second Empire bulgare"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 1188–1394, med en yta mellan cirka 41 000 och 312 000 km². Wikidata anger 1185–1396, så Cliopatria börjar tre år senare och slutar två år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the empire for 1188–1394, with an area between about 41,000 and 312,000 km². Wikidata gives 1185–1396, so Cliopatria starts three years later and ends two years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 1188–1394, mit einer Fläche zwischen etwa 41.000 und 312.000 km². Wikidata nennt 1185–1396, Cliopatria beginnt also drei Jahre später und endet zwei Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el imperio en 1188–1394, con una superficie de entre unos 41 000 y 312 000 km². Wikidata indica 1185–1396, así que Cliopatria empieza tres años después y termina dos años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre l’empire en 1188–1394, avec une surface comprise entre environ 41 000 et 312 000 km². Wikidata indique 1185–1396 ; Cliopatria commence donc trois ans plus tard et s’arrête deux ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-second-bulgarian-empire"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "furstendomet-smolensk",
+   "name": {
+    "sv": "Furstendömet Smolensk",
+    "en": "Principality of Smolensk",
+    "de": "Fürstentum Smolensk",
+    "es": "Principado de Smolensk",
+    "fr": "Principauté de Smolensk"
+   },
+   "color": "#6a8ab0",
+   "from": 1056,
+   "to": 1406,
+   "file": "data/empires/furstendomet-smolensk.json",
+   "polities": [
+    {
+     "id": "furstendomet-smolensk",
+     "name": {
+      "sv": "Furstendömet Smolensk",
+      "en": "Principality of Smolensk",
+      "de": "Fürstentum Smolensk",
+      "es": "Principado de Smolensk",
+      "fr": "Principauté de Smolensk"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar furstendömet 1056–1240 och 1294–1406, utan bild 1241–1293 (åren saknas i Cliopatria), med en yta mellan cirka 74 000 och 151 000 km². Wikidata anger 1010–1508, så Cliopatria börjar 46 år senare och slutar 102 år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the principality for 1056–1240 and 1294–1406, an area between about 74,000 and 151,000 km². There is no image for 1241–1293 (the years are missing in Cliopatria). Wikidata gives 1010–1508, so Cliopatria starts 46 years later and ends 102 years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Fürstentum 1056–1240 und 1294–1406, ohne Bild für 1241–1293 (die Jahre fehlen in Cliopatria), mit einer Fläche zwischen etwa 74.000 und 151.000 km². Wikidata nennt 1010–1508, Cliopatria beginnt also 46 Jahre später und endet 102 Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el principado en 1056–1240 y 1294–1406, sin imagen en 1241–1293 (los años faltan en Cliopatria), con una superficie de entre unos 74 000 y 151 000 km². Wikidata indica 1010–1508, así que Cliopatria empieza 46 años después y termina 102 años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la principauté en 1056–1240 et 1294–1406, sans image pour 1241–1293 (ces années manquent dans Cliopatria), avec une surface comprise entre environ 74 000 et 151 000 km². Wikidata indique 1010–1508 ; Cliopatria commence donc 46 ans plus tard et s’arrête 102 ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-principality-of-smolensk"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "republiken-venedig",
+   "name": {
+    "sv": "Republiken Venedig",
+    "en": "Republic of Venice",
+    "de": "Republik Venedig",
+    "es": "República de Venecia",
+    "fr": "République de Venise"
+   },
+   "color": "#c0504a",
+   "from": 705,
+   "to": 1796,
+   "file": "data/empires/republiken-venedig.json",
+   "polities": [
+    {
+     "id": "republiken-venedig",
+     "name": {
+      "sv": "Republiken Venedig",
+      "en": "Republic of Venice",
+      "de": "Republik Venedig",
+      "es": "República de Venecia",
+      "fr": "République de Venise"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar republiken 705–1796, med en yta mellan cirka 2000 och 65 000 km². Wikidata anger 697–1797.",
+     "en": "The border is Cliopatria’s estimate. The map shows the republic for 705–1796, with an area between about 2,000 and 65,000 km². Wikidata gives 697–1797.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Republik 705–1796, mit einer Fläche zwischen etwa 2000 und 65.000 km². Wikidata nennt 697–1797.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la república en 705–1796, con una superficie de entre unos 2000 y 65 000 km². Wikidata indica 697–1797.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la république en 705–1796, avec une surface comprise entre environ 2 000 et 65 000 km². Wikidata indique 697–1797."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-republic-of-venice"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kungariket-asturien",
+   "name": {
+    "sv": "Kungariket Asturien",
+    "en": "Kingdom of Asturias",
+    "de": "Königreich Asturien",
+    "es": "Reino de Asturias",
+    "fr": "Royaume des Asturies"
+   },
+   "color": "#7a9a5a",
+   "from": 724,
+   "to": 925,
+   "file": "data/empires/kungariket-asturien.json",
+   "polities": [
+    {
+     "id": "kungariket-asturien",
+     "name": {
+      "sv": "Kungariket Asturien",
+      "en": "Kingdom of Asturias",
+      "de": "Königreich Asturien",
+      "es": "Reino de Asturias",
+      "fr": "Royaume des Asturies"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar kungariket 724–925, med en yta mellan cirka 29 000 och 128 000 km². Wikidata anger 718 till 910 och 924 (två slutår).",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 724–925, with an area between about 29,000 and 128,000 km². Wikidata gives 718 as the start and both 910 and 924 as end years.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich 724–925, mit einer Fläche zwischen etwa 29.000 und 128.000 km². Wikidata nennt 718 bis 910 und 924 (zwei Endjahre).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 724–925, con una superficie de entre unos 29 000 y 128 000 km². Wikidata indica de 718 a 910 y 924 (dos años finales).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 724–925, avec une surface comprise entre environ 29 000 et 128 000 km². Wikidata indique de 718 à 910 et 924 (deux années de fin)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kingdom-of-asturias"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "bosporanska-riket",
+   "name": {
+    "sv": "Bosporanska riket",
+    "en": "Bosporan Kingdom",
+    "de": "Bosporanisches Reich",
+    "es": "Reino del Bósforo",
+    "fr": "Royaume du Bosphore"
+   },
+   "color": "#5a8a9a",
+   "from": -403,
+   "to": 372,
+   "file": "data/empires/bosporanska-riket.json",
+   "polities": [
+    {
+     "id": "bosporanska-riket",
+     "name": {
+      "sv": "Bosporanska riket",
+      "en": "Bosporan Kingdom",
+      "de": "Bosporanisches Reich",
+      "es": "Reino del Bósforo",
+      "fr": "Royaume du Bosphore"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 404 f.Kr.–372, utan bild 91–64 f.Kr. och 68–77 (åren saknas i Cliopatria), med en yta mellan cirka 2000 och 40 000 km². Wikidata anger 437 f.Kr.–370.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 404 BC–372, an area between about 2,000 and 40,000 km². There is no image for 91–64 BC and 68–77 (the years are missing in Cliopatria). Wikidata gives 437 BC–370.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 404 v. Chr.–372, ohne Bild für 91–64 v. Chr. und 68–77 (die Jahre fehlen in Cliopatria), mit einer Fläche zwischen etwa 2000 und 40.000 km². Wikidata nennt 437 v. Chr.–370.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 404 a. C.–372, sin imagen en 91–64 a. C. y 68–77 (los años faltan en Cliopatria), con una superficie de entre unos 2000 y 40 000 km². Wikidata indica 437 a. C.–370.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 404 av. J.-C.–372, sans image pour 91–64 av. J.-C. et 68–77 (ces années manquent dans Cliopatria), avec une surface comprise entre environ 2 000 et 40 000 km². Wikidata indique 437 av. J.-C.–370."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-bosporan-kingdom"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "centralamerikanska-federationen",
+   "name": {
+    "sv": "Centralamerikanska federationen",
+    "en": "Federal Republic of Central America",
+    "de": "Zentralamerikanische Föderation",
+    "es": "República Federal de Centro América",
+    "fr": "République fédérale d’Amérique centrale"
+   },
+   "color": "#4a8ac0",
+   "from": 1824,
+   "to": 1839,
+   "file": "data/empires/centralamerikanska-federationen.json",
+   "polities": [
+    {
+     "id": "centralamerikanska-federationen",
+     "name": {
+      "sv": "Centralamerikanska federationen",
+      "en": "Federal Republic of Central America",
+      "de": "Zentralamerikanische Föderation",
+      "es": "República Federal de Centro América",
+      "fr": "République fédérale d’Amérique centrale"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar federationen 1824–1839 (cirka 443 000 km²). Cliopatrias namn är United Provinces of Central America. Wikidata anger 1823–1841, så Cliopatria börjar ett år senare och slutar två år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the federal republic for 1824–1839 (about 443,000 km²). Cliopatria’s name is United Provinces of Central America. Wikidata gives 1823–1841, so Cliopatria starts one year later and ends two years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Föderation 1824–1839 (etwa 443.000 km²). Cliopatrias Name ist United Provinces of Central America. Wikidata nennt 1823–1841, Cliopatria beginnt also ein Jahr später und endet zwei Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la federación en 1824–1839 (unos 443 000 km²). El nombre de Cliopatria es United Provinces of Central America. Wikidata indica 1823–1841, así que Cliopatria empieza un año después y termina dos años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la fédération en 1824–1839 (environ 443 000 km²). Le nom de Cliopatria est United Provinces of Central America. Wikidata indique 1823–1841 ; Cliopatria commence donc un an plus tard et s’arrête deux ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-federal-republic-of-central-america"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "tjugosjatte-dynastin",
+   "name": {
+    "sv": "Egyptens tjugosjätte dynasti",
+    "en": "Twenty-sixth Dynasty of Egypt",
+    "de": "26. Dynastie Ägyptens",
+    "es": "Dinastía XXVI de Egipto",
+    "fr": "XXVIe dynastie égyptienne"
+   },
+   "color": "#3aa0a8",
+   "from": -614,
+   "to": -500,
+   "file": "data/empires/tjugosjatte-dynastin.json",
+   "polities": [
+    {
+     "id": "tjugosjatte-dynastin",
+     "name": {
+      "sv": "Egyptens tjugosjätte dynasti",
+      "en": "Twenty-sixth Dynasty of Egypt",
+      "de": "26. Dynastie Ägyptens",
+      "es": "Dinastía XXVI de Egipto",
+      "fr": "XXVIe dynastie égyptienne"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar dynastin 615–501 f.Kr., med en yta på cirka 452 000–464 000 km². Wikidata anger 664–525 f.Kr., så Cliopatria börjar 49 år senare och slutar 24 år senare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the dynasty for 615–501 BC, with an area of about 452,000–464,000 km². Wikidata gives 664–525 BC, so Cliopatria starts 49 years later and ends 24 years later.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Dynastie 615–501 v. Chr., mit einer Fläche von etwa 452.000–464.000 km². Wikidata nennt 664–525 v. Chr., Cliopatria beginnt also 49 Jahre später und endet 24 Jahre später.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía en 615–501 a. C., con una superficie de unos 452 000–464 000 km². Wikidata indica 664–525 a. C., así que Cliopatria empieza 49 años después y termina 24 años después.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie en 615–501 av. J.-C., avec une surface d’environ 452 000–464 000 km². Wikidata indique 664–525 av. J.-C. ; Cliopatria commence donc 49 ans plus tard et s’arrête 24 ans plus tard."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-twenty-sixth-dynasty-of-egypt"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "hertigdomet-akvitanien",
+   "name": {
+    "sv": "Hertigdömet Akvitanien",
+    "en": "Duchy of Aquitaine",
+    "de": "Herzogtum Aquitanien",
+    "es": "Ducado de Aquitania",
+    "fr": "Duché d’Aquitaine"
+   },
+   "color": "#a07a9a",
+   "from": 990,
+   "to": 1439,
+   "file": "data/empires/hertigdomet-akvitanien.json",
+   "polities": [
+    {
+     "id": "hertigdomet-akvitanien",
+     "name": {
+      "sv": "Hertigdömet Akvitanien",
+      "en": "Duchy of Aquitaine",
+      "de": "Herzogtum Aquitanien",
+      "es": "Ducado de Aquitania",
+      "fr": "Duché d’Aquitaine"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar hertigdömet 990–1439, utan bild 1139–1205 och 1363–1374 (åren saknas i Cliopatria), med en yta mellan cirka 9000 och 141 000 km². Wikidata anger 841–1449, så Cliopatria börjar 149 år senare och slutar tio år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the duchy for 990–1439, an area between about 9,000 and 141,000 km². There is no image for 1139–1205 and 1363–1374 (the years are missing in Cliopatria). Wikidata gives 841–1449, so Cliopatria starts 149 years later and ends ten years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Herzogtum 990–1439, ohne Bild für 1139–1205 und 1363–1374 (die Jahre fehlen in Cliopatria), mit einer Fläche zwischen etwa 9000 und 141.000 km². Wikidata nennt 841–1449, Cliopatria beginnt also 149 Jahre später und endet zehn Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el ducado en 990–1439, sin imagen en 1139–1205 y 1363–1374 (los años faltan en Cliopatria), con una superficie de entre unos 9000 y 141 000 km². Wikidata indica 841–1449, así que Cliopatria empieza 149 años después y termina diez años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le duché en 990–1439, sans image pour 1139–1205 et 1363–1374 (ces années manquent dans Cliopatria), avec une surface comprise entre environ 9 000 et 141 000 km². Wikidata indique 841–1449 ; Cliopatria commence donc 149 ans plus tard et s’arrête dix ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-duchy-of-aquitaine"
     ],
     "review": "source-checked"
    }
