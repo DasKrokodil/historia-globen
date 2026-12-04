@@ -2023,6 +2023,7 @@
         "wp-en-konbaung-dynasty",
         "wp-en-lan-xang",
         "wp-en-levanluhta",
+        "wp-en-lincoln-memorial",
         "wp-en-lunda-empire",
         "wp-en-majeerteen-sultanate",
         "wp-en-makassan-contact-with-australia",
@@ -5673,6 +5674,7 @@
     {
       "license": "Länkad som källa; texten kopieras inte",
       "sourceIds": [
+        "alplm-lincoln-memorial-dedication",
         "brandenberger-master-narrative-summary",
         "dhm-bandel-hermannsdenkmal",
         "dhm-lemo-ahnenerbe",
@@ -6955,6 +6957,7 @@
     {
       "license": "Public domain (USA:s federala regering)",
       "sourceIds": [
+        "nps-lincoln-memorial-dedication",
         "nps-wupatki-pueblo",
         "nps-yellowstone-establishment"
       ]
