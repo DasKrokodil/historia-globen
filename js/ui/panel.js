@@ -1243,7 +1243,7 @@ export class Panel {
     const placeText = t(e.place), placeLong = placeText.length > 70;
     const summaryText = t(e.summary);
     // Delarna slutar ofta på punkt ("f.Kr.", "cirka 2600 f.Kr."): ta bort den före skiljetecknet så att rösten inte läser "f.Kr.. Giza" (#2781)
-    const speechText = [t(e.title), formatEventTime(e), placeText, summaryText].filter(Boolean).map(x => String(x).trim().replace(/[.!?]+$/, '')).join('. ') + '.';
+    const speechText = [t(e.title), formatEventTime(e), placeText, summaryText].filter(Boolean).map(x => String(x).trim().replace(/(?<!\.)\.$/, '')).join('. ') + '.';
     const mark = unc ? (uncertaintyMark(e, 'date', this.uncertainty) || uncertaintyMark(e, 'place', this.uncertainty)) : '';
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>

@@ -382,7 +382,7 @@ body {
   cursor: pointer;
 }
 .chip-btn:hover { border-color: var(--brass-deep); }
-.chip-btn[aria-pressed="true"], #btn-layers[aria-expanded="true"] { background: var(--brass); color: var(--night); border-color: var(--brass); }
+.chip-btn[aria-pressed="true"], .chip-btn[data-speaking="true"], #btn-layers[aria-expanded="true"] { background: var(--brass); color: var(--night); border-color: var(--brass); }
 /* Samtidigt väntar under en tur (#1865): nedtonad och utan hoverton, men kvar i tabbordningen så att förklaringen når tangentbord och skärmläsare */
 .panel-toggle.is-waiting { color: var(--parchment-dim); border-color: var(--line); cursor: default; } /* dämpad text och ram i stället för genomskinlighet, så att kartan inte lyser igenom knappen */
 .panel-toggle.is-waiting:hover { border-color: var(--line); }
@@ -2044,8 +2044,9 @@ details.used-by summary:hover { color: var(--parchment); }
 .focus-notice[hidden] { display: none; }
 /* Besked med Försök igen och Stäng (#2781): knapparna får 44 px tryckyta; i smal skärm ligger raden under årtalet, inte över stegknapparna */
 .focus-notice.has-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 14px; }
+.focus-notice.has-actions > span { flex-basis: 100%; }
 .focus-notice.has-actions .link-btn { min-height: 44px; min-width: 44px; padding: 0 6px; }
-@media (min-width: 761px) and (max-height: 500px) { .focus-notice.has-actions { bottom: 168px; } } /* liggande telefon: över stegknapparna, under menyerna */
+@media (min-width: 761px) and (max-height: 500px) { .focus-notice.has-actions { bottom: 168px; left: 66%; max-width: 400px; } } /* liggande telefon: över stegknapparna, under menyerna */
 @media (max-width: 760px) {
   .focus-notice.has-actions { top: calc(env(safe-area-inset-top, 0px) + 96px); bottom: auto; width: max-content; }
   .focus-notice.has-actions:not([hidden]) ~ .link-notice { top: calc(env(safe-area-inset-top, 0px) + 200px); }

@@ -34,7 +34,7 @@ export function createFocus(app) {
   /** Platserna kunde inte hämtas (#2781): beskedet får Försök igen och Stäng, ligger högst upp i smal skärm (så att det inte täcker
    *  stegknapparna) och stängs av sig självt efter 30 s (WCAG 2.2.1), som beskedet om en trasig länk (LINK_NOTICE_MS). */
   const showRetryNotice = (key, opts) => {
-    const notice = $('focus-notice'), button = (text, onClick) => {
+    const opener = document.activeElement, notice = $('focus-notice'), button = (text, onClick) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'link-btn'; b.textContent = text; b.addEventListener('click', onClick);
       return b;
@@ -42,7 +42,7 @@ export function createFocus(app) {
     notice.replaceChildren(
       Object.assign(document.createElement('span'), { textContent: ui('place.loadError') }),
       button(ui('focus.places.retry'), () => { clearNotice(); startFocus(key, opts); }),
-      button(ui('common.close'), clearNotice),
+      button(ui('common.close'), () => { clearNotice(); if (opener?.isConnected && opener !== document.body) opener.focus({ preventScroll: true }); }),
     );
     notice.classList.add('has-actions');
     notice.hidden = false;
