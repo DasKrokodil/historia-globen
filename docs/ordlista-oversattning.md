@@ -463,6 +463,25 @@ Grupperna i `data/empires/index.json`. "WD" är Wikidatas etikett (Special:Entit
 
 Termer i rutorna Om kartan: *Walashmadynastin* (en *Walashma dynasty*, de *Walashma-Dynastie*, es *dinastía Walashma*, fr *dynastie Walashma*), *Jolof* på alla språk (originalnamnet; inget av språkens namn på riket är kontrollerat), *Sardes* (en *Sardis*), härskarna i Khwarezmiderna (sv *khwarezmiderna*, en *Khwarazmshahs* som en.wikipedias kortnamn, de *Anuschteginiden*, es *los gobernantes del Imperio jorezmita*, fr *Khwarezmchahs* som fr.wikipedias titel) och grannrikena med gruppernas namn i `index.json` (Seldjukiska riket, Kara-Khitan, Persiska riket (akemeniderna)). Kontrolleras av sprak-* före release.
 
+### 9.7 Medeltidens luckor, steg 3 omgång 1 (#645)
+
+Grupperna i `data/empires/index.json`. "WD" är Wikidatas etikett (Special:EntityData 2026-12-04 och `tools/riken_namn.py`); "versal" betyder att etiketten fick versal först (avsnitt 3). Svenska Wikipedia kontrollerades bara genom språklänkarna i Wikidata (sökningen på sv.wikipedia svarade 429). Tyskan granskad av sprak-de 2026-12-04; övriga språk inte granskade av sprak-* än.
+
+| Svenska | Engelska | Tyska | Spanska | Franska | Kontrollerad |
+|---|---|---|---|---|---|
+| Gökturkiska khaganatet | First Turkic Khaganate | Kök-Türk-Kaganat | Kaganato göktürk | Khaganat turc | 2026-12-04: WD Q15146034 (sv också sv.wikipedias titel); es versal. de granskat av sprak-de (WD-etiketten "Kök-Türken" är folkets namn), stavningen *Kaganat* som i Westliches/Östliches Türk-Kaganat; inte kontrollerat mot de.wikipedia |
+| Koryo | Goryeo | Goryeo | Goryeo | Goryeo | 2026-12-04: WD Q28208 (sv också sv.wikipedias titel) |
+| Kungariket Georgien | Kingdom of Georgia | Königreich Georgien | Reino de Georgia | Royaume de Géorgie | 2026-12-04: WD Q154667; fr versal. Skiljs från dagens Georgien (`georgien`) |
+| Saffariderna | Saffarid dynasty | Saffariden | Dinastía saffarí | Saffarides | 2026-12-04: WD Q45310; es versal |
+| Bahmanisultanatet | Bahmani Sultanate | Bahmani-Sultanat | Sultanato Bahmani | Sultanat bahmanide | 2026-12-04: WD Q374521 |
+| Sukhothai | Sukhothai Kingdom | Königreich Sukhothai | Reino de Sujotai | Royaume de Sukhothaï | 2026-12-04: WD Q863279 (sv också sv.wikipedias titel); de granskat av sprak-de (WD "Sukhothai"), inte kontrollerat mot de.wikipedia |
+| Shogunatet Kamakura | Kamakura shogunate | Kamakura-Shōgunat | Shogunato Kamakura | Shogunat de Kamakura | 2026-12-04: WD Q736839; sv versal (WD "shogunatet Kamakura") |
+| Volgabulgariska riket | Volga Bulgaria | Wolgabulgarien | Bulgaria del Volga | Khanat bulgare de la Volga | 2026-12-04: WD Q185488 (sv också sv.wikipedias titel). de granskat av sprak-de (WD-etiketten "Wolgabulgaren" är folkets namn), inte kontrollerat mot de.wikipedia |
+| Zengiddynastin | Zengid dynasty | Zengiden | Zanguíes | Zengides | 2026-12-04: WD Q189545; de behålls efter granskning av sprak-de; es versal; sv egen översättning (etikett och artikel saknas, #1702), som Khaldjidynastin |
+| Paramaradynastin | Paramara dynasty | Paramara-Dynastie | Dinastía Paramara | Dynastie Paramara | 2026-12-04: WD Q7135130; de granskat av sprak-de (WD "Paramara"), inte kontrollerat mot de.wikipedia; sv egen översättning (etikett och artikel saknas, #1702), som Khaldjidynastin |
+
+Termer i rutorna Om kartan: *Västturkiska khaganatet* och *Östturkiska khaganatet* (de *Westliches* och *Östliches Türk-Kaganat*, es *Kanato túrquico occidental/oriental*, fr *Khaganat turc occidental/oriental*), *Korea under Joseon* och *Heianperiodens Japan* med gruppernas namn i `index.json`, *saffaridernas rike*, *zengidernas rike* och *paramaradynastins rike* (de *Reich der Paramara-Dynastie*, es *reino safárida*, *reino zanguí*, *reino Paramara*). Kontrolleras av sprak-* före release.
+
 ## 10. Kontrollera innan en pull request öppnas
 
 1. Tilltalet är artigt överallt (avsnitt 1).

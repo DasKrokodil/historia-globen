@@ -6314,6 +6314,16 @@
     {"id": "pmc-fitzsimmons-2013-kampanska-askan", "title": "Fitzsimmons m.fl., The Campanian Ignimbrite eruption: new data on volcanic ash dispersal and its potential impact on human evolution, PLOS ONE 2013 (PMC3684589)", "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0065839", "license": "CC BY", "checked": "2026-12-04"},
     {"id": "wp-kostjonki-borsjtjovo", "title": "Kostyonki–Borshchyovo archaeological complex – Wikipedia", "url": "https://en.wikipedia.org/wiki/Kostyonki%E2%80%93Borshchyovo_archaeological_complex", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "pmc-kosintsev-2021-prokosjevgrottan", "title": "Kosintsev m.fl., A New Mass Burial of Cave Bears (Ursus kanivetz) from the Middle Urals, Doklady Biological Sciences 2021 (PMC8423641)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8423641/", "license": "CC BY 4.0", "checked": "2026-12-04"},
-    {"id": "pmc-dussex-2020-berglarka", "title": "Dussex m.fl., Biomolecular analyses reveal the age, sex and species identity of a near-intact Pleistocene bird carcass, Communications Biology 2020 (PMC7035339)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7035339/", "license": "CC BY 4.0", "checked": "2026-12-04"}
+    {"id": "pmc-dussex-2020-berglarka", "title": "Dussex m.fl., Biomolecular analyses reveal the age, sex and species identity of a near-intact Pleistocene bird carcass, Communications Biology 2020 (PMC7035339)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7035339/", "license": "CC BY 4.0", "checked": "2026-12-04"},
+    {"id": "wd-first-turkic-khaganate", "title": "First Turkic Khaganate (Q15146034) – Wikidata", "url": "https://www.wikidata.org/wiki/Q15146034", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-goryeo", "title": "Goryeo (Q28208) – Wikidata", "url": "https://www.wikidata.org/wiki/Q28208", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-kingdom-of-georgia", "title": "Kingdom of Georgia (Q154667) – Wikidata", "url": "https://www.wikidata.org/wiki/Q154667", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-saffarid-dynasty", "title": "Saffarid dynasty (Q45310) – Wikidata", "url": "https://www.wikidata.org/wiki/Q45310", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-bahmani-sultanate", "title": "Bahmani Sultanate (Q374521) – Wikidata", "url": "https://www.wikidata.org/wiki/Q374521", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-sukhothai-kingdom", "title": "Sukhothai Kingdom (Q863279) – Wikidata", "url": "https://www.wikidata.org/wiki/Q863279", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-kamakura-shogunate", "title": "Kamakura shogunate (Q736839) – Wikidata", "url": "https://www.wikidata.org/wiki/Q736839", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-volga-bulgaria", "title": "Volga Bulgaria (Q185488) – Wikidata", "url": "https://www.wikidata.org/wiki/Q185488", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-zengid-dynasty", "title": "Zengid dynasty (Q189545) – Wikidata", "url": "https://www.wikidata.org/wiki/Q189545", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-paramara-dynasty", "title": "Paramara dynasty (Q7135130) – Wikidata", "url": "https://www.wikidata.org/wiki/Q7135130", "license": "CC0", "checked": "2026-12-04"}
   ]
 }

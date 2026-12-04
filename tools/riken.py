@@ -2526,6 +2526,45 @@ GROUPS = {
         (None, 'tuvalu', 'Tuvalu', '#4aa0b0', {'en': 'Tuvalu', 'wikidata': 'Q672', 'years': (1978, 2024), 'ne': 'tuvalu', 'point': True,
                   'label': (179.117, -8.505)}),
     ]),
+    # Medeltidens luckor, steg 3 omgång 1 (#645, 2026-12-04): de största luckorna 500–1500 med provår vart 25:e år (tackning_riken.py
+    # provar vart 100:e år och missar korta riken som Gökturkiska khaganatet 555–586). Cliopatrias Wikidata-id är staten för alla tio
+    # (Special:EntityData 2026-12-04). Svenska namn är Wikidatas svenska etiketter (Shogunatet Kamakura med versal); Zengid dynasty och
+    # Paramara dynasty saknar svensk etikett och svensk artikel (sitelinks), så namnet är det engelska med typordet översatt, som
+    # Khaldjidynastin. Väntar: Liang Dynasty (Cliopatrias id Q783489 är Senare Liang 907–923), Eastern Ganga, Sena och Bengalsultanatet
+    # (saknar svensk etikett och etikett eller årtal på något språk), White Horde och Blue Horde (överlappar Gyllene horden i regionen
+    # ryssland-sibirien) och Kashmir och Chauhan (Cliopatrias id är regionen och klanen). Kungariket Georgien stannar vid 1462: Wikidata
+    # anger 1008–1466, och Cliopatrias perioder med samma namn 1468–1578 och 1706–1802 ligger efter Wikidatas slutår. Sukhothai stannar
+    # vid 1449: Cliopatrias sista period, 1453–1458, är cirka 220 km² (Wikidata anger 1238–1438).
+    'gokturkiska-khaganatet': ('Gökturkiska khaganatet', 'First Turkic Khaganate', [
+        ('Göktürk Khaganate', 'gokturkiska-khaganatet', 'Gökturkiska khaganatet', '#5a8a9a', {'en': 'First Turkic Khaganate', 'wikidata': 'Q15146034'}),
+    ]),
+    'koryo': ('Koryo', 'Goryeo', [
+        ('Goryeo', 'koryo', 'Koryo', '#4a9a7a', {'en': 'Goryeo', 'wikidata': 'Q28208'}),
+    ]),
+    'kungariket-georgien': ('Kungariket Georgien', 'Kingdom of Georgia', [
+        ('Kingdom of Georgia', 'kungariket-georgien', 'Kungariket Georgien', '#a05a6a', {'en': 'Kingdom of Georgia', 'wikidata': 'Q154667', 'years': (1010, 1462)}),
+    ]),
+    'saffariderna': ('Saffariderna', 'Saffarid dynasty', [
+        ('Saffarid Dynasty', 'saffariderna', 'Saffariderna', '#b0804a', {'en': 'Saffarid dynasty', 'wikidata': 'Q45310'}),
+    ]),
+    'bahmanisultanatet': ('Bahmanisultanatet', 'Bahmani Sultanate', [
+        ('Bahmani Sultanate', 'bahmanisultanatet', 'Bahmanisultanatet', '#6a9a4a', {'en': 'Bahmani Sultanate', 'wikidata': 'Q374521'}),
+    ]),
+    'sukhothai': ('Sukhothai', 'Sukhothai Kingdom', [
+        ('Sukhothai Kingdom', 'sukhothai', 'Sukhothai', '#c09a4a', {'en': 'Sukhothai Kingdom', 'wikidata': 'Q863279', 'years': (1241, 1449)}),
+    ]),
+    'shogunatet-kamakura': ('Shogunatet Kamakura', 'Kamakura shogunate', [
+        ('Kamakura Shogunate', 'shogunatet-kamakura', 'Shogunatet Kamakura', '#9a5a7a', {'en': 'Kamakura shogunate', 'wikidata': 'Q736839'}),
+    ]),
+    'volgabulgariska-riket': ('Volgabulgariska riket', 'Volga Bulgaria', [
+        ('Volga Bulgaria', 'volgabulgariska-riket', 'Volgabulgariska riket', '#7a8a4a', {'en': 'Volga Bulgaria', 'wikidata': 'Q185488'}),
+    ]),
+    'zengiddynastin': ('Zengiddynastin', 'Zengid dynasty', [
+        ('Zengid dynasty', 'zengiddynastin', 'Zengiddynastin', '#8a6a4a', {'en': 'Zengid dynasty', 'wikidata': 'Q189545'}),
+    ]),
+    'paramaradynastin': ('Paramaradynastin', 'Paramara dynasty', [
+        ('Paramara Dynasty', 'paramaradynastin', 'Paramaradynastin', '#5a7aa0', {'en': 'Paramara dynasty', 'wikidata': 'Q7135130'}),
+    ]),
 }
 
 # Huvudlandet i utspridda välden (#74): moderlandet ritas med kraftigare kant och en stjärna och får
