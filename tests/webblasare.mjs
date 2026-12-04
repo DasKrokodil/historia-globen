@@ -1234,8 +1234,11 @@ async function run(browser, vp) {
     await hashTo('#y=1100&f=empire:khmerriket');
     await page.waitForFunction(() => /Khmer/i.test(document.querySelector('#detail h3')?.textContent ?? ''), null, { timeout: T.step });
     if (await page.locator('#detail [data-jump-places]').count()) throw new Error('ett rike utan länder har en hopprad');
-    // Stäng kortet: ett öppet rikeskort ligger annars över panelen och nästa kontroll (#1304) kan inte klicka på kategorierna
-    await page.click('#detail .detail-close');
+    // Lämna fokuset på Khmerriket: ett öppet rikeskort ligger annars över panelen (#1304 når inte kategorierna), och fokusläget
+    // håller kvar året så att nästa årshopp (#554) inte tar
+    await page.click('#focus-exit');
+    await page.waitForFunction(() => !/f=/.test(location.hash), null, { timeout: T.step });
+    if (await page.locator('#detail .detail-close').isVisible()) await page.click('#detail .detail-close');
     await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step });
     return `${label}: avsnittet från ${topBefore} px till ${topAfter} px; Khmerriket utan rad`;
   });
