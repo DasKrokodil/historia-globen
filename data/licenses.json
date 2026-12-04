@@ -3926,6 +3926,7 @@
         "wp-shimbra-kure",
         "wp-shipibo-conibo",
         "wp-shiraz",
+        "wp-short-course-cpsu",
         "wp-shrewsbury",
         "wp-shulgan-tash-cave",
         "wp-shulgi",
@@ -5567,7 +5568,9 @@
     {
       "license": "Länkad som källa; texten kopieras inte",
       "sourceIds": [
-        "museo-civilta-romana-mostra-augustea"
+        "brandenberger-master-narrative-summary",
+        "museo-civilta-romana-mostra-augustea",
+        "yale-stalins-master-narrative"
       ]
     },
     {
