@@ -6582,6 +6582,8 @@
     {"id": "wd-zhangzi-county", "title": "Zhangzi County (Q197400) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q197400", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-samosata", "title": "Samosata (Q1026347) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q1026347", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-kutaisi", "title": "Kutaisi (Q172415) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q172415", "license": "CC0", "checked": "2026-12-04"},
-    {"id": "wd-scodra", "title": "Scodra (Q42716631) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q42716631", "license": "CC0", "checked": "2026-12-04"}
+    {"id": "wd-scodra", "title": "Scodra (Q42716631) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q42716631", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-risan", "title": "Risan (Q994211), antikens Rhizon – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q994211", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wp-rhizon", "title": "Rhizon – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Rhizon", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
   ]
 }

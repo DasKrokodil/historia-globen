@@ -2476,9 +2476,10 @@ GROUPS = {
     # slutår, som Galliska imperiet i omgång 5: Senare Zhao till 351, Kungariket Pergamon till 129 f.Kr. (engelska Wikipedia; Wikidata
     # 133 f.Kr.), Norra Yan till 436 och Kommagene till 72. Haryankadynastin behåller Cliopatrias år (till 405 f.Kr., källorna 413 f.Kr.):
     # Wikipedia nämner en senare kronologi, och en klippning lämnar Magadha tomt fram till Shaishunaga-dynastin (från 404 f.Kr.). Qataban
-    # behåller Cliopatrias 154–183 (engelska Wikipedia: slutet av första eller andra århundradet; Wikidata 150). Kingdom of the Suebi tas
-    # i #645 omgång 6 och är inte med här. Väntar eller fälls: Kingdom of Adiabene (Q149747; Cliopatrias yta, 41,2–42,8° Ö, ligger väster
-    # om huvudstaden Arbela/Erbil, som är 160 km utanför; kartan skulle visa namnet på fel plats, som Tabal i omgång 4), Âu Lạc (engelska
+    # behåller Cliopatrias 154–183, som bara faktarutan i engelska Wikipedia stöder (slutet av första eller andra århundradet; texten
+    # säger slutet av första, Wikidata 150). Lazica: Cliopatrias Kingdom of Lazica 638–777 (samma Q136884) är en egen post och tas
+    # inte med här; medeltiden kan tas i #645. Kingdom of the Suebi tas i #645 omgång 6 och är inte med här. Väntar eller fälls: Kingdom of Adiabene (Q149747; Cliopatrias yta, 41,2–42,8° Ö, ligger väster
+    # om huvudstaden Arbela/Erbil, som är cirka 130 km utanför; kartan skulle visa namnet på fel plats, som Tabal i omgång 4), Âu Lạc (engelska
     # Wikipedia: "a supposed polity", årtalen omstridda), Kingdom of Sophene (Cliopatria ritar riket också 63 f.Kr.–113 e.Kr.; källorna:
     # erövrat cirka 95 f.Kr., läget efter 66 f.Kr. omdebatterat), Mahameghavahana Dynasty (Cliopatria 170–165 f.Kr. med 1,66 miljoner
     # km², långt mer än Kalinga och Kosala som Wikipedia nämner), Kalinga (id:t är en förgreningssida), Galatia, Kingdom of Gordyene,
