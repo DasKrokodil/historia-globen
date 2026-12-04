@@ -418,10 +418,12 @@
         "pmc-abdullah-2021-perakmannen",
         "pmc-betel-sulawesi-2026",
         "pmc-bigeum-8-2-ka",
+        "pmc-birzulis-time-and-mind-2024",
         "pmc-boxleitner-2026-fergana",
         "pmc-bro-jorgensen-2025-gronlandssal",
         "pmc-casarabe-population-2025",
         "pmc-champ-durand-ko",
+        "pmc-con-co-ngua-skador-2019",
         "pmc-dai-2022-hangzhoubukten",
         "pmc-david-2024-cloggs",
         "pmc-diaz-navarro-2022-el-pendon",
@@ -432,6 +434,7 @@
         "pmc-gandini-2025-sahul",
         "pmc-garcia-rivero-2020-dehesilla",
         "pmc-garfinkel-2014-tel-tsaf",
+        "pmc-garrotxa-vulkanism-2023",
         "pmc-ghagha-2025",
         "pmc-ghalichi-2024-kaukasus",
         "pmc-gibaja-2024-marmotta",
@@ -440,6 +443,7 @@
         "pmc-homotherium-badjaricha",
         "pmc-hudson-robbeets-koreanic-2020",
         "pmc-hung-2025-rokmumier",
+        "pmc-igelkottsfisk-mindoro-2023",
         "pmc-jacobson-2025-sasanian",
         "pmc-khvalynsk-gravfaltet",
         "pmc-kim-park-millet-rice-2020",
@@ -467,12 +471,14 @@
         "pmc-sagan-zaba-2015",
         "pmc-saimavikaren-pnas-2025",
         "pmc-schmitt-2014-hasan",
+        "pmc-shizitan-fibrer-2026",
         "pmc-shtienberg-2020-dor",
         "pmc-singh-2017-sutlej",
         "pmc-smittamnen-eurasien-2025",
         "pmc-snir-2015-ohalo",
         "pmc-styring-2022-tidiga-stader",
         "pmc-takahashi-2023-bonor",
+        "pmc-talassemi-vietnam-2021",
         "pmc-trypillia-jatteboplatser",
         "pmc-tumat-noshorning",
         "pmc-vikare-fennoskandien-2025",
@@ -1431,6 +1437,7 @@
         "wp-billingen",
         "wp-bilsk",
         "wp-bir-tawil",
+        "wp-birzulis",
         "wp-biskupin",
         "wp-black-death",
         "wp-black-death-middle-east",
@@ -2706,6 +2713,7 @@
         "wp-issyk-kul",
         "wp-issyk-kurgan",
         "wp-istanbul",
+        "wp-it-mostra-augustea-della-romanita",
         "wp-it-virginia-tacci",
         "wp-italian-east-africa",
         "wp-italian-eritrea",
@@ -4432,6 +4440,7 @@
         "wp-tetzcoco",
         "wp-tevfik-esenc",
         "wp-texas-declaration",
+        "wp-thanh-hoa-provinsen",
         "wp-the-boat-race",
         "wp-the-boat-race-1829",
         "wp-the-communist-manifesto",
@@ -5375,6 +5384,7 @@
         "commons-bild-slaget-vid-wayna-daga",
         "commons-flagga-tonga",
         "commons-muren-mutianyu",
+        "wd-ilin-island",
         "wd-la-mojarra",
         "wd-la-tolita"
       ]
@@ -5542,10 +5552,22 @@
       ]
     },
     {
+      "license": "Länkad som källa; artikeln och dess text kopieras inte",
+      "sourceIds": [
+        "cambridge-marcello-2011-augustan-exhibition"
+      ]
+    },
+    {
       "license": "Länkad som källa; filen och dess text kopieras inte",
       "sourceIds": [
         "commons-flag-roman-empire",
         "commons-vexilloid-roman-empire"
+      ]
+    },
+    {
+      "license": "Länkad som källa; texten kopieras inte",
+      "sourceIds": [
+        "museo-civilta-romana-mostra-augustea"
       ]
     },
     {
