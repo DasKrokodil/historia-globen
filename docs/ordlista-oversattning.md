@@ -306,6 +306,17 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Sultanatet Jambi | Jambi Sultanate | Sultanat von Jambi | Sultanato de Jambi | Sultanat de Jambi | 2026-12-04: Cliopatria/WD Q1679856; granskade av sprak-xx |
 | Sultanatet Maguindanao | Sultanate of Maguindanao | Sultanat von Maguindanao | Sultanato de Maguindánao | Sultanat de Maguindanao | 2026-12-04: Cliopatria/WD Q248572; granskade av sprak-xx |
 | Kungariket Thonburi | Thonburi Kingdom | Königreich Thonburi | Reino de Thonburi | Royaume de Thonburi | 2026-12-04: Cliopatria/WD Q1115291; granskade av sprak-xx |
+| Elam | Elam | Elam | Elam | Élam | 2026-12-04: Cliopatria/WD Q128904; granskade av sprak-xx |
+| Babylonien | Babylonia | Babylonien | Babilonia | Babylonie | 2026-12-04: Cliopatria/WD Q47690; granskade av sprak-xx |
+| Frygien | Phrygia | Phrygien | Frigia | Phrygie | 2026-12-04: Cliopatria/WD Q32579; granskade av sprak-xx |
+| Vandalriket | Vandal Kingdom | Vandalenreich | Reino vándalo | Royaume vandale | 2026-12-04: Cliopatria/WD Q10416611; granskade av sprak-xx |
+| Republiken Natalia | Natalia Republic | Republik Natalia | República de Natalia | République de Natalia | 2026-12-04: Cliopatria/WD Q1029847; granskade av sprak-xx |
+| Sydafrikanska republiken | South African Republic | Südafrikanische Republik | República Sudafricana | République sud-africaine | 2026-12-04: Cliopatria/WD Q550374; granskade av sprak-xx |
+| Oranjefristaten | Orange Free State | Oranje-Freistaat | Estado Libre de Orange | État libre d’Orange | 2026-12-04: Cliopatria/WD Q218023; granskade av sprak-xx |
+| Nya Frankrike | New France | Neufrankreich | Nueva Francia | Nouvelle-France | 2026-12-04: Cliopatria/WD Q170604; granskade av sprak-xx |
+| Nya Nederländerna | New Netherland | Neuniederland | Nuevos Países Bajos | Nouvelle-Néerlande | 2026-12-04: Cliopatria/WD Q382593; granskade av sprak-xx |
+| Mayakulturen | Maya civilization | Maya-Zivilisation | Civilización maya | Civilisation maya | 2026-12-04: Cliopatria/WD Q28567; granskade av sprak-xx |
+| Zapotec civilization | Zapotec civilization | Zapotekische Zivilisation | Civilización zapoteca | Civilisation zapotèque | 2026-12-04: Cliopatria/WD Q844750; granskade av sprak-xx |
 | Sultanatet Palembang | Palembang Sultanate | Sultanat von Palembang | Sultanato de Palembang | Sultanat de Palembang | 2026-12-04: Cliopatria/WD Q3503555; granskade av sprak-xx |
 | Sultanatet Sulu | Sultanate of Sulu | Sultanat von Sulu | Sultanato de Joló | Sultanat de Soulou | 2026-12-04: Cliopatria/WD Q422065; granskade av sprak-xx |
 | Sultanatet Banjar | Sultanate of Banjar | Sultanat von Banjar | Sultanato de Banjar | Sultanat de Banjar | 2026-12-04: Cliopatria/WD Q1660566; granskade av sprak-xx |
