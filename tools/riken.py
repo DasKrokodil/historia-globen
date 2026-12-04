@@ -2251,6 +2251,41 @@ GROUPS = {
     'kungariket-neapel': ('Kungariket Neapel', 'Kingdom of Naples', [
         ('Kingdom of Naples', 'kungariket-neapel', 'Kungariket Neapel', '#c0705a', {'en': 'Kingdom of Naples', 'wikidata': 'Q173065'}),
     ]),
+    # Antiken omgång 1 (#646): störst lucka före 500 enligt tools/tackning_riken.py. Namnen är Wikidatas etiketter (Kidariterna som i
+    # INFLUENCE_NAMES; Wikidata saknar svensk etikett). Cliopatrias Wikidata-id för Kingdom of Numidia (Q156173) är kungen Jugurtha, så id:t
+    # är Wikipedias post för kungariket (Q102679). Mykensk kultur är ett kulturområde (areaKind sätts för hand). Greek City-States (id:t
+    # är begreppet polis), Xionites, Sabaeans, Minaeans och Nabataeans (id:na är folkgrupper), Gothia (förgreningssida) och Minyue (Wikidata
+    # saknar svensk och spansk etikett) väntar.
+    'akkadiska-riket': ('Akkadiska riket', 'Akkadian Empire', [
+        ('Akkadian Empire', 'akkadiska-riket', 'Akkadiska riket', '#b08a4a', {'en': 'Akkadian Empire', 'wikidata': 'Q4461035'}),
+    ]),
+    'indo-grekiska-riken': ('Indo-grekiska riken', 'Indo-Greek Kingdoms', [
+        ('Indo-Greeks', 'indo-grekiska-riken', 'Indo-grekiska riken', '#5a7ab0', {'en': 'Indo-Greek Kingdoms', 'wikidata': 'Q215643'}),
+    ]),
+    'kidariterna': ('Kidariterna', 'Kidarites', [
+        ('Kidarites', 'kidariterna', 'Kidariterna', '#9a5a8a', {'en': 'Kidarites', 'wikidata': 'Q26996'}),
+    ]),
+    'nanyue': ('Nanyue', 'Nanyue', [
+        ('Nanyue', 'nanyue', 'Nanyue', '#4a9a6a', {'en': 'Nanyue', 'wikidata': 'Q827040'}),
+    ]),
+    'numidien': ('Numidien', 'Kingdom of Numidia', [
+        ('Kingdom of Numidia', 'numidien', 'Numidien', '#b07a5a', {'en': 'Kingdom of Numidia', 'wikidata': 'Q102679'}),
+    ]),
+    'kaukasiska-albanien': ('Kaukasiska Albanien', 'Caucasian Albania', [
+        ('Caucasian Albania', 'kaukasiska-albanien', 'Kaukasiska Albanien', '#7a9ab0', {'en': 'Caucasian Albania', 'wikidata': 'Q177076'}),
+    ]),
+    'atropatene': ('Atropatene', 'Atropatene', [
+        ('Atropatene', 'atropatene', 'Atropatene', '#a06a5a', {'en': 'Atropatene', 'wikidata': 'Q260437'}),
+    ]),
+    'mykenska-kulturen': ('Mykenska kulturen', 'Mycenaean Greece', [
+        ('Mycenaean Greece', 'mykenska-kulturen', 'Mykenska kulturen', '#c09a6a', {'en': 'Mycenaean Greece', 'wikidata': 'Q181264'}),
+    ]),
+    'urartu': ('Urartu', 'Urartu', [
+        ('Kingdom of Urartu', 'urartu', 'Urartu', '#8a7a4a', {'en': 'Urartu', 'wikidata': 'Q185068'}),
+    ]),
+    'kungadomet-iberien': ('Kungadömet Iberien', 'Kingdom of Iberia', [
+        ('Caucasian Iberia', 'kungadomet-iberien', 'Kungadömet Iberien', '#6a8a5a', {'en': 'Kingdom of Iberia', 'wikidata': 'Q19083'}),
+    ]),
     # Omgång 15 (#1331): de svagaste nivåerna 3400–1600 f.Kr. (Sumer, Induskulturen, Hyksos, Egyptens mellanperiod, Sjölandsdynastin).
     # Cliopatrias Wikidata-id för Sumerian City-States (Q2345840) är en historieartikel, så id:t är Wikipedias post för Sumer.
     'sumer': ('Sumer', 'Sumer', [
@@ -2302,6 +2337,20 @@ GROUPS = {
     ]),
     'odrysiska-riket': ('Odrysiska riket', 'Odrysian Kingdom', [
         ('Odrysian Kingdom', 'odrysiska-riket', 'Odrysiska riket', '#8a5a5a', {'en': 'Odrysian Kingdom', 'wikidata': 'Q870517'}),
+    ]),
+    # Omgång 16 (#1331): de sista luckorna 3000–2100 f.Kr. (tidig dynastisk tid, Akkad, Nedre och Övre Egypten). Nedre och Övre Egypten
+    # är regioner i Wikidata (inte stater) och märks som områden för hand.
+    'tidig-dynastisk-tid': ('Tidig dynastisk tid', 'Early Dynastic Period of Egypt', [
+        ('Early Dynastic Period of Egypt', 'tidig-dynastisk-tid', 'Tidig dynastisk tid', '#b0a060', {'en': 'Early Dynastic Period of Egypt', 'wikidata': 'Q187979'}),
+    ]),
+    'akkadiska-riket': ('Akkadiska riket', 'Akkadian Empire', [
+        ('Akkadian Empire', 'akkadiska-riket', 'Akkadiska riket', '#a06a6a', {'en': 'Akkadian Empire', 'wikidata': 'Q4461035'}),
+    ]),
+    'nedre-egypten': ('Nedre Egypten', 'Lower Egypt', [
+        ('Lower Egypt', 'nedre-egypten', 'Nedre Egypten', '#6aa0a0', {'en': 'Lower Egypt', 'wikidata': 'Q463871'}),
+    ]),
+    'ovre-egypten': ('Övre Egypten', 'Upper Egypt', [
+        ('Upper Egypt', 'ovre-egypten', 'Övre Egypten', '#a0a06a', {'en': 'Upper Egypt', 'wikidata': 'Q203751'}),
     ]),
     'wattasiddynastin': ('Wattasiddynastin', 'Wattasid dynasty', [
         ('Wattasid dynasty', 'wattasiddynastin', 'Wattasiddynastin', '#9a8a4a', {'en': 'Wattasid dynasty', 'wikidata': 'Q970799'}),
@@ -3799,6 +3848,7 @@ DECIMALS = {'israel': 2, 'palestina': 2, 'osttyskland': 2, 'vasttyskland': 2, 't
 MAKE_VALID = {'aragoniska-kronan', 'zayyaniderna', 'vandalriket'}  # zayyaniderna: ett litet hål 1519–1520, vandalriket: 490–522; degenererade vid avrundningen till 0,1 grad
 
 MAKE_VALID.add('republiken-venedig')  # små hål i lagunen blir degenererade vid avrundningen till 0,1 grad (omgång 10, #1331)
+MAKE_VALID.update(('nedre-egypten', 'tidig-dynastisk-tid'))  # spik med noll bredd efter förenklingen gav självskärande ring (omgång 16, #1331)
 OVERRIDES['sumer'] = (0.05, 0.02, 0.02)  # perioden 2100–2001 f.Kr. blev för stor över havet vid toleransen 0,2 (omgång 15, #1331)
 DECIMALS['sumer'] = 2
 MAKE_VALID.add('staten-zhao')  # två perioder blir ogiltiga vid avrundningen till 0,1 grad (omgång 14, #1331)
