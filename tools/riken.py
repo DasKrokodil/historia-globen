@@ -1476,7 +1476,11 @@ GROUPS = {
         ('Ayyubid Sultanate', 'ayyubiderna', 'Ayyubiderna', '#5a9ab0', {'en': 'Ayyubid dynasty'}),
     ]),
     'almohader': ('Almohader', 'Almohad Caliphate', [
-        ('Almohad Caliphate', 'almohader', 'Almohader', '#a05a8a', {'en': 'Almohad Caliphate'}),
+        # Almohader visas till 1259 (#2550, DasKrokodils val av alternativ 2): Cliopatrias post "Almohad Caliphate" 1260–1343 har
+        # exakt Mariniderna-polygonens form (symmetrisk differens 0,000 grader² mot Marinid Sultanate 1250–1259) och visas hos
+        # Mariniderna (plus nedan); Wikidata anger almohaderna 1121–1269. Almohadernas egen lilla post 1250–1259 (cirka 1 200 km²
+        # vid Spaniens östkust) står kvar.
+        ('Almohad Caliphate', 'almohader', 'Almohader', '#a05a8a', {'en': 'Almohad Caliphate', 'years': (1139, 1259)}),
     ]),
     'kalifatet-cordoba': ('Kalifatet Córdoba', 'Caliphate of Córdoba', [
         ('Caliphate of Córdoba', 'kalifatet-cordoba', 'Kalifatet Córdoba', '#7a9a3a', {'en': 'Caliphate of Córdoba'}),
@@ -1695,7 +1699,8 @@ GROUPS = {
         ('Nanzhao', 'nanzhaoriket', 'Nanzhaoriket', '#a07a9a', {'en': 'Kingdom of Nanzhao'}),
     ]),
     'mariniderna': ('Mariniderna', 'Marinid dynasty', [
-        ('Marinid Sultanate', 'mariniderna', 'Mariniderna', '#7a8a4a', {'en': 'Marinid dynasty'}),
+        ('Marinid Sultanate', 'mariniderna', 'Mariniderna', '#7a8a4a',
+         {'en': 'Marinid dynasty', 'plus': [('Almohad Caliphate', 1260, 1343)]}),
     ]),
     # Östgoternas rike (DasKrokodils beslut 2026-11-13): samma svenska namn som i INFLUENCE_NAMES, inte Wikidatas "Ostrogoternas rike"
     'ostgoternas-rike': ('Östgoternas rike', 'Ostrogothic Kingdom', [
@@ -3562,6 +3567,12 @@ def raw_periods(gid, cname, opts, by_name, disputed, ne):
         if opts.get('ne'):
             g1 = ne[opts['ne']]
             base = [(a, b, g1, km2(g1)) if a >= opts.get('ne_from', a) else (a, b, g, ar) for a, b, g, ar in base]
+    # plus: perioder ur andra Cliopatria-poster (namn, från, till) som läggs till som egna perioder, utan att slås ihop med
+    # gränsen i base. Används där Cliopatria ritar ett rikes gräns under ett annat rikes namn (Marocko 1260–1343, #2550)
+    if opts.get('plus'):
+        for n, a, b in opts['plus']:
+            base = base + member_periods(by_name, n, (a, b))
+        base.sort(key=lambda q: q[0])
     # skip: Cliopatria-perioder som ligger helt inom något av spannen (från, till) visas inte, till exempel en fläck
     # på några hundra km² mitt i spannet (Kungariket Armenien 208–207 f.Kr., #646)
     if opts.get('skip'):
