@@ -333,6 +333,7 @@
         "coutu-2021-spoegrivier",
         "crevecoeur-2021-jebel-sahaba",
         "depaermentier-2026-hirs-polen",
+        "doc-astronomers-point",
         "dunbar-2017-oruanui",
         "esurf-flimsskredet-2022",
         "eu-albanien-utvidgning",
@@ -1610,6 +1611,7 @@
         "wp-charax-spasinu",
         "wp-chariot-burial",
         "wp-charles-bridge",
+        "wp-charles-green-astronomer",
         "wp-charles-monro",
         "wp-charles-university",
         "wp-charles-xii",
@@ -1879,6 +1881,7 @@
         "wp-durand-cup",
         "wp-durrani-empire",
         "wp-durrani-indian-campaign",
+        "wp-dusky-sound",
         "wp-dust-bowl",
         "wp-dutch-annexation-1949",
         "wp-dutch-cape-colony",
@@ -1933,6 +1936,7 @@
         "wp-electorate-saxony",
         "wp-electronic-voting-estonia",
         "wp-elephant-bird",
+        "wp-elisabeth-paul-edouard-de-rossel",
         "wp-ellen-johnson-sirleaf",
         "wp-ellis-island",
         "wp-elmina",
@@ -2023,6 +2027,7 @@
         "wp-encomienda",
         "wp-encyclopedie",
         "wp-end-of-han",
+        "wp-endeavour-river",
         "wp-engis-2",
         "wp-enkapune-ya-muto",
         "wp-eratosthenes",
@@ -2812,6 +2817,7 @@
         "wp-kanem-bornu",
         "wp-kanem-historical-region",
         "wp-kanem-region",
+        "wp-kangaroo",
         "wp-kangaroo-island",
         "wp-kano-city",
         "wp-kaohsiung",
@@ -3210,6 +3216,7 @@
         "wp-menehune-fishpond",
         "wp-merca",
         "wp-mercia",
+        "wp-mercury-bay",
         "wp-meroe",
         "wp-meroitic-script",
         "wp-mersa-gawasis",
@@ -3706,6 +3713,7 @@
         "wp-real-felipe",
         "wp-real-tennis",
         "wp-rebellion-tupac-amaru-ii",
+        "wp-recherche-bay",
         "wp-red-cliffs",
         "wp-red-rock-pass-idaho",
         "wp-reform-and-opening-up",
@@ -7046,6 +7054,14 @@
       ]
     },
     {
+      "license": "© (länkad källa för årtal och plats, ingen text kopierad)",
+      "sourceIds": [
+        "captaincooksociety-cairn-cooks-beach",
+        "eja-living-wonders-recherche-bay",
+        "macfie-recherche-bay"
+      ]
+    },
+    {
       "license": "© 1997 (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "harris-1997-jeitun"
@@ -7497,6 +7513,14 @@
         "ushmm-treblinka",
         "ushmm-wannsee",
         "ushmm-warsaw"
+      ]
+    },
+    {
+      "license": "© transkription (originalet public domain): länkad källa för datum och händelse, ingen text kopierad",
+      "sourceIds": [
+        "banks-dagbok-1770-07-12-southseas",
+        "cook-dagbok-1769-11-09-southseas",
+        "cook-dagbok-1770-08-04-southseas"
       ]
     },
     {
