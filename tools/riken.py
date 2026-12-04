@@ -2189,6 +2189,44 @@ GROUPS = {
     'hertigdomet-akvitanien': ('Hertigdömet Akvitanien', 'Duchy of Aquitaine', [
         ('Duchy of Aquitaine', 'hertigdomet-akvitanien', 'Hertigdömet Akvitanien', '#a07a9a', {'en': 'Duchy of Aquitaine'}),
     ]),
+    # Omgång 12 (#1331, 2026-12-04): Oghuzer, Buyider, Heianperiodens Japan, Habbaridynastin, Hadramawt, Anuradhapura, Turk Shahi,
+    # Indosasaniderna och Ngô-dynastin. Cliopatrias Wikidata-id är fel eller pekar på person, region, stad eller kejsardöme för fem av dem
+    # (SPARQL/Special:EntityData 2026-12-04): Oghuz Turks (Q2118293 är Oghuz Khagan; folket är Q494462), Buyid Dynasty (Q12536 är
+    # Abbasidkalifatet; Q273874), Hadhramaut (Q1517159 är regionen; kungariket är Q369778), Anurādhapura (Q5724 är staden; kungariket är
+    # Q1965597) och Turk Shahis (Q654380 är Kabul Shahi; Turk Shahi är Q39047075). Svenska namn är Wikidatas svenska etiketter där de finns
+    # (Oghuzer, Buyider); Hadramawt och Anuradhapurska kungariket får typordet kungariket, resten saknar svensk etikett och artikel.
+    'oghuzer': ('Oghuzer', 'Oghuz Turks', [
+        ('Oghuz Turks', 'oghuzer', 'Oghuzer', '#8a7a4a', {'en': 'Oghuz Turks', 'wikidata': 'Q494462'}),
+    ]),
+    'buyider': ('Buyider', 'Buyid dynasty', [
+        ('Buyid Dynasty', 'buyider', 'Buyider', '#5a8aa0', {'en': 'Buyid dynasty', 'wikidata': 'Q273874'}),
+    ]),
+    'heian-japan': ('Heianperiodens Japan', 'Heian Japan', [
+        ('Heian Japan', 'heian-japan', 'Heianperiodens Japan', '#b05a7a', {'en': 'Heian Japan'}),
+    ]),
+    'habbaridynastin': ('Habbaridynastin', 'Habbari dynasty', [
+        ('Sind-Habbari Dynasty', 'habbaridynastin', 'Habbaridynastin', '#a0805a', {'en': 'Habbari dynasty', 'years': (860, 1024)}),
+    ]),
+    'kungariket-hadramawt': ('Kungariket Hadramawt', 'Kingdom of Hadhramaut', [
+        ('Hadhramaut', 'kungariket-hadramawt', 'Kungariket Hadramawt', '#a08a3a', {'en': 'Kingdom of Hadhramaut', 'wikidata': 'Q369778'}),
+    ]),
+    'anuradhapurska-kungariket': ('Anuradhapurska kungariket', 'Anuradhapura Kingdom', [
+        ('Anurādhapura', 'anuradhapurska-kungariket', 'Anuradhapurska kungariket', '#7a9a5a', {'en': 'Anuradhapura Kingdom', 'wikidata': 'Q1965597'}),
+    ]),
+    'turk-shahi': ('Turk Shahi', 'Turk Shahi', [
+        ('Turk Shahis', 'turk-shahi', 'Turk Shahi', '#9a5a8a', {'en': 'Turk Shahi', 'wikidata': 'Q39047075', 'years': (665, 870)}),
+    ]),
+    'indosasaniderna': ('Indosasaniderna', 'Kushano-Sasanian Kingdom', [
+        ('Indo-Sasanian Empire', 'indosasaniderna', 'Indosasaniderna', '#5a9a8a', {'en': 'Kushano-Sasanian Kingdom'}),
+    ]),
+    # Cliopatrias "Ngô Dynasty" (947–1406) är Vietnams norra kärna under flera dynastier, inte bara Ngô (Wikidata 939–965, Cliopatria
+    # börjar 947). Gruppen delas efter engelska Wikipedias artikel Đại Việt: Ngô 947–965, Đại Cồ Việt 968–1054 (anarkin 966–967 har
+    # ingen stat, Cliopatria har gränsen men den visas inte) och Đại Việt 1054–1406 (Wikipedia: Đại Ngu 1400–1407 under Hồdynastin).
+    'medeltida-vietnam': ('Medeltida Vietnam', 'Medieval Vietnam', [
+        ('Ngô Dynasty', 'ngo-dynastin', 'Ngô-dynastin', '#c0805a', {'en': 'Ngô dynasty', 'wikidata': 'Q703919', 'years': (947, 965)}),
+        ('Ngô Dynasty', 'dai-co-viet', 'Đại Cồ Việt', '#c0805a', {'en': 'Đại Cồ Việt', 'wikidata': 'Q10841085', 'years': (968, 1053)}),
+        ('Ngô Dynasty', 'dai-viet', 'Đại Việt', '#c0805a', {'en': 'Đại Việt', 'wikidata': 'Q430309', 'years': (1054, 1406)}),
+    ]),
     # Omgång 13 (#1331): Etrusker, saxare (kultur/stamförbund, areaKind sätts för hand), Furstendömet Ungern, Kungariket Arles,
     # Hertigdömet Sandomierz, Kappadokien och Neapel. Scandinavian minor kingdoms (Cliopatria länkar till Vendeltiden och
     # vikingatiden, två arkeologiska perioder) och Gothia (Wikidata-länken är en förgreningssida) väntar.
