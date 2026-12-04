@@ -2039,6 +2039,8 @@ GROUPS = {
     # Omgång 9 (#1331): antikens och nyare tidens luckor i Främre Orienten, Afrika och Amerika. Mayakulturen och zapotekerna är
     # områden som inte är stater (areaKind, #1300, beslutet 2026-11-13); de märks för hand i index.json. Median Kingdom (Wikidata:
     # en dynasti utan årtal), Gothia, Lysimachus (en person), Nabataeans och Haudenosaunee (folk) väntar på rätt Wikidata-post.
+    # New France och New Netherland är med inte: Cliopatrias polygoner är hela de franska respektive nederländska atlantkolonierna
+    # (Karibien, Guyana, Brasilien, Västafrika), inte bara Nordamerika, och skulle ge fel bild under de namnen.
     'elam': ('Elam', 'Elam', [
         ('Elam', 'elam', 'Elam', '#b07a4a', {'en': 'Elam'}),
     ]),
@@ -2059,12 +2061,6 @@ GROUPS = {
     ]),
     'oranjefristaten': ('Oranjefristaten', 'Orange Free State', [
         ('Free Orange State', 'oranjefristaten', 'Oranjefristaten', '#d08a3a', {'en': 'Orange Free State'}),
-    ]),
-    'nya-frankrike': ('Nya Frankrike', 'New France', [
-        ('New France', 'nya-frankrike', 'Nya Frankrike', '#4a6ab0', {'en': 'New France', 'years': (1609, 1762)}),
-    ]),
-    'nya-nederlanderna': ('Nya Nederländerna', 'New Netherland', [
-        ('New Netherland', 'nya-nederlanderna', 'Nya Nederländerna', '#d0742a', {'en': 'New Netherland', 'years': (1622, 1667)}),
     ]),
     'mayakulturen': ('Mayakulturen', 'Maya civilization', [
         (['Mayan City-States', 'Later Mayan City-States'], 'mayakulturen', 'Mayakulturen', '#6aa07a', {'en': 'Maya civilization', 'wikidata': 'Q28567'}),
@@ -3591,7 +3587,7 @@ DECIMALS = {'israel': 2, 'palestina': 2, 'osttyskland': 2, 'vasttyskland': 2, 't
 # Grupper vars avrundade gräns görs giltig med valid_rounded (make_valid), eftersom förenklingen och avrundningen annars ger
 # en gräns som korsar sig själv. Bara de här grupperna, så att övriga rikens filer blir exakt som förut: Aragoniska kronan
 # vid norra Sicilien (15,4° Ö 38,2° N) 1450–1458 och från 1507 (#645, geografens granskning av PR #2037)
-MAKE_VALID = {'aragoniska-kronan'}
+MAKE_VALID = {'aragoniska-kronan', 'vandalriket'}  # vandalriket: ett litet hål 490–522 blir degenererat vid avrundningen till 0,1 grad
 
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
 # små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,

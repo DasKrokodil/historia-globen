@@ -313,8 +313,6 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Republiken Natalia | Natalia Republic | Republik Natalia | República de Natalia | République de Natalia | 2026-12-04: Cliopatria/WD Q1029847; granskade av sprak-xx |
 | Sydafrikanska republiken | South African Republic | Südafrikanische Republik | República Sudafricana | République sud-africaine | 2026-12-04: Cliopatria/WD Q550374; granskade av sprak-xx |
 | Oranjefristaten | Orange Free State | Oranje-Freistaat | Estado Libre de Orange | État libre d’Orange | 2026-12-04: Cliopatria/WD Q218023; granskade av sprak-xx |
-| Nya Frankrike | New France | Neufrankreich | Nueva Francia | Nouvelle-France | 2026-12-04: Cliopatria/WD Q170604; granskade av sprak-xx |
-| Nya Nederländerna | New Netherland | Neuniederland | Nuevos Países Bajos | Nouvelle-Néerlande | 2026-12-04: Cliopatria/WD Q382593; granskade av sprak-xx |
 | Mayakulturen | Maya civilization | Maya-Zivilisation | Civilización maya | Civilisation maya | 2026-12-04: Cliopatria/WD Q28567; granskade av sprak-xx |
 | Zapotec civilization | Zapotec civilization | Zapotekische Zivilisation | Civilización zapoteca | Civilisation zapotèque | 2026-12-04: Cliopatria/WD Q844750; granskade av sprak-xx |
 | Sultanatet Palembang | Palembang Sultanate | Sultanat von Palembang | Sultanato de Palembang | Sultanat de Palembang | 2026-12-04: Cliopatria/WD Q3503555; granskade av sprak-xx |
