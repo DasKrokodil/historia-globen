@@ -94,8 +94,10 @@
         "indigenous-gov-au-uluru-handback",
         "ise-jingu-ritual",
         "jma-hyogo-nanbu-1995-summary",
+        "kaken-ikeya-16k03165-kozushima",
         "kuzmin-2013-agriculture-russian-far-east",
         "lagos-patrimonio",
+        "lpsc-storzer-2003-tenoumer",
         "lucarini-wadi-sura",
         "madeira-acucar",
         "ndl-birth-of-constitution-chronology",
@@ -282,6 +284,7 @@
         "commons-bild-vinkallaren-i-areni-1",
         "cp-millan-rodrigo-sahel-2014",
         "cramp-2014-mjolk",
+        "egu-schultze-2014-tenoumer",
         "ia-warren-field-2013"
       ]
     },
@@ -300,6 +303,7 @@
     {
       "license": "CC BY 4.0",
       "sourceIds": [
+        "antiquity-kaifu-2019-bambuflotte",
         "baker-2024-damhjort",
         "bebber-2022-copper",
         "benjamin-2020-murujuga",
@@ -547,6 +551,7 @@
         "aes-kradin-2024-khirkhira",
         "gnecchi-ruscone-2022-avarer",
         "pmc-cerezo-roman-2026-hora",
+        "pmc-kaifu-2025-urholkad-kanot",
         "pmc-shaw-2020-waim"
       ]
     },
@@ -566,7 +571,8 @@
       "license": "CC BY-NC-ND 4.0 (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "lee-2024-baekdu",
-        "phong-2026-champa-rice"
+        "phong-2026-champa-rice",
+        "pmc-dennell-2026-japans-paleolitikum"
       ]
     },
     {
@@ -2946,6 +2952,7 @@
         "wp-koumbi-saleh",
         "wp-kowloon-1839",
         "wp-kozhikode",
+        "wp-kozu-shima",
         "wp-kremnica-mint",
         "wp-kristallnacht",
         "wp-kruger-national-park",
@@ -4454,6 +4461,7 @@
         "wp-ten-tragic-days",
         "wp-tenerian-culture",
         "wp-tenochtitlan",
+        "wp-tenoumer-crater",
         "wp-teotihuacan",
         "wp-teouma",
         "wp-terp",
