@@ -4066,7 +4066,8 @@ SHARED_REGIONS = {
                                      ('mongolriket', 'gyllene-horden'), 'kazankhanatet', 'astrachankhanatet', 'nogajhorden',
                                      'sibirkhanatet', 'kazakkhanatet', 'mogulistan', 'timuridriket', 'buchara', 'khanatet-khiva',
                                      'kalmarunionen', 'storfurstendomet-litauen', 'jagellonska-atten', 'polsk-litauiska-samvaldet',
-                                     'krimkhanatet'),
+                                     'krimkhanatet', 'preussen', 'habsburgska-riket', 'svenska-stormaktsvaldet',
+                                     'konungariket-danmark', 'kungariket-ungern', 'republiken-venedig', 'kyrkostaten'),
                           'years': (1294, 1793), 'tol': 0.15, 'lat': 55},
 }
 SHARED_DECIMALS = 2  # alla perioder i täckningen avrundas lika (DECIMALS), annars flyttas en gemensam hörnpunkt olika
