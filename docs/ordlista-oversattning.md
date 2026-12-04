@@ -306,6 +306,13 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Sultanatet Jambi | Jambi Sultanate | Sultanat von Jambi | Sultanato de Jambi | Sultanat de Jambi | 2026-12-04: Cliopatria/WD Q1679856; granskade av sprak-xx |
 | Sultanatet Maguindanao | Sultanate of Maguindanao | Sultanat von Maguindanao | Sultanato de Maguindánao | Sultanat de Maguindanao | 2026-12-04: Cliopatria/WD Q248572; granskade av sprak-xx |
 | Kungariket Thonburi | Thonburi Kingdom | Königreich Thonburi | Reino de Thonburi | Royaume de Thonburi | 2026-12-04: Cliopatria/WD Q1115291; granskade av sprak-xx |
+| Sumer | Sumer | Sumer | Sumer | Sumer | 2026-12-04: Cliopatria/WD Q35355; granskade av sprak-xx |
+| Induskulturen | Indus Valley Civilisation | Indus-Kultur | Civilización del valle del Indo | Civilisation de la vallée de l’Indus | 2026-12-04: Cliopatria/WD Q42534; granskade av sprak-xx |
+| Hyksos | Hyksos | Hyksos | Hicsos | Hyksôs | 2026-12-04: Cliopatria/WD Q192319; granskade av sprak-xx |
+| Egyptens femtonde dynasti | Fifteenth Dynasty of Egypt | 15. Dynastie Ägyptens | Dinastía XV de Egipto | XVe dynastie égyptienne | 2026-12-04: Cliopatria/WD Q728479; granskade av sprak-xx |
+| Egyptens sextonde dynasti | Sixteenth Dynasty of Egypt | 16. Dynastie Ägyptens | Dinastía XVI de Egipto | XVIe dynastie égyptienne | 2026-12-04: Cliopatria/WD Q737695; granskade av sprak-xx |
+| Egyptens sjuttonde dynasti | Seventeenth Dynasty of Egypt | 17. Dynastie Ägyptens | Dinastía XVII de Egipto | XVIIe dynastie égyptienne | 2026-12-04: Cliopatria/WD Q642301; granskade av sprak-xx |
+| Sjölandsdynastin | First Sealand dynasty | Erste Dynastie des Meerlandes | Primera dinastía del País del Mar | Première dynastie du Pays de la Mer | 2026-12-04: Cliopatria/WD Q7440601; granskade av sprak-xx |
 | Shaishunaga-dynastin | Shaishunaga dynasty | Shaishunaga-Dynastie | Dinastía Shaishunaga | Dynastie Shaishunaga | 2026-12-04: Cliopatria/WD Q972165; granskade av sprak-xx |
 | Staten Jin | Jin (state) | Staat Jin | Estado de Jin | État de Jin | 2026-12-04: Cliopatria/WD Q912043; granskade av sprak-xx |
 | Staten Wu | Wu (state) | Staat Wu | Estado de Wu | État de Wu | 2026-12-04: Cliopatria/WD Q912068; granskade av sprak-xx |

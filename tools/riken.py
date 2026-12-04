@@ -2251,6 +2251,29 @@ GROUPS = {
     'kungariket-neapel': ('Kungariket Neapel', 'Kingdom of Naples', [
         ('Kingdom of Naples', 'kungariket-neapel', 'Kungariket Neapel', '#c0705a', {'en': 'Kingdom of Naples', 'wikidata': 'Q173065'}),
     ]),
+    # Omgång 15 (#1331): de svagaste nivåerna 3400–1600 f.Kr. (Sumer, Induskulturen, Hyksos, Egyptens mellanperiod, Sjölandsdynastin).
+    # Cliopatrias Wikidata-id för Sumerian City-States (Q2345840) är en historieartikel, så id:t är Wikipedias post för Sumer.
+    'sumer': ('Sumer', 'Sumer', [
+        ('Sumerian City-States', 'sumer', 'Sumer', '#c0a050', {'en': 'Sumer', 'wikidata': 'Q35355'}),
+    ]),
+    'induskulturen': ('Induskulturen', 'Indus Valley Civilisation', [
+        ('Indus Valley Civilization', 'induskulturen', 'Induskulturen', '#c08a5a', {'en': 'Indus Valley Civilisation', 'wikidata': 'Q42534'}),
+    ]),
+    'hyksos': ('Hyksos', 'Hyksos', [
+        ('Hyksos', 'hyksos', 'Hyksos', '#9a7a5a', {'en': 'Hyksos', 'wikidata': 'Q192319'}),
+    ]),
+    'femtonde-dynastin': ('Egyptens femtonde dynasti', 'Fifteenth Dynasty of Egypt', [
+        ('Fifteenth Dynasty of Egypt', 'femtonde-dynastin', 'Egyptens femtonde dynasti', '#a08a4a', {'en': 'Fifteenth Dynasty of Egypt', 'wikidata': 'Q728479'}),
+    ]),
+    'sextonde-dynastin': ('Egyptens sextonde dynasti', 'Sixteenth Dynasty of Egypt', [
+        ('Sixteenth Dynasty of Egypt', 'sextonde-dynastin', 'Egyptens sextonde dynasti', '#4a9a8a', {'en': 'Sixteenth Dynasty of Egypt', 'wikidata': 'Q737695'}),
+    ]),
+    'sjuttonde-dynastin': ('Egyptens sjuttonde dynasti', 'Seventeenth Dynasty of Egypt', [
+        ('Seventeenth Dynasty of Egypt', 'sjuttonde-dynastin', 'Egyptens sjuttonde dynasti', '#5a8a9a', {'en': 'Seventeenth Dynasty of Egypt', 'wikidata': 'Q642301'}),
+    ]),
+    'sjolandsdynastin': ('Sjölandsdynastin', 'First Sealand dynasty', [
+        ('First Sealand Dynasty', 'sjolandsdynastin', 'Sjölandsdynastin', '#7a8a6a', {'en': 'First Sealand dynasty', 'wikidata': 'Q7440601'}),
+    ]),
     # Omgång 14 (#1331): svaga årtal 800, 700 och 400 f.Kr. (kinesiska staterna, Magadha, Egypten, Thrakien). Cliopatrias Wikidata-id för
     # Jin, Wu, Qi, Yue, Wei och Zhao pekar på senare stater med samma namn (till exempel Cao Wei), så id:na här är Wikipedias poster för de gamla staterna.
     'shaishunaga-dynastin': ('Shaishunaga-dynastin', 'Shaishunaga dynasty', [
@@ -3776,6 +3799,8 @@ DECIMALS = {'israel': 2, 'palestina': 2, 'osttyskland': 2, 'vasttyskland': 2, 't
 MAKE_VALID = {'aragoniska-kronan', 'zayyaniderna', 'vandalriket'}  # zayyaniderna: ett litet hål 1519–1520, vandalriket: 490–522; degenererade vid avrundningen till 0,1 grad
 
 MAKE_VALID.add('republiken-venedig')  # små hål i lagunen blir degenererade vid avrundningen till 0,1 grad (omgång 10, #1331)
+OVERRIDES['sumer'] = (0.05, 0.02, 0.02)  # perioden 2100–2001 f.Kr. blev för stor över havet vid toleransen 0,2 (omgång 15, #1331)
+DECIMALS['sumer'] = 2
 MAKE_VALID.add('staten-zhao')  # två perioder blir ogiltiga vid avrundningen till 0,1 grad (omgång 14, #1331)
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
 # små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,
