@@ -2094,7 +2094,7 @@ GROUPS = {
         ('Lakhmid Kingdom', 'lachmiderna', 'Lachmiderna', '#7a9ab0', {'en': 'Lakhmids'}),
     ]),
     'vladimir-suzdal': ('Vladimir-Suzdal', 'Vladimir-Suzdal', [
-        ('Principality of Vladimir-Suzdal', 'vladimir-suzdal', 'Vladimir-Suzdal', '#6a7ab0', {'en': 'Vladimir-Suzdal'}),
+        ('Principality of Vladimir-Suzdal', 'vladimir-suzdal', 'Vladimir-Suzdal', '#6a7ab0', {'en': 'Vladimir-Suzdal', 'years': (1294, 1462), 'label': (39.5, 57.8)}),
     ]),
     'wattasiddynastin': ('Wattasiddynastin', 'Wattasid dynasty', [
         ('Wattasid dynasty', 'wattasiddynastin', 'Wattasiddynastin', '#9a8a4a', {'en': 'Wattasid dynasty', 'wikidata': 'Q970799'}),
@@ -3588,7 +3588,7 @@ DECIMALS = {'israel': 2, 'palestina': 2, 'osttyskland': 2, 'vasttyskland': 2, 't
 # Grupper vars avrundade gräns görs giltig med valid_rounded (make_valid), eftersom förenklingen och avrundningen annars ger
 # en gräns som korsar sig själv. Bara de här grupperna, så att övriga rikens filer blir exakt som förut: Aragoniska kronan
 # vid norra Sicilien (15,4° Ö 38,2° N) 1450–1458 och från 1507 (#645, geografens granskning av PR #2037)
-MAKE_VALID = {'aragoniska-kronan'}
+MAKE_VALID = {'aragoniska-kronan', 'zayyaniderna'}  # zayyaniderna: ett litet hål 1519–1520 blir degenererat vid avrundningen till 0,1 grad
 
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
 # små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,
