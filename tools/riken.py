@@ -1476,7 +1476,11 @@ GROUPS = {
         ('Ayyubid Sultanate', 'ayyubiderna', 'Ayyubiderna', '#5a9ab0', {'en': 'Ayyubid dynasty'}),
     ]),
     'almohader': ('Almohader', 'Almohad Caliphate', [
-        ('Almohad Caliphate', 'almohader', 'Almohader', '#a05a8a', {'en': 'Almohad Caliphate'}),
+        # Almohader visas till 1259 (#2550, DasKrokodils val av alternativ 2): Cliopatrias post "Almohad Caliphate" 1260–1343 har
+        # exakt Mariniderna-polygonens form (symmetrisk differens 0,000 grader² mot Marinid Sultanate 1250–1259) och visas hos
+        # Mariniderna (plus nedan); Wikidata anger almohaderna 1121–1269. Almohadernas egen lilla post 1250–1259 (cirka 1 200 km²
+        # vid Spaniens östkust) står kvar.
+        ('Almohad Caliphate', 'almohader', 'Almohader', '#a05a8a', {'en': 'Almohad Caliphate', 'years': (1139, 1259)}),
     ]),
     'kalifatet-cordoba': ('Kalifatet Córdoba', 'Caliphate of Córdoba', [
         ('Caliphate of Córdoba', 'kalifatet-cordoba', 'Kalifatet Córdoba', '#7a9a3a', {'en': 'Caliphate of Córdoba'}),
@@ -1695,7 +1699,8 @@ GROUPS = {
         ('Nanzhao', 'nanzhaoriket', 'Nanzhaoriket', '#a07a9a', {'en': 'Kingdom of Nanzhao'}),
     ]),
     'mariniderna': ('Mariniderna', 'Marinid dynasty', [
-        ('Marinid Sultanate', 'mariniderna', 'Mariniderna', '#7a8a4a', {'en': 'Marinid dynasty'}),
+        ('Marinid Sultanate', 'mariniderna', 'Mariniderna', '#7a8a4a',
+         {'en': 'Marinid dynasty', 'plus': [('Almohad Caliphate', 1260, 1343)]}),
     ]),
     # Östgoternas rike (DasKrokodils beslut 2026-11-13): samma svenska namn som i INFLUENCE_NAMES, inte Wikidatas "Ostrogoternas rike"
     'ostgoternas-rike': ('Östgoternas rike', 'Ostrogothic Kingdom', [
@@ -1924,6 +1929,21 @@ GROUPS = {
     ]),
     'saadi-sultanatet': ('Saadiska sultanatet', 'Saadi Sultanate', [
         ('Saadi Sultanate', 'saadi-sultanatet', 'Saadiska sultanatet', '#6a9a5a', {'en': 'Saadi Sultanate', 'wikidata': 'Q1136188'}),
+    ]),
+    # Omgång 2 av Riken (#1714, #1388, 2026-12-04): Polen–Litauen 1450–1793 och Peru-bolivianska konfederationen. Cliopatria
+    # ritar unionen 1450–1571 som `House of Jagiellon` (Wikidata Q194355, den jagellonska ätten; namnet är Wikidatas etikett,
+    # eftersom Cliopatria anger det id:t för posten) och 1572–1793 som `Polish-Lithuanian Commonwealth`. Polen och Litauen har egna delar
+    # till och med 1449 (kungariket-polen, storfurstendomet-litauen).
+    'jagellonska-atten': ('Jagellonska ätten', 'Jagiellonian dynasty', [
+        ('House of Jagiellon', 'jagellonska-atten', 'Jagellonska ätten', '#b0507a', {'en': 'Jagiellonian dynasty'}),
+    ]),
+    'polsk-litauiska-samvaldet': ('Polsk-litauiska samväldet', 'Polish–Lithuanian Commonwealth', [
+        ('Polish-Lithuanian Commonwealth', 'polsk-litauiska-samvaldet', 'Polsk-litauiska samväldet', '#c06a8a',
+         {'en': 'Polish–Lithuanian Commonwealth'}),
+    ]),
+    'peru-bolivianska-konfederationen': ('Peru-bolivianska konfederationen', 'Peru–Bolivian Confederation', [
+        ('Peru-Bolivian Confederation', 'peru-bolivianska-konfederationen', 'Peru-bolivianska konfederationen', '#a0704a',
+         {'en': 'Peru–Bolivian Confederation'}),
     ]),
     # Omgång 3 (#1331, 2026-12-02). Små nogajhorden är Cliopatrias Small Horde 1564–1737 (Wikipedia: Lesser Nogai Horde,
     # utbruten omkring 1557); Cliopatrias Wikidata-id för den är Nogajhordens (Q631210), så inget id anges här.
@@ -3562,6 +3582,12 @@ def raw_periods(gid, cname, opts, by_name, disputed, ne):
         if opts.get('ne'):
             g1 = ne[opts['ne']]
             base = [(a, b, g1, km2(g1)) if a >= opts.get('ne_from', a) else (a, b, g, ar) for a, b, g, ar in base]
+    # plus: perioder ur andra Cliopatria-poster (namn, från, till) som läggs till som egna perioder, utan att slås ihop med
+    # gränsen i base. Används där Cliopatria ritar ett rikes gräns under ett annat rikes namn (Marocko 1260–1343, #2550)
+    if opts.get('plus'):
+        for n, a, b in opts['plus']:
+            base = base + member_periods(by_name, n, (a, b))
+        base.sort(key=lambda q: q[0])
     # skip: Cliopatria-perioder som ligger helt inom något av spannen (från, till) visas inte, till exempel en fläck
     # på några hundra km² mitt i spannet (Kungariket Armenien 208–207 f.Kr., #646)
     if opts.get('skip'):

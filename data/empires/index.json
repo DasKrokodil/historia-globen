@@ -44289,7 +44289,7 @@
    },
    "color": "#a05a8a",
    "from": 1139,
-   "to": 1343,
+   "to": 1259,
    "file": "data/empires/almohader.json",
    "facts": {
     "items": [
@@ -44302,16 +44302,17 @@
        "fr": "Le symbole sur la carte"
       },
       "text": {
-       "sv": "Den vita fanan. De flesta historiska källor säger att almohaderna var kända för vita fanor, redan under rörelsens grundare Ibn Tumart. Om fanorna hade bestämda motiv eller inskrifter är inte säkert, så här visas bara färgen. Fanan visas till 1269, då kalifatet slutade enligt källan; kartdatan fortsätter till 1343.",
-       "en": "The white banner. Most historical sources say that the Almohads were known for white banners, already under the movement's founder Ibn Tumart. Whether the banners had particular motifs or inscriptions is not certain, so only the colour is shown here. The banner is shown until 1269, when the caliphate ended according to the source; the map data continues until 1343.",
-       "de": "Das weiße Banner. Die meisten historischen Quellen sagen, dass die Almohaden für weiße Banner bekannt waren, schon unter dem Gründer der Bewegung, Ibn Tumart. Ob die Banner bestimmte Motive oder Inschriften trugen, ist nicht sicher, daher wird hier nur die Farbe gezeigt. Das Banner wird bis 1269 gezeigt, als das Kalifat laut der Quelle endete; die Kartendaten reichen bis 1343.",
-       "es": "El estandarte blanco. La mayoría de las fuentes históricas dicen que los almohades eran conocidos por sus estandartes blancos, ya bajo el fundador del movimiento, Ibn Tumart. No es seguro si los estandartes tenían motivos o inscripciones concretos, por eso aquí solo se muestra el color. El estandarte se muestra hasta 1269, cuando terminó el califato según la fuente; los datos del mapa continúan hasta 1343.",
-       "fr": "L’étendard blanc. La plupart des sources historiques indiquent que les Almohades étaient connus pour leurs étendards blancs, dès le fondateur du mouvement, Ibn Tumart. On ne sait pas avec certitude si les étendards portaient des motifs ou des inscriptions particuliers ; seule la couleur est donc affichée ici. L’étendard est affiché jusqu’en 1269, date à laquelle le califat prit fin selon la source ; les données de la carte vont jusqu’en 1343."
+       "sv": "Den vita fanan. De flesta historiska källor säger att almohaderna var kända för vita fanor, redan under rörelsens grundare Ibn Tumart. Om fanorna hade bestämda motiv eller inskrifter är inte säkert, så här visas bara färgen. Fanan visas till 1269, då kalifatet slutade enligt Wikipedia och Wikidata. Almohadernas yta på kartan slutar 1259; därefter visas ytan under Mariniderna.",
+       "en": "The white banner. Most historical sources say that the Almohads were known for white banners, already under the movement's founder Ibn Tumart. Whether the banners had particular motifs or inscriptions is not certain, so only the colour is shown here. The banner is shown until 1269, when the caliphate ended according to Wikipedia and Wikidata. The Almohad area on the map ends in 1259; after that the area is shown under the Marinid dynasty.",
+       "de": "Das weiße Banner. Die meisten historischen Quellen sagen, dass die Almohaden für weiße Banner bekannt waren, schon unter dem Gründer der Bewegung, Ibn Tumart. Ob die Banner bestimmte Motive oder Inschriften trugen, ist nicht sicher, daher wird hier nur die Farbe gezeigt. Das Banner wird bis 1269 gezeigt, als das Kalifat laut Wikipedia und Wikidata endete. Die almohadische Fläche auf der Karte endet 1259; danach wird die Fläche unter den Meriniden gezeigt.",
+       "es": "El estandarte blanco. La mayoría de las fuentes históricas dicen que los almohades eran conocidos por sus estandartes blancos, ya bajo el fundador del movimiento, Ibn Tumart. No es seguro si los estandartes tenían motivos o inscripciones concretos, por eso aquí solo se muestra el color. El estandarte se muestra hasta 1269, cuando terminó el califato según Wikipedia y Wikidata. La superficie almohade del mapa termina en 1259; después se muestra la superficie bajo el Sultanato meriní.",
+       "fr": "L’étendard blanc. La plupart des sources historiques indiquent que les Almohades étaient connus pour leurs étendards blancs, dès le fondateur du mouvement, Ibn Tumart. On ne sait pas avec certitude si les étendards portaient des motifs ou des inscriptions particuliers ; seule la couleur est donc affichée ici. L’étendard est affiché jusqu’en 1269, date à laquelle le califat prit fin selon Wikipédia et Wikidata ; la surface almohade de la carte s’arrête en 1259, puis la surface est affichée sous les Mérinides."
       }
      }
     ],
     "sources": [
-     "wp-almohad-caliphate"
+     "wp-almohad-caliphate",
+     "wd-almohad-caliphate"
     ],
     "review": "source-checked"
    },
@@ -46476,6 +46477,32 @@
    "from": 1250,
    "to": 1467,
    "file": "data/empires/mariniderna.json",
+   "facts": {
+    "items": [
+     {
+      "label": {
+       "sv": "Kartans gräns 1260–1343",
+       "en": "The map border 1260–1343",
+       "de": "Die Kartengrenze 1260–1343",
+       "es": "La frontera del mapa 1260–1343",
+       "fr": "La frontière de la carte 1260–1343"
+      },
+      "text": {
+       "sv": "Kartdatan (Cliopatria) märker ytan 1260–1343 som ”Almohad Caliphate”, men den har exakt samma form som Marinidernas yta 1250–1259 (jämförd: 0,000 grader² skillnad). Eftersom formen är identisk visar vi ytan som Mariniderna och almohaderna till 1259; en liten almohadisk yta vid Spaniens östkust visas till 1259. Källorna skiljer sig: Wikidata anger almohaderna 1121–1269 och Marinid-dynastin 1215–1465, medan kartan följer Cliopatria och visar Mariniderna från 1250.",
+       "en": "The map data (Cliopatria) labels the area 1260–1343 “Almohad Caliphate”, but it has exactly the same shape as the Marinid area 1250–1259 (compared: 0.000 square degrees of difference). Because the shape is identical, we show the area as the Marinid dynasty and the Almohads until 1259; a small Almohad area on Spain’s east coast is shown until 1259. The sources differ: Wikidata gives the Almohads as 1121–1269 and the Marinid dynasty as 1215–1465, while the map follows Cliopatria and shows the Marinids from 1250.",
+       "de": "Die Kartendaten (Cliopatria) bezeichnen die Fläche 1260–1343 als „Almohad Caliphate“, sie hat aber genau dieselbe Form wie die Fläche der Meriniden 1250–1259 (verglichen: 0,000 Quadratgrad Unterschied). Da die Form identisch ist, zeigen wir die Fläche als Meriniden und die Almohaden bis 1259; eine kleine almohadische Fläche an der Ostküste Spaniens wird bis 1259 gezeigt. Die Quellen weichen voneinander ab: Wikidata nennt die Almohaden 1121–1269 und die Meriniden-Dynastie 1215–1465, während die Karte Cliopatria folgt und die Meriniden ab 1250 zeigt.",
+       "es": "Los datos del mapa (Cliopatria) etiquetan la superficie de 1260–1343 como «Almohad Caliphate», pero tiene exactamente la misma forma que la superficie meriní de 1250–1259 (comparada: 0,000 grados cuadrados de diferencia). Como la forma es idéntica, mostramos la superficie como Sultanato meriní y a los almohades hasta 1259; una pequeña superficie almohade en la costa oriental de España se muestra hasta 1259. Las fuentes difieren: Wikidata da a los almohades 1121–1269 y a la dinastía meriní 1215–1465, mientras que el mapa sigue a Cliopatria y muestra a los meriníes desde 1250.",
+       "fr": "Les données de la carte (Cliopatria) désignent la surface de 1260–1343 comme « Almohad Caliphate », mais elle a exactement la même forme que la surface mérinide de 1250–1259 (comparée : 0,000 degré carré de différence). La forme étant identique, nous affichons la surface comme celle des Mérinides et les Almohades jusqu’en 1259 ; une petite surface almohade sur la côte orientale de l’Espagne est affichée jusqu’en 1259. Les sources divergent : Wikidata donne les Almohades pour 1121–1269 et la dynastie mérinide pour 1215–1465, alors que la carte suit Cliopatria et affiche les Mérinides à partir de 1250."
+      }
+     }
+    ],
+    "sources": [
+     "cliopatria",
+     "wd-almohad-caliphate",
+     "wd-marinid-dynasty"
+    ],
+    "review": "source-checked"
+   },
    "polities": [
     {
      "id": "mariniderna",
@@ -48807,6 +48834,138 @@
     },
     "sources": [
      "wp-saadi-sultanate",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "jagellonska-atten",
+   "name": {
+    "sv": "Jagellonska ätten",
+    "en": "Jagiellonian dynasty",
+    "de": "Jagiellonen",
+    "es": "Dinastía Jagellón",
+    "fr": "Maison Jagellon"
+   },
+   "color": "#b0507a",
+   "from": 1450,
+   "to": 1571,
+   "file": "data/empires/jagellonska-atten.json",
+   "polities": [
+    {
+     "id": "jagellonska-atten",
+     "name": {
+      "sv": "Jagellonska ätten",
+      "en": "Jagiellonian dynasty",
+      "de": "Jagiellonen",
+      "es": "Dinastía Jagellón",
+      "fr": "Maison Jagellon"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Cliopatria ritar Polens och Litauens område 1450–1571 som en gemensam post, House of Jagiellon, i stället för som Polen och Litauen var för sig (som i Cliopatria till och med 1449). Cliopatria anger Wikidata-id Q194355 (den jagellonska ätten) för posten, och namnet på kartan följer den etiketten. Ätten styrde enligt Wikidata också andra länder, men kartan visar bara Polen–Litauen. Wikidata anger att ätten upphör 1572, samma år som Cliopatria byter till Polsk-litauiska samväldet. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "Cliopatria draws the territory of Poland and Lithuania for 1450–1571 as one joint entry, “House of Jagiellon”, instead of Poland and Lithuania separately (as it does until 1449). Cliopatria gives the Wikidata id Q194355 (the Jagiellonian dynasty) for the entry, and the name on the map follows that label. According to Wikidata the dynasty also ruled other countries, but the map shows only Poland–Lithuania. Wikidata gives the dynasty’s end as 1572, the same year Cliopatria switches to the Polish–Lithuanian Commonwealth. The borders are Cliopatria’s estimate, not known state borders.",
+     "de": "Cliopatria zeichnet das Gebiet von Polen und Litauen 1450–1571 als einen gemeinsamen Eintrag („House of Jagiellon“) und nicht als getrennte Einträge für Polen und Litauen (wie in Cliopatria bis 1449). Cliopatria gibt für den Eintrag die Wikidata-ID Q194355 (die Jagiellonen) an, und der Name auf der Karte folgt dieser Bezeichnung. Laut Wikidata herrschte die Dynastie auch über andere Länder, die Karte zeigt aber nur Polen-Litauen. Wikidata nennt 1572 als Ende der Dynastie, im selben Jahr, in dem Cliopatria zu Polen-Litauen wechselt. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Cliopatria dibuja el territorio de Polonia y Lituania en 1450–1571 como una sola entrada, House of Jagiellon, en lugar de Polonia y Lituania por separado (como en Cliopatria hasta 1449). Cliopatria indica el identificador de Wikidata Q194355 (la dinastía Jagellón) para la entrada, y el nombre en el mapa sigue esa etiqueta. Según Wikidata, la dinastía gobernó también otros países, pero el mapa muestra solo Polonia-Lituania. Wikidata sitúa el fin de la dinastía en 1572, el mismo año en que Cliopatria pasa a la República de las Dos Naciones. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Cliopatria dessine le territoire de la Pologne et de la Lituanie en 1450–1571 comme une seule entrée, House of Jagiellon, au lieu de la Pologne et de la Lituanie séparément (comme dans Cliopatria jusqu’en 1449). Cliopatria indique l’identifiant Wikidata Q194355 (la maison Jagellon) pour l’entrée, et le nom sur la carte suit ce libellé. Selon Wikidata, la dynastie a aussi régné sur d’autres pays, mais la carte ne montre que la Pologne-Lituanie. Wikidata situe la fin de la dynastie en 1572, l’année où Cliopatria passe à la république des Deux Nations. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wd-jagiellonian-dynasty",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "polsk-litauiska-samvaldet",
+   "name": {
+    "sv": "Polsk-litauiska samväldet",
+    "en": "Polish–Lithuanian Commonwealth",
+    "de": "Polen-Litauen",
+    "es": "República de las Dos Naciones",
+    "fr": "République des Deux Nations"
+   },
+   "color": "#c06a8a",
+   "from": 1572,
+   "to": 1793,
+   "file": "data/empires/polsk-litauiska-samvaldet.json",
+   "polities": [
+    {
+     "id": "polsk-litauiska-samvaldet",
+     "name": {
+      "sv": "Polsk-litauiska samväldet",
+      "en": "Polish–Lithuanian Commonwealth",
+      "de": "Polen-Litauen",
+      "es": "República de las Dos Naciones",
+      "fr": "République des Deux Nations"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Källorna skiljer sig om årtalen: Cliopatria har Polsk-litauiska samväldet 1572–1793, medan Wikidata anger 11 juni 1569 (bildande) och 24 oktober 1795 (upplösning). Kartan följer Cliopatria, så samväldet visas inte 1569–1571 (då visas Jagellonska ätten) och inte 1794–1795. På kartan överlappar samväldets gräns 1662–1669 Ryska tsardömets med cirka 31 kvadratgrader (ungefär 0,2 miljoner km²), eftersom tsardömets perioder 1659–1669 är ihopslagna; i Cliopatria är överlappet noll. Cliopatrias gräns 1709–1712 ligger vid 10–15° Ö och 50–52° N, alltså kring Sachsen och inte i Polen–Litauen, så samväldet saknar sitt eget område de åren på kartan; även 1700–1756 ingår ett område kring Sachsen (cirka 4 kvadratgrader) som också ligger i Tysk-romerska riket. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "The sources differ on the dates: Cliopatria dates the Polish–Lithuanian Commonwealth to 1572–1793, whereas Wikidata gives 11 June 1569 (formation) and 24 October 1795 (dissolution). The map follows Cliopatria, so the Commonwealth is not shown in 1569–1571 (when the Jagiellonian dynasty is shown) or in 1794–1795. On the map the Commonwealth’s border overlaps that of the Tsardom of Russia by about 31 square degrees in 1662–1669 (roughly 0.2 million km²), because the Tsardom’s periods 1659–1669 are merged; in Cliopatria the overlap is zero. Cliopatria’s border for 1709–1712 lies at 10–15° E and 50–52° N, that is around Saxony and not in Poland–Lithuania, so the Commonwealth has no territory of its own on the map in those years; in 1700–1756 too an area around Saxony (about 4 square degrees) is included that also lies in the Holy Roman Empire. The borders are Cliopatria’s estimate, not known state borders.",
+     "de": "Die Quellen weichen bei den Jahren ab: Cliopatria führt Polen-Litauen 1572–1793, Wikidata nennt den 11. Juni 1569 (Gründung) und den 24. Oktober 1795 (Auflösung). Die Karte folgt Cliopatria, sodass Polen-Litauen 1569–1571 (dann werden die Jagiellonen gezeigt) und 1794–1795 nicht auf der Karte erscheint. Auf der Karte überschneidet sich die Grenze Polen-Litauens 1662–1669 mit der des Russischen Zarentums um etwa 31 Quadratgrad (rund 0,2 Millionen km²), weil die Zeiträume des Zarentums 1659–1669 zusammengelegt sind; in Cliopatria beträgt die Überschneidung null. Cliopatrias Grenze für 1709–1712 liegt bei 10–15° O und 50–52° N, also um Sachsen und nicht in Polen-Litauen, sodass Polen-Litauen in diesen Jahren auf der Karte kein eigenes Gebiet hat; auch 1700–1756 ist ein Gebiet um Sachsen (etwa 4 Quadratgrad) enthalten, das ebenfalls im Heiligen Römischen Reich liegt. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Las fuentes difieren en los años: Cliopatria sitúa la República de las Dos Naciones en 1572–1793, mientras que Wikidata indica el 11 de junio de 1569 (formación) y el 24 de octubre de 1795 (disolución). El mapa sigue a Cliopatria, por lo que la República no se muestra en 1569–1571 (cuando se muestra la dinastía Jagellón) ni en 1794–1795. En el mapa, la frontera de la República se solapa en 1662–1669 con la del Zarato ruso en unos 31 grados cuadrados (aproximadamente 0,2 millones de km²), porque los periodos del Zarato de 1659–1669 están fusionados; en Cliopatria el solapamiento es nulo. La frontera de Cliopatria para 1709–1712 se sitúa entre 10–15° E y 50–52° N, es decir, en torno a Sajonia y no en Polonia-Lituania, por lo que la República no tiene territorio propio en el mapa esos años; también en 1700–1756 se incluye una zona en torno a Sajonia (unos 4 grados cuadrados) que además está en el Sacro Imperio Romano Germánico. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Les sources divergent sur les années : Cliopatria place la république des Deux Nations en 1572–1793, alors que Wikidata indique le 11 juin 1569 (formation) et le 24 octobre 1795 (dissolution). La carte suit Cliopatria, de sorte que la république n’est pas montrée en 1569–1571 (où la maison Jagellon est montrée) ni en 1794–1795. Sur la carte, la frontière de la république chevauche en 1662–1669 celle du tsarat de Russie sur environ 31 degrés carrés (environ 0,2 million de km²), car les périodes du tsarat de 1659–1669 sont fusionnées ; dans Cliopatria, le chevauchement est nul. La frontière de Cliopatria pour 1709–1712 se situe entre 10–15° E et 50–52° N, c’est-à-dire autour de la Saxe et non en Pologne-Lituanie, de sorte que la république n’a pas de territoire propre sur la carte ces années-là ; en 1700–1756 aussi, une zone autour de la Saxe (environ 4 degrés carrés) est incluse, qui se trouve également dans le Saint-Empire romain germanique. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wd-polish-lithuanian-commonwealth",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "peru-bolivianska-konfederationen",
+   "name": {
+    "sv": "Peru-bolivianska konfederationen",
+    "en": "Peru–Bolivian Confederation",
+    "de": "Peruanisch-Bolivianische Konföderation",
+    "es": "Confederación Perú-Boliviana",
+    "fr": "Confédération péruvio-bolivienne"
+   },
+   "color": "#a0704a",
+   "from": 1836,
+   "to": 1839,
+   "file": "data/empires/peru-bolivianska-konfederationen.json",
+   "polities": [
+    {
+     "id": "peru-bolivianska-konfederationen",
+     "name": {
+      "sv": "Peru-bolivianska konfederationen",
+      "en": "Peru–Bolivian Confederation",
+      "de": "Peruanisch-Bolivianische Konföderation",
+      "es": "Confederación Perú-Boliviana",
+      "fr": "Confédération péruvio-bolivienne"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Cliopatria och Wikidata (bildande 1836, upplösning 1839, bara årtal) stämmer med varandra. Konfederationen visas 1836–1839, åren då Peru och Bolivia saknar egen gräns i Cliopatria. Gränsen är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "Cliopatria and Wikidata agree (formed 1836, dissolved 1839; Wikidata gives only the years). The confederation is shown in 1836–1839, the years when Peru and Bolivia have no border of their own in Cliopatria. The border is Cliopatria’s estimate, not a known state border.",
+     "de": "Cliopatria und Wikidata (Gründung 1836, Auflösung 1839, nur Jahresangaben) stimmen überein. Die Konföderation wird 1836–1839 gezeigt, in den Jahren, in denen Peru und Bolivien in Cliopatria keine eigene Grenze haben. Die Grenze ist eine Schätzung von Cliopatria und keine bekannte Staatsgrenze.",
+     "es": "Cliopatria y Wikidata (formación en 1836, disolución en 1839, solo años) coinciden. La confederación se muestra en 1836–1839, los años en que Perú y Bolivia no tienen frontera propia en Cliopatria. La frontera es una estimación de Cliopatria y no una frontera estatal conocida.",
+     "fr": "Cliopatria et Wikidata (formation en 1836, dissolution en 1839, années seulement) concordent. La confédération est montrée en 1836–1839, les années où le Pérou et la Bolivie n’ont pas de frontière propre dans Cliopatria. La frontière est une estimation de Cliopatria et non une frontière d’État connue."
+    },
+    "sources": [
+     "wd-peru-bolivian-confederation",
      "cliopatria"
     ],
     "review": "source-checked"

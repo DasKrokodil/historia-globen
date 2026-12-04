@@ -42,6 +42,9 @@ def our_names():
             for n in (cname if isinstance(cname, list) else [cname]) + opts.get('join', []):
                 if n:
                     names.setdefault(n, []).append(years)
+            # plus: poster som tas med bara de år som anges (Almohad Caliphate 1260–1343 under Mariniderna)
+            for n, a, b in opts.get('plus', []):
+                names.setdefault(n, []).append((a, b))
     return names
 
 
