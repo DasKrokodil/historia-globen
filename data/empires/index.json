@@ -52980,6 +52980,447 @@
    }
   },
   {
+   "id": "akkadiska-riket",
+   "name": {
+    "sv": "Akkadiska riket",
+    "en": "Akkadian Empire",
+    "de": "Reich von Akkad",
+    "es": "Imperio acadio",
+    "fr": "Empire akkadien"
+   },
+   "color": "#b08a4a",
+   "from": -2299,
+   "to": -2100,
+   "file": "data/empires/akkadiska-riket.json",
+   "polities": [
+    {
+     "id": "akkadiska-riket",
+     "name": {
+      "sv": "Akkadiska riket",
+      "en": "Akkadian Empire",
+      "de": "Reich von Akkad",
+      "es": "Imperio acadio",
+      "fr": "Empire akkadien"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 2300–2101 f.Kr., med en yta mellan cirka 297 000 och 527 000 km². Källorna skiljer sig: Wikidata anger två startår, 2334 och 2270 f.Kr., och två slutår, 2154 och 2083 f.Kr. Cliopatria börjar 34 år efter det första startåret och 30 år före det andra, och slutar 53 år efter det första slutåret och 18 år före det andra.",
+     "en": "The border is Cliopatria’s estimate. The map shows the empire for 2300–2101 BC, with an area between about 297,000 and 527,000 km². The sources differ: Wikidata gives two start years, 2334 and 2270 BC, and two end years, 2154 and 2083 BC. Cliopatria starts 34 years after the first start year and 30 years before the second, and ends 53 years after the first end year and 18 years before the second.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 2300–2101 v. Chr., mit einer Fläche zwischen etwa 297.000 und 527.000 km². Die Quellen unterscheiden sich: Wikidata nennt zwei Anfangsjahre, 2334 und 2270 v. Chr., und zwei Endjahre, 2154 und 2083 v. Chr. Cliopatria beginnt 34 Jahre nach dem ersten Anfangsjahr und 30 Jahre vor dem zweiten und endet 53 Jahre nach dem ersten Endjahr und 18 Jahre vor dem zweiten.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el imperio en 2300–2101 a. C., con una superficie de entre unos 297 000 y 527 000 km². Las fuentes difieren: Wikidata indica dos años de inicio, 2334 y 2270 a. C., y dos años de final, 2154 y 2083 a. C. Cliopatria empieza 34 años después del primer año de inicio y 30 años antes del segundo, y termina 53 años después del primer año de final y 18 años antes del segundo.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre l’empire en 2300–2101 av. J.-C., avec une surface comprise entre environ 297 000 et 527 000 km². Les sources divergent : Wikidata indique deux années de début, 2334 et 2270 av. J.-C., et deux années de fin, 2154 et 2083 av. J.-C. Cliopatria commence 34 ans après la première année de début et 30 ans avant la seconde, et s’arrête 53 ans après la première année de fin et 18 ans avant la seconde."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-akkadian-empire"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "indo-grekiska-riken",
+   "name": {
+    "sv": "Indo-grekiska riken",
+    "en": "Indo-Greek Kingdoms",
+    "de": "Indo-Griechisches Königreich",
+    "es": "Reino indogriego",
+    "fr": "Royaumes indo-grecs"
+   },
+   "color": "#5a7ab0",
+   "from": -125,
+   "to": 13,
+   "file": "data/empires/indo-grekiska-riken.json",
+   "polities": [
+    {
+     "id": "indo-grekiska-riken",
+     "name": {
+      "sv": "Indo-grekiska riken",
+      "en": "Indo-Greek Kingdoms",
+      "de": "Indo-Griechisches Königreich",
+      "es": "Reino indogriego",
+      "fr": "Royaumes indo-grecs"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar rikena 126 f.Kr.–13, utan bild 77–51 f.Kr. (åren saknas i Cliopatria), med en yta mellan cirka 73 000 och 785 000 km². Wikidata anger 180 f.Kr.–10, så Cliopatria börjar 54 år senare och slutar tre år senare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdoms for 126 BC–AD 13, with no image for 77–51 BC (the years are missing in Cliopatria), with an area between about 73,000 and 785,000 km². Wikidata gives 180 BC–AD 10, so Cliopatria starts 54 years later and ends three years later.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Königreiche 126 v. Chr.–13 n. Chr., ohne Bild für 77–51 v. Chr. (die Jahre fehlen in Cliopatria), mit einer Fläche zwischen etwa 73.000 und 785.000 km². Wikidata nennt 180 v. Chr.–10 n. Chr., Cliopatria beginnt also 54 Jahre später und endet drei Jahre später.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra los reinos en 126 a. C.–13 d. C., sin imagen en 77–51 a. C. (los años faltan en Cliopatria), con una superficie de entre unos 73 000 y 785 000 km². Wikidata indica 180 a. C.–10 d. C., así que Cliopatria empieza 54 años después y termina tres años después.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les royaumes en 126 av. J.-C.–13 apr. J.-C., sans image pour 77–51 av. J.-C. (ces années manquent dans Cliopatria), avec une surface comprise entre environ 73 000 et 785 000 km². Wikidata indique 180 av. J.-C.–10 apr. J.-C. ; Cliopatria commence donc 54 ans plus tard et s’arrête trois ans plus tard."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-indo-greek-kingdom"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kidariterna",
+   "name": {
+    "sv": "Kidariterna",
+    "en": "Kidarites",
+    "de": "Kidariten",
+    "es": "Reino kidarita",
+    "fr": "Royaume kidarite"
+   },
+   "color": "#9a5a8a",
+   "from": 358,
+   "to": 450,
+   "file": "data/empires/kidariterna.json",
+   "polities": [
+    {
+     "id": "kidariterna",
+     "name": {
+      "sv": "Kidariterna",
+      "en": "Kidarites",
+      "de": "Kidariten",
+      "es": "Reino kidarita",
+      "fr": "Royaume kidarite"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 358–450, med en yta mellan cirka 426 000 och 962 000 km². Wikidata beskriver kidariterna som en dynasti och anger början till 300-talet och två slutår, 477 och 520, så Cliopatria slutar 27 respektive 70 år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 358–450, with an area between about 426,000 and 962,000 km². Wikidata describes the Kidarites as a dynasty and gives the start as the 4th century and two end years, 477 and 520, so Cliopatria ends 27 and 70 years earlier respectively.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 358–450, mit einer Fläche zwischen etwa 426.000 und 962.000 km². Wikidata beschreibt die Kidariten als Dynastie und nennt als Beginn das 4. Jahrhundert und zwei Endjahre, 477 und 520, Cliopatria endet also 27 beziehungsweise 70 Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 358–450, con una superficie de entre unos 426 000 y 962 000 km². Wikidata describe a los kidaritas como una dinastía e indica como comienzo el siglo IV y dos años de final, 477 y 520, así que Cliopatria termina 27 y 70 años antes, respectivamente.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 358–450, avec une surface comprise entre environ 426 000 et 962 000 km². Wikidata décrit les Kidarites comme une dynastie et indique comme début le IVe siècle et deux années de fin, 477 et 520 ; Cliopatria s’arrête donc respectivement 27 et 70 ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kidarites"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "nanyue",
+   "name": {
+    "sv": "Nanyue",
+    "en": "Nanyue",
+    "de": "Nan-Yue",
+    "es": "Nanyue",
+    "fr": "Nanyue"
+   },
+   "color": "#4a9a6a",
+   "from": -205,
+   "to": -110,
+   "file": "data/empires/nanyue.json",
+   "polities": [
+    {
+     "id": "nanyue",
+     "name": {
+      "sv": "Nanyue",
+      "en": "Nanyue",
+      "de": "Nan-Yue",
+      "es": "Nanyue",
+      "fr": "Nanyue"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 206–111 f.Kr., med en yta mellan cirka 351 000 och 620 000 km². Wikidata anger två startår, 207 och 204 f.Kr., och slutåret 111 f.Kr., så Cliopatria börjar mellan Wikidatas två startår och slutar samma år.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 206–111 BC, with an area between about 351,000 and 620,000 km². Wikidata gives two start years, 207 and 204 BC, and the end year 111 BC, so Cliopatria starts between Wikidata’s two start years and ends in the same year.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 206–111 v. Chr., mit einer Fläche zwischen etwa 351.000 und 620.000 km². Wikidata nennt zwei Anfangsjahre, 207 und 204 v. Chr., und das Endjahr 111 v. Chr., Cliopatria beginnt also zwischen den beiden Anfangsjahren bei Wikidata und endet im selben Jahr.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 206–111 a. C., con una superficie de entre unos 351 000 y 620 000 km². Wikidata indica dos años de inicio, 207 y 204 a. C., y el año de final 111 a. C., así que Cliopatria empieza entre los dos años de inicio de Wikidata y termina el mismo año.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 206–111 av. J.-C., avec une surface comprise entre environ 351 000 et 620 000 km². Wikidata indique deux années de début, 207 et 204 av. J.-C., et l’année de fin 111 av. J.-C. ; Cliopatria commence donc entre les deux années de début de Wikidata et s’arrête la même année."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-nanyue"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "numidien",
+   "name": {
+    "sv": "Numidien",
+    "en": "Kingdom of Numidia",
+    "de": "Numidien",
+    "es": "Numidia",
+    "fr": "Numidie"
+   },
+   "color": "#b07a5a",
+   "from": -196,
+   "to": -46,
+   "file": "data/empires/numidien.json",
+   "polities": [
+    {
+     "id": "numidien",
+     "name": {
+      "sv": "Numidien",
+      "en": "Kingdom of Numidia",
+      "de": "Numidien",
+      "es": "Numidia",
+      "fr": "Numidie"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Cliopatrias eget Wikidata-id för posten pekar på kungen Jugurtha; här används Wikipedias post för kungariket. Kartan visar kungariket 197–47 f.Kr., med en yta mellan cirka 126 000 och 307 000 km². Wikidata anger 202–46 f.Kr., så Cliopatria börjar fem år senare och slutar ett år tidigare. Wikidatas korta beskrivning anger i stället slutet till 40 e.Kr.",
+     "en": "The border is Cliopatria’s estimate. Cliopatria’s own Wikidata ID for this entry points to King Jugurtha; the entry for the kingdom is used here. The map shows the kingdom for 197–47 BC, with an area between about 126,000 and 307,000 km². Wikidata gives 202–46 BC, so Cliopatria starts five years later and ends one year earlier. Wikidata’s short description gives the end as AD 40 instead.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Cliopatrias eigene Wikidata-ID für diesen Eintrag verweist auf König Jugurtha; hier wird der Eintrag des Königreichs verwendet. Die Karte zeigt das Königreich 197–47 v. Chr., mit einer Fläche zwischen etwa 126.000 und 307.000 km². Wikidata nennt 202–46 v. Chr., Cliopatria beginnt also fünf Jahre später und endet ein Jahr früher. Die Kurzbeschreibung bei Wikidata nennt als Ende dagegen 40 n. Chr.",
+     "es": "La frontera es una estimación de Cliopatria. El identificador de Wikidata que usa Cliopatria para esta entrada apunta al rey Jugurta; aquí se usa la entrada del reino. El mapa muestra el reino en 197–47 a. C., con una superficie de entre unos 126 000 y 307 000 km². Wikidata indica 202–46 a. C., así que Cliopatria empieza cinco años después y termina un año antes. La descripción breve de Wikidata indica en cambio el final en 40 d. C.",
+     "fr": "La frontière est une estimation de Cliopatria. L’identifiant Wikidata qu’utilise Cliopatria pour cette entrée renvoie au roi Jugurtha ; c’est l’entrée du royaume qui est utilisée ici. La carte montre le royaume en 197–47 av. J.-C., avec une surface comprise entre environ 126 000 et 307 000 km². Wikidata indique 202–46 av. J.-C. ; Cliopatria commence donc cinq ans plus tard et s’arrête un an plus tôt. La courte description de Wikidata indique en revanche la fin en 40 apr. J.-C."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kingdom-of-numidia"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kaukasiska-albanien",
+   "name": {
+    "sv": "Kaukasiska Albanien",
+    "en": "Caucasian Albania",
+    "de": "Albania",
+    "es": "Albania caucásica",
+    "fr": "Albanie du Caucase"
+   },
+   "color": "#7a9ab0",
+   "from": -62,
+   "to": 509,
+   "file": "data/empires/kaukasiska-albanien.json",
+   "polities": [
+    {
+     "id": "kaukasiska-albanien",
+     "name": {
+      "sv": "Kaukasiska Albanien",
+      "en": "Caucasian Albania",
+      "de": "Albania",
+      "es": "Albania caucásica",
+      "fr": "Albanie du Caucase"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 63 f.Kr.–509, utan bild 260–286 (åren saknas i Cliopatria), med en yta mellan cirka 50 000 och 75 000 km². Källorna skiljer sig: Wikidata anger början till första århundradet f.Kr. och slutet till 461, så Cliopatria slutar 48 år senare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 63 BC–AD 509, with no image for 260–286 (the years are missing in Cliopatria), with an area between about 50,000 and 75,000 km². The sources differ: Wikidata gives the start as the 1st century BC and the end as 461, so Cliopatria ends 48 years later.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 63 v. Chr.–509 n. Chr., ohne Bild für 260–286 (die Jahre fehlen in Cliopatria), mit einer Fläche zwischen etwa 50.000 und 75.000 km². Die Quellen unterscheiden sich: Wikidata nennt als Beginn das 1. Jahrhundert v. Chr. und als Ende 461, Cliopatria endet also 48 Jahre später.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 63 a. C.–509 d. C., sin imagen en 260–286 (los años faltan en Cliopatria), con una superficie de entre unos 50 000 y 75 000 km². Las fuentes difieren: Wikidata indica como comienzo el siglo I a. C. y como final 461, así que Cliopatria termina 48 años después.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 63 av. J.-C.–509 apr. J.-C., sans image pour 260–286 (ces années manquent dans Cliopatria), avec une surface comprise entre environ 50 000 et 75 000 km². Les sources divergent : Wikidata indique comme début le Ier siècle av. J.-C. et comme fin 461 ; Cliopatria s’arrête donc 48 ans plus tard."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-caucasian-albania"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "atropatene",
+   "name": {
+    "sv": "Atropatene",
+    "en": "Atropatene",
+    "de": "Atropatene",
+    "es": "Atropatene",
+    "fr": "Atropatène"
+   },
+   "color": "#a06a5a",
+   "from": -306,
+   "to": -164,
+   "file": "data/empires/atropatene.json",
+   "polities": [
+    {
+     "id": "atropatene",
+     "name": {
+      "sv": "Atropatene",
+      "en": "Atropatene",
+      "de": "Atropatene",
+      "es": "Atropatene",
+      "fr": "Atropatène"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar kungariket 307–165 f.Kr., med en yta på cirka 147 000 km². Källorna skiljer sig: Wikidata anger 323 f.Kr.–226 e.Kr., så Cliopatria börjar 16 år senare och slutar 390 år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 307–165 BC, with an area of about 147,000 km². The sources differ: Wikidata gives 323 BC–AD 226, so Cliopatria starts 16 years later and ends 390 years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich 307–165 v. Chr., mit einer Fläche von etwa 147.000 km². Die Quellen unterscheiden sich: Wikidata nennt 323 v. Chr.–226 n. Chr., Cliopatria beginnt also 16 Jahre später und endet 390 Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 307–165 a. C., con una superficie de unos 147 000 km². Las fuentes difieren: Wikidata indica 323 a. C.–226 d. C., así que Cliopatria empieza 16 años después y termina 390 años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 307–165 av. J.-C., avec une surface d’environ 147 000 km². Les sources divergent : Wikidata indique 323 av. J.-C.–226 apr. J.-C. ; Cliopatria commence donc 16 ans plus tard et s’arrête 390 ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-atropatene"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "mykenska-kulturen",
+   "name": {
+    "sv": "Mykenska kulturen",
+    "en": "Mycenaean Greece",
+    "de": "Mykenische Kultur",
+    "es": "Civilización micénica",
+    "fr": "Civilisation mycénienne"
+   },
+   "color": "#c09a6a",
+   "from": -1499,
+   "to": -1100,
+   "file": "data/empires/mykenska-kulturen.json",
+   "polities": [
+    {
+     "id": "mykenska-kulturen",
+     "name": {
+      "sv": "Mykenska kulturen",
+      "en": "Mycenaean Greece",
+      "de": "Mykenische Kultur",
+      "es": "Civilización micénica",
+      "fr": "Civilisation mycénienne"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "areaKind": "culture",
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är forskarnas modellerade utbredning, inte en känd statsgräns. Wikidata anger posten som civilisation och arkeologisk kultur, inte som stat. Kartan visar den mykenska kulturen 1500–1101 f.Kr., med en yta mellan cirka 46 000 och 71 000 km². Wikidata anger 1600–1100 f.Kr., så Cliopatria börjar 100 år senare och slutar ett år tidigare.",
+     "en": "The border is the researchers’ modelled extent, not a known state border. Wikidata lists the entry as a civilisation and an archaeological culture, not as a state. The map shows Mycenaean Greece for 1500–1101 BC, with an area between about 46,000 and 71,000 km². Wikidata gives 1600–1100 BC, so Cliopatria starts 100 years later and ends one year earlier.",
+     "de": "Die Grenze ist die von der Forschung modellierte Ausdehnung, keine bekannte Staatsgrenze. Wikidata führt den Eintrag als Zivilisation und archäologische Kultur, nicht als Staat. Die Karte zeigt die mykenische Kultur 1500–1101 v. Chr., mit einer Fläche zwischen etwa 46.000 und 71.000 km². Wikidata nennt 1600–1100 v. Chr., Cliopatria beginnt also 100 Jahre später und endet ein Jahr früher.",
+     "es": "La frontera es la extensión modelada por los investigadores, no una frontera estatal conocida. Wikidata clasifica la entrada como civilización y cultura arqueológica, no como estado. El mapa muestra la civilización micénica en 1500–1101 a. C., con una superficie de entre unos 46 000 y 71 000 km². Wikidata indica 1600–1100 a. C., así que Cliopatria empieza 100 años después y termina un año antes.",
+     "fr": "La frontière est l’étendue modélisée par les chercheurs, non une frontière d’État connue. Wikidata classe l’entrée comme civilisation et culture archéologique, et non comme État. La carte montre la civilisation mycénienne en 1500–1101 av. J.-C., avec une surface comprise entre environ 46 000 et 71 000 km². Wikidata indique 1600–1100 av. J.-C. ; Cliopatria commence donc 100 ans plus tard et s’arrête un an plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-mycenaean-greece"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "urartu",
+   "name": {
+    "sv": "Urartu",
+    "en": "Urartu",
+    "de": "Urartäisches Reich",
+    "es": "Urartu",
+    "fr": "Royaume d’Ourartou"
+   },
+   "color": "#8a7a4a",
+   "from": -799,
+   "to": -550,
+   "file": "data/empires/urartu.json",
+   "polities": [
+    {
+     "id": "urartu",
+     "name": {
+      "sv": "Urartu",
+      "en": "Urartu",
+      "de": "Urartäisches Reich",
+      "es": "Urartu",
+      "fr": "Royaume d’Ourartou"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 800–551 f.Kr., utan bild 700–616 f.Kr. (åren saknas i Cliopatria), med en yta mellan cirka 53 000 och 162 000 km². Källorna skiljer sig: Wikidata anger 860-talet f.Kr.–590 f.Kr., så Cliopatria börjar omkring 60 år senare och slutar 39 år senare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 800–551 BC, with no image for 700–616 BC (the years are missing in Cliopatria), with an area between about 53,000 and 162,000 km². The sources differ: Wikidata gives the 860s BC–590 BC, so Cliopatria starts about 60 years later and ends 39 years later.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 800–551 v. Chr., ohne Bild für 700–616 v. Chr. (die Jahre fehlen in Cliopatria), mit einer Fläche zwischen etwa 53.000 und 162.000 km². Die Quellen unterscheiden sich: Wikidata nennt die 860er Jahre v. Chr. bis 590 v. Chr., Cliopatria beginnt also etwa 60 Jahre später und endet 39 Jahre später.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 800–551 a. C., sin imagen en 700–616 a. C. (los años faltan en Cliopatria), con una superficie de entre unos 53 000 y 162 000 km². Las fuentes difieren: Wikidata indica la década de 860 a. C. hasta 590 a. C., así que Cliopatria empieza unos 60 años después y termina 39 años después.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 800–551 av. J.-C., sans image pour 700–616 av. J.-C. (ces années manquent dans Cliopatria), avec une surface comprise entre environ 53 000 et 162 000 km². Les sources divergent : Wikidata indique les années 860 av. J.-C. à 590 av. J.-C. ; Cliopatria commence donc environ 60 ans plus tard et s’arrête 39 ans plus tard."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-urartu"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kungadomet-iberien",
+   "name": {
+    "sv": "Kungadömet Iberien",
+    "en": "Kingdom of Iberia",
+    "de": "Iberien (Kaukasien)",
+    "es": "Reino de Iberia",
+    "fr": "Royaume d’Ibérie"
+   },
+   "color": "#6a8a5a",
+   "from": -62,
+   "to": 533,
+   "file": "data/empires/kungadomet-iberien.json",
+   "polities": [
+    {
+     "id": "kungadomet-iberien",
+     "name": {
+      "sv": "Kungadömet Iberien",
+      "en": "Kingdom of Iberia",
+      "de": "Iberien (Kaukasien)",
+      "es": "Reino de Iberia",
+      "fr": "Royaume d’Ibérie"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar kungadömet 63 f.Kr.–533, utan bild 260–286 (åren saknas i Cliopatria), med en yta på cirka 36 000 km². Källorna skiljer sig: Wikidata anger 299 f.Kr.–580, så Cliopatria börjar 236 år senare och slutar 47 år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 63 BC–AD 533, with no image for 260–286 (the years are missing in Cliopatria), with an area of about 36,000 km². The sources differ: Wikidata gives 299 BC–AD 580, so Cliopatria starts 236 years later and ends 47 years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich 63 v. Chr.–533 n. Chr., ohne Bild für 260–286 (die Jahre fehlen in Cliopatria), mit einer Fläche von etwa 36.000 km². Die Quellen unterscheiden sich: Wikidata nennt 299 v. Chr.–580 n. Chr., Cliopatria beginnt also 236 Jahre später und endet 47 Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 63 a. C.–533 d. C., sin imagen en 260–286 (los años faltan en Cliopatria), con una superficie de unos 36 000 km². Las fuentes difieren: Wikidata indica 299 a. C.–580 d. C., así que Cliopatria empieza 236 años después y termina 47 años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 63 av. J.-C.–533 apr. J.-C., sans image pour 260–286 (ces années manquent dans Cliopatria), avec une surface d’environ 36 000 km². Les sources divergent : Wikidata indique 299 av. J.-C.–580 apr. J.-C. ; Cliopatria commence donc 236 ans plus tard et s’arrête 47 ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kingdom-of-iberia"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
    "id": "sumer",
    "name": {
     "sv": "Sumer",

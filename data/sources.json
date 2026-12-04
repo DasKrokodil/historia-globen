@@ -6287,6 +6287,16 @@
     {"id": "wp-lake-elgygytgyn", "title": "Lake El'gygytgyn – Wikipedia (koordinater, kraterns storlek)", "url": "https://en.wikipedia.org/wiki/Lake_El%27gygytgyn", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "wp-nedslagskratrar-asien", "title": "List of impact craters in Asia and Russia – Wikipedia", "url": "https://en.wikipedia.org/wiki/List_of_impact_craters_in_Asia_and_Russia", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "nasa-eo-yilan-krater", "title": "NASA Earth Observatory: Young Impact Crater Uncovered in Yilan", "url": "https://science.nasa.gov/earth/earth-observatory/young-impact-crater-uncovered-in-yilan-149515", "license": "Public domain i USA enligt NASA:s riktlinjer", "checked": "2026-12-04"},
-    {"id": "wp-yilan-crater", "title": "Yilan crater – Wikipedia (koordinater)", "url": "https://en.wikipedia.org/wiki/Yilan_crater", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
+    {"id": "wp-yilan-crater", "title": "Yilan crater – Wikipedia (koordinater)", "url": "https://en.wikipedia.org/wiki/Yilan_crater", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wd-akkadian-empire", "title": "Akkadian Empire (Q4461035) – Wikidata", "url": "https://www.wikidata.org/wiki/Q4461035", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-indo-greek-kingdom", "title": "Indo-Greek Kingdom (Q215643) – Wikidata", "url": "https://www.wikidata.org/wiki/Q215643", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-kidarites", "title": "Kidarites (Q26996) – Wikidata", "url": "https://www.wikidata.org/wiki/Q26996", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-nanyue", "title": "Nanyue (Q827040) – Wikidata", "url": "https://www.wikidata.org/wiki/Q827040", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-kingdom-of-numidia", "title": "Kingdom of Numidia (Q102679) – Wikidata", "url": "https://www.wikidata.org/wiki/Q102679", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-caucasian-albania", "title": "Caucasian Albania (Q177076) – Wikidata", "url": "https://www.wikidata.org/wiki/Q177076", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-atropatene", "title": "Atropatene (Q260437) – Wikidata", "url": "https://www.wikidata.org/wiki/Q260437", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-mycenaean-greece", "title": "Mycenaean Greece (Q181264) – Wikidata", "url": "https://www.wikidata.org/wiki/Q181264", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-urartu", "title": "Urartu (Q185068) – Wikidata", "url": "https://www.wikidata.org/wiki/Q185068", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-kingdom-of-iberia", "title": "Kingdom of Iberia (Q19083) – Wikidata", "url": "https://www.wikidata.org/wiki/Q19083", "license": "CC0", "checked": "2026-12-04"}
   ]
 }
