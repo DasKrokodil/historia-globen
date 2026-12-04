@@ -3,7 +3,7 @@
 platsens fält boundary.geometry (#579): länder ur 1:50m admin 0 via world-atlas 2.0.2, län och delstater ur 1:10m admin 1 (#1159).
 
 Körs för hand: python3 tools/platser_gransar.py
-Ett land väljs med ISO 3166-1 numeriskt id (boundary.ne). Polygoner vars första punkt ligger i en ruta i boundary.exclude ([väst, syd, öst, nord]) tas bort; Natural Earth
+Ett land väljs med ISO 3166-1 numeriskt id (boundary.ne), eller namnet Kosovo för polygonen utan id. Polygoner vars första punkt ligger i en ruta i boundary.exclude ([väst, syd, öst, nord]) tas bort; Natural Earth
 räknar Tokelau till Nya Zeeland, men Tokelau ingår inte i konturen (beslut 2026-11-10 i #579). Koordinaterna avrundas till två decimaler (cirka 1 km) och polygoner med färre än
 fyra punkter tas bort.
 Ett län eller en delstat väljs med adm1_code (boundary.admin1, till exempel SWE-3429 för Skåne län) ur Natural Earth 1:10m admin 1
@@ -247,8 +247,15 @@ def point_in_ring(ring, lon, lat):
     return inside
 
 
+def country_matches(feature, key):
+    """I world-atlas saknar Kosovo numeriskt id. Matcha just den polygonen på namn."""
+    if key == 'Kosovo':
+        return feature.get('id') is None and feature.get('properties', {}).get('name') == key
+    return feature.get('id') == key
+
+
 def geometry(topo, arcs, ne_id, exclude=()):
-    g = next(g for g in topo['objects']['countries']['geometries'] if g.get('id') == ne_id)
+    g = next(g for g in topo['objects']['countries']['geometries'] if country_matches(g, ne_id))
     polys = g['arcs'] if g['type'] == 'MultiPolygon' else [g['arcs']]
     out = []
     for poly in polys:
@@ -406,7 +413,7 @@ def own_country(countries, place):
     """Landets post i world-atlas för platsen: landet med id boundary.ne, eller för ett län (boundary.admin1) det land som rymmer
     flest av gränsens punkter. Ger None om inget land rymmer en enda av dem."""
     if 'ne' in place['boundary']:
-        return next(g for g, _ in countries if g.get('id') == place['boundary']['ne'])
+        return next(g for g, _ in countries if country_matches(g, place['boundary']['ne']))
     pts = [p for poly in place['boundary']['geometry']['coordinates'] for p in poly[0]]
     best, most = None, 0
     for g, rings in countries:
