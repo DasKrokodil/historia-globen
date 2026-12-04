@@ -6084,6 +6084,7 @@
     {"id": "wp-glasnost", "title": "Glasnost – Wikipedia", "url": "https://en.wikipedia.org/wiki/Glasnost", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "wp-2015-european-migrant-crisis", "title": "2015 European migrant crisis – Wikipedia", "url": "https://en.wikipedia.org/wiki/2015_European_migrant_crisis", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "wp-dayton-agreement", "title": "Dayton Agreement – Wikipedia", "url": "https://en.wikipedia.org/wiki/Dayton_Agreement", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
-    {"id": "wp-wright-patterson-afb", "title": "Wright-Patterson Air Force Base – Wikipedia (koordinater)", "url": "https://en.wikipedia.org/wiki/Wright-Patterson_Air_Force_Base", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
+    {"id": "wp-wright-patterson-afb", "title": "Wright-Patterson Air Force Base – Wikipedia (koordinater)", "url": "https://en.wikipedia.org/wiki/Wright-Patterson_Air_Force_Base", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-sv-folkomrostningen-om-rusdrycksforbud-1922", "title": "Folkomröstningen om rusdrycksförbud i Sverige 1922 – Wikipedia", "url": "https://sv.wikipedia.org/wiki/Folkomr%C3%B6stningen_om_rusdrycksf%C3%B6rbud_i_Sverige_1922", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
   ]
 }
