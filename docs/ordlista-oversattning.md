@@ -306,6 +306,13 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Sultanatet Jambi | Jambi Sultanate | Sultanat von Jambi | Sultanato de Jambi | Sultanat de Jambi | 2026-12-04: Cliopatria/WD Q1679856; granskade av sprak-xx |
 | Sultanatet Maguindanao | Sultanate of Maguindanao | Sultanat von Maguindanao | Sultanato de Maguindánao | Sultanat de Maguindanao | 2026-12-04: Cliopatria/WD Q248572; granskade av sprak-xx |
 | Kungariket Thonburi | Thonburi Kingdom | Königreich Thonburi | Reino de Thonburi | Royaume de Thonburi | 2026-12-04: Cliopatria/WD Q1115291; granskade av sprak-xx |
+| Sultanatet Palembang | Palembang Sultanate | Sultanat von Palembang | Sultanato de Palembang | Sultanat de Palembang | 2026-12-04: Cliopatria/WD Q3503555; granskade av sprak-xx |
+| Sultanatet Sulu | Sultanate of Sulu | Sultanat von Sulu | Sultanato de Joló | Sultanat de Soulou | 2026-12-04: Cliopatria/WD Q422065; granskade av sprak-xx |
+| Sultanatet Banjar | Sultanate of Banjar | Sultanat von Banjar | Sultanato de Banjar | Sultanat de Banjar | 2026-12-04: Cliopatria/WD Q1660566; granskade av sprak-xx |
+| Nguyendynastin | Nguyen dynasty | Nguyễn-Dynastie | Dinastía Nguyễn | Dynastie Nguyễn | 2026-12-04: Cliopatria/WD Q6500483; granskade av sprak-xx |
+| Tây Sơn-dynastin | Tây Sơn dynasty | Tây-Sơn-Dynastie | Dinastía Tây Sơn | Dynastie Tây Sơn | 2026-12-04: Cliopatria/WD Q1034173; granskade av sprak-xx |
+| Bengalens nawaber | Nawabs of Bengal | Nawabs von Bengalen | Nawabs de Bengala | Nababs du Bengale | 2026-12-04: Cliopatria/WD Q2637089; granskade av sprak-xx |
+| Talpurdynastin | Talpur dynasty | Talpur-Dynastie | Dinastía Talpur | Dynastie Talpur | 2026-12-04: Cliopatria/WD Q19569014; granskade av sprak-xx |
 
 Personnamnen i rutorna Om kartan följer engelska Wikipedia och är inte kontrollerade mot målspråkens Wikipedia, utom de tyska *Raschiden* (de.wikipedia "Āl Raschīd") och den franska *Al Rachid* (fr.wikipedia "Émirat de Haïl"). Patronymen skrivs *ibn* på svenska och tyska, *bin* på engelska och spanska och *ben* på franska. Huvudstaden skrivs *Hail* (sv, en, de, es) och *Haïl* (fr).
 
