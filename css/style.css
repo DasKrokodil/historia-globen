@@ -382,7 +382,7 @@ body {
   cursor: pointer;
 }
 .chip-btn:hover { border-color: var(--brass-deep); }
-.chip-btn[aria-pressed="true"], #btn-layers[aria-expanded="true"] { background: var(--brass); color: var(--night); border-color: var(--brass); }
+.chip-btn[aria-pressed="true"], .chip-btn[data-speaking="true"], #btn-layers[aria-expanded="true"] { background: var(--brass); color: var(--night); border-color: var(--brass); }
 /* Samtidigt väntar under en tur (#1865): nedtonad och utan hoverton, men kvar i tabbordningen så att förklaringen når tangentbord och skärmläsare */
 .panel-toggle.is-waiting { color: var(--parchment-dim); border-color: var(--line); cursor: default; } /* dämpad text och ram i stället för genomskinlighet, så att kartan inte lyser igenom knappen */
 .panel-toggle.is-waiting:hover { border-color: var(--line); }
@@ -838,7 +838,7 @@ body {
   font: italic 600 11px/1 var(--f-display); color: var(--card-dim, var(--parchment-dim));
   background: none; border: 1px solid currentColor; cursor: pointer;
 }
-.review-info::after { content: ""; position: absolute; inset: -9px; } /* större tryckyta i mobil */
+.review-info::after { content: ""; position: absolute; inset: -10px; } /* 24 + 20 = 44 px tryckyta, också på dator (#2781) */
 .review-info:hover, .review-info[aria-expanded="true"] { color: var(--card-accent, var(--brass)); }
 .review-info:focus-visible { outline: 2px solid var(--card-accent, var(--brass)); outline-offset: 2px; }
 /* Förklaringen står direkt under märket (#786); Rapportera faktafel flyttas efter den */
@@ -2042,6 +2042,15 @@ details.used-by summary:hover { color: var(--parchment); }
   border: 1px solid var(--line); border-radius: var(--r); font-size: 13px; line-height: 1.4; text-align: center;
 }
 .focus-notice[hidden] { display: none; }
+/* Besked med Försök igen och Stäng (#2781): knapparna får 44 px tryckyta; i smal skärm ligger raden under årtalet, inte över stegknapparna */
+.focus-notice.has-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 14px; }
+.focus-notice.has-actions > span { flex-basis: 100%; }
+.focus-notice.has-actions .link-btn { min-height: 44px; min-width: 44px; padding: 0 6px; }
+@media (min-width: 761px) and (max-height: 500px) { .focus-notice.has-actions { bottom: 168px; left: 66%; max-width: 400px; } } /* liggande telefon: över stegknapparna, under menyerna */
+@media (max-width: 760px) {
+  .focus-notice.has-actions { top: calc(env(safe-area-inset-top, 0px) + 96px); bottom: auto; width: max-content; }
+  .focus-notice.has-actions:not([hidden]) ~ .link-notice { top: calc(env(safe-area-inset-top, 0px) + 200px); }
+}
 /* Besked om en trasig länk (#1324): samma plats och utseende som .focus-notice, men i lagret --z-band och med ogenomskinlig botten, så att
    raden ligger över kort som ligger kvar (Samtidigt-kortet i bred skärm). Kortet tar emot klick (Stäng) medan statusraden runt det släpper
    igenom dem till kartan. */
@@ -2370,6 +2379,8 @@ details.used-by summary:hover { color: var(--parchment); }
 .detail .war-list li .link-btn[data-year] { font-family: var(--f-mono); }
 .info-btn { min-width: 24px; min-height: 24px; margin-left: auto; padding: 2px 8px; border: 1px solid var(--control-line); border-radius: 999px; background: none; color: var(--brass); font: 500 11px/1.4 var(--f-mono); cursor: pointer; }
 .info-btn:hover { background: var(--night-3); }
+.info-btn { position: relative; }
+.info-btn::after { content: ""; position: absolute; inset: -10px -4px; } /* (i) i korten: 44 px tryckyta på dator (#2781) */
 
 /* ---------- fokusraden med knappen Fakta (#170) ---------- */
 @media (min-width: 761px) {
@@ -3711,3 +3722,23 @@ span.theme-event:hover { background: none; outline: none; }
 .focus-missing .layer-note { padding-left: 10px; font-size: 12px; }
 .focus-missing-link { margin-left: 10px; }
 @media (pointer: coarse) { .focus-missing-link { min-height: 44px; } }
+
+/* Faktaruta och Hjälp på dator (#2781): text minst 12 px (metarader, bildtext, Om bilden och källan, Om dateringen, (i)) och 44 px tryckyta
+   på kortets ×, Hjälpens × och (i)-knapparna. Samma värden som mobilen redan har (omgång #1309); tryckytan är osynlig, knappen ser likadan ut. */
+.detail .meta, .detail .story-label, .detail .story h4, .detail dt, .detail .war-list h4, .detail .war-list .meta, .detail .scale-note,
+.detail .report-btn, .detail .review-info, .detail .review-badge, .detail .evidence-group h5, .detail .evidence-ref, .detail .fig-badge,
+.detail .detail-note > summary, .detail figcaption, .detail-fig figcaption, .detail .fig-caption, .detail .fig-credit, .detail .fig-caption-full { font-size: 12px; }
+.report-btn { font-size: 12px; }
+@media (min-width: 761px) {
+  /* Kortets × och Hjälpens ×: riktig 44 px stor knapp, men den synliga cirkeln är fortfarande 30 px (genomskinlig kant 7 px, ring som skugga);
+     negativa marginaler flyttar tillbaka den så att inget i layouten rör sig. En osynlig ::after hade klippts av kortets kant. */
+  .detail-card .detail-close, .help-card .panel-x {
+    width: 44px; height: 44px; box-sizing: border-box; border: 7px solid transparent; background-clip: padding-box;
+    box-shadow: inset 0 0 0 1px var(--control-line);
+  }
+  .detail-card .detail-close { margin: -11px -13px -33px auto; }
+  .help-card .panel-x { margin: -11px -13px -11px 0; }
+  .detail-card .detail-close::after, .help-card .panel-x::after { content: none; }
+  .detail-card .detail-close:focus-visible, .help-card .panel-x:focus-visible { outline-offset: -7px; }
+}
+.panel-x::after { content: ""; position: absolute; inset: -7px; }

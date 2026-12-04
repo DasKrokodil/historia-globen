@@ -51,9 +51,9 @@ export class Help {
     const found = selectEventsForMonthDay(day, this.events.filter(e => isVisibleReview(e.review)), now.getFullYear());
     section.hidden = !found.length || !this.onHistoryEvent || !this.canShowHistory();
     const summary = section.querySelector('summary');
-    summary.textContent = ui('jump.onThisDay', {
-      date: new Intl.DateTimeFormat(LANG, { month: 'long', day: 'numeric' }).format(now), count: found.length,
-    });
+    // Engelskan som brittisk ("4 December", som kalenderdatumen i model.js) och singular för en händelse (#2781)
+    const date = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { month: 'long', day: 'numeric' }).format(now);
+    summary.textContent = ui(found.length === 1 ? 'jump.onThisDay.one' : 'jump.onThisDay', { date, count: found.length });
     section.querySelector('ol').replaceChildren(...found.map(event => {
       const item = document.createElement('li'), button = document.createElement('button');
       button.type = 'button'; button.className = 'jump-date-event'; button.dataset.id = event.id;
