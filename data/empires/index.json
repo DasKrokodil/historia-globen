@@ -45903,7 +45903,7 @@
     "fr": "Royaume du Kanem-Bornou"
    },
    "color": "#b09a4a",
-   "from": 1385,
+   "from": 1072,
    "to": 1894,
    "file": "data/empires/kanem-bornu.json",
    "polities": [
@@ -45921,7 +45921,24 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Enligt Wikipedia grundades Kanem–Bornu-riket omkring år 700 (både tidigare och senare årtal har föreslagits) med centrum i Kanem nordost om Tchadsjön; omkring 1380 förlorade riket Kanem till bilalafolket och tyngdpunkten flyttade till Bornu väster om sjön. Källorna skiljer sig: Cliopatria har Kanem 1072–1384 och Bornu 1385–1894, medan Wikidata bara anger århundradet för starten (omkring 1100) och 22 april 1900 som slut. Kartan följer Cliopatria, så riket visas inte före 1072 och inte efter 1894. Kanems gräns i Cliopatria är ett litet kärnområde cirka 11–13° N och 15–17° Ö, sydost om Tchadsjön, medan Wikipedia placerar Kanem nordost om sjön och säger att huvudstaden Njimis läge inte är säkert fastställt. Gränserna är Cliopatrias uppskattning och inga kända statsgränser.",
+     "en": "According to Wikipedia, the Kanem–Bornu Empire was founded around the year 700 (both earlier and later dates have been proposed) and centred on Kanem, north-east of Lake Chad; around 1380 the empire lost Kanem to the Bilala and its centre of gravity moved to Bornu, west of the lake. The sources differ: Cliopatria has Kanem in 1072–1384 and Bornu in 1385–1894, whereas Wikidata gives only the century for the start (around 1100) and 22 April 1900 as the end. The map follows Cliopatria, so the empire is not shown before 1072 or after 1894. Kanem’s border in Cliopatria is a small core area at about 11–13° N and 15–17° E, south-east of Lake Chad, whereas Wikipedia places Kanem north-east of the lake and says the capital Njimi’s location has not been securely identified. The borders are Cliopatria’s estimate and not known state borders.",
+     "de": "Laut Wikipedia wurde das Reich Kanem-Bornu um das Jahr 700 gegründet (sowohl frühere als auch spätere Daten wurden vorgeschlagen) und hatte sein Zentrum in Kanem nordöstlich des Tschadsees; um 1380 verlor das Reich Kanem an die Bilala, und der Schwerpunkt verlagerte sich nach Bornu westlich des Sees. Die Quellen weichen ab: Cliopatria führt Kanem 1072–1384 und Bornu 1385–1894, während Wikidata für den Beginn nur das Jahrhundert (um 1100) und den 22. April 1900 als Ende nennt. Die Karte folgt Cliopatria, sodass das Reich weder vor 1072 noch nach 1894 gezeigt wird. Kanems Grenze in Cliopatria ist ein kleines Kerngebiet bei etwa 11–13° N und 15–17° O, südöstlich des Tschadsees, während Wikipedia Kanem nordöstlich des Sees ansiedelt und sagt, die Lage der Hauptstadt Njimi sei nicht sicher bestimmt. Die Grenzen sind eine Schätzung von Cliopatria und keine bekannten Staatsgrenzen.",
+     "es": "Según Wikipedia, el Imperio de Kanem-Bornu se fundó hacia el año 700 (se han propuesto fechas tanto anteriores como posteriores) y tenía su centro en Kanem, al noreste del lago Chad; hacia 1380 el imperio perdió Kanem a manos de los bilala y su centro de gravedad se trasladó a Bornu, al oeste del lago. Las fuentes difieren: Cliopatria sitúa Kanem en 1072–1384 y Bornu en 1385–1894, mientras que Wikidata solo indica el siglo del comienzo (hacia 1100) y el 22 de abril de 1900 como final. El mapa sigue a Cliopatria, por lo que el imperio no se muestra antes de 1072 ni después de 1894. La frontera de Kanem en Cliopatria es una pequeña zona central en torno a 11–13° N y 15–17° E, al sureste del lago Chad, mientras que Wikipedia sitúa Kanem al noreste del lago y dice que la ubicación de la capital, Njimi, no se ha determinado con seguridad. Las fronteras son una estimación de Cliopatria y no fronteras estatales conocidas.",
+     "fr": "Selon Wikipédia, l’Empire du Kanem-Bornou aurait été fondé vers l’an 700 (des dates plus anciennes comme plus récentes ont été proposées) et était centré sur le Kanem, au nord-est du lac Tchad ; vers 1380, l’empire perdit le Kanem au profit des Bilala et son centre de gravité se déplaça vers le Bornou, à l’ouest du lac. Les sources divergent : Cliopatria place le Kanem en 1072–1384 et le Bornou en 1385–1894, alors que Wikidata n’indique que le siècle du début (vers 1100) et le 22 avril 1900 comme fin. La carte suit Cliopatria, de sorte que l’empire n’est montré ni avant 1072 ni après 1894. La frontière du Kanem dans Cliopatria est une petite zone centrale vers 11–13° N et 15–17° E, au sud-est du lac Tchad, alors que Wikipédia situe le Kanem au nord-est du lac et dit que l’emplacement de la capitale, Njimi, n’est pas établi avec certitude. Les frontières sont une estimation de Cliopatria et non des frontières d’État connues."
+    },
+    "sources": [
+     "wp-kanem-bornu",
+     "wp-kanem-historical-region",
+     "wp-njimi",
+     "wd-kanem-bornu",
+     "cliopatria"
+    ],
+    "review": "source-checked"
+   }
   },
   {
    "id": "galizien-volynien",
