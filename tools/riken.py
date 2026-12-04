@@ -1925,7 +1925,7 @@ GROUPS = {
     ]),
     # Omgång 2 av Riken (#1714, #1388, 2026-12-04): Polen–Litauen 1450–1793 och Peru-bolivianska konfederationen. Cliopatria
     # ritar unionen 1450–1571 som `House of Jagiellon` (Wikidata Q194355, den jagellonska ätten; namnet är Wikidatas etikett,
-    # eftersom unionen saknar eget id) och 1572–1793 som `Polish-Lithuanian Commonwealth`. Polen och Litauen har egna delar
+    # eftersom Cliopatria anger det id:t för posten) och 1572–1793 som `Polish-Lithuanian Commonwealth`. Polen och Litauen har egna delar
     # till och med 1449 (kungariket-polen, storfurstendomet-litauen).
     'jagellonska-atten': ('Jagellonska ätten', 'Jagiellonian dynasty', [
         ('House of Jagiellon', 'jagellonska-atten', 'Jagellonska ätten', '#b0507a', {'en': 'Jagiellonian dynasty'}),
