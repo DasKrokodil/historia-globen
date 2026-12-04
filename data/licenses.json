@@ -138,6 +138,7 @@
     {
       "license": "CC BY",
       "sourceIds": [
+        "frontiers-takarada-2020-aso4",
         "geoadria-donau-kroatien-serbien",
         "plos-crvena-stijena",
         "plos-loka-bivax",
@@ -416,6 +417,8 @@
         "pico-2022-missoula",
         "piliciauskiene-2022-hastar-litauen",
         "pilo-2018-isfalt-norge",
+        "plos-mendez-2018-valiente",
+        "plos-ross-2016-kimberley",
         "pmc-abdullah-2021-perakmannen",
         "pmc-beck-huseby-klev-2019",
         "pmc-betel-sulawesi-2026",
@@ -442,6 +445,7 @@
         "pmc-gibaja-2024-marmotta",
         "pmc-goff-2017-aitape",
         "pmc-gurina-kebezen-2025",
+        "pmc-hoelzmann-2025-tibesti",
         "pmc-homotherium-badjaricha",
         "pmc-hudson-robbeets-koreanic-2020",
         "pmc-hung-2025-rokmumier",
@@ -456,6 +460,7 @@
         "pmc-maloney-2022-liang-tebo",
         "pmc-mannermaa-oleni-ostrov-2021",
         "pmc-matskorpor-vaxter",
+        "pmc-mclean-2026-aso",
         "pmc-michalec-2025-gobi",
         "pmc-moon-2026-imdang",
         "pmc-nahal-hemar-2016",
@@ -474,6 +479,7 @@
         "pmc-sachtysj-hla",
         "pmc-sagan-zaba-2015",
         "pmc-saimavikaren-pnas-2025",
+        "pmc-schmidt-2017-nyos",
         "pmc-schmitt-2014-hasan",
         "pmc-shizitan-fibrer-2026",
         "pmc-shtienberg-2020-dor",
@@ -1961,6 +1967,7 @@
         "wp-en-2003-european-heat-wave",
         "wp-en-2022-pakistan-floods",
         "wp-en-afsharid-dynasty",
+        "wp-en-ahnenerbe",
         "wp-en-anders-celsius",
         "wp-en-astuvansalmi",
         "wp-en-barum-woman",
@@ -2025,6 +2032,7 @@
         "wp-en-tupaia",
         "wp-en-vasa-ship",
         "wp-en-vastgotalagen",
+        "wp-en-victor-emmanuel-ii-monument",
         "wp-en-warsaw-pact",
         "wp-en-zand-dynasty",
         "wp-encomienda",
@@ -2994,6 +3002,7 @@
         "wp-lake-ladoga",
         "wp-lake-maninjau",
         "wp-lake-mungo",
+        "wp-lake-nyos",
         "wp-lake-rotoiti",
         "wp-lake-rotoma",
         "wp-lake-turkana",
@@ -3285,6 +3294,7 @@
         "wp-mossel-bay",
         "wp-moturiki",
         "wp-moundville",
+        "wp-mount-aso",
         "wp-mount-batur",
         "wp-mount-churchill",
         "wp-mount-elizabeth-station",
@@ -4561,6 +4571,7 @@
         "wp-trinity-college-dublin",
         "wp-tripitaka-koreana",
         "wp-tromso",
+        "wp-trou-au-natron",
         "wp-trowulan",
         "wp-truganini",
         "wp-truth-commission-peru",
@@ -5414,7 +5425,8 @@
         "commons-muren-mutianyu",
         "wd-ilin-island",
         "wd-la-mojarra",
-        "wd-la-tolita"
+        "wd-la-tolita",
+        "wd-lawley-river"
       ]
     },
     {
@@ -5597,8 +5609,11 @@
       "sourceIds": [
         "brandenberger-master-narrative-summary",
         "dhm-bandel-hermannsdenkmal",
+        "dhm-lemo-ahnenerbe",
         "ingenieur-hermannsdenkmal-baugeschichte",
         "museo-civilta-romana-mostra-augustea",
+        "vive-vittoriano-inauguration-1911",
+        "yad-vashem-ahnenerbe",
         "yale-stalins-master-narrative"
       ]
     },
