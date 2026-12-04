@@ -19,13 +19,13 @@ Ryska imperiet (polity, 1721–) ingår inte. Perioden 1778–1782 når datumgr�
 | Jagellonska ätten och Novgorod | 6,0 | 0 |
 | Jagellonska ätten och Krimkhanatet | 4,5 | 0 |
 
-Det som finns kvar av Samväldet och Ryssland (81,0) är 1721–1751, då Ryska imperiet står utanför regionen: 1,7 kvadratgrader (cirka 13 000 km²). I Cliopatria är överlappet noll. Resten i de oförändrade paren (till exempel imperiet och Kazakkhanatet 1721, imperiet och Sverige 1709) kommer av samma sak och ligger utanför regionens år eller grupper.
+Det som finns kvar av Samväldet och Ryssland (81,0) gäller 1721–1793, då Ryska imperiet står utanför regionen: som mest 1,7 kvadratgrader (cirka 13 000 km²) 1721–1751, därefter 0,4–1,0 (geografens kontroll). I Cliopatria är överlappet noll. Resten i de oförändrade paren (till exempel imperiet och Kazakkhanatet 1721, imperiet och Sverige 1709) kommer av samma sak och ligger utanför regionens år eller grupper.
 
 ## Filstorlek
 Berörda rikesfiler växer från 465 till 693 kB (+49 %), mest `ryska-imperiet.json` (+66 %), `polsk-litauiska-samvaldet.json` (+99 %) och `jagellonska-atten.json` (+126 %). Hela `data/empires/` växer från 9,996 till 10,224 MB (+2,3 %). Det ligger i nivå med steg 2 (+59 % och +37 %), men över det ursprungliga målet på cirka 20 %. Med tolerans 0,25 hade ryska-imperiet bara vuxit +29 %, men Köpenhamnsproven faller.
 
 ## Följder i texten
-Faktarutan för Polsk-litauiska samväldet nämnde ett överlapp på cirka 31 kvadratgrader 1662–1669. Det är borta; meningen beskriver nu det kvarvarande överlappet 1721–1751 (sv, en, de, es, fr).
+Faktarutan för Polsk-litauiska samväldet nämnde ett överlapp på cirka 31 kvadratgrader 1662–1669. Det är borta; meningen beskriver nu det kvarvarande överlappet 1721–1793 (sv, en, de, es, fr).
 
 ## Kvar i #1765
 - Ryska imperiet med i regionen kräver att perioden vid datumgränsen delas vid 180° först (punkt 5 i pilotrapporten).
