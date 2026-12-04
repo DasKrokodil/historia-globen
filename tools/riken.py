@@ -2327,6 +2327,48 @@ GROUPS = {
     'olmeker': ('Olmeker', 'Olmecs', [
         ('Olmec Civilization', 'olmeker', 'Olmeker', '#9a8a5a', {'en': 'Olmecs', 'wikidata': 'Q135364'}),
     ]),
+    # Antiken omgång 3 (#646): störst lucka före 500 enligt tools/tackning_riken.py. Namnen är Wikidatas svenska etiketter (Ma'in,
+    # Kadambariket, Norra Liang, Västra Qin, Senare Liang, Antigoniderna, Fenicien, Osrhoëniska riket); Kalabhradynastin (ingen svensk
+    # etikett) är en egen avledning som Khaldjidynastin, Staten Han (etiketten "Han") har typordet som Staten Lu, och Staten Wey (etiketten
+    # "Weiguo" skiljer den inte från Staten Wei) är en egen avledning med engelska Wikipedias stavning. Cliopatrias id för Han (Q1968654)
+    # är Beylik of Saruhan, så id:t här är Wikidatas post för den gamla staten (Q1574130, en del av Sanjin); Han tas bara till 230 f.Kr.
+    # (Wikidatas slutår), inte Cliopatrias senare poster med samma namn 208–203 f.Kr. (Phoenician Empire) är en sammanslagning med bara delen
+    # Phoenicia, som tas. Xionites och Wusun (folk, utan svensk etikett), Early Pandyas, Early Cholas och Early Cheras (ingen svensk
+    # etikett), Eastern Kushans och Southern Xiongnu (fortsättningar på befintliga riken), Cao Cao (id:t är personen), Greek Dark Ages
+    # (en period) och Gutian Dynasty (id:t är en lista) väntar.
+    'main': ("Ma'in", "Ma'in", [
+        ('Minaeans', 'main', "Ma'in", '#a07a4a', {'en': "Ma'in", 'wikidata': 'Q1177379'}),
+    ]),
+    'kadambariket': ('Kadambariket', 'Kadamba dynasty', [
+        ('Kadamba Empire', 'kadambariket', 'Kadambariket', '#7a9a4a', {'en': 'Kadamba dynasty', 'wikidata': 'Q1479952'}),
+    ]),
+    'kalabhradynastin': ('Kalabhradynastin', 'Kalabhra dynasty', [
+        ('Kalabhra Dynasty', 'kalabhradynastin', 'Kalabhradynastin', '#9a5a6a', {'en': 'Kalabhra dynasty', 'wikidata': 'Q2572901'}),
+    ]),
+    'norra-liang': ('Norra Liang', 'Northern Liang', [
+        ('Northern Liang', 'norra-liang', 'Norra Liang', '#6a8a9a', {'en': 'Northern Liang', 'wikidata': 'Q1539360'}),
+    ]),
+    'vastra-qin': ('Västra Qin', 'Western Qin', [
+        ('Western Qin', 'vastra-qin', 'Västra Qin', '#9a7a5a', {'en': 'Western Qin', 'wikidata': 'Q1668970'}),
+    ]),
+    'antigoniderna': ('Antigoniderna', 'Antigonid dynasty', [
+        ('Antigonid Macedonia', 'antigoniderna', 'Antigoniderna', '#5a6ab0', {'en': 'Antigonid dynasty', 'wikidata': 'Q237325'}),
+    ]),
+    'fenicien': ('Fenicien', 'Phoenicia', [
+        ('Phoenicia', 'fenicien', 'Fenicien', '#8a4a8a', {'en': 'Phoenicia', 'wikidata': 'Q41642'}),
+    ]),
+    'osrhoeniska-riket': ('Osrhoëniska riket', 'Osroene', [
+        ('Kingdom of Osroene', 'osrhoeniska-riket', 'Osrhoëniska riket', '#6a9a7a', {'en': 'Osroene', 'wikidata': 'Q237234'}),
+    ]),
+    'staten-han': ('Staten Han', 'Han (state)', [
+        ('Han', 'staten-han', 'Staten Han', '#a0605a', {'en': 'Han (state)', 'wikidata': 'Q1574130', 'years': (-500, -229)}),
+    ]),
+    'senare-liang': ('Senare Liang', 'Later Liang', [
+        ('Later Liang', 'senare-liang', 'Senare Liang', '#8a8a5a', {'en': 'Later Liang', 'wikidata': 'Q2314869'}),
+    ]),
+    'staten-wey': ('Staten Wey', 'Wey (state)', [
+        ('Wey', 'staten-wey', 'Staten Wey', '#5a7a6a', {'en': 'Wey (state)', 'wikidata': 'Q1147897'}),
+    ]),
     # Omgång 15 (#1331): de svagaste nivåerna 3400–1600 f.Kr. (Sumer, Induskulturen, Hyksos, Egyptens mellanperiod, Sjölandsdynastin).
     # Cliopatrias Wikidata-id för Sumerian City-States (Q2345840) är en historieartikel, så id:t är Wikipedias post för Sumer.
     'sumer': ('Sumer', 'Sumer', [

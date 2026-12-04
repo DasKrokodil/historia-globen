@@ -520,6 +520,26 @@ Grupperna i `data/empires/index.json`. "WD" är Wikidatas etikett (Special:Entit
 
 Termer i rutorna Om kartan: *Tidigare Yan* (WD Q1472004: en *Former Yan*, de *Frühere Yan*, es *Yan Anterior* efter es.wikipedia, fr *Yan antérieur*), *Aq Qoyunlu* på alla språk, *Songdynastin* (en *the Song dynasty*, de *die Song-Dynastie*, es *la dinastía Song*, fr *la dynastie Song*), *de arton kungarikena* (en *the Eighteen Kingdoms*, de *die Achtzehn Königreiche*, es *los Dieciocho Reinos*, fr *les Dix-huit Royaumes*; egen översättning) *Romerska kejsardömet*, *Makedoniska riket* (en *Macedonian Empire*, de *Makedonisches Reich*, es *Imperio macedonio*, fr *Empire macédonien*), *Pontus* (de *Königreich Pontos*, es *Reino del Ponto*, fr *royaume du Pont*) och *Aksumriket* (en *Kingdom of Aksum*, de *Reich von Aksum*, es *Reino de Aksum*, fr *royaume d’Aksoum*) med delarnas eller gruppernas namn i `index.json`; *Hauran* (es *Haurán*), *Ji*, *Qufu*, *Shangqiu* och stadsdelen *Suiyang*, *Petra*, *Bosra* och *San Lorenzo* på alla språk. Kontrolleras av sprak-* före release.
 
+### 9.9 Antikens luckor, steg 3 omgång 3 (#646)
+
+Grupperna i `data/empires/index.json`. "WD" är Wikidatas etikett (Special:EntityData 2026-12-04); artikelns titel är Wikipedias titel på språket enligt språklänkarna i Wikidata (artiklarna själva är inte öppnade). Inga av namnen är granskade av sprak-* än.
+
+| Svenska | Engelska | Tyska | Spanska | Franska | Kontrollerad |
+|---|---|---|---|---|---|
+| Ma'in | Ma'in | Ma'in | Reino de Ma'in | Royaume de Ma'in | 2026-12-04: Cliopatria (Minaeans)/WD Q1177379 (sv "Ma'in", beskrivet som före detta kungarike; P31 är historiskt folk); en en.wikipedias titel (WD "Minaeans" är folket); es och fr i samma form som Reino/Royaume de Saba, egen form (WD es "Mineos", fr "Minéens" är folket) |
+| Kadambariket | Kadamba dynasty | Kadamba | Dinastía Kadamba | Dynastie Kadamba | 2026-12-04: Cliopatria/WD Q1479952 (sv också sv.wikipedias titel) |
+| Kalabhradynastin | Kalabhra dynasty | Kalabhra-Dynastie | Dinastía Kalabhra | Dynastie Kalabhra | 2026-12-04: Cliopatria/WD Q2572901; sv, de och es saknar etikett och artikel, egna avledningar (sv som Khaldjidynastin); en en.wikipedias titel (WD "Kalabhra"); fr fr.wikipedias titel |
+| Norra Liang | Northern Liang | Nördliche Liang | Liang del Norte | Liang septentrional | 2026-12-04: Cliopatria/WD Q1539360 |
+| Västra Qin | Western Qin | Westliche Qin | Qin Occidental | Qin occidental | 2026-12-04: Cliopatria/WD Q1668970 |
+| Senare Liang | Later Liang | Spätere Liang | Liang Posterior | Liang postérieur | 2026-12-04: Cliopatria/WD Q2314869 (sv.wikipedia "Senare Liang (De sexton kungadömena)"); es saknar etikett, es.wikipedias titel utan tillägget; fr WD utan tillägget "(386-403)" |
+| Antigoniderna | Antigonid dynasty | Antigoniden | Dinastía antigónida | Antigonides | 2026-12-04: Cliopatria (Antigonid Macedonia)/WD Q237325 (dynastin); es versal som es.wikipedias titel |
+| Fenicien | Phoenicia | Phönizien | Fenicia | Phénicie | 2026-12-04: Cliopatria/WD Q41642 |
+| Osrhoëniska riket | Osroene | Osrhoene | Osroena | Osroène | 2026-12-04: Cliopatria (Kingdom of Osroene)/WD Q237234 |
+| Staten Han | Han (state) | Staat Han | Estado de Han | État de Han | 2026-12-04: WD Q1574130 ("Han"; sv.wikipedia "Han (stat)"; es "Estado Han"); formen som Staten Lu. Cliopatrias id Q1968654 är Beylik of Saruhan |
+| Staten Wey | Wey (state) | Staat Wey | Estado de Wey | État de Wey | 2026-12-04: Cliopatria/WD Q1147897 (sv "Weiguo", ingen sv-artikel; es och fr "Wei"); egen avledning med en.wikipedias stavning Wey ("Wey (state)") i samma form som Staten Jin, så att namnet skiljs från Staten Wei på alla språk |
+
+Termer i rutorna Om kartan: *Beylik of Saruhan* (de *Beylik Saruhan*, es *beylicato de Saruhan*, fr *beylicat de Saruhan*), *Antigonid Macedonia* (Cliopatrias namn, oöversatt), *Kartago* (de *Karthago*, es *Cartago*, fr *Carthage*), *Nybabyloniska riket* (en *Neo-Babylonian Empire*, de *Neubabylonisches Reich*, es *Imperio neobabilónico*, fr *Empire néo-babylonien*), *Grekiska stadsstater*, *Chu*, *Staten Jin* och *Staten Wei* med gruppernas namn i `index.json`; *(De sexton kungadömena)* (en *(Sixteen Kingdoms)*, es *(Dieciséis Reinos)*, efter Wikipedias titlar). Kontrolleras av sprak-* före release.
+
 ## 10. Kontrollera innan en pull request öppnas
 
 1. Tilltalet är artigt överallt (avsnitt 1).
