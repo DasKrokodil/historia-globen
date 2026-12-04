@@ -339,11 +339,11 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Oghuzer | Oghuz Turks | Oghusen | Oguz | Oghouzes | 2026-12-04: Cliopatria/WD Q494462; granskade av sprak-xx |
 | Buyider | Buyid dynasty | Buyiden | Dinastía búyida | Bouyides | 2026-12-04: Cliopatria/WD Q273874; granskade av sprak-xx |
 | Heianperiodens Japan | Heian Japan | Japan in der Heian-Zeit | Japón en el período Heian | Japon de l’époque de Heian | 2026-12-04: Cliopatria/WD Q193292; granskade av sprak-xx |
-| Habbaridynastin | Habbari dynasty | Habbaridynastie | Dinastía Habbari | Dynastie des Hibbârîdes | 2026-12-04: Cliopatria/WD Q5636647; granskade av sprak-xx |
+| Habbaridynastin | Habbari dynasty | Habbaridynastie | Dinastía Habbari | Dynastie des Habbarides | 2026-12-04: Cliopatria/WD Q5636647; granskade av sprak-xx; fr efter frwiki-artikeln "Habbarides" (2026-12-04, #2816) |
 | Kungariket Hadramawt | Kingdom of Hadhramaut | Königreich Hadramaut | Reino de Hadramaut | Royaume d’Hadramaout | 2026-12-04: Cliopatria/WD Q369778; granskade av sprak-xx |
 | Anuradhapurska kungariket | Anuradhapura Kingdom | Königreich Anuradhapura | Reino de Anuradhapura | Royaume d’Anuradhapura | 2026-12-04: Cliopatria/WD Q1965597; granskade av sprak-xx |
 | Turk Shahi | Turk Shahi | Turk-Schahi | Shahis turcos | Turcs shahis | 2026-12-04: Cliopatria/WD Q39047075; granskade av sprak-xx |
-| Indosasaniderna | Kushano-Sasanian Kingdom | Indo-Sassanidisches Königreich | Reino kushano-sasánida | Indo-Sassanides | 2026-12-04: Cliopatria/WD Q1661685; granskade av sprak-xx |
+| Indosasaniderna | Kushano-Sasanian Kingdom | Kuschano-Sassaniden | Reino kushano-sasánida | Indo-Sassanides | 2026-12-04: Cliopatria/WD Q1661685; granskade av sprak-xx; de efter dewiki-artikeln "Kuschano-Sassaniden" (2026-12-04, #2816) |
 | Medeltida Vietnam | Medieval Vietnam | Mittelalterliches Vietnam | Vietnam medieval | Vietnam médiéval | 2026-12-04: Cliopatria/WD Q703919/Q10841085/Q430309; granskade av sprak-xx |
 | Ngô-dynastin | Ngô dynasty | Ngô-Dynastie | Dinastía Ngô | Dynastie Ngô | 2026-12-04: Cliopatria/WD, se Medeltida Vietnam; granskade av sprak-xx |
 | Đại Cồ Việt | Đại Cồ Việt | Đại Cồ Việt | Đại Cồ Việt | Đại Cồ Việt | 2026-12-04: Cliopatria/WD, se Medeltida Vietnam; granskade av sprak-xx |
