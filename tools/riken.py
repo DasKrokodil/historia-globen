@@ -138,7 +138,9 @@ OVERRIDES = {'brittiska-imperiet': (0.3, 0.08, 0.08),
              # överlappar Purépecha med cirka 1 000 km² 1475–1520
              'aztekriket': (0.03, 0.02, 0.005), 'texcoco': (0.03, 0.02, 0.005),
              # Små stater ur Natural Earth (#722): nästan ingen förenkling, och alla öar behålls
-             **{g: (0.002, 0.02, 0) for g in SMALL_STATES}}
+             **{g: (0.002, 0.02, 0) for g in SMALL_STATES},
+             # Venedig (omgång 10, #1331): Istrien (cirka 60 km²) och öarna i lagunen tappas annars som för små delar
+             'republiken-venedig': (0.03, 0.02, 0)}
 
 # grupp: (svenskt namn, engelskt namn, [(Cliopatria-namn, id, svenskt namn, färg)])
 GROUPS = {
@@ -2128,6 +2130,62 @@ GROUPS = {
     'vladimir-suzdal': ('Vladimir-Suzdal', 'Vladimir-Suzdal', [
         ('Principality of Vladimir-Suzdal', 'vladimir-suzdal', 'Vladimir-Suzdal', '#6a7ab0', {'en': 'Vladimir-Suzdal', 'years': (1294, 1462), 'label': (39.5, 57.8)}),
     ]),
+    # Omgång 10 (#1331): medeltidens och antikens luckor i Europa, Indien, Främre Orienten och Centralamerika. Svenska namn är
+    # Wikidatas svenska etiketter. First Spanish Republic (Cliopatria 1873–1876, 985 000 km²) väntar: ytan är större än Spanien och
+    # verkar omfatta kolonierna. Kingdom of Italy (medeltiden), Kashmir, Sumerian City-States och Mycenaean Greece väntar på rätt
+    # Wikidata-post eller på formatet för kulturområden.
+    'khaldjidynastin': ('Khaldjidynastin', 'Khalji dynasty', [
+        ('Khalji Dynasty', 'khaldjidynastin', 'Khaldjidynastin', '#b0605a', {'en': 'Khalji dynasty'}),
+    ]),
+    'andra-bulgariska-riket': ('Andra bulgariska riket', 'Second Bulgarian Empire', [
+        ('Second Bulgarian Empire', 'andra-bulgariska-riket', 'Andra bulgariska riket', '#4a9a6a', {'en': 'Second Bulgarian Empire'}),
+    ]),
+    'furstendomet-smolensk': ('Furstendömet Smolensk', 'Principality of Smolensk', [
+        ('Principality of Smolensk', 'furstendomet-smolensk', 'Furstendömet Smolensk', '#6a8ab0', {'en': 'Principality of Smolensk'}),
+    ]),
+    'republiken-venedig': ('Republiken Venedig', 'Republic of Venice', [
+        ('Republic of Venice', 'republiken-venedig', 'Republiken Venedig', '#c0504a', {'en': 'Republic of Venice', 'label': [12.3, 45.5]}),
+    ]),
+    'kungariket-asturien': ('Kungariket Asturien', 'Kingdom of Asturias', [
+        ('Kingdom of Asturias', 'kungariket-asturien', 'Kungariket Asturien', '#7a9a5a', {'en': 'Kingdom of Asturias'}),
+    ]),
+    'bosporanska-riket': ('Bosporanska riket', 'Bosporan Kingdom', [
+        ('Cimmerian Bosporus', 'bosporanska-riket', 'Bosporanska riket', '#5a8a9a', {'en': 'Bosporan Kingdom', 'wikidata': 'Q321371'}),
+    ]),
+    'centralamerikanska-federationen': ('Centralamerikanska federationen', 'Federal Republic of Central America', [
+        ('United Provinces of Central America', 'centralamerikanska-federationen', 'Centralamerikanska federationen', '#4a8ac0',
+         {'en': 'Federal Republic of Central America', 'wikidata': 'Q190025'}),
+    ]),
+    'tjugosjatte-dynastin': ('Egyptens tjugosjätte dynasti', 'Twenty-sixth Dynasty of Egypt', [
+        ('Twenty-sixth Dynasty of Egypt', 'tjugosjatte-dynastin', 'Egyptens tjugosjätte dynasti', '#3aa0a8', {'en': 'Twenty-sixth Dynasty of Egypt'}),
+    ]),
+    'hertigdomet-akvitanien': ('Hertigdömet Akvitanien', 'Duchy of Aquitaine', [
+        ('Duchy of Aquitaine', 'hertigdomet-akvitanien', 'Hertigdömet Akvitanien', '#a07a9a', {'en': 'Duchy of Aquitaine'}),
+    ]),
+    # Omgång 13 (#1331): Etrusker, saxare (kultur/stamförbund, areaKind sätts för hand), Furstendömet Ungern, Kungariket Arles,
+    # Hertigdömet Sandomierz, Kappadokien och Neapel. Scandinavian minor kingdoms (Cliopatria länkar till Vendeltiden och
+    # vikingatiden, två arkeologiska perioder) och Gothia (Wikidata-länken är en förgreningssida) väntar.
+    'etrusker': ('Etrusker', 'Etruscans', [
+        ('Etruscans', 'etrusker', 'Etrusker', '#b0805a', {'en': 'Etruscans', 'wikidata': 'Q17161'}),
+    ]),
+    'saxare': ('Saxare', 'Saxons', [
+        ('Saxons', 'saxare', 'Saxare', '#7a9a6a', {'en': 'Saxons', 'wikidata': 'Q101985'}),
+    ]),
+    'furstendomet-ungern': ('Furstendömet Ungern', 'Principality of Hungary', [
+        ('Principality of Hungary', 'furstendomet-ungern', 'Furstendömet Ungern', '#5a9a7a', {'en': 'Principality of Hungary', 'wikidata': 'Q2899771'}),
+    ]),
+    'kungariket-arles': ('Kungariket Arles', 'Kingdom of Arles', [
+        ('Kingdom of Arles', 'kungariket-arles', 'Kungariket Arles', '#9a7ab0', {'en': 'Kingdom of Arles', 'wikidata': 'Q3271735', 'years': (936, 1033)}),
+    ]),
+    'hertigdomet-sandomierz': ('Hertigdömet Sandomierz', 'Duchy of Sandomierz', [
+        ('Duchy of Sandomierz', 'hertigdomet-sandomierz', 'Hertigdömet Sandomierz', '#b06a7a', {'en': 'Duchy of Sandomierz', 'wikidata': 'Q16933165'}),
+    ]),
+    'kungariket-kappadokien': ('Kungariket Kappadokien', 'Kingdom of Cappadocia', [
+        ('Kingdom of Cappadocia', 'kungariket-kappadokien', 'Kungariket Kappadokien', '#a0805a', {'en': 'Kingdom of Cappadocia', 'wikidata': 'Q29654286'}),
+    ]),
+    'kungariket-neapel': ('Kungariket Neapel', 'Kingdom of Naples', [
+        ('Kingdom of Naples', 'kungariket-neapel', 'Kungariket Neapel', '#c0705a', {'en': 'Kingdom of Naples', 'wikidata': 'Q173065'}),
+    ]),
     'wattasiddynastin': ('Wattasiddynastin', 'Wattasid dynasty', [
         ('Wattasid dynasty', 'wattasiddynastin', 'Wattasiddynastin', '#9a8a4a', {'en': 'Wattasid dynasty', 'wikidata': 'Q970799'}),
     ]),
@@ -3614,7 +3672,8 @@ def extend(by_name, ext):
 DECIMALS = {'israel': 2, 'palestina': 2, 'osttyskland': 2, 'vasttyskland': 2, 'tyskland': 2, 'nederlanderna': 2, 'polen': 2, 'fria-staden-danzig': 2, **{g: 3 for g in SMALL_STATES},
             'chimor': 2, 'purepecha': 2, 'inkariket': 2,  # #556
             'aztekriket': 2, 'texcoco': 2,  # #1443
-            'oyoriket': 2, 'ashantiriket': 2, 'gronland-koloni': 2, 'danska-indien': 3, 'danska-guldkusten': 3}  # #1388
+            'oyoriket': 2, 'ashantiriket': 2, 'gronland-koloni': 2, 'danska-indien': 3, 'danska-guldkusten': 3,
+            'republiken-venedig': 2}  # #1388; Venedig: omgång 10, #1331
 
 
 # Grupper vars avrundade gräns görs giltig med valid_rounded (make_valid), eftersom förenklingen och avrundningen annars ger
@@ -3622,6 +3681,7 @@ DECIMALS = {'israel': 2, 'palestina': 2, 'osttyskland': 2, 'vasttyskland': 2, 't
 # vid norra Sicilien (15,4° Ö 38,2° N) 1450–1458 och från 1507 (#645, geografens granskning av PR #2037)
 MAKE_VALID = {'aragoniska-kronan', 'zayyaniderna', 'vandalriket'}  # zayyaniderna: ett litet hål 1519–1520, vandalriket: 490–522; degenererade vid avrundningen till 0,1 grad
 
+MAKE_VALID.add('republiken-venedig')  # små hål i lagunen blir degenererade vid avrundningen till 0,1 grad (omgång 10, #1331)
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
 # små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,
 # öst, nord) klipps havet bort efter förenklingen: allt som ligger längre än KUST_MARGINAL grader från land i Natural Earth 1:10m
