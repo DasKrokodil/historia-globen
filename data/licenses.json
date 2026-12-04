@@ -332,6 +332,7 @@
         "coutu-2021-spoegrivier",
         "crevecoeur-2021-jebel-sahaba",
         "depaermentier-2026-hirs-polen",
+        "doc-astronomers-point",
         "dunbar-2017-oruanui",
         "esurf-flimsskredet-2022",
         "eu-albanien-utvidgning",
@@ -417,10 +418,12 @@
         "pmc-abdullah-2021-perakmannen",
         "pmc-betel-sulawesi-2026",
         "pmc-bigeum-8-2-ka",
+        "pmc-birzulis-time-and-mind-2024",
         "pmc-boxleitner-2026-fergana",
         "pmc-bro-jorgensen-2025-gronlandssal",
         "pmc-casarabe-population-2025",
         "pmc-champ-durand-ko",
+        "pmc-con-co-ngua-skador-2019",
         "pmc-dai-2022-hangzhoubukten",
         "pmc-david-2024-cloggs",
         "pmc-diaz-navarro-2022-el-pendon",
@@ -431,6 +434,7 @@
         "pmc-gandini-2025-sahul",
         "pmc-garcia-rivero-2020-dehesilla",
         "pmc-garfinkel-2014-tel-tsaf",
+        "pmc-garrotxa-vulkanism-2023",
         "pmc-ghagha-2025",
         "pmc-ghalichi-2024-kaukasus",
         "pmc-gibaja-2024-marmotta",
@@ -439,6 +443,7 @@
         "pmc-homotherium-badjaricha",
         "pmc-hudson-robbeets-koreanic-2020",
         "pmc-hung-2025-rokmumier",
+        "pmc-igelkottsfisk-mindoro-2023",
         "pmc-jacobson-2025-sasanian",
         "pmc-khvalynsk-gravfaltet",
         "pmc-kim-park-millet-rice-2020",
@@ -466,12 +471,14 @@
         "pmc-sagan-zaba-2015",
         "pmc-saimavikaren-pnas-2025",
         "pmc-schmitt-2014-hasan",
+        "pmc-shizitan-fibrer-2026",
         "pmc-shtienberg-2020-dor",
         "pmc-singh-2017-sutlej",
         "pmc-smittamnen-eurasien-2025",
         "pmc-snir-2015-ohalo",
         "pmc-styring-2022-tidiga-stader",
         "pmc-takahashi-2023-bonor",
+        "pmc-talassemi-vietnam-2021",
         "pmc-trypillia-jatteboplatser",
         "pmc-tumat-noshorning",
         "pmc-vikare-fennoskandien-2025",
@@ -1430,6 +1437,7 @@
         "wp-billingen",
         "wp-bilsk",
         "wp-bir-tawil",
+        "wp-birzulis",
         "wp-biskupin",
         "wp-black-death",
         "wp-black-death-middle-east",
@@ -1597,6 +1605,7 @@
         "wp-charax-spasinu",
         "wp-chariot-burial",
         "wp-charles-bridge",
+        "wp-charles-green-astronomer",
         "wp-charles-monro",
         "wp-charles-university",
         "wp-charles-xii",
@@ -1867,6 +1876,7 @@
         "wp-durand-cup",
         "wp-durrani-empire",
         "wp-durrani-indian-campaign",
+        "wp-dusky-sound",
         "wp-dust-bowl",
         "wp-dutch-annexation-1949",
         "wp-dutch-cape-colony",
@@ -1921,6 +1931,7 @@
         "wp-electorate-saxony",
         "wp-electronic-voting-estonia",
         "wp-elephant-bird",
+        "wp-elisabeth-paul-edouard-de-rossel",
         "wp-ellen-johnson-sirleaf",
         "wp-ellis-island",
         "wp-elmina",
@@ -2011,6 +2022,7 @@
         "wp-encomienda",
         "wp-encyclopedie",
         "wp-end-of-han",
+        "wp-endeavour-river",
         "wp-engis-2",
         "wp-enkapune-ya-muto",
         "wp-eratosthenes",
@@ -2703,6 +2715,7 @@
         "wp-issyk-kul",
         "wp-issyk-kurgan",
         "wp-istanbul",
+        "wp-it-mostra-augustea-della-romanita",
         "wp-it-virginia-tacci",
         "wp-italian-east-africa",
         "wp-italian-eritrea",
@@ -2800,6 +2813,7 @@
         "wp-kanem-bornu",
         "wp-kanem-historical-region",
         "wp-kanem-region",
+        "wp-kangaroo",
         "wp-kangaroo-island",
         "wp-kano-city",
         "wp-kaohsiung",
@@ -3199,6 +3213,7 @@
         "wp-menehune-fishpond",
         "wp-merca",
         "wp-mercia",
+        "wp-mercury-bay",
         "wp-meroe",
         "wp-meroitic-script",
         "wp-mersa-gawasis",
@@ -3694,6 +3709,7 @@
         "wp-real-felipe",
         "wp-real-tennis",
         "wp-rebellion-tupac-amaru-ii",
+        "wp-recherche-bay",
         "wp-red-cliffs",
         "wp-red-rock-pass-idaho",
         "wp-reform-and-opening-up",
@@ -3914,6 +3930,7 @@
         "wp-shimbra-kure",
         "wp-shipibo-conibo",
         "wp-shiraz",
+        "wp-short-course-cpsu",
         "wp-shrewsbury",
         "wp-shulgan-tash-cave",
         "wp-shulgi",
@@ -4428,6 +4445,7 @@
         "wp-tetzcoco",
         "wp-tevfik-esenc",
         "wp-texas-declaration",
+        "wp-thanh-hoa-provinsen",
         "wp-the-boat-race",
         "wp-the-boat-race-1829",
         "wp-the-communist-manifesto",
@@ -4919,6 +4937,7 @@
         "wd-danmark",
         "wd-denmark-norway",
         "wd-duchy-of-aquitaine",
+        "wd-duchy-of-sandomierz",
         "wd-durrani-empire",
         "wd-dzungar-khanate",
         "wd-east-germany",
@@ -4935,6 +4954,7 @@
         "wd-engelbrektsholmen",
         "wd-engelska-samvaldet",
         "wd-esztergom",
+        "wd-etruscans",
         "wd-eu-utvidgning-1995",
         "wd-falu-koppargruva",
         "wd-falun-och-kopparbergslagen",
@@ -4983,17 +5003,20 @@
         "wd-hawaiian-kingdom",
         "wd-heian-period",
         "wd-himyarite-kingdom",
+        "wd-hittites",
         "wd-hogoms-gravfalt",
         "wd-hogsbyn",
         "wd-holy-roman-empire",
         "wd-hotak-dynasty",
         "wd-hue",
         "wd-hungary",
+        "wd-huns",
         "wd-icelandic-commonwealth",
         "wd-idrisid-dynasty",
         "wd-ifat-sultanate",
         "wd-india",
         "wd-indo-sassanids",
+        "wd-indo-scythians",
         "wd-iran",
         "wd-iraq",
         "wd-israel",
@@ -5032,8 +5055,10 @@
         "wd-khedivate-of-egypt",
         "wd-khwarazmian-empire",
         "wd-kingdom-of-afghanistan",
+        "wd-kingdom-of-arles",
         "wd-kingdom-of-armenia",
         "wd-kingdom-of-asturias",
+        "wd-kingdom-of-cappadocia",
         "wd-kingdom-of-castile",
         "wd-kingdom-of-cusco",
         "wd-kingdom-of-hadhramaut",
@@ -5042,6 +5067,7 @@
         "wd-kingdom-of-kongo",
         "wd-kingdom-of-leon",
         "wd-kingdom-of-mysore",
+        "wd-kingdom-of-naples",
         "wd-kingdom-of-pontus",
         "wd-kingdom-of-portugal",
         "wd-kingdom-of-yemen",
@@ -5076,6 +5102,7 @@
         "wd-ltu",
         "wd-lulea",
         "wd-lydia",
+        "wd-lysimachus",
         "wd-madurai-nayak-dynasty",
         "wd-maguindanao-sultanate",
         "wd-maikop-kurgan",
@@ -5088,6 +5115,7 @@
         "wd-mauretania",
         "wd-maya-civilization",
         "wd-medelpad",
+        "wd-median-dynasty",
         "wd-mercia",
         "wd-merina-kingdom",
         "wd-moghulistan",
@@ -5145,6 +5173,7 @@
         "wd-oyo-empire",
         "wd-pakistan",
         "wd-palembang-sultanate",
+        "wd-pannonian-avars",
         "wd-papal-states",
         "wd-papunya",
         "wd-peoples-socialist-republic-of-albania",
@@ -5152,6 +5181,7 @@
         "wd-phrygia",
         "wd-polish-lithuanian-commonwealth",
         "wd-portuguese-empire",
+        "wd-principality-of-hungary",
         "wd-principality-of-smolensk",
         "wd-prussia",
         "wd-pyu-city-states",
@@ -5226,7 +5256,9 @@
         "wd-samara-bend",
         "wd-sametinget-sverige",
         "wd-sarnate",
+        "wd-saxons",
         "wd-schleswig-plebiscite",
+        "wd-scythians",
         "wd-second-bulgarian-empire",
         "wd-second-saudi-state",
         "wd-seongsan-ilchulbong",
@@ -5337,9 +5369,11 @@
         "wd-west-germany",
         "wd-western-satraps",
         "wd-what-is-enlightenment",
+        "wd-xianbei",
         "wd-yaruba-dynasty",
         "wd-yemen-arab-republic",
         "wd-yinxu",
+        "wd-yuezhi",
         "wd-yugoslavia",
         "wd-yuli-county",
         "wd-yuribey-jamal",
@@ -5367,6 +5401,7 @@
         "commons-bild-slaget-vid-wayna-daga",
         "commons-flagga-tonga",
         "commons-muren-mutianyu",
+        "wd-ilin-island",
         "wd-la-mojarra",
         "wd-la-tolita"
       ]
@@ -5534,10 +5569,24 @@
       ]
     },
     {
+      "license": "Länkad som källa; artikeln och dess text kopieras inte",
+      "sourceIds": [
+        "cambridge-marcello-2011-augustan-exhibition"
+      ]
+    },
+    {
       "license": "Länkad som källa; filen och dess text kopieras inte",
       "sourceIds": [
         "commons-flag-roman-empire",
         "commons-vexilloid-roman-empire"
+      ]
+    },
+    {
+      "license": "Länkad som källa; texten kopieras inte",
+      "sourceIds": [
+        "brandenberger-master-narrative-summary",
+        "museo-civilta-romana-mostra-augustea",
+        "yale-stalins-master-narrative"
       ]
     },
     {
@@ -7011,6 +7060,14 @@
       ]
     },
     {
+      "license": "© (länkad källa för årtal och plats, ingen text kopierad)",
+      "sourceIds": [
+        "captaincooksociety-cairn-cooks-beach",
+        "eja-living-wonders-recherche-bay",
+        "macfie-recherche-bay"
+      ]
+    },
+    {
       "license": "© 1997 (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "harris-1997-jeitun"
@@ -7462,6 +7519,14 @@
         "ushmm-treblinka",
         "ushmm-wannsee",
         "ushmm-warsaw"
+      ]
+    },
+    {
+      "license": "© transkription (originalet public domain): länkad källa för datum och händelse, ingen text kopierad",
+      "sourceIds": [
+        "banks-dagbok-1770-07-12-southseas",
+        "cook-dagbok-1769-11-09-southseas",
+        "cook-dagbok-1770-08-04-southseas"
       ]
     },
     {
