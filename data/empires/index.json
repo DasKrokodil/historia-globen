@@ -50018,11 +50018,11 @@
    ],
    "facts": {
     "mapNote": {
-     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar sultanatet 1459–1879, med en lucka 1507–1528 och mycket små ytor före 1673; Wikidata anger 1405–1915 och Wikipedia cirka 1457–1915. Källorna skiljer sig alltså om start och slut.",
-     "en": "The border is Cliopatria’s estimate. The map shows the sultanate for 1459–1879, with a gap in 1507–1528 and very small areas before 1673; Wikidata gives 1405–1915 and Wikipedia about 1457–1915. The sources thus differ on start and end.",
-     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Sultanat 1459–1879, mit einer Lücke 1507–1528 und sehr kleinen Flächen vor 1673; Wikidata nennt 1405–1915, Wikipedia etwa 1457–1915. Die Quellen weichen also bei Beginn und Ende voneinander ab.",
-     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el sultanato en 1459–1879, con un vacío en 1507–1528 y superficies muy pequeñas antes de 1673; Wikidata indica 1405–1915 y Wikipedia hacia 1457–1915. Las fuentes difieren, pues, en el inicio y el final.",
-     "fr": "La frontière est une estimation de Cliopatria. La carte montre le sultanat en 1459–1879, avec une lacune en 1507–1528 et des surfaces très petites avant 1673 ; Wikidata indique 1405–1915 et Wikipédia vers 1457–1915. Les sources divergent donc sur le début et la fin."
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar sultanatet 1459–1879, med en lucka 1507–1528 och mycket små ytor före 1673; Wikidata anger 1405–1915 och Wikipedia cirka 1457–1915. Källorna skiljer sig alltså om start och slut. Polygonen 1752–1876 når till Nordborneo (dagens Sabah); gränserna är Cliopatrias uppskattning.",
+     "en": "The border is Cliopatria’s estimate. The map shows the sultanate for 1459–1879, with a gap in 1507–1528 and very small areas before 1673; Wikidata gives 1405–1915 and Wikipedia about 1457–1915. The sources thus differ on start and end. The polygon for 1752–1876 reaches North Borneo (today’s Sabah); the borders are Cliopatria’s estimate.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Sultanat 1459–1879, mit einer Lücke 1507–1528 und sehr kleinen Flächen vor 1673; Wikidata nennt 1405–1915, Wikipedia etwa 1457–1915. Die Quellen weichen also bei Beginn und Ende voneinander ab. Das Polygon 1752–1876 reicht bis Nordborneo (das heutige Sabah); die Grenzen sind eine Schätzung von Cliopatria.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el sultanato en 1459–1879, con un vacío en 1507–1528 y superficies muy pequeñas antes de 1673; Wikidata indica 1405–1915 y Wikipedia hacia 1457–1915. Las fuentes difieren, pues, en el inicio y el final. El polígono de 1752–1876 llega hasta el norte de Borneo (el actual Sabah); las fronteras son una estimación de Cliopatria.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le sultanat en 1459–1879, avec une lacune en 1507–1528 et des surfaces très petites avant 1673 ; Wikidata indique 1405–1915 et Wikipédia vers 1457–1915. Les sources divergent donc sur le début et la fin. Le polygone de 1752–1876 atteint le nord de Bornéo (l’actuel Sabah) ; les frontières sont une estimation de Cliopatria."
     },
     "sources": [
      "cliopatria",
@@ -50062,11 +50062,11 @@
    ],
    "facts": {
     "mapNote": {
-     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar sultanatet 1526–1859 med en enda yta; Wikidata anger 1526–1860 och Wikipedia 1520–1905.",
-     "en": "The border is Cliopatria’s estimate. The map shows the sultanate for 1526–1859 with a single area; Wikidata gives 1526–1860 and Wikipedia 1520–1905.",
-     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Sultanat 1526–1859 mit einer einzigen Fläche; Wikidata nennt 1526–1860, Wikipedia 1520–1905.",
-     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el sultanato en 1526–1859 con una sola superficie; Wikidata indica 1526–1860 y Wikipedia 1520–1905.",
-     "fr": "La frontière est une estimation de Cliopatria. La carte montre le sultanat en 1526–1859 avec une seule surface ; Wikidata indique 1526–1860 et Wikipédia 1520–1905."
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar sultanatet 1526–1859 med en enda yta; Wikidata anger 1526–1860 och Wikipedia 1520–1905 (som spann).",
+     "en": "The border is Cliopatria’s estimate. The map shows the sultanate for 1526–1859 with a single area; Wikidata gives 1526–1860 and Wikipedia 1520–1905 (as a range).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Sultanat 1526–1859 mit einer einzigen Fläche; Wikidata nennt 1526–1860, Wikipedia 1520–1905 (als Spanne).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el sultanato en 1526–1859 con una sola superficie; Wikidata indica 1526–1860 y Wikipedia 1520–1905 (como intervalo).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le sultanat en 1526–1859 avec une seule surface ; Wikidata indique 1526–1860 et Wikipédia 1520–1905 (comme intervalle)."
     },
     "sources": [
      "cliopatria",
@@ -50106,11 +50106,11 @@
    ],
    "facts": {
     "mapNote": {
-     "sv": "Gränsen är Cliopatrias uppskattning. Kartan börjar 1791 och slutar 1884, med en liten yta före 1803 (cirka 8 000–36 000 km²) och cirka 300 000 km² därefter; Wikidata anger dynastin 1802–1945. Källorna skiljer sig alltså om start och slut.",
-     "en": "The border is Cliopatria’s estimate. The map begins in 1791 and ends in 1884, with a small area before 1803 (about 8,000–36,000 km²) and about 300,000 km² after; Wikidata gives the dynasty as 1802–1945. The sources thus differ on start and end.",
-     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte beginnt 1791 und endet 1884, mit einer kleinen Fläche vor 1803 (etwa 8 000–36 000 km²) und danach etwa 300 000 km²; Wikidata nennt die Dynastie 1802–1945. Die Quellen weichen also bei Beginn und Ende voneinander ab.",
-     "es": "La frontera es una estimación de Cliopatria. El mapa comienza en 1791 y termina en 1884, con una superficie pequeña antes de 1803 (unos 8 000–36 000 km²) y unos 300 000 km² después; Wikidata indica la dinastía en 1802–1945. Las fuentes difieren, pues, en el inicio y el final.",
-     "fr": "La frontière est une estimation de Cliopatria. La carte commence en 1791 et s’arrête en 1884, avec une petite surface avant 1803 (environ 8 000–36 000 km²) et environ 300 000 km² ensuite ; Wikidata indique la dynastie pour 1802–1945. Les sources divergent donc sur le début et la fin."
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan börjar 1791 och slutar 1884. Före dynastins bildande 1802 är ytan liten (cirka 8 000–36 000 km²), därefter cirka 300 000 km² 1803–1858 och cirka 234 000 km² 1859–1884. Wikidata anger dynastin 1802–1945, så källorna skiljer sig om start och slut.",
+     "en": "The border is Cliopatria’s estimate. The map begins in 1791 and ends in 1884. Before the dynasty’s founding in 1802 the area is small (about 8,000–36,000 km²), then about 300,000 km² in 1803–1858 and about 234,000 km² in 1859–1884. Wikidata gives the dynasty as 1802–1945, so the sources differ on start and end.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte beginnt 1791 und endet 1884. Vor der Gründung der Dynastie 1802 ist die Fläche klein (etwa 8 000–36 000 km²), danach etwa 300 000 km² in 1803–1858 und etwa 234 000 km² in 1859–1884. Wikidata nennt die Dynastie 1802–1945, die Quellen weichen also bei Beginn und Ende voneinander ab.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa comienza en 1791 y termina en 1884. Antes de la fundación de la dinastía en 1802 la superficie es pequeña (unos 8000–36 000 km²), después unos 300 000 km² en 1803–1858 y unos 234 000 km² en 1859–1884. Wikidata indica la dinastía en 1802–1945, por lo que las fuentes difieren en el inicio y el final.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte commence en 1791 et s’arrête en 1884. Avant la fondation de la dynastie en 1802, la surface est petite (environ 8 000–36 000 km²), puis d’environ 300 000 km² en 1803–1858 et d’environ 234 000 km² en 1859–1884. Wikidata indique la dynastie pour 1802–1945, les sources divergent donc sur le début et la fin."
     },
     "sources": [
      "cliopatria",
@@ -50150,11 +50150,11 @@
    ],
    "facts": {
     "mapNote": {
-     "sv": "Gränsen är Cliopatrias uppskattning. Kartan börjar 1775, medan Wikidata och Wikipedia anger dynastin 1778–1802; åren 1775–1777 är alltså före dynastins bildande enligt dem.",
-     "en": "The border is Cliopatria’s estimate. The map begins in 1775, whereas Wikidata and Wikipedia give the dynasty as 1778–1802; the years 1775–1777 are thus before the dynasty’s founding according to them.",
-     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte beginnt 1775, während Wikidata und Wikipedia die Dynastie 1778–1802 nennen; die Jahre 1775–1777 liegen demnach vor der Gründung der Dynastie.",
-     "es": "La frontera es una estimación de Cliopatria. El mapa comienza en 1775, mientras que Wikidata y Wikipedia indican la dinastía en 1778–1802; los años 1775–1777 son, pues, anteriores a la fundación de la dinastía según ellas.",
-     "fr": "La frontière est une estimation de Cliopatria. La carte commence en 1775, alors que Wikidata et Wikipédia indiquent la dynastie pour 1778–1802 ; les années 1775–1777 précèdent donc la fondation de la dynastie selon elles."
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar dynastin 1778–1802, som Wikidata och Wikipedia anger; Cliopatria har en yta också för 1775–1777, men den visas inte eftersom den ligger före dynastins bildande enligt dem.",
+     "en": "The border is Cliopatria’s estimate. The map shows the dynasty for 1778–1802, as Wikidata and Wikipedia give it; Cliopatria also has an area for 1775–1777, but it is not shown because it lies before the dynasty’s founding according to them.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Dynastie 1778–1802, wie Wikidata und Wikipedia sie angeben; Cliopatria hat auch für 1775–1777 eine Fläche, sie wird aber nicht gezeigt, weil sie demnach vor der Gründung der Dynastie liegt.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía en 1778–1802, como indican Wikidata y Wikipedia; Cliopatria tiene también una superficie para 1775–1777, pero no se muestra porque es anterior a la fundación de la dinastía según ellas.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie en 1778–1802, comme l’indiquent Wikidata et Wikipédia ; Cliopatria a aussi une surface pour 1775–1777, mais elle n’est pas montrée parce qu’elle précède la fondation de la dynastie selon elles."
     },
     "sources": [
      "cliopatria",
@@ -50238,11 +50238,11 @@
    ],
    "facts": {
     "mapNote": {
-     "sv": "Gränsen är Cliopatrias uppskattning och visar en stor yta 1822–1839 (omkring 530 000 km²). Cliopatria fortsätter till 1894, men kartan slutar 1843, som Wikipedia anger (1783–1843); Cliopatria börjar 1820 och dynastin visas alltså inte före det.",
-     "en": "The border is Cliopatria’s estimate and shows a large area in 1822–1839 (about 530,000 km²). Cliopatria continues to 1894, but the map ends in 1843, as Wikipedia gives it (1783–1843); Cliopatria begins in 1820, so the dynasty is not shown before that.",
-     "de": "Die Grenze ist eine Schätzung von Cliopatria und zeigt 1822–1839 eine große Fläche (etwa 530 000 km²). Cliopatria läuft bis 1894 weiter, die Karte endet aber 1843, wie Wikipedia es angibt (1783–1843); Cliopatria beginnt 1820, die Dynastie wird davor also nicht gezeigt.",
-     "es": "La frontera es una estimación de Cliopatria y muestra una superficie grande en 1822–1839 (unos 530 000 km²). Cliopatria continúa hasta 1894, pero el mapa termina en 1843, como indica Wikipedia (1783–1843); Cliopatria empieza en 1820, por lo que la dinastía no se muestra antes.",
-     "fr": "La frontière est une estimation de Cliopatria et montre une grande surface en 1822–1839 (environ 530 000 km²). Cliopatria continue jusqu’en 1894, mais la carte s’arrête en 1843, comme l’indique Wikipédia (1783–1843) ; Cliopatria commence en 1820, la dynastie n’est donc pas montrée avant."
+     "sv": "Gränsen är Cliopatrias uppskattning. Ytan 1822–1839 är omkring 530 000 km² och sträcker sig från Sindh över stora delar av Balochistan, alltså mycket större än Sindh ensamt; den är en uppskattning och visar inte säkert vad Talpurerna faktiskt styrde. Kartan slutar 1839, trots att Wikipedia anger dynastin 1783–1843, eftersom Cliopatrias polygoner 1840–1845 ligger i Karakoram och Kashmir, långt från Sindh, och inte kan vara Talpurernas. Cliopatria börjar 1820, så dynastin visas inte före det.",
+     "en": "The border is Cliopatria’s estimate. The area in 1822–1839 is about 530,000 km² and extends from Sindh over large parts of Balochistan, so much larger than Sindh alone; it is an estimate and does not reliably show what the Talpurs actually ruled. The map ends in 1839, although Wikipedia gives the dynasty as 1783–1843, because Cliopatria’s polygons for 1840–1845 lie in the Karakoram and Kashmir, far from Sindh, and cannot be the Talpurs’. Cliopatria begins in 1820, so the dynasty is not shown before that.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Fläche 1822–1839 beträgt etwa 530 000 km² und reicht von Sindh über große Teile Belutschistans, ist also viel größer als Sindh allein; sie ist eine Schätzung und zeigt nicht verlässlich, was die Talpur tatsächlich beherrschten. Die Karte endet 1839, obwohl Wikipedia die Dynastie 1783–1843 nennt, weil Cliopatrias Polygone für 1840–1845 im Karakorum und in Kaschmir liegen, weit von Sindh entfernt, und nicht die der Talpur sein können. Cliopatria beginnt 1820, die Dynastie wird davor also nicht gezeigt.",
+     "es": "La frontera es una estimación de Cliopatria. La superficie en 1822–1839 es de unos 530 000 km² y se extiende desde Sindh por amplias zonas de Baluchistán, es decir, mucho mayor que Sindh solo; es una estimación y no muestra con certeza lo que los talpur gobernaban realmente. El mapa termina en 1839, aunque Wikipedia indica la dinastía en 1783–1843, porque los polígonos de Cliopatria para 1840–1845 están en el Karakórum y Cachemira, lejos de Sindh, y no pueden ser de los talpur. Cliopatria empieza en 1820, por lo que la dinastía no se muestra antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La surface en 1822–1839 est d’environ 530 000 km² et s’étend du Sind sur de vastes parties du Baloutchistan, donc bien plus grande que le Sind seul ; c’est une estimation qui ne montre pas avec certitude ce que les Talpur gouvernaient réellement. La carte s’arrête en 1839, bien que Wikipédia indique la dynastie pour 1783–1843, parce que les polygones de Cliopatria pour 1840–1845 se trouvent dans le Karakoram et au Cachemire, loin du Sind, et ne peuvent pas être ceux des Talpur. Cliopatria commence en 1820, la dynastie n’est donc pas montrée avant."
     },
     "sources": [
      "cliopatria",

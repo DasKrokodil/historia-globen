@@ -2008,8 +2008,8 @@ GROUPS = {
         ('Wattasid dynasty', 'wattasiddynastin', 'Wattasiddynastin', '#9a8a4a', {'en': 'Wattasid dynasty', 'wikidata': 'Q970799'}),
     ]),
     # Omgång 6 (#1331, 2026-12-04): Sydostasien, Indien och Vietnam efter mätningen 2026-12-04. Årtalen är Cliopatrias och
-    # jämförda med Wikidata och Wikipedias infoboxar; Palembang (Wikipedia 1659–1823) och Talpur (Wikipedia 1783–1843)
-    # begränsas med years. Vientiane, Luang Prabang och Champasak väntar: Cliopatrias Wikidata-id pekar på städerna.
+    # jämförda med Wikidata och Wikipedias infoboxar; Palembang (Wikipedia 1659–1823), Talpur och Tây Sơn begränsas med years (Talpur till 1839: Cliopatrias polygoner 1840–1845
+    # ligger i Karakoram–Kashmir, inte i Sindh). Vientiane, Luang Prabang och Champasak väntar: Cliopatrias Wikidata-id pekar på städerna.
     'sultanatet-palembang': ('Sultanatet Palembang', 'Palembang Sultanate', [
         ('Sultanate of Palembang', 'sultanatet-palembang', 'Sultanatet Palembang', '#7a8aa0', {'en': 'Palembang Sultanate', 'years': (1659, 1821)}),
     ]),
@@ -2023,13 +2023,13 @@ GROUPS = {
         ('Nguyễn dynasty', 'nguyendynastin', 'Nguyendynastin', '#b08a4a', {'en': 'Nguyen dynasty'}),
     ]),
     'tay-son-dynastin': ('Tây Sơn-dynastin', 'Tây Sơn dynasty', [
-        ('Tây Sơn dynasty', 'tay-son-dynastin', 'Tây Sơn-dynastin', '#a07a9a', {'en': 'Tây Sơn dynasty'}),
+        ('Tây Sơn dynasty', 'tay-son-dynastin', 'Tây Sơn-dynastin', '#a07a9a', {'en': 'Tây Sơn dynasty', 'years': (1778, 1802)}),
     ]),
     'bengalens-nawaber': ('Bengalens nawaber', 'Nawabs of Bengal', [
         ('Nawabs of Bengal', 'bengalens-nawaber', 'Bengalens nawaber', '#8a9a4a', {'en': 'Nawabs of Bengal'}),
     ]),
     'talpurdynastin': ('Talpurdynastin', 'Talpur dynasty', [
-        ('Talpur Dynasty', 'talpurdynastin', 'Talpurdynastin', '#5a7a9a', {'en': 'Talpur dynasty', 'years': (1820, 1843)}),
+        ('Talpur Dynasty', 'talpurdynastin', 'Talpurdynastin', '#5a7a9a', {'en': 'Talpur dynasty', 'years': (1820, 1839)}),
     ]),
     'ukrainska-folkrepubliken': ('Ukrainska folkrepubliken', "Ukrainian People's Republic", [
         ("Ukrainian People's Republic", 'ukrainska-folkrepubliken', 'Ukrainska folkrepubliken', '#d4b43a', {'en': "Ukrainian People's Republic", 'wikidata': 'Q1508143'}),
