@@ -2303,6 +2303,20 @@ GROUPS = {
     'odrysiska-riket': ('Odrysiska riket', 'Odrysian Kingdom', [
         ('Odrysian Kingdom', 'odrysiska-riket', 'Odrysiska riket', '#8a5a5a', {'en': 'Odrysian Kingdom', 'wikidata': 'Q870517'}),
     ]),
+    # Omgång 16 (#1331): de sista luckorna 3000–2100 f.Kr. (tidig dynastisk tid, Akkad, Nedre och Övre Egypten). Nedre och Övre Egypten
+    # är regioner i Wikidata (inte stater) och märks som områden för hand.
+    'tidig-dynastisk-tid': ('Tidig dynastisk tid', 'Early Dynastic Period of Egypt', [
+        ('Early Dynastic Period of Egypt', 'tidig-dynastisk-tid', 'Tidig dynastisk tid', '#b0a060', {'en': 'Early Dynastic Period of Egypt', 'wikidata': 'Q187979'}),
+    ]),
+    'akkadiska-riket': ('Akkadiska riket', 'Akkadian Empire', [
+        ('Akkadian Empire', 'akkadiska-riket', 'Akkadiska riket', '#a06a6a', {'en': 'Akkadian Empire', 'wikidata': 'Q4461035'}),
+    ]),
+    'nedre-egypten': ('Nedre Egypten', 'Lower Egypt', [
+        ('Lower Egypt', 'nedre-egypten', 'Nedre Egypten', '#6aa0a0', {'en': 'Lower Egypt', 'wikidata': 'Q463871'}),
+    ]),
+    'ovre-egypten': ('Övre Egypten', 'Upper Egypt', [
+        ('Upper Egypt', 'ovre-egypten', 'Övre Egypten', '#a0a06a', {'en': 'Upper Egypt', 'wikidata': 'Q203751'}),
+    ]),
     'wattasiddynastin': ('Wattasiddynastin', 'Wattasid dynasty', [
         ('Wattasid dynasty', 'wattasiddynastin', 'Wattasiddynastin', '#9a8a4a', {'en': 'Wattasid dynasty', 'wikidata': 'Q970799'}),
     ]),
@@ -3799,6 +3813,7 @@ DECIMALS = {'israel': 2, 'palestina': 2, 'osttyskland': 2, 'vasttyskland': 2, 't
 MAKE_VALID = {'aragoniska-kronan', 'zayyaniderna', 'vandalriket'}  # zayyaniderna: ett litet hål 1519–1520, vandalriket: 490–522; degenererade vid avrundningen till 0,1 grad
 
 MAKE_VALID.add('republiken-venedig')  # små hål i lagunen blir degenererade vid avrundningen till 0,1 grad (omgång 10, #1331)
+MAKE_VALID.update(('nedre-egypten', 'tidig-dynastisk-tid'))  # spik med noll bredd efter förenklingen gav självskärande ring (omgång 16, #1331)
 OVERRIDES['sumer'] = (0.05, 0.02, 0.02)  # perioden 2100–2001 f.Kr. blev för stor över havet vid toleransen 0,2 (omgång 15, #1331)
 DECIMALS['sumer'] = 2
 MAKE_VALID.add('staten-zhao')  # två perioder blir ogiltiga vid avrundningen till 0,1 grad (omgång 14, #1331)
