@@ -4057,14 +4057,17 @@ SHARED_REGIONS = {
     'brittiska-oarna': {'groups': ('wessex', 'mercia', 'northumbria', 'dal-riata', 'strathclyde', 'kungariket-skottland',
                                    'kungariket-man', 'kungariket-england', 'nordsjovaldet', 'angevinska-riket'),
                         'years': (500, 1708), 'tol': 0.1, 'lat': None},
-    # Ryssland och Sibirien (#1743): Moskvariket från början (1294), Sibirkhanatet, Kazakkhanatet och deras grannar till 1600.
+    # Ryssland och Sibirien (#1743): Moskvariket från början (1294), Sibirkhanatet, Kazakkhanatet och deras grannar. Från
+    # 1600 till 1793 (Polen–Litauen–Ryssland, #1765) ingår Storfurstendömet Litauen, Jagellonska ätten, Polsk-litauiska samväldet
+    # och Krimkhanatet, så att Samväldet och Ryska tsardömet delar en gräns. Ryska imperiet (1721–) ingår inte: det når datumgränsen.
     # Kalmarunionen är med för Karelen (#1743); utan den överlappar Kalmarunionen och Moskvariket där upp till 0,24 kv.grader.
     # Toleransen 0,15: med 0,2 hamnar Köpenhamn utanför Kalmarunionen också med marginalen (tests/area-lookup.test.mjs, #1524)
     'ryssland-sibirien': {'groups': ('moskvariket', 'republiken-novgorod', ('ryska-imperiet', 'ryska-tsardomet'),
                                      ('mongolriket', 'gyllene-horden'), 'kazankhanatet', 'astrachankhanatet', 'nogajhorden',
                                      'sibirkhanatet', 'kazakkhanatet', 'mogulistan', 'timuridriket', 'buchara', 'khanatet-khiva',
-                                     'kalmarunionen'),
-                          'years': (1294, 1600), 'tol': 0.15, 'lat': 55},
+                                     'kalmarunionen', 'storfurstendomet-litauen', 'jagellonska-atten', 'polsk-litauiska-samvaldet',
+                                     'krimkhanatet'),
+                          'years': (1294, 1793), 'tol': 0.15, 'lat': 55},
 }
 SHARED_DECIMALS = 2  # alla perioder i täckningen avrundas lika (DECIMALS), annars flyttas en gemensam hörnpunkt olika
 # Överlapp i underlaget (kvadratgrader): en yta som två riken delar ett år och som är större än så här (Isle of Man i både
