@@ -60436,6 +60436,743 @@
     ],
     "review": "source-checked"
    }
+  },
+  {
+   "id": "senare-liangdynastin",
+   "name": {
+    "sv": "Senare Liangdynastin",
+    "en": "Later Liang dynasty",
+    "de": "Spätere Liang-Dynastie",
+    "es": "Dinastía Liang posterior",
+    "fr": "Liang postérieurs"
+   },
+   "color": "#8a7a4a",
+   "from": 911,
+   "to": 923,
+   "file": "data/empires/senare-liangdynastin.json",
+   "polities": [
+    {
+     "id": "senare-liangdynastin",
+     "name": {
+      "sv": "Senare Liangdynastin",
+      "en": "Later Liang dynasty",
+      "de": "Spätere Liang-Dynastie",
+      "es": "Dinastía Liang posterior",
+      "fr": "Liang postérieurs"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Senare Liangdynastin 911–923, med en yta på cirka 790 000 km². Wikidata anger 907–923 och engelska Wikipedia 1 juni 907–19 november 923, då Senare Tangdynastin erövrade riket. Cliopatria ritar riket till 925, men kartan slutar vid källornas slutår; annars hade den visat staten två år efter dess slut. Kartan börjar fyra år senare än källorna. Området är tomt på kartan 924–925; Cliopatria ritar då också Former Jin (922–925), staten Jin som enligt Wikidata fanns 896–923 och var Senare Tangs föregångare, och den tas inte med. Huvudstäderna var Luoyang (907–913) och Kaifeng (913–923). Enligt engelska Wikipedia låg Shaanxi, Hebei och Shanxi till stor del utanför rikets kontroll. Cliopatrias samlade post för De fem dynastierna och De tio rikena har perioder som börjar 911, 922, 926, 936, 947, 960 och 970, och rikenas år på kartan följer i stort sett de perioderna och inte rikenas egna år.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Later Liang dynasty for 911–923, with an area of about 790,000 km². Wikidata gives 907–923 and English Wikipedia 1 June 907–19 November 923, when the Later Tang conquered the realm. Cliopatria draws the realm until 925, but the map ends at the sources’ end year; otherwise it would have shown the state for two years after its end. The map begins four years later than the sources. The area is empty on the map in 924–925; Cliopatria then also draws Former Jin (922–925), the state of Jin which according to Wikidata existed in 896–923 and was the precursor of the Later Tang, and it is not included. The capitals were Luoyang (907–913) and Kaifeng (913–923). According to English Wikipedia, Shaanxi, Hebei and Shanxi remained largely outside the realm’s control. Cliopatria’s combined entry for the Five Dynasties and Ten Kingdoms has periods beginning in 911, 922, 926, 936, 947, 960 and 970, and the realms’ years on the map largely follow those periods rather than the realms’ own years.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Spätere Liang-Dynastie 911–923, mit einer Fläche von etwa 790.000 km². Wikidata nennt 907–923 und die englische Wikipedia 1. Juni 907–19. November 923, als die Spätere Tang-Dynastie das Reich eroberte. Cliopatria zeichnet das Reich bis 925, aber die Karte endet mit dem Endjahr der Quellen; sonst hätte sie den Staat noch zwei Jahre nach seinem Ende gezeigt. Die Karte beginnt vier Jahre später als die Quellen. Das Gebiet ist 924–925 auf der Karte leer; Cliopatria zeichnet dann auch Former Jin (922–925), den Staat Jin, der laut Wikidata 896–923 bestand und Vorläufer der Späteren Tang-Dynastie war, und er wird nicht aufgenommen. Hauptstädte waren Luoyang (907–913) und Kaifeng (913–923). Laut der englischen Wikipedia blieben Shaanxi, Hebei und Shanxi weitgehend außerhalb der Kontrolle des Reiches. Der Sammeleintrag von Cliopatria für die Fünf Dynastien und Zehn Reiche hat Zeiträume, die 911, 922, 926, 936, 947, 960 und 970 beginnen, und die Jahre der Reiche auf der Karte folgen weitgehend diesen Zeiträumen und nicht den eigenen Jahren der Reiche.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía Liang posterior en 911–923, con una superficie de unos 790 000 km². Wikidata indica 907–923 y la Wikipedia en inglés del 1 de junio de 907 al 19 de noviembre de 923, cuando la dinastía Tang posterior conquistó el reino. Cliopatria dibuja el reino hasta 925, pero el mapa termina en el año final de las fuentes; de lo contrario, habría mostrado el Estado dos años después de su fin. El mapa empieza cuatro años después que las fuentes. La zona está vacía en el mapa en 924–925; Cliopatria dibuja entonces también Former Jin (922–925), el Estado de Jin que según Wikidata existió en 896–923 y fue el precursor de la dinastía Tang posterior, y no se incluye. Las capitales fueron Luoyang (907–913) y Kaifeng (913–923). Según la Wikipedia en inglés, Shaanxi, Hebei y Shanxi quedaron en gran parte fuera del control del reino. La entrada conjunta de Cliopatria para las Cinco Dinastías y los Diez Reinos tiene periodos que empiezan en 911, 922, 926, 936, 947, 960 y 970, y los años de los reinos en el mapa siguen en gran parte esos periodos y no los años propios de los reinos.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les Liang postérieurs en 911–923, avec une surface d’environ 790 000 km². Wikidata indique 907–923 et Wikipédia en anglais du 1er juin 907 au 19 novembre 923, quand les Tang postérieurs conquirent le royaume. Cliopatria dessine le royaume jusqu’en 925, mais la carte s’arrête à l’année de fin des sources ; sinon, elle aurait montré l’État deux ans après sa fin. La carte commence quatre ans plus tard que les sources. La zone est vide sur la carte en 924–925 ; Cliopatria dessine alors aussi Former Jin (922–925), l’État de Jin qui selon Wikidata exista en 896–923 et précéda les Tang postérieurs, et il n’est pas repris. Les capitales furent Luoyang (907–913) et Kaifeng (913–923). Selon Wikipédia en anglais, le Shaanxi, le Hebei et le Shanxi restèrent en grande partie hors du contrôle du royaume. L’entrée commune de Cliopatria pour les Cinq Dynasties et les Dix Royaumes a des périodes commençant en 911, 922, 926, 936, 947, 960 et 970, et les années des royaumes sur la carte suivent en grande partie ces périodes plutôt que leurs propres années."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-later-liang-dynasty",
+     "wp-later-liang-five-dynasties",
+     "wd-jin-later-tang-precursor",
+     "wp-later-tang"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "senare-tangdynastin",
+   "name": {
+    "sv": "Senare Tangdynastin",
+    "en": "Later Tang",
+    "de": "Spätere Tang-Dynastie",
+    "es": "Dinastía Tang posterior",
+    "fr": "Tang postérieurs"
+   },
+   "color": "#a0704a",
+   "from": 926,
+   "to": 935,
+   "file": "data/empires/senare-tangdynastin.json",
+   "polities": [
+    {
+     "id": "senare-tangdynastin",
+     "name": {
+      "sv": "Senare Tangdynastin",
+      "en": "Later Tang",
+      "de": "Spätere Tang-Dynastie",
+      "es": "Dinastía Tang posterior",
+      "fr": "Tang postérieurs"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Senare Tangdynastin 926–935, med en yta på cirka 1,56 miljoner km². Wikidata anger 923–936 och engelska Wikipedia maj 923–11 januari 937, då Shi Jingtang störtade riket med khitanernas hjälp; kartan börjar alltså tre år senare än källorna och slutar ett år tidigare än Wikidata. Huvudstäderna var Daming (923) och Luoyang (923–936). Enligt engelska Wikipedia erövrade Senare Tang Tidigare Shu 925. Den förenklade gränsen överlappar Chu med cirka 1 900 km², Wu med cirka 1 600 km² och Jingnan med cirka 1 200 km² (Cliopatrias egna gränser gör det inte). Cliopatrias samlade post för De fem dynastierna och De tio rikena har perioder som börjar 911, 922, 926, 936, 947, 960 och 970, och rikenas år på kartan följer i stort sett de perioderna och inte rikenas egna år.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Later Tang for 926–935, with an area of about 1.56 million km². Wikidata gives 923–936 and English Wikipedia May 923–11 January 937, when Shi Jingtang overthrew the realm with Khitan help; the map thus begins three years later than the sources and ends one year earlier than Wikidata. The capitals were Daming (923) and Luoyang (923–936). According to English Wikipedia, the Later Tang ended the Former Shu in 925. The simplified border overlaps Chu by about 1,900 km², Wu by about 1,600 km² and Jingnan by about 1,200 km² (Cliopatria’s own borders do not). Cliopatria’s combined entry for the Five Dynasties and Ten Kingdoms has periods beginning in 911, 922, 926, 936, 947, 960 and 970, and the realms’ years on the map largely follow those periods rather than the realms’ own years.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Spätere Tang-Dynastie 926–935, mit einer Fläche von etwa 1,56 Millionen km². Wikidata nennt 923–936 und die englische Wikipedia Mai 923–11. Januar 937, als Shi Jingtang das Reich mit Hilfe der Kitan stürzte; die Karte beginnt also drei Jahre später als die Quellen und endet ein Jahr früher als Wikidata. Hauptstädte waren Daming (923) und Luoyang (923–936). Laut der englischen Wikipedia eroberte die Spätere Tang-Dynastie 925 das Frühere Shu-Reich. Die vereinfachte Grenze überlappt Ma Chu um etwa 1.900 km², Wu um etwa 1.600 km² und Jingnan um etwa 1.200 km² (die eigenen Grenzen von Cliopatria tun das nicht). Der Sammeleintrag von Cliopatria für die Fünf Dynastien und Zehn Reiche hat Zeiträume, die 911, 922, 926, 936, 947, 960 und 970 beginnen, und die Jahre der Reiche auf der Karte folgen weitgehend diesen Zeiträumen und nicht den eigenen Jahren der Reiche.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía Tang posterior en 926–935, con una superficie de unos 1,56 millones de km². Wikidata indica 923–936 y la Wikipedia en inglés de mayo de 923 al 11 de enero de 937, cuando Shi Jingtang derrocó el reino con ayuda de los kitanes; el mapa empieza, pues, tres años después que las fuentes y termina un año antes que Wikidata. Las capitales fueron Daming (923) y Luoyang (923–936). Según la Wikipedia en inglés, la dinastía Tang posterior puso fin a Shu anterior en 925. La frontera simplificada se superpone a Ma Chu en unos 1 900 km², a Wu en unos 1 600 km² y a Jingnan en unos 1 200 km² (las fronteras propias de Cliopatria no). La entrada conjunta de Cliopatria para las Cinco Dinastías y los Diez Reinos tiene periodos que empiezan en 911, 922, 926, 936, 947, 960 y 970, y los años de los reinos en el mapa siguen en gran parte esos periodos y no los años propios de los reinos.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les Tang postérieurs en 926–935, avec une surface d’environ 1,56 million de km². Wikidata indique 923–936 et Wikipédia en anglais de mai 923 au 11 janvier 937, quand Shi Jingtang renversa le royaume avec l’aide des Khitans ; la carte commence donc trois ans plus tard que les sources et s’arrête un an plus tôt que Wikidata. Les capitales furent Daming (923) et Luoyang (923–936). Selon Wikipédia en anglais, les Tang postérieurs mirent fin au Shu antérieur en 925. La frontière simplifiée chevauche le Chu d’environ 1 900 km², le Wu d’environ 1 600 km² et le Jingnan d’environ 1 200 km² (les frontières propres de Cliopatria, non). L’entrée commune de Cliopatria pour les Cinq Dynasties et les Dix Royaumes a des périodes commençant en 911, 922, 926, 936, 947, 960 et 970, et les années des royaumes sur la carte suivent en grande partie ces périodes plutôt que leurs propres années."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-later-tang",
+     "wp-later-tang",
+     "wp-former-shu"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "senare-jindynastin",
+   "name": {
+    "sv": "Senare Jindynastin",
+    "en": "Later Jin dynasty",
+    "de": "Spätere Jin-Dynastie",
+    "es": "Jin Posterior",
+    "fr": "Jin postérieurs"
+   },
+   "color": "#7a8aa0",
+   "from": 936,
+   "to": 946,
+   "file": "data/empires/senare-jindynastin.json",
+   "polities": [
+    {
+     "id": "senare-jindynastin",
+     "name": {
+      "sv": "Senare Jindynastin",
+      "en": "Later Jin dynasty",
+      "de": "Spätere Jin-Dynastie",
+      "es": "Jin Posterior",
+      "fr": "Jin postérieurs"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Senare Jindynastin 936–946, med en yta på cirka 790 000 km². Cliopatria har också en post med samma namn 911–921, före rikets grundande; den visas inte. Wikidata och engelska Wikipedia anger 936–947; riket utropades 28 november 936 och kapitulerade för Liaodynastin 11 januari 947. Huvudstäderna var Taiyuan (936), Luoyang (937) och Kaifeng (937–947). Enligt engelska Wikipedia tvingades riket avträda de sexton prefekturerna, med dagens Peking, till Liao. Den förenklade gränsen överlappar Senare Shu med cirka 4 200 km² (Cliopatrias egna gränser gör det inte). Cliopatrias samlade post för De fem dynastierna och De tio rikena har perioder som börjar 911, 922, 926, 936, 947, 960 och 970, och rikenas år på kartan följer i stort sett de perioderna och inte rikenas egna år.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Later Jin dynasty for 936–946, with an area of about 790,000 km². Cliopatria also has an entry with the same name for 911–921, before the realm was founded; it is not shown. Wikidata and English Wikipedia give 936–947; the realm was proclaimed on 28 November 936 and surrendered to the Liao dynasty on 11 January 947. The capitals were Taiyuan (936), Luoyang (937) and Kaifeng (937–947). According to English Wikipedia the realm had to cede the Sixteen Prefectures, including present-day Beijing, to the Liao. The simplified border overlaps the Later Shu by about 4,200 km² (Cliopatria’s own borders do not). Cliopatria’s combined entry for the Five Dynasties and Ten Kingdoms has periods beginning in 911, 922, 926, 936, 947, 960 and 970, and the realms’ years on the map largely follow those periods rather than the realms’ own years.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Spätere Jin-Dynastie 936–946, mit einer Fläche von etwa 790.000 km². Cliopatria hat auch einen Eintrag mit demselben Namen für 911–921, vor der Gründung des Reiches; er wird nicht gezeigt. Wikidata und die englische Wikipedia nennen 936–947; das Reich wurde am 28. November 936 ausgerufen und ergab sich am 11. Januar 947 der Liao-Dynastie. Hauptstädte waren Taiyuan (936), Luoyang (937) und Kaifeng (937–947). Laut der englischen Wikipedia musste das Reich die Sechzehn Präfekturen mit dem heutigen Peking an die Liao abtreten. Die vereinfachte Grenze überlappt das Spätere Shu-Reich um etwa 4.200 km² (die eigenen Grenzen von Cliopatria tun das nicht). Der Sammeleintrag von Cliopatria für die Fünf Dynastien und Zehn Reiche hat Zeiträume, die 911, 922, 926, 936, 947, 960 und 970 beginnen, und die Jahre der Reiche auf der Karte folgen weitgehend diesen Zeiträumen und nicht den eigenen Jahren der Reiche.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía Jin posterior en 936–946, con una superficie de unos 790 000 km². Cliopatria tiene también una entrada con el mismo nombre para 911–921, antes de la fundación del reino; no se muestra. Wikidata y la Wikipedia en inglés indican 936–947; el reino se proclamó el 28 de noviembre de 936 y se rindió a la dinastía Liao el 11 de enero de 947. Las capitales fueron Taiyuan (936), Luoyang (937) y Kaifeng (937–947). Según la Wikipedia en inglés, el reino tuvo que ceder las Dieciséis Prefecturas, con la actual Pekín, a los Liao. La frontera simplificada se superpone a Shu posterior en unos 4 200 km² (las fronteras propias de Cliopatria no). La entrada conjunta de Cliopatria para las Cinco Dinastías y los Diez Reinos tiene periodos que empiezan en 911, 922, 926, 936, 947, 960 y 970, y los años de los reinos en el mapa siguen en gran parte esos periodos y no los años propios de los reinos.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les Jin postérieurs en 936–946, avec une surface d’environ 790 000 km². Cliopatria a aussi une entrée du même nom pour 911–921, avant la fondation du royaume ; elle n’est pas montrée. Wikidata et Wikipédia en anglais indiquent 936–947 ; le royaume fut proclamé le 28 novembre 936 et se rendit à la dynastie Liao le 11 janvier 947. Les capitales furent Taiyuan (936), Luoyang (937) et Kaifeng (937–947). Selon Wikipédia en anglais, le royaume dut céder les Seize Préfectures, avec l’actuelle Pékin, aux Liao. La frontière simplifiée chevauche le Shu postérieur d’environ 4 200 km² (les frontières propres de Cliopatria, non). L’entrée commune de Cliopatria pour les Cinq Dynasties et les Dix Royaumes a des périodes commençant en 911, 922, 926, 936, 947, 960 et 970, et les années des royaumes sur la carte suivent en grande partie ces périodes plutôt que leurs propres années."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-later-jin-dynasty",
+     "wp-later-jin-five-dynasties"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "senare-han",
+   "name": {
+    "sv": "Senare Han",
+    "en": "Later Han dynasty",
+    "de": "Spätere Han-Dynastie",
+    "es": "Dinastía Han posterior",
+    "fr": "Han postérieurs"
+   },
+   "color": "#9a6a5a",
+   "from": 947,
+   "to": 951,
+   "file": "data/empires/senare-han.json",
+   "polities": [
+    {
+     "id": "senare-han",
+     "name": {
+      "sv": "Senare Han",
+      "en": "Later Han dynasty",
+      "de": "Spätere Han-Dynastie",
+      "es": "Dinastía Han posterior",
+      "fr": "Han postérieurs"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Senare Han 947–951, med en yta på cirka 790 000 km². Wikidata och engelska Wikipedia anger 947–951; riket störtades 951, när Senare Zhou utropades. Cliopatria ritar riket till 959, men kartan slutar vid källornas slutår; annars hade den visat staten åtta år efter dess slut. Åren 952–959 visas samma gräns som Senare Zhou. Huvudstaden var Bian (Kaifeng). Den förenklade gränsen överlappar Senare Shu med cirka 4 200 km² (Cliopatrias egna gränser gör det inte). Cliopatrias samlade post för De fem dynastierna och De tio rikena har perioder som börjar 911, 922, 926, 936, 947, 960 och 970, och rikenas år på kartan följer i stort sett de perioderna och inte rikenas egna år.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Later Han dynasty for 947–951, with an area of about 790,000 km². Wikidata and English Wikipedia give 947–951; the realm was overthrown in 951, when the Later Zhou was proclaimed. Cliopatria draws the realm until 959, but the map ends at the sources’ end year; otherwise it would have shown the state for eight years after its end. In 952–959 the same border is shown as the Later Zhou. The capital was Bian (Kaifeng). The simplified border overlaps the Later Shu by about 4,200 km² (Cliopatria’s own borders do not). Cliopatria’s combined entry for the Five Dynasties and Ten Kingdoms has periods beginning in 911, 922, 926, 936, 947, 960 and 970, and the realms’ years on the map largely follow those periods rather than the realms’ own years.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Spätere Han-Dynastie 947–951, mit einer Fläche von etwa 790.000 km². Wikidata und die englische Wikipedia nennen 947–951; das Reich wurde 951 gestürzt, als die Spätere Zhou-Dynastie ausgerufen wurde. Cliopatria zeichnet das Reich bis 959, aber die Karte endet mit dem Endjahr der Quellen; sonst hätte sie den Staat noch acht Jahre nach seinem Ende gezeigt. In den Jahren 952–959 wird dieselbe Grenze als Spätere Zhou-Dynastie gezeigt. Hauptstadt war Bian (Kaifeng). Die vereinfachte Grenze überlappt das Spätere Shu-Reich um etwa 4.200 km² (die eigenen Grenzen von Cliopatria tun das nicht). Der Sammeleintrag von Cliopatria für die Fünf Dynastien und Zehn Reiche hat Zeiträume, die 911, 922, 926, 936, 947, 960 und 970 beginnen, und die Jahre der Reiche auf der Karte folgen weitgehend diesen Zeiträumen und nicht den eigenen Jahren der Reiche.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía Han posterior en 947–951, con una superficie de unos 790 000 km². Wikidata y la Wikipedia en inglés indican 947–951; el reino fue derrocado en 951, cuando se proclamó la dinastía Zhou tardía. Cliopatria dibuja el reino hasta 959, pero el mapa termina en el año final de las fuentes; de lo contrario, habría mostrado el Estado ocho años después de su fin. En 952–959 la misma frontera aparece como dinastía Zhou tardía. La capital fue Bian (Kaifeng). La frontera simplificada se superpone a Shu posterior en unos 4 200 km² (las fronteras propias de Cliopatria no). La entrada conjunta de Cliopatria para las Cinco Dinastías y los Diez Reinos tiene periodos que empiezan en 911, 922, 926, 936, 947, 960 y 970, y los años de los reinos en el mapa siguen en gran parte esos periodos y no los años propios de los reinos.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les Han postérieurs en 947–951, avec une surface d’environ 790 000 km². Wikidata et Wikipédia en anglais indiquent 947–951 ; le royaume fut renversé en 951, quand les Zhou postérieurs furent proclamés. Cliopatria dessine le royaume jusqu’en 959, mais la carte s’arrête à l’année de fin des sources ; sinon, elle aurait montré l’État huit ans après sa fin. En 952–959, la même frontière apparaît comme Zhou postérieurs. La capitale était Bian (Kaifeng). La frontière simplifiée chevauche le Shu postérieur d’environ 4 200 km² (les frontières propres de Cliopatria, non). L’entrée commune de Cliopatria pour les Cinq Dynasties et les Dix Royaumes a des périodes commençant en 911, 922, 926, 936, 947, 960 et 970, et les années des royaumes sur la carte suivent en grande partie ces périodes plutôt que leurs propres années."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-later-han-dynasty",
+     "wp-later-han-five-dynasties"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "senare-zhou",
+   "name": {
+    "sv": "Senare Zhou",
+    "en": "Later Zhou dynasty",
+    "de": "Spätere Zhou-Dynastie",
+    "es": "Dinastía Zhou tardía",
+    "fr": "Zhou postérieurs"
+   },
+   "color": "#8a5a6a",
+   "from": 952,
+   "to": 960,
+   "file": "data/empires/senare-zhou.json",
+   "polities": [
+    {
+     "id": "senare-zhou",
+     "name": {
+      "sv": "Senare Zhou",
+      "en": "Later Zhou dynasty",
+      "de": "Spätere Zhou-Dynastie",
+      "es": "Dinastía Zhou tardía",
+      "fr": "Zhou postérieurs"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Senare Zhou 952–960, med en yta på cirka 790 000 km² 952–959 och 903 000 km² 960. Wikidata anger 951–960 och engelska Wikipedia 13 februari 951–3 februari 960, då dynastin formellt abdikerade; Guo Wei grundade den, huvudstaden var Kaifeng, och Zhao Kuangyin tog makten och grundade Songdynastin. Cliopatria ritar Senare Zhou bara år 960. Gränsen 952–959 är Cliopatrias gräns för Senare Han, som slutade 951; det är inte kontrollerat att den motsvarar Senare Zhous gräns, som enligt engelska Wikipedia växte 958 när Södra Tang avträdde allt land norr om Yangtze. Gränsen 960 är Cliopatrias egen gräns för Senare Zhou. Kartan börjar ett år senare än källorna. Den förenklade gränsen överlappar Senare Shu med cirka 4 200 km² och Jingnan med cirka 2 300 km² (Cliopatrias egna gränser gör det inte). Cliopatrias samlade post för De fem dynastierna och De tio rikena har perioder som börjar 911, 922, 926, 936, 947, 960 och 970, och rikenas år på kartan följer i stort sett de perioderna och inte rikenas egna år.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Later Zhou dynasty for 952–960, with an area of about 790,000 km² in 952–959 and 903,000 km² in 960. Wikidata gives 951–960 and English Wikipedia 13 February 951–3 February 960, when the dynasty formally abdicated; Guo Wei founded it, the capital was Kaifeng, and Zhao Kuangyin seized the throne and founded the Song dynasty. Cliopatria draws the Later Zhou only in 960. The border for 952–959 is Cliopatria’s border for the Later Han, which ended in 951; it has not been checked whether it matches the Later Zhou’s border, which according to English Wikipedia grew in 958 when the Southern Tang ceded all its land north of the Yangtze. The border for 960 is Cliopatria’s own border for the Later Zhou. The map begins one year later than the sources. The simplified border overlaps the Later Shu by about 4,200 km² and Jingnan by about 2,300 km² (Cliopatria’s own borders do not). Cliopatria’s combined entry for the Five Dynasties and Ten Kingdoms has periods beginning in 911, 922, 926, 936, 947, 960 and 970, and the realms’ years on the map largely follow those periods rather than the realms’ own years.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Spätere Zhou-Dynastie 952–960, mit einer Fläche von etwa 790.000 km² 952–959 und 903.000 km² 960. Wikidata nennt 951–960 und die englische Wikipedia 13. Februar 951–3. Februar 960, als die Dynastie formell abdankte; Guo Wei gründete sie, Hauptstadt war Kaifeng, und Zhao Kuangyin riss die Macht an sich und gründete die Song-Dynastie. Cliopatria zeichnet die Spätere Zhou-Dynastie nur im Jahr 960. Die Grenze 952–959 ist die Grenze von Cliopatria für die Spätere Han-Dynastie, die 951 endete; es ist nicht geprüft, ob sie der Grenze der Späteren Zhou-Dynastie entspricht, die laut der englischen Wikipedia 958 wuchs, als das Südliche Tang-Reich sein gesamtes Land nördlich des Jangtse abtrat. Die Grenze 960 ist die eigene Grenze von Cliopatria für die Spätere Zhou-Dynastie. Die Karte beginnt ein Jahr später als die Quellen. Die vereinfachte Grenze überlappt das Spätere Shu-Reich um etwa 4.200 km² und Jingnan um etwa 2.300 km² (die eigenen Grenzen von Cliopatria tun das nicht). Der Sammeleintrag von Cliopatria für die Fünf Dynastien und Zehn Reiche hat Zeiträume, die 911, 922, 926, 936, 947, 960 und 970 beginnen, und die Jahre der Reiche auf der Karte folgen weitgehend diesen Zeiträumen und nicht den eigenen Jahren der Reiche.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía Zhou tardía en 952–960, con una superficie de unos 790 000 km² en 952–959 y 903 000 km² en 960. Wikidata indica 951–960 y la Wikipedia en inglés del 13 de febrero de 951 al 3 de febrero de 960, cuando la dinastía abdicó formalmente; la fundó Guo Wei, la capital fue Kaifeng, y Zhao Kuangyin tomó el poder y fundó la dinastía Song. Cliopatria dibuja la dinastía Zhou tardía solo en 960. La frontera de 952–959 es la frontera de Cliopatria para la dinastía Han posterior, que terminó en 951; no se ha comprobado si corresponde a la frontera de la dinastía Zhou tardía, que según la Wikipedia en inglés creció en 958, cuando Tang del Sur cedió todas sus tierras al norte del Yangtsé. La frontera de 960 es la frontera propia de Cliopatria para la dinastía Zhou tardía. El mapa empieza un año después que las fuentes. La frontera simplificada se superpone a Shu posterior en unos 4 200 km² y a Jingnan en unos 2 300 km² (las fronteras propias de Cliopatria no). La entrada conjunta de Cliopatria para las Cinco Dinastías y los Diez Reinos tiene periodos que empiezan en 911, 922, 926, 936, 947, 960 y 970, y los años de los reinos en el mapa siguen en gran parte esos periodos y no los años propios de los reinos.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les Zhou postérieurs en 952–960, avec une surface d’environ 790 000 km² en 952–959 et 903 000 km² en 960. Wikidata indique 951–960 et Wikipédia en anglais du 13 février 951 au 3 février 960, quand la dynastie abdiqua formellement ; Guo Wei la fonda, la capitale était Kaifeng, et Zhao Kuangyin s’empara du pouvoir et fonda la dynastie Song. Cliopatria ne dessine les Zhou postérieurs qu’en 960. La frontière de 952–959 est la frontière de Cliopatria pour les Han postérieurs, qui prirent fin en 951 ; il n’a pas été vérifié qu’elle corresponde à la frontière des Zhou postérieurs, qui selon Wikipédia en anglais s’agrandit en 958 quand les Tang du Sud cédèrent toutes leurs terres au nord du Yangzi Jiang. La frontière de 960 est la frontière propre de Cliopatria pour les Zhou postérieurs. La carte commence un an plus tard que les sources. La frontière simplifiée chevauche le Shu postérieur d’environ 4 200 km² et le Jingnan d’environ 2 300 km² (les frontières propres de Cliopatria, non). L’entrée commune de Cliopatria pour les Cinq Dynasties et les Dix Royaumes a des périodes commençant en 911, 922, 926, 936, 947, 960 et 970, et les années des royaumes sur la carte suivent en grande partie ces périodes plutôt que leurs propres années."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-later-zhou",
+     "wp-later-zhou",
+     "wp-southern-tang"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "tidigare-shu",
+   "name": {
+    "sv": "Tidigare Shu",
+    "en": "Former Shu",
+    "de": "Früheres Shu-Reich",
+    "es": "Shu anterior",
+    "fr": "Shu antérieur"
+   },
+   "color": "#5a9a6a",
+   "from": 911,
+   "to": 925,
+   "file": "data/empires/tidigare-shu.json",
+   "polities": [
+    {
+     "id": "tidigare-shu",
+     "name": {
+      "sv": "Tidigare Shu",
+      "en": "Former Shu",
+      "de": "Früheres Shu-Reich",
+      "es": "Shu anterior",
+      "fr": "Shu antérieur"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Tidigare Shu 911–925, med en yta på cirka 605 000 km². Wikidata och engelska Wikipedia anger 907–925 (staten Shu under Tangdynastin från 903 enligt engelska Wikipedia), och riket upphörde när Senare Tangdynastin tog det 925; kartan börjar alltså fyra år senare än källorna. Huvudstaden var Chengdu. Cliopatrias samlade post för De fem dynastierna och De tio rikena har perioder som börjar 911, 922, 926, 936, 947, 960 och 970, och rikenas år på kartan följer i stort sett de perioderna och inte rikenas egna år.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Former Shu for 911–925, with an area of about 605,000 km². Wikidata and English Wikipedia give 907–925 (the state of Shu under the Tang dynasty from 903, according to English Wikipedia), and the realm ended when the Later Tang took it in 925; the map thus begins four years later than the sources. The capital was Chengdu. Cliopatria’s combined entry for the Five Dynasties and Ten Kingdoms has periods beginning in 911, 922, 926, 936, 947, 960 and 970, and the realms’ years on the map largely follow those periods rather than the realms’ own years.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Frühere Shu-Reich 911–925, mit einer Fläche von etwa 605.000 km². Wikidata und die englische Wikipedia nennen 907–925 (laut der englischen Wikipedia der Staat Shu unter der Tang-Dynastie ab 903), und das Reich endete, als die Spätere Tang-Dynastie es 925 einnahm; die Karte beginnt also vier Jahre später als die Quellen. Hauptstadt war Chengdu. Der Sammeleintrag von Cliopatria für die Fünf Dynastien und Zehn Reiche hat Zeiträume, die 911, 922, 926, 936, 947, 960 und 970 beginnen, und die Jahre der Reiche auf der Karte folgen weitgehend diesen Zeiträumen und nicht den eigenen Jahren der Reiche.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Shu anterior en 911–925, con una superficie de unos 605 000 km². Wikidata y la Wikipedia en inglés indican 907–925 (según la Wikipedia en inglés, el Estado de Shu bajo la dinastía Tang desde 903), y el reino terminó cuando la dinastía Tang posterior lo tomó en 925; el mapa empieza, pues, cuatro años después que las fuentes. La capital fue Chengdu. La entrada conjunta de Cliopatria para las Cinco Dinastías y los Diez Reinos tiene periodos que empiezan en 911, 922, 926, 936, 947, 960 y 970, y los años de los reinos en el mapa siguen en gran parte esos periodos y no los años propios de los reinos.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le Shu antérieur en 911–925, avec une surface d’environ 605 000 km². Wikidata et Wikipédia en anglais indiquent 907–925 (selon Wikipédia en anglais, l’État de Shu sous la dynastie Tang dès 903), et le royaume prit fin quand les Tang postérieurs le prirent en 925 ; la carte commence donc quatre ans plus tard que les sources. La capitale était Chengdu. L’entrée commune de Cliopatria pour les Cinq Dynasties et les Dix Royaumes a des périodes commençant en 911, 922, 926, 936, 947, 960 et 970, et les années des royaumes sur la carte suivent en grande partie ces périodes plutôt que leurs propres années."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-former-shu",
+     "wp-former-shu"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "senare-shu",
+   "name": {
+    "sv": "Senare Shu",
+    "en": "Later Shu",
+    "de": "Späteres Shu-Reich",
+    "es": "Shu posterior",
+    "fr": "Shu postérieurs"
+   },
+   "color": "#6aa07a",
+   "from": 936,
+   "to": 965,
+   "file": "data/empires/senare-shu.json",
+   "polities": [
+    {
+     "id": "senare-shu",
+     "name": {
+      "sv": "Senare Shu",
+      "en": "Later Shu",
+      "de": "Späteres Shu-Reich",
+      "es": "Shu posterior",
+      "fr": "Shu postérieurs"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Senare Shu 936–965, med en yta på cirka 606 000 km². Wikidata och engelska Wikipedia anger 934–965, i dagens Sichuan med huvudstaden Chengdu; riket kapitulerade för Songdynastin 965. Cliopatria ritar riket till 969, men kartan slutar vid källornas slutår; annars hade den visat staten fyra år efter dess slut. Kartan börjar två år senare än källorna. Den förenklade gränsen överlappar Senare Jindynastin, Senare Han och Senare Zhou 936–960 och Songdynastin 961–965 med cirka 4 200 km² (Cliopatrias egna gränser gör det inte). Cliopatrias samlade post för De fem dynastierna och De tio rikena har perioder som börjar 911, 922, 926, 936, 947, 960 och 970, och rikenas år på kartan följer i stort sett de perioderna och inte rikenas egna år.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Later Shu for 936–965, with an area of about 606,000 km². Wikidata and English Wikipedia give 934–965, in present-day Sichuan with its capital at Chengdu; the realm surrendered to the Song dynasty in 965. Cliopatria draws the realm until 969, but the map ends at the sources’ end year; otherwise it would have shown the state for four years after its end. The map begins two years later than the sources. The simplified border overlaps the Later Jin, Later Han and Later Zhou dynasties in 936–960 and the Song dynasty in 961–965 by about 4,200 km² (Cliopatria’s own borders do not). Cliopatria’s combined entry for the Five Dynasties and Ten Kingdoms has periods beginning in 911, 922, 926, 936, 947, 960 and 970, and the realms’ years on the map largely follow those periods rather than the realms’ own years.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Spätere Shu-Reich 936–965, mit einer Fläche von etwa 606.000 km². Wikidata und die englische Wikipedia nennen 934–965, im heutigen Sichuan mit der Hauptstadt Chengdu; das Reich ergab sich 965 der Song-Dynastie. Cliopatria zeichnet das Reich bis 969, aber die Karte endet mit dem Endjahr der Quellen; sonst hätte sie den Staat noch vier Jahre nach seinem Ende gezeigt. Die Karte beginnt zwei Jahre später als die Quellen. Die vereinfachte Grenze überlappt die Spätere Jin-, die Spätere Han- und die Spätere Zhou-Dynastie 936–960 und die Song-Dynastie 961–965 um etwa 4.200 km² (die eigenen Grenzen von Cliopatria tun das nicht). Der Sammeleintrag von Cliopatria für die Fünf Dynastien und Zehn Reiche hat Zeiträume, die 911, 922, 926, 936, 947, 960 und 970 beginnen, und die Jahre der Reiche auf der Karte folgen weitgehend diesen Zeiträumen und nicht den eigenen Jahren der Reiche.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Shu posterior en 936–965, con una superficie de unos 606 000 km². Wikidata y la Wikipedia en inglés indican 934–965, en la actual Sichuan con su capital en Chengdu; el reino se rindió a la dinastía Song en 965. Cliopatria dibuja el reino hasta 969, pero el mapa termina en el año final de las fuentes; de lo contrario, habría mostrado el Estado cuatro años después de su fin. El mapa empieza dos años después que las fuentes. La frontera simplificada se superpone a las dinastías Jin posterior, Han posterior y Zhou tardía en 936–960 y a la dinastía Song en 961–965 en unos 4 200 km² (las fronteras propias de Cliopatria no). La entrada conjunta de Cliopatria para las Cinco Dinastías y los Diez Reinos tiene periodos que empiezan en 911, 922, 926, 936, 947, 960 y 970, y los años de los reinos en el mapa siguen en gran parte esos periodos y no los años propios de los reinos.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le Shu postérieur en 936–965, avec une surface d’environ 606 000 km². Wikidata et Wikipédia en anglais indiquent 934–965, dans l’actuel Sichuan avec pour capitale Chengdu ; le royaume se rendit à la dynastie Song en 965. Cliopatria dessine le royaume jusqu’en 969, mais la carte s’arrête à l’année de fin des sources ; sinon, elle aurait montré l’État quatre ans après sa fin. La carte commence deux ans plus tard que les sources. La frontière simplifiée chevauche les Jin, les Han et les Zhou postérieurs en 936–960 et la dynastie Song en 961–965 d’environ 4 200 km² (les frontières propres de Cliopatria, non). L’entrée commune de Cliopatria pour les Cinq Dynasties et les Dix Royaumes a des périodes commençant en 911, 922, 926, 936, 947, 960 et 970, et les années des royaumes sur la carte suivent en grande partie ces périodes plutôt que leurs propres années."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-later-shu",
+     "wp-later-shu"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "jingnan",
+   "name": {
+    "sv": "Jingnan",
+    "en": "Jingnan",
+    "de": "Jingnan",
+    "es": "Jingnan",
+    "fr": "Jingnan"
+   },
+   "color": "#a08a6a",
+   "from": 926,
+   "to": 963,
+   "file": "data/empires/jingnan.json",
+   "polities": [
+    {
+     "id": "jingnan",
+     "name": {
+      "sv": "Jingnan",
+      "en": "Jingnan",
+      "de": "Jingnan",
+      "es": "Jingnan",
+      "fr": "Jingnan"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Jingnan 926–963, med en yta på cirka 71 000 km². Wikidata och engelska Wikipedia anger 924–963, då Songdynastin gjorde slut på riket. Cliopatria ritar riket till 969, men kartan slutar vid källornas slutår; annars hade den visat staten sex år efter dess slut. Kartan börjar två år senare än källorna. Riket kallas också Nanping och Norra Chu. Huvudstaden Jingzhou ligger cirka 12–21 km utanför gränsen, också utanför Cliopatrias egen gräns (enligt stadens koordinater i engelska Wikipedia). Den förenklade gränsen överlappar Chu med cirka 1 800–2 500 km² 926–951 och grannarna i norr (Senare Tang, Senare Jin, Senare Han, Senare Zhou och Songdynastin) med cirka 1 200–2 300 km² (Cliopatrias egna gränser gör det inte). Cliopatrias samlade post för De fem dynastierna och De tio rikena har perioder som börjar 911, 922, 926, 936, 947, 960 och 970, och rikenas år på kartan följer i stort sett de perioderna och inte rikenas egna år.",
+     "en": "The border is Cliopatria’s estimate. The map shows Jingnan for 926–963, with an area of about 71,000 km². Wikidata and English Wikipedia give 924–963, when the Song dynasty ended the realm. Cliopatria draws the realm until 969, but the map ends at the sources’ end year; otherwise it would have shown the state for six years after its end. The map begins two years later than the sources. The realm is also called Nanping and Northern Chu. The capital Jingzhou lies about 12–21 km outside the border, also outside Cliopatria’s own border (according to the city’s coordinates in English Wikipedia). The simplified border overlaps Chu by about 1,800–2,500 km² in 926–951 and the neighbours to the north (Later Tang, Later Jin, Later Han, Later Zhou and the Song dynasty) by about 1,200–2,300 km² (Cliopatria’s own borders do not). Cliopatria’s combined entry for the Five Dynasties and Ten Kingdoms has periods beginning in 911, 922, 926, 936, 947, 960 and 970, and the realms’ years on the map largely follow those periods rather than the realms’ own years.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Jingnan 926–963, mit einer Fläche von etwa 71.000 km². Wikidata und die englische Wikipedia nennen 924–963, als die Song-Dynastie das Reich beendete. Cliopatria zeichnet das Reich bis 969, aber die Karte endet mit dem Endjahr der Quellen; sonst hätte sie den Staat noch sechs Jahre nach seinem Ende gezeigt. Die Karte beginnt zwei Jahre später als die Quellen. Das Reich wird auch Nanping und Nördliches Chu genannt. Die Hauptstadt Jingzhou liegt etwa 12–21 km außerhalb der Grenze, auch außerhalb der eigenen Grenze von Cliopatria (laut den Koordinaten der Stadt in der englischen Wikipedia). Die vereinfachte Grenze überlappt Ma Chu 926–951 um etwa 1.800–2.500 km² und die Nachbarn im Norden (Spätere Tang-, Jin-, Han- und Zhou-Dynastie und Song-Dynastie) um etwa 1.200–2.300 km² (die eigenen Grenzen von Cliopatria tun das nicht). Der Sammeleintrag von Cliopatria für die Fünf Dynastien und Zehn Reiche hat Zeiträume, die 911, 922, 926, 936, 947, 960 und 970 beginnen, und die Jahre der Reiche auf der Karte folgen weitgehend diesen Zeiträumen und nicht den eigenen Jahren der Reiche.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Jingnan en 926–963, con una superficie de unos 71 000 km². Wikidata y la Wikipedia en inglés indican 924–963, cuando la dinastía Song puso fin al reino. Cliopatria dibuja el reino hasta 969, pero el mapa termina en el año final de las fuentes; de lo contrario, habría mostrado el Estado seis años después de su fin. El mapa empieza dos años después que las fuentes. El reino se llama también Nanping y Chu del Norte. La capital, Jingzhou, queda a unos 12–21 km fuera de la frontera, también fuera de la frontera propia de Cliopatria (según las coordenadas de la ciudad en la Wikipedia en inglés). La frontera simplificada se superpone a Ma Chu en unos 1 800–2 500 km² en 926–951 y a los vecinos del norte (Tang posterior, Jin posterior, Han posterior, Zhou tardía y la dinastía Song) en unos 1 200–2 300 km² (las fronteras propias de Cliopatria no). La entrada conjunta de Cliopatria para las Cinco Dinastías y los Diez Reinos tiene periodos que empiezan en 911, 922, 926, 936, 947, 960 y 970, y los años de los reinos en el mapa siguen en gran parte esos periodos y no los años propios de los reinos.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le Jingnan en 926–963, avec une surface d’environ 71 000 km². Wikidata et Wikipédia en anglais indiquent 924–963, quand la dynastie Song mit fin au royaume. Cliopatria dessine le royaume jusqu’en 969, mais la carte s’arrête à l’année de fin des sources ; sinon, elle aurait montré l’État six ans après sa fin. La carte commence deux ans plus tard que les sources. Le royaume est aussi appelé Nanping et Chu du Nord. La capitale, Jingzhou, se trouve à environ 12 à 21 km hors de la frontière, également hors de la frontière propre de Cliopatria (selon les coordonnées de la ville dans Wikipédia en anglais). La frontière simplifiée chevauche le Chu d’environ 1 800 à 2 500 km² en 926–951 et les voisins du nord (Tang, Jin, Han et Zhou postérieurs et dynastie Song) d’environ 1 200 à 2 300 km² (les frontières propres de Cliopatria, non). L’entrée commune de Cliopatria pour les Cinq Dynasties et les Dix Royaumes a des périodes commençant en 911, 922, 926, 936, 947, 960 et 970, et les années des royaumes sur la carte suivent en grande partie ces périodes plutôt que leurs propres années."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-jingnan",
+     "wp-jingnan",
+     "wp-jingzhou"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "norra-han",
+   "name": {
+    "sv": "Norra Han",
+    "en": "Northern Han",
+    "de": "Nördliches Han-Reich",
+    "es": "Han del Norte",
+    "fr": "Han du Nord"
+   },
+   "color": "#6a6a9a",
+   "from": 960,
+   "to": 979,
+   "file": "data/empires/norra-han.json",
+   "polities": [
+    {
+     "id": "norra-han",
+     "name": {
+      "sv": "Norra Han",
+      "en": "Northern Han",
+      "de": "Nördliches Han-Reich",
+      "es": "Han del Norte",
+      "fr": "Han du Nord"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Norra Han 960–979, med en yta på cirka 26 500 km². Wikidata och engelska Wikipedia anger 951–979; riket grundades som en fortsättning på Senare Han, stod under Liaodynastins beskydd och erövrades av Songdynastin 979. Kartan börjar alltså nio år senare än källorna. Enligt engelska Wikipedia var det ett litet kungarike i Shanxi med huvudstaden Taiyuan, som ligger cirka 11 km utanför gränsen (cirka 14 km utanför Cliopatrias egen gräns, enligt stadens koordinater i engelska Wikipedia). Cliopatrias samlade post för De fem dynastierna och De tio rikena har perioder som börjar 911, 922, 926, 936, 947, 960 och 970, och rikenas år på kartan följer i stort sett de perioderna och inte rikenas egna år.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Northern Han for 960–979, with an area of about 26,500 km². Wikidata and English Wikipedia give 951–979; the realm was founded as a continuation of the Later Han, was under the protection of the Liao dynasty and was conquered by the Song dynasty in 979. The map thus begins nine years later than the sources. According to English Wikipedia it was a small kingdom in Shanxi with its capital at Taiyuan, which lies about 11 km outside the border (about 14 km outside Cliopatria’s own border, according to the city’s coordinates in English Wikipedia). Cliopatria’s combined entry for the Five Dynasties and Ten Kingdoms has periods beginning in 911, 922, 926, 936, 947, 960 and 970, and the realms’ years on the map largely follow those periods rather than the realms’ own years.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Nördliche Han-Reich 960–979, mit einer Fläche von etwa 26.500 km². Wikidata und die englische Wikipedia nennen 951–979; das Reich wurde als Fortsetzung der Späteren Han-Dynastie gegründet, stand unter dem Schutz der Liao-Dynastie und wurde 979 von der Song-Dynastie erobert. Die Karte beginnt also neun Jahre später als die Quellen. Laut der englischen Wikipedia war es ein kleines Königreich in Shanxi mit der Hauptstadt Taiyuan, die etwa 11 km außerhalb der Grenze liegt (etwa 14 km außerhalb der eigenen Grenze von Cliopatria, laut den Koordinaten der Stadt in der englischen Wikipedia). Der Sammeleintrag von Cliopatria für die Fünf Dynastien und Zehn Reiche hat Zeiträume, die 911, 922, 926, 936, 947, 960 und 970 beginnen, und die Jahre der Reiche auf der Karte folgen weitgehend diesen Zeiträumen und nicht den eigenen Jahren der Reiche.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Han del Norte en 960–979, con una superficie de unos 26 500 km². Wikidata y la Wikipedia en inglés indican 951–979; el reino se fundó como continuación de la dinastía Han posterior, estuvo bajo la protección de la dinastía Liao y fue conquistado por la dinastía Song en 979. El mapa empieza, pues, nueve años después que las fuentes. Según la Wikipedia en inglés, era un pequeño reino en Shanxi con su capital en Taiyuan, que queda a unos 11 km fuera de la frontera (a unos 14 km fuera de la frontera propia de Cliopatria, según las coordenadas de la ciudad en la Wikipedia en inglés). La entrada conjunta de Cliopatria para las Cinco Dinastías y los Diez Reinos tiene periodos que empiezan en 911, 922, 926, 936, 947, 960 y 970, y los años de los reinos en el mapa siguen en gran parte esos periodos y no los años propios de los reinos.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les Han du Nord en 960–979, avec une surface d’environ 26 500 km². Wikidata et Wikipédia en anglais indiquent 951–979 ; le royaume fut fondé comme continuation des Han postérieurs, était sous la protection de la dynastie Liao et fut conquis par la dynastie Song en 979. La carte commence donc neuf ans plus tard que les sources. Selon Wikipédia en anglais, c’était un petit royaume du Shanxi avec pour capitale Taiyuan, qui se trouve à environ 11 km hors de la frontière (à environ 14 km hors de la frontière propre de Cliopatria, selon les coordonnées de la ville dans Wikipédia en anglais). L’entrée commune de Cliopatria pour les Cinq Dynasties et les Dix Royaumes a des périodes commençant en 911, 922, 926, 936, 947, 960 et 970, et les années des royaumes sur la carte suivent en grande partie ces périodes plutôt que leurs propres années."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-northern-han",
+     "wp-northern-han",
+     "wp-taiyuan"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "chu-tio-rikena",
+   "name": {
+    "sv": "Chu (De tio rikena)",
+    "en": "Ma Chu",
+    "de": "Ma Chu",
+    "es": "Ma Chu",
+    "fr": "Chu (907-951)"
+   },
+   "color": "#9a5a7a",
+   "from": 911,
+   "to": 951,
+   "file": "data/empires/chu-tio-rikena.json",
+   "polities": [
+    {
+     "id": "chu-tio-rikena",
+     "name": {
+      "sv": "Chu (De tio rikena)",
+      "en": "Ma Chu",
+      "de": "Ma Chu",
+      "es": "Ma Chu",
+      "fr": "Chu (907-951)"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Chu 911–951, med en yta på cirka 417 000 km². Riket kallas Ma Chu eller Södra Chu och ska inte förväxlas med staten Chu före Kristus. Wikidata och engelska Wikipedia anger 907–951 (kungarike från 927); Södra Tang erövrade riket 951. Cliopatria ritar riket till 959, men kartan slutar vid källornas slutår; annars hade den visat staten åtta år efter dess slut. Kartan börjar fyra år senare än källorna. Enligt engelska Wikipedia omfattade riket dagens Hunan och nordöstra Guangxi, med huvudstaden Changsha. Den förenklade gränsen överlappar Jingnan med cirka 1 800–2 500 km², Senare Tang med cirka 1 900 km², Södra Han med cirka 900–2 000 km² och Tidigare och Senare Shu med cirka 1 600–1 700 km² (Cliopatrias egna gränser gör det inte). Cliopatrias samlade post för De fem dynastierna och De tio rikena har perioder som börjar 911, 922, 926, 936, 947, 960 och 970, och rikenas år på kartan följer i stort sett de perioderna och inte rikenas egna år.",
+     "en": "The border is Cliopatria’s estimate. The map shows Chu for 911–951, with an area of about 417,000 km². The realm is called Ma Chu or Southern Chu and is not to be confused with the state of Chu before Christ. Wikidata and English Wikipedia give 907–951 (a kingdom from 927); the Southern Tang conquered the realm in 951. Cliopatria draws the realm until 959, but the map ends at the sources’ end year; otherwise it would have shown the state for eight years after its end. The map begins four years later than the sources. According to English Wikipedia the realm covered present-day Hunan and northeastern Guangxi, with its capital at Changsha. The simplified border overlaps Jingnan by about 1,800–2,500 km², the Later Tang by about 1,900 km², the Southern Han by about 900–2,000 km² and the Former and Later Shu by about 1,600–1,700 km² (Cliopatria’s own borders do not). Cliopatria’s combined entry for the Five Dynasties and Ten Kingdoms has periods beginning in 911, 922, 926, 936, 947, 960 and 970, and the realms’ years on the map largely follow those periods rather than the realms’ own years.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Ma Chu 911–951, mit einer Fläche von etwa 417.000 km². Das Reich wird auch Ma Chu oder Südliches Chu genannt und ist nicht mit dem Staat Chu vor Christus zu verwechseln. Wikidata und die englische Wikipedia nennen 907–951 (Königreich ab 927); das Südliche Tang-Reich eroberte das Reich 951. Cliopatria zeichnet das Reich bis 959, aber die Karte endet mit dem Endjahr der Quellen; sonst hätte sie den Staat noch acht Jahre nach seinem Ende gezeigt. Die Karte beginnt vier Jahre später als die Quellen. Laut der englischen Wikipedia umfasste das Reich das heutige Hunan und den Nordosten von Guangxi, mit der Hauptstadt Changsha. Die vereinfachte Grenze überlappt Jingnan um etwa 1.800–2.500 km², die Spätere Tang-Dynastie um etwa 1.900 km², das Südliche Han-Reich um etwa 900–2.000 km² und das Frühere und das Spätere Shu-Reich um etwa 1.600–1.700 km² (die eigenen Grenzen von Cliopatria tun das nicht). Der Sammeleintrag von Cliopatria für die Fünf Dynastien und Zehn Reiche hat Zeiträume, die 911, 922, 926, 936, 947, 960 und 970 beginnen, und die Jahre der Reiche auf der Karte folgen weitgehend diesen Zeiträumen und nicht den eigenen Jahren der Reiche.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Chu en 911–951, con una superficie de unos 417 000 km². El reino se llama Ma Chu o Chu del Sur y no debe confundirse con el Estado Chu antes de Cristo. Wikidata y la Wikipedia en inglés indican 907–951 (reino desde 927); Tang del Sur conquistó el reino en 951. Cliopatria dibuja el reino hasta 959, pero el mapa termina en el año final de las fuentes; de lo contrario, habría mostrado el Estado ocho años después de su fin. El mapa empieza cuatro años después que las fuentes. Según la Wikipedia en inglés, el reino abarcaba la actual Hunan y el noreste de Guangxi, con su capital en Changsha. La frontera simplificada se superpone a Jingnan en unos 1 800–2 500 km², a la dinastía Tang posterior en unos 1 900 km², a Han del Sur en unos 900–2 000 km² y a Shu anterior y Shu posterior en unos 1 600–1 700 km² (las fronteras propias de Cliopatria no). La entrada conjunta de Cliopatria para las Cinco Dinastías y los Diez Reinos tiene periodos que empiezan en 911, 922, 926, 936, 947, 960 y 970, y los años de los reinos en el mapa siguen en gran parte esos periodos y no los años propios de los reinos.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le Chu en 911–951, avec une surface d’environ 417 000 km². Le royaume est appelé Ma Chu ou Chu du Sud et ne doit pas être confondu avec l’État de Chu avant Jésus-Christ. Wikidata et Wikipédia en anglais indiquent 907–951 (royaume à partir de 927) ; les Tang du Sud conquirent le royaume en 951. Cliopatria dessine le royaume jusqu’en 959, mais la carte s’arrête à l’année de fin des sources ; sinon, elle aurait montré l’État huit ans après sa fin. La carte commence quatre ans plus tard que les sources. Selon Wikipédia en anglais, le royaume couvrait l’actuel Hunan et le nord-est du Guangxi, avec pour capitale Changsha. La frontière simplifiée chevauche le Jingnan d’environ 1 800 à 2 500 km², les Tang postérieurs d’environ 1 900 km², les Han du Sud d’environ 900 à 2 000 km² et le Shu antérieur et le Shu postérieur d’environ 1 600 à 1 700 km² (les frontières propres de Cliopatria, non). L’entrée commune de Cliopatria pour les Cinq Dynasties et les Dix Royaumes a des périodes commençant en 911, 922, 926, 936, 947, 960 et 970, et les années des royaumes sur la carte suivent en grande partie ces périodes plutôt que leurs propres années."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-ma-chu",
+     "wp-ma-chu",
+     "wp-southern-tang"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sodra-han",
+   "name": {
+    "sv": "Södra Han",
+    "en": "Southern Han",
+    "de": "Südliches Han-Reich",
+    "es": "Han del Sur",
+    "fr": "Han du Sud"
+   },
+   "color": "#4a9a8a",
+   "from": 911,
+   "to": 971,
+   "file": "data/empires/sodra-han.json",
+   "polities": [
+    {
+     "id": "sodra-han",
+     "name": {
+      "sv": "Södra Han",
+      "en": "Southern Han",
+      "de": "Südliches Han-Reich",
+      "es": "Han del Sur",
+      "fr": "Han du Sud"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Södra Han 911–971, med en yta mellan cirka 261 000 och 323 000 km². Wikidata och engelska Wikipedia anger 917–971 (namnet Han från 918); Songdynastin tvingade riket att underkasta sig 971. Cliopatria ritar riket till 979, men kartan slutar vid källornas slutår; annars hade den visat staten åtta år efter dess slut. Kartan börjar sex år tidigare än källorna. Huvudstaden var Xingwang Fu, dagens Guangzhou, och riket omfattade enligt engelska Wikipedia kusten i dagens Guangdong och Guangxi och ön Hainan. Gränsen 911–946 omfattar också Hanoi i dagens Vietnam. Enligt engelska Wikipedia styrdes området då av vietnamesiska härskare (Tĩnh Hải quân), utom 930–931 då Södra Han ockuperade Đại La (Hanoi). Den förenklade gränsen överlappar Södra Tang med cirka 3 300–3 700 km² 960–971 (Cliopatrias egna gränser gör det inte). Cliopatrias samlade post för De fem dynastierna och De tio rikena har perioder som börjar 911, 922, 926, 936, 947, 960 och 970, och rikenas år på kartan följer i stort sett de perioderna och inte rikenas egna år.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Southern Han for 911–971, with an area between about 261,000 and 323,000 km². Wikidata and English Wikipedia give 917–971 (the name Han from 918); the Song dynasty forced the realm to submit in 971. Cliopatria draws the realm until 979, but the map ends at the sources’ end year; otherwise it would have shown the state for eight years after its end. The map begins six years earlier than the sources. The capital was Xingwang Fu, present-day Guangzhou, and according to English Wikipedia the realm covered the coast of present-day Guangdong and Guangxi and the island of Hainan. The border for 911–946 also includes Hanoi in present-day Vietnam. According to English Wikipedia the area was then ruled by Vietnamese rulers (Tĩnh Hải quân), except in 930–931, when the Southern Han occupied Đại La (Hanoi). The simplified border overlaps the Southern Tang by about 3,300–3,700 km² in 960–971 (Cliopatria’s own borders do not). Cliopatria’s combined entry for the Five Dynasties and Ten Kingdoms has periods beginning in 911, 922, 926, 936, 947, 960 and 970, and the realms’ years on the map largely follow those periods rather than the realms’ own years.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Südliche Han-Reich 911–971, mit einer Fläche zwischen etwa 261.000 und 323.000 km². Wikidata und die englische Wikipedia nennen 917–971 (der Name Han ab 918); die Song-Dynastie zwang das Reich 971 zur Unterwerfung. Cliopatria zeichnet das Reich bis 979, aber die Karte endet mit dem Endjahr der Quellen; sonst hätte sie den Staat noch acht Jahre nach seinem Ende gezeigt. Die Karte beginnt sechs Jahre früher als die Quellen. Hauptstadt war Xingwang Fu, das heutige Guangzhou, und laut der englischen Wikipedia umfasste das Reich die Küste der heutigen Provinzen Guangdong und Guangxi und die Insel Hainan. Die Grenze 911–946 umfasst auch Hanoi im heutigen Vietnam. Laut der englischen Wikipedia wurde das Gebiet damals von vietnamesischen Herrschern regiert (Tĩnh Hải quân), außer 930–931, als das Südliche Han-Reich Đại La (Hanoi) besetzte. Die vereinfachte Grenze überlappt das Südliche Tang-Reich 960–971 um etwa 3.300–3.700 km² (die eigenen Grenzen von Cliopatria tun das nicht). Der Sammeleintrag von Cliopatria für die Fünf Dynastien und Zehn Reiche hat Zeiträume, die 911, 922, 926, 936, 947, 960 und 970 beginnen, und die Jahre der Reiche auf der Karte folgen weitgehend diesen Zeiträumen und nicht den eigenen Jahren der Reiche.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Han del Sur en 911–971, con una superficie de entre unos 261 000 y 323 000 km². Wikidata y la Wikipedia en inglés indican 917–971 (el nombre Han desde 918); la dinastía Song obligó al reino a someterse en 971. Cliopatria dibuja el reino hasta 979, pero el mapa termina en el año final de las fuentes; de lo contrario, habría mostrado el Estado ocho años después de su fin. El mapa empieza seis años antes que las fuentes. La capital fue Xingwang Fu, la actual Cantón, y según la Wikipedia en inglés el reino abarcaba la costa de las actuales Cantón y Guangxi y la isla de Hainan. La frontera de 911–946 incluye también Hanói, en el actual Vietnam. Según la Wikipedia en inglés, la zona estaba entonces gobernada por soberanos vietnamitas (Tĩnh Hải quân), salvo en 930–931, cuando Han del Sur ocupó Đại La (Hanói). La frontera simplificada se superpone a Tang del Sur en unos 3 300–3 700 km² en 960–971 (las fronteras propias de Cliopatria no). La entrada conjunta de Cliopatria para las Cinco Dinastías y los Diez Reinos tiene periodos que empiezan en 911, 922, 926, 936, 947, 960 y 970, y los años de los reinos en el mapa siguen en gran parte esos periodos y no los años propios de los reinos.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les Han du Sud en 911–971, avec une surface comprise entre environ 261 000 et 323 000 km². Wikidata et Wikipédia en anglais indiquent 917–971 (le nom Han à partir de 918) ; la dynastie Song força le royaume à se soumettre en 971. Cliopatria dessine le royaume jusqu’en 979, mais la carte s’arrête à l’année de fin des sources ; sinon, elle aurait montré l’État huit ans après sa fin. La carte commence six ans plus tôt que les sources. La capitale était Xingwang Fu, l’actuelle Canton, et selon Wikipédia en anglais le royaume couvrait la côte des actuels Guangdong et Guangxi et l’île de Hainan. La frontière de 911–946 inclut aussi Hanoï, dans l’actuel Viêt Nam. Selon Wikipédia en anglais, la région était alors gouvernée par des souverains vietnamiens (Tĩnh Hải quân), sauf en 930–931, quand les Han du Sud occupèrent Đại La (Hanoï). La frontière simplifiée chevauche les Tang du Sud d’environ 3 300 à 3 700 km² en 960–971 (les frontières propres de Cliopatria, non). L’entrée commune de Cliopatria pour les Cinq Dynasties et les Dix Royaumes a des périodes commençant en 911, 922, 926, 936, 947, 960 et 970, et les années des royaumes sur la carte suivent en grande partie ces périodes plutôt que leurs propres années."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-southern-han",
+     "wp-southern-han",
+     "wp-hanoi",
+     "wp-tinh-hai-quan"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sodra-tang",
+   "name": {
+    "sv": "Södra Tang",
+    "en": "Southern Tang",
+    "de": "Südliches Tang-Reich",
+    "es": "Tang del Sur",
+    "fr": "Tang du Sud"
+   },
+   "color": "#b0805a",
+   "from": 960,
+   "to": 976,
+   "file": "data/empires/sodra-tang.json",
+   "polities": [
+    {
+     "id": "sodra-tang",
+     "name": {
+      "sv": "Södra Tang",
+      "en": "Southern Tang",
+      "de": "Südliches Tang-Reich",
+      "es": "Tang del Sur",
+      "fr": "Tang du Sud"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Södra Tang 960–976, med en yta på cirka 774 000 km². Wikidata och engelska Wikipedia anger 937–976; enligt artikeln var Songdynastins erövring klar 975, och den siste kungen kapitulerade i januari 976. Cliopatria ritar riket till 979, men kartan slutar vid källornas slutår; annars hade den visat staten tre år efter dess slut. Riket grundades 937 när Wu störtades, men Cliopatria ritar Södra Tang först från 960, och området är tomt på kartan 938–959. Huvudstaden var Jinling, dagens Nanjing. Enligt engelska Wikipedia erövrade riket Min 945 och Chu 951, men Chus generaler drev ut dess styrkor året därpå, och området styrdes sedan av Wupings jiedushi-generaler tills Songdynastin tog det 963; gränsen omfattar ändå Changsha. Riket avträdde allt land norr om Yangtze till Senare Zhou 958; Yangzhou ligger cirka 20 km utanför gränsen (enligt stadens koordinater i engelska Wikipedia). Den förenklade gränsen överlappar Södra Han med cirka 3 300–3 700 km² 960–971 och Songdynastin med cirka 1 000–4 300 km² 961–976 (Cliopatrias egna gränser gör det inte). Cliopatrias samlade post för De fem dynastierna och De tio rikena har perioder som börjar 911, 922, 926, 936, 947, 960 och 970, och rikenas år på kartan följer i stort sett de perioderna och inte rikenas egna år.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Southern Tang for 960–976, with an area of about 774,000 km². Wikidata and English Wikipedia give 937–976; according to the article the Song conquest was completed in 975, and the last king surrendered in January 976. Cliopatria draws the realm until 979, but the map ends at the sources’ end year; otherwise it would have shown the state for three years after its end. The realm was founded in 937 when Wu was overthrown, but Cliopatria draws the Southern Tang only from 960, and the area is empty on the map in 938–959. The capital was Jinling, present-day Nanjing. According to English Wikipedia the realm conquered Min in 945 and Chu in 951, but Chu’s generals expelled its forces the following year, and the area was then ruled by the Wuping jiedushi generals until the Song seized it in 963; the border nevertheless includes Changsha. The realm ceded all its land north of the Yangtze to the Later Zhou in 958; Yangzhou lies about 20 km outside the border (according to the city’s coordinates in English Wikipedia). The simplified border overlaps the Southern Han by about 3,300–3,700 km² in 960–971 and the Song dynasty by about 1,000–4,300 km² in 961–976 (Cliopatria’s own borders do not). Cliopatria’s combined entry for the Five Dynasties and Ten Kingdoms has periods beginning in 911, 922, 926, 936, 947, 960 and 970, and the realms’ years on the map largely follow those periods rather than the realms’ own years.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Südliche Tang-Reich 960–976, mit einer Fläche von etwa 774.000 km². Wikidata und die englische Wikipedia nennen 937–976; laut dem Artikel war die Eroberung durch die Song-Dynastie 975 abgeschlossen, und der letzte König ergab sich im Januar 976. Cliopatria zeichnet das Reich bis 979, aber die Karte endet mit dem Endjahr der Quellen; sonst hätte sie den Staat noch drei Jahre nach seinem Ende gezeigt. Das Reich wurde 937 gegründet, als Wu gestürzt wurde, aber Cliopatria zeichnet das Südliche Tang-Reich erst ab 960, und das Gebiet ist 938–959 auf der Karte leer. Hauptstadt war Jinling, das heutige Nanjing. Laut der englischen Wikipedia eroberte das Reich 945 Min und 951 Ma Chu, aber die Generäle von Chu vertrieben seine Truppen im folgenden Jahr, und das Gebiet wurde dann von den Jiedushi-Generälen von Wuping regiert, bis die Song-Dynastie es 963 einnahm; die Grenze umfasst trotzdem Changsha. Das Reich trat 958 sein gesamtes Land nördlich des Jangtse an die Spätere Zhou-Dynastie ab; Yangzhou liegt etwa 20 km außerhalb der Grenze (laut den Koordinaten der Stadt in der englischen Wikipedia). Die vereinfachte Grenze überlappt das Südliche Han-Reich 960–971 um etwa 3.300–3.700 km² und die Song-Dynastie 961–976 um etwa 1.000–4.300 km² (die eigenen Grenzen von Cliopatria tun das nicht). Der Sammeleintrag von Cliopatria für die Fünf Dynastien und Zehn Reiche hat Zeiträume, die 911, 922, 926, 936, 947, 960 und 970 beginnen, und die Jahre der Reiche auf der Karte folgen weitgehend diesen Zeiträumen und nicht den eigenen Jahren der Reiche.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Tang del Sur en 960–976, con una superficie de unos 774 000 km². Wikidata y la Wikipedia en inglés indican 937–976; según el artículo, la conquista de la dinastía Song terminó en 975, y el último rey se rindió en enero de 976. Cliopatria dibuja el reino hasta 979, pero el mapa termina en el año final de las fuentes; de lo contrario, habría mostrado el Estado tres años después de su fin. El reino se fundó en 937 cuando Wu fue derrocado, pero Cliopatria dibuja Tang del Sur solo desde 960, y la zona está vacía en el mapa en 938–959. La capital fue Jinling, la actual Nankín. Según la Wikipedia en inglés, el reino conquistó Min en 945 y Chu en 951, pero los generales de Chu expulsaron sus fuerzas al año siguiente, y la zona fue gobernada después por los generales jiedushi de Wuping hasta que la dinastía Song la tomó en 963; aun así, la frontera incluye Changsha. El reino cedió todas sus tierras al norte del Yangtsé a la dinastía Zhou tardía en 958; Yangzhou queda a unos 20 km fuera de la frontera (según las coordenadas de la ciudad en la Wikipedia en inglés). La frontera simplificada se superpone a Han del Sur en unos 3 300–3 700 km² en 960–971 y a la dinastía Song en unos 1 000–4 300 km² en 961–976 (las fronteras propias de Cliopatria no). La entrada conjunta de Cliopatria para las Cinco Dinastías y los Diez Reinos tiene periodos que empiezan en 911, 922, 926, 936, 947, 960 y 970, y los años de los reinos en el mapa siguen en gran parte esos periodos y no los años propios de los reinos.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les Tang du Sud en 960–976, avec une surface d’environ 774 000 km². Wikidata et Wikipédia en anglais indiquent 937–976 ; selon l’article, la conquête par la dynastie Song fut achevée en 975, et le dernier roi se rendit en janvier 976. Cliopatria dessine le royaume jusqu’en 979, mais la carte s’arrête à l’année de fin des sources ; sinon, elle aurait montré l’État trois ans après sa fin. Le royaume fut fondé en 937 quand le Wu fut renversé, mais Cliopatria ne dessine les Tang du Sud qu’à partir de 960, et la zone est vide sur la carte en 938–959. La capitale était Jinling, l’actuelle Nankin. Selon Wikipédia en anglais, le royaume conquit le Min en 945 et le Chu en 951, mais les généraux du Chu chassèrent ses troupes l’année suivante, et la région fut ensuite gouvernée par les généraux jiedushi de Wuping jusqu’à sa prise par les Song en 963 ; la frontière inclut pourtant Changsha. Le royaume céda toutes ses terres au nord du Yangzi Jiang aux Zhou postérieurs en 958 ; Yangzhou se trouve à environ 20 km hors de la frontière (selon les coordonnées de la ville dans Wikipédia en anglais). La frontière simplifiée chevauche les Han du Sud d’environ 3 300 à 3 700 km² en 960–971 et la dynastie Song d’environ 1 000 à 4 300 km² en 961–976 (les frontières propres de Cliopatria, non). L’entrée commune de Cliopatria pour les Cinq Dynasties et les Dix Royaumes a des périodes commençant en 911, 922, 926, 936, 947, 960 et 970, et les années des royaumes sur la carte suivent en grande partie ces périodes plutôt que leurs propres années."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-southern-tang",
+     "wp-southern-tang",
+     "wp-changsha",
+     "wp-ma-chu",
+     "wp-yangzhou"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "wu-tio-rikena",
+   "name": {
+    "sv": "Wu (De tio rikena)",
+    "en": "Wu (Ten Kingdoms)",
+    "de": "Wu (Zehn Reiche)",
+    "es": "Wu (Diez Reinos)",
+    "fr": "Wu (Dix Royaumes)"
+   },
+   "color": "#7a9a4a",
+   "from": 911,
+   "to": 937,
+   "file": "data/empires/wu-tio-rikena.json",
+   "polities": [
+    {
+     "id": "wu-tio-rikena",
+     "name": {
+      "sv": "Wu (De tio rikena)",
+      "en": "Wu (Ten Kingdoms)",
+      "de": "Wu (Zehn Reiche)",
+      "es": "Wu (Diez Reinos)",
+      "fr": "Wu (Dix Royaumes)"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Wu 911–937, med en yta på cirka 374 000 km². Riket kallas också Yang Wu eller Södra Wu. Wikidata anger 902–937 och engelska Wikipedia 907–937 (en del historiker räknar från 902); Södra Tang tog över 937. Cliopatrias post Southern Wu fortsätter till 959, men kartan slutar vid källornas slutår; annars hade den visat staten 22 år efter dess slut. Cliopatria ritar Södra Tang först från 960, så området är tomt på kartan 938–959. Huvudstaden var Jiangdu, dagens Yangzhou. Cliopatrias Wikidata-id för posten är en förgreningssida; id:t här är det som engelska Wikipedias förgreningssida Southern Wu leder till. Cliopatrias samlade post för De fem dynastierna och De tio rikena har perioder som börjar 911, 922, 926, 936, 947, 960 och 970, och rikenas år på kartan följer i stort sett de perioderna och inte rikenas egna år.",
+     "en": "The border is Cliopatria’s estimate. The map shows Wu for 911–937, with an area of about 374,000 km². The realm is also called Yang Wu or Southern Wu. Wikidata gives 902–937 and English Wikipedia 907–937 (some historians count from 902); the Southern Tang took over in 937. Cliopatria’s entry Southern Wu continues until 959, but the map ends at the sources’ end year; otherwise it would have shown the state for 22 years after its end. Cliopatria draws the Southern Tang only from 960, so the area is empty on the map in 938–959. The capital was Jiangdu, present-day Yangzhou. Cliopatria’s Wikidata ID for the entry is a disambiguation page; the ID here is the one that English Wikipedia’s disambiguation page Southern Wu leads to. Cliopatria’s combined entry for the Five Dynasties and Ten Kingdoms has periods beginning in 911, 922, 926, 936, 947, 960 and 970, and the realms’ years on the map largely follow those periods rather than the realms’ own years.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Wu 911–937, mit einer Fläche von etwa 374.000 km². Das Reich heißt auch Yang Wu oder Südliches Wu. Wikidata nennt 902–937 und die englische Wikipedia 907–937 (manche Historiker rechnen ab 902); das Südliche Tang-Reich übernahm 937. Der Eintrag „Southern Wu“ von Cliopatria reicht bis 959, aber die Karte endet mit dem Endjahr der Quellen; sonst hätte sie den Staat noch 22 Jahre nach seinem Ende gezeigt. Cliopatria zeichnet das Südliche Tang-Reich erst ab 960, daher ist das Gebiet 938–959 auf der Karte leer. Hauptstadt war Jiangdu, das heutige Yangzhou. Die Wikidata-ID von Cliopatria für den Eintrag ist eine Begriffsklärungsseite; die ID hier ist die, auf die die Begriffsklärungsseite Southern Wu der englischen Wikipedia verweist. Der Sammeleintrag von Cliopatria für die Fünf Dynastien und Zehn Reiche hat Zeiträume, die 911, 922, 926, 936, 947, 960 und 970 beginnen, und die Jahre der Reiche auf der Karte folgen weitgehend diesen Zeiträumen und nicht den eigenen Jahren der Reiche.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Wu en 911–937, con una superficie de unos 374 000 km². El reino se llama también Yang Wu o Wu del Sur. Wikidata indica 902–937 y la Wikipedia en inglés 907–937 (algunos historiadores cuentan desde 902); Tang del Sur tomó el relevo en 937. La entrada Southern Wu de Cliopatria continúa hasta 959, pero el mapa termina en el año final de las fuentes; de lo contrario, habría mostrado el Estado 22 años después de su fin. Cliopatria dibuja Tang del Sur solo desde 960, así que la zona está vacía en el mapa en 938–959. La capital fue Jiangdu, la actual Yangzhou. El identificador de Wikidata de Cliopatria para la entrada es una página de desambiguación; el identificador aquí es al que lleva la página de desambiguación Southern Wu de la Wikipedia en inglés. La entrada conjunta de Cliopatria para las Cinco Dinastías y los Diez Reinos tiene periodos que empiezan en 911, 922, 926, 936, 947, 960 y 970, y los años de los reinos en el mapa siguen en gran parte esos periodos y no los años propios de los reinos.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le Wu en 911–937, avec une surface d’environ 374 000 km². Le royaume est aussi appelé Yang Wu ou Wu du Sud. Wikidata indique 902–937 et Wikipédia en anglais 907–937 (certains historiens comptent à partir de 902) ; les Tang du Sud prirent le relais en 937. L’entrée Southern Wu de Cliopatria continue jusqu’en 959, mais la carte s’arrête à l’année de fin des sources ; sinon, elle aurait montré l’État 22 ans après sa fin. Cliopatria ne dessine les Tang du Sud qu’à partir de 960 ; la zone est donc vide sur la carte en 938–959. La capitale était Jiangdu, l’actuelle Yangzhou. L’identifiant Wikidata de Cliopatria pour l’entrée est une page d’homonymie ; l’identifiant ici est celui vers lequel mène la page d’homonymie Southern Wu de Wikipédia en anglais. L’entrée commune de Cliopatria pour les Cinq Dynasties et les Dix Royaumes a des périodes commençant en 911, 922, 926, 936, 947, 960 et 970, et les années des royaumes sur la carte suivent en grande partie ces périodes plutôt que leurs propres années."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-yang-wu",
+     "wp-yang-wu",
+     "wp-southern-wu",
+     "wp-southern-tang"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "wuyue",
+   "name": {
+    "sv": "Wuyue",
+    "en": "Wuyue",
+    "de": "Wuyue-Reich",
+    "es": "Wuyue",
+    "fr": "Wuyue"
+   },
+   "color": "#4a7aa0",
+   "from": 911,
+   "to": 979,
+   "file": "data/empires/wuyue.json",
+   "polities": [
+    {
+     "id": "wuyue",
+     "name": {
+      "sv": "Wuyue",
+      "en": "Wuyue",
+      "de": "Wuyue-Reich",
+      "es": "Wuyue",
+      "fr": "Wuyue"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Wuyue 911–979, med en yta på cirka 124 000 km². Wikidata och engelska Wikipedia anger 907–978; den siste kungen underkastade sig Songdynastin 978. Kartan börjar alltså fyra år senare och slutar ett år senare än källorna. Huvudstaden var Hangzhou. Enligt engelska Wikipedia omfattade riket dagens Zhejiang, Shanghai och södra Jiangsu och tog efter 945 en del av norra Fujian; Cliopatrias gräns är i stort sett densamma alla år. Cliopatrias samlade post för De fem dynastierna och De tio rikena har perioder som börjar 911, 922, 926, 936, 947, 960 och 970, och rikenas år på kartan följer i stort sett de perioderna och inte rikenas egna år.",
+     "en": "The border is Cliopatria’s estimate. The map shows Wuyue for 911–979, with an area of about 124,000 km². Wikidata and English Wikipedia give 907–978; the last king submitted to the Song dynasty in 978. The map thus begins four years later and ends one year later than the sources. The capital was Hangzhou. According to English Wikipedia the realm covered present-day Zhejiang, Shanghai and southern Jiangsu and took part of northern Fujian after 945; Cliopatria’s border is largely the same in all years. Cliopatria’s combined entry for the Five Dynasties and Ten Kingdoms has periods beginning in 911, 922, 926, 936, 947, 960 and 970, and the realms’ years on the map largely follow those periods rather than the realms’ own years.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Wuyue-Reich 911–979, mit einer Fläche von etwa 124.000 km². Wikidata und die englische Wikipedia nennen 907–978; der letzte König unterwarf sich 978 der Song-Dynastie. Die Karte beginnt also vier Jahre später und endet ein Jahr später als die Quellen. Hauptstadt war Hangzhou. Laut der englischen Wikipedia umfasste das Reich das heutige Zhejiang, Shanghai und den Süden von Jiangsu und nahm nach 945 einen Teil des nördlichen Fujian ein; die Grenze von Cliopatria ist in allen Jahren weitgehend dieselbe. Der Sammeleintrag von Cliopatria für die Fünf Dynastien und Zehn Reiche hat Zeiträume, die 911, 922, 926, 936, 947, 960 und 970 beginnen, und die Jahre der Reiche auf der Karte folgen weitgehend diesen Zeiträumen und nicht den eigenen Jahren der Reiche.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Wuyue en 911–979, con una superficie de unos 124 000 km². Wikidata y la Wikipedia en inglés indican 907–978; el último rey se sometió a la dinastía Song en 978. El mapa empieza, pues, cuatro años después y termina un año después que las fuentes. La capital fue Hangzhou. Según la Wikipedia en inglés, el reino abarcaba las actuales Zhejiang, Shanghái y el sur de Jiangsu, y tras 945 tomó parte del norte de Fujian; la frontera de Cliopatria es en gran parte la misma todos los años. La entrada conjunta de Cliopatria para las Cinco Dinastías y los Diez Reinos tiene periodos que empiezan en 911, 922, 926, 936, 947, 960 y 970, y los años de los reinos en el mapa siguen en gran parte esos periodos y no los años propios de los reinos.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le Wuyue en 911–979, avec une surface d’environ 124 000 km². Wikidata et Wikipédia en anglais indiquent 907–978 ; le dernier roi se soumit à la dynastie Song en 978. La carte commence donc quatre ans plus tard et s’arrête un an plus tard que les sources. La capitale était Hangzhou. Selon Wikipédia en anglais, le royaume couvrait les actuels Zhejiang, Shanghai et le sud du Jiangsu, et prit une partie du nord du Fujian après 945 ; la frontière de Cliopatria est en grande partie la même toutes les années. L’entrée commune de Cliopatria pour les Cinq Dynasties et les Dix Royaumes a des périodes commençant en 911, 922, 926, 936, 947, 960 et 970, et les années des royaumes sur la carte suivent en grande partie ces périodes plutôt que leurs propres années."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-wuyue",
+     "wp-wuyue"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "min-tio-rikena",
+   "name": {
+    "sv": "Min (De tio rikena)",
+    "en": "Min (Ten Kingdoms)",
+    "de": "Min (Zehn Reiche)",
+    "es": "Min (Diez Reinos)",
+    "fr": "Min (Dix Royaumes)"
+   },
+   "color": "#a06a8a",
+   "from": 911,
+   "to": 946,
+   "file": "data/empires/min-tio-rikena.json",
+   "polities": [
+    {
+     "id": "min-tio-rikena",
+     "name": {
+      "sv": "Min (De tio rikena)",
+      "en": "Min (Ten Kingdoms)",
+      "de": "Min (Zehn Reiche)",
+      "es": "Min (Diez Reinos)",
+      "fr": "Min (Dix Royaumes)"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Min 911–946, med en yta på cirka 122 000 km². Wikidata och engelska Wikipedia anger 909–945; Södra Tang gjorde slut på riket 945. Kartan börjar alltså två år senare och slutar ett år senare än källorna. Riket låg i dagens Fujian med huvudstaden Fuzhou. Cliopatrias Wikidata-id för posten är en förgreningssida; id:t här är engelska Wikipedias artikel Min (Ten Kingdoms). Cliopatrias samlade post för De fem dynastierna och De tio rikena har perioder som börjar 911, 922, 926, 936, 947, 960 och 970, och rikenas år på kartan följer i stort sett de perioderna och inte rikenas egna år.",
+     "en": "The border is Cliopatria’s estimate. The map shows Min for 911–946, with an area of about 122,000 km². Wikidata and English Wikipedia give 909–945; the Southern Tang ended the realm in 945. The map thus begins two years later and ends one year later than the sources. The realm lay in present-day Fujian with its capital at Fuzhou. Cliopatria’s Wikidata ID for the entry is a disambiguation page; the ID here is that of English Wikipedia’s article Min (Ten Kingdoms). Cliopatria’s combined entry for the Five Dynasties and Ten Kingdoms has periods beginning in 911, 922, 926, 936, 947, 960 and 970, and the realms’ years on the map largely follow those periods rather than the realms’ own years.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Min-Reich 911–946, mit einer Fläche von etwa 122.000 km². Wikidata und die englische Wikipedia nennen 909–945; das Südliche Tang-Reich beendete das Reich 945. Die Karte beginnt also zwei Jahre später und endet ein Jahr später als die Quellen. Das Reich lag im heutigen Fujian mit der Hauptstadt Fuzhou. Die Wikidata-ID von Cliopatria für den Eintrag ist eine Begriffsklärungsseite; die ID hier ist die des Artikels Min (Ten Kingdoms) der englischen Wikipedia. Der Sammeleintrag von Cliopatria für die Fünf Dynastien und Zehn Reiche hat Zeiträume, die 911, 922, 926, 936, 947, 960 und 970 beginnen, und die Jahre der Reiche auf der Karte folgen weitgehend diesen Zeiträumen und nicht den eigenen Jahren der Reiche.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Min en 911–946, con una superficie de unos 122 000 km². Wikidata y la Wikipedia en inglés indican 909–945; Tang del Sur puso fin al reino en 945. El mapa empieza, pues, dos años después y termina un año después que las fuentes. El reino estaba en la actual Fujian con su capital en Fuzhou. El identificador de Wikidata de Cliopatria para la entrada es una página de desambiguación; el identificador aquí es el del artículo Min (Ten Kingdoms) de la Wikipedia en inglés. La entrada conjunta de Cliopatria para las Cinco Dinastías y los Diez Reinos tiene periodos que empiezan en 911, 922, 926, 936, 947, 960 y 970, y los años de los reinos en el mapa siguen en gran parte esos periodos y no los años propios de los reinos.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le Min en 911–946, avec une surface d’environ 122 000 km². Wikidata et Wikipédia en anglais indiquent 909–945 ; les Tang du Sud mirent fin au royaume en 945. La carte commence donc deux ans plus tard et s’arrête un an plus tard que les sources. Le royaume se trouvait dans l’actuel Fujian avec pour capitale Fuzhou. L’identifiant Wikidata de Cliopatria pour l’entrée est une page d’homonymie ; l’identifiant ici est celui de l’article Min (Ten Kingdoms) de Wikipédia en anglais. L’entrée commune de Cliopatria pour les Cinq Dynasties et les Dix Royaumes a des périodes commençant en 911, 922, 926, 936, 947, 960 et 970, et les années des royaumes sur la carte suivent en grande partie ces périodes plutôt que leurs propres années."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-min-kingdom",
+     "wp-min-ten-kingdoms",
+     "wp-southern-tang"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sarbadarerna",
+   "name": {
+    "sv": "Sarbadarerna",
+    "en": "Sarbadars",
+    "de": "Sarbadaren",
+    "es": "Sarbadares",
+    "fr": "Sarbadârs"
+   },
+   "color": "#8a6a4a",
+   "from": 1344,
+   "to": 1381,
+   "file": "data/empires/sarbadarerna.json",
+   "polities": [
+    {
+     "id": "sarbadarerna",
+     "name": {
+      "sv": "Sarbadarerna",
+      "en": "Sarbadars",
+      "de": "Sarbadaren",
+      "es": "Sarbadares",
+      "fr": "Sarbadârs"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Sarbadarerna 1344–1381, med en yta mellan cirka 399 000 och 419 000 km². Wikidata och engelska Wikipedia anger 1337–1381; staten upphörde när Khwaja Ali-yi Mu’ayyad underkastade sig Timur 1381. Cliopatria ritar staten till 1394, men kartan slutar vid källornas slutår; annars hade den visat staten 13 år efter dess slut. Kartan börjar sju år senare än källorna. Enligt engelska Wikipedia styrde staten en del av västra Khorasan, med huvudstaden Sabzevar, och dess härskare bildade ingen dynasti. Cliopatrias gräns är större än så: den når norrut till 41,3° N och omfattar den punkt i Karakumöknen som engelska Wikipedia anger som öknens koordinater. Ray, som enligt samma artikel ingick efter 1353, ligger cirka 20–30 km utanför gränsen (enligt stadens koordinater i engelska Wikipedia). Den förenklade gränsen överlappar Timuridriket med cirka 3 300 km² 1375–1381 (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the Sarbadars for 1344–1381, with an area between about 399,000 and 419,000 km². Wikidata and English Wikipedia give 1337–1381; the state ended when Khwaja Ali-yi Mu’ayyad submitted to Timur in 1381. Cliopatria draws the state until 1394, but the map ends at the sources’ end year; otherwise it would have shown the state for 13 years after its end. The map begins seven years later than the sources. According to English Wikipedia the state ruled part of western Khorasan, with its capital at Sabzevar, and its rulers had no dynastic lines. Cliopatria’s border is larger than that: it reaches north to 41.3° N and includes the point in the Karakum Desert that English Wikipedia gives as the desert’s coordinates. Ray, which according to the same article was included after 1353, lies about 20–30 km outside the border (according to the city’s coordinates in English Wikipedia). The simplified border overlaps the Timurid Empire by about 3,300 km² in 1375–1381 (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Sarbadaren 1344–1381, mit einer Fläche zwischen etwa 399.000 und 419.000 km². Wikidata und die englische Wikipedia nennen 1337–1381; der Staat endete, als sich Khwaja Ali-yi Mu’ayyad 1381 Timur unterwarf. Cliopatria zeichnet den Staat bis 1394, aber die Karte endet mit dem Endjahr der Quellen; sonst hätte sie den Staat noch 13 Jahre nach seinem Ende gezeigt. Die Karte beginnt sieben Jahre später als die Quellen. Laut der englischen Wikipedia beherrschte der Staat einen Teil des westlichen Chorasan, mit der Hauptstadt Sabzevar, und seine Herrscher bildeten keine Dynastie. Die Grenze von Cliopatria ist größer: Sie reicht nach Norden bis 41,3° N und umfasst den Punkt in der Karakum-Wüste, den die englische Wikipedia als Koordinaten der Wüste angibt. Ray, das laut demselben Artikel nach 1353 dazugehörte, liegt etwa 20–30 km außerhalb der Grenze (laut den Koordinaten der Stadt in der englischen Wikipedia). Die vereinfachte Grenze überlappt das Timuridenreich 1375–1381 um etwa 3.300 km² (die eigenen Grenzen von Cliopatria tun das nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra a los sarbadares en 1344–1381, con una superficie de entre unos 399 000 y 419 000 km². Wikidata y la Wikipedia en inglés indican 1337–1381; el Estado terminó cuando Khwaja Ali-yi Mu’ayyad se sometió a Tamerlán en 1381. Cliopatria dibuja el Estado hasta 1394, pero el mapa termina en el año final de las fuentes; de lo contrario, habría mostrado el Estado 13 años después de su fin. El mapa empieza siete años después que las fuentes. Según la Wikipedia en inglés, el Estado gobernó parte del oeste de Jorasán, con su capital en Sabzevar, y sus gobernantes no formaron una dinastía. La frontera de Cliopatria es mayor: llega al norte hasta 41,3° N e incluye el punto del desierto de Karakum que la Wikipedia en inglés da como coordenadas del desierto. Ray, que según el mismo artículo formó parte del Estado después de 1353, queda a unos 20–30 km fuera de la frontera (según las coordenadas de la ciudad en la Wikipedia en inglés). La frontera simplificada se superpone al Imperio timúrida en unos 3 300 km² en 1375–1381 (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les Sarbadârs en 1344–1381, avec une surface comprise entre environ 399 000 et 419 000 km². Wikidata et Wikipédia en anglais indiquent 1337–1381 ; l’État prit fin quand Khwaja Ali-yi Mu’ayyad se soumit à Tamerlan en 1381. Cliopatria dessine l’État jusqu’en 1394, mais la carte s’arrête à l’année de fin des sources ; sinon, elle aurait montré l’État 13 ans après sa fin. La carte commence sept ans plus tard que les sources. Selon Wikipédia en anglais, l’État gouvernait une partie du Khorassan occidental, avec pour capitale Sabzevar, et ses dirigeants ne formaient pas de dynastie. La frontière de Cliopatria est plus grande : elle atteint au nord 41,3° N et inclut le point du désert du Karakoum que Wikipédia en anglais donne comme coordonnées du désert. Ray, qui selon le même article fit partie de l’État après 1353, se trouve à environ 20 à 30 km hors de la frontière (selon les coordonnées de la ville dans Wikipédia en anglais). La frontière simplifiée chevauche l’Empire timouride d’environ 3 300 km² en 1375–1381 (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-sarbadars",
+     "wp-sarbadars",
+     "wp-ray-iran",
+     "wp-karakum-desert"
+    ],
+    "review": "source-checked"
+   }
   }
  ]
 }
