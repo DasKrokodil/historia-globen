@@ -51839,6 +51839,316 @@
    }
   },
   {
+   "id": "etrusker",
+   "name": {
+    "sv": "Etrusker",
+    "en": "Etruscans",
+    "de": "Etrusker",
+    "es": "Etruscos",
+    "fr": "Étrusques"
+   },
+   "color": "#b0805a",
+   "from": -749,
+   "to": -264,
+   "file": "data/empires/etrusker.json",
+   "polities": [
+    {
+     "id": "etrusker",
+     "name": {
+      "sv": "Etrusker",
+      "en": "Etruscans",
+      "de": "Etrusker",
+      "es": "Etruscos",
+      "fr": "Étrusques"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "areaKind": "city-states",
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är forskarnas modellerade utbredning, inte en känd statsgräns. Wikidata kallar posten en civilisation och en historisk etnisk grupp, men inte en stat i vanlig mening, och anger inga årtal. Kartan visar etruskerna som stadsstäder 750–265 f.Kr., alltså under nästan 500 år, med en yta mellan cirka 31 000 och 66 000 km². Eftersom Wikidata saknar årtal går skillnader mot kartan inte att redovisa.",
+     "en": "The border is the researchers’ modelled extent, not a known state border. Wikidata calls the item a civilisation and a historical ethnic group, but not a state in the ordinary sense, and gives no years. The map shows the Etruscans as city-states for 750–265 BC, that is for almost 500 years, with an area between about 31,000 and 66,000 km². Because Wikidata has no years, differences from the map cannot be reported.",
+     "de": "Die Grenze ist die modellierte Ausdehnung der Forschung, keine bekannte Staatsgrenze. Wikidata bezeichnet den Eintrag als Zivilisation und historische ethnische Gruppe, aber nicht als Staat im gewöhnlichen Sinn, und nennt keine Jahre. Die Karte zeigt die Etrusker als Stadtstaaten 750–265 v. Chr., also fast 500 Jahre lang, mit einer Fläche zwischen etwa 31.000 und 66.000 km². Da Wikidata keine Jahre nennt, lassen sich Unterschiede zur Karte nicht angeben.",
+     "es": "La frontera es la extensión modelada por los investigadores, no una frontera estatal conocida. Wikidata llama al elemento una civilización y un grupo étnico histórico, pero no un estado en el sentido habitual, y no indica años. El mapa muestra a los etruscos como ciudades-estado en 750–265 a. C., es decir, durante casi 500 años, con una superficie de entre unos 31 000 y 66 000 km². Como Wikidata no indica años, no se pueden señalar diferencias con el mapa.",
+     "fr": "La frontière est l’étendue modélisée par les chercheurs, non une frontière d’État connue. Wikidata appelle l’élément une civilisation et un groupe ethnique historique, mais non un État au sens ordinaire, et n’indique aucune année. La carte montre les Étrusques comme des cités-États en 750–265 av. J.-C., soit pendant près de 500 ans, avec une surface comprise entre environ 31 000 et 66 000 km². Comme Wikidata n’indique pas d’années, les différences avec la carte ne peuvent pas être signalées."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-etruscans"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "saxare",
+   "name": {
+    "sv": "Saxare",
+    "en": "Saxons",
+    "de": "Sachsen (Stamm)",
+    "es": "Sajones",
+    "fr": "Saxons"
+   },
+   "color": "#7a9a6a",
+   "from": 283,
+   "to": 799,
+   "file": "data/empires/saxare.json",
+   "polities": [
+    {
+     "id": "saxare",
+     "name": {
+      "sv": "Saxare",
+      "en": "Saxons",
+      "de": "Sachsen (Stamm)",
+      "es": "Sajones",
+      "fr": "Saxons"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "areaKind": "culture",
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är forskarnas modellerade utbredning, inte en känd statsgräns. Wikidata kallar posten en historisk etnisk grupp, beskriven som ett förbund av germanska stammar på den nordtyska slätten, och anger början till omkring 500 utan slut. Kartan visar saxarna 283–787 och 793–799, utan bild 788–792 (åren saknas i Cliopatria), med en yta på cirka 6000 km² till 454 och därefter cirka 77 000–83 000 km², utom 775–777 då den är cirka 10 000 km². Källorna skiljer sig: Cliopatria börjar omkring 217 år före Wikidatas början.",
+     "en": "The border is the researchers’ modelled extent, not a known state border. Wikidata calls the item a historical ethnic group, described as a confederation of Germanic tribes on the North German Plain, and gives the start as around AD 500 and no end. The map shows the Saxons for 283–787 and 793–799, with no image for 788–792 (the years are missing in Cliopatria); the area is about 6,000 km² until 454 and then about 77,000–83,000 km², except in 775–777, when it is about 10,000 km². The sources differ: Cliopatria starts about 217 years before Wikidata’s start.",
+     "de": "Die Grenze ist die modellierte Ausdehnung der Forschung, keine bekannte Staatsgrenze. Wikidata bezeichnet den Eintrag als historische ethnische Gruppe, beschrieben als Bund germanischer Stämme in der Norddeutschen Tiefebene, und nennt als Beginn etwa 500 und kein Ende. Die Karte zeigt die Sachsen 283–787 und 793–799, ohne Bild für 788–792 (die Jahre fehlen in Cliopatria), mit einer Fläche von etwa 6.000 km² bis 454 und danach etwa 77.000–83.000 km², außer 775–777, als sie etwa 10.000 km² beträgt. Die Quellen unterscheiden sich: Cliopatria beginnt etwa 217 Jahre vor dem Beginn laut Wikidata.",
+     "es": "La frontera es la extensión modelada por los investigadores, no una frontera estatal conocida. Wikidata llama al elemento un grupo étnico histórico, descrito como una confederación de tribus germánicas en la llanura del norte de Alemania, e indica el comienzo hacia 500 sin final. El mapa muestra a los sajones en 283–787 y 793–799, sin imagen en 788–792 (los años faltan en Cliopatria), con una superficie de unos 6000 km² hasta 454 y después de unos 77 000–83 000 km², salvo en 775–777, cuando es de unos 10 000 km². Las fuentes difieren: Cliopatria empieza unos 217 años antes del comienzo indicado por Wikidata.",
+     "fr": "La frontière est l’étendue modélisée par les chercheurs, non une frontière d’État connue. Wikidata appelle l’élément un groupe ethnique historique, décrit comme une confédération de tribus germaniques de la plaine de l’Allemagne du Nord, et indique un début vers 500, sans fin. La carte montre les Saxons en 283–787 et 793–799, sans image pour 788–792 (ces années manquent dans Cliopatria), avec une surface d’environ 6 000 km² jusqu’en 454 puis d’environ 77 000–83 000 km², sauf en 775–777 où elle est d’environ 10 000 km². Les sources divergent : Cliopatria commence environ 217 ans avant le début indiqué par Wikidata."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-saxons"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "furstendomet-ungern",
+   "name": {
+    "sv": "Furstendömet Ungern",
+    "en": "Principality of Hungary",
+    "de": "Fürstentum Ungarn",
+    "es": "Principado de Hungría",
+    "fr": "Principauté de Hongrie"
+   },
+   "color": "#5a9a7a",
+   "from": 900,
+   "to": 999,
+   "file": "data/empires/furstendomet-ungern.json",
+   "polities": [
+    {
+     "id": "furstendomet-ungern",
+     "name": {
+      "sv": "Furstendömet Ungern",
+      "en": "Principality of Hungary",
+      "de": "Fürstentum Ungarn",
+      "es": "Principado de Hungría",
+      "fr": "Principauté de Hongrie"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar furstendömet 900–999, med en yta mellan cirka 173 000 och 281 000 km². Wikidata anger 895–1000, så Cliopatria börjar fem år senare och slutar ett år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the principality for 900–999, with an area between about 173,000 and 281,000 km². Wikidata gives 895–1000, so Cliopatria starts five years later and ends one year earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Fürstentum 900–999, mit einer Fläche zwischen etwa 173.000 und 281.000 km². Wikidata nennt 895–1000, Cliopatria beginnt also fünf Jahre später und endet ein Jahr früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el principado en 900–999, con una superficie de entre unos 173 000 y 281 000 km². Wikidata indica 895–1000, así que Cliopatria empieza cinco años después y termina un año antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la principauté en 900–999, avec une surface comprise entre environ 173 000 et 281 000 km². Wikidata indique 895–1000 ; Cliopatria commence donc cinq ans plus tard et s’arrête un an plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-principality-of-hungary"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kungariket-arles",
+   "name": {
+    "sv": "Kungariket Arles",
+    "en": "Kingdom of Arles",
+    "de": "Königreich Arelat",
+    "es": "Reino de Arlés",
+    "fr": "Royaume d’Arles"
+   },
+   "color": "#9a7ab0",
+   "from": 936,
+   "to": 1033,
+   "file": "data/empires/kungariket-arles.json",
+   "polities": [
+    {
+     "id": "kungariket-arles",
+     "name": {
+      "sv": "Kungariket Arles",
+      "en": "Kingdom of Arles",
+      "de": "Königreich Arelat",
+      "es": "Reino de Arlés",
+      "fr": "Royaume d’Arles"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar kungariket 936–1033, med en yta på cirka 117 000 km². Cliopatria har posten till 1384, men från 1034 ritar den bara cirka 18 000–21 000 km² mellan 3,6 och 5,6° ö och 46,1–48,0° n, ett område som enligt koordinaterna ligger i dagens Bourgogne och inte i rikets Rhônedal, så kartan stannar vid 1033. Wikidata anger 933–1378, så Cliopatria börjar tre år senare och kartan slutar 345 år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 936–1033, with an area of about 117,000 km². Cliopatria has the entry until 1384, but from 1034 it draws only about 18,000–21,000 km² between 3.6° and 5.6° E and 46.1–48.0° N, an area that by its coordinates lies in present-day Burgundy and not in the kingdom’s Rhône valley, so the map stops at 1033. Wikidata gives 933–1378, so Cliopatria starts three years later and the map ends 345 years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich 936–1033, mit einer Fläche von etwa 117.000 km². Cliopatria führt den Eintrag bis 1384, zeichnet ab 1034 aber nur etwa 18.000–21.000 km² zwischen 3,6° und 5,6° Ost und 46,1–48,0° Nord, ein Gebiet, das nach seinen Koordinaten im heutigen Burgund und nicht im Rhonetal des Reichs liegt, daher endet die Karte 1033. Wikidata nennt 933–1378, Cliopatria beginnt also drei Jahre später und die Karte endet 345 Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 936–1033, con una superficie de unos 117 000 km². Cliopatria tiene la entrada hasta 1384, pero desde 1034 solo dibuja unos 18 000–21 000 km² entre 3,6° y 5,6° E y 46,1–48,0° N, una zona que por sus coordenadas está en la actual Borgoña y no en el valle del Ródano del reino, así que el mapa termina en 1033. Wikidata indica 933–1378, así que Cliopatria empieza tres años después y el mapa termina 345 años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 936–1033, avec une surface d’environ 117 000 km². Cliopatria a l’entrée jusqu’en 1384, mais à partir de 1034 elle ne dessine qu’environ 18 000–21 000 km² entre 3,6° et 5,6° E et 46,1–48,0° N, une zone qui, d’après ses coordonnées, se trouve dans la Bourgogne actuelle et non dans la vallée du Rhône du royaume ; la carte s’arrête donc en 1033. Wikidata indique 933–1378 ; Cliopatria commence donc trois ans plus tard et la carte s’arrête 345 ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kingdom-of-arles"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "hertigdomet-sandomierz",
+   "name": {
+    "sv": "Hertigdömet Sandomierz",
+    "en": "Duchy of Sandomierz",
+    "de": "Herzogtum Sandomierz",
+    "es": "Ducado de Sandomierz",
+    "fr": "Duché de Sandomierz"
+   },
+   "color": "#b06a7a",
+   "from": 1139,
+   "to": 1304,
+   "file": "data/empires/hertigdomet-sandomierz.json",
+   "polities": [
+    {
+     "id": "hertigdomet-sandomierz",
+     "name": {
+      "sv": "Hertigdömet Sandomierz",
+      "en": "Duchy of Sandomierz",
+      "de": "Herzogtum Sandomierz",
+      "es": "Ducado de Sandomierz",
+      "fr": "Duché de Sandomierz"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar hertigdömet 1139–1304, utan bild 1169–1176 (åren saknas i Cliopatria), med en yta som växlar mellan cirka 26 000 och 142 000 km². Wikidata anger 1138–1320, så Cliopatria börjar ett år senare och slutar 16 år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the duchy for 1139–1304, with no image for 1169–1176 (the years are missing in Cliopatria), with an area varying between about 26,000 and 142,000 km². Wikidata gives 1138–1320, so Cliopatria starts one year later and ends 16 years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Herzogtum 1139–1304, ohne Bild für 1169–1176 (die Jahre fehlen in Cliopatria), mit einer Fläche, die zwischen etwa 26.000 und 142.000 km² schwankt. Wikidata nennt 1138–1320, Cliopatria beginnt also ein Jahr später und endet 16 Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el ducado en 1139–1304, sin imagen en 1169–1176 (los años faltan en Cliopatria), con una superficie que varía entre unos 26 000 y 142 000 km². Wikidata indica 1138–1320, así que Cliopatria empieza un año después y termina 16 años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le duché en 1139–1304, sans image pour 1169–1176 (ces années manquent dans Cliopatria), avec une surface qui varie entre environ 26 000 et 142 000 km². Wikidata indique 1138–1320 ; Cliopatria commence donc un an plus tard et s’arrête 16 ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-duchy-of-sandomierz"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kungariket-kappadokien",
+   "name": {
+    "sv": "Kungariket Kappadokien",
+    "en": "Kingdom of Cappadocia",
+    "de": "Königreich Kappadokien",
+    "es": "Reino de Capadocia",
+    "fr": "Royaume de Cappadoce"
+   },
+   "color": "#a0805a",
+   "from": -238,
+   "to": 22,
+   "file": "data/empires/kungariket-kappadokien.json",
+   "polities": [
+    {
+     "id": "kungariket-kappadokien",
+     "name": {
+      "sv": "Kungariket Kappadokien",
+      "en": "Kingdom of Cappadocia",
+      "de": "Königreich Kappadokien",
+      "es": "Reino de Capadocia",
+      "fr": "Royaume de Cappadoce"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar kungariket 239 f.Kr.–22, utan bild 87–78 f.Kr. (åren saknas i Cliopatria), med en yta mellan cirka 68 000 och 92 000 km². Wikidata anger 320 f.Kr.–17, så Cliopatria börjar cirka 81 år senare (Wikidatas startår är bara ungefärligt) och slutar fem år senare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 239 BC–AD 22, with no image for 87–78 BC (the years are missing in Cliopatria), with an area between about 68,000 and 92,000 km². Wikidata gives 320 BC–AD 17, so Cliopatria starts about 81 years later (Wikidata’s start year is only approximate) and ends five years later.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich 239 v. Chr.–22 n. Chr., ohne Bild für 87–78 v. Chr. (die Jahre fehlen in Cliopatria), mit einer Fläche zwischen etwa 68.000 und 92.000 km². Wikidata nennt 320 v. Chr.–17 n. Chr., Cliopatria beginnt also etwa 81 Jahre später (das Startjahr bei Wikidata ist nur ungefähr) und endet fünf Jahre später.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 239 a. C.–22 d. C., sin imagen en 87–78 a. C. (los años faltan en Cliopatria), con una superficie de entre unos 68 000 y 92 000 km². Wikidata indica 320 a. C.–17 d. C., así que Cliopatria empieza unos 81 años después (el año de inicio de Wikidata es solo aproximado) y termina cinco años después.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 239 av. J.-C.–22 apr. J.-C., sans image pour 87–78 av. J.-C. (ces années manquent dans Cliopatria), avec une surface comprise entre environ 68 000 et 92 000 km². Wikidata indique 320 av. J.-C.–17 apr. J.-C. ; Cliopatria commence donc environ 81 ans plus tard (l’année de début de Wikidata n’est qu’approximative) et s’arrête cinq ans plus tard."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kingdom-of-cappadocia"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kungariket-neapel",
+   "name": {
+    "sv": "Kungariket Neapel",
+    "en": "Kingdom of Naples",
+    "de": "Königreich Neapel",
+    "es": "Reino de Nápoles",
+    "fr": "Royaume de Naples"
+   },
+   "color": "#c0705a",
+   "from": 1285,
+   "to": 1501,
+   "file": "data/empires/kungariket-neapel.json",
+   "polities": [
+    {
+     "id": "kungariket-neapel",
+     "name": {
+      "sv": "Kungariket Neapel",
+      "en": "Kingdom of Naples",
+      "de": "Königreich Neapel",
+      "es": "Reino de Nápoles",
+      "fr": "Royaume de Naples"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar kungariket 1285–1449 och 1459–1501, utan bild 1450–1458 (åren saknas i Cliopatria), med en yta på cirka 69 000 km² hela tiden. Wikidata anger 1282–1816, så Cliopatria börjar tre år senare och slutar 315 år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 1285–1449 and 1459–1501, with no image for 1450–1458 (the years are missing in Cliopatria), with an area of about 69,000 km² throughout. Wikidata gives 1282–1816, so Cliopatria starts three years later and ends 315 years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich 1285–1449 und 1459–1501, ohne Bild für 1450–1458 (die Jahre fehlen in Cliopatria), mit einer durchgehenden Fläche von etwa 69.000 km². Wikidata nennt 1282–1816, Cliopatria beginnt also drei Jahre später und endet 315 Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 1285–1449 y 1459–1501, sin imagen en 1450–1458 (los años faltan en Cliopatria), con una superficie de unos 69 000 km² durante todo el período. Wikidata indica 1282–1816, así que Cliopatria empieza tres años después y termina 315 años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 1285–1449 et 1459–1501, sans image pour 1450–1458 (ces années manquent dans Cliopatria), avec une surface d’environ 69 000 km² pendant toute la période. Wikidata indique 1282–1816 ; Cliopatria commence donc trois ans plus tard et s’arrête 315 ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kingdom-of-naples"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
    "id": "wattasiddynastin",
    "name": {
     "sv": "Wattasiddynastin",
