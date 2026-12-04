@@ -6080,6 +6080,10 @@
     {"id": "wd-nguyen-dynasty", "title": "Nguyen dynasty (Q6500483) – Wikidata", "url": "https://www.wikidata.org/wiki/Q6500483", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-tay-son-dynasty", "title": "Tây Sơn dynasty (Q1034173) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1034173", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-nawab-of-bengal", "title": "Nawab of Bengal (Q2637089) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2637089", "license": "CC0", "checked": "2026-12-04"},
-    {"id": "wd-talpur-dynasty", "title": "Talpur dynasty (Q19569014) – Wikidata", "url": "https://www.wikidata.org/wiki/Q19569014", "license": "CC0", "checked": "2026-12-04"}
+    {"id": "wd-talpur-dynasty", "title": "Talpur dynasty (Q19569014) – Wikidata", "url": "https://www.wikidata.org/wiki/Q19569014", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wp-glasnost", "title": "Glasnost – Wikipedia", "url": "https://en.wikipedia.org/wiki/Glasnost", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-2015-european-migrant-crisis", "title": "2015 European migrant crisis – Wikipedia", "url": "https://en.wikipedia.org/wiki/2015_European_migrant_crisis", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-dayton-agreement", "title": "Dayton Agreement – Wikipedia", "url": "https://en.wikipedia.org/wiki/Dayton_Agreement", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-wright-patterson-afb", "title": "Wright-Patterson Air Force Base – Wikipedia (koordinater)", "url": "https://en.wikipedia.org/wiki/Wright-Patterson_Air_Force_Base", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
   ]
 }
