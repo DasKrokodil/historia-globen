@@ -183,6 +183,14 @@ lan = {'boundary': {'admin1': 'XXX-1', 'geometry': {'type': 'MultiPolygon', 'coo
 cs = pg.load_countries(topo, pg.decode(topo))
 check(pg.own_country(cs, lan)['id'] == '1', 'länets eget land ska vara det som rymmer det')
 check([n['name'] for n in pg.clip_neighbours(cs, lan)] == ['Grannen'], 'ett län har grannar utanför sitt land, inte resten av landet')
+# Kosovo saknar id i world-atlas. En annan polygon utan id får inte väljas.
+kosovo = {'properties': {'name': 'Kosovo'}}
+other = {'properties': {'name': 'N. Cyprus'}}
+check(pg.own_country([(other, []), (kosovo, [])], {'boundary': {'ne': 'KOS'}}) is kosovo,
+      'Kosovos namngivna polygon ska uteslutas ur dess egna grannkonturer')
+check(not pg.country_matches({'id': '001', 'properties': {'name': 'Kosovo'}}, 'KOS'),
+      'namnundantaget gäller bara en polygon utan id')
+
 # Fönstren täcker allt inom marginalen från gränsen
 wins = pg.border_windows({'type': 'MultiPolygon', 'coordinates': [[rect(0, 0, 3, 3)]]})
 for k in range(0, 300):
