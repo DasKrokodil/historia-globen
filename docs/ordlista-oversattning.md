@@ -277,15 +277,15 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Jagellonska ätten | Jagiellonian dynasty | Jagiellonen | Dinastía Jagellón | Maison Jagellon | 2026-12-04: Cliopatrias House of Jagiellon 1450–1571 (Polen–Litauen), WD Q194355 (dynastin, unionen saknar id); etiketterna är Wikidatas, granskade av sprak-xx |
 | Polsk-litauiska samväldet | Polish–Lithuanian Commonwealth | Polen-Litauen | República de las Dos Naciones | République des Deux Nations | 2026-12-04: WD Q172107; es kan också heta Mancomunidad de Polonia-Lituania (inte kontrollerat mot es.wikipedia) |
 | Peru-bolivianska konfederationen | Peru–Bolivian Confederation | Peruanisch-Bolivianische Konföderation | Confederación Perú-Boliviana | Confédération péruvio-bolivienne | 2026-12-04: WD Q899706 |
-| Sultanatet Johor | Johor Sultanate | Sultanat Johor | Sultanato de Johor | Sultanat de Johor | 2026-12-04: Cliopatria/WD Q1150344; etiketter es och fr är Wikidatas |
+| Sultanatet Johor | Johor Sultanate | Sultanat von Johor | Sultanato de Johor | Sultanat de Johor | 2026-12-04: Cliopatria/WD Q1150344; etiketter es och fr är Wikidatas |
 | Sultanatet Aceh | Aceh Sultanate | Sultanat von Aceh | Sultanato de Aceh | Sultanat d’Aceh | 2026-12-04: Cliopatria/WD Q1061057; etiketterna är Wikidatas |
-| Sultanatet Banten | Banten Sultanate | Sultanat Banten | Sultanato de Bantén | Sultanat de Banten | 2026-12-04: Cliopatria/WD Q734867; es och fr är Wikidatas |
+| Sultanatet Banten | Banten Sultanate | Sultanat von Banten | Sultanato de Banten | Sultanat de Banten | 2026-12-04: Cliopatria/WD Q734867; es och fr är Wikidatas |
 | Sultanatet Malacka | Malacca Sultanate | Sultanat von Malakka | Sultanato de Malaca | Sultanat de Malacca | 2026-12-04: Cliopatria/WD Q46652; etiketterna är Wikidatas |
-| Mrauk U (Arakan) | Kingdom of Mrauk U | Mrauk U (Arakan) | Reino de Mrauk U | Royaume de Mrauk U (Arakan) | 2026-12-04: Cliopatria/WD Q10791211; Wikidata har de: Arakan, fr: Royaume d’Arakan |
+| Mrauk U (Arakan) | Kingdom of Mrauk U | Königreich Mrauk U (Arakan) | Reino de Mrauk U | Royaume de Mrauk U (Arakan) | 2026-12-04: Cliopatria/WD Q10791211; Wikidata har de: Arakan, fr: Royaume d’Arakan |
 | Kungariket Mysore | Kingdom of Mysore | Königreich Mysore | Reino de Mysore | Royaume de Mysore | 2026-12-04: Cliopatria/WD Q266923 |
-| Hotakidynastin | Hotak dynasty | Hotaki-Dynastie | Dinastía hotaki | Dynastie hotaki | 2026-12-04: Cliopatria/WD Q627449; fr: Wikidata Hotaki |
-| Trịnh-herrarna | Trịnh lords | Trịnh-Fürsten | Señores Trịnh | Seigneurs Trịnh | 2026-12-04: Cliopatria/WD Q2267508; es är inte Wikidatas (saknas) |
-| Nguyễn-herrarna | Nguyễn lords | Nguyễn-Fürsten | Señorío Nguyễn | Seigneurs Nguyễn | 2026-12-04: Cliopatria/WD Q2301908; etiketterna är Wikidatas |
+| Hotakidynastin | Hotak dynasty | Hotaki-Dynastie | Dinastía Hotaki | Dynastie Hotaki | 2026-12-04: Cliopatria/WD Q627449; fr: Wikidata Hotaki |
+| Trịnh-herrarna | Trịnh lords | Trịnh-Herren | Señores Trịnh | Seigneurs Trịnh | 2026-12-04: Cliopatria/WD Q2267508; de och es är inte Wikidatas (de Wikidata: Trịnh-Fürsten, ej gängse; es saknas) |
+| Nguyễn-herrarna | Nguyễn lords | Nguyễn-Herren | Señores Nguyễn | Seigneurs Nguyễn | 2026-12-04: Cliopatria/WD Q2301908; fr är Wikidatas, de och es parallella med Trịnh (Wikidata es: Señorío Nguyễn, de: Nguyễn-Fürsten) |
 | Majeerteensultanatet | Majeerteen Sultanate | Sultanat der Majeerteen | Sultanato de Majeerteen | Sultanat des Majeerteen | 2026-12-02: Cliopatria/WD Q2257830 |
 | Krimkhanatet | Crimean Khanate | Krim-Khanat | Kanato de Crimea | Khanat de Crimée | 2026-12-02: Cliopatria/WD Q160440; namn granskade av sprak-xx |
 | Första Toungooriket | First Toungoo Empire | Erstes Toungoo-Reich | Primer Imperio Toungoo | Premier Empire Toungoo | 2026-12-02: Cliopatria; fr och de inte jämförda med fr/de-Wikipedia |
