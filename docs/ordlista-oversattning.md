@@ -315,6 +315,15 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Centralamerikanska federationen | Federal Republic of Central America | Zentralamerikanische Föderation | República Federal de Centro América | République fédérale d’Amérique centrale | 2026-12-04: Cliopatria/WD Q190025; granskade av sprak-xx |
 | Egyptens tjugosjätte dynasti | Twenty-sixth Dynasty of Egypt | 26. Dynastie Ägyptens | Dinastía XXVI de Egipto | XXVIe dynastie égyptienne | 2026-12-04: Cliopatria/WD Q662410; granskade av sprak-xx |
 | Hertigdömet Akvitanien | Duchy of Aquitaine | Herzogtum Aquitanien | Ducado de Aquitania | Duché d’Aquitaine | 2026-12-04: Cliopatria/WD Q7703611; granskade av sprak-xx |
+| Elam | Elam | Elam | Elam | Élam | 2026-12-04: Cliopatria/WD Q128904; granskade av sprak-xx |
+| Babylonien | Babylonia | Babylonien | Babilonia | Babylonie | 2026-12-04: Cliopatria/WD Q47690; granskade av sprak-xx |
+| Frygien | Phrygia | Phrygien | Frigia | Phrygie | 2026-12-04: Cliopatria/WD Q32579; granskade av sprak-xx |
+| Vandalriket | Vandal Kingdom | Vandalenreich | Reino vándalo | Royaume vandale | 2026-12-04: Cliopatria/WD Q10416611; granskade av sprak-xx |
+| Republiken Natalia | Natalia Republic | Republik Natalia | República de Natalia | République de Natalia | 2026-12-04: Cliopatria/WD Q1029847; granskade av sprak-xx |
+| Sydafrikanska republiken | South African Republic | Südafrikanische Republik | República Sudafricana | République sud-africaine | 2026-12-04: Cliopatria/WD Q550374; granskade av sprak-xx |
+| Oranjefristaten | Orange Free State | Oranje-Freistaat | Estado Libre de Orange | État libre d’Orange | 2026-12-04: Cliopatria/WD Q218023; granskade av sprak-xx |
+| Mayakulturen | Maya civilization | Maya-Zivilisation | Civilización maya | Civilisation maya | 2026-12-04: Cliopatria/WD Q28567; granskade av sprak-xx |
+| Zapotec civilization | Zapotec civilization | Zapotekische Zivilisation | Civilización zapoteca | Civilisation zapotèque | 2026-12-04: Cliopatria/WD Q844750; granskade av sprak-xx |
 | Kungariket Portugal | Kingdom of Portugal | Königreich Portugal | Reino de Portugal | Royaume de Portugal | 2026-12-04: Cliopatria/WD Q45670; granskade av sprak-xx |
 | Kungariket Kastilien | Kingdom of Castile | Königreich Kastilien | Reino de Castilla | Royaume de Castille | 2026-12-04: Cliopatria/WD Q179293; granskade av sprak-xx |
 | Kungariket León | Kingdom of León | Königreich León | Reino de León | Royaume de León | 2026-12-04: Cliopatria/WD Q175276; granskade av sprak-xx |
