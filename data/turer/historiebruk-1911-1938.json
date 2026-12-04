@@ -1,0 +1,332 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "historiebruk-1911-1938",
+  "group": "kallkritik",
+  "title": {
+    "sv": "Historiebruk: när historien används i nutiden",
+    "en": "Uses of history: when the past is used in the present",
+    "de": "Geschichtsgebrauch: wenn die Vergangenheit in der Gegenwart genutzt wird",
+    "es": "Usos de la historia: cuando el pasado se usa en el presente",
+    "fr": "Usages de l'histoire : quand le passé sert le présent"
+  },
+  "summary": {
+    "sv": "Fyra exempel från 1911 till 1938 på hur stater och organisationer använde historien: ett monument, en forskningsorganisation, en utställning och en lärobok.",
+    "en": "Four examples from 1911 to 1938 of how states and organisations used history: a monument, a research organisation, an exhibition and a textbook.",
+    "de": "Vier Beispiele von 1911 bis 1938 dafür, wie Staaten und Organisationen die Geschichte nutzten: ein Denkmal, eine Forschungsorganisation, eine Ausstellung und ein Lehrbuch.",
+    "es": "Cuatro ejemplos de 1911 a 1938 de cómo los Estados y las organizaciones usaron la historia: un monumento, una organización de investigación, una exposición y un manual.",
+    "fr": "Quatre exemples de 1911 à 1938 de la manière dont des États et des organisations ont utilisé l'histoire : un monument, une organisation de recherche, une exposition et un manuel."
+  },
+  "review": "two-sources",
+  "audience": {
+    "sv": "Årskurs 7–9",
+    "en": "Years 7–9",
+    "de": "Klassen 7–9",
+    "es": "Cursos 7–9",
+    "fr": "Classes 7 à 9"
+  },
+  "lesson": {
+    "grades": "7-9",
+    "minutes": 30,
+    "curriculum": [
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, historia i årskurs 7–9, Imperialism och världskrig, cirka 1850–1950: analys av historiebruk kopplat till tidsperioden, till exempel hur olika aktörer använder historia för att skapa opinion eller legitimera makt.",
+          "en": "Linked to Lgr22, history in years 7–9, Imperialism and world wars, about 1850–1950: analysis of uses of history linked to the period, for example how different actors use history to create public opinion or legitimise power.",
+          "de": "Bezogen auf Lgr22, Geschichte in den Klassen 7–9, Imperialismus und Weltkriege, etwa 1850–1950: Analyse des Geschichtsgebrauchs im jeweiligen Zeitraum, zum Beispiel wie verschiedene Akteure Geschichte nutzen, um Meinung zu bilden oder Macht zu legitimieren.",
+          "es": "Vinculado a Lgr22, historia en los cursos 7–9, Imperialismo y guerras mundiales, aproximadamente 1850–1950: análisis del uso de la historia vinculado al período, por ejemplo cómo distintos actores usan la historia para crear opinión o legitimar el poder.",
+          "fr": "En lien avec Lgr22, histoire en classes 7 à 9, Impérialisme et guerres mondiales, environ 1850–1950 : analyse de l'usage de l'histoire lié à la période, par exemple la manière dont différents acteurs utilisent l'histoire pour créer une opinion ou légitimer le pouvoir."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "sv": "Inga särskilda. Förklara gärna ordet historiebruk innan turen: att någon använder historia för ett syfte, till exempel för att skapa opinion eller legitimera makt.",
+      "en": "None in particular. You may want to explain the word “uses of history” before the tour: someone using history for a purpose, for example to create public opinion or legitimise power.",
+      "de": "Keine besonderen. Erklären Sie vor der Tour am besten den Begriff Geschichtsgebrauch: jemand nutzt Geschichte für einen Zweck, zum Beispiel um Meinung zu bilden oder Macht zu legitimieren.",
+      "es": "Ninguno en especial. Conviene explicar antes del recorrido la expresión uso de la historia: alguien usa la historia con un fin, por ejemplo para crear opinión o legitimar el poder.",
+      "fr": "Aucun en particulier. Expliquez de préférence avant la visite l'expression usage de l'histoire : quelqu'un utilise l'histoire dans un but, par exemple pour créer une opinion ou légitimer le pouvoir."
+    },
+    "teacher": {
+      "sv": "Gör så här: öppna För lärare, välj Starta som lektion och välj Historiebruk under Källkritik. Visa turen med knappen Presentationsläge eller låt eleverna gå igenom den två och två. Turen har 4 steg, från 1911 till 1938. Stanna vid frågan i varje steg och låt eleverna prata i par. Be dem också titta på noten i varje händelse: Mostra Augustea och Kort kurs visar var källorna skiljer sig eller bara en källa anger en uppgift. Ahnenerbe handlar om pseudovetenskap och rasteorier och bygger på sakliga uppgifter utan detaljer om övergreppen; förbered gärna klassen. Svarsriktning: Vittoriano: byggnaden är en tolkning av det antika Roms forum och invigdes på 50-årsjubileet av Italiens enande; enligt VIVE ville kung Viktor Emanuel III stärka Italiens anseende. Ahnenerbe: enligt Wikipedia tolkade många forskare fynd så att de passade teorierna och regimen använde forskningen för att motivera sin politik; ett tecken på att målet styr är att tolkningen alltid blir densamma. Mostra Augustea: utställningen kopplade enligt källorna det romerska förflutna till det fascistiska Italien; vad den lät bli att visa säger turens källor inget om, så låt eleverna resonera. Kort kurs: enligt Brandenberger var boken obligatorisk läsning 1938–1956; vad som händer med historien när alla läser samma version säger källorna bara delvis, så låt eleverna resonera. Samtidighet: fyra exempel från samma tid i olika länder, men samma mönster. Tid: 5 minuter start, 20 minuter tur och 5 minuter exit ticket.",
+      "en": "How to: open Teacher tools, choose Start as a lesson and choose Uses of history under Source criticism. Use the Presentation mode button or let pupils go through the tour in pairs. The tour has 4 steps, from 1911 to 1938. Stop at the question in each step and let pupils talk in pairs. Also ask them to look at the note in each event: the Mostra Augustea and Short Course show where the sources differ or where only one source gives a piece of information. The Ahnenerbe is about pseudoscience and racial theories and relies on factual statements without details about the abuses; you may want to prepare the class. Answer direction: Vittoriano: the building is an interpretation of the ancient Roman forum and was inaugurated on the 50th anniversary of Italian unification; according to VIVE King Victor Emmanuel III wanted to raise Italy's standing. Ahnenerbe: according to Wikipedia many scholars interpreted finds to fit the theories and the regime used the research to justify its policies; one sign that the goal is steering is that the interpretation always comes out the same. Mostra Augustea: according to the sources the exhibition linked the Roman past to Fascist Italy; what it left out is not covered by the tour's sources, so let pupils reason. Short Course: according to Brandenberger the book was compulsory reading in 1938–1956; what happens to history when everyone reads the same version is only partly covered by the sources, so let pupils reason. Simultaneity: four examples from the same period in different countries, but the same pattern. Time: 5 minutes start, 20 minutes tour and 5 minutes exit ticket.",
+      "de": "So geht es: Öffnen Sie Für Lehrkräfte, wählen Sie Als Unterrichtsstunde starten und wählen Sie Geschichtsgebrauch unter Quellenkritik. Nutzen Sie die Schaltfläche Präsentationsmodus oder lassen Sie die Schülerinnen und Schüler die Tour zu zweit durchgehen. Die Tour hat 4 Schritte, von 1911 bis 1938. Halten Sie bei der Frage jedes Schritts an und lassen Sie die Klasse in Paaren sprechen. Lassen Sie sie auch die Notiz zu jedem Ereignis ansehen: Mostra Augustea und Kurzer Lehrgang zeigen, wo die Quellen voneinander abweichen oder nur eine Quelle eine Angabe macht. Das Ahnenerbe handelt von Pseudowissenschaft und Rassentheorien und stützt sich auf sachliche Angaben ohne Einzelheiten zu den Verbrechen; bereiten Sie die Klasse am besten vor. Antwortrichtung: Vittoriano: Das Bauwerk ist eine Deutung des antiken römischen Forums und wurde zum 50. Jahrestag der Einigung Italiens eingeweiht; laut VIVE wollte König Viktor Emanuel III. das Ansehen Italiens stärken. Ahnenerbe: Laut Wikipedia deuteten viele Forscher Funde so, dass sie zu den Theorien passten, und das Regime nutzte die Forschung, um seine Politik zu rechtfertigen; ein Zeichen dafür, dass das Ziel steuert, ist, dass die Deutung immer gleich ausfällt. Mostra Augustea: Laut den Quellen verband die Ausstellung die römische Vergangenheit mit dem faschistischen Italien; was sie wegließ, sagen die Quellen der Tour nicht, lassen Sie die Klasse also überlegen. Kurzer Lehrgang: Laut Brandenberger war das Buch von 1938 bis 1956 Pflichtlektüre; was mit der Geschichte geschieht, wenn alle dieselbe Fassung lesen, sagen die Quellen nur teilweise, lassen Sie die Klasse also überlegen. Gleichzeitigkeit: vier Beispiele aus derselben Zeit in verschiedenen Ländern, aber dasselbe Muster. Zeit: 5 Minuten Einstieg, 20 Minuten Tour und 5 Minuten Exit Ticket.",
+      "es": "Cómo hacerlo: abra Para docentes, elija Iniciar como lección y elija Uso de la historia en Crítica de fuentes. Use el botón Modo presentación o deje que el alumnado recorra el recorrido en parejas. El recorrido tiene 4 pasos, de 1911 a 1938. Deténgase en la pregunta de cada paso y deje que hablen en parejas. Pídales también que miren la nota de cada acontecimiento: la Mostra Augustea y el Curso breve muestran dónde difieren las fuentes o dónde solo una fuente aporta un dato. El Ahnenerbe trata de pseudociencia y teorías raciales y se apoya en datos objetivos sin detalles sobre los abusos; conviene preparar a la clase. Orientación de respuestas: Vittoriano: el edificio es una interpretación del foro de la antigua Roma y se inauguró en el 50.º aniversario de la unificación italiana; según VIVE, el rey Víctor Manuel III quería reforzar el prestigio de Italia. Ahnenerbe: según Wikipedia, muchos estudiosos interpretaron los hallazgos para que encajaran con las teorías y el régimen usó la investigación para justificar su política; una señal de que el objetivo manda es que la interpretación siempre sale igual. Mostra Augustea: según las fuentes, la exposición vinculó el pasado romano con la Italia fascista; lo que dejó fuera no lo dicen las fuentes del recorrido, así que deje que razonen. Curso breve: según Brandenberger el libro fue lectura obligatoria de 1938 a 1956; qué ocurre con la historia cuando todos leen la misma versión solo lo cubren en parte las fuentes, así que deje que razonen. Simultaneidad: cuatro ejemplos de la misma época en distintos países, pero con el mismo patrón. Tiempo: 5 minutos de inicio, 20 de recorrido y 5 de exit ticket.",
+      "fr": "Marche à suivre : ouvrez Pour les enseignants, choisissez Démarrer comme leçon et choisissez Usages de l'histoire sous Esprit critique. Utilisez le bouton Mode présentation ou laissez les élèves parcourir la visite à deux. La visite compte 4 étapes, de 1911 à 1938. Arrêtez-vous à la question de chaque étape et laissez les élèves en parler à deux. Demandez-leur aussi de regarder la note de chaque événement : la Mostra Augustea et le Précis montrent où les sources divergent ou où une seule source donne une information. L'Ahnenerbe traite de pseudoscience et de théories raciales et s'appuie sur des faits sans détails sur les exactions ; préparez de préférence la classe. Pistes de réponse : Vittoriano : l'édifice est une interprétation du forum de la Rome antique et a été inauguré pour le 50e anniversaire de l'unité italienne ; selon VIVE, le roi Victor-Emmanuel III voulait renforcer le prestige de l'Italie. Ahnenerbe : selon Wikipédia, beaucoup de chercheurs interprétaient les découvertes pour qu'elles correspondent aux théories et le régime utilisait la recherche pour justifier sa politique ; un signe que l'objectif commande est que l'interprétation aboutit toujours au même résultat. Mostra Augustea : selon les sources, l'exposition reliait le passé romain à l'Italie fasciste ; ce qu'elle laissait de côté, les sources de la visite ne le disent pas, laissez donc les élèves raisonner. Précis : selon Brandenberger, le livre était de lecture obligatoire de 1938 à 1956 ; ce que devient l'histoire quand tous lisent la même version, les sources ne le disent qu'en partie, laissez donc les élèves raisonner. Simultanéité : quatre exemples de la même époque dans différents pays, mais le même schéma. Durée : 5 minutes de démarrage, 20 minutes de visite et 5 minutes de exit ticket."
+    },
+    "exitTicket": {
+      "sv": "Välj en av turens fyra händelser. Vem använde historia, hur gjorde de det, och vilket syfte hade de enligt turens källor? Skriv också vad som inte går att veta säkert.",
+      "en": "Choose one of the tour's four events. Who used history, how did they do it, and what purpose did they have according to the tour's sources? Also write what cannot be known for certain.",
+      "de": "Wählen Sie eines der vier Ereignisse der Tour. Wer nutzte Geschichte, wie tat er das, und welchen Zweck hatte er laut den Quellen der Tour? Schreiben Sie auch, was sich nicht sicher wissen lässt.",
+      "es": "Elija uno de los cuatro acontecimientos del recorrido. ¿Quién usó la historia, cómo lo hizo y qué fin tenía según las fuentes del recorrido? Escriba también qué no se puede saber con certeza.",
+      "fr": "Choisissez l'un des quatre événements de la visite. Qui a utilisé l'histoire, comment l'a-t-il fait, et dans quel but selon les sources de la visite ? Écrivez aussi ce qu'on ne peut pas savoir avec certitude."
+    },
+    "glossary": [
+      {
+        "term": {
+          "sv": "Vittoriano",
+          "en": "Vittoriano",
+          "de": "Vittoriano",
+          "es": "Vittoriano",
+          "fr": "Vittoriano"
+        },
+        "text": {
+          "sv": "Ett monument i Rom till minne av Italiens förste kung, Viktor Emanuel II. Det kallas också Altare della Patria, ”Fosterlandets altare”.",
+          "en": "A monument in Rome in memory of Italy's first king, Victor Emmanuel II. It is also called the Altare della Patria, “Altar of the Fatherland”.",
+          "de": "Ein Denkmal in Rom zum Gedenken an Italiens ersten König, Viktor Emanuel II. Es heißt auch Altare della Patria, „Altar des Vaterlands“.",
+          "es": "Un monumento en Roma en memoria del primer rey de Italia, Víctor Manuel II. También se llama Altare della Patria, «Altar de la Patria».",
+          "fr": "Un monument à Rome à la mémoire du premier roi d'Italie, Victor-Emmanuel II. On l'appelle aussi Altare della Patria, « Autel de la Patrie »."
+        },
+        "sources": [
+          "wp-en-victor-emmanuel-ii-monument"
+        ]
+      },
+      {
+        "term": {
+          "sv": "Ahnenerbe",
+          "en": "Ahnenerbe",
+          "de": "Ahnenerbe",
+          "es": "Ahnenerbe",
+          "fr": "Ahnenerbe"
+        },
+        "text": {
+          "sv": "Tyska ordet betyder ”arvet efter förfäderna” (engelska Wikipedia: Ancestral Heritage). Organisationen grundades 1935 och knöts till SS.",
+          "en": "The German word means “ancestral heritage” (English Wikipedia: Ancestral Heritage). The organisation was founded in 1935 and tied to the SS.",
+          "de": "Das Wort bedeutet „Erbe der Vorfahren“ (englische Wikipedia: Ancestral Heritage). Die Organisation wurde 1935 gegründet und der SS zugeordnet.",
+          "es": "La palabra alemana significa «herencia de los antepasados» (Wikipedia en inglés: Ancestral Heritage). La organización se fundó en 1935 y quedó vinculada a las SS.",
+          "fr": "Le mot allemand signifie « héritage des ancêtres » (Wikipédia en anglais : Ancestral Heritage). L'organisation a été fondée en 1935 et liée aux SS."
+        },
+        "sources": [
+          "wp-en-ahnenerbe"
+        ]
+      },
+      {
+        "term": {
+          "sv": "Kort kurs",
+          "en": "Short Course",
+          "de": "Kurzer Lehrgang",
+          "es": "Curso breve",
+          "fr": "Précis"
+        },
+        "text": {
+          "sv": "En del av bokens titel. Hela titeln är ”Allunionens kommunistiska partis (bolsjevikernas) historia. Kort kurs”, så ”kort kurs” är inte en kurs i tid utan en kortfattad framställning.",
+          "en": "Part of the book's title. The full title is “History of the All-Union Communist Party (Bolsheviks): Short Course”, so “Short Course” is not a course in time but a short account.",
+          "de": "Teil des Buchtitels. Der volle Titel lautet „Geschichte der Allunionistischen Kommunistischen Partei (Bolschewiki). Kurzer Lehrgang“, „Kurzer Lehrgang“ ist also keine Kursdauer, sondern eine knappe Darstellung.",
+          "es": "Parte del título del libro. El título completo es «Historia del Partido Comunista de toda la Unión (bolcheviques). Curso breve», así que «Curso breve» no es un curso en el tiempo, sino una exposición resumida.",
+          "fr": "Une partie du titre du livre. Le titre complet est « Histoire du Parti communiste de toute l'Union (bolcheviks). Précis », « Précis » n'est donc pas un cours dans le temps mais un exposé abrégé."
+        },
+        "sources": [
+          "wp-short-course-cpsu"
+        ]
+      }
+    ],
+    "sourceDetective": [
+      {
+        "event": "mostra-augustea-1937",
+        "questions": [
+          {
+            "sv": "Noten nämner två källor och olika slutdatum. Vilka är de?",
+            "en": "The note mentions two sources and different closing dates. What are they?",
+            "de": "Die Notiz nennt zwei Quellen und verschiedene Schlussdaten. Welche sind es?",
+            "es": "La nota menciona dos fuentes y fechas de cierre distintas. ¿Cuáles son?",
+            "fr": "La note mentionne deux sources et des dates de clôture différentes. Lesquelles ?"
+          },
+          {
+            "sv": "Vilken uppgift finns bara hos en av källorna, och hur märks det i texten?",
+            "en": "Which piece of information appears in only one of the sources, and how can you tell from the text?",
+            "de": "Welche Angabe steht nur in einer der Quellen, und woran erkennt man das im Text?",
+            "es": "¿Qué dato figura solo en una de las fuentes y cómo se nota en el texto?",
+            "fr": "Quelle information ne figure que dans l'une des sources, et comment le voit-on dans le texte ?"
+          }
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "vittoriano",
+      "at": 1911,
+      "camera": {
+        "lat": 41.8947,
+        "lon": 12.4831,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "Rom 1911: ett monument för ett nytt land",
+        "en": "Rome 1911: a monument for a new country",
+        "de": "Rom 1911: ein Denkmal für ein neues Land",
+        "es": "Roma 1911: un monumento para un país nuevo",
+        "fr": "Rome 1911 : un monument pour un nouveau pays"
+      },
+      "chapter": {
+        "sv": "Ett monument",
+        "en": "A monument",
+        "de": "Ein Denkmal",
+        "es": "Un monumento",
+        "fr": "Un monument"
+      },
+      "question": {
+        "sv": "Varför bygger ett nytt land ett monument som liknar antikens Rom?",
+        "en": "Why does a new country build a monument that resembles ancient Rome?",
+        "de": "Warum baut ein neues Land ein Denkmal, das dem antiken Rom ähnelt?",
+        "es": "¿Por qué un país nuevo construye un monumento que se parece a la Roma antigua?",
+        "fr": "Pourquoi un nouveau pays construit-il un monument qui ressemble à la Rome antique ?"
+      },
+      "text": {
+        "sv": "Den 4 juni 1911 invigdes monumentet Vittoriano i Rom, till minne av Italiens förste kung, Viktor Emanuel II. Det var 50-årsjubileet av Italiens enande. Kung Viktor Emanuel III ville stärka Italiens anseende och bestämde själv datumet. Byggnaden är en nyklassicistisk tolkning av det antika Roms forum. Monumentet var inte färdigt vid invigningen: några skulpturgrupper var ersatta av modeller, och arbetet pågick enligt Wikipedia till 1935.",
+        "en": "On 4 June 1911 the Vittoriano monument was inaugurated in Rome in memory of Italy's first king, Victor Emmanuel II. It was the 50th anniversary of Italian unification. King Victor Emmanuel III wanted to raise Italy's standing and set the date himself. The building is a neoclassical interpretation of the ancient Roman forum. The monument was not finished at the inauguration: some sculpture groups were replaced by models, and according to Wikipedia the work continued until 1935.",
+        "de": "Am 4. Juni 1911 wurde in Rom das Denkmal Vittoriano zum Gedenken an Italiens ersten König, Viktor Emanuel II., eingeweiht. Es war der 50. Jahrestag der Einigung Italiens. König Viktor Emanuel III. wollte das Ansehen Italiens stärken und legte das Datum selbst fest. Das Bauwerk ist eine neoklassizistische Deutung des antiken römischen Forums. Das Denkmal war bei der Einweihung nicht fertig: Einige Skulpturengruppen waren durch Modelle ersetzt, und laut Wikipedia dauerten die Arbeiten bis 1935.",
+        "es": "El 4 de junio de 1911 se inauguró en Roma el monumento del Vittoriano, en memoria del primer rey de Italia, Víctor Manuel II. Era el 50.º aniversario de la unificación italiana. El rey Víctor Manuel III quería reforzar el prestigio de Italia y fijó él mismo la fecha. El edificio es una interpretación neoclásica del foro de la antigua Roma. El monumento no estaba terminado en la inauguración: algunos grupos escultóricos estaban sustituidos por modelos y, según Wikipedia, las obras duraron hasta 1935.",
+        "fr": "Le 4 juin 1911, le monument du Vittoriano a été inauguré à Rome, à la mémoire du premier roi d'Italie, Victor-Emmanuel II. C'était le 50e anniversaire de l'unité italienne. Le roi Victor-Emmanuel III voulait renforcer le prestige de l'Italie et a fixé lui-même la date. L'édifice est une interprétation néoclassique du forum de la Rome antique. Le monument n'était pas terminé à l'inauguration : certains groupes sculptés étaient remplacés par des modèles et, selon Wikipédia, les travaux ont duré jusqu'en 1935."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "vittoriano-invigs-1911",
+      "sources": [
+        "wp-en-victor-emmanuel-ii-monument",
+        "vive-vittoriano-inauguration-1911"
+      ]
+    },
+    {
+      "id": "ahnenerbe",
+      "at": 1935,
+      "camera": {
+        "lat": 52.52,
+        "lon": 13.405,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "Berlin 1935: forskning som ska passa en ideologi",
+        "en": "Berlin 1935: research meant to fit an ideology",
+        "de": "Berlin 1935: Forschung, die zu einer Ideologie passen soll",
+        "es": "Berlín 1935: una investigación hecha para encajar con una ideología",
+        "fr": "Berlin 1935 : une recherche faite pour servir une idéologie"
+      },
+      "chapter": {
+        "sv": "Forskning",
+        "en": "Research",
+        "de": "Forschung",
+        "es": "Investigación",
+        "fr": "Recherche"
+      },
+      "question": {
+        "sv": "Hur kan du se att en tolkning styrs av ett mål i stället för av fynden?",
+        "en": "How can you tell that an interpretation is driven by a goal rather than by the finds?",
+        "de": "Woran können Sie erkennen, dass eine Deutung von einem Ziel statt von den Funden bestimmt wird?",
+        "es": "¿Cómo puede reconocer que una interpretación está guiada por un objetivo y no por los hallazgos?",
+        "fr": "Comment pouvez-vous reconnaître qu'une interprétation est guidée par un objectif plutôt que par les découvertes ?"
+      },
+      "text": {
+        "sv": "Den 1 juli 1935 grundades Ahnenerbe i Berlin, en pseudovetenskaplig organisation knuten till SS. Den skulle med forskning om det förflutna styrka nazisternas rasteorier. Många av forskarna tolkade fynd så att de passade teorierna, och regimen använde resultaten för att motivera sin politik.",
+        "en": "On 1 July 1935 the Ahnenerbe was founded in Berlin, a pseudoscientific organisation tied to the SS. Through research into the past it was meant to support the Nazis' racial theories. Many of its scholars interpreted finds to fit the theories, and the regime used the results to justify its policies.",
+        "de": "Am 1. Juli 1935 wurde in Berlin das Ahnenerbe gegründet, eine pseudowissenschaftliche Organisation im Umfeld der SS. Sie sollte mit Forschung zur Vergangenheit die Rassentheorien der Nationalsozialisten stützen. Viele ihrer Forscher deuteten Funde so, dass sie zu den Theorien passten, und das Regime nutzte die Ergebnisse, um seine Politik zu rechtfertigen.",
+        "es": "El 1 de julio de 1935 se fundó en Berlín el Ahnenerbe, una organización pseudocientífica vinculada a las SS. Con investigaciones sobre el pasado debía apoyar las teorías raciales de los nazis. Muchos de sus estudiosos interpretaron los hallazgos para que encajaran con las teorías, y el régimen usó los resultados para justificar su política.",
+        "fr": "Le 1er juillet 1935, l'Ahnenerbe a été fondé à Berlin, une organisation pseudoscientifique liée aux SS. Par des recherches sur le passé, il devait appuyer les théories raciales des nazis. Beaucoup de ses chercheurs interprétaient les découvertes pour qu'elles correspondent aux théories, et le régime utilisait les résultats pour justifier sa politique."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "ahnenerbe-grundas-1935",
+      "sources": [
+        "wp-en-ahnenerbe",
+        "yad-vashem-ahnenerbe",
+        "dhm-lemo-ahnenerbe"
+      ]
+    },
+    {
+      "id": "mostra-augustea",
+      "at": 1937,
+      "camera": {
+        "lat": 41.89944,
+        "lon": 12.49,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "Rom 1937: en utställning om det romerska",
+        "en": "Rome 1937: an exhibition about Rome's past",
+        "de": "Rom 1937: eine Ausstellung über das antike Rom",
+        "es": "Roma 1937: una exposición sobre la Roma antigua",
+        "fr": "Rome 1937 : une exposition sur la Rome antique"
+      },
+      "chapter": {
+        "sv": "En utställning",
+        "en": "An exhibition",
+        "de": "Eine Ausstellung",
+        "es": "Una exposición",
+        "fr": "Une exposition"
+      },
+      "question": {
+        "sv": "Vad kan en utställning visa, och vad kan den låta bli att visa?",
+        "en": "What can an exhibition show, and what can it leave out?",
+        "de": "Was kann eine Ausstellung zeigen, und was kann sie weglassen?",
+        "es": "¿Qué puede mostrar una exposición y qué puede dejar fuera?",
+        "fr": "Que peut montrer une exposition, et que peut-elle laisser de côté ?"
+      },
+      "text": {
+        "sv": "Åren 1937–1938 visade Mussolinis regering en stor utställning i Rom, Mostra Augustea della Romanità. Den firade tvåtusen år sedan kejsar Augustus föddes och kopplade det romerska förflutna till det fascistiska Italien. Enligt italienska Wikipedia hade den över 700 000 besökare. Den siffran finns bara hos den källan, och källorna är oklara om slutdatumet.",
+        "en": "In 1937–1938 Mussolini's government held a large exhibition in Rome, the Mostra Augustea della Romanità. It marked two thousand years since the birth of Emperor Augustus and linked the Roman past to Fascist Italy. According to Italian Wikipedia it had over 700,000 visitors. That figure appears only in that source, and the sources are unclear about the closing date.",
+        "de": "In den Jahren 1937–1938 zeigte die Regierung Mussolinis in Rom eine große Ausstellung, die Mostra Augustea della Romanità. Sie feierte den 2000. Geburtstag des Kaisers Augustus und verband die römische Vergangenheit mit dem faschistischen Italien. Laut der italienischen Wikipedia hatte sie über 700.000 Besucher. Diese Zahl steht nur in dieser Quelle, und die Quellen sind beim Schlussdatum unklar.",
+        "es": "En 1937–1938 el gobierno de Mussolini presentó en Roma una gran exposición, la Mostra Augustea della Romanità. Conmemoró los dos mil años del nacimiento del emperador Augusto y vinculó el pasado romano con la Italia fascista. Según la Wikipedia en italiano, tuvo más de 700 000 visitantes. Esa cifra solo figura en esa fuente, y las fuentes no están claras sobre la fecha de cierre.",
+        "fr": "En 1937–1938, le gouvernement de Mussolini a présenté à Rome une grande exposition, la Mostra Augustea della Romanità. Elle marquait les deux mille ans de la naissance de l'empereur Auguste et reliait le passé romain à l'Italie fasciste. Selon Wikipédia en italien, elle a reçu plus de 700 000 visiteurs. Ce chiffre ne figure que dans cette source, et les sources sont floues sur la date de clôture."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "mostra-augustea-1937",
+      "sources": [
+        "wp-it-mostra-augustea-della-romanita",
+        "cambridge-marcello-2011-augustan-exhibition",
+        "museo-civilta-romana-mostra-augustea"
+      ]
+    },
+    {
+      "id": "kort-kurs",
+      "at": 1938,
+      "camera": {
+        "lat": 55.75583,
+        "lon": 37.61778,
+        "zoom": 2.0
+      },
+      "title": {
+        "sv": "Moskva 1938: en lärobok som alla ska läsa",
+        "en": "Moscow 1938: a textbook everyone is meant to read",
+        "de": "Moskau 1938: ein Lehrbuch, das alle lesen sollen",
+        "es": "Moscú 1938: un manual que todos deben leer",
+        "fr": "Moscou 1938 : un manuel que tout le monde doit lire"
+      },
+      "chapter": {
+        "sv": "En lärobok",
+        "en": "A textbook",
+        "de": "Ein Lehrbuch",
+        "es": "Un manual",
+        "fr": "Un manuel"
+      },
+      "question": {
+        "sv": "Vad händer med historien när alla förväntas läsa samma version?",
+        "en": "What happens to history when everyone is expected to read the same version?",
+        "de": "Was geschieht mit der Geschichte, wenn alle dieselbe Fassung lesen sollen?",
+        "es": "¿Qué le ocurre a la historia cuando se espera que todos lean la misma versión?",
+        "fr": "Que devient l'histoire quand tout le monde est censé lire la même version ?"
+      },
+      "text": {
+        "sv": "År 1938 gavs läroboken ”Kort kurs” ut i Sovjetunionen, en officiell historia om kommunistpartiet. Stalin lät beställa den och ändrade själv stora delar av texten. Den var obligatorisk läsning och styrde hur Sovjetunionens historia fick framställas.",
+        "en": "In 1938 the textbook the “Short Course”, an official history of the Communist Party, was published in the Soviet Union. Stalin had it commissioned and changed large parts of the text himself. It was compulsory reading and governed how Soviet history could be presented.",
+        "de": "Im Jahr 1938 erschien in der Sowjetunion das Lehrbuch „Kurzer Lehrgang“, eine offizielle Geschichte der Kommunistischen Partei. Stalin ließ es in Auftrag geben und änderte große Teile des Textes selbst. Es war Pflichtlektüre und bestimmte, wie die sowjetische Geschichte dargestellt werden durfte.",
+        "es": "En 1938 se publicó en la Unión Soviética el manual «Curso breve», una historia oficial del Partido Comunista. Stalin lo encargó y cambió él mismo gran parte del texto. Fue lectura obligatoria y determinó cómo se podía presentar la historia soviética.",
+        "fr": "En 1938, le manuel « Précis », une histoire officielle du Parti communiste, a été publié en Union soviétique. Staline l'a commandé et en a lui-même modifié de grandes parties. Il était de lecture obligatoire et fixait la manière dont l'histoire soviétique pouvait être présentée."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "kort-kurs-1938",
+      "sources": [
+        "wp-short-course-cpsu",
+        "yale-stalins-master-narrative",
+        "brandenberger-master-narrative-summary"
+      ]
+    }
+  ]
+}
