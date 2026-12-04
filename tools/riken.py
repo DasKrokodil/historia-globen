@@ -2058,7 +2058,7 @@ GROUPS = {
         ('Sultanate of Jambi', 'sultanatet-jambi', 'Sultanatet Jambi', '#7a9a6a', {'en': 'Jambi Sultanate'}),
     ]),
     'sultanatet-maguindanao': ('Sultanatet Maguindanao', 'Sultanate of Maguindanao', [
-        ('Sultanate of Maguindanao', 'sultanatet-maguindanao', 'Sultanatet Maguindanao', '#a06a8a', {'en': 'Sultanate of Maguindanao'}),
+        ('Sultanate of Maguindanao', 'sultanatet-maguindanao', 'Sultanatet Maguindanao', '#a06a8a', {'en': 'Sultanate of Maguindanao', 'years': (1521, 1608)}),
     ]),
     'thonburi': ('Kungariket Thonburi', 'Thonburi Kingdom', [
         ('Thonburi Kingdom', 'thonburi', 'Kungariket Thonburi', '#6a8aa0', {'en': 'Thonburi Kingdom'}),
