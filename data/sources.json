@@ -6208,6 +6208,7 @@
     {"id": "wd-lawley-river", "title": "Lawley River (Q21888967) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q21888967", "license": "CC0 1.0", "checked": "2026-12-04"},
     {"id": "plos-mendez-2018-valiente", "title": "Late Pleistocene to early Holocene high-quality quartz crystal procurement from the Valiente quarry workshop site (32°S, Chile, South America), PLOS ONE 2018", "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0208062", "license": "CC BY 4.0", "checked": "2026-12-04"},
     {"id": "pmc-mclean-2026-aso", "title": "Evidence that the Aso-3 caldera-forming eruption (southwest Japan) marks the termination of Marine Isotope Stage (MIS) 6, Quaternary Science Reviews 2026 (PMC13328061)", "url": "https://europepmc.org/article/PMC/PMC13328061", "license": "CC BY 4.0", "checked": "2026-12-04"},
-    {"id": "wp-mount-aso", "title": "Mount Aso – Wikipedia", "url": "https://en.wikipedia.org/wiki/Mount_Aso", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
+    {"id": "wp-mount-aso", "title": "Mount Aso – Wikipedia", "url": "https://en.wikipedia.org/wiki/Mount_Aso", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "frontiers-takarada-2020-aso4", "title": "Takarada & Hoshizumi 2020: Distribution and Eruptive Volume of Aso-4 Pyroclastic Density Current and Tephra Fall Deposits, Japan: A M8 Super-Eruption (Frontiers in Earth Science)", "url": "https://www.frontiersin.org/articles/10.3389/feart.2020.00170/full", "license": "CC BY", "checked": "2026-12-04"}
   ]
 }
