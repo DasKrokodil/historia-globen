@@ -2650,12 +2650,12 @@ GROUPS = {
         ('Kakatiya Dynasty', 'kakatiya-dynastin', 'Kakatiya-dynastin', '#9a8a6a', {'en': 'Kakatiya dynasty', 'wikidata': 'Q2086556'}),
     ]),
     # Medeltidens luckor, steg 3 omgång 3 (#645, 2026-12-04): de största luckorna 500–1500 med provår vart 25:e år, som i omgång 1 och 2.
-    # Cliopatrias Wikidata-id är staten för alla tio (Special:EntityData 2026-12-04); Asuka Japan (Q210688) är perioden, som Heian Japan.
+    # Cliopatrias Wikidata-id är staten för alla elva (Special:EntityData 2026-12-04); Asuka Japan (Q210688) och Nara Japan (Q189178) är perioderna, som Heian Japan.
     # Norra Kina 534–589 (Västra och Östra Wei, Norra Qi, Norra Zhou) och Chendynastin i söder saknades helt mellan Norra Wei (till 533),
-    # Liangdynastin (till 560) och Suidynastin (från 587); ingen av de tio överlappar ett rike vi har. Svenska namn är Wikidatas svenska
+    # Liangdynastin (till 560) och Suidynastin (från 587); ingen av de elva överlappar ett rike vi har. Svenska namn är Wikidatas svenska
     # etiketter (de fyra Wei-, Qi- och Zhoudynastierna, Chendynastin och Ashikaga-shogunatet). Kungariket Ganzhou, Kungariket Khotan och Enade
     # Silla saknar svensk etikett och svensk artikel (sitelinks), så namnet är Cliopatrias eller engelska Wikipedias namn med typordet (Kingdom, Unified) översatt, som
-    # Khaldjidynastin; Asukaperiodens Japan är bildat som Heianperiodens Japan (docs/ordlista-oversattning.md 9.9). Ashikaga-shogunatet stannar
+    # Khaldjidynastin; Asukaperiodens och Naraperiodens Japan är bildade som Heianperiodens Japan (docs/ordlista-oversattning.md 9.9). Ashikaga-shogunatet stannar
     # vid 1467: Cliopatrias perioder 1468–1571 är cirka 900–1 100 km². Väntar: Lohara Dynasty (Cliopatrias gräns ligger norr och väster om
     # Kashmirdalen, medan posten Kashmir samtidigt täcker dalen; vilken post som är staten går inte att avgöra ur Cliopatria), Ziyadid dynasty
     # (Wikidata anger inga år, och Cliopatria fortsätter till 1138), Karkota Dynasty (Cliopatria ritar riket 592–625 i dagens norra
@@ -2681,6 +2681,10 @@ GROUPS = {
     ]),
     'asukaperiodens-japan': ('Asukaperiodens Japan', 'Asuka Japan', [
         ('Asuka Japan', 'asukaperiodens-japan', 'Asukaperiodens Japan', '#a05a6a', {'en': 'Asuka Japan', 'wikidata': 'Q210688'}),
+    ]),
+    # Nara Japan (Q189178, perioden) efter historikerns granskning: stänger luckan 710–792 mellan Asuka och Heian
+    'naraperiodens-japan': ('Naraperiodens Japan', 'Nara Japan', [
+        ('Nara Japan', 'naraperiodens-japan', 'Naraperiodens Japan', '#9a6a7a', {'en': 'Nara Japan', 'wikidata': 'Q189178'}),
     ]),
     'ashikaga-shogunatet': ('Ashikaga-shogunatet', 'Ashikaga shogunate', [
         ('Ashikaga Shogunate', 'ashikaga-shogunatet', 'Ashikaga-shogunatet', '#8a5a9a',
@@ -4019,6 +4023,7 @@ OVERRIDES['sumer'] = (0.05, 0.02, 0.02)  # perioden 2100–2001 f.Kr. blev för 
 DECIMALS['sumer'] = 2
 MAKE_VALID.add('grekiska-stadsstater')  # 32 perioder med självskärande ringar efter förenklingen (antiken omgång 2, #646)
 MAKE_VALID.add('staten-zhao')  # två perioder blir ogiltiga vid avrundningen till 0,1 grad (omgång 14, #1331)
+MAKE_VALID.add('norra-qidynastin')  # 555–560: en inre ring med för få punkter efter avrundningen till 0,1 grad (medeltiden omgång 3, #645)
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
 # små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,
 # öst, nord) klipps havet bort efter förenklingen: allt som ligger längre än KUST_MARGINAL grader från land i Natural Earth 1:10m

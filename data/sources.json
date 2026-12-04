@@ -6399,6 +6399,10 @@
     {"id": "wp-asuka-period", "title": "Asuka period – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Asuka_period", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "wp-ashikaga-shogunate", "title": "Ashikaga shogunate – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Ashikaga_shogunate", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "wp-kingdom-of-khotan", "title": "Kingdom of Khotan – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Kingdom_of_Khotan", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
-    {"id": "wp-unified-silla", "title": "Unified Silla – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Unified_Silla", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
+    {"id": "wp-unified-silla", "title": "Unified Silla – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Unified_Silla", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wd-nara-period", "title": "Nara period (Q189178) – Wikidata", "url": "https://www.wikidata.org/wiki/Q189178", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wp-nara-period", "title": "Nara period – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Nara_period", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-kaesong", "title": "Kaesong – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Kaesong", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-sv-khotan", "title": "Khotan – Wikipedia (svenska)", "url": "https://sv.wikipedia.org/wiki/Khotan", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
   ]
 }
