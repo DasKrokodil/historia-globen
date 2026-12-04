@@ -644,7 +644,10 @@ export class Timeline extends EventTarget {
         d.style.left = `${a * 100}%`;
       }
       if (mark.color) d.style.background = mark.color;
-      d.addEventListener('pointerdown', e => e.stopPropagation());
+      // Märkena täcker en stor del av reglagets höjd (tff, tdot och tspan, 4–6 px höga men med tryckyta, och på pekskärm träffar fingret
+      // dem lätt), så ett tryck på dem får inte sluta i ingenting: noten visas och trycket går vidare till reglaget, som hoppar till året
+      // vid fingret och låter en drag fortsätta. Noten visas redan vid trycket, eftersom reglaget fångar pekaren och click då inte når märket.
+      d.addEventListener('pointerdown', () => show(mark));
       d.addEventListener('focus', () => show(mark));
       d.addEventListener('click', e => { e.stopPropagation(); show(mark); });
       (mark.type === 'funfact' ? this.ffEl : this.dotsEl).append(d);
