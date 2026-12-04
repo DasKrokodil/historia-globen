@@ -57337,6 +57337,498 @@
     ],
     "review": "source-checked"
    }
+  },
+  {
+   "id": "liangdynastin",
+   "name": {
+    "sv": "Liangdynastin",
+    "en": "Liang dynasty",
+    "de": "Liang-Dynastie",
+    "es": "Dinastía Liang",
+    "fr": "Dynastie Liang"
+   },
+   "color": "#6a9a8a",
+   "from": 510,
+   "to": 560,
+   "file": "data/empires/liangdynastin.json",
+   "polities": [
+    {
+     "id": "liangdynastin",
+     "name": {
+      "sv": "Liangdynastin",
+      "en": "Liang dynasty",
+      "de": "Liang-Dynastie",
+      "es": "Dinastía Liang",
+      "fr": "Dynastie Liang"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Liangdynastin 510–560, med en yta mellan cirka 1,9 och 2,4 miljoner km². Wikidata anger 502–587 (beskrivningen och engelska Wikipedia säger 502–557), så Cliopatria börjar åtta år senare och slutar 27 år före 587 men tre år efter 557. Enligt engelska Wikipedia föll dynastin 557, när Chen Baxian tog tronen; Xiao Zhuang utropades till Liangkejsare 558 och besegrades 560. Namnet står vid huvudstaden Jiankang, dagens Nanjing.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Liang dynasty for 510–560, with an area between about 1.9 and 2.4 million km². Wikidata gives 502–587 (its description and English Wikipedia say 502–557), so Cliopatria starts eight years later and ends 27 years before 587 but three years after 557. According to English Wikipedia the dynasty fell in 557, when Chen Baxian took the throne; Xiao Zhuang was proclaimed Liang emperor in 558 and defeated in 560. The name is placed at the capital Jiankang, today’s Nanjing.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Liang-Dynastie 510–560, mit einer Fläche zwischen etwa 1,9 und 2,4 Millionen km². Wikidata nennt 502–587 (die Beschreibung und die englische Wikipedia nennen 502–557), Cliopatria beginnt also acht Jahre später und endet 27 Jahre vor 587, aber drei Jahre nach 557. Laut der englischen Wikipedia endete die Dynastie 557, als Chen Baxian den Thron bestieg; Xiao Zhuang wurde 558 zum Liang-Kaiser ausgerufen und 560 besiegt. Der Name steht bei der Hauptstadt Jiankang, dem heutigen Nanjing.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía Liang en 510–560, con una superficie de entre unos 1,9 y 2,4 millones de km². Wikidata indica 502–587 (su descripción y la Wikipedia en inglés dicen 502–557), así que Cliopatria empieza ocho años después y termina 27 años antes de 587, pero tres años después de 557. Según la Wikipedia en inglés, la dinastía cayó en 557, cuando Chen Baxian tomó el trono; Xiao Zhuang fue proclamado emperador Liang en 558 y derrotado en 560. El nombre figura en la capital, Jiankang, la actual Nankín.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie Liang en 510–560, avec une surface comprise entre environ 1,9 et 2,4 millions de km². Wikidata indique 502–587 (sa description et Wikipédia en anglais disent 502–557) ; Cliopatria commence donc huit ans plus tard et s’arrête 27 ans avant 587, mais trois ans après 557. Selon Wikipédia en anglais, la dynastie tomba en 557, lorsque Chen Baxian prit le trône ; Xiao Zhuang fut proclamé empereur Liang en 558 et vaincu en 560. Le nom est placé à la capitale Jiankang, l’actuelle Nankin."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-liang-dynasty",
+     "wp-liang-dynasty",
+     "wp-jiankang"
+    ],
+    "review": "source-checked"
+   },
+   "labelAt": [
+    {
+     "polity": "liangdynastin",
+     "from": 510,
+     "to": 560,
+     "at": [
+      118.78,
+      32.06
+     ],
+     "sources": [
+      "cliopatria",
+      "wp-jiankang"
+     ],
+     "review": "source-checked"
+    }
+   ]
+  },
+  {
+   "id": "hamdaniddynastin",
+   "name": {
+    "sv": "Hamdaniddynastin",
+    "en": "Hamdanid dynasty",
+    "de": "Hamdaniden",
+    "es": "Dinastía hamdánida",
+    "fr": "Hamdanides"
+   },
+   "color": "#9a7a5a",
+   "from": 936,
+   "to": 1004,
+   "file": "data/empires/hamdaniddynastin.json",
+   "polities": [
+    {
+     "id": "hamdaniddynastin",
+     "name": {
+      "sv": "Hamdaniddynastin",
+      "en": "Hamdanid dynasty",
+      "de": "Hamdaniden",
+      "es": "Dinastía hamdánida",
+      "fr": "Hamdanides"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar hamdanidernas rike 936–1004, med en yta mellan cirka 211 000 och 482 000 km². Wikidata anger 890–1004, så Cliopatria börjar 46 år senare. Från 947 når Cliopatrias gräns österut till cirka 49,5° Ö, och 990–1004 omfattar den Mosul; engelska Wikipedia anger Mosul som huvudstad 905–990 och Aleppo 944–1002 och beskriver inte hamdanidiskt styre så långt österut. Åren 980–989 står namnet vid Aleppo. Cliopatria fortsätter under samma namn till 1259, med gränser på upp till cirka 1,1 miljoner km²; kartan stannar vid Wikidatas slutår 1004, och vad Cliopatrias senare perioder avser avgörs inte här.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Hamdanid realm for 936–1004, with an area between about 211,000 and 482,000 km². Wikidata gives 890–1004, so Cliopatria starts 46 years later. From 947 Cliopatria’s border reaches east to about 49.5° E, and in 990–1004 it includes Mosul; English Wikipedia gives Mosul as capital in 905–990 and Aleppo in 944–1002 and does not describe Hamdanid rule that far east. In 980–989 the name is placed at Aleppo. Cliopatria continues under the same name until 1259, with borders of up to about 1.1 million km²; the map stops at Wikidata’s end year 1004, and what Cliopatria’s later periods refer to is not decided here.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich der Hamdaniden 936–1004, mit einer Fläche zwischen etwa 211.000 und 482.000 km². Wikidata nennt 890–1004, Cliopatria beginnt also 46 Jahre später. Ab 947 reicht die Grenze von Cliopatria nach Osten bis etwa 49,5° O, und 990–1004 umfasst sie Mosul; die englische Wikipedia nennt Mosul als Hauptstadt 905–990 und Aleppo 944–1002 und beschreibt keine Herrschaft der Hamdaniden so weit im Osten. In den Jahren 980–989 steht der Name bei Aleppo. Cliopatria führt den Namen bis 1259 weiter, mit Grenzen von bis zu etwa 1,1 Millionen km²; die Karte endet mit dem Endjahr 1004 von Wikidata, und worauf sich die späteren Zeiträume von Cliopatria beziehen, wird hier nicht entschieden.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino hamdánida en 936–1004, con una superficie de entre unos 211 000 y 482 000 km². Wikidata indica 890–1004, así que Cliopatria empieza 46 años después. Desde 947 la frontera de Cliopatria llega al este hasta unos 49,5° E, y en 990–1004 incluye Mosul; la Wikipedia en inglés da Mosul como capital en 905–990 y Alepo en 944–1002, y no describe un dominio hamdánida tan al este. En 980–989 el nombre figura en Alepo. Cliopatria continúa con el mismo nombre hasta 1259, con fronteras de hasta unos 1,1 millones de km²; el mapa se detiene en 1004, el año final según Wikidata, y aquí no se decide a qué se refieren los periodos posteriores de Cliopatria.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume des Hamdanides en 936–1004, avec une surface comprise entre environ 211 000 et 482 000 km². Wikidata indique 890–1004 ; Cliopatria commence donc 46 ans plus tard. À partir de 947, la frontière de Cliopatria s’étend vers l’est jusqu’à environ 49,5° E, et en 990–1004 elle inclut Mossoul ; Wikipédia en anglais donne Mossoul comme capitale en 905–990 et Alep en 944–1002, et ne décrit pas de domination hamdanide aussi loin à l’est. En 980–989, le nom est placé à Alep. Cliopatria continue sous le même nom jusqu’en 1259, avec des frontières atteignant environ 1,1 million de km² ; la carte s’arrête en 1004, l’année de fin selon Wikidata, et ce que désignent les périodes ultérieures de Cliopatria n’est pas tranché ici."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-hamdanid-dynasty",
+     "wp-hamdanid-dynasty",
+     "wp-mosul",
+     "wp-aleppo"
+    ],
+    "review": "source-checked"
+   },
+   "labelAt": [
+    {
+     "polity": "hamdaniddynastin",
+     "from": 980,
+     "to": 989,
+     "at": [
+      37.16,
+      36.2
+     ],
+     "sources": [
+      "cliopatria",
+      "wp-aleppo"
+     ],
+     "review": "source-checked"
+    }
+   ]
+  },
+  {
+   "id": "shanstaterna",
+   "name": {
+    "sv": "Shanstaterna",
+    "en": "Shan States",
+    "de": "Shan-Staaten",
+    "es": "Estados Shan",
+    "fr": "États Shan"
+   },
+   "color": "#8a9a5a",
+   "from": 1294,
+   "to": 1563,
+   "file": "data/empires/shanstaterna.json",
+   "polities": [
+    {
+     "id": "shanstaterna",
+     "name": {
+      "sv": "Shanstaterna",
+      "en": "Shan States",
+      "de": "Shan-Staaten",
+      "es": "Estados Shan",
+      "fr": "États Shan"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Shanstaterna var flera små kungadömen, som Cliopatria ritar som ett område; det omfattar inte Hsipaw och Taunggyi, utom Hsipaw 1529–1555. Kartan visar dem 1294–1563, med en yta mellan cirka 274 000 och 388 000 km². Wikidata anger 1215–1563, men Wikidatas egen beskrivning säger cirka 1215 till cirka 1959. Enligt engelska Wikipedia erövrade Toungoo staterna 1556–1557, men furstarna behöll ett stort självstyre, och staterna införlivades helt med Burma först 1959. Cliopatria slutar 1563 som Wikidata, så slutåret är inte bekräftat av en oberoende källa. Startåret 1294 har inget stöd i engelska Wikipedia, där den första stora shanstaten grundades 1215 enligt taikrönikorna.",
+     "en": "The border is Cliopatria’s estimate. The Shan States were several minor kingdoms, which Cliopatria draws as one area; it does not include Hsipaw and Taunggyi, except Hsipaw in 1529–1555. The map shows them for 1294–1563, with an area between about 274,000 and 388,000 km². Wikidata gives 1215–1563, but Wikidata’s own description says c. 1215 to c. 1959. According to English Wikipedia, Toungoo conquered the states in 1556–1557, but the rulers kept a large degree of autonomy, and the states were fully annexed into Burma only in 1959. Cliopatria ends in 1563 like Wikidata, so the end year is not confirmed by an independent source. The start year 1294 has no support in English Wikipedia, where the first major Shan state was founded in 1215 according to the Tai chronicles.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Shan-Staaten waren mehrere kleine Königreiche, die Cliopatria als ein Gebiet zeichnet; es umfasst Hsipaw und Taunggyi nicht, außer Hsipaw 1529–1555. Die Karte zeigt sie 1294–1563, mit einer Fläche zwischen etwa 274.000 und 388.000 km². Wikidata nennt 1215–1563, die eigene Beschreibung von Wikidata aber etwa 1215 bis etwa 1959. Laut der englischen Wikipedia eroberte Toungoo die Staaten 1556–1557, die Fürsten behielten aber weitgehende Selbstverwaltung, und erst 1959 wurden die Staaten ganz in Birma eingegliedert. Cliopatria endet wie Wikidata 1563, das Endjahr ist also nicht durch eine unabhängige Quelle bestätigt. Für das Anfangsjahr 1294 gibt es in der englischen Wikipedia keinen Beleg; dort wurde der erste große Shan-Staat laut den Tai-Chroniken 1215 gegründet.",
+     "es": "La frontera es una estimación de Cliopatria. Los Estados Shan eran varios reinos menores, que Cliopatria dibuja como una sola zona; no incluye Hsipaw ni Taunggyi, salvo Hsipaw en 1529–1555. El mapa los muestra en 1294–1563, con una superficie de entre unos 274 000 y 388 000 km². Wikidata indica 1215–1563, pero su propia descripción dice de hacia 1215 a hacia 1959. Según la Wikipedia en inglés, Toungoo conquistó los estados en 1556–1557, pero los gobernantes conservaron una gran autonomía, y los estados no se anexionaron por completo a Birmania hasta 1959. Cliopatria termina en 1563 como Wikidata, así que el año final no está confirmado por una fuente independiente. El año inicial 1294 no tiene respaldo en la Wikipedia en inglés, donde el primer gran estado shan se fundó en 1215 según las crónicas tai.",
+     "fr": "La frontière est une estimation de Cliopatria. Les États Shan étaient plusieurs petits royaumes, que Cliopatria dessine comme une seule zone ; elle n’inclut ni Hsipaw ni Taunggyi, sauf Hsipaw en 1529–1555. La carte les montre en 1294–1563, avec une surface comprise entre environ 274 000 et 388 000 km². Wikidata indique 1215–1563, mais sa propre description dit vers 1215 à vers 1959. Selon Wikipédia en anglais, Toungoo conquit les États en 1556–1557, mais les princes conservèrent une large autonomie, et les États ne furent entièrement annexés à la Birmanie qu’en 1959. Cliopatria s’arrête en 1563 comme Wikidata ; l’année de fin n’est donc pas confirmée par une source indépendante. L’année de début 1294 n’est pas appuyée par Wikipédia en anglais, où le premier grand État shan fut fondé en 1215 selon les chroniques taï."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-shan-states",
+     "wp-shan-states",
+     "wp-hsipaw",
+     "wp-taunggyi"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "ostra-gangadynastin",
+   "name": {
+    "sv": "Östra Gangadynastin",
+    "en": "Eastern Ganga dynasty",
+    "de": "Östliche Ganga-Dynastie",
+    "es": "Dinastía Ganga Oriental",
+    "fr": "Dynastie Ganga orientale"
+   },
+   "color": "#b07a5a",
+   "from": 1056,
+   "to": 1351,
+   "file": "data/empires/ostra-gangadynastin.json",
+   "polities": [
+    {
+     "id": "ostra-gangadynastin",
+     "name": {
+      "sv": "Östra Gangadynastin",
+      "en": "Eastern Ganga dynasty",
+      "de": "Östliche Ganga-Dynastie",
+      "es": "Dinastía Ganga Oriental",
+      "fr": "Dynastie Ganga orientale"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Östra Gangadynastins rike 1056–1351, med en yta mellan cirka 151 000 och 206 000 km². Wikidata anger 1078–1434, så Cliopatria börjar 22 år tidigare och slutar 83 år tidigare. 1260–1351 ligger Puri strax utanför Cliopatrias gräns. Enligt engelska Wikipedia regerade dynastins siste härskare till 1434, men kartan visar inget rike i Odisha 1352–1434.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Eastern Ganga realm for 1056–1351, with an area between about 151,000 and 206,000 km². Wikidata gives 1078–1434, so Cliopatria starts 22 years earlier and ends 83 years earlier. In 1260–1351 Puri lies just outside Cliopatria’s border. According to English Wikipedia the dynasty’s last ruler reigned until 1434, but the map shows no realm in Odisha in 1352–1434.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich der Östlichen Ganga-Dynastie 1056–1351, mit einer Fläche zwischen etwa 151.000 und 206.000 km². Wikidata nennt 1078–1434, Cliopatria beginnt also 22 Jahre früher und endet 83 Jahre früher. 1260–1351 liegt Puri knapp außerhalb der Grenze von Cliopatria. Laut der englischen Wikipedia regierte der letzte Herrscher der Dynastie bis 1434, die Karte zeigt aber 1352–1434 kein Reich in Odisha.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino de la dinastía Ganga Oriental en 1056–1351, con una superficie de entre unos 151 000 y 206 000 km². Wikidata indica 1078–1434, así que Cliopatria empieza 22 años antes y termina 83 años antes. En 1260–1351 Puri queda justo fuera de la frontera de Cliopatria. Según la Wikipedia en inglés, el último gobernante de la dinastía reinó hasta 1434, pero el mapa no muestra ningún reino en Odisha en 1352–1434.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume de la dynastie Ganga orientale en 1056–1351, avec une surface comprise entre environ 151 000 et 206 000 km². Wikidata indique 1078–1434 ; Cliopatria commence donc 22 ans plus tôt et s’arrête 83 ans plus tôt. En 1260–1351, Puri se trouve juste en dehors de la frontière de Cliopatria. Selon Wikipédia en anglais, le dernier souverain de la dynastie régna jusqu’en 1434, mais la carte ne montre aucun royaume en Odisha en 1352–1434."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-eastern-ganga-dynasty",
+     "wp-eastern-ganga-dynasty",
+     "wp-puri-city"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "maitrakadynastin",
+   "name": {
+    "sv": "Maitrakadynastin",
+    "en": "Maitraka dynasty",
+    "de": "Maitraka-Dynastie",
+    "es": "Dinastía Maitraka",
+    "fr": "Dynastie Maitraka"
+   },
+   "color": "#7a6aa0",
+   "from": 476,
+   "to": 731,
+   "file": "data/empires/maitrakadynastin.json",
+   "polities": [
+    {
+     "id": "maitrakadynastin",
+     "name": {
+      "sv": "Maitrakadynastin",
+      "en": "Maitraka dynasty",
+      "de": "Maitraka-Dynastie",
+      "es": "Dinastía Maitraka",
+      "fr": "Dynastie Maitraka"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Maitrakadynastins rike 476–731, med en yta mellan cirka 145 000 och 304 000 km². 656–731 når Cliopatrias gräns norrut till cirka 27° N, med Ajmer, och ytan fördubblas; den utbredningen är Cliopatrias uppskattning, som engelska Wikipedia inte beskriver. Wikidata anger cirka 475 till 767 och engelska Wikipedia cirka 475–776 (brödtexten säger att dynastin tog slut senast 783), så Cliopatria börjar ett år senare och slutar 36 respektive 45 år tidigare; slutåret är osäkert i källorna.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Maitraka realm for 476–731, with an area between about 145,000 and 304,000 km². In 656–731 Cliopatria’s border reaches north to about 27° N, including Ajmer, and the area doubles; that extent is Cliopatria’s estimate, which English Wikipedia does not describe. Wikidata gives c. 475 to 767 and English Wikipedia c. 475–776 (its text says the dynasty ended by 783), so Cliopatria starts one year later and ends 36 and 45 years earlier respectively; the end year is uncertain in the sources.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich der Maitraka-Dynastie 476–731, mit einer Fläche zwischen etwa 145.000 und 304.000 km². 656–731 reicht die Grenze von Cliopatria nach Norden bis etwa 27° N, mit Ajmer, und die Fläche verdoppelt sich; diese Ausdehnung ist eine Schätzung von Cliopatria, die die englische Wikipedia nicht beschreibt. Wikidata nennt etwa 475 bis 767 und die englische Wikipedia etwa 475–776 (laut dem Text endete die Dynastie spätestens 783), Cliopatria beginnt also ein Jahr später und endet 36 bzw. 45 Jahre früher; das Endjahr ist in den Quellen unsicher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino Maitraka en 476–731, con una superficie de entre unos 145 000 y 304 000 km². En 656–731 la frontera de Cliopatria llega al norte hasta unos 27° N, con Ajmer, y la superficie se duplica; esa extensión es una estimación de Cliopatria que la Wikipedia en inglés no describe. Wikidata indica de hacia 475 a 767 y la Wikipedia en inglés hacia 475–776 (su texto dice que la dinastía terminó a más tardar en 783), así que Cliopatria empieza un año después y termina 36 y 45 años antes, respectivamente; el año final es incierto en las fuentes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume des Maitraka en 476–731, avec une surface comprise entre environ 145 000 et 304 000 km². En 656–731, la frontière de Cliopatria s’étend vers le nord jusqu’à environ 27° N, avec Ajmer, et la surface double ; cette extension est une estimation de Cliopatria que Wikipédia en anglais ne décrit pas. Wikidata indique de vers 475 à 767 et Wikipédia en anglais vers 475–776 (son texte dit que la dynastie prit fin au plus tard en 783) ; Cliopatria commence donc un an plus tard et s’arrête respectivement 36 et 45 ans plus tôt ; l’année de fin est incertaine dans les sources."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-maitraka-dynasty",
+     "wp-maitraka-dynasty",
+     "wp-ajmer"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "bengalsultanatet",
+   "name": {
+    "sv": "Bengalsultanatet",
+    "en": "Sultanate of Bengal",
+    "de": "Sultanat von Bengalen",
+    "es": "Sultanato de Bengala",
+    "fr": "Sultanat du Bengale"
+   },
+   "color": "#4a8a6a",
+   "from": 1344,
+   "to": 1533,
+   "file": "data/empires/bengalsultanatet.json",
+   "polities": [
+    {
+     "id": "bengalsultanatet",
+     "name": {
+      "sv": "Bengalsultanatet",
+      "en": "Sultanate of Bengal",
+      "de": "Sultanat von Bengalen",
+      "es": "Sultanato de Bengala",
+      "fr": "Sultanat du Bengale"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Bengalsultanatet 1344–1533. Åren 1344–1351 är Cliopatrias gräns bara cirka 5 000 km², därefter mellan cirka 306 000 och 361 000 km². 1512–1533 når gränsen längs kusten söderut till cirka 19,6° N, med Puri; engelska Wikipedia tar upp Orissa bland sultanatets vasallstater. Wikidata anger 1352–1576, så Cliopatria börjar åtta år tidigare och slutar 43 år tidigare. Engelska Wikipedia anger 1352–1539 och 1554–1576, med Surrikets mellanspel däremellan, och Husain Shahi-ätten regerade till 1538, fem år efter Cliopatrias slutår; kartan visar inte sultanatet 1534–1576.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Sultanate of Bengal for 1344–1533. In 1344–1351 Cliopatria’s border covers only about 5,000 km², and after that between about 306,000 and 361,000 km². In 1512–1533 the border reaches south along the coast to about 19.6° N, including Puri; English Wikipedia lists Orissa among the sultanate’s vassal states. Wikidata gives 1352–1576, so Cliopatria starts eight years earlier and ends 43 years earlier. English Wikipedia gives 1352–1539 and 1554–1576, with the Sur interregnum in between, and the Hussain Shahi dynasty ruled until 1538, five years after Cliopatria’s end year; the map does not show the sultanate in 1534–1576.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Sultanat von Bengalen 1344–1533. In den Jahren 1344–1351 umfasst die Grenze von Cliopatria nur etwa 5.000 km², danach zwischen etwa 306.000 und 361.000 km². 1512–1533 reicht die Grenze entlang der Küste nach Süden bis etwa 19,6° N, mit Puri; die englische Wikipedia führt Orissa unter den Vasallenstaaten des Sultanats. Wikidata nennt 1352–1576, Cliopatria beginnt also acht Jahre früher und endet 43 Jahre früher. Die englische Wikipedia nennt 1352–1539 und 1554–1576, mit dem Zwischenspiel des Sur-Reichs dazwischen, und die Hussain-Shahi-Dynastie regierte bis 1538, fünf Jahre nach dem Endjahr von Cliopatria; die Karte zeigt das Sultanat 1534–1576 nicht.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el Sultanato de Bengala en 1344–1533. En 1344–1351 la frontera de Cliopatria abarca solo unos 5000 km², y después entre unos 306 000 y 361 000 km². En 1512–1533 la frontera llega hacia el sur por la costa hasta unos 19,6° N, con Puri; la Wikipedia en inglés incluye Orissa entre los estados vasallos del sultanato. Wikidata indica 1352–1576, así que Cliopatria empieza ocho años antes y termina 43 años antes. La Wikipedia en inglés indica 1352–1539 y 1554–1576, con el interregno del Imperio Sur entre medias, y la dinastía Hussain Shahi gobernó hasta 1538, cinco años después del año final de Cliopatria; el mapa no muestra el sultanato en 1534–1576.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le Sultanat du Bengale en 1344–1533. En 1344–1351, la frontière de Cliopatria ne couvre qu’environ 5 000 km², puis entre environ 306 000 et 361 000 km². En 1512–1533, la frontière s’étend vers le sud le long de la côte jusqu’à environ 19,6° N, avec Puri ; Wikipédia en anglais range l’Orissa parmi les États vassaux du sultanat. Wikidata indique 1352–1576 ; Cliopatria commence donc huit ans plus tôt et s’arrête 43 ans plus tôt. Wikipédia en anglais indique 1352–1539 et 1554–1576, avec l’interrègne de l’Empire Sur entre les deux, et la dynastie Hussain Shahi régna jusqu’en 1538, cinq ans après l’année de fin de Cliopatria ; la carte ne montre pas le sultanat en 1534–1576."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-sultanate-of-bengal",
+     "wp-bengal-sultanate",
+     "wp-puri-city"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "chenla",
+   "name": {
+    "sv": "Chenla",
+    "en": "Chenla",
+    "de": "Chenla",
+    "es": "Reino de Chenla",
+    "fr": "Chenla"
+   },
+   "color": "#a08a4a",
+   "from": 555,
+   "to": 717,
+   "file": "data/empires/chenla.json",
+   "polities": [
+    {
+     "id": "chenla",
+     "name": {
+      "sv": "Chenla",
+      "en": "Chenla",
+      "de": "Chenla",
+      "es": "Reino de Chenla",
+      "fr": "Chenla"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Chenla 555–717, med en yta mellan cirka 184 000 och 427 000 km². Wikidata anger 550–706, så Cliopatria börjar fem år senare och slutar elva år senare. Enligt engelska Wikipedia är forskarna oense om Chenla var ett enat folk under en härskare, och Michael Vickery menar att det fram till 802 fanns flera mindre stater i stället för en stor. Sambor Prei Kuk (Isanapura), som Wikipedia kallar en viktig chenlabosättning och möjlig huvudstad, ligger i Funan 555–627 och utanför alla riken 628–640 på kartan. Cliopatria har också posterna Land Chenla (cirka 184 000 km²) och Water Chenla, båda 718–805 och med samma Wikidata-id; de visas inte här.",
+     "en": "The border is Cliopatria’s estimate. The map shows Chenla for 555–717, with an area between about 184,000 and 427,000 km². Wikidata gives 550–706, so Cliopatria starts five years later and ends eleven years later. According to English Wikipedia, scholars disagree on whether Chenla was a unified people under a single ruler, and Michael Vickery holds that until 802 there were several smaller states rather than one great one. Sambor Prei Kuk (Isanapura), which Wikipedia calls a major Chenla settlement and possible capital, lies in Funan in 555–627 and outside any realm in 628–640 on the map. Cliopatria also has the entries Land Chenla (about 184,000 km²) and Water Chenla, both for 718–805 and with the same Wikidata ID; they are not shown here.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Chenla 555–717, mit einer Fläche zwischen etwa 184.000 und 427.000 km². Wikidata nennt 550–706, Cliopatria beginnt also fünf Jahre später und endet elf Jahre später. Laut der englischen Wikipedia ist die Forschung uneins, ob Chenla ein geeintes Volk unter einem Herrscher war, und Michael Vickery meint, dass es bis 802 mehrere kleinere Staaten statt eines großen gab. Sambor Prei Kuk (Isanapura), laut Wikipedia eine wichtige Siedlung Chenlas und möglicherweise die Hauptstadt, liegt auf der Karte 555–627 in Funan und 628–640 außerhalb jedes Reichs. Cliopatria hat außerdem die Einträge Land Chenla (etwa 184.000 km²) und Water Chenla, beide für 718–805 und mit derselben Wikidata-ID; sie werden hier nicht gezeigt.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Chenla en 555–717, con una superficie de entre unos 184 000 y 427 000 km². Wikidata indica 550–706, así que Cliopatria empieza cinco años después y termina once años después. Según la Wikipedia en inglés, los especialistas no se ponen de acuerdo sobre si Chenla era un pueblo unificado bajo un solo gobernante, y Michael Vickery sostiene que hasta 802 hubo varios estados menores en lugar de uno grande. Sambor Prei Kuk (Isanapura), que Wikipedia llama un asentamiento importante de Chenla y posible capital, queda en Funán en 555–627 y fuera de todo reino en 628–640 en el mapa. Cliopatria tiene además las entradas Land Chenla (unos 184 000 km²) y Water Chenla, ambas para 718–805 y con el mismo identificador de Wikidata; aquí no se muestran.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre Chenla en 555–717, avec une surface comprise entre environ 184 000 et 427 000 km². Wikidata indique 550–706 ; Cliopatria commence donc cinq ans plus tard et s’arrête onze ans plus tard. Selon Wikipédia en anglais, les chercheurs ne s’accordent pas sur la question de savoir si Chenla était un peuple unifié sous un seul souverain, et Michael Vickery estime que jusqu’en 802 il existait plusieurs petits États plutôt qu’un grand. Sambor Prei Kuk (Isanapura), que Wikipédia décrit comme un établissement important de Chenla et une capitale possible, se trouve dans le Fou-nan en 555–627 et hors de tout royaume en 628–640 sur la carte. Cliopatria a aussi les entrées Land Chenla (environ 184 000 km²) et Water Chenla, toutes deux pour 718–805 et avec le même identifiant Wikidata ; elles ne sont pas montrées ici."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-chenla",
+     "wp-chenla",
+     "wp-sambor-prei-kuk"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "senadynastin",
+   "name": {
+    "sv": "Senadynastin",
+    "en": "Sena dynasty",
+    "de": "Sena-Dynastie",
+    "es": "Dinastía Sena",
+    "fr": "Dynastie Sena"
+   },
+   "color": "#a06a7a",
+   "from": 1072,
+   "to": 1235,
+   "file": "data/empires/senadynastin.json",
+   "polities": [
+    {
+     "id": "senadynastin",
+     "name": {
+      "sv": "Senadynastin",
+      "en": "Sena dynasty",
+      "de": "Sena-Dynastie",
+      "es": "Dinastía Sena",
+      "fr": "Dynastie Sena"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Senadynastins rike 1072–1235, med en yta mellan cirka 254 000 och 257 000 km². Wikidata anger inga årtal. Engelska Wikipedia anger 1070–1230, så Cliopatria börjar två år senare och slutar fem år senare. Gaur och Nabadwip ligger inom Cliopatrias gräns till 1235, men enligt engelska Wikipedia erövrade Bakhtiyar Khalji Bengalen 1205 och segrade vid senadynastins huvudstad Nabadwip.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Sena realm for 1072–1235, with an area between about 254,000 and 257,000 km². Wikidata gives no years. English Wikipedia gives 1070–1230, so Cliopatria starts two years later and ends five years later. Gaur and Nabadwip lie within Cliopatria’s border until 1235, but according to English Wikipedia Bakhtiyar Khalji conquered Bengal in 1205 and won at the Sena capital Nabadwip.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich der Sena-Dynastie 1072–1235, mit einer Fläche zwischen etwa 254.000 und 257.000 km². Wikidata nennt keine Jahre. Die englische Wikipedia nennt 1070–1230, Cliopatria beginnt also zwei Jahre später und endet fünf Jahre später. Gaur und Nabadwip liegen bis 1235 innerhalb der Grenze von Cliopatria, laut der englischen Wikipedia eroberte Bakhtiyar Khalji Bengalen aber 1205 und siegte bei der Sena-Hauptstadt Nabadwip.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino Sena en 1072–1235, con una superficie de entre unos 254 000 y 257 000 km². Wikidata no indica años. La Wikipedia en inglés indica 1070–1230, así que Cliopatria empieza dos años después y termina cinco años después. Gaur y Nabadwip quedan dentro de la frontera de Cliopatria hasta 1235, pero según la Wikipedia en inglés Bakhtiyar Khalji conquistó Bengala en 1205 y venció en Nabadwip, la capital Sena.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume des Sena en 1072–1235, avec une surface comprise entre environ 254 000 et 257 000 km². Wikidata n’indique aucune année. Wikipédia en anglais indique 1070–1230 ; Cliopatria commence donc deux ans plus tard et s’arrête cinq ans plus tard. Gaur et Nabadwip se trouvent à l’intérieur de la frontière de Cliopatria jusqu’en 1235, mais selon Wikipédia en anglais, Bakhtiyar Khalji conquit le Bengale en 1205 et l’emporta à Nabadwip, la capitale des Sena."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-sena-dynasty",
+     "wp-sena-dynasty",
+     "wp-gauda-city",
+     "wp-nabadwip"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sundariket",
+   "name": {
+    "sv": "Sundariket",
+    "en": "Sunda Kingdom",
+    "de": "Königreich Sunda",
+    "es": "Reino de la Sonda",
+    "fr": "Royaume de Sunda"
+   },
+   "color": "#5a9aa0",
+   "from": 674,
+   "to": 1578,
+   "file": "data/empires/sundariket.json",
+   "polities": [
+    {
+     "id": "sundariket",
+     "name": {
+      "sv": "Sundariket",
+      "en": "Sunda Kingdom",
+      "de": "Königreich Sunda",
+      "es": "Reino de la Sonda",
+      "fr": "Royaume de Sunda"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Sundariket 674–1578, med en yta som växlar mellan cirka 22 000 och 121 000 km². Wikidata anger 669–1579, så Cliopatria börjar fem år senare och slutar ett år tidigare; engelska Wikipedia anger 932–1579. 732–740 når Cliopatrias gräns österut till cirka 113° Ö på östra Java, medan engelska Wikipedia efter handskriften Bujangga Manik sätter rikets östgräns vid floderna Pemali (vid Brebes) och Serayu på Mellersta Java.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Sunda Kingdom for 674–1578, with an area that varies between about 22,000 and 121,000 km². Wikidata gives 669–1579, so Cliopatria starts five years later and ends one year earlier; English Wikipedia gives 932–1579. In 732–740 Cliopatria’s border reaches east to about 113° E in eastern Java, while English Wikipedia, following the Bujangga Manik manuscript, places the kingdom’s eastern border at the Pemali River (near Brebes) and the Serayu River in Central Java.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich Sunda 674–1578, mit einer Fläche, die zwischen etwa 22.000 und 121.000 km² wechselt. Wikidata nennt 669–1579, Cliopatria beginnt also fünf Jahre später und endet ein Jahr früher; die englische Wikipedia nennt 932–1579. 732–740 reicht die Grenze von Cliopatria nach Osten bis etwa 113° O im Osten Javas, während die englische Wikipedia nach der Handschrift Bujangga Manik die Ostgrenze des Reichs an die Flüsse Pemali (bei Brebes) und Serayu in Zentraljava legt.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el Reino de la Sonda en 674–1578, con una superficie que varía entre unos 22 000 y 121 000 km². Wikidata indica 669–1579, así que Cliopatria empieza cinco años después y termina un año antes; la Wikipedia en inglés indica 932–1579. En 732–740 la frontera de Cliopatria llega al este hasta unos 113° E, en el este de Java, mientras que la Wikipedia en inglés, siguiendo el manuscrito Bujangga Manik, sitúa la frontera oriental del reino en los ríos Pemali (cerca de Brebes) y Serayu, en Java Central.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume de Sunda en 674–1578, avec une surface qui varie entre environ 22 000 et 121 000 km². Wikidata indique 669–1579 ; Cliopatria commence donc cinq ans plus tard et s’arrête un an plus tôt ; Wikipédia en anglais indique 932–1579. En 732–740, la frontière de Cliopatria s’étend vers l’est jusqu’à environ 113° E, dans l’est de Java, tandis que Wikipédia en anglais, d’après le manuscrit Bujangga Manik, place la frontière orientale du royaume aux rivières Pemali (près de Brebes) et Serayu, à Java central."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-sunda-kingdom",
+     "wp-sunda-kingdom"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kakatiya-dynastin",
+   "name": {
+    "sv": "Kakatiya-dynastin",
+    "en": "Kakatiya dynasty",
+    "de": "Kakatiya-Dynastie",
+    "es": "Dinastía Kakatiya",
+    "fr": "Dynastie Kâkâtiya"
+   },
+   "color": "#9a8a6a",
+   "from": 1177,
+   "to": 1325,
+   "file": "data/empires/kakatiya-dynastin.json",
+   "polities": [
+    {
+     "id": "kakatiya-dynastin",
+     "name": {
+      "sv": "Kakatiya-dynastin",
+      "en": "Kakatiya dynasty",
+      "de": "Kakatiya-Dynastie",
+      "es": "Dinastía Kakatiya",
+      "fr": "Dynastie Kâkâtiya"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Kakatiya-dynastins rike 1177–1325, med en yta mellan cirka 255 000 och 298 000 km². Wikidata anger 1163–1323, så Cliopatria börjar 14 år senare och slutar två år senare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the Kakatiya realm for 1177–1325, with an area between about 255,000 and 298,000 km². Wikidata gives 1163–1323, so Cliopatria starts 14 years later and ends two years later.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich der Kakatiya-Dynastie 1177–1325, mit einer Fläche zwischen etwa 255.000 und 298.000 km². Wikidata nennt 1163–1323, Cliopatria beginnt also 14 Jahre später und endet zwei Jahre später.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino Kakatiya en 1177–1325, con una superficie de entre unos 255 000 y 298 000 km². Wikidata indica 1163–1323, así que Cliopatria empieza 14 años después y termina dos años después.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume des Kakatiya en 1177–1325, avec une surface comprise entre environ 255 000 et 298 000 km². Wikidata indique 1163–1323 ; Cliopatria commence donc 14 ans plus tard et s’arrête deux ans plus tard."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kakatiya-dynasty"
+    ],
+    "review": "source-checked"
+   }
   }
  ]
 }
