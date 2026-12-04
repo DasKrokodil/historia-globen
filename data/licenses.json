@@ -1998,6 +1998,7 @@
         "wp-en-grande-seca",
         "wp-en-great-famine-1876-1878",
         "wp-en-gujin-tushu-jicheng",
+        "wp-en-hermannsdenkmal",
         "wp-en-irish-famine-1740",
         "wp-en-kabuki",
         "wp-en-kaitai-shinsho",
@@ -5607,7 +5608,9 @@
       "license": "Länkad som källa; texten kopieras inte",
       "sourceIds": [
         "brandenberger-master-narrative-summary",
+        "dhm-bandel-hermannsdenkmal",
         "dhm-lemo-ahnenerbe",
+        "ingenieur-hermannsdenkmal-baugeschichte",
         "museo-civilta-romana-mostra-augustea",
         "vive-vittoriano-inauguration-1911",
         "yad-vashem-ahnenerbe",
