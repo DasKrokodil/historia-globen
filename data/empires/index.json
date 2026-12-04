@@ -52980,6 +52980,317 @@
    }
   },
   {
+   "id": "sumer",
+   "name": {
+    "sv": "Sumer",
+    "en": "Sumer",
+    "de": "Sumer",
+    "es": "Sumer",
+    "fr": "Sumer"
+   },
+   "color": "#c0a050",
+   "from": -3399,
+   "to": -1760,
+   "file": "data/empires/sumer.json",
+   "polities": [
+    {
+     "id": "sumer",
+     "name": {
+      "sv": "Sumer",
+      "en": "Sumer",
+      "de": "Sumer",
+      "es": "Sumer",
+      "fr": "Sumer"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är forskarnas modellerade utbredning, inte en känd statsgräns. Cliopatrias eget Wikidata-id för posten (Q2345840) gäller Sumers historia och inte civilisationen; här används Wikipedias post för Sumer, och posten heter i Cliopatria Sumerian City-States. Wikidata för posten som arkeologisk kultur och antik civilisation, inte som stat. Kartan visar Sumer 3400–1761 f.Kr., med en yta mellan cirka 8000 och 107 000 km². Glapp 2250–2101 f.Kr.: där har Cliopatria ingen polygon. Wikidata anger 5500–1900 f.Kr., så Cliopatria börjar 2100 år senare och slutar 139 år senare.",
+     "en": "The border is the researchers’ modelled extent, not a known state border. Cliopatria’s own Wikidata ID for this entry (Q2345840) is for the history of Sumer, not for the civilisation; the entry for Sumer is used here, and the entry is named Sumerian City-States in Cliopatria. Wikidata lists the entry as an archaeological culture and an ancient civilisation, not as a state. The map shows Sumer for 3400–1761 BC, with an area between about 8,000 and 107,000 km². There is a gap in 2250–2101 BC, where Cliopatria has no polygon. Wikidata gives 5500–1900 BC, so Cliopatria starts 2100 years later and ends 139 years later.",
+     "de": "Die Grenze ist die von der Forschung modellierte Ausdehnung, keine bekannte Staatsgrenze. Cliopatrias eigene Wikidata-ID für diesen Eintrag (Q2345840) steht für die Geschichte Sumers, nicht für die Zivilisation; hier wird der Eintrag zu Sumer verwendet, der bei Cliopatria Sumerian City-States heißt. Wikidata führt den Eintrag als archäologische Kultur und antike Zivilisation, nicht als Staat. Die Karte zeigt Sumer 3400–1761 v. Chr., mit einer Fläche zwischen etwa 8000 und 107.000 km². Lücke 2250–2101 v. Chr.: dort hat Cliopatria kein Polygon. Wikidata nennt 5500–1900 v. Chr., Cliopatria beginnt 2100 Jahre später und endet 139 Jahre später.",
+     "es": "La frontera es la extensión modelada por los investigadores, no una frontera estatal conocida. El identificador de Wikidata que usa Cliopatria para esta entrada (Q2345840) corresponde a la historia de Sumer y no a la civilización; aquí se usa la entrada de Sumer, que en Cliopatria se llama Sumerian City-States. Wikidata clasifica la entrada como cultura arqueológica y civilización antigua, no como estado. El mapa muestra Sumer en 3400–1761 a. C., con una superficie de entre unos 8000 y 107 000 km². Hueco en 2250–2101 a. C.: allí Cliopatria no tiene polígono. Wikidata indica 5500–1900 a. C., así que Cliopatria empieza 2100 años después y termina 139 años después.",
+     "fr": "La frontière est l’étendue modélisée par les chercheurs, non une frontière d’État connue. L’identifiant Wikidata de Cliopatria pour cette entrée (Q2345840) désigne l’histoire de Sumer et non la civilisation ; on utilise ici l’entrée de Sumer, qui s’appelle Sumerian City-States dans Cliopatria. Wikidata classe l’entrée comme culture archéologique et civilisation antique, et non comme État. La carte montre Sumer en 3400–1761 av. J.-C., avec une surface comprise entre environ 8 000 et 107 000 km². Lacune en 2250–2101 av. J.-C. : Cliopatria n’a pas de polygone. Wikidata indique 5500–1900 av. J.-C. ; Cliopatria commence 2100 ans plus tard et s’arrête 139 ans plus tard."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-sumer"
+    ],
+    "review": "source-checked"
+   },
+   "areaKind": "culture"
+  },
+  {
+   "id": "induskulturen",
+   "name": {
+    "sv": "Induskulturen",
+    "en": "Indus Valley Civilisation",
+    "de": "Indus-Kultur",
+    "es": "Civilización del valle del Indo",
+    "fr": "Civilisation de la vallée de l’Indus"
+   },
+   "color": "#c08a5a",
+   "from": -2999,
+   "to": -1700,
+   "file": "data/empires/induskulturen.json",
+   "polities": [
+    {
+     "id": "induskulturen",
+     "name": {
+      "sv": "Induskulturen",
+      "en": "Indus Valley Civilisation",
+      "de": "Indus-Kultur",
+      "es": "Civilización del valle del Indo",
+      "fr": "Civilisation de la vallée de l’Indus"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är forskarnas modellerade utbredning, inte en känd statsgräns. Wikidata för posten som arkeologisk kultur och antik civilisation, inte som stat. Kartan visar Induskulturen 3000–1701 f.Kr., med en yta mellan cirka 5000 och 755 000 km². Wikidata anger 3000–1800 f.Kr., så Cliopatria börjar samma år och slutar 99 år senare.",
+     "en": "The border is the researchers’ modelled extent, not a known state border. Wikidata lists the entry as an archaeological culture and an ancient civilisation, not as a state. The map shows the Indus Valley Civilisation for 3000–1701 BC, with an area between about 5,000 and 755,000 km². Wikidata gives 3000–1800 BC, so Cliopatria starts the same year and ends 99 years later.",
+     "de": "Die Grenze ist die von der Forschung modellierte Ausdehnung, keine bekannte Staatsgrenze. Wikidata führt den Eintrag als archäologische Kultur und antike Zivilisation, nicht als Staat. Die Karte zeigt die Indus-Kultur 3000–1701 v. Chr., mit einer Fläche zwischen etwa 5000 und 755.000 km². Wikidata nennt 3000–1800 v. Chr., Cliopatria beginnt im selben Jahr und endet 99 Jahre später.",
+     "es": "La frontera es la extensión modelada por los investigadores, no una frontera estatal conocida. Wikidata clasifica la entrada como cultura arqueológica y civilización antigua, no como estado. El mapa muestra la civilización del valle del Indo en 3000–1701 a. C., con una superficie de entre unos 5000 y 755 000 km². Wikidata indica 3000–1800 a. C., así que Cliopatria empieza el mismo año y termina 99 años después.",
+     "fr": "La frontière est l’étendue modélisée par les chercheurs, non une frontière d’État connue. Wikidata classe l’entrée comme culture archéologique et civilisation antique, et non comme État. La carte montre la civilisation de la vallée de l’Indus en 3000–1701 av. J.-C., avec une surface comprise entre environ 5 000 et 755 000 km². Wikidata indique 3000–1800 av. J.-C. ; Cliopatria commence la même année et s’arrête 99 ans plus tard."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-indus-valley-civilization"
+    ],
+    "review": "source-checked"
+   },
+   "areaKind": "culture"
+  },
+  {
+   "id": "hyksos",
+   "name": {
+    "sv": "Hyksos",
+    "en": "Hyksos",
+    "de": "Hyksos",
+    "es": "Hicsos",
+    "fr": "Hyksôs"
+   },
+   "color": "#9a7a5a",
+   "from": -1799,
+   "to": -1400,
+   "file": "data/empires/hyksos.json",
+   "polities": [
+    {
+     "id": "hyksos",
+     "name": {
+      "sv": "Hyksos",
+      "en": "Hyksos",
+      "de": "Hyksos",
+      "es": "Hicsos",
+      "fr": "Hyksôs"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är forskarnas modellerade utbredning, inte en känd statsgräns. Wikidata för posten som historisk etnisk grupp, inte som stat. Kartan visar hyksos 1800–1401 f.Kr., med en yta mellan cirka 57 000 och 134 000 km². Wikidata anger 1650–1550 f.Kr., så Cliopatria börjar 150 år tidigare och slutar 149 år senare.",
+     "en": "The border is the researchers’ modelled extent, not a known state border. Wikidata lists the entry as a historical ethnic group, not as a state. The map shows the Hyksos for 1800–1401 BC, with an area between about 57,000 and 134,000 km². Wikidata gives 1650–1550 BC, so Cliopatria starts 150 years earlier and ends 149 years later.",
+     "de": "Die Grenze ist die von der Forschung modellierte Ausdehnung, keine bekannte Staatsgrenze. Wikidata führt den Eintrag als historische ethnische Gruppe, nicht als Staat. Die Karte zeigt die Hyksos 1800–1401 v. Chr., mit einer Fläche zwischen etwa 57.000 und 134.000 km². Wikidata nennt 1650–1550 v. Chr., Cliopatria beginnt 150 Jahre früher und endet 149 Jahre später.",
+     "es": "La frontera es la extensión modelada por los investigadores, no una frontera estatal conocida. Wikidata clasifica la entrada como grupo étnico histórico, no como estado. El mapa muestra a los hicsos en 1800–1401 a. C., con una superficie de entre unos 57 000 y 134 000 km². Wikidata indica 1650–1550 a. C., así que Cliopatria empieza 150 años antes y termina 149 años después.",
+     "fr": "La frontière est l’étendue modélisée par les chercheurs, non une frontière d’État connue. Wikidata classe l’entrée comme groupe ethnique historique, et non comme État. La carte montre les Hyksôs en 1800–1401 av. J.-C., avec une surface comprise entre environ 57 000 et 134 000 km². Wikidata indique 1650–1550 av. J.-C. ; Cliopatria commence 150 ans plus tôt et s’arrête 149 ans plus tard."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-hyksos"
+    ],
+    "review": "source-checked"
+   },
+   "areaKind": "culture"
+  },
+  {
+   "id": "femtonde-dynastin",
+   "name": {
+    "sv": "Egyptens femtonde dynasti",
+    "en": "Fifteenth Dynasty of Egypt",
+    "de": "15. Dynastie Ägyptens",
+    "es": "Dinastía XV de Egipto",
+    "fr": "XVe dynastie égyptienne"
+   },
+   "color": "#a08a4a",
+   "from": -1599,
+   "to": -1500,
+   "file": "data/empires/femtonde-dynastin.json",
+   "polities": [
+    {
+     "id": "femtonde-dynastin",
+     "name": {
+      "sv": "Egyptens femtonde dynasti",
+      "en": "Fifteenth Dynasty of Egypt",
+      "de": "15. Dynastie Ägyptens",
+      "es": "Dinastía XV de Egipto",
+      "fr": "XVe dynastie égyptienne"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar dynastin 1600–1501 f.Kr., med en yta på cirka 34 000 km². Wikidata anger 1650–1550 f.Kr., så Cliopatria börjar 50 år senare och slutar 49 år senare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the dynasty for 1600–1501 BC, with an area of about 34,000 km². Wikidata gives 1650–1550 BC, so Cliopatria starts 50 years later and ends 49 years later.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Dynastie 1600–1501 v. Chr., mit einer Fläche von etwa 34.000 km². Wikidata nennt 1650–1550 v. Chr., Cliopatria beginnt 50 Jahre später und endet 49 Jahre später.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía en 1600–1501 a. C., con una superficie de unos 34 000 km². Wikidata indica 1650–1550 a. C., así que Cliopatria empieza 50 años después y termina 49 años después.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie en 1600–1501 av. J.-C., avec une surface d’environ 34 000 km². Wikidata indique 1650–1550 av. J.-C. ; Cliopatria commence 50 ans plus tard et s’arrête 49 ans plus tard."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-fifteenth-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sextonde-dynastin",
+   "name": {
+    "sv": "Egyptens sextonde dynasti",
+    "en": "Sixteenth Dynasty of Egypt",
+    "de": "16. Dynastie Ägyptens",
+    "es": "Dinastía XVI de Egipto",
+    "fr": "XVIe dynastie égyptienne"
+   },
+   "color": "#4a9a8a",
+   "from": -1599,
+   "to": -1500,
+   "file": "data/empires/sextonde-dynastin.json",
+   "polities": [
+    {
+     "id": "sextonde-dynastin",
+     "name": {
+      "sv": "Egyptens sextonde dynasti",
+      "en": "Sixteenth Dynasty of Egypt",
+      "de": "16. Dynastie Ägyptens",
+      "es": "Dinastía XVI de Egipto",
+      "fr": "XVIe dynastie égyptienne"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar dynastin 1600–1501 f.Kr., med en yta på cirka 25 000 km². Wikidata anger 1650–1580 f.Kr., så Cliopatria börjar 50 år senare och slutar 79 år senare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the dynasty for 1600–1501 BC, with an area of about 25,000 km². Wikidata gives 1650–1580 BC, so Cliopatria starts 50 years later and ends 79 years later.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Dynastie 1600–1501 v. Chr., mit einer Fläche von etwa 25.000 km². Wikidata nennt 1650–1580 v. Chr., Cliopatria beginnt 50 Jahre später und endet 79 Jahre später.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía en 1600–1501 a. C., con una superficie de unos 25 000 km². Wikidata indica 1650–1580 a. C., así que Cliopatria empieza 50 años después y termina 79 años después.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie en 1600–1501 av. J.-C., avec une surface d’environ 25 000 km². Wikidata indique 1650–1580 av. J.-C. ; Cliopatria commence 50 ans plus tard et s’arrête 79 ans plus tard."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-sixteenth-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sjuttonde-dynastin",
+   "name": {
+    "sv": "Egyptens sjuttonde dynasti",
+    "en": "Seventeenth Dynasty of Egypt",
+    "de": "17. Dynastie Ägyptens",
+    "es": "Dinastía XVII de Egipto",
+    "fr": "XVIIe dynastie égyptienne"
+   },
+   "color": "#5a8a9a",
+   "from": -1599,
+   "to": -1500,
+   "file": "data/empires/sjuttonde-dynastin.json",
+   "polities": [
+    {
+     "id": "sjuttonde-dynastin",
+     "name": {
+      "sv": "Egyptens sjuttonde dynasti",
+      "en": "Seventeenth Dynasty of Egypt",
+      "de": "17. Dynastie Ägyptens",
+      "es": "Dinastía XVII de Egipto",
+      "fr": "XVIIe dynastie égyptienne"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar dynastin 1600–1501 f.Kr., med en yta på cirka 35 000 km². Wikidata anger 1580–1550 f.Kr., så Cliopatria börjar 20 år tidigare och slutar 49 år senare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the dynasty for 1600–1501 BC, with an area of about 35,000 km². Wikidata gives 1580–1550 BC, so Cliopatria starts 20 years earlier and ends 49 years later.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Dynastie 1600–1501 v. Chr., mit einer Fläche von etwa 35.000 km². Wikidata nennt 1580–1550 v. Chr., Cliopatria beginnt 20 Jahre früher und endet 49 Jahre später.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía en 1600–1501 a. C., con una superficie de unos 35 000 km². Wikidata indica 1580–1550 a. C., así que Cliopatria empieza 20 años antes y termina 49 años después.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie en 1600–1501 av. J.-C., avec une surface d’environ 35 000 km². Wikidata indique 1580–1550 av. J.-C. ; Cliopatria commence 20 ans plus tôt et s’arrête 49 ans plus tard."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-seventeenth-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sjolandsdynastin",
+   "name": {
+    "sv": "Sjölandsdynastin",
+    "en": "First Sealand dynasty",
+    "de": "Erste Dynastie des Meerlandes",
+    "es": "Primera dinastía del País del Mar",
+    "fr": "Première dynastie du Pays de la Mer"
+   },
+   "color": "#7a8a6a",
+   "from": -1699,
+   "to": -1400,
+   "file": "data/empires/sjolandsdynastin.json",
+   "polities": [
+    {
+     "id": "sjolandsdynastin",
+     "name": {
+      "sv": "Sjölandsdynastin",
+      "en": "First Sealand dynasty",
+      "de": "Erste Dynastie des Meerlandes",
+      "es": "Primera dinastía del País del Mar",
+      "fr": "Première dynastie du Pays de la Mer"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar dynastin 1700–1401 f.Kr., med en yta mellan cirka 8000 och 15 000 km². Wikidata anger 1732–1460 f.Kr., så Cliopatria börjar 32 år senare och slutar 59 år senare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the dynasty for 1700–1401 BC, with an area between about 8,000 and 15,000 km². Wikidata gives 1732–1460 BC, so Cliopatria starts 32 years later and ends 59 years later.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Dynastie 1700–1401 v. Chr., mit einer Fläche zwischen etwa 8000 und 15.000 km². Wikidata nennt 1732–1460 v. Chr., Cliopatria beginnt 32 Jahre später und endet 59 Jahre später.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía en 1700–1401 a. C., con una superficie de entre unos 8000 y 15 000 km². Wikidata indica 1732–1460 a. C., así que Cliopatria empieza 32 años después y termina 59 años después.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie en 1700–1401 av. J.-C., avec une surface comprise entre environ 8 000 et 15 000 km². Wikidata indique 1732–1460 av. J.-C. ; Cliopatria commence 32 ans plus tard et s’arrête 59 ans plus tard."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-first-sealand-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
    "id": "wattasiddynastin",
    "name": {
     "sv": "Wattasiddynastin",

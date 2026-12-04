@@ -2251,6 +2251,29 @@ GROUPS = {
     'kungariket-neapel': ('Kungariket Neapel', 'Kingdom of Naples', [
         ('Kingdom of Naples', 'kungariket-neapel', 'Kungariket Neapel', '#c0705a', {'en': 'Kingdom of Naples', 'wikidata': 'Q173065'}),
     ]),
+    # Omgång 15 (#1331): de svagaste nivåerna 3400–1600 f.Kr. (Sumer, Induskulturen, Hyksos, Egyptens mellanperiod, Sjölandsdynastin).
+    # Cliopatrias Wikidata-id för Sumerian City-States (Q2345840) är en historieartikel, så id:t är Wikipedias post för Sumer.
+    'sumer': ('Sumer', 'Sumer', [
+        ('Sumerian City-States', 'sumer', 'Sumer', '#c0a050', {'en': 'Sumer', 'wikidata': 'Q35355'}),
+    ]),
+    'induskulturen': ('Induskulturen', 'Indus Valley Civilisation', [
+        ('Indus Valley Civilization', 'induskulturen', 'Induskulturen', '#c08a5a', {'en': 'Indus Valley Civilisation', 'wikidata': 'Q42534'}),
+    ]),
+    'hyksos': ('Hyksos', 'Hyksos', [
+        ('Hyksos', 'hyksos', 'Hyksos', '#9a7a5a', {'en': 'Hyksos', 'wikidata': 'Q192319'}),
+    ]),
+    'femtonde-dynastin': ('Egyptens femtonde dynasti', 'Fifteenth Dynasty of Egypt', [
+        ('Fifteenth Dynasty of Egypt', 'femtonde-dynastin', 'Egyptens femtonde dynasti', '#a08a4a', {'en': 'Fifteenth Dynasty of Egypt', 'wikidata': 'Q728479'}),
+    ]),
+    'sextonde-dynastin': ('Egyptens sextonde dynasti', 'Sixteenth Dynasty of Egypt', [
+        ('Sixteenth Dynasty of Egypt', 'sextonde-dynastin', 'Egyptens sextonde dynasti', '#4a9a8a', {'en': 'Sixteenth Dynasty of Egypt', 'wikidata': 'Q737695'}),
+    ]),
+    'sjuttonde-dynastin': ('Egyptens sjuttonde dynasti', 'Seventeenth Dynasty of Egypt', [
+        ('Seventeenth Dynasty of Egypt', 'sjuttonde-dynastin', 'Egyptens sjuttonde dynasti', '#5a8a9a', {'en': 'Seventeenth Dynasty of Egypt', 'wikidata': 'Q642301'}),
+    ]),
+    'sjolandsdynastin': ('Sjölandsdynastin', 'First Sealand dynasty', [
+        ('First Sealand Dynasty', 'sjolandsdynastin', 'Sjölandsdynastin', '#7a8a6a', {'en': 'First Sealand dynasty', 'wikidata': 'Q7440601'}),
+    ]),
     'wattasiddynastin': ('Wattasiddynastin', 'Wattasid dynasty', [
         ('Wattasid dynasty', 'wattasiddynastin', 'Wattasiddynastin', '#9a8a4a', {'en': 'Wattasid dynasty', 'wikidata': 'Q970799'}),
     ]),

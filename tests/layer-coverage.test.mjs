@@ -163,12 +163,12 @@ test('religionerna: ögonblicksbildernas start och slut, okänd före laddning',
   assert.deepEqual(outsideCoverage(span, -20000), { side: 'before', limit: span.from, approx: false });
 });
 
-test('rikena: tidigaste from och senaste to i empires/index.json, och reglaget före 3200 f.Kr. saknar data', () => {
+test('rikena: tidigaste from och senaste to i empires/index.json, och reglaget före 3400 f.Kr. saknar data', () => {
   const groups = read('data/empires/index.json').groups;
   const span = spanOf(groups);
   assert.equal(span.from, Math.min(...groups.map(g => g.from)));
   assert.equal(span.to, Math.max(...groups.map(g => g.to)));
-  assert.deepEqual(outsideCoverage(span, -3300), { side: 'before', limit: span.from, approx: false }, 'riken saknas före 3200 f.Kr. (Elam, omgång 9 av #1331)');
+  assert.deepEqual(outsideCoverage(span, -3500), { side: 'before', limit: span.from, approx: false }, 'riken saknas före 3400 f.Kr. (Sumer, omgång 15 av #1331)');
   assert.equal(outsideCoverage(span, 1500), null);
 });
 

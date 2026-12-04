@@ -6257,6 +6257,13 @@
     {"id": "wp-al-khiday", "title": "Al-Khiday – Wikipedia (koordinater)", "url": "https://en.wikipedia.org/wiki/Al-Khiday", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "wp-en-hermannsdenkmal", "title": "Hermannsdenkmal – Wikipedia", "url": "https://en.wikipedia.org/wiki/Hermannsdenkmal", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "ingenieur-hermannsdenkmal-baugeschichte", "title": "Hermannsdenkmal: Die ganze Baugeschichte unter der Kupferhaut – ingenieur.de (2025)", "url": "https://www.ingenieur.de/technik/fachbereiche/bau/hermannsdenkmal-die-ganze-baugeschichte-unter-der-kupferhaut/", "license": "Länkad som källa; texten kopieras inte", "checked": "2026-12-04"},
-    {"id": "dhm-bandel-hermannsdenkmal", "title": "Ernst von Bandel – Deutsches Historisches Museum (Gründerzeit)", "url": "https://www.dhm.de/archiv/ausstellungen/gruenderzeit/biografien/bandel_ernst_von.html", "license": "Länkad som källa; texten kopieras inte", "checked": "2026-12-04"}
+    {"id": "dhm-bandel-hermannsdenkmal", "title": "Ernst von Bandel – Deutsches Historisches Museum (Gründerzeit)", "url": "https://www.dhm.de/archiv/ausstellungen/gruenderzeit/biografien/bandel_ernst_von.html", "license": "Länkad som källa; texten kopieras inte", "checked": "2026-12-04"},
+    {"id": "wd-sumer", "title": "Sumer (Q35355) – Wikidata", "url": "https://www.wikidata.org/wiki/Q35355", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-indus-valley-civilization", "title": "Indus Valley Civilization (Q42534) – Wikidata", "url": "https://www.wikidata.org/wiki/Q42534", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-hyksos", "title": "Hyksos (Q192319) – Wikidata", "url": "https://www.wikidata.org/wiki/Q192319", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-fifteenth-dynasty", "title": "Fifteenth Dynasty of Egypt (Q728479) – Wikidata", "url": "https://www.wikidata.org/wiki/Q728479", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-sixteenth-dynasty", "title": "Sixteenth Dynasty of Egypt (Q737695) – Wikidata", "url": "https://www.wikidata.org/wiki/Q737695", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-seventeenth-dynasty", "title": "Seventeenth Dynasty of Egypt (Q642301) – Wikidata", "url": "https://www.wikidata.org/wiki/Q642301", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-first-sealand-dynasty", "title": "First Sealand dynasty (Q7440601) – Wikidata", "url": "https://www.wikidata.org/wiki/Q7440601", "license": "CC0", "checked": "2026-12-04"}
   ]
 }
