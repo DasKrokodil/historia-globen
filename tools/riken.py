@@ -2286,6 +2286,47 @@ GROUPS = {
     'kungadomet-iberien': ('Kungadömet Iberien', 'Kingdom of Iberia', [
         ('Caucasian Iberia', 'kungadomet-iberien', 'Kungadömet Iberien', '#6a8a5a', {'en': 'Kingdom of Iberia', 'wikidata': 'Q19083'}),
     ]),
+    # Antiken omgång 2 (#646): störst lucka före 500 enligt tools/tackning_riken.py. Namnen är Wikidatas etiketter; Grekiska
+    # stadsstater (etiketten polis är begreppet) och Minyue (saknar svensk etikett) är egna avledningar (som Khaldjidynastin). Greek City-States är stadsstäder
+    # (areaKind city-states, beslutet 2026-11-13) och Olmec Civilization ett kulturområde; areaKind sätts för hand. Cliopatrias
+    # Wikidata-id för Yan, Lu och Song pekar på senare stater eller dynastier (Tidigare Yan, Aq Qoyunlu, Songdynastin), för Sabaeans
+    # och Nabataeans på folken, så id:na här är Wikipedias poster för staterna och kungarikena. Yan tas bara till 223 f.Kr.; Cliopatrias
+    # senare Yan (208–204 f.Kr.) är ett av de arton kungarikena. (Spring and Autumn States) och (Warring States China) är
+    # sammanslagningar av delarna, och delarna tas som i omgång 14. Gothia (förgreningssida) och Goths (folket, med en del i
+    # södra Sverige 30–153) väntar på ett beslut; Later Zhou (id:t är dynastin 951–960) och Wey (WD sv "Weiguo", utan svensk artikel; namnet behöver skiljas från Staten Wei) väntar.
+    'grekiska-stadsstater': ('Grekiska stadsstater', 'Greek city-states', [
+        ('Greek City-States', 'grekiska-stadsstater', 'Grekiska stadsstater', '#6a8ab0', {'en': 'Greek city-states', 'wikidata': 'Q148837'}),
+    ]),
+    'minyue': ('Minyue', 'Minyue', [
+        ('Minyue', 'minyue', 'Minyue', '#5a9a8a', {'en': 'Minyue', 'wikidata': 'Q1936158'}),
+    ]),
+    'saba': ('Saba', 'Sheba', [
+        ('Sabaeans', 'saba', 'Saba', '#b08a5a', {'en': 'Sheba', 'wikidata': 'Q216068'}),
+    ]),
+    'senare-yan': ('Senare Yan', 'Later Yan', [
+        ('Later Yan', 'senare-yan', 'Senare Yan', '#7a6aa0', {'en': 'Later Yan', 'wikidata': 'Q1534482'}),
+    ]),
+    'senare-qin': ('Senare Qin', 'Later Qin', [
+        ('Later Qin', 'senare-qin', 'Senare Qin', '#a06a6a', {'en': 'Later Qin', 'wikidata': 'Q1730130'}),
+    ]),
+    'staten-yan': ('Staten Yan', 'Yan (state)', [
+        ('Yan', 'staten-yan', 'Staten Yan', '#6a9a5a', {'en': 'Yan (state)', 'wikidata': 'Q1055713', 'years': (-800, -222)}),
+    ]),
+    'nabatea': ('Nabatea', 'Nabataean Kingdom', [
+        ('Nabataeans', 'nabatea', 'Nabatea', '#a0705a', {'en': 'Nabataean Kingdom', 'wikidata': 'Q11029653'}),
+    ]),
+    'staten-lu': ('Staten Lu', 'Lu (state)', [
+        ('Lu', 'staten-lu', 'Staten Lu', '#8a6a9a', {'en': 'Lu (state)', 'wikidata': 'Q736936'}),
+    ]),
+    'staten-song': ('Staten Song', 'Song (state)', [
+        ('Song', 'staten-song', 'Staten Song', '#5a8a6a', {'en': 'Song (state)', 'wikidata': 'Q1065073'}),
+    ]),
+    'tjugotredje-dynastin': ('Egyptens tjugotredje dynasti', 'Twenty-third Dynasty of Egypt', [
+        ('Twenty-third Dynasty of Egypt', 'tjugotredje-dynastin', 'Egyptens tjugotredje dynasti', '#4a8aa0', {'en': 'Twenty-third Dynasty of Egypt', 'wikidata': 'Q748170'}),
+    ]),
+    'olmeker': ('Olmeker', 'Olmecs', [
+        ('Olmec Civilization', 'olmeker', 'Olmeker', '#9a8a5a', {'en': 'Olmecs', 'wikidata': 'Q135364'}),
+    ]),
     # Omgång 15 (#1331): de svagaste nivåerna 3400–1600 f.Kr. (Sumer, Induskulturen, Hyksos, Egyptens mellanperiod, Sjölandsdynastin).
     # Cliopatrias Wikidata-id för Sumerian City-States (Q2345840) är en historieartikel, så id:t är Wikipedias post för Sumer.
     'sumer': ('Sumer', 'Sumer', [
@@ -2564,6 +2605,49 @@ GROUPS = {
     ]),
     'paramaradynastin': ('Paramaradynastin', 'Paramara dynasty', [
         ('Paramara Dynasty', 'paramaradynastin', 'Paramaradynastin', '#5a7aa0', {'en': 'Paramara dynasty', 'wikidata': 'Q7135130'}),
+    ]),
+    # Medeltidens luckor, steg 3 omgång 2 (#645, 2026-12-04): de största luckorna 500–1500 med provår vart 25:e år, som i omgång 1.
+    # Wikidata-id ur Special:EntityData 2026-12-04. Cliopatrias id för Liang Dynasty (Q783489) är Senare Liang 907–923; rätt är
+    # Q1069868 (Liangdynastin, Södra dynastierna), funnen via engelska Wikipedias titel "Liang dynasty" som Cliopatria anger.
+    # Hamdanid Emirates fortsätter i Cliopatria till 1259, men Wikidata anger 890–1004 för dynastin; delen stannar vid 1004 (perioderna
+    # efter 1027, upp till 1,1 miljoner km², överlappar bland annat Seldjukiska riket 1075–1125). Svenska namn: Liangdynastin,
+    # Chenla, Sundariket och Kakatiya-dynastin är Wikidatas svenska etiketter; övriga saknar svensk etikett och svensk artikel
+    # (sitelinks), så namnet är det engelska med typordet översatt, som Khaldjidynastin (#1702). Väntar: Kashmir (Cliopatrias id
+    # Q43100 är regionen, och Cliopatria ritar samtidigt Karkota Dynasty och Lohara Dynasty över samma område), Chauhan Dynasty
+    # (Q1068371 är klanen; vilket kungarike posten avser går inte att avgöra ur Cliopatria), White Horde och Blue Horde (överlappar
+    # Gyllene horden i regionen ryssland-sibirien), (Five Dynasties and Ten Kingdoms) och Scandinavian minor kingdoms (en period och
+    # en samlingspost, inte stater). Chenla tas som delen, inte sammanslagningen (Chenla), som har samma gränser. Eastern Ganga, Sena och
+    # Bengalsultanatet, som väntade i omgång 1, är med: namn som saknar etikett är egna översättningar (docs/ordlista-oversattning.md 9.8),
+    # och att Wikidata inte anger några år för Sena dynasty står öppet i rutan Om kartan.
+    'liangdynastin': ('Liangdynastin', 'Liang dynasty', [
+        ('Liang Dynasty', 'liangdynastin', 'Liangdynastin', '#6a9a8a', {'en': 'Liang dynasty', 'wikidata': 'Q1069868'}),
+    ]),
+    'hamdaniddynastin': ('Hamdaniddynastin', 'Hamdanid dynasty', [
+        ('Hamdanid Emirates', 'hamdaniddynastin', 'Hamdaniddynastin', '#9a7a5a', {'en': 'Hamdanid dynasty', 'wikidata': 'Q837187', 'years': (936, 1004)}),
+    ]),
+    'shanstaterna': ('Shanstaterna', 'Shan States', [
+        ('Shan States', 'shanstaterna', 'Shanstaterna', '#8a9a5a', {'en': 'Shan States', 'wikidata': 'Q4765854'}),
+    ]),
+    'ostra-gangadynastin': ('Östra Gangadynastin', 'Eastern Ganga dynasty', [
+        ('Eastern Ganga Kingdom', 'ostra-gangadynastin', 'Östra Gangadynastin', '#b07a5a', {'en': 'Eastern Ganga dynasty', 'wikidata': 'Q250515'}),
+    ]),
+    'maitrakadynastin': ('Maitrakadynastin', 'Maitraka dynasty', [
+        ('Maitraka Dynasty', 'maitrakadynastin', 'Maitrakadynastin', '#7a6aa0', {'en': 'Maitraka dynasty', 'wikidata': 'Q6737189'}),
+    ]),
+    'bengalsultanatet': ('Bengalsultanatet', 'Sultanate of Bengal', [
+        ('Sultanate of Bengal', 'bengalsultanatet', 'Bengalsultanatet', '#4a8a6a', {'en': 'Sultanate of Bengal', 'wikidata': 'Q4083686'}),
+    ]),
+    'chenla': ('Chenla', 'Chenla', [
+        ('Chenla', 'chenla', 'Chenla', '#a08a4a', {'en': 'Chenla', 'wikidata': 'Q1057118'}),
+    ]),
+    'senadynastin': ('Senadynastin', 'Sena dynasty', [
+        ('Sena Dynasty', 'senadynastin', 'Senadynastin', '#a06a7a', {'en': 'Sena dynasty', 'wikidata': 'Q2428714'}),
+    ]),
+    'sundariket': ('Sundariket', 'Sunda Kingdom', [
+        ('Sunda Kingdom', 'sundariket', 'Sundariket', '#5a9aa0', {'en': 'Sunda Kingdom', 'wikidata': 'Q1469742'}),
+    ]),
+    'kakatiya-dynastin': ('Kakatiya-dynastin', 'Kakatiya dynasty', [
+        ('Kakatiya Dynasty', 'kakatiya-dynastin', 'Kakatiya-dynastin', '#9a8a6a', {'en': 'Kakatiya dynasty', 'wikidata': 'Q2086556'}),
     ]),
 }
 
@@ -3890,6 +3974,7 @@ MAKE_VALID.add('republiken-venedig')  # små hål i lagunen blir degenererade vi
 MAKE_VALID.update(('nedre-egypten', 'tidig-dynastisk-tid'))  # spik med noll bredd efter förenklingen gav självskärande ring (omgång 16, #1331)
 OVERRIDES['sumer'] = (0.05, 0.02, 0.02)  # perioden 2100–2001 f.Kr. blev för stor över havet vid toleransen 0,2 (omgång 15, #1331)
 DECIMALS['sumer'] = 2
+MAKE_VALID.add('grekiska-stadsstater')  # 32 perioder med självskärande ringar efter förenklingen (antiken omgång 2, #646)
 MAKE_VALID.add('staten-zhao')  # två perioder blir ogiltiga vid avrundningen till 0,1 grad (omgång 14, #1331)
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
 # små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,
