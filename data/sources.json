@@ -6479,6 +6479,21 @@
     {"id": "wd-hoysala-empire", "title": "Hoysala Empire (Q466581) – Wikidata", "url": "https://www.wikidata.org/wiki/Q466581", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wp-hoysala-kingdom", "title": "Hoysala Kingdom – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Hoysala_Kingdom", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "wd-duchy-of-brittany", "title": "Duchy of Brittany (Q71747) – Wikidata", "url": "https://www.wikidata.org/wiki/Q71747", "license": "CC0", "checked": "2026-12-04"},
-    {"id": "wp-duchy-of-brittany", "title": "Duchy of Brittany – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Duchy_of_Brittany", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
+    {"id": "wp-duchy-of-brittany", "title": "Duchy of Brittany – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Duchy_of_Brittany", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-sweden-and-the-holocaust", "title": "Sweden and the Holocaust – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sweden_and_the_Holocaust", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-holocaust-in-italy", "title": "The Holocaust in Italy – Wikipedia", "url": "https://en.wikipedia.org/wiki/The_Holocaust_in_Italy", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-holocaust-in-the-netherlands", "title": "The Holocaust in the Netherlands – Wikipedia", "url": "https://en.wikipedia.org/wiki/The_Holocaust_in_the_Netherlands", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-westerbork-transit-camp", "title": "Westerbork transit camp – Wikipedia", "url": "https://en.wikipedia.org/wiki/Westerbork_transit_camp", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-einsatzgruppen", "title": "Einsatzgruppen – Wikipedia", "url": "https://en.wikipedia.org/wiki/Einsatzgruppen", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "ushmm-einsatzgruppen", "title": "Einsatzgruppen (Mobile Killing Units) – United States Holocaust Memorial Museum, Holocaust Encyclopedia", "url": "https://encyclopedia.ushmm.org/content/en/article/einsatzgruppen", "license": "© USHMM, begränsad användning (bara länkad, ingen text kopierad)", "checked": "2026-12-04"},
+    {"id": "wp-sajmiste-concentration-camp", "title": "Sajmište concentration camp – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sajmi%C5%A1te_concentration_camp", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-holocaust-in-serbia", "title": "The Holocaust in German-occupied Serbia – Wikipedia", "url": "https://en.wikipedia.org/wiki/The_Holocaust_in_Serbia", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-jasenovac-concentration-camp", "title": "Jasenovac concentration camp – Wikipedia", "url": "https://en.wikipedia.org/wiki/Jasenovac_concentration_camp", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "ushmm-jasenovac", "title": "Jasenovac – United States Holocaust Memorial Museum, Holocaust Encyclopedia", "url": "https://encyclopedia.ushmm.org/content/en/article/jasenovac", "license": "© USHMM, begränsad användning (bara länkad, ingen text kopierad)", "checked": "2026-12-04"},
+    {"id": "wd-rome-coord", "title": "Rome (Q220) – Wikidata (bara koordinaten)", "url": "https://www.wikidata.org/wiki/Q220", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wp-roman-ghetto-coord", "title": "Roman Ghetto – Wikipedia (bara koordinaten)", "url": "https://en.wikipedia.org/wiki/Roman_Ghetto", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-amsterdam-centraal-coord", "title": "Amsterdam Centraal station – Wikipedia (bara koordinaten)", "url": "https://en.wikipedia.org/wiki/Amsterdam_Centraal_station", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-minsk-coord", "title": "Minsk – Wikipedia (bara koordinaten)", "url": "https://en.wikipedia.org/wiki/Minsk", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wd-jasenovac-coord", "title": "Jasenovac concentration camp (Q155032) – Wikidata (bara koordinaten)", "url": "https://www.wikidata.org/wiki/Q155032", "license": "CC0", "checked": "2026-12-04"}
   ]
 }
