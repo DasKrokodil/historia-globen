@@ -39,7 +39,7 @@
         "required": ["ne", "label", "name"],
         "additionalProperties": false,
         "properties": {
-          "ne": { "type": "string", "pattern": "^[0-9]+$", "description": "ISO 3166-1 numeriskt id, samma som i boundary.neighbours." },
+          "ne": { "type": "string", "pattern": "^([0-9]+|KOS)$", "description": "ISO 3166-1 numeriskt id, samma som i boundary.neighbours. Kosovo har inget numeriskt id i Natural Earth och får ADM0_A3 `KOS` (#2782)." },
           "label": { "$ref": "#/$defs/point" },
           "name": { "$ref": "#/$defs/text" },
           "fallback": { "$ref": "#/$defs/fallback" },

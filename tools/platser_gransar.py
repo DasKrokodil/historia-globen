@@ -39,6 +39,8 @@ LANDSKAP_MIN_DEL = 0.0005   # grader² (cirka 3,5 km²): mindre öar och skär t
 # COAST_MARGIN_KM i js/place-geo.js (20 km), eftersom bara punkter inom marginalen prövas mot dem; 10 km extra för det platta
 # närmevärdet och avrundningen. tests/place-geo.test.mjs kontrollerar att fältet boundary.neighbourKm är minst marginalen.
 NEIGHBOUR_KM = 30
+# Länder utan id i world-atlas som får ett eget id i grannlistan (#2782): Kosovo har ADM0_A3 KOS i Natural Earth (ISO_N3 är −99).
+NE_UTAN_ID = {'Kosovo': 'KOS'}
 # Gränsen delas i bitar som är högst så här många grader stora, och varje bit får en ruta runt sig (border_windows).
 CHUNK_DEG = 2.0
 FILE = Path(__file__).resolve().parent.parent / 'data' / 'platser.json'
@@ -422,7 +424,7 @@ def clip_neighbours(countries, place, pad_km=None):
     hål i ett land är ett annat land, som är med här om det ligger nära). Platsens eget land är inte med: för ett län (Skåne) är det
     landet länet ligger i. Delarna ligger kvar i landets egna koordinater, så en granne på andra sidan om datumlinjen får
     längdgrader på andra sidan om 180°; rutorna som ligger över 180° prövas därför också flyttade ±360°. Ger en lista
-    [{'name', 'ne' (saknas för länder utan id i Natural Earth, som Kosovo), 'geometry'}] i namnordning. placeEvents() i
+    [{'name', 'ne' (ISO-numret; Kosovo saknar det och får KOS, se NE_UTAN_ID; saknas för andra länder utan id), 'geometry'}] i namnordning. placeEvents() i
     js/place-geo.js räknar en punkt inne i ett av dessa länder som utanför platsen, också inom kustmarginalen."""
     own = own_country(countries, place)
     wins = border_windows(place['boundary']['geometry'], pad_km)
@@ -445,6 +447,8 @@ def clip_neighbours(countries, place, pad_km=None):
             entry = {'name': g['properties'].get('name', '?')}
             if g.get('id') is not None:
                 entry['ne'] = g['id']
+            elif entry['name'] in NE_UTAN_ID:
+                entry['ne'] = NE_UTAN_ID[entry['name']]
             entry['geometry'] = {'type': 'MultiPolygon', 'coordinates': [[p] for p in pieces]}
             out.append(entry)
     return sorted(out, key=lambda n: n['name'])

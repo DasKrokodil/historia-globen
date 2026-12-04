@@ -182654,6 +182654,7 @@
      },
      {
       "name": "Kosovo",
+      "ne": "KOS",
       "geometry": {
        "type": "MultiPolygon",
        "coordinates": [
@@ -235051,6 +235052,7 @@
      },
      {
       "name": "Kosovo",
+      "ne": "KOS",
       "geometry": {
        "type": "MultiPolygon",
        "coordinates": [
@@ -236533,6 +236535,7 @@
      },
      {
       "name": "Kosovo",
+      "ne": "KOS",
       "geometry": {
        "type": "MultiPolygon",
        "coordinates": [
@@ -237936,6 +237939,7 @@
      },
      {
       "name": "Kosovo",
+      "ne": "KOS",
       "geometry": {
        "type": "MultiPolygon",
        "coordinates": [
