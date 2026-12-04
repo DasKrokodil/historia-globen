@@ -531,6 +531,21 @@
       }
     },
     {
+      "eventId": "armeniska-alfabetet",
+      "eventTitle": "Mesrop Masjtots skapar det armeniska alfabetet",
+      "file": "images/events/armeniska-alfabetet.webp",
+      "kind": "historisk",
+      "credit": "Francesco Maggiotto / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-armeniska-alfabetet",
+        "title": "Mesrop Mashtots – målning av Francesco Maggiotto (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mesrop_Mashtots_by_Francesco_Maggiotto.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-03"
+      }
+    },
+    {
       "eventId": "arrhenius-koldioxid-och-temperatur",
       "eventTitle": "Arrhenius räknar på koldioxid och jordens temperatur",
       "file": "images/events/arrhenius-koldioxid-och-temperatur.webp",
@@ -1764,6 +1779,21 @@
       }
     },
     {
+      "eventId": "champollion-laser-hieroglyferna",
+      "eventTitle": "Champollion tyder hieroglyferna",
+      "file": "images/events/champollion-laser-hieroglyferna.webp",
+      "kind": "historisk",
+      "credit": "Librairie Firmin Didot (utgivare); skanning via Gallica / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-champollion-laser-hieroglyferna",
+        "title": "Lettre à M. Dacier (1822), titelsida – skanning via Gallica (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Lettre_%C3%A0_M._Dacier_(1822).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-03"
+      }
+    },
+    {
       "eventId": "chan-chan",
       "eventTitle": "Chan Chan, chimúfolkets huvudstad",
       "file": "images/events/chan-chan.webp",
@@ -1816,6 +1846,21 @@
       "credit": "AI-genererad med ChatGPT, 2026-10-29",
       "license": "CC BY 4.0",
       "source": null
+    },
+    {
+      "eventId": "cherokeeskriften",
+      "eventTitle": "Sequoyah skapar cherokeeskriften",
+      "file": "images/events/cherokeeskriften.webp",
+      "kind": "historisk",
+      "credit": "George Lehman och Peter S. Duval (litografi), efter Henry Inman efter Charles Bird King / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-cherokeeskriften",
+        "title": "Sequoyah – litografi av Lehman & Duval efter Henry Inman efter Charles Bird King (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sequoyah.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-03"
+      }
     },
     {
       "eventId": "chicago-pile-1",
