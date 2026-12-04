@@ -51340,18 +51340,19 @@
    ],
    "facts": {
     "mapNote": {
-     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar stadsstaterna som en enda yta 84–1045, som krymper från cirka 116 000 till 77 000 km². Wikidata anger cirka 200 f.Kr.–1050; Cliopatria börjar alltså nästan tre århundraden senare. Wikidata har ingen svensk benämning, därför står den engelska.",
-     "en": "The border is Cliopatria’s estimate. The map shows the city-states as a single area for 84–1045, shrinking from about 116,000 to 77,000 km². Wikidata gives about 200 BC–1050, so Cliopatria starts almost three centuries later. Wikidata has no Swedish name, so the English name is used in the Swedish text.",
-     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Stadtstaaten als eine einzige Fläche 84–1045, die von etwa 116.000 auf 77.000 km² schrumpft. Wikidata nennt etwa 200 v. Chr.–1050; Cliopatria beginnt also fast drei Jahrhunderte später. Wikidata hat keine schwedische Bezeichnung, daher steht im schwedischen Text die englische.",
-     "es": "La frontera es una estimación de Cliopatria. El mapa muestra las ciudades-estado como una sola superficie en 84–1045, que se reduce de unos 116 000 a unos 77 000 km². Wikidata indica hacia 200 a. C.–1050, así que Cliopatria empieza casi tres siglos después. Wikidata no tiene denominación en sueco, por lo que en el texto sueco se usa la inglesa.",
-     "fr": "La frontière est une estimation de Cliopatria. La carte montre les cités-États comme une seule surface en 84–1045, qui passe d’environ 116 000 à 77 000 km². Wikidata indique vers 200 av. J.-C. à 1050 ; Cliopatria commence donc près de trois siècles plus tard. Wikidata n’a pas de nom suédois, c’est pourquoi le texte suédois utilise le nom anglais."
+     "sv": "Gränsen är forskarnas modellerade utbredning, inte en känd statsgräns. Wikidata anger flera typer för posten, bland annat civilisation och historiskt land, men inte stat i vanlig mening. Kartan visar stadsstaterna som en enda yta 84–1045, alltså under nästan tusen år, med en yta som krymper från cirka 116 000 till 77 000 km². Wikidata anger cirka 200 f.Kr.–1050, så Cliopatria börjar nästan tre århundraden senare. Wikidata har ingen svensk benämning, därför står den engelska.",
+     "en": "The border is the researchers’ modelled extent, not a known state border. Wikidata gives several types for the item, among them civilization and historical country, but not state in the ordinary sense. The map shows the city-states as a single area for 84–1045, that is for almost a thousand years, with an area shrinking from about 116,000 to 77,000 km². Wikidata gives about 200 BC–1050, so Cliopatria starts almost three centuries later. Wikidata has no Swedish name, so the Swedish text uses the English name.",
+     "de": "Die Grenze ist die modellierte Ausdehnung der Forschung, keine bekannte Staatsgrenze. Wikidata nennt für den Eintrag mehrere Typen, darunter Zivilisation und historisches Land, aber nicht Staat im gewöhnlichen Sinn. Die Karte zeigt die Stadtstaaten als eine einzige Fläche 84–1045, also fast tausend Jahre lang, mit einer Fläche, die von etwa 116.000 auf 77.000 km² schrumpft. Wikidata nennt etwa 200 v. Chr.–1050, Cliopatria beginnt also fast drei Jahrhunderte später. Wikidata hat keine schwedische Bezeichnung, daher steht im schwedischen Text die englische.",
+     "es": "La frontera es la extensión modelada por los investigadores, no una frontera estatal conocida. Wikidata indica varios tipos para el elemento, entre ellos civilización y país histórico, pero no estado en el sentido habitual. El mapa muestra las ciudades-estado como una sola superficie en 84–1045, es decir, durante casi mil años, con una superficie que se reduce de unos 116 000 a unos 77 000 km². Wikidata indica hacia 200 a. C.–1050, así que Cliopatria empieza casi tres siglos después. Wikidata no tiene etiqueta en sueco, por lo que el texto sueco usa el nombre inglés.",
+     "fr": "La frontière est l’étendue modélisée par les chercheurs, non une frontière d’État connue. Wikidata indique plusieurs types pour l’élément, notamment civilisation et pays historique, mais non État au sens ordinaire. La carte montre les cités-États comme une seule surface en 84–1045, soit pendant près de mille ans, avec une surface qui passe d’environ 116 000 à 77 000 km². Wikidata indique environ 200 av. J.-C.–1050 ; Cliopatria commence donc près de trois siècles plus tard. Wikidata n’a pas de nom suédois, c’est pourquoi le texte suédois utilise le nom anglais."
     },
     "sources": [
      "cliopatria",
      "wd-pyu-city-states"
     ],
     "review": "source-checked"
-   }
+   },
+   "areaKind": "city-states"
   },
   {
    "id": "lachmiderna",
