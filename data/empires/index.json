@@ -54472,6 +54472,547 @@
    }
   },
   {
+   "id": "ostra-kushan",
+   "name": {
+    "sv": "Östra Kushan",
+    "en": "Eastern Kushans",
+    "de": "Östliche Kuschana",
+    "es": "Kushán oriental",
+    "fr": "Kouchans orientaux"
+   },
+   "color": "#8a6ab0",
+   "from": 238,
+   "to": 346,
+   "file": "data/empires/ostra-kushan.json",
+   "polities": [
+    {
+     "id": "ostra-kushan",
+     "name": {
+      "sv": "Östra Kushan",
+      "en": "Eastern Kushans",
+      "de": "Östliche Kuschana",
+      "es": "Kushán oriental",
+      "fr": "Kouchans orientaux"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Cliopatria delar Kushanriket efter 237 i en östlig och en västlig del. Kartan visar den östliga delen 238–346, med en yta mellan cirka 313 000 och 1 240 000 km² (från 270 bara cirka 313 000 km²); riket före 238 är gruppen Kushan, och den västliga delen 238–259 finns inte på kartan. Ytans gränser, också i norr, är Cliopatrias grova linjer och avgör ingen nutida gräns. Wikidata har bara en post för hela Kushanriket, 30–375. Namnet Östra Kushan är vår egen översättning av Cliopatrias namn.",
+     "en": "The border is Cliopatria’s estimate. Cliopatria divides the Kushan Empire after 237 into an eastern and a western part. The map shows the eastern part for 238–346, with an area between about 313,000 and 1,240,000 km² (from 270 only about 313,000 km²); the empire before 238 is the group Kushan Empire, and the western part (238–259) is not on the map. The area’s borders, including in the north, are Cliopatria’s rough lines and do not settle any present-day border. Wikidata has a single entry for the whole Kushan Empire, 30–375. The name is Cliopatria’s.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Cliopatria teilt das Kuschana-Reich nach 237 in einen östlichen und einen westlichen Teil. Die Karte zeigt den östlichen Teil 238–346 mit einer Fläche zwischen etwa 313.000 und 1.240.000 km² (ab 270 nur etwa 313.000 km²); das Reich vor 238 ist die Gruppe Kuschana, und der westliche Teil (238–259) ist nicht auf der Karte. Die Grenzen der Fläche, auch im Norden, sind grobe Linien von Cliopatria und entscheiden keine heutige Grenze. Wikidata hat nur einen Eintrag für das ganze Kuschana-Reich, 30–375. Der Name ist eine eigene Übersetzung des Namens bei Cliopatria.",
+     "es": "La frontera es una estimación de Cliopatria. Cliopatria divide el Imperio kushán después de 237 en una parte oriental y otra occidental. El mapa muestra la parte oriental en 238–346, con una superficie de entre unos 313 000 y 1 240 000 km² (desde 270 solo unos 313 000 km²); el imperio antes de 238 es el grupo Imperio kushán, y la parte occidental (238–259) no está en el mapa. Las fronteras de la superficie, también en el norte, son líneas aproximadas de Cliopatria y no deciden ninguna frontera actual. Wikidata tiene una sola entrada para todo el Imperio kushán, 30–375. El nombre es una traducción propia del nombre de Cliopatria.",
+     "fr": "La frontière est une estimation de Cliopatria. Cliopatria divise l’Empire kouchan après 237 en une partie orientale et une partie occidentale. La carte montre la partie orientale en 238–346, avec une surface comprise entre environ 313 000 et 1 240 000 km² (à partir de 270 seulement environ 313 000 km²) ; l’empire avant 238 est le groupe Empire kouchan, et la partie occidentale (238–259) n’est pas sur la carte. Les frontières de la surface, y compris au nord, sont des lignes approximatives de Cliopatria et ne tranchent aucune frontière actuelle. Wikidata n’a qu’une seule entrée pour tout l’Empire kouchan, 30–375. Le nom est une traduction propre du nom de Cliopatria."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kushan-empire"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sodra-xiongnu",
+   "name": {
+    "sv": "Södra Xiongnu",
+    "en": "Southern Xiongnu",
+    "de": "Südliche Xiongnu",
+    "es": "Xiongnu del Sur",
+    "fr": "Xiongnu du Sud"
+   },
+   "color": "#9a7a4a",
+   "from": 51,
+   "to": 105,
+   "file": "data/empires/sodra-xiongnu.json",
+   "polities": [
+    {
+     "id": "sodra-xiongnu",
+     "name": {
+      "sv": "Södra Xiongnu",
+      "en": "Southern Xiongnu",
+      "de": "Südliche Xiongnu",
+      "es": "Xiongnu del Sur",
+      "fr": "Xiongnu du Sud"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Cliopatria visar Södra Xiongnu 51–105 som en egen stat söder om Xiongnu, som på kartan finns kvar till 153, med en yta på cirka 187 000 km² (cirka 103–115° öst, 39–43° nord). Engelska Wikipedia låter Södra Xiongnu bildas 48 och underkasta sig Han 50, då folket flyttades till åtta gränskommanderier; staten var i praktiken upplöst efter ett uppror 188, och sedan Cao Cao 216 hade hållit kvar chanyun Huchuquan avskaffades titeln efter hans död. Kartan slutar alltså mer än hundra år tidigare. Senare bodde folket i Shanxi kring Pingyang och Taiyuan; Taiyuan ligger cirka 280 km utanför ytan. Wikidata har bara en post för hela Xiongnu, som också gruppen Xiongnu har. Namnet Södra Xiongnu är vår egen översättning av Cliopatrias namn.",
+     "en": "The border is Cliopatria’s estimate. Cliopatria shows the Southern Xiongnu for 51–105 as a separate state south of the Xiongnu, who remain on the map until 153, with an area of about 187,000 km² (about 103–115° east, 39–43° north). English Wikipedia has the Southern Xiongnu formed in 48 and submitting to the Han in 50, when the people were resettled in eight frontier commanderies; the state had effectively dissolved after a rebellion in 188, and after Cao Cao detained the chanyu Huchuquan in 216, the title was abolished on his death. The map thus ends more than a hundred years earlier. Later the people lived in Shanxi around Pingyang and Taiyuan; Taiyuan lies about 280 km outside the area. Wikidata has a single entry for the whole Xiongnu, which the group Xiongnu also has. The name is Cliopatria’s.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Cliopatria zeigt die Südlichen Xiongnu 51–105 als eigenen Staat südlich der Xiongnu, die auf der Karte bis 153 bestehen, mit einer Fläche von etwa 187.000 km² (etwa 103–115° östlicher Länge, 39–43° nördlicher Breite). Die englische Wikipedia lässt die Südlichen Xiongnu 48 entstehen und sich 50 den Han unterwerfen, als das Volk in acht Grenzkommandanturen umgesiedelt wurde; der Staat war nach einem Aufstand 188 faktisch aufgelöst, und nachdem Cao Cao 216 den Chanyu Huchuquan festgehalten hatte, wurde der Titel nach dessen Tod abgeschafft. Die Karte endet also mehr als hundert Jahre früher. Später lebte das Volk in Shanxi um Pingyang und Taiyuan; Taiyuan liegt etwa 280 km außerhalb der Fläche. Wikidata hat nur einen Eintrag für die Xiongnu insgesamt, den auch die Gruppe Xiongnu verwendet. Der Name ist eine eigene Übersetzung des Namens bei Cliopatria.",
+     "es": "La frontera es una estimación de Cliopatria. Cliopatria muestra a los Xiongnu del Sur en 51–105 como un estado propio al sur de los Xiongnu, que siguen en el mapa hasta 153, con una superficie de unos 187 000 km² (unos 103–115° este, 39–43° norte). La Wikipedia en inglés hace que los Xiongnu del Sur se formen en 48 y se sometan a los Han en 50, cuando el pueblo fue reasentado en ocho comandancias fronterizas; el estado se había disuelto en la práctica tras una rebelión en 188, y después de que Cao Cao retuviera al chanyu Huchuquan en 216, el título se abolió a su muerte. El mapa termina, por tanto, más de cien años antes. Más tarde el pueblo vivió en Shanxi, en torno a Pingyang y Taiyuan; Taiyuan queda a unos 280 km fuera de la superficie. Wikidata tiene una sola entrada para todos los Xiongnu, que también tiene el grupo Xiongnu. El nombre es una traducción propia del nombre de Cliopatria.",
+     "fr": "La frontière est une estimation de Cliopatria. Cliopatria montre les Xiongnu du Sud en 51–105 comme un État distinct au sud des Xiongnu, qui restent sur la carte jusqu’en 153, avec une surface d’environ 187 000 km² (environ 103–115° est, 39–43° nord). La Wikipédia anglaise fait naître les Xiongnu du Sud en 48 et les fait se soumettre aux Han en 50, lorsque le peuple fut réinstallé dans huit commanderies frontalières ; l’État était en pratique dissous après une révolte en 188, et après que Cao Cao eut retenu le chanyu Huchuquan en 216, le titre fut aboli à sa mort. La carte s’arrête donc plus de cent ans plus tôt. Plus tard, le peuple vécut dans le Shanxi, autour de Pingyang et Taiyuan ; Taiyuan se trouve à environ 280 km hors de la surface. Wikidata n’a qu’une seule entrée pour l’ensemble des Xiongnu, que le groupe Xiongnu a aussi. Le nom est une traduction propre du nom de Cliopatria."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-xiongnu",
+     "wp-xiongnu",
+     "wp-taiyuan"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "tidiga-pandyariket",
+   "name": {
+    "sv": "Tidiga Pandyariket",
+    "en": "Early Pandyan kingdom",
+    "de": "Frühes Pandya-Reich",
+    "es": "Reino Pandya temprano",
+    "fr": "Royaume Pandya ancien"
+   },
+   "color": "#b06a5a",
+   "from": -290,
+   "to": 305,
+   "file": "data/empires/tidiga-pandyariket.json",
+   "polities": [
+    {
+     "id": "tidiga-pandyariket",
+     "name": {
+      "sv": "Tidiga Pandyariket",
+      "en": "Early Pandyan kingdom",
+      "de": "Frühes Pandya-Reich",
+      "es": "Reino Pandya temprano",
+      "fr": "Royaume Pandya ancien"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 291 f.Kr.–305, cirka 33 000 km². Ytan är Cliopatrias grova uppskattning, samma alla år, och visar inte rikets faktiska gränser år för år; Wikidata anger ingen gräns. Wikidata anger inga årtal. Namnet Tidiga Pandyariket är vår egen översättning; Wikidata saknar svensk etikett. Kartans årtal är Cliopatrias.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 291 BC–305, about 33,000 km². The area is Cliopatria’s rough estimate, the same every year, and does not show the kingdom’s actual borders year by year; Wikidata gives no border. Wikidata gives no dates. The dates on the map are Cliopatria’s.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 291 v. Chr.–305, etwa 33.000 km². Die Fläche ist eine grobe Schätzung von Cliopatria, in allen Jahren gleich, und zeigt nicht die tatsächlichen Grenzen des Reiches Jahr für Jahr; Wikidata nennt keine Grenze. Wikidata nennt keine Jahreszahlen. Der Name ist eine eigene Übersetzung. Die Jahreszahlen der Karte sind die von Cliopatria.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 291 a. C.–305, unos 33 000 km². La superficie es una estimación aproximada de Cliopatria, igual todos los años, y no muestra las fronteras reales del reino año por año; Wikidata no indica ninguna frontera. Wikidata no indica fechas. El nombre es una traducción propia. Las fechas del mapa son las de Cliopatria.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 291 av. J.-C.–305, environ 33 000 km². La surface est une estimation approximative de Cliopatria, identique chaque année, et ne montre pas les frontières réelles du royaume année par année ; Wikidata n’indique aucune frontière. Wikidata n’indique pas de dates. Le nom est une traduction propre. Les dates de la carte sont celles de Cliopatria."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-early-pandyan-kingdom"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "tidiga-cholariket",
+   "name": {
+    "sv": "Tidiga Cholariket",
+    "en": "Early Cholas",
+    "de": "Frühes Chola-Reich",
+    "es": "Reino Chola temprano",
+    "fr": "Royaume Chola ancien"
+   },
+   "color": "#5a8a6a",
+   "from": -290,
+   "to": 305,
+   "file": "data/empires/tidiga-cholariket.json",
+   "polities": [
+    {
+     "id": "tidiga-cholariket",
+     "name": {
+      "sv": "Tidiga Cholariket",
+      "en": "Early Cholas",
+      "de": "Frühes Chola-Reich",
+      "es": "Reino Chola temprano",
+      "fr": "Royaume Chola ancien"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 291 f.Kr.–305, cirka 29 000 km². Ytan är Cliopatrias grova uppskattning, samma alla år, och visar inte rikets faktiska gränser år för år; Wikidata anger ingen gräns. Wikidata anger inga årtal. Namnet Tidiga Cholariket är vår egen översättning; Wikidata saknar svensk etikett. Det senare Cholariket är en egen grupp från 850. Kartans årtal är Cliopatrias.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 291 BC–305, about 29,000 km². The area is Cliopatria’s rough estimate, the same every year, and does not show the kingdom’s actual borders year by year; Wikidata gives no border. Wikidata gives no dates. The later Chola Empire is a separate group from 850. The dates on the map are Cliopatria’s.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 291 v. Chr.–305, etwa 29.000 km². Die Fläche ist eine grobe Schätzung von Cliopatria, in allen Jahren gleich, und zeigt nicht die tatsächlichen Grenzen des Reiches Jahr für Jahr; Wikidata nennt keine Grenze. Wikidata nennt keine Jahreszahlen. Der Name ist eine eigene Übersetzung. Das spätere Chola-Reich ist ab 850 eine eigene Gruppe. Die Jahreszahlen der Karte sind die von Cliopatria.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 291 a. C.–305, unos 29 000 km². La superficie es una estimación aproximada de Cliopatria, igual todos los años, y no muestra las fronteras reales del reino año por año; Wikidata no indica ninguna frontera. Wikidata no indica fechas. El nombre es una traducción propia. El posterior Imperio Chola es un grupo propio desde 850. Las fechas del mapa son las de Cliopatria.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 291 av. J.-C.–305, environ 29 000 km². La surface est une estimation approximative de Cliopatria, identique chaque année, et ne montre pas les frontières réelles du royaume année par année ; Wikidata n’indique aucune frontière. Wikidata n’indique pas de dates. Le nom est une traduction propre. L’Empire Chola plus tardif est un groupe distinct à partir de 850. Les dates de la carte sont celles de Cliopatria."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-early-cholas"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "tidiga-cherariket",
+   "name": {
+    "sv": "Tidiga Cherariket",
+    "en": "Early Cheras",
+    "de": "Frühes Chera-Reich",
+    "es": "Reino Chera temprano",
+    "fr": "Royaume Chera ancien"
+   },
+   "color": "#a09a4a",
+   "from": -290,
+   "to": 305,
+   "file": "data/empires/tidiga-cherariket.json",
+   "polities": [
+    {
+     "id": "tidiga-cherariket",
+     "name": {
+      "sv": "Tidiga Cherariket",
+      "en": "Early Cheras",
+      "de": "Frühes Chera-Reich",
+      "es": "Reino Chera temprano",
+      "fr": "Royaume Chera ancien"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 291 f.Kr.–305, cirka 25 000 km². Ytan är Cliopatrias grova uppskattning, samma alla år, och visar inte rikets faktiska gränser år för år; Wikidata anger ingen gräns. Cliopatria hänvisar till Wikidatas post för hela Cheradynastin, som anger 800–1102, alltså en senare tid än kartans; samma post täcker alltså flera perioder. Namnet Tidiga Cherariket är vår egen översättning av Cliopatrias namn; Wikidata saknar svensk etikett. Kartans årtal är Cliopatrias.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 291 BC–305, about 25,000 km². The area is Cliopatria’s rough estimate, the same every year, and does not show the kingdom’s actual borders year by year; Wikidata gives no border. Cliopatria refers to Wikidata’s entry for the whole Chera dynasty, which gives 800–1102, a later time than the map’s; the same entry thus covers several periods. The name is Cliopatria’s. The dates on the map are Cliopatria’s.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 291 v. Chr.–305, etwa 25.000 km². Die Fläche ist eine grobe Schätzung von Cliopatria, in allen Jahren gleich, und zeigt nicht die tatsächlichen Grenzen des Reiches Jahr für Jahr; Wikidata nennt keine Grenze. Cliopatria verweist auf den Wikidata-Eintrag für die ganze Chera-Dynastie, der 800–1102 nennt, also eine spätere Zeit als die Karte; derselbe Eintrag umfasst also mehrere Perioden. Der Name ist eine eigene Übersetzung des Namens bei Cliopatria. Die Jahreszahlen der Karte sind die von Cliopatria.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 291 a. C.–305, unos 25 000 km². La superficie es una estimación aproximada de Cliopatria, igual todos los años, y no muestra las fronteras reales del reino año por año; Wikidata no indica ninguna frontera. Cliopatria remite a la entrada de Wikidata para toda la dinastía Chera, que indica 800–1102, una época posterior a la del mapa; la misma entrada abarca, por tanto, varios periodos. El nombre es una traducción propia del nombre de Cliopatria. Las fechas del mapa son las de Cliopatria.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 291 av. J.-C.–305, environ 25 000 km². La surface est une estimation approximative de Cliopatria, identique chaque année, et ne montre pas les frontières réelles du royaume année par année ; Wikidata n’indique aucune frontière. Cliopatria renvoie à l’entrée de Wikidata pour toute la dynastie Chera, qui indique 800–1102, une époque plus tardive que celle de la carte ; la même entrée couvre donc plusieurs périodes. Le nom est une traduction propre du nom de Cliopatria. Les dates de la carte sont celles de Cliopatria."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-chera-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "jin-korea",
+   "name": {
+    "sv": "Jin (Korea)",
+    "en": "Jin (Korean state)",
+    "de": "Jin-guk",
+    "es": "Estado Jin (Corea)",
+    "fr": "Jin (Corée)"
+   },
+   "color": "#6a7ab0",
+   "from": -196,
+   "to": -91,
+   "file": "data/empires/jin-korea.json",
+   "polities": [
+    {
+     "id": "jin-korea",
+     "name": {
+      "sv": "Jin (Korea)",
+      "en": "Jin (Korean state)",
+      "de": "Jin-guk",
+      "es": "Estado Jin (Corea)",
+      "fr": "Jin (Corée)"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar staten 197–92 f.Kr. med samma yta alla år, cirka 113 000 km² (cirka 126–129,5° öst, 34,3–38,9° nord), och Seoul ligger inom ytan. Engelska Wikipedia beskriver Jin som en konfederation av småstater, troligen en federation, i södra delen av Koreahalvön från 300-talet till 100-talet f.Kr., och säger att huvudstaden låg någonstans söder om Hanfloden. Wikidata anger början bara till århundradet (omkring 300 f.Kr.) och slutet till 108 f.Kr.; kartan fortsätter alltså 16 år längre. Namnet Jin (Korea) är vår egen avledning; Wikidata saknar svensk etikett.",
+     "en": "The border is Cliopatria’s estimate. The map shows the state for 197–92 BC with the same area every year, about 113,000 km² (about 126–129.5° east, 34.3–38.9° north), and Seoul lies within the area. English Wikipedia describes Jin as a confederacy of statelets, likely a federation, in the south of the Korean Peninsula from the 4th to the 2nd century BC, and says that its capital was somewhere south of the Han River. Wikidata gives the beginning only to the century (around 300 BC) and the end as 108 BC; the map thus continues 16 years longer.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt den Staat 197–92 v. Chr. mit derselben Fläche in allen Jahren, etwa 113.000 km² (etwa 126–129,5° östlicher Länge, 34,3–38,9° nördlicher Breite), und Seoul liegt innerhalb der Fläche. Die englische Wikipedia beschreibt Jin als Konföderation von Kleinstaaten, wahrscheinlich eine Föderation, im Süden der Koreanischen Halbinsel vom 4. bis zum 2. Jahrhundert v. Chr. und sagt, dass die Hauptstadt irgendwo südlich des Han-Flusses lag. Wikidata nennt den Anfang nur auf das Jahrhundert genau (um 300 v. Chr.) und das Ende 108 v. Chr.; die Karte reicht also 16 Jahre weiter.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el estado en 197–92 a. C. con la misma superficie todos los años, unos 113 000 km² (unos 126–129,5° este, 34,3–38,9° norte), y Seúl queda dentro de la superficie. La Wikipedia en inglés describe Jin como una confederación de pequeños estados, probablemente una federación, en el sur de la península de Corea entre los siglos IV y II a. C., y dice que su capital estaba en algún lugar al sur del río Han. Wikidata indica el comienzo solo por siglo (hacia 300 a. C.) y el final en 108 a. C.; el mapa sigue, por tanto, 16 años más.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre l’État en 197–92 av. J.-C. avec la même surface chaque année, environ 113 000 km² (environ 126–129,5° est, 34,3–38,9° nord), et Séoul se trouve dans la surface. La Wikipédia anglaise décrit Jin comme une confédération de petits États, probablement une fédération, dans le sud de la péninsule coréenne du IVe au IIe siècle av. J.-C., et dit que sa capitale se trouvait quelque part au sud du fleuve Han. Wikidata n’indique le début qu’au siècle près (vers 300 av. J.-C.) et la fin en 108 av. J.-C. ; la carte continue donc 16 ans de plus."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-jin-korean-state",
+     "wp-jin-korean-state",
+     "wp-seoul"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "pallava",
+   "name": {
+    "sv": "Pallava",
+    "en": "Pallava dynasty",
+    "de": "Pallava-Dynastie",
+    "es": "Dinastía Pallava",
+    "fr": "Dynastie Pallava"
+   },
+   "color": "#9a4a6a",
+   "from": 283,
+   "to": 805,
+   "file": "data/empires/pallava.json",
+   "polities": [
+    {
+     "id": "pallava",
+     "name": {
+      "sv": "Pallava",
+      "en": "Pallava dynasty",
+      "de": "Pallava-Dynastie",
+      "es": "Dinastía Pallava",
+      "fr": "Dynastie Pallava"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 283–805 (Cliopatrias Late Pallava Empire), med en yta mellan cirka 24 000 och 305 000 km² (störst 306–352). Den stora ytan 306–352 är osäker: den är mer än tio gånger så stor som 353–450, och engelska Wikipedia säger bara att Pallavas ursprung är omdiskuterat, att de äldsta källorna är kopparplåtar från början av 300-talet utfärdade i Kanchipuram, och att Pallava i omkring sex århundraden dominerade södra telugu-området och norra delen av tamilområdet. Wikidata anger 275–897; kartan börjar alltså 8 år senare och slutar 92 år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the dynasty’s realm for 283–805 (Cliopatria’s Late Pallava Empire), with an area between about 24,000 and 305,000 km² (largest in 306–352). The large area in 306–352 is uncertain: it is more than ten times that of 353–450, and English Wikipedia only says that the origins of the Pallavas are debated, that the earliest sources are copper-plate grants from the early 4th century issued from Kanchipuram, and that for about six centuries the Pallavas dominated the southern Telugu region and the northern parts of the Tamil region. Wikidata gives 275–897; the map thus starts 8 years later and ends 92 years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 283–805 (Late Pallava Empire bei Cliopatria) mit einer Fläche zwischen etwa 24.000 und 305.000 km² (am größten 306–352). Die große Fläche 306–352 ist unsicher: Sie ist mehr als zehnmal so groß wie 353–450, und die englische Wikipedia sagt nur, dass die Herkunft der Pallava umstritten ist, dass die ältesten Quellen Kupferplatten vom Anfang des 4. Jahrhunderts sind, die in Kanchipuram ausgestellt wurden, und dass die Pallava etwa sechs Jahrhunderte lang das südliche Telugu-Gebiet und den nördlichen Teil des tamilischen Gebiets beherrschten. Wikidata nennt 275–897; die Karte beginnt also 8 Jahre später und endet 92 Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 283–805 (Late Pallava Empire en Cliopatria), con una superficie de entre unos 24 000 y 305 000 km² (la mayor en 306–352). La gran superficie de 306–352 es incierta: es más de diez veces la de 353–450, y la Wikipedia en inglés solo dice que el origen de los Pallava es discutido, que las fuentes más antiguas son placas de cobre de principios del siglo IV expedidas en Kanchipuram y que durante unos seis siglos los Pallava dominaron el sur de la región telugu y el norte de la región tamil. Wikidata indica 275–897; el mapa empieza, por tanto, 8 años más tarde y termina 92 años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 283–805 (Late Pallava Empire chez Cliopatria), avec une surface comprise entre environ 24 000 et 305 000 km² (la plus grande en 306–352). La grande surface de 306–352 est incertaine : elle est plus de dix fois celle de 353–450, et la Wikipédia anglaise dit seulement que l’origine des Pallava est débattue, que les sources les plus anciennes sont des chartes sur plaques de cuivre du début du IVe siècle émises à Kanchipuram, et que pendant environ six siècles les Pallava dominèrent le sud de la région télougou et le nord de la région tamoule. Wikidata indique 275–897 ; la carte commence donc 8 ans plus tard et se termine 92 ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-pallava-dynasty",
+     "wp-pallava-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kungariket-bithynien",
+   "name": {
+    "sv": "Kungariket Bithynien",
+    "en": "Kingdom of Bithynia",
+    "de": "Königreich Bithynien",
+    "es": "Reino de Bitinia",
+    "fr": "Royaume de Bithynie"
+   },
+   "color": "#4a7aa0",
+   "from": -332,
+   "to": -66,
+   "file": "data/empires/kungariket-bithynien.json",
+   "polities": [
+    {
+     "id": "kungariket-bithynien",
+     "name": {
+      "sv": "Kungariket Bithynien",
+      "en": "Kingdom of Bithynia",
+      "de": "Königreich Bithynien",
+      "es": "Reino de Bitinia",
+      "fr": "Royaume de Bithynie"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 333–67 f.Kr., utan bild 87–78 f.Kr. (åren saknas i Cliopatria), med en yta mellan cirka 14 000 och 30 000 km². Engelska Wikipedia säger att riket verkar ha bildats på 300-talet f.Kr., att Zipoites I tog kungatiteln 297 f.Kr., att Mithridates VI av Pontos besegrade Nikomedes IV och annekterade riket 90 f.Kr., att Roms seger 85 f.Kr. återinsatte Nikomedes, och att riket testamenterades till Rom och blev romersk provins 74 f.Kr. Wikidata anger också 74 f.Kr.; kartan fortsätter alltså 7 år längre. Namnet Kungariket Bithynien är vår egen avledning; Wikidata saknar svensk etikett.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 333–67 BC, with no image for 87–78 BC (the years are missing in Cliopatria), with an area between about 14,000 and 30,000 km². English Wikipedia says that the kingdom seems to have been established in the 4th century BC, that Zipoites I took the title of king in 297 BC, that Mithridates VI of Pontus defeated Nicomedes IV and annexed the kingdom in 90 BC, that Rome’s victory in 85 BC restored Nicomedes, and that the kingdom was bequeathed to Rome and became a Roman province in 74 BC. Wikidata also gives 74 BC; the map thus continues 7 years longer.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 333–67 v. Chr., ohne Bild für 87–78 v. Chr. (die Jahre fehlen in Cliopatria), mit einer Fläche zwischen etwa 14.000 und 30.000 km². Die englische Wikipedia sagt, dass das Reich offenbar im 4. Jahrhundert v. Chr. entstand, dass Zipoites I. 297 v. Chr. den Königstitel annahm, dass Mithridates VI. von Pontos Nikomedes IV. besiegte und das Reich 90 v. Chr. annektierte, dass Roms Sieg 85 v. Chr. Nikomedes wieder einsetzte und dass das Reich Rom vererbt und 74 v. Chr. römische Provinz wurde. Auch Wikidata nennt 74 v. Chr.; die Karte reicht also 7 Jahre weiter.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 333–67 a. C., sin imagen en 87–78 a. C. (los años faltan en Cliopatria), con una superficie de entre unos 14 000 y 30 000 km². La Wikipedia en inglés dice que el reino parece haberse formado en el siglo IV a. C., que Zipoites I tomó el título de rey en 297 a. C., que Mitrídates VI del Ponto derrotó a Nicomedes IV y anexionó el reino en 90 a. C., que la victoria de Roma en 85 a. C. restituyó a Nicomedes y que el reino fue legado a Roma y se convirtió en provincia romana en 74 a. C. Wikidata también indica 74 a. C.; el mapa sigue, por tanto, 7 años más.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 333–67 av. J.-C., sans image pour 87–78 av. J.-C. (ces années manquent dans Cliopatria), avec une surface comprise entre environ 14 000 et 30 000 km². La Wikipédia anglaise dit que le royaume semble avoir été fondé au IVe siècle av. J.-C., que Zipoitès Ier prit le titre de roi en 297 av. J.-C., que Mithridate VI du Pont vainquit Nicomède IV et annexa le royaume en 90 av. J.-C., que la victoire de Rome en 85 av. J.-C. rétablit Nicomède, et que le royaume fut légué à Rome et devint une province romaine en 74 av. J.-C. Wikidata indique aussi 74 av. J.-C. ; la carte continue donc 7 ans de plus."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kingdom-of-bithynia",
+     "wp-kingdom-of-bithynia"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "staten-zheng",
+   "name": {
+    "sv": "Staten Zheng",
+    "en": "Zheng (state)",
+    "de": "Staat Zheng",
+    "es": "Estado de Zheng",
+    "fr": "État de Zheng"
+   },
+   "color": "#a07a6a",
+   "from": -749,
+   "to": -366,
+   "file": "data/empires/staten-zheng.json",
+   "polities": [
+    {
+     "id": "staten-zheng",
+     "name": {
+      "sv": "Staten Zheng",
+      "en": "Zheng (state)",
+      "de": "Staat Zheng",
+      "es": "Estado de Zheng",
+      "fr": "État de Zheng"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar staten 750–367 f.Kr. med en yta mellan cirka 5 000 och 10 000 km², mellan cirka 34,6 och 35,7° nord. Enligt engelska Wikipedia var Xinzheng Zhengs huvudstad; Xinzheng ligger utanför gränsen alla år (cirka 30–55 km), och Zhengzhou ligger utanför till 384 f.Kr. Cliopatrias gräns ligger alltså norr om huvudstaden; vilken plats som stämmer avgörs inte här. Wikidata anger 806–375 f.Kr.; kartan börjar alltså 56 år senare och slutar 8 år senare. 450–367 f.Kr. överlappar ytan till omkring en tiondel med Staten Jin, Staten Zhao och Staten Han. Namnet har typordet som Staten Lu; Wikidatas svenska etikett är Zheng.",
+     "en": "The border is Cliopatria’s estimate. The map shows the state for 750–367 BC with an area between about 5,000 and 10,000 km², between about 34.6 and 35.7° north. According to English Wikipedia, Xinzheng was the capital of Zheng; Xinzheng lies outside the border in every year (about 30–55 km), and Zhengzhou lies outside until 384 BC. Cliopatria’s border thus lies north of the capital; which location is right is not settled here. Wikidata gives 806–375 BC; the map thus starts 56 years later and ends 8 years later. In 450–367 BC about a tenth of the area overlaps with Jin (state), Zhao (state) and Han (Warring States).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt den Staat 750–367 v. Chr. mit einer Fläche zwischen etwa 5.000 und 10.000 km², zwischen etwa 34,6 und 35,7° nördlicher Breite. Nach der englischen Wikipedia war Xinzheng die Hauptstadt von Zheng; Xinzheng liegt in allen Jahren außerhalb der Grenze (etwa 30–55 km), und Zhengzhou liegt bis 384 v. Chr. außerhalb. Die Grenze von Cliopatria liegt also nördlich der Hauptstadt; welche Lage stimmt, wird hier nicht entschieden. Wikidata nennt 806–375 v. Chr.; die Karte beginnt also 56 Jahre später und endet 8 Jahre später. 450–367 v. Chr. überschneidet sich etwa ein Zehntel der Fläche mit den Staaten Jin, Zhao und Han.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el estado en 750–367 a. C. con una superficie de entre unos 5000 y 10 000 km², entre unos 34,6 y 35,7° norte. Según la Wikipedia en inglés, Xinzheng era la capital de Zheng; Xinzheng queda fuera de la frontera todos los años (a unos 30–55 km), y Zhengzhou queda fuera hasta 384 a. C. La frontera de Cliopatria queda, por tanto, al norte de la capital; aquí no se decide qué ubicación es la correcta. Wikidata indica 806–375 a. C.; el mapa empieza, por tanto, 56 años más tarde y termina 8 años más tarde. En 450–367 a. C. alrededor de una décima parte de la superficie se superpone con Estado de Jin, Estado de Zhao y Estado de Han.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre l’État en 750–367 av. J.-C. avec une surface comprise entre environ 5 000 et 10 000 km², entre environ 34,6 et 35,7° nord. Selon la Wikipédia anglaise, Xinzheng était la capitale de Zheng ; Xinzheng se trouve hors de la frontière chaque année (à environ 30–55 km), et Zhengzhou reste hors de la frontière jusqu’en 384 av. J.-C. La frontière de Cliopatria se trouve donc au nord de la capitale ; on ne tranche pas ici quel emplacement est le bon. Wikidata indique 806–375 av. J.-C. ; la carte commence donc 56 ans plus tard et se termine 8 ans plus tard. En 450–367 av. J.-C., environ un dixième de la surface chevauche État de Jin, État de Zhao et État de Han."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-zheng-state",
+     "wp-xinzheng",
+     "wp-zhengzhou"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sodra-yan",
+   "name": {
+    "sv": "Södra Yan",
+    "en": "Southern Yan",
+    "de": "Südliche Yan",
+    "es": "Yan del Sur",
+    "fr": "Yan méridional"
+   },
+   "color": "#6a9aa0",
+   "from": 402,
+   "to": 409,
+   "file": "data/empires/sodra-yan.json",
+   "polities": [
+    {
+     "id": "sodra-yan",
+     "name": {
+      "sv": "Södra Yan",
+      "en": "Southern Yan",
+      "de": "Südliche Yan",
+      "es": "Yan del Sur",
+      "fr": "Yan méridional"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 402–409, ett av De sexton kungadömena, med samma yta alla år, cirka 153 000 km². Wikidata anger 398–410; kartan börjar alltså 4 år senare och slutar ett år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the state for 402–409, one of the Sixteen Kingdoms, with the same area every year, about 153,000 km². Wikidata gives 398–410; the map thus starts 4 years later and ends one year earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt den Staat 402–409, eines der Sechzehn Königreiche, mit derselben Fläche in allen Jahren, etwa 153.000 km². Wikidata nennt 398–410; die Karte beginnt also 4 Jahre später und endet ein Jahr früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el estado en 402–409, uno de los Dieciséis Reinos, con la misma superficie todos los años, unos 153 000 km². Wikidata indica 398–410; el mapa empieza, por tanto, 4 años más tarde y termina un año antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre l’État en 402–409, l’un des Seize Royaumes, avec la même surface chaque année, environ 153 000 km². Wikidata indique 398–410 ; la carte commence donc 4 ans plus tard et se termine un an plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-southern-yan"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "xia-sexton-kungadomena",
+   "name": {
+    "sv": "Xia",
+    "en": "Xia",
+    "de": "Xia",
+    "es": "Xia",
+    "fr": "Xia"
+   },
+   "color": "#8a5a4a",
+   "from": 410,
+   "to": 438,
+   "file": "data/empires/xia-sexton-kungadomena.json",
+   "polities": [
+    {
+     "id": "xia-sexton-kungadomena",
+     "name": {
+      "sv": "Xia",
+      "en": "Xia",
+      "de": "Xia",
+      "es": "Xia",
+      "fr": "Xia"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Det här är Xia under De sexton kungadömena, inte den tidiga Xiadynastin. Kartan visar riket 410–438 med en yta mellan cirka 91 000 och 230 000 km². Wikidata anger 407–431; kartan börjar alltså 3 år senare och slutar 7 år senare. Cliopatria hänvisar till Wikidatas post för Xixia (1038–1227), så kartan använder Wikidatas post för Xia under De sexton kungadömena.",
+     "en": "The border is Cliopatria’s estimate. This is Xia of the Sixteen Kingdoms, not the early Xia dynasty. The map shows the state for 410–438 with an area between about 91,000 and 230,000 km². Wikidata gives 407–431; the map thus starts 3 years later and ends 7 years later. Cliopatria refers to Wikidata’s entry for Western Xia (1038–1227), so the map uses Wikidata’s entry for Xia of the Sixteen Kingdoms.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Dies ist Xia aus der Zeit der Sechzehn Königreiche, nicht die frühe Xia-Dynastie. Die Karte zeigt den Staat 410–438 mit einer Fläche zwischen etwa 91.000 und 230.000 km². Wikidata nennt 407–431; die Karte beginnt also 3 Jahre später und endet 7 Jahre später. Cliopatria verweist auf den Wikidata-Eintrag für Westliche Xia (1038–1227), daher verwendet die Karte den Wikidata-Eintrag für Xia der Sechzehn Königreiche.",
+     "es": "La frontera es una estimación de Cliopatria. Este es Xia de los Dieciséis Reinos, no la temprana dinastía Xia. El mapa muestra el estado en 410–438 con una superficie de entre unos 91 000 y 230 000 km². Wikidata indica 407–431; el mapa empieza, por tanto, 3 años más tarde y termina 7 años más tarde. Cliopatria remite a la entrada de Wikidata para Xia Occidental (1038–1227), así que el mapa usa la entrada de Wikidata para Xia de los Dieciséis Reinos.",
+     "fr": "La frontière est une estimation de Cliopatria. Il s’agit de Xia des Seize Royaumes, et non de l’ancienne dynastie Xia. La carte montre l’État en 410–438 avec une surface comprise entre environ 91 000 et 230 000 km². Wikidata indique 407–431 ; la carte commence donc 3 ans plus tard et se termine 7 ans plus tard. Cliopatria renvoie à l’entrée de Wikidata pour les Xia occidentaux (1038–1227), si bien que la carte utilise l’entrée de Wikidata pour Xia des Seize Royaumes."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-xia-sixteen-kingdoms",
+     "wd-western-xia"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sodra-liang",
+   "name": {
+    "sv": "Södra Liang",
+    "en": "Southern Liang",
+    "de": "Südliche Liang",
+    "es": "Liang del Sur",
+    "fr": "Liang méridional"
+   },
+   "color": "#7a9a5a",
+   "from": 397,
+   "to": 413,
+   "file": "data/empires/sodra-liang.json",
+   "polities": [
+    {
+     "id": "sodra-liang",
+     "name": {
+      "sv": "Södra Liang",
+      "en": "Southern Liang",
+      "de": "Südliche Liang",
+      "es": "Liang del Sur",
+      "fr": "Liang méridional"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 397–413, ett av De sexton kungadömena, med samma yta alla år, cirka 31 000 km². Wikidata anger 397–414 men beskriver riket som 397–404 och 408–414; engelska Wikipedia säger att staten upphörde en tid 404 och återupprättades 408, medan Cliopatria visar den obruten. Enligt artikeln bytte riket huvudstad flera gånger, bland annat till Xiping (kring nuvarande Xining) och Guzang (nuvarande Wuwei, 406–410), och 413 var det bara några kommanderier längs floden Huangshui; Xining ligger cirka 100 km och Wuwei cirka 150 km utanför ytan. Cliopatria hänvisar till Wikidatas post för Liangdynastin, så kartan använder Wikidatas post för Södra Liang. Ungefär en tiondel av ytan överlappar med Västra Qin 397–401 och 410–413 och med Senare Qin 402–409.",
+     "en": "The border is Cliopatria’s estimate. The map shows the state for 397–413, one of the Sixteen Kingdoms, with the same area every year, about 31,000 km². Wikidata gives 397–414 but describes the state as 397–404 and 408–414; English Wikipedia says the state was briefly discontinued in 404 and restored in 408, while Cliopatria shows it unbroken. According to the article, the state moved its capital several times, among others to Xiping (around present-day Xining) and Guzang (present-day Wuwei, 406–410), and by 413 it had been reduced to a few commanderies along the Huangshui River; Xining lies about 100 km and Wuwei about 150 km outside the area. Cliopatria refers to Wikidata’s entry for the Liang dynasty, so the map uses Wikidata’s entry for Southern Liang. About a tenth of the area overlaps with Western Qin in 397–401 and 410–413 and with Later Qin in 402–409.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt den Staat 397–413, eines der Sechzehn Königreiche, mit derselben Fläche in allen Jahren, etwa 31.000 km². Wikidata nennt 397–414, beschreibt den Staat aber als 397–404 und 408–414; die englische Wikipedia sagt, dass der Staat 404 vorübergehend endete und 408 wiederhergestellt wurde, während Cliopatria ihn ohne Unterbrechung zeigt. Nach dem Artikel verlegte der Staat mehrmals die Hauptstadt, unter anderem nach Xiping (um das heutige Xining) und Guzang (das heutige Wuwei, 406–410), und 413 bestand er nur noch aus einigen Kommandanturen am Fluss Huangshui; Xining liegt etwa 100 km und Wuwei etwa 150 km außerhalb der Fläche. Cliopatria verweist auf den Wikidata-Eintrag für die Liang-Dynastie, daher verwendet die Karte den Wikidata-Eintrag für Südliche Liang. Etwa ein Zehntel der Fläche überschneidet sich 397–401 und 410–413 mit dem Gebiet der Westlichen Qin und 402–409 mit dem der Späteren Qin.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el estado en 397–413, uno de los Dieciséis Reinos, con la misma superficie todos los años, unos 31 000 km². Wikidata indica 397–414, pero describe el estado como 397–404 y 408–414; la Wikipedia en inglés dice que el estado se interrumpió brevemente en 404 y se restableció en 408, mientras que Cliopatria lo muestra sin interrupción. Según el artículo, el estado trasladó varias veces su capital, entre otras a Xiping (en torno a la actual Xining) y a Guzang (la actual Wuwei, 406–410), y en 413 se había reducido a unas pocas comandancias a lo largo del río Huangshui; Xining queda a unos 100 km y Wuwei a unos 150 km fuera de la superficie. Cliopatria remite a la entrada de Wikidata para la dinastía Liang, así que el mapa usa la entrada de Wikidata para Liang del Sur. Alrededor de una décima parte de la superficie se superpone con Qin Occidental en 397–401 y 410–413 y con Qin Posterior en 402–409.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre l’État en 397–413, l’un des Seize Royaumes, avec la même surface chaque année, environ 31 000 km². Wikidata indique 397–414 mais décrit l’État comme 397–404 et 408–414 ; la Wikipédia anglaise dit que l’État fut brièvement interrompu en 404 et rétabli en 408, alors que Cliopatria le montre sans interruption. Selon l’article, l’État changea plusieurs fois de capitale, entre autres pour Xiping (autour de l’actuelle Xining) et Guzang (l’actuelle Wuwei, 406–410), et en 413 il était réduit à quelques commanderies le long de la rivière Huangshui ; Xining se trouve à environ 100 km et Wuwei à environ 150 km hors de la surface. Cliopatria renvoie à l’entrée de Wikidata pour la dynastie Liang, si bien que la carte utilise l’entrée de Wikidata pour Liang méridional. Environ un dixième de la surface chevauche Qin occidental en 397–401 et 410–413, et Qin postérieur en 402–409."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-southern-liang",
+     "wd-liang-dynasty",
+     "wp-southern-liang-sixteen-kingdoms",
+     "wp-xining",
+     "wp-wuwei"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
    "id": "sumer",
    "name": {
     "sv": "Sumer",
