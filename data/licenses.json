@@ -94,8 +94,10 @@
         "indigenous-gov-au-uluru-handback",
         "ise-jingu-ritual",
         "jma-hyogo-nanbu-1995-summary",
+        "kaken-ikeya-16k03165-kozushima",
         "kuzmin-2013-agriculture-russian-far-east",
         "lagos-patrimonio",
+        "lpsc-storzer-2003-tenoumer",
         "lucarini-wadi-sura",
         "madeira-acucar",
         "ndl-birth-of-constitution-chronology",
@@ -282,6 +284,7 @@
         "commons-bild-vinkallaren-i-areni-1",
         "cp-millan-rodrigo-sahel-2014",
         "cramp-2014-mjolk",
+        "egu-schultze-2014-tenoumer",
         "ia-warren-field-2013"
       ]
     },
@@ -300,6 +303,7 @@
     {
       "license": "CC BY 4.0",
       "sourceIds": [
+        "antiquity-kaifu-2019-bambuflotte",
         "baker-2024-damhjort",
         "bebber-2022-copper",
         "benjamin-2020-murujuga",
@@ -547,6 +551,7 @@
         "aes-kradin-2024-khirkhira",
         "gnecchi-ruscone-2022-avarer",
         "pmc-cerezo-roman-2026-hora",
+        "pmc-kaifu-2025-urholkad-kanot",
         "pmc-shaw-2020-waim"
       ]
     },
@@ -566,7 +571,8 @@
       "license": "CC BY-NC-ND 4.0 (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "lee-2024-baekdu",
-        "phong-2026-champa-rice"
+        "phong-2026-champa-rice",
+        "pmc-dennell-2026-japans-paleolitikum"
       ]
     },
     {
@@ -2946,6 +2952,7 @@
         "wp-koumbi-saleh",
         "wp-kowloon-1839",
         "wp-kozhikode",
+        "wp-kozu-shima",
         "wp-kremnica-mint",
         "wp-kristallnacht",
         "wp-kruger-national-park",
@@ -4454,6 +4461,7 @@
         "wp-ten-tragic-days",
         "wp-tenerian-culture",
         "wp-tenochtitlan",
+        "wp-tenoumer-crater",
         "wp-teotihuacan",
         "wp-teouma",
         "wp-terp",
@@ -5056,6 +5064,7 @@
         "wd-jambi-sultanate",
         "wd-jamtland",
         "wd-jellingestenarna",
+        "wd-jin-chinese-state",
         "wd-jin-dynasty",
         "wd-johor-sultanate",
         "wd-jordan",
@@ -5182,6 +5191,7 @@
         "wd-nykoping",
         "wd-nykopings-gastabud",
         "wd-nykopingshus",
+        "wd-odrysian-kingdom",
         "wd-oghuz-turks",
         "wd-ojebyn",
         "wd-oland",
@@ -5241,6 +5251,7 @@
         "wd-q841581",
         "wd-q850207",
         "wd-q942127",
+        "wd-qi-state",
         "wd-qing-dynasty",
         "wd-raddningen-danska-judarna",
         "wd-radiostationen-i-grimeton",
@@ -5293,6 +5304,7 @@
         "wd-seventeenth-dynasty",
         "wd-shang-dynasty",
         "wd-shigir-idol",
+        "wd-shishunaga-dynasty",
         "wd-shunga-empire",
         "wd-sigurdsristningen",
         "wd-sikatji-aljan",
@@ -5362,6 +5374,7 @@
         "wd-tumat",
         "wd-tureholmsskatten",
         "wd-turk-shahi",
+        "wd-twenty-second-dynasty",
         "wd-twenty-sixth-dynasty-of-egypt",
         "wd-u-137",
         "wd-uddevallavarvet",
@@ -5393,15 +5406,18 @@
         "wd-vordingborg",
         "wd-wadai",
         "wd-wallachia",
+        "wd-wei-state",
         "wd-weimar-republic",
         "wd-wessex",
         "wd-west-germany",
         "wd-western-satraps",
         "wd-what-is-enlightenment",
+        "wd-wu-state",
         "wd-xianbei",
         "wd-yaruba-dynasty",
         "wd-yemen-arab-republic",
         "wd-yinxu",
+        "wd-yue-state",
         "wd-yuezhi",
         "wd-yugoslavia",
         "wd-yuli-county",
@@ -5409,6 +5425,7 @@
         "wd-zamostje-2",
         "wd-zapotec-civilization",
         "wd-zayyanid-dynasty",
+        "wd-zhao-state",
         "wd-zhou-dynasty",
         "wd-zimbabwe",
         "wd-zimbabwe-rhodesia",

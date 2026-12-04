@@ -313,6 +313,15 @@ Grupperna och delarna i `data/empires/index.json` (PR #2030). "WD" är Wikidatas
 | Egyptens sextonde dynasti | Sixteenth Dynasty of Egypt | 16. Dynastie Ägyptens | Dinastía XVI de Egipto | XVIe dynastie égyptienne | 2026-12-04: Cliopatria/WD Q737695; granskade av sprak-xx |
 | Egyptens sjuttonde dynasti | Seventeenth Dynasty of Egypt | 17. Dynastie Ägyptens | Dinastía XVII de Egipto | XVIIe dynastie égyptienne | 2026-12-04: Cliopatria/WD Q642301; granskade av sprak-xx |
 | Sjölandsdynastin | First Sealand dynasty | Erste Dynastie des Meerlandes | Primera dinastía del País del Mar | Première dynastie du Pays de la Mer | 2026-12-04: Cliopatria/WD Q7440601; granskade av sprak-xx |
+| Shaishunaga-dynastin | Shaishunaga dynasty | Shaishunaga-Dynastie | Dinastía Shaishunaga | Dynastie Shaishunaga | 2026-12-04: Cliopatria/WD Q972165; granskade av sprak-xx |
+| Staten Jin | Jin (state) | Staat Jin | Estado de Jin | État de Jin | 2026-12-04: Cliopatria/WD Q912043; granskade av sprak-xx |
+| Staten Wu | Wu (state) | Staat Wu | Estado de Wu | État de Wu | 2026-12-04: Cliopatria/WD Q912068; granskade av sprak-xx |
+| Staten Qi | Qi (state) | Staat Qi | Estado de Qi | État de Qi | 2026-12-04: Cliopatria/WD Q837855; granskade av sprak-xx |
+| Staten Yue | Yue (state) | Staat Yue | Estado de Yue | État de Yue | 2026-12-04: Cliopatria/WD Q1137403; granskade av sprak-xx |
+| Staten Wei | Wei (state) | Staat Wei | Estado de Wei | État de Wei | 2026-12-04: Cliopatria/WD Q912052; granskade av sprak-xx |
+| Staten Zhao | Zhao (state) | Staat Zhao | Estado de Zhao | État de Zhao | 2026-12-04: Cliopatria/WD Q197430; granskade av sprak-xx |
+| Egyptens tjugoandra dynasti | Twenty-second Dynasty of Egypt | 22. Dynastie Ägyptens | Dinastía XXII de Egipto | XXIIe dynastie égyptienne | 2026-12-04: Cliopatria/WD Q737629; granskade av sprak-xx |
+| Odrysiska riket | Odrysian Kingdom | Odrysenreich | Reino de los odrisios | Royaume des Odryses | 2026-12-04: Cliopatria/WD Q870517; granskade av sprak-xx |
 | Oghuzer | Oghuz Turks | Oghusen | Oguz | Oghouzes | 2026-12-04: Cliopatria/WD Q494462; granskade av sprak-xx |
 | Buyider | Buyid dynasty | Buyiden | Dinastía búyida | Bouyides | 2026-12-04: Cliopatria/WD Q273874; granskade av sprak-xx |
 | Heianperiodens Japan | Heian Japan | Japan in der Heian-Zeit | Japón en el período Heian | Japon de l’époque de Heian | 2026-12-04: Cliopatria/WD Q193292; granskade av sprak-xx |

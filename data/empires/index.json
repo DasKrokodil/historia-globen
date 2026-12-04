@@ -53291,6 +53291,402 @@
    }
   },
   {
+   "id": "shaishunaga-dynastin",
+   "name": {
+    "sv": "Shaishunaga-dynastin",
+    "en": "Shaishunaga dynasty",
+    "de": "Shaishunaga-Dynastie",
+    "es": "Dinastía Shaishunaga",
+    "fr": "Dynastie Shaishunaga"
+   },
+   "color": "#8a9a5a",
+   "from": -403,
+   "to": -333,
+   "file": "data/empires/shaishunaga-dynastin.json",
+   "polities": [
+    {
+     "id": "shaishunaga-dynastin",
+     "name": {
+      "sv": "Shaishunaga-dynastin",
+      "en": "Shaishunaga dynasty",
+      "de": "Shaishunaga-Dynastie",
+      "es": "Dinastía Shaishunaga",
+      "fr": "Dynastie Shaishunaga"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar dynastin 404–334 f.Kr., med en yta på cirka 797 000 km². Wikidata anger 413–345 f.Kr., så Cliopatria börjar 9 år senare och slutar 11 år senare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the dynasty for 404–334 BC, with an area of about 797,000 km². Wikidata gives 413–345 BC, so Cliopatria starts 9 years later and ends 11 years later.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Dynastie 404–334 v. Chr., mit einer Fläche von etwa 797.000 km². Wikidata nennt 413–345 v. Chr., Cliopatria beginnt 9 Jahre später und endet 11 Jahre später.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía en 404–334 a. C., con una superficie de unos 797 000 km². Wikidata indica 413–345 a. C., así que Cliopatria empieza 9 años después y termina 11 años después.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie en 404–334 av. J.-C., avec une surface d’environ 797 000 km². Wikidata indique 413–345 av. J.-C. ; Cliopatria commence 9 ans plus tard et s’arrête 11 ans plus tard."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-shishunaga-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "staten-jin",
+   "name": {
+    "sv": "Staten Jin",
+    "en": "Jin (state)",
+    "de": "Staat Jin",
+    "es": "Estado de Jin",
+    "fr": "État de Jin"
+   },
+   "color": "#b0705a",
+   "from": -749,
+   "to": -404,
+   "file": "data/empires/staten-jin.json",
+   "polities": [
+    {
+     "id": "staten-jin",
+     "name": {
+      "sv": "Staten Jin",
+      "en": "Jin (state)",
+      "de": "Staat Jin",
+      "es": "Estado de Jin",
+      "fr": "État de Jin"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Cliopatrias eget Wikidata-id för posten pekar på en annan, senare stat med samma namn; här används Wikipedias post för den gamla staten. Kartan visar staten 750–405 f.Kr., med en yta mellan cirka 137 000 och 153 000 km². Wikidata anger 1100–376 f.Kr., så Cliopatria börjar 350 år senare och slutar 29 år tidigare.",
+     "en": "The border is Cliopatria’s estimate. Cliopatria’s own Wikidata ID for this entry points to another, later state of the same name; the entry for the ancient state is used here. The map shows the state for 750–405 BC, with an area between about 137,000 and 153,000 km². Wikidata gives 1100–376 BC, so Cliopatria starts 350 years later and ends 29 years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Cliopatrias eigene Wikidata-ID für diesen Eintrag verweist auf einen anderen, späteren Staat gleichen Namens; hier wird der Eintrag des antiken Staates verwendet. Die Karte zeigt den Staat 750–405 v. Chr., mit einer Fläche zwischen etwa 137.000 und 153.000 km². Wikidata nennt 1100–376 v. Chr., Cliopatria beginnt 350 Jahre später und endet 29 Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El identificador de Wikidata que usa Cliopatria para esta entrada apunta a otro estado posterior con el mismo nombre; aquí se usa la entrada del estado antiguo. El mapa muestra el estado en 750–405 a. C., con una superficie de entre unos 137 000 y 153 000 km². Wikidata indica 1100–376 a. C., así que Cliopatria empieza 350 años después y termina 29 años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. L’identifiant Wikidata de Cliopatria pour cette entrée désigne un autre État, plus tardif, du même nom ; on utilise ici l’entrée de l’État antique. La carte montre l’État en 750–405 av. J.-C., avec une surface comprise entre environ 137 000 et 153 000 km². Wikidata indique 1100–376 av. J.-C. ; Cliopatria commence 350 ans plus tard et s’arrête 29 ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-jin-chinese-state"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "staten-wu",
+   "name": {
+    "sv": "Staten Wu",
+    "en": "Wu (state)",
+    "de": "Staat Wu",
+    "es": "Estado de Wu",
+    "fr": "État de Wu"
+   },
+   "color": "#5a8aa0",
+   "from": -749,
+   "to": -450,
+   "file": "data/empires/staten-wu.json",
+   "polities": [
+    {
+     "id": "staten-wu",
+     "name": {
+      "sv": "Staten Wu",
+      "en": "Wu (state)",
+      "de": "Staat Wu",
+      "es": "Estado de Wu",
+      "fr": "État de Wu"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Cliopatrias eget Wikidata-id för posten pekar på en annan, senare stat med samma namn; här används Wikipedias post för den gamla staten. Kartan visar staten 750–451 f.Kr., med en yta mellan cirka 83 000 och 193 000 km². Wikidata anger 900–473 f.Kr., så Cliopatria börjar 150 år senare och slutar 22 år senare.",
+     "en": "The border is Cliopatria’s estimate. Cliopatria’s own Wikidata ID for this entry points to another, later state of the same name; the entry for the ancient state is used here. The map shows the state for 750–451 BC, with an area between about 83,000 and 193,000 km². Wikidata gives 900–473 BC, so Cliopatria starts 150 years later and ends 22 years later.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Cliopatrias eigene Wikidata-ID für diesen Eintrag verweist auf einen anderen, späteren Staat gleichen Namens; hier wird der Eintrag des antiken Staates verwendet. Die Karte zeigt den Staat 750–451 v. Chr., mit einer Fläche zwischen etwa 83.000 und 193.000 km². Wikidata nennt 900–473 v. Chr., Cliopatria beginnt 150 Jahre später und endet 22 Jahre später.",
+     "es": "La frontera es una estimación de Cliopatria. El identificador de Wikidata que usa Cliopatria para esta entrada apunta a otro estado posterior con el mismo nombre; aquí se usa la entrada del estado antiguo. El mapa muestra el estado en 750–451 a. C., con una superficie de entre unos 83 000 y 193 000 km². Wikidata indica 900–473 a. C., así que Cliopatria empieza 150 años después y termina 22 años después.",
+     "fr": "La frontière est une estimation de Cliopatria. L’identifiant Wikidata de Cliopatria pour cette entrée désigne un autre État, plus tardif, du même nom ; on utilise ici l’entrée de l’État antique. La carte montre l’État en 750–451 av. J.-C., avec une surface comprise entre environ 83 000 et 193 000 km². Wikidata indique 900–473 av. J.-C. ; Cliopatria commence 150 ans plus tard et s’arrête 22 ans plus tard."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-wu-state"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "staten-qi",
+   "name": {
+    "sv": "Staten Qi",
+    "en": "Qi (state)",
+    "de": "Staat Qi",
+    "es": "Estado de Qi",
+    "fr": "État de Qi"
+   },
+   "color": "#a09a5a",
+   "from": -749,
+   "to": -203,
+   "file": "data/empires/staten-qi.json",
+   "polities": [
+    {
+     "id": "staten-qi",
+     "name": {
+      "sv": "Staten Qi",
+      "en": "Qi (state)",
+      "de": "Staat Qi",
+      "es": "Estado de Qi",
+      "fr": "État de Qi"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Cliopatrias eget Wikidata-id för posten pekar på en annan, senare stat med samma namn; här används Wikipedias post för den gamla staten. Kartan visar staten 750–204 f.Kr., med en yta mellan cirka 60 000 och 130 000 km². Glapp 218–207 f.Kr.: där har Cliopatria ingen polygon. Wikidata anger 1045–221 f.Kr., så Cliopatria börjar 295 år senare och slutar 17 år senare.",
+     "en": "The border is Cliopatria’s estimate. Cliopatria’s own Wikidata ID for this entry points to another, later state of the same name; the entry for the ancient state is used here. The map shows the state for 750–204 BC, with an area between about 60,000 and 130,000 km². There is a gap in 218–207 BC, where Cliopatria has no polygon. Wikidata gives 1045–221 BC, so Cliopatria starts 295 years later and ends 17 years later.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Cliopatrias eigene Wikidata-ID für diesen Eintrag verweist auf einen anderen, späteren Staat gleichen Namens; hier wird der Eintrag des antiken Staates verwendet. Die Karte zeigt den Staat 750–204 v. Chr., mit einer Fläche zwischen etwa 60.000 und 130.000 km². Lücke 218–207 v. Chr.: dort hat Cliopatria kein Polygon. Wikidata nennt 1045–221 v. Chr., Cliopatria beginnt 295 Jahre später und endet 17 Jahre später.",
+     "es": "La frontera es una estimación de Cliopatria. El identificador de Wikidata que usa Cliopatria para esta entrada apunta a otro estado posterior con el mismo nombre; aquí se usa la entrada del estado antiguo. El mapa muestra el estado en 750–204 a. C., con una superficie de entre unos 60 000 y 130 000 km². Hueco en 218–207 a. C.: allí Cliopatria no tiene polígono. Wikidata indica 1045–221 a. C., así que Cliopatria empieza 295 años después y termina 17 años después.",
+     "fr": "La frontière est une estimation de Cliopatria. L’identifiant Wikidata de Cliopatria pour cette entrée désigne un autre État, plus tardif, du même nom ; on utilise ici l’entrée de l’État antique. La carte montre l’État en 750–204 av. J.-C., avec une surface comprise entre environ 60 000 et 130 000 km². Lacune en 218–207 av. J.-C. : Cliopatria n’a pas de polygone. Wikidata indique 1045–221 av. J.-C. ; Cliopatria commence 295 ans plus tard et s’arrête 17 ans plus tard."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-qi-state"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "staten-yue",
+   "name": {
+    "sv": "Staten Yue",
+    "en": "Yue (state)",
+    "de": "Staat Yue",
+    "es": "Estado de Yue",
+    "fr": "État de Yue"
+   },
+   "color": "#5aa08a",
+   "from": -499,
+   "to": -333,
+   "file": "data/empires/staten-yue.json",
+   "polities": [
+    {
+     "id": "staten-yue",
+     "name": {
+      "sv": "Staten Yue",
+      "en": "Yue (state)",
+      "de": "Staat Yue",
+      "es": "Estado de Yue",
+      "fr": "État de Yue"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Cliopatrias eget Wikidata-id för posten pekar på en annan, senare stat (Minyue); här används Wikipedias post för den gamla staten. Kartan visar staten 500–334 f.Kr., med en yta mellan cirka 110 000 och 189 000 km². Wikidata anger 1100–222 f.Kr., så Cliopatria börjar 600 år senare och slutar 112 år tidigare.",
+     "en": "The border is Cliopatria’s estimate. Cliopatria’s own Wikidata ID for this entry points to another, later state (Minyue); the entry for the ancient state is used here. The map shows the state for 500–334 BC, with an area between about 110,000 and 189,000 km². Wikidata gives 1100–222 BC, so Cliopatria starts 600 years later and ends 112 years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Cliopatrias eigene Wikidata-ID für diesen Eintrag verweist auf einen anderen, späteren Staat (Minyue); hier wird der Eintrag des antiken Staates verwendet. Die Karte zeigt den Staat 500–334 v. Chr., mit einer Fläche zwischen etwa 110.000 und 189.000 km². Wikidata nennt 1100–222 v. Chr., Cliopatria beginnt 600 Jahre später und endet 112 Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El identificador de Wikidata que usa Cliopatria para esta entrada apunta a otro estado posterior (Minyue); aquí se usa la entrada del estado antiguo. El mapa muestra el estado en 500–334 a. C., con una superficie de entre unos 110 000 y 189 000 km². Wikidata indica 1100–222 a. C., así que Cliopatria empieza 600 años después y termina 112 años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. L’identifiant Wikidata de Cliopatria pour cette entrée désigne un autre État, plus tardif (Minyue) ; on utilise ici l’entrée de l’État antique. La carte montre l’État en 500–334 av. J.-C., avec une surface comprise entre environ 110 000 et 189 000 km². Wikidata indique 1100–222 av. J.-C. ; Cliopatria commence 600 ans plus tard et s’arrête 112 ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-yue-state"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "staten-wei",
+   "name": {
+    "sv": "Staten Wei",
+    "en": "Wei (state)",
+    "de": "Staat Wei",
+    "es": "Estado de Wei",
+    "fr": "État de Wei"
+   },
+   "color": "#9a6a9a",
+   "from": -403,
+   "to": -203,
+   "file": "data/empires/staten-wei.json",
+   "polities": [
+    {
+     "id": "staten-wei",
+     "name": {
+      "sv": "Staten Wei",
+      "en": "Wei (state)",
+      "de": "Staat Wei",
+      "es": "Estado de Wei",
+      "fr": "État de Wei"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Cliopatrias eget Wikidata-id för posten pekar på en annan, senare stat med samma namn; här används Wikipedias post för den gamla staten. Kartan visar staten 404–204 f.Kr., med en yta mellan cirka 22 000 och 97 000 km². Glapp 222–209 f.Kr.: där har Cliopatria ingen polygon. Wikidata anger 403–225 f.Kr., så Cliopatria börjar 1 år tidigare och slutar 21 år senare. Läget är Cliopatrias och har inte kunnat jämföras med någon annan källa: polygonen ligger i norra delen av Shanxi och Hebei (cirka 36–40° nord). De två sista perioderna (208–204 f.Kr.) heter Eighteen Kingdoms i Cliopatria.",
+     "en": "The border is Cliopatria’s estimate. Cliopatria’s own Wikidata ID for this entry points to another, later state of the same name; the entry for the ancient state is used here. The map shows the state for 404–204 BC, with an area between about 22,000 and 97,000 km². There is a gap in 222–209 BC, where Cliopatria has no polygon. Wikidata gives 403–225 BC, so Cliopatria starts 1 year earlier and ends 21 years later. The position is Cliopatria’s and could not be compared with any other source: the polygon lies in the northern parts of Shanxi and Hebei (about 36–40° north). The last two periods (208–204 BC) are named Eighteen Kingdoms in Cliopatria.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Cliopatrias eigene Wikidata-ID für diesen Eintrag verweist auf einen anderen, späteren Staat gleichen Namens; hier wird der Eintrag des antiken Staates verwendet. Die Karte zeigt den Staat 404–204 v. Chr., mit einer Fläche zwischen etwa 22.000 und 97.000 km². Lücke 222–209 v. Chr.: dort hat Cliopatria kein Polygon. Wikidata nennt 403–225 v. Chr., Cliopatria beginnt 1 Jahr früher und endet 21 Jahre später. Die Lage stammt von Cliopatria und konnte mit keiner anderen Quelle verglichen werden: Das Polygon liegt im Norden von Shanxi und Hebei (etwa 36–40° nördlicher Breite). Die letzten beiden Perioden (208–204 v. Chr.) heißen bei Cliopatria Eighteen Kingdoms.",
+     "es": "La frontera es una estimación de Cliopatria. El identificador de Wikidata que usa Cliopatria para esta entrada apunta a otro estado posterior con el mismo nombre; aquí se usa la entrada del estado antiguo. El mapa muestra el estado en 404–204 a. C., con una superficie de entre unos 22 000 y 97 000 km². Hueco en 222–209 a. C.: allí Cliopatria no tiene polígono. Wikidata indica 403–225 a. C., así que Cliopatria empieza 1 año antes y termina 21 años después. La posición es la de Cliopatria y no se ha podido comparar con ninguna otra fuente: el polígono se sitúa en el norte de Shanxi y Hebei (hacia 36–40° norte). Los dos últimos períodos (208–204 a. C.) se llaman Eighteen Kingdoms en Cliopatria.",
+     "fr": "La frontière est une estimation de Cliopatria. L’identifiant Wikidata de Cliopatria pour cette entrée désigne un autre État, plus tardif, du même nom ; on utilise ici l’entrée de l’État antique. La carte montre l’État en 404–204 av. J.-C., avec une surface comprise entre environ 22 000 et 97 000 km². Lacune en 222–209 av. J.-C. : Cliopatria n’a pas de polygone. Wikidata indique 403–225 av. J.-C. ; Cliopatria commence 1 an plus tôt et s’arrête 21 ans plus tard. La position est celle de Cliopatria et n’a pu être comparée à aucune autre source : le polygone se situe dans le nord du Shanxi et du Hebei (environ 36–40° nord). Les deux dernières périodes (208–204 av. J.-C.) s’appellent Eighteen Kingdoms dans Cliopatria."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-wei-state"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "staten-zhao",
+   "name": {
+    "sv": "Staten Zhao",
+    "en": "Zhao (state)",
+    "de": "Staat Zhao",
+    "es": "Estado de Zhao",
+    "fr": "État de Zhao"
+   },
+   "color": "#a0805a",
+   "from": -403,
+   "to": -225,
+   "file": "data/empires/staten-zhao.json",
+   "polities": [
+    {
+     "id": "staten-zhao",
+     "name": {
+      "sv": "Staten Zhao",
+      "en": "Zhao (state)",
+      "de": "Staat Zhao",
+      "es": "Estado de Zhao",
+      "fr": "État de Zhao"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Cliopatrias eget Wikidata-id för posten pekar på en annan, senare stat med samma namn; här används Wikipedias post för den gamla staten. Kartan visar staten 404–226 f.Kr., med en yta mellan cirka 52 000 och 67 000 km². Wikidata anger 403–222 f.Kr., så Cliopatria börjar 1 år tidigare och slutar 4 år tidigare.",
+     "en": "The border is Cliopatria’s estimate. Cliopatria’s own Wikidata ID for this entry points to another, later state of the same name; the entry for the ancient state is used here. The map shows the state for 404–226 BC, with an area between about 52,000 and 67,000 km². Wikidata gives 403–222 BC, so Cliopatria starts 1 year earlier and ends 4 years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Cliopatrias eigene Wikidata-ID für diesen Eintrag verweist auf einen anderen, späteren Staat gleichen Namens; hier wird der Eintrag des antiken Staates verwendet. Die Karte zeigt den Staat 404–226 v. Chr., mit einer Fläche zwischen etwa 52.000 und 67.000 km². Wikidata nennt 403–222 v. Chr., Cliopatria beginnt 1 Jahr früher und endet 4 Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El identificador de Wikidata que usa Cliopatria para esta entrada apunta a otro estado posterior con el mismo nombre; aquí se usa la entrada del estado antiguo. El mapa muestra el estado en 404–226 a. C., con una superficie de entre unos 52 000 y 67 000 km². Wikidata indica 403–222 a. C., así que Cliopatria empieza 1 año antes y termina 4 años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. L’identifiant Wikidata de Cliopatria pour cette entrée désigne un autre État, plus tardif, du même nom ; on utilise ici l’entrée de l’État antique. La carte montre l’État en 404–226 av. J.-C., avec une surface comprise entre environ 52 000 et 67 000 km². Wikidata indique 403–222 av. J.-C. ; Cliopatria commence 1 an plus tôt et s’arrête 4 ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-zhao-state"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "tjugoandra-dynastin",
+   "name": {
+    "sv": "Egyptens tjugoandra dynasti",
+    "en": "Twenty-second Dynasty of Egypt",
+    "de": "22. Dynastie Ägyptens",
+    "es": "Dinastía XXII de Egipto",
+    "fr": "XXIIe dynastie égyptienne"
+   },
+   "color": "#3a9aa0",
+   "from": -799,
+   "to": -700,
+   "file": "data/empires/tjugoandra-dynastin.json",
+   "polities": [
+    {
+     "id": "tjugoandra-dynastin",
+     "name": {
+      "sv": "Egyptens tjugoandra dynasti",
+      "en": "Twenty-second Dynasty of Egypt",
+      "de": "22. Dynastie Ägyptens",
+      "es": "Dinastía XXII de Egipto",
+      "fr": "XXIIe dynastie égyptienne"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar dynastin 800–701 f.Kr., med en yta på cirka 166 000 km². Källorna skiljer sig: Wikidata anger 945 f.Kr.–715 e.Kr. Startåret ligger 145 år före Cliopatrias och slutåret mer än 1 400 år efter det. Därför jämförs inte slutet. Cliopatria visar Nildeltat som en egen polygon för tjugotredje dynastin (Twenty-third Dynasty of Egypt), som vi inte visar här; polygonen för tjugoandra dynastin når därför bara till cirka 29° nord.",
+     "en": "The border is Cliopatria’s estimate. The map shows the dynasty for 800–701 BC, with an area of about 166,000 km². The sources differ: Wikidata gives 945 BC–AD 715. The start year is 145 years before Cliopatria’s, and the end year is more than 1,400 years after it. The end is therefore not compared. Cliopatria shows the Nile Delta as a separate polygon for the Twenty-third Dynasty (Twenty-third Dynasty of Egypt), which is not shown here; the polygon for the Twenty-second Dynasty therefore reaches only about 29° north.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Dynastie 800–701 v. Chr., mit einer Fläche von etwa 166.000 km². Die Quellen unterscheiden sich: Wikidata nennt 945 v. Chr.–715 n. Chr. Das Anfangsjahr liegt 145 Jahre vor dem von Cliopatria, das Endjahr mehr als 1.400 Jahre danach. Das Ende wird deshalb nicht verglichen. Cliopatria zeigt das Nildelta als eigenes Polygon der 23. Dynastie (Twenty-third Dynasty of Egypt), das hier nicht dargestellt wird; das Polygon der 22. Dynastie reicht deshalb nur bis etwa 29° nördlicher Breite.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía en 800–701 a. C., con una superficie de unos 166 000 km². Las fuentes difieren: Wikidata indica 945 a. C.–715 d. C. El año de inicio está 145 años antes del de Cliopatria y el de final más de 1400 años después. Por eso no se compara el final. Cliopatria muestra el delta del Nilo como un polígono propio de la dinastía XXIII (Twenty-third Dynasty of Egypt), que aquí no se muestra; por eso el polígono de la dinastía XXII llega solo hasta unos 29° norte.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie en 800–701 av. J.-C., avec une surface d’environ 166 000 km². Les sources divergent : Wikidata indique 945 av. J.-C.–715 apr. J.-C. L’année de début précède de 145 ans celle de Cliopatria et l’année de fin la suit de plus de 1 400 ans. La fin n’est donc pas comparée. Cliopatria montre le delta du Nil comme un polygone distinct de la XXIIIe dynastie (Twenty-third Dynasty of Egypt), non affiché ici ; le polygone de la XXIIe dynastie ne monte donc que jusqu’à environ 29° nord."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-twenty-second-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "odrysiska-riket",
+   "name": {
+    "sv": "Odrysiska riket",
+    "en": "Odrysian Kingdom",
+    "de": "Odrysenreich",
+    "es": "Reino de los odrisios",
+    "fr": "Royaume des Odryses"
+   },
+   "color": "#8a5a5a",
+   "from": -449,
+   "to": -337,
+   "file": "data/empires/odrysiska-riket.json",
+   "polities": [
+    {
+     "id": "odrysiska-riket",
+     "name": {
+      "sv": "Odrysiska riket",
+      "en": "Odrysian Kingdom",
+      "de": "Odrysenreich",
+      "es": "Reino de los odrisios",
+      "fr": "Royaume des Odryses"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 450–338 f.Kr., med en yta mellan cirka 102 000 och 105 000 km². Källorna skiljer sig: Wikidata anger 460 f.Kr.–46 e.Kr. och beskriver posten som en union av thrakiska stammar och kungadömen från 400-talet f.Kr. till 1:a århundradet e.Kr. Cliopatria börjar 10 år senare och slutar 383 år tidigare.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 450–338 BC, with an area between about 102,000 and 105,000 km². The sources differ: Wikidata gives 460 BC–AD 46 and describes the entry as a union of Thracian tribes and kingdoms from the 5th century BC to the 1st century AD. Cliopatria starts 10 years later and ends 383 years earlier.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 450–338 v. Chr., mit einer Fläche zwischen etwa 102.000 und 105.000 km². Die Quellen unterscheiden sich: Wikidata nennt 460 v. Chr.–46 n. Chr. und beschreibt den Eintrag als Zusammenschluss thrakischer Stämme und Königreiche vom 5. Jahrhundert v. Chr. bis zum 1. Jahrhundert n. Chr. Cliopatria beginnt 10 Jahre später und endet 383 Jahre früher.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 450–338 a. C., con una superficie de entre unos 102 000 y 105 000 km². Las fuentes difieren: Wikidata indica 460 a. C.–46 d. C. y describe la entrada como una unión de tribus y reinos tracios desde el siglo V a. C. hasta el siglo I d. C. Cliopatria empieza 10 años después y termina 383 años antes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 450–338 av. J.-C., avec une surface comprise entre environ 102 000 et 105 000 km². Les sources divergent : Wikidata indique 460 av. J.-C.–46 apr. J.-C. et décrit l’entrée comme une union de tribus et de royaumes thraces du Ve siècle av. J.-C. au Ier siècle apr. J.-C. Cliopatria commence 10 ans plus tard et s’arrête 383 ans plus tôt."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-odrysian-kingdom"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
    "id": "wattasiddynastin",
    "name": {
     "sv": "Wattasiddynastin",
