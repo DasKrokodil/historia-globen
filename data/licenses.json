@@ -1953,6 +1953,7 @@
         "wp-en-2003-european-heat-wave",
         "wp-en-2022-pakistan-floods",
         "wp-en-afsharid-dynasty",
+        "wp-en-ahnenerbe",
         "wp-en-anders-celsius",
         "wp-en-astuvansalmi",
         "wp-en-barum-woman",
@@ -2016,6 +2017,7 @@
         "wp-en-tupaia",
         "wp-en-vasa-ship",
         "wp-en-vastgotalagen",
+        "wp-en-victor-emmanuel-ii-monument",
         "wp-en-warsaw-pact",
         "wp-en-zand-dynasty",
         "wp-encomienda",
@@ -5569,7 +5571,10 @@
       "license": "Länkad som källa; texten kopieras inte",
       "sourceIds": [
         "brandenberger-master-narrative-summary",
+        "dhm-lemo-ahnenerbe",
         "museo-civilta-romana-mostra-augustea",
+        "vive-vittoriano-inauguration-1911",
+        "yad-vashem-ahnenerbe",
         "yale-stalins-master-narrative"
       ]
     },
