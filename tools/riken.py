@@ -1398,7 +1398,7 @@ GROUPS = {
         ('Kingdom of Hungary', 'kungariket-ungern', 'Kungariket Ungern', '#c05a4a', {'en': 'Kingdom of Hungary'}),
     ]),
     'kungariket-frankrike': ('Kungariket Frankrike', 'Kingdom of France', [
-        ('Kingdom of France', 'kungariket-frankrike', 'Kungariket Frankrike', '#4a6ac0', {'en': 'Kingdom of France', 'wikidata': 'Q70972', 'splits': (1687,)}),
+        ('Kingdom of France', 'kungariket-frankrike', 'Kungariket Frankrike', '#4a6ac0', {'en': 'Kingdom of France', 'wikidata': 'Q70972'}),
     ]),
     'kungariket-england': ('Kungariket England', 'Kingdom of England', [
         ('Kingdom of England', 'kungariket-england', 'Kungariket England', '#c04a6a', {'en': 'Kingdom of England'}),
@@ -4060,7 +4060,7 @@ SHARED_REGIONS = {
     # Ryssland och Sibirien (#1743): Moskvariket från början (1294), Sibirkhanatet, Kazakkhanatet och deras grannar. Från
     # 1600 till 1793 (Polen–Litauen–Ryssland, #1765) ingår Storfurstendömet Litauen, Jagellonska ätten, Polsk-litauiska samväldet
     # och Krimkhanatet, så att Samväldet och Ryska tsardömet delar en gräns. Ryska imperiet (1721–) ingår inte: det når datumgränsen.
-    # Kungariket Frankrike (steg 5) delar gräns med Habsburg och Venedig; dess period 1687 delas (splits) för Luxemburg i platser.json.
+    # Kungariket Frankrike ingår inte (steg 5 prövades och drogs tillbaka): med delad gräns når 1687–1690 inte Luxemburg (platser.json)
     # Kalmarunionen är med för Karelen (#1743); utan den överlappar Kalmarunionen och Moskvariket där upp till 0,24 kv.grader.
     # Toleransen 0,15: med 0,2 hamnar Köpenhamn utanför Kalmarunionen också med marginalen (tests/area-lookup.test.mjs, #1524)
     'ryssland-sibirien': {'groups': ('moskvariket', 'republiken-novgorod', ('ryska-imperiet', 'ryska-tsardomet'),
@@ -4068,8 +4068,7 @@ SHARED_REGIONS = {
                                      'sibirkhanatet', 'kazakkhanatet', 'mogulistan', 'timuridriket', 'buchara', 'khanatet-khiva',
                                      'kalmarunionen', 'storfurstendomet-litauen', 'jagellonska-atten', 'polsk-litauiska-samvaldet',
                                      'krimkhanatet', 'preussen', 'habsburgska-riket', 'svenska-stormaktsvaldet',
-                                     'konungariket-danmark', 'kungariket-ungern', 'republiken-venedig', 'kyrkostaten',
-                                     'kungariket-frankrike'),
+                                     'konungariket-danmark', 'kungariket-ungern', 'republiken-venedig', 'kyrkostaten'),
                           'years': (1294, 1793), 'tol': 0.15, 'lat': 55},
 }
 SHARED_DECIMALS = 2  # alla perioder i täckningen avrundas lika (DECIMALS), annars flyttas en gemensam hörnpunkt olika
