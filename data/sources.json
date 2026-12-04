@@ -6060,6 +6060,8 @@
     {"id": "wd-polish-lithuanian-commonwealth", "title": "Polish–Lithuanian Commonwealth (Q172107) – Wikidata", "url": "https://www.wikidata.org/wiki/Q172107", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-peru-bolivian-confederation", "title": "Peru–Bolivian Confederation (Q899706) – Wikidata", "url": "https://www.wikidata.org/wiki/Q899706", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-almohad-caliphate", "title": "Almohad Caliphate (Q199688) – Wikidata", "url": "https://www.wikidata.org/wiki/Q199688", "license": "CC0", "checked": "2026-12-04"},
-    {"id": "wd-marinid-dynasty", "title": "Marinid dynasty (Q582861) – Wikidata", "url": "https://www.wikidata.org/wiki/Q582861", "license": "CC0", "checked": "2026-12-04"}
+    {"id": "wd-marinid-dynasty", "title": "Marinid dynasty (Q582861) – Wikidata", "url": "https://www.wikidata.org/wiki/Q582861", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-holy-roman-empire", "title": "Holy Roman Empire (Q12548) – Wikidata", "url": "https://www.wikidata.org/wiki/Q12548", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wd-ottoman-empire", "title": "Ottoman Empire (Q12560) – Wikidata", "url": "https://www.wikidata.org/wiki/Q12560", "license": "CC0", "checked": "2026-12-04"}
   ]
 }
