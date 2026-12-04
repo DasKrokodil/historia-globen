@@ -22,11 +22,31 @@ export function createFocus(app) {
   /** Händelser där en religion grundades (founding: true), i tidsordning. */
   const founding = id => foundingOf(data.events, id);
 
-  let pendingPlaceNotice = null;
+  let pendingPlaceNotice = null, noticeTimer = null;
   // Beskedet hör till begäran som visade det. En ny adress kan hinna före medan platsen laddas.
   const clearNotice = () => {
     pendingPlaceNotice = null;
-    $('focus-notice').hidden = true;
+    clearTimeout(noticeTimer);
+    const notice = $('focus-notice');
+    notice.hidden = true;
+    notice.classList.remove('has-actions');
+  };
+  /** Platserna kunde inte hämtas (#2781): beskedet får Försök igen och Stäng, ligger högst upp i smal skärm (så att det inte täcker
+   *  stegknapparna) och stängs av sig självt efter 30 s (WCAG 2.2.1), som beskedet om en trasig länk (LINK_NOTICE_MS). */
+  const showRetryNotice = (key, opts) => {
+    const notice = $('focus-notice'), button = (text, onClick) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'link-btn'; b.textContent = text; b.addEventListener('click', onClick);
+      return b;
+    };
+    notice.replaceChildren(
+      Object.assign(document.createElement('span'), { textContent: ui('place.loadError') }),
+      button(ui('focus.places.retry'), () => { clearNotice(); startFocus(key, opts); }),
+      button(ui('common.close'), clearNotice),
+    );
+    notice.classList.add('has-actions');
+    notice.hidden = false;
+    noticeTimer = setTimeout(clearNotice, 30000);
   };
 
   /**
@@ -67,8 +87,11 @@ export function createFocus(app) {
       // Beskedet visas bara om ingen nyare begäran har tagit över: en plats som laddas långsamt och saknas ska inte ge ett
       // besked ovanpå den vy som besökaren redan har gått vidare till (#865, #1162)
       if (app.store.current(ticket)) {
-        $('focus-notice').textContent = ui(loaded.unavailable);
-        $('focus-notice').hidden = false;
+        if (loaded.unavailable === 'place.loadError') showRetryNotice(key, { within, origin, fromAddress: false });
+        else {
+          $('focus-notice').textContent = ui(loaded.unavailable);
+          $('focus-notice').hidden = false;
+        }
       }
       return false;
     }

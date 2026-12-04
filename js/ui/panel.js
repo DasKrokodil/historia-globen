@@ -282,7 +282,7 @@ function bindReadAloud(button, status, text) {
   const binding = { synth, button, status, speaking: false, utterance: null };
   binding.reset = () => {
     binding.speaking = false;
-    button.setAttribute('aria-pressed', 'false');
+    button.dataset.speaking = 'false'; // en signal räcker för skärmläsare: etiketten byter text, ingen aria-pressed (#2781)
     button.textContent = ui('detail.readAloud');
   };
   binding.update = () => {
@@ -314,7 +314,7 @@ function bindReadAloud(button, status, text) {
     status.textContent = '';
     binding.utterance = utterance;
     binding.speaking = true;
-    button.setAttribute('aria-pressed', 'true');
+    button.dataset.speaking = 'true';
     button.textContent = ui('detail.stopReading');
     const finish = () => {
       if (speechBinding === binding && binding.utterance === utterance) binding.reset();
@@ -1242,7 +1242,8 @@ export class Panel {
     const ago = agoN ? ui('detail.yearsAgoShort', { n: agoN }) : '';
     const placeText = t(e.place), placeLong = placeText.length > 70;
     const summaryText = t(e.summary);
-    const speechText = [t(e.title), formatEventTime(e), placeText, summaryText].filter(Boolean).join('. ');
+    // Delarna slutar ofta på punkt ("f.Kr.", "cirka 2600 f.Kr."): ta bort den före skiljetecknet så att rösten inte läser "f.Kr.. Giza" (#2781)
+    const speechText = [t(e.title), formatEventTime(e), placeText, summaryText].filter(Boolean).map(x => String(x).trim().replace(/[.!?]+$/, '')).join('. ') + '.';
     const mark = unc ? (uncertaintyMark(e, 'date', this.uncertainty) || uncertaintyMark(e, 'place', this.uncertainty)) : '';
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
@@ -1259,7 +1260,7 @@ export class Panel {
       })()}
       ${figure(e, this.srcById, evidence.marker('image'))}
       ${loading ? loadingHtml() : paras(summaryText, evidence.marker('summary'), langAttr(e.summary))}
-      ${loading ? '' : `<button type="button" class="chip-btn detail-speech" data-read-aloud aria-pressed="false" hidden>${esc(ui('detail.readAloud'))}</button>`}
+      ${loading ? '' : `<button type="button" class="chip-btn detail-speech" data-read-aloud data-speaking="false" hidden>${esc(ui('detail.readAloud'))}</button>`}
       ${loading ? '' : '<span class="detail-speech-status" data-read-aloud-status role="status" aria-live="polite"></span>'}
       ${e.note ? `<details class="detail-note"${noteOpen ? ' open' : ''}><summary>${esc(t(e.note.title))}</summary><p>${esc(t(e.note.text))}</p></details>` : ''}
       ${loading ? '' : mythsHtml(misconceptionsFor(e.id), this.srcById, pending, !!this.youngReaders?.())}
