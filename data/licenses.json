@@ -132,6 +132,12 @@
       ]
     },
     {
+      "license": "Bara länkad, ingen text kopierad",
+      "sourceIds": [
+        "johns-2014-anaweka-waka"
+      ]
+    },
+    {
       "license": "Bara sammanfattningen läst (via Europe PMC): länkad källa, ingen text kopierad",
       "sourceIds": [
         "wu-2012-xianrendong"
@@ -306,10 +312,12 @@
     {
       "license": "CC BY 4.0",
       "sourceIds": [
+        "allen-2022-nuku-hiva",
         "antiquity-kaifu-2019-bambuflotte",
         "baker-2024-damhjort",
         "bebber-2022-copper",
         "benjamin-2020-murujuga",
+        "berenguer-2024-anakena",
         "bergfeldt-2024-patogener",
         "bolliger-ploca-micov-grad",
         "boualam-2021-malaria-europa",
@@ -1215,8 +1223,11 @@
         "wp-ammunition-hill",
         "wp-amsa-dong",
         "wp-amsterdam-centraal-coord",
+        "wp-anakena",
         "wp-anangula-archeological-district",
         "wp-anatolian-railway",
+        "wp-anaweka-river",
+        "wp-anaweka-waka",
         "wp-anc-youth-league",
         "wp-ancestral-puebloans",
         "wp-anchorage",
@@ -2458,6 +2469,7 @@
         "wp-friedrichsruh",
         "wp-froso-runestone",
         "wp-fucine-lake",
+        "wp-fujiwara-kyo",
         "wp-funan",
         "wp-funj-sultanate",
         "wp-fuorigrotta",
@@ -2606,6 +2618,7 @@
         "wp-groote-schuur-hospital",
         "wp-grote-mandrenke",
         "wp-guadalcanal",
+        "wp-guam",
         "wp-guaman-poma",
         "wp-guangsheng-temple",
         "wp-guano-era",
@@ -2923,6 +2936,7 @@
         "wp-ivan-iii",
         "wp-izapa",
         "wp-izmir",
+        "wp-ja-kemari",
         "wp-ja-kogyoku",
         "wp-ja-oda-nobunaga",
         "wp-ja-sumo",
@@ -3055,6 +3069,7 @@
         "wp-kediri-kingdom",
         "wp-keeling-curve",
         "wp-kehl",
+        "wp-kemari",
         "wp-kene",
         "wp-kennewick-man",
         "wp-kepaniwai",
@@ -6418,6 +6433,7 @@
         "ingenieur-hermannsdenkmal-baugeschichte",
         "japantimes-founding-day-1998",
         "kokugakuin-eos-kigensetsu",
+        "kokugakuin-kemari",
         "museo-civilta-romana-mostra-augustea",
         "nippon-com-national-foundation-day",
         "vive-vittoriano-inauguration-1911",
@@ -7866,6 +7882,7 @@
         "mijares-2010-callao",
         "pigati-2023-white-sands",
         "rizal-2020-ngandong",
+        "stodder-1997-latte",
         "surovell-2026-monte-verde",
         "tsutaya-2025-penghu"
       ]
