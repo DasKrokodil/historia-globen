@@ -406,7 +406,7 @@
   "place.regionMap": "Voir sur la carte",
   "place.flatShown": "Carte plane ouverte avec {place} à l’écran.",
   "regionView.title": "Carte du lieu : {place}",
-  "regionView.note": "Frontière, côte et noms de lieux : tous actuels. Seuls la frontière et les événements du lieu sont affichés ici.",
+  "regionView.note": "Seuls la frontière et les événements du lieu sont affichés ici.",
   "regionView.paper": "Les lacs et les rivières sont dessinés dans le style des cartes anciennes, mais montrent l’eau d’aujourd’hui.",
   "regionView.next": "Aucun événement n’a encore commencé ici. Le suivant : {next}.",
   "regionView.tap": "Un appui sur un marqueur ou sur le lieu affiche les faits.",

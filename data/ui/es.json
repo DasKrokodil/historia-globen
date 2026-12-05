@@ -406,7 +406,7 @@
   "place.regionMap": "Ver en el mapa",
   "place.flatShown": "Mapa plano abierto con {place} a la vista.",
   "regionView.title": "Mapa del lugar: {place}",
-  "regionView.note": "Frontera, costa y nombres de lugares, todos actuales. Aquí solo se muestran la frontera y los acontecimientos del lugar.",
+  "regionView.note": "Aquí solo se muestran la frontera y los acontecimientos del lugar.",
   "regionView.paper": "Los lagos y los ríos se dibujan al estilo de los mapas antiguos, pero muestran el agua de hoy.",
   "regionView.next": "Aún no ha comenzado ningún acontecimiento aquí. El siguiente: {next}.",
   "regionView.tap": "Un toque en un marcador o en el lugar muestra los datos.",

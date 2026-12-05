@@ -160,7 +160,7 @@
   "place.regionMap": "Visa på kartan",
   "place.flatShown": "Platt karta öppen med {place} i bild.",
   "regionView.title": "Platsens karta: {place}",
-  "regionView.note": "Dagens gräns, kust och ortnamn. Bara platsens gräns och händelser visas här.",
+  "regionView.note": "Bara platsens gräns och händelser visas här.",
   "regionView.paper": "Sjöar och floder ritas i kartans gamla stil men är dagens vatten.",
   "regionView.next": "Inga händelser har börjat här än. Nästa: {next}.",
   "regionView.tap": "Tryck på en markör eller på platsen för fakta.",
