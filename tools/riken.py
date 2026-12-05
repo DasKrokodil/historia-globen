@@ -3130,6 +3130,74 @@ GROUPS = {
     'minoiska-kulturen': ('Minoiska kulturen', 'Minoan civilization', [
         ('Minoan civilization', 'minoiska-kulturen', 'Minoiska kulturen', '#b08a6a', {'en': 'Minoan civilization', 'wikidata': 'Q134178'}),
     ]),
+    # Medeltidens luckor, steg 3 omgång 7 (#645, 2026-12-05): de lägsta provåren 500–1500 (vart 25:e år, räknat med omgång 6 för
+    # #645 och #646) var 750, 925, 625, 1025, 1050 och 675 (89–90 %). Wikidata-id ur Special:EntityData 2026-12-05. Cliopatrias id för
+    # Harsha's Empire (Q216895) är kejsaren Harsha, en människa, och för Kannauj-Varman Dynasty (Q614890) staden Kannauj; rätt id är
+    # Pushyabhuti dynasty (Q28109312) och Varman dynasty of Kannauj (Q104880990), funna via engelska Wikipedias artiklar Harsha och
+    # Yashovarman (faktarutornas dynasty). Klippning med years vid källornas slutår, som i omgång 5 och 6: Varman till 770 (Cliopatria
+    # 771), Ziyadid till 1018 (engelska Wikipedia 819–1018, Wikidata utan år, Cliopatria till 1138) och Chandra till 1050 (engelska
+    # Wikipedia 370–1050, Cliopatria till 1055). Pushyabhuti stannar vid 646: Cliopatria ritar 647–655 bara cirka 161 000 km² i
+    # Bengalen, långt från huvudstäderna Thanesar och Kannauj, och Harsha dog omkring 647 utan arvinge. Taifa of Badajoz: skip tar bort
+    # 1147–1151, cirka 4 500 km² som helt ligger inom Almoravid Dynasty i Cliopatria (den andra taifan 1144–1150 saknas därför, rutan
+    # Om kartan). Svenska namn: Silla, Kungariket Mataram, Bagratidkungariket Armenien, Kungariket Kroatien och Hammadider är Wikidatas
+    # svenska etiketter; Pushyabhutidynastin, Varmandynastin (Kannauj), Dabuyiderna, Ziyadiderna, Khadgadynastin, Chandradynastin och
+    # Taifan Badajoz saknar svensk etikett och artikel och är bildade som Khaldjidynastin och Kartiderna (docs/ordlista-oversattning.md
+    # 9.17). Väntar eller fälls: Turks (id:t Q2118293 är den legendariske Oghuz Khagan; vilken stat posterna 666–756 avser går inte att
+    # avgöra ur Cliopatria), Upper Burgundy (Q33235; Cliopatria räknar riket till (Carolingian Empire), och frankerriket i repot täcker
+    # Cliopatrias Upper Burgundy 887–959 utom högst cirka 1 100 km² längs kanten, kontrollerat mot filerna 2026-12-05; bara Italien
+    # 922–925 är en lucka), Fihrids (Q5448100 är en släkt, och Cliopatria har bara 750–756), Samo's Empire (Cliopatrias id Q149427 är
+    # enligt historikergranskningen riket Samo's realm, 623/631–658, inte personen Samo, Q295168, som engelska Wikipedias artikel leder
+    # till; Cliopatria ritar det 623–660 med cirka 188 000–211 000 km²; väntar till nästa omgång), Old Great Bulgaria (den enda luckan,
+    # 674–681, ligger efter källornas slutår 668), Grand Principality of Serbia (Cliopatrias post Principality of Serbia 922–925 har
+    # id:t för storfurstendömet 1084–1217), Seljuk Dynasty 1000–1033 (cirka 292 000 km², dynastin före Seldjukiska riket; gränsen är
+    # omstridd och lämnas åt en människa), Emirate of Sicily (Q118780154, kontrollerat; Wikidata har P571 827, men beskrivningen säger
+    # 948–1091; luckan är bara cirka 22 000 km²), Kingdom of Lazica 638–777 (cirka 18 000–24 000 km²; hör till
+    # #646:s grupp lazica, som inte är ihopslagen), Carantania, Sajid Dynasty, Kingdom of Vaspurakan, Duchy of Bohemia och Taifa of
+    # Toledo (mindre luckor, nästa omgång). Kashmir, Lohara Dynasty, Karkota Dynasty, Kingdom of Italy och Kingdom of Galicia väntar som
+    # förut.
+    # Namnet anger både dynastin och att ytan är Harshas rike 612–646 (historikergranskningen 2026-12-05). Silla har en egen färg,
+    # skild från Enade Silla (#4a8aa0), Koguryo och Tangdynastin. label: geografens etikettpunkter, Ziyadiderna nära Zabid och
+    # Hammadider vid kusten, innanför alla perioder (prövat 2026-12-05).
+    'pushyabhutidynastin': ('Pushyabhutidynastin (Harshas rike)', "Pushyabhuti dynasty (Harsha's empire)", [
+        ("Harsha's Empire", 'pushyabhutidynastin', 'Pushyabhutidynastin (Harshas rike)', '#b08a4a',
+         {'en': "Pushyabhuti dynasty (Harsha's empire)", 'wikidata': 'Q28109312', 'years': (612, 646)}),
+    ]),
+    'varmandynastin-kannauj': ('Varmandynastin (Kannauj)', 'Varman dynasty of Kannauj', [
+        ('Kannauj-Varman Dynasty', 'varmandynastin-kannauj', 'Varmandynastin (Kannauj)', '#9a6a8a',
+         {'en': 'Varman dynasty of Kannauj', 'wikidata': 'Q104880990', 'years': (732, 770)}),
+    ]),
+    'dabuyiderna': ('Dabuyiderna', 'Dabuyid dynasty', [
+        ('Dabuyid Dynasty', 'dabuyiderna', 'Dabuyiderna', '#6a9a7a', {'en': 'Dabuyid dynasty', 'wikidata': 'Q2816439'}),
+    ]),
+    'silla': ('Silla', 'Silla', [
+        ('Silla', 'silla', 'Silla', '#b0905a', {'en': 'Silla', 'wikidata': 'Q28456'}),
+    ]),
+    'kungariket-mataram': ('Kungariket Mataram', 'Mataram kingdom', [
+        ('Mataram Kingdom', 'kungariket-mataram', 'Kungariket Mataram', '#a07a5a', {'en': 'Mataram kingdom', 'wikidata': 'Q402580'}),
+    ]),
+    'ziyadiderna': ('Ziyadiderna', 'Ziyadid dynasty', [
+        ('Ziyadid dynasty', 'ziyadiderna', 'Ziyadiderna', '#8a7a4a', {'en': 'Ziyadid dynasty', 'wikidata': 'Q207017', 'years': (866, 1018),
+                                                                                    'label': (43.3, 14.5)}),
+    ]),
+    'bagratidkungariket-armenien': ('Bagratidkungariket Armenien', 'Bagratid Armenia', [
+        ('Bagratid Armenia', 'bagratidkungariket-armenien', 'Bagratidkungariket Armenien', '#a05a6a', {'en': 'Bagratid Armenia', 'wikidata': 'Q2622868'}),
+    ]),
+    'khadgadynastin': ('Khadgadynastin', 'Khadga dynasty', [
+        ('Khadga Dynasty', 'khadgadynastin', 'Khadgadynastin', '#7a6aa0', {'en': 'Khadga dynasty', 'wikidata': 'Q6398879'}),
+    ]),
+    'chandradynastin': ('Chandradynastin', 'Chandra dynasty', [
+        ('Chandra Dynasty', 'chandradynastin', 'Chandradynastin', '#5a8a9a', {'en': 'Chandra dynasty', 'wikidata': 'Q5032034', 'years': (900, 1050)}),
+    ]),
+    'kungariket-kroatien': ('Kungariket Kroatien', 'Kingdom of Croatia', [
+        ('Kingdom of Croatia', 'kungariket-kroatien', 'Kungariket Kroatien', '#5a6aa0', {'en': 'Kingdom of Croatia', 'wikidata': 'Q858841'}),
+    ]),
+    'hammadider': ('Hammadider', 'Hammadid dynasty', [
+        ('Hammadid Dynasty', 'hammadider', 'Hammadider', '#9a8a6a', {'en': 'Hammadid dynasty', 'wikidata': 'Q588672', 'label': (4.5, 36.7)}),
+    ]),
+    'taifan-badajoz': ('Taifan Badajoz', 'Taifa of Badajoz', [
+        ('Taifa of Badajoz', 'taifan-badajoz', 'Taifan Badajoz', '#6a7a9a', {'en': 'Taifa of Badajoz', 'wikidata': 'Q276841',
+                                                                                    'skip': [(1147, 1151)]}),
+    ]),
 }
 
 # Huvudlandet i utspridda välden (#74): moderlandet ritas med kraftigare kant och en stjärna och får
@@ -4466,6 +4534,7 @@ MAKE_VALID.add('norra-qidynastin')  # 555–560: en inre ring med för få punkt
 MAKE_VALID.add('trettionde-dynastin')  # självskärande ring vid Syrtenbukten efter förenklingen (antiken omgång 5, #646)
 MAKE_VALID.add('maukharidynastin')  # 555–611: en spets utan yta vid 88,2° Ö 22,1° N efter förenklingen gör polygonen ogiltig (medeltiden omgång 4, #645)
 MAKE_VALID.add('kungariket-sicilien')  # 1139–1278: självskärande ring vid Messinasundet efter förenklingen (geografens granskning, medeltiden omgång 6, #645)
+MAKE_VALID.add('khadgadynastin')  # 656–704: självskärande ring vid 88,2° Ö 22,1° N efter förenklingen (medeltiden omgång 7, #645)
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
 # små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,
 # öst, nord) klipps havet bort efter förenklingen: allt som ligger längre än KUST_MARGINAL grader från land i Natural Earth 1:10m
