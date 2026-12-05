@@ -377,7 +377,6 @@
   "theme.beforeScale": "(commence avant le début de la frise)",
   "theme.huntImpossible": "Ce thème compte trop peu de continents autour de l’année de la mission. Termine le thème si tu veux continuer la chasse.",
   "theme.filters": "Tous les événements du thème sont affichés, quelles que soient les catégories choisies.",
-  "theme.exit": "Quitter le thème",
   "theme.emptyYear": "Il n’y a aucun événement du thème cette année.",
   "theme.emptyYearNext": "Il n’y a aucun événement du thème cette année. Événement suivant : {next}.",
   "theme.unavailable": "Ce thème n’est pas disponible. Choisissez-en un autre dans Rechercher et suivre.",
