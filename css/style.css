@@ -3753,3 +3753,10 @@ span.theme-event:hover { background: none; outline: none; }
   .help-card .link-btn::after, .detail .link-btn:not(li .link-btn, .war-list .link-btn, .empire-list .link-btn, .places-jump .link-btn)::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%); }
   .help-card details > summary, .place-about > summary, .facts-section > summary, .detail-selection .theme-event-list > summary { min-height: 44px; padding-block: 13px; }
 }
+
+/* Samtidigt-listan bakom faktarutan på dator (#2781): faktarutan ligger över listan (#1051) och kapade panelens rubrik och sammanfattning (rutan är högre än
+   avståndet till rubriken, så den ryms inte ovanför). Medan rutan är öppen döljs panelen därför helt (visibility, så den ligger kvar som öppen och kommer
+   tillbaka när rutan stängs); den täckta listan fick förut också tangentbordsfokus bakom rutan. */
+@media (min-width: 761px) {
+  .app.has-detail.panel-open #panel { visibility: hidden; }
+}
