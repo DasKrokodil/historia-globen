@@ -6590,6 +6590,14 @@
     {"id": "wp-sickle-cell-disease", "title": "Sickle cell disease – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sickle_cell_disease", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "wp-kennewick-man", "title": "Kennewick Man – Wikipedia", "url": "https://en.wikipedia.org/wiki/Kennewick_Man", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
     {"id": "wp-columbia-park-tri-cities", "title": "Columbia Park (Tri-Cities) – Wikipedia (koordinater)", "url": "https://en.wikipedia.org/wiki/Columbia_Park_(Tri-Cities)", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
-    {"id": "pmc-shriner-2018-sickle", "title": "Shriner och Rotimi: Whole-Genome-Sequence-Based Haplotypes Reveal Single Origin of the Sickle Allele during the Holocene Wet Phase, American Journal of Human Genetics 2018 (PMC5985360), bara länkad för årtal och plats", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5985360/", "license": "CC BY-NC-ND (enligt PMC): länkad källa, ingen text kopierad (beslut 2026-10-29)", "checked": "2026-12-04"}
+    {"id": "pmc-shriner-2018-sickle", "title": "Shriner och Rotimi: Whole-Genome-Sequence-Based Haplotypes Reveal Single Origin of the Sickle Allele during the Holocene Wet Phase, American Journal of Human Genetics 2018 (PMC5985360), bara länkad för årtal och plats", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5985360/", "license": "CC BY-NC-ND (enligt PMC): länkad källa, ingen text kopierad (beslut 2026-10-29)", "checked": "2026-12-04"},
+    {"id": "wp-mogosoaia-palace", "title": "Mogoșoaia Palace – Wikipedia", "url": "https://en.wikipedia.org/wiki/Mogo%C8%99oaia_Palace", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-mesonjetorja", "title": "Mësonjëtorja – Wikipedia", "url": "https://en.wikipedia.org/wiki/M%C3%ABsonj%C3%ABtorja", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-sofia-university", "title": "Sofia University – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sofia_University", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-alexandru-ioan-cuza-university", "title": "Alexandru Ioan Cuza University – Wikipedia", "url": "https://en.wikipedia.org/wiki/Alexandru_Ioan_Cuza_University", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-durmitor", "title": "Durmitor – Wikipedia", "url": "https://en.wikipedia.org/wiki/Durmitor", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-pelister-national-park", "title": "Pelister National Park – Wikipedia", "url": "https://en.wikipedia.org/wiki/Pelister_National_Park", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-university-of-arts-tirana", "title": "University of Arts, Tirana – Wikipedia", "url": "https://en.wikipedia.org/wiki/University_of_Arts,_Tirana", "license": "CC BY-SA 4.0", "checked": "2026-12-04"},
+    {"id": "wp-sofia-metro", "title": "Sofia Metro – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sofia_Metro", "license": "CC BY-SA 4.0", "checked": "2026-12-04"}
   ]
 }

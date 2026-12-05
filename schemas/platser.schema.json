@@ -51,7 +51,7 @@
                   "additionalProperties": false,
                   "properties": {
                     "name": { "type": "string", "pattern": ".+", "description": "Landets namn i Natural Earth (engelska), bara för den som läser filen." },
-                    "ne": { "type": "string", "pattern": "^[0-9]+$", "description": "ISO 3166-1 numeriskt id i Natural Earth; saknas för länder utan id (Kosovo)." },
+                    "ne": { "type": "string", "pattern": "^([0-9]+|KOS)$", "description": "ISO 3166-1 numeriskt id i Natural Earth; Kosovo saknar det och har ADM0_A3 `KOS` (#2782); saknas för andra länder utan id." },
                     "geometry": {
                       "type": "object",
                       "required": ["type", "coordinates"],

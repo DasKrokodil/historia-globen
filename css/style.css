@@ -2181,7 +2181,8 @@ details.used-by summary:hover { color: var(--parchment); }
      att sticka ut åt höger (#647). */
   .app.focus-moved-on .detail-card { bottom: 256px; max-height: 36vh; }
   .focus-label { display: none; }
-  .focus-title { flex: 1 1 64px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  /* Rubriken får två rader i stället för att klippas i mitten av namnet eller årsspannet (#2781) */
+  .focus-title { flex: 1 1 64px; font-size: 14px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; min-width: 0; }
   .focus-state { font-size: 10px; }
   .focus-action { padding: 7px 10px; font-size: 12px; }
   .focus-bar .chip-btn { white-space: nowrap; padding: 7px 10px; font-size: 12px; }
@@ -3589,7 +3590,7 @@ span.theme-event:hover { background: none; outline: none; }
   /* Årtalets platta i smal layout går annars över hela bredden och tonar ned zoomknapparna */
   .app.app.region-view .masthead { right: auto; }
   .app.region-view .focus-bar { flex-wrap: nowrap; }
-  .app.region-view .focus-bar .focus-title { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .app.region-view .focus-bar .focus-title { flex: 1 1 0; min-width: 0; }
   .app.region-view .focus-bar :is(.focus-state, .focus-action, .chip-btn) { flex: none; }
   /* Genvägen till platsens karta (#2514) behövs inte här: rutan har redan Lämna platsens karta, och fokusraden ryms på en rad */
   .app.region-view .focus-bar #focus-region { display: none; }

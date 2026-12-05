@@ -250,10 +250,19 @@ def label_point(geom, fr, reach=None, east=None):
 
 def iso_n3(props):
     v = props.get('ISO_N3')
-    return props.get('ISO_N3_EH') if v in (None, '', '-99') else v
+    v = props.get('ISO_N3_EH') if v in (None, '', '-99') else v
+    if v in (None, '', '-99') and props.get('ADM0_A3') in NE_UTAN_ISO_A3:
+        return props['ADM0_A3']  # Kosovo (#2782)
+    return v
 
 
 KOMPLETTERING_SOURCE = ['wikidata']
+# Länder utan ISO_N3 i Natural Earth (−99 också i ISO_N3_EH) som får sin ADM0_A3 som id i stället (#2782). Samma id står i
+# boundary.neighbours i data/platser.json (NE_UTAN_ID i tools/platser_gransar.py).
+NE_UTAN_ISO_A3 = {'KOS'}
+# Landsnamn där Natural Earths officiella namn skiljer sig från namnet på landets eget kort (#2782): Kina heter China på en, de och fr
+# (Natural Earth har People's Republic of China, Volksrepublik China och République populaire de Chine), som på kortet för kina.
+LAND_NAMN = {'156': {'en': 'China', 'de': 'China', 'fr': 'Chine'}}
 
 
 def komplettering():
@@ -393,6 +402,7 @@ def build(place, ne_places, marine, countries, country_ne):
         if pt is None:
             continue
         nm, fb = names(f['properties'], True)
+        nm = {**nm, **LAND_NAMN.get(str(nb['ne']), {})}
         item = {'ne': str(nb['ne']), 'label': pt, 'name': nm}
         if fb:
             item['fallback'] = fb
@@ -412,6 +422,7 @@ def build(place, ne_places, marine, countries, country_ne):
         if pt is None:
             continue
         nm, fb = names(f['properties'], True)
+        nm = {**nm, **LAND_NAMN.get(iso, {})}
         item = {'ne': iso, 'label': pt, 'name': nm, 'sea': True, 'km': km}
         if far:
             item['far'] = True
