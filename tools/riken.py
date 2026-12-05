@@ -2960,18 +2960,24 @@ GROUPS = {
     # svenska etiketter; Pushyabhutidynastin, Varmandynastin (Kannauj), Dabuyiderna, Ziyadiderna, Khadgadynastin, Chandradynastin och
     # Taifan Badajoz saknar svensk etikett och artikel och är bildade som Khaldjidynastin och Kartiderna (docs/ordlista-oversattning.md
     # 9.17). Väntar eller fälls: Turks (id:t Q2118293 är den legendariske Oghuz Khagan; vilken stat posterna 666–756 avser går inte att
-    # avgöra ur Cliopatria), Upper Burgundy (Q33235; Cliopatria räknar riket till (Carolingian Empire), som frankerriket redan ritar
-    # 888–935 över hela ytan, och bara Italien 922–925 är en lucka), Fihrids (Q5448100 är en släkt, och Cliopatria har bara 750), Samo's
-    # Empire (engelska Wikipedias artikel leder till personen Samo, Q295168), Old Great Bulgaria (den enda luckan, 674–681, ligger efter
-    # källornas slutår 668), Grand Principality of Serbia (Cliopatrias post Principality of Serbia 922–925 har id:t för storfurstendömet
-    # 1084–1217), Seljuk Dynasty 1000–1033 (dynastin före Seldjukiska riket), Emirate of Sicily (Q118780154, emiratet 827–1091 enligt
-    # Wikidata, kontrollerat; luckan är bara cirka 22 000 km²), Kingdom of Lazica 638–777 (cirka 18 000–24 000 km²; hör till
+    # avgöra ur Cliopatria), Upper Burgundy (Q33235; Cliopatria räknar riket till (Carolingian Empire), och frankerriket i repot täcker
+    # Cliopatrias Upper Burgundy 887–959 utom högst cirka 1 100 km² längs kanten, kontrollerat mot filerna 2026-12-05; bara Italien
+    # 922–925 är en lucka), Fihrids (Q5448100 är en släkt, och Cliopatria har bara 750–756), Samo's Empire (Cliopatrias id Q149427 är
+    # enligt historikergranskningen riket Samo's realm, 623/631–658, inte personen Samo, Q295168, som engelska Wikipedias artikel leder
+    # till; Cliopatria ritar det 623–660 med cirka 188 000–211 000 km²; väntar till nästa omgång), Old Great Bulgaria (den enda luckan,
+    # 674–681, ligger efter källornas slutår 668), Grand Principality of Serbia (Cliopatrias post Principality of Serbia 922–925 har
+    # id:t för storfurstendömet 1084–1217), Seljuk Dynasty 1000–1033 (cirka 292 000 km², dynastin före Seldjukiska riket; gränsen är
+    # omstridd och lämnas åt en människa), Emirate of Sicily (Q118780154, kontrollerat; Wikidata har P571 827, men beskrivningen säger
+    # 948–1091; luckan är bara cirka 22 000 km²), Kingdom of Lazica 638–777 (cirka 18 000–24 000 km²; hör till
     # #646:s grupp lazica, som inte är ihopslagen), Carantania, Sajid Dynasty, Kingdom of Vaspurakan, Duchy of Bohemia och Taifa of
     # Toledo (mindre luckor, nästa omgång). Kashmir, Lohara Dynasty, Karkota Dynasty, Kingdom of Italy och Kingdom of Galicia väntar som
     # förut.
-    'pushyabhutidynastin': ('Pushyabhutidynastin', 'Pushyabhuti dynasty', [
-        ("Harsha's Empire", 'pushyabhutidynastin', 'Pushyabhutidynastin', '#b08a4a', {'en': 'Pushyabhuti dynasty', 'wikidata': 'Q28109312',
-                                                                                      'years': (612, 646)}),
+    # Namnet anger både dynastin och att ytan är Harshas rike 612–646 (historikergranskningen 2026-12-05). Silla har en egen färg,
+    # skild från Enade Silla (#4a8aa0), Koguryo och Tangdynastin. label: geografens etikettpunkter, Ziyadiderna nära Zabid och
+    # Hammadider vid kusten, innanför alla perioder (prövat 2026-12-05).
+    'pushyabhutidynastin': ('Pushyabhutidynastin (Harshas rike)', "Pushyabhuti dynasty (Harsha's empire)", [
+        ("Harsha's Empire", 'pushyabhutidynastin', 'Pushyabhutidynastin (Harshas rike)', '#b08a4a',
+         {'en': "Pushyabhuti dynasty (Harsha's empire)", 'wikidata': 'Q28109312', 'years': (612, 646)}),
     ]),
     'varmandynastin-kannauj': ('Varmandynastin (Kannauj)', 'Varman dynasty of Kannauj', [
         ('Kannauj-Varman Dynasty', 'varmandynastin-kannauj', 'Varmandynastin (Kannauj)', '#9a6a8a',
@@ -2981,13 +2987,14 @@ GROUPS = {
         ('Dabuyid Dynasty', 'dabuyiderna', 'Dabuyiderna', '#6a9a7a', {'en': 'Dabuyid dynasty', 'wikidata': 'Q2816439'}),
     ]),
     'silla': ('Silla', 'Silla', [
-        ('Silla', 'silla', 'Silla', '#5a9aa0', {'en': 'Silla', 'wikidata': 'Q28456'}),
+        ('Silla', 'silla', 'Silla', '#b0905a', {'en': 'Silla', 'wikidata': 'Q28456'}),
     ]),
     'kungariket-mataram': ('Kungariket Mataram', 'Mataram kingdom', [
         ('Mataram Kingdom', 'kungariket-mataram', 'Kungariket Mataram', '#a07a5a', {'en': 'Mataram kingdom', 'wikidata': 'Q402580'}),
     ]),
     'ziyadiderna': ('Ziyadiderna', 'Ziyadid dynasty', [
-        ('Ziyadid dynasty', 'ziyadiderna', 'Ziyadiderna', '#8a7a4a', {'en': 'Ziyadid dynasty', 'wikidata': 'Q207017', 'years': (866, 1018)}),
+        ('Ziyadid dynasty', 'ziyadiderna', 'Ziyadiderna', '#8a7a4a', {'en': 'Ziyadid dynasty', 'wikidata': 'Q207017', 'years': (866, 1018),
+                                                                                    'label': (43.3, 14.5)}),
     ]),
     'bagratidkungariket-armenien': ('Bagratidkungariket Armenien', 'Bagratid Armenia', [
         ('Bagratid Armenia', 'bagratidkungariket-armenien', 'Bagratidkungariket Armenien', '#a05a6a', {'en': 'Bagratid Armenia', 'wikidata': 'Q2622868'}),
@@ -3002,7 +3009,7 @@ GROUPS = {
         ('Kingdom of Croatia', 'kungariket-kroatien', 'Kungariket Kroatien', '#5a6aa0', {'en': 'Kingdom of Croatia', 'wikidata': 'Q858841'}),
     ]),
     'hammadider': ('Hammadider', 'Hammadid dynasty', [
-        ('Hammadid Dynasty', 'hammadider', 'Hammadider', '#9a8a6a', {'en': 'Hammadid dynasty', 'wikidata': 'Q588672'}),
+        ('Hammadid Dynasty', 'hammadider', 'Hammadider', '#9a8a6a', {'en': 'Hammadid dynasty', 'wikidata': 'Q588672', 'label': (4.5, 36.7)}),
     ]),
     'taifan-badajoz': ('Taifan Badajoz', 'Taifa of Badajoz', [
         ('Taifa of Badajoz', 'taifan-badajoz', 'Taifan Badajoz', '#6a7a9a', {'en': 'Taifa of Badajoz', 'wikidata': 'Q276841',

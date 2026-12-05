@@ -6631,6 +6631,7 @@
     {"id": "wp-biograd-na-moru", "title": "Biograd na Moru – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Biograd_na_Moru", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wp-solin-croatia", "title": "Solin – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Solin,_Croatia", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wp-qalat-bani-hammad", "title": "Qal’at Bani Hammad – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Qal%27at_Bani_Hammad", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
-    {"id": "wp-bejaia", "title": "Béjaïa – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Bejaia", "license": "CC BY-SA 4.0", "checked": "2026-12-05"}
+    {"id": "wp-bejaia", "title": "Béjaïa – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Bejaia", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-yashovarman", "title": "Yashovarman – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Yashovarman", "license": "CC BY-SA 4.0", "checked": "2026-12-05"}
   ]
 }
