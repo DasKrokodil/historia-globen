@@ -3094,6 +3094,42 @@ GROUPS = {
     'svebiska-riket': ('Svebiska riket', 'Kingdom of the Suebi', [
         ('Kingdom of the Suebi', 'svebiska-riket', 'Svebiska riket', '#6a8aa0', {'en': 'Kingdom of the Suebi', 'wikidata': 'Q1048918', 'years': (414, 585)}),
     ]),
+    # Antiken omgång 8 (#646, 2026-12-05): de kvarvarande luckorna 1500 f.Kr.–500 (otäckt yta × år, vart 5:e år, räknat med omgång 7)
+    # där Wikidata-id:t är staten (eller, för Minoiska kulturen, ett kulturområde som Mykenska kulturen) och huvudstaden ligger i eller
+    # nära Cliopatrias yta. Bara fem kandidater höll. Cliopatrias id för Western Chu (Q1151705) är Chu–Han-kriget, så id:t här är
+    # Wikidatas post för riket (Q13414776, utan artikel i engelska Wikipedia; noten bygger på artiklarna Eighteen Kingdoms och
+    # Chu–Han Contention). Svenska namn: Burgundernas kungarike och Minoiska kulturen är Wikidatas svenska etiketter; Västra Chu, Avanti
+    # och Matsya är egna (ordlistan 9.20). Minoiska kulturen är ett kulturområde (areaKind culture sätts i index.json, som för Mykenska
+    # kulturen). Klippta med years: Västra Chu från 206 f.Kr. (Wikidata; Cliopatria har ytan redan 208–207 f.Kr., då Chu var rebellernas
+    # rike före Xiang Yus arton kungariken) och Burgundernas kungarike till 534 (Wikidata och Wikipedia 411–534; Cliopatrias poster med
+    # samma namn 602–660 är ett frankiskt underkungarike). Cliopatrias andra post med Q13590051, Burgundians 154–346 (mittpunkt i dagens Polen), är
+    # folket före riket och har ett annat namn, så den tas inte med (som i omgång 4). Gruppernas ytor förenklas finare (OVERRIDES och
+    # DECIMALS nedan, geografens granskning). Fälls: Janapada of Kāśī (Wikidata och Wikipedia: erövrat av Kosala omkring
+    # 600 f.Kr., Cliopatria 600–451 f.Kr., alltså helt efter källornas slut), Janapada of Aśmaka (huvudstaden Bodhan cirka 85 km söder om
+    # ytan), Janapada of Malla (två republiker i Vajjiförbundet som en yta), Janapada of Vajji (ett förbund, som Achaean League),
+    # Janapada of Cedī och Kamboja (id:na är folk), Janapada of Magadha (Q234009 är både region, folk och kungariket genom alla senare
+    # dynastier, som har egna grupper; Wikipedia låter Haryankadynastin börja omkring 544 f.Kr.), Kingdom of Thuringia (id:t är drottning
+    # Basina; Wikidata har bara folket Q160892) och Thuringian states (id:t är 1900-talets delstater), övriga arton kungariken än Västra
+    # Chu (Cliopatrias id är listan Q5349053 eller Han = Saruhan; tre år var), Lombards, Visigoths, Angles, Molossians och Mamertines
+    # (folk), Aetolian League och Second Athenian League (förbund), Trưng sisters och Ankhwennefer (personer), Rhodes (Cliopatrias
+    # Wikipedia-sida är ön), Assyrian Egypt (en händelse), Laomedon och Perdiccas (personer), Italian City-States (stadsstater i bundsförvantskriget, kräver beslut),
+    # Tamna (Korea) och Kingdom of Armenia 429–489 (gruppen Kungariket Armenien slutar med years 428), samt tidigare bortval.
+    'burgundernas-kungarike': ('Burgundernas kungarike', 'Kingdom of the Burgundians', [
+        ('Burgundian Kingdom', 'burgundernas-kungarike', 'Burgundernas kungarike', '#9a6a8a',
+         {'en': 'Kingdom of the Burgundians', 'wikidata': 'Q13590051', 'years': (411, 534)}),
+    ]),
+    'vastra-chu': ('Västra Chu', 'Western Chu', [
+        ('Western Chu', 'vastra-chu', 'Västra Chu', '#a0704a', {'en': 'Western Chu', 'wikidata': 'Q13414776', 'years': (-205, -201)}),
+    ]),
+    'avanti': ('Avanti', 'Avanti', [
+        ('Janapada of Avanti', 'avanti', 'Avanti', '#8a7a4a', {'en': 'Avanti', 'wikidata': 'Q4827705'}),
+    ]),
+    'matsya': ('Matsya', 'Matsya', [
+        ('Janapada of Matsya', 'matsya', 'Matsya', '#4a7a8a', {'en': 'Matsya', 'wikidata': 'Q2665398'}),
+    ]),
+    'minoiska-kulturen': ('Minoiska kulturen', 'Minoan civilization', [
+        ('Minoan civilization', 'minoiska-kulturen', 'Minoiska kulturen', '#b08a6a', {'en': 'Minoan civilization', 'wikidata': 'Q134178'}),
+    ]),
     # Medeltidens luckor, steg 3 omgång 7 (#645, 2026-12-05): de lägsta provåren 500–1500 (vart 25:e år, räknat med omgång 6 för
     # #645 och #646) var 750, 925, 625, 1025, 1050 och 675 (89–90 %). Wikidata-id ur Special:EntityData 2026-12-05. Cliopatrias id för
     # Harsha's Empire (Q216895) är kejsaren Harsha, en människa, och för Kannauj-Varman Dynasty (Q614890) staden Kannauj; rätt id är
@@ -4487,6 +4523,10 @@ MAKE_VALID.add('republiken-venedig')  # små hål i lagunen blir degenererade vi
 MAKE_VALID.update(('nedre-egypten', 'tidig-dynastisk-tid'))  # spik med noll bredd efter förenklingen gav självskärande ring (omgång 16, #1331)
 OVERRIDES['sumer'] = (0.05, 0.02, 0.02)  # perioden 2100–2001 f.Kr. blev för stor över havet vid toleransen 0,2 (omgång 15, #1331)
 DECIMALS['sumer'] = 2
+# Antiken omgång 8 (#646, geografens granskning): små ytor blev grova vid toleransen 0,2 (Minoiska kulturen en tunn triangel)
+for _g in ('minoiska-kulturen', 'avanti', 'matsya', 'burgundernas-kungarike', 'vastra-chu'):
+    OVERRIDES[_g] = (0.05, MERGE, MIN_AREA)
+    DECIMALS[_g] = 2
 MAKE_VALID.add('grekiska-stadsstater')  # 32 perioder med självskärande ringar efter förenklingen (antiken omgång 2, #646)
 MAKE_VALID.add('staten-han')  # tre perioder 337–231 f.Kr. med självskärande ringar efter förenklingen (antiken omgång 3, #646)
 MAKE_VALID.add('staten-zhao')  # två perioder blir ogiltiga vid avrundningen till 0,1 grad (omgång 14, #1331)
