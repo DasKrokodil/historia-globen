@@ -132,6 +132,12 @@
       ]
     },
     {
+      "license": "Bara länkad, ingen text kopierad",
+      "sourceIds": [
+        "johns-2014-anaweka-waka"
+      ]
+    },
+    {
       "license": "Bara sammanfattningen läst (via Europe PMC): länkad källa, ingen text kopierad",
       "sourceIds": [
         "wu-2012-xianrendong"
@@ -1209,6 +1215,8 @@
         "wp-amsterdam-centraal-coord",
         "wp-anangula-archeological-district",
         "wp-anatolian-railway",
+        "wp-anaweka-river",
+        "wp-anaweka-waka",
         "wp-anc-youth-league",
         "wp-ancestral-puebloans",
         "wp-anchorage",
