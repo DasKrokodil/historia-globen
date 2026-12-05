@@ -131,7 +131,6 @@
   "theme.beforeScale": "(börjar före tidslinjens början)",
   "theme.huntImpossible": "Temat har för få världsdelar kring uppdragets år. Avsluta temat om du vill fortsätta jakten.",
   "theme.filters": "Alla händelser i temat visas oavsett dina kategorival.",
-  "theme.exit": "Avsluta temat",
   "theme.emptyYear": "Inga händelser i temat det här året.",
   "theme.emptyYearNext": "Inga händelser i temat det här året. Nästa: {next}.",
   "theme.unavailable": "Temat är inte tillgängligt. Välj ett annat tema i Sök och följ.",
