@@ -4515,6 +4515,15 @@ def drop_flat_holes(geo):
     return {'type': geo['type'], 'coordinates': fix(c) if geo['type'] == 'Polygon' else [fix(x) for x in c]}
 
 
+def add_parts(q, parts):
+    """Lägger delarna (GeoJSON-polygoners koordinater) sist i periodens geometri och deras yta i areaKm2 (#2915). Övriga delar
+    behåller sina koordinater."""
+    g = q['geometry']
+    polys = [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
+    q['geometry'] = {'type': 'MultiPolygon', 'coordinates': polys + [json.loads(json.dumps(c)) for c in parts]}
+    q['areaKm2'] += round(sum(km2(Polygon(c[0], c[1:])) for c in parts))
+
+
 def drop_parts_within(g, area):
     """g utan de delar av en multipolygon som ligger helt inne i area (källfel, #1706). Övriga delar är oförändrade."""
     parts = list(g.geoms) if g.geom_type == 'MultiPolygon' else [g]
@@ -4657,6 +4666,16 @@ MAKE_VALID = {'aragoniska-kronan', 'zayyaniderna', 'vandalriket'}  # zayyanidern
 # Grupper där de hål som avrundningen gör ytlösa tas bort (drop_flat_holes, #2903). Bara de här, eftersom 32 andra
 # rikesfiler (371 hål, 2026-12-05) har sådana hål kvar och annars skulle ändras; Karamanlidynastin 1796–1835 rättades förut för hand i datan
 FLAT_HOLES = {'karamanlidynastin'}
+
+# Tjukotkas östra del, öster om datumgränsen (#2032, #2915): Cliopatrias polygon för Ryssland 1917–1921 slutar vid 180°, så de
+# två delarna (fastlandet till Kap Dezjnjov och Wrangelöns östra del) lades till för hand ur Natural Earth i #2570 (källan
+# natural-earth-countries: 1:50m admin 0 via world-atlas 2.0.2, public domain). Koordinaterna är de som ligger i datan, redan
+# förenklade och avrundade till 0,1 grad, och läggs till sist i varje period efter allt annat, med sin yta (km2) i areaKm2, så att
+# en omkörning ger samma fil. Det är dagens gräns och inte Cliopatrias (rikets mapNote säger det)
+ANTIMERIDIAN_PARTS = {'ryssland-1917-1921': [
+    [[[-180.0,69.0],[-178.9,68.8],[-178.5,68.6],[-178.8,68.7],[-178.7,68.5],[-178.1,68.4],[-178.0,68.3],[-178.1,68.3],[-177.8,68.3],[-178.4,68.6],[-177.5,68.3],[-177.6,68.2],[-177.6,68.2],[-177.3,68.2],[-175.3,67.7],[-175.2,67.5],[-175.4,67.4],[-175.0,67.4],[-174.8,67.3],[-174.9,67.1],[-174.8,66.9],[-174.8,66.8],[-174.9,66.6],[-174.5,66.5],[-174.4,66.3],[-174.1,66.5],[-174.0,66.4],[-174.1,66.2],[-173.8,66.4],[-174.2,66.6],[-174.2,66.6],[-174.0,66.8],[-174.1,66.9],[-174.6,67.1],[-173.7,67.1],[-173.2,67.1],[-173.3,66.9],[-173.3,66.8],[-173.3,66.8],[-173.2,66.9],[-173.2,67.0],[-173.2,67.0],[-172.5,67.0],[-173.0,67.1],[-171.8,66.9],[-170.5,66.3],[-170.6,66.2],[-170.3,66.3],[-170.2,66.2],[-170.2,66.2],[-169.8,66.1],[-169.7,66.1],[-170.4,65.9],[-170.5,65.9],[-170.6,65.7],[-170.7,65.6],[-171.4,65.8],[-171.1,65.5],[-171.2,65.5],[-171.9,65.5],[-172.4,65.7],[-172.8,65.7],[-172.3,65.5],[-172.4,65.5],[-172.2,65.4],[-172.3,65.3],[-172.7,65.2],[-172.3,65.2],[-172.2,65.0],[-172.6,64.9],[-173.1,64.8],[-172.8,64.8],[-172.9,64.7],[-172.9,64.6],[-172.5,64.5],[-172.4,64.4],[-172.7,64.4],[-172.9,64.5],[-173.0,64.3],[-173.2,64.3],[-173.4,64.3],[-173.3,64.5],[-173.6,64.4],[-173.7,64.4],[-174.6,64.7],[-175.4,64.8],[-175.8,65.0],[-175.9,65.3],[-176.1,65.5],[-177.1,65.6],[-177.5,65.5],[-178.4,65.5],[-178.5,65.6],[-178.5,65.7],[-178.8,65.9],[-178.9,66.0],[-178.8,66.0],[-178.5,66.4],[-178.9,66.2],[-179.1,66.2],[-179.1,66.4],[-179.3,66.3],[-179.3,66.2],[-179.7,66.2],[-179.8,65.9],[-179.7,65.8],[-179.4,65.6],[-179.3,65.5],[-179.7,65.2],[-180.0,65.1],[-180.0,69.0]]],
+    [[[-180.0,71.5],[-179.1,71.6],[-178.3,71.5],[-177.5,71.2],[-177.8,71.1],[-179.5,70.9],[-180.0,71.0],[-180.0,71.5]]],
+]}
 
 MAKE_VALID.add('republiken-venedig')  # små hål i lagunen blir degenererade vid avrundningen till 0,1 grad (omgång 10, #1331)
 MAKE_VALID.update(('nedre-egypten', 'tidig-dynastisk-tid'))  # spik med noll bredd efter förenklingen gav självskärande ring (omgång 16, #1331)
@@ -5399,6 +5418,8 @@ def main():
                 # Kustriken (#1444): havet klipps bort sist, efter förenklingen och DISPUTED, så att perioderna står kvar
                 if gid in KUST_KLIPP:
                     klipp_kust(q, gid)
+                if gid in ANTIMERIDIAN_PARTS:
+                    add_parts(q, ANTIMERIDIAN_PARTS[gid])  # Tjukotkas östra del (#2915), sist
                 del q['_shape']
                 q.pop('_g', None)
                 q.pop('_nd', None)

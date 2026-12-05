@@ -20,9 +20,9 @@ Av 716 filer blev 707 byte för byte som i repot. Nio skilde sig. Diffen på tus
 | `karamanlidynastin.json` | Perioden 1796–1835 hade ett ytlöst hål efter avrundningen till 0,1 grad. I datan var hålet borttaget för hand | Handrättning i datan | Gruppen står i den nya mängden `FLAT_HOLES` i `riken.py` (funktionen `drop_flat_holes`), som tar bort ytlösa hål |
 | `franska-kolonialvaldet.json`, `jugoslavien.json`, `tjeckoslovakien.json`, `tyska-forbunden.json` | Ett radslut sist i filen, som verktyget inte skriver | Redigerade för hand | Radslutet är borttaget. Innehållet är detsamma (kontrollerat med `json.loads`) |
 | `index.json`, `sultanatet-maguindanao`, `tay-son-dynastin`, `talpurdynastin` | `to` 1852 i stället för 1608, `from` 1775 i stället för 1778, `to` 1843 i stället för 1839 | `years` ändrades i `riken.py` och i rikesfilerna efter granskningen (#1331, omgång 6 och 7), men inte i `index.json` | **Åtgärdad i #2914.** `from` och `to` i index rättades till rikesfilens perioder (1608, 1778, 1839); verktyget gjorde redan rätt |
-| `ryssland-1917-1921.json` | Tjukotkas östra del, väster om datumgränsen (två delar, 111 och 8 hörn, 4 perioder), saknas i bygget, och `areaKm2` är 114 149 km² mindre | Tillagd för hand ur Natural Earth i #2570 (#2032, "Tjukotkas östra del tillagd ur Natural Earth"), aldrig i `riken.py` | **Inte åtgärdad.** Att bygga den i verktyget kräver en ny mekanism (en del av Natural Earth över datumgränsen) och tas i ett eget issue |
+| `ryssland-1917-1921.json` | Tjukotkas östra del, väster om datumgränsen (två delar, 111 och 8 hörn, 4 perioder), saknas i bygget, och `areaKm2` är 114 149 km² mindre | Tillagd för hand ur Natural Earth i #2570 (#2032, "Tjukotkas östra del tillagd ur Natural Earth"), aldrig i `riken.py` | **Åtgärdad i #2915.** Delarna står i `ANTIMERIDIAN_PARTS` i `riken.py` med datans koordinater och läggs sist i varje period med sin yta (funktionen `add_parts`) |
 
-Efter åtgärderna (och #2914) skiljer sig bara `ryssland-1917-1921.json` (raden ovan som inte är åtgärdad).
+Efter åtgärderna (och #2914, #2915) skiljer sig ingen fil.
 
 Utanför jämförelsen: 32 andra rikesfiler har sammanlagt 371 ytlösa hål kvar efter avrundningen (bland dem `tysk-romerska-riket` 160, `norgesvaldet` 28, `osmanska-riket` 25, `brittiska-imperiet` 24). De är ogiltiga geometrier men syns inte. De står kvar, eftersom `FLAT_HOLES` bara gäller Karamanlidynastin. Att ta bort dem i alla filer ändrar filerna och kräver ett eget beslut.
 
@@ -36,12 +36,10 @@ python3 tools/riken.py <cliopatria_polities_only_v021.geojson> --bara=<grupp>,<g
 
 `--bara` skriver bara de angivna gruppernas filer. I `index.json` byggs bara deras poster, och övriga poster skrivs som de står. Med `--ut=<mapp>` hamnar filerna i en annan mapp, och `index.json` där kan kopieras in som den är. Delade gränser (#1765) räknas ändå för hela regionen, så en grupp i `SHARED_REGIONS` får samma gräns som vid en hel körning. Grupper i Östafrikas kust (`OA_GRANS`, #1787) går inte att bygga med `--bara`, eftersom `oa_grans` behöver alla grupper. Verktyget stannar då med ett felmeddelande.
 
-En hel körning utan `--bara` ger fortfarande en återstående skillnad. Checka inte in den: återställ `ryssland-1917-1921.json` med `git checkout`, tills DasKrokodil har beslutat.
-
-Kontroll: `CLIOPATRIA=<fil> python3 tests/riken-delade-granser-test.py` kör hela verktyget och jämför varje fil med `data/empires`. Den visar i dag just de två filerna ovan (på `main` före #2903: nio filer). Samma prov visar också ett överlapp i regionen Ryssland och Sibirien år 1363 (0,0085 kvadratgrader, gränsen är 0,005). Det fanns redan på `main` och har inget med det här att göra. Provet körs bara med `CLIOPATRIA` satt, alltså inte i CI.
+Kontroll: `CLIOPATRIA=<fil> python3 tests/riken-delade-granser-test.py` kör hela verktyget och jämför varje fil med `data/empires`. Efter #2915 skiljer sig ingen fil (på `main` före #2903: nio filer). Samma prov visar också ett överlapp i regionen Ryssland och Sibirien år 1363 (0,0085 kvadratgrader, gränsen är 0,005). Det fanns redan på `main` och har inget med det här att göra. Provet körs bara med `CLIOPATRIA` satt, alltså inte i CI.
 
 ## Att besluta (DasKrokodil)
 
 1. (Gjort i #2914: `from`/`to` för Maguindanao, Tây Sơn och Talpur stämmer nu med rikesfilerna.)
-2. Ska Tjukotkas östra del (Ryssland 1917–1921) byggas i `riken.py`, i ett eget issue? Annars står den kvar som handrättning.
+2. (Gjort i #2915: Tjukotkas östra del byggs i `riken.py`.)
 3. Ska de ytlösa hålen tas bort i alla rikesfiler? Då ändras 32 filer, men inget syns.
