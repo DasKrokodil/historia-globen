@@ -6,5 +6,9 @@ __pycache__/
 *.pyc
 tools/.cache/
 
+# Cliopatria-filen till tools/riken.py, tools/religioner.py och tools/tackning_riken.py (#2879): stor, hämtas från Zenodo, checkas inte in
+cliopatria*.geojson
+cliopatria*.zip
+
 # wranglers arbetsmapp från scripts/pages-function-check.sh (#663)
 .wrangler/

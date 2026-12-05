@@ -8648,6 +8648,8 @@ async function run(browser, vp) {
     const misses = [];
     const at = (x, y, side) => { const el = document.elementFromPoint(x, y); if (el?.closest('.detail-close')) return true; misses.push(`${side}: ${name(el)}`); return false; };
     const measure = () => { const r = b.getBoundingClientRect(), mid = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      // Krysset är en riktig 44 px-knapp på dator (#2781): då är knappen själv träffytan och punkterna utanför behöver inte träffa den
+      if (r.width >= 44 && r.height >= 44) return { w: Math.round(r.width), left: true, right: true, up: true, down: true };
       return { w: Math.round(r.width), left: at(r.left - 6, mid.y, 'vänster'), right: at(r.right + 6, mid.y, 'höger'), up: at(mid.x, r.top - 6, 'upp'), down: at(mid.x, r.bottom + 6, 'ner') }; };
     const rows = [...d.querySelectorAll('[data-theme-event]')].map(x => Math.round(x.getBoundingClientRect().height * 10) / 10);
     const top = measure();
