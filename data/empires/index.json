@@ -63618,6 +63618,337 @@
     ],
     "review": "source-checked"
    }
+  },
+  {
+   "id": "baekje",
+   "name": {
+    "sv": "Baekje",
+    "en": "Baekje",
+    "de": "Baekje",
+    "es": "Baekje",
+    "fr": "Baekje"
+   },
+   "color": "#8a6a9a",
+   "from": 347,
+   "to": 660,
+   "file": "data/empires/baekje.json",
+   "polities": [
+    {
+     "id": "baekje",
+     "name": {
+      "sv": "Baekje",
+      "en": "Baekje",
+      "de": "Baekje",
+      "es": "Baekje",
+      "fr": "Baekje"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Baekje 347–660, med en yta på cirka 35 000–50 000 km². Wikidata och engelska Wikipedia anger 18 f.Kr.–660. Enligt engelska Wikipedia var Baekje ett av Koreas tre kungariken, tillsammans med Koguryo och Silla, och låg i sydvästra Korea; huvudstaden var Wirye till 475, Ungjin 476–538 och Sabi 538–660. På 300-talet nådde riket som längst norrut till Pyongyang, och 660 besegrades det av Tangdynastin och Silla. Cliopatria ritar Baekje först från 347, så kartan börjar 364 år senare än källorna. Wiryeseong ligger inom ytan till 475 och cirka 64 km utanför från 476, när huvudstaden hade flyttats; Ungjin (mätt vid Gongju) och Sabi ligger inom ytan alla år (koordinater ur Wikidata). Den förenklade gränsen överlappar Koguryo med upp till cirka 1 200 km² och Silla med upp till cirka 1 300 km² (i Cliopatrias egna gränser är överlappet cirka 60 km², mot Silla 555–566).",
+     "en": "The border is Cliopatria’s estimate. The map shows Baekje for 347–660, with an area of about 35,000–50,000 km². Wikidata and English Wikipedia give 18 BC–660. According to English Wikipedia, Baekje was one of the Three Kingdoms of Korea, together with Goguryeo and Silla, and lay in south-western Korea; its capital was Wirye until 475, Ungjin in 476–538 and Sabi in 538–660. In the 4th century the kingdom reached as far north as Pyongyang, and in 660 it was defeated by Tang China and Silla. Cliopatria draws Baekje only from 347, so the map begins 364 years later than the sources. Wiryeseong lies inside the area until 475 and about 64 km outside it from 476, when the capital had moved; Ungjin (measured at Gongju) and Sabi lie inside the area in all years (coordinates from Wikidata). The simplified border overlaps Goguryeo by up to about 1,200 km² and Silla by up to about 1,300 km² (in Cliopatria’s own borders the overlap is about 60 km², with Silla in 555–566).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Baekje 347–660, mit einer Fläche von etwa 35.000–50.000 km². Wikidata und die englische Wikipedia nennen 18 v. Chr.–660. Laut der englischen Wikipedia war Baekje eines der Drei Königreiche Koreas, zusammen mit Goguryeo und Silla, und lag im Südwesten Koreas; Hauptstadt war Wirye bis 475, Ungjin 476–538 und Sabi 538–660. Im 4. Jahrhundert reichte das Reich nach Norden bis Pjöngjang, und 660 wurde es von den Tang und Silla besiegt. Cliopatria zeichnet Baekje erst ab 347, daher beginnt die Karte 364 Jahre später als die Quellen. Wiryeseong liegt bis 475 innerhalb der Fläche und ab 476, als die Hauptstadt verlegt worden war, etwa 64 km außerhalb; Ungjin (gemessen bei Gongju) und Sabi liegen in allen Jahren innerhalb der Fläche (Koordinaten aus Wikidata). Die vereinfachte Grenze überlappt Goguryeo um bis zu etwa 1.200 km² und Silla um bis zu etwa 1.300 km² (in den eigenen Grenzen von Cliopatria beträgt die Überlappung etwa 60 km², mit Silla 555–566).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Baekje en 347–660, con una superficie de unos 35 000–50 000 km². Wikidata y la Wikipedia en inglés indican 18 a. C.–660. Según la Wikipedia en inglés, Baekje fue uno de los Tres Reinos de Corea, junto con Goguryeo y Silla, y se encontraba en el suroeste de Corea; su capital fue Wirye hasta 475, Ungjin en 476–538 y Sabi en 538–660. En el siglo IV el reino llegó por el norte hasta Pionyang, y en 660 fue derrotado por la China Tang y Silla. Cliopatria dibuja Baekje solo desde 347, por lo que el mapa empieza 364 años más tarde que las fuentes. Wiryeseong queda dentro de la superficie hasta 475 y a unos 64 km fuera desde 476, cuando la capital ya se había trasladado; Ungjin (medida en Gongju) y Sabi quedan dentro de la superficie todos los años (coordenadas de Wikidata). La frontera simplificada se superpone a Goguryeo en hasta unos 1 200 km² y a Silla en hasta unos 1 300 km² (en las fronteras propias de Cliopatria la superposición es de unos 60 km², con Silla en 555–566).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre Baekje en 347–660, avec une surface d’environ 35 000–50 000 km². Wikidata et Wikipédia en anglais indiquent 18 av. J.-C.–660. Selon Wikipédia en anglais, Baekje était l’un des Trois Royaumes de Corée, avec Koguryo et Silla, et se trouvait dans le sud-ouest de la Corée ; sa capitale était Wirye jusqu’en 475, Ungjin en 476–538 et Sabi en 538–660. Au IVe siècle, le royaume s’étendait au nord jusqu’à Pyongyang, et en 660 il fut vaincu par la Chine des Tang et Silla. Cliopatria ne dessine Baekje qu’à partir de 347 : la carte commence donc 364 ans plus tard que les sources. Wiryeseong se trouve à l’intérieur de la surface jusqu’en 475 et à environ 64 km à l’extérieur à partir de 476, quand la capitale avait été déplacée ; Ungjin (mesurée à Gongju) et Sabi se trouvent à l’intérieur de la surface toutes les années (coordonnées de Wikidata). La frontière simplifiée chevauche Koguryo de jusqu’à environ 1 200 km² et Silla de jusqu’à environ 1 300 km² (dans les frontières propres de Cliopatria, le chevauchement est d’environ 60 km², avec Silla en 555–566)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-baekje",
+     "wp-baekje",
+     "wd-wiryeseong",
+     "wd-gongju",
+     "wd-sabi"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "singhasari",
+   "name": {
+    "sv": "Singhasari",
+    "en": "Singhasari",
+    "de": "Singhasari",
+    "es": "Singhasari",
+    "fr": "Royaume de Singasari"
+   },
+   "color": "#9a7a5a",
+   "from": 1227,
+   "to": 1292,
+   "file": "data/empires/singhasari.json",
+   "polities": [
+    {
+     "id": "singhasari",
+     "name": {
+      "sv": "Singhasari",
+      "en": "Singhasari",
+      "de": "Singhasari",
+      "es": "Singhasari",
+      "fr": "Royaume de Singasari"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Singhasari 1227–1292, med en yta på cirka 74 000–79 000 km². Wikidata och engelska Wikipedia anger 1222–1292. Enligt engelska Wikipedia grundades kungariket, som också kallas Tumapel, av Ken Arok i östra Java och efterträdde Kediri; huvudstaden Kutaraja låg vid dagens Malang. Kertanegara sände från 1275 en expedition till Malackahalvön och lade 1284 under sig Bali. 1292 dödades han av Jayakatwang från Kediri, och riket gick under; hans svärson Raden Wijaya grundade sedan Majapahit. Cliopatria ritar Singhasari 1227–1293; kartan slutar 1292, källornas slutår, och börjar fem år senare än källorna. Därför visar kartan inget rike vid Malang 1223–1226 (Kungariket Kediri slutar 1222) och 1293 (Majapahitriket börjar 1294). Malang, Wikidatas huvudstad, och Singosari ligger inom ytan alla år (koordinater ur Wikidata). Den förenklade gränsen överlappar inga andra riken på kartan med mer än 100 km².",
+     "en": "The border is Cliopatria’s estimate. The map shows Singhasari for 1227–1292, with an area of about 74,000–79,000 km². Wikidata and English Wikipedia give 1222–1292. According to English Wikipedia, the kingdom, also known as Tumapel, was founded by Ken Arok in east Java and succeeded Kediri; its capital Kutaraja lay at present-day Malang. From 1275 Kertanegara sent an expedition to the Malay Peninsula, and in 1284 he brought Bali under his rule. In 1292 he was killed by Jayakatwang of Kediri, and the kingdom came to an end; his son-in-law Raden Wijaya then founded Majapahit. Cliopatria draws Singhasari for 1227–1293; the map ends in 1292, the sources’ end year, and begins five years later than the sources. The map therefore shows no state at Malang in 1223–1226 (the Kediri Kingdom ends in 1222) and in 1293 (Majapahit begins in 1294). Malang, Wikidata’s capital, and Singosari lie inside the area in all years (coordinates from Wikidata). The simplified border overlaps no other state on the map by more than 100 km².",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Singhasari 1227–1292, mit einer Fläche von etwa 74.000–79.000 km². Wikidata und die englische Wikipedia nennen 1222–1292. Laut der englischen Wikipedia wurde das Königreich, das auch Tumapel genannt wird, von Ken Arok im Osten Javas gegründet und folgte auf Kediri; die Hauptstadt Kutaraja lag beim heutigen Malang. Ab 1275 sandte Kertanegara eine Expedition auf die Malaiische Halbinsel, und 1284 unterwarf er Bali. 1292 wurde er von Jayakatwang aus Kediri getötet, und das Reich ging unter; sein Schwiegersohn Raden Wijaya gründete danach Majapahit. Cliopatria zeichnet Singhasari 1227–1293; die Karte endet 1292, dem Endjahr der Quellen, und beginnt fünf Jahre später als die Quellen. Daher zeigt die Karte 1223–1226 (das Königreich Kediri endet 1222) und 1293 (Majapahit beginnt 1294) kein Reich bei Malang. Malang, die Hauptstadt laut Wikidata, und Singosari liegen in allen Jahren innerhalb der Fläche (Koordinaten aus Wikidata). Die vereinfachte Grenze überlappt kein anderes Reich auf der Karte um mehr als 100 km².",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Singhasari en 1227–1292, con una superficie de unos 74 000–79 000 km². Wikidata y la Wikipedia en inglés indican 1222–1292. Según la Wikipedia en inglés, el reino, también llamado Tumapel, fue fundado por Ken Arok en Java Oriental y sucedió a Kediri; su capital, Kutaraja, estaba junto a la actual Malang. Desde 1275 Kertanegara envió una expedición a la península malaya, y en 1284 sometió Bali. En 1292 fue asesinado por Jayakatwang de Kediri, y el reino llegó a su fin; su yerno Raden Wijaya fundó después Majapahit. Cliopatria dibuja Singhasari en 1227–1293; el mapa termina en 1292, el año final de las fuentes, y empieza cinco años más tarde que las fuentes. Por eso el mapa no muestra ningún estado en Malang en 1223–1226 (el Reino de Kediri termina en 1222) ni en 1293 (el Imperio mayapajit empieza en 1294). Malang, la capital según Wikidata, y Singosari quedan dentro de la superficie todos los años (coordenadas de Wikidata). La frontera simplificada no se superpone a ningún otro estado del mapa en más de 100 km².",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume de Singasari en 1227–1292, avec une surface d’environ 74 000–79 000 km². Wikidata et Wikipédia en anglais indiquent 1222–1292. Selon Wikipédia en anglais, le royaume, aussi appelé Tumapel, fut fondé par Ken Arok à Java oriental et succéda à Kediri ; sa capitale, Kutaraja, se trouvait près de l’actuelle Malang. À partir de 1275, Kertanegara envoya une expédition vers la péninsule Malaise, et en 1284 il soumit Bali. En 1292, il fut tué par Jayakatwang de Kediri, et le royaume prit fin ; son gendre Raden Wijaya fonda ensuite Majapahit. Cliopatria dessine le royaume en 1227–1293 ; la carte s’arrête en 1292, année de fin des sources, et commence cinq ans plus tard que les sources. La carte ne montre donc aucun État à Malang en 1223–1226 (le royaume de Kediri s’arrête en 1222) et en 1293 (Majapahit commence en 1294). Malang, la capitale selon Wikidata, et Singosari se trouvent à l’intérieur de la surface toutes les années (coordonnées de Wikidata). La frontière simplifiée ne chevauche aucun autre État de la carte de plus de 100 km²."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-singhasari",
+     "wp-singhasari",
+     "wd-malang",
+     "wd-singosari"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sayyiderna",
+   "name": {
+    "sv": "Sayyiderna",
+    "en": "Sayyid dynasty",
+    "de": "Sayyid-Dynastie",
+    "es": "Dinastía sayyida",
+    "fr": "Dynastie des Sayyîd"
+   },
+   "color": "#6a8a5a",
+   "from": 1415,
+   "to": 1451,
+   "file": "data/empires/sayyiderna.json",
+   "polities": [
+    {
+     "id": "sayyiderna",
+     "name": {
+      "sv": "Sayyiderna",
+      "en": "Sayyid dynasty",
+      "de": "Sayyid-Dynastie",
+      "es": "Dinastía sayyida",
+      "fr": "Dynastie des Sayyîd"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Sayyiderna 1415–1451, med en yta på cirka 89 000 km². Wikidata anger 1414–1451, och engelska Wikipedia 28 maj 1414–20 april 1451 (texten säger att Alam Shah abdikerade den 19 april). Enligt engelska Wikipedia var sayyiderna den fjärde dynastin i Delhisultanatet, med Delhi som huvudstad. Efter Timurs plundring av Delhi 1398 hade Khizr Khan gjorts till ståthållare i Multan; han tog aldrig titeln sultan och erkände Timurs och sedan Shah Rukhs överhöghet. Den siste sultanen, Alam Shah, lämnade tronen till Bahlul Lodi. Wikidatas post är dynastin, som för Tughlaqdynastin och Lodhidynastin, och Cliopatria räknar posten till Delhisultanatet. Cliopatria ritar riket 1415–1452; kartan slutar 1451, källornas slutår, och börjar ett år senare än källorna. Därför visar kartan inget rike vid Delhi 1452 (Lodhidynastin börjar 1453). Delhi ligger inom ytan (koordinater ur Wikidata). Den förenklade gränsen överlappar inga andra riken på kartan med mer än 100 km².",
+     "en": "The border is Cliopatria’s estimate. The map shows the Sayyid dynasty for 1415–1451, with an area of about 89,000 km². Wikidata gives 1414–1451, and English Wikipedia 28 May 1414 to 20 April 1451 (the text says that Alam Shah abdicated on 19 April). According to English Wikipedia, the Sayyids were the fourth dynasty of the Delhi Sultanate, with Delhi as capital. After Timur’s sack of Delhi in 1398, Khizr Khan had been made governor of Multan; he never took the title of sultan and acknowledged the overlordship of Timur and later of Shah Rukh. The last sultan, Alam Shah, gave up the throne to Bahlul Lodi. Wikidata’s item is the dynasty, as for the Tughlaq dynasty and the Lodi dynasty, and Cliopatria counts the entry as part of the Delhi Sultanate. Cliopatria draws the state for 1415–1452; the map ends in 1451, the sources’ end year, and begins one year later than the sources. The map therefore shows no state at Delhi in 1452 (the Lodi dynasty begins in 1453). Delhi lies inside the area (coordinates from Wikidata). The simplified border overlaps no other state on the map by more than 100 km².",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Sayyid-Dynastie 1415–1451, mit einer Fläche von etwa 89.000 km². Wikidata nennt 1414–1451, die englische Wikipedia 28. Mai 1414 bis 20. April 1451 (im Text heißt es, Alam Shah habe am 19. April abgedankt). Laut der englischen Wikipedia waren die Sayyiden die vierte Dynastie des Sultanats von Delhi, mit Delhi als Hauptstadt. Nach Timurs Plünderung Delhis 1398 war Khizr Khan zum Statthalter von Multan ernannt worden; er nahm nie den Sultanstitel an und erkannte die Oberherrschaft Timurs und später Schah Ruchs an. Der letzte Sultan, Alam Shah, überließ den Thron Bahlul Lodi. Der Eintrag in Wikidata ist die Dynastie, wie bei der Tughluq-Dynastie und der Lodi-Dynastie, und Cliopatria rechnet den Eintrag zum Sultanat von Delhi. Cliopatria zeichnet das Reich 1415–1452; die Karte endet 1451, dem Endjahr der Quellen, und beginnt ein Jahr später als die Quellen. Daher zeigt die Karte 1452 kein Reich bei Delhi (die Lodi-Dynastie beginnt 1453). Delhi liegt innerhalb der Fläche (Koordinaten aus Wikidata). Die vereinfachte Grenze überlappt kein anderes Reich auf der Karte um mehr als 100 km².",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía sayyida en 1415–1451, con una superficie de unos 89 000 km². Wikidata indica 1414–1451, y la Wikipedia en inglés del 28 de mayo de 1414 al 20 de abril de 1451 (el texto dice que Alam Shah abdicó el 19 de abril). Según la Wikipedia en inglés, los sayyidas fueron la cuarta dinastía del Sultanato de Delhi, con Delhi como capital. Tras el saqueo de Delhi por Timur en 1398, Khizr Khan había sido nombrado gobernador de Multán; nunca tomó el título de sultán y reconoció la soberanía de Timur y después de Shah Rukh. El último sultán, Alam Shah, cedió el trono a Bahlul Lodi. El elemento de Wikidata es la dinastía, como para la dinastía tughlaq y la dinastía Lodi, y Cliopatria cuenta la entrada como parte del Sultanato de Delhi. Cliopatria dibuja el estado en 1415–1452; el mapa termina en 1451, el año final de las fuentes, y empieza un año más tarde que las fuentes. Por eso el mapa no muestra ningún estado en Delhi en 1452 (la dinastía Lodi empieza en 1453). Delhi queda dentro de la superficie (coordenadas de Wikidata). La frontera simplificada no se superpone a ningún otro estado del mapa en más de 100 km².",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie des Sayyîd en 1415–1451, avec une surface d’environ 89 000 km². Wikidata indique 1414–1451, et Wikipédia en anglais du 28 mai 1414 au 20 avril 1451 (le texte dit qu’Alam Shah abdiqua le 19 avril). Selon Wikipédia en anglais, les Sayyîd furent la quatrième dynastie du sultanat de Delhi, avec Delhi pour capitale. Après le sac de Delhi par Timour en 1398, Khizr Khan avait été nommé gouverneur de Multan ; il ne prit jamais le titre de sultan et reconnut la suzeraineté de Timour, puis de Shah Rukh. Le dernier sultan, Alam Shah, céda le trône à Bahlul Lodi. L’élément de Wikidata est la dynastie, comme pour la dynastie des Tughlûq et la dynastie des Lodi, et Cliopatria compte l’entrée comme une partie du sultanat de Delhi. Cliopatria dessine l’État en 1415–1452 ; la carte s’arrête en 1451, année de fin des sources, et commence un an plus tard que les sources. La carte ne montre donc aucun État à Delhi en 1452 (la dynastie des Lodi commence en 1453). Delhi se trouve à l’intérieur de la surface (coordonnées de Wikidata). La frontière simplifiée ne chevauche aucun autre État de la carte de plus de 100 km²."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-sayyid-dynasty",
+     "wp-sayyid-dynasty",
+     "wd-delhi-stad"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "zirider",
+   "name": {
+    "sv": "Zirider",
+    "en": "Zirid dynasty",
+    "de": "Ziriden",
+    "es": "Ziríes",
+    "fr": "Zirides"
+   },
+   "color": "#7a6a4a",
+   "from": 1056,
+   "to": 1148,
+   "file": "data/empires/zirider.json",
+   "polities": [
+    {
+     "id": "zirider",
+     "name": {
+      "sv": "Zirider",
+      "en": "Zirid dynasty",
+      "de": "Ziriden",
+      "es": "Ziríes",
+      "fr": "Zirides"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Zirider 1056–1148, med en yta på cirka 114 000 km² 1056–1065 och cirka 30 000 km² 1066–1148. Wikidata och engelska Wikipedia anger 972–1148. Enligt engelska Wikipedia styrde ziriderna, en berberdynasti, Ifriqiya, först som vasaller under fatimiderna och från omkring 1048 nominellt under Abbasidkalifatet; 1015 bröt sig hammadiderna loss i väster. Efter nederlaget mot Banu Hilal vid Haydaran 1052 övergav al-Mu’izz ibn Badis Kairouan 1057, och huvudstaden flyttades från al-Mansuriyya till Mahdia vid kusten. 1148 tog normanderna från Sicilien Mahdia, och ziridernas styre upphörde. Cliopatria ritar riket 1056–1151; kartan slutar 1148, källornas slutår, och de tidigare åren 972–1055 saknas (då ligger Kairouan inom Fatimider på kartan). Kairouan, som Wikidata anger som huvudstad 1014–1057, ligger inom ytan 1056–1065 och cirka 12 km utanför från 1066; Mahdia ligger inom ytan alla år (koordinater ur Wikidata). Den förenklade gränsen överlappar Hammadider med cirka 700 km² och Fatimider med cirka 600 km² 1056–1065 (i Cliopatrias egna gränser är överlappet högst cirka 10 km², mot Fatimider).",
+     "en": "The border is Cliopatria’s estimate. The map shows the Zirid dynasty for 1056–1148, with an area of about 114,000 km² in 1056–1065 and about 30,000 km² in 1066–1148. Wikidata and English Wikipedia give 972–1148. According to English Wikipedia, the Zirids, a Berber dynasty, ruled Ifriqiya, first as vassals of the Fatimids and from about 1048 nominally under the Abbasid Caliphate; in 1015 the Hammadids broke away in the west. After the defeat by the Banu Hilal at Haydaran in 1052, al-Mu’izz ibn Badis abandoned Kairouan in 1057, and the capital moved from al-Mansuriyya to Mahdia on the coast. In 1148 the Normans of Sicily took Mahdia, and Zirid rule came to an end. Cliopatria draws the state for 1056–1151; the map ends in 1148, the sources’ end year, and the earlier years 972–1055 are missing (Kairouan then lies inside the Fatimid Caliphate on the map). Kairouan, which Wikidata gives as the capital in 1014–1057, lies inside the area in 1056–1065 and about 12 km outside it from 1066; Mahdia lies inside the area in all years (coordinates from Wikidata). The simplified border overlaps the Hammadid dynasty by about 700 km² and the Fatimid Caliphate by about 600 km² in 1056–1065 (in Cliopatria’s own borders the overlap is at most about 10 km², with the Fatimid Caliphate).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Ziriden 1056–1148, mit einer Fläche von etwa 114.000 km² 1056–1065 und etwa 30.000 km² 1066–1148. Wikidata und die englische Wikipedia nennen 972–1148. Laut der englischen Wikipedia herrschten die Ziriden, eine Berberdynastie, über Ifriqiya, zunächst als Vasallen der Fatimiden und ab etwa 1048 nominell unter dem Abbasidenkalifat; 1015 spalteten sich im Westen die Hammadiden ab. Nach der Niederlage gegen die Banu Hilal bei Haydaran 1052 gab al-Mu’izz ibn Badis 1057 Kairouan auf, und die Hauptstadt wurde von al-Mansuriyya nach Mahdia an der Küste verlegt. 1148 nahmen die Normannen aus Sizilien Mahdia ein, und die Herrschaft der Ziriden endete. Cliopatria zeichnet das Reich 1056–1151; die Karte endet 1148, dem Endjahr der Quellen, und die früheren Jahre 972–1055 fehlen (Kairouan liegt dann auf der Karte im Fatimidenreich). Kairouan, das Wikidata als Hauptstadt 1014–1057 nennt, liegt 1056–1065 innerhalb der Fläche und ab 1066 etwa 12 km außerhalb; Mahdia liegt in allen Jahren innerhalb der Fläche (Koordinaten aus Wikidata). Die vereinfachte Grenze überlappt 1056–1065 die Hammadiden um etwa 700 km² und das Fatimidenreich um etwa 600 km² (in den eigenen Grenzen von Cliopatria beträgt die Überlappung höchstens etwa 10 km², mit dem Fatimidenreich).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra a los ziríes en 1056–1148, con una superficie de unos 114 000 km² en 1056–1065 y unos 30 000 km² en 1066–1148. Wikidata y la Wikipedia en inglés indican 972–1148. Según la Wikipedia en inglés, los ziríes, una dinastía bereber, gobernaron Ifriqiya, primero como vasallos de los fatimíes y desde hacia 1048 nominalmente bajo el Califato abasí; en 1015 los hamaditas se separaron en el oeste. Tras la derrota ante los Banu Hilal en Haydaran en 1052, al-Mu’izz ibn Badis abandonó Kairuán en 1057, y la capital se trasladó de al-Mansuriyya a Mahdía, en la costa. En 1148 los normandos de Sicilia tomaron Mahdía, y el dominio zirí llegó a su fin. Cliopatria dibuja el estado en 1056–1151; el mapa termina en 1148, el año final de las fuentes, y faltan los años anteriores 972–1055 (Kairuán queda entonces dentro del Califato fatimí en el mapa). Kairuán, que Wikidata indica como capital en 1014–1057, queda dentro de la superficie en 1056–1065 y a unos 12 km fuera desde 1066; Mahdía queda dentro de la superficie todos los años (coordenadas de Wikidata). La frontera simplificada se superpone a los hamaditas en unos 700 km² y al Califato fatimí en unos 600 km² en 1056–1065 (en las fronteras propias de Cliopatria la superposición es como máximo de unos 10 km², con el Califato fatimí).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les Zirides en 1056–1148, avec une surface d’environ 114 000 km² en 1056–1065 et d’environ 30 000 km² en 1066–1148. Wikidata et Wikipédia en anglais indiquent 972–1148. Selon Wikipédia en anglais, les Zirides, une dynastie berbère, gouvernaient l’Ifriqiya, d’abord comme vassaux des Fatimides puis, à partir d’environ 1048, nominalement sous le califat abbasside ; en 1015, les Hammadides firent sécession à l’ouest. Après la défaite face aux Banu Hilal à Haydaran en 1052, al-Mu’izz ibn Badis abandonna Kairouan en 1057, et la capitale passa d’al-Mansuriyya à Mahdia, sur la côte. En 1148, les Normands de Sicile prirent Mahdia, et la domination ziride prit fin. Cliopatria dessine l’État en 1056–1151 ; la carte s’arrête en 1148, année de fin des sources, et les années antérieures 972–1055 manquent (Kairouan se trouve alors dans le califat fatimide sur la carte). Kairouan, que Wikidata indique comme capitale en 1014–1057, se trouve à l’intérieur de la surface en 1056–1065 et à environ 12 km à l’extérieur à partir de 1066 ; Mahdia se trouve à l’intérieur de la surface toutes les années (coordonnées de Wikidata). La frontière simplifiée chevauche les Hammadides d’environ 700 km² et le califat fatimide d’environ 600 km² en 1056–1065 (dans les frontières propres de Cliopatria, le chevauchement est d’au plus environ 10 km², avec le califat fatimide)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-zirid-dynasty",
+     "wp-zirid-dynasty",
+     "wd-kairouan",
+     "wd-mahdia"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "stormahren",
+   "name": {
+    "sv": "Stormähren",
+    "en": "Great Moravia",
+    "de": "Großmähren",
+    "es": "Gran Moravia",
+    "fr": "Grande-Moravie"
+   },
+   "color": "#6a7a5a",
+   "from": 833,
+   "to": 907,
+   "file": "data/empires/stormahren.json",
+   "polities": [
+    {
+     "id": "stormahren",
+     "name": {
+      "sv": "Stormähren",
+      "en": "Great Moravia",
+      "de": "Großmähren",
+      "es": "Gran Moravia",
+      "fr": "Grande-Moravie"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Stormähren 833–907, med en yta på cirka 21 000–282 000 km². Wikidata anger 833–907, och engelska Wikipedia omkring 833–omkring 907. Enligt engelska Wikipedia bildades staten troligen i början av 830-talet under fursten Mojmír I, som erövrade grannfurstendömet Nitra, och den var som störst under Svatopluk I (870–894). Ungrarna tog landet; när riket föll är okänt, men det skedde mellan 902 och 907. Huvudstaden Veligrad låg möjligen vid Mikulčice; Wikidata har inga koordinater för den. Cliopatria ritar riket 814–910, men kartan visar bara källornas år 833–907. Mikulčice och Staré Město ligger inom ytan alla år, och Nitra inom ytan 840–897 och cirka 66–73 km utanför 833–839 och 898–907 (66 km längs jordytan till närmaste punkt på gränsen, 73 km till den punkt som ligger närmast i longitud och latitud; koordinater ur Wikidata). Den förenklade gränsen överlappar Frankerriket under karolingerna med upp till cirka 1 900 km² och Första bulgariska riket med upp till cirka 1 000 km² (i Cliopatrias egna gränser är överlappet högst cirka 5 km², mot Första bulgariska riket).",
+     "en": "The border is Cliopatria’s estimate. The map shows Great Moravia for 833–907, with an area of about 21,000–282,000 km². Wikidata gives 833–907, and English Wikipedia about 833 to about 907. According to English Wikipedia, the state probably formed in the early 830s under Prince Mojmír I, who conquered the neighbouring principality of Nitra, and it reached its largest extent under Svatopluk I (870–894). The Hungarians overran the realm; when it fell is unknown, but it happened between 902 and 907. The capital Veligrad possibly lay at Mikulčice; Wikidata has no coordinates for it. Cliopatria draws the state for 814–910, but the map shows only the sources’ years 833–907. Mikulčice and Staré Město lie inside the area in all years, and Nitra inside the area in 840–897 and about 66–73 km outside it in 833–839 and 898–907 (66 km along the Earth’s surface to the nearest point on the border, 73 km to the point nearest in longitude and latitude; coordinates from Wikidata). The simplified border overlaps the Carolingian Empire by up to about 1,900 km² and the First Bulgarian Empire by up to about 1,000 km² (in Cliopatria’s own borders the overlap is at most about 5 km², with the First Bulgarian Empire).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Großmähren 833–907, mit einer Fläche von etwa 21.000–282.000 km². Wikidata nennt 833–907, die englische Wikipedia etwa 833 bis etwa 907. Laut der englischen Wikipedia entstand der Staat wahrscheinlich Anfang der 830er Jahre unter Fürst Mojmír I., der das benachbarte Fürstentum Nitra eroberte, und er erreichte unter Svatopluk I. (870–894) seine größte Ausdehnung. Die Ungarn eroberten das Land; wann es unterging, ist unbekannt, aber es geschah zwischen 902 und 907. Die Hauptstadt Veligrad lag möglicherweise bei Mikulčice; Wikidata hat keine Koordinaten dafür. Cliopatria zeichnet das Reich 814–910, aber die Karte zeigt nur die Jahre der Quellen, 833–907. Mikulčice und Staré Město liegen in allen Jahren innerhalb der Fläche, Nitra 840–897 innerhalb und 833–839 und 898–907 etwa 66–73 km außerhalb (66 km entlang der Erdoberfläche bis zum nächsten Punkt der Grenze, 73 km bis zum Punkt, der nach Länge und Breite am nächsten liegt; Koordinaten aus Wikidata). Die vereinfachte Grenze überlappt das Karolingerreich um bis zu etwa 1.900 km² und das Erste Bulgarische Reich um bis zu etwa 1.000 km² (in den eigenen Grenzen von Cliopatria beträgt die Überlappung höchstens etwa 5 km², mit dem Ersten Bulgarischen Reich).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la Gran Moravia en 833–907, con una superficie de unos 21 000–282 000 km². Wikidata indica 833–907, y la Wikipedia en inglés de hacia 833 a hacia 907. Según la Wikipedia en inglés, el estado se formó probablemente a principios de la década de 830 bajo el príncipe Mojmír I, que conquistó el principado vecino de Nitra, y alcanzó su mayor extensión bajo Svatopluk I (870–894). Los húngaros invadieron el reino; no se sabe cuándo cayó, pero ocurrió entre 902 y 907. La capital, Veligrad, estaba posiblemente en Mikulčice; Wikidata no tiene coordenadas para ella. Cliopatria dibuja el estado en 814–910, pero el mapa muestra solo los años de las fuentes, 833–907. Mikulčice y Staré Město quedan dentro de la superficie todos los años, y Nitra dentro en 840–897 y a unos 66–73 km fuera en 833–839 y 898–907 (66 km a lo largo de la superficie terrestre hasta el punto más cercano de la frontera, 73 km hasta el punto más cercano en longitud y latitud; coordenadas de Wikidata). La frontera simplificada se superpone al Imperio carolingio en hasta unos 1 900 km² y al Primer Imperio búlgaro en hasta unos 1 000 km² (en las fronteras propias de Cliopatria la superposición es como máximo de unos 5 km², con el Primer Imperio búlgaro).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la Grande-Moravie en 833–907, avec une surface d’environ 21 000–282 000 km². Wikidata indique 833–907, et Wikipédia en anglais d’environ 833 à environ 907. Selon Wikipédia en anglais, l’État se forma probablement au début des années 830 sous le prince Mojmír Ier, qui conquit la principauté voisine de Nitra, et il atteignit sa plus grande extension sous Svatopluk Ier (870–894). Les Hongrois envahirent le royaume ; la date de sa chute est inconnue, mais elle eut lieu entre 902 et 907. La capitale, Veligrad, se trouvait peut-être à Mikulčice ; Wikidata n’a pas de coordonnées pour elle. Cliopatria dessine l’État en 814–910, mais la carte ne montre que les années des sources, 833–907. Mikulčice et Staré Město se trouvent à l’intérieur de la surface toutes les années, et Nitra à l’intérieur en 840–897 et à environ 66–73 km à l’extérieur en 833–839 et 898–907 (66 km le long de la surface terrestre jusqu’au point le plus proche de la frontière, 73 km jusqu’au point le plus proche en longitude et en latitude ; coordonnées de Wikidata). La frontière simplifiée chevauche l’Empire carolingien de jusqu’à environ 1 900 km² et le Premier Empire bulgare de jusqu’à environ 1 000 km² (dans les frontières propres de Cliopatria, le chevauchement est d’au plus environ 5 km², avec le Premier Empire bulgare)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-great-moravia",
+     "wp-great-moravia",
+     "wd-mikulcice",
+     "wd-stare-mesto",
+     "wd-nitra"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "danishmenderna",
+   "name": {
+    "sv": "Danishmenderna",
+    "en": "Danishmendids",
+    "de": "Danischmenden",
+    "es": "Danisméndidas",
+    "fr": "Danichmendides"
+   },
+   "color": "#9a6a5a",
+   "from": 1094,
+   "to": 1178,
+   "file": "data/empires/danishmenderna.json",
+   "polities": [
+    {
+     "id": "danishmenderna",
+     "name": {
+      "sv": "Danishmenderna",
+      "en": "Danishmendids",
+      "de": "Danischmenden",
+      "es": "Danisméndidas",
+      "fr": "Danichmendides"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Danishmenderna 1094–1178, med en yta på cirka 42 000–86 000 km². Wikidata anger 1071–1178, och engelska Wikipedia 1071 eller 1075 till 1178. Enligt engelska Wikipedia var Danishmenderna ett turkiskt furstendöme (beylik) i mellersta och nordöstra Anatolien, grundat av Danishmend Gazi, med Sivas och Niksar som huvudstäder; 1103 erövrades Malatya. Efter Nur ad-Dins död 1174 införlivades Sivas med Rumsultanatet, och när Malatya ockuperades 1178 tog danishmendernas styre slut. Cliopatria ritar riket 1094–1187; kartan slutar 1178, källornas slutår, och börjar 23 år senare än Wikidata. Sivas och Niksar ligger inom ytan till 1176 och cirka 41 och 134 km utanför 1177–1178; Malatya ligger cirka 80 km utanför ytan 1094–1098, cirka 47 km 1099–1110 och cirka 8–10 km från 1111, så staden, som erövrades 1103, täcks inte av ytan 1103–1110 (koordinater ur Wikidata). Den förenklade gränsen överlappar Seldjukiska riket med upp till cirka 1 500 km², Bysantinska riket med upp till cirka 1 300 km², Rumsultanatet med upp till cirka 1 100 km² och Zengiddynastin med upp till cirka 150 km² (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the Danishmendids for 1094–1178, with an area of about 42,000–86,000 km². Wikidata gives 1071–1178, and English Wikipedia 1071 or 1075 to 1178. According to English Wikipedia, the Danishmendids were a Turkish principality (beylik) in central and north-eastern Anatolia, founded by Danishmend Gazi, with Sivas and Niksar as capitals; Malatya was captured in 1103. After Nur ad-Din’s death in 1174 Sivas was incorporated into the Sultanate of Rum, and when Malatya was occupied in 1178 Danishmendid rule came to an end. Cliopatria draws the state for 1094–1187; the map ends in 1178, the sources’ end year, and begins 23 years later than Wikidata. Sivas and Niksar lie inside the area until 1176 and about 41 and 134 km outside it in 1177–1178; Malatya lies about 80 km outside the area in 1094–1098, about 47 km in 1099–1110 and about 8–10 km from 1111, so the city, captured in 1103, is not covered by the area in 1103–1110 (coordinates from Wikidata). The simplified border overlaps the Great Seljuk Empire by up to about 1,500 km², the Byzantine Empire by up to about 1,300 km², the Sultanate of Rum by up to about 1,100 km² and the Zengid dynasty by up to about 150 km² (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Danischmenden 1094–1178, mit einer Fläche von etwa 42.000–86.000 km². Wikidata nennt 1071–1178, die englische Wikipedia 1071 oder 1075 bis 1178. Laut der englischen Wikipedia waren die Danischmenden ein türkisches Fürstentum (Beylik) im mittleren und nordöstlichen Anatolien, gegründet von Danischmend Gazi, mit Sivas und Niksar als Hauptstädten; 1103 wurde Malatya erobert. Nach dem Tod Nur ad-Dins 1174 wurde Sivas dem Sultanat der Rum-Seldschuken eingegliedert, und mit der Besetzung Malatyas 1178 endete die Herrschaft der Danischmenden. Cliopatria zeichnet das Reich 1094–1187; die Karte endet 1178, dem Endjahr der Quellen, und beginnt 23 Jahre später als Wikidata. Sivas und Niksar liegen bis 1176 innerhalb der Fläche und 1177–1178 etwa 41 und 134 km außerhalb; Malatya liegt 1094–1098 etwa 80 km, 1099–1110 etwa 47 km und ab 1111 etwa 8–10 km außerhalb der Fläche, sodass die 1103 eroberte Stadt 1103–1110 nicht von der Fläche abgedeckt ist (Koordinaten aus Wikidata). Die vereinfachte Grenze überlappt das Reich der Großseldschuken um bis zu etwa 1.500 km², das Byzantinische Reich um bis zu etwa 1.300 km², das Sultanat der Rum-Seldschuken um bis zu etwa 1.100 km² und die Zengiden um bis zu etwa 150 km² (die eigenen Grenzen von Cliopatria tun das nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra a los danisméndidas en 1094–1178, con una superficie de unos 42 000–86 000 km². Wikidata indica 1071–1178, y la Wikipedia en inglés de 1071 o 1075 a 1178. Según la Wikipedia en inglés, los danisméndidas fueron un principado turco (beylik) en el centro y el noreste de Anatolia, fundado por Danishmend Gazi, con Sivas y Niksar como capitales; Malatya fue conquistada en 1103. Tras la muerte de Nur al-Din en 1174, Sivas fue incorporada al Sultanato de Rum, y cuando Malatya fue ocupada en 1178 terminó el dominio danisméndida. Cliopatria dibuja el estado en 1094–1187; el mapa termina en 1178, el año final de las fuentes, y empieza 23 años más tarde que Wikidata. Sivas y Niksar quedan dentro de la superficie hasta 1176 y a unos 41 y 134 km fuera en 1177–1178; Malatya queda a unos 80 km fuera de la superficie en 1094–1098, a unos 47 km en 1099–1110 y a unos 8–10 km desde 1111, por lo que la ciudad, conquistada en 1103, no queda cubierta por la superficie en 1103–1110 (coordenadas de Wikidata). La frontera simplificada se superpone al Imperio selyúcida en hasta unos 1 500 km², al Imperio bizantino en hasta unos 1 300 km², al Sultanato de Rum en hasta unos 1 100 km² y a los zanguíes en hasta unos 150 km² (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les Danichmendides en 1094–1178, avec une surface d’environ 42 000–86 000 km². Wikidata indique 1071–1178, et Wikipédia en anglais de 1071 ou 1075 à 1178. Selon Wikipédia en anglais, les Danichmendides étaient une principauté turque (beylicat) du centre et du nord-est de l’Anatolie, fondée par Danishmend Gazi, avec Sivas et Niksar pour capitales ; Malatya fut conquise en 1103. Après la mort de Nur ad-Din en 1174, Sivas fut incorporée au sultanat de Roum, et l’occupation de Malatya en 1178 mit fin à la domination danichmendide. Cliopatria dessine l’État en 1094–1187 ; la carte s’arrête en 1178, année de fin des sources, et commence 23 ans plus tard que Wikidata. Sivas et Niksar se trouvent à l’intérieur de la surface jusqu’en 1176 et à environ 41 et 134 km à l’extérieur en 1177–1178 ; Malatya se trouve à environ 80 km à l’extérieur de la surface en 1094–1098, à environ 47 km en 1099–1110 et à environ 8–10 km à partir de 1111 : la ville, conquise en 1103, n’est donc pas couverte par la surface en 1103–1110 (coordonnées de Wikidata). La frontière simplifiée chevauche l’Empire seldjoukide de jusqu’à environ 1 500 km², l’Empire byzantin de jusqu’à environ 1 300 km², le sultanat de Roum de jusqu’à environ 1 100 km² et les Zengides de jusqu’à environ 150 km² (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-danishmendids",
+     "wp-danishmendids",
+     "wd-sivas",
+     "wd-niksar",
+     "wd-malatya"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "lilla-armenien",
+   "name": {
+    "sv": "Lilla Armenien",
+    "en": "Armenian Kingdom of Cilicia",
+    "de": "Armenisches Königreich Kilikien",
+    "es": "Reino armenio de Cilicia",
+    "fr": "Royaume arménien de Cilicie"
+   },
+   "color": "#8a5a6a",
+   "from": 1147,
+   "to": 1374,
+   "file": "data/empires/lilla-armenien.json",
+   "polities": [
+    {
+     "id": "lilla-armenien",
+     "name": {
+      "sv": "Lilla Armenien",
+      "en": "Armenian Kingdom of Cilicia",
+      "de": "Armenisches Königreich Kilikien",
+      "es": "Reino armenio de Cilicia",
+      "fr": "Royaume arménien de Cilicie"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Lilla Armenien avser här Kilikiska Armenien vid Medelhavet, inte Armenia Minor i Anatolien. Gränsen är Cliopatrias uppskattning. Kartan visar Lilla Armenien 1147–1374, med en yta på cirka 30 000–60 000 km². Wikidata anger 1080–1375, och engelska Wikipedia 1080–13 april 1375. Enligt engelska Wikipedia grundade Ruben I ett armeniskt furstendöme i Kilikien 1080, och prins Leo II kröntes till kung Leo I den 6 januari 1198; huvudstaden var Tarsus 1080–1198 och Sis (dagens Kozan) 1198–1375. 1375 erövrade mamlukerna från Egypten Sis. Cliopatria ritar riket 1099–1374, men Tarsus ligger cirka 37–67 km utanför den förenklade ytan 1099–1146, så kartan börjar 1147; den slutar ett år före källorna. Från 1147 ligger Tarsus och Sis inom ytan (koordinater ur Wikidata). Den förenklade gränsen överlappar Mongolriket och Ilkhanatet med upp till cirka 3 200 km² 1260–1343, Rumsultanatet med upp till cirka 2 600 km², Mamluksultanatet med upp till cirka 600 km² och Zengiddynastin, Bysantinska riket, Ayyubiderna och Karamaniderna med upp till cirka 400 km² (Cliopatrias egna gränser gör det inte).",
+     "en": "This is Cilician Armenia on the Mediterranean, not Armenia Minor in Anatolia. The border is Cliopatria’s estimate. The map shows the Armenian Kingdom of Cilicia for 1147–1374, with an area of about 30,000–60,000 km². Wikidata gives 1080–1375, and English Wikipedia 1080 to 13 April 1375. According to English Wikipedia, Ruben I founded an Armenian principality in Cilicia in 1080, and Prince Leo II was crowned King Leo I on 6 January 1198; the capital was Tarsus in 1080–1198 and Sis (modern Kozan) in 1198–1375. In 1375 the Mamluks of Egypt conquered Sis. Cliopatria draws the state for 1099–1374, but Tarsus lies about 37–67 km outside the simplified area in 1099–1146, so the map begins in 1147; it ends one year before the sources. From 1147 Tarsus and Sis lie inside the area (coordinates from Wikidata). The simplified border overlaps the Mongol Empire and the Ilkhanate by up to about 3,200 km² in 1260–1343, the Sultanate of Rum by up to about 2,600 km², the Mamluk Sultanate by up to about 600 km² and the Zengid dynasty, the Byzantine Empire, the Ayyubid dynasty and the Karamanids by up to about 400 km² (Cliopatria’s own borders do not).",
+     "de": "Gemeint ist das kilikische Armenien am Mittelmeer, nicht Armenia Minor in Anatolien. Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Armenische Königreich Kilikien 1147–1374, mit einer Fläche von etwa 30.000–60.000 km². Wikidata nennt 1080–1375, die englische Wikipedia 1080 bis 13. April 1375. Laut der englischen Wikipedia gründete Ruben I. 1080 ein armenisches Fürstentum in Kilikien, und Fürst Leo II. wurde am 6. Januar 1198 zum König Leo I. gekrönt; Hauptstadt war Tarsus 1080–1198 und Sis (das heutige Kozan) 1198–1375. 1375 eroberten die Mameluken aus Ägypten Sis. Cliopatria zeichnet das Reich 1099–1374, aber Tarsus liegt 1099–1146 etwa 37–67 km außerhalb der vereinfachten Fläche, daher beginnt die Karte 1147; sie endet ein Jahr vor den Quellen. Ab 1147 liegen Tarsus und Sis innerhalb der Fläche (Koordinaten aus Wikidata). Die vereinfachte Grenze überlappt das Mongolische Reich und das Ilchanat 1260–1343 um bis zu etwa 3.200 km², das Sultanat der Rum-Seldschuken um bis zu etwa 2.600 km², das Sultanat der Mameluken um bis zu etwa 600 km² und die Zengiden, das Byzantinische Reich, die Ayyubiden und die Karamaniden um bis zu etwa 400 km² (die eigenen Grenzen von Cliopatria tun das nicht).",
+     "es": "Se trata de la Armenia cilicia, junto al Mediterráneo, no de Armenia Menor en Anatolia. La frontera es una estimación de Cliopatria. El mapa muestra el Reino armenio de Cilicia en 1147–1374, con una superficie de unos 30 000–60 000 km². Wikidata indica 1080–1375, y la Wikipedia en inglés de 1080 al 13 de abril de 1375. Según la Wikipedia en inglés, Rubén I fundó un principado armenio en Cilicia en 1080, y el príncipe León II fue coronado rey León I el 6 de enero de 1198; la capital fue Tarso en 1080–1198 y Sis (la actual Kozan) en 1198–1375. En 1375 los mamelucos de Egipto conquistaron Sis. Cliopatria dibuja el estado en 1099–1374, pero Tarso queda a unos 37–67 km fuera de la superficie simplificada en 1099–1146, por lo que el mapa empieza en 1147; termina un año antes que las fuentes. Desde 1147 Tarso y Sis quedan dentro de la superficie (coordenadas de Wikidata). La frontera simplificada se superpone al Imperio mongol y al Ilcanato en hasta unos 3 200 km² en 1260–1343, al Sultanato de Rum en hasta unos 2 600 km², al Sultanato mameluco de Egipto en hasta unos 600 km² y a los zanguíes, al Imperio bizantino, a la dinastía ayubí y a los karamánidas en hasta unos 400 km² (las fronteras propias de Cliopatria no).",
+     "fr": "Il s’agit de l’Arménie cilicienne, au bord de la Méditerranée, et non de l’Arménie Mineure en Anatolie. La frontière est une estimation de Cliopatria. La carte montre le royaume arménien de Cilicie en 1147–1374, avec une surface d’environ 30 000–60 000 km². Wikidata indique 1080–1375, et Wikipédia en anglais de 1080 au 13 avril 1375. Selon Wikipédia en anglais, Roupen Ier fonda une principauté arménienne en Cilicie en 1080, et le prince Léon II fut couronné roi sous le nom de Léon Ier le 6 janvier 1198 ; la capitale fut Tarse en 1080–1198 et Sis (l’actuelle Kozan) en 1198–1375. En 1375, les Mamelouks d’Égypte prirent Sis. Cliopatria dessine l’État en 1099–1374, mais Tarse se trouve à environ 37–67 km à l’extérieur de la surface simplifiée en 1099–1146 : la carte commence donc en 1147 ; elle s’arrête un an avant les sources. À partir de 1147, Tarse et Sis se trouvent à l’intérieur de la surface (coordonnées de Wikidata). La frontière simplifiée chevauche l’Empire mongol et l’Ilkhanat de jusqu’à environ 3 200 km² en 1260–1343, le sultanat de Roum de jusqu’à environ 2 600 km², le sultanat mamelouk d’Égypte de jusqu’à environ 600 km² et les Zengides, l’Empire byzantin, les Ayyoubides et les Karamanides de jusqu’à environ 400 km² (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-armenian-kingdom-of-cilicia",
+     "wp-armenian-kingdom-of-cilicia",
+     "wd-tarsus",
+     "wd-kozan"
+    ],
+    "review": "source-checked"
+   }
   }
  ]
 }
