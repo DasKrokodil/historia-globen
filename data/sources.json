@@ -6830,6 +6830,7 @@
     {"id": "wd-le-dynasty", "title": "Lê dynasty (Q10800789) – Wikidata", "url": "https://www.wikidata.org/wiki/Q10800789", "license": "CC0", "checked": "2026-12-05"},
     {"id": "wp-le-dynasty", "title": "Lê dynasty – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Lê_dynasty", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wd-nin", "title": "Nin (Q396372) – Wikidata (platsens koordinater)", "url": "https://www.wikidata.org/wiki/Q396372", "license": "CC0", "checked": "2026-12-05"},
-    {"id": "wd-toledo", "title": "Toledo (Q5836) – Wikidata (platsens koordinater)", "url": "https://www.wikidata.org/wiki/Q5836", "license": "CC0", "checked": "2026-12-05"}
+    {"id": "wd-toledo", "title": "Toledo (Q5836) – Wikidata (platsens koordinater)", "url": "https://www.wikidata.org/wiki/Q5836", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wp-schutzstaffel", "title": "Schutzstaffel – Wikipedia", "url": "https://en.wikipedia.org/wiki/Schutzstaffel", "license": "CC BY-SA 4.0", "checked": "2026-12-05"}
   ]
 }

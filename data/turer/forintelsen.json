@@ -116,15 +116,16 @@
           "fr": "Einsatzgruppen"
         },
         "text": {
-          "sv": "Särskilda tyska enheter som följde armén. Inför invasionen av Sovjetunionen omorganiserades de för massmord. I Rumbula utfördes massakern av Einsatzgruppe A, med hjälp av lokala medhjälpare.",
-          "en": "Special German units that followed the army. Before the invasion of the Soviet Union they were reorganised for mass killings. At Rumbula the massacre was carried out by Einsatzgruppe A, with the help of local collaborators.",
-          "de": "Besondere deutsche Einheiten, die der Armee folgten. Vor dem Überfall auf die Sowjetunion wurden sie für Massenmorde umgebildet. In Rumbula verübte die Einsatzgruppe A das Massaker mit Hilfe örtlicher Helfer.",
-          "es": "Unidades alemanas especiales que seguían al ejército. Antes de la invasión de la Unión Soviética fueron reorganizadas para llevar a cabo asesinatos en masa. En Rumbula la masacre fue obra del Einsatzgruppe A, con ayuda de colaboradores locales.",
-          "fr": "Unités allemandes spéciales qui suivaient l’armée. Avant l’invasion de l’Union soviétique, elles furent réorganisées en vue de massacres de masse. À Rumbula, le massacre fut commis par l’Einsatzgruppe A, avec l’aide de collaborateurs locaux."
+          "sv": "Särskilda tyska enheter som följde armén. Inför invasionen av Sovjetunionen omorganiserades de för massmord. I Rumbula utfördes massakern av Einsatzgruppe A, med hjälp av lokala medhjälpare. Från 1942 användes också gasbilar, ombyggda lastbilar där avgaserna leddes in till de som skulle dödas.",
+          "en": "Special German units that followed the army. Before the invasion of the Soviet Union they were reorganised for mass killings. At Rumbula the massacre was carried out by Einsatzgruppe A, with the help of local collaborators. From 1942 they also used gas vans, converted lorries in which exhaust fumes were piped in to kill the people inside.",
+          "de": "Besondere deutsche Einheiten, die der Armee folgten. Vor dem Überfall auf die Sowjetunion wurden sie für Massenmorde umgebildet. In Rumbula verübte die Einsatzgruppe A das Massaker mit Hilfe örtlicher Helfer. Ab 1942 setzten sie auch Gaswagen ein, umgebaute Lastwagen, in die Abgase geleitet wurden, um die Menschen darin zu töten.",
+          "es": "Unidades alemanas especiales que seguían al ejército. Antes de la invasión de la Unión Soviética fueron reorganizadas para llevar a cabo asesinatos en masa. En Rumbula la masacre fue obra del Einsatzgruppe A, con ayuda de colaboradores locales. A partir de 1942 también usaron camiones de gas, camiones adaptados en los que se introducían los gases de escape para matar a quienes iban dentro.",
+          "fr": "Unités allemandes spéciales qui suivaient l’armée. Avant l’invasion de l’Union soviétique, elles furent réorganisées en vue de massacres de masse. À Rumbula, le massacre fut commis par l’Einsatzgruppe A, avec l’aide de collaborateurs locaux. À partir de 1942, elles utilisèrent aussi des camions à gaz, des camions aménagés dans lesquels les gaz d’échappement étaient envoyés pour tuer les personnes enfermées."
         },
         "sources": [
           "wp-holocaust",
-          "wp-rumbula-massacre"
+          "wp-rumbula-massacre",
+          "wp-einsatzgruppen"
         ]
       },
       {
@@ -201,6 +202,25 @@
         },
         "sources": [
           "wp-operation-reinhard"
+        ]
+      },
+      {
+        "term": {
+          "sv": "SS (Schutzstaffel)",
+          "en": "SS (Schutzstaffel)",
+          "de": "SS (Schutzstaffel)",
+          "es": "SS (Schutzstaffel)",
+          "fr": "SS (Schutzstaffel)"
+        },
+        "text": {
+          "sv": "Nazipartiets paramilitära organisation, som under Heinrich Himmler (1929–1945) blev en av de mäktigaste i Nazityskland. SS var den organisation som bar störst ansvar för folkmordet på judarna. Dess Totenkopfverbände drev koncentrations- och förintelselägren.",
+          "en": "The paramilitary organisation of the Nazi Party, which under Heinrich Himmler (1929–1945) became one of the most powerful in Nazi Germany. The SS was the organisation most responsible for the genocide of the Jews. Its Totenkopfverbände (“Death’s Head Units”) ran the concentration and extermination camps.",
+          "de": "Die paramilitärische Organisation der NSDAP, die unter Heinrich Himmler (1929–1945) zu einer der mächtigsten im nationalsozialistischen Deutschland wurde. Die SS war die Organisation, die am meisten Verantwortung für den Völkermord an den Juden trug. Ihre Totenkopfverbände betrieben die Konzentrations- und Vernichtungslager.",
+          "es": "La organización paramilitar del partido nazi que, bajo Heinrich Himmler (1929–1945), llegó a ser una de las más poderosas de la Alemania nazi. La SS fue la organización más responsable del genocidio de los judíos. Sus Totenkopfverbände («Unidades de la Calavera») dirigían los campos de concentración y de exterminio.",
+          "fr": "L’organisation paramilitaire du parti nazi qui, sous Heinrich Himmler (1929–1945), devint l’une des plus puissantes de l’Allemagne nazie. La SS fut l’organisation la plus responsable du génocide des Juifs. Ses Totenkopfverbände (« unités à tête de mort ») géraient les camps de concentration et d’extermination."
+        },
+        "sources": [
+          "wp-schutzstaffel"
         ]
       }
     ],
@@ -511,7 +531,8 @@
       "sources": [
         "ushmm-einsatzgruppen",
         "wp-einsatzgruppen",
-        "wp-minsk-coord"
+        "wp-minsk-coord",
+        "wp-schutzstaffel"
       ]
     },
     {
