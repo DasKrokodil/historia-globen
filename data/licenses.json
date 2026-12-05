@@ -1627,6 +1627,7 @@
         "wp-catalhoyuk",
         "wp-cave-of-swimmers",
         "wp-cavendish-laboratory",
+        "wp-caverna-da-pedra-pintada",
         "wp-ceide-fields",
         "wp-celaya-1915",
         "wp-census-in-china",
@@ -1810,6 +1811,7 @@
         "wp-coronation-of-charlemagne",
         "wp-council-of-clermont",
         "wp-covid-19-pandemic",
+        "wp-coxcatlan-cave",
         "wp-cretan-hieroglyphs",
         "wp-crete-a-pierrot",
         "wp-cricket-in-india",
@@ -2743,6 +2745,7 @@
         "wp-idrisid-dynasty",
         "wp-igbo-ukwu",
         "wp-ignaz-semmelweis",
+        "wp-iho-eleru",
         "wp-illyrian-kingdom",
         "wp-ilo-peru",
         "wp-ilumetsa",
@@ -2764,6 +2767,7 @@
         "wp-india-pakistan-war-1971",
         "wp-indian-citizenship-act",
         "wp-indian-independence-act",
+        "wp-indian-knoll",
         "wp-indian-museum",
         "wp-indian-ocean-slave-trade",
         "wp-indian-ocean-trade",
@@ -2800,6 +2804,7 @@
         "wp-iron-ore-line",
         "wp-iron-pillar-of-delhi",
         "wp-isandlwana",
+        "wp-isarun",
         "wp-ise-grand-shrine",
         "wp-isfahan",
         "wp-ishango",
@@ -3361,6 +3366,7 @@
         "wp-merca",
         "wp-mercia",
         "wp-mercury-bay",
+        "wp-merimde-culture",
         "wp-meroe",
         "wp-meroitic-script",
         "wp-mersa-gawasis",
@@ -3415,6 +3421,7 @@
         "wp-mongol-western-xia",
         "wp-monrovia",
         "wp-monte-alban",
+        "wp-monte-alegre-state-park",
         "wp-monte-arruit",
         "wp-montreal",
         "wp-montreal-protocol",
@@ -3491,6 +3498,7 @@
         "wp-nain-singh-rawat",
         "wp-naksa",
         "wp-nalanda-mahavihara",
+        "wp-namu",
         "wp-nan-madol",
         "wp-nanda-empire",
         "wp-nanjing",
@@ -3639,6 +3647,7 @@
         "wp-olsen-chubbuck",
         "wp-olympics",
         "wp-on-the-origin-of-species",
+        "wp-on-your-knees-cave",
         "wp-one-child-policy",
         "wp-opec",
         "wp-operation-anaconda",
@@ -4982,6 +4991,7 @@
         "wp-womens-suffrage-new-zealand",
         "wp-womens-suffrage-switzerland",
         "wp-wooden-churches-slovak-carpathians",
+        "wp-woolly-mammoth",
         "wp-world-trade-center-1973-2001",
         "wp-world-war-i",
         "wp-world-war-ii",
@@ -5897,6 +5907,12 @@
       "sourceIds": [
         "piperno-2009-xihuatoxtla",
         "ranere-2009-xihuatoxtla"
+      ]
+    },
+    {
+      "license": "Fritt tillgänglig via PNAS open access option (ingen CC-licens angiven): länkad källa, ingen text kopierad (beslut 2026-10-29)",
+      "sourceIds": [
+        "pmc-graham-2016-st-paul-mammutar"
       ]
     },
     {
