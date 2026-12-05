@@ -312,10 +312,12 @@
     {
       "license": "CC BY 4.0",
       "sourceIds": [
+        "allen-2022-nuku-hiva",
         "antiquity-kaifu-2019-bambuflotte",
         "baker-2024-damhjort",
         "bebber-2022-copper",
         "benjamin-2020-murujuga",
+        "berenguer-2024-anakena",
         "bergfeldt-2024-patogener",
         "bolliger-ploca-micov-grad",
         "boualam-2021-malaria-europa",
@@ -1221,6 +1223,7 @@
         "wp-ammunition-hill",
         "wp-amsa-dong",
         "wp-amsterdam-centraal-coord",
+        "wp-anakena",
         "wp-anangula-archeological-district",
         "wp-anatolian-railway",
         "wp-anaweka-river",
@@ -2614,6 +2617,7 @@
         "wp-groote-schuur-hospital",
         "wp-grote-mandrenke",
         "wp-guadalcanal",
+        "wp-guam",
         "wp-guaman-poma",
         "wp-guangsheng-temple",
         "wp-guano-era",
@@ -7874,6 +7878,7 @@
         "mijares-2010-callao",
         "pigati-2023-white-sands",
         "rizal-2020-ngandong",
+        "stodder-1997-latte",
         "surovell-2026-monte-verde",
         "tsutaya-2025-penghu"
       ]
