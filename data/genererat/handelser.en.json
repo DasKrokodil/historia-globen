@@ -2621,7 +2621,7 @@
 "olympiska-spelen-i-peking-2008":{"place":{"en":"Beijing, China"},"title":{"en":"The Summer Olympics in Beijing"},"note":{"title":{"en":"About the place"}}},
 "ips-celler-i-kyoto-2006":{"place":{"en":"Kyoto University, Kyoto, Japan"},"title":{"en":"Mature cells become stem cells in Kyoto"}},
 "gravitationsvagor-observeras-2015":{"place":{"en":"LIGO in Livingston (Louisiana) and Hanford (Washington), USA"},"title":{"en":"Gravitational waves are detected for the first time"},"note":{"title":{"en":"About the place"}}},
-"meerkat-invigs-2018":{"place":{"en":"Meerkat National Park, Northern Cape, South Africa"},"title":{"en":"The MeerKAT radio telescope is inaugurated"}},
+"meerkat-invigs-2018":{"place":{"en":"The MeerKAT telescope, Karoo, Northern Cape, South Africa"},"title":{"en":"The MeerKAT radio telescope is inaugurated"}},
 "zealandia-beskrivs-som-kontinent-2017":{"place":{"en":"GNS Science, Lower Hutt, New Zealand"},"title":{"en":"Zealandia is described as a continent"},"note":{"title":{"en":"About the place"}}},
 "richard-iii-hittas-i-leicester":{"place":{"en":"Greyfriars, Leicester, England"},"title":{"en":"The skeleton of Richard III is found in Leicester"}},
 "son-doong-kartlaggs-2009":{"place":{"en":"Phong Nha–Kẻ Bàng National Park, Vietnam"},"title":{"en":"The Hang Sơn Đoòng cave is surveyed"}},
@@ -2633,7 +2633,7 @@
 "forsta-ansiktstransplantationen-2005":{"place":{"en":"Amiens, France"},"title":{"en":"The first partial face transplant"}},
 "kuba-hiv-och-syfilis-mor-till-barn-2015":{"place":{"en":"Cuba"},"title":{"en":"Cuba ends mother-to-child transmission of HIV and syphilis"}},
 "enhetliga-tobaksforpackningar-i-australien-2012":{"place":{"en":"Australia"},"title":{"en":"Australia introduces plain tobacco packaging"}},
-"kartarpurkorridoren-oppnas-2019":{"place":{"en":"Kartarpur, Narowal, Pakistan"},"title":{"en":"The Kartarpur Corridor opens"}},
+"kartarpurkorridoren-oppnas-2019":{"place":{"en":"Kartarpur, Narowal, Pakistan"},"title":{"en":"The Kartarpur Corridor opens"},"note":{"title":{"en":"About the place"}}},
 "juan-diego-helgonforklaras-2002":{"place":{"en":"Basilica of Our Lady of Guadalupe, Mexico City, Mexico"},"title":{"en":"Juan Diego is canonised"}},
 "varldsungdomsdagen-i-sydney-2008":{"place":{"en":"Royal Randwick Racecourse, Sydney, Australia"},"title":{"en":"World Youth Day in Sydney"},"note":{"title":{"en":"The sources differ"}}}
 }}

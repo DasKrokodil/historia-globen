@@ -6945,7 +6945,6 @@
     {"id": "wp-face-transplantation", "title": "Face transplantation – Wikipedia", "url": "https://en.wikipedia.org/wiki/Face_transplantation", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wp-amiens", "title": "Amiens – Wikipedia", "url": "https://en.wikipedia.org/wiki/Amiens", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "who-kuba-emtct-2015", "title": "WHO validates elimination of mother-to-child transmission of HIV and syphilis in Cuba (WHO, nyhet 30 juni 2015)", "url": "https://www.who.int/news/item/30-06-2015-who-validates-elimination-of-mother-to-child-transmission-of-hiv-and-syphilis-in-cuba", "license": "CC BY-NC-SA 3.0 IGO (bara länkad, ingen text kopierad)", "checked": "2026-12-05"},
-    {"id": "wd-q1563", "title": "Wikidata: Havana", "url": "https://www.wikidata.org/wiki/Q1563", "license": "CC0", "checked": "2026-12-05"},
     {"id": "wp-plain-tobacco-packaging", "title": "Plain tobacco packaging – Wikipedia", "url": "https://en.wikipedia.org/wiki/Plain_tobacco_packaging", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wp-parliament-house-canberra", "title": "Parliament House, Canberra – Wikipedia", "url": "https://en.wikipedia.org/wiki/Parliament_House,_Canberra", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wp-kartarpur-corridor", "title": "Kartarpur Corridor – Wikipedia", "url": "https://en.wikipedia.org/wiki/Kartarpur_Corridor", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
@@ -6953,6 +6952,9 @@
     {"id": "wp-juan-diego", "title": "Juan Diego – Wikipedia", "url": "https://en.wikipedia.org/wiki/Juan_Diego", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wp-basilica-guadalupe", "title": "Basilica of Our Lady of Guadalupe – Wikipedia", "url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Guadalupe", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wp-world-youth-day-2008", "title": "World Youth Day 2008 – Wikipedia", "url": "https://en.wikipedia.org/wiki/World_Youth_Day_2008", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
-    {"id": "wp-royal-randwick", "title": "Royal Randwick Racecourse – Wikipedia", "url": "https://en.wikipedia.org/wiki/Royal_Randwick_Racecourse", "license": "CC BY-SA 4.0", "checked": "2026-12-05"}
+    {"id": "wp-royal-randwick", "title": "Royal Randwick Racecourse – Wikipedia", "url": "https://en.wikipedia.org/wiki/Royal_Randwick_Racecourse", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-q935203", "title": "Wikidata: GNS Science", "url": "https://www.wikidata.org/wiki/Q935203", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q650872", "title": "Wikidata: Okavango Delta", "url": "https://www.wikidata.org/wiki/Q650872", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q5619951", "title": "Wikidata: Gurdwara Darbar Sahib Kartarpur", "url": "https://www.wikidata.org/wiki/Q5619951", "license": "CC0", "checked": "2026-12-05"}
   ]
 }
