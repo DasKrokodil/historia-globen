@@ -1140,6 +1140,10 @@
 "boris-och-glebs-kyrka-i-hrodna":{"place":{"de":"Hrodna"},"title":{"de":"Die Boris-und-Gleb-Kirche in Hrodna"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "sofiakatedralen-i-kyiv":{"place":{"de":"Kiew, Ukraine"},"title":{"de":"Die Sophienkathedrale in Kiew"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "petjerskaklostret-i-kyiv":{"place":{"de":"Kiew, Ukraine"},"title":{"de":"Das Kiewer Höhlenkloster"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
+"joseon-grundas":{"place":{"de":"Seoul, Korea"},"title":{"de":"Die Joseon-Dynastie wird gegründet"},"note":{"title":{"de":"Zum Kalender"}}},
+"kinkaku-ji-i-kyoto":{"place":{"de":"Kyoto, Japan"},"title":{"de":"Kinkaku-ji in Kyoto"},"note":{"title":{"de":"Zum Jahr"}}},
+"bibi-khanym-moskeen-i-samarkand":{"place":{"de":"Samarkand, Usbekistan"},"title":{"de":"Die Bibi-Chanum-Moschee in Samarkand"}},
+"forbjudna-staden-1420":{"place":{"de":"Peking, China"},"title":{"de":"Die Verbotene Stadt in Peking"},"note":{"title":{"de":"Zum Jahr"}}},
 "jokkmokks-marknad-1605":{"place":{"de":"Jokkmokk, Schweden"},"title":{"de":"Der Wintermarkt von Jokkmokk beginnt"},"note":{"title":{"de":"Zum Jahr"}}},
 "nasafjall-silvergruva-1635":{"place":{"de":"Nasafjäll, Gemeinde Arjeplog, Schweden"},"title":{"de":"Die Silbergrube am Nasafjäll ist in Betrieb"},"note":{"title":{"de":"Nur ein Artikel"}}},
 "boras-far-stadsprivilegier":{"place":{"de":"Borås, Västergötland, Schweden"},"title":{"de":"Borås erhält Stadtrechte"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
@@ -1852,6 +1856,8 @@
 "jarnvagen-haydarpasa-izmit-1872":{"place":{"de":"Haydarpaşa auf der asiatischen Seite Istanbuls, Türkei (die Strecke führte nach İzmit)"},"title":{"de":"Die erste Eisenbahn in Anatolien wird eröffnet"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "universitetet-i-charkiv":{"place":{"de":"Charkiw, Ukraine"},"title":{"de":"Die Universität Charkiw wird gegründet"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "kyivs-polytekniska-institut":{"place":{"de":"Kiew, Ukraine"},"title":{"de":"Das Polytechnische Institut in Kiew wird gegründet"}},
+"forsta-wimbledon-1877":{"place":{"de":"Wimbledon, London"},"title":{"de":"Die ersten Wimbledon Championships"},"note":{"title":{"de":"Zum Ort"}}},
+"boston-marathon-grundas":{"place":{"de":"Boston, USA"},"title":{"de":"Der Boston-Marathon wird gegründet"},"note":{"title":{"de":"Zum Jahr"}}},
 "white-australia-politiken":{"place":{"de":"Ganz Australien (Einwanderungsrecht)"},"title":{"de":"Die White-Australia-Politik: Gesetz 1901, Abbau bis 1973"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "kvinnor-far-rostratt-1902":{"place":{"de":"Ganz Australien (Bundesgesetz)"},"title":{"de":"Australische Frauen erhalten das Wahlrecht, die Aborigines nicht"}},
 "kiruna-grundas-1900":{"place":{"de":"Kiruna, Schweden"},"title":{"de":"Kiruna wird gegründet"},"note":{"title":{"de":"Zum Datum"}}},
@@ -2115,6 +2121,7 @@
 "belarus-statliga-universitet":{"place":{"de":"Minsk"},"title":{"de":"Eine Universität entsteht in Minsk"}},
 "nationalbiblioteket-i-minsk":{"place":{"de":"Minsk"},"title":{"de":"Eine Bibliothek entsteht in Minsk"}},
 "askanija-nova":{"place":{"de":"Askania-Nowa, Ukraine"},"title":{"de":"Askania-Nowa wird als Reservat angegeben"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
+"forsta-vinter-os-1924":{"place":{"de":"Chamonix, Frankreich"},"title":{"de":"Die ersten Olympischen Winterspiele"}},
 "kvinnor-rostar-1946":{"place":{"de":"Ganz Japan (Reichstagswahl im ganzen Land)"},"title":{"de":"Japanerinnen wählen zum ersten Mal"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "japans-konstitution-1947":{"place":{"de":"Ganz Japan (die Verfassung gilt für das ganze Land)"},"title":{"de":"Japans neue Verfassung tritt in Kraft"}},
 "snowy-mountains-scheme-bors":{"place":{"de":"Adaminaby, New South Wales (Arbeiten in den Snowy Mountains)"},"title":{"de":"Das Snowy Mountains Scheme beginnt"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
@@ -2328,6 +2335,7 @@
 "judiska-statsteatern-i-bukarest":{"place":{"de":"Bukarest"},"title":{"de":"Ein jüdisches Staatstheater in Bukarest"}},
 "bukarests-tunnelbana":{"place":{"de":"Bukarest"},"title":{"de":"Bukarest bekommt eine U-Bahn"}},
 "kyivs-tunnelbana-oppnas":{"place":{"de":"Kiew, Ukraine"},"title":{"de":"Die Metro Kiew wird eröffnet"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
+"forsta-afrikanska-mastarskapet-i-fotboll":{"place":{"de":"Khartum, Sudan"},"title":{"de":"Die erste Fußball-Afrikameisterschaft"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"de":"Cusco und Machu Picchu, Region Cusco"},"title":{"de":"Cusco und Machu Picchu werden Welterbe"}},
 "uluru-aterlamnas-1985":{"place":{"de":"Uluru–Kata Tjuta, Northern Territory"},"title":{"de":"Uluru wird den Anangu zurückgegeben"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "glasnost-i-sovjetunionen":{"place":{"de":"Sowjetunion (Moskau)"},"title":{"de":"Glasnost: Die Sowjetunion wird offener"},"note":{"title":{"de":"Geschichtsgebrauch in der Sowjetunion"}}},
@@ -2570,5 +2578,6 @@
 "minsk-far-tunnelbana":{"place":{"de":"Minsk"},"title":{"de":"Minsk bekommt eine U-Bahn"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "nationalparken-belavezjskaja-pusjtja":{"place":{"de":"Belavežskaja Pušča"},"title":{"de":"Ein Nationalpark in der Belaweschskaja Puschtscha"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "chagallmuseet-i-vitsebsk":{"place":{"de":"Vitsebsk"},"title":{"de":"Das Chagall-Museum öffnet in Witebsk"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
-"eurovision-i-kyiv-2005":{"place":{"de":"Kiew, Ukraine"},"title":{"de":"Der Eurovision Song Contest findet in Kiew statt"}}
+"eurovision-i-kyiv-2005":{"place":{"de":"Kiew, Ukraine"},"title":{"de":"Der Eurovision Song Contest findet in Kiew statt"}},
+"forsta-damfotbolls-vm-1991":{"place":{"de":"Guangzhou, China"},"title":{"de":"Die erste Fußball-Weltmeisterschaft der Frauen"},"note":{"title":{"de":"Zum Ort"}}}
 }}
