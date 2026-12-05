@@ -1153,6 +1153,7 @@
 "kinkaku-ji-i-kyoto":{"place":{"de":"Kyoto, Japan"},"title":{"de":"Kinkaku-ji in Kyoto"},"note":{"title":{"de":"Zum Jahr"}}},
 "bibi-khanym-moskeen-i-samarkand":{"place":{"de":"Samarkand, Usbekistan"},"title":{"de":"Die Bibi-Chanum-Moschee in Samarkand"}},
 "forbjudna-staden-1420":{"place":{"de":"Peking, China"},"title":{"de":"Die Verbotene Stadt in Peking"},"note":{"title":{"de":"Zum Jahr"}}},
+"djinguereber-moskeen-i-timbuktu":{"place":{"de":"Timbuktu, Mali"},"title":{"de":"Die Djinguereber-Moschee in Timbuktu"},"note":{"title":{"de":"Zum Jahr"}}},
 "jokkmokks-marknad-1605":{"place":{"de":"Jokkmokk, Schweden"},"title":{"de":"Der Wintermarkt von Jokkmokk beginnt"},"note":{"title":{"de":"Zum Jahr"}}},
 "nasafjall-silvergruva-1635":{"place":{"de":"Nasafjäll, Gemeinde Arjeplog, Schweden"},"title":{"de":"Die Silbergrube am Nasafjäll ist in Betrieb"},"note":{"title":{"de":"Nur ein Artikel"}}},
 "boras-far-stadsprivilegier":{"place":{"de":"Borås, Västergötland, Schweden"},"title":{"de":"Borås erhält Stadtrechte"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
@@ -1503,6 +1504,7 @@
 "slottet-i-njasvizj":{"place":{"de":"Njasviž"},"title":{"de":"Schloss Njaswisch"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "ostroh-akademin":{"place":{"de":"Ostroh, Ukraine"},"title":{"de":"Die Schule in Ostroh wird gegründet"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "universitetet-i-lviv":{"place":{"de":"Lwiw, Ukraine"},"title":{"de":"Die Universität Lwiw wird gegründet"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
+"castle-of-good-hope-byggstart":{"place":{"de":"Kapstadt, Südafrika"},"title":{"de":"Der Bau des Castle of Good Hope beginnt"},"note":{"title":{"de":"Zum Jahr"}}},
 "grundlagen-i-cadiz":{"place":{"de":"Cádiz, Spanien"},"title":{"de":"Die Verfassung von Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"de":"Lima"},"title":{"de":"Perus Unabhängigkeit wird ausgerufen"}},
 "forsta-opiumkriget":{"place":{"de":"Küste Chinas von der Perlflussmündung bis zum Jangtse (begann bei Kowloon, im heutigen Hongkong)"},"title":{"de":"Erster Opiumkrieg"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
@@ -1867,6 +1869,9 @@
 "kyivs-polytekniska-institut":{"place":{"de":"Kiew, Ukraine"},"title":{"de":"Das Polytechnische Institut in Kiew wird gegründet"}},
 "forsta-wimbledon-1877":{"place":{"de":"Wimbledon, London"},"title":{"de":"Die ersten Wimbledon Championships"},"note":{"title":{"de":"Zum Ort"}}},
 "boston-marathon-grundas":{"place":{"de":"Boston, USA"},"title":{"de":"Der Boston-Marathon wird gegründet"},"note":{"title":{"de":"Zum Jahr"}}},
+"fourah-bay-college-grundas":{"place":{"de":"Freetown, Sierra Leone"},"title":{"de":"Das Fourah Bay College wird gegründet"}},
+"kasubi-palatset-byggs":{"place":{"de":"Kasubi, Kampala, Uganda"},"title":{"de":"Muteesa I baut den Palast auf dem Kasubi-Hügel"}},
+"johannesburg-och-guldrushen-1886":{"place":{"de":"Johannesburg, Südafrika"},"title":{"de":"Der Goldrausch am Witwatersrand und Johannesburg"},"note":{"title":{"de":"Zum Jahr"}}},
 "white-australia-politiken":{"place":{"de":"Ganz Australien (Einwanderungsrecht)"},"title":{"de":"Die White-Australia-Politik: Gesetz 1901, Abbau bis 1973"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "kvinnor-far-rostratt-1902":{"place":{"de":"Ganz Australien (Bundesgesetz)"},"title":{"de":"Australische Frauen erhalten das Wahlrecht, die Aborigines nicht"}},
 "kiruna-grundas-1900":{"place":{"de":"Kiruna, Schweden"},"title":{"de":"Kiruna wird gegründet"},"note":{"title":{"de":"Zum Datum"}}},
@@ -2588,5 +2593,7 @@
 "nationalparken-belavezjskaja-pusjtja":{"place":{"de":"Belavežskaja Pušča"},"title":{"de":"Ein Nationalpark in der Belaweschskaja Puschtscha"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "chagallmuseet-i-vitsebsk":{"place":{"de":"Vitsebsk"},"title":{"de":"Das Chagall-Museum öffnet in Witebsk"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "eurovision-i-kyiv-2005":{"place":{"de":"Kiew, Ukraine"},"title":{"de":"Der Eurovision Song Contest findet in Kiew statt"}},
-"forsta-damfotbolls-vm-1991":{"place":{"de":"Guangzhou, China"},"title":{"de":"Die erste Fußball-Weltmeisterschaft der Frauen"},"note":{"title":{"de":"Zum Ort"}}}
+"forsta-damfotbolls-vm-1991":{"place":{"de":"Guangzhou, China"},"title":{"de":"Die erste Fußball-Weltmeisterschaft der Frauen"},"note":{"title":{"de":"Zum Ort"}}},
+"sahelanthropus-hittas-i-tchad":{"place":{"de":"Nordtschad"},"title":{"de":"Der Schädel Toumaï wird im Tschad gefunden"},"note":{"title":{"de":"Zum Ort"}}},
+"homo-naledi-grottan":{"place":{"de":"Rising-Star-Höhle, Südafrika"},"title":{"de":"Fossilien des Homo naledi werden geborgen"},"note":{"title":{"de":"Zum Ort"}}}
 }}
