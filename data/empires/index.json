@@ -50932,7 +50932,7 @@
    },
    "color": "#a06a8a",
    "from": 1521,
-   "to": 1852,
+   "to": 1608,
    "file": "data/empires/sultanatet-maguindanao.json",
    "polities": [
     {
@@ -57523,7 +57523,7 @@
     "fr": "Dynastie Tây Sơn"
    },
    "color": "#a07a9a",
-   "from": 1775,
+   "from": 1778,
    "to": 1802,
    "file": "data/empires/tay-son-dynastin.json",
    "polities": [
@@ -57612,7 +57612,7 @@
    },
    "color": "#5a7a9a",
    "from": 1820,
-   "to": 1843,
+   "to": 1839,
    "file": "data/empires/talpurdynastin.json",
    "polities": [
     {
