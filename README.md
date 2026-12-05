@@ -368,6 +368,7 @@ Se också [licenssammanställningen](CONTENT-LICENSE.md), [tredjepartsnotiserna]
 - **Store norske leksikon** (snl.no) och **Lex** (lex.dk, Den Store Danske) används som länkade kontrollkällor för årtal och plats, till exempel för händelserna om Aotearoa/Nya Zeeland (#579). De flesta artiklarna har en begränsad licens; ingen text är kopierad, och artiklarna står i källregistret.
 - **Nobelstiftelsens webbplats** (nobelprize.org, © Nobel Prize Outreach) används som länkad kontrollkälla för årtal och plats, till exempel för Hideki Yukawas mesonteori (#86). Ingen text är kopierad.
 - **FN:s nyhetstjänst** (news.un.org) används som länkad kontrollkälla för datum, till exempel för domen om folkmord i Kambodja (#1018). Ingen text är kopierad.
+- **Tidigmodern tid i Afrika, Asien och Oceanien, omgång 4** (#2347) bygger på engelska Wikipedia (CC BY-SA 4.0) och Wikidata (CC0, koordinater). Två sidor är bara länkade kontrollkällor för datum och plats: South African History Online om smittkopporna i Kapstaden 1713 (CC BY-NC-SA 4.0) och Te Papas pressmeddelande om Kalaniʻōpuʻus fjädermantel (licensen är inte granskad). Sammanfattningarna är egna och ingen text är kopierad.
 
 Namnet "Historia-globen" omfattas inte av licenserna ovan.
 
