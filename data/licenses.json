@@ -132,6 +132,12 @@
       ]
     },
     {
+      "license": "Bara länkad, ingen text kopierad",
+      "sourceIds": [
+        "geneste-2010-slipad-yxa"
+      ]
+    },
+    {
       "license": "Bara sammanfattningen läst (via Europe PMC): länkad källa, ingen text kopierad",
       "sourceIds": [
         "wu-2012-xianrendong"
@@ -1327,6 +1333,7 @@
         "wp-austronesian-peoples",
         "wp-avanti",
         "wp-avignon-papacy",
+        "wp-axe",
         "wp-axum",
         "wp-ayacucho",
         "wp-ayutthaya-historical-park",
