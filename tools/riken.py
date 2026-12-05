@@ -3051,7 +3051,9 @@ GROUPS = {
     # och Matsya är egna (ordlistan 9.20). Minoiska kulturen är ett kulturområde (areaKind culture sätts i index.json, som för Mykenska
     # kulturen). Klippta med years: Västra Chu från 206 f.Kr. (Wikidata; Cliopatria har ytan redan 208–207 f.Kr., då Chu var rebellernas
     # rike före Xiang Yus arton kungariken) och Burgundernas kungarike till 534 (Wikidata och Wikipedia 411–534; Cliopatrias poster med
-    # samma namn 602–660 är ett frankiskt underkungarike). Fälls: Janapada of Kāśī (Wikidata och Wikipedia: erövrat av Kosala omkring
+    # samma namn 602–660 är ett frankiskt underkungarike). Cliopatrias andra post med Q13590051, Burgundians 154–346 (mittpunkt i dagens Polen), är
+    # folket före riket och har ett annat namn, så den tas inte med (som i omgång 4). Gruppernas ytor förenklas finare (OVERRIDES och
+    # DECIMALS nedan, geografens granskning). Fälls: Janapada of Kāśī (Wikidata och Wikipedia: erövrat av Kosala omkring
     # 600 f.Kr., Cliopatria 600–451 f.Kr., alltså helt efter källornas slut), Janapada of Aśmaka (huvudstaden Bodhan cirka 85 km söder om
     # ytan), Janapada of Malla (två republiker i Vajjiförbundet som en yta), Janapada of Vajji (ett förbund, som Achaean League),
     # Janapada of Cedī och Kamboja (id:na är folk), Janapada of Magadha (Q234009 är både region, folk och kungariket genom alla senare
@@ -4402,6 +4404,10 @@ MAKE_VALID.add('republiken-venedig')  # små hål i lagunen blir degenererade vi
 MAKE_VALID.update(('nedre-egypten', 'tidig-dynastisk-tid'))  # spik med noll bredd efter förenklingen gav självskärande ring (omgång 16, #1331)
 OVERRIDES['sumer'] = (0.05, 0.02, 0.02)  # perioden 2100–2001 f.Kr. blev för stor över havet vid toleransen 0,2 (omgång 15, #1331)
 DECIMALS['sumer'] = 2
+# Antiken omgång 8 (#646, geografens granskning): små ytor blev grova vid toleransen 0,2 (Minoiska kulturen en tunn triangel)
+for _g in ('minoiska-kulturen', 'avanti', 'matsya', 'burgundernas-kungarike', 'vastra-chu'):
+    OVERRIDES[_g] = (0.05, MERGE, MIN_AREA)
+    DECIMALS[_g] = 2
 MAKE_VALID.add('grekiska-stadsstater')  # 32 perioder med självskärande ringar efter förenklingen (antiken omgång 2, #646)
 MAKE_VALID.add('staten-han')  # tre perioder 337–231 f.Kr. med självskärande ringar efter förenklingen (antiken omgång 3, #646)
 MAKE_VALID.add('staten-zhao')  # två perioder blir ogiltiga vid avrundningen till 0,1 grad (omgång 14, #1331)

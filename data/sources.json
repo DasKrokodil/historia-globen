@@ -6686,6 +6686,8 @@
     {"id": "wd-lyon", "title": "Lyon (Q456) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q456", "license": "CC0", "checked": "2026-12-05"},
     {"id": "wd-xuzhou", "title": "Xuzhou (Q57719) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q57719", "license": "CC0", "checked": "2026-12-05"},
     {"id": "wd-ujjain", "title": "Ujjain (Q200119) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q200119", "license": "CC0", "checked": "2026-12-05"},
-    {"id": "wd-viratnagar", "title": "Viratnagar (Q2544533) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q2544533", "license": "CC0", "checked": "2026-12-05"}
+    {"id": "wd-viratnagar", "title": "Viratnagar (Q2544533) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q2544533", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-hangzhou", "title": "Hangzhou (Q4970) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q4970", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-knossos", "title": "Knossos (Q173527) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q173527", "license": "CC0", "checked": "2026-12-05"}
   ]
 }
