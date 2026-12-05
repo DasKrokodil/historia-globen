@@ -3258,8 +3258,10 @@ GROUPS = {
     # kultur eller stat är inte kontrollerad, så platsens id står kvar och mapNote säger det. Toltec (Q187897) är i Wikidata ett
     # ursprungsfolk som beskrivs som civilisation; Toltec Empire (Q17523945, historisk stat 674–1122) har omstridd status enligt engelska
     # Wikipedia och passar inte ett kulturområde, så folkets id står kvar. Tolteker klipps vid 1168 (Wikidata och Wikipedias faktaruta;
-    # Cliopatria till 1187). Anasazikulturen är Cliopatrias två regionala system (Chaco 850–1151, Aztec 1152–1304) som en grupp; namnet är
-    # Wikidatas svenska etikett, och mapNote säger att dagens pueblofolk ser ordet anasazi som nedsättande. Centrum mot ytan (haversine,
+    # Cliopatria till 1187). Gruppen anasazikulturen är Cliopatrias två regionala system (Chaco 850–1151, Aztec 1152–1304) som en grupp;
+    # den heter Ancestral Puebloans på alla fem språk (#2917, DasKrokodils beslut: Wikidatas och engelska Wikipedias namn, tillfälligt,
+    # eftersom ingen källa för ett svenskt namn har hittats; ordlistan 9.22). Id och filnamn står kvar. mapNote säger att anasazi är det
+    # äldre namnet och att dagens pueblofolk ser ordet som nedsättande. Centrum mot ytan (haversine,
     # förenklad yta): Sosso (Boron enligt Wikipedia) inom, Wikidatas huvudstad Koulikoro cirka 86 km utanför; Teotihuacan cirka 7 km,
     # Tula cirka 17 km och El Tajín cirka 27 km utanför; Chaco Canyon och Aztec Ruins inom. Fälls: Norse Greenland (Q582948 är
     # Skandinavernas kolonisering av Amerika, en historisk period; ingen kultur, ytan har en lucka 1272–1362 då Norges grupp täcker
@@ -3276,8 +3278,8 @@ GROUPS = {
     'klassisk-veracruzkultur': ('Klassisk Veracruzkultur', 'Classic Veracruz culture', [
         ('Classic Veracruz Culture', 'klassisk-veracruzkultur', 'Klassisk Veracruzkultur', '#8a9a6a', {'en': 'Classic Veracruz culture', 'wikidata': 'Q2379418'}),
     ]),
-    'anasazikulturen': ('Anasazikulturen', 'Ancestral Puebloans', [
-        (['Puebloans - Chaco Regional System', 'Puebloans - Aztec Regional System'], 'anasazikulturen', 'Anasazikulturen', '#b0905a',
+    'anasazikulturen': ('Ancestral Puebloans', 'Ancestral Puebloans', [
+        (['Puebloans - Chaco Regional System', 'Puebloans - Aztec Regional System'], 'anasazikulturen', 'Ancestral Puebloans', '#b0905a',
          {'en': 'Ancestral Puebloans', 'wikidata': 'Q478805'}),
     ]),
     # Täckningsluckor omgång 9 (#2904, 2026-12-05): kvarvarande luckor före 1500 där Wikidata-id:t är staten (eller dynastin som
