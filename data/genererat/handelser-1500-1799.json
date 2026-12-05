@@ -350,5 +350,6 @@
 "brestbibeln":{"summary":{"sv":"Brestbibeln, enligt Wikipedia den första fullständiga protestantiska bibelöversättningen till polska, gavs ut 1563 i Brest av Bernard Wojewódka. Mikołaj Radziwiłł ”den svarte” stod som mecenat. Översättningen gjordes i Pińczów."},"sources":["wp-brest-bible","wd-q3492456","wd-q140147","wd-q809"]},
 "slottet-i-njasvizj":{"summary":{"sv":"Mikołaj Krzysztof Radziwiłł ”Sierotka” lät bygga slottet i Njasvizj. Enligt Wikipedia började bygget 1582 och var färdigt senast 1604. Slottet, kyrkan och omgivningen sattes 2005 på Unescos världsarvslista."},"note":{"kind":"disagreement","title":{"sv":"Källorna skiljer sig"},"text":{"sv":"Wikipedia anger 1582 som år då bygget påbörjades, medan Wikidata anger 1583. Vi behåller 1583 som årtal på globen. Avsnittet om slottets tidiga historia saknar enligt Wikipedia tillräckliga källhänvisningar."}},"sources":["wp-nesvizh-castle","wd-q719422"]},
 "ostroh-akademin":{"summary":{"sv":"Utbildningsinstitutionen i Ostroh anges ha grundats 1576 och lagts ned 1636."},"sources":["wd-q43681674"]},
-"universitetet-i-lviv":{"summary":{"sv":"Universitetet i Lviv anges ha grundats 1661."},"sources":["wd-q80207"]}
+"universitetet-i-lviv":{"summary":{"sv":"Universitetet i Lviv anges ha grundats 1661."},"sources":["wd-q80207"]},
+"sinan-pashas-moske-i-prizren":{"summary":{"sv":"Sinan pashas moské byggdes i Prizren under osmansk tid. Moskén är ett exempel på osmansk arkitektur."},"sources":["wd-q2097655","wd-q527449"]}
 }}

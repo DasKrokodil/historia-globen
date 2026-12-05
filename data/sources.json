@@ -6661,6 +6661,24 @@
     {"id": "wp-national-library-of-belarus", "title": "National Library of Belarus – Wikipedia", "url": "https://en.wikipedia.org/wiki/National_Library_of_Belarus", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wp-minsk-metro", "title": "Minsk Metro – Wikipedia", "url": "https://en.wikipedia.org/wiki/Minsk_Metro", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wp-belovezhskaya-pushcha-national-park", "title": "Belovezhskaya Pushcha National Park – Wikipedia", "url": "https://en.wikipedia.org/wiki/Belovezhskaya_Pushcha_National_Park", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
-    {"id": "wp-marc-chagall-museum", "title": "Marc Chagall Museum – Wikipedia", "url": "https://en.wikipedia.org/wiki/Marc_Chagall_Museum", "license": "CC BY-SA 4.0", "checked": "2026-12-05"}
+    {"id": "wp-marc-chagall-museum", "title": "Marc Chagall Museum – Wikipedia", "url": "https://en.wikipedia.org/wiki/Marc_Chagall_Museum", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "pleiades-ulpiana", "title": "J. J. Wilkes m.fl., Pleiades: Ulpiana", "url": "https://pleiades.stoa.org/places/482027/json", "license": "CC BY 3.0", "checked": "2026-12-05"},
+    {"id": "geonames-786712", "title": "GeoNames: Prizren", "url": "https://www.geonames.org/786712/", "license": "CC BY 4.0", "checked": "2026-12-05"},
+    {"id": "geonames-786714", "title": "GeoNames: Pristina", "url": "https://www.geonames.org/786714/", "license": "CC BY 4.0", "checked": "2026-12-05"},
+    {"id": "wd-q849517", "title": "Wikidata: Visoki Dečani", "url": "https://www.wikidata.org/wiki/Q849517", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q2097655", "title": "Wikidata: Sinan Pasha Mosque in Prizren", "url": "https://www.wikidata.org/wiki/Q2097655", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q527449", "title": "Wikidata: Ottoman architecture", "url": "https://www.wikidata.org/wiki/Q527449", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q130379800", "title": "Wikidata: Mitrovica railway station", "url": "https://www.wikidata.org/wiki/Q130379800", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q133940540", "title": "Wikidata: Railway Fushë Kosovë - Mitrovicë", "url": "https://www.wikidata.org/wiki/Q133940540", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q643783", "title": "Wikidata: Pristina International Airport Adem Jashari", "url": "https://www.wikidata.org/wiki/Q643783", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "gao-kosovo-unmik", "title": "US General Accounting Office, United Nations: Cost of Peacekeeping Is Likely to Exceed Current Estimate, avsnittet Kosovo", "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-GAO-NSIAD-00-228BR/pdf/GAOREPORTS-GAO-NSIAD-00-228BR.pdf", "license": "Public domain", "checked": "2026-12-05"},
+    {"id": "wd-q5288789", "title": "Wikidata: DokuFest", "url": "https://www.wikidata.org/wiki/Q5288789", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q93204", "title": "Wikidata: documentary film", "url": "https://www.wikidata.org/wiki/Q93204", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q24862", "title": "Wikidata: short film", "url": "https://www.wikidata.org/wiki/Q24862", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "us-historian-kosovo", "title": "US Department of State, Office of the Historian: Kosovo", "url": "https://history.state.gov/countries/kosovo", "license": "Public domain", "checked": "2026-12-05"},
+    {"id": "wd-q26928875", "title": "Wikidata: National park Bjeshkët e Nemuna", "url": "https://www.wikidata.org/wiki/Q26928875", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "eu-avtal-kosovo", "title": "Europeiska kommissionen: Stabilisation and Association Agreement between the European Union and Kosovo enters into force", "url": "https://enlargement.ec.europa.eu/news/stabilisation-and-association-agreement-between-european-union-and-kosovo-enters-force-2016-04-01_en", "license": "CC BY 4.0", "checked": "2026-12-05"},
+    {"id": "eu-visum-kosovo", "title": "Europeiska kommissionen: Visa-free travel for Kosovo citizens to the EU", "url": "https://home-affairs.ec.europa.eu/news/visa-free-travel-kosovo-citizens-eu-2024-01-03_en", "license": "CC BY 4.0", "checked": "2026-12-05"},
+    {"id": "ks-lag-nationalparken-bjeshket-e-nemuna", "title": "Kosovos församling: lag nr 04/L-086 om nationalparken Bjeshkët e Nemuna", "url": "https://gzk.rks-gov.net/ActDocumentDetail.aspx?ActID=2865", "license": "Public domain", "checked": "2026-12-05"}
   ]
 }

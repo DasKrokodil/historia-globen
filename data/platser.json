@@ -294324,6 +294324,1081 @@
     "natural-earth-ortnamn"
    ],
    "review": "source-checked"
+  },
+  {
+   "id": "kosovo",
+   "type": "country",
+   "name": {
+    "sv": "Kosovo",
+    "en": "Kosovo",
+    "de": "Kosovo",
+    "es": "Kosovo",
+    "fr": "Kosovo"
+   },
+   "nameIn": {
+    "sv": "i Kosovo",
+    "en": "in Kosovo",
+    "de": "im Kosovo",
+    "es": "en Kosovo",
+    "fr": "au Kosovo"
+   },
+   "intro": {
+    "sv": "Följ Kosovo genom tiden och se händelserna inom dagens gräns.\nTryck på Spela eller dra i tidslinjen.",
+    "en": "Explore events within Kosovo’s present-day borders in chronological order.\nPress Play or drag the timeline.",
+    "de": "Verfolgen Sie Ereignisse innerhalb der heutigen Grenzen des Kosovo in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
+    "es": "Siga en orden cronológico los acontecimientos dentro de las fronteras actuales de Kosovo.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "fr": "Parcourez, dans l’ordre chronologique, les événements situés dans les frontières actuelles du Kosovo.\nAppuyez sur Lire ou faites glisser la frise chronologique."
+   },
+   "introNotes": {
+    "sv": "Rikeslistan följer en punkt i Pristina. Luckor visar år då kartan saknar ett entydigt rike vid punkten.",
+    "en": "The list follows a point in Pristina. Gaps mark years when the map gives no single realm there.",
+    "de": "Die Liste folgt einem Punkt in Pristina. Lücken kennzeichnen Jahre ohne eindeutiges Reich an dieser Stelle.",
+    "es": "La lista sigue un punto de Pristina. Los intervalos vacíos indican años en los que el mapa no señala un único reino en ese lugar.",
+    "fr": "La liste suit un point à Pristina. Les lacunes indiquent les années où la carte n’attribue ce point à aucun État de façon univoque."
+   },
+   "view": {
+    "center": [
+     42.6,
+     20.9
+    ],
+    "zoom": 4
+   },
+   "boundary": {
+    "ne": "KOS",
+    "source": "natural-earth-countries",
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         20.35,
+         42.83
+        ],
+        [
+         20.47,
+         42.86
+        ],
+        [
+         20.49,
+         42.88
+        ],
+        [
+         20.46,
+         42.93
+        ],
+        [
+         20.48,
+         42.95
+        ],
+        [
+         20.62,
+         43.03
+        ],
+        [
+         20.65,
+         43.07
+        ],
+        [
+         20.66,
+         43.1
+        ],
+        [
+         20.64,
+         43.13
+        ],
+        [
+         20.61,
+         43.18
+        ],
+        [
+         20.62,
+         43.2
+        ],
+        [
+         20.7,
+         43.23
+        ],
+        [
+         20.76,
+         43.26
+        ],
+        [
+         20.8,
+         43.26
+        ],
+        [
+         20.82,
+         43.24
+        ],
+        [
+         20.82,
+         43.21
+        ],
+        [
+         20.85,
+         43.17
+        ],
+        [
+         20.89,
+         43.15
+        ],
+        [
+         20.97,
+         43.12
+        ],
+        [
+         21.06,
+         43.09
+        ],
+        [
+         21.13,
+         43.04
+        ],
+        [
+         21.22,
+         42.96
+        ],
+        [
+         21.24,
+         42.91
+        ],
+        [
+         21.32,
+         42.87
+        ],
+        [
+         21.4,
+         42.83
+        ],
+        [
+         21.39,
+         42.75
+        ],
+        [
+         21.66,
+         42.68
+        ],
+        [
+         21.72,
+         42.68
+        ],
+        [
+         21.75,
+         42.67
+        ],
+        [
+         21.75,
+         42.65
+        ],
+        [
+         21.73,
+         42.6
+        ],
+        [
+         21.62,
+         42.42
+        ],
+        [
+         21.61,
+         42.39
+        ],
+        [
+         21.53,
+         42.35
+        ],
+        [
+         21.52,
+         42.33
+        ],
+        [
+         21.54,
+         42.28
+        ],
+        [
+         21.56,
+         42.25
+        ],
+        [
+         21.39,
+         42.22
+        ],
+        [
+         21.33,
+         42.19
+        ],
+        [
+         21.3,
+         42.13
+        ],
+        [
+         21.29,
+         42.1
+        ],
+        [
+         21.26,
+         42.1
+        ],
+        [
+         21.21,
+         42.13
+        ],
+        [
+         21.14,
+         42.18
+        ],
+        [
+         21.06,
+         42.17
+        ],
+        [
+         20.78,
+         42.07
+        ],
+        [
+         20.75,
+         42.02
+        ],
+        [
+         20.75,
+         41.9
+        ],
+        [
+         20.72,
+         41.87
+        ],
+        [
+         20.69,
+         41.85
+        ],
+        [
+         20.58,
+         41.87
+        ],
+        [
+         20.57,
+         41.87
+        ],
+        [
+         20.58,
+         41.92
+        ],
+        [
+         20.58,
+         42.01
+        ],
+        [
+         20.52,
+         42.17
+        ],
+        [
+         20.49,
+         42.22
+        ],
+        [
+         20.41,
+         42.28
+        ],
+        [
+         20.35,
+         42.31
+        ],
+        [
+         20.24,
+         42.34
+        ],
+        [
+         20.19,
+         42.43
+        ],
+        [
+         20.1,
+         42.52
+        ],
+        [
+         20.06,
+         42.55
+        ],
+        [
+         20.07,
+         42.56
+        ],
+        [
+         20.09,
+         42.63
+        ],
+        [
+         20.06,
+         42.69
+        ],
+        [
+         20.03,
+         42.73
+        ],
+        [
+         20.05,
+         42.76
+        ],
+        [
+         20.13,
+         42.76
+        ],
+        [
+         20.19,
+         42.75
+        ],
+        [
+         20.22,
+         42.8
+        ],
+        [
+         20.35,
+         42.83
+        ]
+       ]
+      ]
+     ]
+    },
+    "neighbourKm": 30,
+    "neighbours": [
+     {
+      "name": "Albania",
+      "ne": "008",
+      "geometry": {
+       "type": "MultiPolygon",
+       "coordinates": [
+        [
+         [
+          [
+           19.74,
+           42.61
+          ],
+          [
+           19.74,
+           42.53
+          ],
+          [
+           19.76,
+           42.5
+          ],
+          [
+           19.79,
+           42.48
+          ],
+          [
+           19.86,
+           42.49
+          ],
+          [
+           19.94,
+           42.51
+          ],
+          [
+           20.05,
+           42.55
+          ],
+          [
+           20.06,
+           42.55
+          ],
+          [
+           20.1,
+           42.52
+          ],
+          [
+           20.19,
+           42.43
+          ],
+          [
+           20.24,
+           42.34
+          ],
+          [
+           20.35,
+           42.31
+          ],
+          [
+           20.41,
+           42.28
+          ],
+          [
+           20.49,
+           42.22
+          ],
+          [
+           20.52,
+           42.17
+          ],
+          [
+           20.58,
+           42.01
+          ],
+          [
+           20.58,
+           41.92
+          ],
+          [
+           20.57,
+           41.87
+          ],
+          [
+           20.55,
+           41.86
+          ],
+          [
+           20.5,
+           41.71
+          ],
+          [
+           20.51,
+           41.63
+          ],
+          [
+           20.51,
+           41.58
+          ],
+          [
+           19.65,
+           41.58
+          ],
+          [
+           19.65,
+           42.63
+          ],
+          [
+           19.7,
+           42.65
+          ],
+          [
+           19.73,
+           42.64
+          ],
+          [
+           19.74,
+           42.61
+          ]
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "name": "Macedonia",
+      "ne": "807",
+      "geometry": {
+       "type": "MultiPolygon",
+       "coordinates": [
+        [
+         [
+          [
+           21.85,
+           42.31
+          ],
+          [
+           21.9,
+           42.32
+          ],
+          [
+           21.98,
+           42.32
+          ],
+          [
+           22.05,
+           42.31
+          ],
+          [
+           22.13,
+           42.32
+          ],
+          [
+           22.13,
+           41.58
+          ],
+          [
+           20.51,
+           41.58
+          ],
+          [
+           20.51,
+           41.63
+          ],
+          [
+           20.5,
+           41.71
+          ],
+          [
+           20.55,
+           41.86
+          ],
+          [
+           20.57,
+           41.87
+          ],
+          [
+           20.58,
+           41.87
+          ],
+          [
+           20.69,
+           41.85
+          ],
+          [
+           20.72,
+           41.87
+          ],
+          [
+           20.75,
+           41.9
+          ],
+          [
+           20.75,
+           42.02
+          ],
+          [
+           20.78,
+           42.07
+          ],
+          [
+           21.06,
+           42.17
+          ],
+          [
+           21.14,
+           42.18
+          ],
+          [
+           21.21,
+           42.13
+          ],
+          [
+           21.26,
+           42.1
+          ],
+          [
+           21.29,
+           42.1
+          ],
+          [
+           21.3,
+           42.13
+          ],
+          [
+           21.33,
+           42.19
+          ],
+          [
+           21.39,
+           42.22
+          ],
+          [
+           21.56,
+           42.25
+          ],
+          [
+           21.62,
+           42.24
+          ],
+          [
+           21.74,
+           42.27
+          ],
+          [
+           21.81,
+           42.3
+          ],
+          [
+           21.85,
+           42.31
+          ]
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "name": "Montenegro",
+      "ne": "499",
+      "geometry": {
+       "type": "MultiPolygon",
+       "coordinates": [
+        [
+         [
+          [
+           19.86,
+           43.1
+          ],
+          [
+           19.94,
+           43.08
+          ],
+          [
+           20.17,
+           42.97
+          ],
+          [
+           20.27,
+           42.94
+          ],
+          [
+           20.34,
+           42.89
+          ],
+          [
+           20.35,
+           42.85
+          ],
+          [
+           20.35,
+           42.83
+          ],
+          [
+           20.22,
+           42.8
+          ],
+          [
+           20.19,
+           42.75
+          ],
+          [
+           20.13,
+           42.76
+          ],
+          [
+           20.05,
+           42.76
+          ],
+          [
+           20.03,
+           42.73
+          ],
+          [
+           20.06,
+           42.69
+          ],
+          [
+           20.09,
+           42.63
+          ],
+          [
+           20.07,
+           42.56
+          ],
+          [
+           20.06,
+           42.55
+          ],
+          [
+           20.05,
+           42.55
+          ],
+          [
+           19.94,
+           42.51
+          ],
+          [
+           19.86,
+           42.49
+          ],
+          [
+           19.79,
+           42.48
+          ],
+          [
+           19.76,
+           42.5
+          ],
+          [
+           19.74,
+           42.53
+          ],
+          [
+           19.74,
+           42.61
+          ],
+          [
+           19.73,
+           42.64
+          ],
+          [
+           19.7,
+           42.65
+          ],
+          [
+           19.65,
+           42.63
+          ],
+          [
+           19.65,
+           43.16
+          ],
+          [
+           19.67,
+           43.16
+          ],
+          [
+           19.78,
+           43.11
+          ],
+          [
+           19.86,
+           43.1
+          ]
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "name": "Serbia",
+      "ne": "688",
+      "geometry": {
+       "type": "MultiPolygon",
+       "coordinates": [
+        [
+         [
+          [
+           21.98,
+           42.32
+          ],
+          [
+           21.9,
+           42.32
+          ],
+          [
+           21.85,
+           42.31
+          ],
+          [
+           21.81,
+           42.3
+          ],
+          [
+           21.74,
+           42.27
+          ],
+          [
+           21.62,
+           42.24
+          ],
+          [
+           21.56,
+           42.25
+          ],
+          [
+           21.54,
+           42.28
+          ],
+          [
+           21.52,
+           42.33
+          ],
+          [
+           21.53,
+           42.35
+          ],
+          [
+           21.61,
+           42.39
+          ],
+          [
+           21.62,
+           42.42
+          ],
+          [
+           21.73,
+           42.6
+          ],
+          [
+           21.75,
+           42.65
+          ],
+          [
+           21.75,
+           42.67
+          ],
+          [
+           21.72,
+           42.68
+          ],
+          [
+           21.66,
+           42.68
+          ],
+          [
+           21.39,
+           42.75
+          ],
+          [
+           21.4,
+           42.83
+          ],
+          [
+           21.32,
+           42.87
+          ],
+          [
+           21.24,
+           42.91
+          ],
+          [
+           21.22,
+           42.96
+          ],
+          [
+           21.13,
+           43.04
+          ],
+          [
+           21.06,
+           43.09
+          ],
+          [
+           20.97,
+           43.12
+          ],
+          [
+           20.89,
+           43.15
+          ],
+          [
+           20.85,
+           43.17
+          ],
+          [
+           20.82,
+           43.21
+          ],
+          [
+           20.82,
+           43.24
+          ],
+          [
+           20.8,
+           43.26
+          ],
+          [
+           20.76,
+           43.26
+          ],
+          [
+           20.7,
+           43.23
+          ],
+          [
+           20.62,
+           43.2
+          ],
+          [
+           20.61,
+           43.18
+          ],
+          [
+           20.64,
+           43.13
+          ],
+          [
+           20.66,
+           43.1
+          ],
+          [
+           20.65,
+           43.07
+          ],
+          [
+           20.62,
+           43.03
+          ],
+          [
+           20.48,
+           42.95
+          ],
+          [
+           20.46,
+           42.93
+          ],
+          [
+           20.49,
+           42.88
+          ],
+          [
+           20.47,
+           42.86
+          ],
+          [
+           20.35,
+           42.83
+          ],
+          [
+           20.35,
+           42.85
+          ],
+          [
+           20.34,
+           42.89
+          ],
+          [
+           20.27,
+           42.94
+          ],
+          [
+           20.17,
+           42.97
+          ],
+          [
+           19.94,
+           43.08
+          ],
+          [
+           19.86,
+           43.1
+          ],
+          [
+           19.78,
+           43.11
+          ],
+          [
+           19.67,
+           43.16
+          ],
+          [
+           19.65,
+           43.16
+          ],
+          [
+           19.65,
+           43.53
+          ],
+          [
+           22.13,
+           43.53
+          ],
+          [
+           22.13,
+           42.32
+          ],
+          [
+           22.05,
+           42.31
+          ],
+          [
+           21.98,
+           42.32
+          ]
+         ]
+        ]
+       ]
+      }
+     }
+    ],
+    "note": {
+     "sv": "Kosovo visas som egen stat från självständighetsförklaringen 2008, enligt Historia-globens beslut. Sverige har diplomatiska förbindelser med Kosovo sedan dess (UD, kontrollerad 2026-11-06). Åren 2000–2007 visas området utan stat: Kosovo förvaltades av FN och statusen var inte avgjord. Sverige slöt ett avtal med FN:s förvaltning (UNMIK, SÖ 2005:29), och under 2007 pågick förhandlingarna om Kosovos framtida status (regeringens skrivelse 2007/08:82). Cliopatria visar Kosovo som egen stat redan från 2000.",
+     "en": "Kosovo is shown as a separate state from the declaration of independence in 2008, by decision of Historia-globen. Sweden has had diplomatic relations with Kosovo since then (Swedish Ministry for Foreign Affairs, checked 2026-11-06). In 2000–2007 the area is shown without a state: Kosovo was administered by the UN and its status had not been settled. Sweden concluded an agreement with the UN administration (UNMIK, SÖ 2005:29), and in 2007 negotiations on Kosovo's future status were under way (Swedish government communication 2007/08:82). Cliopatria shows Kosovo as a separate state from as early as 2000.",
+     "de": "Kosovo wird nach einer Entscheidung von Historia-globen ab der Unabhängigkeitserklärung 2008 als eigener Staat gezeigt. Schweden unterhält seitdem diplomatische Beziehungen zu Kosovo (schwedisches Außenministerium, geprüft am 2026-11-06). In den Jahren 2000–2007 wird das Gebiet ohne Staat gezeigt: Kosovo wurde von der UNO verwaltet, und sein Status war nicht geklärt. Schweden schloss ein Abkommen mit der UN-Verwaltung (UNMIK, SÖ 2005:29), und 2007 liefen die Verhandlungen über den künftigen Status Kosovos (Mitteilung der schwedischen Regierung 2007/08:82). Cliopatria zeigt Kosovo schon ab 2000 als eigenen Staat.",
+     "es": "Kosovo se muestra como Estado propio desde la declaración de independencia de 2008, por decisión de Historia-globen. Suecia mantiene relaciones diplomáticas con Kosovo desde entonces (Ministerio de Asuntos Exteriores de Suecia, comprobado el 2026-11-06). En 2000–2007 la zona se muestra sin Estado: Kosovo estaba administrado por la ONU y su estatus no estaba resuelto. Suecia firmó un acuerdo con la administración de la ONU (UNMIK, SÖ 2005:29), y en 2007 seguían las negociaciones sobre el futuro estatus de Kosovo (comunicación del gobierno sueco 2007/08:82). Cliopatria muestra Kosovo como Estado propio ya desde 2000.",
+     "fr": "Le Kosovo est montré comme un État distinct à partir de la déclaration d'indépendance de 2008, sur décision d'Historia-globen. La Suède entretient depuis des relations diplomatiques avec le Kosovo (ministère suédois des Affaires étrangères, vérifié le 2026-11-06). De 2000 à 2007, le territoire est montré sans État : le Kosovo était administré par l'ONU et son statut n'était pas réglé. La Suède a conclu un accord avec l'administration de l'ONU (MINUK, SÖ 2005:29), et en 2007 les négociations sur le statut futur du Kosovo étaient en cours (communication du gouvernement suédois 2007/08:82). Cliopatria montre le Kosovo comme un État distinct dès 2000."
+    }
+   },
+   "periods": [
+    {
+     "empire": "romarriket",
+     "polity": "romerska-kejsardomet",
+     "from": -26,
+     "to": 394
+    },
+    {
+     "empire": "romarriket",
+     "polity": "ostromerska-riket",
+     "from": 395,
+     "to": 629
+    },
+    {
+     "empire": "forsta-bulgariska-riket",
+     "polity": "forsta-bulgariska-riket",
+     "from": 850,
+     "to": 1017
+    },
+    {
+     "empire": "romarriket",
+     "polity": "bysantinska-riket",
+     "from": 1018,
+     "to": 1191
+    },
+    {
+     "empire": "romarriket",
+     "polity": "bysantinska-riket",
+     "from": 1202,
+     "to": 1205
+    },
+    {
+     "empire": "andra-bulgariska-riket",
+     "polity": "andra-bulgariska-riket",
+     "from": 1206,
+     "to": 1215
+    },
+    {
+     "empire": "osmanska-riket",
+     "polity": "osmanska-riket",
+     "from": 1459,
+     "to": 1911
+    },
+    {
+     "empire": "osterrike-ungern",
+     "polity": "osterrike-ungern",
+     "from": 1916,
+     "to": 1918
+    },
+    {
+     "empire": "jugoslavien",
+     "polity": "kungariket-jugoslavien",
+     "from": 1919,
+     "to": 1940
+    },
+    {
+     "empire": "italien",
+     "polity": "kungariket-italien",
+     "from": 1941,
+     "to": 1943
+    },
+    {
+     "empire": "nazityskland",
+     "polity": "nazityskland",
+     "from": 1944,
+     "to": 1944
+    },
+    {
+     "empire": "jugoslavien",
+     "polity": "kungariket-jugoslavien",
+     "from": 1945,
+     "to": 1945
+    },
+    {
+     "empire": "jugoslavien",
+     "polity": "sfr-jugoslavien",
+     "from": 1946,
+     "to": 1991
+    },
+    {
+     "empire": "serbien",
+     "polity": "forbundsrepubliken-jugoslavien",
+     "from": 1992,
+     "to": 1999
+    },
+    {
+     "empire": "kosovo",
+     "polity": "kosovo",
+     "from": 2008,
+     "to": 2024
+    }
+   ],
+   "sources": [
+    "natural-earth-countries",
+    "cliopatria",
+    "natural-earth-ortnamn",
+    "ud-kosovo",
+    "so-2005-29-unmik",
+    "skr-2007-08-82-osse"
+   ],
+   "review": "source-checked"
   }
  ]
 }
