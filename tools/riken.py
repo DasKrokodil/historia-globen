@@ -3247,6 +3247,41 @@ GROUPS = {
     'ledynastin': ('Lêdynastin', 'Lê dynasty', [
         ('Lê Dynasty', 'ledynastin', 'Lêdynastin', '#5a8a6a', {'en': 'Lê dynasty', 'wikidata': 'Q10800789', 'years': (1429, 1527)}),
     ]),
+    # Täckningsluckor omgång 9 (#2904, 2026-12-05): kvarvarande luckor före 1500 där Wikidata-id:t är staten (eller dynastin som
+    # styrde den, som Tughlaqdynastin och Lodhidynastin) och huvudstaden ligger i eller nära Cliopatrias yta (haversine, koordinater ur
+    # Wikidata). Klippta med years till källornas år (beslutet 2026-12-05, docs/beslut/2026-12-05-riken-beslut-efter-tackningsomgangarna.md):
+    # Singhasari till 1292 (Cliopatria till 1293), Sayyiderna till 1451 (Cliopatria till 1452), Zirider till 1148 (normanderna tog
+    # Mahdia; Cliopatria till 1151), Stormähren till källornas 833–907 (Cliopatria 814–910) och Danishmenderna till 1178 (Cliopatria
+    # till 1187). Lilla Armenien börjar 1147: huvudstaden Tarsus (1080–1198) ligger cirka 37–67 km utanför Cliopatrias förenklade yta
+    # 1099–1146, som Taifan Toledo 1085–1093. Svenska namn är Wikidatas sv-etiketter (docs/ordlista-oversattning.md 9.21). Fälls:
+    # Samo's Empire (Q149427 är enligt Wikidata ett hövdingadöme (chiefdom) 631–658, alltså inte en stat de år Cliopatria ritar),
+    # Najahid Dynasty (Q1411866 saknar början och beskrivs som en östafrikansk tronföljd, Wikidata och engelska Wikipedia är oense med
+    # Cliopatria om slutet, 1158 mot 1168, och Zabid ligger cirka 36 km utanför den förenklade ytan 1072–1084), Kashmir, Karkota, Lohara
+    # och Utpala Dynasty (Cliopatrias ytor ligger kring Gilgit och i Afghanistan, inte kring Kashmirdalen; regionen är omstridd, docs/
+    # omstridda-granser.md), Chauhan Dynasty (Q1068371 är klanen), Mahdids (Wikidata 1159–1174, Cliopatria 1169–1506), Jalayirid
+    # Sultanate (lydrike i INFLUENCE_NAMES), Burgundian Kingdom (gruppen burgundernas-kungarike finns), Hunnic Empire (samma post som
+    # gruppen Hunnerna), Gothia (förgreningssida), Wusun (folk) och Mahan (förbund).
+    'baekje': ('Baekje', 'Baekje', [
+        ('Baekje', 'baekje', 'Baekje', '#8a6a9a', {'en': 'Baekje', 'wikidata': 'Q28428'}),
+    ]),
+    'singhasari': ('Singhasari', 'Singhasari', [
+        ('Singhasari', 'singhasari', 'Singhasari', '#9a7a5a', {'en': 'Singhasari', 'wikidata': 'Q2060657', 'years': (1227, 1292)}),
+    ]),
+    'sayyiderna': ('Sayyiderna', 'Sayyid dynasty', [
+        ('Sayyid Dynasty', 'sayyiderna', 'Sayyiderna', '#6a8a5a', {'en': 'Sayyid dynasty', 'wikidata': 'Q1331421', 'years': (1415, 1451)}),
+    ]),
+    'zirider': ('Zirider', 'Zirid dynasty', [
+        ('Zirid dynasty', 'zirider', 'Zirider', '#7a6a4a', {'en': 'Zirid dynasty', 'wikidata': 'Q205718', 'years': (1056, 1148)}),
+    ]),
+    'stormahren': ('Stormähren', 'Great Moravia', [
+        ('Great Moravia', 'stormahren', 'Stormähren', '#6a7a5a', {'en': 'Great Moravia', 'wikidata': 'Q193152', 'years': (833, 907)}),
+    ]),
+    'danishmenderna': ('Danishmenderna', 'Danishmendids', [
+        ('Danishmendids', 'danishmenderna', 'Danishmenderna', '#9a6a5a', {'en': 'Danishmendids', 'wikidata': 'Q846670', 'years': (1094, 1178)}),
+    ]),
+    'lilla-armenien': ('Lilla Armenien', 'Armenian Kingdom of Cilicia', [
+        ('Armenian Kingdom of Cilicia', 'lilla-armenien', 'Lilla Armenien', '#8a5a6a', {'en': 'Armenian Kingdom of Cilicia', 'wikidata': 'Q335088', 'years': (1147, 1374)}),
+    ]),
 }
 
 # Huvudlandet i utspridda välden (#74): moderlandet ritas med kraftigare kant och en stjärna och får
@@ -4586,6 +4621,10 @@ MAKE_VALID.add('kungariket-sicilien')  # 1139–1278: självskärande ring vid M
 MAKE_VALID.add('khadgadynastin')  # 656–704: självskärande ring vid 88,2° Ö 22,1° N efter förenklingen (medeltiden omgång 7, #645)
 # Medeltiden omgång 8 (#645, geografens granskning): finare form för små ytor, som antiken omgång 8 (#646)
 for _g in ('karantanien', 'furstendomet-kroatien', 'kungariket-vaspurakan', 'kungariket-kediri', 'ledynastin', 'taifan-toledo'):
+    OVERRIDES[_g] = (0.05, MERGE, MIN_AREA)
+    DECIMALS[_g] = 2
+# Täckningsluckor omgång 9 (#2904): finare form för små ytor (21 000–80 000 km² under någon period), som omgång 8
+for _g in ('baekje', 'singhasari', 'zirider', 'stormahren', 'danishmenderna', 'lilla-armenien'):
     OVERRIDES[_g] = (0.05, MERGE, MIN_AREA)
     DECIMALS[_g] = 2
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
