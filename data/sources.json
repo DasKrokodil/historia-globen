@@ -6860,6 +6860,9 @@
     {"id": "wd-q1639868", "title": "Wikidata: Rivonia Trial", "url": "https://www.wikidata.org/wiki/Q1639868", "license": "CC0", "checked": "2026-12-05"},
     {"id": "wd-q193619", "title": "Wikidata: Union of South Africa", "url": "https://www.wikidata.org/wiki/Q193619", "license": "CC0", "checked": "2026-12-05"},
     {"id": "wd-q1430119", "title": "Wikidata: Mosque-Madrassa of Sultan Hassan", "url": "https://www.wikidata.org/wiki/Q1430119", "license": "CC0", "checked": "2026-12-05"},
-    {"id": "wd-q55264655", "title": "Wikidata: Elmina Castle", "url": "https://www.wikidata.org/wiki/Q55264655", "license": "CC0", "checked": "2026-12-05"}
+    {"id": "wd-q55264655", "title": "Wikidata: Elmina Castle", "url": "https://www.wikidata.org/wiki/Q55264655", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wp-citadel-of-the-ho-dynasty", "title": "Citadel of the Hồ Dynasty – Wikipedia", "url": "https://en.wikipedia.org/wiki/Citadel_of_the_H%E1%BB%93_Dynasty", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-green-mosque-bursa", "title": "Green Mosque, Bursa – Wikipedia", "url": "https://en.wikipedia.org/wiki/Green_Mosque,_Bursa", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-musalla-complex", "title": "Musalla complex – Wikipedia", "url": "https://en.wikipedia.org/wiki/Musalla_complex", "license": "CC BY-SA 4.0", "checked": "2026-12-05"}
   ]
 }
