@@ -205,7 +205,7 @@
   "help.s4": "Lisez à propos d’un lieu",
   "help.s4t": "Zoomez : un contour en pointillés autour d’un lieu signifie qu’il a une fiche. Touchez le contour, ou déplacez la vue avec les touches fléchées pour mettre le lieu au centre, puis appuyez sur Entrée. Dans la fiche, « Voir sur la carte » ouvre la Carte du lieu ou cadre le lieu sur la carte plane.",
   "help.s5": "Deux curseurs",
-  "help.s5t": "La frise a deux curseurs, avant 3000 av. J.-C. et de 3000 av. J.-C. à aujourd’hui, et celui qui s’affiche suit l’année. Quand vous faites glisser, le mouvement s’arrête au bord du curseur. Les boutons de pas, les touches fléchées, la lecture et « Aller à une année » vous font franchir la limite. Début et Fin vont aux extrémités du curseur affiché. Les boutons au-dessus du curseur, « Avant 3000 av. J.-C. » et « De 3000 av. J.-C. à aujourd’hui », changent de curseur.",
+  "help.s5t": "La frise a deux curseurs, et celui qui s’affiche suit l’année. Les boutons au-dessus du curseur, « Avant 3000 av. J.-C. » et « De 3000 av. J.-C. à aujourd’hui », changent de curseur. Quand vous faites glisser, le mouvement s’arrête au bord, mais les boutons de pas, les touches fléchées, la lecture et « Aller à une année » vous font franchir la limite. Début et Fin vont aux extrémités du curseur.",
   "help.marks": "Marqueurs, groupes et religions",
   "help.m1": "Tous les événements ont la même médaille en laiton. Le symbole et la couleur intérieure indiquent la catégorie.",
   "help.m2": "L’arc sous la médaille est une petite frise chronologique. Arc entier : en cours à l’année affichée. Partie gauche : déjà passé. Partie droite : à venir. L’arc apparaît quand vous zoomez.",
