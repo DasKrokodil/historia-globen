@@ -3047,11 +3047,10 @@ GROUPS = {
     # 925, 1025, 1050, 1475 och 1500 efter omgång 7 för #645 och #646), där Wikidata-id:t är staten eller dynastin (Special:EntityData/
     # wbgetentities 2026-12-05) och huvudstaden ligger i eller nära Cliopatrias yta (haversine, koordinater ur Wikidata). Cliopatrias id
     # för Tahirid Sultanate (Q373981) är tahiriderna i Khorasan 821–873; id:t här är Jemens Tahiridsultanat (Q2342941, engelska
-    # Wikipedia). Klippta med years till källornas år: Sajiderna 901–929 (källorna 889–929; Cliopatria 898–935, men Maragheh, huvudstad
-    # 889–901, ligger cirka 78 km utanför ytan och Ardabil, huvudstad 901–929, cirka 11 km), Kungariket Vaspurakan till 1021 (Cliopatria
+    # Wikipedia). Klippta med years till källornas år: Kungariket Vaspurakan till 1021 (Cliopatria
     # till 1027), Taifan Toledo till 1084 (staden föll 1085; Cliopatrias gräns 1085–1093 omfattar inte Toledo), Kungariket Kediri till
     # 1222 (Wikidata 1221, engelska Wikipedia 1222; Cliopatria till 1226), Lodhidynastin till 1526 (Cliopatria till 1528) och
-    # Lêdynastin till 1527 (Mạcdynastins maktövertagande; Cliopatria 1429–1528 och 1534–1571). Jaunpursultanatet behåller Cliopatrias
+    # Lêdynastin till 1527 (Mạcdynastins maktövertagande; Cliopatria 1429–1528 och 1534–1571). Sex av rikena förenklas finare (tolerans 0,05, två decimaler; se OVERRIDES nedan). Jaunpursultanatet behåller Cliopatrias
     # 1395–1481: källorna är oense (Wikidata till 1479, engelska Wikipedia till 1494). Svenska namn: Karantanien och Kungariket Kediri
     # är Wikidatas, Furstendömet Kroatien svenska Wikipedias titel (Wikidata "Dalmatiska Kroatien"), Lodhidynastin svenska Wikipedias
     # "Lodhi" med typordet; övriga saknar svensk etikett och artikel och är egna (docs/ordlista-oversattning.md 9.19). Fälls eller
@@ -3060,7 +3059,9 @@ GROUPS = {
     # om slutet: 900-talet eller 1482), Turks (Q2118293 är Oghuz Khagan; vilken stat ytan kring 72–76° Ö 666–756 avser går inte att avgöra ur Cliopatria), Fihrids
     # (Q5448100 är en släkt), Seljuk Dynasty 990–1039 (dynastin före rikets grundande 1037), Qarmatians (en religiös rörelse), Principality
     # of Serbia (Q1311990 är storfurstendömet 1084–1217, inte Cliopatrias 768–961), Kingdom of Bohemia och Duchy of Bohemia (inom
-    # Tysk-romerska riket), Muzaffarids (förgreningssida) och Gepids (folket). Hubaekje (Q698239), Taifa of Zaragoza (Q33061), Emirate
+    # Tysk-romerska riket), Muzaffarids (förgreningssida), Gepids (folket) och Sajid Dynasty (Q3432153, 889–929; struken efter geografens
+    # granskning: båda huvudstäderna ligger utanför Cliopatrias yta 898–935, Maragheh cirka 78 km och Ardabil cirka 11 km (27 km från den
+    # förenklade ytan), som Tabal i antiken omgång 4; DasKrokodil kan ta med den igen om Cliopatria eller en annan öppen källa rättar ytan). Hubaekje (Q698239), Taifa of Zaragoza (Q33061), Emirate
     # of Sicily (Q118780154, Wikidata 827–1091) och Sosso Empire (Q13099593) är prövade mot Cliopatria men inte källkontrollerade och
     # väntar på nästa omgång.
     'karantanien': ('Karantanien', 'Carantania', [
@@ -3068,9 +3069,6 @@ GROUPS = {
     ]),
     'furstendomet-kroatien': ('Furstendömet Kroatien', 'Duchy of Croatia', [
         ('Duchy of Croatia', 'furstendomet-kroatien', 'Furstendömet Kroatien', '#6a7aa0', {'en': 'Duchy of Croatia', 'wikidata': 'Q2576305'}),
-    ]),
-    'sajiderna': ('Sajiderna', 'Sajid dynasty', [
-        ('Sajid Dynasty', 'sajiderna', 'Sajiderna', '#a0806a', {'en': 'Sajid dynasty', 'wikidata': 'Q3432153', 'years': (901, 929)}),
     ]),
     'kungariket-vaspurakan': ('Kungariket Vaspurakan', 'Kingdom of Vaspurakan', [
         ('Kingdom of Vaspurakan', 'kungariket-vaspurakan', 'Kungariket Vaspurakan', '#a06a7a',
@@ -4426,6 +4424,10 @@ MAKE_VALID.add('norra-qidynastin')  # 555–560: en inre ring med för få punkt
 MAKE_VALID.add('trettionde-dynastin')  # självskärande ring vid Syrtenbukten efter förenklingen (antiken omgång 5, #646)
 MAKE_VALID.add('maukharidynastin')  # 555–611: en spets utan yta vid 88,2° Ö 22,1° N efter förenklingen gör polygonen ogiltig (medeltiden omgång 4, #645)
 MAKE_VALID.add('kungariket-sicilien')  # 1139–1278: självskärande ring vid Messinasundet efter förenklingen (geografens granskning, medeltiden omgång 6, #645)
+# Medeltiden omgång 8 (#645, geografens granskning): finare form för små ytor, som antiken omgång 8 (#646)
+for _g in ('karantanien', 'furstendomet-kroatien', 'kungariket-vaspurakan', 'kungariket-kediri', 'ledynastin', 'taifan-toledo'):
+    OVERRIDES[_g] = (0.05, MERGE, MIN_AREA)
+    DECIMALS[_g] = 2
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
 # små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,
 # öst, nord) klipps havet bort efter förenklingen: allt som ligger längre än KUST_MARGINAL grader från land i Natural Earth 1:10m
