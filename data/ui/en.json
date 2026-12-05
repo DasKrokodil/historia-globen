@@ -205,7 +205,7 @@
   "help.s4": "Read about a place",
   "help.s4t": "Zoom in: a dotted outline around a place means it has a card. Tap the outline, or move the view with the arrow keys so the place is in the middle and press Enter. In the card, “Show on map” opens the Place map or frames the place on the Flat map.",
   "help.s5": "Two sliders",
-  "help.s5t": "The timeline has two sliders, “before 3000 BC” and “3000 BC to today”, and the one on show follows the year. Dragging stops at the edge of the slider. The step buttons, the arrow keys, play and “Jump to a year” take you across the boundary. The Home and End keys go to the ends of the slider shown. The buttons above the slider, “Before 3000 BC” and “3000 BC to today”, switch sliders.",
+  "help.s5t": "The timeline has two sliders, and the one on show follows the year. The buttons above the slider, “Before 3000 BC” and “3000 BC to today”, switch sliders. Dragging stops at the edge, but the step buttons, the arrow keys, play and “Jump to a year” take you across the boundary. Home and End go to the ends of the slider.",
   "help.marks": "Markers, clusters and religions",
   "help.m1": "All events have the same brass medal. The symbol and the inner colour show the category.",
   "help.m2": "The arc under the medal is a small timeline. The whole arc: ongoing in the year you are at. Left part: has already happened. Right part: comes later. The arc shows when you zoom in.",
