@@ -2469,6 +2469,54 @@ GROUPS = {
     'galliska-imperiet': ('Galliska imperiet', 'Gallic Empire', [
         ('Gallic Empire', 'galliska-imperiet', 'Galliska imperiet', '#b05a4a', {'en': 'Gallic Empire', 'wikidata': 'Q273025', 'years': (261, 274)}),
     ]),
+    # Antiken omgång 6 (#646): de största kvarvarande luckorna före 500 (otäckt yta × år, var 5:e år 600 f.Kr.–500). Cliopatrias
+    # Wikidata-id är staten, kungariket eller dynastin för alla tio (Special:EntityData 2026-12-04). Svenska namn är Wikidatas svenska
+    # etiketter (Senare Zhao, Lazica, Qataban, Norra Yan, Västra Yan, Kommagene, Kolchis); Kungariket Pergamon, Haryankadynastin och
+    # Illyriska kungariket saknar svensk etikett och artikel och är egna avledningar (ordlistan 9.16). Klippta med years till källornas
+    # slutår, som Galliska imperiet i omgång 5: Senare Zhao till 351, Kungariket Pergamon till 129 f.Kr. (engelska Wikipedia; Wikidata
+    # 133 f.Kr.), Norra Yan till 436 och Kommagene till 72. Haryankadynastin behåller Cliopatrias år (till 405 f.Kr., källorna 413 f.Kr.):
+    # Wikipedia nämner en senare kronologi, och en klippning lämnar Magadha tomt fram till Shaishunaga-dynastin (från 404 f.Kr.). Qataban
+    # behåller Cliopatrias 154–183, som bara faktarutan i engelska Wikipedia stöder (slutet av första eller andra århundradet; texten
+    # säger slutet av första, Wikidata 150). Lazica: Cliopatrias Kingdom of Lazica 638–777 (samma Q136884) är en egen post och tas
+    # inte med här; medeltiden kan tas i #645. Kingdom of the Suebi tas i #645 omgång 6 och är inte med här. Väntar eller fälls: Kingdom of Adiabene (Q149747; Cliopatrias yta, 41,2–42,8° Ö, ligger väster
+    # om huvudstaden Arbela/Erbil, som är cirka 130 km utanför; kartan skulle visa namnet på fel plats, som Tabal i omgång 4), Âu Lạc (engelska
+    # Wikipedia: "a supposed polity", årtalen omstridda), Kingdom of Sophene (Cliopatria ritar riket också 63 f.Kr.–113 e.Kr.; källorna:
+    # erövrat cirka 95 f.Kr., läget efter 66 f.Kr. omdebatterat), Mahameghavahana Dynasty (Cliopatria 170–165 f.Kr. med 1,66 miljoner
+    # km², långt mer än Kalinga och Kosala som Wikipedia nämner), Kalinga (id:t är en förgreningssida), Galatia, Kingdom of Gordyene,
+    # Cyrenaica, Judea och Paphlagonia (Wikidata beskriver dem som regioner eller en provins), Achaean League (ett förbund, som Yaudheya), Zhongshan
+    # (id:t är en stad i Guangdong), Kingdom of Israel (den enade monarkin, enligt Wikipedia omdebatterad), Baekje, Silla, Mahan, Jinhan
+    # och Byeonhan (Korea, nära Gojoseon-frågan och medeltiden) samt Palmyrene Empire (som i omgång 5).
+    'senare-zhao': ('Senare Zhao', 'Later Zhao', [
+        ('Later Zhao', 'senare-zhao', 'Senare Zhao', '#9a6a4a', {'en': 'Later Zhao', 'wikidata': 'Q2314907', 'years': (337, 351)}),
+    ]),
+    'kungariket-pergamon': ('Kungariket Pergamon', 'Kingdom of Pergamon', [
+        ('Kingdom of Pergamon', 'kungariket-pergamon', 'Kungariket Pergamon', '#5a8aa0', {'en': 'Kingdom of Pergamon', 'wikidata': 'Q2022162',
+                                                                                           'years': (-278, -128)}),
+    ]),
+    'haryankadynastin': ('Haryankadynastin', 'Haryanka dynasty', [
+        ('Magadha - Haryanka dynasty', 'haryankadynastin', 'Haryankadynastin', '#a08a4a', {'en': 'Haryanka dynasty', 'wikidata': 'Q12459974'}),
+    ]),
+    'lazica': ('Lazica', 'Lazica', [
+        ('Lazica', 'lazica', 'Lazica', '#6a9a6a', {'en': 'Lazica', 'wikidata': 'Q136884'}),
+    ]),
+    'qataban': ('Qataban', 'Qataban', [
+        ('Qataban', 'qataban', 'Qataban', '#b07a6a', {'en': 'Qataban', 'wikidata': 'Q748595'}),
+    ]),
+    'norra-yan': ('Norra Yan', 'Northern Yan', [
+        ('Northern Yan', 'norra-yan', 'Norra Yan', '#7a7ab0', {'en': 'Northern Yan', 'wikidata': 'Q2006864', 'years': (410, 436)}),
+    ]),
+    'vastra-yan': ('Västra Yan', 'Western Yan', [
+        ('Western Yan', 'vastra-yan', 'Västra Yan', '#a06a8a', {'en': 'Western Yan', 'wikidata': 'Q1149230'}),
+    ]),
+    'kommagene': ('Kommagene', 'Commagene', [
+        ('Kingdom of Commagene', 'kommagene', 'Kommagene', '#6a6aa0', {'en': 'Commagene', 'wikidata': 'Q332137', 'years': (-62, 72)}),
+    ]),
+    'kolchis': ('Kolchis', 'Colchis', [
+        ('Colchis', 'kolchis', 'Kolchis', '#4a9a8a', {'en': 'Colchis', 'wikidata': 'Q183150'}),
+    ]),
+    'illyriska-kungariket': ('Illyriska kungariket', 'Illyrian kingdom', [
+        ('Illyrian Kingdom', 'illyriska-kungariket', 'Illyriska kungariket', '#8a5a7a', {'en': 'Illyrian kingdom', 'wikidata': 'Q16084290'}),
+    ]),
     # Omgång 15 (#1331): de svagaste nivåerna 3400–1600 f.Kr. (Sumer, Induskulturen, Hyksos, Egyptens mellanperiod, Sjölandsdynastin).
     # Cliopatrias Wikidata-id för Sumerian City-States (Q2345840) är en historieartikel, så id:t är Wikipedias post för Sumer.
     'sumer': ('Sumer', 'Sumer', [
@@ -2946,6 +2994,54 @@ GROUPS = {
     ]),
     'hertigdomet-bretagne': ('Hertigdömet Bretagne', 'Duchy of Brittany', [
         ('Duchy of Brittany', 'hertigdomet-bretagne', 'Hertigdömet Bretagne', '#4a7a9a', {'en': 'Duchy of Brittany', 'wikidata': 'Q71747'}),
+    ]),
+    # Medeltidens luckor, steg 3 omgång 6 (#645, 2026-12-04): de kandidater som väntade i omgång 5. Lägsta provåret 500–1500 (vart
+    # 25:e år) var 1375, där Cliopatria delar Gyllene horden i White Horde och Blue Horde 1363–1384 (Golden Horde saknas de åren).
+    # Cliopatrias Wikidata-id är staten eller dynastin för alla nio (Special:EntityData 2026-12-04). Klippning vid källornas slutår
+    # med years, som i omgång 5: Sind-Samma Dynasty 1524 (engelska Wikipedia 1351–1524, Wikidata 1335–1520, Cliopatria till 1525),
+    # Nicaean Empire 1261 (Wikidata och engelska Wikipedia 1204–1261, Cliopatria till 1278), Hanthawaddy Kingdom 1539 (källorna:
+    # Nedre Burma 1287–1539 och 1550–1552; Cliopatria ritar en mindre rest 1540–1546), Kingdom of the Suebi 585 (källorna 409–585,
+    # Cliopatria till 586) och Blue Horde 1384 (engelska Wikipedia: Toqtamysh enade horderna 1380, Wikidata till 1395; Cliopatria
+    # ritar Golden Horde över samma land från 1385 och en rest på Krim 1402–1449). Kingdom of Sicily: skip tar bort 1279–1284, en
+    # fläck på cirka 550 km² i södra Grekland. White Horde och Blue Horde väntade förut för att de överlappar Gyllene horden i
+    # regionen ryssland-sibirien; med Blue Horde klippt vid 1384 överlappar de inte Golden Horde i Cliopatria, och de förenklas för
+    # sig (inte i SHARED_REGIONS). Färgnamnen är omstridda i historieskrivningen (rutan Om kartan). Svenska namn: Kungariket
+    # Sicilien och Kejsardömet Nicaea är Wikidatas och svenska Wikipedias, Svebiska riket svenska Wikipedias titel (Wikidata
+    # "Suebiernas kungarike"); Sammadynastin, Karamaniderna, Kungariket Hanthawaddy, Lan Na, Vita horden och Blå horden saknar svensk
+    # etikett och artikel och är bildade som Khaldjidynastin, Kartiderna, Kungariket Ava och Gyllene horden (docs/ordlista-oversattning.md
+    # 9.15). Väntar: Kingdom of Galicia (Q303421). Engelska Wikipedia ger ett eget kungarike 910 (Ordoño II, som 914 också fick León)
+    # och 1065–1072 (García II), vilket passar Cliopatrias 911–921 och 1066–1071, och kröningen 1111; men Cliopatrias 1034–1039 saknar
+    # stöd i källorna, och Wikidata räknar riket 910–1833 som en statsunion (historikerns granskning). Okontrollerad lucka: Emirate of
+    # Sicily (Cliopatria 850–1093; id:t Q118780154 är inte öppnat). Fälls som förut: Qara Qoyunlu och Jalayirid Sultanate (lydriken i
+    # INFLUENCE_NAMES).
+    'sammadynastin': ('Sammadynastin', 'Samma dynasty', [
+        ('Sind-Samma Dynasty', 'sammadynastin', 'Sammadynastin', '#9a7a5a', {'en': 'Samma dynasty', 'wikidata': 'Q27260', 'years': (1344, 1524)}),
+    ]),
+    'kungariket-sicilien': ('Kungariket Sicilien', 'Kingdom of Sicily', [
+        ('Kingdom of Sicily', 'kungariket-sicilien', 'Kungariket Sicilien', '#a05a4a', {'en': 'Kingdom of Sicily', 'wikidata': 'Q188586',
+                                                                                       'skip': [(1279, 1284)]}),
+    ]),
+    'karamaniderna': ('Karamaniderna', 'Karamanids', [
+        ('Beylik of Karaman', 'karamaniderna', 'Karamaniderna', '#7a8a5a', {'en': 'Karamanids', 'wikidata': 'Q1469100'}),
+    ]),
+    'kejsardomet-nicaea': ('Kejsardömet Nicaea', 'Empire of Nicaea', [
+        ('Nicaean Empire', 'kejsardomet-nicaea', 'Kejsardömet Nicaea', '#8a5aa0', {'en': 'Empire of Nicaea', 'wikidata': 'Q181254', 'years': (1206, 1261)}),
+    ]),
+    'kungariket-hanthawaddy': ('Kungariket Hanthawaddy', 'Hanthawaddy Kingdom', [
+        ('Hanthawaddy Kingdom', 'kungariket-hanthawaddy', 'Kungariket Hanthawaddy', '#5a9a7a',
+         {'en': 'Hanthawaddy Kingdom', 'wikidata': 'Q1572529', 'years': (1294, 1539)}),
+    ]),
+    'lan-na': ('Lan Na', 'Lan Na', [
+        (['Lan Na Kingdom', 'Lan Na'], 'lan-na', 'Lan Na', '#a0904a', {'en': 'Lan Na', 'wikidata': 'Q1059707'}),
+    ]),
+    'vita-horden': ('Vita horden', 'White Horde', [
+        ('White Horde', 'vita-horden', 'Vita horden', '#b0a080', {'en': 'White Horde', 'wikidata': 'Q2553863'}),
+    ]),
+    'bla-horden': ('Blå horden', 'Blue Horde', [
+        ('Blue Horde', 'bla-horden', 'Blå horden', '#5a7aa0', {'en': 'Blue Horde', 'wikidata': 'Q644979', 'years': (1363, 1384)}),
+    ]),
+    'svebiska-riket': ('Svebiska riket', 'Kingdom of the Suebi', [
+        ('Kingdom of the Suebi', 'svebiska-riket', 'Svebiska riket', '#6a8aa0', {'en': 'Kingdom of the Suebi', 'wikidata': 'Q1048918', 'years': (414, 585)}),
     ]),
 }
 
@@ -4278,6 +4374,7 @@ MAKE_VALID.add('staten-zhao')  # två perioder blir ogiltiga vid avrundningen ti
 MAKE_VALID.add('norra-qidynastin')  # 555–560: en inre ring med för få punkter efter avrundningen till 0,1 grad (medeltiden omgång 3, #645)
 MAKE_VALID.add('trettionde-dynastin')  # självskärande ring vid Syrtenbukten efter förenklingen (antiken omgång 5, #646)
 MAKE_VALID.add('maukharidynastin')  # 555–611: en spets utan yta vid 88,2° Ö 22,1° N efter förenklingen gör polygonen ogiltig (medeltiden omgång 4, #645)
+MAKE_VALID.add('kungariket-sicilien')  # 1139–1278: självskärande ring vid Messinasundet efter förenklingen (geografens granskning, medeltiden omgång 6, #645)
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
 # små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,
 # öst, nord) klipps havet bort efter förenklingen: allt som ligger längre än KUST_MARGINAL grader från land i Natural Earth 1:10m
