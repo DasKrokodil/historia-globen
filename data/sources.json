@@ -6670,6 +6670,22 @@
     {"id": "wp-kyiv-polytechnic-institute", "title": "Igor Sikorsky Kyiv Polytechnic Institute – Wikipedia", "url": "https://en.wikipedia.org/wiki/Igor_Sikorsky_Kyiv_Polytechnic_Institute", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wp-askania-nova", "title": "Askania-Nova – Wikipedia", "url": "https://en.wikipedia.org/wiki/Askania-Nova", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wp-kyiv-metro", "title": "Kyiv Metro – Wikipedia", "url": "https://en.wikipedia.org/wiki/Kyiv_Metro", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
-    {"id": "wp-eurovision-song-contest-2005", "title": "Eurovision Song Contest 2005 – Wikipedia", "url": "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2005", "license": "CC BY-SA 4.0", "checked": "2026-12-05"}
+    {"id": "wp-eurovision-song-contest-2005", "title": "Eurovision Song Contest 2005 – Wikipedia", "url": "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2005", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-kingdom-of-the-burgundians", "title": "Kingdom of the Burgundians (Q13590051) – Wikidata", "url": "https://www.wikidata.org/wiki/Q13590051", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wp-kingdom-of-the-burgundians", "title": "Kingdom of the Burgundians – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Kingdom_of_the_Burgundians", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-western-chu", "title": "Western Chu (Q13414776) – Wikidata", "url": "https://www.wikidata.org/wiki/Q13414776", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wp-eighteen-kingdoms", "title": "Eighteen Kingdoms – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Eighteen_Kingdoms", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-avanti", "title": "Avanti (Q4827705) – Wikidata", "url": "https://www.wikidata.org/wiki/Q4827705", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wp-avanti", "title": "Avanti (region) – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Avanti_(region)", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-matsya", "title": "Matsya (Q2665398) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2665398", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wp-matsya", "title": "Matsya (tribe) – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Matsya_(tribe)", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-minoan-civilization", "title": "Minoan civilization (Q134178) – Wikidata", "url": "https://www.wikidata.org/wiki/Q134178", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wp-minoan-civilization", "title": "Minoan civilization – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Minoan_civilization", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-worms", "title": "Worms (Q3852) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q3852", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-geneve", "title": "Genève (Q71) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q71", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-lyon", "title": "Lyon (Q456) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q456", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-xuzhou", "title": "Xuzhou (Q57719) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q57719", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-ujjain", "title": "Ujjain (Q200119) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q200119", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-viratnagar", "title": "Viratnagar (Q2544533) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q2544533", "license": "CC0", "checked": "2026-12-05"}
   ]
 }
