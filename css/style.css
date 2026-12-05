@@ -1583,7 +1583,7 @@ html.calm .year-tip { animation: none; }
 }
 .flat-zbtn {
   display: grid; place-items: center;
-  width: 40px; height: 40px; padding: 0;
+  width: 44px; height: 44px; padding: 0; /* 44 px också på dator (#2781; var 40) */
   font: 500 20px/1 var(--f-body);
   color: var(--parchment);
   background: color-mix(in srgb, var(--night-2) 92%, transparent);
@@ -1592,7 +1592,7 @@ html.calm .year-tip { animation: none; }
   cursor: pointer;
 }
 .flat-zbtn:hover { border-color: var(--brass); color: var(--brass); }
-.flat-poster { width: auto; min-width: 40px; padding: 0 10px; font-size: 13px; }
+.flat-poster { width: auto; min-width: 44px; padding: 0 10px; font-size: 13px; }
 @media (max-width: 760px) { .flat-zbtn { width: 44px; height: 44px; } }
 /* Zoomknapparna täcks aldrig av faktarutan (#1660). På dator ligger kortet vid högerkanten och kan vara högre än avståndet till
    knapparna, så så länge det är öppet flyttas knapparna till vänster om det: kortets yttre bredd + 12 px luft. Bredden på
