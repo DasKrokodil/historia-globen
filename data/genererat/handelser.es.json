@@ -1043,6 +1043,7 @@
 "kinkaku-ji-i-kyoto":{"place":{"es":"Kioto, Japón"},"title":{"es":"Kinkaku-ji en Kioto"},"note":{"title":{"es":"Sobre el año"}}},
 "bibi-khanym-moskeen-i-samarkand":{"place":{"es":"Samarcanda, Uzbekistán"},"title":{"es":"La mezquita de Bibi Janum en Samarcanda"}},
 "forbjudna-staden-1420":{"place":{"es":"Pekín, China"},"title":{"es":"La Ciudad Prohibida de Pekín"},"note":{"title":{"es":"Sobre el año"}}},
+"djinguereber-moskeen-i-timbuktu":{"place":{"es":"Tombuctú, Malí"},"title":{"es":"La mezquita de Djinguereber en Tombuctú"},"note":{"title":{"es":"Sobre el año"}}},
 "jokkmokks-marknad-1605":{"place":{"es":"Jokkmokk, Suecia"},"title":{"es":"Comienza el mercado de invierno de Jokkmokk"},"note":{"title":{"es":"Sobre el año"}}},
 "nasafjall-silvergruva-1635":{"place":{"es":"Nasafjäll, municipio de Arjeplog, Suecia"},"title":{"es":"La mina de plata de Nasafjäll está en funcionamiento"},"note":{"title":{"es":"Solo un artículo"}}},
 "boras-far-stadsprivilegier":{"place":{"es":"Borås, Västergötland, Suecia"},"title":{"es":"Borås recibe privilegios de ciudad"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -1285,6 +1286,7 @@
 "slottet-i-njasvizj":{"place":{"es":"Njasviž"},"title":{"es":"El castillo de Nesvizh"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "ostroh-akademin":{"place":{"es":"Ostroh, Ucrania"},"title":{"es":"Se funda la escuela de Ostroh"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "universitetet-i-lviv":{"place":{"es":"Leópolis, Ucrania"},"title":{"es":"Se funda la Universidad de Leópolis"},"note":{"title":{"es":"Las fuentes difieren"}}},
+"castle-of-good-hope-byggstart":{"place":{"es":"Ciudad del Cabo, Sudáfrica"},"title":{"es":"Comienza la construcción del Castillo de Buena Esperanza"},"note":{"title":{"es":"Sobre el año"}}},
 "grundlagen-i-cadiz":{"place":{"es":"Cádiz, España"},"title":{"es":"La Constitución de Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"es":"Lima"},"title":{"es":"Se proclama la independencia del Perú"}},
 "forsta-opiumkriget":{"place":{"es":"La costa de China desde el río de las Perlas hasta el Yangtze (comenzó en Kowloon, en el actual Hong Kong)"},"title":{"es":"La primera guerra del Opio"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -1543,6 +1545,9 @@
 "kyivs-polytekniska-institut":{"place":{"es":"Kyiv, Ucrania"},"title":{"es":"Se funda el Instituto Politécnico de Kyiv"}},
 "forsta-wimbledon-1877":{"place":{"es":"Wimbledon, Londres"},"title":{"es":"El primer Campeonato de Wimbledon"},"note":{"title":{"es":"Sobre el lugar"}}},
 "boston-marathon-grundas":{"place":{"es":"Boston, EE. UU."},"title":{"es":"Se funda el Maratón de Boston"},"note":{"title":{"es":"Sobre el año"}}},
+"fourah-bay-college-grundas":{"place":{"es":"Freetown, Sierra Leona"},"title":{"es":"Se funda el Fourah Bay College"}},
+"kasubi-palatset-byggs":{"place":{"es":"Kasubi, Kampala, Uganda"},"title":{"es":"Muteesa I construye el palacio en la colina de Kasubi"}},
+"johannesburg-och-guldrushen-1886":{"place":{"es":"Johannesburgo, Sudáfrica"},"title":{"es":"La fiebre del oro del Witwatersrand y Johannesburgo"},"note":{"title":{"es":"Sobre el año"}}},
 "white-australia-politiken":{"place":{"es":"Toda Australia (legislación de inmigración)"},"title":{"es":"La política de la Australia Blanca: ley de 1901, desmantelada hacia 1973"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "kvinnor-far-rostratt-1902":{"place":{"es":"Toda Australia (ley federal)"},"title":{"es":"Las australianas logran el voto, pero los aborígenes quedan excluidos"}},
 "kiruna-grundas-1900":{"place":{"es":"Kiruna, Suecia"},"title":{"es":"Se funda Kiruna"},"note":{"title":{"es":"Sobre la fecha"}}},
@@ -2173,5 +2178,7 @@
 "nationalparken-belavezjskaja-pusjtja":{"place":{"es":"Belavežskaja Pušča"},"title":{"es":"Un parque nacional en Belavézhskaya Puscha"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "chagallmuseet-i-vitsebsk":{"place":{"es":"Vitsebsk"},"title":{"es":"Abre el Museo Chagall en Vítebsk"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "eurovision-i-kyiv-2005":{"place":{"es":"Kyiv, Ucrania"},"title":{"es":"El Festival de Eurovisión se celebra en Kyiv"}},
-"forsta-damfotbolls-vm-1991":{"place":{"es":"Cantón, China"},"title":{"es":"La primera Copa Mundial Femenina de Fútbol"},"note":{"title":{"es":"Sobre el lugar"}}}
+"forsta-damfotbolls-vm-1991":{"place":{"es":"Cantón, China"},"title":{"es":"La primera Copa Mundial Femenina de Fútbol"},"note":{"title":{"es":"Sobre el lugar"}}},
+"sahelanthropus-hittas-i-tchad":{"place":{"es":"Norte de Chad"},"title":{"es":"Se encuentra el cráneo Toumaï en Chad"},"note":{"title":{"es":"Sobre el lugar"}}},
+"homo-naledi-grottan":{"place":{"es":"Cueva Rising Star, Sudáfrica"},"title":{"es":"Se excavan fósiles de Homo naledi"},"note":{"title":{"es":"Sobre el lugar"}}}
 }}
