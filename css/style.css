@@ -3743,3 +3743,12 @@ span.theme-event:hover { background: none; outline: none; }
   .detail-card .detail-close:focus-visible, .help-card .panel-x:focus-visible { outline-offset: -7px; }
 }
 .panel-x::after { content: ""; position: absolute; inset: -7px; }
+
+/* Träffytor på dator (#2781): länkknapparna i Hjälp och i faktarutan/landkortet (Öppna För lärare, Lämna förslag, Vad betyder land, stat och rike?,
+   Kopiera källhänvisning, Rapportera faktafel) och raderna som fälls ut i Hjälp och landkortet får 44 px yta. Knapparna ser likadana ut:
+   ytan är osynlig, och raderna är 44 px höga (som i mobil, där samma regel redan gäller). */
+@media (min-width: 761px) {
+  .help-card .link-btn, .detail .link-btn { position: relative; }
+  .help-card .link-btn::after, .detail .link-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%); }
+  .help-card details > summary, .place-about > summary, .facts-section > summary, .detail-selection .theme-event-list > summary { min-height: 44px; padding-block: 13px; }
+}
