@@ -6810,6 +6810,26 @@
     {"id": "wp-solin-croatia", "title": "Solin – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Solin,_Croatia", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wp-qalat-bani-hammad", "title": "Qal’at Bani Hammad – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Qal%27at_Bani_Hammad", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wp-bejaia", "title": "Béjaïa – Wikipedia (platsens koordinater)", "url": "https://en.wikipedia.org/wiki/Bejaia", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
-    {"id": "wp-yashovarman", "title": "Yashovarman – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Yashovarman", "license": "CC BY-SA 4.0", "checked": "2026-12-05"}
+    {"id": "wp-yashovarman", "title": "Yashovarman – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Yashovarman", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-carantania", "title": "Carantania (Q501754) – Wikidata", "url": "https://www.wikidata.org/wiki/Q501754", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wp-carantania", "title": "Carantania – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Carantania", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-duchy-of-croatia", "title": "Duchy of Croatia (Q2576305) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2576305", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wp-duchy-of-croatia", "title": "Duchy of Croatia – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Duchy_of_Croatia", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-kingdom-of-vaspurakan", "title": "Kingdom of Vaspurakan (Q5228183) – Wikidata", "url": "https://www.wikidata.org/wiki/Q5228183", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wp-kingdom-of-vaspurakan", "title": "Kingdom of Vaspurakan – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Kingdom_of_Vaspurakan", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-taifa-of-toledo", "title": "Taifa of Toledo (Q13534654) – Wikidata", "url": "https://www.wikidata.org/wiki/Q13534654", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wp-taifa-of-toledo", "title": "Taifa of Toledo – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Taifa_of_Toledo", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-kediri-kingdom", "title": "Kediri (Q756895) – Wikidata", "url": "https://www.wikidata.org/wiki/Q756895", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wp-kediri-kingdom", "title": "Kediri kingdom – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Kediri_kingdom", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-jaunpur-sultanate", "title": "Jaunpur Sultanate (Q167134) – Wikidata", "url": "https://www.wikidata.org/wiki/Q167134", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wp-jaunpur-sultanate", "title": "Jaunpur Sultanate – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Jaunpur_Sultanate", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-lodi-dynasty", "title": "Lodi dynasty (Q11709) – Wikidata", "url": "https://www.wikidata.org/wiki/Q11709", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wp-lodi-dynasty", "title": "Lodi dynasty – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Lodi_dynasty", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-tahirid-sultanate", "title": "Tahirid Sultanate (Q2342941) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2342941", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wp-tahirid-sultanate", "title": "Tahirid Sultanate – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Tahirid_Sultanate", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-le-dynasty", "title": "Lê dynasty (Q10800789) – Wikidata", "url": "https://www.wikidata.org/wiki/Q10800789", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wp-le-dynasty", "title": "Lê dynasty – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Lê_dynasty", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-nin", "title": "Nin (Q396372) – Wikidata (platsens koordinater)", "url": "https://www.wikidata.org/wiki/Q396372", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-toledo", "title": "Toledo (Q5836) – Wikidata (platsens koordinater)", "url": "https://www.wikidata.org/wiki/Q5836", "license": "CC0", "checked": "2026-12-05"}
   ]
 }
