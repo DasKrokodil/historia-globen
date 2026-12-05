@@ -242,6 +242,38 @@ def citat_problems(doc, src_ids, event_ids):
             found.append(f'{where}: ett tillskrivet citat kan inte ha two-sources')
     return found
 
+
+# Stat utan känd gräns (#2930, capitalPoint): fält som hör till en stat med gräns, ett försvunnet land eller ett område
+CAPITAL_POINT_FORBIDDEN = ('file', 'vanished', 'areaKind', 'symbol', 'flags', 'capitals', 'modernState', 'polityFacts',
+                           'lineage', 'labelAt', 'uncertainBorder', 'homeland', 'influence')
+
+
+def capital_point_problems(g):
+    """Det som schemat inte kan uttrycka för en grupp med capitalPoint (#2930), som text. Tom lista när gruppen är rätt."""
+    cp = g.get('capitalPoint')
+    if cp is None:
+        return []
+    where = f"data/empires/index.json ({g.get('id')})"
+    if not isinstance(cp, dict):
+        return [f'{where}: capitalPoint ska vara ett objekt']
+    found = [f'{where}: en stat utan känd gräns (capitalPoint) får inte ha {f} (#2930)' for f in CAPITAL_POINT_FORBIDDEN if f in g]
+    if g.get('polities'):
+        found.append(f'{where}: en stat utan känd gräns (capitalPoint) har ingen gräns, så polities ska vara tom (#2930)')
+    if not g.get('facts'):
+        found.append(f'{where}: en stat utan känd gräns (capitalPoint) måste ha en faktaruta (facts), förslaget 4a (#2930)')
+    founded, dissolved = cp.get('founded'), cp.get('dissolved')
+    if isinstance(founded, int) and isinstance(dissolved, int):
+        if founded > dissolved:
+            found.append(f'{where}: capitalPoint.founded ({founded}) är efter dissolved ({dissolved})')
+        if g.get('from') != founded or g.get('to') != dissolved:
+            found.append(f"{where}: from/to ({g.get('from')}–{g.get('to')}) ska vara capitalPoint.founded/dissolved ({founded}–{dissolved})")
+    coords = (cp.get('point') or {}).get('coordinates')
+    if isinstance(coords, list) and len(coords) == 2 and all(isinstance(c, (int, float)) for c in coords):
+        if not (-180 <= coords[0] <= 180 and -90 <= coords[1] <= 90):
+            found.append(f'{where}: capitalPoint.point ska vara [longitud, latitud], är {coords}')
+    return found
+
+
 def load_schema(name):
     path = ROOT / 'schemas' / name
     try:
@@ -333,9 +365,12 @@ empires = load('data/empires/index.json') if (DIST / 'data/empires/index.json').
 group_ids = {g.get('id') for g in (empires or {}).get('groups', [])}
 for g in (empires or {}).get('groups', []):
     v = g.get('vanished') or {}
-    # Ett försvunnet land utan gräns i Cliopatria har ingen fil, bara en punkt (#72)
-    if 'file' in g or not v.get('point'):
+    # Ett försvunnet land utan gräns i Cliopatria har ingen fil, bara en punkt (#72), och en stat utan känd gräns bara en
+    # romb på huvudstaden (#2930, capitalPoint)
+    if 'file' in g or not (v.get('point') or 'capitalPoint' in g):
         exists(g.get('file', ''), f"data/empires/index.json ({g.get('id')})")
+    for problem in capital_point_problems(g):
+        err(problem)
     # Föregångare och efterträdare som är riken pekar på en grupp som finns (#72)
     ln = g.get('lineage') or {}  # släktband för ett rike som finns kvar (#1116)
     for x in v.get('predecessors', []) + v.get('successors', []) + ln.get('predecessors', []) + ln.get('successors', []):
@@ -352,6 +387,7 @@ for g in (empires or {}).get('groups', []):
         if any((pf or {}).get('symbol') for pf in (g.get('polityFacts') or {}).values()):
             err(f'{where}: ett område med areaKind får inte ha symbol i polityFacts (punkt 5)')
 area_groups = {g.get('id') for g in (empires or {}).get('groups', []) if g.get('areaKind')}
+capital_point_groups = {g.get('id') for g in (empires or {}).get('groups', []) if 'capitalPoint' in g}  # #2930
 
 # Vägar och resor (#38): filerna i index.json finns och går att läsa (JSON-syntaxen kontrolleras i steg 3)
 routes = []
@@ -600,6 +636,8 @@ for g in (empires or {}).get('groups', []):
     fa, v = g.get('facts') or {}, g.get('vanished') or {}
     v = {**v, 'sources': v.get('sources', []) + (g.get('lineage') or {}).get('sources', [])}  # släktband (#1116)
     caps = [s for c in g.get('capitals', []) for s in c.get('sources', [])]  # huvudstäder (#474)
+    if isinstance(g.get('capitalPoint'), dict):
+        caps += g['capitalPoint'].get('sources', [])  # stat utan känd gräns (#2930)
     for s in fa.get('sources', []) + [s for m in fa.get('milestones', []) for s in m.get('sources', [])] + v.get('sources', []) + caps:
         if s not in src_ids:
             err(f"data/empires/index.json ({g.get('id')}): källan {s} finns inte i sources.json")
@@ -1246,6 +1284,8 @@ for e in events['events']:
             err(f"data/events.json ({e['id']}): riket {g} finns inte i data/empires/index.json")
         elif g in area_groups:
             err(f"data/events.json ({e['id']}): {g} är ett område som inte är en stat (areaKind, #1300), och ett krig får inte peka på det")
+        elif g in capital_point_groups:
+            err(f"data/events.json ({e['id']}): {g} är en stat utan känd gräns (capitalPoint, #2930), och krig kopplas inte till dem i piloten")
 
 # 10. Byggda händelsefiler och uppdelade filer (#337, #394): samma innehåll som tools/dela_data.py skriver
 # ur redigeringsfilerna i repot (data/handelser/ publiceras inte, så de läses från ROOT, inte från dist/)

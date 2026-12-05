@@ -5264,13 +5264,18 @@ def main():
             continue
         tol, merge, min_area = OVERRIDES.get(gid, (TOL, MERGE, MIN_AREA))
         if not members:
-            # Ett land utan gräns i Cliopatria (#72): bara en post i index.json, med källornas årtal och en punkt
+            # Ett land utan gräns i Cliopatria (#72): bara en post i index.json, med källornas årtal och en punkt.
+            # En stat utan känd gräns (#2930) likadant, med capitalPoint (behålls som handskrivet fält, KEEP) i stället för vanished
             v = vanished.get(gid)
-            if not v or 'point' not in v:
-                print(f'{gid}: saknar vanished.point i index.json, hoppas över')
+            cp = groups_old.get(gid, {}).get('capitalPoint')
+            if (not v or 'point' not in v) and not (cp and 'point' in cp):
+                print(f'{gid}: saknar vanished.point eller capitalPoint.point i index.json, hoppas över')
                 continue
+            v = v if v and 'point' in v else cp
             index.append({'id': gid, 'name': {'sv': sv, 'en': en}, 'color': gopts[0]['color'],
-                          'from': v['founded'], 'to': v['dissolved'], 'polities': [], 'vanished': v})
+                          'from': v['founded'], 'to': v['dissolved'], 'polities': []})
+            if gid in vanished:
+                index[-1]['vanished'] = vanished[gid]
             index[-1].update(kept.get(gid, {}))
             index[-1] = order_like(index[-1], groups_old.get(gid))
             print(f'{gid}: ingen gräns, punkt {v["point"]["coordinates"]}')

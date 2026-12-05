@@ -237,6 +237,18 @@ Typorden för `areaKind` (`area.kind.<värde>` i `data/ui/`). De ersätter ordet
 | `culture` | kulturområde | culture area | Kulturraum | área cultural | aire culturelle |
 | kortets rubrik (`facts.kind.area`) | Område som inte var en stat | Area that was not a state | Gebiet, das kein Staat war | Zona que no era un Estado | Zone qui n’était pas un État |
 
+### 9.1a Stat utan känd gräns (#2930)
+
+En historisk stat som bara visas som en romb på huvudstaden (`capitalPoint` i `data/empires/index.json`). Ordet säger att staten fanns men att gränsen är okänd; det är inte samma sak som ett område som inte var en stat (9.1). *Estado* och *État* med versal, som i 9.1. Granskas av `sprak-*` före release.
+
+| Svenska | Engelska | Tyska | Spanska | Franska | I `data/ui/` |
+|---|---|---|---|---|---|
+| stat utan känd gräns | state without a known border | Staat ohne bekannte Grenze | Estado sin frontera conocida | État sans frontière connue | `facts.kind.capitalPoint`, `legend.capitalPoint`, `marks.capitalPoint` |
+| Ingen känd gräns (fasta raden) | No known border | Keine bekannte Grenze | Sin frontera conocida | Aucune frontière connue | `facts.capitalPoint.noBorder` |
+| punkt på huvudstaden | point at the capital | Punkt auf der Hauptstadt | punto en la capital | point sur la capitale | `focus.capitalPoint`, `legend.capitalPoint` |
+| årtal och huvudstad | years and capital | Jahreszahlen und Hauptstadt | fechas y capital (statusraden), años y capital (Om källorna, som `sources.successors`) | dates et capitale | `review.subject.Årtal och huvudstad`, `sources.capitalPoint` |
+| Staten (statusraden) | State | Staat | Estado | État | `review.subject.Staten` |
+
 ### 9.2 Kina 1915–1929 (#1507)
 
 Namnen i rutan Om kartan för `kina` och delen `kejsardomet-kina`. Ordningen följer texten.

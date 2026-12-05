@@ -626,6 +626,28 @@ Rikets nyckelår är också rikets berättelse (#171): när man följer riket i 
 
 `areaKind` (valfritt, #1300) på gruppen märker ett område som inte är en stat: `city-states` (stadsstäder, till exempel Mayan City-States) eller `culture` (kulturområde, till exempel Indus Valley Civilization). Saknas fältet är gruppen ett rike, som förut. Ett sådant område ritas med svag fyllning och ett eget mönster (små ringar i rutnät), under alla riken, och får ingen medalj, flagga eller huvudstad. Teckenförklaringen listar det i en egen lista med mönsterruta och typord, faktarutan och kortet säger typordet och aldrig "rike", och sökningen och Fokus behåller fokustypen `empire` (`empire:<id>`), så att länkar gäller. Valideraren kräver en faktaruta (`facts`) och stoppar `symbol`, `flags`, `capitals`, `modernState` och symboler i `polityFacts`, och ett krig får inte peka på gruppen i `empires`. `tools/riken_bevara.py` behåller fältet (`KEEP`), och `tools/dela_data.py` för det vidare till `data/genererat/riken.json`. Namnet är `areaKind` och inte `kind`, eftersom `kind` redan används för flaggornas sort: [docs/beslut/2026-11-16-areakind-1300.md](beslut/2026-11-16-areakind-1300.md). I steg (a) finns ingen sådan grupp i datan än; piloten (Maya och Sumer) är steg (b).
 
+**Stat utan känd gräns (`capitalPoint`, #2930).** En historisk stat som ingen öppen källa vi använder har någon gräns för (oftast för att den saknas i Cliopatria) kan stå i rikeslagret som en grupp **utan** `file`, med `polities: []` och fältet `capitalPoint`. Kartan visar då en romb på huvudstaden de år staten fanns enligt källorna, aldrig en yta. Utformningen är förslaget A2 i [docs/granskningar/2026-12-05-punkt-for-historisk-stat.md](granskningar/2026-12-05-punkt-for-historisk-stat.md), godkänt av DasKrokodil i #2918; beslutet står i [docs/beslut/2026-12-05-capitalpoint-2930.md](beslut/2026-12-05-capitalpoint-2930.md).
+
+```json
+"capitalPoint": {
+  "wikidata": "Q…",
+  "point": { "type": "Point", "coordinates": [lon, lat] },
+  "capital": { "name": { "sv": "…", "en": "…" }, "wikidata": "Q…" },
+  "founded": 957, "dissolved": 1513, "edtf": "0957/1513", "precision": 9,
+  "note": { "sv": "Källorna skiljer sig …" },
+  "sources": ["wd-…"], "review": "source-checked"
+}
+```
+
+- `point` är huvudstadens koordinat (GeoJSON `[longitud, latitud]`), till exempel P625 på den ort som statens P36 (huvudstad) pekar på i Wikidata. `capital` är obligatoriskt: en stat utan huvudstad i källan tas inte med (DasKrokodil 2026-12-05, fråga 3 i förslaget).
+- `founded` och `dissolved` är statens årtal enligt källorna (astronomiska år; lägg till 1 före vår tideräkning vid import från Wikidata). Gruppens `from`/`to` är samma år, så att laddning, tidsspann och Fokus fungerar som för andra grupper. Romben tänds och släcks på de exakta åren, utan mjuk övergång, och följer `s.areaYear` (slutåret i ett tidsintervall).
+- `edtf` och `precision` (Wikidatas skala) visar osäkerheten: `~` i `edtf` ger "cirka", och `precision` 7 (århundrade) visar årtalen som århundraden ("1200-talet"). Inget "cirka" läggs till som källan inte har.
+- `note` säger öppet var källorna skiljer sig. `sources` och `review` gäller årtalen och huvudstaden, som har en egen status i faktarutan.
+- Gruppen har alltid en faktaruta (`facts`). Faktarutan har den fasta raden "Ingen känd gräns. Punkten visar huvudstaden enligt källorna, inte hur stor staten var." (`facts.capitalPoint.noBorder`), märket "Stat utan känd gräns", årtalen, huvudstaden och `note`.
+- Visning: romben (statens färg, mörk kontur, pergamentprick i mitten) syns på alla zoomnivåer och tas i layouten före alla namn; namnet står bredvid från zoomnivån Världsdel när det finns plats. På globen är romben en klickbar 3D-markör med en osynlig knapp (`js/layers/empiremarks.js`, `kind: 'state'`), i Platt karta träffas den inom 12 px med mus och 22 px med finger. Teckenförklaringen har en egen lista med romben, och Fokus listar staten under Riken med "punkt på huvudstaden" och årtalen. Logiken som inte behöver three.js står i `js/capital-point.js`.
+- Inte tillåtet (valideraren stoppar det): `file`, `vanished`, `areaKind`, `symbol`, `flags`, `capitals`, `modernState`, `polityFacts`, `lineage`, `labelAt`, `uncertainBorder`, `homeland`, `influence`, delar i `polities`, och krig som pekar på gruppen i `empires`.
+- `tools/riken_bevara.py` behåller fältet (`KEEP`), och `tools/riken.py` skapar posten ur en grupp utan delar i `GROUPS` (som Neutrala Moresnet) när `index.json` har `capitalPoint` för den. `tools/dela_data.py` för fältet vidare till `data/genererat/riken.json`.
+
 ```json
 "flags": [{ "file": "france-royal-white", "from": 1815, "to": 1829,
   "sources": ["wp-flag-of-france"], "review": "source-checked" }]

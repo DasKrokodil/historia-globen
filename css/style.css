@@ -2377,6 +2377,11 @@ details.used-by summary:hover { color: var(--parchment); }
 .religion-facts.lineage { padding: 2px 10px 8px; border: 1px solid color-mix(in srgb, var(--card-accent) 45%, transparent); border-radius: 6px; }
 .religion-facts.lineage dd .link-btn { font-size: inherit; }
 .lineage-note { margin: 4px 0 8px; font-size: 12.5px; line-height: 1.4; color: var(--card-dim); }
+/* Stat utan känd gräns (#2930, capitalPoint): den fasta raden "Ingen känd gräns" står alltid synlig överst, med en romb före */
+.capital-point-noborder { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0 10px; padding: 6px 10px; border-left: 3px solid var(--card-accent);
+  font-size: 13px; line-height: 1.45; }
+.capital-point-noborder::before { content: ""; flex: none; width: 9px; height: 9px; margin-top: 4px; transform: rotate(45deg);
+  background: var(--state, var(--card-accent)); border: 1px solid var(--night); }
 .detail .war-list li .link-btn[data-year] { font-family: var(--f-mono); }
 .info-btn { min-width: 24px; min-height: 24px; margin-left: auto; padding: 2px 8px; border: 1px solid var(--control-line); border-radius: 999px; background: none; color: var(--brass); font: 500 11px/1.4 var(--f-mono); cursor: pointer; }
 .info-btn:hover { background: var(--night-3); }
@@ -2736,6 +2741,10 @@ details.used-by summary:hover { color: var(--parchment); }
 /* Område som inte är en stat (#1300): samma ringmönster som på kartan, i rikets färg (--area), i stället för stjärnan */
 .empire-legend .el-area { width: 16px; height: 16px; flex: none; border: 1px solid var(--area, var(--brass)); border-radius: 3px;
   background: radial-gradient(circle, transparent 1.6px, var(--area, var(--brass)) 1.7px, var(--area, var(--brass)) 2.4px, transparent 2.5px) 0 0 / 8px 8px; }
+/* Stat utan känd gräns (#2930): romben i statens färg (--state), som på kartan, i stället för stjärnan */
+.empire-legend .el-state { width: 16px; height: 16px; flex: none; display: grid; place-items: center; }
+.empire-legend .el-state::before { content: ""; width: 10px; height: 10px; transform: rotate(45deg); background: var(--state, var(--brass));
+  border: 1px solid var(--night); }
 .empire-legend .el-note { display: block; }
 @media (max-width: 760px) {
   .empire-legend .el-close { top: 0; min-width: 36px; min-height: 36px; }

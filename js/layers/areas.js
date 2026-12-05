@@ -17,6 +17,7 @@ import { Z } from './registry.js';
 import { ZOOM_LEVELS } from '../ui/zoomlevels.js';
 import { ui } from '../i18n.js';
 import { spanOf } from '../layer-coverage.js';
+import { isCapitalPointGroup, activeCapitalPoints, capitalPointSpan, STATE_R } from '../capital-point.js';
 
 /**
  * Lagrets post i registret (#338): på som standard. I fokusläget syns riket man följer även om lagret är av, bara
@@ -28,6 +29,7 @@ export function entry({ globe, data, labelsEl, refreshSoon, showEmpireFacts }) {
   const layer = new AreasLayer();
   layer.setPoints(data.empireGroups); // försvunna länder utan gräns, som en punkt (#72)
   layer.setCapitals(data.empireGroups); // huvudstäder med årsspann (#474), syns när man följer ett rike
+  layer.setStatePoints(data.empireGroups); // stater utan känd gräns, som en romb på huvudstaden (#2930)
   // Flagga som gäller året i empires/index.json går före rikets symbol. Saknas belagd flagga används symbolen,
   // även för ett rike i gruppen med egen faktaruta (Bysantinska riket).
   const empireById = new Map(data.empireGroups.map(g => [g.id, g]));
@@ -168,6 +170,13 @@ export class AreasLayer {
       // På label-punkten, eller strax bredvid om den platsen var upptagen (_layout)
       if (d?.medal) out.push({ key: polity.id, ...d.medal, polity, area: period.areaKm2 ?? 0, lon: d.px / 2048 * 360 - 180, lat: 90 - d.py / 1024 * 180 });
     }
+    // Stater utan känd gräns (#2930): en klickbar romb på huvudstaden. Den går före medaljerna när två markörer möts på skärmen
+    // (area: Infinity), eftersom den inte kan flyttas och staten inte syns på något annat sätt
+    for (const { g } of this._lay.states ?? []) {
+      const [lon, lat] = g.capitalPoint.point.coordinates;
+      out.push({ key: 'cp:' + g.id, kind: 'state', symbol: '', color: g.color, name: t(g.name), span: capitalPointSpan(g.capitalPoint),
+        group: g.id, polity: null, own: false, area: Infinity, lon, lat });
+    }
     return out;
   }
 
@@ -219,6 +228,15 @@ export class AreasLayer {
       const x = X(period.label[0]), y = Y(period.label[1]);
       take(sq(x, y, DOT * 1.6));
       return { polity, x, y };
+    });
+    // Stater utan känd gräns (#2930, capitalPoint): romben står alltid på huvudstaden och tas före alla namn, så att den aldrig
+    // döljs av ett rikesnamn eller flyttas bort från staden. Namnet kommer efter rikenas namn (nedan), när det finns plats
+    const RH = STATE_R * sc;
+    const states = (this.activeStates ?? []).map(g => {
+      const [lon, lat] = g.capitalPoint.point.coordinates;
+      const x = X(lon), y = Y(lat);
+      take({ x0: x - RH / kx, x1: x + RH / kx, y0: y - RH, y1: y + RH });
+      return { g, x, y, r: RH, named: false, left: false };
     });
     // label: null (#1189): ingen medalj och inget namn de åren, bara området
     // Riken får namnplats före områden som inte är en stat (#1300)
@@ -324,6 +342,15 @@ export class AreasLayer {
       if (nb) take(nb);
       map.set('sp:' + polity.id, { x, y, r: DOT, named: !!nb, left: nb === left });
     }
+    // Staternas namn (#2930) som de små staternas: till höger om romben, annars till vänster, från zoomnivån Världsdel och när
+    // det finns plats (alltid i Fokus). Utzoomat syns bara romben
+    for (const st of states) {
+      const w = mw(t(st.g.name), font), g = st.r * 1.6 / kx;
+      const right = { x0: st.x + g, x1: st.x + g + w, y0: st.y - size * 0.55, y1: st.y + size * 0.55 };
+      const left = { x0: st.x - g - w, x1: st.x - g, y0: right.y0, y1: right.y1 };
+      const nb = [right, left].filter(b => b.x0 >= 0 && b.x1 <= 2048).find(b => keep || (v.level >= 1 && free(b)));
+      if (nb) { take(nb); st.named = true; st.left = nb === left; }
+    }
     // Huvudstäder (#474, #616): fyrkanten står alltid på stadens plats, och namnet står till höger om den. Ligger en
     // händelsemarkör, en etikett eller ett rikesnamn där flyttas namnet till vänster, ovanför eller under. Är alla
     // sidor upptagna står det till höger som förut. Markörerna (view.markers) är alla händelser som syns, med sin
@@ -347,7 +374,7 @@ export class AreasLayer {
       take(sq(x, y, cr)); take(side.b);
       return { name, sq: [x, y], ...side };
     });
-    this._lay = { key, map, placed, caps, sc };
+    this._lay = { key, map, placed, caps, sc, states };
     return map;
   }
 
@@ -362,6 +389,12 @@ export class AreasLayer {
     this.points = groups.filter(g => g.vanished?.point);
   }
 
+  /** Stater utan känd gräns (#2930): grupper utan fil med capitalPoint. De ritas som en romb på huvudstaden under de år staten
+   *  fanns enligt källorna (capitalPoint.founded–dissolved). */
+  setStatePoints(groups) {
+    this.statePoints = groups.filter(isCapitalPointGroup);
+  }
+
   /** Huvudstäder (#474): capitals i varje grupp i empires/index.json, med årsspann (from/to, annars gruppens).
    *  De visas bara när man följer ett rike i Fokus (onlyGroup), så att kartan inte blir plottrig. */
   setCapitals(groups) {
@@ -372,6 +405,7 @@ export class AreasLayer {
   legendItems(groups) {
     const activeIds = new Set(this.active.map(({ polity }) => polity.group));
     for (const group of this.activePoints ?? []) activeIds.add(group.id);
+    for (const group of this.activeStates ?? []) activeIds.add(group.id); // stater utan känd gräns (#2930)
     return groups.filter(group => activeIds.has(group.id)).map(group => ({
       group,
       // Moderlandet är uttryckligt i den aktiva kartperioden (#74), inte en historisk gissning.
@@ -385,11 +419,14 @@ export class AreasLayer {
     const prev = this.active;
     this.active = [];
     this.activePoints = [];
+    this.activeStates = [];
     this.influence = [];
     this._rev++;
     if (!this.enabled) { this.transition.track(prev, this.active, year, false); return this.active; }
     this.activePoints = (this.points ?? []).filter(g => (!this.onlyGroup || g.id === this.onlyGroup)
       && isVisibleReview(g.vanished.review) && year >= g.vanished.founded && year <= g.vanished.dissolved);
+    // Stater utan känd gräns (#2930): de exakta åren founded–dissolved, utan mjuk övergång (det finns ingen gräns som ändras)
+    this.activeStates = activeCapitalPoints(this.statePoints, year, this.onlyGroup);
     for (const polity of this.polities) {
       if (!isVisibleReview(polity.review)) continue;
       if (this.onlyGroup && polity.group !== this.onlyGroup) continue; // fokusläge för ett rike
@@ -572,8 +609,33 @@ export class AreasLayer {
       write(t(polity.name), d.x + (d.left ? -1 : 1) * d.r * 2.4 * ky / k, d.y);
       ctx.textAlign = 'center';
     }
+    // Stater utan känd gräns (#2930): en romb i statens färg med mörk kontur och en pergamentprick i mitten, på huvudstaden.
+    // Formen skiljer den från de små staternas punkt (#722), ringen för försvunna länder (#72), huvudstadens fyrkant (#474) och
+    // moderlandets stjärna (#74), inte bara färgen. Ingen ring eller yta runt den, som skulle läsas som statens storlek
+    for (const st of this._lay?.states ?? []) {
+      const alpha = !this.highlight || st.g.id === this.highlight ? 1 : 0.25;
+      ctx.globalAlpha = alpha;
+      rhombus(ctx, st.x * k, st.y * ky, st.r * ky, st.g.color, sc * ky);
+      if (!st.named) continue;
+      ctx.globalAlpha = this.labelAlpha * alpha;
+      ctx.textAlign = st.left ? 'right' : 'left';
+      write(t(st.g.name), st.x + (st.left ? -1 : 1) * st.r * 1.6 * ky / k, st.y);
+      ctx.textAlign = 'center';
+    }
     ctx.restore();
   }
+}
+
+/** Romben för en stat utan känd gräns (#2930): fylld i statens färg, mörk kontur och en liten pergamentprick i mitten. */
+function rhombus(ctx, x, y, r, color, lw) {
+  ctx.beginPath();
+  ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y); ctx.closePath();
+  ctx.fillStyle = color; ctx.fill();
+  ctx.lineJoin = 'miter';
+  ctx.lineWidth = 2.2 * lw; ctx.strokeStyle = 'rgba(16,22,30,0.9)'; ctx.stroke();
+  ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.arc(x, y, r * 0.26, 0, Math.PI * 2);
+  ctx.fillStyle = '#f6e7c4'; ctx.fill();
 }
 
 const box = (x, y, w, h) => ({ x0: x - w / 2, x1: x + w / 2, y0: y - h * 0.55, y1: y + h * 0.55 });

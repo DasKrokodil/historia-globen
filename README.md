@@ -84,6 +84,7 @@ js/layers/places.js   lager: konturen av platsen man följer i Fokus (#579) och 
 js/layers/spread.js   lager: människans spridning, antagna områden och vågor i förhistorien (#1094)
 js/layers/moments.js  lager: ögonblick, en ring som spelas på kartan vid en händelse när man trycker Spela ögonblick (#2605)
 js/area-kind.js      områden som inte är en stat (stadsstäder och kulturer, `areaKind` på en grupp i data/empires/index.json): typordet som visas i stället för "rike" (#1300)
+js/capital-point.js  stater utan känd gräns (`capitalPoint` på en grupp i data/empires/index.json): vilka romber som syns ett år, träffytan och årtalen som text, delas med testerna (#2930)
 js/area-lookup.js    punkt mot rike med marginal: vilket rike eller religionsområde en punkt ligger i, annars det närmaste inom 0,05 grader (#1524), delas med testerna
 js/place-geo.js       vilka händelser som ligger inom en plats gräns, platsen under en punkt vid tryck och gränsrutan för inramning i Platt vy, delas med testerna (#579, #1161)
 js/region-frame.js    regionvyns ramning: vilka platser som får den (högst 15 grader på marken i Platt vy sedan #2700, 15–60 grader på globen), den fria ytan och när den ryms (MIN_FREE, texten på knappen i platskortet, #1692), skalan med cos(mittbredden) och globflygets ram, delas med testerna (#1641, #1644)

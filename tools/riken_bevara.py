@@ -7,7 +7,8 @@ på fälten som i den befintliga filen, så att en ombyggnad utan andra ändring
 """
 
 # Fält i index.json som skrivs för hand och behålls, i den här ordningen när gruppen är ny
-KEEP = ('areaKind', 'facts', 'lineage', 'symbol', 'polityFacts', 'capitals', 'labelAt', 'flags', 'modernState')  # areaKind: #1300, lineage: #1116
+KEEP = ('areaKind', 'facts', 'lineage', 'symbol', 'polityFacts', 'capitals', 'labelAt', 'flags', 'modernState',
+        'capitalPoint')  # areaKind: #1300, lineage: #1116, capitalPoint: stat utan känd gräns (#2930)
 
 
 def keep_langs(name, old):

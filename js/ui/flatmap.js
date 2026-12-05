@@ -286,6 +286,9 @@ export class FlatMap {
   /** Skärmpixlar per bildpixel i öst–väst: samma som scale utom i regionvyn (#1641). */
   get sx() { return this.scale * this.kx; }
 
+  /** Grader per skärmpixel ({ lon, lat }), för träffytor som räknas i skärmpixlar, till exempel stater utan känd gräns (#2930). */
+  degPerPx() { return { lon: 360 / (IMG_W * this.sx), lat: 180 / (IMG_H * this.scale) }; }
+
   /** Markörens storlek på skärmen i Platt vy (px), som när den ritas (#616: huvudstädernas namn viker för den). */
   markerPx(u) { return medalSize(u, u.baseScale * WORLD * this.scale).px; }
 
