@@ -218,5 +218,6 @@
 "forsta-asiatiska-spelen-1951":{"summary":{"sv":"De första asiatiska spelen hölls i New Delhi 4–11 mars."},"note":{"kind":"place","title":{"sv":"Om platsen"},"text":{"sv":"Posten för spelen har ingen koordinat. Punkten är New Delhis koordinat i Wikidata (Q987), värdstaden enligt posten."}},"sources":["wd-q29267","wd-q987"]},
 "forsta-paralympiska-spelen-1960":{"summary":{"sv":"Paralympiska sommarspelen 1960 hölls i Rom 18–25 september."},"note":{"kind":"place","title":{"sv":"Om platsen"},"text":{"sv":"Posten för spelen har ingen koordinat. Punkten är Roms koordinat i Wikidata (Q220), värdstaden enligt posten."}},"sources":["wd-q570431","wd-q220"]},
 "sharpevillemassakern":{"summary":{"sv":"Den 21 mars 1960 sköt polisen i Sharpeville."},"sources":["wd-q518753"]},
-"rivoniarattegangen":{"summary":{"sv":"Rättegången i Pretoria, som slutade med att Nelson Mandela dömdes till fängelse, pågick från 9 oktober 1963 till 12 juni 1964."},"sources":["wd-q1639868"]}
+"rivoniarattegangen":{"summary":{"sv":"Rättegången i Pretoria, som slutade med att Nelson Mandela dömdes till fängelse, pågick från 9 oktober 1963 till 12 juni 1964."},"sources":["wd-q1639868"]},
+"panamerikanska-spelen-1951":{"summary":{"sv":"De panamerikanska spelen 1951 hölls 25 februari–9 mars."},"note":{"kind":"place","title":{"sv":"Om platsen"},"text":{"sv":"Posten för spelen har ingen koordinat och anger flera arenor. Punkten är Buenos Aires koordinat i Wikidata (Q1486), den första platsen i listan."}},"sources":["wd-q1203233","wd-q1486"]}
 }}

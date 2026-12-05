@@ -2149,6 +2149,7 @@
 "forsta-vinter-os-1924":{"place":{"en":"Chamonix, France"},"title":{"en":"The first Winter Olympics"}},
 "forsta-tour-de-france-1903":{"place":{"en":"France"},"title":{"en":"The first Tour de France"},"note":{"title":{"en":"About the place"}}},
 "sydafrikanska-unionen-bildas":{"place":{"en":"South Africa"},"title":{"en":"The Union of South Africa is formed"},"note":{"title":{"en":"About the place"}}},
+"brittiska-imperiespelen-1930":{"place":{"en":"Hamilton, Canada"},"title":{"en":"The 1930 British Empire Games"},"note":{"title":{"en":"About the place"}}},
 "kvinnor-rostar-1946":{"place":{"en":"All of Japan (a nationwide Diet election)"},"title":{"en":"Japanese women vote for the first time"},"note":{"title":{"en":"The sources differ"}}},
 "japans-konstitution-1947":{"place":{"en":"All of Japan (the constitution applies to the whole country)"},"title":{"en":"Japan's new constitution takes effect"}},
 "snowy-mountains-scheme-bors":{"place":{"en":"Adaminaby, New South Wales (works in the Snowy Mountains)"},"title":{"en":"The Snowy Mountains Scheme gets under way"},"note":{"title":{"en":"The sources differ"}}},
@@ -2367,6 +2368,7 @@
 "forsta-paralympiska-spelen-1960":{"place":{"en":"Rome, Italy"},"title":{"en":"The Summer Paralympics in Rome"},"note":{"title":{"en":"About the place"}}},
 "sharpevillemassakern":{"place":{"en":"Sharpeville, South Africa"},"title":{"en":"The Sharpeville massacre"}},
 "rivoniarattegangen":{"place":{"en":"Pretoria, South Africa"},"title":{"en":"The Rivonia Trial of Mandela"}},
+"panamerikanska-spelen-1951":{"place":{"en":"Buenos Aires, Argentina"},"title":{"en":"The first Pan American Games"},"note":{"title":{"en":"About the place"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"en":"Cusco and Machu Picchu, Cusco region"},"title":{"en":"Cusco and Machu Picchu become World Heritage Sites"}},
 "uluru-aterlamnas-1985":{"place":{"en":"Uluru–Kata Tjuta, Northern Territory"},"title":{"en":"Uluru is handed back to the Anangu"},"note":{"title":{"en":"The sources differ"}}},
 "glasnost-i-sovjetunionen":{"place":{"en":"Soviet Union (Moscow)"},"title":{"en":"Glasnost: the Soviet Union becomes more open"},"note":{"title":{"en":"History use in the Soviet Union"}}},
@@ -2612,5 +2614,9 @@
 "eurovision-i-kyiv-2005":{"place":{"en":"Kyiv, Ukraine"},"title":{"en":"The Eurovision Song Contest is held in Kyiv"}},
 "forsta-damfotbolls-vm-1991":{"place":{"en":"Guangzhou, China"},"title":{"en":"The first FIFA Women’s World Cup"},"note":{"title":{"en":"About the place"}}},
 "sahelanthropus-hittas-i-tchad":{"place":{"en":"Northern Chad"},"title":{"en":"The Toumaï skull is found in Chad"},"note":{"title":{"en":"About the place"}}},
-"homo-naledi-grottan":{"place":{"en":"Rising Star Cave, South Africa"},"title":{"en":"Fossils of Homo naledi are excavated"},"note":{"title":{"en":"About the place"}}}
+"homo-naledi-grottan":{"place":{"en":"Rising Star Cave, South Africa"},"title":{"en":"Fossils of Homo naledi are excavated"},"note":{"title":{"en":"About the place"}}},
+"olympiska-spelen-i-moskva-1980":{"place":{"en":"Moscow, Russia"},"title":{"en":"The Summer Olympics in Moscow"}},
+"olympiska-spelen-i-seoul-1988":{"place":{"en":"Seoul, South Korea"},"title":{"en":"The Summer Olympics in Seoul"},"note":{"title":{"en":"About the place"}}},
+"olympiska-spelen-i-barcelona-1992":{"place":{"en":"Barcelona, Spain"},"title":{"en":"The Summer Olympics in Barcelona"}},
+"olympiska-spelen-i-peking-2008":{"place":{"en":"Beijing, China"},"title":{"en":"The Summer Olympics in Beijing"},"note":{"title":{"en":"About the place"}}}
 }}
