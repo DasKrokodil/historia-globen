@@ -2421,6 +2421,57 @@ GROUPS = {
     'sodra-liang': ('Södra Liang', 'Southern Liang', [
         ('Southern Liang', 'sodra-liang', 'Södra Liang', '#7a9a5a', {'en': 'Southern Liang', 'wikidata': 'Q1330290'}),
     ]),
+    # Antiken omgång 7 (#646, 2026-12-05): de största kvarvarande luckorna 1500 f.Kr.–500 (otäckt yta × år, vart 5:e år) där
+    # Wikidata-id:t är staten eller kungariket och huvudstaden ligger i eller nära Cliopatrias yta. Cliopatrias id för Thracian
+    # Kingdom (Q104815700) är en förgreningssida, så id:t här är Wikidatas post för det sapaeiska kungariket (Q104834466, engelska
+    # Wikipedia "Sapaean kingdom"); ytan har till stor del samma form som Odrysiska riket (till 338 f.Kr.), når inte Egeiska
+    # havet och omfattar inte huvudstaden Bizye (cirka 64 km utanför), vilket står i rutan Om kartan. Svenska namn: Tarumanagara
+    # och Kosala är Wikidatas svenska etiketter; Kungariket Sophene, Thrakiska kungariket, Rugiland, Staten Teng, Surasena och
+    # Panchala saknar svensk etikett och artikel och är egna avledningar (ordlistan 9.18). Klippta med years till källornas år,
+    # som Galliska imperiet: Kungariket Sophene till 94 f.Kr. (Wikidata; engelska Wikipedia cirka 95 f.Kr.; Cliopatria till
+    # 88 f.Kr. och igen 63 f.Kr.–113, då Sophenes ställning enligt Wikipedia är omdebatterad), Thrakiska kungariket till
+    # 57 f.Kr.–46 (Wikipedias kungalista börjar med Cotys I 57 f.Kr., och Claudius gjorde Thrakien till provins 46; Cliopatria
+    # 87 f.Kr.–50) och Rugiland till 487 (Wikidata och Wikipedia; Cliopatria till 489). Sophenes label lägger namnet mitt i ytan
+    # i alla perioder. Tarumanagara behåller Cliopatrias 367–673: Wikidata och Wikipedias faktaruta anger 669, men Wikipedias
+    # text omkring 686, och 673 ligger mellan dem; ytan från 534 är större än Wikipedias västra Java (rutan Om kartan). Fälls eller väntar: Kingdom of Soissons (Q1247508; engelska Wikipedia: rikets
+    # utbredning och längd omstridda, och Cliopatria ritar 476–479 Dalmatien som en del av riket), Zhongshan (rätt id Q197913, men
+    # Cliopatrias yta ligger cirka 160 km från huvudstaden Lingshou), Cai (Q1025803; 124 km från Shangcai), Chen (Q1069690; 69 km
+    # från Wanqiu), Cao (Cliopatrias id är Cao Cao; staten Q284964 ligger 41 km från Taoqiu), Zhu/Zou (Q227007; 41–63 km från
+    # Zou) och Xu (Q2650109; Wikipedia: Xu erövrades 512 f.Kr. och låg i norra Jiangsu och Anhui, Cliopatria har en yta vid Tengzhou
+    # till 285 f.Kr.), mahajanapadas med huvudstaden långt utanför ytan (Gandhara 110 km från Taxila, Vatsa 41 km från Kausambi,
+    # Anga 40 km från Champapuri), Kuru (Wikidata 1200–900 f.Kr., Cliopatria 600–405 f.Kr.), Great Yuan/Dayuan (Cliopatrias id är
+    # Yuandynastin; Q1179260 är både folk och land, utan årtal i Wikidata och Wikipedia), Neo-Hittite states (Q770281, flera stater
+    # som en yta, som Grekiska stadsstater: kräver ett beslut), Philistia och Kingdom of Judah (inte prövade, nära den omdebatterade
+    # frågan om Kingdom of Israel), Judea (region; Hasmoneiska dynastin och Herodianska kungadömet delar Cliopatrias poster),
+    # Galatia, Paphlagonia, Cyrenaica och Kingdom of Gordyene (Wikidata: regioner), Kingdom of Alamannia (Wikidata: både område,
+    # rike och hertigdöme 300–911), Teotihuacan (id:t är en arkeologisk plats) samt tidigare bortval (Adiabene, Palmyrene Empire,
+    # Mahameghavahana, Âu Lạc, goterna, Gojoseon och Korea).
+    'kungariket-sophene': ('Kungariket Sophene', 'Kingdom of Sophene', [
+        ('Kingdom of Sophene', 'kungariket-sophene', 'Kungariket Sophene', '#8a6a5a', {'en': 'Kingdom of Sophene', 'wikidata': 'Q2626105',
+                                                                                     'years': (-255, -93), 'label': (39.7, 39.0)}),
+    ]),
+    'thrakiska-kungariket': ('Thrakiska kungariket', 'Thracian kingdom', [
+        ('Thracian Kingdom', 'thrakiska-kungariket', 'Thrakiska kungariket', '#9a5a7a', {'en': 'Thracian kingdom', 'wikidata': 'Q104834466',
+                                                                                         'years': (-56, 46)}),
+    ]),
+    'tarumanagara': ('Tarumanagara', 'Tarumanagara', [
+        ('Tarumanagara', 'tarumanagara', 'Tarumanagara', '#4a8a7a', {'en': 'Tarumanagara', 'wikidata': 'Q2247225'}),
+    ]),
+    'rugiland': ('Rugiland', 'Rugiland', [
+        ('Rugiland', 'rugiland', 'Rugiland', '#6a7a9a', {'en': 'Rugiland', 'wikidata': 'Q872644', 'years': (455, 487)}),
+    ]),
+    'staten-teng': ('Staten Teng', 'Teng (state)', [
+        ('Teng', 'staten-teng', 'Staten Teng', '#9a8a5a', {'en': 'Teng (state)', 'wikidata': 'Q1356151'}),
+    ]),
+    'kosala': ('Kosala', 'Kosala', [
+        ('Janapada of Kosala', 'kosala', 'Kosala', '#7aa06a', {'en': 'Kosala', 'wikidata': 'Q756854'}),
+    ]),
+    'surasena': ('Surasena', 'Surasena', [
+        ('Janapada of Surasena', 'surasena', 'Surasena', '#a0606a', {'en': 'Surasena', 'wikidata': 'Q1330149'}),
+    ]),
+    'panchala': ('Panchala', 'Panchala', [
+        ('Janapada of Pañcāla', 'panchala', 'Panchala', '#5a7aa0', {'en': 'Panchala', 'wikidata': 'Q558603'}),
+    ]),
     # Antiken omgång 5 (#646): de största luckorna före 500 räknade år för år (otäckt yta × år), eftersom provåren var 100:e år i
     # tools/tackning_riken.py hoppar över korta riken som Wang Mangs interregnum (Cliopatria 6–29) och Shu Han (224–262).
     # Cliopatrias Wikidata-id är staten eller dynastin för alla tolv (Special:EntityData 2026-12-04). Svenska namn är svenska
