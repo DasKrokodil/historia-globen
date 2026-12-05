@@ -6661,6 +6661,15 @@
     {"id": "wp-national-library-of-belarus", "title": "National Library of Belarus – Wikipedia", "url": "https://en.wikipedia.org/wiki/National_Library_of_Belarus", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wp-minsk-metro", "title": "Minsk Metro – Wikipedia", "url": "https://en.wikipedia.org/wiki/Minsk_Metro", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wp-belovezhskaya-pushcha-national-park", "title": "Belovezhskaya Pushcha National Park – Wikipedia", "url": "https://en.wikipedia.org/wiki/Belovezhskaya_Pushcha_National_Park", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
-    {"id": "wp-marc-chagall-museum", "title": "Marc Chagall Museum – Wikipedia", "url": "https://en.wikipedia.org/wiki/Marc_Chagall_Museum", "license": "CC BY-SA 4.0", "checked": "2026-12-05"}
+    {"id": "wp-marc-chagall-museum", "title": "Marc Chagall Museum – Wikipedia", "url": "https://en.wikipedia.org/wiki/Marc_Chagall_Museum", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-saint-sophia-cathedral-kyiv", "title": "Saint Sophia Cathedral, Kyiv – Wikipedia", "url": "https://en.wikipedia.org/wiki/Saint_Sophia_Cathedral,_Kyiv", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-kyiv-pechersk-lavra", "title": "Kyiv Pechersk Lavra – Wikipedia", "url": "https://en.wikipedia.org/wiki/Kyiv_Pechersk_Lavra", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-ostroh-academy", "title": "Ostroh Academy – Wikipedia", "url": "https://en.wikipedia.org/wiki/Ostroh_Academy", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-university-of-lviv", "title": "University of Lviv – Wikipedia", "url": "https://en.wikipedia.org/wiki/University_of_Lviv", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-karazin-kharkiv-national-university", "title": "V. N. Karazin Kharkiv National University – Wikipedia", "url": "https://en.wikipedia.org/wiki/V._N._Karazin_Kharkiv_National_University", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-kyiv-polytechnic-institute", "title": "Igor Sikorsky Kyiv Polytechnic Institute – Wikipedia", "url": "https://en.wikipedia.org/wiki/Igor_Sikorsky_Kyiv_Polytechnic_Institute", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-askania-nova", "title": "Askania-Nova – Wikipedia", "url": "https://en.wikipedia.org/wiki/Askania-Nova", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-kyiv-metro", "title": "Kyiv Metro – Wikipedia", "url": "https://en.wikipedia.org/wiki/Kyiv_Metro", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-eurovision-song-contest-2005", "title": "Eurovision Song Contest 2005 – Wikipedia", "url": "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2005", "license": "CC BY-SA 4.0", "checked": "2026-12-05"}
   ]
 }
