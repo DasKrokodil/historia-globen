@@ -2995,6 +2995,54 @@ GROUPS = {
     'hertigdomet-bretagne': ('Hertigdömet Bretagne', 'Duchy of Brittany', [
         ('Duchy of Brittany', 'hertigdomet-bretagne', 'Hertigdömet Bretagne', '#4a7a9a', {'en': 'Duchy of Brittany', 'wikidata': 'Q71747'}),
     ]),
+    # Medeltidens luckor, steg 3 omgång 6 (#645, 2026-12-04): de kandidater som väntade i omgång 5. Lägsta provåret 500–1500 (vart
+    # 25:e år) var 1375, där Cliopatria delar Gyllene horden i White Horde och Blue Horde 1363–1384 (Golden Horde saknas de åren).
+    # Cliopatrias Wikidata-id är staten eller dynastin för alla nio (Special:EntityData 2026-12-04). Klippning vid källornas slutår
+    # med years, som i omgång 5: Sind-Samma Dynasty 1524 (engelska Wikipedia 1351–1524, Wikidata 1335–1520, Cliopatria till 1525),
+    # Nicaean Empire 1261 (Wikidata och engelska Wikipedia 1204–1261, Cliopatria till 1278), Hanthawaddy Kingdom 1539 (källorna:
+    # Nedre Burma 1287–1539 och 1550–1552; Cliopatria ritar en mindre rest 1540–1546), Kingdom of the Suebi 585 (källorna 409–585,
+    # Cliopatria till 586) och Blue Horde 1384 (engelska Wikipedia: Toqtamysh enade horderna 1380, Wikidata till 1395; Cliopatria
+    # ritar Golden Horde över samma land från 1385 och en rest på Krim 1402–1449). Kingdom of Sicily: skip tar bort 1279–1284, en
+    # fläck på cirka 550 km² i södra Grekland. White Horde och Blue Horde väntade förut för att de överlappar Gyllene horden i
+    # regionen ryssland-sibirien; med Blue Horde klippt vid 1384 överlappar de inte Golden Horde i Cliopatria, och de förenklas för
+    # sig (inte i SHARED_REGIONS). Färgnamnen är omstridda i historieskrivningen (rutan Om kartan). Svenska namn: Kungariket
+    # Sicilien och Kejsardömet Nicaea är Wikidatas och svenska Wikipedias, Svebiska riket svenska Wikipedias titel (Wikidata
+    # "Suebiernas kungarike"); Sammadynastin, Karamaniderna, Kungariket Hanthawaddy, Lan Na, Vita horden och Blå horden saknar svensk
+    # etikett och artikel och är bildade som Khaldjidynastin, Kartiderna, Kungariket Ava och Gyllene horden (docs/ordlista-oversattning.md
+    # 9.15). Väntar: Kingdom of Galicia (Q303421). Engelska Wikipedia ger ett eget kungarike 910 (Ordoño II, som 914 också fick León)
+    # och 1065–1072 (García II), vilket passar Cliopatrias 911–921 och 1066–1071, och kröningen 1111; men Cliopatrias 1034–1039 saknar
+    # stöd i källorna, och Wikidata räknar riket 910–1833 som en statsunion (historikerns granskning). Okontrollerad lucka: Emirate of
+    # Sicily (Cliopatria 850–1093; id:t Q118780154 är inte öppnat). Fälls som förut: Qara Qoyunlu och Jalayirid Sultanate (lydriken i
+    # INFLUENCE_NAMES).
+    'sammadynastin': ('Sammadynastin', 'Samma dynasty', [
+        ('Sind-Samma Dynasty', 'sammadynastin', 'Sammadynastin', '#9a7a5a', {'en': 'Samma dynasty', 'wikidata': 'Q27260', 'years': (1344, 1524)}),
+    ]),
+    'kungariket-sicilien': ('Kungariket Sicilien', 'Kingdom of Sicily', [
+        ('Kingdom of Sicily', 'kungariket-sicilien', 'Kungariket Sicilien', '#a05a4a', {'en': 'Kingdom of Sicily', 'wikidata': 'Q188586',
+                                                                                       'skip': [(1279, 1284)]}),
+    ]),
+    'karamaniderna': ('Karamaniderna', 'Karamanids', [
+        ('Beylik of Karaman', 'karamaniderna', 'Karamaniderna', '#7a8a5a', {'en': 'Karamanids', 'wikidata': 'Q1469100'}),
+    ]),
+    'kejsardomet-nicaea': ('Kejsardömet Nicaea', 'Empire of Nicaea', [
+        ('Nicaean Empire', 'kejsardomet-nicaea', 'Kejsardömet Nicaea', '#8a5aa0', {'en': 'Empire of Nicaea', 'wikidata': 'Q181254', 'years': (1206, 1261)}),
+    ]),
+    'kungariket-hanthawaddy': ('Kungariket Hanthawaddy', 'Hanthawaddy Kingdom', [
+        ('Hanthawaddy Kingdom', 'kungariket-hanthawaddy', 'Kungariket Hanthawaddy', '#5a9a7a',
+         {'en': 'Hanthawaddy Kingdom', 'wikidata': 'Q1572529', 'years': (1294, 1539)}),
+    ]),
+    'lan-na': ('Lan Na', 'Lan Na', [
+        (['Lan Na Kingdom', 'Lan Na'], 'lan-na', 'Lan Na', '#a0904a', {'en': 'Lan Na', 'wikidata': 'Q1059707'}),
+    ]),
+    'vita-horden': ('Vita horden', 'White Horde', [
+        ('White Horde', 'vita-horden', 'Vita horden', '#b0a080', {'en': 'White Horde', 'wikidata': 'Q2553863'}),
+    ]),
+    'bla-horden': ('Blå horden', 'Blue Horde', [
+        ('Blue Horde', 'bla-horden', 'Blå horden', '#5a7aa0', {'en': 'Blue Horde', 'wikidata': 'Q644979', 'years': (1363, 1384)}),
+    ]),
+    'svebiska-riket': ('Svebiska riket', 'Kingdom of the Suebi', [
+        ('Kingdom of the Suebi', 'svebiska-riket', 'Svebiska riket', '#6a8aa0', {'en': 'Kingdom of the Suebi', 'wikidata': 'Q1048918', 'years': (414, 585)}),
+    ]),
 }
 
 # Huvudlandet i utspridda välden (#74): moderlandet ritas med kraftigare kant och en stjärna och får
@@ -4326,6 +4374,7 @@ MAKE_VALID.add('staten-zhao')  # två perioder blir ogiltiga vid avrundningen ti
 MAKE_VALID.add('norra-qidynastin')  # 555–560: en inre ring med för få punkter efter avrundningen till 0,1 grad (medeltiden omgång 3, #645)
 MAKE_VALID.add('trettionde-dynastin')  # självskärande ring vid Syrtenbukten efter förenklingen (antiken omgång 5, #646)
 MAKE_VALID.add('maukharidynastin')  # 555–611: en spets utan yta vid 88,2° Ö 22,1° N efter förenklingen gör polygonen ogiltig (medeltiden omgång 4, #645)
+MAKE_VALID.add('kungariket-sicilien')  # 1139–1278: självskärande ring vid Messinasundet efter förenklingen (geografens granskning, medeltiden omgång 6, #645)
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
 # små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,
 # öst, nord) klipps havet bort efter förenklingen: allt som ligger längre än KUST_MARGINAL grader från land i Natural Earth 1:10m
