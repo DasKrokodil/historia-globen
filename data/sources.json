@@ -6626,6 +6626,7 @@
     {"id": "wd-ayodhya", "title": "Ayodhya (Q186040) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q186040", "license": "CC0", "checked": "2026-12-05"},
     {"id": "wd-mathura", "title": "Mathura (Q200311) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q200311", "license": "CC0", "checked": "2026-12-05"},
     {"id": "wd-ahichatra", "title": "Ahichatra (Q2827417) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q2827417", "license": "CC0", "checked": "2026-12-05"},
-    {"id": "wd-kampil", "title": "Kampil (Q2544221) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q2544221", "license": "CC0", "checked": "2026-12-05"}
+    {"id": "wd-kampil", "title": "Kampil (Q2544221) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q2544221", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-kannauj", "title": "Kannauj (Q614890) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q614890", "license": "CC0", "checked": "2026-12-05"}
   ]
 }
