@@ -55013,6 +55013,379 @@
    }
   },
   {
+   "id": "kungariket-sophene",
+   "name": {
+    "sv": "Kungariket Sophene",
+    "en": "Kingdom of Sophene",
+    "de": "Königreich Sophene",
+    "es": "Reino de Sofene",
+    "fr": "Royaume de Sophène"
+   },
+   "color": "#8a6a5a",
+   "from": -255,
+   "to": -93,
+   "file": "data/empires/kungariket-sophene.json",
+   "polities": [
+    {
+     "id": "kungariket-sophene",
+     "name": {
+      "sv": "Kungariket Sophene",
+      "en": "Kingdom of Sophene",
+      "de": "Königreich Sophene",
+      "es": "Reino de Sofene",
+      "fr": "Royaume de Sophène"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 256–94 f.Kr. med en yta på cirka 17 000 km² alla år. Ytuppgifterna kommer från Cliopatria; den förenklade ytan på kartan avviker med upp till cirka 13 procent. Wikidata anger 200-talet f.Kr. till 94 f.Kr. och engelska Wikipedia 200-talet f.Kr. till cirka 95 f.Kr., då Tigranes II den store av Armenien erövrade riket. Cliopatria har gränsen till 88 f.Kr. och igen 63 f.Kr.–113 e.Kr.; de åren visas inte. Enligt Wikipedia förlorade Tigranes Sophene omkring 69 f.Kr., och det är omdebatterat om Sophene efter 66 f.Kr. hörde till Armenien eller Kappadokien; omkring 54 e.Kr. insatte romarna Sohaemus av Emesa som kung. Huvudstaden Arsamosata ligger inom ytan, Karkathiokerta cirka 4–14 km utanför (Cliopatrias egen gräns 5–7 km). Den förenklade gränsen överlappar Seleukidriket 256–111 f.Kr. med upp till cirka 1 100 km² (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 256–94 BC with an area of about 17,000 km² every year. The area figures come from Cliopatria; the simplified area on the map differs from them by up to about 13 per cent. Wikidata gives the 3rd century BC to 94 BC and English Wikipedia the 3rd century BC to about 95 BC, when Tigranes II the Great of Armenia conquered the kingdom. Cliopatria has the border until 88 BC and again for 63 BC–AD 113; those years are not shown. According to Wikipedia, Tigranes lost Sophene around 69 BC, and it is debated whether Sophene belonged to Armenia or Cappadocia after 66 BC; around AD 54 the Romans installed Sohaemus of Emesa as king. The capital Arsamosata lies within the area, Carcathiocerta about 4–14 km outside it (Cliopatria’s own border 5–7 km). The simplified border overlaps the Seleucid Empire in 256–111 BC by up to about 1,100 km² (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 256–94 v. Chr. mit einer Fläche von etwa 17.000 km² in jedem Jahr. Die Flächenangaben stammen von Cliopatria; die vereinfachte Fläche auf der Karte weicht um bis zu etwa 13 Prozent davon ab. Wikidata nennt das 3. Jahrhundert v. Chr. bis 94 v. Chr. und die englische Wikipedia das 3. Jahrhundert v. Chr. bis etwa 95 v. Chr., als Tigranes II. der Große von Armenien das Reich eroberte. Cliopatria hat die Grenze bis 88 v. Chr. und erneut 63 v. Chr. bis 113 n. Chr.; diese Jahre werden nicht gezeigt. Laut Wikipedia verlor Tigranes Sophene um 69 v. Chr., und es ist umstritten, ob Sophene nach 66 v. Chr. zu Armenien oder zu Kappadokien gehörte; um 54 n. Chr. setzten die Römer Sohaemus von Emesa als König ein. Die Hauptstadt Arsamosata liegt innerhalb der Fläche, Karkathiokerta etwa 4–14 km außerhalb (die eigene Grenze von Cliopatria 5–7 km). Die vereinfachte Grenze überschneidet sich 256–111 v. Chr. mit dem Seleukidenreich um bis zu etwa 1.100 km² (die eigenen Grenzen von Cliopatria nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 256–94 a. C. con una superficie de unos 17 000 km² todos los años. Las cifras de superficie proceden de Cliopatria; la superficie simplificada del mapa difiere de ellas hasta en un 13 %. Wikidata indica del siglo III a. C. a 94 a. C. y la Wikipedia en inglés del siglo III a. C. a hacia 95 a. C., cuando Tigranes II el Grande de Armenia conquistó el reino. Cliopatria tiene la frontera hasta 88 a. C. y de nuevo en 63 a. C.–113 d. C.; esos años no se muestran. Según Wikipedia, Tigranes perdió Sofene hacia 69 a. C., y se debate si después de 66 a. C. Sofene perteneció a Armenia o a Capadocia; hacia 54 d. C. los romanos instalaron a Sohaemus de Emesa como rey. La capital, Arsamosata, queda dentro de la superficie, Carcathiocerta a unos 4–14 km fuera de ella (la frontera propia de Cliopatria, 5–7 km). La frontera simplificada se superpone con el Imperio seléucida en 256–111 a. C. en hasta unos 1100 km² (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 256–94 av. J.-C. avec une surface d’environ 17 000 km² chaque année. Les chiffres de surface proviennent de Cliopatria ; la surface simplifiée sur la carte s’en écarte d’au plus environ 13 pour cent. Wikidata indique du IIIe siècle av. J.-C. à 94 av. J.-C. et la Wikipédia anglophone du IIIe siècle av. J.-C. à environ 95 av. J.-C., lorsque Tigrane II le Grand d’Arménie conquit le royaume. Cliopatria a la frontière jusqu’en 88 av. J.-C. et de nouveau en 63 av. J.-C.–113 apr. J.-C. ; ces années ne sont pas montrées. Selon Wikipédia, Tigrane perdit la Sophène vers 69 av. J.-C., et il est débattu si la Sophène appartint après 66 av. J.-C. à l’Arménie ou à la Cappadoce ; vers 54 apr. J.-C., les Romains installèrent Sohaemus d’Émèse comme roi. La capitale, Arsamosata, se trouve dans la surface, Carcathiocerta à environ 4 à 14 km en dehors (la frontière propre de Cliopatria, 5 à 7 km). La frontière simplifiée chevauche l’Empire séleucide en 256–111 av. J.-C. sur jusqu’à environ 1 100 km² (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kingdom-of-sophene",
+     "wp-kingdom-of-sophene",
+     "wd-arsamosata",
+     "wd-carcathiocerta"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "thrakiska-kungariket",
+   "name": {
+    "sv": "Thrakiska kungariket",
+    "en": "Thracian kingdom",
+    "de": "Thrakisches Königreich",
+    "es": "Reino sapeo de Tracia",
+    "fr": "Royaume thrace"
+   },
+   "color": "#9a5a7a",
+   "from": -56,
+   "to": 46,
+   "file": "data/empires/thrakiska-kungariket.json",
+   "polities": [
+    {
+     "id": "thrakiska-kungariket",
+     "name": {
+      "sv": "Thrakiska kungariket",
+      "en": "Thracian kingdom",
+      "de": "Thrakisches Königreich",
+      "es": "Reino sapeo de Tracia",
+      "fr": "Royaume thrace"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket, också kallat det sapaeiska kungariket, 57 f.Kr.–46 e.Kr. med en yta mellan cirka 83 000 och 90 000 km² (störst från 27 f.Kr.). Ytuppgifterna kommer från Cliopatria; den förenklade ytan på kartan avviker med upp till cirka 2 procent. Engelska Wikipedia anger mitten av första århundradet f.Kr. till 46 e.Kr., då kejsar Claudius gjorde Thrakien till romersk provins, och dess kungalista börjar med Cotys I 57 f.Kr.; Wikidata anger inga årtal. Cliopatria har gränsen 87 f.Kr.–50 e.Kr.; åren 87–58 f.Kr. och 47–50 e.Kr. visas inte. Enligt Wikipedia var Thrakien politiskt splittrat i slutet av 100-talet och början av första århundradet f.Kr., och ställningen för flera föga kända thrakiska kungar är omstridd. Romarna gynnade först ett rike under en odrysisk-astaisk kungaätt, och efter slaget vid Actium 31 f.Kr. lade de hela riket under sapaeerna. Ytan har till stor del samma form som Odrysiska riket på kartan (till 338 f.Kr.). Den når inte Egeiska havet eller Marmarasjön, och huvudstaden Bizye (mätt vid dagens Vize) ligger cirka 63–80 km utanför ytan (Cliopatrias egen gräns cirka 64 km). Den förenklade gränsen överlappar Rom 42–28 f.Kr. med cirka 3 100 km² och Ptolemaiska riket 31 f.Kr. med cirka 2 600 km² (Cliopatrias egna gränser gör det inte), och Grekiska stadsstater vid Svarta havets kust med upp till cirka 470 km² (Cliopatrias egna gränser cirka 90 km² från 27 f.Kr.).",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom, also called the Sapaean kingdom, for 57 BC–AD 46 with an area between about 83,000 and 90,000 km² (largest from 27 BC). The area figures come from Cliopatria; the simplified area on the map differs from them by up to about 2 per cent. English Wikipedia gives the middle of the 1st century BC to AD 46, when Emperor Claudius made Thrace a Roman province, and its list of kings begins with Cotys I in 57 BC; Wikidata gives no dates. Cliopatria has the border for 87 BC–AD 50; the years 87–58 BC and AD 47–50 are not shown. According to Wikipedia, Thrace was politically fractured in the late 2nd and early 1st century BC, and the status of various little-known Thracian kings is disputed. The Romans initially favoured a kingdom under an Odrysian-Astaean royal family, and after the Battle of Actium in 31 BC they put the whole kingdom under the Sapaeans. The area largely has the same shape as the Odrysian Kingdom on the map (until 338 BC). It does not reach the Aegean Sea or the Sea of Marmara, and the capital Bizye (measured at present-day Vize) lies about 63–80 km outside the area (Cliopatria’s own border about 64 km). The simplified border overlaps Rome in 42–28 BC by about 3,100 km² and the Ptolemaic Kingdom in 31 BC by about 2,600 km² (Cliopatria’s own borders do not), and the Greek city-states on the Black Sea coast by up to about 470 km² (Cliopatria’s own borders about 90 km² from 27 BC).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich, auch sapäisches Königreich genannt, 57 v. Chr. bis 46 n. Chr. mit einer Fläche zwischen etwa 83.000 und 90.000 km² (am größten ab 27 v. Chr.). Die Flächenangaben stammen von Cliopatria; die vereinfachte Fläche auf der Karte weicht um bis zu etwa 2 Prozent davon ab. Die englische Wikipedia nennt die Mitte des 1. Jahrhunderts v. Chr. bis 46 n. Chr., als Kaiser Claudius Thrakien zur römischen Provinz machte, und ihre Königsliste beginnt mit Kotys I. 57 v. Chr.; Wikidata nennt keine Jahre. Cliopatria hat die Grenze 87 v. Chr. bis 50 n. Chr.; die Jahre 87–58 v. Chr. und 47–50 n. Chr. werden nicht gezeigt. Laut Wikipedia war Thrakien im späten 2. und frühen 1. Jahrhundert v. Chr. politisch zersplittert, und die Stellung mehrerer wenig bekannter thrakischer Könige ist umstritten. Die Römer begünstigten zunächst ein Reich unter einer odrysisch-astäischen Königsfamilie, und nach der Schlacht bei Actium 31 v. Chr. stellten sie das ganze Reich unter die Sapäer. Die Fläche hat weitgehend dieselbe Form wie das Odrysenreich auf der Karte (bis 338 v. Chr.). Sie reicht nicht bis an die Ägäis oder das Marmarameer, und die Hauptstadt Bizye (gemessen am heutigen Vize) liegt etwa 63–80 km außerhalb der Fläche (die eigene Grenze von Cliopatria etwa 64 km). Die vereinfachte Grenze überschneidet sich 42–28 v. Chr. mit Rom um etwa 3.100 km² und 31 v. Chr. mit dem Ptolemäischen Königreich um etwa 2.600 km² (die eigenen Grenzen von Cliopatria nicht), und mit den Griechischen Stadtstaaten an der Schwarzmeerküste um bis zu etwa 470 km² (die eigenen Grenzen von Cliopatria etwa 90 km² ab 27 v. Chr.).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino, también llamado reino sapeo, en 57 a. C.–46 d. C. con una superficie de entre unos 83 000 y 90 000 km² (la mayor desde 27 a. C.). Las cifras de superficie proceden de Cliopatria; la superficie simplificada del mapa difiere de ellas hasta en un 2 %. La Wikipedia en inglés indica de mediados del siglo I a. C. a 46 d. C., cuando el emperador Claudio convirtió Tracia en provincia romana, y su lista de reyes empieza con Cotis I en 57 a. C.; Wikidata no indica fechas. Cliopatria tiene la frontera en 87 a. C.–50 d. C.; los años 87–58 a. C. y 47–50 d. C. no se muestran. Según Wikipedia, Tracia estaba políticamente fragmentada a finales del siglo II y principios del siglo I a. C., y la posición de varios reyes tracios poco conocidos es discutida. Los romanos favorecieron primero un reino bajo una familia real odrisia-astea, y tras la batalla de Accio en 31 a. C. pusieron todo el reino bajo los sapeos. La superficie tiene en gran parte la misma forma que el Reino de los odrisios en el mapa (hasta 338 a. C.). No llega al mar Egeo ni al mar de Mármara, y la capital, Bizye (medida en la actual Vize), queda a unos 63–80 km fuera de la superficie (la frontera propia de Cliopatria, unos 64 km). La frontera simplificada se superpone con Roma en 42–28 a. C. en unos 3100 km² y con el Egipto tolemaico en 31 a. C. en unos 2600 km² (las fronteras propias de Cliopatria no), y con las Ciudades-estado griegas de la costa del mar Negro en hasta unos 470 km² (las fronteras propias de Cliopatria, unos 90 km² desde 27 a. C.).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume, aussi appelé royaume sapéen, en 57 av. J.-C.–46 apr. J.-C. avec une surface comprise entre environ 83 000 et 90 000 km² (la plus grande à partir de 27 av. J.-C.). Les chiffres de surface proviennent de Cliopatria ; la surface simplifiée sur la carte s’en écarte d’au plus environ 2 pour cent. La Wikipédia anglophone indique du milieu du Ier siècle av. J.-C. à 46 apr. J.-C., lorsque l’empereur Claude fit de la Thrace une province romaine, et sa liste des rois commence par Cotys Ier en 57 av. J.-C. ; Wikidata n’indique pas de dates. Cliopatria a la frontière en 87 av. J.-C.–50 apr. J.-C. ; les années 87–58 av. J.-C. et 47–50 apr. J.-C. ne sont pas montrées. Selon Wikipédia, la Thrace était politiquement morcelée à la fin du IIe et au début du Ier siècle av. J.-C., et la position de plusieurs rois thraces peu connus est débattue. Les Romains favorisèrent d’abord un royaume sous une famille royale odryse-astéenne, et après la bataille d’Actium en 31 av. J.-C. ils placèrent tout le royaume sous les Sapéens. La surface a en grande partie la même forme que le Royaume des Odryses sur la carte (jusqu’en 338 av. J.-C.). Elle n’atteint ni la mer Égée ni la mer de Marmara, et la capitale, Bizye (mesurée à l’actuelle Vize), se trouve à environ 63 à 80 km en dehors de la surface (la frontière propre de Cliopatria, environ 64 km). La frontière simplifiée chevauche Rome en 42–28 av. J.-C. sur environ 3 100 km² et le Royaume ptolémaïque en 31 av. J.-C. sur environ 2 600 km² (les frontières propres de Cliopatria, non), et les Cités-États grecques de la côte de la mer Noire sur jusqu’à environ 470 km² (les frontières propres de Cliopatria, environ 90 km² à partir de 27 av. J.-C.)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-sapaean-kingdom",
+     "wp-sapaean-kingdom",
+     "wd-vize"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "tarumanagara",
+   "name": {
+    "sv": "Tarumanagara",
+    "en": "Tarumanagara",
+    "de": "Tarumanagara",
+    "es": "Tarumanagara",
+    "fr": "Royaume de Tarumanagara"
+   },
+   "color": "#4a8a7a",
+   "from": 367,
+   "to": 673,
+   "file": "data/empires/tarumanagara.json",
+   "polities": [
+    {
+     "id": "tarumanagara",
+     "name": {
+      "sv": "Tarumanagara",
+      "en": "Tarumanagara",
+      "de": "Tarumanagara",
+      "es": "Tarumanagara",
+      "fr": "Royaume de Tarumanagara"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 367–673 e.Kr. med en yta på cirka 17 000 km² till 533, 33 000 km² 534–611 och 62 000 km² från 612. Ytuppgifterna kommer från Cliopatria; den förenklade ytan på kartan avviker med upp till cirka 6 procent. Wikidata anger 450-talet till 669 och engelska Wikipedia cirka 358–669; enligt Wikipedias text besegrades riket troligen av Srivijaya omkring 686. Kartan börjar alltså 9 år senare än Wikipedia och omkring 83 år tidigare än Wikidata. Den slutar 4 år efter 669 men före 686; källorna är oense om slutet, och Cliopatrias år, som ligger mellan deras årtal, behålls. Enligt Wikipedia låg riket i västra Java, i och kring dagens Bogor, Bekasi och Jakarta, och huvudstaden Sundapura mellan norra Jakarta och Bekasi (uppgiften saknar källhänvisning där); båda orterna ligger inom ytan. Ytan växer 534 söderut och 612 österut till cirka 110° Ö, medan Wikipedia beskriver hur nya riken uppstod: Manikmaya grundade Kendan nära dagens Garut 526, Sundapura blev det mindre riket Sunda Sambawa under Tarumanagara när Suryawarman (535–561) flyttade huvudstaden österut, och Wretikandayun grundade Galuh sydost om Garut 612. Den större ytan från 534 stöds alltså inte av källorna.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for AD 367–673 with an area of about 17,000 km² until 533, 33,000 km² in 534–611 and 62,000 km² from 612. The area figures come from Cliopatria; the simplified area on the map differs from them by up to about 6 per cent. Wikidata gives the 450s to 669 and English Wikipedia about 358–669; according to the text of Wikipedia, the kingdom was probably defeated by Srivijaya around 686. The map thus starts 9 years later than Wikipedia and about 83 years earlier than Wikidata. It ends 4 years after 669 but before 686; the sources disagree about the end, and Cliopatria’s years, which lie between their dates, are kept. According to Wikipedia, the kingdom lay in western Java, in and around present-day Bogor, Bekasi and Jakarta, and the capital Sundapura lay between North Jakarta and Bekasi (the statement has no citation there); both places lie within the area. The area grows southwards in 534 and eastwards to about 110° E in 612, whereas Wikipedia describes how new kingdoms arose: Manikmaya founded Kendan near present-day Garut in 526, Sundapura became the smaller kingdom of Sunda Sambawa under Tarumanagara when Suryawarman (535–561) moved the capital eastwards, and Wretikandayun founded Galuh southeast of Garut in 612. The larger area from 534 is thus not supported by the sources.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 367–673 n. Chr. mit einer Fläche von etwa 17.000 km² bis 533, 33.000 km² 534–611 und 62.000 km² ab 612. Die Flächenangaben stammen von Cliopatria; die vereinfachte Fläche auf der Karte weicht um bis zu etwa 6 Prozent davon ab. Wikidata nennt die 450er-Jahre bis 669 und die englische Wikipedia etwa 358–669; laut dem Text der Wikipedia wurde das Reich wahrscheinlich um 686 von Srivijaya besiegt. Die Karte beginnt also 9 Jahre später als Wikipedia und etwa 83 Jahre früher als Wikidata. Sie endet 4 Jahre nach 669, aber vor 686; die Quellen sind sich über das Ende uneinig, und die Jahre von Cliopatria, die zwischen ihren Jahreszahlen liegen, bleiben erhalten. Laut Wikipedia lag das Reich im Westen Javas, in und um das heutige Bogor, Bekasi und Jakarta, und die Hauptstadt Sundapura zwischen Nord-Jakarta und Bekasi (die Angabe hat dort keinen Beleg); beide Orte liegen innerhalb der Fläche. Die Fläche wächst 534 nach Süden und 612 nach Osten bis etwa 110° O, während Wikipedia beschreibt, wie neue Reiche entstanden: Manikmaya gründete 526 Kendan nahe dem heutigen Garut, Sundapura wurde zum kleineren Reich Sunda Sambawa unter Tarumanagara, als Suryawarman (535–561) die Hauptstadt nach Osten verlegte, und Wretikandayun gründete 612 Galuh südöstlich von Garut. Die größere Fläche ab 534 wird also von den Quellen nicht gestützt.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 367–673 d. C. con una superficie de unos 17 000 km² hasta 533, 33 000 km² en 534–611 y 62 000 km² desde 612. Las cifras de superficie proceden de Cliopatria; la superficie simplificada del mapa difiere de ellas hasta en un 6 %. Wikidata indica de la década de 450 a 669 y la Wikipedia en inglés hacia 358–669; según el texto de Wikipedia, el reino fue probablemente derrotado por Srivijaya hacia 686. El mapa empieza, por tanto, 9 años más tarde que Wikipedia y unos 83 años antes que Wikidata. Termina 4 años después de 669 pero antes de 686; las fuentes no coinciden sobre el final, y se mantienen los años de Cliopatria, que quedan entre sus fechas. Según Wikipedia, el reino estaba en el oeste de Java, en y alrededor de las actuales Bogor, Bekasi y Yakarta, y la capital, Sundapura, entre Yakarta Septentrional y Bekasi (el dato no tiene referencia allí); ambos lugares quedan dentro de la superficie. La superficie crece hacia el sur en 534 y hacia el este hasta unos 110° E en 612, mientras que Wikipedia describe cómo surgieron nuevos reinos: Manikmaya fundó Kendan cerca de la actual Garut en 526, Sundapura se convirtió en el reino menor de Sunda Sambawa bajo Tarumanagara cuando Suryawarman (535–561) trasladó la capital hacia el este, y Wretikandayun fundó Galuh al sureste de Garut en 612. La superficie mayor desde 534 no está, por tanto, respaldada por las fuentes.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 367–673 apr. J.-C. avec une surface d’environ 17 000 km² jusqu’en 533, 33 000 km² en 534–611 et 62 000 km² à partir de 612. Les chiffres de surface proviennent de Cliopatria ; la surface simplifiée sur la carte s’en écarte d’au plus environ 6 pour cent. Wikidata indique des années 450 à 669 et la Wikipédia anglophone vers 358–669 ; selon le texte de Wikipédia, le royaume fut probablement vaincu par Srivijaya vers 686. La carte commence donc 9 ans plus tard que Wikipédia et environ 83 ans plus tôt que Wikidata. Elle se termine 4 ans après 669 mais avant 686 ; les sources divergent sur la fin, et les années de Cliopatria, qui se situent entre leurs dates, sont conservées. Selon Wikipédia, le royaume se trouvait dans l’ouest de Java, dans et autour des actuelles Bogor, Bekasi et Jakarta, et la capitale, Sundapura, entre Jakarta nord et Bekasi (l’indication n’y a pas de référence) ; les deux lieux se trouvent dans la surface. La surface s’agrandit vers le sud en 534 et vers l’est jusqu’à environ 110° E en 612, alors que Wikipédia décrit l’apparition de nouveaux royaumes : Manikmaya fonda Kendan près de l’actuelle Garut en 526, Sundapura devint le petit royaume de Sunda Sambawa sous Tarumanagara lorsque Suryawarman (535–561) déplaça la capitale vers l’est, et Wretikandayun fonda Galuh au sud-est de Garut en 612. La surface plus grande à partir de 534 n’est donc pas étayée par les sources."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-tarumanagara",
+     "wp-tarumanagara",
+     "wd-north-jakarta",
+     "wd-bekasi"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "rugiland",
+   "name": {
+    "sv": "Rugiland",
+    "en": "Rugiland",
+    "de": "Rugiland",
+    "es": "Rugiland",
+    "fr": "Rugilande"
+   },
+   "color": "#6a7a9a",
+   "from": 455,
+   "to": 487,
+   "file": "data/empires/rugiland.json",
+   "polities": [
+    {
+     "id": "rugiland",
+     "name": {
+      "sv": "Rugiland",
+      "en": "Rugiland",
+      "de": "Rugiland",
+      "es": "Rugiland",
+      "fr": "Rugilande"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar rugiernas kungarike norr om Donau 455–487 e.Kr. med en yta på cirka 14 500 km². Ytuppgifterna kommer från Cliopatria; den förenklade ytan på kartan avviker med upp till cirka 2 procent. Wikidata och engelska Wikipedia anger 467–487: Flaccitheus grundade ett självständigt rike efter hunnernas nederlag vid Nedao, och 487 besegrade Odoaker kung Feletheus. Enligt Wikipedia slog sig rugierna ned norr om Donau efter 453. Kartan börjar alltså 12 år tidigare än källorna. Cliopatria har gränsen till 489; åren 488–489 visas inte. Huvudstaden Vindobona (Wien), som Wikipedia anger, ligger cirka 10 km utanför ytan (Cliopatrias egen gräns cirka 5 km).",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom of the Rugii north of the Danube for AD 455–487 with an area of about 14,500 km². The area figures come from Cliopatria; the simplified area on the map differs from them by up to about 2 per cent. Wikidata and English Wikipedia give 467–487: Flaccitheus founded an independent kingdom after the defeat of the Huns at Nedao, and in 487 Odoacer defeated King Feletheus. According to Wikipedia, the Rugii settled north of the Danube after 453. The map thus starts 12 years earlier than the sources. Cliopatria has the border until 489; the years 488–489 are not shown. The capital Vindobona (Vienna), as given by Wikipedia, lies about 10 km outside the area (Cliopatria’s own border about 5 km).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich der Rugier nördlich der Donau 455–487 n. Chr. mit einer Fläche von etwa 14.500 km². Die Flächenangaben stammen von Cliopatria; die vereinfachte Fläche auf der Karte weicht um bis zu etwa 2 Prozent davon ab. Wikidata und die englische Wikipedia nennen 467–487: Flaccitheus gründete nach der Niederlage der Hunnen am Nedao ein unabhängiges Reich, und 487 besiegte Odoaker König Feletheus. Laut Wikipedia ließen sich die Rugier nach 453 nördlich der Donau nieder. Die Karte beginnt also 12 Jahre früher als die Quellen. Cliopatria hat die Grenze bis 489; die Jahre 488–489 werden nicht gezeigt. Die Hauptstadt Vindobona (Wien), die Wikipedia nennt, liegt etwa 10 km außerhalb der Fläche (die eigene Grenze von Cliopatria etwa 5 km).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino de los rugios al norte del Danubio en 455–487 d. C. con una superficie de unos 14 500 km². Las cifras de superficie proceden de Cliopatria; la superficie simplificada del mapa difiere de ellas hasta en un 2 %. Wikidata y la Wikipedia en inglés indican 467–487: Flaccitheus fundó un reino independiente tras la derrota de los hunos en Nedao, y en 487 Odoacro derrotó al rey Feletheus. Según Wikipedia, los rugios se asentaron al norte del Danubio después de 453. El mapa empieza, por tanto, 12 años antes que las fuentes. Cliopatria tiene la frontera hasta 489; los años 488–489 no se muestran. La capital, Vindobona (Viena), que indica Wikipedia, queda a unos 10 km fuera de la superficie (la frontera propia de Cliopatria, unos 5 km).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume des Ruges au nord du Danube en 455–487 apr. J.-C. avec une surface d’environ 14 500 km². Les chiffres de surface proviennent de Cliopatria ; la surface simplifiée sur la carte s’en écarte d’au plus environ 2 pour cent. Wikidata et la Wikipédia anglophone indiquent 467–487 : Flaccitheus fonda un royaume indépendant après la défaite des Huns à la Nedao, et en 487 Odoacre vainquit le roi Feletheus. Selon Wikipédia, les Ruges s’établirent au nord du Danube après 453. La carte commence donc 12 ans plus tôt que les sources. Cliopatria a la frontière jusqu’en 489 ; les années 488–489 ne sont pas montrées. La capitale, Vindobona (Vienne), indiquée par Wikipédia, se trouve à environ 10 km en dehors de la surface (la frontière propre de Cliopatria, environ 5 km)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-rugiland",
+     "wp-rugiland",
+     "wd-vindobona"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "staten-teng",
+   "name": {
+    "sv": "Staten Teng",
+    "en": "Teng (state)",
+    "de": "Staat Teng",
+    "es": "Estado de Teng",
+    "fr": "État de Teng"
+   },
+   "color": "#9a8a5a",
+   "from": -749,
+   "to": -450,
+   "file": "data/empires/staten-teng.json",
+   "polities": [
+    {
+     "id": "staten-teng",
+     "name": {
+      "sv": "Staten Teng",
+      "en": "Teng (state)",
+      "de": "Staat Teng",
+      "es": "Estado de Teng",
+      "fr": "État de Teng"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar staten 750–451 f.Kr. med en yta på cirka 4 300 km². Ytuppgiften kommer från Cliopatria; den förenklade ytan på kartan avviker med upp till cirka 24 procent. Wikidata och inledningen i engelska Wikipedia anger 1046–414 f.Kr. Enligt Wikipedia erövrades Teng av Yue (artikeln nämner både kung Goujians regeringstid och kung Zhugou; faktarutan anger 414 f.Kr.), varefter adeln återupprättade staten, som till sist förintades av kung Kang av Song 297 f.Kr., det slutår som faktarutan anger. Kartan börjar alltså långt senare än källorna och slutar 37 år före 414 f.Kr. och 154 år före 297 f.Kr. Statens område motsvarade enligt Wikipedia dagens Tengzhou, som ligger inom ytan (Cliopatrias egen gräns cirka 2 km utanför). Den förenklade gränsen överlappar Staten Song med upp till cirka 800 km² och Staten Lu med cirka 450 km² (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the state for 750–451 BC with an area of about 4,300 km². The area figure comes from Cliopatria; the simplified area on the map differs from it by up to about 24 per cent. Wikidata and the introduction of English Wikipedia give 1046–414 BC. According to Wikipedia, Teng was conquered by Yue (the article mentions both the reign of King Goujian and King Zhugou; the infobox gives 414 BC), after which its nobility re-established the state, which was finally annihilated by King Kang of Song in 297 BC, the end year given in the infobox. The map thus starts much later than the sources and ends 37 years before 414 BC and 154 years before 297 BC. According to Wikipedia, the territory of the state corresponded to present-day Tengzhou, which lies within the area (Cliopatria’s own border about 2 km outside it). The simplified border overlaps Song (state) by up to about 800 km² and Lu (state) by about 450 km² (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt den Staat 750–451 v. Chr. mit einer Fläche von etwa 4.300 km². Die Flächenangabe stammt von Cliopatria; die vereinfachte Fläche auf der Karte weicht um bis zu etwa 24 Prozent davon ab. Wikidata und die Einleitung der englischen Wikipedia nennen 1046–414 v. Chr. Laut Wikipedia wurde Teng von Yue erobert (der Artikel nennt sowohl die Regierungszeit von König Goujian als auch König Zhugou; die Infobox nennt 414 v. Chr.), danach stellte der Adel den Staat wieder her, der schließlich 297 v. Chr. von König Kang von Song vernichtet wurde, dem Endjahr, das die Infobox nennt. Die Karte beginnt also viel später als die Quellen und endet 37 Jahre vor 414 v. Chr. und 154 Jahre vor 297 v. Chr. Laut Wikipedia entsprach das Gebiet des Staates dem heutigen Tengzhou, das innerhalb der Fläche liegt (die eigene Grenze von Cliopatria etwa 2 km außerhalb). Die vereinfachte Grenze überschneidet sich mit dem Staat Song um bis zu etwa 800 km² und mit dem Staat Lu um etwa 450 km² (die eigenen Grenzen von Cliopatria nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el estado en 750–451 a. C. con una superficie de unos 4300 km². La cifra de superficie procede de Cliopatria; la superficie simplificada del mapa difiere de ella hasta en un 24 %. Wikidata y la introducción de la Wikipedia en inglés indican 1046–414 a. C. Según Wikipedia, Teng fue conquistado por Yue (el artículo menciona tanto el reinado del rey Goujian como al rey Zhugou; la ficha indica 414 a. C.), tras lo cual su nobleza restableció el estado, que finalmente fue aniquilado por el rey Kang de Song en 297 a. C., el año final que indica la ficha. El mapa empieza, por tanto, mucho más tarde que las fuentes y termina 37 años antes de 414 a. C. y 154 años antes de 297 a. C. Según Wikipedia, el territorio del estado correspondía a la actual Tengzhou, que queda dentro de la superficie (la frontera propia de Cliopatria, a unos 2 km fuera). La frontera simplificada se superpone con el Estado de Song en hasta unos 800 km² y con el Estado de Lu en unos 450 km² (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre l’État en 750–451 av. J.-C. avec une surface d’environ 4 300 km². Le chiffre de surface provient de Cliopatria ; la surface simplifiée sur la carte s’en écarte d’au plus environ 24 pour cent. Wikidata et l’introduction de la Wikipédia anglophone indiquent 1046–414 av. J.-C. Selon Wikipédia, Teng fut conquis par Yue (l’article mentionne à la fois le règne du roi Goujian et le roi Zhugou ; l’infobox indique 414 av. J.-C.), après quoi sa noblesse rétablit l’État, qui fut finalement anéanti par le roi Kang de Song en 297 av. J.-C., l’année de fin indiquée par l’infobox. La carte commence donc bien plus tard que les sources et se termine 37 ans avant 414 av. J.-C. et 154 ans avant 297 av. J.-C. Selon Wikipédia, le territoire de l’État correspondait à l’actuelle Tengzhou, qui se trouve dans la surface (la frontière propre de Cliopatria, à environ 2 km en dehors). La frontière simplifiée chevauche l’État de Song sur jusqu’à environ 800 km² et l’État de Lu sur environ 450 km² (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-teng-state",
+     "wp-teng-state",
+     "wd-tengzhou"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kosala",
+   "name": {
+    "sv": "Kosala",
+    "en": "Kosala",
+    "de": "Kosala",
+    "es": "Kosala",
+    "fr": "Kosala"
+   },
+   "color": "#7aa06a",
+   "from": -599,
+   "to": -450,
+   "file": "data/empires/kosala.json",
+   "polities": [
+    {
+     "id": "kosala",
+     "name": {
+      "sv": "Kosala",
+      "en": "Kosala",
+      "de": "Kosala",
+      "es": "Kosala",
+      "fr": "Kosala"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Kosala, en av mahajanapadas, 600–451 f.Kr. med en yta på cirka 5 000 km². Ytuppgiften kommer från Cliopatria; den förenklade ytan på kartan avviker med upp till cirka 24 procent. Wikidata och engelska Wikipedia anger ungefär 600-talet till 400-talet f.Kr.; kartan ligger inom det spannet. Wikipedia beskriver ett större område än ytan: Kosala avgränsades av floden Gomti i väster, Sarpika i söder, Sadanira (Gandaki) i öster och Nepalbergen i norr och motsvarar ungefär dagens region Awadh. Huvudstäderna Shravasti och Ayodhya, som Wikipedia anger, ligger cirka 14 respektive 25 km utanför ytan (Cliopatrias egen gräns cirka 1 respektive 21 km).",
+     "en": "The border is Cliopatria’s estimate. The map shows Kosala, one of the Mahajanapadas, for 600–451 BC with an area of about 5,000 km². The area figure comes from Cliopatria; the simplified area on the map differs from it by up to about 24 per cent. Wikidata and English Wikipedia give roughly the 7th to the 5th century BC; the map lies within that span. Wikipedia describes a larger territory than the area: Kosala was bounded by the Gomti River in the west, the Sarpika in the south, the Sadanira (Gandaki) in the east and the Nepal Hills in the north, and roughly corresponds to the present-day Awadh region. The capitals Shravasti and Ayodhya, as given by Wikipedia, lie about 14 and 25 km outside the area respectively (Cliopatria’s own border about 1 and 21 km).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Kosala, eines der Mahajanapadas, 600–451 v. Chr. mit einer Fläche von etwa 5.000 km². Die Flächenangabe stammt von Cliopatria; die vereinfachte Fläche auf der Karte weicht um bis zu etwa 24 Prozent davon ab. Wikidata und die englische Wikipedia nennen etwa das 7. bis 5. Jahrhundert v. Chr.; die Karte liegt innerhalb dieser Spanne. Wikipedia beschreibt ein größeres Gebiet als die Fläche: Kosala wurde im Westen vom Fluss Gomti, im Süden von der Sarpika, im Osten von der Sadanira (Gandaki) und im Norden von den Bergen Nepals begrenzt und entspricht ungefähr der heutigen Region Awadh. Die Hauptstädte Shravasti und Ayodhya, die Wikipedia nennt, liegen etwa 14 bzw. 25 km außerhalb der Fläche (die eigene Grenze von Cliopatria etwa 1 bzw. 21 km).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Kosala, uno de los mahajanapadas, en 600–451 a. C. con una superficie de unos 5000 km². La cifra de superficie procede de Cliopatria; la superficie simplificada del mapa difiere de ella hasta en un 24 %. Wikidata y la Wikipedia en inglés indican aproximadamente del siglo VII al siglo V a. C.; el mapa queda dentro de ese intervalo. Wikipedia describe un territorio mayor que la superficie: Kosala limitaba con el río Gomti al oeste, el Sarpika al sur, el Sadanira (Gandaki) al este y las colinas de Nepal al norte, y corresponde aproximadamente a la actual región de Awadh. Las capitales Shravasti y Ayodhya, que indica Wikipedia, quedan a unos 14 y 25 km fuera de la superficie respectivamente (la frontera propia de Cliopatria, unos 1 y 21 km).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le Kosala, l’un des mahajanapadas, en 600–451 av. J.-C. avec une surface d’environ 5 000 km². Le chiffre de surface provient de Cliopatria ; la surface simplifiée sur la carte s’en écarte d’au plus environ 24 pour cent. Wikidata et la Wikipédia anglophone indiquent approximativement du VIIe au Ve siècle av. J.-C. ; la carte se situe dans cet intervalle. Wikipédia décrit un territoire plus grand que la surface : le Kosala était bordé par la rivière Gomti à l’ouest, la Sarpika au sud, la Sadanira (Gandaki) à l’est et les collines du Népal au nord, et correspond à peu près à l’actuelle région d’Awadh. Les capitales Shravasti et Ayodhya, indiquées par Wikipédia, se trouvent à environ 14 et 25 km en dehors de la surface respectivement (la frontière propre de Cliopatria, environ 1 et 21 km)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kosala",
+     "wp-kosala",
+     "wd-ayodhya",
+     "wd-shravasti"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "surasena",
+   "name": {
+    "sv": "Surasena",
+    "en": "Surasena",
+    "de": "Surasena",
+    "es": "Surasena",
+    "fr": "Surasena"
+   },
+   "color": "#a0606a",
+   "from": -599,
+   "to": -404,
+   "file": "data/empires/surasena.json",
+   "polities": [
+    {
+     "id": "surasena",
+     "name": {
+      "sv": "Surasena",
+      "en": "Surasena",
+      "de": "Surasena",
+      "es": "Surasena",
+      "fr": "Surasena"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Surasena, en av mahajanapadas, 600–405 f.Kr. med en yta på cirka 5 200 km². Ytuppgiften kommer från Cliopatria; den förenklade ytan på kartan avviker med upp till cirka 14 procent. Wikidata anger 600-talet till 200-talet f.Kr. och engelska Wikipedia cirka 700 till cirka 300 f.Kr.; kartan ligger inom det spannet. Enligt Wikipedia låg Surasena vid Yamuna och motsvarade dagens region Braj i Uttar Pradesh. Huvudstaden Mathura ligger inom ytan.",
+     "en": "The border is Cliopatria’s estimate. The map shows Surasena, one of the Mahajanapadas, for 600–405 BC with an area of about 5,200 km². The area figure comes from Cliopatria; the simplified area on the map differs from it by up to about 14 per cent. Wikidata gives the 7th to the 3rd century BC and English Wikipedia about 700 to about 300 BC; the map lies within that span. According to Wikipedia, Surasena lay on the Yamuna and corresponded to the present-day Braj region in Uttar Pradesh. The capital Mathura lies within the area.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Surasena, eines der Mahajanapadas, 600–405 v. Chr. mit einer Fläche von etwa 5.200 km². Die Flächenangabe stammt von Cliopatria; die vereinfachte Fläche auf der Karte weicht um bis zu etwa 14 Prozent davon ab. Wikidata nennt das 7. bis 3. Jahrhundert v. Chr. und die englische Wikipedia etwa 700 bis etwa 300 v. Chr.; die Karte liegt innerhalb dieser Spanne. Laut Wikipedia lag Surasena an der Yamuna und entsprach der heutigen Region Braj in Uttar Pradesh. Die Hauptstadt Mathura liegt innerhalb der Fläche.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Surasena, uno de los mahajanapadas, en 600–405 a. C. con una superficie de unos 5200 km². La cifra de superficie procede de Cliopatria; la superficie simplificada del mapa difiere de ella hasta en un 14 %. Wikidata indica del siglo VII al siglo III a. C. y la Wikipedia en inglés de hacia 700 a hacia 300 a. C.; el mapa queda dentro de ese intervalo. Según Wikipedia, Surasena estaba junto al Yamuna y correspondía a la actual región de Braj, en Uttar Pradesh. La capital, Mathura, queda dentro de la superficie.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le Surasena, l’un des mahajanapadas, en 600–405 av. J.-C. avec une surface d’environ 5 200 km². Le chiffre de surface provient de Cliopatria ; la surface simplifiée sur la carte s’en écarte d’au plus environ 14 pour cent. Wikidata indique du VIIe au IIIe siècle av. J.-C. et la Wikipédia anglophone d’environ 700 à environ 300 av. J.-C. ; la carte se situe dans cet intervalle. Selon Wikipédia, le Surasena se trouvait sur la Yamuna et correspondait à l’actuelle région du Braj, en Uttar Pradesh. La capitale, Mathura, se trouve dans la surface."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-surasena",
+     "wp-surasena",
+     "wd-mathura"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "panchala",
+   "name": {
+    "sv": "Panchala",
+    "en": "Panchala",
+    "de": "Panchala",
+    "es": "Panchala",
+    "fr": "Panchala"
+   },
+   "color": "#5a7aa0",
+   "from": -599,
+   "to": -404,
+   "file": "data/empires/panchala.json",
+   "polities": [
+    {
+     "id": "panchala",
+     "name": {
+      "sv": "Panchala",
+      "en": "Panchala",
+      "de": "Panchala",
+      "es": "Panchala",
+      "fr": "Panchala"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Panchala, en av mahajanapadas, 600–405 f.Kr. med en yta på cirka 5 000 km². Ytuppgiften kommer från Cliopatria; den förenklade ytan på kartan avviker med upp till cirka 17 procent. Wikidata anger 800-talet till 300-talet f.Kr. och engelska Wikipedia cirka 1100 f.Kr. till cirka 400 e.Kr. (samma faktaruta anger på ett annat ställe cirka 340 e.Kr.); kartan ligger inom båda spannen. Enligt Wikipedia identifieras Panchala med Kanyakubja eller området kring Kannauj, som ligger cirka 109 km utanför ytan. Av huvudstäderna, som Wikipedia anger, ligger Ahichatra inom ytan och Kampil cirka 20 km utanför (Cliopatrias egen gräns cirka 18 km).",
+     "en": "The border is Cliopatria’s estimate. The map shows Panchala, one of the Mahajanapadas, for 600–405 BC with an area of about 5,000 km². The area figure comes from Cliopatria; the simplified area on the map differs from it by up to about 17 per cent. Wikidata gives the 9th to the 4th century BC and English Wikipedia about 1100 BC to about AD 400 (the same infobox gives about AD 340 in another place); the map lies within both spans. According to Wikipedia, Panchala is identified with Kanyakubja or the region around Kannauj, which lies about 109 km outside the area. Of the capitals given by Wikipedia, Ahichatra lies within the area and Kampil about 20 km outside it (Cliopatria’s own border about 18 km).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Panchala, eines der Mahajanapadas, 600–405 v. Chr. mit einer Fläche von etwa 5.000 km². Die Flächenangabe stammt von Cliopatria; die vereinfachte Fläche auf der Karte weicht um bis zu etwa 17 Prozent davon ab. Wikidata nennt das 9. bis 4. Jahrhundert v. Chr. und die englische Wikipedia etwa 1100 v. Chr. bis etwa 400 n. Chr. (dieselbe Infobox nennt an anderer Stelle etwa 340 n. Chr.); die Karte liegt innerhalb beider Spannen. Laut Wikipedia wird Panchala mit Kanyakubja oder dem Gebiet um Kannauj gleichgesetzt, das etwa 109 km außerhalb der Fläche liegt. Von den Hauptstädten, die Wikipedia nennt, liegt Ahichatra innerhalb der Fläche und Kampil etwa 20 km außerhalb (die eigene Grenze von Cliopatria etwa 18 km).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Panchala, uno de los mahajanapadas, en 600–405 a. C. con una superficie de unos 5000 km². La cifra de superficie procede de Cliopatria; la superficie simplificada del mapa difiere de ella hasta en un 17 %. Wikidata indica del siglo IX al siglo IV a. C. y la Wikipedia en inglés de hacia 1100 a. C. a hacia 400 d. C. (la misma ficha indica en otro lugar hacia 340 d. C.); el mapa queda dentro de ambos intervalos. Según Wikipedia, Panchala se identifica con Kanyakubja o la región en torno a Kannauj, que queda a unos 109 km fuera de la superficie. De las capitales que indica Wikipedia, Ahichatra queda dentro de la superficie y Kampil a unos 20 km fuera de ella (la frontera propia de Cliopatria, unos 18 km).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le Panchala, l’un des mahajanapadas, en 600–405 av. J.-C. avec une surface d’environ 5 000 km². Le chiffre de surface provient de Cliopatria ; la surface simplifiée sur la carte s’en écarte d’au plus environ 17 pour cent. Wikidata indique du IXe au IVe siècle av. J.-C. et la Wikipédia anglophone d’environ 1100 av. J.-C. à environ 400 apr. J.-C. (la même infobox indique ailleurs environ 340 apr. J.-C.) ; la carte se situe dans les deux intervalles. Selon Wikipédia, le Panchala est identifié à Kanyakubja ou à la région autour de Kannauj, qui se trouve à environ 109 km en dehors de la surface. Des capitales indiquées par Wikipédia, Ahichatra se trouve dans la surface et Kampil à environ 20 km en dehors (la frontière propre de Cliopatria, environ 18 km)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-panchala",
+     "wp-panchala",
+     "wd-ahichatra",
+     "wd-kampil",
+     "wd-kannauj"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
    "id": "wang-mangs-interregnum",
    "name": {
     "sv": "Wang Mangs interregnum",
@@ -55366,11 +55739,11 @@
    ],
    "facts": {
     "mapNote": {
-     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 337–370, ett av De sexton kungadömena, med en yta mellan cirka 498 000 och 772 000 km² (störst från 353). Wikidata och engelska Wikipedia anger också 337–370. Ytan 337–349 är för stor: enligt Wikipedia låg riket då i Liaoning, och först när Senare Zhao föll sönder från 349 erövrade det norra Kinas slätter; Ji togs 350 och Ye 352. Senare Zhao finns inte på kartan. Huvudstäderna Jicheng (337–342, dagens Jinzhou) och Ji (350–357) ligger inom ytan, Longcheng (342–350) cirka 26 km utanför den. Ye (357–370) ligger inom ytan från 353 men utanför den mindre ytan 337–352.",
-     "en": "The border is Cliopatria’s estimate. The map shows the state for 337–370, one of the Sixteen Kingdoms, with an area between about 498,000 and 772,000 km² (largest from 353). Wikidata and English Wikipedia also give 337–370. The area for 337–349 is too large: according to Wikipedia, the state then lay in Liaoning, and only when Later Zhao broke apart from 349 did it conquer the plains of northern China; Ji was taken in 350 and Ye in 352. Later Zhao is not on the map. The capitals Jicheng (337–342, today Jinzhou) and Ji (350–357) lie within the area, Longcheng (342–350) about 26 km outside it. Ye (357–370) lies within the area from 353 but outside the smaller area of 337–352.",
-     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt den Staat 337–370, eines der Sechzehn Königreiche, mit einer Fläche zwischen etwa 498.000 und 772.000 km² (am größten ab 353). Wikidata und die englische Wikipedia nennen ebenfalls 337–370. Die Fläche 337–349 ist zu groß: Laut Wikipedia lag der Staat damals in Liaoning, und erst als die Spätere Zhao ab 349 zerfiel, eroberte er die Ebenen Nordchinas; Ji wurde 350 eingenommen und Ye 352. Die Spätere Zhao ist nicht auf der Karte. Die Hauptstädte Jicheng (337–342, heute Jinzhou) und Ji (350–357) liegen innerhalb der Fläche, Longcheng (342–350) etwa 26 km außerhalb. Ye (357–370) liegt ab 353 innerhalb der Fläche, aber außerhalb der kleineren Fläche von 337–352.",
-     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el estado en 337–370, uno de los Dieciséis Reinos, con una superficie de entre unos 498 000 y 772 000 km² (la mayor desde 353). Wikidata y la Wikipedia en inglés indican también 337–370. La superficie de 337–349 es demasiado grande: según Wikipedia, el estado estaba entonces en Liaoning, y solo cuando Zhao Posterior se desintegró a partir de 349 conquistó las llanuras del norte de China; Ji fue tomada en 350 y Ye en 352. Zhao Posterior no está en el mapa. Las capitales Jicheng (337–342, hoy Jinzhou) y Ji (350–357) quedan dentro de la superficie, Longcheng (342–350) a unos 26 km fuera de ella. Ye (357–370) queda dentro de la superficie desde 353, pero fuera de la superficie menor de 337–352.",
-     "fr": "La frontière est une estimation de Cliopatria. La carte montre l’État en 337–370, l’un des Seize Royaumes, avec une surface comprise entre environ 498 000 et 772 000 km² (la plus grande à partir de 353). Wikidata et la Wikipédia anglophone indiquent aussi 337–370. La surface de 337–349 est trop grande : selon Wikipédia, l’État se trouvait alors au Liaoning, et ce n’est qu’à partir de 349, quand les Zhao postérieurs se désagrégèrent, qu’il conquit les plaines du nord de la Chine ; Ji fut prise en 350 et Ye en 352. Les Zhao postérieurs ne figurent pas sur la carte. Les capitales Jicheng (337–342, aujourd’hui Jinzhou) et Ji (350–357) se trouvent dans la surface, Longcheng (342–350) à environ 26 km en dehors. Ye (357–370) se trouve dans la surface à partir de 353, mais en dehors de la surface plus petite de 337–352."
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 337–370, ett av De sexton kungadömena, med en yta mellan cirka 498 000 och 772 000 km² (störst från 353). Wikidata och engelska Wikipedia anger också 337–370. Ytan 337–349 är för stor: enligt Wikipedia låg riket då i Liaoning, och först när Senare Zhao föll sönder från 349 erövrade det norra Kinas slätter; Ji togs 350 och Ye 352. Senare Zhao visas på kartan 337–351. Huvudstäderna Jicheng (337–342, dagens Jinzhou) och Ji (350–357) ligger inom ytan, Longcheng (342–350) cirka 26 km utanför den. Ye (357–370) ligger inom ytan från 353 men utanför den mindre ytan 337–352.",
+     "en": "The border is Cliopatria’s estimate. The map shows the state for 337–370, one of the Sixteen Kingdoms, with an area between about 498,000 and 772,000 km² (largest from 353). Wikidata and English Wikipedia also give 337–370. The area for 337–349 is too large: according to Wikipedia, the state then lay in Liaoning, and only when Later Zhao broke apart from 349 did it conquer the plains of northern China; Ji was taken in 350 and Ye in 352. Later Zhao is shown on the map for 337–351. The capitals Jicheng (337–342, today Jinzhou) and Ji (350–357) lie within the area, Longcheng (342–350) about 26 km outside it. Ye (357–370) lies within the area from 353 but outside the smaller area of 337–352.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt den Staat 337–370, eines der Sechzehn Königreiche, mit einer Fläche zwischen etwa 498.000 und 772.000 km² (am größten ab 353). Wikidata und die englische Wikipedia nennen ebenfalls 337–370. Die Fläche 337–349 ist zu groß: Laut Wikipedia lag der Staat damals in Liaoning, und erst als die Spätere Zhao ab 349 zerfiel, eroberte er die Ebenen Nordchinas; Ji wurde 350 eingenommen und Ye 352. Die Spätere Zhao wird auf der Karte 337–351 gezeigt. Die Hauptstädte Jicheng (337–342, heute Jinzhou) und Ji (350–357) liegen innerhalb der Fläche, Longcheng (342–350) etwa 26 km außerhalb. Ye (357–370) liegt ab 353 innerhalb der Fläche, aber außerhalb der kleineren Fläche von 337–352.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el estado en 337–370, uno de los Dieciséis Reinos, con una superficie de entre unos 498 000 y 772 000 km² (la mayor desde 353). Wikidata y la Wikipedia en inglés indican también 337–370. La superficie de 337–349 es demasiado grande: según Wikipedia, el estado estaba entonces en Liaoning, y solo cuando Zhao Posterior se desintegró a partir de 349 conquistó las llanuras del norte de China; Ji fue tomada en 350 y Ye en 352. Zhao Posterior se muestra en el mapa en 337–351. Las capitales Jicheng (337–342, hoy Jinzhou) y Ji (350–357) quedan dentro de la superficie, Longcheng (342–350) a unos 26 km fuera de ella. Ye (357–370) queda dentro de la superficie desde 353, pero fuera de la superficie menor de 337–352.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre l’État en 337–370, l’un des Seize Royaumes, avec une surface comprise entre environ 498 000 et 772 000 km² (la plus grande à partir de 353). Wikidata et la Wikipédia anglophone indiquent aussi 337–370. La surface de 337–349 est trop grande : selon Wikipédia, l’État se trouvait alors au Liaoning, et ce n’est qu’à partir de 349, quand les Zhao postérieurs se désagrégèrent, qu’il conquit les plaines du nord de la Chine ; Ji fut prise en 350 et Ye en 352. Les Zhao postérieurs figurent sur la carte en 337–351. Les capitales Jicheng (337–342, aujourd’hui Jinzhou) et Ji (350–357) se trouvent dans la surface, Longcheng (342–350) à environ 26 km en dehors. Ye (357–370) se trouve dans la surface à partir de 353, mais en dehors de la surface plus petite de 337–352."
     },
     "sources": [
      "cliopatria",
@@ -55415,11 +55788,11 @@
    ],
    "facts": {
     "mapNote": {
-     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 306–336 med en yta mellan cirka 456 000 och 647 000 km². Wikidata och engelska Wikipedia anger 304–329, då Senare Zhao tog över; kartan börjar alltså 2 år senare och slutar 7 år senare. Senare Zhao finns inte på kartan, så 330–336 visas Tidigare Zhao där. Wikidatas svenska namn är Han Zhao; Tidigare Zhao är namnet på svenska Wikipedia. Linfen, som Wikidata anger som huvudstad, ligger inom ytan, och Chang’an (huvudstad 318–329 enligt Wikipedia) ligger inom ytan från 311. Den förenklade gränsen överlappar Jindynastin (266–420) med cirka 5 000 km² (Cliopatrias egna gränser gör det inte).",
-     "en": "The border is Cliopatria’s estimate. The map shows the state for 306–336 with an area between about 456,000 and 647,000 km². Wikidata and English Wikipedia give 304–329, when Later Zhao took over; the map thus starts 2 years later and ends 7 years later. Later Zhao is not on the map, so Han-Zhao is shown there in 330–336. Linfen, which Wikidata gives as the capital, lies within the area, and Chang’an (the capital in 318–329 according to Wikipedia) lies within the area from 311. The simplified border overlaps the Jin dynasty (266–420) by about 5,000 km² (Cliopatria’s own borders do not).",
-     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt den Staat 306–336 mit einer Fläche zwischen etwa 456.000 und 647.000 km². Wikidata und die englische Wikipedia nennen 304–329, als die Spätere Zhao die Macht übernahm; die Karte beginnt also 2 Jahre später und endet 7 Jahre später. Die Spätere Zhao ist nicht auf der Karte, daher wird dort 330–336 Han-Zhao gezeigt. Der schwedische Name bei Wikidata ist Han Zhao; Tidigare Zhao (Frühere Zhao) ist der Name in der schwedischen Wikipedia. Linfen, das Wikidata als Hauptstadt nennt, liegt innerhalb der Fläche, und Chang’an (laut Wikipedia Hauptstadt 318–329) liegt ab 311 innerhalb der Fläche. Die vereinfachte Grenze überschneidet sich mit der Jin-Dynastie (266–420) um etwa 5.000 km² (die Grenzen von Cliopatria selbst nicht).",
-     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el estado en 306–336 con una superficie de entre unos 456 000 y 647 000 km². Wikidata y la Wikipedia en inglés indican 304–329, cuando Zhao Posterior tomó el poder; el mapa empieza, por tanto, 2 años más tarde y termina 7 años después. Zhao Posterior no está en el mapa, así que en 330–336 se muestra allí Han-Zhao. Linfen, que Wikidata da como capital, queda dentro de la superficie, y Chang’an (capital en 318–329 según Wikipedia) queda dentro desde 311. La frontera simplificada se superpone con la dinastía Jin (266–420) en unos 5000 km² (las fronteras propias de Cliopatria no).",
-     "fr": "La frontière est une estimation de Cliopatria. La carte montre l’État en 306–336 avec une surface comprise entre environ 456 000 et 647 000 km². Wikidata et la Wikipédia anglophone indiquent 304–329, date à laquelle les Zhao postérieurs prirent le pouvoir ; la carte commence donc 2 ans plus tard et se termine 7 ans plus tard. Les Zhao postérieurs ne figurent pas sur la carte, si bien que Zhao antérieur y est montré en 330–336. Linfen, que Wikidata donne comme capitale, se trouve dans la surface, et Chang’an (capitale en 318–329 selon Wikipédia) s’y trouve à partir de 311. La frontière simplifiée chevauche la dynastie Jin (266–420) sur environ 5 000 km² (les frontières propres de Cliopatria, non)."
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 306–336 med en yta mellan cirka 456 000 och 647 000 km². Wikidata och engelska Wikipedia anger 304–329, då Senare Zhao tog över; kartan börjar alltså 2 år senare och slutar 7 år senare. Senare Zhao finns på kartan först från 337 (Cliopatrias år), så de åren, 330–336, visas Tidigare Zhao. Wikidatas svenska namn är Han Zhao; Tidigare Zhao är namnet på svenska Wikipedia. Linfen, som Wikidata anger som huvudstad, ligger inom ytan, och Chang’an (huvudstad 318–329 enligt Wikipedia) ligger inom ytan från 311. Den förenklade gränsen överlappar Jindynastin (266–420) med cirka 5 000 km² (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the state for 306–336 with an area between about 456,000 and 647,000 km². Wikidata and English Wikipedia give 304–329, when Later Zhao took over; the map thus starts 2 years later and ends 7 years later. Later Zhao is on the map only from 337 (Cliopatria’s years), so Han-Zhao is shown in those years, 330–336. Linfen, which Wikidata gives as the capital, lies within the area, and Chang’an (the capital in 318–329 according to Wikipedia) lies within the area from 311. The simplified border overlaps the Jin dynasty (266–420) by about 5,000 km² (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt den Staat 306–336 mit einer Fläche zwischen etwa 456.000 und 647.000 km². Wikidata und die englische Wikipedia nennen 304–329, als die Spätere Zhao die Macht übernahm; die Karte beginnt also 2 Jahre später und endet 7 Jahre später. Die Spätere Zhao ist erst ab 337 auf der Karte (die Jahre von Cliopatria), daher wird in diesen Jahren, 330–336, Han-Zhao gezeigt. Der schwedische Name bei Wikidata ist Han Zhao; Tidigare Zhao (Frühere Zhao) ist der Name in der schwedischen Wikipedia. Linfen, das Wikidata als Hauptstadt nennt, liegt innerhalb der Fläche, und Chang’an (laut Wikipedia Hauptstadt 318–329) liegt ab 311 innerhalb der Fläche. Die vereinfachte Grenze überschneidet sich mit der Jin-Dynastie (266–420) um etwa 5.000 km² (die Grenzen von Cliopatria selbst nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el estado en 306–336 con una superficie de entre unos 456 000 y 647 000 km². Wikidata y la Wikipedia en inglés indican 304–329, cuando Zhao Posterior tomó el poder; el mapa empieza, por tanto, 2 años más tarde y termina 7 años después. Zhao Posterior solo está en el mapa desde 337 (los años de Cliopatria), así que en esos años, 330–336, se muestra Han-Zhao. Linfen, que Wikidata da como capital, queda dentro de la superficie, y Chang’an (capital en 318–329 según Wikipedia) queda dentro desde 311. La frontera simplificada se superpone con la dinastía Jin (266–420) en unos 5000 km² (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre l’État en 306–336 avec une surface comprise entre environ 456 000 et 647 000 km². Wikidata et la Wikipédia anglophone indiquent 304–329, date à laquelle les Zhao postérieurs prirent le pouvoir ; la carte commence donc 2 ans plus tard et se termine 7 ans plus tard. Les Zhao postérieurs ne figurent sur la carte qu’à partir de 337 (années de Cliopatria), si bien que Zhao antérieur est montré pendant ces années, 330–336. Linfen, que Wikidata donne comme capitale, se trouve dans la surface, et Chang’an (capitale en 318–329 selon Wikipédia) s’y trouve à partir de 311. La frontière simplifiée chevauche la dynastie Jin (266–420) sur environ 5 000 km² (les frontières propres de Cliopatria, non)."
     },
     "sources": [
      "cliopatria",
@@ -55566,6 +55939,471 @@
      "wp-gallic-empire",
      "wd-cologne",
      "wp-trier"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "senare-zhao",
+   "name": {
+    "sv": "Senare Zhao",
+    "en": "Later Zhao",
+    "de": "Spätere Zhao",
+    "es": "Zhao Posterior",
+    "fr": "Zhao postérieur"
+   },
+   "color": "#9a6a4a",
+   "from": 337,
+   "to": 351,
+   "file": "data/empires/senare-zhao.json",
+   "polities": [
+    {
+     "id": "senare-zhao",
+     "name": {
+      "sv": "Senare Zhao",
+      "en": "Later Zhao",
+      "de": "Spätere Zhao",
+      "es": "Zhao Posterior",
+      "fr": "Zhao postérieur"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 337–351, ett av De sexton kungadömena, med samma yta alla år, cirka 662 000 km². Wikidata och engelska Wikipedia anger 319–351; kartan börjar alltså 18 år senare. Cliopatria har gränsen till 352, men det året visas inte. Ytan krymper inte heller 350–351, fast riket enligt Wikipedia i stort sett hade fallit samman när Ran Min utropat sig till kejsare 350. Huvudstaden Ye (335–350 enligt Wikipedia) ligger inom ytan, Xiangguo (319–335 och 350–351, mätt vid dagens Xingtai) cirka 32 km utanför den. Den förenklade gränsen överlappar Tidigare Liang och Jindynastin (266–420) med cirka 2 400 respektive 1 800 km² (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the state for 337–351, one of the Sixteen Kingdoms, with the same area every year, about 662,000 km². Wikidata and English Wikipedia give 319–351; the map thus starts 18 years later. Cliopatria has the border until 352, but that year is not shown. The area does not shrink in 350–351 either, although according to Wikipedia the empire had all but collapsed when Ran Min declared himself emperor in 350. The capital Ye (335–350 according to Wikipedia) lies within the area, Xiangguo (319–335 and 350–351, measured at present-day Xingtai) about 32 km outside it. The simplified border overlaps Former Liang and the Jin dynasty (266–420) by about 2,400 and 1,800 km² respectively (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt den Staat 337–351, eines der Sechzehn Königreiche, mit derselben Fläche in allen Jahren, etwa 662.000 km². Wikidata und die englische Wikipedia nennen 319–351; die Karte beginnt also 18 Jahre später. Cliopatria hat die Grenze bis 352, dieses Jahr wird aber nicht gezeigt. Die Fläche schrumpft auch 350–351 nicht, obwohl das Reich laut Wikipedia fast zusammengebrochen war, als Ran Min sich 350 zum Kaiser ausrief. Die Hauptstadt Ye (laut Wikipedia 335–350) liegt innerhalb der Fläche, Xiangguo (319–335 und 350–351, gemessen am heutigen Xingtai) etwa 32 km außerhalb. Die vereinfachte Grenze überschneidet sich mit der Früheren Liang und der Jin-Dynastie (266–420) um etwa 2.400 bzw. 1.800 km² (die eigenen Grenzen von Cliopatria nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el estado en 337–351, uno de los Dieciséis Reinos, con la misma superficie todos los años, unos 662 000 km². Wikidata y la Wikipedia en inglés indican 319–351; el mapa empieza, por tanto, 18 años más tarde. Cliopatria tiene la frontera hasta 352, pero ese año no se muestra. La superficie tampoco se reduce en 350–351, aunque según Wikipedia el imperio casi se había derrumbado cuando Ran Min se proclamó emperador en 350. La capital Ye (335–350 según Wikipedia) queda dentro de la superficie, Xiangguo (319–335 y 350–351, medida en la actual Xingtai) a unos 32 km fuera de ella. La frontera simplificada se superpone con Liang Anterior y la dinastía Jin (266–420) en unos 2400 y 1800 km² respectivamente (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre l’État en 337–351, l’un des Seize Royaumes, avec la même surface chaque année, environ 662 000 km². Wikidata et la Wikipédia anglophone indiquent 319–351 ; la carte commence donc 18 ans plus tard. Cliopatria a la frontière jusqu’en 352, mais cette année n’est pas montrée. La surface ne diminue pas non plus en 350–351, bien que l’empire, selon Wikipédia, se soit presque effondré lorsque Ran Min se proclama empereur en 350. La capitale Ye (335–350 selon Wikipédia) se trouve dans la surface, Xiangguo (319–335 et 350–351, mesurée à l’actuelle Xingtai) à environ 32 km en dehors. La frontière simplifiée chevauche Liang antérieur et la dynastie Jin (266–420) sur environ 2 400 et 1 800 km² respectivement (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-later-zhao",
+     "wp-later-zhao",
+     "wd-ye",
+     "wd-xingtai"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kungariket-pergamon",
+   "name": {
+    "sv": "Kungariket Pergamon",
+    "en": "Kingdom of Pergamon",
+    "de": "Pergamenisches Reich",
+    "es": "Reino de Pérgamo",
+    "fr": "Royaume de Pergame"
+   },
+   "color": "#5a8aa0",
+   "from": -278,
+   "to": -128,
+   "file": "data/empires/kungariket-pergamon.json",
+   "polities": [
+    {
+     "id": "kungariket-pergamon",
+     "name": {
+      "sv": "Kungariket Pergamon",
+      "en": "Kingdom of Pergamon",
+      "de": "Pergamenisches Reich",
+      "es": "Reino de Pérgamo",
+      "fr": "Royaume de Pergame"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 279–129 f.Kr. med en yta mellan cirka 7 500 och 176 000 km² (störst från 188 f.Kr.). Wikidata anger 282–133 f.Kr. och engelska Wikipedia cirka 282–129 f.Kr.: Attalos III testamenterade riket till Romerska republiken 133 f.Kr., och det blev en del av den romerska provinsen Asia efter att Eumenes III Aristonikos besegrats. Enligt Wikipedia var Eumenes III Aristonikos tronpretendent 133–129 f.Kr. Cliopatria har gränsen till 127 f.Kr.; kartan slutar 129 f.Kr. som Wikipedia, så 128–127 f.Kr. visas inte, och den börjar 3 år senare än källorna. Huvudstaden Pergamon ligger inom ytan. Den förenklade gränsen överlappar Seleukidriket 223–198 f.Kr. med cirka 1 100–1 600 km² och Kungariket Kappadokien 188–129 f.Kr. med cirka 1 800 km² (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 279–129 BC with an area between about 7,500 and 176,000 km² (largest from 188 BC). Wikidata gives 282–133 BC and English Wikipedia about 282–129 BC: Attalus III bequeathed the kingdom to the Roman Republic in 133 BC, and it became part of the Roman province of Asia after the defeat of Eumenes III Aristonicus. According to Wikipedia, Eumenes III Aristonicus was a pretender in 133–129 BC. Cliopatria has the border until 127 BC; the map ends in 129 BC, as Wikipedia does, so 128–127 BC is not shown, and it starts 3 years later than the sources. The capital Pergamon lies within the area. The simplified border overlaps the Seleucid Empire in 223–198 BC by about 1,100–1,600 km² and the Kingdom of Cappadocia in 188–129 BC by about 1,800 km² (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 279–129 v. Chr. mit einer Fläche zwischen etwa 7.500 und 176.000 km² (am größten ab 188 v. Chr.). Wikidata nennt 282–133 v. Chr. und die englische Wikipedia etwa 282–129 v. Chr.: Attalos III. vermachte das Reich 133 v. Chr. der Römischen Republik, und nach der Niederlage von Eumenes III. Aristonikos wurde es Teil der römischen Provinz Asia. Laut Wikipedia war Eumenes III. Aristonikos 133–129 v. Chr. Thronprätendent. Cliopatria hat die Grenze bis 127 v. Chr.; die Karte endet wie Wikipedia 129 v. Chr., daher werden 128–127 v. Chr. nicht gezeigt, und sie beginnt 3 Jahre später als die Quellen. Die Hauptstadt Pergamon liegt innerhalb der Fläche. Die vereinfachte Grenze überschneidet sich 223–198 v. Chr. mit dem Seleukidenreich um etwa 1.100–1.600 km² und 188–129 v. Chr. mit dem Königreich Kappadokien um etwa 1.800 km² (die eigenen Grenzen von Cliopatria nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 279–129 a. C. con una superficie de entre unos 7500 y 176 000 km² (la mayor desde 188 a. C.). Wikidata indica 282–133 a. C. y la Wikipedia en inglés hacia 282–129 a. C.: Átalo III legó el reino a la República romana en 133 a. C., y pasó a formar parte de la provincia romana de Asia tras la derrota de Eumenes III Aristónico. Según Wikipedia, Eumenes III Aristónico fue pretendiente al trono en 133–129 a. C. Cliopatria tiene la frontera hasta 127 a. C.; el mapa termina en 129 a. C., como Wikipedia, así que 128–127 a. C. no se muestran, y empieza 3 años más tarde que las fuentes. La capital, Pérgamo, queda dentro de la superficie. La frontera simplificada se superpone con el Imperio seléucida en 223–198 a. C. en unos 1100–1600 km² y con el Reino de Capadocia en 188–129 a. C. en unos 1800 km² (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 279–129 av. J.-C. avec une surface comprise entre environ 7 500 et 176 000 km² (la plus grande à partir de 188 av. J.-C.). Wikidata indique 282–133 av. J.-C. et la Wikipédia anglophone vers 282–129 av. J.-C. : Attale III légua le royaume à la République romaine en 133 av. J.-C., et il devint une partie de la province romaine d’Asie après la défaite d’Eumène III Aristonicos. Selon Wikipédia, Eumène III Aristonicos fut prétendant au trône en 133–129 av. J.-C. Cliopatria a la frontière jusqu’en 127 av. J.-C. ; la carte se termine en 129 av. J.-C., comme Wikipédia, si bien que 128–127 av. J.-C. n’est pas montré, et elle commence 3 ans plus tard que les sources. La capitale, Pergame, se trouve dans la surface. La frontière simplifiée chevauche l’Empire séleucide en 223–198 av. J.-C. sur environ 1 100 à 1 600 km² et le Royaume de Cappadoce en 188–129 av. J.-C. sur environ 1 800 km² (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kingdom-of-pergamon",
+     "wp-kingdom-of-pergamon",
+     "wd-pergamon"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "haryankadynastin",
+   "name": {
+    "sv": "Haryankadynastin",
+    "en": "Haryanka dynasty",
+    "de": "Haryanka-Dynastie",
+    "es": "Dinastía Haryanka",
+    "fr": "Dynastie Haryanka"
+   },
+   "color": "#a08a4a",
+   "from": -499,
+   "to": -404,
+   "file": "data/empires/haryankadynastin.json",
+   "polities": [
+    {
+     "id": "haryankadynastin",
+     "name": {
+      "sv": "Haryankadynastin",
+      "en": "Haryanka dynasty",
+      "de": "Haryanka-Dynastie",
+      "es": "Dinastía Haryanka",
+      "fr": "Dynastie Haryanka"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Magadha under dynastin 500–405 f.Kr. med en yta mellan cirka 33 000 och 335 000 km² (störst från 450 f.Kr.). Wikidata och engelska Wikipedia anger 544–413 f.Kr. (Wikipedia efter den buddhistiska krönikan Mahavamsa); enligt Wikipedia föredrar en del forskare en senare kronologi (400-talet till första halvan av 300-talet f.Kr.). Kartan börjar alltså 44 år senare och slutar 8 år senare än källornas år. Åren 412–405 f.Kr. behålls, eftersom Shaishunaga-dynastin, som följde, finns på kartan först från 404 f.Kr. Huvudstäderna Rajagriha (mätt vid dagens Rajgir) och senare Pataliputra ligger inom ytan.",
+     "en": "The border is Cliopatria’s estimate. The map shows Magadha under the dynasty for 500–405 BC with an area between about 33,000 and 335,000 km² (largest from 450 BC). Wikidata and English Wikipedia give 544–413 BC (Wikipedia following the Buddhist chronicle Mahavamsa); according to Wikipedia, some scholars favour a later chronology (5th century BC to the first half of the 4th century BC). The map thus starts 44 years later and ends 8 years later than the sources. The years 412–405 BC are kept because the Shaishunaga dynasty, which followed, is on the map only from 404 BC. The capitals Rajagriha (measured at present-day Rajgir) and later Pataliputra lie within the area.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Magadha unter der Dynastie 500–405 v. Chr. mit einer Fläche zwischen etwa 33.000 und 335.000 km² (am größten ab 450 v. Chr.). Wikidata und die englische Wikipedia nennen 544–413 v. Chr. (Wikipedia nach der buddhistischen Chronik Mahavamsa); laut Wikipedia bevorzugen manche Forschende eine spätere Chronologie (5. Jahrhundert bis erste Hälfte des 4. Jahrhunderts v. Chr.). Die Karte beginnt also 44 Jahre später und endet 8 Jahre später als die Quellen. Die Jahre 412–405 v. Chr. bleiben erhalten, weil die Shaishunaga-Dynastie, die folgte, erst ab 404 v. Chr. auf der Karte ist. Die Hauptstädte Rajagriha (gemessen am heutigen Rajgir) und später Pataliputra liegen innerhalb der Fläche.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Magadha bajo la dinastía en 500–405 a. C. con una superficie de entre unos 33 000 y 335 000 km² (la mayor desde 450 a. C.). Wikidata y la Wikipedia en inglés indican 544–413 a. C. (Wikipedia según la crónica budista Mahavamsa); según Wikipedia, algunos investigadores prefieren una cronología posterior (del siglo V a la primera mitad del siglo IV a. C.). El mapa empieza, por tanto, 44 años más tarde y termina 8 años después que las fuentes. Los años 412–405 a. C. se mantienen porque la dinastía Shaishunaga, que la sucedió, solo está en el mapa desde 404 a. C. Las capitales Rajagriha (medida en la actual Rajgir) y más tarde Pataliputra quedan dentro de la superficie.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le Magadha sous la dynastie en 500–405 av. J.-C. avec une surface comprise entre environ 33 000 et 335 000 km² (la plus grande à partir de 450 av. J.-C.). Wikidata et la Wikipédia anglophone indiquent 544–413 av. J.-C. (Wikipédia d’après la chronique bouddhique Mahavamsa) ; selon Wikipédia, certains chercheurs préfèrent une chronologie plus tardive (du Ve siècle à la première moitié du IVe siècle av. J.-C.). La carte commence donc 44 ans plus tard et se termine 8 ans plus tard que les sources. Les années 412–405 av. J.-C. sont conservées, car la dynastie Shaishunaga, qui lui succéda, ne figure sur la carte qu’à partir de 404 av. J.-C. Les capitales Rajagriha (mesurée à l’actuelle Rajgir) et plus tard Pataliputra se trouvent dans la surface."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-haryanka-dynasty",
+     "wp-haryanka-dynasty",
+     "wd-rajgir",
+     "wp-pataliputra"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "lazica",
+   "name": {
+    "sv": "Lazica",
+    "en": "Lazica",
+    "de": "Lasika",
+    "es": "Lázica",
+    "fr": "Royaume de Lazique"
+   },
+   "color": "#6a9a6a",
+   "from": -62,
+   "to": 545,
+   "file": "data/empires/lazica.json",
+   "polities": [
+    {
+     "id": "lazica",
+     "name": {
+      "sv": "Lazica",
+      "en": "Lazica",
+      "de": "Lasika",
+      "es": "Lázica",
+      "fr": "Royaume de Lazique"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 63 f.Kr.–545 e.Kr. med en yta mellan cirka 17 000 och 28 500 km². Enligt engelska Wikipedia fanns staten från omkring första århundradet f.Kr. (faktarutan anger 131–697) och blev en bysantinsk provins i slutet av 600-talet e.Kr.; Wikidata anger första århundradet f.Kr. till 600-talet e.Kr. Cliopatria har gränsen 63 f.Kr.–545 e.Kr. och igen 638–777 e.Kr. (som Kingdom of Lazica); bara den första delen visas här, och 546–637 saknas. Huvudstaden Archaeopolis (mätt vid Nokalakevi, som Wikidata anger) ligger inom ytan. Den förenklade gränsen överlappar Romerska kejsardömet 68–366 med cirka 1 200–6 300 km², Sasanidriket 260–286 med cirka 1 000–1 300 km² och Hunnerna 397–406 med cirka 4 800–6 400 km²; Cliopatrias egna gränser överlappar bara Hunnerna, 402–406 med cirka 1 300 km².",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom from 63 BC to AD 545 with an area between about 17,000 and 28,500 km². According to English Wikipedia, the state existed from about the 1st century BC (the infobox gives 131–697) and became a Byzantine province by the end of the 7th century AD; Wikidata gives the 1st century BC to the 7th century AD. Cliopatria has the border for 63 BC–AD 545 and again for AD 638–777 (as Kingdom of Lazica); only the first part is shown here, and 546–637 is missing. The capital Archaeopolis (measured at Nokalakevi, as given by Wikidata) lies within the area. The simplified border overlaps the Roman Empire in 68–366 by about 1,200–6,300 km², the Sasanian Empire in 260–286 by about 1,000–1,300 km² and the Huns in 397–406 by about 4,800–6,400 km²; Cliopatria’s own borders overlap only the Huns, in 402–406 by about 1,300 km².",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 63 v. Chr. bis 545 n. Chr. mit einer Fläche zwischen etwa 17.000 und 28.500 km². Laut der englischen Wikipedia bestand der Staat ab etwa dem 1. Jahrhundert v. Chr. (die Infobox nennt 131–697) und wurde gegen Ende des 7. Jahrhunderts n. Chr. eine byzantinische Provinz; Wikidata nennt das 1. Jahrhundert v. Chr. bis zum 7. Jahrhundert n. Chr. Cliopatria hat die Grenze 63 v. Chr. bis 545 n. Chr. und wieder 638–777 n. Chr. (als Kingdom of Lazica); nur der erste Teil wird hier gezeigt, und 546–637 fehlt. Die Hauptstadt Archaeopolis (gemessen an Nokalakevi, wie bei Wikidata) liegt innerhalb der Fläche. Die vereinfachte Grenze überschneidet sich 68–366 mit dem Römischen Kaiserreich um etwa 1.200–6.300 km², 260–286 mit dem Sasanidenreich um etwa 1.000–1.300 km² und 397–406 mit den Hunnen um etwa 4.800–6.400 km²; die eigenen Grenzen von Cliopatria überschneiden sich nur mit den Hunnen, 402–406 um etwa 1.300 km².",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino desde 63 a. C. hasta 545 d. C. con una superficie de entre unos 17 000 y 28 500 km². Según la Wikipedia en inglés, el estado existió desde aproximadamente el siglo I a. C. (la ficha indica 131–697) y se convirtió en provincia bizantina a finales del siglo VII d. C.; Wikidata indica del siglo I a. C. al siglo VII d. C. Cliopatria tiene la frontera en 63 a. C.–545 d. C. y de nuevo en 638–777 d. C. (como Kingdom of Lazica); aquí solo se muestra la primera parte, y faltan 546–637. La capital, Arqueópolis (medida en Nokalakevi, como indica Wikidata), queda dentro de la superficie. La frontera simplificada se superpone con el Imperio romano en 68–366 en unos 1200–6300 km², con el Imperio sasánida en 260–286 en unos 1000–1300 km² y con los hunos en 397–406 en unos 4800–6400 km²; las fronteras propias de Cliopatria solo se superponen con los hunos, en 402–406 en unos 1300 km².",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume de 63 av. J.-C. à 545 apr. J.-C. avec une surface comprise entre environ 17 000 et 28 500 km². Selon la Wikipédia anglophone, l’État exista à partir du Ier siècle av. J.-C. environ (l’infobox indique 131–697) et devint une province byzantine à la fin du VIIe siècle apr. J.-C. ; Wikidata indique du Ier siècle av. J.-C. au VIIe siècle apr. J.-C. Cliopatria a la frontière de 63 av. J.-C. à 545 apr. J.-C. et de nouveau en 638–777 apr. J.-C. (comme Kingdom of Lazica) ; seule la première partie est montrée ici, et 546–637 manque. La capitale, Archéopolis (mesurée à Nokalakevi, comme l’indique Wikidata), se trouve dans la surface. La frontière simplifiée chevauche l’Empire romain en 68–366 sur environ 1 200 à 6 300 km², l’Empire sassanide en 260–286 sur environ 1 000 à 1 300 km² et les Huns en 397–406 sur environ 4 800 à 6 400 km² ; les frontières propres de Cliopatria ne chevauchent que les Huns, en 402–406 sur environ 1 300 km²."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-lazica",
+     "wp-lazica",
+     "wd-nokalakevi"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "qataban",
+   "name": {
+    "sv": "Qataban",
+    "en": "Qataban",
+    "de": "Königreich Qataban",
+    "es": "Reino de Qataban",
+    "fr": "Royaume de Qataban"
+   },
+   "color": "#b07a6a",
+   "from": -349,
+   "to": 183,
+   "file": "data/empires/qataban.json",
+   "polities": [
+    {
+     "id": "qataban",
+     "name": {
+      "sv": "Qataban",
+      "en": "Qataban",
+      "de": "Königreich Qataban",
+      "es": "Reino de Qataban",
+      "fr": "Royaume de Qataban"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 350–67 f.Kr. och 154–183 e.Kr. med en yta på cirka 11 700–11 900 km²; däremellan finns riket inte i Cliopatria. Wikidata anger 700-talet f.Kr.–150 e.Kr. Engelska Wikipedia skriver i texten att riket upphörde i slutet av första århundradet e.Kr., medan faktarutan anger tidigt första årtusendet f.Kr. till slutet av första eller slutet av andra århundradet e.Kr. Kartan börjar alltså långt senare än källorna. Åren 154–183 stöds bara av faktarutans andra alternativ och ligger efter Wikidatas slutår 150; de behålls ur Cliopatria. Huvudstaden Timna ligger inom ytan; 154–183 ligger den inom Cliopatrias gräns men cirka 7 km utanför den förenklade. Den förenklade gränsen överlappar Saba 110–67 f.Kr. och 154–183 med cirka 1 800–2 100 km² (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 350–67 BC and AD 154–183 with an area of about 11,700–11,900 km²; in between, the kingdom is not in Cliopatria. Wikidata gives the 8th century BC to AD 150. English Wikipedia says in its text that the kingdom ended in the late 1st century AD, while the infobox gives the early 1st millennium BC to the late 1st or late 2nd century AD. The map thus starts long after the sources. The years 154–183 are supported only by the infobox’s second alternative and lie after Wikidata’s end year of 150; they are kept from Cliopatria. The capital Timna lies within the area; in 154–183 it lies within Cliopatria’s border but about 7 km outside the simplified one. The simplified border overlaps Sheba in 110–67 BC and 154–183 by about 1,800–2,100 km² (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 350–67 v. Chr. und 154–183 n. Chr. mit einer Fläche von etwa 11.700–11.900 km²; dazwischen ist das Reich nicht bei Cliopatria. Wikidata nennt das 8. Jahrhundert v. Chr. bis 150 n. Chr. Die englische Wikipedia schreibt im Text, dass das Reich im späten 1. Jahrhundert n. Chr. endete, während die Infobox das frühe 1. Jahrtausend v. Chr. bis zum späten 1. oder späten 2. Jahrhundert n. Chr. nennt. Die Karte beginnt also lange nach den Quellen. Die Jahre 154–183 werden nur von der zweiten Möglichkeit der Infobox gestützt und liegen nach dem Endjahr 150 bei Wikidata; sie werden aus Cliopatria übernommen. Die Hauptstadt Timna liegt innerhalb der Fläche; 154–183 liegt sie innerhalb der Grenze von Cliopatria, aber etwa 7 km außerhalb der vereinfachten. Die vereinfachte Grenze überschneidet sich 110–67 v. Chr. und 154–183 mit dem Königreich Saba um etwa 1.800–2.100 km² (die eigenen Grenzen von Cliopatria nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 350–67 a. C. y 154–183 d. C. con una superficie de unos 11 700–11 900 km²; entre ambos periodos, el reino no está en Cliopatria. Wikidata indica del siglo VIII a. C. a 150 d. C. La Wikipedia en inglés dice en el texto que el reino terminó a finales del siglo I d. C., mientras que la ficha indica de principios del I milenio a. C. a finales del siglo I o finales del siglo II d. C. El mapa empieza, por tanto, mucho después que las fuentes. Los años 154–183 solo se apoyan en la segunda alternativa de la ficha y quedan después del año final de Wikidata, 150; se mantienen de Cliopatria. La capital, Timna, queda dentro de la superficie; en 154–183 queda dentro de la frontera de Cliopatria, pero a unos 7 km fuera de la simplificada. La frontera simplificada se superpone con el Reino de Saba en 110–67 a. C. y 154–183 en unos 1800–2100 km² (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 350–67 av. J.-C. et 154–183 apr. J.-C. avec une surface d’environ 11 700 à 11 900 km² ; entre les deux, le royaume ne figure pas dans Cliopatria. Wikidata indique du VIIIe siècle av. J.-C. à 150 apr. J.-C. La Wikipédia anglophone écrit dans le texte que le royaume prit fin à la fin du Ier siècle apr. J.-C., tandis que l’infobox indique du début du Ier millénaire av. J.-C. à la fin du Ier ou à la fin du IIe siècle apr. J.-C. La carte commence donc bien après les sources. Les années 154–183 ne s’appuient que sur la seconde possibilité de l’infobox et se situent après l’année de fin de Wikidata, 150 ; elles sont reprises de Cliopatria. La capitale, Timna, se trouve dans la surface ; en 154–183, elle se trouve dans la frontière de Cliopatria, mais à environ 7 km en dehors de la frontière simplifiée. La frontière simplifiée chevauche le Royaume de Saba en 110–67 av. J.-C. et 154–183 sur environ 1 800 à 2 100 km² (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-qataban",
+     "wp-qataban",
+     "wd-timna"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "norra-yan",
+   "name": {
+    "sv": "Norra Yan",
+    "en": "Northern Yan",
+    "de": "Nördliche Yan",
+    "es": "Yan del Norte",
+    "fr": "Yan septentrional"
+   },
+   "color": "#7a7ab0",
+   "from": 410,
+   "to": 436,
+   "file": "data/empires/norra-yan.json",
+   "polities": [
+    {
+     "id": "norra-yan",
+     "name": {
+      "sv": "Norra Yan",
+      "en": "Northern Yan",
+      "de": "Nördliche Yan",
+      "es": "Yan del Norte",
+      "fr": "Yan septentrional"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 410–436, ett av De sexton kungadömena, med samma yta alla år, cirka 64 000 km². Wikidata och engelska Wikipedia anger 407–436; kartan börjar alltså 3 år senare. Cliopatria har gränsen till 438, men åren efter 436 visas inte. Huvudstaden Longcheng ligger cirka 26–30 km utanför ytan, också utanför Cliopatrias egen gräns. Den förenklade gränsen överlappar Rouran Khaganate 410–425 med cirka 3 200 km² (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the state for 410–436, one of the Sixteen Kingdoms, with the same area every year, about 64,000 km². Wikidata and English Wikipedia give 407–436; the map thus starts 3 years later. Cliopatria has the border until 438, but the years after 436 are not shown. The capital Longcheng lies about 26–30 km outside the area, also outside Cliopatria’s own border. The simplified border overlaps the Rouran Khaganate in 410–425 by about 3,200 km² (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt den Staat 410–436, eines der Sechzehn Königreiche, mit derselben Fläche in allen Jahren, etwa 64.000 km². Wikidata und die englische Wikipedia nennen 407–436; die Karte beginnt also 3 Jahre später. Cliopatria hat die Grenze bis 438, die Jahre nach 436 werden aber nicht gezeigt. Die Hauptstadt Longcheng liegt etwa 26–30 km außerhalb der Fläche, auch außerhalb der eigenen Grenze von Cliopatria. Die vereinfachte Grenze überschneidet sich 410–425 mit den Rouran um etwa 3.200 km² (die eigenen Grenzen von Cliopatria nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el estado en 410–436, uno de los Dieciséis Reinos, con la misma superficie todos los años, unos 64 000 km². Wikidata y la Wikipedia en inglés indican 407–436; el mapa empieza, por tanto, 3 años más tarde. Cliopatria tiene la frontera hasta 438, pero los años posteriores a 436 no se muestran. La capital, Longcheng, queda a unos 26–30 km fuera de la superficie, también fuera de la frontera propia de Cliopatria. La frontera simplificada se superpone con los Rouran en 410–425 en unos 3200 km² (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre l’État en 410–436, l’un des Seize Royaumes, avec la même surface chaque année, environ 64 000 km². Wikidata et la Wikipédia anglophone indiquent 407–436 ; la carte commence donc 3 ans plus tard. Cliopatria a la frontière jusqu’en 438, mais les années après 436 ne sont pas montrées. La capitale, Longcheng, se trouve à environ 26 à 30 km en dehors de la surface, aussi en dehors de la frontière propre de Cliopatria. La frontière simplifiée chevauche le Khaganat Rouran en 410–425 sur environ 3 200 km² (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-northern-yan",
+     "wp-northern-yan",
+     "wp-longcheng-district"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "vastra-yan",
+   "name": {
+    "sv": "Västra Yan",
+    "en": "Western Yan",
+    "de": "Westliche Yan",
+    "es": "Yan Occidental",
+    "fr": "Yan occidental"
+   },
+   "color": "#a06a8a",
+   "from": 387,
+   "to": 393,
+   "file": "data/empires/vastra-yan.json",
+   "polities": [
+    {
+     "id": "vastra-yan",
+     "name": {
+      "sv": "Västra Yan",
+      "en": "Western Yan",
+      "de": "Westliche Yan",
+      "es": "Yan Occidental",
+      "fr": "Yan occidental"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 387–393, ett av De sexton kungadömena, med samma yta alla år, cirka 116 000 km². Wikidata och engelska Wikipedia anger 384–394; kartan börjar alltså 3 år senare och slutar ett år tidigare. Huvudstaden Zhangzi (386–394 enligt Wikipedia, mätt vid dagens Zhangzi) ligger inom ytan. Chang’an, som Wikidata anger som huvudstad (enligt Wikipedia 385–386, före kartans första år), ligger cirka 175 km utanför. Den förenklade gränsen överlappar Senare Yan och Senare Qin med cirka 1 000–1 400 km² vardera (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the state for 387–393, one of the Sixteen Kingdoms, with the same area every year, about 116,000 km². Wikidata and English Wikipedia give 384–394; the map thus starts 3 years later and ends one year earlier. The capital Zhangzi (386–394 according to Wikipedia, measured at present-day Zhangzi) lies within the area. Chang’an, which Wikidata gives as the capital (385–386 according to Wikipedia, before the map’s first year), lies about 175 km outside. The simplified border overlaps Later Yan and Later Qin by about 1,000–1,400 km² each (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt den Staat 387–393, eines der Sechzehn Königreiche, mit derselben Fläche in allen Jahren, etwa 116.000 km². Wikidata und die englische Wikipedia nennen 384–394; die Karte beginnt also 3 Jahre später und endet ein Jahr früher. Die Hauptstadt Zhangzi (laut Wikipedia 386–394, gemessen am heutigen Zhangzi) liegt innerhalb der Fläche. Chang’an, das Wikidata als Hauptstadt nennt (laut Wikipedia 385–386, vor dem ersten Jahr der Karte), liegt etwa 175 km außerhalb. Die vereinfachte Grenze überschneidet sich mit der Späteren Yan und der Späteren Qin um jeweils etwa 1.000–1.400 km² (die eigenen Grenzen von Cliopatria nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el estado en 387–393, uno de los Dieciséis Reinos, con la misma superficie todos los años, unos 116 000 km². Wikidata y la Wikipedia en inglés indican 384–394; el mapa empieza, por tanto, 3 años más tarde y termina un año antes. La capital, Zhangzi (386–394 según Wikipedia, medida en la actual Zhangzi), queda dentro de la superficie. Chang’an, que Wikidata da como capital (385–386 según Wikipedia, antes del primer año del mapa), queda a unos 175 km fuera. La frontera simplificada se superpone con Yan Posterior y Qin Posterior en unos 1000–1400 km² cada uno (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre l’État en 387–393, l’un des Seize Royaumes, avec la même surface chaque année, environ 116 000 km². Wikidata et la Wikipédia anglophone indiquent 384–394 ; la carte commence donc 3 ans plus tard et se termine un an plus tôt. La capitale, Zhangzi (386–394 selon Wikipédia, mesurée à l’actuelle Zhangzi), se trouve dans la surface. Chang’an, que Wikidata donne comme capitale (385–386 selon Wikipédia, avant la première année de la carte), se trouve à environ 175 km en dehors. La frontière simplifiée chevauche Yan postérieur et Qin postérieur sur environ 1 000 à 1 400 km² chacun (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-western-yan",
+     "wp-western-yan",
+     "wd-zhangzi-county",
+     "wp-changan"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kommagene",
+   "name": {
+    "sv": "Kommagene",
+    "en": "Commagene",
+    "de": "Kommagene",
+    "es": "Reino de Comagene",
+    "fr": "Royaume de Commagène"
+   },
+   "color": "#6a6aa0",
+   "from": -62,
+   "to": 72,
+   "file": "data/empires/kommagene.json",
+   "polities": [
+    {
+     "id": "kommagene",
+     "name": {
+      "sv": "Kommagene",
+      "en": "Commagene",
+      "de": "Kommagene",
+      "es": "Reino de Comagene",
+      "fr": "Royaume de Commagène"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 63 f.Kr.–22 e.Kr. och 43–72 med en yta på cirka 9 600–9 800 km². Wikidata och engelska Wikipedia anger 163 f.Kr.–72 e.Kr.; kartan börjar alltså 100 år senare. Enligt Wikipedia blev Kommagene romersk provins år 17 och åter ett kungarike när Caligula satte Antiochos IV på tronen (Wikipedia anger hans regering som 38–72); kartan visar riket också 18–22 men inte 38–42. Cliopatria har gränsen till 77, men åren efter 72, då Vespasianus enligt Wikipedia gjorde riket till en del av Romerska kejsardömet, visas inte. Huvudstaden Samosata ligger cirka 24–25 km utanför ytan och 21–30 km utanför Cliopatrias egen gräns.",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom from 63 BC to AD 22 and in 43–72 with an area of about 9,600–9,800 km². Wikidata and English Wikipedia give 163 BC–AD 72; the map thus starts 100 years later. According to Wikipedia, Commagene became a Roman province in 17 and a kingdom again when Caligula put Antiochus IV on the throne (Wikipedia gives his reign as 38–72); the map also shows the kingdom in 18–22 but not in 38–42. Cliopatria has the border until 77, but the years after 72, when according to Wikipedia Vespasian made the kingdom part of the Roman Empire, are not shown. The capital Samosata lies about 24–25 km outside the area and 21–30 km outside Cliopatria’s own border.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 63 v. Chr. bis 22 n. Chr. und 43–72 mit einer Fläche von etwa 9.600–9.800 km². Wikidata und die englische Wikipedia nennen 163 v. Chr. bis 72 n. Chr.; die Karte beginnt also 100 Jahre später. Laut Wikipedia wurde Kommagene 17 römische Provinz und wieder ein Königreich, als Caligula Antiochos IV. auf den Thron setzte (Wikipedia nennt seine Regierungszeit 38–72); die Karte zeigt das Reich auch 18–22, aber nicht 38–42. Cliopatria hat die Grenze bis 77, die Jahre nach 72, als Vespasian das Reich laut Wikipedia dem Römischen Kaiserreich eingliederte, werden aber nicht gezeigt. Die Hauptstadt Samosata liegt etwa 24–25 km außerhalb der Fläche und 21–30 km außerhalb der eigenen Grenze von Cliopatria.",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino desde 63 a. C. hasta 22 d. C. y en 43–72 con una superficie de unos 9600–9800 km². Wikidata y la Wikipedia en inglés indican 163 a. C.–72 d. C.; el mapa empieza, por tanto, 100 años más tarde. Según Wikipedia, Comagene se convirtió en provincia romana en 17 y de nuevo en reino cuando Calígula puso en el trono a Antíoco IV (Wikipedia indica su reinado como 38–72); el mapa muestra el reino también en 18–22, pero no en 38–42. Cliopatria tiene la frontera hasta 77, pero los años posteriores a 72, cuando según Wikipedia Vespasiano incorporó el reino al Imperio romano, no se muestran. La capital, Samósata, queda a unos 24–25 km fuera de la superficie y a 21–30 km fuera de la frontera propia de Cliopatria.",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume de 63 av. J.-C. à 22 apr. J.-C. et en 43–72 avec une surface d’environ 9 600 à 9 800 km². Wikidata et la Wikipédia anglophone indiquent 163 av. J.-C.–72 apr. J.-C. ; la carte commence donc 100 ans plus tard. Selon Wikipédia, la Commagène devint une province romaine en 17, puis de nouveau un royaume quand Caligula plaça Antiochos IV sur le trône (Wikipédia indique son règne en 38–72) ; la carte montre aussi le royaume en 18–22, mais pas en 38–42. Cliopatria a la frontière jusqu’en 77, mais les années après 72, quand selon Wikipédia Vespasien intégra le royaume à l’Empire romain, ne sont pas montrées. La capitale, Samosate, se trouve à environ 24 à 25 km en dehors de la surface et à 21 à 30 km en dehors de la frontière propre de Cliopatria."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-commagene",
+     "wp-commagene",
+     "wd-samosata"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kolchis",
+   "name": {
+    "sv": "Kolchis",
+    "en": "Colchis",
+    "de": "Kolchis",
+    "es": "Cólquida",
+    "fr": "Colchide"
+   },
+   "color": "#4a9a8a",
+   "from": -300,
+   "to": -230,
+   "file": "data/empires/kolchis.json",
+   "polities": [
+    {
+     "id": "kolchis",
+     "name": {
+      "sv": "Kolchis",
+      "en": "Colchis",
+      "de": "Kolchis",
+      "es": "Cólquida",
+      "fr": "Colchide"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar staten/området 301–231 f.Kr. med samma yta alla år, cirka 44 000 km². Wikidata anger 1600-talet f.Kr.–164 f.Kr. och engelska Wikipedia 1200-talet f.Kr.–131 e.Kr.; Cliopatria ritar Kolchis bara de 71 åren, inom källornas spann. Enligt engelska Wikipedia är Kolchis ett antikt exonym för den georgiska staten Egrisi, och Wikidata beskriver det som stat och område. Huvudstaden Aea (mätt vid Kutaisi, som Wikidata anger) ligger inom ytan. Den förenklade gränsen överlappar Kungariket Armenien med cirka 1 900–3 000 km² (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the polity/region for 301–231 BC with the same area every year, about 44,000 km². Wikidata gives the 17th century BC to 164 BC and English Wikipedia the 13th century BC to AD 131; Cliopatria draws Colchis only for those 71 years, within the sources’ range. According to English Wikipedia, Colchis is an exonym from antiquity for the Georgian polity of Egrisi, and Wikidata describes it as a polity and region. The capital Aea (measured at Kutaisi, as given by Wikidata) lies within the area. The simplified border overlaps the Kingdom of Armenia by about 1,900–3,000 km² (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt den Staat bzw. das Gebiet 301–231 v. Chr. mit derselben Fläche in allen Jahren, etwa 44.000 km². Wikidata nennt das 17. Jahrhundert v. Chr. bis 164 v. Chr. und die englische Wikipedia das 13. Jahrhundert v. Chr. bis 131 n. Chr.; Cliopatria zeichnet Kolchis nur in diesen 71 Jahren, innerhalb der Spanne der Quellen. Laut der englischen Wikipedia ist Kolchis ein antikes Exonym für den georgischen Staat Egrisi, und Wikidata beschreibt es als Staat und Region. Die Hauptstadt Aea (gemessen an Kutaissi, wie bei Wikidata) liegt innerhalb der Fläche. Die vereinfachte Grenze überschneidet sich mit Großarmenien um etwa 1.900–3.000 km² (die eigenen Grenzen von Cliopatria nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el estado o la región en 301–231 a. C. con la misma superficie todos los años, unos 44 000 km². Wikidata indica del siglo XVII a. C. a 164 a. C. y la Wikipedia en inglés del siglo XIII a. C. a 131 d. C.; Cliopatria dibuja la Cólquida solo en esos 71 años, dentro del intervalo de las fuentes. Según la Wikipedia en inglés, la Cólquida es un exónimo de la Antigüedad para el estado georgiano de Egrisi, y Wikidata la describe como estado y región. La capital, Aea (medida en Kutaisi, como indica Wikidata), queda dentro de la superficie. La frontera simplificada se superpone con el Reino de Armenia en unos 1900–3000 km² (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre l’État ou la région en 301–231 av. J.-C. avec la même surface chaque année, environ 44 000 km². Wikidata indique du XVIIe siècle av. J.-C. à 164 av. J.-C. et la Wikipédia anglophone du XIIIe siècle av. J.-C. à 131 apr. J.-C. ; Cliopatria ne dessine la Colchide que pendant ces 71 années, dans l’intervalle des sources. Selon la Wikipédia anglophone, la Colchide est un exonyme antique de l’État géorgien d’Egrisi, et Wikidata la décrit comme un État et une région. La capitale, Aea (mesurée à Koutaïssi, comme l’indique Wikidata), se trouve dans la surface. La frontière simplifiée chevauche le Royaume d’Arménie sur environ 1 900 à 3 000 km² (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-colchis",
+     "wp-colchis",
+     "wd-kutaisi"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "illyriska-kungariket",
+   "name": {
+    "sv": "Illyriska kungariket",
+    "en": "Illyrian kingdom",
+    "de": "Illyrisches Königreich",
+    "es": "Reino ilirio",
+    "fr": "Royaume illyrien"
+   },
+   "color": "#8a5a7a",
+   "from": -255,
+   "to": -225,
+   "file": "data/empires/illyriska-kungariket.json",
+   "polities": [
+    {
+     "id": "illyriska-kungariket",
+     "name": {
+      "sv": "Illyriska kungariket",
+      "en": "Illyrian kingdom",
+      "de": "Illyrisches Königreich",
+      "es": "Reino ilirio",
+      "fr": "Royaume illyrien"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar riket 256–226 f.Kr. med en yta mellan cirka 30 000 och 50 000 km² (störst 239–231 f.Kr.). Wikidata anger 600-talet f.Kr.–135 f.Kr. och engelska Wikipedia cirka 500–135 f.Kr.; Cliopatria ritar riket bara de 31 åren, inom källornas spann. Enligt Wikipedia var riket en allians av illyriska stammar under en kung. Under större delen av kartans år var det enligt Wikipedia riket som stammen ardiaei styrde, under Agron (från 250 f.Kr.) och Teuta. Wikipedias text anger att riket upphörde 168 f.Kr., när Gentius besegrades av romarna, medan faktarutan och Wikidata anger 135 f.Kr. Huvudstaden Scodra, som Wikidata anger, ligger inom ytan. Faktarutan anger också Rhizon som huvudstad (mätt vid dagens Risan, som enligt Wikipedia ligger nära den antika staden); den ligger cirka 25 km utanför ytan 256–248 f.Kr. och inom den från 247 f.Kr. Den förenklade gränsen överlappar Antigoniderna 256–248 f.Kr. med cirka 1 000 km² (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the kingdom for 256–226 BC with an area between about 30,000 and 50,000 km² (largest in 239–231 BC). Wikidata gives the 7th century BC to 135 BC and English Wikipedia about 500–135 BC; Cliopatria draws the kingdom only for those 31 years, within the sources’ range. According to Wikipedia, the kingdom was an alliance of Illyrian tribes under one king. For most of the map’s years it was, according to Wikipedia, the kingdom of the Ardiaei under Agron (from 250 BC) and Teuta. Wikipedia’s text says the kingdom ended in 168 BC, when Gentius was defeated by the Romans, while the infobox and Wikidata give 135 BC. The capital Scodra, as given by Wikidata, lies within the area. The infobox also lists Rhizon as a capital (measured at present-day Risan, which according to Wikipedia stands near the ancient city); it lies about 25 km outside the area in 256–248 BC and within it from 247 BC. The simplified border overlaps the Antigonid dynasty in 256–248 BC by about 1,000 km² (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Reich 256–226 v. Chr. mit einer Fläche zwischen etwa 30.000 und 50.000 km² (am größten 239–231 v. Chr.). Wikidata nennt das 7. Jahrhundert v. Chr. bis 135 v. Chr. und die englische Wikipedia etwa 500–135 v. Chr.; Cliopatria zeichnet das Reich nur in diesen 31 Jahren, innerhalb der Spanne der Quellen. Laut Wikipedia war das Reich ein Bündnis illyrischer Stämme unter einem König. In den meisten Jahren der Karte war es laut Wikipedia das Reich der Ardiaei unter Agron (ab 250 v. Chr.) und Teuta. Der Text der Wikipedia nennt das Ende des Reiches 168 v. Chr., als Gentius von den Römern besiegt wurde, die Infobox und Wikidata dagegen 135 v. Chr. Die Hauptstadt Scodra, die Wikidata nennt, liegt innerhalb der Fläche. Die Infobox nennt auch Rhizon als Hauptstadt (gemessen am heutigen Risan, das laut Wikipedia nahe der antiken Stadt liegt); es liegt 256–248 v. Chr. etwa 25 km außerhalb der Fläche und ab 247 v. Chr. innerhalb. Die vereinfachte Grenze überschneidet sich 256–248 v. Chr. mit den Antigoniden um etwa 1.000 km² (die eigenen Grenzen von Cliopatria nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el reino en 256–226 a. C. con una superficie de entre unos 30 000 y 50 000 km² (la mayor en 239–231 a. C.). Wikidata indica del siglo VII a. C. a 135 a. C. y la Wikipedia en inglés hacia 500–135 a. C.; Cliopatria dibuja el reino solo en esos 31 años, dentro del intervalo de las fuentes. Según Wikipedia, el reino era una alianza de tribus ilirias bajo un rey. Durante la mayor parte de los años del mapa era, según Wikipedia, el reino de los ardiaei bajo Agron (desde 250 a. C.) y Teuta. El texto de Wikipedia dice que el reino terminó en 168 a. C., cuando Gentius fue derrotado por los romanos, mientras que la ficha y Wikidata indican 135 a. C. La capital, Escodra, que indica Wikidata, queda dentro de la superficie. La ficha también da Rhizon como capital (medida en la actual Risan, que según Wikipedia está cerca de la ciudad antigua); queda a unos 25 km fuera de la superficie en 256–248 a. C. y dentro desde 247 a. C. La frontera simplificada se superpone con la dinastía antigónida en 256–248 a. C. en unos 1000 km² (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume en 256–226 av. J.-C. avec une surface comprise entre environ 30 000 et 50 000 km² (la plus grande en 239–231 av. J.-C.). Wikidata indique du VIIe siècle av. J.-C. à 135 av. J.-C. et la Wikipédia anglophone vers 500–135 av. J.-C. ; Cliopatria ne dessine le royaume que pendant ces 31 années, dans l’intervalle des sources. Selon Wikipédia, le royaume était une alliance de tribus illyriennes sous un roi. Pendant la plupart des années de la carte, c’était, selon Wikipédia, le royaume des Ardiaei sous Agron (à partir de 250 av. J.-C.) et Teuta. Le texte de Wikipédia indique que le royaume prit fin en 168 av. J.-C., lorsque Gentius fut vaincu par les Romains, tandis que l’infobox et Wikidata indiquent 135 av. J.-C. La capitale, Scodra, qu’indique Wikidata, se trouve dans la surface. L’infobox donne aussi Rhizon comme capitale (mesurée à l’actuelle Risan, qui selon Wikipédia se trouve près de la cité antique) ; elle se trouve à environ 25 km en dehors de la surface en 256–248 av. J.-C. et dedans à partir de 247 av. J.-C. La frontière simplifiée chevauche les Antigonides en 256–248 av. J.-C. sur environ 1 000 km² (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-illyrian-kingdom",
+     "wp-illyrian-kingdom",
+     "wd-scodra",
+     "wd-risan",
+     "wp-rhizon"
     ],
     "review": "source-checked"
    }
@@ -61170,6 +62008,420 @@
      "wp-sarbadars",
      "wp-ray-iran",
      "wp-karakum-desert"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "sammadynastin",
+   "name": {
+    "sv": "Sammadynastin",
+    "en": "Samma dynasty",
+    "de": "Samma-Dynastie",
+    "es": "Dinastía Samma",
+    "fr": "Dynastie Samma"
+   },
+   "color": "#9a7a5a",
+   "from": 1344,
+   "to": 1524,
+   "file": "data/empires/sammadynastin.json",
+   "polities": [
+    {
+     "id": "sammadynastin",
+     "name": {
+      "sv": "Sammadynastin",
+      "en": "Samma dynasty",
+      "de": "Samma-Dynastie",
+      "es": "Dinastía Samma",
+      "fr": "Dynastie Samma"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Sammadynastin 1344–1524, med en yta på cirka 123 000 km². Wikidata anger 1335–1520 och engelska Wikipedia 1351–1524 (artikeln anger på ett ställe 1351–1551). Enligt engelska Wikipedia grundades dynastin i Sindh 1351, då den förklarade sig oberoende av Delhisultanatet; huvudstaden var Samanagar (dagens Thatta), och sammas besegrades i början av 1500-talet av Arghundynastin. Cliopatria ritar staten till 1525, men kartan slutar 1524, engelska Wikipedias slutår; annars hade den visat staten efter båda källornas slutår. Kartan börjar sju år före engelska Wikipedias och nio år efter Wikidatas startår. Den förenklade gränsen överlappar Tughlaqdynastin med cirka 1 400 km² 1344–1351 (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the Samma dynasty for 1344–1524, with an area of about 123,000 km². Wikidata gives 1335–1520 and English Wikipedia 1351–1524 (in one place the article gives 1351–1551). According to English Wikipedia the dynasty was established in Sindh in 1351, when it declared independence from the Delhi Sultanate; its capital was Samanagar (modern Thatta), and the Sammas were conquered in the early 16th century by the Arghun dynasty. Cliopatria draws the state until 1525, but the map ends in 1524, English Wikipedia’s end year; otherwise it would have shown the state after both sources’ end years. The map begins seven years before English Wikipedia’s and nine years after Wikidata’s start year. The simplified border overlaps the Tughlaq dynasty by about 1,400 km² in 1344–1351 (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Samma-Dynastie 1344–1524, mit einer Fläche von etwa 123.000 km². Wikidata nennt 1335–1520 und die englische Wikipedia 1351–1524 (an einer Stelle nennt der Artikel 1351–1551). Laut der englischen Wikipedia wurde die Dynastie 1351 in Sindh gegründet, als sie sich vom Sultanat von Delhi unabhängig erklärte; Hauptstadt war Samanagar (das heutige Thatta), und die Samma wurden Anfang des 16. Jahrhunderts von der Arghun-Dynastie besiegt. Cliopatria zeichnet den Staat bis 1525, aber die Karte endet 1524, dem Endjahr der englischen Wikipedia; sonst hätte sie den Staat nach den Endjahren beider Quellen gezeigt. Die Karte beginnt sieben Jahre vor dem Anfangsjahr der englischen Wikipedia und neun Jahre nach dem von Wikidata. Die vereinfachte Grenze überlappt die Tughluq-Dynastie 1344–1351 um etwa 1.400 km² (die eigenen Grenzen von Cliopatria tun das nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la dinastía Samma en 1344–1524, con una superficie de unos 123 000 km². Wikidata indica 1335–1520 y la Wikipedia en inglés 1351–1524 (en un pasaje el artículo da 1351–1551). Según la Wikipedia en inglés, la dinastía se estableció en Sindh en 1351, cuando se declaró independiente del Sultanato de Delhi; su capital fue Samanagar (la actual Thatta), y los samma fueron conquistados a principios del siglo XVI por la dinastía Arghun. Cliopatria dibuja el Estado hasta 1525, pero el mapa termina en 1524, el año final de la Wikipedia en inglés; de lo contrario, habría mostrado el Estado después de los años finales de ambas fuentes. El mapa empieza siete años antes que el año inicial de la Wikipedia en inglés y nueve años después que el de Wikidata. La frontera simplificada se superpone a la dinastía tughlaq en unos 1 400 km² en 1344–1351 (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la dynastie Samma en 1344–1524, avec une surface d’environ 123 000 km². Wikidata indique 1335–1520 et Wikipédia en anglais 1351–1524 (à un endroit, l’article donne 1351–1551). Selon Wikipédia en anglais, la dynastie fut fondée au Sind en 1351, quand elle se déclara indépendante du sultanat de Delhi ; sa capitale était Samanagar (l’actuelle Thatta), et les Samma furent conquis au début du XVIe siècle par la dynastie Arghun. Cliopatria dessine l’État jusqu’en 1525, mais la carte s’arrête en 1524, année de fin de Wikipédia en anglais ; sinon, elle aurait montré l’État après les années de fin des deux sources. La carte commence sept ans avant l’année de début de Wikipédia en anglais et neuf ans après celle de Wikidata. La frontière simplifiée chevauche la dynastie des Tughlûq d’environ 1 400 km² en 1344–1351 (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-samma-dynasty",
+     "wp-samma-dynasty"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kungariket-sicilien",
+   "name": {
+    "sv": "Kungariket Sicilien",
+    "en": "Kingdom of Sicily",
+    "de": "Königreich Sizilien",
+    "es": "Reino de Sicilia",
+    "fr": "Royaume de Sicile"
+   },
+   "color": "#a05a4a",
+   "from": 1139,
+   "to": 1384,
+   "file": "data/empires/kungariket-sicilien.json",
+   "polities": [
+    {
+     "id": "kungariket-sicilien",
+     "name": {
+      "sv": "Kungariket Sicilien",
+      "en": "Kingdom of Sicily",
+      "de": "Königreich Sizilien",
+      "es": "Reino de Sicilia",
+      "fr": "Royaume de Sicile"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Kungariket Sicilien 1139–1278 och 1305–1384, med en yta på cirka 80 000–92 000 km² till 1278 och cirka 23 000 km² (ön Sicilien) från 1305. Wikidata och engelska Wikipedia anger 1130–1816; Cliopatria börjar nio år senare och ritar riket bara till 1384. Enligt engelska Wikipedia omfattade riket Sicilien och södra Italien, med huvudstaden Palermo. Efter den sicilianska aftonsången 1282 behöll anjouerna fastlandsdelen, som också kallades Kungariket Sicilien men i efterhand kallas Kungariket Neapel; ön kom under Peter III av Aragonien och styrdes sedan av släktingar till Barcelonas hus. Kartan visar ingenting 1279–1304: Cliopatria ritar 1279–1284 bara en fläck på cirka 550 km² i södra Grekland, som inte är med, och ingenting 1285–1304; fastlandsdelen visas från 1285 som Kungariket Neapel. Palermo ligger cirka 5–12 km utanför den förenklade gränsen men inom Cliopatrias egen gräns (enligt stadens koordinater i engelska Wikipedia). Den förenklade gränsen överlappar Kyrkostaten med cirka 650–1 400 km² 1147–1278 (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the Kingdom of Sicily for 1139–1278 and 1305–1384, with an area of about 80,000–92,000 km² until 1278 and about 23,000 km² (the island of Sicily) from 1305. Wikidata and English Wikipedia give 1130–1816; Cliopatria begins nine years later and draws the kingdom only until 1384. According to English Wikipedia the kingdom comprised Sicily and southern Italy, with its capital at Palermo. After the Sicilian Vespers of 1282 the Angevins kept the mainland part, which was also styled Kingdom of Sicily but is retrospectively called the Kingdom of Naples; the island came under Peter III of Aragon and was then ruled by relatives of the House of Barcelona. The map shows nothing in 1279–1304: in 1279–1284 Cliopatria draws only a patch of about 550 km² in southern Greece, which is left out, and nothing in 1285–1304; the mainland part is shown from 1285 as the Kingdom of Naples. Palermo lies about 5–12 km outside the simplified border but inside Cliopatria’s own border (according to the city’s coordinates in English Wikipedia). The simplified border overlaps the Papal States by about 650–1,400 km² in 1147–1278 (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich Sizilien 1139–1278 und 1305–1384, mit einer Fläche von etwa 80.000–92.000 km² bis 1278 und etwa 23.000 km² (die Insel Sizilien) ab 1305. Wikidata und die englische Wikipedia nennen 1130–1816; Cliopatria beginnt neun Jahre später und zeichnet das Königreich nur bis 1384. Laut der englischen Wikipedia umfasste das Königreich Sizilien und Süditalien, mit der Hauptstadt Palermo. Nach der Sizilianischen Vesper 1282 behielten die Anjou den Festlandsteil, der ebenfalls Königreich Sizilien hieß, im Nachhinein aber Königreich Neapel genannt wird; die Insel kam unter Peter III. von Aragón und wurde dann von Verwandten des Hauses Barcelona regiert. Die Karte zeigt 1279–1304 nichts: 1279–1284 zeichnet Cliopatria nur einen Fleck von etwa 550 km² im südlichen Griechenland, der weggelassen ist, und 1285–1304 nichts; der Festlandsteil ist ab 1285 als Königreich Neapel zu sehen. Palermo liegt etwa 5–12 km außerhalb der vereinfachten Grenze, aber innerhalb der eigenen Grenze von Cliopatria (laut den Koordinaten der Stadt in der englischen Wikipedia). Die vereinfachte Grenze überlappt den Kirchenstaat 1147–1278 um etwa 650–1.400 km² (die eigenen Grenzen von Cliopatria tun das nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el Reino de Sicilia en 1139–1278 y 1305–1384, con una superficie de unos 80 000–92 000 km² hasta 1278 y de unos 23 000 km² (la isla de Sicilia) desde 1305. Wikidata y la Wikipedia en inglés indican 1130–1816; Cliopatria empieza nueve años después y dibuja el reino solo hasta 1384. Según la Wikipedia en inglés, el reino comprendía Sicilia y el sur de Italia, con la capital en Palermo. Tras las Vísperas sicilianas de 1282, los Anjou conservaron la parte continental, que también se llamaba Reino de Sicilia pero que hoy se conoce como Reino de Nápoles; la isla pasó a Pedro III de Aragón y luego la gobernaron parientes de la casa de Barcelona. El mapa no muestra nada en 1279–1304: en 1279–1284 Cliopatria solo dibuja una mancha de unos 550 km² en el sur de Grecia, que se ha omitido, y nada en 1285–1304; la parte continental aparece desde 1285 como Reino de Nápoles. Palermo queda a unos 5–12 km fuera de la frontera simplificada, pero dentro de la frontera propia de Cliopatria (según las coordenadas de la ciudad en la Wikipedia en inglés). La frontera simplificada se superpone a los Estados Pontificios en unos 650–1 400 km² en 1147–1278 (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume de Sicile en 1139–1278 et 1305–1384, avec une surface d’environ 80 000 à 92 000 km² jusqu’en 1278 et d’environ 23 000 km² (l’île de Sicile) à partir de 1305. Wikidata et Wikipédia en anglais indiquent 1130–1816 ; Cliopatria commence neuf ans plus tard et ne dessine le royaume que jusqu’en 1384. Selon Wikipédia en anglais, le royaume comprenait la Sicile et l’Italie du Sud, avec pour capitale Palerme. Après les Vêpres siciliennes de 1282, les Angevins gardèrent la partie continentale, qui s’appelait aussi royaume de Sicile mais qu’on nomme après coup royaume de Naples ; l’île passa à Pierre III d’Aragon puis fut gouvernée par des parents de la maison de Barcelone. La carte ne montre rien en 1279–1304 : en 1279–1284, Cliopatria ne dessine qu’une tache d’environ 550 km² dans le sud de la Grèce, qui est omise, et rien en 1285–1304 ; la partie continentale apparaît à partir de 1285 comme royaume de Naples. Palerme se trouve à environ 5 à 12 km hors de la frontière simplifiée, mais dans la frontière propre de Cliopatria (selon les coordonnées de la ville dans Wikipédia en anglais). La frontière simplifiée chevauche les États pontificaux d’environ 650 à 1 400 km² en 1147–1278 (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kingdom-of-sicily",
+     "wp-kingdom-of-sicily",
+     "wp-palermo"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "karamaniderna",
+   "name": {
+    "sv": "Karamaniderna",
+    "en": "Karamanids",
+    "de": "Karamaniden",
+    "es": "Karamánidas",
+    "fr": "Karamanides"
+   },
+   "color": "#7a8a5a",
+   "from": 1305,
+   "to": 1467,
+   "file": "data/empires/karamaniderna.json",
+   "polities": [
+    {
+     "id": "karamaniderna",
+     "name": {
+      "sv": "Karamaniderna",
+      "en": "Karamanids",
+      "de": "Karamaniden",
+      "es": "Karamánidas",
+      "fr": "Karamanides"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Karamaniderna 1305–1467, med en yta mellan cirka 28 000 och 100 000 km². Wikidata anger 1255–1487 och engelska Wikipedia cirka 1255–1487 (artikelns korta beskrivning 1250–1487); Cliopatria börjar alltså cirka 50 år senare och slutar 20 år före källornas slutår. Enligt engelska Wikipedia var Karamaniderna ett turkiskt beylik i södra centrala Anatolien. Huvudstäderna var bland andra Larende, Ermenek och Konya (1307–1468; artikeln anger också att Konya erövrades 1308) och till sist Silifke (1474–1487); enligt artikeln om staden Karaman var den beylikets huvudstad från 1275. Konya ligger 1305–1325 cirka 10 km utanför den förenklade gränsen och 3–7 km utanför Cliopatrias egen gräns (enligt stadens koordinater i engelska Wikipedia). Den förenklade gränsen överlappar Osmanska riket med cirka 700–1 800 km² 1363–1467 (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the Karamanids for 1305–1467, with an area between about 28,000 and 100,000 km². Wikidata gives 1255–1487 and English Wikipedia about 1255–1487 (the article’s short description 1250–1487); Cliopatria thus begins about 50 years later and ends 20 years before the sources’ end year. According to English Wikipedia the Karamanids were a Turkish beylik in south-central Anatolia. Their capitals included Larende, Ermenek and Konya (1307–1468; the article also gives the conquest of Konya as 1308) and finally Silifke (1474–1487); according to the article on the city of Karaman, it was the beylik’s capital from 1275. In 1305–1325 Konya lies about 10 km outside the simplified border and 3–7 km outside Cliopatria’s own border (according to the city’s coordinates in English Wikipedia). The simplified border overlaps the Ottoman Empire by about 700–1,800 km² in 1363–1467 (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Karamaniden 1305–1467, mit einer Fläche zwischen etwa 28.000 und 100.000 km². Wikidata nennt 1255–1487 und die englische Wikipedia etwa 1255–1487 (die Kurzbeschreibung des Artikels 1250–1487); Cliopatria beginnt also etwa 50 Jahre später und endet 20 Jahre vor dem Endjahr der Quellen. Laut der englischen Wikipedia waren die Karamaniden ein türkisches Fürstentum (Beylik) im südlichen Zentralanatolien. Hauptstädte waren unter anderem Larende, Ermenek und Konya (1307–1468; der Artikel nennt auch 1308 als Jahr der Eroberung Konyas) und zuletzt Silifke (1474–1487); laut dem Artikel über die Stadt Karaman war sie ab 1275 Hauptstadt des Beyliks. Konya liegt 1305–1325 etwa 10 km außerhalb der vereinfachten Grenze und 3–7 km außerhalb der eigenen Grenze von Cliopatria (laut den Koordinaten der Stadt in der englischen Wikipedia). Die vereinfachte Grenze überlappt das Osmanische Reich 1363–1467 um etwa 700–1.800 km² (die eigenen Grenzen von Cliopatria tun das nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra a los karamánidas en 1305–1467, con una superficie de entre unos 28 000 y 100 000 km². Wikidata indica 1255–1487 y la Wikipedia en inglés hacia 1255–1487 (la descripción breve del artículo, 1250–1487); Cliopatria empieza, pues, unos 50 años después y termina 20 años antes del año final de las fuentes. Según la Wikipedia en inglés, los karamánidas fueron un beylicato turco en el centro-sur de Anatolia. Sus capitales fueron, entre otras, Larende, Ermenek y Konya (1307–1468; el artículo da también 1308 como año de la conquista de Konya) y por último Silifke (1474–1487); según el artículo sobre la ciudad de Karaman, esta fue la capital del beylicato desde 1275. En 1305–1325 Konya queda a unos 10 km fuera de la frontera simplificada y a 3–7 km fuera de la frontera propia de Cliopatria (según las coordenadas de la ciudad en la Wikipedia en inglés). La frontera simplificada se superpone al Imperio otomano en unos 700–1 800 km² en 1363–1467 (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre les Karamanides en 1305–1467, avec une surface comprise entre environ 28 000 et 100 000 km². Wikidata indique 1255–1487 et Wikipédia en anglais vers 1255–1487 (la description courte de l’article, 1250–1487) ; Cliopatria commence donc environ 50 ans plus tard et s’arrête 20 ans avant l’année de fin des sources. Selon Wikipédia en anglais, les Karamanides étaient un beylicat turc du centre-sud de l’Anatolie. Leurs capitales furent notamment Larende, Ermenek et Konya (1307–1468 ; l’article donne aussi 1308 comme année de la conquête de Konya) et enfin Silifke (1474–1487) ; selon l’article sur la ville de Karaman, celle-ci fut la capitale du beylicat à partir de 1275. En 1305–1325, Konya se trouve à environ 10 km hors de la frontière simplifiée et à 3 à 7 km hors de la frontière propre de Cliopatria (selon les coordonnées de la ville dans Wikipédia en anglais). La frontière simplifiée chevauche l’Empire ottoman d’environ 700 à 1 800 km² en 1363–1467 (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-karamanids",
+     "wp-karamanids",
+     "wp-karaman",
+     "wp-konya"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kejsardomet-nicaea",
+   "name": {
+    "sv": "Kejsardömet Nicaea",
+    "en": "Empire of Nicaea",
+    "de": "Kaiserreich Nikaia",
+    "es": "Imperio de Nicea",
+    "fr": "Empire de Nicée"
+   },
+   "color": "#8a5aa0",
+   "from": 1206,
+   "to": 1261,
+   "file": "data/empires/kejsardomet-nicaea.json",
+   "polities": [
+    {
+     "id": "kejsardomet-nicaea",
+     "name": {
+      "sv": "Kejsardömet Nicaea",
+      "en": "Empire of Nicaea",
+      "de": "Kaiserreich Nikaia",
+      "es": "Imperio de Nicea",
+      "fr": "Empire de Nicée"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Kejsardömet Nicaea 1206–1261, med en yta mellan cirka 93 000 och 243 000 km². Wikidata och engelska Wikipedia anger 1204–1261. Enligt engelska Wikipedia var riket en bysantinsk stat som bildades sedan det fjärde korståget intagit Konstantinopel 1204, med Nicaea (İznik) som huvudstad formellt och Nymphaion (Kemalpaşa) i praktiken; i juli 1261 återtogs Konstantinopel, som åter blev Bysantinska rikets huvudstad. Cliopatria ritar riket till 1278, men kartan slutar 1261, källornas slutår; annars hade den visat riket 17 år efter dess slut. Därför visar kartan ingen stat där 1262–1278, eftersom Cliopatria inte har någon gräns för Bysantinska riket 1227–1278. Kartan börjar två år senare än källorna. Den förenklade gränsen överlappar Rumsultanatet med cirka 1 600–2 500 km² 1206–1259, Andra bulgariska riket med cirka 2 000 km² 1250–1261 och Mongolriket med cirka 1 600 km² 1260–1261 (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the Empire of Nicaea for 1206–1261, with an area between about 93,000 and 243,000 km². Wikidata and English Wikipedia give 1204–1261. According to English Wikipedia the empire was a Byzantine state formed after the Fourth Crusade had taken Constantinople in 1204, with Nicaea (İznik) as its de jure and Nymphaion (Kemalpaşa) as its de facto capital; in July 1261 Constantinople was retaken and once more became the capital of the Byzantine Empire. Cliopatria draws the empire until 1278, but the map ends in 1261, the sources’ end year; otherwise it would have shown the empire for 17 years after its end. The map therefore shows no state there in 1262–1278, since Cliopatria has no border for the Byzantine Empire in 1227–1278. The map begins two years later than the sources. The simplified border overlaps the Sultanate of Rum by about 1,600–2,500 km² in 1206–1259, the Second Bulgarian Empire by about 2,000 km² in 1250–1261 and the Mongol Empire by about 1,600 km² in 1260–1261 (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Kaiserreich Nikaia 1206–1261, mit einer Fläche zwischen etwa 93.000 und 243.000 km². Wikidata und die englische Wikipedia nennen 1204–1261. Laut der englischen Wikipedia war das Reich ein byzantinischer Staat, der entstand, nachdem der Vierte Kreuzzug 1204 Konstantinopel eingenommen hatte, mit Nikaia (İznik) als Hauptstadt de jure und Nymphaion (Kemalpaşa) de facto; im Juli 1261 wurde Konstantinopel zurückerobert und wieder Hauptstadt des Byzantinischen Reiches. Cliopatria zeichnet das Reich bis 1278, aber die Karte endet mit dem Endjahr der Quellen, 1261; sonst hätte sie das Reich noch 17 Jahre nach seinem Ende gezeigt. Die Karte zeigt dort 1262–1278 daher keinen Staat, weil Cliopatria für das Byzantinische Reich 1227–1278 keine Grenze hat. Die Karte beginnt zwei Jahre später als die Quellen. Die vereinfachte Grenze überlappt das Sultanat der Rum-Seldschuken 1206–1259 um etwa 1.600–2.500 km², das Zweite Bulgarische Reich 1250–1261 um etwa 2.000 km² und das Mongolische Reich 1260–1261 um etwa 1.600 km² (die eigenen Grenzen von Cliopatria tun das nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el Imperio de Nicea en 1206–1261, con una superficie de entre unos 93 000 y 243 000 km². Wikidata y la Wikipedia en inglés indican 1204–1261. Según la Wikipedia en inglés, el imperio fue un Estado bizantino formado después de que la Cuarta Cruzada tomara Constantinopla en 1204, con Nicea (İznik) como capital de iure y Ninfeo (Kemalpaşa) como capital de facto; en julio de 1261 se recuperó Constantinopla, que volvió a ser la capital del Imperio bizantino. Cliopatria dibuja el imperio hasta 1278, pero el mapa termina en 1261, el año final de las fuentes; de lo contrario, habría mostrado el imperio 17 años después de su fin. Por eso el mapa no muestra ningún Estado allí en 1262–1278, ya que Cliopatria no tiene frontera para el Imperio bizantino en 1227–1278. El mapa empieza dos años después que las fuentes. La frontera simplificada se superpone al Sultanato de Rum en unos 1 600–2 500 km² en 1206–1259, al Segundo Imperio búlgaro en unos 2 000 km² en 1250–1261 y al Imperio mongol en unos 1 600 km² en 1260–1261 (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre l’empire de Nicée en 1206–1261, avec une surface comprise entre environ 93 000 et 243 000 km². Wikidata et Wikipédia en anglais indiquent 1204–1261. Selon Wikipédia en anglais, l’empire était un État byzantin formé après la prise de Constantinople par la quatrième croisade en 1204, avec Nicée (İznik) pour capitale de jure et Nymphaion (Kemalpaşa) pour capitale de facto ; en juillet 1261, Constantinople fut reprise et redevint la capitale de l’Empire byzantin. Cliopatria dessine l’empire jusqu’en 1278, mais la carte s’arrête en 1261, année de fin des sources ; sinon, elle aurait montré l’empire 17 ans après sa fin. La carte ne montre donc aucun État à cet endroit en 1262–1278, car Cliopatria n’a pas de frontière pour l’Empire byzantin en 1227–1278. La carte commence deux ans plus tard que les sources. La frontière simplifiée chevauche le sultanat de Roum d’environ 1 600 à 2 500 km² en 1206–1259, le Second Empire bulgare d’environ 2 000 km² en 1250–1261 et l’Empire mongol d’environ 1 600 km² en 1260–1261 (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-empire-of-nicaea",
+     "wp-empire-of-nicaea"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kungariket-hanthawaddy",
+   "name": {
+    "sv": "Kungariket Hanthawaddy",
+    "en": "Hanthawaddy Kingdom",
+    "de": "Königreich Hanthawaddy (Pegu)",
+    "es": "Reino de Hanthawaddy",
+    "fr": "Royaume d’Hanthawaddy"
+   },
+   "color": "#5a9a7a",
+   "from": 1294,
+   "to": 1539,
+   "file": "data/empires/kungariket-hanthawaddy.json",
+   "polities": [
+    {
+     "id": "kungariket-hanthawaddy",
+     "name": {
+      "sv": "Kungariket Hanthawaddy",
+      "en": "Hanthawaddy Kingdom",
+      "de": "Königreich Hanthawaddy (Pegu)",
+      "es": "Reino de Hanthawaddy",
+      "fr": "Royaume d’Hanthawaddy"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Kungariket Hanthawaddy 1294–1539, med en yta på cirka 78 000–79 000 km². Wikidata och engelska Wikipedia anger 1287–1552: riket styrde Nedre Burma 1287–1539 och kort 1550–1552. Enligt engelska Wikipedia var huvudstäderna Martaban (Mottama, 1287–1364), Donwun (1364–1369) och Pegu (Bago, 1369–1538 och 1550–1552); Wikidata anger bytet till Donwun 1363. Taungoo erövrade Pegu och Irrawaddydeltat 1538–1539 och Mottama 1541, så en rest fanns kvar 1540–1541. Cliopatria ritar en mindre rest, cirka 30 000 km², 1540–1546, men kartan slutar 1539, då riket enligt båda källorna slutade styra Nedre Burma; återkomsten 1550–1552 finns inte i Cliopatria. Kartan börjar sju år senare än källorna. Den förenklade gränsen överlappar Sukhothai med cirka 800–2 500 km² 1294–1449, Ayutthaya med cirka 2 500–2 900 km² 1450–1539 och Kungariket Ava med upp till cirka 2 100 km² 1375–1501 (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the Hanthawaddy Kingdom for 1294–1539, with an area of about 78,000–79,000 km². Wikidata and English Wikipedia give 1287–1552: the kingdom ruled Lower Burma in 1287–1539 and briefly in 1550–1552. According to English Wikipedia the capitals were Martaban (Mottama, 1287–1364), Donwun (1364–1369) and Pegu (Bago, 1369–1538 and 1550–1552); Wikidata gives the move to Donwun as 1363. Taungoo captured Pegu and the Irrawaddy Delta in 1538–1539 and Mottama in 1541, so a remnant remained in 1540–1541. Cliopatria draws a smaller remnant, about 30,000 km², in 1540–1546, but the map ends in 1539, when according to both sources the kingdom ceased to rule Lower Burma; the revival of 1550–1552 is not in Cliopatria. The map begins seven years later than the sources. The simplified border overlaps the Sukhothai Kingdom by about 800–2,500 km² in 1294–1449, the Ayutthaya Kingdom by about 2,500–2,900 km² in 1450–1539 and the Kingdom of Ava by up to about 2,100 km² in 1375–1501 (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich Hanthawaddy (Pegu) 1294–1539, mit einer Fläche von etwa 78.000–79.000 km². Wikidata und die englische Wikipedia nennen 1287–1552: Das Reich beherrschte Niederburma 1287–1539 und kurz 1550–1552. Laut der englischen Wikipedia waren die Hauptstädte Martaban (Mottama, 1287–1364), Donwun (1364–1369) und Pegu (Bago, 1369–1538 und 1550–1552); Wikidata nennt 1363 für den Wechsel nach Donwun. Taungoo eroberte Pegu und das Irrawaddy-Delta 1538–1539 und Mottama 1541, sodass 1540–1541 ein Rest blieb. Cliopatria zeichnet 1540–1546 einen kleineren Rest von etwa 30.000 km², aber die Karte endet 1539, als das Reich laut beiden Quellen aufhörte, Niederburma zu beherrschen; die Wiederbelebung 1550–1552 ist nicht in Cliopatria enthalten. Die Karte beginnt sieben Jahre später als die Quellen. Die vereinfachte Grenze überlappt das Königreich Sukhothai 1294–1449 um etwa 800–2.500 km², das Königreich Ayutthaya 1450–1539 um etwa 2.500–2.900 km² und das Königreich Ava 1375–1501 um bis zu etwa 2.100 km² (die eigenen Grenzen von Cliopatria tun das nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el Reino de Hanthawaddy en 1294–1539, con una superficie de unos 78 000–79 000 km². Wikidata y la Wikipedia en inglés indican 1287–1552: el reino gobernó la Baja Birmania en 1287–1539 y brevemente en 1550–1552. Según la Wikipedia en inglés, las capitales fueron Martaban (Mottama, 1287–1364), Donwun (1364–1369) y Pegu (Bago, 1369–1538 y 1550–1552); Wikidata sitúa el traslado a Donwun en 1363. Taungoo tomó Pegu y el delta del Irrawaddy en 1538–1539 y Mottama en 1541, de modo que quedó un resto en 1540–1541. Cliopatria dibuja un resto menor, de unos 30 000 km², en 1540–1546, pero el mapa termina en 1539, cuando según ambas fuentes el reino dejó de gobernar la Baja Birmania; el resurgimiento de 1550–1552 no figura en Cliopatria. El mapa empieza siete años después que las fuentes. La frontera simplificada se superpone al Reino de Sujotai en unos 800–2 500 km² en 1294–1449, al Reino de Ayutthaya en unos 2 500–2 900 km² en 1450–1539 y al Reino de Ava en hasta unos 2 100 km² en 1375–1501 (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume d’Hanthawaddy en 1294–1539, avec une surface d’environ 78 000 à 79 000 km². Wikidata et Wikipédia en anglais indiquent 1287–1552 : le royaume gouverna la Basse-Birmanie en 1287–1539 et brièvement en 1550–1552. Selon Wikipédia en anglais, les capitales furent Martaban (Mottama, 1287–1364), Donwun (1364–1369) et Pégou (Bago, 1369–1538 et 1550–1552) ; Wikidata situe le transfert à Donwun en 1363. Taungoo prit Pégou et le delta de l’Irrawaddy en 1538–1539 et Mottama en 1541, de sorte qu’un reste subsista en 1540–1541. Cliopatria dessine un reste plus petit, d’environ 30 000 km², en 1540–1546, mais la carte s’arrête en 1539, quand selon les deux sources le royaume cessa de gouverner la Basse-Birmanie ; le renouveau de 1550–1552 ne figure pas dans Cliopatria. La carte commence sept ans plus tard que les sources. La frontière simplifiée chevauche le royaume de Sukhothaï d’environ 800 à 2 500 km² en 1294–1449, le royaume d’Ayutthaya d’environ 2 500 à 2 900 km² en 1450–1539 et le royaume d’Ava de jusqu’à environ 2 100 km² en 1375–1501 (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-hanthawaddy-kingdom",
+     "wp-hanthawaddy-kingdom"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "lan-na",
+   "name": {
+    "sv": "Lan Na",
+    "en": "Lan Na",
+    "de": "Lan Na",
+    "es": "Lanna",
+    "fr": "Lanna"
+   },
+   "color": "#a0904a",
+   "from": 1294,
+   "to": 1761,
+   "file": "data/empires/lan-na.json",
+   "polities": [
+    {
+     "id": "lan-na",
+     "name": {
+      "sv": "Lan Na",
+      "en": "Lan Na",
+      "de": "Lan Na",
+      "es": "Lanna",
+      "fr": "Lanna"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Lan Na 1294–1563, 1600–1618 och 1734–1761, med en yta mellan cirka 52 000 och 79 000 km². Wikidata anger 1292–15 januari 1775 och engelska Wikipedia 1292–1775 (artikelns korta beskrivning 1281–1775). Enligt engelska Wikipedia var Chiang Mai huvudstad 1296–1775; riket blev lydrike under Burma 1558 och växlade sedan mellan Burma och Ayutthaya, 1727–1763 bestod det av självständiga stadsstater, och Siam erövrade det 1774–1775. Cliopatria ritar riket bara de år som kartan visar: 1564–1599, 1619–1733 och 1762–1775 saknas, och 1734–1761 ritas riket, fast engelska Wikipedia beskriver 1727–1763 som självständiga stadsstater. Kartan börjar två år senare än källorna. Den förenklade gränsen överlappar Shanstaterna med cirka 950 km² 1363–1563, Sukhothai med cirka 1 200 km² 1344–1362 och Första Toungooriket med cirka 1 600 km² 1734–1737 (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows Lan Na for 1294–1563, 1600–1618 and 1734–1761, with an area between about 52,000 and 79,000 km². Wikidata gives 1292–15 January 1775 and English Wikipedia 1292–1775 (the article’s short description 1281–1775). According to English Wikipedia Chiang Mai was the capital in 1296–1775; the kingdom became a vassal of Burma in 1558 and then alternated between Burma and Ayutthaya, in 1727–1763 it consisted of independent city-states, and Siam conquered it in 1774–1775. Cliopatria draws the kingdom only in the years the map shows: 1564–1599, 1619–1733 and 1762–1775 are missing, and in 1734–1761 the kingdom is drawn although English Wikipedia describes 1727–1763 as independent city-states. The map begins two years later than the sources. The simplified border overlaps the Shan States by about 950 km² in 1363–1563, the Sukhothai Kingdom by about 1,200 km² in 1344–1362 and the First Toungoo Empire by about 1,600 km² in 1734–1737 (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt Lan Na 1294–1563, 1600–1618 und 1734–1761, mit einer Fläche zwischen etwa 52.000 und 79.000 km². Wikidata nennt 1292–15. Januar 1775 und die englische Wikipedia 1292–1775 (die Kurzbeschreibung des Artikels 1281–1775). Laut der englischen Wikipedia war Chiang Mai 1296–1775 die Hauptstadt; das Reich wurde 1558 Vasall Birmas und wechselte danach zwischen Birma und Ayutthaya, 1727–1763 bestand es aus unabhängigen Stadtstaaten, und Siam eroberte es 1774–1775. Cliopatria zeichnet das Reich nur in den Jahren, die die Karte zeigt: 1564–1599, 1619–1733 und 1762–1775 fehlen, und 1734–1761 ist das Reich eingezeichnet, obwohl die englische Wikipedia 1727–1763 als Zeit unabhängiger Stadtstaaten beschreibt. Die Karte beginnt zwei Jahre später als die Quellen. Die vereinfachte Grenze überlappt die Shan-Staaten 1363–1563 um etwa 950 km², das Königreich Sukhothai 1344–1362 um etwa 1.200 km² und das Erste Toungoo-Reich 1734–1737 um etwa 1.600 km² (die eigenen Grenzen von Cliopatria tun das nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra Lanna en 1294–1563, 1600–1618 y 1734–1761, con una superficie de entre unos 52 000 y 79 000 km². Wikidata indica del 1292 al 15 de enero de 1775 y la Wikipedia en inglés 1292–1775 (la descripción breve del artículo, 1281–1775). Según la Wikipedia en inglés, Chiang Mai fue la capital en 1296–1775; el reino pasó a ser vasallo de Birmania en 1558 y después alternó entre Birmania y Ayutthaya, en 1727–1763 estuvo formado por ciudades-Estado independientes, y Siam lo conquistó en 1774–1775. Cliopatria dibuja el reino solo en los años que muestra el mapa: faltan 1564–1599, 1619–1733 y 1762–1775, y en 1734–1761 el reino aparece dibujado, aunque la Wikipedia en inglés describe 1727–1763 como una época de ciudades-Estado independientes. El mapa empieza dos años después que las fuentes. La frontera simplificada se superpone a los Estados Shan en unos 950 km² en 1363–1563, al Reino de Sujotai en unos 1 200 km² en 1344–1362 y al Primer Imperio Toungoo en unos 1 600 km² en 1734–1737 (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le Lanna en 1294–1563, 1600–1618 et 1734–1761, avec une surface comprise entre environ 52 000 et 79 000 km². Wikidata indique 1292–15 janvier 1775 et Wikipédia en anglais 1292–1775 (la description courte de l’article, 1281–1775). Selon Wikipédia en anglais, Chiang Mai fut la capitale en 1296–1775 ; le royaume devint vassal de la Birmanie en 1558 puis alterna entre la Birmanie et Ayutthaya, en 1727–1763 il se composait de cités-États indépendantes, et le Siam le conquit en 1774–1775. Cliopatria ne dessine le royaume que pour les années que montre la carte : 1564–1599, 1619–1733 et 1762–1775 manquent, et en 1734–1761 le royaume est dessiné, bien que Wikipédia en anglais décrive 1727–1763 comme une période de cités-États indépendantes. La carte commence deux ans plus tard que les sources. La frontière simplifiée chevauche les États Shan d’environ 950 km² en 1363–1563, le royaume de Sukhothaï d’environ 1 200 km² en 1344–1362 et le Premier Empire Toungoo d’environ 1 600 km² en 1734–1737 (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-lanna",
+     "wp-lanna-kingdom"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "vita-horden",
+   "name": {
+    "sv": "Vita horden",
+    "en": "White Horde",
+    "de": "Weiße Horde",
+    "es": "Horda Blanca",
+    "fr": "Horde blanche"
+   },
+   "color": "#b0a080",
+   "from": 1363,
+   "to": 1384,
+   "file": "data/empires/vita-horden.json",
+   "polities": [
+    {
+     "id": "vita-horden",
+     "name": {
+      "sv": "Vita horden",
+      "en": "White Horde",
+      "de": "Weiße Horde",
+      "es": "Horda Blanca",
+      "fr": "Horde blanche"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Vita horden 1363–1384, med en yta på cirka 2,5 miljoner km². Wikidata anger 1227–1400-talet. Enligt engelska Wikipedia bildades horden omkring 1225, efter Jochis död, och Ordas ulus upphörde 1446; huvudstaden låg först vid Balchasjsjön och sedan i Sighnaq vid Syr-Darja. Cliopatria delar Gyllene horden i Vita horden och Blå horden 1363–1384 och ritar Gyllene horden igen från 1385. Enligt engelska Wikipedia tog Toqtamysh Vita horden 1378, återtog Blå horden och enade de två horderna som khan över Gyllene horden. Föreningen dateras olika: 1378 i artikeln om Vita horden, 1380 i artikeln om Blå horden och 1379 i infoboxen i artikeln om Gyllene horden, som kallar 1359–1381 de stora oroligheterna. Artikeln om Vita horden är inte entydig: inledningen kallar den Gyllene hordens östra del, men texten säger att den först täckte den västra delen av jochidernas område. Färgnamnen används motsägelsefullt: enligt engelska Wikipedias artikel om Vita horden låg den i öster och Blå horden i väster, medan artikeln om Blå horden kallar Blå horden den östra delen men beskriver dess land från Uralfloden till Donau med huvudstaden Sarai vid nedre Volga och säger att färgnamnen används motsägelsefullt i medeltida källor; Wikidata beskriver Vita horden som den västra och Blå horden som den östra delen. Kartan följer Cliopatrias namn, där Vita horden är den östra och Blå horden den västra delen. Den förenklade gränsen överlappar Yuandynastin med cirka 2 700 km² 1363–1374, Timuridriket med cirka 2 300 km² 1375–1384 Chagatai-khanatet och Norra Yuandynastin med cirka 1 400 km² vardera och Blå horden med cirka 4 500 km² 1363–1384 (Cliopatrias egna gränser gör det inte).",
+     "en": "The border is Cliopatria’s estimate. The map shows the White Horde for 1363–1384, with an area of about 2.5 million km². Wikidata gives 1227 to the 15th century. According to English Wikipedia the horde was formed around 1225, after the death of Jochi, and Orda’s ulus ended in 1446; the capital was first at Lake Balkhash and later at Sighnaq on the Syr Darya. Cliopatria divides the Golden Horde into the White Horde and the Blue Horde in 1363–1384 and draws the Golden Horde again from 1385. According to English Wikipedia Toqtamish took the White Horde in 1378, regained the Blue Horde and united the two hordes as khan of the Golden Horde. The union is dated differently: 1378 in the article on the White Horde, 1380 in the article on the Blue Horde and 1379 in the infobox of the article on the Golden Horde, which calls 1359–1381 the Great Troubles. The article on the White Horde is not unambiguous: its introduction calls it the eastern part of the Golden Horde, but the text says that it initially covered the western part of the territory ruled by the Jochids. The colour names are used inconsistently: according to English Wikipedia’s article on the White Horde it lay in the east and the Blue Horde in the west, while the article on the Blue Horde calls the Blue Horde the eastern part but describes its land as reaching from the Ural River to the Danube, with its capital Sarai on the lower Volga, and says that medieval sources use the colour names in contradictory ways; Wikidata describes the White Horde as the western and the Blue Horde as the eastern part. The map follows Cliopatria’s names, in which the White Horde is the eastern and the Blue Horde the western part. The simplified border overlaps the Yuan dynasty by about 2,700 km² in 1363–1374, the Timurid Empire by about 2,300 km² in 1375–1384 the Chagatai Khanate and the Northern Yuan dynasty by about 1,400 km² each and the Blue Horde by about 4,500 km² in 1363–1384 (Cliopatria’s own borders do not).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Weiße Horde 1363–1384, mit einer Fläche von etwa 2,5 Millionen km². Wikidata nennt 1227 bis zum 15. Jahrhundert. Laut der englischen Wikipedia entstand die Horde um 1225, nach dem Tod Jochis, und Ordas Ulus endete 1446; die Hauptstadt lag zuerst am Balchaschsee und später in Sighnaq am Syrdarja. Cliopatria teilt die Goldene Horde 1363–1384 in die Weiße und die Blaue Horde und zeichnet die Goldene Horde ab 1385 wieder. Laut der englischen Wikipedia übernahm Toqtamisch 1378 die Weiße Horde, gewann die Blaue Horde zurück und vereinte die beiden Horden als Khan der Goldenen Horde. Die Vereinigung wird unterschiedlich datiert: 1378 im Artikel über die Weiße Horde, 1380 im Artikel über die Blaue Horde und 1379 in der Infobox des Artikels über die Goldene Horde, der 1359–1381 die Große Unruhe nennt. Der Artikel über die Weiße Horde ist nicht eindeutig: Die Einleitung nennt sie den östlichen Teil der Goldenen Horde, der Text sagt aber, dass sie zuerst den westlichen Teil des Gebiets der Dschötschiden umfasste. Die Farbnamen werden widersprüchlich verwendet: Laut dem Artikel der englischen Wikipedia über die Weiße Horde lag sie im Osten und die Blaue Horde im Westen, während der Artikel über die Blaue Horde diese den östlichen Teil nennt, ihr Gebiet aber vom Ural-Fluss bis zur Donau beschreibt, mit der Hauptstadt Sarai an der unteren Wolga, und sagt, dass mittelalterliche Quellen die Farbnamen widersprüchlich verwenden; Wikidata beschreibt die Weiße Horde als den westlichen und die Blaue Horde als den östlichen Teil. Die Karte folgt den Namen von Cliopatria, in denen die Weiße Horde der östliche und die Blaue Horde der westliche Teil ist. Die vereinfachte Grenze überlappt die Yuan-Dynastie 1363–1374 um etwa 2.700 km², das Timuridenreich 1375–1384 um etwa 2.300 km² das Tschagatai-Khanat und die Nördliche Yuan-Dynastie um je etwa 1.400 km² und die Blaue Horde 1363–1384 um etwa 4.500 km² (die eigenen Grenzen von Cliopatria tun das nicht).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la Horda Blanca en 1363–1384, con una superficie de unos 2,5 millones de km². Wikidata indica de 1227 al siglo XV. Según la Wikipedia en inglés, la horda se formó hacia 1225, tras la muerte de Jochi, y el ulus de Orda terminó en 1446; la capital estuvo primero junto al lago Baljash y después en Sighnaq, junto al Sir Daria. Cliopatria divide la Horda de Oro en la Horda Blanca y la Horda Azul en 1363–1384 y vuelve a dibujar la Horda de Oro desde 1385. Según la Wikipedia en inglés, Toqtamish tomó la Horda Blanca en 1378, recuperó la Horda Azul y unió las dos hordas como kan de la Horda de Oro. La unificación se fecha de forma distinta: 1378 en el artículo sobre la Horda Blanca, 1380 en el artículo sobre la Horda Azul y 1379 en la ficha del artículo sobre la Horda de Oro, que llama Gran Agitación a los años 1359–1381. El artículo sobre la Horda Blanca no es unívoco: la introducción la llama la parte oriental de la Horda de Oro, pero el texto dice que al principio abarcaba la parte occidental del territorio de los jochidas. Los nombres de colores se usan de forma contradictoria: según el artículo de la Wikipedia en inglés sobre la Horda Blanca, esta estaba al este y la Horda Azul al oeste, mientras que el artículo sobre la Horda Azul la llama la parte oriental, pero describe su territorio desde el río Ural hasta el Danubio, con la capital Sarai en el bajo Volga, y dice que las fuentes medievales usan los nombres de colores de forma contradictoria; Wikidata describe la Horda Blanca como la parte occidental y la Horda Azul como la oriental. El mapa sigue los nombres de Cliopatria, en los que la Horda Blanca es la parte oriental y la Horda Azul la occidental. La frontera simplificada se superpone a la dinastía Yuan en unos 2 700 km² en 1363–1374, al Imperio timúrida en unos 2 300 km² en 1375–1384 al Kanato de Chagatai y a la dinastía Yuan del Norte en unos 1 400 km² cada uno y a la Horda Azul en unos 4 500 km² en 1363–1384 (las fronteras propias de Cliopatria no).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la Horde blanche en 1363–1384, avec une surface d’environ 2,5 millions de km². Wikidata indique de 1227 au XVe siècle. Selon Wikipédia en anglais, la horde se forma vers 1225, après la mort de Djötchi, et l’oulous d’Orda prit fin en 1446 ; la capitale se trouvait d’abord près du lac Balkhach, puis à Sighnaq sur le Syr-Daria. Cliopatria divise la Horde d’or en Horde blanche et Horde bleue en 1363–1384 et dessine de nouveau la Horde d’or à partir de 1385. Selon Wikipédia en anglais, Toqtamich prit la Horde blanche en 1378, reprit la Horde bleue et unit les deux hordes en tant que khan de la Horde d’or. L’unification est datée différemment : 1378 dans l’article sur la Horde blanche, 1380 dans l’article sur la Horde bleue et 1379 dans l’infobox de l’article sur la Horde d’or, qui appelle 1359–1381 les grands troubles. L’article sur la Horde blanche n’est pas univoque : son introduction la présente comme la partie orientale de la Horde d’or, mais le texte dit qu’elle couvrait d’abord la partie occidentale du territoire des Djötchides. Les noms de couleur sont employés de façon contradictoire : selon l’article de Wikipédia en anglais sur la Horde blanche, celle-ci se trouvait à l’est et la Horde bleue à l’ouest, tandis que l’article sur la Horde bleue la qualifie de partie orientale mais décrit son territoire de l’Oural (le fleuve) au Danube, avec pour capitale Saraï sur la basse Volga, et indique que les sources médiévales emploient ces noms de façon contradictoire ; Wikidata décrit la Horde blanche comme la partie occidentale et la Horde bleue comme la partie orientale. La carte suit les noms de Cliopatria, où la Horde blanche est la partie orientale et la Horde bleue la partie occidentale. La frontière simplifiée chevauche la dynastie Yuan d’environ 2 700 km² en 1363–1374, l’Empire timouride d’environ 2 300 km² en 1375–1384 le khanat de Djaghataï et la dynastie Yuan du Nord d’environ 1 400 km² chacun et la Horde bleue d’environ 4 500 km² en 1363–1384 (les frontières propres de Cliopatria, non)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-white-horde",
+     "wp-white-horde",
+     "wp-blue-horde",
+     "wd-blue-horde",
+     "wp-golden-horde"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "bla-horden",
+   "name": {
+    "sv": "Blå horden",
+    "en": "Blue Horde",
+    "de": "Blaue Horde",
+    "es": "Horda Azul",
+    "fr": "Horde bleue"
+   },
+   "color": "#5a7aa0",
+   "from": 1363,
+   "to": 1384,
+   "file": "data/empires/bla-horden.json",
+   "polities": [
+    {
+     "id": "bla-horden",
+     "name": {
+      "sv": "Blå horden",
+      "en": "Blue Horde",
+      "de": "Blaue Horde",
+      "es": "Horda Azul",
+      "fr": "Horde bleue"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Blå horden 1363–1384, med en yta på cirka 1,8 miljoner km². Wikidata anger slutåret 1395 och flera startår: 1227, ett värde som bara anger århundradet och 1360-talet, som där är markerat som avrått (deprecated). Enligt engelska Wikipedia grundade Batu horden när han drog sig tillbaka från Europa 1242, med Sarai vid nedre Volga som huvudstad, och Toqtamysh enade den med Vita horden 1380; båda platser som artikeln om Sarai anger för staden ligger inom gränsen. Cliopatria ritar Blå horden till 1449, men 1385–1401 ligger hela den gränsen inom Gyllene horden, som Cliopatria ritar igen från 1385, och 1402–1449 återstår bara cirka 19 000 km² på Krim. Kartan slutar därför 1384, mellan engelska Wikipedias år 1380 och Wikidatas slutår 1395. 1384 är inget slutår i någon källa; kartan slutar där därför att Cliopatria ritar Gyllene horden över samma land från 1385. Färgnamnen används motsägelsefullt: enligt engelska Wikipedias artikel om Vita horden låg den i öster och Blå horden i väster, medan artikeln om Blå horden kallar Blå horden den östra delen men beskriver dess land från Uralfloden till Donau med huvudstaden Sarai vid nedre Volga och säger att färgnamnen används motsägelsefullt i medeltida källor; Wikidata beskriver Vita horden som den västra och Blå horden som den östra delen. Kartan följer Cliopatrias namn, där Vita horden är den östra och Blå horden den västra delen. Den förenklade gränsen överlappar Vita horden med cirka 4 500 km² (Cliopatrias egna gränser gör det inte) och Storfurstendömet Litauen med cirka 3 400 km², Kungariket Georgien med cirka 2 100 km² och Moskvariket med cirka 900 km² 1363–1384 (i Cliopatrias egna gränser är överlappet med dem under 100 km²).",
+     "en": "The border is Cliopatria’s estimate. The map shows the Blue Horde for 1363–1384, with an area of about 1.8 million km². Wikidata gives the end year 1395 and several start years: 1227, a value giving only the century and the 1360s, which is marked there as deprecated. According to English Wikipedia Batu founded the horde upon his withdrawal from Europe in 1242, with Sarai on the lower Volga as its capital, and Toqtamish united it with the White Horde in 1380; both sites that the article on Sarai gives for the city lie inside the border. Cliopatria draws the Blue Horde until 1449, but in 1385–1401 the whole of that border lies within the Golden Horde, which Cliopatria draws again from 1385, and in 1402–1449 only about 19,000 km² in Crimea remain. The map therefore ends in 1384, between English Wikipedia’s year 1380 and Wikidata’s end year 1395. 1384 is not an end year in any source; the map ends there because Cliopatria draws the Golden Horde over the same land from 1385. The colour names are used inconsistently: according to English Wikipedia’s article on the White Horde it lay in the east and the Blue Horde in the west, while the article on the Blue Horde calls the Blue Horde the eastern part but describes its land as reaching from the Ural River to the Danube, with its capital Sarai on the lower Volga, and says that medieval sources use the colour names in contradictory ways; Wikidata describes the White Horde as the western and the Blue Horde as the eastern part. The map follows Cliopatria’s names, in which the White Horde is the eastern and the Blue Horde the western part. The simplified border overlaps the White Horde by about 4,500 km² (Cliopatria’s own borders do not) and the Grand Duchy of Lithuania by about 3,400 km², the Kingdom of Georgia by about 2,100 km² and the Grand Principality of Moscow by about 900 km² in 1363–1384 (in Cliopatria’s own borders the overlap with them is under 100 km²).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt die Blaue Horde 1363–1384, mit einer Fläche von etwa 1,8 Millionen km². Wikidata nennt das Endjahr 1395 und mehrere Anfangsjahre: 1227, einen Wert, der nur das Jahrhundert angibt, und die 1360er-Jahre, die dort als veraltet (deprecated) markiert sind. Laut der englischen Wikipedia gründete Batu die Horde bei seinem Rückzug aus Europa 1242, mit Sarai an der unteren Wolga als Hauptstadt, und Toqtamisch vereinte sie 1380 mit der Weißen Horde; beide Orte, die der Artikel über Sarai für die Stadt angibt, liegen innerhalb der Grenze. Cliopatria zeichnet die Blaue Horde bis 1449, aber 1385–1401 liegt diese Grenze ganz innerhalb der Goldenen Horde, die Cliopatria ab 1385 wieder zeichnet, und 1402–1449 bleiben nur etwa 19.000 km² auf der Krim. Die Karte endet daher 1384, zwischen dem Jahr 1380 der englischen Wikipedia und dem Endjahr 1395 von Wikidata. 1384 ist in keiner Quelle ein Endjahr; die Karte endet dort, weil Cliopatria ab 1385 die Goldene Horde über dasselbe Gebiet zeichnet. Die Farbnamen werden widersprüchlich verwendet: Laut dem Artikel der englischen Wikipedia über die Weiße Horde lag sie im Osten und die Blaue Horde im Westen, während der Artikel über die Blaue Horde diese den östlichen Teil nennt, ihr Gebiet aber vom Ural-Fluss bis zur Donau beschreibt, mit der Hauptstadt Sarai an der unteren Wolga, und sagt, dass mittelalterliche Quellen die Farbnamen widersprüchlich verwenden; Wikidata beschreibt die Weiße Horde als den westlichen und die Blaue Horde als den östlichen Teil. Die Karte folgt den Namen von Cliopatria, in denen die Weiße Horde der östliche und die Blaue Horde der westliche Teil ist. Die vereinfachte Grenze überlappt 1363–1384 die Weiße Horde um etwa 4.500 km² (die eigenen Grenzen von Cliopatria tun das nicht) sowie das Großfürstentum Litauen um etwa 3.400 km², das Königreich Georgien um etwa 2.100 km² und das Großfürstentum Moskau um etwa 900 km² (in den eigenen Grenzen von Cliopatria ist die Überlappung mit ihnen kleiner als 100 km²).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra la Horda Azul en 1363–1384, con una superficie de unos 1,8 millones de km². Wikidata indica el año final 1395 y varios años de inicio: 1227, un valor que solo indica el siglo y la década de 1360, que allí está marcada como desaconsejada (deprecated). Según la Wikipedia en inglés, Batu fundó la horda al retirarse de Europa en 1242, con Sarai, en el bajo Volga, como capital, y Toqtamish la unió a la Horda Blanca en 1380; los dos lugares que el artículo sobre Sarai da para la ciudad quedan dentro de la frontera. Cliopatria dibuja la Horda Azul hasta 1449, pero en 1385–1401 toda esa frontera queda dentro de la Horda de Oro, que Cliopatria vuelve a dibujar desde 1385, y en 1402–1449 solo quedan unos 19 000 km² en Crimea. Por eso el mapa termina en 1384, entre el año 1380 de la Wikipedia en inglés y el año final de Wikidata, 1395. 1384 no es un año final en ninguna fuente; el mapa termina ahí porque Cliopatria dibuja la Horda de Oro sobre el mismo territorio desde 1385. Los nombres de colores se usan de forma contradictoria: según el artículo de la Wikipedia en inglés sobre la Horda Blanca, esta estaba al este y la Horda Azul al oeste, mientras que el artículo sobre la Horda Azul la llama la parte oriental, pero describe su territorio desde el río Ural hasta el Danubio, con la capital Sarai en el bajo Volga, y dice que las fuentes medievales usan los nombres de colores de forma contradictoria; Wikidata describe la Horda Blanca como la parte occidental y la Horda Azul como la oriental. El mapa sigue los nombres de Cliopatria, en los que la Horda Blanca es la parte oriental y la Horda Azul la occidental. La frontera simplificada se superpone en 1363–1384 a la Horda Blanca en unos 4 500 km² (las fronteras propias de Cliopatria no) y al Gran Ducado de Lituania en unos 3 400 km², al Reino de Georgia en unos 2 100 km² y al Gran Principado de Moscú en unos 900 km² (en las fronteras propias de Cliopatria la superposición con ellos es de menos de 100 km²).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre la Horde bleue en 1363–1384, avec une surface d’environ 1,8 million de km². Wikidata indique l’année de fin 1395 et plusieurs années de début : 1227, une valeur qui ne donne que le siècle et les années 1360, marquées comme obsolètes (deprecated). Selon Wikipédia en anglais, Batu fonda la horde en se retirant d’Europe en 1242, avec pour capitale Saraï sur la basse Volga, et Toqtamich l’unit à la Horde blanche en 1380 ; les deux sites que l’article sur Saraï donne pour la ville se trouvent dans la frontière. Cliopatria dessine la Horde bleue jusqu’en 1449, mais en 1385–1401 toute cette frontière se trouve dans la Horde d’or, que Cliopatria dessine de nouveau à partir de 1385, et en 1402–1449 il ne reste qu’environ 19 000 km² en Crimée. La carte s’arrête donc en 1384, entre l’année 1380 de Wikipédia en anglais et l’année de fin de Wikidata, 1395. 1384 n’est une année de fin dans aucune source ; la carte s’arrête là parce que Cliopatria dessine la Horde d’or sur le même territoire à partir de 1385. Les noms de couleur sont employés de façon contradictoire : selon l’article de Wikipédia en anglais sur la Horde blanche, celle-ci se trouvait à l’est et la Horde bleue à l’ouest, tandis que l’article sur la Horde bleue la qualifie de partie orientale mais décrit son territoire de l’Oural (le fleuve) au Danube, avec pour capitale Saraï sur la basse Volga, et indique que les sources médiévales emploient ces noms de façon contradictoire ; Wikidata décrit la Horde blanche comme la partie occidentale et la Horde bleue comme la partie orientale. La carte suit les noms de Cliopatria, où la Horde blanche est la partie orientale et la Horde bleue la partie occidentale. La frontière simplifiée chevauche en 1363–1384 la Horde blanche d’environ 4 500 km² (les frontières propres de Cliopatria, non) ainsi que le grand-duché de Lituanie d’environ 3 400 km², le royaume de Géorgie d’environ 2 100 km² et la grande-principauté de Moscou d’environ 900 km² (dans les frontières propres de Cliopatria, le chevauchement avec eux est inférieur à 100 km²)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-blue-horde",
+     "wp-blue-horde",
+     "wp-white-horde",
+     "wd-white-horde",
+     "wp-sarai"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "svebiska-riket",
+   "name": {
+    "sv": "Svebiska riket",
+    "en": "Kingdom of the Suebi",
+    "de": "Königreich der Sueben",
+    "es": "Reino suevo",
+    "fr": "Royaume suève"
+   },
+   "color": "#6a8aa0",
+   "from": 414,
+   "to": 585,
+   "file": "data/empires/svebiska-riket.json",
+   "polities": [
+    {
+     "id": "svebiska-riket",
+     "name": {
+      "sv": "Svebiska riket",
+      "en": "Kingdom of the Suebi",
+      "de": "Königreich der Sueben",
+      "es": "Reino suevo",
+      "fr": "Royaume suève"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Kartan visar Svebiska riket 414–585, med en yta mellan cirka 54 000 och 249 000 km². Wikidata anger 409 och 411 som början och 585 som slut, och engelska Wikipedia 409–585. Enligt engelska Wikipedia grundade sveberna riket i Gallaecia omkring 409, med Braga som huvudstad, och det var självständigt till 585, då visigoterna annekterade det; det var störst omkring 455, och om tiden 470–550 vet man lite. Cliopatria ritar riket till 586, men kartan slutar 585, källornas slutår. Kartan börjar fem år senare än källorna, och gränsen är densamma 476–585. Den förenklade gränsen överlappar Västromerska riket och Visigotiska riket med upp till cirka 1 300 km² (i Cliopatrias egna gränser är överlappet under 100 km²).",
+     "en": "The border is Cliopatria’s estimate. The map shows the Kingdom of the Suebi for 414–585, with an area between about 54,000 and 249,000 km². Wikidata gives 409 and 411 as its beginning and 585 as its end, and English Wikipedia 409–585. According to English Wikipedia the Suebi established the kingdom in Gallaecia about 409, with Braga as its capital, and it remained independent until 585, when the Visigoths annexed it; it was at its greatest extent about 455, and little is known of the period 470–550. Cliopatria draws the kingdom until 586, but the map ends in 585, the sources’ end year. The map begins five years later than the sources, and the border is the same throughout 476–585. The simplified border overlaps the Western Roman Empire and the Visigothic Kingdom by up to about 1,300 km² (in Cliopatria’s own borders the overlap is under 100 km²).",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Karte zeigt das Königreich der Sueben 414–585, mit einer Fläche zwischen etwa 54.000 und 249.000 km². Wikidata nennt 409 und 411 als Beginn und 585 als Ende, die englische Wikipedia 409–585. Laut der englischen Wikipedia gründeten die Sueben das Königreich um 409 in Gallaecia, mit Braga als Hauptstadt, und es blieb bis 585 unabhängig, als die Westgoten es annektierten; seine größte Ausdehnung hatte es um 455, und über die Zeit 470–550 ist wenig bekannt. Cliopatria zeichnet das Königreich bis 586, aber die Karte endet mit dem Endjahr der Quellen, 585. Die Karte beginnt fünf Jahre später als die Quellen, und die Grenze ist 476–585 dieselbe. Die vereinfachte Grenze überlappt das Weströmische Reich und das Westgotenreich um bis zu etwa 1.300 km² (in den eigenen Grenzen von Cliopatria ist die Überlappung kleiner als 100 km²).",
+     "es": "La frontera es una estimación de Cliopatria. El mapa muestra el Reino suevo en 414–585, con una superficie de entre unos 54 000 y 249 000 km². Wikidata indica 409 y 411 como comienzo y 585 como fin, y la Wikipedia en inglés 409–585. Según la Wikipedia en inglés, los suevos establecieron el reino en Gallaecia hacia 409, con Braga como capital, y se mantuvo independiente hasta 585, cuando los visigodos lo anexionaron; alcanzó su mayor extensión hacia 455, y se sabe poco del periodo 470–550. Cliopatria dibuja el reino hasta 586, pero el mapa termina en 585, el año final de las fuentes. El mapa empieza cinco años después que las fuentes, y la frontera es la misma en 476–585. La frontera simplificada se superpone al Imperio romano de Occidente y al Reino visigodo en hasta unos 1 300 km² (en las fronteras propias de Cliopatria la superposición es de menos de 100 km²).",
+     "fr": "La frontière est une estimation de Cliopatria. La carte montre le royaume suève en 414–585, avec une surface comprise entre environ 54 000 et 249 000 km². Wikidata indique 409 et 411 pour le début et 585 pour la fin, et Wikipédia en anglais 409–585. Selon Wikipédia en anglais, les Suèves fondèrent le royaume en Gallécie vers 409, avec Braga pour capitale, et il resta indépendant jusqu’en 585, quand les Wisigoths l’annexèrent ; il atteignit sa plus grande extension vers 455, et l’on sait peu de choses de la période 470–550. Cliopatria dessine le royaume jusqu’en 586, mais la carte s’arrête en 585, année de fin des sources. La carte commence cinq ans plus tard que les sources, et la frontière est la même en 476–585. La frontière simplifiée chevauche l’Empire romain d’Occident et le royaume des Wisigoths de jusqu’à environ 1 300 km² (dans les frontières propres de Cliopatria, le chevauchement est inférieur à 100 km²)."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-kingdom-of-the-suebi",
+     "wp-kingdom-of-the-suebi"
     ],
     "review": "source-checked"
    }

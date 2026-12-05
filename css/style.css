@@ -1583,7 +1583,7 @@ html.calm .year-tip { animation: none; }
 }
 .flat-zbtn {
   display: grid; place-items: center;
-  width: 40px; height: 40px; padding: 0;
+  width: 44px; height: 44px; padding: 0; /* 44 px också på dator (#2781; var 40) */
   font: 500 20px/1 var(--f-body);
   color: var(--parchment);
   background: color-mix(in srgb, var(--night-2) 92%, transparent);
@@ -1592,7 +1592,7 @@ html.calm .year-tip { animation: none; }
   cursor: pointer;
 }
 .flat-zbtn:hover { border-color: var(--brass); color: var(--brass); }
-.flat-poster { width: auto; min-width: 40px; padding: 0 10px; font-size: 13px; }
+.flat-poster { width: auto; min-width: 44px; padding: 0 10px; font-size: 13px; }
 @media (max-width: 760px) { .flat-zbtn { width: 44px; height: 44px; } }
 /* Zoomknapparna täcks aldrig av faktarutan (#1660). På dator ligger kortet vid högerkanten och kan vara högre än avståndet till
    knapparna, så så länge det är öppet flyttas knapparna till vänster om det: kortets yttre bredd + 12 px luft. Bredden på
@@ -3743,3 +3743,13 @@ span.theme-event:hover { background: none; outline: none; }
   .detail-card .detail-close:focus-visible, .help-card .panel-x:focus-visible { outline-offset: -7px; }
 }
 .panel-x::after { content: ""; position: absolute; inset: -7px; }
+
+/* Träffytor på dator (#2781): länkknapparna i Hjälp och i faktarutan/landkortet (Öppna För lärare, Lämna förslag, Vad betyder land, stat och rike?,
+   Kopiera källhänvisning, Rapportera faktafel) och raderna som fälls ut i Hjälp och landkortet får 44 px yta. Knapparna ser likadana ut:
+   ytan är osynlig, och raderna är 44 px höga (som i mobil, där samma regel redan gäller). */
+@media (min-width: 761px) {
+  /* Inte i tätt radade listor (riken, krig, platser: 24 px mellan raderna): där skulle ytorna ligga över grannlänken (ux-granskningen) */
+  .help-card .link-btn, .detail .link-btn:not(li .link-btn, .war-list .link-btn, .empire-list .link-btn, .places-jump .link-btn) { position: relative; }
+  .help-card .link-btn::after, .detail .link-btn:not(li .link-btn, .war-list .link-btn, .empire-list .link-btn, .places-jump .link-btn)::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%); }
+  .help-card details > summary, .place-about > summary, .facts-section > summary, .detail-selection .theme-event-list > summary { min-height: 44px; padding-block: 13px; }
+}
