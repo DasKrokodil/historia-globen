@@ -386,6 +386,8 @@ För Indiens landskort bygger de nya händelserna och kortets not om omstridda g
 
 För Bulgariens landskort kommer uppgifterna om skolan i Gabrovo och grundlagen i Tarnovo från [Library of Congress](https://www.loc.gov/item/93010955/) (public domain). Övriga nya händelser och ortpunkter bygger på Wikidata (CC0), GeoNames och Europeiska kommissionen (CC BY 4.0).
 
+För Kosovos landskort kommer den senantika bosättningen Ulpiana från [J. J. Wilkes m.fl., Pleiades](https://pleiades.stoa.org/places/482027/json) (CC BY 3.0). De övriga nya stoppen bygger på Wikidata (CC0), GeoNames och Europeiska kommissionen (CC BY 4.0), samt offentliga verk från Library of Congress, US General Accounting Office och USA:s utrikesdepartement (public domain). För nationalparken används också Kosovos [lag 04/L-086](https://gzk.rks-gov.net/ActDocumentDetail.aspx?ActID=2865). Officiella lagtexter undantas från upphovsrätt i [artikel 6.1 i lag 08/L-205](https://www.mkrs-ks.org/repository/docs/LAW_NO._08_L-205_ON_COPYRIGHT_AND_RELATED_RIGHTS.pdf). Datum, adresser och licenser finns i källregistret.
+
 På Belarus landskort bygger uppgifterna om lerkärlet vid Lučyn Barok på [Courel m.fl.](https://doi.org/10.1098/rsos.192016), [deras dateringsbilaga](https://doi.org/10.6084/m9.figshare.12128772.v2) och [fyndplatsdata från Dolbunova m.fl.](https://doi.org/10.5281/zenodo.6619101) (CC BY 4.0). De övriga nya händelsernas årtal och kartpunkter kommer från Wikidata (CC0).
 
 För Rumäniens landskort kommer den arkeologiska dateringen av boplatsen vid Cârcea från [Hervella m.fl.](https://doi.org/10.1371/journal.pone.0128810) (CC BY 4.0). Övriga händelser och ortpunkter bygger på Wikidata (CC0), GeoNames, Europeiska unionen och Europeiska kommissionen (CC BY 4.0).
