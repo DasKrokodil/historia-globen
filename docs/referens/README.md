@@ -14,4 +14,5 @@ Beslut 2026-11-23 ([docs/beslut/2026-11-23-farre-granskningar-sparar-tokens.md](
 | [versionsplan.md](versionsplan.md) | Versionstabellen, löpande spår, öppna frågor | CLAUDE.md, Versionsplan och Öppna frågor |
 | [codex-regler.md](codex-regler.md) | AGENTS.md i full text | AGENTS.md |
 | [orkestern.md](orkestern.md) | Orkesterns projektpolicy i full text | .orchestra/project.md |
+| [riken-bygge.md](riken-bygge.md) | Vad en hel körning av `tools/riken.py` ändrar i befintliga rikesfiler och varför, och hur nya grupper byggs med `--bara` (#2903) | Ny 2026-12-05, inte flyttad |
 | [ersatta-granskningsregler.md](ersatta-granskningsregler.md) | Gammal ordalydelse av granskningsregler som ersattes 2026-11-23 (gäller inte) | alla tre |

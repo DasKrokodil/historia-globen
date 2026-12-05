@@ -4589,11 +4589,12 @@ async function run(browser, vp) {
       // Konsolfel prövas bara för den första sidladdningen: när testet byter sida längre ned avbryts hämtningar som pågår,
       // och WebKit loggar dem som "access control checks" (releasekörningen 2026-11-09, #988)
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
-      // 5. Den tydliga knappen avslutar temat och stänger kortet; kategorivalet finns kvar
-      await tp.click('#detail [data-end-theme]');
+      // 5. Fokusradens knapp är temats enda utgång (kortet har ingen egen, #2781) och avslutar temat och stänger kortet; kategorivalet finns kvar
+      if (await tp.locator('#detail [data-end-theme]').count()) throw new Error('temakortet har en egen utgång utöver fokusradens');
+      await tp.click('#focus-exit');
       await tp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
-      if (!(await tp.isHidden('#detail'))) throw new Error('temakortet ligger kvar efter Avsluta temat');
-      if (await tp.evaluate(id => document.activeElement?.id !== id, returnButton)) throw new Error('Avsluta temat återställer inte fokus');
+      if (!(await tp.isHidden('#detail'))) throw new Error('temakortet ligger kvar efter Tillbaka till hela tiden');
+      if (await tp.evaluate(id => document.activeElement?.id !== id, returnButton)) throw new Error('Tillbaka till hela tiden återställer inte fokus');
       await chip.evaluate(el => el.click());
       await tp.waitForFunction(ids => [...document.querySelectorAll('#event-list .event-btn')].some(b => !ids.includes(b.dataset.id)), ids, { timeout: T.step });
 
