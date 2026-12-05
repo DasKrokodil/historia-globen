@@ -6672,6 +6672,21 @@
     {"id": "wp-coxcatlan-cave", "title": "Coxcatlan Cave – Wikipedia", "url": "https://en.wikipedia.org/wiki/Coxcatlan_Cave", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wp-merimde-culture", "title": "Merimde culture – Wikipedia", "url": "https://en.wikipedia.org/wiki/Merimde_culture", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wp-iho-eleru", "title": "Iho Eleru – Wikipedia", "url": "https://en.wikipedia.org/wiki/Iho_Eleru", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
-    {"id": "wp-isarun", "title": "Isarun – Wikipedia (och koordinat ur Wikidata Q104848921)", "url": "https://en.wikipedia.org/wiki/Isarun", "license": "CC BY-SA 4.0", "checked": "2026-12-05"}
+    {"id": "wp-isarun", "title": "Isarun – Wikipedia (och koordinat ur Wikidata Q104848921)", "url": "https://en.wikipedia.org/wiki/Isarun", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-a-group-culture", "title": "A-Group culture – Wikipedia", "url": "https://en.wikipedia.org/wiki/A-Group_culture", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-qustul", "title": "Qustul – Wikipedia (med koordinat)", "url": "https://en.wikipedia.org/wiki/Qustul", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-tell-el-farkha", "title": "Tell el-Farkha – Wikipedia (med koordinat)", "url": "https://en.wikipedia.org/wiki/Tell_el-Farkha", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-mount-kilimanjaro", "title": "Mount Kilimanjaro – Wikipedia", "url": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-mount-kilimanjaro", "title": "Mount Kilimanjaro (Q7296) – Wikidata (koordinat)", "url": "https://www.wikidata.org/wiki/Q7296", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wp-huaricanga", "title": "Huaricanga – Wikipedia (med koordinat)", "url": "https://en.wikipedia.org/wiki/Huaricanga", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "epmc-dillehay-2005-nanchoc", "title": "Dillehay m.fl. 2005: Preceramic irrigation canals in the Peruvian Andes, PNAS (PMC1288011), sammanfattningen läst i Europe PMC, bara länkad för ålder och plats", "url": "https://europepmc.org/article/MED/16284247", "license": "Ingen CC-licens angiven: länkad källa, ingen text kopierad (beslut 2026-10-29)", "checked": "2026-12-05"},
+    {"id": "wp-nanchoc-district", "title": "Nanchoc District – Wikipedia (med koordinat)", "url": "https://en.wikipedia.org/wiki/Nanchoc_District", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-anangula-archeological-district", "title": "Anangula Archeological District – Wikipedia (med koordinat)", "url": "https://en.wikipedia.org/wiki/Anangula_Archeological_District", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-history-of-colombia", "title": "History of Colombia – Wikipedia", "url": "https://en.wikipedia.org/wiki/History_of_Colombia", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-pre-columbian-cultures-of-colombia", "title": "Pre-Columbian cultures of Colombia – Wikipedia", "url": "https://en.wikipedia.org/wiki/Pre-Columbian_cultures_of_Colombia", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-ceramics-of-indigenous-peoples-of-the-americas", "title": "Ceramics of Indigenous peoples of the Americas – Wikipedia", "url": "https://en.wikipedia.org/wiki/Ceramics_of_Indigenous_peoples_of_the_Americas", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-san-jacinto-bolivar", "title": "San Jacinto, Bolívar (Q1441919) – Wikidata (koordinat)", "url": "https://www.wikidata.org/wiki/Q1441919", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "pmc-aufderheide-2004-chagas", "title": "Aufderheide m.fl. 2004: A 9,000-year record of Chagas’ disease, PNAS (PMC357047), bara länkad för ålder och plats", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC357047/", "license": "Fritt tillgänglig i PubMed Central, © 2004 National Academy of Sciences (ingen CC-licens): länkad källa, ingen text kopierad (beslut 2026-10-29)", "checked": "2026-12-05"},
+    {"id": "wd-acha-chile", "title": "Acha, by i Chile (Q67345483) – Wikidata (koordinat)", "url": "https://www.wikidata.org/wiki/Q67345483", "license": "CC0", "checked": "2026-12-05"}
   ]
 }

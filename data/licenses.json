@@ -1107,6 +1107,7 @@
         "wp-869-sanriku-earthquake",
         "wp-946-paektu-eruption",
         "wp-a-dictionary-of-the-english-language",
+        "wp-a-group-culture",
         "wp-aachen-cathedral",
         "wp-abbasid-caliphate",
         "wp-abbey-of-echternach",
@@ -1204,6 +1205,7 @@
         "wp-ammunition-hill",
         "wp-amsa-dong",
         "wp-amsterdam-centraal-coord",
+        "wp-anangula-archeological-district",
         "wp-anatolian-railway",
         "wp-anc-youth-league",
         "wp-anchorage",
@@ -1632,6 +1634,7 @@
         "wp-census-in-china",
         "wp-central-council-sinti-roma",
         "wp-central-group-of-forces",
+        "wp-ceramics-of-indigenous-peoples-of-the-americas",
         "wp-cern",
         "wp-cerro-blanco-volcano",
         "wp-cerro-cora",
@@ -2644,6 +2647,7 @@
         "wp-history-isle-of-man",
         "wp-history-of-alexandria",
         "wp-history-of-chocolate",
+        "wp-history-of-colombia",
         "wp-history-of-cricket-in-india-to-1918",
         "wp-history-of-cricket-in-the-west-indies-to-1918",
         "wp-history-of-cricket-to-1725",
@@ -2713,6 +2717,7 @@
         "wp-huaca-prieta",
         "wp-huaca-rajada",
         "wp-huamanga-province",
+        "wp-huaricanga",
         "wp-huarochiri-manuscript",
         "wp-huarochiri-province",
         "wp-huayuankou",
@@ -3438,6 +3443,7 @@
         "wp-mount-fuji",
         "wp-mount-gambier",
         "wp-mount-hasan",
+        "wp-mount-kilimanjaro",
         "wp-mount-lamington",
         "wp-mount-lao",
         "wp-mount-logan",
@@ -3494,6 +3500,7 @@
         "wp-nalanda-mahavihara",
         "wp-namu",
         "wp-nan-madol",
+        "wp-nanchoc-district",
         "wp-nanda-empire",
         "wp-nanjing",
         "wp-nanjing-1853",
@@ -3813,6 +3820,7 @@
         "wp-prague-castle",
         "wp-prague-groschen",
         "wp-prague-spring",
+        "wp-pre-columbian-cultures-of-colombia",
         "wp-prehistoric-egypt",
         "wp-prehistoric-korea",
         "wp-prehistory-of-australia",
@@ -3868,6 +3876,7 @@
         "wp-quilotoa",
         "wp-quirigua",
         "wp-qumran-caves",
+        "wp-qustul",
         "wp-rabatak-inscription",
         "wp-rabies-vaccine",
         "wp-rabindranath-tagore",
@@ -4637,6 +4646,7 @@
         "wp-tel-tsaf",
         "wp-telephone",
         "wp-tell-brak",
+        "wp-tell-el-farkha",
         "wp-tell-es-sultan",
         "wp-tell-leilan",
         "wp-temple-inscriptions",
@@ -5098,6 +5108,7 @@
         "wd-363-galilee-earthquake",
         "wd-aalborg",
         "wd-aceh-sultanate",
+        "wd-acha-chile",
         "wd-achaemenid-empire",
         "wd-adal-sultanate",
         "wd-adalshandelserna",
@@ -5454,6 +5465,7 @@
         "wd-mortensnes",
         "wd-motala",
         "wd-motala-verkstad",
+        "wd-mount-kilimanjaro",
         "wd-muara-kaman",
         "wd-mughal-empire",
         "wd-muhammad-ali-dynasty",
@@ -5638,6 +5650,7 @@
         "wd-sametinget-sverige",
         "wd-samma-dynasty",
         "wd-samosata",
+        "wd-san-jacinto-bolivar",
         "wd-san-lorenzo",
         "wd-sarbadars",
         "wd-sarnate",
@@ -5901,6 +5914,12 @@
       ]
     },
     {
+      "license": "Fritt tillgänglig i PubMed Central, © 2004 National Academy of Sciences (ingen CC-licens): länkad källa, ingen text kopierad (beslut 2026-10-29)",
+      "sourceIds": [
+        "pmc-aufderheide-2004-chagas"
+      ]
+    },
+    {
       "license": "Fritt tillgänglig via PNAS open access option (ingen CC-licens angiven): länkad källa, ingen text kopierad (beslut 2026-10-29)",
       "sourceIds": [
         "pmc-graham-2016-st-paul-mammutar"
@@ -5934,6 +5953,12 @@
       "license": "Ingen CC-licens angiven: länkad källa, ingen text kopierad",
       "sourceIds": [
         "rumold-2016-potato"
+      ]
+    },
+    {
+      "license": "Ingen CC-licens angiven: länkad källa, ingen text kopierad (beslut 2026-10-29)",
+      "sourceIds": [
+        "epmc-dillehay-2005-nanchoc"
       ]
     },
     {
