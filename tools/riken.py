@@ -3094,6 +3094,110 @@ GROUPS = {
     'svebiska-riket': ('Svebiska riket', 'Kingdom of the Suebi', [
         ('Kingdom of the Suebi', 'svebiska-riket', 'Svebiska riket', '#6a8aa0', {'en': 'Kingdom of the Suebi', 'wikidata': 'Q1048918', 'years': (414, 585)}),
     ]),
+    # Antiken omgång 8 (#646, 2026-12-05): de kvarvarande luckorna 1500 f.Kr.–500 (otäckt yta × år, vart 5:e år, räknat med omgång 7)
+    # där Wikidata-id:t är staten (eller, för Minoiska kulturen, ett kulturområde som Mykenska kulturen) och huvudstaden ligger i eller
+    # nära Cliopatrias yta. Bara fem kandidater höll. Cliopatrias id för Western Chu (Q1151705) är Chu–Han-kriget, så id:t här är
+    # Wikidatas post för riket (Q13414776, utan artikel i engelska Wikipedia; noten bygger på artiklarna Eighteen Kingdoms och
+    # Chu–Han Contention). Svenska namn: Burgundernas kungarike och Minoiska kulturen är Wikidatas svenska etiketter; Västra Chu, Avanti
+    # och Matsya är egna (ordlistan 9.20). Minoiska kulturen är ett kulturområde (areaKind culture sätts i index.json, som för Mykenska
+    # kulturen). Klippta med years: Västra Chu från 206 f.Kr. (Wikidata; Cliopatria har ytan redan 208–207 f.Kr., då Chu var rebellernas
+    # rike före Xiang Yus arton kungariken) och Burgundernas kungarike till 534 (Wikidata och Wikipedia 411–534; Cliopatrias poster med
+    # samma namn 602–660 är ett frankiskt underkungarike). Cliopatrias andra post med Q13590051, Burgundians 154–346 (mittpunkt i dagens Polen), är
+    # folket före riket och har ett annat namn, så den tas inte med (som i omgång 4). Gruppernas ytor förenklas finare (OVERRIDES och
+    # DECIMALS nedan, geografens granskning). Fälls: Janapada of Kāśī (Wikidata och Wikipedia: erövrat av Kosala omkring
+    # 600 f.Kr., Cliopatria 600–451 f.Kr., alltså helt efter källornas slut), Janapada of Aśmaka (huvudstaden Bodhan cirka 85 km söder om
+    # ytan), Janapada of Malla (två republiker i Vajjiförbundet som en yta), Janapada of Vajji (ett förbund, som Achaean League),
+    # Janapada of Cedī och Kamboja (id:na är folk), Janapada of Magadha (Q234009 är både region, folk och kungariket genom alla senare
+    # dynastier, som har egna grupper; Wikipedia låter Haryankadynastin börja omkring 544 f.Kr.), Kingdom of Thuringia (id:t är drottning
+    # Basina; Wikidata har bara folket Q160892) och Thuringian states (id:t är 1900-talets delstater), övriga arton kungariken än Västra
+    # Chu (Cliopatrias id är listan Q5349053 eller Han = Saruhan; tre år var), Lombards, Visigoths, Angles, Molossians och Mamertines
+    # (folk), Aetolian League och Second Athenian League (förbund), Trưng sisters och Ankhwennefer (personer), Rhodes (Cliopatrias
+    # Wikipedia-sida är ön), Assyrian Egypt (en händelse), Laomedon och Perdiccas (personer), Italian City-States (stadsstater i bundsförvantskriget, kräver beslut),
+    # Tamna (Korea) och Kingdom of Armenia 429–489 (gruppen Kungariket Armenien slutar med years 428), samt tidigare bortval.
+    'burgundernas-kungarike': ('Burgundernas kungarike', 'Kingdom of the Burgundians', [
+        ('Burgundian Kingdom', 'burgundernas-kungarike', 'Burgundernas kungarike', '#9a6a8a',
+         {'en': 'Kingdom of the Burgundians', 'wikidata': 'Q13590051', 'years': (411, 534)}),
+    ]),
+    'vastra-chu': ('Västra Chu', 'Western Chu', [
+        ('Western Chu', 'vastra-chu', 'Västra Chu', '#a0704a', {'en': 'Western Chu', 'wikidata': 'Q13414776', 'years': (-205, -201)}),
+    ]),
+    'avanti': ('Avanti', 'Avanti', [
+        ('Janapada of Avanti', 'avanti', 'Avanti', '#8a7a4a', {'en': 'Avanti', 'wikidata': 'Q4827705'}),
+    ]),
+    'matsya': ('Matsya', 'Matsya', [
+        ('Janapada of Matsya', 'matsya', 'Matsya', '#4a7a8a', {'en': 'Matsya', 'wikidata': 'Q2665398'}),
+    ]),
+    'minoiska-kulturen': ('Minoiska kulturen', 'Minoan civilization', [
+        ('Minoan civilization', 'minoiska-kulturen', 'Minoiska kulturen', '#b08a6a', {'en': 'Minoan civilization', 'wikidata': 'Q134178'}),
+    ]),
+    # Medeltidens luckor, steg 3 omgång 7 (#645, 2026-12-05): de lägsta provåren 500–1500 (vart 25:e år, räknat med omgång 6 för
+    # #645 och #646) var 750, 925, 625, 1025, 1050 och 675 (89–90 %). Wikidata-id ur Special:EntityData 2026-12-05. Cliopatrias id för
+    # Harsha's Empire (Q216895) är kejsaren Harsha, en människa, och för Kannauj-Varman Dynasty (Q614890) staden Kannauj; rätt id är
+    # Pushyabhuti dynasty (Q28109312) och Varman dynasty of Kannauj (Q104880990), funna via engelska Wikipedias artiklar Harsha och
+    # Yashovarman (faktarutornas dynasty). Klippning med years vid källornas slutår, som i omgång 5 och 6: Varman till 770 (Cliopatria
+    # 771), Ziyadid till 1018 (engelska Wikipedia 819–1018, Wikidata utan år, Cliopatria till 1138) och Chandra till 1050 (engelska
+    # Wikipedia 370–1050, Cliopatria till 1055). Pushyabhuti stannar vid 646: Cliopatria ritar 647–655 bara cirka 161 000 km² i
+    # Bengalen, långt från huvudstäderna Thanesar och Kannauj, och Harsha dog omkring 647 utan arvinge. Taifa of Badajoz: skip tar bort
+    # 1147–1151, cirka 4 500 km² som helt ligger inom Almoravid Dynasty i Cliopatria (den andra taifan 1144–1150 saknas därför, rutan
+    # Om kartan). Svenska namn: Silla, Kungariket Mataram, Bagratidkungariket Armenien, Kungariket Kroatien och Hammadider är Wikidatas
+    # svenska etiketter; Pushyabhutidynastin, Varmandynastin (Kannauj), Dabuyiderna, Ziyadiderna, Khadgadynastin, Chandradynastin och
+    # Taifan Badajoz saknar svensk etikett och artikel och är bildade som Khaldjidynastin och Kartiderna (docs/ordlista-oversattning.md
+    # 9.17). Väntar eller fälls: Turks (id:t Q2118293 är den legendariske Oghuz Khagan; vilken stat posterna 666–756 avser går inte att
+    # avgöra ur Cliopatria), Upper Burgundy (Q33235; Cliopatria räknar riket till (Carolingian Empire), och frankerriket i repot täcker
+    # Cliopatrias Upper Burgundy 887–959 utom högst cirka 1 100 km² längs kanten, kontrollerat mot filerna 2026-12-05; bara Italien
+    # 922–925 är en lucka), Fihrids (Q5448100 är en släkt, och Cliopatria har bara 750–756), Samo's Empire (Cliopatrias id Q149427 är
+    # enligt historikergranskningen riket Samo's realm, 623/631–658, inte personen Samo, Q295168, som engelska Wikipedias artikel leder
+    # till; Cliopatria ritar det 623–660 med cirka 188 000–211 000 km²; väntar till nästa omgång), Old Great Bulgaria (den enda luckan,
+    # 674–681, ligger efter källornas slutår 668), Grand Principality of Serbia (Cliopatrias post Principality of Serbia 922–925 har
+    # id:t för storfurstendömet 1084–1217), Seljuk Dynasty 1000–1033 (cirka 292 000 km², dynastin före Seldjukiska riket; gränsen är
+    # omstridd och lämnas åt en människa), Emirate of Sicily (Q118780154, kontrollerat; Wikidata har P571 827, men beskrivningen säger
+    # 948–1091; luckan är bara cirka 22 000 km²), Kingdom of Lazica 638–777 (cirka 18 000–24 000 km²; hör till
+    # #646:s grupp lazica, som inte är ihopslagen), Carantania, Sajid Dynasty, Kingdom of Vaspurakan, Duchy of Bohemia och Taifa of
+    # Toledo (mindre luckor, nästa omgång). Kashmir, Lohara Dynasty, Karkota Dynasty, Kingdom of Italy och Kingdom of Galicia väntar som
+    # förut.
+    # Namnet anger både dynastin och att ytan är Harshas rike 612–646 (historikergranskningen 2026-12-05). Silla har en egen färg,
+    # skild från Enade Silla (#4a8aa0), Koguryo och Tangdynastin. label: geografens etikettpunkter, Ziyadiderna nära Zabid och
+    # Hammadider vid kusten, innanför alla perioder (prövat 2026-12-05).
+    'pushyabhutidynastin': ('Pushyabhutidynastin (Harshas rike)', "Pushyabhuti dynasty (Harsha's empire)", [
+        ("Harsha's Empire", 'pushyabhutidynastin', 'Pushyabhutidynastin (Harshas rike)', '#b08a4a',
+         {'en': "Pushyabhuti dynasty (Harsha's empire)", 'wikidata': 'Q28109312', 'years': (612, 646)}),
+    ]),
+    'varmandynastin-kannauj': ('Varmandynastin (Kannauj)', 'Varman dynasty of Kannauj', [
+        ('Kannauj-Varman Dynasty', 'varmandynastin-kannauj', 'Varmandynastin (Kannauj)', '#9a6a8a',
+         {'en': 'Varman dynasty of Kannauj', 'wikidata': 'Q104880990', 'years': (732, 770)}),
+    ]),
+    'dabuyiderna': ('Dabuyiderna', 'Dabuyid dynasty', [
+        ('Dabuyid Dynasty', 'dabuyiderna', 'Dabuyiderna', '#6a9a7a', {'en': 'Dabuyid dynasty', 'wikidata': 'Q2816439'}),
+    ]),
+    'silla': ('Silla', 'Silla', [
+        ('Silla', 'silla', 'Silla', '#b0905a', {'en': 'Silla', 'wikidata': 'Q28456'}),
+    ]),
+    'kungariket-mataram': ('Kungariket Mataram', 'Mataram kingdom', [
+        ('Mataram Kingdom', 'kungariket-mataram', 'Kungariket Mataram', '#a07a5a', {'en': 'Mataram kingdom', 'wikidata': 'Q402580'}),
+    ]),
+    'ziyadiderna': ('Ziyadiderna', 'Ziyadid dynasty', [
+        ('Ziyadid dynasty', 'ziyadiderna', 'Ziyadiderna', '#8a7a4a', {'en': 'Ziyadid dynasty', 'wikidata': 'Q207017', 'years': (866, 1018),
+                                                                                    'label': (43.3, 14.5)}),
+    ]),
+    'bagratidkungariket-armenien': ('Bagratidkungariket Armenien', 'Bagratid Armenia', [
+        ('Bagratid Armenia', 'bagratidkungariket-armenien', 'Bagratidkungariket Armenien', '#a05a6a', {'en': 'Bagratid Armenia', 'wikidata': 'Q2622868'}),
+    ]),
+    'khadgadynastin': ('Khadgadynastin', 'Khadga dynasty', [
+        ('Khadga Dynasty', 'khadgadynastin', 'Khadgadynastin', '#7a6aa0', {'en': 'Khadga dynasty', 'wikidata': 'Q6398879'}),
+    ]),
+    'chandradynastin': ('Chandradynastin', 'Chandra dynasty', [
+        ('Chandra Dynasty', 'chandradynastin', 'Chandradynastin', '#5a8a9a', {'en': 'Chandra dynasty', 'wikidata': 'Q5032034', 'years': (900, 1050)}),
+    ]),
+    'kungariket-kroatien': ('Kungariket Kroatien', 'Kingdom of Croatia', [
+        ('Kingdom of Croatia', 'kungariket-kroatien', 'Kungariket Kroatien', '#5a6aa0', {'en': 'Kingdom of Croatia', 'wikidata': 'Q858841'}),
+    ]),
+    'hammadider': ('Hammadider', 'Hammadid dynasty', [
+        ('Hammadid Dynasty', 'hammadider', 'Hammadider', '#9a8a6a', {'en': 'Hammadid dynasty', 'wikidata': 'Q588672', 'label': (4.5, 36.7)}),
+    ]),
+    'taifan-badajoz': ('Taifan Badajoz', 'Taifa of Badajoz', [
+        ('Taifa of Badajoz', 'taifan-badajoz', 'Taifan Badajoz', '#6a7a9a', {'en': 'Taifa of Badajoz', 'wikidata': 'Q276841',
+                                                                                    'skip': [(1147, 1151)]}),
+    ]),
     # Medeltidens luckor, steg 3 omgång 8 (#645, 2026-12-05): kandidater bland de lägsta provåren 500–1500 (vart 25:e år; 675, 750,
     # 925, 1025, 1050, 1475 och 1500 efter omgång 7 för #645 och #646), där Wikidata-id:t är staten eller dynastin (Special:EntityData/
     # wbgetentities 2026-12-05) och huvudstaden ligger i eller nära Cliopatrias yta (haversine, koordinater ur Wikidata). Cliopatrias id
@@ -4468,6 +4572,10 @@ MAKE_VALID.add('republiken-venedig')  # små hål i lagunen blir degenererade vi
 MAKE_VALID.update(('nedre-egypten', 'tidig-dynastisk-tid'))  # spik med noll bredd efter förenklingen gav självskärande ring (omgång 16, #1331)
 OVERRIDES['sumer'] = (0.05, 0.02, 0.02)  # perioden 2100–2001 f.Kr. blev för stor över havet vid toleransen 0,2 (omgång 15, #1331)
 DECIMALS['sumer'] = 2
+# Antiken omgång 8 (#646, geografens granskning): små ytor blev grova vid toleransen 0,2 (Minoiska kulturen en tunn triangel)
+for _g in ('minoiska-kulturen', 'avanti', 'matsya', 'burgundernas-kungarike', 'vastra-chu'):
+    OVERRIDES[_g] = (0.05, MERGE, MIN_AREA)
+    DECIMALS[_g] = 2
 MAKE_VALID.add('grekiska-stadsstater')  # 32 perioder med självskärande ringar efter förenklingen (antiken omgång 2, #646)
 MAKE_VALID.add('staten-han')  # tre perioder 337–231 f.Kr. med självskärande ringar efter förenklingen (antiken omgång 3, #646)
 MAKE_VALID.add('staten-zhao')  # två perioder blir ogiltiga vid avrundningen till 0,1 grad (omgång 14, #1331)
@@ -4475,6 +4583,7 @@ MAKE_VALID.add('norra-qidynastin')  # 555–560: en inre ring med för få punkt
 MAKE_VALID.add('trettionde-dynastin')  # självskärande ring vid Syrtenbukten efter förenklingen (antiken omgång 5, #646)
 MAKE_VALID.add('maukharidynastin')  # 555–611: en spets utan yta vid 88,2° Ö 22,1° N efter förenklingen gör polygonen ogiltig (medeltiden omgång 4, #645)
 MAKE_VALID.add('kungariket-sicilien')  # 1139–1278: självskärande ring vid Messinasundet efter förenklingen (geografens granskning, medeltiden omgång 6, #645)
+MAKE_VALID.add('khadgadynastin')  # 656–704: självskärande ring vid 88,2° Ö 22,1° N efter förenklingen (medeltiden omgång 7, #645)
 # Medeltiden omgång 8 (#645, geografens granskning): finare form för små ytor, som antiken omgång 8 (#646)
 for _g in ('karantanien', 'furstendomet-kroatien', 'kungariket-vaspurakan', 'kungariket-kediri', 'ledynastin', 'taifan-toledo'):
     OVERRIDES[_g] = (0.05, MERGE, MIN_AREA)
