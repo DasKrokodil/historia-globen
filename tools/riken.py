@@ -3251,6 +3251,35 @@ GROUPS = {
     'ledynastin': ('Lêdynastin', 'Lê dynasty', [
         ('Lê Dynasty', 'ledynastin', 'Lêdynastin', '#5a8a6a', {'en': 'Lê dynasty', 'wikidata': 'Q10800789', 'years': (1429, 1527)}),
     ]),
+    # Täckningsluckor i Afrika och Amerika, steg 5 av #556 (#2917, 2026-12-05; källplanen
+    # docs/granskningar/2026-12-05-kallplan-afrika-amerika-fore-1500.md). Wikidata ur Special:EntityData 2026-12-05. Sossoriket är ett rike
+    # (Q13099593, historisk stat) mellan Ghanariket och Maliriket. De fyra andra är kulturområden (areaKind culture sätts i index.json, som
+    # för Olmeker och Minoiska kulturen). Cliopatrias id för Teotihuacan (Q172613) är den arkeologiska platsen; en post för Teotihuacán som
+    # kultur eller stat är inte kontrollerad, så platsens id står kvar och mapNote säger det. Toltec (Q187897) är i Wikidata ett
+    # ursprungsfolk som beskrivs som civilisation; Toltec Empire (Q17523945, historisk stat 674–1122) har omstridd status enligt engelska
+    # Wikipedia och passar inte ett kulturområde, så folkets id står kvar. Tolteker klipps vid 1168 (Wikidata och Wikipedias faktaruta;
+    # Cliopatria till 1187). Anasazikulturen är Cliopatrias två regionala system (Chaco 850–1151, Aztec 1152–1304) som en grupp; namnet är
+    # Wikidatas svenska etikett, och mapNote säger att dagens pueblofolk ser ordet anasazi som nedsättande. Centrum mot ytan (haversine,
+    # förenklad yta): Sosso (Boron enligt Wikipedia) inom, Wikidatas huvudstad Koulikoro cirka 86 km utanför; Teotihuacan cirka 7 km,
+    # Tula cirka 17 km och El Tajín cirka 27 km utanför; Chaco Canyon och Aztec Ruins inom. Fälls: Norse Greenland (Q582948 är
+    # Skandinavernas kolonisering av Amerika, en historisk period; ingen kultur, ytan har en lucka 1272–1362 då Norges grupp täcker
+    # Grönland, och Cliopatrias Viking settlements 1028–1325 täcker hela ytan 1072–1271).
+    'sossoriket': ('Sossoriket', 'Sosso Empire', [
+        ('Sosso Empire', 'sossoriket', 'Sossoriket', '#9a5a4a', {'en': 'Sosso Empire', 'wikidata': 'Q13099593'}),
+    ]),
+    'teotihuacan': ('Teotihuacán', 'Teotihuacan', [
+        ('Teotihuacan', 'teotihuacan', 'Teotihuacán', '#b07a5a', {'en': 'Teotihuacan', 'wikidata': 'Q172613'}),
+    ]),
+    'tolteker': ('Tolteker', 'Toltecs', [
+        ('Toltec', 'tolteker', 'Tolteker', '#a08a5a', {'en': 'Toltecs', 'wikidata': 'Q187897', 'years': (875, 1168)}),
+    ]),
+    'klassisk-veracruzkultur': ('Klassisk Veracruzkultur', 'Classic Veracruz culture', [
+        ('Classic Veracruz Culture', 'klassisk-veracruzkultur', 'Klassisk Veracruzkultur', '#8a9a6a', {'en': 'Classic Veracruz culture', 'wikidata': 'Q2379418'}),
+    ]),
+    'anasazikulturen': ('Anasazikulturen', 'Ancestral Puebloans', [
+        (['Puebloans - Chaco Regional System', 'Puebloans - Aztec Regional System'], 'anasazikulturen', 'Anasazikulturen', '#b0905a',
+         {'en': 'Ancestral Puebloans', 'wikidata': 'Q478805'}),
+    ]),
 }
 
 # Huvudlandet i utspridda välden (#74): moderlandet ritas med kraftigare kant och en stjärna och får
@@ -4607,6 +4636,10 @@ MAKE_VALID.add('kungariket-sicilien')  # 1139–1278: självskärande ring vid M
 MAKE_VALID.add('khadgadynastin')  # 656–704: självskärande ring vid 88,2° Ö 22,1° N efter förenklingen (medeltiden omgång 7, #645)
 # Medeltiden omgång 8 (#645, geografens granskning): finare form för små ytor, som antiken omgång 8 (#646)
 for _g in ('karantanien', 'furstendomet-kroatien', 'kungariket-vaspurakan', 'kungariket-kediri', 'ledynastin', 'taifan-toledo'):
+    OVERRIDES[_g] = (0.05, MERGE, MIN_AREA)
+    DECIMALS[_g] = 2
+# Täckningsluckor i Afrika och Amerika (#2917): de små kulturområdena (5 000–65 000 km2) blev grova vid toleransen 0,2
+for _g in ('teotihuacan', 'tolteker', 'klassisk-veracruzkultur', 'anasazikulturen'):
     OVERRIDES[_g] = (0.05, MERGE, MIN_AREA)
     DECIMALS[_g] = 2
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
