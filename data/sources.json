@@ -6734,6 +6734,20 @@
     {"id": "wd-mathura", "title": "Mathura (Q200311) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q200311", "license": "CC0", "checked": "2026-12-05"},
     {"id": "wd-ahichatra", "title": "Ahichatra (Q2827417) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q2827417", "license": "CC0", "checked": "2026-12-05"},
     {"id": "wd-kampil", "title": "Kampil (Q2544221) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q2544221", "license": "CC0", "checked": "2026-12-05"},
-    {"id": "wd-kannauj", "title": "Kannauj (Q614890) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q614890", "license": "CC0", "checked": "2026-12-05"}
+    {"id": "wd-kannauj", "title": "Kannauj (Q614890) – Wikidata (koordinater)", "url": "https://www.wikidata.org/wiki/Q614890", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wp-fourah-bay-college", "title": "Fourah Bay College – Wikipedia", "url": "https://en.wikipedia.org/wiki/Fourah_Bay_College", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-castle-of-good-hope", "title": "Castle of Good Hope – Wikipedia", "url": "https://en.wikipedia.org/wiki/Castle_of_Good_Hope", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-kasubi-tombs", "title": "Kasubi Tombs – Wikipedia", "url": "https://en.wikipedia.org/wiki/Kasubi_Tombs", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-sahelanthropus", "title": "Sahelanthropus – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sahelanthropus", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-witwatersrand-gold-rush", "title": "Witwatersrand Gold Rush – Wikipedia", "url": "https://en.wikipedia.org/wiki/Witwatersrand_Gold_Rush", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-djinguereber-mosque", "title": "Djinguereber Mosque – Wikipedia", "url": "https://en.wikipedia.org/wiki/Djinguereber_Mosque", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-rising-star-cave", "title": "Rising Star Cave – Wikipedia", "url": "https://en.wikipedia.org/wiki/Rising_Star_Cave", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-q1506926", "title": "Wikidata: Fourah Bay College", "url": "https://www.wikidata.org/wiki/Q1506926", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q1049562", "title": "Wikidata: Castle of Good Hope", "url": "https://www.wikidata.org/wiki/Q1049562", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q309426", "title": "Wikidata: Kasubi Tombs", "url": "https://www.wikidata.org/wiki/Q309426", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q2480949", "title": "Wikidata: Djinguereber Mosque", "url": "https://www.wikidata.org/wiki/Q2480949", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q34647", "title": "Wikidata: Johannesburg", "url": "https://www.wikidata.org/wiki/Q34647", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "elife-berger-2015", "title": "Berger m.fl. 2015: Homo naledi, a new species of the genus Homo from the Dinaledi Chamber, South Africa (eLife 4:e09560)", "url": "https://elifesciences.org/articles/09560", "license": "CC BY 4.0", "checked": "2026-12-05"},
+    {"id": "pmc-lebatard-2008", "title": "Lebatard m.fl. 2008: Cosmogenic nuclide dating of Sahelanthropus tchadensis and Australopithecus bahrelghazali (PNAS, via PMC)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2265126/", "license": "© författarna/PNAS (bara länkad, ingen text kopierad)", "checked": "2026-12-05"}
   ]
 }

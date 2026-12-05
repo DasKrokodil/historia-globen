@@ -1059,6 +1059,7 @@
 "kinkaku-ji-i-kyoto":{"place":{"fr":"Kyoto, Japon"},"title":{"fr":"Le Kinkaku-ji à Kyoto"},"note":{"title":{"fr":"À propos de l’année"}}},
 "bibi-khanym-moskeen-i-samarkand":{"place":{"fr":"Samarcande, Ouzbékistan"},"title":{"fr":"La mosquée Bibi-Khanym à Samarcande"}},
 "forbjudna-staden-1420":{"place":{"fr":"Pékin, Chine"},"title":{"fr":"La Cité interdite de Pékin"},"note":{"title":{"fr":"À propos de l’année"}}},
+"djinguereber-moskeen-i-timbuktu":{"place":{"fr":"Tombouctou, Mali"},"title":{"fr":"La mosquée de Djingareyber à Tombouctou"},"note":{"title":{"fr":"À propos de l’année"}}},
 "jokkmokks-marknad-1605":{"place":{"fr":"Jokkmokk, Suède"},"title":{"fr":"Le marché d’hiver de Jokkmokk commence"},"note":{"title":{"fr":"À propos de l’année"}}},
 "nasafjall-silvergruva-1635":{"place":{"fr":"Nasafjäll, commune d’Arjeplog, Suède"},"title":{"fr":"La mine d’argent de Nasafjäll est en exploitation"},"note":{"title":{"fr":"Un seul article"}}},
 "boras-far-stadsprivilegier":{"place":{"fr":"Borås, Västergötland, Suède"},"title":{"fr":"Borås reçoit ses privilèges de ville"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -1301,6 +1302,7 @@
 "slottet-i-njasvizj":{"place":{"fr":"Njasviž"},"title":{"fr":"Le château de Niasvij"},"note":{"title":{"fr":"Les sources divergent"}}},
 "ostroh-akademin":{"place":{"fr":"Ostroh, Ukraine"},"title":{"fr":"Fondation de l’école d’Ostroh"},"note":{"title":{"fr":"Les sources divergent"}}},
 "universitetet-i-lviv":{"place":{"fr":"Lviv, Ukraine"},"title":{"fr":"Fondation de l’université de Lviv"},"note":{"title":{"fr":"Les sources divergent"}}},
+"castle-of-good-hope-byggstart":{"place":{"fr":"Le Cap, Afrique du Sud"},"title":{"fr":"Début de la construction du château de Bonne-Espérance"},"note":{"title":{"fr":"À propos de l’année"}}},
 "grundlagen-i-cadiz":{"place":{"fr":"Cadix, Espagne"},"title":{"fr":"La Constitution de Cadix"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"fr":"Lima"},"title":{"fr":"L'indépendance du Pérou est proclamée"}},
 "forsta-opiumkriget":{"place":{"fr":"Côte chinoise, du fleuve des Perles au Yangtsé (début à Kowloon, dans l’actuel Hong Kong)"},"title":{"fr":"La première guerre de l’opium"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -1555,6 +1557,9 @@
 "kyivs-polytekniska-institut":{"place":{"fr":"Kyiv, Ukraine"},"title":{"fr":"Fondation de l’Institut polytechnique de Kyiv"}},
 "forsta-wimbledon-1877":{"place":{"fr":"Wimbledon, Londres"},"title":{"fr":"Le premier tournoi de Wimbledon"},"note":{"title":{"fr":"À propos du lieu"}}},
 "boston-marathon-grundas":{"place":{"fr":"Boston, États-Unis"},"title":{"fr":"Fondation du marathon de Boston"},"note":{"title":{"fr":"À propos de l’année"}}},
+"fourah-bay-college-grundas":{"place":{"fr":"Freetown, Sierra Leone"},"title":{"fr":"Fondation du Fourah Bay College"}},
+"kasubi-palatset-byggs":{"place":{"fr":"Kasubi, Kampala, Ouganda"},"title":{"fr":"Muteesa Ier fait construire le palais sur la colline de Kasubi"}},
+"johannesburg-och-guldrushen-1886":{"place":{"fr":"Johannesburg, Afrique du Sud"},"title":{"fr":"La ruée vers l’or du Witwatersrand et Johannesburg"},"note":{"title":{"fr":"À propos de l’année"}}},
 "white-australia-politiken":{"place":{"fr":"Toute l'Australie (législation sur l'immigration)"},"title":{"fr":"La politique de l'Australie blanche : loi de 1901, démantelée vers 1973"},"note":{"title":{"fr":"Les sources divergent"}}},
 "kvinnor-far-rostratt-1902":{"place":{"fr":"Toute l'Australie (loi fédérale)"},"title":{"fr":"Les Australiennes obtiennent le droit de vote, mais pas les Aborigènes"}},
 "kiruna-grundas-1900":{"place":{"fr":"Kiruna, Suède"},"title":{"fr":"Fondation de Kiruna"},"note":{"title":{"fr":"À propos de la date"}}},
@@ -2207,5 +2212,7 @@
 "nationalparken-belavezjskaja-pusjtja":{"place":{"fr":"Belavežskaja Pušča"},"title":{"fr":"Un parc national à Belavejskaïa Pouchtcha"},"note":{"title":{"fr":"Les sources divergent"}}},
 "chagallmuseet-i-vitsebsk":{"place":{"fr":"Vitsebsk"},"title":{"fr":"Le musée Chagall ouvre à Vitebsk"},"note":{"title":{"fr":"Les sources divergent"}}},
 "eurovision-i-kyiv-2005":{"place":{"fr":"Kyiv, Ukraine"},"title":{"fr":"Le Concours Eurovision de la chanson se tient à Kyiv"}},
-"forsta-damfotbolls-vm-1991":{"place":{"fr":"Canton, Chine"},"title":{"fr":"La première Coupe du monde féminine de football"},"note":{"title":{"fr":"À propos du lieu"}}}
+"forsta-damfotbolls-vm-1991":{"place":{"fr":"Canton, Chine"},"title":{"fr":"La première Coupe du monde féminine de football"},"note":{"title":{"fr":"À propos du lieu"}}},
+"sahelanthropus-hittas-i-tchad":{"place":{"fr":"Nord du Tchad"},"title":{"fr":"Le crâne Toumaï est découvert au Tchad"},"note":{"title":{"fr":"À propos du lieu"}}},
+"homo-naledi-grottan":{"place":{"fr":"Grotte de Rising Star, Afrique du Sud"},"title":{"fr":"Des fossiles d’Homo naledi sont exhumés"},"note":{"title":{"fr":"À propos du lieu"}}}
 }}
