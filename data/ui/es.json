@@ -377,7 +377,6 @@
   "theme.beforeScale": "(empieza antes del inicio de la línea de tiempo)",
   "theme.huntImpossible": "Este tema tiene muy pocos continentes en torno al año de la misión. Termina el tema si quieres seguir con la caza.",
   "theme.filters": "Se muestran todos los acontecimientos del tema independientemente de las categorías elegidas.",
-  "theme.exit": "Terminar el tema",
   "theme.emptyYear": "No hay acontecimientos del tema este año.",
   "theme.emptyYearNext": "No hay acontecimientos del tema este año. Siguiente acontecimiento: {next}.",
   "theme.unavailable": "Este tema no está disponible. Elija otro tema en Buscar y seguir.",
