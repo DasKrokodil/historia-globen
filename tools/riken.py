@@ -4665,10 +4665,6 @@ DECIMALS = {'israel': 2, 'palestina': 2, 'osttyskland': 2, 'vasttyskland': 2, 't
 # vid norra Sicilien (15,4° Ö 38,2° N) 1450–1458 och från 1507 (#645, geografens granskning av PR #2037)
 MAKE_VALID = {'aragoniska-kronan', 'zayyaniderna', 'vandalriket'}  # zayyaniderna: ett litet hål 1519–1520, vandalriket: 490–522; degenererade vid avrundningen till 0,1 grad
 
-# Grupper där de hål som avrundningen gör ytlösa tas bort (drop_flat_holes, #2903). Bara de här, eftersom 32 andra
-# rikesfiler (371 hål, 2026-12-05) har sådana hål kvar och annars skulle ändras; Karamanlidynastin 1796–1835 rättades förut för hand i datan
-FLAT_HOLES = {'karamanlidynastin'}
-
 # Tjukotkas östra del, öster om datumgränsen (#2032, #2915): Cliopatrias polygon för Ryssland 1917–1921 slutar vid 180°, så de
 # två delarna (fastlandet till Kap Dezjnjov och Wrangelöns östra del) lades till för hand ur Natural Earth i #2570 (källan
 # natural-earth-countries: 1:50m admin 0 via world-atlas 2.0.2, public domain). Koordinaterna är de som ligger i datan, redan
@@ -5327,7 +5323,6 @@ def main():
                 q = {'start': start, 'end': end, 'areaKm2': round(area),
                      'label': lab, '_shape': gc, '_g': g, '_raw': raw, '_nd': nd,
                      'geometry': (valid_rounded(g, nd) if gid in MAKE_VALID else
-                                  drop_flat_holes({'type': mapping(g)['type'], 'coordinates': rnd(mapping(g)['coordinates'], nd)}) if gid in FLAT_HOLES else
                                   {'type': mapping(g)['type'], 'coordinates': rnd(mapping(g)['coordinates'], nd)})}
                 # Huvudlandet (#74): den del av riket som är moderlandet. Den ritas kraftigare och får rikets namn.
                 if home and 'homeland' in opts:
@@ -5418,6 +5413,9 @@ def main():
                 # Kustriken (#1444): havet klipps bort sist, efter förenklingen och DISPUTED, så att perioderna står kvar
                 if gid in KUST_KLIPP:
                     klipp_kust(q, gid)
+                # Hål som avrundningen har gjort ytlösa tas bort sist, i alla grupper (#2903, #2915): de gör geometrin ogiltig
+                # men syns inte. Förut bara Karamanlidynastin; 371 hål i 32 rikesfiler togs bort i datan i #2915
+                q['geometry'] = drop_flat_holes(q['geometry'])
                 if gid in ANTIMERIDIAN_PARTS:
                     add_parts(q, ANTIMERIDIAN_PARTS[gid])  # Tjukotkas östra del (#2915), sist
                 del q['_shape']
