@@ -6908,6 +6908,16 @@
     {"id": "wp-ancestral-puebloans", "title": "Ancestral Puebloans – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Ancestral_Puebloans", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wp-aztec-ruins", "title": "Aztec Ruins National Monument – Wikipedia (sekundärkälla, koordinater)", "url": "https://en.wikipedia.org/wiki/Aztec_Ruins_National_Monument", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wp-phra-nakhon-si-ayutthaya-city", "title": "Phra Nakhon Si Ayutthaya (city) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Phra_Nakhon_Si_Ayutthaya_(city)", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
-    {"id": "wp-topkapi-palace", "title": "Topkapı Palace – Wikipedia", "url": "https://en.wikipedia.org/wiki/Topkap%C4%B1_Palace", "license": "CC BY-SA 4.0", "checked": "2026-12-05"}
+    {"id": "wp-topkapi-palace", "title": "Topkapı Palace – Wikipedia", "url": "https://en.wikipedia.org/wiki/Topkap%C4%B1_Palace", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wd-q919129", "title": "Wikidata: 1930 British Empire Games", "url": "https://www.wikidata.org/wiki/Q919129", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q133116", "title": "Wikidata: Hamilton", "url": "https://www.wikidata.org/wiki/Q133116", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q1203233", "title": "Wikidata: 1951 Pan American Games", "url": "https://www.wikidata.org/wiki/Q1203233", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q1486", "title": "Wikidata: Buenos Aires", "url": "https://www.wikidata.org/wiki/Q1486", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q8450", "title": "Wikidata: 1980 Summer Olympics", "url": "https://www.wikidata.org/wiki/Q8450", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q8470", "title": "Wikidata: 1988 Summer Olympics", "url": "https://www.wikidata.org/wiki/Q8470", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q8684", "title": "Wikidata: Seoul", "url": "https://www.wikidata.org/wiki/Q8684", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q8488", "title": "Wikidata: 1992 Summer Olympics", "url": "https://www.wikidata.org/wiki/Q8488", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q8567", "title": "Wikidata: 2008 Summer Olympics", "url": "https://www.wikidata.org/wiki/Q8567", "license": "CC0", "checked": "2026-12-05"},
+    {"id": "wd-q956", "title": "Wikidata: Beijing", "url": "https://www.wikidata.org/wiki/Q956", "license": "CC0", "checked": "2026-12-05"}
   ]
 }

@@ -1846,6 +1846,7 @@
 "forsta-vinter-os-1924":{"place":{"fr":"Chamonix, France"},"title":{"fr":"Les premiers Jeux olympiques d’hiver"}},
 "forsta-tour-de-france-1903":{"place":{"fr":"France"},"title":{"fr":"Le premier Tour de France"},"note":{"title":{"fr":"À propos du lieu"}}},
 "sydafrikanska-unionen-bildas":{"place":{"fr":"Afrique du Sud"},"title":{"fr":"Formation de l’Union sud-africaine"},"note":{"title":{"fr":"À propos du lieu"}}},
+"brittiska-imperiespelen-1930":{"place":{"fr":"Hamilton, Canada"},"title":{"fr":"Les Jeux de l’Empire britannique de 1930"},"note":{"title":{"fr":"À propos du lieu"}}},
 "kvinnor-rostar-1946":{"place":{"fr":"Tout le Japon (élections à la Diète dans tout le pays)"},"title":{"fr":"Les Japonaises votent pour la première fois"},"note":{"title":{"fr":"Les sources divergent"}}},
 "japans-konstitution-1947":{"place":{"fr":"Tout le Japon (la constitution s'applique à tout le pays)"},"title":{"fr":"La nouvelle constitution du Japon entre en vigueur"}},
 "snowy-mountains-scheme-bors":{"place":{"fr":"Adaminaby, Nouvelle-Galles du Sud (travaux dans les Snowy Mountains)"},"title":{"fr":"Le Snowy Mountains Scheme démarre"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -2064,6 +2065,7 @@
 "forsta-paralympiska-spelen-1960":{"place":{"fr":"Rome, Italie"},"title":{"fr":"Les Jeux paralympiques d’été à Rome"},"note":{"title":{"fr":"À propos du lieu"}}},
 "sharpevillemassakern":{"place":{"fr":"Sharpeville, Afrique du Sud"},"title":{"fr":"Le massacre de Sharpeville"}},
 "rivoniarattegangen":{"place":{"fr":"Pretoria, Afrique du Sud"},"title":{"fr":"Le procès de Rivonia contre Mandela"}},
+"panamerikanska-spelen-1951":{"place":{"fr":"Buenos Aires, Argentine"},"title":{"fr":"Les premiers Jeux panaméricains"},"note":{"title":{"fr":"À propos du lieu"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"fr":"Cusco et Machu Picchu, région de Cusco"},"title":{"fr":"Cusco et Machu Picchu sont inscrits au patrimoine mondial"}},
 "uluru-aterlamnas-1985":{"place":{"fr":"Uluru–Kata Tjuta, Territoire du Nord"},"title":{"fr":"Uluru est restitué aux Anangu"},"note":{"title":{"fr":"Les sources divergent"}}},
 "glasnost-i-sovjetunionen":{"place":{"fr":"Union soviétique (Moscou)"},"title":{"fr":"Glasnost : l'Union soviétique devient plus ouverte"},"note":{"title":{"fr":"Usage de l'histoire en Union soviétique"}}},
@@ -2240,5 +2242,9 @@
 "eurovision-i-kyiv-2005":{"place":{"fr":"Kyiv, Ukraine"},"title":{"fr":"Le Concours Eurovision de la chanson se tient à Kyiv"}},
 "forsta-damfotbolls-vm-1991":{"place":{"fr":"Canton, Chine"},"title":{"fr":"La première Coupe du monde féminine de football"},"note":{"title":{"fr":"À propos du lieu"}}},
 "sahelanthropus-hittas-i-tchad":{"place":{"fr":"Nord du Tchad"},"title":{"fr":"Le crâne Toumaï est découvert au Tchad"},"note":{"title":{"fr":"À propos du lieu"}}},
-"homo-naledi-grottan":{"place":{"fr":"Grotte de Rising Star, Afrique du Sud"},"title":{"fr":"Des fossiles d’Homo naledi sont exhumés"},"note":{"title":{"fr":"À propos du lieu"}}}
+"homo-naledi-grottan":{"place":{"fr":"Grotte de Rising Star, Afrique du Sud"},"title":{"fr":"Des fossiles d’Homo naledi sont exhumés"},"note":{"title":{"fr":"À propos du lieu"}}},
+"olympiska-spelen-i-moskva-1980":{"place":{"fr":"Moscou, Russie"},"title":{"fr":"Les Jeux olympiques d’été à Moscou"}},
+"olympiska-spelen-i-seoul-1988":{"place":{"fr":"Séoul, Corée du Sud"},"title":{"fr":"Les Jeux olympiques d’été à Séoul"},"note":{"title":{"fr":"À propos du lieu"}}},
+"olympiska-spelen-i-barcelona-1992":{"place":{"fr":"Barcelone, Espagne"},"title":{"fr":"Les Jeux olympiques d’été à Barcelone"}},
+"olympiska-spelen-i-peking-2008":{"place":{"fr":"Pékin, Chine"},"title":{"fr":"Les Jeux olympiques d’été à Pékin"},"note":{"title":{"fr":"À propos du lieu"}}}
 }}
