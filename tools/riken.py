@@ -15,7 +15,9 @@ utan gräns i Cliopatria, en punkt, och uncertainBorder för osäkra gränser (#
 Kör från projektets rot, med Cliopatria-filen (cliopatria_polities_only_v021.geojson ur cliopatria.geojson.zip
 i version 0.2.1 på Zenodo, https://zenodo.org/records/23128623, doi:10.5281/zenodo.23128623, CC BY 4.0;
 posten 13363121 är version 0.0.1 och ger andra riken, #1616):
-    python3 tools/riken.py <cliopatria.geojson> [--ut=<mapp>]
+    python3 tools/riken.py <cliopatria.geojson> [--ut=<mapp>] [--bara=<grupp>,<grupp>…]
+--bara bygger bara de angivna grupperna och lämnar övriga filer och index-poster orörda (#2903). Vilka befintliga filer
+en hel körning ändrar, och varför: docs/referens/riken-bygge.md.
 Kräver shapely 2.1 eller senare med GEOS 3.12 eller senare (pip install 'shapely>=2.1'; DasKrokodils ja i #1765 2026-11-20
 och 2026-11-26), för shapely.coverage_simplify och coverage_invalid_edges. Verktyget stannar med ett tydligt fel med en äldre.
 
@@ -2661,8 +2663,9 @@ GROUPS = {
     'talpurdynastin': ('Talpurdynastin', 'Talpur dynasty', [
         ('Talpur Dynasty', 'talpurdynastin', 'Talpurdynastin', '#5a7a9a', {'en': 'Talpur dynasty', 'years': (1820, 1839)}),
     ]),
-    'ukrainska-folkrepubliken': ('Ukrainska folkrepubliken', "Ukrainian People's Republic", [
-        ("Ukrainian People's Republic", 'ukrainska-folkrepubliken', 'Ukrainska folkrepubliken', '#d4b43a', {'en': "Ukrainian People's Republic", 'wikidata': 'Q1508143'}),
+    # Engelska namnet med typografisk apostrof, som i datan (#2903); Cliopatrias namn har rak apostrof
+    'ukrainska-folkrepubliken': ('Ukrainska folkrepubliken', 'Ukrainian People’s Republic', [
+        ("Ukrainian People's Republic", 'ukrainska-folkrepubliken', 'Ukrainska folkrepubliken', '#d4b43a', {'en': 'Ukrainian People’s Republic', 'wikidata': 'Q1508143'}),
     ]),
     'forsta-republiken-armenien': ('Första republiken Armenien', 'First Republic of Armenia', [
         ('Armenia', 'forsta-republiken-armenien', 'Första republiken Armenien', '#c8704e', {'en': 'First Republic of Armenia', 'wikidata': 'Q399'}),
@@ -3158,9 +3161,10 @@ GROUPS = {
     # Namnet anger både dynastin och att ytan är Harshas rike 612–646 (historikergranskningen 2026-12-05). Silla har en egen färg,
     # skild från Enade Silla (#4a8aa0), Koguryo och Tangdynastin. label: geografens etikettpunkter, Ziyadiderna nära Zabid och
     # Hammadider vid kusten, innanför alla perioder (prövat 2026-12-05).
-    'pushyabhutidynastin': ('Pushyabhutidynastin (Harshas rike)', "Pushyabhuti dynasty (Harsha's empire)", [
+    # Engelska namnet med typografisk apostrof, som i datan (#2903); Cliopatrias namn har rak apostrof
+    'pushyabhutidynastin': ('Pushyabhutidynastin (Harshas rike)', 'Pushyabhuti dynasty (Harsha’s empire)', [
         ("Harsha's Empire", 'pushyabhutidynastin', 'Pushyabhutidynastin (Harshas rike)', '#b08a4a',
-         {'en': "Pushyabhuti dynasty (Harsha's empire)", 'wikidata': 'Q28109312', 'years': (612, 646)}),
+         {'en': 'Pushyabhuti dynasty (Harsha’s empire)', 'wikidata': 'Q28109312', 'years': (612, 646)}),
     ]),
     'varmandynastin-kannauj': ('Varmandynastin (Kannauj)', 'Varman dynasty of Kannauj', [
         ('Kannauj-Varman Dynasty', 'varmandynastin-kannauj', 'Varmandynastin (Kannauj)', '#9a6a8a',
@@ -4429,6 +4433,19 @@ def valid_rounded(g, nd):
     return geo
 
 
+def drop_flat_holes(geo):
+    """GeoJSON-geometrin utan de inre ringar (hål) som avrundningen har gjort ytlösa (#2903). En sådan ring gör polygonen
+    ogiltig men syns inte; den togs förut bort för hand i datan (Karamanlidynastin 1796–1835), så att en omkörning inte gav
+    samma fil. Ytterringen och övriga hål behåller sina koordinater."""
+    def flat(r):
+        return abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(r, r[1:]))) < 1e-12  # en ring med yta har minst 1e-10 med fem decimaler
+
+    def fix(poly):
+        return poly[:1] + [r for r in poly[1:] if not flat(r)]
+    c = geo['coordinates']
+    return {'type': geo['type'], 'coordinates': fix(c) if geo['type'] == 'Polygon' else [fix(x) for x in c]}
+
+
 def drop_parts_within(g, area):
     """g utan de delar av en multipolygon som ligger helt inne i area (källfel, #1706). Övriga delar är oförändrade."""
     parts = list(g.geoms) if g.geom_type == 'MultiPolygon' else [g]
@@ -4567,6 +4584,10 @@ DECIMALS = {'israel': 2, 'palestina': 2, 'osttyskland': 2, 'vasttyskland': 2, 't
 # en gräns som korsar sig själv. Bara de här grupperna, så att övriga rikens filer blir exakt som förut: Aragoniska kronan
 # vid norra Sicilien (15,4° Ö 38,2° N) 1450–1458 och från 1507 (#645, geografens granskning av PR #2037)
 MAKE_VALID = {'aragoniska-kronan', 'zayyaniderna', 'vandalriket'}  # zayyaniderna: ett litet hål 1519–1520, vandalriket: 490–522; degenererade vid avrundningen till 0,1 grad
+
+# Grupper där de hål som avrundningen gör ytlösa tas bort (drop_flat_holes, #2903). Bara de här, eftersom 32 andra
+# rikesfiler (371 hål, 2026-12-05) har sådana hål kvar och annars skulle ändras; Karamanlidynastin 1796–1835 rättades förut för hand i datan
+FLAT_HOLES = {'karamanlidynastin'}
 
 MAKE_VALID.add('republiken-venedig')  # små hål i lagunen blir degenererade vid avrundningen till 0,1 grad (omgång 10, #1331)
 MAKE_VALID.update(('nedre-egypten', 'tidig-dynastisk-tid'))  # spik med noll bredd efter förenklingen gav självskärande ring (omgång 16, #1331)
@@ -5079,8 +5100,18 @@ def main():
     # alla årtal i GROUPS och i resten av skriptet är astronomiska.
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     flags = [a for a in sys.argv[1:] if a.startswith('--')]
-    if len(args) != 1 or any(not f.startswith('--ut=') for f in flags):
-        raise SystemExit('Användning: python3 tools/riken.py <cliopatria.geojson> [--ut=<mapp>]')
+    if len(args) != 1 or any(not f.startswith(('--ut=', '--bara=')) for f in flags):
+        raise SystemExit('Användning: python3 tools/riken.py <cliopatria.geojson> [--ut=<mapp>] [--bara=<grupp>,<grupp>…]')
+    # --bara=<id>,<id> (#2903): bygger bara de här grupperna. Övriga gruppers filer rörs inte, och deras poster i index.json
+    # skrivs som de står, så att en ny grupp kan läggas till utan att något annat i data/empires ändras
+    bara = next((set(f[len('--bara='):].split(',')) - {''} for f in flags if f.startswith('--bara=')), None)
+    if bara is not None:
+        okanda = sorted(bara - set(GROUPS))
+        if okanda or not bara:
+            raise SystemExit(f'--bara: okända grupper {okanda}' if okanda else '--bara: ingen grupp angiven')
+        oa = sorted(bara & {g for t, k, *_ in OA_GRANS for g in (t, k)})
+        if oa:
+            raise SystemExit(f'--bara: {oa} rör Östafrikas kust (oa_grans, #1787), som kräver alla grupper; bygg utan --bara')
     # De delade gränserna (#1765, steg 2) är på för regionerna i SHARED_REGIONS och kräver shapely 2.1 med GEOS 3.12
     if not hasattr(shapely, 'coverage_simplify') or shapely.geos_version < (3, 12, 0):
         raise SystemExit(f'De delade gränserna kräver shapely 2.1 eller senare med GEOS 3.12 eller senare (#1765), här shapely {shapely.__version__} '
@@ -5153,6 +5184,10 @@ def main():
     uncertain = {k: g['uncertainBorder'] for k, g in groups_old.items() if 'uncertainBorder' in g}
     index = []
     for gid, (sv, en, members, *gopts) in GROUPS.items():
+        if bara is not None and gid not in bara:
+            if gid in groups_old:
+                index.append(groups_old[gid])  # oförändrad (#2903)
+            continue
         tol, merge, min_area = OVERRIDES.get(gid, (TOL, MERGE, MIN_AREA))
         if not members:
             # Ett land utan gräns i Cliopatria (#72): bara en post i index.json, med källornas årtal och en punkt
@@ -5199,6 +5234,7 @@ def main():
                 q = {'start': start, 'end': end, 'areaKm2': round(area),
                      'label': lab, '_shape': gc, '_g': g, '_raw': raw, '_nd': nd,
                      'geometry': (valid_rounded(g, nd) if gid in MAKE_VALID else
+                                  drop_flat_holes({'type': mapping(g)['type'], 'coordinates': rnd(mapping(g)['coordinates'], nd)}) if gid in FLAT_HOLES else
                                   {'type': mapping(g)['type'], 'coordinates': rnd(mapping(g)['coordinates'], nd)})}
                 # Huvudlandet (#74): den del av riket som är moderlandet. Den ritas kraftigare och får rikets namn.
                 if home and 'homeland' in opts:
@@ -5354,7 +5390,19 @@ def main():
         index[-1] = order_like(index[-1], groups_old.get(gid))  # samma fältordning som förut, så att diffen blir tom (#1220)
         size = (out / f'{gid}.json').stat().st_size
         print(f'{gid}: {len(polities)} riken, {sum(len(p["periods"]) for p in polities)} perioder, {size // 1000} kB')
-    oa_grans(out)  # Östafrikas kust (#1787): gränsen mellan Kenyas och Tanzanias sida vid rutans kant
+    if bara is None:
+        oa_grans(out)  # Östafrikas kust (#1787): gränsen mellan Kenyas och Tanzanias sida vid rutans kant
+    # Grupperna i index.json i samma ordning som förut (#2903): ordningen i filen har vuxit fram för hand och följer inte alltid
+    # GROUPS. En ny grupp läggs efter den grupp som står före den i GROUPS
+    old_pos = {k: i for i, k in enumerate(groups_old)}
+    keys, last = [], -1
+    for n, g in enumerate(index):
+        if g['id'] in old_pos:
+            last = old_pos[g['id']]
+            keys.append((last, 0, n))
+        else:
+            keys.append((last, 1, n))
+    index = [g for _k, g in sorted(zip(keys, index), key=lambda kg: kg[0])]
     notes = ('Riken som områden (lagertyp område), ett rike per fil. Utdrag ur Cliopatria, datafil cliopatria_polities_only_v021 '
              '(version 0.2.1, Seshat Global History Databank, CC BY 4.0, https://zenodo.org/records/23128623), byggt med tools/riken.py. '
              f'Ändringar: geometrin är förenklad (Douglas-Peucker {TOL} grader, koordinater avrundade till 0.1 grad, öar under cirka 200 km2 '
