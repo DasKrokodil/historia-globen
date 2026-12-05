@@ -3280,6 +3280,46 @@ GROUPS = {
         (['Puebloans - Chaco Regional System', 'Puebloans - Aztec Regional System'], 'anasazikulturen', 'Anasazikulturen', '#b0905a',
          {'en': 'Ancestral Puebloans', 'wikidata': 'Q478805'}),
     ]),
+    # Täckningsluckor omgång 9 (#2904, 2026-12-05): kvarvarande luckor före 1500 där Wikidata-id:t är staten (eller dynastin som
+    # styrde den, som Tughlaqdynastin och Lodhidynastin) och huvudstaden ligger i eller nära Cliopatrias yta (haversine, koordinater ur
+    # Wikidata). Klippta med years till källornas år (beslutet 2026-12-05, docs/beslut/2026-12-05-riken-beslut-efter-tackningsomgangarna.md):
+    # Singhasari till 1292 (Cliopatria till 1293), Sayyiderna till 1451 (Cliopatria till 1452), Zirider till 1148 (normanderna tog
+    # Mahdia; Cliopatria till 1151), Stormähren till källornas 833–907 (Cliopatria 814–910) och Danishmenderna till 1178 (Cliopatria
+    # till 1187). Lilla Armenien börjar 1147: huvudstaden Tarsus (1080–1198) ligger cirka 37–67 km utanför Cliopatrias förenklade yta
+    # 1099–1146, som Taifan Toledo 1085–1093. Svenska namn är Wikidatas sv-etiketter (docs/ordlista-oversattning.md 9.21). Fälls:
+    # Samo's Empire (Q149427 är enligt Wikidata ett hövdingadöme (chiefdom) 631–658 och ett historiskt land först från 658; början
+    # 623 är den föredragna), Najahid Dynasty (Q1411866 saknar början och beskrivs som en östafrikansk tronföljd, Wikidata och engelska
+    # Wikipedia är oense med Cliopatria om slutet, 1158 mot 1168, och Zabid ligger cirka 36 km utanför den förenklade ytan 1072–1084),
+    # Kashmir (Q43100 är ett omstritt territorium, inte en stat), Karkota Dynasty (Q466433, 625–885) och Lohara Dynasty (Q1315339,
+    # 1003–1320): kandidater för nästa omgång, eftersom Cliopatrias ytor innehåller Srinagar en del av tiden (Karkota 626–859, Lohara
+    # 1056–1151; Lohara 1003–1055 och från 1152 och Utpala Dynasty ligger cirka 39–51 km från Srinagar); den omstridda regionen
+    # (docs/omstridda-granser.md) avgörs inte här. Chauhan Dynasty (Q1068371 är klanen), Mahdids (Wikidata 1159–1174, Cliopatria
+    # 1169–1506), Jalayirid Sultanate (lydrike i INFLUENCE_NAMES), Burgundian Kingdom (gruppen burgundernas-kungarike finns), Hunnic
+    # Empire (samma Wikidata-id, Q45813, som gruppen Hunnerna, men inte samma yta: gruppen visar Cliopatrias Huns 106–425, och Hunnic
+    # Empire 426–468, 1,2–1,9 miljoner km² under Attilas tid, visas ingenstans; 469–665 är posten under 200 km². Det är en lucka:
+    # kandidat att lägga som en andra del i gruppen Hunnerna eller att nämna i Hunnernas Om kartan, inte gjort nu), Gothia
+    # (förgreningssida), Wusun (folk) och Mahan (Q421372 är en förgreningssida).
+    'baekje': ('Baekje', 'Baekje', [
+        ('Baekje', 'baekje', 'Baekje', '#8a6a9a', {'en': 'Baekje', 'wikidata': 'Q28428'}),
+    ]),
+    'singhasari': ('Singhasari', 'Singhasari', [
+        ('Singhasari', 'singhasari', 'Singhasari', '#9a7a5a', {'en': 'Singhasari', 'wikidata': 'Q2060657', 'years': (1227, 1292)}),
+    ]),
+    'sayyiderna': ('Sayyiderna', 'Sayyid dynasty', [
+        ('Sayyid Dynasty', 'sayyiderna', 'Sayyiderna', '#6a8a5a', {'en': 'Sayyid dynasty', 'wikidata': 'Q1331421', 'years': (1415, 1451)}),
+    ]),
+    'zirider': ('Zirider', 'Zirid dynasty', [
+        ('Zirid dynasty', 'zirider', 'Zirider', '#7a6a4a', {'en': 'Zirid dynasty', 'wikidata': 'Q205718', 'years': (1056, 1148)}),
+    ]),
+    'stormahren': ('Stormähren', 'Great Moravia', [
+        ('Great Moravia', 'stormahren', 'Stormähren', '#6a7a5a', {'en': 'Great Moravia', 'wikidata': 'Q193152', 'years': (833, 907)}),
+    ]),
+    'danishmenderna': ('Danishmenderna', 'Danishmendids', [
+        ('Danishmendids', 'danishmenderna', 'Danishmenderna', '#9a6a5a', {'en': 'Danishmendids', 'wikidata': 'Q846670', 'years': (1094, 1178)}),
+    ]),
+    'lilla-armenien': ('Lilla Armenien', 'Armenian Kingdom of Cilicia', [
+        ('Armenian Kingdom of Cilicia', 'lilla-armenien', 'Lilla Armenien', '#8a5a6a', {'en': 'Armenian Kingdom of Cilicia', 'wikidata': 'Q335088', 'years': (1147, 1374)}),
+    ]),
 }
 
 # Huvudlandet i utspridda välden (#74): moderlandet ritas med kraftigare kant och en stjärna och får
@@ -4638,8 +4678,9 @@ MAKE_VALID.add('khadgadynastin')  # 656–704: självskärande ring vid 88,2° �
 for _g in ('karantanien', 'furstendomet-kroatien', 'kungariket-vaspurakan', 'kungariket-kediri', 'ledynastin', 'taifan-toledo'):
     OVERRIDES[_g] = (0.05, MERGE, MIN_AREA)
     DECIMALS[_g] = 2
+# Täckningsluckor omgång 9 (#2904): finare form för små ytor (21 000–89 000 km² under någon period; Sayyiderna efter geografens granskning), som omgång 8
 # Täckningsluckor i Afrika och Amerika (#2917): de små kulturområdena (5 000–65 000 km2) blev grova vid toleransen 0,2
-for _g in ('teotihuacan', 'tolteker', 'klassisk-veracruzkultur', 'anasazikulturen'):
+for _g in ('baekje', 'singhasari', 'sayyiderna', 'zirider', 'stormahren', 'danishmenderna', 'lilla-armenien', 'teotihuacan', 'tolteker', 'klassisk-veracruzkultur', 'anasazikulturen'):
     OVERRIDES[_g] = (0.05, MERGE, MIN_AREA)
     DECIMALS[_g] = 2
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
