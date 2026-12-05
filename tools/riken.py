@@ -42,7 +42,7 @@ from shapely.geometry import MultiPolygon, Polygon, box, mapping, shape
 from shapely.ops import unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from riken_bevara import KEEP, keep_langs, kept_fields, old_influence_names, order_like  # noqa: E402  (#1220)
+from riken_bevara import KEEP, keep_langs, kept_fields, old_influence_names, order_like, point_group  # noqa: E402  (#1220, #2930)
 from cliopatria_ar import las_cliopatria  # noqa: E402  (#1989)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -5285,16 +5285,14 @@ def main():
             continue
         tol, merge, min_area = OVERRIDES.get(gid, (TOL, MERGE, MIN_AREA))
         if not members:
-            # Ett land utan gräns i Cliopatria (#72): bara en post i index.json, med källornas årtal och en punkt
-            v = vanished.get(gid)
-            if not v or 'point' not in v:
-                print(f'{gid}: saknar vanished.point i index.json, hoppas över')
+            # Ett land utan gräns i Cliopatria (#72): bara en post i index.json, med källornas årtal och en punkt.
+            # En stat utan känd gräns (#2930) likadant, med capitalPoint (behålls som handskrivet fält, KEEP) i stället för vanished
+            g = point_group(gid, sv, en, gopts[0]['color'], groups_old.get(gid))
+            if g is None:
+                print(f'{gid}: saknar vanished.point eller capitalPoint.point i index.json, hoppas över')
                 continue
-            index.append({'id': gid, 'name': {'sv': sv, 'en': en}, 'color': gopts[0]['color'],
-                          'from': v['founded'], 'to': v['dissolved'], 'polities': [], 'vanished': v})
-            index[-1].update(kept.get(gid, {}))
-            index[-1] = order_like(index[-1], groups_old.get(gid))
-            print(f'{gid}: ingen gräns, punkt {v["point"]["coordinates"]}')
+            index.append(g)
+            print(f'{gid}: ingen gräns, punkt {(g.get("vanished") or g.get("capitalPoint"))["point"]["coordinates"]}')
             continue
         home = HOMELANDS.get(gid)
         polities = []

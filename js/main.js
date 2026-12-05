@@ -3,6 +3,7 @@
 // Ansvaret ligger i js/controllers/ (#402): val av händelse, fokusläget, faktarutor om riken och religioner,
 // omritningen, uppspelningens pauser, krigets berättelse och etiketterna. Här skapas delarna och kopplas ihop.
 import { loadAll, loadAllEventDetails, loadMoments, loadReligionPolities, loadRoutes, loadSources, loadSpace, spaceFor, t, formatYear, formatEventTime, isVisibleReview, CAT } from './model.js';
+import { capitalPointsNear, nearestCapitalPoint, isCapitalPointGroup, STATE_HIT_MOUSE_PX, STATE_HIT_TOUCH_PX } from './capital-point.js';
 import { buildIndex, search as searchIndex } from './search-index.js';
 import { placeSuggestions, eventsNear, RADIUS_KM } from './place-search.js';
 import { applyStatic, setupLangPicker, takeReturnYear, LANG_INFO, ui } from './i18n.js';
@@ -145,9 +146,14 @@ async function start() {
   // Lagren som main.js gör mer med än att rita: klick, fokus, listan och etiketterna
   const layer = registry.get('events'), areas = registry.get('areas'), religions = registry.get('religions'), routes = registry.get('routes');
   const empireGroups = new Map(data.empireGroups.map(g => [g.id, g]));
-  const empireChoicesAt = ll => {
+  // tol = träffytan i grader ({ lon, lat }) för stater utan känd gräns (#2930), som bara har en romb på huvudstaden. På globen
+  // är romben en klickbar 3D-markör (empiremarks.js), så där behövs ingen; i Platt karta räknas den ur skärmpixlar (flatTol)
+  const empireChoicesAt = (ll, tol = null) => {
     if (!ll || !areas.enabled || state.faded.has('areas')) return [];
     const choices = new Map();
+    if (tol) for (const group of capitalPointsNear(areas.activeStates, areas.year, ll.lon, ll.lat, tol.lon, tol.lat)) {
+      choices.set(group.id, { group, polity: null, period: null, label: t(group.name), color: group.color });
+    }
     for (const hit of areaAt(areas.active, ll.lon, ll.lat, { geometry: item => item.period.geometry }).items) {
       const group = empireGroups.get(hit.polity.group);
       if (!group?.file) continue;
@@ -159,7 +165,7 @@ async function start() {
     }
     return [...choices.values()].sort((a, b) => a.group.id.localeCompare(b.group.id) || (a.polity?.id ?? '').localeCompare(b.polity?.id ?? ''));
   };
-  app.empireAt = ll => empireChoicesAt(ll).length > 0;
+  app.empireAt = (ll, tol = null) => empireChoicesAt(ll, tol).length > 0;
   const panel = new Panel({
     root: $('panel'), list: $('event-list'), filters: $('filters'), chips: $('panel-filters'), detail: $('detail'),
     sub: $('panel-sub'), count: $('panel-count'), toggle: $('btn-panel'), close: $('panel-close'),
@@ -277,7 +283,13 @@ async function start() {
       app.refresh();
     });
   };
-  empireLegend.onPin = id => { pinnedEmpire = pinnedEmpire === id ? null : id; setEmpireHighlight(pinnedEmpire); };
+  empireLegend.onPin = id => {
+    pinnedEmpire = pinnedEmpire === id ? null : id; setEmpireHighlight(pinnedEmpire);
+    // En stat utan känd gräns (#2930) har ingen yta att klicka på: raden i teckenförklaringen öppnar också faktarutan, så att den
+    // nås med tangentbordet även i Platt karta, där romben inte är en knapp
+    const g = pinnedEmpire && empireGroups.get(pinnedEmpire);
+    if (isCapitalPointGroup(g)) app.showEmpireFacts(g.id);
+  };
   empireLegend.onClose = () => {
     empireLegend.setVisible(false);
     empireLegendButton.setAttribute('aria-expanded', 'false');
@@ -495,9 +507,9 @@ async function start() {
     if (rh) routePop.show(rh, x, y);
     return !!rh;
   };
-  const pickEmpireArea = (ll, x, y) => {
+  const pickEmpireArea = (ll, x, y, tol = null) => {
     showEmpireAreaTip(null);
-    const choices = empireChoicesAt(ll);
+    const choices = empireChoicesAt(ll, tol);
     if (!choices.length) return false;
     if (choices.length > 1) empireAreaPop.show(choices, x, y);
     else showEmpireChoice(choices[0]);
@@ -521,7 +533,19 @@ async function start() {
     routes.enabled && routes.active.length && routes.hitTest(ll.lon, ll.lat)
     || religions.enabled && !state.faded.has('religions') && religions.active.length && religions.hitTest(ll.lon, ll.lat)
   ));
-  flatMap.empireAt = ll => !higherPriorityAreaAt(ll) && !app.places.canTapAt(ll) && app.empireAt(ll);
+  // Romben för en stat utan känd gräns (#2930) i Platt karta: STATE_HIT_MOUSE_PX runt den med mus, STATE_HIT_TOUCH_PX med finger
+  const hitPx = pointerType => (!pointerType || pointerType === 'mouse' ? STATE_HIT_MOUSE_PX : STATE_HIT_TOUCH_PX);
+  const flatTol = pointerType => {
+    const d = flatMap.degPerPx(), px = hitPx(pointerType);
+    return { lon: d.lon * px, lat: d.lat * px };
+  };
+  // Ett tryck som träffar både en händelsemedalj (med fingrets marginal) och en romb går till romben när den ligger närmare
+  flatMap.preferMapClick = (ll, markerPx, pointerType) => {
+    if (!ll || !areas.enabled || state.faded.has('areas')) return false;
+    const near = nearestCapitalPoint(areas.activeStates, areas.year, ll.lon, ll.lat, flatMap.degPerPx(), hitPx(pointerType));
+    return !!near && near.px < markerPx;
+  };
+  flatMap.empireAt = ll => !higherPriorityAreaAt(ll) && !app.places.canTapAt(ll) && app.empireAt(ll, flatTol('mouse'));
   flatMap.onEmpireHover = showEmpireAreaTip;
   {
     const canvas = $('globe-canvas');
@@ -557,7 +581,7 @@ async function start() {
     // sist: platsens kort (#1161). Platt vy har inget dubbeltryck som zoomar, men med finger väntar trycket ändå lite (#1978): kortet
     // som öppnas lägger sig annars över tryckpunkten innan webbläsaren har skickat sitt klick, som då träffar kortet
     if (app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen')) return;
-    pickEmpireArea(ll, x, y);
+    pickEmpireArea(ll, x, y, flatTol(pointerType));
   };
   globe.onClick = (x, y, pointerType) => {
     showEmpireAreaTip(null);

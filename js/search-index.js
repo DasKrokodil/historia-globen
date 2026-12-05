@@ -25,7 +25,8 @@ export function buildIndex({ events = [], empireGroups = [], routes = [] }, { t 
   }
   for (const g of empireGroups) {
     const polities = (g.polities ?? []).flatMap(p => allLangs(p.name));
-    const capitals = (g.capitals ?? []).flatMap(c => allLangs(c.name));
+    // Huvudstäderna (#474) och huvudstaden för en stat utan känd gräns (#2930, capitalPoint.capital) går att söka som platser
+    const capitals = [...(g.capitals ?? []).flatMap(c => allLangs(c.name)), ...allLangs(g.capitalPoint?.capital?.name)];
     out.push({ type: 'empire', id: g.id, title: t(g.name), place: '', start: g.from, end: g.to, ref: g,
       names: [...allLangs(g.name), ...polities].map(normalize), places: capitals.map(normalize) });
   }

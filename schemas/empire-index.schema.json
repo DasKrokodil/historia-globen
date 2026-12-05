@@ -19,6 +19,37 @@
           "to": { "type": "integer" },
           "file": { "type": "string", "pattern": "^data/empires/.+\\.json$" },
           "areaKind": { "type": "string", "enum": ["city-states", "culture"], "description": "Område som inte är en stat (#1300): stadsstäder eller kultur. Ritas med eget mönster under rikena, utan medalj, flagga eller huvudstad, och har alltid en faktaruta. Saknas fältet är gruppen ett rike." },
+          "capitalPoint": {
+            "type": "object",
+            "description": "Stat utan känd gräns (#2930): bara på en grupp utan file, med tom polities. Kartan visar en romb på huvudstaden (point) under åren founded–dissolved enligt källorna. Gruppens from/to är samma år, och gruppen har alltid en faktaruta (facts).",
+            "required": ["point", "capital", "founded", "dissolved", "sources", "review"],
+            "properties": {
+              "wikidata": { "type": "string", "pattern": "^Q[0-9]+$" },
+              "point": {
+                "type": "object",
+                "required": ["type", "coordinates"],
+                "properties": {
+                  "type": { "type": "string", "enum": ["Point"] },
+                  "coordinates": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+                }
+              },
+              "capital": {
+                "type": "object",
+                "required": ["name"],
+                "properties": {
+                  "name": { "type": "object", "required": ["sv"], "properties": { "sv": { "type": "string", "pattern": ".+" } } },
+                  "wikidata": { "type": "string", "pattern": "^Q[0-9]+$" }
+                }
+              },
+              "founded": { "type": "integer" },
+              "dissolved": { "type": "integer" },
+              "edtf": { "type": "string", "pattern": ".+" },
+              "precision": { "type": "integer", "minimum": 0, "maximum": 11 },
+              "note": { "type": "object", "required": ["sv"], "properties": { "sv": { "type": "string", "pattern": ".+" } } },
+              "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": ".+" } },
+              "review": { "type": "string", "enum": ["draft", "source-checked", "two-sources"] }
+            }
+          },
           "modernState": { "type": "boolean", "description": "Nutida stat (#1193): flaggorna syns på kartan bara med namnet vid nära zoom. Saknas fältet visas allt som förut." },
           "flags": {
             "type": "array",
