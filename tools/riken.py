@@ -4654,10 +4654,6 @@ DECIMALS = {'israel': 2, 'palestina': 2, 'osttyskland': 2, 'vasttyskland': 2, 't
 # vid norra Sicilien (15,4° Ö 38,2° N) 1450–1458 och från 1507 (#645, geografens granskning av PR #2037)
 MAKE_VALID = {'aragoniska-kronan', 'zayyaniderna', 'vandalriket'}  # zayyaniderna: ett litet hål 1519–1520, vandalriket: 490–522; degenererade vid avrundningen till 0,1 grad
 
-# Grupper där de hål som avrundningen gör ytlösa tas bort (drop_flat_holes, #2903). Bara de här, eftersom 32 andra
-# rikesfiler (371 hål, 2026-12-05) har sådana hål kvar och annars skulle ändras; Karamanlidynastin 1796–1835 rättades förut för hand i datan
-FLAT_HOLES = {'karamanlidynastin'}
-
 MAKE_VALID.add('republiken-venedig')  # små hål i lagunen blir degenererade vid avrundningen till 0,1 grad (omgång 10, #1331)
 MAKE_VALID.update(('nedre-egypten', 'tidig-dynastisk-tid'))  # spik med noll bredd efter förenklingen gav självskärande ring (omgång 16, #1331)
 OVERRIDES['sumer'] = (0.05, 0.02, 0.02)  # perioden 2100–2001 f.Kr. blev för stor över havet vid toleransen 0,2 (omgång 15, #1331)
@@ -5308,7 +5304,6 @@ def main():
                 q = {'start': start, 'end': end, 'areaKm2': round(area),
                      'label': lab, '_shape': gc, '_g': g, '_raw': raw, '_nd': nd,
                      'geometry': (valid_rounded(g, nd) if gid in MAKE_VALID else
-                                  drop_flat_holes({'type': mapping(g)['type'], 'coordinates': rnd(mapping(g)['coordinates'], nd)}) if gid in FLAT_HOLES else
                                   {'type': mapping(g)['type'], 'coordinates': rnd(mapping(g)['coordinates'], nd)})}
                 # Huvudlandet (#74): den del av riket som är moderlandet. Den ritas kraftigare och får rikets namn.
                 if home and 'homeland' in opts:
@@ -5399,6 +5394,9 @@ def main():
                 # Kustriken (#1444): havet klipps bort sist, efter förenklingen och DISPUTED, så att perioderna står kvar
                 if gid in KUST_KLIPP:
                     klipp_kust(q, gid)
+                # Hål som avrundningen har gjort ytlösa tas bort sist, i alla grupper (#2903, #2915): de gör geometrin ogiltig
+                # men syns inte. Förut bara Karamanlidynastin; 371 hål i 32 rikesfiler togs bort i datan i #2915
+                q['geometry'] = drop_flat_holes(q['geometry'])
                 del q['_shape']
                 q.pop('_g', None)
                 q.pop('_nd', None)
