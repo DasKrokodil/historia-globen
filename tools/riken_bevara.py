@@ -7,7 +7,8 @@ på fälten som i den befintliga filen, så att en ombyggnad utan andra ändring
 """
 
 # Fält i index.json som skrivs för hand och behålls, i den här ordningen när gruppen är ny
-KEEP = ('areaKind', 'facts', 'lineage', 'symbol', 'polityFacts', 'capitals', 'labelAt', 'flags', 'modernState')  # areaKind: #1300, lineage: #1116
+KEEP = ('areaKind', 'facts', 'lineage', 'symbol', 'polityFacts', 'capitals', 'labelAt', 'flags', 'modernState',
+        'capitalPoint')  # areaKind: #1300, lineage: #1116, capitalPoint: stat utan känd gräns (#2930)
 
 
 def keep_langs(name, old):
@@ -20,6 +21,22 @@ def keep_langs(name, old):
 def kept_fields(old_group):
     """De handskrivna fälten (KEEP) ur en grupp i den befintliga index.json."""
     return {f: old_group[f] for f in KEEP if f in old_group}
+
+
+def point_group(gid, sv, en, color, old_group):
+    """Posten i index.json för en grupp utan delar i GROUPS: ett försvunnet land utan gräns (#72, vanished.point) eller en stat
+    utan känd gräns (#2930, capitalPoint.point). Årtalen (from/to) är källornas, och de handskrivna fälten (KEEP) förs över.
+    None när den befintliga gruppen inte har någon punkt (då hoppar tools/riken.py över den)."""
+    old_group = old_group or {}
+    v, cp = old_group.get('vanished'), old_group.get('capitalPoint')
+    src = v if isinstance(v, dict) and 'point' in v else cp if isinstance(cp, dict) and 'point' in cp else None
+    if src is None:
+        return None
+    g = {'id': gid, 'name': {'sv': sv, 'en': en}, 'color': color, 'from': src['founded'], 'to': src['dissolved'], 'polities': []}
+    if v is not None:
+        g['vanished'] = v
+    g.update(kept_fields(old_group))
+    return order_like(g, old_group or None)
 
 
 def old_influence_names(old_groups, old_polity_docs):

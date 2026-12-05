@@ -264,8 +264,83 @@ for name, problems, expected in citat_cases:
     if not any(expected in problem for problem in problems):
         raise SystemExit(f'Citat, {name}: underkändes inte av rätt skäl: {problems}')
 
+# Stat utan känd gräns (#2930, capitalPoint). Testposten är påhittad och tydligt märkt (namn, id och punkt); den ligger bara
+# här och i en tillfällig kopia av dist/, aldrig i data/. Pilotdatan kommer i #2931.
+capital_point_problems = helpers['capital_point_problems']
+empire_schema = json.loads((ROOT / 'schemas' / 'empire-index.schema.json').read_text(encoding='utf-8'))
+
+
+def test_state(**changes):
+    g = {'id': 'teststat-2930', 'name': {'sv': 'Teststat (testpost)', 'en': 'Test state (test entry)'}, 'color': '#b07a3a',
+         'from': 1100, 'to': 1300, 'polities': [],
+         'capitalPoint': {'point': {'type': 'Point', 'coordinates': [10.0, 5.0]},
+                          'capital': {'name': {'sv': 'Teststaden', 'en': 'Test city'}},
+                          'founded': 1100, 'dissolved': 1300, 'edtf': '1100/1300', 'precision': 9,
+                          'note': {'sv': 'Testpost, inga riktiga uppgifter.'}, 'sources': ['wikidata'], 'review': 'source-checked'},
+         'facts': {'summary': {'sv': 'Testpost.'}, 'sources': ['wikidata'], 'review': 'source-checked'}}
+    for key, value in changes.items():
+        if key.startswith('cp_'):
+            if value is None:
+                g['capitalPoint'].pop(key[3:])
+            else:
+                g['capitalPoint'][key[3:]] = value
+        elif value is None:
+            g.pop(key)
+        else:
+            g[key] = value
+    return g
+
+
+def state_errors(g):
+    return schema_errors({'schema': 'historia-globen/empires-index@1', 'groups': [g]}, empire_schema) + capital_point_problems(g)
+
+
+if state_errors(test_state()):
+    raise SystemExit(f'Stat utan känd gräns: testposten ska godkännas: {state_errors(test_state())}')
+capital_point_cases = [
+    ('med gränsfil', test_state(file='data/empires/teststat.json'), 'får inte ha file'),
+    ('med försvunnet land', test_state(vanished={'founded': 1100}), 'får inte ha vanished'),
+    ('med areaKind', test_state(areaKind='culture'), 'får inte ha areaKind'),
+    ('med symbol', test_state(symbol='crown'), 'får inte ha symbol'),
+    ('med huvudstäder', test_state(capitals=[]), 'får inte ha capitals'),
+    ('med delar', test_state(polities=[{'id': 'x', 'name': {'sv': 'X'}, 'sources': [], 'review': 'draft'}]), 'polities ska vara tom'),
+    ('utan faktaruta', test_state(facts=None), 'måste ha en faktaruta'),
+    ('from/to skiljer sig', test_state(to=1350), 'ska vara capitalPoint.founded/dissolved'),
+    ('slut före start', test_state(cp_founded=1400, **{'from': 1400}), 'är efter dissolved'),
+    ('lat och lon omkastade', test_state(cp_point={'type': 'Point', 'coordinates': [5.0, 120.0]}), 'ska vara [longitud, latitud]'),
+    ('utan huvudstad', test_state(cp_capital=None), "obligatoriska fältet 'capital' saknas"),
+    ('utan källor', test_state(cp_sources=[]), 'ska ha minst 1 post'),
+    ('okänd status', test_state(cp_review='checked'), "'checked' finns inte i enum"),
+    ('fel geometri', test_state(cp_point={'type': 'Polygon', 'coordinates': [10.0, 5.0]}), "'Polygon' finns inte i enum"),
+    ('precision utan edtf', test_state(cp_edtf=None), 'precision kräver edtf'),
+    ('århundrade utan X', test_state(cp_precision=7), 'kräver X i edtf'),
+    ('år med X', test_state(cp_edtf='11XX/13XX'), 'har X men precision 9'),
+    ('huvudstad utan en', test_state(cp_capital={'name': {'sv': 'Teststaden'}}), 'capital.name saknar en'),
+]
+if state_errors(test_state(cp_precision=7, cp_edtf='11XX/13XX')):
+    raise SystemExit(f'Stat utan känd gräns: århundrade med X ska godkännas: {state_errors(test_state(cp_precision=7, cp_edtf="11XX/13XX"))}')
+for name, g, expected in capital_point_cases:
+    problems = state_errors(g)
+    if not any(expected in problem for problem in problems):
+        raise SystemExit(f'Stat utan känd gräns, {name}: underkändes inte av rätt skäl: {problems}')
+# Hela valideraren på en kopia av dist/ med testposten: en grupp utan fil godtas när den har capitalPoint, och källorna kontrolleras
+with tempfile.TemporaryDirectory() as tmp:
+    site = Path(tmp) / 'dist'
+    shutil.copytree(DIST, site)
+    target = site / 'data' / 'empires' / 'index.json'
+    doc = json.loads(target.read_text(encoding='utf-8'))
+    for name, g, expected in [('godkänd', test_state(), None),
+                              ('okänd källa', test_state(cp_sources=['finns-inte-2930']), 'källan finns-inte-2930 finns inte')]:
+        target.write_text(json.dumps({**doc, 'groups': doc['groups'] + [g]}, ensure_ascii=False), encoding='utf-8')
+        result = subprocess.run([sys.executable, '-I', 'scripts/validate-site.py', str(site)], cwd=ROOT, text=True, capture_output=True)
+        if expected is None and (result.returncode != 0 or 'teststat-2930' in result.stderr):
+            raise SystemExit(f'Stat utan känd gräns, {name}: testposten ska godkännas av valideraren:\n{result.stderr}')
+        if expected is not None and (result.returncode == 0 or expected not in result.stderr):
+            raise SystemExit(f'Stat utan känd gräns, {name}: underkändes inte av rätt skäl:\n{result.stderr}')
+
 print(f'validate-schema-test: ok (saknad title och ogiltig evidence underkänns; ruttens mode ship godkänns och okänt värde underkänns; '
       f'bildlagrets exempel godkänns och {len(cases)} avsiktliga fel underkänns; '
       f'{len(ortnamn_cases())} fel i ortnamnen underkänns; giltiga filmtips godkänns och '
       f'{len(watch_cases) + len(watch_validation_cases)} filmtipsfel underkänns; ett perspektiv godkänns och '
-      f'{len(perspective_cases)} perspektivfel underkänns; ett citat godkänns och {len(citat_cases)} citatfel underkänns)')
+      f'{len(perspective_cases)} perspektivfel underkänns; ett citat godkänns och {len(citat_cases)} citatfel underkänns; '
+      f'en stat utan känd gräns godkänns och {len(capital_point_cases) + 1} fel underkänns)')

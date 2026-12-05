@@ -398,6 +398,21 @@ function lineageHtml(v) {
 }
 
 /**
+ * En stat utan känd gräns (#2930, capitalPoint i empires/index.json): årtalen och huvudstaden enligt källorna, i samma ram som
+ * ett försvunnet lands årtal. span är årtalen som text (capitalPointSpan). Källornas oenighet (note) står öppet under, och
+ * uppgifterna har en egen status.
+ */
+function capitalPointHtml(cp) {
+  const rv = REVIEW[cp.review] ?? REVIEW.draft;
+  return `<dl class="religion-facts lineage capital-point">
+      <dt>${esc(ui('facts.capitalPoint.span'))}</dt><dd>${esc(cp.span)}</dd>
+      ${cp.capital?.name ? `<dt>${esc(ui('facts.capitalPoint.capital'))}</dt><dd>${esc(t(cp.capital.name))}</dd>` : ''}
+    </dl>
+    ${cp.note ? `<p class="lineage-note">${esc(t(cp.note))}</p>` : ''}
+    <p class="lineage-note"><span class="review-badge ${rv.cls}">${esc(reviewLabel(cp.review, 'Årtal och huvudstad'))}</span></p>`;
+}
+
+/**
  * Märkningen av taggar i faktarutan (#555), till exempel "Framsteg". En liten ruta som fälls ut med förklaringen,
  * med Tab och Enter; texterna står i data/vyer.json (tags). Taggar utan texter visas inte.
  */
@@ -1078,7 +1093,7 @@ export class Panel {
    * föregångare och vad det blev. Efterträdare som finns som riken är knappar som börjar följa det riket.
    */
   showFacts(opts) {
-    const { kind, kindWord = null, name, color, symbol = '', symbolKind = null, facts: f, origin = null, place = origin, milestonesTitle = ui('facts.milestones'), mapNote = '', curveId = '', wars = [], lineage = null, empireMap = false, empireId = null, year = null, places = [], factsKey = '', focusCard = false } = opts;
+    const { kind, kindWord = null, name, color, symbol = '', symbolKind = null, facts: f, origin = null, place = origin, milestonesTitle = ui('facts.milestones'), mapNote = '', curveId = '', wars = [], lineage = null, capitalPoint = null, empireMap = false, empireId = null, year = null, places = [], factsKey = '', focusCard = false } = opts;
     const fall = empireId ? this.empireTourFor?.(empireId) : null; // rikets fall som tur (#499)
     // Rikets krig (#76): krig som anger riket i empires, i tidsordning; bara de som syns enligt granskningsstatusen
     const shownWars = wars.filter(w => isVisibleReview(w.review));
@@ -1089,21 +1104,21 @@ export class Panel {
       if (c && c[0] === curveId) this.setCurve(...c);
     });
     this.curveArgs = null;
-    // kind: 'empire', 'vanished' (försvunnet land), 'area' (område som inte är en stat, #1300) eller 'religion';
-    // namnet som visas står i facts.kind.<kind>, för ett område följt av typordet (kindWord)
-    const subj = kind === 'empire' ? 'Riket' : kind === 'vanished' ? 'Landet' : kind === 'area' ? 'Området' : 'Religionen';
-    const srcs = [...new Set([...(f.sources ?? []), ...(f.milestones ?? []).flatMap(m => m.sources ?? []), ...(lineage?.sources ?? [])])]
+    // kind: 'empire', 'vanished' (försvunnet land), 'area' (område som inte är en stat, #1300), 'capitalPoint' (stat utan känd
+    // gräns, #2930) eller 'religion'; namnet som visas står i facts.kind.<kind>, för ett område följt av typordet (kindWord)
+    const subj = kind === 'empire' ? 'Riket' : kind === 'vanished' ? 'Landet' : kind === 'area' ? 'Området' : kind === 'capitalPoint' ? 'Staten' : 'Religionen';
+    const srcs = [...new Set([...(f.sources ?? []), ...(f.milestones ?? []).flatMap(m => m.sources ?? []), ...(lineage?.sources ?? []), ...(capitalPoint?.sources ?? [])])]
       .map(id => this.srcById[id]).filter(Boolean);
     // Riken har ofta mer fördjupning än ryms i det mobila arket. Sammanfattningen
     // står därför alltid först, medan utveckling och kartans underlag öppnas vid behov (#359).
-    const isEmpire = kind === 'empire' || kind === 'vanished' || kind === 'area';
+    const isEmpire = kind === 'empire' || kind === 'vanished' || kind === 'area' || kind === 'capitalPoint';
     // Dagens länder (#1955): länder vars kort nämner riket, med årtalen ur landskortet; knappen följer landet, utom i lektionsläget
     const placesHtml = places.length ? `<div class="war-list empire-places" id="empire-places"><h4 tabindex="-1">${esc(ui('facts.places'))}</h4><ul>${places.map(p =>
       `<li>${this.onFollowPlace && !this.followLocked?.() ? `<button type="button" class="link-btn" data-follow-place="${esc(p.id)}" aria-label="${esc(ui('facts.followPlaceLabel', { name: p.name }))}">▶ ${esc(p.name)}</button>` : esc(p.name)} <span class="meta">${esc(p.years)}</span></li>`).join('')}</ul><p class="meta empire-places-note">${esc(ui('facts.placesNote'))}</p></div>` : '';
-    const overview = `${lineage ? lineageHtml(lineage) : ''}
+    const overview = `${lineage ? lineageHtml(lineage) : ''}${capitalPoint ? capitalPointHtml(capitalPoint) : ''}
       <dl class="religion-facts">${(f.items ?? []).map(it => `<dt>${esc(t(it.label))}</dt><dd>${esc(t(it.text))}</dd>`).join('')}</dl>${placesHtml}`;
     // Ett land med bara gräns och en not (kartan före fakta, #644) har inget att visa under Kortfattat
-    const hasOverview = !!(lineage || f.items?.length || places.length);
+    const hasOverview = !!(lineage || capitalPoint || f.items?.length || places.length);
     const development = `${curveId ? `<figure class="area-curve" data-curve="${esc(curveId)}" hidden></figure>` : ''}
       ${f.milestones?.length ? `<div class="war-list"><h4>${esc(milestonesTitle)}</h4><ol>${f.milestones.map(m =>
         `<li><button type="button" class="link-btn" data-year="${Number(m.year)}">${esc(t(m.label) || formatYear(m.year))}</button> ${m.title ? `<b>${esc(t(m.title))}.</b> ` : ''}${esc(t(m.text))}${m.mapNote ? ` <span class="ms-map">${esc(ui('facts.aboutMapInline'))} ${esc(t(m.mapNote))}</span>` : ''}</li>`).join('')}</ol></div>` : ''}
@@ -1131,10 +1146,11 @@ export class Panel {
     const hadFocus = typeof document !== 'undefined' && this.detail.contains(document.activeElement);
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
-      <div class="story-label"><span class="swatch" style="background:${esc(color)}"></span>${esc([ui(`facts.kind.${kind}`), kindWord].filter(Boolean).join(' · '))}</div>
+      <div class="story-label"><span class="swatch${kind === 'capitalPoint' ? ' swatch-rhombus' : ''}" style="background:${esc(color)}"></span>${esc([ui(`facts.kind.${kind}`), kindWord].filter(Boolean).join(' · '))}</div>
       <h3>${symbol}${esc(name)}</h3>
       ${Number.isFinite(year) ? `<p class="facts-year">${esc(ui('facts.yearAt', { year: formatYear(year) }))}</p>` : ''}
       ${symbol && symbolKind && symbolKind !== 'symbol' ? `<p class="symbol-kind" data-symbol-kind="${esc(symbolKind)}">${esc(ui(`facts.symbolKind.${symbolKind}`))}</p>` : ''}
+      ${capitalPoint ? `<p class="capital-point-noborder" data-no-border style="--state:${esc(color)}">${esc(ui('facts.capitalPoint.noBorder'))}</p>` : ''}
       ${paras(t(f.summary))}
       ${fall ? `<button type="button" class="story-tour" data-tour="${esc(fall.id)}">${esc(fall.label)}</button>` : ''}
       ${isEmpire && places.length ? `<p class="places-jump"><button type="button" class="link-btn" data-jump-places aria-controls="empire-places">${esc(ui('facts.placesJump', { n: places.length }))} <span aria-hidden="true">↓</span></button></p>` : ''}

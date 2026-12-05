@@ -61,6 +61,8 @@ function collect({ sources, events, funfacts, polities, empireGroups = [], land,
     if (g.vanished) add('empires', g.vanished.sources ?? [], ui('sources.successors', { name: t(g.name) }), g.vanished.review);
     // Släktband (#1116): föregångare och efterföljare för ett rike som finns kvar har egna källor och egen status
     if (g.lineage) add('empires', g.lineage.sources ?? [], ui('sources.lineage', { name: t(g.name) }), g.lineage.review);
+    // Stat utan känd gräns (#2930): årtalen och huvudstaden har egna källor och egen status
+    if (g.capitalPoint) add('empires', g.capitalPoint.sources ?? [], ui('sources.capitalPoint', { name: t(g.name) }), g.capitalPoint.review);
     // Osäker gräns (#73): källan som säger att gränsen var osäker
     if (g.uncertainBorder) add('empires', g.uncertainBorder.sources ?? [], ui('sources.uncertainBorder', { name: t(g.name) }), g.uncertainBorder.review);
     if (!g.facts) continue;
@@ -159,7 +161,7 @@ export class SourcesDialog {
     this.status = '';
     const { events, funfacts, polities, empireGroups = [] } = this.data;
     const empireFacts = [...empireGroups.filter(g => g.facts).map(g => g.facts), ...empireGroups.filter(g => g.vanished).map(g => g.vanished), ...empireGroups.filter(g => g.lineage).map(g => g.lineage),
-      ...empireGroups.filter(g => g.uncertainBorder).map(g => g.uncertainBorder)];
+      ...empireGroups.filter(g => g.uncertainBorder).map(g => g.uncertainBorder), ...empireGroups.filter(g => g.capitalPoint).map(g => g.capitalPoint)];
     const religionsDoc = this.data.religionsDoc;
     const total = doc => {
       // Religionslagrets riken: med kontrollerat religionsbyte (conversion, #2162) har de en egen källa

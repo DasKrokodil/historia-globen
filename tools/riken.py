@@ -42,7 +42,7 @@ from shapely.geometry import MultiPolygon, Polygon, box, mapping, shape
 from shapely.ops import unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from riken_bevara import KEEP, keep_langs, kept_fields, old_influence_names, order_like  # noqa: E402  (#1220)
+from riken_bevara import KEEP, keep_langs, kept_fields, old_influence_names, order_like, point_group  # noqa: E402  (#1220, #2930)
 from cliopatria_ar import las_cliopatria  # noqa: E402  (#1989)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -3258,8 +3258,10 @@ GROUPS = {
     # kultur eller stat är inte kontrollerad, så platsens id står kvar och mapNote säger det. Toltec (Q187897) är i Wikidata ett
     # ursprungsfolk som beskrivs som civilisation; Toltec Empire (Q17523945, historisk stat 674–1122) har omstridd status enligt engelska
     # Wikipedia och passar inte ett kulturområde, så folkets id står kvar. Tolteker klipps vid 1168 (Wikidata och Wikipedias faktaruta;
-    # Cliopatria till 1187). Anasazikulturen är Cliopatrias två regionala system (Chaco 850–1151, Aztec 1152–1304) som en grupp; namnet är
-    # Wikidatas svenska etikett, och mapNote säger att dagens pueblofolk ser ordet anasazi som nedsättande. Centrum mot ytan (haversine,
+    # Cliopatria till 1187). Gruppen anasazikulturen är Cliopatrias två regionala system (Chaco 850–1151, Aztec 1152–1304) som en grupp;
+    # den heter Ancestral Puebloans på alla fem språk (#2917, DasKrokodils beslut: Wikidatas och engelska Wikipedias namn, tillfälligt,
+    # eftersom ingen källa för ett svenskt namn har hittats; ordlistan 9.22). Id och filnamn står kvar. mapNote säger att anasazi är det
+    # äldre namnet och att dagens pueblofolk ser ordet som nedsättande. Centrum mot ytan (haversine,
     # förenklad yta): Sosso (Boron enligt Wikipedia) inom, Wikidatas huvudstad Koulikoro cirka 86 km utanför; Teotihuacan cirka 7 km,
     # Tula cirka 17 km och El Tajín cirka 27 km utanför; Chaco Canyon och Aztec Ruins inom. Fälls: Norse Greenland (Q582948 är
     # Skandinavernas kolonisering av Amerika, en historisk period; ingen kultur, ytan har en lucka 1272–1362 då Norges grupp täcker
@@ -3276,8 +3278,8 @@ GROUPS = {
     'klassisk-veracruzkultur': ('Klassisk Veracruzkultur', 'Classic Veracruz culture', [
         ('Classic Veracruz Culture', 'klassisk-veracruzkultur', 'Klassisk Veracruzkultur', '#8a9a6a', {'en': 'Classic Veracruz culture', 'wikidata': 'Q2379418'}),
     ]),
-    'anasazikulturen': ('Anasazikulturen', 'Ancestral Puebloans', [
-        (['Puebloans - Chaco Regional System', 'Puebloans - Aztec Regional System'], 'anasazikulturen', 'Anasazikulturen', '#b0905a',
+    'anasazikulturen': ('Ancestral Puebloans', 'Ancestral Puebloans', [
+        (['Puebloans - Chaco Regional System', 'Puebloans - Aztec Regional System'], 'anasazikulturen', 'Ancestral Puebloans', '#b0905a',
          {'en': 'Ancestral Puebloans', 'wikidata': 'Q478805'}),
     ]),
     # Täckningsluckor omgång 9 (#2904, 2026-12-05): kvarvarande luckor före 1500 där Wikidata-id:t är staten (eller dynastin som
@@ -4515,6 +4517,15 @@ def drop_flat_holes(geo):
     return {'type': geo['type'], 'coordinates': fix(c) if geo['type'] == 'Polygon' else [fix(x) for x in c]}
 
 
+def add_parts(q, parts):
+    """Lägger delarna (GeoJSON-polygoners koordinater) sist i periodens geometri och deras yta i areaKm2 (#2915). Övriga delar
+    behåller sina koordinater."""
+    g = q['geometry']
+    polys = [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
+    q['geometry'] = {'type': 'MultiPolygon', 'coordinates': polys + [json.loads(json.dumps(c)) for c in parts]}
+    q['areaKm2'] += round(sum(km2(Polygon(c[0], c[1:])) for c in parts))
+
+
 def drop_parts_within(g, area):
     """g utan de delar av en multipolygon som ligger helt inne i area (källfel, #1706). Övriga delar är oförändrade."""
     parts = list(g.geoms) if g.geom_type == 'MultiPolygon' else [g]
@@ -4653,6 +4664,16 @@ DECIMALS = {'israel': 2, 'palestina': 2, 'osttyskland': 2, 'vasttyskland': 2, 't
 # en gräns som korsar sig själv. Bara de här grupperna, så att övriga rikens filer blir exakt som förut: Aragoniska kronan
 # vid norra Sicilien (15,4° Ö 38,2° N) 1450–1458 och från 1507 (#645, geografens granskning av PR #2037)
 MAKE_VALID = {'aragoniska-kronan', 'zayyaniderna', 'vandalriket'}  # zayyaniderna: ett litet hål 1519–1520, vandalriket: 490–522; degenererade vid avrundningen till 0,1 grad
+
+# Tjukotkas östra del, öster om datumgränsen (#2032, #2915): Cliopatrias polygon för Ryssland 1917–1921 slutar vid 180°, så de
+# två delarna (fastlandet till Kap Dezjnjov och Wrangelöns östra del) lades till för hand ur Natural Earth i #2570 (källan
+# natural-earth-countries: 1:50m admin 0 via world-atlas 2.0.2, public domain). Koordinaterna är de som ligger i datan, redan
+# förenklade och avrundade till 0,1 grad, och läggs till sist i varje period efter allt annat, med sin yta (km2) i areaKm2, så att
+# en omkörning ger samma fil. Det är dagens gräns och inte Cliopatrias (rikets mapNote säger det)
+ANTIMERIDIAN_PARTS = {'ryssland-1917-1921': [
+    [[[-180.0,69.0],[-178.9,68.8],[-178.5,68.6],[-178.8,68.7],[-178.7,68.5],[-178.1,68.4],[-178.0,68.3],[-178.1,68.3],[-177.8,68.3],[-178.4,68.6],[-177.5,68.3],[-177.6,68.2],[-177.6,68.2],[-177.3,68.2],[-175.3,67.7],[-175.2,67.5],[-175.4,67.4],[-175.0,67.4],[-174.8,67.3],[-174.9,67.1],[-174.8,66.9],[-174.8,66.8],[-174.9,66.6],[-174.5,66.5],[-174.4,66.3],[-174.1,66.5],[-174.0,66.4],[-174.1,66.2],[-173.8,66.4],[-174.2,66.6],[-174.2,66.6],[-174.0,66.8],[-174.1,66.9],[-174.6,67.1],[-173.7,67.1],[-173.2,67.1],[-173.3,66.9],[-173.3,66.8],[-173.3,66.8],[-173.2,66.9],[-173.2,67.0],[-173.2,67.0],[-172.5,67.0],[-173.0,67.1],[-171.8,66.9],[-170.5,66.3],[-170.6,66.2],[-170.3,66.3],[-170.2,66.2],[-170.2,66.2],[-169.8,66.1],[-169.7,66.1],[-170.4,65.9],[-170.5,65.9],[-170.6,65.7],[-170.7,65.6],[-171.4,65.8],[-171.1,65.5],[-171.2,65.5],[-171.9,65.5],[-172.4,65.7],[-172.8,65.7],[-172.3,65.5],[-172.4,65.5],[-172.2,65.4],[-172.3,65.3],[-172.7,65.2],[-172.3,65.2],[-172.2,65.0],[-172.6,64.9],[-173.1,64.8],[-172.8,64.8],[-172.9,64.7],[-172.9,64.6],[-172.5,64.5],[-172.4,64.4],[-172.7,64.4],[-172.9,64.5],[-173.0,64.3],[-173.2,64.3],[-173.4,64.3],[-173.3,64.5],[-173.6,64.4],[-173.7,64.4],[-174.6,64.7],[-175.4,64.8],[-175.8,65.0],[-175.9,65.3],[-176.1,65.5],[-177.1,65.6],[-177.5,65.5],[-178.4,65.5],[-178.5,65.6],[-178.5,65.7],[-178.8,65.9],[-178.9,66.0],[-178.8,66.0],[-178.5,66.4],[-178.9,66.2],[-179.1,66.2],[-179.1,66.4],[-179.3,66.3],[-179.3,66.2],[-179.7,66.2],[-179.8,65.9],[-179.7,65.8],[-179.4,65.6],[-179.3,65.5],[-179.7,65.2],[-180.0,65.1],[-180.0,69.0]]],
+    [[[-180.0,71.5],[-179.1,71.6],[-178.3,71.5],[-177.5,71.2],[-177.8,71.1],[-179.5,70.9],[-180.0,71.0],[-180.0,71.5]]],
+]}
 
 MAKE_VALID.add('republiken-venedig')  # små hål i lagunen blir degenererade vid avrundningen till 0,1 grad (omgång 10, #1331)
 MAKE_VALID.update(('nedre-egypten', 'tidig-dynastisk-tid'))  # spik med noll bredd efter förenklingen gav självskärande ring (omgång 16, #1331)
@@ -5260,16 +5281,14 @@ def main():
             continue
         tol, merge, min_area = OVERRIDES.get(gid, (TOL, MERGE, MIN_AREA))
         if not members:
-            # Ett land utan gräns i Cliopatria (#72): bara en post i index.json, med källornas årtal och en punkt
-            v = vanished.get(gid)
-            if not v or 'point' not in v:
-                print(f'{gid}: saknar vanished.point i index.json, hoppas över')
+            # Ett land utan gräns i Cliopatria (#72): bara en post i index.json, med källornas årtal och en punkt.
+            # En stat utan känd gräns (#2930) likadant, med capitalPoint (behålls som handskrivet fält, KEEP) i stället för vanished
+            g = point_group(gid, sv, en, gopts[0]['color'], groups_old.get(gid))
+            if g is None:
+                print(f'{gid}: saknar vanished.point eller capitalPoint.point i index.json, hoppas över')
                 continue
-            index.append({'id': gid, 'name': {'sv': sv, 'en': en}, 'color': gopts[0]['color'],
-                          'from': v['founded'], 'to': v['dissolved'], 'polities': [], 'vanished': v})
-            index[-1].update(kept.get(gid, {}))
-            index[-1] = order_like(index[-1], groups_old.get(gid))
-            print(f'{gid}: ingen gräns, punkt {v["point"]["coordinates"]}')
+            index.append(g)
+            print(f'{gid}: ingen gräns, punkt {(g.get("vanished") or g.get("capitalPoint"))["point"]["coordinates"]}')
             continue
         home = HOMELANDS.get(gid)
         polities = []
@@ -5397,6 +5416,8 @@ def main():
                 # Hål som avrundningen har gjort ytlösa tas bort sist, i alla grupper (#2903, #2915): de gör geometrin ogiltig
                 # men syns inte. Förut bara Karamanlidynastin; 371 hål i 32 rikesfiler togs bort i datan i #2915
                 q['geometry'] = drop_flat_holes(q['geometry'])
+                if gid in ANTIMERIDIAN_PARTS:
+                    add_parts(q, ANTIMERIDIAN_PARTS[gid])  # Tjukotkas östra del (#2915), sist
                 del q['_shape']
                 q.pop('_g', None)
                 q.pop('_nd', None)

@@ -6906,6 +6906,8 @@
     {"id": "wp-classic-veracruz-culture", "title": "Classic Veracruz culture – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Classic_Veracruz_culture", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
     {"id": "wd-ancestral-puebloans", "title": "Ancestral Puebloans (Q478805) – Wikidata", "url": "https://www.wikidata.org/wiki/Q478805", "license": "CC0", "checked": "2026-12-05"},
     {"id": "wp-ancestral-puebloans", "title": "Ancestral Puebloans – Wikipedia (sekundärkälla)", "url": "https://en.wikipedia.org/wiki/Ancestral_Puebloans", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
-    {"id": "wp-aztec-ruins", "title": "Aztec Ruins National Monument – Wikipedia (sekundärkälla, koordinater)", "url": "https://en.wikipedia.org/wiki/Aztec_Ruins_National_Monument", "license": "CC BY-SA 4.0", "checked": "2026-12-05"}
+    {"id": "wp-aztec-ruins", "title": "Aztec Ruins National Monument – Wikipedia (sekundärkälla, koordinater)", "url": "https://en.wikipedia.org/wiki/Aztec_Ruins_National_Monument", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-phra-nakhon-si-ayutthaya-city", "title": "Phra Nakhon Si Ayutthaya (city) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Phra_Nakhon_Si_Ayutthaya_(city)", "license": "CC BY-SA 4.0", "checked": "2026-12-05"},
+    {"id": "wp-topkapi-palace", "title": "Topkapı Palace – Wikipedia", "url": "https://en.wikipedia.org/wiki/Topkap%C4%B1_Palace", "license": "CC BY-SA 4.0", "checked": "2026-12-05"}
   ]
 }
