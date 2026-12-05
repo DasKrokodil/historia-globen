@@ -432,7 +432,9 @@ export class EmpireLegend {
       const mark = kindWord ? `<span class="el-area" aria-hidden="true" style="--area:${esc(group.color)}"></span>`
         : group.capitalPoint ? `<span class="el-state" aria-hidden="true" style="--state:${esc(group.color)}"></span>`
         : symbolImg(group) || '<span class="el-star" aria-hidden="true">★</span>';
-      const aria = kindWord ? ` aria-label="${esc(`${name}, ${kindWord}`)}"` : '';
+      // En stat utan känd gräns (#2930): skärmläsaren hör vad romben betyder; raden öppnar också faktarutan (main.js, onPin)
+      const aria = kindWord ? ` aria-label="${esc(`${name}, ${kindWord}`)}"`
+        : group.capitalPoint ? ` aria-label="${esc(`${name}, ${ui('facts.kind.capitalPoint')}`)}"` : '';
       return `<li data-empire="${esc(group.id)}" tabindex="0" role="button"${aria} aria-pressed="${this.pinned === group.id}" class="${this.highlight === group.id ? 'on' : ''}" title="${esc(this.text.highlight ?? ui('legend.highlightEmpire'))}"><span class="swatch" style="background:${esc(group.color)}"></span>${mark}<span class="rl-name">${esc(label)}</span></li>`;
     };
     const areasHtml = areas.length ? `<p class="el-heading">${esc(ui('legend.areaKinds'))}</p><ul>${areas.map(item).join('')}</ul>` : '';

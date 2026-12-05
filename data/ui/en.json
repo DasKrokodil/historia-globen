@@ -655,7 +655,7 @@
   "review.subject.Årtal och huvudstad": "Years and capital",
   "review.subjectHelp.Staten": "The status applies to the state’s fact box. The years and the capital have their own status, shown next to them.",
   "focus.capitalPoint": "point at the capital",
-  "legend.capitalPoint": "States without a known border (point at the capital)",
+  "legend.capitalPoint": "States without a known border",
   "marks.capitalPoint": "{name}, state without a known border, {span}. Opens the fact box about the state.",
   "sources.capitalPoint": "{name}: years and capital",
   "facts.milestones": "Key years",

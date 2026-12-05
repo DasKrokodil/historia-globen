@@ -312,7 +312,13 @@ capital_point_cases = [
     ('utan källor', test_state(cp_sources=[]), 'ska ha minst 1 post'),
     ('okänd status', test_state(cp_review='checked'), "'checked' finns inte i enum"),
     ('fel geometri', test_state(cp_point={'type': 'Polygon', 'coordinates': [10.0, 5.0]}), "'Polygon' finns inte i enum"),
+    ('precision utan edtf', test_state(cp_edtf=None), 'precision kräver edtf'),
+    ('århundrade utan X', test_state(cp_precision=7), 'kräver X i edtf'),
+    ('år med X', test_state(cp_edtf='11XX/13XX'), 'har X men precision 9'),
+    ('huvudstad utan en', test_state(cp_capital={'name': {'sv': 'Teststaden'}}), 'capital.name saknar en'),
 ]
+if state_errors(test_state(cp_precision=7, cp_edtf='11XX/13XX')):
+    raise SystemExit(f'Stat utan känd gräns: århundrade med X ska godkännas: {state_errors(test_state(cp_precision=7, cp_edtf="11XX/13XX"))}')
 for name, g, expected in capital_point_cases:
     problems = state_errors(g)
     if not any(expected in problem for problem in problems):

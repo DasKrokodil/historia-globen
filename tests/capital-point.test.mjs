@@ -55,6 +55,28 @@ test('träffytan räknas i grader runt huvudstaden, också över datumlinjen (#2
   assert.equal(got.outside, 0, 'utanför statens år går romben inte att träffa');
 });
 
+test('närmaste romben i skärmpixlar, sökningen och teckningen (#2930)', async () => {
+  const got = run('sv', `
+    const g = state();
+    const deg = { lon: 0.1, lat: 0.1 }; // 0,1 grad per skärmpixel
+    const near = cp.nearestCapitalPoint([g], 1200, 10.5, 5, deg, 12), far = cp.nearestCapitalPoint([g], 1200, 12, 5, deg, 12);
+    const calls = [];
+    const ctx = new Proxy({}, { get: (o, k) => k in o ? o[k] : (...a) => calls.push(k), set: (o, k, v) => { o[k] = v; if (k === 'strokeStyle' || k === 'fillStyle') calls.push(k + '=' + v); return true; } });
+    cp.drawRhombus(ctx, 0, 0, 8, '#123456', 1);
+    console.log(JSON.stringify({ near: near && [near.group.id, Math.round(near.px)], far, calls }));
+  `);
+  assert.deepEqual(got.near, ['teststat-2930', 5]);
+  assert.equal(got.far, null);
+  const strokes = got.calls.filter(c => c.startsWith('strokeStyle='));
+  assert.equal(strokes[0], 'strokeStyle=#f6e7c4', 'pergamentkonturen ritas först (ytterst), oavsett statens färg');
+  assert.ok(got.calls.includes('fillStyle=#123456'));
+  const { buildIndex, search } = await import(new URL('../js/search-index.js', import.meta.url).href);
+  const index = buildIndex({ empireGroups: [{ id: 'teststat-2930', name: { sv: 'Teststat (testpost)' }, from: 1100, to: 1300, polities: [],
+    capitalPoint: { capital: { name: { sv: 'Teststaden', en: 'Test city' } } } }] });
+  assert.deepEqual(index[0].places, ['teststaden', 'test city'], 'huvudstaden går att söka');
+  assert.equal(typeof search, 'function');
+});
+
 test('teckenförklaringen har en egen lista med romben för stater utan känd gräns (#2930)', () => {
   const legendMod = new URL('../js/ui/legend.js', import.meta.url).href;
   const i18nMod = new URL('../js/i18n.js', import.meta.url).href;

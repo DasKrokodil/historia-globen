@@ -655,7 +655,7 @@
   "review.subject.Årtal och huvudstad": "Fechas y capital",
   "review.subjectHelp.Staten": "El estado se refiere a la ficha del Estado. Las fechas y la capital tienen su propio estado, indicado junto a ellas.",
   "focus.capitalPoint": "punto en la capital",
-  "legend.capitalPoint": "Estados sin frontera conocida (punto en la capital)",
+  "legend.capitalPoint": "Estados sin frontera conocida",
   "marks.capitalPoint": "{name}, Estado sin frontera conocida, {span}. Abre la ficha sobre el Estado.",
   "sources.capitalPoint": "{name}: años y capital",
   "facts.milestones": "Años clave",

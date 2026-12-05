@@ -267,6 +267,19 @@ def capital_point_problems(g):
             found.append(f'{where}: capitalPoint.founded ({founded}) är efter dissolved ({dissolved})')
         if g.get('from') != founded or g.get('to') != dissolved:
             found.append(f"{where}: from/to ({g.get('from')}–{g.get('to')}) ska vara capitalPoint.founded/dissolved ({founded}–{dissolved})")
+    # Precisionen och edtf hör ihop (förslaget 4d): grövre än år (århundrade 7, årtionde 8) skrivs med X i edtf ("12XX/13XX"),
+    # år eller finare utan X; precision utan edtf går inte att visa öppet
+    precision, edtf = cp.get('precision'), cp.get('edtf')
+    if isinstance(precision, int):
+        if not isinstance(edtf, str):
+            found.append(f'{where}: capitalPoint.precision kräver edtf (osäkerheten ska synas)')
+        elif precision <= 8 and 'X' not in edtf:
+            found.append(f'{where}: capitalPoint.precision {precision} (grövre än år) kräver X i edtf, till exempel "12XX/13XX"')
+        elif precision >= 9 and 'X' in edtf:
+            found.append(f'{where}: capitalPoint.edtf {edtf!r} har X men precision {precision} är år eller finare')
+    # Huvudstaden visas på alla språk: engelskan är reserven efter valt språk (CLAUDE.md, Datamodell)
+    if isinstance(cp.get('capital'), dict) and isinstance(cp['capital'].get('name'), dict) and not cp['capital']['name'].get('en'):
+        found.append(f'{where}: capitalPoint.capital.name saknar en')
     coords = (cp.get('point') or {}).get('coordinates')
     if isinstance(coords, list) and len(coords) == 2 and all(isinstance(c, (int, float)) for c in coords):
         if not (-180 <= coords[0] <= 180 and -90 <= coords[1] <= 90):

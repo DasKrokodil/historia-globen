@@ -655,7 +655,7 @@
   "review.subject.Årtal och huvudstad": "Dates et capitale",
   "review.subjectHelp.Staten": "Le statut porte sur la fiche de l’État. Les dates et la capitale ont leur propre statut, indiqué à côté.",
   "focus.capitalPoint": "point sur la capitale",
-  "legend.capitalPoint": "États sans frontière connue (point sur la capitale)",
+  "legend.capitalPoint": "États sans frontière connue",
   "marks.capitalPoint": "{name}, État sans frontière connue, {span}. Ouvre la fiche sur l’État.",
   "sources.capitalPoint": "{name} : dates et capitale",
   "facts.milestones": "Années clés",

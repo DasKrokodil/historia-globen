@@ -3,7 +3,7 @@
 // Ansvaret ligger i js/controllers/ (#402): val av händelse, fokusläget, faktarutor om riken och religioner,
 // omritningen, uppspelningens pauser, krigets berättelse och etiketterna. Här skapas delarna och kopplas ihop.
 import { loadAll, loadAllEventDetails, loadMoments, loadReligionPolities, loadRoutes, loadSources, loadSpace, spaceFor, t, formatYear, formatEventTime, isVisibleReview, CAT } from './model.js';
-import { capitalPointsNear } from './capital-point.js';
+import { capitalPointsNear, nearestCapitalPoint, isCapitalPointGroup, STATE_HIT_MOUSE_PX, STATE_HIT_TOUCH_PX } from './capital-point.js';
 import { buildIndex, search as searchIndex } from './search-index.js';
 import { placeSuggestions, eventsNear, RADIUS_KM } from './place-search.js';
 import { applyStatic, setupLangPicker, takeReturnYear, LANG_INFO, ui } from './i18n.js';
@@ -283,7 +283,13 @@ async function start() {
       app.refresh();
     });
   };
-  empireLegend.onPin = id => { pinnedEmpire = pinnedEmpire === id ? null : id; setEmpireHighlight(pinnedEmpire); };
+  empireLegend.onPin = id => {
+    pinnedEmpire = pinnedEmpire === id ? null : id; setEmpireHighlight(pinnedEmpire);
+    // En stat utan känd gräns (#2930) har ingen yta att klicka på: raden i teckenförklaringen öppnar också faktarutan, så att den
+    // nås med tangentbordet även i Platt karta, där romben inte är en knapp
+    const g = pinnedEmpire && empireGroups.get(pinnedEmpire);
+    if (isCapitalPointGroup(g)) app.showEmpireFacts(g.id);
+  };
   empireLegend.onClose = () => {
     empireLegend.setVisible(false);
     empireLegendButton.setAttribute('aria-expanded', 'false');
@@ -527,10 +533,17 @@ async function start() {
     routes.enabled && routes.active.length && routes.hitTest(ll.lon, ll.lat)
     || religions.enabled && !state.faded.has('religions') && religions.active.length && religions.hitTest(ll.lon, ll.lat)
   ));
-  // Romben för en stat utan känd gräns (#2930) i Platt karta: 12 px runt den med mus, 22 px med finger (44 px tryckyta, som medaljerna)
+  // Romben för en stat utan känd gräns (#2930) i Platt karta: STATE_HIT_MOUSE_PX runt den med mus, STATE_HIT_TOUCH_PX med finger
+  const hitPx = pointerType => (!pointerType || pointerType === 'mouse' ? STATE_HIT_MOUSE_PX : STATE_HIT_TOUCH_PX);
   const flatTol = pointerType => {
-    const d = flatMap.degPerPx(), px = !pointerType || pointerType === 'mouse' ? 12 : 22;
+    const d = flatMap.degPerPx(), px = hitPx(pointerType);
     return { lon: d.lon * px, lat: d.lat * px };
+  };
+  // Ett tryck som träffar både en händelsemedalj (med fingrets marginal) och en romb går till romben när den ligger närmare
+  flatMap.preferMapClick = (ll, markerPx, pointerType) => {
+    if (!ll || !areas.enabled || state.faded.has('areas')) return false;
+    const near = nearestCapitalPoint(areas.activeStates, areas.year, ll.lon, ll.lat, flatMap.degPerPx(), hitPx(pointerType));
+    return !!near && near.px < markerPx;
   };
   flatMap.empireAt = ll => !higherPriorityAreaAt(ll) && !app.places.canTapAt(ll) && app.empireAt(ll, flatTol('mouse'));
   flatMap.onEmpireHover = showEmpireAreaTip;

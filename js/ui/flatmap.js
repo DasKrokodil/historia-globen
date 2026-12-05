@@ -138,7 +138,11 @@ export class FlatMap {
       // Klick på en medalj öppnar faktarutan, som på globen
       const d = this._down; this._down = null;
       if (e.type === 'pointerup' && d && d.moved < CLICK_PX && !this._pointers.size) {
-        const at = this._local(e), hit = this._hitTest(at, e.pointerType);
+        const at = this._local(e);
+        let hit = this._hitTest(at, e.pointerType);
+        // En stat utan känd gräns (#2930) som ligger närmare trycket än medaljen vinner (main.js avgör), så att en medalj en bit bort
+        // inte tar trycket med fingrets marginal
+        if (hit && this.preferMapClick?.(this._lonLat(at), Math.hypot(hit.x - at.x, hit.y - at.y), e.pointerType)) hit = null;
         if (hit) this.onSelect?.(hit.id);
         // Regionvyn (#1642): ett tryck bredvid markörerna fäller ihop solfjädern och tar bort markeringen, och ett tryck på själva platsen
         // öppnar kortet igen (#1978; som på globens regionvy, main.js): därför går trycket vidare till onMapClick efteråt

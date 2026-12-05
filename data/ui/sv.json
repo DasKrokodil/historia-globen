@@ -417,7 +417,7 @@
   "facts.capitalPoint.capital": "Huvudstad",
   "review.subjectHelp.Staten": "Statusen gäller statens faktaruta. Årtal och huvudstad har en egen status, som står vid dem.",
   "focus.capitalPoint": "punkt på huvudstaden",
-  "legend.capitalPoint": "Stater utan känd gräns (punkt på huvudstaden)",
+  "legend.capitalPoint": "Stater utan känd gräns",
   "marks.capitalPoint": "{name}, stat utan känd gräns, {span}. Öppnar faktarutan om staten.",
   "sources.capitalPoint": "{name}: årtal och huvudstad",
   "facts.milestones": "Nyckelår",

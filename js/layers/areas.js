@@ -17,7 +17,7 @@ import { Z } from './registry.js';
 import { ZOOM_LEVELS } from '../ui/zoomlevels.js';
 import { ui } from '../i18n.js';
 import { spanOf } from '../layer-coverage.js';
-import { isCapitalPointGroup, activeCapitalPoints, capitalPointSpan, STATE_R } from '../capital-point.js';
+import { isCapitalPointGroup, activeCapitalPoints, capitalPointSpan, drawRhombus, STATE_R, STATE_FLAT_MIN_PX } from '../capital-point.js';
 
 /**
  * Lagrets post i registret (#338): på som standard. I fokusläget syns riket man följer även om lagret är av, bara
@@ -231,7 +231,8 @@ export class AreasLayer {
     });
     // Stater utan känd gräns (#2930, capitalPoint): romben står alltid på huvudstaden och tas före alla namn, så att den aldrig
     // döljs av ett rikesnamn eller flyttas bort från staden. Namnet kommer efter rikenas namn (nedan), när det finns plats
-    const RH = STATE_R * sc;
+    // I Platt karta har romben ett golv i skärmpixlar (STATE_FLAT_MIN_PX), så att den syns på hela världen
+    const RH = flat ? Math.max(STATE_R * sc, STATE_FLAT_MIN_PX / unit) : STATE_R * sc;
     const states = (this.activeStates ?? []).map(g => {
       const [lon, lat] = g.capitalPoint.point.coordinates;
       const x = X(lon), y = Y(lat);
@@ -615,7 +616,7 @@ export class AreasLayer {
     for (const st of this._lay?.states ?? []) {
       const alpha = !this.highlight || st.g.id === this.highlight ? 1 : 0.25;
       ctx.globalAlpha = alpha;
-      rhombus(ctx, st.x * k, st.y * ky, st.r * ky, st.g.color, sc * ky);
+      drawRhombus(ctx, st.x * k, st.y * ky, st.r * ky, st.g.color, Math.max(sc * ky, st.r * ky / 6));
       if (!st.named) continue;
       ctx.globalAlpha = this.labelAlpha * alpha;
       ctx.textAlign = st.left ? 'right' : 'left';
@@ -624,18 +625,6 @@ export class AreasLayer {
     }
     ctx.restore();
   }
-}
-
-/** Romben för en stat utan känd gräns (#2930): fylld i statens färg, mörk kontur och en liten pergamentprick i mitten. */
-function rhombus(ctx, x, y, r, color, lw) {
-  ctx.beginPath();
-  ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y); ctx.closePath();
-  ctx.fillStyle = color; ctx.fill();
-  ctx.lineJoin = 'miter';
-  ctx.lineWidth = 2.2 * lw; ctx.strokeStyle = 'rgba(16,22,30,0.9)'; ctx.stroke();
-  ctx.lineJoin = 'round';
-  ctx.beginPath(); ctx.arc(x, y, r * 0.26, 0, Math.PI * 2);
-  ctx.fillStyle = '#f6e7c4'; ctx.fill();
 }
 
 const box = (x, y, w, h) => ({ x0: x - w / 2, x1: x + w / 2, y0: y - h * 0.55, y1: y + h * 0.55 });

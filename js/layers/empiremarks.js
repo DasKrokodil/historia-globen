@@ -9,7 +9,7 @@ import { THREE, latLonToVec3, R } from '../globe.js';
 import { medalTexture, flagTexture } from './events.js';
 import { frameMedals } from './origins.js';
 import { ui } from '../i18n.js';
-import { STATE_R } from '../capital-point.js';
+import { STATE_R, STATE_MIN_PX, STATE_MIN_PX_TOUCH, STATE_MAX_PX, STATE_BUTTON_PX_TOUCH, drawRhombus } from '../capital-point.js';
 
 // Skärmläsartexten säger om markören är en flagga, en symbol eller en modern återgivning (#1148), eller en stat utan känd gräns (#2930)
 const markLabel = m => m.kind === 'state' ? ui('marks.capitalPoint', { name: m.name, span: m.span ?? '' })
@@ -19,9 +19,8 @@ const visualOf = m => m.kind === 'state' ? `state:${m.color}` : `${m.kind}:${m.f
 const textureFor = m => m.kind === 'state' ? stateTexture(m.color)
   : m.kind === 'flag' ? flagTexture(m.symbol, m.flagKind) : medalTexture(m.symbol, m.color, INFO, false);
 
-// Rombens storlek på skärmen (px): minst så stor att den går att trycka på i mobilen (WCAG 2.5.8, 24 px), och inte större än
-// rikenas medaljer vid stark zoom
-const STATE_MIN_PX = 24, STATE_MAX_PX = 36;
+// Mobilen (grov pekare eller smal skärm): större romb och en osynlig marginal runt den, så att den är lätt att trycka på
+const touchLike = () => typeof matchMedia === 'function' && matchMedia('(pointer: coarse), (max-width: 760px)').matches;
 
 /** Romben som textur (#2930): samma teckning som AreasLayer ritar på lagerbilden, lite större så att den täcker den. */
 const stateCache = new Map();
@@ -29,11 +28,7 @@ function stateTexture(color) {
   if (stateCache.has(color)) return stateCache.get(color);
   const c = document.createElement('canvas'); c.width = c.height = 128;
   const g = c.getContext('2d');
-  const r = 56;
-  g.beginPath(); g.moveTo(64, 64 - r); g.lineTo(64 + r, 64); g.lineTo(64, 64 + r); g.lineTo(64 - r, 64); g.closePath();
-  g.fillStyle = color; g.fill();
-  g.lineJoin = 'miter'; g.lineWidth = 9; g.strokeStyle = 'rgba(16,22,30,0.9)'; g.stroke();
-  g.beginPath(); g.arc(64, 64, r * 0.26, 0, Math.PI * 2); g.fillStyle = '#f6e7c4'; g.fill();
+  drawRhombus(g, 64, 64, 44, color, 6); // med konturerna och hörnens spets ryms romben i bilden
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
   stateCache.set(color, tex);
   return tex;
@@ -43,13 +38,14 @@ function stateTexture(color) {
 function frameStates(globe, items, scale) {
   const cam = globe.camera, h = globe.canvas.clientHeight || 1;
   const perPx = 2 * Math.max(0.2, cam.position.z - R) * Math.tan(cam.fov / 2 * Math.PI / 180) / h;
-  const cover = 2 * STATE_R * 2 * scale * Math.PI * R / 2048 * 1.15;
+  const cover = 2 * STATE_R * 2 * scale * Math.PI * R / 2048 * 1.6; // texturens romb (44 av 64) blir lite större än lagerbildens
+  const touch = touchLike(), min = touch ? STATE_MIN_PX_TOUCH : STATE_MIN_PX;
   for (const { sprite, button } of items) {
     if (!sprite.visible) continue;
-    const px = Math.max(STATE_MIN_PX, Math.min(STATE_MAX_PX, cover / perPx));
+    const px = Math.max(min, Math.min(Math.max(min, STATE_MAX_PX), cover / perPx));
     sprite.scale.setScalar(Math.max(px * perPx, cover));
     const p = globe.project(sprite.position);
-    const size = Math.max(px, cover / perPx);
+    const size = Math.max(px, cover / perPx, touch ? STATE_BUTTON_PX_TOUCH : 0);
     button.hidden = p.facing < 0.1;
     if (!button.hidden) {
       button.style.width = button.style.height = `${Math.round(size)}px`;

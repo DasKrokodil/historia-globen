@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
-from riken_bevara import KEEP, keep_langs, kept_fields, old_influence_names, order_like  # noqa: E402
+from riken_bevara import KEEP, keep_langs, kept_fields, old_influence_names, order_like, point_group  # noqa: E402
 
 fel = []
 
@@ -30,6 +30,16 @@ check(kept_fields({'id': 'x', 'areaKind': 'culture', 'facts': {'sv': 'a'}}).get(
 check('capitalPoint' in KEEP, 'capitalPoint saknas i KEEP: stater utan känd gräns försvinner vid ombyggnad (#2930)')
 check(kept_fields({'id': 'x', 'capitalPoint': {'founded': 1, 'dissolved': 2}}).get('capitalPoint') == {'founded': 1, 'dissolved': 2},
       'kept_fields för inte över capitalPoint (#2930)')
+# Grupp utan delar i GROUPS (#72, #2930): påhittad testpost, inga riktiga uppgifter
+_cp = {'point': {'type': 'Point', 'coordinates': [10.0, 5.0]}, 'founded': 1100, 'dissolved': 1300}
+_old = {'id': 'teststat', 'name': {'sv': 'Teststat', 'en': 'Test state', 'de': 'Teststaat'}, 'color': '#000000', 'from': 1, 'to': 2,
+        'polities': [], 'capitalPoint': _cp, 'facts': {'sv': 'x'}}
+_new = point_group('teststat', 'Teststat', 'Test state', '#b07a3a', _old)
+check(_new is not None and _new['capitalPoint'] == _cp and (_new['from'], _new['to']) == (1100, 1300) and _new['facts'] == {'sv': 'x'}
+      and 'vanished' not in _new and list(_new) == list(_old), 'point_group bygger inte om en stat utan känd gräns rätt (#2930)')
+check(point_group('x', 'X', 'X', '#000000', {'id': 'x'}) is None, 'point_group ska hoppa över en grupp utan punkt')
+_v = {'point': {'type': 'Point', 'coordinates': [6.0, 50.7]}, 'founded': 1816, 'dissolved': 1920}
+check(point_group('y', 'Y', 'Y', '#000000', {'id': 'y', 'vanished': _v}).get('vanished') == _v, 'point_group tappar vanished (#72)')
 check(keep_langs({'sv': 'Rom', 'en': 'Rome'}, {'sv': 'Rom', 'en': 'Rome', 'de': 'Rom'}) == {'sv': 'Rom', 'en': 'Rome', 'de': 'Rom'},
       'keep_langs för inte över tyskan')
 check(keep_langs({'sv': 'Nytt', 'en': 'New'}, {'sv': 'Gammalt', 'en': 'Old', 'de': 'Alt'}) == {'sv': 'Nytt', 'en': 'New'},

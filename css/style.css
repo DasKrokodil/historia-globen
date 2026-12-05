@@ -2370,6 +2370,8 @@ details.used-by summary:hover { color: var(--parchment); }
 
 /* ---------- faktaruta om en religion (#90) ---------- */
 .story-label .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+/* Stat utan känd gräns (#2930): märket är en romb (◆) som på kartan, inte en fyrkant */
+.story-label .swatch.swatch-rhombus { width: 8px; height: 8px; margin: 0 7px 0 1px; border-radius: 0; transform: rotate(45deg); }
 .religion-facts { margin: 8px 0; }
 .religion-facts dt { margin: 10px 0 2px; font: 600 11px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--card-accent); }
 .religion-facts dd { margin: 0; font-size: 13.5px; line-height: 1.45; }
