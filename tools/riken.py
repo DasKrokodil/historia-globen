@@ -2469,6 +2469,54 @@ GROUPS = {
     'galliska-imperiet': ('Galliska imperiet', 'Gallic Empire', [
         ('Gallic Empire', 'galliska-imperiet', 'Galliska imperiet', '#b05a4a', {'en': 'Gallic Empire', 'wikidata': 'Q273025', 'years': (261, 274)}),
     ]),
+    # Antiken omgång 6 (#646): de största kvarvarande luckorna före 500 (otäckt yta × år, var 5:e år 600 f.Kr.–500). Cliopatrias
+    # Wikidata-id är staten, kungariket eller dynastin för alla tio (Special:EntityData 2026-12-04). Svenska namn är Wikidatas svenska
+    # etiketter (Senare Zhao, Lazica, Qataban, Norra Yan, Västra Yan, Kommagene, Kolchis); Kungariket Pergamon, Haryankadynastin och
+    # Illyriska kungariket saknar svensk etikett och artikel och är egna avledningar (ordlistan 9.16). Klippta med years till källornas
+    # slutår, som Galliska imperiet i omgång 5: Senare Zhao till 351, Kungariket Pergamon till 129 f.Kr. (engelska Wikipedia; Wikidata
+    # 133 f.Kr.), Norra Yan till 436 och Kommagene till 72. Haryankadynastin behåller Cliopatrias år (till 405 f.Kr., källorna 413 f.Kr.):
+    # Wikipedia nämner en senare kronologi, och en klippning lämnar Magadha tomt fram till Shaishunaga-dynastin (från 404 f.Kr.). Qataban
+    # behåller Cliopatrias 154–183, som bara faktarutan i engelska Wikipedia stöder (slutet av första eller andra århundradet; texten
+    # säger slutet av första, Wikidata 150). Lazica: Cliopatrias Kingdom of Lazica 638–777 (samma Q136884) är en egen post och tas
+    # inte med här; medeltiden kan tas i #645. Kingdom of the Suebi tas i #645 omgång 6 och är inte med här. Väntar eller fälls: Kingdom of Adiabene (Q149747; Cliopatrias yta, 41,2–42,8° Ö, ligger väster
+    # om huvudstaden Arbela/Erbil, som är cirka 130 km utanför; kartan skulle visa namnet på fel plats, som Tabal i omgång 4), Âu Lạc (engelska
+    # Wikipedia: "a supposed polity", årtalen omstridda), Kingdom of Sophene (Cliopatria ritar riket också 63 f.Kr.–113 e.Kr.; källorna:
+    # erövrat cirka 95 f.Kr., läget efter 66 f.Kr. omdebatterat), Mahameghavahana Dynasty (Cliopatria 170–165 f.Kr. med 1,66 miljoner
+    # km², långt mer än Kalinga och Kosala som Wikipedia nämner), Kalinga (id:t är en förgreningssida), Galatia, Kingdom of Gordyene,
+    # Cyrenaica, Judea och Paphlagonia (Wikidata beskriver dem som regioner eller en provins), Achaean League (ett förbund, som Yaudheya), Zhongshan
+    # (id:t är en stad i Guangdong), Kingdom of Israel (den enade monarkin, enligt Wikipedia omdebatterad), Baekje, Silla, Mahan, Jinhan
+    # och Byeonhan (Korea, nära Gojoseon-frågan och medeltiden) samt Palmyrene Empire (som i omgång 5).
+    'senare-zhao': ('Senare Zhao', 'Later Zhao', [
+        ('Later Zhao', 'senare-zhao', 'Senare Zhao', '#9a6a4a', {'en': 'Later Zhao', 'wikidata': 'Q2314907', 'years': (337, 351)}),
+    ]),
+    'kungariket-pergamon': ('Kungariket Pergamon', 'Kingdom of Pergamon', [
+        ('Kingdom of Pergamon', 'kungariket-pergamon', 'Kungariket Pergamon', '#5a8aa0', {'en': 'Kingdom of Pergamon', 'wikidata': 'Q2022162',
+                                                                                           'years': (-278, -128)}),
+    ]),
+    'haryankadynastin': ('Haryankadynastin', 'Haryanka dynasty', [
+        ('Magadha - Haryanka dynasty', 'haryankadynastin', 'Haryankadynastin', '#a08a4a', {'en': 'Haryanka dynasty', 'wikidata': 'Q12459974'}),
+    ]),
+    'lazica': ('Lazica', 'Lazica', [
+        ('Lazica', 'lazica', 'Lazica', '#6a9a6a', {'en': 'Lazica', 'wikidata': 'Q136884'}),
+    ]),
+    'qataban': ('Qataban', 'Qataban', [
+        ('Qataban', 'qataban', 'Qataban', '#b07a6a', {'en': 'Qataban', 'wikidata': 'Q748595'}),
+    ]),
+    'norra-yan': ('Norra Yan', 'Northern Yan', [
+        ('Northern Yan', 'norra-yan', 'Norra Yan', '#7a7ab0', {'en': 'Northern Yan', 'wikidata': 'Q2006864', 'years': (410, 436)}),
+    ]),
+    'vastra-yan': ('Västra Yan', 'Western Yan', [
+        ('Western Yan', 'vastra-yan', 'Västra Yan', '#a06a8a', {'en': 'Western Yan', 'wikidata': 'Q1149230'}),
+    ]),
+    'kommagene': ('Kommagene', 'Commagene', [
+        ('Kingdom of Commagene', 'kommagene', 'Kommagene', '#6a6aa0', {'en': 'Commagene', 'wikidata': 'Q332137', 'years': (-62, 72)}),
+    ]),
+    'kolchis': ('Kolchis', 'Colchis', [
+        ('Colchis', 'kolchis', 'Kolchis', '#4a9a8a', {'en': 'Colchis', 'wikidata': 'Q183150'}),
+    ]),
+    'illyriska-kungariket': ('Illyriska kungariket', 'Illyrian kingdom', [
+        ('Illyrian Kingdom', 'illyriska-kungariket', 'Illyriska kungariket', '#8a5a7a', {'en': 'Illyrian kingdom', 'wikidata': 'Q16084290'}),
+    ]),
     # Omgång 15 (#1331): de svagaste nivåerna 3400–1600 f.Kr. (Sumer, Induskulturen, Hyksos, Egyptens mellanperiod, Sjölandsdynastin).
     # Cliopatrias Wikidata-id för Sumerian City-States (Q2345840) är en historieartikel, så id:t är Wikipedias post för Sumer.
     'sumer': ('Sumer', 'Sumer', [
