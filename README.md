@@ -286,6 +286,8 @@ För vetenskap i Oceanien före 1800 (#2346) är de nya händelserna kontrollera
 
 [UNESCO:s världsarvssida om Meteora](https://whc.unesco.org/en/list/455/) används som länkad faktakälla. Beskrivningen har licensen CC BY-SA 3.0 IGO. Händelsetexten är projektets egen.
 
+För 2000-talets luckor i vetenskap, upptäckter, natur, hälsa och religion (#2922) är de nya händelserna kontrollerade mot engelska Wikipedia (CC BY-SA 4.0, länkade faktakällor, en källpost `wp-*` per artikel) och, för årtal och plats, mot Wikidata (CC0). Nobelstiftelsens pressmeddelanden om priserna 2012 och 2017 (© Nobel Prize Outreach), artikeln [Zealandia: Earth's Hidden Continent](https://www.geosociety.org/gsatoday/archive/27/3/article/GSATG321A.1.htm) i GSA Today (© Geological Society of America) och [WHO:s nyhet om Kuba 2015](https://www.who.int/news/item/30-06-2015-who-validates-elimination-of-mother-to-child-transmission-of-hiv-and-syphilis-in-cuba) (CC BY-NC-SA 3.0 IGO) används bara som länkade källor för årtal, plats och påståenden; ingen text är kopierad. Texterna är projektets egna.
+
 Se också [licenssammanställningen](CONTENT-LICENSE.md), [tredjepartsnotiserna](THIRD-PARTY-NOTICES.md) och de maskinläsbara manifesten `data/licenses.json` och `images/licenses.json`.
 
 - **Koden** är licensierad under [GNU GPL v3.0](LICENSE). Du får använda, ändra och sprida den, men det du sprider vidare måste också vara öppet under GPL.
