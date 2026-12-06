@@ -1,6 +1,6 @@
 # 10. Namn och domäner på andra språk (förslag för framtiden)
 
-**Status:** utkast 2026-11-08, **förslag**, ingen brådska. DasKrokodil har bestämt att **historiagloben.se räcker tills vidare**. Om det visar sig finnas ett stort intresse utanför Sverige är det öppet att lägga till andra domäner och namn. Det här dokumentet är en färdig plan att dra fram *då*, så att ingen behöver tänka om från början.
+**Status:** genomgånget inför v6.7.0 2026-12-06 (läget "i dag" kontrollerat, resten oförändrat). Utkast 2026-11-08, **förslag**, ingen brådska. DasKrokodil har bestämt att **historiagloben.se räcker tills vidare**. Om det visar sig finnas ett stort intresse utanför Sverige är det öppet att lägga till andra domäner och namn. Det här dokumentet är en färdig plan att dra fram *då*, så att ingen behöver tänka om från början.
 
 **Viktigt om det jag inte vet:** jag har **inte** kunnat kontrollera om något av namnen nedan är ledigt som domän eller varumärke. Ett DNS-uppslag från min miljö bevisar ingenting (en registrerad domän kan sakna webbplats). Alla namn är **idéer att granska**, inte förslag som är kontrollerade. Kontroll görs hos en domänregistrator och i varumärkesregister innan något beslut.
 
@@ -73,5 +73,7 @@ Passivt, utan att söka upp någon (beslut 2026-11-08): återkommande trafik fr�
 
 - [ ] Syns något intresse utanför Sverige (statistik, mejl, förslag)?
 - [ ] Har en ny domän registrerats? Då ska den stå i DEPLOYMENT.md.
+
+**Genomgång inför v6.7.0 (2026-12-06):** läst mot `main` `61486ea`. `index.html` har fortfarande `canonical` mot https://historiagloben.se/, och språket väljs med `?lang=` före sparat val och webbläsarens språk (`js/i18n.js`). Inget beslut 2026-11-27–12-05 rör namn eller domäner, och ingen ny domän finns i `docs/DEPLOYMENT.md` enligt vad som kontrollerats (filen ändrades sedan 2026-11-27 bara om Nytt på sidan och antalet webbläsartestjobb). Intresse utanför Sverige: ingen statistik eller mejl har lästs här, så frågan är obesvarad. Inget är kontrollerat om att namnen är lediga.
 
 **Genomgång inför v6.1.0 (2026-11-09):** läst. Läget "i dag" stämmer: `canonical` pekar på historiagloben.se och `?lang=` styr språket. Inget är beslutat eller kontrollerat om namn och domäner; planen är fortfarande ett förslag utan brådska.

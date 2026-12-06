@@ -288,6 +288,10 @@ async function waitDiag(pg, label, sink, selector, timeout) {
 async function newTestContext(browser, opts) {
   const c = await browser.newContext(opts);
   await c.addInitScript(textifyConsoleErrors);
+  // Webbläsarens buffert för resursmätning rymmer som standard 250 poster. Sidan hämtar nu fler filer än så innan en bildlagerskiva
+  // laddas, och då saknas skivan i performance.getEntriesByType('resource') fast den laddats (istidens kust, Ortelius 1570, människans
+  // spridning). Bufferten görs stor nog, så att kontrollerna kan kräva att bilden verkligen hämtades, lika strängt som förut.
+  await c.addInitScript(() => { try { performance.setResourceTimingBufferSize(5000); } catch { /* äldre motor */ } });
   // Visste du?-kortet startar litet för en ny besökare (#1867). De flesta kontroller prövar kortets innehåll och börjar därför som en
   // besökare som har öppnat det (hg-ff-min = 0, ett eget val som sparas). Ett eget val som redan finns rörs inte. Kontrollerna som prövar
   // startläget tar bort valet på sin egen sida (fp.addInitScript med removeItem), och körs då som en ny besökare.
@@ -3499,9 +3503,24 @@ async function run(browser, vp) {
         if (await lp.evaluate(() => document.getElementById('globe-canvas').classList.contains('on-place'))) onPlace.push([x, y]);
       }
       if (!onPlace.length) throw new Error('pekaren blir inte en hand över platsen man följer');
+      // #2965: Skåne är litet i ramen (cirka 70 × 80 px i dator), så det grova rutnätet träffar platsen i bara ett par punkter, och de kan
+      // ligga på en händelsemarkör (Slaget vid Helsingborg), som har företräde och öppnar sin egen ruta. Ett finare rutnät runt träffarna
+      // letar upp punkter där pekaren är en hand över platsen men inte står på en markör (globens klass on-marker, controllers/labels.js)
+      const xs = onPlace.map(p => p[0]), ys = onPlace.map(p => p[1]), dx = box.width * 0.5 / (cols - 1), dy = box.height * 0.6 / (rows - 1);
+      const free = [];
+      for (let y = Math.min(...ys) - dy; y <= Math.max(...ys) + dy; y += 10) for (let x = Math.min(...xs) - dx; x <= Math.max(...xs) + dx; x += 10) {
+        await lp.mouse.move(x, y);
+        await lp.waitForTimeout(40);
+        const st = await lp.evaluate(() => { const l = document.getElementById('globe-canvas').classList; return { place: l.contains('on-place'), marker: l.contains('on-marker') }; });
+        if (st.place && !st.marker) free.push([x, y]);
+      }
+      if (!free.length) throw new Error(`pekaren är en hand över platsen bara där en markör ligger (${onPlace.length} punkter i det grova rutnätet)`);
       let reopened = false;
-      // Klicka på punkterna tills kortet öppnas igen (en händelsemarkör som ligger på platsen öppnar sin egen ruta, som då stängs)
-      for (const [x, y] of onPlace.slice(0, 12)) {
+      // Klicka på punkterna tills kortet öppnas igen (en händelsemarkör som ligger på platsen öppnar sin egen ruta, som då stängs).
+      // Punkterna närmast platsens mitt (bland de fria) provas först
+      const cx = free.reduce((s, p) => s + p[0], 0) / free.length, cy = free.reduce((s, p) => s + p[1], 0) / free.length;
+      free.sort((a, b) => Math.hypot(a[0] - cx, a[1] - cy) - Math.hypot(b[0] - cx, b[1] - cy));
+      for (const [x, y] of free.slice(0, 12)) {
         await lp.mouse.click(x, y);
         await lp.waitForTimeout(700);
         if (await lp.locator('#detail.detail-selection').isVisible()) { reopened = true; break; }
@@ -7108,15 +7127,7 @@ async function run(browser, vp) {
       await regionSettled(tp);
       await tp.waitForFunction(() => Number(document.getElementById('flat-view').dataset.regionNames ?? 0) >= 2, null, { timeout: T.step });
       const s = await regionMarksState(tp);
-      const piles = s.buttons.filter(b => b.cls.includes('rpile'));
-      const approx = piles.filter(p => /varav (\d+) med ungefärlig plats/.exec(p.label)?.[1] === /^[^:]+: (\d+) händelser/.exec(p.label)?.[1]);
-      if (!approx.length) throw new Error(`ingen hög har bara ungefärliga platser (högarna: ${piles.map(p => p.label.split(':')[0]).join(', ')})`);
-      for (const p of approx) {
-        if (!p.label.startsWith('Ungefärlig plats i Skåne: ')) throw new Error(`högens namn är "${p.label.split(':')[0]}", ska vara "Ungefärlig plats i Skåne"`);
-      }
-      const named = await tp.evaluate(() => [...document.querySelectorAll('.region-marks .rpile')].filter(b => b.dataset.tag && b.dataset.tag !== 'none').map(b => b.querySelector('.rpile-name').textContent));
-      if (!named.includes('Ungefärlig plats i Skåne')) throw new Error(`etiketten vid högen saknas eller är avkortad (synliga namn: ${named.join(', ') || 'inga'})`);
-      const lund = piles.find(p => p.label.startsWith('Lund: '));
+      const lund = s.buttons.filter(b => b.cls.includes('rpile')).find(p => p.label.startsWith('Lund: '));
       if (!lund) throw new Error('högen Lund har ändrat namn');
       const brick = s.buttons.find(b => b.cls.includes('rbrick'));
       if (!brick) throw new Error('brickan syns inte');
@@ -7134,8 +7145,30 @@ async function run(browser, vp) {
       const isSea = ([r, g, bl]) => bl > r + 15; // havet är blått, landet pergament (rött över blått)
       if (isSea(land.below)) throw new Error(`under brickan syns hav (${land.below}), brickan ligger inte inne på platsen`);
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll i regionvyn');
+      // Högen med bara ungefärliga platser (#2965): om den finns i standardramen beror på hur många händelser Skåne har och på ramens skala.
+      // I mobil (ramen sedan #2873) ligger de ungefärliga platserna mitt i Skåne så nära Lund att de hamnar i Lunds hög ("varav 5 med
+      // ungefärlig plats"). Saknas en sådan hög zoomas kartan in med Zooma in, ett steg i taget, tills de ungefärliga platserna har en
+      // egen hög. Kravet på namnet och den synliga etiketten är detsamma; finns ingen sådan hög efter ZOOM_STEG steg är det ett fel.
+      const onlyApprox = st => st.buttons.filter(b => b.cls.includes('rpile'))
+        .filter(p => /varav (\d+) med ungefärlig plats/.exec(p.label)?.[1] === /^[^:]+: (\d+) händelser/.exec(p.label)?.[1]);
+      const ZOOM_STEG = 5;
+      let st = s, approx = onlyApprox(st), zoomed = 0;
+      while (!approx.length && zoomed < ZOOM_STEG) {
+        await tp.click('#flat-in');
+        zoomed++;
+        await regionSettled(tp);
+        st = await regionMarksState(tp);
+        approx = onlyApprox(st);
+      }
+      const approxRows = await tp.evaluate(() => document.querySelectorAll('#detail [data-theme-event] .region-num.is-approx').length);
+      if (!approx.length) throw new Error(`ingen hög har bara ungefärliga platser, inte heller efter ${zoomed} steg Zooma in (${approxRows} rader med ungefärlig plats; högarna: ${st.buttons.filter(b => b.cls.includes('rpile')).map(p => p.label.split(':')[0]).join(', ')})`);
+      for (const p of approx) {
+        if (!p.label.startsWith('Ungefärlig plats i Skåne: ')) throw new Error(`högens namn är "${p.label.split(':')[0]}", ska vara "Ungefärlig plats i Skåne"`);
+      }
+      const named = await tp.evaluate(() => [...document.querySelectorAll('.region-marks .rpile')].filter(b => b.dataset.tag && b.dataset.tag !== 'none').map(b => b.querySelector('.rpile-name').textContent));
+      if (!named.includes('Ungefärlig plats i Skåne')) throw new Error(`etiketten vid högen saknas eller är avkortad (synliga namn: ${named.join(', ') || 'inga'})`);
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
-      return `högen heter ${approx.map(p => p.label.split(':')[0]).join(', ')}; Lund behåller sitt namn; brickan (${Math.round(brick.box.x0)}, ${Math.round(brick.box.y0)}) ligger över land utan att täcka markörer`;
+      return `högen heter ${approx.map(p => p.label.split(':')[0]).join(', ')}${zoomed ? ` (efter ${zoomed} steg Zooma in)` : ''}; Lund behåller sitt namn; brickan (${Math.round(brick.box.x0)}, ${Math.round(brick.box.y0)}) ligger över land utan att täcka markörer`;
     } finally { await tctx.close(); }
   });
 
@@ -9248,7 +9281,7 @@ async function run(browser, vp) {
       { key: 'empire:romarriket', title: /Rom/, facts: true, card: '#detail h3' },
       { key: 'religion:kristendom', title: /Kristendom/, facts: true, card: '#detail h3' },
       { key: 'route:zheng-he-resa-1', title: /Zheng He/, facts: false, card: null },
-      { key: 'theme:teknik', title: /Teknik/, facts: true, card: '#detail [data-end-theme]', selection: true, notes: 1, lead: false },
+      { key: 'theme:teknik', title: /Teknik/, facts: true, card: '#detail .story-label', selection: true, notes: 1, lead: false }, // temakortet har ingen egen utgång sedan #2911
       { key: 'place:gronland', title: /Grönland/, facts: true, card: '#detail [data-end-theme]', selection: true, notes: 2, lead: true },
     ];
     try {
@@ -18255,6 +18288,11 @@ async function run(browser, vp) {
     await mpAw.goto(`${BASE}?manen=${name}#${hash}`);
     await mp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
     const open = async id => {
+      // Ett öppet kort gömmer Samtidigt-panelen på dator (UX-granskningen 2026-12-04, förbättring 6): stäng kortet med Escape innan nästa händelse väljs ur listan
+      if (!(await mp.isHidden('#detail'))) {
+        await mp.keyboard.press('Escape');
+        await mp.waitForFunction(() => document.getElementById('detail').hidden, null, { timeout: T.step });
+      }
       if (await mp.isHidden('#panel')) await mp.click('#btn-panel');
       await (await panelEvent(mp, { id })).click({ timeout: T.step });
       await mp.waitForFunction(i => !document.getElementById('detail').hidden && document.getElementById('detail').dataset.eventId === i, id, { timeout: T.step });

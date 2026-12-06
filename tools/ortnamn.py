@@ -93,8 +93,12 @@ SEA_EAST_LIMIT = {
 # ifrån. Naujaat (Nunavut): officiellt namn Naujaat sedan 2015-07-02 enligt Wikidata (Q1723761, P1448); NAME_SV har det äldre
 # Repulse Bay medan en, de, es och fr har Naujaat. Wikidatas svenska etikett är också Repulse Bay, men den har inget datum och är
 # inget officiellt namn.
+# Kuriska sjön (Curonian Lagoon, Q5596): Natural Earths en, es och fr har Kaliningrad, stadens namn, för lagunen. Namnen på sv och de är
+# redan rätt (Kuriska sjön, Kurisches Haff). en, es och fr följer språklänkarna i en.wikipedia för Q5596 (kontrollerade 2026-12-06):
+# Curonian Lagoon, Laguna de Curlandia, Lagune de Courlande (geografens granskning före v6.7.0, #2966).
 NAME_OVERRIDES = {
     1159151045: {'wikidata': 'Q1723761', 'name': {'sv': 'Naujaat'}},
+    1159120003: {'wikidata': 'Q5596', 'name': {'en': 'Curonian Lagoon', 'es': 'Laguna de Curlandia', 'fr': 'Lagune de Courlande'}},
 }
 # Orter i Natural Earth som alltid tas med i en plats fil, också när urvalet stannar vid MAX_PLACES (#2157): plats -> NE_ID.
 # Visby (SCALERANK 7) föll bort i Sveriges ram, som också räcker till Berlin, Riga och Sankt Petersburg, fast det är Gotlands
@@ -443,9 +447,15 @@ def build(place, ne_places, marine, countries, country_ne):
     out['seas'] = []
     for rank, ne_id, p, pt in seas[:MAX_SEAS]:
         nm, fb = names(p, False)
+        fix = NAME_OVERRIDES.get(ne_id)
+        if fix:
+            nm.update(fix['name'])
+            fb = [l for l in fb if l not in fix['name']]
         item = {'id': f'ne-{ne_id}', 'kind': p['featurecla'], 'rank': rank, 'label': pt, 'name': nm}
         if fb:
             item['fallback'] = fb
+        if fix:
+            item['wikidata'] = fix['wikidata']
         out['seas'].append(item)
     return out
 

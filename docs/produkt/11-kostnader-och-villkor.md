@@ -1,6 +1,6 @@
 # 11. Kostnader och villkor för de tjänster sidan lutar sig mot
 
-**Status:** utkast 2026-11-08 (#918, DasKrokodil: "ja, kostnader och villkor ska dokumenteras"). Dokumentet säger **vilka tjänster** projektet använder, vad de gör för oss, vad som händer om de ändras och var villkoren ska läsas. **Jag har inte kunnat öppna leverantörernas villkorssidor** från min miljö, och jag skriver inga priser, gränser eller villkor ur minnet. Kolumnerna *Kostnad* och *Villkor kontrollerade* ska fyllas i av DasKrokodil eller i en session som når sidorna. Inga hemligheter, inloggningar eller kontonummer skrivs i repot.
+**Status:** genomgånget inför v6.7.0 2026-12-06 (ingen tjänst tillkommen; kostnads- och villkorskolumnerna fortfarande ofyllda). Utkast 2026-11-08 (#918, DasKrokodil: "ja, kostnader och villkor ska dokumenteras"). Dokumentet säger **vilka tjänster** projektet använder, vad de gör för oss, vad som händer om de ändras och var villkoren ska läsas. **Jag har inte kunnat öppna leverantörernas villkorssidor** från min miljö, och jag skriver inga priser, gränser eller villkor ur minnet. Kolumnerna *Kostnad* och *Villkor kontrollerade* ska fyllas i av DasKrokodil eller i en session som når sidorna. Inga hemligheter, inloggningar eller kontonummer skrivs i repot.
 
 ## Tjänsterna
 
@@ -42,5 +42,7 @@ Tre frågor som inte kan besvaras ur repot och som DasKrokodil behöver fylla i:
 - [x] Har en tjänst tillkommit eller tagits bort (nytt beroende kräver DasKrokodils ok)?
 - [ ] Har en leverantör ändrat villkor eller pris? Skriv datum och vad.
 - [ ] Är kolumnerna *Kostnad* och *Villkor kontrollerade* ifyllda, med datum?
+
+**Genomgång inför v6.7.0 (2026-12-06):** läst mot `main` `61486ea`. Ingen tjänst har tillkommit eller tagits bort för sidan: `_headers` och `functions/` är oförändrade sedan `cefd6f7`, och ändringarna i `index.html`, `js/` och `css/` lägger inte till någon extern adress (kontrollerat genom att söka efter `http` i de tillagda raderna). Röstuppläsningen använder webbläsarens inbyggda talsyntes och ingen tjänst. **GitHub Actions används mer:** fyra arbetsflöden körs bara på begäran (`faktakandidater.yml`, `temakandidater.yml`, `bildkandidater.yml`, `bild-ej-hamtade.yml`) och hämtar från Wikidata, Wikimedia Commons och andra öppna källor; webbläsartestet är delat i fjorton jobb och körs varje natt (`browser-test.yml`). Det ändrar inget i kostnadsbilden som vi kunnat mäta härifrån (förbrukade Actions-minuter är inte läst), men arbetsflödets egen kommentar (beslut 2026-11-23) säger att det som kostar är hur ofta sviten körs. Kolumnerna *Kostnad* och *Villkor kontrollerade* är **fortfarande ofyllda** och ingen leverantörs villkor har öppnats.
 
 **Genomgång inför v6.1.0 (2026-11-09):** läst. Ingen tjänst har tillkommit eller tagits bort i 6.1.0 (jag jämförde `index.html` och `_headers`: inga nya externa adresser, `_headers` oförändrad). Kolumnerna *Kostnad* och *Villkor kontrollerade* är **fortfarande ofyllda** och ingen leverantörs villkor har öppnats; det kräver DasKrokodil eller en session som når sidorna.
