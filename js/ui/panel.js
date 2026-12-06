@@ -463,6 +463,7 @@ export class Panel {
     this.tag = null;
     // Urvalsmarkeringen överst (#1139): när vyn Översikt är på är listan ett urval, och raden säger det med en knapp till alla
     this.tagNote = root.querySelector?.('#panel-tag-note') ?? null;
+    this.countNote = root.querySelector?.('#panel-count-note') ?? null; // förklarar märket när listan har fler än märket räknar (#2956)
     this.tagNoteText = root.querySelector?.('#panel-tag-text') ?? null;
     this.tagNoteAll = root.querySelector?.('#panel-tag-all') ?? null;
     this.onShowAllEvents = () => {}; // byter till vyn med alla händelser (samma åtgärd som Standard i Lager); main.js kopplar den
@@ -643,6 +644,7 @@ export class Panel {
     this.updateTagNote(eventsOn);
     this.syncFilterToggle(); // texten följer språket
     if (this.tabs) this.tabs.hidden = true; // visas igen när listan har världsdelar att välja mellan
+    if (this.countNote) this.countNote.hidden = true; // visas när det finns händelser som ligger nära men inte räknas i märket
     if (!eventsOn) {
       this.count.textContent = '0';
       this.toggle.setAttribute('aria-label', this.accessibleName(t(this.copy.eventsOff)));
@@ -672,6 +674,7 @@ export class Panel {
     const summaryText = summary.replace('{count}', visible.length).replace('{inside}', inside).replace('{near}', near);
     // Märket räknar bara det som pågår (#1320, beslut 2026-11-13): det som bara ligger nära i tid står i raden och listan
     this.count.textContent = String(inside);
+    if (this.countNote) this.countNote.hidden = !(near > 0);
     this.toggle.setAttribute('aria-label', this.accessibleName(summaryText));
     // at = "år 1879" eller "den 3 maj 1940" (fokusläget för korta krig, #204); bare = samma tid utan "år"/"den"
     const at = labels?.at ?? ui('panel.atYear', { year: formatYear(year) }), bare = labels?.bare ?? formatYear(year);

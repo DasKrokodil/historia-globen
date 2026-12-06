@@ -543,6 +543,7 @@
   "status.hits": ["{n} événement", "{n} événements"],
   "status.noCard": "Pas de carte « Le saviez-vous ? » pour cette année.",
   "panel.near": "{count} de plus dans {within}",
+  "panel.countNote": "Le nombre sur le bouton Au même moment ne compte que ce qui est en cours à cet instant précis. Les événements proches dans le temps figurent dans la liste, mais ne sont pas comptés.",
   "panel.earlier": ["il y a {n} an", "il y a {n} ans"],
   "panel.later": ["dans {n} an", "dans {n} ans"],
   "panel.earlierDays": ["il y a {n} jour", "il y a {n} jours"],

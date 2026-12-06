@@ -543,6 +543,7 @@
   "status.hits": ["{n} Ereignis", "{n} Ereignisse"],
   "status.noCard": "Keine Karte „Wussten Sie?“ für dieses Jahr.",
   "panel.near": "{count} weitere im Zeitfenster {within}",
+  "panel.countNote": "Die Zahl auf der Schaltfläche Gleichzeitig zählt nur, was genau zu diesem Zeitpunkt läuft. Ereignisse, die zeitlich nahe liegen, stehen in der Liste, werden aber nicht mitgezählt.",
   "panel.earlier": ["vor {n} Jahr", "vor {n} Jahren"],
   "panel.later": ["in {n} Jahr", "in {n} Jahren"],
   "panel.earlierDays": ["vor {n} Tag", "vor {n} Tagen"],

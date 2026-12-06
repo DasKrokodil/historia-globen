@@ -1377,6 +1377,24 @@ async function run(browser, vp) {
   });
 
   // #996: engångstipset vid tidslinjen syns vid första besöket, försvinner efter första klicket i tidslinjen och kommer inte tillbaka
+  // #2956: märket på Samtidigt räknar bara det som pågår just då; i ett tema kan det stå 0 medan listan har händelser strax före eller efter.
+  // Panelen säger det med en rad (panel.countNote) när det finns sådana, och raden är text, inte en rå nyckel.
+  await check('Samtidigt-märket förklaras när listan har händelser som inte räknas (#2956)', async () => {
+    const fresh = await context.newPage();
+    try {
+      await fresh.goto(`${BASE}?ny=1790#y=1325&f=theme:sprak-skrift`);
+      await fresh.waitForSelector('#focus-bar:not([hidden])', { timeout: T.step });
+      await fresh.evaluate(() => { const b = document.getElementById('btn-panel'); if (b.getAttribute('aria-expanded') !== 'true') b.click(); }); // på dator kan panelen redan vara öppen
+      // På dator döljs panelen bakom faktarutan medan temat är öppet (#2907): raden ska ändå vara aktiv (inte hidden) och vara text
+      await fresh.waitForFunction(() => document.getElementById('panel-count-note')?.hidden === false, null, { timeout: T.step });
+      const note = (await fresh.textContent('#panel-count-note')).trim();
+      if (/^panel\./.test(note) || note.length < 40) throw new Error(`förklaringen är ingen text: "${note}"`);
+      const badge = Number(await fresh.textContent('#panel-count')), near = await fresh.locator('#event-list .event-btn').count();
+      if (!(near > badge)) throw new Error(`raden visas utan att listan har fler händelser än märket (${near} mot ${badge})`);
+      return `märke ${badge}, lista ${near}, raden visas: "${note.slice(0, 50)}…"`;
+    } finally { await fresh.close(); }
+  });
+
   await check('engångstipset vid tidslinjen försvinner efter första draget och kommer inte tillbaka (#996)', async () => {
     const fresh = await context.newPage();
     const freshAw = abortWatch(fresh); // avbrutna hämtningar under sidbyte (#1393)

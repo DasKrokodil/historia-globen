@@ -305,6 +305,7 @@
   "status.hits": ["{n} händelse", "{n} händelser"],
   "status.noCard": "Inget Visste du?-kort för det här året.",
   "panel.near": "{count} till inom {within}",
+  "panel.countNote": "Talet på knappen Samtidigt räknar bara det som pågår just då. Det som ligger nära i tid står i listan men räknas inte.",
   "panel.earlier": ["{n} år före", "{n} år före"],
   "panel.later": ["om {n} år", "om {n} år"],
   "panel.earlierDays": ["{n} dag före", "{n} dagar före"],
