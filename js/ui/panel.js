@@ -940,8 +940,8 @@ export class Panel {
     const shown = (emblems ?? []).filter(em => flagUrl(em));
     const srcs = [...new Set([...(sources ?? []), ...shown.map(em => em.source)])].map(id => this.srcById[id]).filter(Boolean);
     // Platsens kort (aboutLabel, #1790, #1977): flaggan och vapnet är små (cirka 24 px) bredvid namnet. Bilder vars licens kräver
-    // namnuppgift (CC BY, CC BY-SA) har en kort kreditrad direkt under namnet; övriga krediter (public domain) ligger i den hopfällda
-    // raden Om kartan och källor. Licensen läses ur varje emblem i data/platser.json, inte ur koden.
+    // namnuppgift (CC BY, CC BY-SA) ligger sedan #2954 först bland krediterna i den hopfällda raden Om kartan och källor, inte före inledningen
+    // (en källrad i första synfältet strider mot #1789); övriga krediter (public domain) står efter dem. Licensen läses ur varje emblem i data/platser.json, inte ur koden.
     const placeCard = !!aboutLabel, needsCredit = em => /CC BY/i.test(em.license ?? '');
     const emblemImg = em => `<img src="${esc(flagUrl(em))}" alt="${esc(t(em.caption))}">`;
     const emblemHtml = placeCard ? '' : shown.length ? `<div class="place-emblems">${shown.map(em => `<figure class="place-emblem place-emblem-${esc(em.kind)}">${emblemImg(em)}<figcaption>${esc(t(em.caption))}<span class="meta">${esc(em.credit)} · ${esc(em.license)}</span></figcaption></figure>`).join('')}</div>` : '';
@@ -988,7 +988,7 @@ export class Panel {
     const aboutHtml = placeCard ? `<details class="theme-event-list place-about">
         <summary>${esc(aboutLabel)}</summary>
         ${onGlossary ? `<button type="button" class="link-btn" data-place-glossary aria-controls="help">${esc(ui('help.glossary.title'))}</button>` : ''}
-        ${countryCard ? mapNoteHtml : ''}${introNotesHtml}${credits}${notesHtml}${srcs.length ? srcLine(srcs, false) : ''}
+        ${countryCard ? mapNoteHtml : ''}${introNotesHtml}${emblemCredits}${credits}${notesHtml}${srcs.length ? srcLine(srcs, false) : ''}
       </details>` : '';
     const body = placeCard ? [countryCard ? '' : actionHtml, eventsHtml, empireHtml, aboutHtml, exitHtml] : [actionHtml, notesHtml, exitHtml, empireHtml, eventsHtml];
     this.detail.innerHTML = `
@@ -996,7 +996,7 @@ export class Panel {
       <div class="story-label">${esc(label)}</div>
       ${placeCard ? `<div class="place-head"><h3 tabindex="-1">${esc(t(name))}</h3>${headEmblems}${countryCard ? actionHtml : ''}</div>` : `<h3>${esc(t(name))}</h3>`}
       ${banner ? `<p class="theme-filter-note place-banner">${esc(banner)}</p>` : ''}
-      <div class="story">${emblemCredits}${lead ? `<p class="place-type">${esc(lead)}</p>` : ''}
+      <div class="story">${lead ? `<p class="place-type">${esc(lead)}</p>` : ''}
       ${placeCard ? `<p class="place-state" data-place-state${state ? '' : ' hidden'}>${esc(state)}</p>` : ''}
       ${countryCard ? '' : mapNoteHtml}
       ${emblemHtml}
