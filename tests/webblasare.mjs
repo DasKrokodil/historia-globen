@@ -3457,14 +3457,15 @@ async function run(browser, vp) {
       await lp.goto(`${BASE}?ny=1791#y=1325&f=place:skane`);
       await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await lp.waitForSelector('#detail.detail-selection', { state: 'visible', timeout: T.load });
-      // #1977: landskapsvapnet kräver namnuppgift (CC BY-SA): en kort kreditrad står direkt under namnet, inte bara i den hopfällda raden
+      // #1977, #2954: landskapsvapnet kräver namnuppgift (CC BY-SA): krediten står först i den hopfällda raden Om kartan och källor (en källrad före
+      // inledningen strider mot #1789), en gång, och den hopfällda raden är stängd så att krediten inte syns i första synfältet
       const skaneCredit = await lp.evaluate(() => {
-        const c = document.querySelector('#detail .place-emblem-credit'), head = document.querySelector('#detail .place-head');
-        return { text: c?.textContent ?? '', below: !!c && !!head && c.getBoundingClientRect().top >= head.getBoundingClientRect().bottom - 1 && !c.closest('.place-about'),
-          aboutHasIt: /CC BY-SA/.test(document.querySelector('#detail .place-about')?.textContent ?? '') };
+        const all = [...document.querySelectorAll('#detail .place-emblem-credit')], c = all[0], about = document.querySelector('#detail .place-about');
+        return { text: c?.textContent ?? '', count: all.length, inAbout: !!c && !!about && about.contains(c), aboutOpen: !!about && about.open, narrow: innerWidth <= 760 };
       });
-      if (!/Lokal_Profil/.test(skaneCredit.text) || !/CC BY-SA/.test(skaneCredit.text) || !skaneCredit.below) throw new Error(`Skånes vapen saknar kreditrad under namnet: "${skaneCredit.text}" (under namnet: ${skaneCredit.below})`);
-      if (skaneCredit.aboutHasIt) throw new Error('vapnets kredit står både vid bilden och i Om kartan och källor');
+      if (!/Lokal_Profil/.test(skaneCredit.text) || !/CC BY-SA/.test(skaneCredit.text) || skaneCredit.count !== 1) throw new Error(`Skånes vapen saknar kreditraden (en gång): "${skaneCredit.text}" (antal ${skaneCredit.count})`);
+      if (!skaneCredit.inAbout) throw new Error('vapnets kredit står inte i Om kartan och källor');
+      if (skaneCredit.narrow && skaneCredit.aboutOpen) throw new Error('Om kartan och källor är utfälld i smal skärm, så vapnets kredit syns i första synfältet');
       await lp.click('#detail [data-close]');
       await lp.waitForSelector('#detail', { state: 'hidden', timeout: T.step });
       const box = await lp.locator('#globe-canvas').boundingBox();
@@ -5157,7 +5158,7 @@ async function run(browser, vp) {
         await tp.waitForSelector('#detail .place-emblems', { state: 'visible', timeout: T.step });
         await tp.waitForFunction(() => [...document.querySelectorAll('#detail .place-emblem img')].every(i => i.complete), null, { timeout: T.step });
         const about = await tp.evaluate(() => document.querySelector('#detail .place-about')?.textContent ?? ''); // flaggans källa ligger hopfälld längst ned (#1790)
-        // Bildens namn och kredit (#1977): bilder som kräver namnuppgift har en kreditrad under namnet, övriga står bara i Om kartan och källor
+        // Bildens namn och kredit (#1977, #2954): alla krediter står i den hopfällda raden Om kartan och källor; de som kräver namnuppgift först, som egna rader
         const creditRows = await tp.evaluate(() => [...document.querySelectorAll('#detail .place-emblem-credit')].map(c => c.textContent));
         const shown = await tp.evaluate(() => {
           const card = document.getElementById('detail').getBoundingClientRect();
@@ -5175,7 +5176,7 @@ async function run(browser, vp) {
           // Licens som kräver namnuppgift (CC BY, CC BY-SA) står vid bilden, med bildens namn; public domain ligger i raden Om kartan och källor (#1790, #1977)
           const needs = /CC BY/i.test(em.license);
           const row = creditRows.find(c => c.includes(em.credit) && c.includes(em.license) && c.includes(em.caption.sv)) ?? '';
-          const credited = needs ? !!row && !about.includes(em.license) : about.includes(em.license) && about.includes(em.credit) && about.includes(em.caption.sv) && !creditRows.some(c => c.includes(em.credit));
+          const credited = needs ? !!row && about.includes(em.license) && about.includes(em.credit) : about.includes(em.license) && about.includes(em.credit) && about.includes(em.caption.sv) && !creditRows.some(c => c.includes(em.credit));
           if (!credited) throw new Error(`${place.id}: krediten och licensen "${em.credit} · ${em.license}" står inte där de ska (kreditrader vid bilden: "${creditRows.join(' | ')}", Om kartan och källor: "${about.slice(0, 120)}")`);
           if (!s.inside) throw new Error(`${place.id}: bilden ${em.file}.svg går utanför kortet`);
           if (s.h > 28) throw new Error(`${place.id}: bilden ${em.file}.svg är ${Math.round(s.h)} px hög, ska vara cirka 24 px (#1977)`);
