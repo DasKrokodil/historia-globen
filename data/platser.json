@@ -9284,7 +9284,7 @@
     "sv": "Följ Nya Zeeland (Aotearoa) genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow New Zealand (Aotearoa) through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Neuseeland (Aotearoa): Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Nueva Zelanda (Aotearoa): los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Nueva Zelanda (Aotearoa): los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Nouvelle-Zélande (Aotearoa) : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "view": {
@@ -12412,7 +12412,7 @@
     "sv": "Följ Aotearoa/Nya Zeeland i tidsordning: händelserna på globen som ligger inom dagens gräns, från maoriernas ankomst till nutiden.\nRikeslistan följer Wellington. Det första året anger när kartans rikespolygon börjar täcka punkten. Händelserna på kortet går längre tillbaka.",
     "en": "Follow Aotearoa/New Zealand in chronological order: the events on the globe that lie within today’s border, from the arrival of the Māori to the present.\nThe list of realms follows Wellington. The first year marks the point when a realm on the map begins to cover that location. The events on the card reach further back.",
     "de": "Verfolgen Sie Aotearoa/Neuseeland in zeitlicher Reihenfolge: die Ereignisse auf dem Globus innerhalb der heutigen Grenze, von der Ankunft der Māori bis zur Gegenwart.\nDie Liste der Reiche folgt Wellington. Das erste Jahr gibt an, ab wann ein Reich auf der Karte diesen Ort umfasst. Die Ereignisse auf der Karte reichen weiter zurück.",
-    "es": "Siga Aotearoa/Nueva Zelanda en orden cronológico: los acontecimientos del globo situados dentro de la frontera actual, desde la llegada de los maoríes hasta hoy.\nLa lista de reinos toma Wellington como referencia. El primer año indica cuándo un reino del mapa empieza a abarcar ese lugar. La ficha incluye acontecimientos anteriores.",
+    "es": "Siga Aotearoa/Nueva Zelanda en orden cronológico: los acontecimientos del globo situados dentro de la frontera actual, desde la llegada de los maoríes hasta hoy.\nLa lista de imperios toma Wellington como referencia. El primer año indica cuándo un reino del mapa empieza a abarcar ese lugar. La ficha incluye acontecimientos anteriores.",
     "fr": "Suivez Aotearoa/la Nouvelle-Zélande dans l’ordre chronologique : les événements du globe situés à l’intérieur de la frontière actuelle, de l’arrivée des Maoris à nos jours.\nLa liste des empires prend Wellington comme point de référence. La première année indique à partir de quand un empire de la carte couvre ce lieu. La fiche présente aussi des événements antérieurs."
    },
    "periods": [
@@ -12451,7 +12451,7 @@
     "sv": "Följ Sverige genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Sweden through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Schweden: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Suecia: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Suecia: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Suède : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "view": {
@@ -20476,7 +20476,7 @@
     "sv": "Följ Danmark genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Denmark through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Dänemark: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Dinamarca: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Dinamarca: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire du Danemark : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -22585,7 +22585,7 @@
     "sv": "Följ Norge genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Norway through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Norwegen: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Noruega: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Noruega: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Norvège : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -61487,7 +61487,7 @@
     "sv": "Följ Finland genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Finland through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Finnland: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Finlandia: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Finlandia: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Finlande : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -66204,7 +66204,7 @@
     "sv": "Följ Estland genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Estonia through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Estland: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Estonia: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Estonia: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de l’Estonie : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -67953,7 +67953,7 @@
     "sv": "Följ Island genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Iceland through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Island: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Islandia: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Islandia: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de l’Islande : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -69878,7 +69878,7 @@
     "sv": "Följ Lettland genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Latvia through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Lettland: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Letonia: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Letonia: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Lettonie : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -71898,7 +71898,7 @@
     "sv": "Följ Litauen genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Lithuania through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Litauen: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Lituania: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Lituania: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Lituanie : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -73925,8 +73925,8 @@
    "intro": {
     "sv": "Följ Storbritannien genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow the United Kingdom through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
-    "de": "Verfolgen Sie die Geschichte von dem Vereinigten Königreich: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia del Reino Unido: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "de": "Verfolgen Sie die Geschichte des Vereinigten Königreichs: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
+    "es": "Siga la historia del Reino Unido: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire du Royaume-Uni : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -78864,7 +78864,7 @@
     "sv": "Följ Irland genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Ireland through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Irland: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Irlanda: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Irlanda: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de l’Irlande : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -80845,7 +80845,7 @@
     "sv": "Följ Frankrike genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow France through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Frankreich: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Francia: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Francia: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la France : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -86569,7 +86569,7 @@
     "sv": "Följ Belgien genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Belgium through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Belgien: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Bélgica: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Bélgica: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Belgique : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -89211,8 +89211,8 @@
    "intro": {
     "sv": "Följ Nederländerna genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow the Netherlands through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
-    "de": "Verfolgen Sie die Geschichte von den Niederlande: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de los Países Bajos: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "de": "Verfolgen Sie die Geschichte der Niederlande: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
+    "es": "Siga la historia de los Países Bajos: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire des Pays-Bas : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -91938,7 +91938,7 @@
     "sv": "Följ Luxemburg genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Luxembourg through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Luxemburg: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Luxemburgo: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Luxemburgo: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire du Luxembourg : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -92790,7 +92790,7 @@
     "sv": "Följ Tyskland genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Germany through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Deutschland: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Alemania: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Alemania: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de l’Allemagne : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -99388,7 +99388,7 @@
     "sv": "Följ Österrike genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Austria through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Österreich: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Austria: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Austria: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de l’Autriche : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -103626,8 +103626,8 @@
    "intro": {
     "sv": "Följ Schweiz genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Switzerland through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
-    "de": "Verfolgen Sie die Geschichte von der Schweiz: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Suiza: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "de": "Verfolgen Sie die Geschichte der Schweiz: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
+    "es": "Siga la historia de Suiza: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Suisse : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -106458,7 +106458,7 @@
     "sv": "Följ Polen genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Poland through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Polen: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Polonia: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Polonia: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Pologne : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -110673,7 +110673,7 @@
     "sv": "Följ Tjeckien genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Czech Republic through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Tschechien: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de República Checa: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de la República Checa: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Tchéquie : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -113729,8 +113729,8 @@
    "intro": {
     "sv": "Följ Slovakien genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Slovakia through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
-    "de": "Verfolgen Sie die Geschichte von der Slowakei: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Eslovaquia: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "de": "Verfolgen Sie die Geschichte der Slowakei: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
+    "es": "Siga la historia de Eslovaquia: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Slovaquie : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -116171,7 +116171,7 @@
     "sv": "Följ Ungern genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Hungary through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Ungarn: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Hungría: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Hungría: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Hongrie : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -144927,7 +144927,7 @@
     "sv": "Följ Etiopien genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Ethiopia through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Äthiopien: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Etiopía: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Etiopía: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de l’Éthiopie : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -148836,7 +148836,7 @@
     "sv": "Följ Australien genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Australia through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Australien: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Australia: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Australia: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de l’Australie : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -156254,7 +156254,7 @@
     "sv": "Följ Peru genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Peru through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Peru: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia del Perú: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia del Perú: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire du Pérou : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -166646,15 +166646,15 @@
     "sv": "Följ Italien genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Italy through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Italien: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Italia: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Italia: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de l’Italie : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
     "sv": "Rikeslistan följer en punkt i Rom. En lucka betyder att kartan saknar ett entydigt rike vid punkten. En kindtand från Villabruna bär spår av behandling för omkring 14 000 år sedan. I Kroton skrev Alkmaion om medicin, i Florens präglades guldfloriner och i Turin utropades kungariket Italien. När portarna till gettot i Venedig öppnades 1797 fick stadens judar välja var de ville bo.",
     "en": "The list of realms follows a point in Rome. A gap means the map does not identify a single realm at that point. A molar from Villabruna shows signs of treatment about 14,000 years ago. Alcmaeon wrote about medicine in Croton, Florence minted gold florins and the Kingdom of Italy was proclaimed in Turin. When the gates of the Venetian ghetto opened in 1797, the city’s Jews could choose where to live.",
     "de": "Die Liste der Reiche folgt einem Punkt in Rom. Eine Lücke bedeutet, dass die Karte dort kein eindeutiges Reich ausweist. Ein Backenzahn aus Villabruna zeigt Spuren einer Behandlung vor etwa 14.000 Jahren. In Kroton schrieb Alkmaion über Medizin, Florenz prägte Goldflorine und in Turin wurde das Königreich Italien ausgerufen. Als sich 1797 die Tore des Ghettos in Venedig öffneten, konnten die Juden der Stadt ihren Wohnort frei wählen.",
-    "es": "La lista de reinos sigue un punto en Roma. Un hueco indica que el mapa no identifica un único reino en ese punto. Una muela de Villabruna conserva huellas de un tratamiento de hace unos 14 000 años. Alcmeón escribió sobre medicina en Crotona, Florencia acuñó florines de oro y en Turín se proclamó el Reino de Italia. Cuando se abrieron las puertas del gueto de Venecia en 1797, los judíos de la ciudad pudieron elegir dónde vivir.",
-    "fr": "La liste des royaumes suit un point à Rome. Une lacune indique que la carte n’y identifie pas un royaume unique. Une molaire de Villabruna porte les traces d’un soin pratiqué il y a environ 14 000 ans. Alcméon a écrit sur la médecine à Crotone, Florence a frappé des florins d’or et le royaume d’Italie a été proclamé à Turin. Quand les portes du ghetto de Venise se sont ouvertes en 1797, les Juifs de la ville ont pu choisir leur lieu de résidence."
+    "es": "La lista de imperios sigue un punto en Roma. Un hueco indica que el mapa no identifica allí un único imperio. Una muela de Villabruna conserva huellas de un tratamiento de hace unos 14 000 años. Alcmeón escribió sobre medicina en Crotona, Florencia acuñó florines de oro y en Turín se proclamó el Reino de Italia. Cuando se abrieron las puertas del gueto de Venecia en 1797, los judíos de la ciudad pudieron elegir dónde vivir.",
+    "fr": "La liste des empires suit un point à Rome. Une lacune indique que la carte n’y identifie pas un empire unique. Une molaire de Villabruna porte les traces d’un soin pratiqué il y a environ 14 000 ans. Alcméon a écrit sur la médecine à Crotone, Florence a frappé des florins d’or et le royaume d’Italie a été proclamé à Turin. Quand les portes du ghetto de Venise se sont ouvertes en 1797, les Juifs de la ville ont pu choisir leur lieu de résidence."
    },
    "view": {
     "center": [
@@ -172790,15 +172790,15 @@
     "sv": "Följ Grekland genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Greece through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Griechenland: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Grecia: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Grecia: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Grèce : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
     "sv": "Rikeslistan följer en punkt i Aten. En lucka betyder att kartan saknar ett entydigt rike vid punkten. I Thessalien ligger den förhistoriska boplatsen Sesklo, som på arumänska heter Seshklu. På Kreta finns spår av tidiga skriftsystem. På Meteoras sandstensklippor byggde munkar kloster, och i Aten möttes idrottare till de moderna olympiska spelen 1896.",
     "en": "The list of realms follows a point in Athens. A gap means the map does not identify a single realm at that point. Thessaly is home to the prehistoric settlement of Sesklo, called Seshklu in Aromanian. Crete preserves traces of early writing systems. Monks built monasteries on the sandstone peaks of Meteora, and athletes gathered in Athens for the modern Olympics in 1896.",
     "de": "Die Liste der Reiche folgt einem Punkt in Athen. Eine Lücke bedeutet, dass die Karte dort kein eindeutiges Reich ausweist. In Thessalien liegt die vorgeschichtliche Siedlung Sesklo, auf Aromunisch Seshklu. Auf Kreta finden sich Spuren früher Schriftsysteme. Mönche bauten Klöster auf den Sandsteinfelsen von Meteora. In Athen kamen 1896 Sportler zu den Olympischen Spielen der Neuzeit zusammen.",
-    "es": "La lista de reinos sigue un punto en Atenas. Un hueco indica que el mapa no identifica un único reino en ese punto. En Tesalia se encuentra el asentamiento prehistórico de Sesclo, llamado Seshklu en arrumano. En Creta se conservan vestigios de antiguos sistemas de escritura. Los monjes levantaron monasterios sobre las rocas de arenisca de Meteora. En 1896, Atenas acogió los Juegos Olímpicos modernos.",
-    "fr": "La liste des royaumes suit un point à Athènes. Une lacune indique que la carte n’y identifie pas un royaume unique. En Thessalie se trouve le site préhistorique de Sesklo, appelé Seshklu en aroumain. La Crète conserve des traces d’écritures anciennes. Des moines ont bâti des monastères sur les pitons de grès des Météores. En 1896, Athènes a accueilli les Jeux olympiques modernes."
+    "es": "La lista de imperios sigue un punto en Atenas. Un hueco indica que el mapa no identifica allí un único imperio. En Tesalia se encuentra el asentamiento prehistórico de Sesclo, llamado Seshklu en arrumano. En Creta se conservan vestigios de antiguos sistemas de escritura. Los monjes levantaron monasterios sobre las rocas de arenisca de Meteora. En 1896, Atenas acogió los Juegos Olímpicos modernos.",
+    "fr": "La liste des empires suit un point à Athènes. Une lacune indique que la carte n’y identifie pas un empire unique. En Thessalie se trouve le site préhistorique de Sesklo, appelé Seshklu en aroumain. La Crète conserve des traces d’écritures anciennes. Des moines ont bâti des monastères sur les pitons de grès des Météores. En 1896, Athènes a accueilli les Jeux olympiques modernes."
    },
    "view": {
     "center": [
@@ -172942,7 +172942,7 @@
     "sv": "Följ Japan genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Japan through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Japan: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Japón: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Japón: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire du Japon : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -172950,7 +172950,7 @@
     "en": "The border with Russia at the southern Kuril Islands and Dokdo/Takeshima towards South Korea are disputed. The card shows the line the map data shows, that is, who controls the areas and not who they belong to, and The Swedish government has no stated position that we have found. No events lie in those areas. The card has no empire periods yet. Follow Japan in chronological order: the events on the globe that lie within today’s border, from the red-lacquered objects at Kakinoshima some 9,000 years ago to the present.",
     "de": "Die Grenze zu Russland bei den südlichen Kurilen und Dokdo/Takeshima gegenüber Südkorea sind umstritten. Die Karte zeigt die Linie der Kartendaten, also wer die Gebiete kontrolliert und nicht, wem sie gehören, und Die schwedische Regierung hat nach unserer Kenntnis keine erklärte Haltung. In diesen Gebieten liegen keine Ereignisse. Die Karte hat noch keine Reichsperioden. Folgen Sie Japan in zeitlicher Reihenfolge: den Ereignissen auf dem Globus innerhalb der heutigen Grenze, von den rot lackierten Gegenständen in Kakinoshima vor etwa 9.000 Jahren bis heute.",
     "es": "La frontera con Rusia en las islas Kuriles meridionales y Dokdo/Takeshima (rocas de Liancourt) frente a Corea del Sur son objeto de disputa. La ficha muestra la línea que muestran los datos del mapa, es decir, quién controla las zonas y no a quién pertenecen, y El Gobierno sueco no tiene una posición declarada que hayamos encontrado. No hay acontecimientos en esas zonas. La ficha aún no tiene períodos de imperios. Siga Japón en orden cronológico: los acontecimientos del globo situados dentro de la frontera actual, desde los objetos lacados en rojo de Kakinoshima, de hace unos 9000 años, hasta hoy.",
-    "fr": "La frontière avec la Russie aux îles Kouriles du Sud et Dokdo/Takeshima face à la Corée du Sud sont contestées. La fiche montre la ligne que montrent les données de la carte, c’est-à-dire qui contrôle les zones et non à qui elles appartiennent, et la Suède n’a pas de position déclarée que nous ayons trouvée. Aucun événement ne se situe dans ces zones. La fiche n’a pas encore de périodes d’empires. Suivez le Japon dans l’ordre chronologique : les événements du globe situés à l’intérieur de la frontière actuelle, depuis les objets laqués de rouge de Kakinoshima, il y a environ 9 000 ans, jusqu’à nos jours. C’est une sélection, pas une histoire complète."
+    "fr": "La frontière avec la Russie aux îles Kouriles du Sud et Dokdo/Takeshima face à la Corée du Sud sont contestées. La fiche montre la ligne que montrent les données de la carte, c’est-à-dire qui contrôle les zones et non à qui elles appartiennent, et nous n’avons trouvé aucune position déclarée de la Suède. Aucun événement ne se situe dans ces zones. La fiche n’a pas encore de périodes d’empires. Suivez le Japon dans l’ordre chronologique : les événements du globe situés à l’intérieur de la frontière actuelle, depuis les objets laqués de rouge de Kakinoshima, il y a environ 9 000 ans, jusqu’à nos jours. C’est une sélection, pas une histoire complète."
    },
    "view": {
     "center": [
@@ -180077,15 +180077,15 @@
     "sv": "Följ Bosnien och Hercegovina genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Bosnia and Herzegovina through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Bosnien und Herzegowina: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Bosnia y Herzegovina: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Bosnia y Herzegovina: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Bosnie-Herzégovine : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
     "sv": "Rikeslistan följer en punkt i Sarajevo. En lucka betyder att kartan saknar ett entydigt rike vid punkten. Vid Badanj nära Stolac finns en djurristning från äldre stenåldern. Under medeltiden använde katoliker, ortodoxa och medlemmar av den bosniska kyrkan gravstenar som kallas stećci. I Mostar förbinder den återuppbyggda gamla bron Neretvas stränder.",
     "en": "The list of realms follows a point in Sarajevo. A gap means the map does not identify a single realm at that point. At Badanj near Stolac, an animal engraving survives from the Palaeolithic. In the Middle Ages, Catholics, Orthodox Christians and members of the Bosnian Church used tombstones called stećci. In Mostar, the rebuilt Old Bridge connects the banks of the Neretva.",
     "de": "Die Liste der Reiche folgt einem Punkt in Sarajevo. Eine Lücke bedeutet, dass die Karte dort kein eindeutiges Reich ausweist. Bei Badanj nahe Stolac ist eine Tiergravur aus der Altsteinzeit erhalten. Im Mittelalter verwendeten Katholiken, orthodoxe Christen und Angehörige der Bosnischen Kirche Grabsteine, die als Stećci bekannt sind. In Mostar verbindet die wiederaufgebaute Alte Brücke die Ufer der Neretva.",
-    "es": "La lista de reinos sigue un punto en Sarajevo. Un hueco indica que el mapa no identifica un único reino en ese punto. En Badanj, cerca de Stolac, se conserva un grabado de un animal del Paleolítico. En la Edad Media, los católicos, los ortodoxos y los miembros de la Iglesia bosnia usaban lápidas llamadas stećci. En Mostar, el Puente Viejo reconstruido une las orillas del Neretva.",
-    "fr": "La liste des royaumes suit un point à Sarajevo. Une lacune indique que la carte n’y identifie pas un royaume unique. À Badanj, près de Stolac, subsiste une gravure animalière du Paléolithique. Au Moyen Âge, les catholiques, les orthodoxes et les membres de l’Église bosnienne utilisaient des pierres tombales appelées stećci. À Mostar, le Vieux Pont reconstruit relie les rives de la Neretva."
+    "es": "La lista de imperios sigue un punto en Sarajevo. Un hueco indica que el mapa no identifica allí un único imperio. En Badanj, cerca de Stolac, se conserva un grabado de un animal del Paleolítico. En la Edad Media, los católicos, los ortodoxos y los miembros de la Iglesia bosnia usaban lápidas llamadas stećci. En Mostar, el Puente Viejo reconstruido une las orillas del Neretva.",
+    "fr": "La liste des empires suit un point à Sarajevo. Une lacune indique que la carte n’y identifie pas un empire unique. À Badanj, près de Stolac, subsiste une gravure animalière du Paléolithique. Au Moyen Âge, les catholiques, les orthodoxes et les membres de l’Église bosnienne utilisaient des pierres tombales appelées stećci. À Mostar, le Vieux Pont reconstruit relie les rives de la Neretva."
    },
    "view": {
     "center": [
@@ -180205,15 +180205,15 @@
     "sv": "Följ Serbien genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Serbia through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Serbien: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Serbia: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Serbia: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Serbie : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
     "sv": "Rikeslistan följer en punkt i Belgrad. Luckor visar perioder där kartan saknar ett entydigt rike vid punkten. I Vinča-Belo Brdo har arkeologer hittat rester av brända hus från stenåldern. Följ händelserna fram till Novi Sads år som europeisk kulturhuvudstad.",
     "en": "The list of realms follows a point in Belgrade. Gaps mark periods when the map shows no single realm at that point. At Vinča-Belo Brdo, archaeologists found the remains of burnt Stone Age houses. Follow the events through to Novi Sad’s year as a European Capital of Culture.",
     "de": "Die Liste der Reiche folgt einem Punkt in Belgrad. Lücken zeigen Zeiten, für die die Karte dort kein eindeutiges Reich ausweist. In Vinča-Belo Brdo fanden Archäologen Überreste abgebrannter Häuser aus der Steinzeit. Folgen Sie den Ereignissen bis zu Novi Sads Jahr als Kulturhauptstadt Europas.",
-    "es": "La lista de reinos sigue un punto de Belgrado. Los intervalos vacíos indican períodos en que el mapa no señala un único reino en ese lugar. En Vinča-Belo Brdo se hallaron restos de casas quemadas de la Edad de Piedra. Siga los acontecimientos hasta el año en que Novi Sad fue Capital Europea de la Cultura.",
-    "fr": "La liste des royaumes suit un point à Belgrade. Les lacunes correspondent aux périodes où la carte n’y indique pas de royaume unique. À Vinča-Belo Brdo, des archéologues ont retrouvé des maisons incendiées de l’âge de la pierre. Suivez les événements jusqu’à l’année où Novi Sad a été capitale européenne de la culture."
+    "es": "La lista de imperios sigue un punto de Belgrado. Un hueco indica que el mapa no identifica allí un único imperio. En Vinča-Belo Brdo se hallaron restos de casas quemadas de la Edad de Piedra. Siga los acontecimientos hasta el año en que Novi Sad fue Capital Europea de la Cultura.",
+    "fr": "La liste des empires suit un point à Belgrade. Les lacunes correspondent aux périodes où la carte n’y indique pas de royaume unique. À Vinča-Belo Brdo, des archéologues ont retrouvé des maisons incendiées de l’âge de la pierre. Suivez les événements jusqu’à l’année où Novi Sad a été capitale européenne de la culture."
    },
    "view": {
     "center": [
@@ -188166,15 +188166,15 @@
     "sv": "Följ Spanien genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Spain through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Spanien: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de España: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de España: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de l’Espagne : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
     "sv": "Vid Olivenza/Olivença följer kartan Cliopatrias gräns. Spanien förvaltar området. Portugal erkänner inte spansk suveränitet där. Vi har inte hittat någon uttrycklig hållning från den svenska regeringen. Rikeslistan följer en punkt i Madrid. En lucka betyder att kartan saknar ett entydigt rike vid punkten. I Gavà bröt människor det gröna mineralet variscit till smycken. Jordbrukare från Nordafrika bosatte sig på Kanarieöarna. I Toledo översatte Gerard från Cremona Almagest från arabiska till latin, och i Cádiz antog parlamentet en grundlag 1812.",
     "en": "At Olivenza/Olivença the map follows the boundary in Cliopatria. Spain administers the area. Portugal does not recognise Spanish sovereignty there. We found no explicit position from the Swedish government. The list of realms follows a point in Madrid. A gap means the map does not identify a single realm at that point. At Gavà, people mined the green mineral variscite for jewellery. Farmers from North Africa settled the Canary Islands. In Toledo, Gerard of Cremona translated the Almagest from Arabic into Latin. In Cádiz, parliament adopted a constitution in 1812.",
     "de": "Bei Olivenza/Olivença folgt die Karte der Grenze aus Cliopatria. Spanien verwaltet das Gebiet. Portugal erkennt die spanische Souveränität dort nicht an. Wir haben keine ausdrückliche schwedische Stellungnahme gefunden. Die Liste der Reiche folgt einem Punkt in Madrid. Eine Lücke bedeutet, dass die Karte dort kein eindeutiges Reich ausweist. In Gavà bauten Menschen das grüne Mineral Variszit für Schmuck ab. Bauern aus Nordafrika besiedelten die Kanarischen Inseln. In Toledo übersetzte Gerhard von Cremona den Almagest aus dem Arabischen ins Lateinische. In Cádiz verabschiedete das Parlament 1812 eine Verfassung.",
-    "es": "En Olivenza/Olivença, el mapa sigue el límite de Cliopatria. España administra el territorio. Portugal no reconoce la soberanía española sobre él. No hemos encontrado una postura explícita del Gobierno sueco. La lista de reinos sigue un punto en Madrid. Un hueco indica que el mapa no identifica un único reino en ese punto. En Gavà se extraía variscita, un mineral verde, para hacer adornos. Agricultores del norte de África poblaron las islas Canarias. En Toledo, Gerardo de Cremona tradujo el Almagesto del árabe al latín. En Cádiz, las Cortes aprobaron una constitución en 1812.",
-    "fr": "À Olivenza/Olivença, la carte suit la limite tracée par Cliopatria. L’Espagne administre le territoire. Le Portugal n’y reconnaît pas la souveraineté espagnole. Nous n’avons trouvé aucune position explicite du gouvernement suédois. La liste des royaumes suit un point à Madrid. Une lacune indique que la carte n’y identifie pas un royaume unique. À Gavà, on extrayait la variscite, un minéral vert, pour en faire des parures. Des agriculteurs venus d’Afrique du Nord ont peuplé les Canaries. À Tolède, Gérard de Crémone a traduit l’Almageste de l’arabe au latin. À Cadix, les Cortes ont adopté une constitution en 1812."
+    "es": "En Olivenza/Olivença, el mapa sigue el límite de Cliopatria. España administra el territorio. Portugal no reconoce la soberanía española sobre él. No hemos encontrado una postura explícita del Gobierno sueco. La lista de imperios sigue un punto en Madrid. Un hueco indica que el mapa no identifica allí un único imperio. En Gavà se extraía variscita, un mineral verde, para hacer adornos. Agricultores del norte de África poblaron las islas Canarias. En Toledo, Gerardo de Cremona tradujo el Almagesto del árabe al latín. En Cádiz, las Cortes aprobaron una constitución en 1812.",
+    "fr": "À Olivenza/Olivença, la carte suit la limite tracée par Cliopatria. L’Espagne administre le territoire. Le Portugal n’y reconnaît pas la souveraineté espagnole. Nous n’avons trouvé aucune position explicite du gouvernement suédois. La liste des empires suit un point à Madrid. Une lacune indique que la carte n’y identifie pas un empire unique. À Gavà, on extrayait la variscite, un minéral vert, pour en faire des parures. Des agriculteurs venus d’Afrique du Nord ont peuplé les Canaries. À Tolède, Gérard de Crémone a traduit l’Almageste de l’arabe au latin. À Cadix, les Cortes ont adopté une constitution en 1812."
    },
    "view": {
     "center": [
@@ -188325,7 +188325,7 @@
     "sv": "Följ Egypten genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Egypt through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Ägypten: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Egipto: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Egipto: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de l’Égypte : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -190684,7 +190684,7 @@
     "sv": "Följ Mexiko genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Mexico through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Mexiko: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de México: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de México: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire du Mexique : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -190692,7 +190692,7 @@
     "en": "The card follows today’s Mexico according to Natural Earth. The country’s story begins long before the state, and many events concern Indigenous peoples such as the Olmec, Zapotec, Maya, Nahua and Purépecha, under the names the sources use. The card has no empire periods yet. Follow Mexico in chronological order: the events on the globe that lie within today’s border, from domesticated squash at Guilá Naquitz some 10,800 years ago to the presidential election of 2000.",
     "de": "Die Karte folgt dem heutigen Mexiko nach Natural Earth. Die Geschichte des Landes beginnt lange vor dem Staat, und viele Ereignisse betreffen indigene Völker wie Olmeken, Zapoteken, Maya, Nahua und Purépecha, mit den Namen, die die Quellen verwenden. Die Karte hat noch keine Reichsperioden. Folgen Sie Mexiko in zeitlicher Reihenfolge: den Ereignissen auf dem Globus innerhalb der heutigen Grenze, vom domestizierten Kürbis in Guilá Naquitz vor etwa 10.800 Jahren bis zur Präsidentschaftswahl 2000.",
     "es": "La ficha sigue el México actual según Natural Earth. La historia del país empieza mucho antes del Estado, y muchos acontecimientos se refieren a pueblos indígenas como los olmecas, zapotecas, mayas, nahuas y purépechas, con los nombres que usan las fuentes. La ficha aún no tiene períodos de imperios. Siga México en orden cronológico: los acontecimientos del globo situados dentro de la frontera actual, desde la calabaza domesticada de Guilá Naquitz, de hace unos 10 800 años, hasta las elecciones presidenciales de 2000.",
-    "fr": "La fiche suit le Mexique actuel d’après Natural Earth. L’histoire du pays commence bien avant l’État, et de nombreux événements concernent des peuples autochtones tels que les Olmèques, les Zapotèques, les Mayas, les Nahuas et les Purépechas, sous les noms qu’emploient les sources. La fiche n’a pas encore de périodes d’empires. Suivez le Mexique dans l’ordre chronologique : les événements du globe situés à l’intérieur de la frontière actuelle, depuis la courge domestiquée de Guilá Naquitz, il y a environ 10 800 ans, jusqu’à l’élection présidentielle de 2000. C’est une sélection, pas une histoire complète."
+    "fr": "La fiche suit le Mexique actuel d’après Natural Earth. L’histoire du pays commence bien avant l’État, et de nombreux événements concernent des peuples autochtones tels que les Olmèques, les Zapotèques, les Mayas, les Nahuas et les Purépechas, sous les noms qu’emploient les sources. La fiche n’a pas encore de périodes d’empires. Suivez le Mexique dans l’ordre chronologique : les événements du globe situés à l’intérieur de la frontière actuelle, depuis les courges domestiquées de Guilá Naquitz, il y a environ 10 800 ans, jusqu’à l’élection présidentielle de 2000. C’est une sélection, pas une histoire complète."
    },
    "view": {
     "center": [
@@ -198447,15 +198447,15 @@
     "sv": "Följ Portugal genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Portugal through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Portugal: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Portugal: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Portugal: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire du Portugal : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
     "sv": "Vid Olivenza/Olivença följer kartan Cliopatrias gräns. Spanien förvaltar området. Portugal erkänner inte spansk suveränitet där. Vi har inte hittat någon uttrycklig hållning från den svenska regeringen. Rikeslistan följer en punkt i Lissabon. En lucka betyder att kartan saknar ett entydigt rike vid punkten. I Côadalen ristade människor djur i berget under istiden. Tusentals år senare blev Angra på Azorerna en hamn för atlantfarten. I Belmonte bevarade judiska familjer sina traditioner i hemlighet.",
     "en": "At Olivenza/Olivença the map follows the boundary in Cliopatria. Spain administers the area. Portugal does not recognise Spanish sovereignty there. We found no explicit position from the Swedish government. The list of realms follows a point in Lisbon. A gap means the map does not identify a single realm at that point. During the Ice Age, people engraved animals on rocks in the Côa Valley. Thousands of years later, Angra in the Azores became a port for Atlantic shipping. In Belmonte, Jewish families kept their traditions alive in secret.",
     "de": "Bei Olivenza/Olivença folgt die Karte der Grenze aus Cliopatria. Spanien verwaltet das Gebiet. Portugal erkennt die spanische Souveränität dort nicht an. Wir haben keine ausdrückliche schwedische Stellungnahme gefunden. Die Liste der Reiche folgt einem Punkt in Lissabon. Eine Lücke bedeutet, dass die Karte dort kein eindeutiges Reich ausweist. Während der Eiszeit ritzten Menschen im Côa-Tal Tierbilder in den Fels. Jahrtausende später wurde Angra auf den Azoren ein Hafen für die Atlantikschifffahrt. In Belmonte pflegten jüdische Familien ihre Traditionen im Verborgenen.",
-    "es": "En Olivenza/Olivença, el mapa sigue el límite de Cliopatria. España administra el territorio. Portugal no reconoce la soberanía española sobre él. No hemos encontrado una postura explícita del Gobierno sueco. La lista de reinos sigue un punto en Lisboa. Un hueco indica que el mapa no identifica un único reino en ese punto. Durante la glaciación se grabaron animales en las rocas del valle del Côa. Miles de años después, Angra, en las Azores, se convirtió en puerto de escala para la navegación atlántica. En Belmonte, familias judías conservaron sus tradiciones en secreto.",
-    "fr": "À Olivenza/Olivença, la carte suit la limite tracée par Cliopatria. L’Espagne administre le territoire. Le Portugal n’y reconnaît pas la souveraineté espagnole. Nous n’avons trouvé aucune position explicite du gouvernement suédois. La liste des royaumes suit un point à Lisbonne. Une lacune indique que la carte n’y identifie pas un royaume unique. Pendant la période glaciaire, des êtres humains ont gravé des animaux sur les rochers de la vallée du Côa. Des millénaires plus tard, Angra, aux Açores, est devenue un port d’escale sur l’Atlantique. À Belmonte, des familles juives ont conservé leurs traditions en secret."
+    "es": "En Olivenza/Olivença, el mapa sigue el límite de Cliopatria. España administra el territorio. Portugal no reconoce la soberanía española sobre él. No hemos encontrado una postura explícita del Gobierno sueco. La lista de imperios sigue un punto en Lisboa. Un hueco indica que el mapa no identifica allí un único imperio. Durante la glaciación se grabaron animales en las rocas del valle del Côa. Miles de años después, Angra, en las Azores, se convirtió en puerto de escala para la navegación atlántica. En Belmonte, familias judías conservaron sus tradiciones en secreto.",
+    "fr": "À Olivenza/Olivença, la carte suit la limite tracée par Cliopatria. L’Espagne administre le territoire. Le Portugal n’y reconnaît pas la souveraineté espagnole. Nous n’avons trouvé aucune position explicite du gouvernement suédois. La liste des empires suit un point à Lisbonne. Une lacune indique que la carte n’y identifie pas un empire unique. Pendant la période glaciaire, des êtres humains ont gravé des animaux sur les rochers de la vallée du Côa. Des millénaires plus tard, Angra, aux Açores, est devenue un port d’escale sur l’Atlantique. À Belmonte, des familles juives ont conservé leurs traditions en secret."
    },
    "view": {
     "center": [
@@ -198587,15 +198587,15 @@
     "sv": "Följ Slovenien genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Slovenia through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Slowenien: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Eslovenia: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Eslovenia: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Slovénie : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
     "sv": "Rikeslistan följer en punkt i Ljubljana. Luckor visar var kartan saknar ett entydigt rike vid punkten. I en grotta vid Loka hittades en tand med bivax. Följ spåren från stenåldern fram till kulturåret i Nova Gorica.",
-    "en": "The list follows a point in Ljubljana. Gaps mark years when the map gives no single realm there. A tooth bearing beeswax was found in a cave near Loka. Follow the story from the Stone Age to Nova Gorica’s year as a capital of culture.",
-    "de": "Die Liste folgt einem Punkt in Ljubljana. Lücken kennzeichnen Jahre ohne eindeutiges Reich an dieser Stelle. In einer Höhle bei Loka wurde ein Zahn mit Bienenwachs gefunden. Folgen Sie den Spuren von der Steinzeit bis zum Kulturhauptstadtjahr von Nova Gorica.",
-    "es": "La lista sigue un punto de Liubliana. Los intervalos vacíos indican años sin un único reino identificado allí. En una cueva cerca de Loka apareció un diente con cera de abeja. Siga el recorrido desde la Edad de Piedra hasta el año de Nova Gorica como capital cultural.",
-    "fr": "La liste suit un point à Ljubljana. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté. Une dent portant de la cire d’abeille a été trouvée dans une grotte près de Loka. Suivez le parcours de l’âge de pierre jusqu’à l’année de Nova Gorica comme capitale culturelle."
+    "en": "The list follows a point in Ljubljana. Gaps mark years when the map gives no single realm there. A tooth bearing beeswax was found in a cave near Loka. Follow the story from the Stone Age to Nova Gorica’s year as a European Capital of Culture.",
+    "de": "Die Liste der Reiche folgt einem Punkt in Ljubljana. Lücken zeigen, wo die Karte an dieser Stelle kein eindeutiges Reich ausweist. In einer Höhle bei Loka wurde ein Zahn mit Bienenwachs gefunden. Folgen Sie den Spuren von der Steinzeit bis zum Kulturhauptstadtjahr von Nova Gorica.",
+    "es": "La lista de imperios sigue un punto de Liubliana. Un hueco indica que el mapa no identifica allí un único imperio. En una cueva cerca de Loka apareció un diente con cera de abeja. Siga el recorrido desde la Edad de Piedra hasta el año de Nova Gorica como Capital Europea de la Cultura.",
+    "fr": "La liste des empires suit un point à Ljubljana. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté. Une dent portant de la cire d’abeille a été trouvée dans une grotte près de Loka. Suivez le parcours de l’âge de pierre jusqu’à l’année de Nova Gorica comme capitale européenne de la culture."
    },
    "view": {
     "center": [
@@ -200109,8 +200109,8 @@
    "intro": {
     "sv": "Följ USA genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow the United States through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
-    "de": "Verfolgen Sie die Geschichte von den USA: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de los Estados Unidos: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "de": "Verfolgen Sie die Geschichte der USA: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
+    "es": "Siga la historia de los Estados Unidos: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire des États-Unis : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -230419,15 +230419,15 @@
     "sv": "Följ Kroatien genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Croatia through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Kroatien: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Croacia: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Croacia: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Croatie : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
     "sv": "Rikeslistan följer en punkt i Zagreb. Luckor visar var kartan saknar ett entydigt rike vid punkten. I lerkärl vid Pokrovnik finns spår av stenålderns mjölk. Följ händelserna fram till kulturåret i Rijeka och bytet från kuna till euro.",
-    "en": "The list follows a point in Zagreb. Gaps mark years when the map gives no single realm there. Pottery at Pokrovnik preserves traces of Stone Age milk. Follow the events through Rijeka’s year as a capital of culture and the switch from kuna to euro.",
-    "de": "Die Liste folgt einem Punkt in Zagreb. Lücken kennzeichnen Jahre ohne eindeutiges Reich an dieser Stelle. In Tongefäßen bei Pokrovnik blieben Milchspuren aus der Steinzeit erhalten. Folgen Sie den Ereignissen bis zum Kulturhauptstadtjahr in Rijeka und zum Wechsel von der Kuna zum Euro.",
-    "es": "La lista sigue un punto de Zagreb. Los intervalos vacíos indican años sin un único reino identificado allí. Las vasijas de Pokrovnik conservan rastros de leche de la Edad de Piedra. Siga los acontecimientos hasta el año cultural de Rijeka y el cambio de la kuna al euro.",
-    "fr": "La liste suit un point à Zagreb. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté. Des poteries de Pokrovnik gardent des traces de lait de l’âge de pierre. Suivez les événements jusqu’à l’année culturelle de Rijeka et au passage de la kuna à l’euro."
+    "en": "The list follows a point in Zagreb. Gaps mark years when the map gives no single realm there. Pottery at Pokrovnik preserves traces of Stone Age milk. Follow the events through Rijeka’s year as a European Capital of Culture and the switch from kuna to euro.",
+    "de": "Die Liste der Reiche folgt einem Punkt in Zagreb. Lücken zeigen, wo die Karte an dieser Stelle kein eindeutiges Reich ausweist. In Tongefäßen bei Pokrovnik blieben Milchspuren aus der Steinzeit erhalten. Folgen Sie den Ereignissen bis zum Kulturhauptstadtjahr in Rijeka und zum Wechsel von der Kuna zum Euro.",
+    "es": "La lista de imperios sigue un punto de Zagreb. Un hueco indica que el mapa no identifica allí un único imperio. Las vasijas de Pokrovnik conservan rastros de leche de la Edad de Piedra. Siga los acontecimientos hasta el año de Rijeka como Capital Europea de la Cultura y el cambio de la kuna al euro.",
+    "fr": "La liste des empires suit un point à Zagreb. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté. Des poteries de Pokrovnik gardent des traces de lait de l’âge de pierre. Suivez les événements jusqu’à l’année de Rijeka comme capitale européenne de la culture et au passage de la kuna à l’euro."
    },
    "view": {
     "center": [
@@ -234208,15 +234208,15 @@
     "sv": "Följ Montenegro genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Montenegro through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Montenegro: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Montenegro: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Montenegro: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire du Monténégro : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
     "sv": "Rikeslistan följer en punkt i Podgorica. Luckor visar var kartan saknar ett entydigt rike vid punkten. Följ spåren efter stenredskap vid Crvena Stijena, jordbävningen i Kotor och teatern i Cetinje fram till det självständiga Montenegro.",
     "en": "The list follows a point in Podgorica. Gaps mark years when the map gives no single realm there. Follow the stone tools at Crvena Stijena, the earthquake in Kotor and the theatre in Cetinje through to independent Montenegro.",
-    "de": "Die Liste folgt einem Punkt in Podgorica. Lücken kennzeichnen Jahre ohne eindeutiges Reich an dieser Stelle. Folgen Sie den Spuren der Steinwerkzeuge von Crvena Stijena, des Erdbebens in Kotor und des Theaters in Cetinje bis zum unabhängigen Montenegro.",
-    "es": "La lista sigue un punto de Podgorica. Los intervalos vacíos indican años sin un único reino identificado allí. Siga las huellas de las herramientas de piedra de Crvena Stijena, el terremoto de Kotor y el teatro de Cetinje hasta el Montenegro independiente.",
-    "fr": "La liste suit un point à Podgorica. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté. Suivez les traces des outils de pierre de Crvena Stijena, du séisme de Kotor et du théâtre de Cetinje jusqu’au Monténégro indépendant."
+    "de": "Die Liste der Reiche folgt einem Punkt in Podgorica. Lücken zeigen, wo die Karte an dieser Stelle kein eindeutiges Reich ausweist. Folgen Sie den Spuren der Steinwerkzeuge von Crvena Stijena, des Erdbebens in Kotor und des Theaters in Cetinje bis zum unabhängigen Montenegro.",
+    "es": "La lista de imperios sigue un punto de Podgorica. Un hueco indica que el mapa no identifica allí un único imperio. Siga las huellas de las herramientas de piedra de Crvena Stijena, el terremoto de Kotor y el teatro de Cetinje hasta el Montenegro independiente.",
+    "fr": "La liste des empires suit un point à Podgorica. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté. Suivez les traces des outils de pierre de Crvena Stijena, du séisme de Kotor et du théâtre de Cetinje jusqu’au Monténégro indépendant."
    },
    "view": {
     "center": [
@@ -235599,15 +235599,15 @@
     "sv": "Följ Nordmakedonien genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow North Macedonia through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Nordmazedonien: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Macedonia del Norte: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Macedonia del Norte: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Macédoine du Nord : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
     "sv": "Rikeslistan följer en punkt i Skopje. Luckor visar var kartan saknar ett entydigt rike vid punkten. Vid Ohridsjön finns träpålar från en förhistorisk boplats. Följ spåren vidare till kyrkan i Gorno Nerezi, alfabetskongressen i Bitola och jordbävningen i Skopje.",
     "en": "The list follows a point in Skopje. Gaps mark years when the map gives no single realm there. Wooden piles from a prehistoric settlement survive at Lake Ohrid. Follow the story through the church at Gorno Nerezi, the alphabet congress in Bitola and the earthquake in Skopje.",
-    "de": "Die Liste folgt einem Punkt in Skopje. Lücken kennzeichnen Jahre ohne eindeutiges Reich an dieser Stelle. Am Ohridsee sind Holzpfähle einer vorgeschichtlichen Siedlung erhalten. Folgen Sie den Spuren zur Kirche in Gorno Nerezi, zum Alphabetkongress in Bitola und zum Erdbeben in Skopje.",
-    "es": "La lista sigue un punto de Skopie. Los intervalos vacíos indican años sin un único reino identificado allí. En el lago de Ohrid se conservan pilotes de madera de un asentamiento prehistórico. Siga la historia hasta la iglesia de Gorno Nerezi, el congreso del alfabeto en Bitola y el terremoto de Skopie.",
-    "fr": "La liste suit un point à Skopje. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté. Au bord du lac d’Ohrid subsistent les pieux d’un habitat préhistorique. Suivez cette histoire à travers l’église de Gorno Nerezi, le congrès de l’alphabet à Bitola et le séisme de Skopje."
+    "de": "Die Liste der Reiche folgt einem Punkt in Skopje. Lücken zeigen, wo die Karte an dieser Stelle kein eindeutiges Reich ausweist. Am Ohridsee sind Holzpfähle einer vorgeschichtlichen Siedlung erhalten. Folgen Sie den Spuren zur Kirche in Gorno Nerezi, zum Alphabetkongress in Bitola und zum Erdbeben in Skopje.",
+    "es": "La lista de imperios sigue un punto de Skopie. Un hueco indica que el mapa no identifica allí un único imperio. En el lago de Ohrid se conservan pilotes de madera de un asentamiento prehistórico. Siga la historia hasta la iglesia de Gorno Nerezi, el congreso del alfabeto en Bitola y el terremoto de Skopie.",
+    "fr": "La liste des empires suit un point à Skopje. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté. Au bord du lac d’Ohrid subsistent les pieux d’un habitat préhistorique. Suivez cette histoire à travers l’église de Gorno Nerezi, le congrès de l’alphabet à Bitola et le séisme de Skopje."
    },
    "view": {
     "center": [
@@ -237101,15 +237101,15 @@
     "sv": "Följ Albanien genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Albania through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte Albaniens: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Albania: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Albania: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de l’Albanie : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
     "sv": "Rikeslistan följer en punkt i Tirana. Luckor visar var kartan saknar ett entydigt rike vid punkten.",
     "en": "The list follows a point in Tirana. Gaps mark years when the map gives no single realm there.",
-    "de": "Die Liste folgt einem Punkt in Tirana. Lücken kennzeichnen Jahre ohne eindeutiges Reich an dieser Stelle.",
-    "es": "La lista sigue un punto de Tirana. Los intervalos vacíos indican años sin un único reino identificado allí.",
-    "fr": "La liste suit un point à Tirana. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté."
+    "de": "Die Liste der Reiche folgt einem Punkt in Tirana. Lücken zeigen, wo die Karte an dieser Stelle kein eindeutiges Reich ausweist.",
+    "es": "La lista de imperios sigue un punto de Tirana. Un hueco indica que el mapa no identifica allí un único imperio.",
+    "fr": "La liste des empires suit un point à Tirana. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté."
    },
    "view": {
     "center": [
@@ -238957,15 +238957,15 @@
     "sv": "Följ Bulgarien genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Bulgaria through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte Bulgariens: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Bulgaria: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Bulgaria: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Bulgarie : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
     "sv": "Rikeslistan följer en punkt i Sofia. Luckor visar var kartan saknar ett entydigt rike vid punkten.",
     "en": "The list follows a point in Sofia. Gaps mark years when the map gives no single realm there.",
-    "de": "Die Liste folgt einem Punkt in Sofia. Lücken kennzeichnen Jahre ohne eindeutiges Reich an dieser Stelle.",
-    "es": "La lista sigue un punto de Sofía. Los intervalos vacíos indican años sin un único reino identificado allí.",
-    "fr": "La liste suit un point à Sofia. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté."
+    "de": "Die Liste der Reiche folgt einem Punkt in Sofia. Lücken zeigen, wo die Karte an dieser Stelle kein eindeutiges Reich ausweist.",
+    "es": "La lista de imperios sigue un punto de Sofía. Un hueco indica que el mapa no identifica allí un único imperio.",
+    "fr": "La liste des empires suit un point à Sofia. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté."
    },
    "view": {
     "center": [
@@ -241375,15 +241375,15 @@
     "sv": "Följ Kina genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow China through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von China: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de China: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de China: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Chine : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
     "sv": "Kortet följer Folkrepubliken Kinas fastland enligt Natural Earth, med Hainan. Taiwan ingår inte i konturen. Tibet och Xinjiang är med; frågor om självbestämmande och övergrepp finns beskrivna i källorna men avgörs inte här, och händelserna om dem återger vad källorna säger och vem som påstår det. Hongkong och Macao ritas som egna områden i kartdatan och ingår inte. Gränsen mot Indien (Aksai Chin, som ingår i konturen, och Arunachal Pradesh, som inte gör det) och öarna och reven i Sydkinesiska havet är omstridda. Kortet visar den linje kartdatan visar, alltså vem som kontrollerar områdena och inte vem de tillhör, och Sverige har ingen uttalad hållning om Taiwans status som vi hittat. Inga händelser ligger på de omstridda områdena eller på öarna och reven i Sydkinesiska havet. Rikeslistan följer en punkt i Peking. En lucka betyder att kartan saknar ett entydigt rike vid punkten. Följ Kina i tidsordning: händelserna på globen som ligger inom dagens gräns, från denisovanerna i Baishiya-grottan för omkring 160 000 år sedan till FN-rapporten om Xinjiang 2022.",
-    "en": "The card follows the mainland of the People’s Republic of China according to Natural Earth, including Hainan. Taiwan is not inside the outline. Tibet and Xinjiang are included; questions of self-determination and abuses are described in the sources but are not decided here, and the events about them report what the sources say and who claims it. Hong Kong and Macao are drawn as separate areas in the map data and are not included. The border with India (Aksai Chin, which is inside the outline, and Arunachal Pradesh, which is not) and the islands and reefs of the South China Sea are disputed. The card shows the line the map data shows, that is, who controls the areas and not who they belong to, and Sweden has no stated position on Taiwan’s status that we have found. No events lie in the disputed areas or on the islands and reefs of the South China Sea. The list of realms follows a point in Beijing. A gap means that the map has no single realm at that point. Follow China in chronological order: the events on the globe that lie within today’s border, from the Denisovans in Baishiya Cave some 160,000 years ago to the UN report on Xinjiang in 2022.",
-    "de": "Die Karte folgt dem Festland der Volksrepublik China nach Natural Earth, einschließlich Hainan. Taiwan liegt nicht innerhalb der Kontur. Tibet und Xinjiang gehören dazu; Fragen von Selbstbestimmung und Menschenrechtsverletzungen werden in den Quellen beschrieben, hier aber nicht entschieden, und die Ereignisse dazu geben wieder, was die Quellen sagen und wer es behauptet. Hongkong und Macau sind in den Kartendaten eigene Gebiete und gehören nicht dazu. Die Grenze zu Indien (Aksai Chin, das innerhalb der Kontur liegt, und Arunachal Pradesh, das nicht dazu gehört) und die Inseln und Riffe im Südchinesischen Meer sind umstritten. Die Karte zeigt die Linie der Kartendaten, also wer die Gebiete kontrolliert und nicht, wem sie gehören, und Schweden hat nach unserer Kenntnis keine erklärte Haltung zum Status Taiwans. In den umstrittenen Gebieten und auf den Inseln und Riffen im Südchinesischen Meer liegen keine Ereignisse. Die Liste der Reiche folgt einem Punkt in Peking. Eine Lücke bedeutet, dass die Karte an diesem Punkt kein eindeutiges Reich hat. Folgen Sie China in zeitlicher Reihenfolge: den Ereignissen auf dem Globus innerhalb der heutigen Grenze, von den Denisova-Menschen in der Baishiya-Höhle vor etwa 160.000 Jahren bis zum UN-Bericht über Xinjiang 2022.",
-    "es": "La ficha sigue la China continental de la República Popular China según Natural Earth, con Hainan. Taiwán no está dentro del contorno. Tíbet y Xinjiang están incluidos; las cuestiones de autodeterminación y de abusos se describen en las fuentes pero aquí no se deciden, y los hechos sobre ellos recogen lo que dicen las fuentes y quién lo afirma. Hong Kong y Macao se dibujan como áreas propias en los datos del mapa y no están incluidos. La frontera con la India (Aksai Chin, que está dentro del contorno, y Arunachal Pradesh, que no lo está) y las islas y arrecifes del mar de la China Meridional son objeto de disputa. La ficha muestra la línea que muestran los datos del mapa, es decir, quién controla las zonas y no a quién pertenecen, y Suecia no tiene una posición declarada sobre el estatus de Taiwán que hayamos encontrado. No hay acontecimientos en las zonas en disputa ni en las islas y arrecifes del mar de la China Meridional. La lista de imperios sigue un punto en Pekín. Un vacío significa que el mapa no tiene un único imperio en ese punto. Siga China en orden cronológico: los acontecimientos del globo situados dentro de la frontera actual, desde los denisovanos de la cueva de Baishiya, hace unos 160 000 años, hasta el informe de la ONU sobre Xinjiang en 2022.",
-    "fr": "La fiche suit la Chine continentale de la République populaire de Chine d’après Natural Earth, avec Hainan. Taïwan n’est pas dans le contour. Le Tibet et le Xinjiang en font partie ; les questions d’autodétermination et d’abus sont décrites dans les sources mais ne sont pas tranchées ici, et les événements qui les concernent rapportent ce que disent les sources et qui l’affirme. Hong Kong et Macao sont dessinés comme des zones distinctes dans les données cartographiques et n’en font pas partie. La frontière avec l’Inde (l’Aksai Chin, qui est dans le contour, et l’Arunachal Pradesh, qui n’y est pas) et les îles et récifs de la mer de Chine méridionale sont contestés. La fiche montre la ligne que montrent les données de la carte, c’est-à-dire qui contrôle les zones et non à qui elles appartiennent, et la Suède n’a pas de position déclarée sur le statut de Taïwan que nous ayons trouvée. Aucun événement ne se situe dans les zones contestées ni sur les îles et récifs de la mer de Chine méridionale. La liste des empires suit un point à Pékin. Une lacune signifie que la carte n’a pas d’empire unique à ce point. Suivez la Chine dans l’ordre chronologique : les événements du globe situés à l’intérieur de la frontière actuelle, depuis les Dénisoviens de la grotte de Baishiya, il y a environ 160 000 ans, jusqu’au rapport de l’ONU sur le Xinjiang en 2022."
+    "en": "The card follows the mainland of the People’s Republic of China according to Natural Earth, including Hainan. Taiwan is not inside the outline. Tibet and Xinjiang are included; questions of self-determination and abuses are described in the sources but are not decided here, and the events about them report what the sources say and who claims it. Hong Kong and Macao are drawn as separate areas in the map data and are not included. The border with India (Aksai Chin, which is inside the outline, and Arunachal Pradesh, which is not) and the islands and reefs of the South China Sea are disputed. The card shows the line the map data shows, that is, who controls the areas and not who they belong to, and We have found no stated Swedish position on Taiwan’s status. No events lie in the disputed areas or on the islands and reefs of the South China Sea. The list of realms follows a point in Beijing. A gap means that the map has no single realm at that point. Follow China in chronological order: the events on the globe that lie within today’s border, from the Denisovans in Baishiya Cave some 160,000 years ago to the UN report on Xinjiang in 2022.",
+    "de": "Die Karte folgt dem Festland der Volksrepublik China nach Natural Earth, einschließlich Hainan. Taiwan liegt nicht innerhalb der Kontur. Tibet und Xinjiang gehören dazu; Fragen von Selbstbestimmung und Übergriffe werden in den Quellen beschrieben, hier aber nicht entschieden, und die Ereignisse dazu geben wieder, was die Quellen sagen und wer es behauptet. Hongkong und Macau sind in den Kartendaten eigene Gebiete und gehören nicht dazu. Die Grenze zu Indien (Aksai Chin, das innerhalb der Kontur liegt, und Arunachal Pradesh, das nicht dazu gehört) und die Inseln und Riffe im Südchinesischen Meer sind umstritten. Die Karte zeigt die Linie der Kartendaten, also wer die Gebiete kontrolliert und nicht, wem sie gehören, und Schweden hat nach unserer Kenntnis keine erklärte Haltung zum Status Taiwans. In den umstrittenen Gebieten und auf den Inseln und Riffen im Südchinesischen Meer liegen keine Ereignisse. Die Liste der Reiche folgt einem Punkt in Peking. Eine Lücke bedeutet, dass die Karte an diesem Punkt kein eindeutiges Reich hat. Folgen Sie China in zeitlicher Reihenfolge: den Ereignissen auf dem Globus innerhalb der heutigen Grenze, von den Denisova-Menschen in der Baishiya-Höhle vor etwa 160.000 Jahren bis zum UN-Bericht über Xinjiang 2022.",
+    "es": "La ficha sigue la China continental de la República Popular China según Natural Earth, con Hainan. Taiwán no está dentro del contorno. Tíbet y Xinjiang están incluidos; las cuestiones de autodeterminación y de abusos se describen en las fuentes pero aquí no se deciden, y los hechos sobre ellos recogen lo que dicen las fuentes y quién lo afirma. Hong Kong y Macao se dibujan como áreas propias en los datos del mapa y no están incluidos. La frontera con la India (Aksai Chin, que está dentro del contorno, y Arunachal Pradesh, que no lo está) y las islas y arrecifes del mar de la China Meridional son objeto de disputa. La ficha muestra la línea que muestran los datos del mapa, es decir, quién controla las zonas y no a quién pertenecen, y no hemos encontrado ninguna posición declarada de Suecia sobre el estatus de Taiwán. No hay acontecimientos en las zonas en disputa ni en las islas y arrecifes del mar de la China Meridional. La lista de imperios sigue un punto en Pekín. Un hueco indica que el mapa no identifica allí un único imperio. Siga China en orden cronológico: los acontecimientos del globo situados dentro de la frontera actual, desde los denisovanos de la cueva de Baishiya, hace unos 160 000 años, hasta el informe de la ONU sobre Xinjiang en 2022.",
+    "fr": "La fiche suit la Chine continentale de la République populaire de Chine d’après Natural Earth, avec Hainan. Taïwan n’est pas dans le contour. Le Tibet et le Xinjiang en font partie ; les questions d’autodétermination et d’abus sont décrites dans les sources mais ne sont pas tranchées ici, et les événements qui les concernent rapportent ce que disent les sources et qui l’affirme. Hong Kong et Macao sont dessinés comme des zones distinctes dans les données cartographiques et n’en font pas partie. La frontière avec l’Inde (l’Aksai Chin, qui est dans le contour, et l’Arunachal Pradesh, qui n’y est pas) et les îles et récifs de la mer de Chine méridionale sont contestés. La fiche montre la ligne que montrent les données de la carte, c’est-à-dire qui contrôle les zones et non à qui elles appartiennent, et nous n’avons trouvé aucune position déclarée de la Suède sur le statut de Taïwan. Aucun événement ne se situe dans les zones contestées ni sur les îles et récifs de la mer de Chine méridionale. La liste des empires suit un point à Pékin. Une lacune signifie que la carte n’a pas d’empire unique à ce point. Suivez la Chine dans l’ordre chronologique : les événements du globe situés à l’intérieur de la frontière actuelle, depuis les Dénisoviens de la grotte de Baishiya, il y a environ 160 000 ans, jusqu’au rapport de l’ONU sur le Xinjiang en 2022."
    },
    "view": {
     "center": [
@@ -265572,14 +265572,14 @@
     "sv": "Följ Indien genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow India through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Indien: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de la India: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de la India: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de l’Inde : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
     "sv": "Kortet följer dagens Indien enligt Natural Earth. Kashmir och gränsen mot Kina är omstridda. Kortet visar den linje kartdatan visar, alltså vem som kontrollerar områdena och inte vem de tillhör. Jammu och Kashmir, Ladakh och Arunachal Pradesh ingår i linjen, men inte den Pakistan-förvaltade delen av Kashmir, Aksai Chin eller Siachen-glaciären. Den svenska regeringen har ingen uttalad hållning som vi hittat. Inga händelser ligger på de omstridda områdena. Landets berättelse börjar långt före staten: Indusdalens städer, Mauryariket, sultanaten, Mogulriket, brittiskt styre och självständigheten 1947 är med, och även buddhism, jainism, sikhism, dalitrörelsen och de skogsfolk som en lag från 2006 gäller. Rikeslistan följer en punkt i Delhi. En lucka betyder att kartan saknar ett entydigt rike vid punkten. Följ Indien i tidsordning: händelserna på globen som ligger inom dagens gräns, från Sutlej som lämnar sin gamla dal för omkring 15 000 år sedan till Indiens poliofrihet 2014.",
     "en": "The card follows today’s India according to Natural Earth. Kashmir and the border with China are disputed. The card shows the line the map data shows, that is, who controls the areas and not who they belong to. Jammu and Kashmir, Ladakh and Arunachal Pradesh are inside the line, but the Pakistan-administered part of Kashmir, Aksai Chin and the Siachen Glacier are not. The Swedish government has no stated position that we have found. No events lie in the disputed areas. The country’s story begins long before the state: the cities of the Indus valley, the Maurya Empire, the sultanates, the Mughal Empire, British rule and independence in 1947 are all included, along with Buddhism, Jainism, Sikhism, the Dalit movement and the forest peoples covered by a 2006 law. The list of realms follows a point in Delhi. A gap means that the map has no single realm at that point. Follow India in chronological order: the events on the globe that lie within today’s border, from the Sutlej leaving its old valley some 15,000 years ago to India’s polio-free status in 2014.",
     "de": "Die Karte folgt dem heutigen Indien nach Natural Earth. Kaschmir und die Grenze zu China sind umstritten. Die Karte zeigt die Linie der Kartendaten, also wer die Gebiete kontrolliert und nicht, wem sie gehören. Jammu und Kaschmir, Ladakh und Arunachal Pradesh liegen innerhalb der Linie, nicht aber der von Pakistan verwaltete Teil Kaschmirs, Aksai Chin und der Siachen-Gletscher. Die schwedische Regierung hat nach unserer Kenntnis keine erklärte Haltung. In den umstrittenen Gebieten liegen keine Ereignisse. Die Geschichte des Landes beginnt lange vor dem Staat: die Städte des Indus-Tals, das Maurya-Reich, die Sultanate, das Mogulreich, die britische Herrschaft und die Unabhängigkeit 1947 gehören dazu, ebenso Buddhismus, Jainismus, Sikhismus, die Dalit-Bewegung und die Waldvölker, die ein Gesetz von 2006 betrifft. Die Liste der Reiche folgt einem Punkt in Delhi. Eine Lücke bedeutet, dass die Karte an diesem Punkt kein eindeutiges Reich hat. Folgen Sie Indien in zeitlicher Reihenfolge: den Ereignissen auf dem Globus innerhalb der heutigen Grenze, vom Sutlej, der vor etwa 15.000 Jahren sein altes Tal verlässt, bis zur Poliofreiheit Indiens 2014.",
-    "es": "La ficha sigue la India actual según Natural Earth. Cachemira y la frontera con China son objeto de disputa. La ficha muestra la línea que muestran los datos del mapa, es decir, quién controla las zonas y no a quién pertenecen. Jammu y Cachemira, Ladakh y Arunachal Pradesh están dentro de la línea, pero no la parte de Cachemira administrada por Pakistán, Aksai Chin ni el glaciar Siachen. El Gobierno sueco no tiene una posición declarada que hayamos encontrado. No hay acontecimientos en las zonas en disputa. La historia del país empieza mucho antes del Estado: las ciudades del valle del Indo, el Imperio maurya, los sultanatos, el Imperio mogol, el dominio británico y la independencia de 1947 forman parte de ella, igual que el budismo, el jainismo, el sijismo, el movimiento dalit y los pueblos del bosque a los que se refiere una ley de 2006. La lista de imperios sigue un punto en Delhi. Un vacío significa que el mapa no tiene un único imperio en ese punto. Siga la India en orden cronológico: los acontecimientos del globo situados dentro de la frontera actual, desde el Sutlej que abandona su antiguo valle hace unos 15 000 años hasta la India libre de polio en 2014.",
+    "es": "La ficha sigue la India actual según Natural Earth. Cachemira y la frontera con China son objeto de disputa. La ficha muestra la línea que muestran los datos del mapa, es decir, quién controla las zonas y no a quién pertenecen. Jammu y Cachemira, Ladakh y Arunachal Pradesh están dentro de la línea, pero no la parte de Cachemira administrada por Pakistán, Aksai Chin ni el glaciar Siachen. El Gobierno sueco no tiene una posición declarada que hayamos encontrado. No hay acontecimientos en las zonas en disputa. La historia del país empieza mucho antes del Estado: las ciudades del valle del Indo, el Imperio maurya, los sultanatos, el Imperio mogol, el dominio británico y la independencia de 1947 forman parte de ella, igual que el budismo, el jainismo, el sijismo, el movimiento dalit y los pueblos del bosque a los que se refiere una ley de 2006. La lista de imperios sigue un punto en Delhi. Un hueco indica que el mapa no identifica allí un único imperio. Siga la India en orden cronológico: los acontecimientos del globo situados dentro de la frontera actual, desde el Sutlej que abandona su antiguo valle hace unos 15 000 años hasta la India libre de polio en 2014.",
     "fr": "La fiche suit l’Inde actuelle d’après Natural Earth. Le Cachemire et la frontière avec la Chine sont contestés. La fiche montre la ligne que montrent les données de la carte, c’est-à-dire qui contrôle les zones et non à qui elles appartiennent. Le Jammu-et-Cachemire, le Ladakh et l’Arunachal Pradesh sont dans la ligne, mais pas la partie du Cachemire administrée par le Pakistan, l’Aksai Chin ni le glacier du Siachen. Le gouvernement suédois n’a pas de position déclarée que nous ayons trouvée. Aucun événement ne se situe dans les zones contestées. L’histoire du pays commence bien avant l’État : les villes de la vallée de l’Indus, l’Empire maurya, les sultanats, l’Empire moghol, la domination britannique et l’indépendance de 1947 en font partie, de même que le bouddhisme, le jaïnisme, le sikhisme, le mouvement dalit et les peuples de la forêt concernés par une loi de 2006. La liste des empires suit un point à Delhi. Une lacune signifie que la carte n’a pas d’empire unique à ce point. Suivez l’Inde dans l’ordre chronologique : les événements du globe situés à l’intérieur de la frontière actuelle, depuis la Sutlej qui quitte son ancienne vallée il y a environ 15 000 ans jusqu’à l’Inde exempte de polio en 2014."
    },
    "view": {
@@ -279291,15 +279291,15 @@
     "sv": "Följ Rumänien genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Romania through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte Rumäniens: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Rumanía: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Rumanía: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Roumanie : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
     "sv": "Rikeslistan följer en punkt i Bukarest. Luckor visar var kartan saknar ett entydigt rike vid punkten.",
     "en": "The list follows a point in Bucharest. Gaps mark years when the map gives no single realm there.",
-    "de": "Die Liste folgt einem Punkt in Bukarest. Lücken kennzeichnen Jahre ohne eindeutiges Reich an dieser Stelle.",
-    "es": "La lista sigue un punto de Bucarest. Los intervalos vacíos indican años sin un único reino identificado allí.",
-    "fr": "La liste suit un point à Bucarest. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté."
+    "de": "Die Liste der Reiche folgt einem Punkt in Bukarest. Lücken zeigen, wo die Karte an dieser Stelle kein eindeutiges Reich ausweist.",
+    "es": "La lista de imperios sigue un punto de Bucarest. Un hueco indica que el mapa no identifica allí un único imperio.",
+    "fr": "La liste des empires suit un point à Bucarest. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté."
    },
    "view": {
     "center": [
@@ -282832,15 +282832,15 @@
     "sv": "Följ Ukraina genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Ukraine through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte der Ukraine: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Ucrania: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Ucrania: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de l’Ukraine : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
     "sv": "Rikeslistan följer en punkt i Kyiv. Luckor visar år då kartan saknar ett entydigt rike vid punkten.",
     "en": "The list follows a point in Kyiv. Gaps mark years when the map gives no single realm there.",
-    "de": "Die Liste folgt einem Punkt in Kyjiw. Lücken kennzeichnen Jahre ohne eindeutiges Reich an dieser Stelle.",
-    "es": "La lista sigue un punto de Kiev. Los intervalos vacíos indican años sin un único reino identificado allí.",
-    "fr": "La liste suit un point à Kyiv. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté."
+    "de": "Die Liste der Reiche folgt einem Punkt in Kyjiw. Lücken zeigen, wo die Karte an dieser Stelle kein eindeutiges Reich ausweist.",
+    "es": "La lista de imperios sigue un punto de Kiev. Un hueco indica que el mapa no identifica allí un único imperio.",
+    "fr": "La liste des empires suit un point à Kyiv. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté."
    },
    "view": {
     "center": [
@@ -290206,15 +290206,15 @@
     "sv": "Följ Belarus genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Belarus through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Belarus: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Bielorrusia: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Bielorrusia: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de la Biélorussie : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
     "sv": "Rikeslistan följer en punkt i Minsk. Luckor visar år då kartan saknar ett entydigt rike vid punkten.",
     "en": "The list follows a point in Minsk. Gaps mark years when the map gives no single realm there.",
-    "de": "Die Liste folgt einem Punkt in Minsk. Lücken kennzeichnen Jahre ohne eindeutiges Reich an dieser Stelle.",
-    "es": "La lista sigue un punto de Minsk. Los intervalos vacíos indican años sin un único reino identificado allí.",
-    "fr": "La liste suit un point à Minsk. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté."
+    "de": "Die Liste der Reiche folgt einem Punkt in Minsk. Lücken zeigen, wo die Karte an dieser Stelle kein eindeutiges Reich ausweist.",
+    "es": "La lista de imperios sigue un punto de Minsk. Un hueco indica que el mapa no identifica allí un único imperio.",
+    "fr": "La liste des empires suit un point à Minsk. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté."
    },
    "view": {
     "center": [
@@ -294346,7 +294346,7 @@
     "sv": "Följ Sydafrika genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow South Africa through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Südafrika: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Sudáfrica: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Sudáfrica: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire de l’Afrique du Sud : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -298585,7 +298585,7 @@
     "sv": "Följ Nigeria genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Nigeria through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Nigeria: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Nigeria: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Nigeria: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire du Nigeria : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -302136,7 +302136,7 @@
     "sv": "Följ Mali genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Mali through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Mali: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Malí: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Malí: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire du Mali : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -307526,7 +307526,7 @@
     "sv": "Följ Kenya genom tiden: händelserna inom dagens gräns, i ordning.\nTryck på Spela, eller dra i tidslinjen.",
     "en": "Follow Kenya through time: see events within today’s borders in order.\nPress Play, or drag the timeline.",
     "de": "Verfolgen Sie die Geschichte von Kenia: Ereignisse innerhalb der heutigen Grenzen in zeitlicher Reihenfolge.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
-    "es": "Siga la historia de Kenia: los acontecimientos dentro de las fronteras actuales, en orden.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "es": "Siga la historia de Kenia: los acontecimientos dentro de las fronteras actuales, en orden cronológico.\nPulse Reproducir o arrastre la línea de tiempo.",
     "fr": "Suivez l’histoire du Kenya : les événements dans les frontières actuelles, dans l’ordre.\nAppuyez sur Lire ou faites glisser la frise chronologique."
    },
    "introNotes": {
@@ -310076,9 +310076,9 @@
    "introNotes": {
     "sv": "Rikeslistan följer en punkt i Pristina. Luckor visar år då kartan saknar ett entydigt rike vid punkten.",
     "en": "The list follows a point in Pristina. Gaps mark years when the map gives no single realm there.",
-    "de": "Die Liste folgt einem Punkt in Pristina. Lücken kennzeichnen Jahre ohne eindeutiges Reich an dieser Stelle.",
-    "es": "La lista sigue un punto de Pristina. Los intervalos vacíos indican años en los que el mapa no señala un único reino en ese lugar.",
-    "fr": "La liste suit un point à Pristina. Les lacunes indiquent les années où la carte n’attribue ce point à aucun État de façon univoque."
+    "de": "Die Liste der Reiche folgt einem Punkt in Pristina. Lücken zeigen, wo die Karte an dieser Stelle kein eindeutiges Reich ausweist.",
+    "es": "La lista de imperios sigue un punto de Pristina. Un hueco indica que el mapa no identifica allí un único imperio.",
+    "fr": "La liste des empires suit un point à Pristina. Les lacunes indiquent les années où la carte n’attribue ce point à aucun État de façon univoque."
    },
    "view": {
     "center": [
@@ -311016,10 +311016,10 @@
     ],
     "note": {
      "sv": "Kosovo visas som egen stat från självständighetsförklaringen 2008, enligt Historia-globens beslut. Sverige har diplomatiska förbindelser med Kosovo sedan dess (UD, kontrollerad 2026-11-06). Åren 2000–2007 visas området utan stat: Kosovo förvaltades av FN och statusen var inte avgjord. Sverige slöt ett avtal med FN:s förvaltning (UNMIK, SÖ 2005:29), och under 2007 pågick förhandlingarna om Kosovos framtida status (regeringens skrivelse 2007/08:82). Cliopatria visar Kosovo som egen stat redan från 2000.",
-     "en": "Kosovo is shown as a separate state from the declaration of independence in 2008, by decision of Historia-globen. Sweden has had diplomatic relations with Kosovo since then (Swedish Ministry for Foreign Affairs, checked 2026-11-06). In 2000–2007 the area is shown without a state: Kosovo was administered by the UN and its status had not been settled. Sweden concluded an agreement with the UN administration (UNMIK, SÖ 2005:29), and in 2007 negotiations on Kosovo's future status were under way (Swedish government communication 2007/08:82). Cliopatria shows Kosovo as a separate state from as early as 2000.",
+     "en": "Kosovo is shown as a separate state from the declaration of independence in 2008, by decision of Historia-globen. Sweden has had diplomatic relations with Kosovo since then (Swedish Ministry for Foreign Affairs, checked 2026-11-06). In 2000–2007 the area is shown without a state: Kosovo was administered by the UN and its status had not been settled. Sweden concluded an agreement with the UN administration (UNMIK, SÖ 2005:29), and in 2007 negotiations on Kosovo’s future status were under way (Swedish government communication 2007/08:82). Cliopatria shows Kosovo as a separate state from as early as 2000.",
      "de": "Kosovo wird nach einer Entscheidung von Historia-globen ab der Unabhängigkeitserklärung 2008 als eigener Staat gezeigt. Schweden unterhält seitdem diplomatische Beziehungen zu Kosovo (schwedisches Außenministerium, geprüft am 2026-11-06). In den Jahren 2000–2007 wird das Gebiet ohne Staat gezeigt: Kosovo wurde von der UNO verwaltet, und sein Status war nicht geklärt. Schweden schloss ein Abkommen mit der UN-Verwaltung (UNMIK, SÖ 2005:29), und 2007 liefen die Verhandlungen über den künftigen Status Kosovos (Mitteilung der schwedischen Regierung 2007/08:82). Cliopatria zeigt Kosovo schon ab 2000 als eigenen Staat.",
      "es": "Kosovo se muestra como Estado propio desde la declaración de independencia de 2008, por decisión de Historia-globen. Suecia mantiene relaciones diplomáticas con Kosovo desde entonces (Ministerio de Asuntos Exteriores de Suecia, comprobado el 2026-11-06). En 2000–2007 la zona se muestra sin Estado: Kosovo estaba administrado por la ONU y su estatus no estaba resuelto. Suecia firmó un acuerdo con la administración de la ONU (UNMIK, SÖ 2005:29), y en 2007 seguían las negociaciones sobre el futuro estatus de Kosovo (comunicación del gobierno sueco 2007/08:82). Cliopatria muestra Kosovo como Estado propio ya desde 2000.",
-     "fr": "Le Kosovo est montré comme un État distinct à partir de la déclaration d'indépendance de 2008, sur décision d'Historia-globen. La Suède entretient depuis des relations diplomatiques avec le Kosovo (ministère suédois des Affaires étrangères, vérifié le 2026-11-06). De 2000 à 2007, le territoire est montré sans État : le Kosovo était administré par l'ONU et son statut n'était pas réglé. La Suède a conclu un accord avec l'administration de l'ONU (MINUK, SÖ 2005:29), et en 2007 les négociations sur le statut futur du Kosovo étaient en cours (communication du gouvernement suédois 2007/08:82). Cliopatria montre le Kosovo comme un État distinct dès 2000."
+     "fr": "Le Kosovo est montré comme un État distinct à partir de la déclaration d’indépendance de 2008, sur décision d’Historia-globen. La Suède entretient depuis des relations diplomatiques avec le Kosovo (ministère suédois des Affaires étrangères, vérifié le 2026-11-06). De 2000 à 2007, le territoire est montré sans État : le Kosovo était administré par l’ONU et son statut n’était pas réglé. La Suède a conclu un accord avec l’administration de l’ONU (MINUK, SÖ 2005:29), et en 2007 les négociations sur le statut futur du Kosovo étaient en cours (communication du gouvernement suédois 2007/08:82). Cliopatria montre le Kosovo comme un État distinct dès 2000."
     }
    },
    "periods": [
