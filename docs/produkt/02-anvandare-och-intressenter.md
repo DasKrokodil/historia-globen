@@ -1,6 +1,6 @@
 # 02. Användare och intressenter
 
-**Status:** utkast 2026-11-08. **Personorna är antaganden**, byggda på det vi har byggt för (lektion 1 åk 7–9, lektion 2 åk 4–6, Samtidighetsjakten, quiz, introduktion) och på analyserna i [docs/granskningar/](../granskningar/README.md). Ingen användarstudie eller klasspilot har gjorts. Det som är observerat är märkt så.
+**Status:** genomgånget inför v6.7.0 2026-12-06 (personorna fortfarande antaganden; "Idag byggt för?" uppdaterad för D, H och J). Utkast 2026-11-08. **Personorna är antaganden**, byggda på det vi har byggt för (lektion 1 åk 7–9, lektion 2 åk 4–6, Samtidighetsjakten, quiz, introduktion) och på analyserna i [docs/granskningar/](../granskningar/README.md). Ingen användarstudie eller klasspilot har gjorts. Det som är observerat är märkt så.
 
 ## Användare
 
@@ -11,14 +11,14 @@ Huvudgruppen är "normala människor med ett intresse för historia"; skolan är
 | A | Historieintresserad person (ofta uppvuxen med strategispel) | **Huvudgrupp** | Ja: glob, Samtidigt, Fokus, Sök, Källor |
 | B | Historielärare | Sekundär: den som vill använda det | Ja: turer, lektionsläge, utskrift, lärarfält |
 | C | Elev 10–13 år (åk 4–6) | Sekundär (skolan, bonus) | Ja: lektion 2, Samtidighetsjakten (du-form) |
-| D | Elev 13–16 år (åk 7–9) | Sekundär (skolan, bonus) | Ja: lektion 1, quiz |
+| D | Elev 13–16 år (åk 7–9) | Sekundär (skolan, bonus) | Ja: lektion 1, quiz; sedan 2026-12 också lektionsturerna om Förintelsen, första världskriget och historiebruk 1911–1938 (alla tre länkade mot Lgr22 åk 7–9; ingen lärare eller elev har prövat dem) |
 | E | Gymnasieelev (16–19) och äldre | Sekundär: hela skoltiden ska täckas | Delvis: samma innehåll, ingen egen väg |
 | F | Nyfiken förstagångsbesökare | Sekundär, men ingången för alla | Ja: introduktion, Visste du?-kort |
 | G | Bidragsgivare och granskare (faktafel, förslag) | Sekundär | Ja: Rapportera faktafel, förslagsformulär |
-| H | Besökare med funktionsnedsättning | Tvärgående | Delvis: tangentbord, lugn rörelse, kontrast; ingen skärmläsarattest |
+| H | Besökare med funktionsnedsättning | Tvärgående | Delvis: tangentbord, lugn rörelse, kontrast; ingen skärmläsarattest; sedan 2026-12 uppläsning av faktarutan med webbläsarens röst (prototyp, bara där en röst för språket finns) |
 | I | Besökare vid fysisk glob | **Parkerad** (beslut 2026-11-08) | Arkitekturen tillåter det, men inget byggs för det nu |
 | K | Elev eller vuxen med svenska som andraspråk | **Framtid**, ingen prioritet nu (beslut 2026-11-08) | Delvis: fem språk finns, men ingen enklare svenska |
-| J | Barn i förskoleklass–åk 3 (med vuxen) | Sekundär: "något för alla" | Delvis: ingen egen väg; vuxna visar, barn utforskar själva (beslut 2026-11-08) |
+| J | Barn i förskoleklass–åk 3 (med vuxen) | Sekundär: "något för alla" | Delvis: ingen egen väg; vuxna visar, barn utforskar själva (beslut 2026-11-08). Ett resespel för 9–10 år är beslutat (2026-12-01, du-form) men inte byggt, och 9–10 år ligger i åk 3–4, mellan J och C |
 
 ### Persona-mall
 
@@ -124,8 +124,10 @@ Vem påverkas av, eller kan påverka, projektet. "Vad de bryr sig om" är det vi
 
 ## Att kontrollera vid uppdatering
 
-- [ ] Har en granskning eller användarkontakt gett en observation som ersätter ett antagande ovan? Skriv datum och källa.
+- [ ] Har en granskning eller användarkontakt gett en observation som ersätter ett antagande ovan? Skriv datum och källa. *Nej 2026-12-06 (se genomgången nedan).*
 - [ ] Finns det en användare eller intressent som inte står här (till exempel en förälder, ett bibliotek, ett museum)?
 - [x] Stämmer "idag byggt för?" med funktionerna i [03](03-anvandningsfall-och-funktioner.md)?
+
+**Genomgång inför v6.7.0 (2026-12-06):** läst mot `main` `61486ea`. **Inga observationer från riktiga användare** finns i repot, så personorna är fortfarande antaganden. Det som kallas utvärdering i repot sedan förra genomgången är agentarbete: landpiloten ([2026-11-28](../granskningar/utvardering-landspiloten-2026-11-28.md)) mättes mot `data/platser.json` och `data/events.json`, och lärarens bedömning kom från agenten `larare` som läste skärmbilder och texter utan att testa i webbläsare; releasegranskningarna 2026-11-28 och 2026-12-04 är experter som agenter med en lins. "Idag byggt för?" är uppdaterat för D och H (ovan) och J (resespelet). Ny intressent eller användare som tillkommit sedan 2026-11-09: ingen enligt repot; en ny relation att nämna är att **Codex och Copilot** nu tar fakta- och källkontrollsissues (beslut 2026-11-28) och att **Andreas agenter** får ta landskort (beslut 2026-11-28), vilket rör raden Agenter men inte användarna. Tabellen över intressenter är i övrigt inte omläst.
 
 **Genomgång inför v6.1.0 (2026-11-09):** läst mot `main` `c5935f5`. Inga nya observationer från riktiga användare, så personorna är fortfarande antaganden. "Idag byggt för?" för A och B stämmer fortfarande, men A får nu också tidsintervall, epoker och fliken Plats, och B kan välja en epok enligt läroplanen i intervallformuläret (UC18–UC20 i [03](03-anvandningsfall-och-funktioner.md)); tabellraderna är inte ändrade. Ingen ny användare eller intressent har tillkommit som jag känner till.

@@ -1,6 +1,32 @@
 # Lgr22, historia: kontrollista mot globens innehåll (åk 4–6 och 7–9)
 
-**Skapad:** 2026-11-27 (#1342, milstolpe 6.8.0). **Status:** utkast. Kontrollistan visar vad kursplanen i historia tar upp och vad globen, turerna, lektionerna, uppdragen och quizet har som svarar mot det i dag. Ingen kod, data eller text i appen är ändrad. Ingen lärare har granskat listan (ingen pilot, beslut 2026-11-07); bedömningarna är dokumentation av vad som finns i repot, inte ett utlåtande om undervisning.
+**Skapad:** 2026-11-27 (#1342, milstolpe 6.8.0). **Status:** utkast; **delvis inaktuellt sedan 2026-12-06** (se avsnittet "Uppdatering 2026-12-06": tabellerna är inte omräknade). Kontrollistan visar vad kursplanen i historia tar upp och vad globen, turerna, lektionerna, uppdragen och quizet har som svarar mot det i dag. Ingen kod, data eller text i appen är ändrad. Ingen lärare har granskat listan (ingen pilot, beslut 2026-11-07); bedömningarna är dokumentation av vad som finns i repot, inte ett utlåtande om undervisning.
+
+## Uppdatering 2026-12-06 (inför v6.7.0): tabellerna nedan är inte omräknade
+
+**Tabellerna, sammanfattningen och siffrorna längre ned gäller läget 2026-11-27 och är inaktuella på de punkter som listas här. Raderna är inte omräknade i den här genomgången** (det kräver en ny läsning av händelserna mot varje punkt); det som följer är en kontroll mot `main` `61486ea` av det som ändrats sedan listan skrevs. Kursplanen och nyheten om nya kursplaner (#843) har inte öppnats igen 2026-12-06, så raden "Källa och version" är oförändrad och inte omkontrollerad.
+
+| Vad | 2026-11-27 (listan) | 2026-12-06 (läst ur repot) |
+|---|---|---|
+| Händelser i `data/events.json` | 1 581 | 2 715 (`python3 tools/tackning.py`) |
+| Turer | sju, varav fem med lektion | tolv (`data/turer/index.json`), åtta med `lesson` |
+| Nya lektioner (alla med `curriculum` mot 7–9 B, "Imperialism och världskrig cirka 1850–1950") | – | `forintelsen` (20 steg, 45 min, tolkar källor och Förintelsen), `forsta-varldskriget` (14 steg, 30 min; fick lektionsfält, var tur utan lektion), `historiebruk-1911-1938` (7 steg, 30 min, historiebruk i perioden) |
+| Förintelsen som tema | – | temat `forintelsen` i `data/teman.json` (tema, inte lektion) och lektionsturen ovan |
+
+Sökningarna som låg bakom "inget hittat" upprepades 2026-12-06 i titlar och sammanfattningar (svenska) i `data/events.json`. De rader där något nytt hittades, med det som troligen ändrar bedömningen (ingen ändring gjord i tabellerna, bedömningen är en ny läsning som återstår):
+
+| Punkt | Då | Nu hittat | Troligt utfall (ej avgjort) |
+|---|---|---|---|
+| 4–6 B1 | Inget om Dackefejden eller Stockholms blodbad | `dackefejden`, `ronneby-blodbad` (ingen händelse om Stockholms blodbad hittades med sökordet "blodbad" annat än Ronneby) | Delvis stärkt |
+| 7–9 B2 | Ingen händelse om förföljelsen av judar; Turen `forsta-varldskriget` utan lektion | Förintelsetemat, lektionsturen om Förintelsen, lektion till första världskriget | Troligen **Täcks** |
+| 7–9 B4, 7–9 A6 | Lucka (historiebruk) | Lektionsturen `historiebruk-1911-1938` (för perioden 1850–1950, alltså B4; A6 gäller utan årtal och är inte prövad) | B4 troligen **Delvis eller Täcks**; A6 oklar |
+| 7–9 C1 | Inget om folkrörelser, nykterhet, välfärd, jämställdhet | `folkhemstalet-1928`, `forsta-jamstalldhetslagen-1980`, `folkomrostningen-om-rusdrycksforbud-1922` (sökordet "folkrörelse" ger fortfarande 0 träffar) | Troligen **Delvis** (som mest) |
+| 7–9 C3 | Inget om migration eller flykt 1900–nutid | `flyktingkonventionen-1951`, `sverige-skarper-invandringskontrollen-1938`, `evian-konferensen-1938`, `ms-st-louis-1939`, `ellis-island-oppnar-1892` | Troligen **Delvis** |
+| 7–9 A3 | Tre händelser om industrialiseringen | Samma tre träffar på "industrialis", "ångmaskin" och "fabrik" som förut för 1700–1900 | **Oförändrad lucka** |
+
+Commit-texterna för innehållsrundan "Skolan åk 7–9" (#2392, bland annat "femton källkontrollerade händelser om välfärd, kalla kriget, flykt och historiebruk" och "glasnost, flyktingkrisen 2015 och Daytonavtalet") visar att just 7–9 C-luckorna har fyllts på sedan listan skrevs; vilka id:n som hör till vilken punkt har inte räknats. Raderna för åk 4–6 (utom B1) har inte sökts om, så luckorna där är lika osäkra som förut.
+
+**Sammanfattningens siffror (5 täcks, 14 delvis, 11 luckor av 30) gäller 2026-11-27 och ska inte citeras.** Ingen lärare har sett listan (ingen pilot). Att räkna om den är ett eget arbete (förslag: en källläsning av en agent som öppnar `data/events.json` och turfilerna rad för rad, följd av `historiker`).
 
 ## Källa och version
 
@@ -104,4 +130,4 @@ Det här är fynd om repots täckning mot kursplanen. Vad som ska göras åt dem
 
 - [ ] Kursplanen öppnades 2026-11-27 (version 14); ny version eller beslut om nya kursplaner (#843) gör listan inaktuell.
 - [ ] Bedömningarna är gjorda av en agent mot rubriker i `data/events.json`; ingen lärare har granskat dem. De ersätts av observationer när en lärare har sett listan.
-- [ ] Ändras en tur, lektion, ett uppdrag eller quiz, eller läggs händelser till i luckorna: uppdatera raden och datumet överst.
+- [ ] Ändras en tur, lektion, ett uppdrag eller quiz, eller läggs händelser till i luckorna: uppdatera raden och datumet överst. *2026-12-06: ändringar har gjorts sedan listan skrevs (tre lektioner, 1 134 fler händelser, 2 715 mot 1 581) men raderna är inte uppdaterade; se avsnittet "Uppdatering 2026-12-06".*

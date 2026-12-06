@@ -1,6 +1,6 @@
 # 12. Integritets- och licensöversikt
 
-**Status:** utkast 2026-11-08 (#918). Det här är en **sammanställning av det som redan är beslutat och finns i repot**, så att en granskare ser det på ett ställe. Den är **inte juridiskt granskad**. DasKrokodil har bestämt att den ska läsas juridiskt en gång, av någon som kan reglerna för skolor, **innan sidan marknadsförs till lärare** (krav K-INT-07). Inget här är juridisk rådgivning.
+**Status:** genomgånget inför v6.7.0 2026-12-06 (ingen ny extern adress; nya datakällor och licenser noterade i listan längst ned men **avsnitt 3 är inte uppdaterat**, och den juridiska läsningen är fortfarande ogjord). Utkast 2026-11-08 (#918). Det här är en **sammanställning av det som redan är beslutat och finns i repot**, så att en granskare ser det på ett ställe. Den är **inte juridiskt granskad**. DasKrokodil har bestämt att den ska läsas juridiskt en gång, av någon som kan reglerna för skolor, **innan sidan marknadsförs till lärare** (krav K-INT-07). Inget här är juridisk rådgivning.
 
 ## 1. Vilka data lämnar besökarens webbläsare?
 
@@ -62,7 +62,15 @@ Förslag på vad granskningen bör svara på; ordningen är min:
 
 - [x] Har en ny extern adress eller tjänst tillkommit (kontrollera `index.html` och CSP i `_headers`)?
 - [x] Har förslagsformuläret slagits på i production? Uppdatera avsnitt 1.
-- [ ] Har en ny datakälla eller bildlicens tillkommit? Uppdatera avsnitt 3 och README:s licensavsnitt.
+- [ ] Har en ny datakälla eller bildlicens tillkommit? Uppdatera avsnitt 3 och README:s licensavsnitt. *Ja 2026-12-06 (se genomgången nedan); README:s licensavsnitt är uppdaterat av de som lade in dem, avsnitt 3 här är **inte** uppdaterat.*
 - [ ] Har den juridiska läsningen gjorts? Skriv datum, vem och utfall här.
+
+**Genomgång inför v6.7.0 (2026-12-06):** läst mot `main` `61486ea`.
+- **Externa adresser:** `_headers` och `functions/` är oförändrade sedan `cefd6f7`, och raderna som lagts till i `index.html`, `js/` och `css/` innehåller ingen `http`-adress. Nya filer hämtas från egen adress (till exempel `data/vatten.json`, `data/moments.json`, `data/rymd.json`, `data/nytt.json`, `images/lager/ortelius-1570.webp`).
+- **`localStorage`:** en ny nyckel i koden, `hg-empire-area-hint` (engångshjälpen för klickbara rikesytor, #2574); inget skickas därifrån. Nycklarna i avsnitt 1 är inte omräknade, och `hg-humor` finns inte (humorläget är inte byggt).
+- **Uppläsning (#2661):** sidan använder webbläsarens inbyggda talsyntes och ingen egen tjänst. Vart texten tar vägen när webbläsarens röst läser upp beror på rösten, som sidan inte styr; det har inte undersökts här och bör läggas som fråga 5 till den juridiska läsningen.
+- **Förslagsformuläret:** `docs/feedback.md` säger fortfarande avstängt i production; inte kontrollerat mot Cloudflare.
+- **Nya datakällor och licenser sedan 2026-11-27 enligt README och beslut (avsnitt 3 ovan är inte uppdaterat):** Ortelius världskarta 1570 (public domain enligt Commons och Library of Congress; den inpassade bilden är en härledd bild under CC BY 4.0, #2694), månkartan LROC WAC (USGS, public domain, `images/rymd/`), sjöar och floder ur Natural Earth 1:10m (`data/vatten.json`, public domain), landskapens gränser ur Lantmäteriets distriktsindelning (#1847; licensen är inte kontrollerad här), GeoNames (CC BY 4.0, står bara i README per land och saknas i `THIRD-PARTY-NOTICES.md` enligt geografens fynd #2782), UNESCO:s världsarvssida om Meteora (CC BY-SA 3.0 IGO, bara länkad faktakälla), USHMM:s Holocaust Encyclopedia (märkt "begränsad användning", bara länkad), World History Encyclopedia (CC BY-NC-SA, bara länkad), och enligt beslut 2026-12-01 får enskilda ljudfiler vara CC BY-SA (inga är inlagda som jag sett). `data/licenses.json` har vuxit med cirka 3 100 rader sedan `cefd6f7`.
+- **Juridiska läsningen (K-INT-07):** inte gjord, bockas inte av.
 
 **Genomgång inför v6.1.0 (2026-11-09):** läst. `_headers` är oförändrad sedan v6.0.0, och `index.html` har inga nya externa adresser (bara samma Google Fonts, Ko-fi och GitHub-länkar som förut). 6.1.0 hämtar bara nya filer från egen adress (`data/perioder.json`, `data/teman.json`). Formuläret är inte påslaget i production. Inga nya datakällor eller bildlicenser har lagts in som jag har sett. Jag har inte jämfört `localStorage`-nycklarna mot förra releasen. **Den juridiska läsningen (K-INT-07) är inte gjord** och bockas inte av.

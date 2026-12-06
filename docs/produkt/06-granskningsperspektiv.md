@@ -1,6 +1,6 @@
 # 06. Granskningsperspektiv
 
-**Status:** utkast 2026-11-08; "Vad linsen har sagt hittills" för lins 1, 3 och 15 uppdaterad för förhistorien 2026-11-27 (#1108). Det här dokumentet svarar på frågan "vad skulle en erfaren person med X-blick säga om sidan?". Varje **lins** är en uppsättning frågor och ett kontrollstöd som en granskare (människa eller agent) tar på sig. Vad linserna "brukar säga" är **hypoteser** härledda ur befintliga analyser; de är inte yttranden från riktiga personer och ersätter inte en användarstudie eller en riktig lärare.
+**Status:** genomgånget inför v6.7.0 2026-12-06 mot `main` `61486ea`: raderna "Vad linsen har sagt hittills" för lins 1, 2, 3, 7, 8, 13, 14 och 15 kompletterade ur granskningsrapporterna 2026-11-28 och 2026-12-04 (inga nya granskningar är gjorda i den här genomgången; fynd efter 2026-12-04 är inte med). Utkast 2026-11-08; "Vad linsen har sagt hittills" för lins 1, 3 och 15 uppdaterad för förhistorien 2026-11-27 (#1108). Det här dokumentet svarar på frågan "vad skulle en erfaren person med X-blick säga om sidan?". Varje **lins** är en uppsättning frågor och ett kontrollstöd som en granskare (människa eller agent) tar på sig. Vad linserna "brukar säga" är **hypoteser** härledda ur befintliga analyser; de är inte yttranden från riktiga personer och ersätter inte en användarstudie eller en riktig lärare.
 
 ## Så används linserna
 
@@ -59,7 +59,7 @@ Linserna 9 (barn F–3) och 10 (spelaren) har inga egna kolumner än. Använd 10
 
 **Bevis att samla in:** skärmbilder (2× upplösning) i 1400×900 och 400×800, konsolloggar, tidtagning på första handlingen, lista över krockar och täckta kontroller.
 
-**Vad linsen har sagt hittills:** 2026-11-21 (granskningen före 6.5.0): skarvens år stod som både 3000 och 3001 f.Kr. (#2152) och förhistoriska spann visades med falsk exakthet (#2155); rättade eller öppna enligt releaserapporten. Reglagets bredd för förhistorien på 400 px (cirka 37 px före delningen i två reglage) och tomma lager efter reglagebyte har fått rader i [05](05-ux-oversikt.md). 2026-11-06: mobilkortet täcker tidslinjen; sökningen öppnas med ett förvalt filter (helhetsanalys). 2026-11-08: tyst laddningsreserv, faktaruta bakom lektionskort (blind-spots, PR #871). 2026-11-08 (granskningen inför 6.1.0, `docs/granskningar/2026-11-08-release-6-1-0-granskning.md`): intervallformulärets knappar låg utanför skärmen på datorn, och Samtidigt-märket och intervallraden visade olika antal (rättade i #985); efter ett epokval syns inte vilken epok som valdes, och intervallet erbjuds där det inte går att välja (öppna förslag i granskningen). 2026-11-09: ett tomt tema gav en tom flik Teman, som nu är dold tills det finns ett tema (#987). 2026-11-09 (#992): knappraden täckte årtalets förklaringsrad i 820×1180. Årtalsblocket ligger nu under knapparnas uppmätta höjd i surfplattebredd. Automatiska geometri- och bildprov finns för 768×1024, 820×1180 och 1024×768; mått och placeringar i 1400×900 och 400×800 jämfördes före och efter utan ändring. Ingen observation på verklig iPad är gjord.
+**Vad linsen har sagt hittills:** 2026-11-21 (granskningen före 6.5.0): skarvens år stod som både 3000 och 3001 f.Kr. (#2152) och förhistoriska spann visades med falsk exakthet (#2155); rättade eller öppna enligt releaserapporten. Reglagets bredd för förhistorien på 400 px (cirka 37 px före delningen i två reglage) och tomma lager efter reglagebyte har fått rader i [05](05-ux-oversikt.md). 2026-11-06: mobilkortet täcker tidslinjen; sökningen öppnas med ett förvalt filter (helhetsanalys). 2026-11-08: tyst laddningsreserv, faktaruta bakom lektionskort (blind-spots, PR #871). 2026-11-08 (granskningen inför 6.1.0, `docs/granskningar/2026-11-08-release-6-1-0-granskning.md`): intervallformulärets knappar låg utanför skärmen på datorn, och Samtidigt-märket och intervallraden visade olika antal (rättade i #985); efter ett epokval syns inte vilken epok som valdes, och intervallet erbjuds där det inte går att välja (öppna förslag i granskningen). 2026-11-09: ett tomt tema gav en tom flik Teman, som nu är dold tills det finns ett tema (#987). 2026-11-09 (#992): knappraden täckte årtalets förklaringsrad i 820×1180. Årtalsblocket ligger nu under knapparnas uppmätta höjd i surfplattebredd. Automatiska geometri- och bildprov finns för 768×1024, 820×1180 och 1024×768; mått och placeringar i 1400×900 och 400×800 jämfördes före och efter utan ändring. Ingen observation på verklig iPad är gjord. 2026-12-04 (`ux-tillganglighet`, [rapporten](../ux-review/2026-12-04-release-6-6-5.md)): 0 konsolfel och ingen horisontell scroll i 1280×800, 400×800 och liggande 800×400; tre Fel (Sverige ramas fel i platsens karta på dator, uppdragsrutan täcks i liggande, Platt karta 800×120 px i liggande) som commit `68eef27b` säger är rättade; 13 förbättringar, bland annat 12 px och 44 px, Försök igen vid platsfel, raden som förklarar vad talet på Samtidigt räknar och att "Spela ögonblick" skjuter ner texten i mobil (se [05](05-ux-oversikt.md#känd-ux-skuld)). Rapporten säger själv att riktig skärmläsare, Firefox och Safari inte provades.
 
 ---
 
@@ -85,7 +85,7 @@ Linserna 9 (barn F–3) och 10 (spelaren) har inga egna kolumner än. Använd 10
 
 **Bevis att samla in:** kodstycken med rad, CI-körning på samma commit, mått (laddningstid, minne), beslutsfil som motiverar eller saknas.
 
-**Vad linsen har sagt hittills:** 2026-11-08 (komplett analys): ingen ramverks- eller bundlerändring; prioritera tillståndskontrakt och övergångsprov före omstrukturering; Firefox och WebKit röda i releasekörningen; dokumentationsdubblett i `arkitektur.md`.
+**Vad linsen har sagt hittills:** 2026-11-08 (komplett analys): ingen ramverks- eller bundlerändring; prioritera tillståndskontrakt och övergångsprov före omstrukturering; Firefox och WebKit röda i releasekörningen; dokumentationsdubblett i `arkitektur.md`. 2026-12-01: arkitektgranskningen i PR 2636 (humorläge) och 2637 (resespel) styrde besluten: humor som personlig inställning i `localStorage` utan ändring av `STATE_VERSION`, ingen sjätte post i `MODES` för resespelet ([humorläge](../beslut/2026-12-01-humorlage-2622.md), [resespel](../beslut/2026-12-01-resespel-9-10-ar-2624.md)); ingen av dem är byggd 2026-12-06. Mätpunkt för R2 i [04](04-arkitekturoversikt.md): `panel.js`, `style.css` och `main.js` fortsätter att växa.
 
 ---
 
@@ -113,7 +113,7 @@ Linserna 9 (barn F–3) och 10 (spelaren) har inga egna kolumner än. Använd 10
 
 **Bevis att samla in:** gå lektionen som lärare från länk till utskrivet blad; läs lärarbladet som om det vore det enda underlaget; kontrollera mot kursplanens centrala innehåll (från Skolverkets öppna text, inte ur minnet).
 
-**Vad linsen har sagt hittills:** ingen riktig lärare har granskat (ingen pilot, beslut 2026-11-07). Granskningen före v6.5.0 (2026-11-21, `docs/granskningar/release-2026-11-21.md`) gick igenom reglagen, korten, turerna och lektionerna ur lärarens synvinkel och kontrollerade Lgr22-kopplingarna mot Skolverkets öppna kursplan: de fem perioderna stämmer. Kvar: uppdraget syns inte på bladen (#1710), "Strax före eller efter" i förhistorien (#2158; `larare` varnar för att "strax" kan läsas som samtidigt när fönstret är tusentals år) och luckor för åk 7–9 efter 1900 (#2159). Frågan om lika breda reglage ger en felaktig tidsbild väntar på utvärderingen #1961. Det är det **största antagandet** i skolspåret. Tills dess: blind-spots-runda för lektionsläget (2026-11-08) har hittat att lärarens väg från länk till blad är bräcklig.
+**Vad linsen har sagt hittills:** ingen riktig lärare har granskat (ingen pilot, beslut 2026-11-07). Granskningen före v6.5.0 (2026-11-21, `docs/granskningar/release-2026-11-21.md`) gick igenom reglagen, korten, turerna och lektionerna ur lärarens synvinkel och kontrollerade Lgr22-kopplingarna mot Skolverkets öppna kursplan: de fem perioderna stämmer. Kvar: uppdraget syns inte på bladen (#1710), "Strax före eller efter" i förhistorien (#2158; `larare` varnar för att "strax" kan läsas som samtidigt när fönstret är tusentals år) och luckor för åk 7–9 efter 1900 (#2159). Frågan om lika breda reglage ger en felaktig tidsbild väntar på utvärderingen #1961. Det är det **största antagandet** i skolspåret. Tills dess: blind-spots-runda för lektionsläget (2026-11-08) har hittat att lärarens väg från länk till blad är bräcklig. 2026-11-28 och 2026-12-04 (`larare`, [release-2026-11-28](../granskningar/release-6-6-2-2026-11-28.md) och [release-2026-12-04](../granskningar/release-6-6-5-2026-12-04.md)): Förintelsetemat är sakligt i tonen men saknade tur, begreppsruta och lärarfält, och en lärare hade ingen väg från länk till blad; rapporten ville inte kalla det klart för åk 7–9 som lektion. Sedan dess har en lektionstur om Förintelsen byggts (commit `13302a96`, "Lektionstur om Förintelsen för åk 7–9"), liksom lektionsfält till första världskriget och en tur om historiebruk; om lärarens invändningar om begrepp, "ras" i Nürnberglagarna och sekundärkällor därmed är åtgärdade har inte prövats här. Fortfarande **ingen riktig lärare**.
 
 ---
 
@@ -203,7 +203,7 @@ Linserna 9 (barn F–3) och 10 (spelaren) har inga egna kolumner än. Använd 10
 
 **Bevis att samla in:** automatiska kontroller (axe) kompletterade med manuell tangentbordsgenomgång; skärmläsare (NVDA, VoiceOver); kontrastmätning.
 
-**Vad linsen har sagt hittills:** 2026-11-08: ingen skärmläsarattest, och rimliga delar saknar bevis ("Skärmläsarbeteende kan inte bevisas med enbart DOM och ARIA"). 2026-11-08 (granskningen inför 6.1.0): epokknapparna lästes med dubbla årtal, rubrikerna var inte rubriker, intervallet lästes inte upp och platsfältet hade fel namn; samlat i #977 och väntar till nästa release. Fortfarande ingen riktig skärmläsare.
+**Vad linsen har sagt hittills:** 2026-11-08: ingen skärmläsarattest, och rimliga delar saknar bevis ("Skärmläsarbeteende kan inte bevisas med enbart DOM och ARIA"). 2026-11-08 (granskningen inför 6.1.0): epokknapparna lästes med dubbla årtal, rubrikerna var inte rubriker, intervallet lästes inte upp och platsfältet hade fel namn; samlat i #977 och väntar till nästa release. Fortfarande ingen riktig skärmläsare. 2026-12-04 (`ux-tillganglighet`): uppläsningsknappen gav dubbel signal i skärmläsare (etikett och `aria-pressed`) och uppläst text hade en dubbelpunkt; träffytor på 24–30 px i Hjälp, landkortet och faktarutan; commit-texterna för #2781 säger att uppläsning, 12 px och 44 px rättats. **Fortfarande ingen riktig skärmläsare**, och talsyntesen provades bara stubbad.
 
 ---
 
@@ -226,7 +226,7 @@ Linserna 9 (barn F–3) och 10 (spelaren) har inga egna kolumner än. Använd 10
 
 **Bevis att samla in:** stickprov mot öppnade källsidor; jämför översatta texters siffror med svenskan; täckningsmått.
 
-**Vad linsen har sagt hittills:** källpolicy och granskningsnivåer är dokumenterade och i bruk; en tysk betydelseändring hittades i språkgranskningen inför release (2026-11-08). 2026-11-08 (granskningen inför 6.1.0): epokernas årtal stämmer med Skolverket, Historiska museet, Wikipedia och Wikidata (stickprov, 14 texter); "Industrialiseringen" var den brittiska revolutionen och döptes om (#978, #986).
+**Vad linsen har sagt hittills:** källpolicy och granskningsnivåer är dokumenterade och i bruk; en tysk betydelseändring hittades i språkgranskningen inför release (2026-11-08). 2026-11-08 (granskningen inför 6.1.0): epokernas årtal stämmer med Skolverket, Historiska museet, Wikipedia och Wikidata (stickprov, 14 texter); "Industrialiseringen" var den brittiska revolutionen och döptes om (#978, #986). 2026-11-28 och 2026-12-04 (stickprov med öppnade källor): 2026-11-28 låg `historiker` B över tröskeln för teman (1,2 fel per tio) och för Codex-pull requests (1,9), under den för länder (0,2); 2026-12-04 låg `historiker` A (67 uppgifter i 20 länder och landskap, 0,3) och B (99 uppgifter, 0,1) under tröskeln. Tröskeln är fler än ett fel per tio uppgifter (beslut 2026-11-28). Fel som hittats ligger samlade i #2779.
 
 ---
 
@@ -328,7 +328,7 @@ Linserna 9 (barn F–3) och 10 (spelaren) har inga egna kolumner än. Använd 10
 
 **Bevis att samla in:** källa med adress (Natural Earth, Cliopatria, Wikidata, GeoNames), koordinat mot karta, täckningsmått.
 
-**Vad linsen har sagt hittills:** inget; linsen är ny (2026-11-10).
+**Vad linsen har sagt hittills:** inget; linsen är ny (2026-11-10). 2026-11-28 och 2026-12-04 (`geograf`): 28 landskort och 43 koordinater (36 av 37 inom 1 km), sedan 129 koordinater mot Wikidata och 17 landkort: inga Fel, 0 koordinater över 10 km eller i fel världsdel. Fynd som blev issue #2782: Madeira i `region()`, Kosovo saknas som etikett i grannländernas ortnamn, "People's Republic of China" i etiketter, GeoNames saknas i `THIRD-PARTY-NOTICES.md`. (Kopplat till lins 13; raden gällde förut "inget".)
 
 ---
 
@@ -348,7 +348,7 @@ Linserna 9 (barn F–3) och 10 (spelaren) har inga egna kolumner än. Använd 10
 
 **Bevis att samla in:** originaltext mot översättning, ordlistans regel, skärmbild där texten får plats eller inte.
 
-**Vad linsen har sagt hittills:** inget; linsen är ny (2026-11-10). Tidigare språkgranskning gjordes som AI-korsgranskning mellan agenterna (data/ui/sprak.json); en tysk betydelseändring hittades inför release 2026-11-08.
+**Vad linsen har sagt hittills:** inget; linsen är ny (2026-11-10). Tidigare språkgranskning gjordes som AI-korsgranskning mellan agenterna (data/ui/sprak.json); en tysk betydelseändring hittades inför release 2026-11-08. 2026-11-28 och 2026-12-04 (`sprak-en/de/es/fr`): inga blockerare i något språk; 2026-12-04 rättades "BCE" till "BC" i 15 engelska händelser och ett tillägg som svenskan inte hade i fyra språk (`transkontinentala-jarnvagen-1869`); övriga översättningsfel samlade i #2780, och commit `61486ea` (#2957) rättade dem efter översättningspasset. Oöversatta texter 2026-12-04: en 0, de 3 907, es 5 080, fr 5 628 (inte ökat sedan 6.6.2).
 
 ---
 
@@ -369,7 +369,7 @@ Linserna 9 (barn F–3) och 10 (spelaren) har inga egna kolumner än. Använd 10
 
 **Bevis att samla in:** källtabell per art (spann, referens, oenighet), täckningsmått per världsdel, källsidor öppnade med datum.
 
-**Vad linsen har sagt hittills:** linsen är ny (2026-11-10); alla nio agenter i planeringen av version 7 efterlyste rollen (`docs/granskningar/2026-11-10-planering-version-7.md`). 2026-11-12: artlista och källtabell granskades av `historiker` och `forhistoriker` (`docs/granskningar/2026-11-12-manniskoarter-kalltabell.md`, beslut #1093). Granskningen före 6.5.0 (2026-11-21): förhistorien omgång 2 och 3 och spridningen kontrollerades; `1950 − BP` räknades om för hand för 19 nya händelser; kvar att besluta är att `docs/datamodell.md` och `about` i `data/spridning.json` fortfarande säger `2001 − 1000·X` (#2158) och att Amerika (21 händelser) och Afrika (32) är glesa. Granskningen 2026-11-26 (`docs/granskningar/release-2026-11-26.md`): spann från radiokolår visas fortfarande med falsk exakthet (Ksudach, Batur; avrundningen i #2155 är rätt i sak) och Gabarnmungs minsta ålder är angiven som exakt år (jfr #2137).
+**Vad linsen har sagt hittills:** linsen är ny (2026-11-10); alla nio agenter i planeringen av version 7 efterlyste rollen (`docs/granskningar/2026-11-10-planering-version-7.md`). 2026-11-12: artlista och källtabell granskades av `historiker` och `forhistoriker` (`docs/granskningar/2026-11-12-manniskoarter-kalltabell.md`, beslut #1093). Granskningen före 6.5.0 (2026-11-21): förhistorien omgång 2 och 3 och spridningen kontrollerades; `1950 − BP` räknades om för hand för 19 nya händelser; kvar att besluta är att `docs/datamodell.md` och `about` i `data/spridning.json` fortfarande säger `2001 − 1000·X` (#2158) och att Amerika (21 händelser) och Afrika (32) är glesa. Granskningen 2026-11-26 (`docs/granskningar/release-2026-11-26.md`): spann från radiokolår visas fortfarande med falsk exakthet (Ksudach, Batur; avrundningen i #2155 är rätt i sak) och Gabarnmungs minsta ålder är angiven som exakt år (jfr #2137). 2026-11-28 (`forhistoriker`, 29 uppgifter, 0,7 fel per tio) och 2026-12-04 (31 uppgifter i omgång 3 och 4, Simmarnas grotta och BP-korrigeringar, **1,3 per tio, över tröskeln**; två av fyra Fel är triviala årsavvikelser, utan dem 0,6). Felen är dateringsfel, inte påhitt: Chengtoushans slutår bygger på ett okalibrerat kol-14-värde räknat som kalenderår, Jeitun har ett spann som ingen källa bär, Porc-Epic är halvrättat (−48049 mot −48050) och Krounovkas slutår matchar ingen källa. BP-frågan (#2158) har fått beslut 2026-12-03: 1950 är nollpunkt för nya uppgifter, äldre poster lämnas, och `docs/datamodell.md` och `about` i `data/spridning.json` beskriver nu det som gäller.
 
 ---
 
@@ -379,7 +379,7 @@ Förälder eller hemmapedagog · bibliotekarie eller museipedagog · lärare i a
 
 ## Att kontrollera vid uppdatering
 
-- [ ] Har en granskning kört en lins? Skriv in fyndet och datum under "Vad linsen har sagt hittills".
+- [x] Har en granskning kört en lins? Skriv in fyndet och datum under "Vad linsen har sagt hittills". *2026-12-06: ja, åtta linser kompletterade ur rapporterna 2026-11-28 och 2026-12-04 (se statusraden).*
 - [ ] Har en hypotes bekräftats eller motsagts av en riktig observation (lärare, elev, besökare)? Skriv datum och källa och ändra ordet "hypotes".
 - [ ] Saknas en lins som skulle ha hittat något vi nyligen missat? Lägg till den.
 - [ ] Stämmer frågorna med funktionerna i [03](03-anvandningsfall-och-funktioner.md) och flödena i [05](05-ux-oversikt.md)?

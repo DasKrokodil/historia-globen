@@ -1,6 +1,6 @@
 # 01. Vision och mål
 
-**Status:** 2026-11-08. Inriktningen nedan kommer från DasKrokodil själv (beslut [2026-11-08-produktinriktning.md](../beslut/2026-11-08-produktinriktning.md)). Målen M1–M9 och prioritetsordningen är min tolkning av hens beskrivning och **bekräftades av DasKrokodil 2026-11-08**.
+**Status:** genomgånget inför v6.7.0 2026-12-06 (inga ändringar i målen; se listan längst ned). 2026-11-08. Inriktningen nedan kommer från DasKrokodil själv (beslut [2026-11-08-produktinriktning.md](../beslut/2026-11-08-produktinriktning.md)). Målen M1–M9 och prioritetsordningen är min tolkning av hens beskrivning och **bekräftades av DasKrokodil 2026-11-08**.
 
 ## Varför projektet finns
 
@@ -113,6 +113,8 @@ Svar från DasKrokodil på de öppna frågorna i första utkastet:
 
 - [x] Stämmer målen och avgränsningarna fortfarande? Har en ny idé, målgrupp eller ett nytt mål tillkommit?
 - [x] Har ett beslut ändrat något? Skriv det i `docs/beslut/` först.
-- [ ] Har något "antagande" bekräftats eller motsagts?
+- [ ] Har något "antagande" bekräftats eller motsagts? *Nej enligt det som finns i repot 2026-12-06; inga observationer från riktiga användare.*
+
+**Genomgång inför v6.7.0 (2026-12-06):** läst mot `main` `61486ea` och `docs/beslut/` 2026-11-27–2026-12-05. Målen M1–M9, avgränsningarna och principerna står kvar oförändrade, och inget beslut i den perioden ändrar ett mål eller en avgränsning (ändra dem gör bara DasKrokodil, alltid med ett beslut). Tre saker att hålla ögonen på, inget av dem ändrat här: (1) **M2 och "ingen fakta ur minnet":** beslutet 2026-12-01 tillåter utkast ur minnet, men bara i `data/utkast/minne/` och bara tills de jämförts med källan, så M2:s tecken "ingen fakta ur minnet" gäller fortfarande det som visas; [09](09-kravspecifikation.md) K-INN-02 är skärpt i text. (2) **Humorläget** (beslutat 2026-12-01, inte byggt) blir första innehållet som inte är källkontrollerad text; beslutet märker det som satir och spärrar det i lektion och Samtidighetsjakten, men om M2:s tecken "alla synliga uppgifter har källa" ska skrivas om när det byggs är ett val för DasKrokodil, inte gjort här. (3) **M9** har fått mer att visa sig i: lektionsturer och tur om historiebruk (se [03](03-anvandningsfall-och-funktioner.md)); om de lär ut källkritik till elever är obelagt. Inget "antagande" har bekräftats eller motsagts av en riktig användare sedan 2026-11-09 (ingen observation finns i repot). Öppna frågor (#926, #927): status på GitHub har inte kontrollerats.
 
 **Genomgång inför v6.1.0 (2026-11-09):** läst mot `main` `c5935f5`. Målen, avgränsningarna och principerna står kvar oförändrade; 6.1.0 (tidsintervall, plats, epoker) och temamotorn ändrar inget mål och ingen avgränsning, och inget nytt beslut har tagits som berör dem. Inget "antagande" har bekräftats eller motsagts av en riktig användare. Öppna frågor (#926, #927) är oförändrade i det här dokumentet; jag har inte kontrollerat deras aktuella status på GitHub.
