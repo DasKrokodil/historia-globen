@@ -288,6 +288,10 @@ async function waitDiag(pg, label, sink, selector, timeout) {
 async function newTestContext(browser, opts) {
   const c = await browser.newContext(opts);
   await c.addInitScript(textifyConsoleErrors);
+  // Webbläsarens buffert för resursmätning rymmer som standard 250 poster. Sidan hämtar nu fler filer än så innan en bildlagerskiva
+  // laddas, och då saknas skivan i performance.getEntriesByType('resource') fast den laddats (istidens kust, Ortelius 1570, människans
+  // spridning). Bufferten görs stor nog, så att kontrollerna kan kräva att bilden verkligen hämtades, lika strängt som förut.
+  await c.addInitScript(() => { try { performance.setResourceTimingBufferSize(5000); } catch { /* äldre motor */ } });
   // Visste du?-kortet startar litet för en ny besökare (#1867). De flesta kontroller prövar kortets innehåll och börjar därför som en
   // besökare som har öppnat det (hg-ff-min = 0, ett eget val som sparas). Ett eget val som redan finns rörs inte. Kontrollerna som prövar
   // startläget tar bort valet på sin egen sida (fp.addInitScript med removeItem), och körs då som en ny besökare.
@@ -9248,7 +9252,7 @@ async function run(browser, vp) {
       { key: 'empire:romarriket', title: /Rom/, facts: true, card: '#detail h3' },
       { key: 'religion:kristendom', title: /Kristendom/, facts: true, card: '#detail h3' },
       { key: 'route:zheng-he-resa-1', title: /Zheng He/, facts: false, card: null },
-      { key: 'theme:teknik', title: /Teknik/, facts: true, card: '#detail [data-end-theme]', selection: true, notes: 1, lead: false },
+      { key: 'theme:teknik', title: /Teknik/, facts: true, card: '#detail .story-label', selection: true, notes: 1, lead: false }, // temakortet har ingen egen utgång sedan #2911
       { key: 'place:gronland', title: /Grönland/, facts: true, card: '#detail [data-end-theme]', selection: true, notes: 2, lead: true },
     ];
     try {
@@ -18255,6 +18259,11 @@ async function run(browser, vp) {
     await mpAw.goto(`${BASE}?manen=${name}#${hash}`);
     await mp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
     const open = async id => {
+      // Ett öppet kort gömmer Samtidigt-panelen på dator (UX-granskningen 2026-12-04, förbättring 6): stäng kortet med Escape innan nästa händelse väljs ur listan
+      if (!(await mp.isHidden('#detail'))) {
+        await mp.keyboard.press('Escape');
+        await mp.waitForFunction(() => document.getElementById('detail').hidden, null, { timeout: T.step });
+      }
       if (await mp.isHidden('#panel')) await mp.click('#btn-panel');
       await (await panelEvent(mp, { id })).click({ timeout: T.step });
       await mp.waitForFunction(i => !document.getElementById('detail').hidden && document.getElementById('detail').dataset.eventId === i, id, { timeout: T.step });
