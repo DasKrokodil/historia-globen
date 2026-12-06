@@ -212,3 +212,20 @@ test('eventRegion använder samma indelning för båda koordinatformerna (#1114)
   assert.equal(eventRegion({ location: { type: 'Polygon', coordinates: [] } }), null);
   assert.equal(eventRegion({ _lat: NaN, _lon: 10 }), null);
 });
+
+// Aleuterna och Pribiloföarna är Amerika, Tjuktjerhalvön och Wrangelön Asien (#2898). Händelsernas egna koordinater.
+test('Aleuterna och Pribiloföarna räknas till Amerika, Wrangelön till Asien (#2898)', () => {
+  for (const [id, want] of [['boplatsen-pa-anangula', 'Amerika'], ['sista-mammutarna-pa-saint-paul', 'Amerika'], ['mammutar-wrangel', 'Asien']]) {
+    const e = events.find(x => x.id === id);
+    assert.ok(e?.location?.type === 'Point', `${id}: behöver en punkt`);
+    const [lon, lat] = e.location.coordinates;
+    assert.equal(region(lat, lon), want, id);
+  }
+});
+
+// Syntetiska punkter (inga ortskoordinater): Tjuktjerhalvön väster om datumlinjen, Sankt Lawrence-ön strax söder om gränsen.
+test('Tjuktjerhalvön är Asien och Sankt Lawrence-ön Amerika (#2898)', () => {
+  assert.equal(region(66, -170), 'Asien');
+  assert.equal(region(64.5, -173), 'Asien');
+  assert.equal(region(63.5, -170.5), 'Amerika');
+});

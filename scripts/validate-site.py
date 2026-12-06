@@ -930,7 +930,7 @@ def region_of(lat, lon):
                 edge = x + (lat - a) / (b - a) * (y - x)
                 break
         return lon >= edge
-    if lat > 50 and (lon < -168 or lon > 160): return 'Asien'
+    if (lat > 50 and lon > 160) or (lat >= 64 and lon < -168): return 'Asien'  # som js/model.js (#2898)
     if lon < -125 and lat < 35: return 'Oceanien'
     if lon < -105 and lat < -10: return 'Oceanien'
     if -32 <= lon < -20:  # Azorerna och Kap Verde (#1334)
