@@ -75,7 +75,7 @@ def north_of_caucasus(lat, lon):
 
 def region(lat, lon):
     """Samma grova världsindelning som js/model.js:region()."""
-    if lat > 50 and (lon < -168 or lon > 160):
+    if (lat > 50 and lon > 160) or (lat >= 64 and lon < -168):  # som js/model.js (#2898)
         return 'Asien'
     if lon < -125 and lat < 35:
         return 'Oceanien'
