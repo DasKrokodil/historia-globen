@@ -4,7 +4,7 @@
 
 ## Beslut
 
-Flytta tio kontroller (cirka 6 minuters testtid) från jobbet `mobil` till ett nytt jobb, `mobil4`, så att Chromium körs i femton jobb i stället för fjorton. Ändringen görs bara i `tests/jobb.json` (`utan` i `mobil` och en ny post). Kontroller, kontrollnamn och tidsgränser (25 minuter i Chromium, 45 i Firefox och WebKit) är oförändrade. Ingen kontroll tas bort eller hoppas över: `node scripts/kontrolltackning.mjs` ger OK, varje kontroll i exakt ett jobb per bredd.
+Flytta 24 kontroller (cirka 10 minuters testtid) i två steg från jobbet `mobil` till ett nytt jobb, `mobil4`, så att Chromium körs i femton jobb i stället för fjorton. Ändringen görs bara i `tests/jobb.json` (`utan` i `mobil` och en ny post). Kontroller, kontrollnamn och tidsgränser (25 minuter i Chromium, 45 i Firefox och WebKit) är oförändrade. Ingen kontroll tas bort eller hoppas över: `node scripts/kontrolltackning.mjs` ger OK, varje kontroll i exakt ett jobb per bredd.
 
 ## Varför
 
@@ -26,6 +26,10 @@ Flytta tio kontroller (cirka 6 minuters testtid) från jobbet `mobil` till ett n
 | Öland öppnar platsens karta … | 26 |
 
 Summa 360 s. Beräknat teststeg efter flytten: cirka 15 minuter i `mobil` och cirka 6 i `mobil4`. Det är beräknat, och första CI-körningen efter ihopslagningen avgör.
+
+## Andra steget (samma dag)
+
+Den första flytten (tio kontroller) räckte inte: i körning 47666635528 tog `mobil` ändå 23 minuter (teststeg 19,6 minuter, 181 kontroller) på en långsammare körare, två minuter från gränsen, medan `mobil4` tog 7 minuter. Ytterligare 14 kontroller flyttades till `mobil4` (de som tog 16–29 s var i den körningen, cirka 4,6 minuter): lektionens sista steg (#1861), Samtidigt-fliken och kortet (#1713, uppföljning), Samtidigt-kortet (#1311), växlaren (#1959), raden under årtalet (#1134), liggande telefon (#2272), plats- och temakort (#1713, punkt 4), årshopp, ögonblick (#2605), bildlösa händelser, Ortelius 1570 (#2694), pekskärm (#2272), läraren når elev- och lärarbladen (#885) och växlarens Tillbaka-rad (#1959, #997). Beräknat teststeg efter det: cirka 15 minuter i `mobil` och cirka 10 i `mobil4` på en långsam körare. Kontrolltäckningen är OK efter båda stegen.
 
 ## Berör
 
