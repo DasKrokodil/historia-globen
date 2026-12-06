@@ -1401,6 +1401,28 @@ async function run(browser, vp) {
     return 'syns första gången, försvinner efter klicket i tidslinjen, kommer inte tillbaka';
   });
 
+  // #2491: i en liggande telefon (800 × 360) lades tipset "Dra här för att byta år" halvt bakom en öppen meny. Det döljs nu medan en meny är öppen
+  // och kommer tillbaka när menyn stängs (tipset är engångs och stängs inte av att menyn öppnas).
+  await check('engångstipset döljs medan Sök och följ är öppen och syns igen när menyn stängs (#2491)', async () => {
+    const fresh = await context.newPage();
+    try {
+      await fresh.setViewportSize({ width: 800, height: 360 });
+      await fresh.goto(BASE);
+      await fresh.evaluate(() => { try { localStorage.removeItem('hg-year-tip'); } catch { /* */ } });
+      await fresh.reload();
+      await fresh.waitForSelector('#year-tip', { state: 'visible', timeout: T.step });
+      // I smal skärm ligger Sök och följ bakom Meny (#more-toggle); knappen som syns öppnar en meny, och tipset ska döljas av vilken meny som helst
+      const opener = await fresh.isVisible('#btn-focus') ? '#btn-focus' : '#more-toggle', menu = opener === '#btn-focus' ? '#focus-menu' : '#more-menu';
+      await fresh.locator(opener).click({ timeout: T.step });
+      await fresh.waitForSelector(menu, { state: 'visible', timeout: T.step });
+      await fresh.waitForSelector('#year-tip', { state: 'hidden', timeout: T.step });
+      await fresh.keyboard.press('Escape'); // menyn täcker knappen som öppnade den i en låg liggande yta
+      await fresh.waitForSelector(menu, { state: 'hidden', timeout: T.step });
+      await fresh.waitForSelector('#year-tip', { state: 'visible', timeout: T.step });
+    } finally { await fresh.close(); }
+    return 'tipset döljs bakom en öppen meny och syns igen när menyn stängs';
+  });
+
   // #1302: engångstipset låg som en rad i tidsradens flöde och gjorde den 22 px högre medan det syntes, så att stegknapparna täckte
   // Samtidigt-kortet (mobil) och fokusraden låg över dem. Nu ligger det över tidsradens nedersta rad och tar ingen höjd.
   await check('engångstipset ändrar inte tidsradens läge, täcker inte kortet eller fokusraden och syns inte i tur eller Fokus (#1302)', async () => {
