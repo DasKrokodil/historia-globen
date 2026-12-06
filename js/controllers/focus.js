@@ -29,6 +29,7 @@ export function createFocus(app) {
     clearTimeout(noticeTimer);
     const notice = $('focus-notice');
     notice.hidden = true;
+    notice.replaceChildren(); // gammal text ska inte stå kvar för skärmläsaren när beskedet visas igen (#2491)
     notice.classList.remove('has-actions');
   };
   /** Platserna kunde inte hämtas (#2781): beskedet får Försök igen och Stäng, ligger högst upp i smal skärm (så att det inte täcker

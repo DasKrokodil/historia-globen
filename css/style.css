@@ -1411,6 +1411,9 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .year-tip-close { min-width: 44px; min-height: 44px; margin: -12px 0; background: none; border: 0; color: inherit; font-size: 18px; line-height: 1; cursor: pointer; }
 .year-tip-close:focus-visible { outline: 2px solid var(--brass); outline-offset: -4px; border-radius: 6px; }
 .app.lesson .year-tip, .app.touring .year-tip, .app.focusing .year-tip { display: none; }
+/* En öppen meny (Sök och följ, Lager, Turer, Mer, språk, hoppa till år) täcker tipsets mitt när den ligger över skärmens nederkant, till exempel i en liggande telefon:
+   tipset döljs då tills menyn stängs, så att en halv rad inte syns bakom panelen (#2491). Det visas igen om det inte redan har stängts. */
+.app:has(.chip-btn[aria-expanded="true"], #year-jump[aria-expanded="true"]) .year-tip { visibility: hidden; }
 .app:not(.lesson):not(.touring):not(.focusing) .timeline-legend:has(~ .year-tip:not([hidden])) { visibility: hidden; }
 @keyframes tip-in { from { opacity: 0; } to { opacity: 1; } }
 html.calm .year-tip { animation: none; }
@@ -3198,6 +3201,7 @@ details.used-by summary:hover { color: var(--parchment); }
 .theme-events { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .theme-event { all: unset; box-sizing: border-box; cursor: pointer; display: block; width: 100%; padding: 6px 4px; font-size: 13px; line-height: 1.4; border-radius: 4px; }
 .theme-event:hover, .theme-event:focus-visible { background: rgba(255, 255, 255, .08); outline: 1px solid var(--brass, #c9a24b); }
+.theme-event:focus-visible { outline-width: 2px; outline-offset: 1px; } /* tangentbordsfokus: 2 px som på knapparna (UX-granskningen före 6.6.2, #2491) */
 .theme-event-year { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--card-dim); margin-right: 6px; }
 .theme-event-note { font-style: italic; color: var(--card-dim); }
 /* Rikena i landskortet (#1448): en rad i en tur är text, inte en knapp (ingen pekare); en lucka är en läsbar rad i samma storlek */
