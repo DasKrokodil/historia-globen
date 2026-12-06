@@ -1055,3 +1055,28 @@ Skåne (#1159) är den första platsen med `partOf` och har frasen på alla fem 
 2. **Neuseeland/Aotearoa:** datan skriver *Neuseeland (Aotearoa)*, och de.wikipedia "Neuseeland" ger *Aotearoa* som maoriskt namn i inledningen. Ingen ändring behövs; samma mönster gäller de andra språken i `data/platser.json`.
 3. **Spanska typraden för landskap: *en* eller *de*?** I dag *Provincia histórica en Suecia* (oförändrat från före #1479). `sprak-es` anmärker att *de* är normalt för administrativa indelningar (*… de Suecia*). Frasen i `data/platser.json` är hel per språk, så ändringen är en datarad (Skånes `partOf.es`), ingen kodändring. Avgörs av DasKrokodil efter granskning av `sprak-es`.
 4. **Grönlands fras på franska.** *au Danemark* (som i tabellen ovan) eller ett förslag som *dans le Royaume du Danemark* (förslag, ej källkontrollerat här)? Grönland är en plats av typen `autonomous`, och Grönland ligger i Danmarks rike snarare än i Danmark. Kontrolleras mot fr.wikipedia när Grönland får `partOf`; avgörs av DasKrokodil.
+
+## 18. Språkfynd ur översättningspasset före release 6.6.5 (#2780)
+
+Rättat 2026-12-06 efter översättningspassen [2026-12-04](granskningar/underlag/2026-12-04-sprak-en.md) (en, [de](granskningar/underlag/2026-12-04-sprak-de.md), [es](granskningar/underlag/2026-12-04-sprak-es.md), [fr](granskningar/underlag/2026-12-04-sprak-fr.md)). Formerna gäller från nu i nya och ändrade texter. Svenskan har inte ändrats; fynd som kräver en ändring i svenskan eller en sakfråga ligger kvar i #2780.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| f.Kr. | alltid `BC`, aldrig `BCE` (sex nya händelser hade `BCE`) | – | – | – |
+| faktaruta | *fact box* (inte *fact card*) | *Faktenfeld* (inte *Karte*, *Faktenkarte*) | *ficha* | *fiche* |
+| landskort | *country card*; i hjälptexten *country card* | *Länderkarte* (inte *Ländereintrag*) | *ficha* | *fiche* |
+| Europeisk kulturhuvudstad | *European Capital of Culture* (versaler, egennamn) | *Kulturhauptstadt Europas* | *Capital Europea de la Cultura* | *capitale européenne de la culture* |
+| Riksdagen (Sverige) | *the Riksdag* | första gången *schwedischer Reichstag (Riksdag)*, sedan *Riksdag*; *Reichstag* är Berlin för tyska och österrikiska läsare | *Riksdag* | *Riksdag* |
+| händelse | *event* | *Ereignis* | *acontecimiento* (inte *evento*; *suceso* betyder också brott eller olycka) | *événement* |
+| Nanjing | *Nanjing* | *Nanjing* | *Nankín* (som *Pekín*; *Tratado de Nankín*) | *Nanjing* |
+| rikeslistan, lucka | *the list of empires*, *gap* | *Liste der Reiche*, *Lücke* | *la lista de imperios*, *hueco* (inte *vacío*, *intervalo vacío*, *laguna*) | *la liste des empires*, *lacune* (inte *royaumes*) |
+| markör (plats på kartan) | *marker* | *Markierung* | *marcador* | *marqueur* (inte *repère*) |
+| Voting Rights Act | *Voting Rights Act* | *Voting Rights Act* | *Ley de Derecho al Voto*, *Decimoquinta Enmienda* (ordningstal ska skrivas ut) | *Voting Rights Act*, *15e amendement* |
+| Isländska fristaten | *Icelandic Commonwealth* | *Isländischer Freistaat* (*Freistaat* ensamt är Bayern, Sachsen och Thüringen) | *Mancomunidad Islandesa* | *État libre islandais* |
+| Karamanlidynastin i Tripoli | *Karamanli dynasty* | *Karamanli-Dynastie (Tripolitanien)* (inte Karamaniderna i Anatolien) | *Dinastía Karamanli* | *Dynastie Karamanli* |
+
+**Typografi som granskningen tog upp:** typografisk apostrof `’` i engelska och franska (inte rak `'`), utom i namn som *Rus'*, *Ge'ez*, *Qal'at*, *Chang'an*; `per cent` på engelska (inte `percent`); franska tal med procent skrivs `NN %` med hårt mellanrum (inte `pour cent`); franska citattecken `« text »` med hårda mellanrum, aldrig `“…”`; `Un día como hoy` (inte `Tal día como hoy`) i spanskan; tyska tusental med punkt från fyra siffror (`9.000`); `Geschichte der USA`, inte `von den USA`.
+
+**Översättningen lägger aldrig till uppgifter.** Granskningen hittade fem tillägg som svenskan saknar (byggtiden 1863–1869 för järnvägen, "UN-Generalversammlung", "auf Öland", "Genehmigungserfordernis lief ins Leere", "environ" före ett exakt tal). De är borttagna. Är en sådan uppgift riktig och önskad läggs den först in i svenskan och källkontrolleras av historikern.
+
+**Öppna frågor (inte avgjorda här):** Kyiv eller Kiev (de *Kiew (Kyjiw)*, fr *Kiev*) och riksdagens namn i äldre tyska texter beslutas i #2780; namn mot de.wikipedia och fr.wikipedia för *Anuschteginiden*, *Khoshut-Khanat*, *Chafadschi*, *Imperio jorezmita*, *Imperio Sur* och *Lydie* kontrolleras av historikern.

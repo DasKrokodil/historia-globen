@@ -262,8 +262,8 @@
   "tour.close": "Terminar el recorrido",
   "focus.play": "▶ Reproducir",
   "focus.facts": "Datos",
-  "focus.prevEvent": "Evento anterior",
-  "focus.nextEvent": "Evento siguiente",
+  "focus.prevEvent": "Acontecimiento anterior",
+  "focus.nextEvent": "Acontecimiento siguiente",
   "focus.exit": "Volver a todo el tiempo",
   "focus.placeMap": "Mapa del lugar",
   "focus.placeMapBackGlobe": "Volver al globo",
@@ -1200,9 +1200,9 @@
   "moment.playLabel": "Reproducir instante: {title}",
   "moment.sayPlaying": "El instante se reproduce en el mapa: {title}",
   "moment.sayDone": "El instante ha terminado. El lugar sigue marcado en el mapa: {title}",
-  "moment.hint": "El anillo muestra dónde ocurrió. Elija otro suceso o cierre la ficha para quitarlo.",
+  "moment.hint": "El anillo muestra dónde ocurrió. Elija otro acontecimiento o cierre la ficha para quitarlo.",
   "layer.moments": "Instantes",
-  "layer.momentsNote": "un breve destello en el mapa en algunos hechos, que inicia usted mismo en la ficha del hecho",
+  "layer.momentsNote": "un breve destello en el mapa en algunos acontecimientos, que inicia usted mismo en la ficha del acontecimiento",
   "space.band": "La Luna · un lugar fuera de la Tierra",
   "space.year": "El año es {year}, en tiempo terrestre",
   "space.back": "Volver a la Tierra",
@@ -1225,8 +1225,8 @@
   "sources.spacePlace": "Lugar en la Luna: {name} ({title})",
   "sources.moonMap": "El mapa de la vista de la Luna",
   "space.eventWhen": "El acontecimiento: {when}",
-  "jump.onThisDay": "Tal día como hoy – {date}: {count} acontecimientos",
+  "jump.onThisDay": "Un día como hoy – {date}: {count} acontecimientos",
   "jump.onThisDay.one": "Tal día como hoy – {date}: 1 acontecimiento",
   "news.title": "Novedades",
-  "time.followPlaceMap": "Siguiendo {name} · muestra acontecimientos que han comenzado hasta {year}"
+  "time.followPlaceMap": "Siguiendo {name} · muestra los acontecimientos que comenzaron a más tardar en {year}"
 }
