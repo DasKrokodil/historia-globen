@@ -5,7 +5,7 @@ import { createDetailFocus } from '../js/controllers/detail-focus.js';
 // Fokus när faktarutan stängs (#1436). Atrapp av sidan: element med contains, hidden och focus. Bildrutan körs aldrig (later är tom
 // tills ett test själv kör den), så fokus måste flyttas i den första mikrotasken. Det var det Firefox missade när fokus väntade på
 // requestAnimationFrame och det dolda Stäng-elementet låg kvar som aktivt i cirka 1,7 s.
-function setup() {
+function setup({ now } = {}) {
   const doc = { activeElement: null, body: { name: 'body' } };
   doc.activeElement = doc.body;
   const make = (name, { parent = null, hidden = false, data = null, cls = '' } = {}) => {
@@ -40,7 +40,7 @@ function setup() {
   el['btn-more'] = make('btn-more', { hidden: true });
   el.tour = make('tour-next');
   const queue = [], laters = [];
-  const f = createDetailFocus({ $: id => el[id], doc, esc: s => s, defer: fn => queue.push(fn), later: fn => laters.push(fn) });
+  const f = createDetailFocus({ $: id => el[id], doc, esc: s => s, defer: fn => queue.push(fn), later: fn => laters.push(fn), ...(now ? { now } : {}) });
   const flush = () => { while (queue.length) queue.shift()(); };
   // Rutan stängs: hidden sätts, och fokus ligger kvar på det dolda elementet tills webbläsaren rättar det (Chromium och Firefox)
   const close = active => { doc.activeElement = active; el.detail.hidden = true; f.close(active); };
@@ -161,6 +161,63 @@ test('markören finns inte längre (regionvyn lämnad): fokus går till knappen 
   close(el.close);
   flush();
   assert.equal(doc.activeElement, el['btn-panel']);
+});
+
+// #2965: i mobil ramas kartan om för ytan ovanför arket medan kortet är öppet, så markören kan ligga i en hög utan egen knapp. Efter
+// Stäng ramas kartan in igen när arket har stannat (några bildrutor senare). Mikrotasken lägger fokus på Samtidigt (aldrig kvar på det
+// dolda Stäng), och bildrutorna därefter flyttar det till markören så snart den har ritats.
+test('markören ritas igen några bildrutor efter Stäng (mobil): fokus går via Samtidigt tillbaka till markören (#2965)', () => {
+  const { doc, el, f, flush, laters, close } = setup();
+  const mark = regionMark(el, doc);
+  f.open(mark);
+  mark.hidden = true; // i en hög medan arket täcker kartan
+  close(el.close);
+  flush();
+  assert.equal(doc.activeElement, el['btn-panel'], 'mikrotasken: reserven, inte det dolda Stäng');
+  for (let i = 0; i < 3; i++) { assert.equal(laters.length, 1, 'nästa bildruta försöker markören igen'); laters.shift()(); }
+  assert.equal(doc.activeElement, el['btn-panel']);
+  mark.hidden = false; // kartan har ramats in igen
+  laters.shift()();
+  assert.equal(doc.activeElement, mark);
+  assert.equal(laters.length, 0, 'väntan slutar när markören har fått fokus');
+});
+
+test('markören kommer inte tillbaka (regionvyn lämnad): väntan slutar efter gränsen och fokus står kvar på Samtidigt (#2965)', () => {
+  let t = 0;
+  const { doc, el, f, flush, laters, close } = setup({ now: () => t });
+  const mark = regionMark(el, doc);
+  f.open(mark);
+  mark.hidden = true;
+  close(el.close);
+  flush();
+  t = 4999; laters.shift()();
+  assert.equal(laters.length, 1);
+  t = 5001; laters.shift()();
+  assert.equal(laters.length, 0);
+  assert.equal(doc.activeElement, el['btn-panel']);
+});
+
+test('markören ritas igen men besökaren har redan flyttat fokus från Samtidigt: inget flyttas (#2965)', () => {
+  const { doc, el, f, flush, laters, close } = setup();
+  const mark = regionMark(el, doc);
+  f.open(mark);
+  mark.hidden = true;
+  close(el.close);
+  flush();
+  doc.activeElement = el.tour;
+  mark.hidden = false;
+  laters.shift()();
+  assert.equal(doc.activeElement, el.tour);
+});
+
+test('markören i fokus direkt: inget andra försök behövs (#2965)', () => {
+  const { doc, el, f, flush, laters, close } = setup();
+  const mark = regionMark(el, doc);
+  f.open(mark);
+  close(el.close);
+  flush();
+  assert.equal(doc.activeElement, mark);
+  assert.equal(laters.length, 0);
 });
 
 // Ett kort som öppnas från menyn Sök och följ (#1696): Escape och Stäng ger fokus tillbaka till menyknappen, inte till Samtidigt.
