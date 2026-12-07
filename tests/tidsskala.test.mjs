@@ -1,13 +1,13 @@
 // Den synliga tidsskalan (#1313): skarvarna mellan segmenten och skalraden ("en tiondel av tidslinjen ≈ N år").
 // Alla tal räknas ur segmentens egna fält i SEGMENTS (js/timeline.js); inget tal skrivs för hand i texterna. Från #1958 ligger
-// segmenten i två reglage (HUMAN_SCALES): "Före 3000 f.Kr." (två delar) och "3000 f.Kr.–i dag" (fyra delar).
+// segmenten i två reglage (HUMAN_SCALES): "Före 3000 f.Kr." (två delar) och "3000 f.Kr.–i dag" (sex delar).
 // Körs på svenska (språket är fast vid import).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SEGMENTS, SEAMS, HUMAN_SCALES, segmentAt, yearsPerTenth, scaleText, scaleTextFull, yearToPos, posToYear, MIN_YEAR, MAX_YEAR } from '../js/timeline.js';
 
 test('varje segment har en skala: år per tiondel av tidslinjen, räknat ur segmentets egna fält', () => {
-  assert.equal(SEGMENTS.length, 6);
+  assert.equal(SEGMENTS.length, 8);
   for (const post of HUMAN_SCALES) for (const s of post.segments) {
     const exact = (s.to - s.from) / (s.b - s.a) / 10;
     const got = yearsPerTenth(s);
@@ -26,7 +26,7 @@ test('skalan blir tätare ju närmare nutiden: tiondelen rymmer färre år i var
 });
 
 test('en skarv per gräns mellan två segment i samma reglage, på reglaget där det ena slutar och nästa börjar', () => {
-  // Gränsen mellan reglagen är reglagets kant och ingen skarv: sex segment i två reglage ger 1 + 3 skarvar
+  // Gränsen mellan reglagen är reglagets kant och ingen skarv: åtta segment i två reglage ger 1 + 5 skarvar
   assert.equal(SEAMS.length, SEGMENTS.length - HUMAN_SCALES.length);
   assert.deepEqual(SEAMS, HUMAN_SCALES.flatMap(post => post.seams));
   for (const post of HUMAN_SCALES) {
@@ -57,16 +57,16 @@ test('segmentAt ger segmentet för ett år, och gränsåret hör till det segmen
 
 test('skalraden: samma segment ger "Här är …", ett segmentbyte ger "Ny skala … (förut …)"', () => {
   const here = scaleText(1325);
-  assert.match(here, /^Här är en tiondel av tidslinjen ≈ 330 år$/);
+  assert.match(here, /^Här är en tiondel av tidslinjen ≈ 420 år$/);
   assert.equal(scaleText(1325, segmentAt(1325)), here); // ingen skarv: samma text
   const crossed = scaleText(1325, segmentAt(500));
-  assert.match(crossed, /^Ny skala: en tiondel ≈ 330 år \(förut 620\)$/);
-  assert.match(scaleText(-50000, segmentAt(-2000)), /≈ 18\s000 år \(förut 1000\)/);
-  assert.match(scaleText(-5000, segmentAt(-2000)), /≈ 1400 år \(förut 1000\)/); // över gränsen mellan reglagen
+  assert.match(crossed, /^Ny skala: en tiondel ≈ 420 år \(förut 790\)$/);
+  assert.match(scaleText(-50000, segmentAt(-2000)), /≈ 18\s000 år \(förut 1200\)/);
+  assert.match(scaleText(-5000, segmentAt(-2000)), /≈ 1400 år \(förut 1200\)/); // över gränsen mellan reglagen
 });
 
 test('samma sak i hela meningar för skärmläsare', () => {
-  assert.match(scaleTextFull(1325, segmentAt(500)), /Ny skala: en tiondel av tidslinjen är nu cirka 330 år, förut cirka 620 år\./);
+  assert.match(scaleTextFull(1325, segmentAt(500)), /Ny skala: en tiondel av tidslinjen är nu cirka 420 år, förut cirka 790 år\./);
 });
 
 test('alla fem språken har texterna, med {n} (och {m}, {label}) kvar', async () => {
