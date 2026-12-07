@@ -149,7 +149,6 @@ const identicalUiExceptions = {
   'top.quiz': ['en', 'de', 'es', 'fr'], // Quiz är samma etablerade lånord.
   'focus.activeFilter': ['en', 'de'], // Filter stavas lika på dessa språk.
   'theme.label': ['es'], // Tema är också det spanska ordet.
-  'place.type.country': ['de'], // Land är också det tyska ordet.
   'place.typeOf': ['en', 'de', 'es', 'fr'], // Bara platshållare; prepositionen finns i datan.
   'regionView.markLabel': ['en', 'es', 'fr'], // Bara platshållare och skiljetecken.
   'time.groupSep': ['es', 'fr'], // Hårt mellanrum som tusentalsavgränsare.
