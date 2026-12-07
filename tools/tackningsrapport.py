@@ -110,6 +110,8 @@ def region(lat, lon):
         return 'Asien'
     if north_anatolia(lat, lon):  # Svartahavskusten (#2017)
         return 'Asien'
+    if 34.5 <= lat <= 35.75 and 32.2 <= lon <= 34.7:  # Cypern, hela ön (beslut 2026-12-07, #1832)
+        return 'Europa'
     if lat >= 35 and (lon < 28.9 or (lat >= 41 and lon < 60 and north_of_caucasus(lat, lon))):
         return 'Europa'
     return 'Asien'
