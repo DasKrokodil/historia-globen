@@ -389,6 +389,7 @@
   "place.typeOf": "{type} {of}",
   "place.borderNote": "The line on the map shows today’s border, not the border of the time.",
   "place.sample": "You see a selection of events within today’s borders, including events from before the state existed.",
+  "place.history": "The country’s history in brief",
   "place.mapContext": "The border, coastline and place names of today.",
   "place.eventsWithin": ["{count} event within today’s border", "{count} events within today’s border"],
   "place.filters": "All events within the border are shown regardless of your category choices.",
