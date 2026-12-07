@@ -22629,6 +22629,17 @@
     "es": "Svalbard y Jan Mayen forman parte del contorno, como en Natural Earth. Para 1941–1944 el mapa cuenta el territorio continental como parte de la Alemania nazi, y la lista muestra esos años como un vacío. Siga en orden cronológico el territorio que hoy es Noruega: los acontecimientos del globo situados dentro de la frontera actual, desde los grabados rupestres de Alta hasta hoy.",
     "fr": "Le Svalbard et Jan Mayen font partie du contour, comme dans Natural Earth. Pour 1941–1944, la carte rattache la partie continentale à l’Allemagne nazie, et la liste montre ces années comme une lacune. Suivez dans l’ordre chronologique le territoire qui est aujourd’hui la Norvège : les événements du globe situés à l’intérieur de la frontière actuelle, des gravures rupestres d’Alta à nos jours."
    },
+   "history": {
+    "sv": "Vikingatiden brukar räknas från 793. Norge var med i Kalmarunionen från 1397, antog en egen grundlag 17 maj 1814 och lämnade unionen med Sverige 1905. Landet ockuperades 1940–1945 och gick med i Nato 1949. Folkomröstningar om EEG 1972 och EU 1994 slutade med nej.",
+    "en": "The Viking Age is usually counted from 793. Norway was part of the Kalmar Union from 1397, adopted its own constitution on 17 May 1814 and left the union with Sweden in 1905. The country was occupied in 1940–1945 and joined NATO in 1949. Referendums on the EEC in 1972 and the EU in 1994 ended in a no.",
+    "de": "Das Wikingerzeitalter wird üblicherweise ab 793 gerechnet. Norwegen gehörte ab 1397 zur Kalmarer Union, gab sich am 17. Mai 1814 eine eigene Verfassung und verließ 1905 die Union mit Schweden. 1940–1945 war das Land besetzt, 1949 trat es der NATO bei. Volksabstimmungen über die EWG 1972 und die EU 1994 endeten mit einem Nein.",
+    "es": "La Edad Vikinga suele contarse desde 793. Noruega formó parte de la Unión de Kalmar desde 1397, adoptó su propia constitución el 17 de mayo de 1814 y salió de la unión con Suecia en 1905. El país fue ocupado en 1940–1945 e ingresó en la OTAN en 1949. Los referendos sobre la CEE en 1972 y la UE en 1994 acabaron con un no.",
+    "fr": "L’âge des Vikings se compte généralement à partir de 793. La Norvège fit partie de l’Union de Kalmar dès 1397, se dota de sa propre constitution le 17 mai 1814 et quitta l’union avec la Suède en 1905. Le pays fut occupé en 1940–1945 et entra dans l’OTAN en 1949. Les référendums sur la CEE en 1972 et sur l’UE en 1994 se soldèrent par un non.",
+    "sources": [
+     "wp-history-of-norway"
+    ],
+    "review": "source-checked"
+   },
    "view": {
     "center": [
      64.5,
@@ -69955,6 +69966,17 @@
     "es": "Para 1422–1628 y 1713–1720 el mapa no sitúa Riga, Liepāja ni Jelgava en ningún reino, y para 1942–1944 cuenta el país como parte de la Alemania nazi; la lista muestra esos años como vacíos. El Ducado de Curlandia (1561–1795) no figura entre los reinos del mapa. Letonia no tiene superficie propia en el mapa para 1940–1991, que muestra en su lugar la Unión Soviética; la mayoría de los países occidentales nunca reconoció la anexión. Siga en orden cronológico el territorio que hoy es Letonia: los acontecimientos del globo situados dentro de la frontera actual, desde la necrópolis de Zvejnieki hasta hoy.",
     "fr": "Pour 1422–1628 et 1713–1720, la carte ne place Riga, Liepāja et Jelgava dans aucun royaume, et pour 1942–1944 elle rattache le pays à l’Allemagne nazie ; la liste montre ces années comme des lacunes. Le duché de Courlande (1561–1795) ne figure pas parmi les royaumes de la carte. La Lettonie n’a pas de surface propre sur la carte pour 1940–1991, qui montre à la place l’Union soviétique ; la plupart des pays occidentaux n’ont jamais reconnu l’annexion. Suivez dans l’ordre chronologique le territoire qui est aujourd’hui la Lettonie : les événements du globe situés à l’intérieur de la frontière actuelle, de la nécropole de Zvejnieki à nos jours."
    },
+   "history": {
+    "sv": "Människor bosatte sig här efter istiden, omkring 9000 f.Kr. Tyskt styre rådde 1184–1561, sedan polskt, svenskt och ryskt. Lettland blev självständigt 18 november 1918, ockuperades av Sovjetunionen 1940 och förklarade sig på nytt självständigt 1990–1991. Landet gick med i Nato och EU 2004.",
+    "en": "People settled here after the Ice Age, around 9000 BC. German rule lasted 1184–1561, then Polish, Swedish and Russian rule. Latvia became independent on 18 November 1918, was occupied by the Soviet Union in 1940 and declared independence again in 1990–1991. It joined NATO and the EU in 2004.",
+    "de": "Nach der Eiszeit siedelten hier um 9000 v. Chr. Menschen. Von 1184 bis 1561 herrschten die Deutschen, danach Polen, Schweden und Russland. Lettland wurde am 18. November 1918 unabhängig, 1940 von der Sowjetunion besetzt und erklärte sich 1990–1991 erneut für unabhängig. 2004 trat es der NATO und der EU bei.",
+    "es": "Tras la glaciación, hacia 9000 a. C., se asentaron aquí personas. El dominio alemán duró de 1184 a 1561, luego el polaco, el sueco y el ruso. Letonia se independizó el 18 de noviembre de 1918, fue ocupada por la Unión Soviética en 1940 y volvió a declarar su independencia en 1990–1991. Ingresó en la OTAN y en la UE en 2004.",
+    "fr": "Après la dernière glaciation, vers 9000 av. J.-C., des gens s’y installèrent. La domination allemande dura de 1184 à 1561, puis polonaise, suédoise et russe. La Lettonie devint indépendante le 18 novembre 1918, fut occupée par l’Union soviétique en 1940 et proclama de nouveau son indépendance en 1990–1991. Elle entra dans l’OTAN et dans l’UE en 2004.",
+    "sources": [
+     "wp-history-of-latvia"
+    ],
+    "review": "source-checked"
+   },
    "view": {
     "center": [
      56.9,
@@ -71974,6 +71996,17 @@
     "de": "Das Großfürstentum Litauen endet in den Kartendaten 1449, und Polen-Litauen ist nicht enthalten, daher liegen Vilnius und Kaunas für 1450–1802 auf der Karte in keinem Reich, ebenso für 1812–1813. Für 1942–1944 rechnet die Karte das Land zu NS-Deutschland. Die Liste zeigt diese Jahre als Lücken. Die Karte legt Vilnius 1920–1939 nach Polen, und Polen annektierte die Stadt 1922. Für 1940–1989 hat Litauen auf der Karte keine eigene Fläche, sie zeigt stattdessen die Sowjetunion; die Annexion wurde international nicht allgemein anerkannt. Verfolgen Sie das Gebiet des heutigen Litauens in zeitlicher Reihenfolge: die Ereignisse auf dem Globus innerhalb der heutigen Grenze, von den befestigten Höhensiedlungen um 1000 v. Chr. bis zur Gegenwart.",
     "es": "El Gran Ducado de Lituania termina en 1449 en los datos del mapa, y la República de las Dos Naciones no está incluida, así que para 1450–1802 Vilna y Kaunas no están en ningún reino del mapa; tampoco para 1812–1813. Para 1942–1944 el mapa cuenta el país como parte de la Alemania nazi. La lista muestra esos años como vacíos. El mapa sitúa Vilna en Polonia en 1920–1939, y Polonia anexionó la ciudad en 1922. Lituania no tiene superficie propia en el mapa para 1940–1989, que muestra en su lugar la Unión Soviética; la anexión no fue reconocida de forma general en el exterior. Siga en orden cronológico el territorio que hoy es Lituania: los acontecimientos del globo situados dentro de la frontera actual, desde los poblados fortificados en colinas de hacia el 1000 a. C. hasta hoy.",
     "fr": "Le grand-duché de Lituanie s’arrête en 1449 dans les données de la carte, et la république des Deux Nations n’y figure pas, si bien que pour 1450–1802 la carte ne place Vilnius et Kaunas dans aucun royaume ; de même pour 1812–1813. Pour 1942–1944, elle rattache le pays à l’Allemagne nazie. La liste montre ces années comme des lacunes. La carte place Vilnius en Pologne en 1920–1939, et la Pologne annexa la ville en 1922. La Lituanie n’a pas de surface propre sur la carte pour 1940–1989, qui montre à la place l’Union soviétique ; l’annexion ne fut pas reconnue de façon générale à l’étranger. Suivez dans l’ordre chronologique le territoire qui est aujourd’hui la Lituanie : les événements du globe situés à l’intérieur de la frontière actuelle, des habitats fortifiés sur des collines vers 1000 av. J.-C. à nos jours."
+   },
+   "history": {
+    "sv": "Namnet Litauen nämns första gången 1009. Storfurstendömet var på 1400-talet Europas största stat. Efter unionen med Polen 1385 och samvälde 1569 delades området 1772–1795 mellan grannländer. Litauen blev självständigt 16 februari 1918, var sovjetiskt 1944–1990 och gick med i Nato och EU 2004.",
+    "en": "The name Lithuania is first recorded in 1009. In the 15th century the Grand Duchy was the largest state in Europe. After the union with Poland in 1385 and the Commonwealth of 1569, the territory was partitioned between neighbouring powers in 1772–1795. Lithuania became independent on 16 February 1918, was Soviet in 1944–1990 and joined NATO and the EU in 2004.",
+    "de": "Der Name Litauen wird erstmals 1009 erwähnt. Im 15. Jahrhundert war das Großfürstentum der größte Staat Europas. Nach der Union mit Polen 1385 und dem gemeinsamen Staat von 1569 wurde das Gebiet 1772–1795 unter Nachbarmächten aufgeteilt. Litauen wurde am 16. Februar 1918 unabhängig, war 1944–1990 sowjetisch und trat 2004 der NATO und der EU bei.",
+    "es": "El nombre de Lituania aparece por primera vez en 1009. En el siglo XV el Gran Ducado era el mayor Estado de Europa. Tras la unión con Polonia en 1385 y la república conjunta de 1569, el territorio fue repartido entre potencias vecinas en 1772–1795. Lituania se independizó el 16 de febrero de 1918, fue soviética en 1944–1990 e ingresó en la OTAN y en la UE en 2004.",
+    "fr": "Le nom de la Lituanie apparaît pour la première fois en 1009. Au XVe siècle, le grand-duché était le plus vaste État d’Europe. Après l’union avec la Pologne en 1385 et l’État commun de 1569, le territoire fut partagé entre ses voisins en 1772–1795. La Lituanie devint indépendante le 16 février 1918, fut soviétique en 1944–1990 et entra dans l’OTAN et dans l’UE en 2004.",
+    "sources": [
+     "wp-history-of-lithuania"
+    ],
+    "review": "source-checked"
    },
    "view": {
     "center": [
@@ -89322,6 +89355,17 @@
     "es": "Los reinos del mapa siguen a Ámsterdam. El mapa cuenta Ámsterdam como parte del dominio romano solo en 1–8, mientras que Maastricht, en el sur, está en él del 50 a. C. al 438, y en 9–509 Ámsterdam no está en ningún reino, como tampoco en 661–665 y 860–869. El duque de Borgoña se apoderó de Holanda y Zelanda en 1432, pero el Estado borgoñón no está en los datos del mapa, y en 1450–1481 Ámsterdam no está en ningún reino. Tras la Unión de Utrecht de 1579, el mapa no sitúa Ámsterdam en ningún reino en 1579–1581 y la cuenta como parte de la República neerlandesa desde 1582. En el año del desastre de 1672 el ejército francés fue detenido antes de Holanda, pero el mapa no sitúa Ámsterdam en ningún reino en 1673–1676. El Reino de Holanda de 1806–1810 aparece como República Bátava. Francia anexionó el país en 1810–1813, pero el imperio de Napoleón no está en los datos del mapa, de modo que en 1811–1814 Ámsterdam no está en ningún reino. En 1940–1944 el mapa cuenta Ámsterdam como parte de la Alemania nazi, y en 1940 también de los Países Bajos. Hasta 1949 el país pertenece en el mapa al imperio colonial neerlandés; las colonias no se incluyen aquí. El contorno son los Países Bajos en Europa: Bonaire, San Eustaquio y Saba, en el Caribe, no se incluyen, y Aruba, Curazao y San Martín son países propios dentro del reino. Siga en orden cronológico el territorio que hoy son los Países Bajos: los acontecimientos del globo situados dentro de la frontera actual en Europa, desde la canoa de Pesse, de hace unos 10 000 años, hasta hoy.",
     "fr": "Les royaumes de la carte suivent Amsterdam. La carte ne rattache Amsterdam à l’empire romain qu’en 1–8, alors que Maastricht, au sud, en fait partie de 50 av. J.-C. à 438, et en 9–509 Amsterdam n’est dans aucun royaume, pas plus qu’en 661–665 et 860–869. Le duc de Bourgogne s’empara de la Hollande et de la Zélande en 1432, mais l’État bourguignon ne figure pas dans les données de la carte, et en 1450–1481 Amsterdam n’est dans aucun royaume. Après l’Union d’Utrecht de 1579, la carte ne rattache Amsterdam à aucun royaume en 1579–1581, puis à la République des Provinces-Unies à partir de 1582. Pendant l’année désastreuse de 1672, l’armée française fut arrêtée avant la Hollande, mais la carte ne rattache Amsterdam à aucun royaume en 1673–1676. Le royaume de Hollande de 1806–1810 apparaît comme la République batave. La France annexa le pays en 1810–1813, mais l’empire de Napoléon ne figure pas dans les données de la carte ; Amsterdam n’est donc dans aucun royaume en 1811–1814. En 1940–1944, la carte rattache Amsterdam à l’Allemagne nazie, et en 1940 aussi aux Pays-Bas. Jusqu’en 1949, le pays appartient sur la carte à l’empire colonial néerlandais ; les colonies ne sont pas incluses ici. Le contour est celui des Pays-Bas en Europe : Bonaire, Saint-Eustache et Saba, dans les Caraïbes, ne sont pas incluses, et Aruba, Curaçao et Sint Maarten sont des pays à part entière au sein du royaume. Suivez dans l’ordre chronologique le territoire qui forme aujourd’hui les Pays-Bas : les événements du globe situés à l’intérieur de la frontière actuelle en Europe, de la pirogue de Pesse, il y a environ 10 000 ans, à nos jours."
    },
+   "history": {
+    "sv": "Området styrdes av frankerna och senare av Burgund och habsburgarna. Provinserna avsade sig kungen 1581, och 1648 bekräftades Republiken Nederländernas självständighet. Landet blev kungarike 1815, och Belgien bröt sig ur 1830. Landet ockuperades under andra världskriget och införde euron 2002.",
+    "en": "The area was ruled by the Franks and later by Burgundy and the Habsburgs. The provinces renounced their king in 1581, and in 1648 the independence of the Dutch Republic was confirmed. The country became a kingdom in 1815, and Belgium broke away in 1830. The Netherlands was occupied during the Second World War and adopted the euro in 2002.",
+    "de": "Das Gebiet wurde von den Franken, später von Burgund und den Habsburgern beherrscht. 1581 sagten sich die Provinzen von ihrem König los, und 1648 wurde die Unabhängigkeit der Republik der Niederlande bestätigt. 1815 wurde das Land Königreich, 1830 löste sich Belgien. Im Zweiten Weltkrieg war es besetzt; 2002 führte es den Euro ein.",
+    "es": "La zona fue gobernada por los francos y más tarde por Borgoña y los Habsburgo. En 1581 las provincias renunciaron a su rey y en 1648 se confirmó la independencia de la República de los Países Bajos. El país se convirtió en reino en 1815 y Bélgica se separó en 1830. Fue ocupado durante la Segunda Guerra Mundial y adoptó el euro en 2002.",
+    "fr": "La région fut gouvernée par les Francs, puis par la Bourgogne et les Habsbourg. En 1581, les provinces renoncèrent à leur roi, et en 1648 l’indépendance de la République des Provinces-Unies fut confirmée. Le pays devint royaume en 1815, et la Belgique s’en sépara en 1830. Il fut occupé pendant la Seconde Guerre mondiale et adopta l’euro en 2002.",
+    "sources": [
+     "wp-history-of-the-netherlands"
+    ],
+    "review": "source-checked"
+   },
    "view": {
     "center": [
      52.2,
@@ -92047,6 +92091,17 @@
     "de": "Die Reiche auf der Karte folgen der Stadt Luxemburg. Die Römer eroberten das Gebiet 53 v. Chr., doch die Karte rechnet die Stadt erst ab 50 v. Chr. zum Römischen Reich. Rom gab das Gebiet 406 auf, doch die Karte zeigt das Weströmische Reich bis 461, und die Stadt liegt 261–282, 407–409, 451, 661–665 und 860–869 in keinem Reich der Karte. Burgund nahm die Stadt 1443 ein, doch der burgundische Staat fehlt in den Kartendaten, und 1450–1481 liegt die Stadt in keinem Reich. Frankreich hielt Luxemburg 1684–1697; die Karte zeigt Frankreich 1687–1699 und kein Reich 1700–1701. Österreich übernahm 1715, doch die Karte zeigt das Habsburgerreich schon ab 1706. Frankreich annektierte das Land 1795, doch die Erste Republik und Napoleons Kaiserreich fehlen in den Kartendaten, daher liegt die Stadt 1794–1814 in keinem Reich. Außer der Festungsstadt galt das Land 1830–1839 als belgisch, doch die Karte rechnet die Stadt 1834–1839 zu Belgien und sonst 1815–1889 zu den Niederlanden. Im Ersten Weltkrieg war das Land besetzt, aber nie Teil des deutschen Staates; die Karte rechnet die Stadt 1915–1918 zum Deutschen Reich und 1940–1944 zu NS-Deutschland. Die Karte rechnet die Stadt auch 1757–1761 und 1956–1957 zu Frankreich; diese Jahre stehen nicht auf der Karte des Landes. Das Land wurde 1658, 1815 und 1839 geteilt, zuletzt, als zwei Drittel davon belgisch wurden. Echternach und Schengen an den Grenzflüssen liegen knapp außerhalb der groben Grenze der Karte, doch die Länderkarte rechnet sie wie die Quellen zu Luxemburg. Folgen Sie dem Gebiet, das heute Luxemburg ist, in zeitlicher Reihenfolge: den Ereignissen auf dem Globus innerhalb der heutigen Grenze, vom Mann von Loschbour vor mehr als 8.000 Jahren bis heute.",
     "es": "Los reinos del mapa siguen a la ciudad de Luxemburgo. Los romanos conquistaron la zona en el 53 a. C., pero el mapa incluye la ciudad en el Imperio romano desde el 50 a. C. Roma abandonó la zona en 406, pero el mapa muestra el Imperio romano de Occidente hasta 461, y la ciudad no está en ningún reino del mapa en 261–282, 407–409, 451, 661–665 y 860–869. Borgoña tomó la ciudad en 1443, pero el Estado borgoñón no figura en los datos del mapa, y en 1450–1481 la ciudad no está en ningún reino. Francia tuvo Luxemburgo en 1684–1697; el mapa muestra Francia en 1687–1699 y ningún reino en 1700–1701. Austria tomó el control en 1715, pero el mapa muestra la monarquía de los Habsburgo ya desde 1706. Francia anexionó el país en 1795, pero la Primera República y el imperio de Napoleón no figuran en los datos del mapa, así que en 1794–1814 la ciudad no está en ningún reino. Salvo la ciudad fortaleza, el país se consideraba belga en 1830–1839, pero el mapa incluye la ciudad en Bélgica en 1834–1839 y, por lo demás, en los Países Bajos en 1815–1889. En la Primera Guerra Mundial el país estuvo ocupado, pero nunca formó parte del Estado alemán; el mapa incluye la ciudad en el Imperio alemán en 1915–1918, y en 1940–1944 en la Alemania nazi. El mapa también incluye la ciudad en Francia en 1757–1761 y 1956–1957; esos años no figuran en la ficha. El país se dividió en 1658, 1815 y 1839, la última vez cuando dos tercios pasaron a Bélgica. Echternach y Schengen, junto a los ríos fronterizos, quedan justo fuera de la frontera simplificada del mapa, pero la ficha los incluye en Luxemburgo, como hacen las fuentes. Siga en orden cronológico el territorio que hoy es Luxemburgo: los acontecimientos del globo situados dentro de la frontera actual, desde el hombre de Loschbour, hace más de 8000 años, hasta hoy.",
     "fr": "Les royaumes de la carte suivent la ville de Luxembourg. Les Romains conquirent la région en 53 av. J.-C., mais la carte ne rattache la ville à l’empire romain qu’à partir de 50 av. J.-C. Rome abandonna la région en 406, mais la carte montre l’Empire romain d’Occident jusqu’en 461, et la ville n’est dans aucun royaume de la carte en 261–282, 407–409, 451, 661–665 et 860–869. La Bourgogne prit la ville en 1443, mais l’État bourguignon ne figure pas dans les données de la carte, et en 1450–1481 la ville n’est dans aucun royaume. La France tint le Luxembourg en 1684–1697 ; la carte montre la France en 1687–1699 et aucun royaume en 1700–1701. L’Autriche prit le relais en 1715, mais la carte montre la monarchie des Habsbourg dès 1706. La France annexa le pays en 1795, mais la Première République et l’empire de Napoléon ne figurent pas dans les données de la carte ; la ville n’est donc dans aucun royaume en 1794–1814. Hormis la ville forteresse, le pays fut considéré comme belge en 1830–1839, mais la carte rattache la ville à la Belgique en 1834–1839 et, sinon, aux Pays-Bas en 1815–1889. Pendant la Première Guerre mondiale, le pays fut occupé mais jamais intégré à l’État allemand ; la carte rattache la ville à l’Empire allemand en 1915–1918, et en 1940–1944 à l’Allemagne nazie. La carte rattache aussi la ville à la France en 1757–1761 et 1956–1957 ; ces années ne figurent pas sur la fiche. Le pays fut partagé en 1658, 1815 et 1839, la dernière fois quand les deux tiers devinrent belges. Echternach et Schengen, sur les rivières frontalières, tombent juste en dehors de la frontière simplifiée de la carte, mais la fiche les rattache au Luxembourg, comme le font les sources. Suivez dans l’ordre chronologique le territoire qui est aujourd’hui le Luxembourg : les événements du globe situés à l’intérieur de la frontière actuelle, de l’homme de Loschbour, il y a plus de 8 000 ans, à nos jours."
+   },
+   "history": {
+    "sv": "Landets egen historia räknas från 963, då fortet Lucilinburhuc byttes till sig. Det blev habsburgskt 1477 och storhertigdöme 1815. Full suveränitet kom 1839 och neutralitet garanterades 1867. Landet ockuperades 1914–1918 och 1940–1944 och blev medlem i Nato 1949, EEG 1957 och euroområdet 1999.",
+    "en": "The country’s own history is counted from 963, when the fortress of Lucilinburhuc was acquired by exchange. It became Habsburg in 1477 and a grand duchy in 1815. Full sovereignty came in 1839 and neutrality was guaranteed in 1867. Luxembourg was occupied in 1914–1918 and 1940–1944 and joined NATO in 1949, the EEC in 1957 and the euro area in 1999.",
+    "de": "Die eigene Geschichte des Landes wird ab 963 gezählt, als die Burg Lucilinburhuc eingetauscht wurde. 1477 wurde es habsburgisch, 1815 Großherzogtum. 1839 erhielt es volle Souveränität, 1867 wurde seine Neutralität garantiert. Luxemburg war 1914–1918 und 1940–1944 besetzt und trat 1949 der NATO, 1957 der EWG und 1999 dem Euroraum bei.",
+    "es": "La historia propia del país se cuenta desde 963, cuando se obtuvo por trueque la fortaleza de Lucilinburhuc. Pasó a los Habsburgo en 1477 y fue gran ducado en 1815. La plena soberanía llegó en 1839 y la neutralidad quedó garantizada en 1867. Fue ocupado en 1914–1918 y 1940–1944, e ingresó en la OTAN en 1949, en la CEE en 1957 y en la zona del euro en 1999.",
+    "fr": "L’histoire propre du pays se compte à partir de 963, quand la forteresse de Lucilinburhuc fut obtenue par échange. Il devint habsbourgeois en 1477 et grand-duché en 1815. La pleine souveraineté vint en 1839 et la neutralité fut garantie en 1867. Le Luxembourg fut occupé en 1914–1918 et en 1940–1944, et entra dans l’OTAN en 1949, dans la CEE en 1957 et dans la zone euro en 1999.",
+    "sources": [
+     "wp-history-of-luxembourg"
+    ],
+    "review": "source-checked"
    },
    "view": {
     "center": [
@@ -103736,6 +103791,17 @@
     "de": "Die Reiche auf der Karte folgen Bern. Die Karte zählt Genf und Basel ab 50 v. Chr. zum Römischen Reich, Bern aber erst ab 14 v. Chr. Bern liegt auf der Karte 451–533, 661–673, 922–925 und 936–1009 in keinem Reich. Die Alte Eidgenossenschaft, die aus Bünden wie dem von 1291 hervorging, ist in den Kartendaten kein eigenes Reich, deshalb zeigt die Karte Bern 1010–1647 im Heiligen Römischen Reich. Nach dem Schwabenkrieg 1499 war die Eidgenossenschaft faktisch unabhängig, und der Westfälische Friede erkannte sie 1648 an; die Karte zeigt die Schweiz ab 1648. Basel trat 1501 der Eidgenossenschaft bei, doch die Karte zählt die Stadt bis 1647 zum Heiligen Römischen Reich und 1648–1814 zu keinem Reich. Frankreich marschierte 1798 ein; die Helvetische Republik (1798–1803) und die Eidgenossenschaft nach 1803 fehlen in den Kartendaten, deshalb liegt Bern 1799–1814 in keinem Reich. Genf war nur ein Zugewandter Ort, 1798–1813 französisch und wurde 1815 Kanton, doch die Karte zählt die Stadt 1794–1859 zu keinem Reich, 1860–1918 zu Frankreich und erst ab 1919 zur Schweiz. Liechtenstein gehört nicht zur Karte. Folgen Sie dem Gebiet, das heute die Schweiz ist, in zeitlicher Reihenfolge: den Ereignissen auf dem Globus innerhalb der heutigen Grenze, von den Pfahlbauten rund um die Alpen ab etwa 5000 v. Chr. bis heute.",
     "es": "Los reinos del mapa siguen a Berna. El mapa cuenta Ginebra y Basilea en el Imperio romano desde el 50 a. C., pero Berna solo desde el 14 a. C. Berna no está en ningún reino del mapa en 451–533, 661–673, 922–925 y 936–1009. La Antigua Confederación Suiza, surgida de alianzas como la de 1291, no es un reino propio en los datos del mapa, por lo que el mapa muestra Berna en el Sacro Imperio Romano Germánico en 1010–1647. La Confederación era independiente de hecho tras la guerra de Suabia de 1499, y la Paz de Westfalia la reconoció en 1648; el mapa muestra Suiza desde 1648. Basilea se convirtió en cantón en 1501, pero el mapa cuenta la ciudad en el Sacro Imperio hasta 1647 y en ningún reino en 1648–1814. Francia invadió el país en 1798, y la República Helvética (1798–1803) y la Confederación posterior a 1803 no figuran en los datos del mapa, así que Berna no está en ningún reino en 1799–1814. Ginebra solo era aliada de la Confederación, fue francesa en 1798–1813 y pasó a ser cantón en 1815, pero el mapa cuenta la ciudad en ningún reino en 1794–1859, en Francia en 1860–1918 y en Suiza solo desde 1919. Liechtenstein no forma parte de la ficha. Siga en orden cronológico el territorio que hoy es Suiza: los acontecimientos del globo situados dentro de la frontera actual, desde los palafitos alrededor de los Alpes, de hacia el 5000 a. C., hasta hoy.",
     "fr": "Les empires de la carte suivent Berne. La carte compte Genève et Bâle dans l’Empire romain dès 50 av. J.-C., mais Berne seulement dès 14 av. J.-C. Berne ne se trouve dans aucun empire de la carte en 451–533, 661–673, 922–925 et 936–1009. L’ancienne Confédération suisse, issue d’alliances comme celle de 1291, n’est pas un empire à part entière dans les données de la carte ; la carte montre donc Berne dans le Saint-Empire romain germanique en 1010–1647. La Confédération fut indépendante de fait après la guerre de Souabe de 1499, et la paix de Westphalie la reconnut en 1648 ; la carte montre la Suisse dès 1648. Bâle devint un canton en 1501, mais la carte rattache la ville au Saint-Empire jusqu’en 1647 et ne la rattache à aucun empire en 1648–1814. La France envahit le pays en 1798, et la République helvétique (1798–1803) et la Confédération d’après 1803 ne figurent pas dans les données de la carte ; Berne ne se trouve donc dans aucun empire en 1799–1814. Genève n’était qu’alliée de la Confédération, fut française en 1798–1813 et devint un canton en 1815, mais la carte ne rattache la ville à aucun empire en 1794–1859, dans la France en 1860–1918 et dans la Suisse seulement dès 1919. Le Liechtenstein ne fait pas partie de la fiche. Suivez dans l’ordre chronologique le territoire de l’actuelle Suisse : les événements du globe situés à l’intérieur de la frontière actuelle, depuis les palafittes autour des Alpes, vers 5000 av. J.-C., jusqu’à nos jours. C’est une sélection, pas une histoire complète."
+   },
+   "history": {
+    "sv": "Caesar besegrade helveterna 58 f.Kr. Enligt traditionen grundades edsförbundet 1 augusti 1291. Schweiz blev oberoende från det tysk-romerska riket 1648 och fick sin neutralitet erkänd 1815. Förbundsstaten bildades 1848. Kvinnor fick rösträtt 1971, och landet gick med i FN 2002.",
+    "en": "Caesar defeated the Helvetii in 58 BC. According to tradition, the Swiss confederacy was founded on 1 August 1291. Switzerland became independent of the Holy Roman Empire in 1648 and had its neutrality recognised in 1815. The federal state was formed in 1848. Women gained the vote in 1971, and the country joined the UN in 2002.",
+    "de": "Caesar besiegte 58 v. Chr. die Helvetier. Der Überlieferung nach wurde der Bund am 1. August 1291 gegründet. 1648 wurde die Schweiz vom Heiligen Römischen Reich unabhängig, und 1815 wurde ihre Neutralität anerkannt. Der Bundesstaat entstand 1848. 1971 erhielten die Frauen das Stimmrecht, 2002 trat das Land der UNO bei.",
+    "es": "César derrotó a los helvecios en 58 a. C. Según la tradición, la confederación se fundó el 1 de agosto de 1291. Suiza se independizó del Sacro Imperio en 1648 y vio reconocida su neutralidad en 1815. El Estado federal se formó en 1848. Las mujeres obtuvieron el voto en 1971 y el país ingresó en la ONU en 2002.",
+    "fr": "César vainquit les Helvètes en 58 av. J.-C. Selon la tradition, la Confédération fut fondée le 1er août 1291. La Suisse devint indépendante du Saint-Empire en 1648 et vit sa neutralité reconnue en 1815. L’État fédéral fut créé en 1848. Les femmes obtinrent le droit de vote en 1971, et le pays entra à l’ONU en 2002.",
+    "sources": [
+     "wp-history-of-switzerland"
+    ],
+    "review": "source-checked"
    },
    "view": {
     "center": [
@@ -156397,6 +156463,17 @@
     "es": "La ficha sigue el Perú actual, no el territorio del Imperio inca ni del virreinato. La ficha aún no tiene períodos de imperios. Siga Perú en orden cronológico: los acontecimientos del globo situados dentro de la frontera actual, desde los trabajos de fibra de la cueva del Guitarrero, de hace más de 10 000 años, hasta hoy.",
     "fr": "La fiche suit le Pérou actuel, et non le territoire de l’Empire inca ou de la vice-royauté. La fiche n’a pas encore de périodes d’empires. Suivez le Pérou dans l’ordre chronologique : les événements du globe situés à l’intérieur de la frontière actuelle, depuis les travaux de fibres de la grotte de Guitarrero, il y a plus de 10 000 ans, jusqu’à nos jours. C’est une sélection, pas une histoire complète."
    },
+   "history": {
+    "sv": "Staden Caral byggdes omkring 2500 f.Kr. Inkariket bestod 1438–1532, då spanjorerna intog landet. Ett spanskt vicekungadöme inrättades 1542. Peru blev självständigt 28 juli 1821, och slaget vid Ayacucho 9 december 1824 avgjorde kampen. Stillahavskriget började 1879.",
+    "en": "The city of Caral was built around 2500 BC. The Inca Empire lasted 1438–1532, when the Spanish took the country. A Spanish viceroyalty was established in 1542. Peru became independent on 28 July 1821, and the battle of Ayacucho on 9 December 1824 settled the struggle. The War of the Pacific began in 1879.",
+    "de": "Die Stadt Caral entstand um 2500 v. Chr. Das Inkareich bestand 1438–1532, als die Spanier das Land einnahmen. 1542 wurde ein spanisches Vizekönigreich eingerichtet. Peru wurde am 28. Juli 1821 unabhängig, und die Schlacht von Ayacucho am 9. Dezember 1824 entschied den Kampf. 1879 begann der Salpeterkrieg.",
+    "es": "La ciudad de Caral se construyó hacia 2500 a. C. El Imperio inca duró de 1438 a 1532, cuando los españoles tomaron el país. En 1542 se creó un virreinato español. Perú se independizó el 28 de julio de 1821 y la batalla de Ayacucho, el 9 de diciembre de 1824, decidió la contienda. La guerra del Pacífico comenzó en 1879.",
+    "fr": "La cité de Caral fut construite vers 2500 av. J.-C. L’Empire inca dura de 1438 à 1532, date à laquelle les Espagnols prirent le pays. Une vice-royauté espagnole fut créée en 1542. Le Pérou devint indépendant le 28 juillet 1821, et la bataille d’Ayacucho, le 9 décembre 1824, trancha la lutte. La guerre du Pacifique commença en 1879.",
+    "sources": [
+     "wp-history-of-peru"
+    ],
+    "review": "source-checked"
+   },
    "view": {
     "center": [
      -9.5,
@@ -190882,6 +190959,17 @@
     "es": "La ficha sigue el México actual según Natural Earth. La historia del país empieza mucho antes del Estado, y muchos acontecimientos se refieren a pueblos indígenas como los olmecas, zapotecas, mayas, nahuas y purépechas, con los nombres que usan las fuentes. La ficha aún no tiene períodos de imperios. Siga México en orden cronológico: los acontecimientos del globo situados dentro de la frontera actual, desde la calabaza domesticada de Guilá Naquitz, de hace unos 10 800 años, hasta las elecciones presidenciales de 2000.",
     "fr": "La fiche suit le Mexique actuel d’après Natural Earth. L’histoire du pays commence bien avant l’État, et de nombreux événements concernent des peuples autochtones tels que les Olmèques, les Zapotèques, les Mayas, les Nahuas et les Purépechas, sous les noms qu’emploient les sources. La fiche n’a pas encore de périodes d’empires. Suivez le Mexique dans l’ordre chronologique : les événements du globe situés à l’intérieur de la frontière actuelle, depuis les courges domestiquées de Guilá Naquitz, il y a environ 10 800 ans, jusqu’à l’élection présidentielle de 2000. C’est une sélection, pas une histoire complète."
    },
+   "history": {
+    "sv": "Olmekerna levde här omkring 1500–400 f.Kr. Aztekerna grundade Tenochtitlan 1325, och spanjorerna intog staden 1521. Nya Spanien styrde området till självständigheten 1821. Mexiko förlorade Texas 1836 och mark till USA 1848. Revolutionen 1910–1920 ledde till 1917 års konstitution.",
+    "en": "The Olmecs lived here around 1500–400 BC. The Aztecs founded Tenochtitlan in 1325, and the Spanish took the city in 1521. New Spain ruled the area until independence in 1821. Mexico lost Texas in 1836 and territory to the United States in 1848. The Revolution of 1910–1920 led to the constitution of 1917.",
+    "de": "Die Olmeken lebten hier etwa 1500–400 v. Chr. Die Azteken gründeten 1325 Tenochtitlan, und die Spanier nahmen die Stadt 1521 ein. Neuspanien herrschte bis zur Unabhängigkeit 1821. Mexiko verlor 1836 Texas und 1848 Gebiete an die USA. Die Revolution von 1910–1920 führte zur Verfassung von 1917.",
+    "es": "Los olmecas vivieron aquí hacia 1500–400 a. C. Los aztecas fundaron Tenochtitlan en 1325 y los españoles tomaron la ciudad en 1521. Nueva España gobernó la zona hasta la independencia de 1821. México perdió Texas en 1836 y territorios a favor de Estados Unidos en 1848. La Revolución de 1910–1920 condujo a la Constitución de 1917.",
+    "fr": "Les Olmèques vécurent ici vers 1500–400 av. J.-C. Les Aztèques fondèrent Tenochtitlan en 1325, et les Espagnols prirent la ville en 1521. La Nouvelle-Espagne gouverna la région jusqu’à l’indépendance de 1821. Le Mexique perdit le Texas en 1836 et des territoires au profit des États-Unis en 1848. La Révolution de 1910–1920 mena à la Constitution de 1917.",
+    "sources": [
+     "wp-history-of-mexico"
+    ],
+    "review": "source-checked"
+   },
    "view": {
     "center": [
      23,
@@ -198644,6 +198732,17 @@
     "de": "Bei Olivenza/Olivença folgt die Karte der Grenze aus Cliopatria. Spanien verwaltet das Gebiet. Portugal erkennt die spanische Souveränität dort nicht an. Wir haben keine ausdrückliche schwedische Stellungnahme gefunden. Die Liste der Reiche folgt einem Punkt in Lissabon. Eine Lücke bedeutet, dass die Karte dort kein eindeutiges Reich ausweist. Während der Eiszeit ritzten Menschen im Côa-Tal Tierbilder in den Fels. Jahrtausende später wurde Angra auf den Azoren ein Hafen für die Atlantikschifffahrt. In Belmonte pflegten jüdische Familien ihre Traditionen im Verborgenen.",
     "es": "En Olivenza/Olivença, el mapa sigue el límite de Cliopatria. España administra el territorio. Portugal no reconoce la soberanía española sobre él. No hemos encontrado una postura explícita del Gobierno sueco. La lista de imperios sigue un punto en Lisboa. Un hueco indica que el mapa no identifica allí un único imperio. Durante la glaciación se grabaron animales en las rocas del valle del Côa. Miles de años después, Angra, en las Azores, se convirtió en puerto de escala para la navegación atlántica. En Belmonte, familias judías conservaron sus tradiciones en secreto.",
     "fr": "À Olivenza/Olivença, la carte suit la limite tracée par Cliopatria. L’Espagne administre le territoire. Le Portugal n’y reconnaît pas la souveraineté espagnole. Nous n’avons trouvé aucune position explicite du gouvernement suédois. La liste des empires suit un point à Lisbonne. Une lacune indique que la carte n’y identifie pas un empire unique. Pendant la période glaciaire, des êtres humains ont gravé des animaux sur les rochers de la vallée du Côa. Des millénaires plus tard, Angra, aux Açores, est devenue un port d’escale sur l’Atlantique. À Belmonte, des familles juives ont conservé leurs traditions en secret."
+   },
+   "history": {
+    "sv": "Portugals ursprung brukar knytas till 24 juni 1128; Afonso blev kung 1139 och erkändes 1143. Ceuta togs 1415. Brasilien nåddes 1500. Landet var i union med Spanien 1580–1640. Det blev republik 1910, och nejlikerevolutionen 25 april 1974 störtade diktaturen. EEG-medlem sedan 1986.",
+    "en": "Portugal’s origin is usually tied to 24 June 1128; Afonso became king in 1139 and was recognised in 1143. Ceuta was taken in 1415. Brazil was reached in 1500. The country was in union with Spain in 1580–1640. It became a republic in 1910, and the Carnation Revolution of 25 April 1974 overthrew the dictatorship. EEC member since 1986.",
+    "de": "Der Ursprung Portugals wird meist mit dem 24. Juni 1128 verbunden; Afonso wurde 1139 König und 1143 anerkannt. 1415 wurde Ceuta eingenommen. 1500 wurde Brasilien erreicht. 1580–1640 war das Land mit Spanien vereint. 1910 wurde es Republik, und die Nelkenrevolution vom 25. April 1974 stürzte die Diktatur. Seit 1986 ist es EWG-Mitglied.",
+    "es": "El origen de Portugal suele vincularse al 24 de junio de 1128; Alfonso fue rey en 1139 y reconocido en 1143. Ceuta se tomó en 1415. Brasil se alcanzó en 1500. El país estuvo unido a España en 1580–1640. Fue república en 1910 y la Revolución de los Claveles del 25 de abril de 1974 derrocó la dictadura. Es miembro de la CEE desde 1986.",
+    "fr": "L’origine du Portugal est généralement rattachée au 24 juin 1128 ; Afonso devint roi en 1139 et fut reconnu en 1143. Ceuta fut prise en 1415. Le Brésil fut atteint en 1500. Le pays fut uni à l’Espagne en 1580–1640. Il devint une république en 1910, et la révolution des Œillets du 25 avril 1974 renversa la dictature. Il est membre de la CEE depuis 1986.",
+    "sources": [
+     "wp-history-of-portugal"
+    ],
+    "review": "source-checked"
    },
    "view": {
     "center": [
@@ -230617,6 +230716,17 @@
     "es": "La lista de imperios sigue un punto de Zagreb. Un hueco indica que el mapa no identifica allí un único imperio. Las vasijas de Pokrovnik conservan rastros de leche de la Edad de Piedra. Siga los acontecimientos hasta el año de Rijeka como Capital Europea de la Cultura y el cambio de la kuna al euro.",
     "fr": "La liste des empires suit un point à Zagreb. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté. Des poteries de Pokrovnik gardent des traces de lait de l’âge de pierre. Suivez les événements jusqu’à l’année de Rijeka comme capitale européenne de la culture et au passage de la kuna à l’euro."
    },
+   "history": {
+    "sv": "Tomislav blev kung på 900-talet. Kungariket bestod 925–1102 och var därefter i union med Ungern fram till 1527, då habsburgarna tog över. Kroatien ingick i Jugoslavien från 1918, förklarade sig självständigt 25 juni 1991 och blev medlem i Nato 2009 och EU 2013.",
+    "en": "Tomislav became king in the 10th century. The kingdom lasted 925–1102 and was then in union with Hungary until 1527, when the Habsburgs took over. Croatia belonged to Yugoslavia from 1918, declared independence on 25 June 1991 and joined NATO in 2009 and the EU in 2013.",
+    "de": "Tomislav wurde im 10. Jahrhundert König. Das Königreich bestand 925–1102 und war danach bis 1527 mit Ungarn verbunden, als die Habsburger übernahmen. Ab 1918 gehörte Kroatien zu Jugoslawien, erklärte sich am 25. Juni 1991 für unabhängig und trat 2009 der NATO und 2013 der EU bei.",
+    "es": "Tomislav fue rey en el siglo X. El reino duró de 925 a 1102 y después estuvo unido a Hungría hasta 1527, cuando asumieron el poder los Habsburgo. Croacia perteneció a Yugoslavia desde 1918, declaró su independencia el 25 de junio de 1991 e ingresó en la OTAN en 2009 y en la UE en 2013.",
+    "fr": "Tomislav devint roi au Xe siècle. Le royaume dura de 925 à 1102, puis fut uni à la Hongrie jusqu’en 1527, date à laquelle les Habsbourg prirent le relais. La Croatie fit partie de la Yougoslavie dès 1918, proclama son indépendance le 25 juin 1991 et entra dans l’OTAN en 2009 et dans l’UE en 2013.",
+    "sources": [
+     "wp-history-of-croatia"
+    ],
+    "review": "source-checked"
+   },
    "view": {
     "center": [
      45.1,
@@ -234406,6 +234516,17 @@
     "es": "La lista de imperios sigue un punto de Podgorica. Un hueco indica que el mapa no identifica allí un único imperio. Siga las huellas de las herramientas de piedra de Crvena Stijena, el terremoto de Kotor y el teatro de Cetinje hasta el Montenegro independiente.",
     "fr": "La liste des empires suit un point à Podgorica. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté. Suivez les traces des outils de pierre de Crvena Stijena, du séisme de Kotor et du théâtre de Cetinje jusqu’au Monténégro indépendant."
    },
+   "history": {
+    "sv": "Duklja, ett tidigt rike på området, blev självständigt 1042. Furstbiskopar styrde 1516–1852. Berlinkongressen erkände Montenegro som självständigt 1878, och landet blev kungarike 1910. Det gick in i Jugoslavien 1918, blev självständigt 3 juni 2006 och gick med i Nato 2017.",
+    "en": "Duklja, an early realm in the area, became independent in 1042. Prince-bishops ruled 1516–1852. The Congress of Berlin recognised Montenegro as independent in 1878, and it became a kingdom in 1910. It joined Yugoslavia in 1918, became independent on 3 June 2006 and joined NATO in 2017.",
+    "de": "Duklja, ein frühes Reich in der Region, wurde 1042 unabhängig. Fürstbischöfe herrschten 1516–1852. Der Berliner Vertrag erkannte Montenegro 1878 als unabhängig an, 1910 wurde es Königreich. 1918 ging es in Jugoslawien auf, am 3. Juni 2006 wurde es unabhängig und trat 2017 der NATO bei.",
+    "es": "Duklja, un reino temprano de la zona, se independizó en 1042. Los príncipes-obispos gobernaron de 1516 a 1852. El Tratado de Berlín reconoció a Montenegro como independiente en 1878 y en 1910 se convirtió en reino. Se integró en Yugoslavia en 1918, se independizó el 3 de junio de 2006 e ingresó en la OTAN en 2017.",
+    "fr": "Duklja, un royaume ancien de la région, devint indépendant en 1042. Des princes-évêques gouvernèrent de 1516 à 1852. Le traité de Berlin reconnut le Monténégro comme indépendant en 1878, et il devint royaume en 1910. Il intégra la Yougoslavie en 1918, devint indépendant le 3 juin 2006 et entra dans l’OTAN en 2017.",
+    "sources": [
+     "wp-history-of-montenegro"
+    ],
+    "review": "source-checked"
+   },
    "view": {
     "center": [
      42.75,
@@ -235796,6 +235917,17 @@
     "de": "Die Liste der Reiche folgt einem Punkt in Skopje. Lücken zeigen, wo die Karte an dieser Stelle kein eindeutiges Reich ausweist. Am Ohridsee sind Holzpfähle einer vorgeschichtlichen Siedlung erhalten. Folgen Sie den Spuren zur Kirche in Gorno Nerezi, zum Alphabetkongress in Bitola und zum Erdbeben in Skopje.",
     "es": "La lista de imperios sigue un punto de Skopie. Un hueco indica que el mapa no identifica allí un único imperio. En el lago de Ohrid se conservan pilotes de madera de un asentamiento prehistórico. Siga la historia hasta la iglesia de Gorno Nerezi, el congreso del alfabeto en Bitola y el terremoto de Skopie.",
     "fr": "La liste des empires suit un point à Skopje. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté. Au bord du lac d’Ohrid subsistent les pieux d’un habitat préhistorique. Suivez cette histoire à travers l’église de Gorno Nerezi, le congrès de l’alphabet à Bitola et le séisme de Skopje."
+   },
+   "history": {
+    "sv": "Filip II erövrade området 356 f.Kr. Det hörde till Bulgariska riket från 837, till Osmanska riket från slutet av 1300-talet och till Serbien 1912. Efter tiden i Jugoslavien hölls en folkomröstning 8 september 1991. Prespaavtalet, i kraft 12 februari 2019, gav landet dess nuvarande namn.",
+    "en": "Philip II conquered the area in 356 BC. It belonged to the Bulgarian Empire from 837, to the Ottoman Empire from the end of the 14th century and to Serbia in 1912. After the period in Yugoslavia, a referendum was held on 8 September 1991. The Prespa Agreement gave the country its present name when it entered into force on 12 February 2019.",
+    "de": "Philipp II. eroberte das Gebiet 356 v. Chr. Es gehörte ab 837 zum Bulgarischen Reich, ab Ende des 14. Jahrhunderts zum Osmanischen Reich und 1912 zu Serbien. Nach der Zeit in Jugoslawien fand am 8. September 1991 ein Referendum statt. Das Prespa-Abkommen gab dem Land bei seinem Inkrafttreten am 12. Februar 2019 seinen heutigen Namen.",
+    "es": "Filipo II conquistó la zona en 356 a. C. Perteneció al Imperio búlgaro desde 837, al Imperio otomano desde finales del siglo XIV y a Serbia en 1912. Tras la etapa en Yugoslavia, el 8 de septiembre de 1991 se celebró un referéndum. El Acuerdo de Prespa dio al país su nombre actual al entrar en vigor el 12 de febrero de 2019.",
+    "fr": "Philippe II conquit la région en 356 av. J.-C. Elle appartint à l’Empire bulgare dès 837, à l’Empire ottoman dès la fin du XIVe siècle et à la Serbie en 1912. Après la période yougoslave, un référendum eut lieu le 8 septembre 1991. L’accord de Prespa donna au pays son nom actuel en entrant en vigueur le 12 février 2019.",
+    "sources": [
+     "wp-history-of-north-macedonia"
+    ],
+    "review": "source-checked"
    },
    "view": {
     "center": [
@@ -279533,6 +279665,17 @@
     "es": "La lista de imperios sigue un punto de Bucarest. Un hueco indica que el mapa no identifica allí un único imperio.",
     "fr": "La liste des empires suit un point à Bucarest. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté."
    },
+   "history": {
+    "sv": "Romarna erövrade Dacia 106. Furstendömena Valakiet och Moldavien bildades på 1300-talet och förenades 1859 till grunden för den moderna staten. Rumänien blev självständigt 1877–1878 och kungarike 1881. Revolutionen 1989 störtade kommunismen, och landet gick med i Nato 2004 och EU 2007.",
+    "en": "The Romans conquered Dacia in 106. The principalities of Wallachia and Moldavia formed in the 14th century and united in 1859 as the basis of the modern state. Romania became independent in 1877–1878 and a kingdom in 1881. The revolution of 1989 overthrew communism, and the country joined NATO in 2004 and the EU in 2007.",
+    "de": "Die Römer eroberten 106 Dakien. Die Fürstentümer Walachei und Moldau entstanden im 14. Jahrhundert und vereinigten sich 1859 als Grundlage des modernen Staates. Rumänien wurde 1877–1878 unabhängig und 1881 Königreich. Die Revolution von 1989 stürzte den Kommunismus, und das Land trat 2004 der NATO und 2007 der EU bei.",
+    "es": "Los romanos conquistaron Dacia en 106. Los principados de Valaquia y Moldavia se formaron en el siglo XIV y se unieron en 1859 como base del Estado moderno. Rumanía se independizó en 1877–1878 y fue reino en 1881. La revolución de 1989 derribó el comunismo y el país ingresó en la OTAN en 2004 y en la UE en 2007.",
+    "fr": "Les Romains conquirent la Dacie en 106. Les principautés de Valachie et de Moldavie se formèrent au XIVe siècle et s’unirent en 1859, base de l’État moderne. La Roumanie devint indépendante en 1877–1878 et royaume en 1881. La révolution de 1989 renversa le communisme, et le pays entra dans l’OTAN en 2004 et dans l’UE en 2007.",
+    "sources": [
+     "wp-history-of-romania"
+    ],
+    "review": "source-checked"
+   },
    "view": {
     "center": [
      45.9,
@@ -298838,6 +298981,17 @@
     "es": "La ficha sigue Nigeria actual: los acontecimientos del globo situados dentro de la frontera actual, en orden cronológico. La ficha aún no tiene períodos de imperios.",
     "fr": "La fiche suit le Nigeria actuel : les événements du globe situés à l’intérieur de la frontière actuelle, dans l’ordre chronologique. La fiche n’a pas encore de périodes d’empires."
    },
+   "history": {
+    "sv": "Människor har bott här sedan minst 9000 f.Kr. Noks kultur dateras till omkring 1500 f.Kr.–1 f.Kr. Sokotokalifatet bestod 1804–1903 och Lagos blev brittiskt 1861. Norr och söder slogs samman 1914. Nigeria blev självständigt 1 oktober 1960, drabbades av Biafrakriget 1967–1970 och fick demokrati 1999.",
+    "en": "People have lived here since at least 9000 BC. The Nok culture is dated to about 1500 BC–1 BC. The Sokoto Caliphate lasted 1804–1903, and Lagos became a British colony in 1861. North and south were merged in 1914. Nigeria became independent on 1 October 1960, suffered the Biafran War in 1967–1970 and gained democracy in 1999.",
+    "de": "Menschen leben hier seit mindestens 9000 v. Chr. Die Nok-Kultur wird auf etwa 1500 v. Chr.–1 v. Chr. datiert. Das Kalifat von Sokoto bestand 1804–1903, und Lagos wurde 1861 britische Kolonie. 1914 wurden Nord und Süd zusammengelegt. Nigeria wurde am 1. Oktober 1960 unabhängig, erlebte 1967–1970 den Biafra-Krieg und wurde 1999 demokratisch.",
+    "es": "Hay personas aquí desde al menos 9000 a. C. La cultura Nok se data hacia 1500 a. C.–1 a. C. El Califato de Sokoto duró de 1804 a 1903 y Lagos pasó a ser colonia británica en 1861. El norte y el sur se unieron en 1914. Nigeria se independizó el 1 de octubre de 1960, sufrió la guerra de Biafra en 1967–1970 y obtuvo la democracia en 1999.",
+    "fr": "Des gens vivent ici depuis au moins 9000 av. J.-C. La culture Nok est datée d’environ 1500 av. J.-C. à 1 av. J.-C. Le califat de Sokoto dura de 1804 à 1903, et Lagos devint colonie britannique en 1861. Le nord et le sud furent réunis en 1914. Le Nigeria devint indépendant le 1er octobre 1960, subit la guerre du Biafra en 1967–1970 et retrouva la démocratie en 1999.",
+    "sources": [
+     "wp-history-of-nigeria"
+    ],
+    "review": "source-checked"
+   },
    "view": {
     "center": [
      9.3,
@@ -302388,6 +302542,17 @@
     "de": "Die Karte folgt dem heutigen Mali: den Ereignissen auf dem Globus innerhalb der heutigen Grenze in zeitlicher Reihenfolge. Die Karte hat noch keine Reichsperioden.",
     "es": "La ficha sigue Malí actual: los acontecimientos del globo situados dentro de la frontera actual, en orden cronológico. La ficha aún no tiene períodos de imperios.",
     "fr": "La fiche suit le Mali actuel : les événements du globe situés à l’intérieur de la frontière actuelle, dans l’ordre chronologique. La fiche n’a pas encore de périodes d’empires."
+   },
+   "history": {
+    "sv": "Orten Djenné-Djenno var bebodd från cirka 250 f.Kr. till 800 e.Kr. Maliriket växte fram från omkring 1230, och Songhairiket föll efter slaget vid Tondibi 1591. Frankrike erövrade området på 1890-talet. Mali blev självständigt 1960 och har haft statskupper 1968, 1991, 2012, 2020 och 2021.",
+    "en": "The settlement of Djenné-Djenno was inhabited from about 250 BC to AD 800. The Mali Empire grew from around 1230, and the Songhai Empire fell after the battle of Tondibi in 1591. France conquered the area in the 1890s. Mali became independent in 1960 and has had coups in 1968, 1991, 2012, 2020 and 2021.",
+    "de": "Die Siedlung Djenné-Djenno war von etwa 250 v. Chr. bis 800 n. Chr. bewohnt. Das Mali-Reich entstand ab etwa 1230, und das Songhai-Reich fiel nach der Schlacht von Tondibi 1591. Frankreich eroberte das Gebiet in den 1890er-Jahren. Mali wurde 1960 unabhängig und erlebte Staatsstreiche 1968, 1991, 2012, 2020 und 2021.",
+    "es": "El asentamiento de Yenné-Yeno estuvo habitado desde hacia 250 a. C. hasta 800 d. C. El Imperio de Malí creció desde hacia 1230 y el Imperio songhay cayó tras la batalla de Tondibi en 1591. Francia conquistó la zona en la década de 1890. Malí se independizó en 1960 y ha sufrido golpes de Estado en 1968, 1991, 2012, 2020 y 2021.",
+    "fr": "Le site de Djenné-Djenno fut habité d’environ 250 av. J.-C. à 800 apr. J.-C. L’Empire du Mali se développa à partir d’environ 1230, et l’Empire songhaï tomba après la bataille de Tondibi en 1591. La France conquit la région dans les années 1890. Le Mali devint indépendant en 1960 et a connu des coups d’État en 1968, 1991, 2012, 2020 et 2021.",
+    "sources": [
+     "wp-history-of-mali"
+    ],
+    "review": "source-checked"
    },
    "view": {
     "center": [
@@ -310334,6 +310499,17 @@
     "es": "La lista de imperios sigue un punto de Pristina. Un hueco indica que el mapa no identifica allí un único imperio.",
     "fr": "La liste des empires suit un point à Pristina. Les lacunes indiquent les années où la carte n’attribue ce point à aucun État de façon univoque."
    },
+   "history": {
+    "sv": "Området var bebott redan under yngre stenåldern, och Rom erövrade det 168 f.Kr. Efter osmanskt styre tog Serbien över 1912, och från 1918 ingick området i Jugoslavien. Efter kriget 1998–1999 fick FN ett övergångsstyre. Kosovo förklarade sig självständigt 2008; det erkänns inte av alla stater.",
+    "en": "The area was inhabited as early as the Neolithic, and Rome conquered it in 168 BC. After Ottoman rule, Serbia took over in 1912, and from 1918 the area belonged to Yugoslavia. After the war of 1998–1999 the UN set up an interim administration. Kosovo declared independence in 2008; not all states recognise it.",
+    "de": "Das Gebiet war schon in der Jungsteinzeit besiedelt, und Rom eroberte es 168 v. Chr. Nach osmanischer Herrschaft übernahm Serbien das Gebiet, ab 1918 gehörte es zu Jugoslawien. Nach dem Krieg 1998–1999 richteten die Vereinten Nationen eine Übergangsverwaltung ein. Der Kosovo erklärte sich 2008 für unabhängig; nicht alle Staaten erkennen das an.",
+    "es": "La zona estaba habitada ya en el Neolítico, y Roma la conquistó en 168 a. C. Tras el dominio otomano, Serbia la tomó en 1912 y desde 1918 formó parte de Yugoslavia. Tras la guerra de 1998–1999, la ONU estableció una administración transitoria. Kosovo declaró su independencia en 2008; no todos los Estados la reconocen.",
+    "fr": "Le territoire était habité dès le Néolithique, et Rome le conquit en 168 av. J.-C. Après la domination ottomane, la Serbie le prit en 1912, et dès 1918 il fit partie de la Yougoslavie. Après la guerre de 1998–1999, l’ONU y établit une administration transitoire. Le Kosovo a proclamé son indépendance en 2008 ; tous les États ne la reconnaissent pas.",
+    "sources": [
+     "wp-history-of-kosovo"
+    ],
+    "review": "source-checked"
+   },
    "view": {
     "center": [
      42.6,
@@ -311408,6 +311584,17 @@
     "de": "Die Liste der Reiche folgt einem Punkt in Chișinău. Lücken markieren Zeiträume, für die das Kartenmaterial dort kein eindeutiges Reich ausweist.",
     "es": "La lista de Estados sigue un punto de Chișinău. Los intervalos vacíos señalan períodos en los que los datos del mapa no identifican un único Estado en ese punto.",
     "fr": "La liste des États suit un point à Chișinău. Les lacunes indiquent les périodes pour lesquelles les données cartographiques n’y identifient pas un seul État."
+   },
+   "history": {
+    "sv": "Furstendömet Moldavien växte fram på 1300-talet och Stefan den store regerade 1457–1504. Ryssland tog över Bessarabien 1812. Området förenades med Rumänien 1918 och blev sovjetrepublik 1940. Moldavien förklarade sig självständigt 27 augusti 1991 och fick EU-kandidatstatus 23 juni 2022.",
+    "en": "The Principality of Moldavia emerged in the 14th century, and Stephen the Great reigned 1457–1504. Russia took over Bessarabia in 1812. The area united with Romania in 1918 and became a Soviet republic in 1940. Moldova declared independence on 27 August 1991 and received EU candidate status on 23 June 2022.",
+    "de": "Das Fürstentum Moldau entstand im 14. Jahrhundert, und Stefan der Große regierte 1457–1504. 1812 übernahm Russland Bessarabien. 1918 vereinigte sich das Gebiet mit Rumänien, 1940 wurde es Sowjetrepublik. Moldau erklärte sich am 27. August 1991 für unabhängig und erhielt am 23. Juni 2022 den EU-Kandidatenstatus.",
+    "es": "El Principado de Moldavia surgió en el siglo XIV y Esteban el Grande reinó de 1457 a 1504. En 1812 Rusia tomó Besarabia. La zona se unió a Rumanía en 1918 y se convirtió en república soviética en 1940. Moldavia declaró su independencia el 27 de agosto de 1991 y obtuvo el estatus de candidata a la UE el 23 de junio de 2022.",
+    "fr": "La principauté de Moldavie apparut au XIVe siècle, et Étienne le Grand régna de 1457 à 1504. La Russie prit la Bessarabie en 1812. Le territoire s’unit à la Roumanie en 1918 et devint république soviétique en 1940. La Moldavie proclama son indépendance le 27 août 1991 et obtint le statut de candidate à l’UE le 23 juin 2022.",
+    "sources": [
+     "wp-history-of-moldova"
+    ],
+    "review": "source-checked"
    },
    "view": {
     "center": [
@@ -313464,6 +313651,17 @@
     "de": "Die Liste der Reiche folgt einem Punkt bei Mdina. Die Karte vereinfacht kleine Inseln, daher zählen Reiche mit, deren Grenze weniger als etwa 2 km vom Punkt entfernt verläuft. Im Kartenmaterial fehlt Malta unter den Johannitern (1530–1798) und den Briten (1800–1964), und der Staat Malta erscheint erst ab 1967, obwohl das Land 1964 unabhängig wurde. Die Lücken markieren diese Jahre.",
     "es": "La lista de Estados sigue un punto cercano a Mdina. El mapa simplifica las islas pequeñas, por lo que se incluyen los Estados cuya frontera pasa a menos de unos 2 km del punto. Los datos del mapa no incluyen Malta bajo los caballeros de San Juan (1530–1798) ni bajo los británicos (1800–1964), y muestran el Estado de Malta solo desde 1967, aunque el país se independizó en 1964. Los intervalos vacíos señalan esos años.",
     "fr": "La liste des États suit un point près de Mdina. La carte simplifie les petites îles : les États dont la frontière passe à moins d’environ 2 km du point sont donc pris en compte. Les données cartographiques ne couvrent pas Malte sous les Hospitaliers (1530–1798) ni sous les Britanniques (1800–1964), et ne montrent l’État de Malte qu’à partir de 1967, bien que le pays soit devenu indépendant en 1964. Les lacunes indiquent ces années."
+   },
+   "history": {
+    "sv": "Öarna var bebodda senast omkring 6400 f.Kr., och templen byggdes 3850–2350 f.Kr. Johanniterriddarna styrde 1530–1798 och försvarade sig vid stora belägringen 1565. Britterna tog över 1800. Malta blev självständigt 21 september 1964, republik 1974 och medlem i EU 2004.",
+    "en": "The islands were inhabited by about 6400 BC at the latest, and the temples were built 3850–2350 BC. The Knights of St John ruled 1530–1798 and defended the islands in the Great Siege of 1565. The British took over in 1800. Malta became independent on 21 September 1964, a republic in 1974 and an EU member in 2004.",
+    "de": "Die Inseln waren spätestens um 6400 v. Chr. bewohnt, und die Tempel entstanden 3850–2350 v. Chr. Der Johanniterorden herrschte 1530–1798 und verteidigte die Inseln bei der Großen Belagerung 1565. 1800 übernahmen die Briten. Malta wurde am 21. September 1964 unabhängig, 1974 Republik und 2004 EU-Mitglied.",
+    "es": "Las islas estaban habitadas hacia 6400 a. C. como muy tarde, y los templos se levantaron entre 3850 y 2350 a. C. Los Caballeros de San Juan gobernaron de 1530 a 1798 y defendieron las islas en el Gran Asedio de 1565. Los británicos tomaron el control en 1800. Malta se independizó el 21 de septiembre de 1964, fue república en 1974 y entró en la UE en 2004.",
+    "fr": "Les îles étaient habitées vers 6400 av. J.-C. au plus tard, et les temples furent construits entre 3850 et 2350 av. J.-C. Les chevaliers de Saint-Jean régnèrent de 1530 à 1798 et défendirent les îles lors du Grand Siège de 1565. Les Britanniques prirent le relais en 1800. Malte devint indépendante le 21 septembre 1964, république en 1974 et membre de l’UE en 2004.",
+    "sources": [
+     "wp-history-of-malta"
+    ],
+    "review": "source-checked"
    },
    "view": {
     "center": [
