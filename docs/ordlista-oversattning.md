@@ -1139,3 +1139,10 @@ Genomfört i 18 händelser (`riksbanken-grundas`, `riksdagen-i-vasteras-1527`, `
 - **Apostrof:** typografisk `’` i gränssnittstexten (`hunt.timeYear`). Raka apostrofer som är kvar står i namn och engelska titlar (*Tak'alik Ab'aj*, *Ma'in*, *Bunker's Hill*).
 - **Kontrollerat mot fr.wikipedia (2026-12-07):** *Lydie*, *État libre islandais* och *Empire khwarezmien* stämmer. *ibn/ben*: *Ibn* skrivs *Ibn* (exempel Ibn Battûta); *Saïd ben Sultan* gick inte att kontrollera (sidan fanns inte på den adressen) och står kvar.
 - **Avarga/Avraga:** inte avgjort här (historikern avgör). Fr.wikipedia har artikeln *Avarga* (texten skriver *Awarga*); *Avraga* finns inte där. Svenskan skriver *Avraga*; engelska, tyska, spanska och franska skriver *Avarga*. Raden är orörd.
+
+## 23. Engelska fynd kvar efter #2780 (#2998)
+
+- **Baekje:** kungariket skrivs *Baekje* (ordlistan, Wikidata Q28428), också i `sumo-vid-hovet-642` (förut *Paekche*, två fält). I det engelska Wikipedia-namnet *Later Paekche* används formen som titel och behålls där den citeras.
+- **Per cent:** alltid *per cent* (britisk stavning) i löpande text, aldrig *percent*; åtta fält i sju händelser rättade. Platshållaren `{percent}%` i `data/ui/en.json` är en variabel och rörs inte.
+- **BC:** aldrig *BCE* (`boplatsen-carbuna-negrub`).
+- **Apostrof:** typografisk `’` i löpande text och possessiv efter plural (*Athens’*, *the empires’*, *the students’*; tre fält rättade). Raka apostrofer står kvar i namn: *mit'a*, *Ba'athist*, *Ra'iatea*, *Ge'ez*, *Matå'pang*, *al-Sa'di*, *Wu Cheng'en*, *d'Alembert*, *M'banza-Kongo*, *D'Entrecasteaux*, *Maz'un*, *Musta'sim*, *Te' K'inich*, *K'ak' Tiliw*, *Jami'*, *Rub' al Khali*, *Yatha'*, *Kievan Rus'*, *'Eua*, *L'Anse aux Meadows*.
