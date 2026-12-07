@@ -103,6 +103,8 @@ const FLAT_MEDAL_PX = 14;
 const NAME_MIN_PX = 10, NAME_MAX_PX = 20;
 /** Gränslinjernas största tjocklek i Platt kartas skarpa karta, i skärmpixlar per grundmåttsenhet (gränsen blir högst cirka 2,6 px). */
 const FLAT_LINE = 1.6;
+/** Den mjuka kantens bredd i skärmpixlar per grundmåttsenhet (#3027): yttersta bandet (14 enheter) blir högst cirka 7 px, varav hälften syns inåt. */
+const SOFT_EDGE_PX = 0.5;
 
 /** Namnets storlek i skärmpixlar för ett rike med ytan area (km²) i Platt karta: 11 px vid 10 000 km², +3 px per tiopotens. */
 export function flatNamePx(area) {
@@ -455,6 +457,9 @@ export class AreasLayer {
     const k = W / 2048; // linjer och text ritas lika stora oavsett bildens upplösning
     const ky = H / 1024; // nord–syd: samma som k utom i Platt kartas skarpa karta vid inzoomning (#2573)
     const kl = view?.unit ? Math.min(k, FLAT_LINE * view.unit) : k; // linjernas och mönstrens skala
+    // Mjuka kanter (osäker gräns, #3027) ska inte växa med zoomen: i det skarpa utsnittet på globen och i Platt kartas skarpa karta får de
+    // en största bredd i skärmpixlar (bildpunkter per skärmpixel: view.px respektive view.unit)
+    const klSoft = Math.min(kl, SOFT_EDGE_PX * (view?.px ?? view?.unit ?? Infinity));
     ctx.save();
     ctx.lineJoin = 'round';
     // Under en övergång (#78) ritas gamla och nya läget, var och en med sin alpha; annars är alpha 1
@@ -484,7 +489,7 @@ export class AreasLayer {
         continue;
       }
       if (polity.uncertainBorder) { // osäker gräns: mjuk kant (#73)
-        ctx.globalAlpha = alpha; softEdge(ctx, polity.color, kl, () => strokeEdge(ctx, period.geometry, X, Y)); ctx.globalAlpha = 1; continue;
+        ctx.globalAlpha = alpha; softEdge(ctx, polity.color, klSoft, () => strokeEdge(ctx, period.geometry, X, Y)); ctx.globalAlpha = 1; continue;
       }
       ctx.fillStyle = hexA(polity.color, 0.32 * alpha);
       ctx.fill('evenodd');

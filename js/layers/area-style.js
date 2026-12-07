@@ -152,15 +152,19 @@ export function strokeEdge(ctx, geometry, X, Y) {
 
 /** Mjuk kant för ett rike med osäker gräns (#73). Banan ska redan vara lagd (tracePath).
  *  I stället för en skarp linje läggs tre breda, svaga linjer på varandra: tätast vid gränsen och
- *  allt svagare utåt, så att kanten flyter ut. Fyllningen är lite ljusare än för andra riken. */
+ *  allt svagare inåt, så att kanten flyter ut (bara inåt, #3027). Fyllningen är lite ljusare än för andra riken. */
 export function softEdge(ctx, color, k, stroke = () => ctx.stroke()) {
   ctx.fillStyle = rgba(color, 0.26);
   ctx.fill('evenodd');
+  // Bara inåt (#3027): kanten klipps mot rikets egen yta, så att den inte lägger sig över grannen och blandas med dennes färg
+  ctx.save();
+  ctx.clip('evenodd');
   for (const [w, a] of SOFT) {
     ctx.strokeStyle = rgba(color, a);
     ctx.lineWidth = w * k;
     stroke(); // strokeEdge i areas.js: utan sömmen vid datumlinjen (#1227)
   }
+  ctx.restore();
 }
 const SOFT = [[14, 0.06], [9, 0.08], [5, 0.1]]; // [linjebredd, styrka], från ytterst till innerst
 
