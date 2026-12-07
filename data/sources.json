@@ -1078,7 +1078,7 @@
     {"id": "commons-bild-texas-sjalvstandighet", "title": "Texas Declaration of Independence (1836) – Wikimedia Commons, filsida", "url": "https://commons.wikimedia.org/wiki/File:Texas-declaration-of-independence.jpg", "license": "Public domain", "checked": "2026-11-01"},
     {"id": "commons-bild-hawaiis-monarki-stortas", "title": "Liliʻuokalani leaving Aliʻiōlani Hale in 1893 – Wikimedia Commons, filsida", "url": "https://commons.wikimedia.org/wiki/File:Liliuokalani_leaving_Aliiolani_Hale_in_1893.jpg", "license": "Public domain", "checked": "2026-11-01"},
     {"id": "commons-bild-moresnet-blir-belgiskt", "title": "Zinkwerke Neutral-Moresnet (1855) – Wikimedia Commons, filsida", "url": "https://commons.wikimedia.org/wiki/File:Zinkwerke_Neutral-Moresnet_(2).jpg", "license": "Public domain", "checked": "2026-11-01"},
-    {"id": "commons-bild-batavia-1619", "title": "Anno 1619. De stichting van Batavia – Wikimedia Commons, filsida", "url": "https://commons.wikimedia.org/wiki/File:Anno_1619._De_stichting_van_Batavia.jpg", "license": "Public domain", "checked": "2026-11-01"}, 
+    {"id": "commons-bild-batavia-1619", "title": "Anno 1619. De stichting van Batavia – Wikimedia Commons, filsida", "url": "https://commons.wikimedia.org/wiki/File:Anno_1619._De_stichting_van_Batavia.jpg", "license": "Public domain", "checked": "2026-11-01"},
     {"id": "commons-bild-jamestown-1607", "title": "Arrival at Jamestown, 1607 – Wikimedia Commons, filsida", "url": "https://commons.wikimedia.org/wiki/File:Arrival_at_Jamestown_1607,_Image_from_page_102_of_Indian_history_for_young_folks_(1919).jpg", "license": "CC0", "checked": "2026-11-01"},
     {"id": "commons-bild-lei-aurea-1888", "title": "Lei Áurea arquivo nacional – Wikimedia Commons, filsida", "url": "https://commons.wikimedia.org/wiki/File:Lei_%C3%81urea_arquivo_nacional.jpg", "license": "CC0", "checked": "2026-11-01"},
     {"id": "commons-bild-indiens-sjalvstandighet", "title": "Nehru addresses the nation from the Red Fort, 15 August 1947 – Wikimedia Commons, filsida", "url": "https://commons.wikimedia.org/wiki/File:PM_Nehru_addresses_the_nation_from_the_Red_Fort_on_15_August_1947.jpg", "license": "Public domain", "checked": "2026-11-01"},
@@ -7195,7 +7195,6 @@
     {"id": "hsg-malta", "title": "USA:s utrikesdepartement, Office of the Historian: A Guide to the United States’ History of Recognition, Diplomatic, and Consular Relations, by Country, since 1776: Malta", "url": "https://history.state.gov/countries/malta", "license": "Public domain", "checked": "2026-12-07"},
     {"id": "eu-landprofil-malta", "title": "Europeiska unionen: Malta", "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/malta_en", "license": "CC BY 4.0", "checked": "2026-12-07"},
     {"id": "eu-malta-euro", "title": "Europeiska kommissionen: Malta and the euro", "url": "https://economy-finance.ec.europa.eu/euro/eu-countries-and-euro/malta-and-euro_en", "license": "CC BY 4.0", "checked": "2026-12-07"},
-<<<<<<< HEAD
     {"id": "eu-valletta-2018", "title": "Europeiska kommissionen: Leeuwarden and Valletta 2018, European Capitals of Culture", "url": "https://culture.ec.europa.eu/policies/culture-in-cities-and-regions/designated-capitals-of-culture/leeuwarden-and-valletta", "license": "CC BY 4.0", "checked": "2026-12-07"},
     {"id": "wp-aetokremnos", "title": "Aetokremnos – Wikipedia", "url": "https://en.wikipedia.org/wiki/Aetokremnos", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
     {"id": "wd-q1752701", "title": "Wikidata: Aetokremnos (Q1752701)", "url": "https://www.wikidata.org/wiki/Q1752701", "license": "CC0", "checked": "2026-12-07"},
@@ -7236,11 +7235,8 @@
     {"id": "eu-cypern-euro", "title": "Europeiska kommissionen: Cyprus and the euro", "url": "https://economy-finance.ec.europa.eu/euro/eu-countries-and-euro/cyprus-and-euro_en", "license": "CC BY 4.0", "checked": "2026-12-07"},
     {"id": "eu-aarhus-pafos-2017", "title": "Europeiska kommissionen: Aarhus and Pafos, European Capitals of Culture 2017", "url": "https://culture.ec.europa.eu/policies/culture-in-cities-and-regions/designated-capitals-of-culture/aarhus-and-pafos", "license": "CC BY 4.0", "checked": "2026-12-07"},
     {"id": "wd-q180918", "title": "Wikidata: Paphos (Q180918)", "url": "https://www.wikidata.org/wiki/Q180918", "license": "CC0", "checked": "2026-12-07"},
-    {"id": "wd-q3856", "title": "Wikidata: Nicosia (Q3856)", "url": "https://www.wikidata.org/wiki/Q3856", "license": "CC0", "checked": "2026-12-07"}
-=======
+    {"id": "wd-q3856", "title": "Wikidata: Nicosia (Q3856)", "url": "https://www.wikidata.org/wiki/Q3856", "license": "CC0", "checked": "2026-12-07"},
     {"id": "wp-history-of-sweden", "title": "History of Sweden – Wikipedia", "url": "https://en.wikipedia.org/wiki/History_of_Sweden", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
-    {"id": "wp-history-of-poland", "title": "History of Poland – Wikipedia", "url": "https://en.wikipedia.org/wiki/History_of_Poland", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
-    {"id": "eu-valletta-2018", "title": "Europeiska kommissionen: Leeuwarden and Valletta 2018, European Capitals of Culture", "url": "https://culture.ec.europa.eu/policies/culture-in-cities-and-regions/designated-capitals-of-culture/leeuwarden-and-valletta", "license": "CC BY 4.0", "checked": "2026-12-07"}
->>>>>>> origin/main
+    {"id": "wp-history-of-poland", "title": "History of Poland – Wikipedia", "url": "https://en.wikipedia.org/wiki/History_of_Poland", "license": "CC BY-SA 4.0", "checked": "2026-12-07"}
   ]
 }
