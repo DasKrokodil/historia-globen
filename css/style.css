@@ -3791,3 +3791,22 @@ span.theme-event:hover { background: none; outline: none; }
 @media (min-width: 761px) {
   .app.has-detail.panel-open #panel { visibility: hidden; }
 }
+
+/* Länder och landskap här (#1954, alternativ C): raden med de platser med kort som ligger under mitten av vyn, när konturerna syns.
+   Uppe till vänster under årtalsrutan; knapparna följer platsen direkt. Kontrasten: pergament på nattblått, som övriga rutor. */
+.places-here {
+  position: fixed; left: var(--gut); top: 156px; z-index: var(--z-tidslinje); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+  max-width: min(420px, calc(100% - var(--gut) - var(--gut-r))); box-sizing: border-box; padding: 6px 10px;
+  background: color-mix(in srgb, var(--night-2) 92%, transparent); border: 1px solid var(--brass-deep); border-radius: var(--r);
+  font: 400 12.5px/1.3 var(--f-body); color: var(--parchment);
+}
+.places-here[hidden] { display: none; }
+.places-here-label { font: 400 12px/1.3 var(--f-mono); color: var(--brass); letter-spacing: .04em; }
+.places-here-btn { min-height: 44px; padding: 6px 12px; font-size: 13px; }
+@media (max-width: 760px) {
+  .places-here { top: 100px; right: var(--gut-r); }
+}
+/* Liggande telefon: uppe till vänster, där årtalsrutan inte ligger, och smalare än knapparna till höger */
+@media (max-height: 480px) {
+  .places-here { top: 8px; right: auto; max-width: min(320px, calc(100% - 480px)); max-height: calc(100% - 140px); overflow-y: auto; }
+}

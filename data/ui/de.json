@@ -438,6 +438,8 @@
   "regionView.markedHint": "hervorgehoben, die Eingabetaste öffnet das Faktenfeld",
   "place.noneHere": "In der Bildmitte liegt kein Ort mit eigener Karte. Wählen Sie unter „Suchen und folgen“ → „Länder und Landschaften“ einen Ort.",
   "place.hereKey": "{place}: ein Ort mit Karte. Drücken Sie die Eingabetaste, um ihm zu folgen.",
+  "placesHere.label": "Länder und Landschaften hier",
+  "placesHere.follow": "{place} folgen",
   "place.enterBusy.fokus": "Die Eingabetaste öffnet keinen Ort, solange Sie etwas folgen. Wählen Sie zuerst „Zurück zur ganzen Zeit“.",
   "place.enterBusy.tur": "Die Eingabetaste öffnet während einer Tour keinen Ort. Wählen Sie zuerst „Tour verlassen“.",
   "place.enterBusy.lektion": "Die Eingabetaste öffnet im Unterrichtsmodus keinen Ort. Orte öffnen sich nur durch die Schritte der Lektion.",
