@@ -5194,6 +5194,31 @@ async function run(browser, vp) {
       }
       return out.join('; ');
     });
+    // #2491: stängknappen är 44 × 44 px också i liggande 800 × 400 (menyn ligger då under knapparna, inte över dem), och flikraden
+    // som rullar i sidled bleknar vid kanten åt det håll där fler flikar finns, så att man ser att den fortsätter
+    await check('Sök och följ i 400 × 800 och 800 × 400: stängknappen är minst 44 px och flikraden visar att den fortsätter (#2491)', async () => {
+      const out = [];
+      for (const size of [{ width: 400, height: 800 }, { width: 800, height: 400 }]) {
+        const { tp, tctx, errs } = await touchPage(size, { isMobile: true });
+        try {
+          await openLander(tp, '#y=1600', `mobil2491w${size.width}`);
+          const where = `${size.width} × ${size.height}`;
+          const x = await tp.locator('#focus-menu .menu-x').boundingBox();
+          if (!x || x.width < 43.5 || x.height < 43.5) throw new Error(`${where}: stängknappen är ${x ? `${Math.round(x.width)}×${Math.round(x.height)}` : 'osynlig'}`);
+          const row = () => tp.evaluate(() => { const t = document.querySelector('#focus-menu .focus-tabs'); return { more: t.scrollWidth > t.clientWidth, left: t.classList.contains('has-more-left'), right: t.classList.contains('has-more-right'), mask: getComputedStyle(t).maskImage || getComputedStyle(t).webkitMaskImage }; });
+          let m = await row();
+          if (!m.more) throw new Error(`${where}: flikraden rullar inte i sidled`);
+          if (m.left || !m.right || !/gradient/.test(m.mask)) throw new Error(`${where}: vid början ska bara högerkanten blekna (${JSON.stringify(m)})`);
+          await tp.evaluate(() => { const t = document.querySelector('#focus-menu .focus-tabs'); t.scrollLeft = t.scrollWidth; });
+          await tp.waitForFunction(() => document.querySelector('#focus-menu .focus-tabs').classList.contains('has-more-left'), null, { timeout: T.step });
+          m = await row();
+          if (!m.left || m.right) throw new Error(`${where}: vid slutet ska bara vänsterkanten blekna (${JSON.stringify(m)})`);
+          if (errs.length) throw new Error(`${where}: fel i konsolen: ${errs.join(' | ')}`);
+          out.push(`${where}: × ${Math.round(x.width)}×${Math.round(x.height)}`);
+        } finally { await tctx.close(); }
+      }
+      return out.join('; ');
+    });
   }
 
   // #1160, #1619: platskortets flagga och vapen. Varje plats med emblems i data/platser.json visar varje emblem som en bild
