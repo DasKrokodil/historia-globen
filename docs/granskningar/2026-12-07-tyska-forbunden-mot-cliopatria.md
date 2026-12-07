@@ -15,6 +15,8 @@ Wikipedia (öppnade 2026-12-07): Preussen var inte medlem i Rhenförbundet (en.w
 
 Geografens fynd stämmer alltså, men orsaken är inte vår sammanslagning utan källan. Hamburg 1815–1819 ligger inte heller i Cliopatrias polygon; fyndets "Hamburg finns 1815–19" stämmer bara för den förenklade ytan.
 
+Siffran 99,7 procent visar bara att polygonen ligger inom Preussens gräns 1806 (som också rymmer det som gick förlorat 1807). Att den motsvarar Preussen efter Tilsit är **vår bedömning**: Berlin, Königsberg, Breslau, Stettin och Tilsit ligger i den, Posen och Köln inte, och Wikipedia (Kingdom of Prussia) säger att Preussen förlorade ungefär hälften av sitt område.
+
 ## Åtgärd i `tools/riken.py`
 Inga polygoner ritas för hand; allt är Cliopatrias egna gränser:
 
@@ -44,6 +46,8 @@ Prov (punkt i polygon i de byggda filerna, `tests/riken-kontrollpunkter-test.py`
 Provinsernas yta efter snitten är 97 868 km² (Cliopatrias grova gränser, förenklade). Inga provinsytor ur en andra källa har jämförts här: fältet `review` på rikena står kvar som `source-checked` (Cliopatria, en källa).
 
 ## Kvarstår och öppna frågor
+- **Lübeck i Rhenförbundet:** Wikipedias löptext nämner Hamburg, Lübeck och Bremen som medlemmar 1808, men medlemstabellen har inga hansastäder (Wikipedia motsäger sig själv). Lübeck ingår i listan (stöds av löptexten); Hamburg och Bremen ritas inte i förbundet.
+- **Posen 1848–1851:** Wikipedia anger "much of Posen" (Poland-posten) och "parts" (fotnoten); kartan visar hela provinsen de åren.
 - **Berlin 1814** har ingen stat: Cliopatrias polygon 1814 (258 129 km², märkt Rhenförbundet) ligger till 91 procent inom Preussens gräns 1806 men innehåller 87 535 km² utanför 1809–1813-ytan (bland annat Köln och Danzig), och är inte jämförd med en källa. Den ritas inte.
 - **Wikipedia: bara delar av Västpreussen och Posen stod utanför förbundet.** Cliopatria har inga provinsgränser, så hela provinserna klipps bort. Redovisat öppet i faktarutan (uncertainBorder).
 - **Medlemsstater som saknas:** Cliopatria har inga poster för till exempel Arenberg och Frankfurt (Rhenförbundet), och Bayern, Sachsen, Hannover med flera 1815–1867 visas inte som förbundet. Redovisat i faktarutan.
