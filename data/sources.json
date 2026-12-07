@@ -6122,6 +6122,8 @@
     {"id": "wd-papal-states", "title": "Papal States (Q170174) – Wikidata", "url": "https://www.wikidata.org/wiki/Q170174", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-wallachia", "title": "Wallachia (Q171393) – Wikidata", "url": "https://www.wikidata.org/wiki/Q171393", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-zayyanid-dynasty", "title": "Zayyanid Dynasty (Q307697) – Wikidata", "url": "https://www.wikidata.org/wiki/Q307697", "license": "CC0", "checked": "2026-12-04"},
+    {"id": "wp-champa", "title": "Champa – Wikipedia (inledning, Historiography, Infobox: 192–1832)", "url": "https://en.wikipedia.org/wiki/Champa", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
+    {"id": "ari-vickery-champa-revised", "title": "Michael Vickery: Champa revised, ARI Working Paper No. 37, Asia Research Institute, Singapore, 2005 (länkad forskningskälla, ingen text kopierad)", "url": "https://ari.nus.edu.sg/wp-content/uploads/2018/10/wps05_037.pdf", "license": "© författaren, länkad källa (ingen text kopieras)", "checked": "2026-12-07"},
     {"id": "wd-champa", "title": "Champa (Q216786) – Wikidata", "url": "https://www.wikidata.org/wiki/Q216786", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-pyu-city-states", "title": "Pyu city-states (Q1627675) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1627675", "license": "CC0", "checked": "2026-12-04"},
     {"id": "wd-lakhmids", "title": "Lakhmids (Q943191) – Wikidata", "url": "https://www.wikidata.org/wiki/Q943191", "license": "CC0", "checked": "2026-12-04"},
@@ -7138,6 +7140,7 @@
     { "id": "wp-sv-dahomey", "title": "Dahomey – Wikipedia (svenska)", "url": "https://sv.wikipedia.org/wiki/Dahomey", "license": "CC BY-SA 4.0", "checked": "2026-12-07" },
     { "id": "wd-kingdom-of-kaffa", "title": "Kingdom of Kaffa (Q1462877) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1462877", "license": "CC0", "checked": "2026-12-07" },
     { "id": "wd-anderaccha", "title": "Anderaccha (Q2846091) – Wikidata, huvudstadens koordinat", "url": "https://www.wikidata.org/wiki/Q2846091", "license": "CC0", "checked": "2026-12-07" },
-    { "id": "wp-kingdom-of-kaffa", "title": "Kingdom of Kaffa – Wikipedia", "url": "https://en.wikipedia.org/wiki/Kingdom_of_Kaffa", "license": "CC BY-SA 4.0", "checked": "2026-12-07" }
+    { "id": "wp-kingdom-of-kaffa", "title": "Kingdom of Kaffa – Wikipedia", "url": "https://en.wikipedia.org/wiki/Kingdom_of_Kaffa", "license": "CC BY-SA 4.0", "checked": "2026-12-07" },
+    {"id": "pmc-linseele-fayum-2014", "title": "Linseele m.fl. 2014, New archaeozoological data from the Fayum \"Neolithic\" with a critical assessment of the evidence for early stock keeping in Egypt – PLOS ONE (PMC4195595)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4195595/", "license": "CC BY 4.0", "checked": "2026-12-07"}
   ]
 }

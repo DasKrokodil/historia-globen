@@ -144,6 +144,21 @@ OVERRIDES = {'brittiska-imperiet': (0.3, 0.08, 0.08),
              # Venedig (omgång 10, #1331): Istrien (cirka 60 km²) och öarna i lagunen tappas annars som för små delar
              'republiken-venedig': (0.03, 0.02, 0)}
 
+# Rhenförbundets medlemmar i Cliopatria (#2976), efter Wikipedias lista över medlemmar (en.wikipedia.org/wiki/Confederation_of_the_Rhine):
+# Cliopatria har poster för dem här; Arenberg, Erfurt, Frankfurt med flera saknar egen post. Preussen, Österrike, danska Holstein och
+# svenska Pommern var inte medlemmar. Posten för Hohenzollern-Sigmaringen finns från 1806 (1806–1810 och från 1811)
+RHENFORBUNDET_MEDLEMMAR = ['Kingdom of Bavaria', 'Kingdom of Württemberg', 'Grand Duchy of Baden', 'Grand Duchy of Berg',
+                           'Grand Duchy of Hesse', 'Duchy of Nassau', 'Grand Duchy of Würzburg', 'Principality of Regensberg',
+                           'Kingdom of Westphalia', 'Kingdom of Saxony', 'Duchy of Mecklenburg', 'Duchy of Anhalt', 'Saxe-Altenburg',
+                           'Grand Duchy of Saxe-Weimar-Eisenach', 'Principality of Reuss-Gera', 'Principality of Lippe',
+                           'Principality of Waldeck and Pyrmont', 'Principality of Hohenzollern-Sigmaringen',
+                           'Free City of Lübeck', 'Principality of Liechtenstein', 'Duchy of Oldenburg']
+# Tyska förbundet omfattade inte Östpreussen, Västpreussen och Posen utom 1848–1851 (Wikipedia, German Confederation)
+EJ_I_FORBUNDET_AR = [(1815, 1847), (1852, 1867)]
+OSTRA_PROVINSER = [('Duchy of Prussia', 1612),
+                   ('Kingdom of Prussia', 1772, 'Kingdom of Prussia', 1771),
+                   ('Kingdom of Prussia', 1793, 'Kingdom of Prussia', 1791)]
+
 # grupp: (svenskt namn, engelskt namn, [(Cliopatria-namn, id, svenskt namn, färg)])
 GROUPS = {
     'romarriket': ('Rom: kungadöme, republik, kejsardöme och Bysans', 'Rome: kingdom, republic, empire and Byzantium', [
@@ -451,10 +466,20 @@ GROUPS = {
                                                                          'minus': ['Luxembourg'], 'splits': (1890,)}),
     ]),
     # Europa 1792–1870 (#2390): Berlin och de tyska staterna hade ingen stat på kartan 1809–1870
+    # Rättat i #2976 (docs/granskningar/2026-12-07-tyska-forbunden-mot-cliopatria.md): Cliopatrias polygoner för Rhenförbundet 1809–1814
+    # och Tyska förbundet 1815–1867 är Preussens territorium (99,7 procent av Rhenförbundet 1811 ligger inom Preussens gräns 1806,
+    # och Berlin, Königsberg och Breslau ligger inom dem), inte förbundens. Wikipedia: Preussen var inte medlem i Rhenförbundet, och
+    # Tyska förbundet omfattade inte Östpreussen, Västpreussen och Posen utom 11 april 1848–30 maj 1851.
+    # Rhenförbundet 1809–1813 byggs därför av medlemsstaternas egna poster i Cliopatria; Preussen får Cliopatrias polygon 1809–1813.
+    # Tyska förbundet klipps med Cliopatrias egna gränser för provinserna: Östpreussen = Hertigdömet Preussens gräns, Västpreussen =
+    # Preussens gräns 1772 minus 1771 (första delningen av Polen), Posen = Preussens gräns 1793 minus 1791 (andra delningen). Det som
+    # klipps bort läggs till Preussen. Hamburg (medlem, egen post i Cliopatria) läggs till 1820–1867.
     'tyska-forbunden': ('Tyska förbunden', 'German confederations', [
-        ('Confederation of the Rhine', 'rhenforbundet', 'Rhenförbundet', '#7a5aa0'),
-        ('German Confederation', 'tyska-forbundet', 'Tyska förbundet', '#7a5aa0'),
-        ('North German Confederation', 'nordtyska-forbundet', 'Nordtyska förbundet', '#7a5aa0'),
+        (RHENFORBUNDET_MEDLEMMAR, 'rhenforbundet', 'Rhenförbundet', '#7a5aa0', {'en': 'Confederation of the Rhine', 'years': (1809, 1813)}),
+        ('German Confederation', 'tyska-forbundet', 'Tyska förbundet', '#7a5aa0',
+         {'join': [('Free City of Hamburg', 1815, 1869)], 'splits': (1848, 1852), 'minusAt': [(EJ_I_FORBUNDET_AR, OSTRA_PROVINSER)]}),
+        # Hamburg var medlem (Wikipedia, North German Confederation) och har egen post i Cliopatria 1866–1870
+        ('North German Confederation', 'nordtyska-forbundet', 'Nordtyska förbundet', '#7a5aa0', {'join': [('Free City of Hamburg', 1866, 1870)]}),
     ]),
     'tyska-riket': ('Tyska riket', 'German Empire', [
         (['German Empire', 'German Africa'], 'tyska-riket', 'Tyska riket', '#7a5aa0', {'en': 'German Empire', 'homeland': ['German Empire']}),
@@ -503,9 +528,13 @@ GROUPS = {
     'preussen': ('Preussen', 'Prussia', [
         ('Duchy of Prussia', 'hertigdomet-preussen', 'Hertigdömet Preussen', '#4a6fa0'),
         ('Brandenburg-Prussia', 'brandenburg-preussen', 'Brandenburg-Preussen', '#4a6fa0', {'years': (1619, 1701)}),
-        # Cliopatria har Kingdom of Prussia 1702–1808, 1814–1847 och 1863; Berlin räknas 1809–1870 till Rhenförbundet,
-        # Tyska förbundet och Nordtyska förbundet (#2390, grupp tyska-forbunden)
-        ('Kingdom of Prussia', 'kungariket-preussen', 'Kungariket Preussen', '#4a6fa0', {'years': (1702, 1870)}),
+        # Cliopatria har Kingdom of Prussia 1702–1808, 1814–1847 och 1863; 1809–1813 och 1815–1867 ritar Cliopatria Preussens
+        # territorium som Rhenförbundet och Tyska förbundet (#2390, #2976, grupp tyska-forbunden)
+        # #2976: Cliopatria ritar Preussen 1809–1813 under namnet Rhenförbundet och 1815–1867 under namnet Tyska förbundet; de delar av
+        # Tyska förbundets polygon som ligger utanför förbundet (Östpreussen, Västpreussen och Posen) läggs till Preussen
+        ('Kingdom of Prussia', 'kungariket-preussen', 'Kungariket Preussen', '#4a6fa0',
+         {'years': (1702, 1870), 'addAt': [('Confederation of the Rhine', [(1809, 1813)], None),
+                                           ('German Confederation', EJ_I_FORBUNDET_AR, OSTRA_PROVINSER)]}),
     ]),
     'jugoslavien': ('Jugoslavien', 'Yugoslavia', [
         # Cliopatria anger Q83286 (den socialistiska förbundsrepubliken) också för kungariket
@@ -4593,6 +4622,86 @@ def minus_others(items, names, by_name, keep_west_of=None):
     return out
 
 
+def fixed_area(by_name, terms):
+    """Ett område ur Cliopatria-poster ett visst år (minusAt och addAt, #2976). terms = [(namn, år)] eller
+    [(namn, år, namn2, år2)], det senare posten namn år minus posten namn2 år2; termerna slås ihop. Används där ett område
+    (till exempel Västpreussen, som kom till Preussen 1772) inte har någon egen post i Cliopatria men är skillnaden mellan två
+    års gränser för samma stat."""
+    def at(name, y):
+        f = next((f for f in by_name.get(name, []) if f['properties']['FromYear'] <= y <= f['properties']['ToYear']), None)
+        if f is None:
+            raise SystemExit(f'fixed_area: {name} saknas år {y} i Cliopatria')
+        return shape(f['geometry']).buffer(0)
+    parts = []
+    for t in terms:
+        g = at(t[0], t[1])
+        if len(t) == 4:
+            g = g.difference(at(t[2], t[3]))
+        parts.append(g)
+    return unary_union(parts)
+
+
+def in_spans(periods, spans):
+    """Perioderna (start, slut, geometri, yta) delade vid spannens kanter, med bara de delar som ligger inom spannen (från, till)."""
+    out = []
+    for a, b, g, ar in periods:
+        for s0, e0 in spans:
+            if b >= s0 and a <= e0:
+                out.append((max(a, s0), min(b, e0), g, ar))
+    return sorted(out, key=lambda q: q[0])
+
+
+def minus_fixed(base, specs, by_name):
+    """Klipper bort ett område ur Cliopatria (fixed_area) ur en dels perioder bara under spannen (minusAt, #2976).
+    specs = [([(från, till), ...], terms)]. Rester under 1 000 km2 inom 0,3 grader från det bortklippta är ytor där två
+    Cliopatria-gränser inte är ritade exakt lika (Masuren öster om Hertigdömet Preussens gräns), inget eget område, och tas bort."""
+    for spans, terms in specs:
+        cut = fixed_area(by_name, terms)
+        near = cut.buffer(0.3)
+        out = []
+        for a, b, g, ar in base:
+            # delarna utanför spannen behåller sin gräns
+            edges = sorted({a, b + 1} | {x for s0, e0 in spans for x in (s0, e0 + 1) if a < x <= b})
+            for x, y in zip(edges, edges[1:]):
+                if any(s0 <= x and y - 1 <= e0 for s0, e0 in spans):
+                    ng = g.difference(cut)
+                    parts = [q for q in (ng.geoms if hasattr(ng, 'geoms') else [ng])
+                             if q.geom_type == 'Polygon' and not (km2(q) < 1000 and near.contains(q.representative_point()))]
+                    ng = unary_union(parts) if parts else Polygon()
+                    out.append((x, y - 1, ng, km2(ng)))
+                else:
+                    out.append((x, y - 1, g, ar))
+        base = out
+    return base
+
+
+def add_fixed(base, specs, by_name):
+    """Lägger till områden ur andra Cliopatria-poster som egna perioder, ihopslagna med delens egen gräns de år båda finns
+    (addAt, #2976). specs = [(namn, [(från, till), ...], terms eller None)]: posten namn (hela, eller bara snittet med
+    fixed_area(terms)) de år den finns inom spannen. Perioderna delas där någon börjar eller slutar."""
+    pieces = []
+    for name, spans, terms in specs:
+        cut = fixed_area(by_name, terms) if terms else None
+        src = [(f['properties']['FromYear'], f['properties']['ToYear'], shape(f['geometry']).buffer(0), f['properties']['Area'])
+               for f in by_name.get(name, [])]
+        for a, b, g, ar in in_spans(src, spans):
+            if cut is not None:
+                g = g.intersection(cut)
+                g = unary_union([q for q in (g.geoms if hasattr(g, 'geoms') else [g]) if q.geom_type == 'Polygon'] or [Polygon()])
+                ar = km2(g)
+            if not g.is_empty:
+                pieces.append((a, b, g, ar))
+    allp = base + pieces
+    cuts = sorted({a for a, b, g, ar in allp} | {b + 1 for a, b, g, ar in allp})
+    out = []
+    for x, y in zip(cuts, cuts[1:]):
+        on = [(g, ar) for a, b, g, ar in allp if a <= x <= b]
+        if on:
+            u = unary_union([g for g, ar in on])
+            out.append((x, y - 1, u, km2(u)))
+    return out
+
+
 def fill_periods(items, fills, by_name):
     """Ersätter en dels perioder åren a–b med statens egen gräns i Cliopatria ett annat år (fill, #1332).
 
@@ -4682,6 +4791,8 @@ ANTIMERIDIAN_PARTS = {'ryssland-1917-1921': [
     [[[-180.0,71.5],[-179.1,71.6],[-178.3,71.5],[-177.5,71.2],[-177.8,71.1],[-179.5,70.9],[-180.0,71.0],[-180.0,71.5]]],
 ]}
 
+# Tyska förbunden (#2976): Hamburg (cirka 1 500 km2, medlem i förbundet) ska stå kvar i polygonen vid förenklingen; med 0,2 grader föll Rådhuset utanför 1864–1865
+OVERRIDES['tyska-forbunden'] = (0.1, MERGE, MIN_AREA)
 MAKE_VALID.add('republiken-venedig')  # små hål i lagunen blir degenererade vid avrundningen till 0,1 grad (omgång 10, #1331)
 MAKE_VALID.update(('nedre-egypten', 'tidig-dynastisk-tid'))  # spik med noll bredd efter förenklingen gav självskärande ring (omgång 16, #1331)
 OVERRIDES['sumer'] = (0.05, 0.02, 0.02)  # perioden 2100–2001 f.Kr. blev för stor över havet vid toleransen 0,2 (omgång 15, #1331)
@@ -4836,6 +4947,12 @@ def raw_periods(gid, cname, opts, by_name, disputed, ne):
         base = [(*opts['prepend'], Polygon(), 0)] + base
     if opts.get('minus'):
         base = minus_others(base, opts['minus'], by_name, opts.get('minusKeepWestOf'))
+    # minusAt: ett område ur Cliopatria ett visst år klipps bort under vissa år (Tyska förbundet utan Östpreussen, Västpreussen och
+    # Posen, #2976); addAt: områden ur andra poster läggs till som egna perioder (Preussen får de bortklippta delarna)
+    if opts.get('minusAt'):
+        base = minus_fixed(base, opts['minusAt'], by_name)
+    if opts.get('addAt'):
+        base = add_fixed(base, opts['addAt'], by_name)
     # clip: bara den del av posten som ligger i rutan (väst, syd, öst, nord). Används där en Cliopatria-post är flera
     # kolonier som inte hänger ihop, så att rutan inte drar någon ny gräns (Italienska kolonier i Afrika, #1330)
     if opts.get('clip'):
@@ -5528,7 +5645,7 @@ def main():
              'homeland.name, moderlandets namn. '
              'Försvunna länder (R6, #72): vanished är landets årtal enligt källorna (founded, dissolved), föregångare och '
              'efterträdare (predecessors, successors; group pekar på ett rike i den här filen, wikidata är kontrollerat). '
-             'Preussen visas 1526–1863, men bara de år Cliopatria har en egen gräns för Kungariket Preussen (1702–1808, 1814–1847 och 1863); Berlin räknas 1809–1870 till Rhenförbundet, Tyska förbundet och Nordtyska förbundet (grupp tyska-forbunden, #2390). Europa 1792–1870 (#2390): Frankrike 1792–1814 (Första republiken, Direktoriet, Konsulatet och Första kejsardömet) ligger i franska-kolonialvaldet, och Österrikiska kejsardömet 1806–1867 i habsburgska-riket. Cliopatrias Första franska kejsardöme 1814 har ett hål vid Paris, där Cliopatria i stället ritar Storhertigdömet Berg (Grand Duchy of Berg), och Hamburg 1814–1870, Bayern, Württemberg, Baden, Sachsen, Hannover med flera tyska stater och Kyrkostaten har egna poster som kartan inte visar än. Neutrala Moresnet saknas i '
+             'Preussen visas 1526–1863, men bara de år Cliopatria har en egen gräns för Kungariket Preussen (1702–1808, 1814–1847 och 1863); Rhenförbundet 1809–1813 och Tyska förbundet 1815–1867 i Cliopatria är Preussens territorium; Preussen får polygonen 1809–1813 och de delar av Tyska förbundet som ligger i Östpreussen, Västpreussen och Posen (grupp tyska-forbunden, #2390, #2976). Europa 1792–1870 (#2390): Frankrike 1792–1814 (Första republiken, Direktoriet, Konsulatet och Första kejsardömet) ligger i franska-kolonialvaldet, och Österrikiska kejsardömet 1806–1867 i habsburgska-riket. Cliopatrias Första franska kejsardöme 1814 har ett hål vid Paris, där Cliopatria i stället ritar Storhertigdömet Berg (Grand Duchy of Berg), och Bayern, Württemberg, Baden, Sachsen, Hannover med flera tyska stater och Kyrkostaten har egna poster som kartan inte visar än. Neutrala Moresnet saknas i '
              'Cliopatria och har ingen fil, bara en punkt (vanished.point). '
              'Sverige (#70): Cliopatrias "Swedish Empire" 1612–1814 är delad i två delar med samma gränser, Svenska stormaktsväldet '
              'till och med 1721 (freden i Nystad) och Sverige 1722–1814. '

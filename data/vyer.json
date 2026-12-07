@@ -108,7 +108,7 @@
   },
   "empireLegend": {
     "show": { "sv": "Vilket rike?", "en": "Which empire?", "de": "Welches Reich?", "fr": "Quel empire ?", "es": "¿Qué imperio?" },
-    "title": { "sv": "Riken", "en": "Empires", "de": "Reiche", "fr": "Empires", "es": "Imperios" },
+    "title": { "sv": "Stater och områden", "en": "States and areas", "de": "Staaten und Gebiete", "fr": "États et aires", "es": "Estados y áreas" },
     "colonial": { "sv": "Kolonialvälden", "en": "Colonial empires", "de": "Kolonialreiche", "fr": "Empires coloniaux", "es": "Imperios coloniales" },
     "colonies": { "sv": "kolonier", "en": "colonies", "de": "Kolonien", "fr": "colonies", "es": "colonias" },
     "more": { "sv": "Fler riken ({count})", "en": "More empires ({count})", "de": "Weitere Reiche ({count})", "fr": "Autres empires ({count})", "es": "Más imperios ({count})" },

@@ -1000,7 +1000,8 @@ Definitionerna står i [docs/produkt/13-ordlista.md](produkt/13-ordlista.md) ("L
 | land | country | Land | país | pays | `place.type.country`, `review.subject.Landet` |
 | försvunnet land (fliken: Försvunna länder, #2281) | former country (fliken: Vanished countries) | ehemaliges Land (fliken: Verschwundene Länder) | país desaparecido (fliken: Países desaparecidos) | pays disparu (fliken: Pays disparus) | `facts.kind.vanished`, `focus.tab.vanished` |
 | självstyrt område | autonomous territory | autonomes Gebiet | territorio autónomo | territoire autonome | `place.type.autonomous` |
-| rike | empire | Reich | imperio | empire | `facts.kind.empire`, `layer.areas` (se avsnitt 7, 9 och 11) |
+| rike | empire | Reich | imperio | empire | `facts.kind.empire` (se avsnitt 7, 9 och 11) |
+| lagret och fliken som visar riken, stadsstäder, kulturområden och stater utan känd gräns (#2973; hette Riken) | States and areas | Staaten und Gebiete | Estados y áreas | États et aires | `layer.areas`, `focus.tab.empires`, `legend.empires`, `sources.group.empires` (neutralt namn: ordet "rike"/"empire" lovar för mycket; *Estado*/*État*/*State*/*Staat* med versal som i 9.1; spanska och franska skriver *áreas*/*aires* som i `area.kind.culture`) |
 | stat | state | Staat | Estado | État | inget eget ord i gränssnittet |
 | nation | nation | Nation | nación | nation | inget eget ord i gränssnittet |
 | region (= världsdel) | continent | Kontinent | continente | continent | `region.<id>`, `hunt.progress`, `legend.continentNote` |
