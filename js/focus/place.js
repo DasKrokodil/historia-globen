@@ -62,7 +62,7 @@ export function showPlaceCard(app, place, events, { follow = true, note = '', fo
   app.store.setSelected(null);
   // Tillståndsraden gäller året i Fokus. I en tur styr steget året.
   const countryCard = place.type === 'country';
-  panel.showSelection({ label: ui('place.label'), name: place.name, lead: placeLead(place), state: follow ? panel.placeState ?? '' : '', emblems: place.emblems,
+  panel.showSelection({ label: ui(follow ? 'place.followLabel' : 'place.label'), name: place.name, lead: placeLead(place), state: follow ? panel.placeState ?? '' : '', emblems: place.emblems,
     placeId: place.id, countryCard, onGlossary: countryCard ? panel.onGlossary : null,
     intro: place.intro, introNotes: place.introNotes, history: place.history, mapNote: ui('place.mapContext'),
     // Visa i Platt karta (#1161): byter vy och ramar in platsen; knappen finns när main.js har kopplat återanropet
