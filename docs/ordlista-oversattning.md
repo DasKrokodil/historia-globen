@@ -1106,6 +1106,24 @@ Rättat 2026-12-07 efter [översättningspasset 2026-12-06](granskningar/underla
 
 **Spansk typografi (inte fransk):** inget mellanrum före `:` och `;`, inga mellanrum innanför «…», och klockslag utan mellanrum (*a las 5:17 h, hora local*). Det hårda mellanrummet före skiljetecken gäller bara franskan. `tests/typografi-fr-es.test.mjs` kontrollerar det.
 
+## 20. Riksdag på tyska (#2999, beslut av DasKrokodil 2026-12-07)
+
+Beslutet: ordlistans regel för Riksdag gäller i alla tyska händelsetexter. *Reichstag* är Berlin för tyska och österrikiska läsare.
+
+| Svenska | Tyska |
+|---|---|
+| Riksdagen (Sverige), första gången i en text | *der schwedische Reichstag (Riksdag)* |
+| Riksdagen (Sverige), därefter | *der Riksdag*; sammansättningar *Riksdagsabgeordnete*, *Riksdagsgebäude*; i rubriker *Riksdag* direkt |
+| Tysklands riksdag (Bismarcks tid) | *der Reichstag* (rätt namn, behålls: `sjukforsakringslagen-1883`) |
+| Danmarks riksdag | *Rigsdag* (*des dänischen Rigsdags* första gången) |
+| Polen-Litauens riksdag | *Parlament, der Sejm* |
+| Japans riksdag (Imperial Diet) | *Parlament*, *die Imperial Diet* (inte *Reichstag*) |
+
+Genomfört i 18 händelser (`riksbanken-grundas`, `riksdagen-i-vasteras-1527`, `representationsreformen`, `regeringsformen-1809`, `balastugan`, `bernadotte-vald-i-orebro`, `allman-rostratt-for-man-1911`, `kvinnor-rostar-1921`, `sveriges-forsta-nationalparker`, `folkpensionen-1913`, `attatimmarsdagen-blir-lag-1919`, `umea-universitet-invigs`, `allmanna-tillaggspensionen-antas-1959`, `meankieli-blir-minoritetssprak`, `lublinunionen`, `meijikonstitutionen-1889`, `kvinnor-rostar-1946`, `kvinnlig-rostratt-danmark-1915`); `folkhemstalet-1928` och `forsta-samiska-landsmotet-i-ostersund` hade redan formen.
+
+**Namn mot de.wikipedia (2026-12-07):** *Anuschteginiden* stämmer (de.wikipedia: Anuschteginiden). *Chafadschi* är de.wikipedias namn på begreppssidan för orten (artikeln heter Ḫafāǧī); texten behålls. *Khoshut-Khanat*: de.wikipedia har ingen sida "Khoshut" (404); formen är inte kontrollerad och står kvar.
+**Menschenrechtsverletzungen:** `sanningskommissionen-i-sydafrika-1996`, `svalten-i-etiopien-1983-1985` och `xinjiang-fn-rapport-2022` jämfördes med svenskan: den säger *kränkningar av* eller *brott mot de mänskliga rättigheterna*, så *Menschenrechtsverletzungen* stämmer och står kvar (ingen ändring; Kina-noten i `platser.json` var det som sade "övergrepp").
+
 ## 21. Spanska fynd kvar efter #2780 (#3000)
 
 - **Bahusia:** spanska Wikipedia heter landskapet *Bahusia* (artikeln "Bohuslän" omdirigerar dit). Alla spanska texter skriver nu *Bahusia* (sex fält ändrade från *Bohuslän*).
