@@ -90,6 +90,7 @@ def image_layer_cases():
         # Kartbottnar för platsens karta (#2702): regionala skivor med bounds; två platser får dela tid, men inte samma ruta
         ('bounds med fem tal', lambda d: part(d, 1, 1).update(bounds=[12, 55, 14, 56, 0]), 'ska ha högst 4 poster'),
         ('grund-raster utan bounds', lambda d: part(d, 1, 1).pop('bounds'), 'kräver bounds'),
+        ('identiska grund-rutor i tid', lambda d: part(d, 1, 2).update(bounds=part(d, 1, 1)['bounds']), 'överlappar i tid och på kartan'),
         ('grund-skivor som möts i tid och på kartan', lambda d: part(d, 1, 2).update(bounds=[14, 55.5, 17, 57]), 'överlappar i tid och på kartan'),
         # Historisk karta (#2694): fast tidsskiva, mindre bild för smal skärm och reglage för genomskinlighet
         ('fast skiva bland flera', lambda d: part(d).update(fixed=True), 'ska vara radens enda skiva'),
