@@ -189,7 +189,7 @@
   "quiz.next": "Siguiente pregunta",
   "help.glossary.title": "¿Qué significan país, Estado e imperio?",
   "help.glossary.country": "País",
-  "help.glossary.countryText": "La ficha de un país muestra el territorio dentro de sus fronteras actuales.",
+  "help.glossary.countryText": "En la ficha de un país, el país es el territorio dentro de sus fronteras actuales.",
   "help.glossary.state": "Estado",
   "help.glossary.stateText": "El Estado gobierna un territorio a través de su gobierno y sus instituciones públicas.",
   "help.glossary.empire": "Imperio",
@@ -1225,7 +1225,7 @@
   "sources.moonMap": "El mapa de la vista de la Luna",
   "space.eventWhen": "El acontecimiento: {when}",
   "jump.onThisDay": "Un día como hoy – {date}: {count} acontecimientos",
-  "jump.onThisDay.one": "Tal día como hoy – {date}: 1 acontecimiento",
+  "jump.onThisDay.one": "Un día como hoy – {date}: 1 acontecimiento",
   "news.title": "Novedades",
   "time.followPlaceMap": "Siguiendo {name} · muestra los acontecimientos que comenzaron a más tardar en {year}"
 }
