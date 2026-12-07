@@ -144,6 +144,7 @@
   "place.typeOf": "{type} {of}",
   "place.borderNote": "Linjen på kartan visar dagens gräns, inte den gräns som gällde då.",
   "place.sample": "Du ser ett urval av händelser inom dagens gränser, även från tiden innan staten fanns.",
+  "place.history": "Landets historia i korthet",
   "place.mapContext": "Dagens gräns, kust och ortnamn.",
   "place.eventsWithin": ["{count} händelse inom dagens gräns", "{count} händelser inom dagens gräns"],
   "place.filters": "Alla händelser inom gränsen visas oavsett dina kategorival.",

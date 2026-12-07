@@ -1128,6 +1128,25 @@ if places_doc is not None:
             missing = [lang for lang in ('sv', 'en', 'de', 'es', 'fr') if not (em.get('caption') or {}).get(lang)]
             if missing:
                 err(f"{where}: bildtexten till emblemet {em.get('file', '')} saknar {', '.join(missing)}")
+        # Landets historia i korthet (#2557, beslut 2026-12-07): bara på länder, alla fem språk (sv högst 300 tecken, övriga högst 380),
+        # minst en källa som finns i sources.json, och högst source-checked (ingen människa har granskat texten, two-sources kräver andra källan)
+        if 'history' in pl:
+            h_ = pl['history']
+            if pl.get('type') != 'country':
+                err(f'{where}: history (landets historia i korthet) får bara finnas på ett land')
+            for lang, cap in (('sv', 300), ('en', 380), ('de', 380), ('es', 380), ('fr', 380)):
+                txt = h_.get(lang)
+                if not txt:
+                    err(f'{where}: history saknar {lang}')
+                elif len(txt) > cap:
+                    err(f'{where}: history.{lang} är {len(txt)} tecken (högst {cap})')
+            if not h_.get('sources'):
+                err(f'{where}: history saknar källa')
+            for s_ in h_.get('sources', []):
+                if s_ not in src_ids:
+                    err(f'{where}: historikens källa {s_} finns inte i sources.json')
+            if h_.get('review') not in ('draft', 'source-checked'):
+                err(f"{where}: history.review är {h_.get('review')!r}; högst source-checked (beslut 2026-12-07)")
         geom = pl.get('boundary', {}).get('geometry', {})
         polys = [geom['coordinates']] if geom.get('type') == 'Polygon' else geom.get('coordinates', [])
         # Grannländerna (#1449): andra länders polygoner nära gränsen, skrivna av tools/platser_gransar.py. Kustmarginalen gäller inte för
