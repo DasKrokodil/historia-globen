@@ -7141,6 +7141,11 @@
     { "id": "wd-kingdom-of-kaffa", "title": "Kingdom of Kaffa (Q1462877) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1462877", "license": "CC0", "checked": "2026-12-07" },
     { "id": "wd-anderaccha", "title": "Anderaccha (Q2846091) – Wikidata, huvudstadens koordinat", "url": "https://www.wikidata.org/wiki/Q2846091", "license": "CC0", "checked": "2026-12-07" },
     { "id": "wp-kingdom-of-kaffa", "title": "Kingdom of Kaffa – Wikipedia", "url": "https://en.wikipedia.org/wiki/Kingdom_of_Kaffa", "license": "CC BY-SA 4.0", "checked": "2026-12-07" },
+    {"id": "eb1911-chicago", "title": "Chicago – Encyclopædia Britannica, 11:e upplagan 1911 (Wikisource)", "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Chicago", "license": "Public domain", "checked": "2026-12-07"},
+    {"id": "baring-gould-pyrenees-lourdes", "title": "Sabine Baring-Gould: A Book of the Pyrenees (1907), kapitel IX, Lourdes (Wikisource)", "url": "https://en.wikisource.org/wiki/A_Book_of_the_Pyrenees/Chapter_9", "license": "Public domain", "checked": "2026-12-07"},
+    {"id": "wd-q70520", "title": "Wikidata: Great Chicago Fire (Q70520)", "url": "https://www.wikidata.org/wiki/Q70520", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-q1184935", "title": "Wikidata: Lourdes apparitions (Q1184935)", "url": "https://www.wikidata.org/wiki/Q1184935", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-q3646645", "title": "Wikidata: 1812 Caracas earthquake (Q3646645)", "url": "https://www.wikidata.org/wiki/Q3646645", "license": "CC0", "checked": "2026-12-07"}
     {"id": "pmc-linseele-fayum-2014", "title": "Linseele m.fl. 2014, New archaeozoological data from the Fayum \"Neolithic\" with a critical assessment of the evidence for early stock keeping in Egypt – PLOS ONE (PMC4195595)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4195595/", "license": "CC BY 4.0", "checked": "2026-12-07"}
   ]
 }
