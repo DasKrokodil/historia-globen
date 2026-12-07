@@ -134,7 +134,9 @@ function northOfCaucasus(lat, lon) {
   return !(lon > 40 && lat < 44.5);
 }
 export function region(lat, lon) {
-  if (lat > 50 && (lon < -168 || lon > 160)) return 'Asien'; // Sibiriens östspets och Wrangelön vid datumlinjen
+  // Sibiriens östspets och Wrangelön vid datumlinjen (#2898). Väster om -168° gäller Asien bara från 64° N (Tjuktjerhalvön, Wrangelön):
+  // Aleuterna (Anangula, 53° N) och Pribiloföarna (57° N) hör till Alaska, och Sankt Lawrence-ön når bara 63,8° N.
+  if ((lat > 50 && lon > 160) || (lat >= 64 && lon < -168)) return 'Asien';
   if (lon < -125 && lat < 35) return 'Oceanien'; // Hawaii, Midway och Stilla havet (Kalifornien ligger öster om -125)
   if (lon < -105 && lat < -10) return 'Oceanien'; // östra Polynesien med Rapa Nui; geografin går före politiken (#630)
   // Atlantöarna mellan -32 och -20 (#1334): Azorerna hör till Europa och Kap Verde till Afrika
@@ -857,6 +859,17 @@ export function loadSpace() {
     .then(doc => (DATA.space = doc));
   return spacePromise;
 }
+/**
+ * Ögonblick (data/moments.json, #2605): händelser som har ett kort sken på kartan som besökaren själv startar. Filen är liten
+ * och laddas efter starten. Saknas den eller går den inte att läsa finns inga ögonblick och ingen knapp ({ moments: [] }).
+ */
+let momentsPromise = null;
+export function loadMoments() {
+  momentsPromise ??= getJSON('data/moments.json').catch(err => { console.warn(err.message); return { moments: [] }; })
+    .then(doc => (DATA.moments = doc));
+  return momentsPromise;
+}
+
 /** Händelsens post för en himlakropp (#1527), eller null. Bara poster som inte är utkast visas, som för händelserna. */
 export function spaceFor(eventId, body = 'moon') {
   const item = DATA.space?.items?.find(x => x.eventId === eventId && x.body === body);

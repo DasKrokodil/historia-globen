@@ -1,0 +1,46 @@
+{
+  "schema": "historia-globen/nytt@1",
+  "releases": [
+    {
+      "version": "6.7.0",
+      "date": "2026-12-07",
+      "points": [
+        {
+          "sv": "Nya landkort, bland annat för Kosovo, Ukraina, USA, Kina och Indien: se vad som hände i landet, i tidsordning.",
+          "en": "New country maps, including Kosovo, Ukraine, the USA, China and India: see what happened in each country, in time order.",
+          "de": "Neue Länderkarten, unter anderem für Kosovo, die Ukraine, die USA, China und Indien: Sehen Sie, was in jedem Land geschah, in zeitlicher Reihenfolge.",
+          "es": "Nuevos mapas de países, entre ellos Kosovo, Ucrania, Estados Unidos, China e India: vea lo que ocurrió en cada país, en orden cronológico.",
+          "fr": "De nouvelles cartes de pays, dont le Kosovo, l’Ukraine, les États-Unis, la Chine et l’Inde : voyez ce qui s’est passé dans chaque pays, dans l’ordre du temps."
+        },
+        {
+          "sv": "Platsens karta är tydligare, med papperskartans yta, vatten och en rad som berättar vilket år kartan visar.",
+          "en": "The place map is clearer, with a paper-map surface, water, and a line that tells you which year the map shows.",
+          "de": "Die Ortskarte ist übersichtlicher, mit der Fläche einer Papierkarte, Gewässern und einer Zeile, die das dargestellte Kartenjahr nennt.",
+          "es": "El mapa del lugar es más claro, con la superficie de un mapa de papel, el agua y una línea que indica qué año muestra el mapa.",
+          "fr": "La carte du lieu est plus claire, avec l’aspect d’une carte en papier, l’eau et une ligne qui indique l’année représentée."
+        },
+        {
+          "sv": "Hundratals nya händelser, bland annat om sport, klimat, tidigmodern tid, Asien på 1800-talet och Oceanien.",
+          "en": "Hundreds of new events, including sport, climate, the early modern period, nineteenth-century Asia and Oceania.",
+          "de": "Hunderte neue Ereignisse, unter anderem zu Sport, Klima, Frühneuzeit, Asien im 19. Jahrhundert und Ozeanien.",
+          "es": "Cientos de acontecimientos nuevos, entre ellos sobre deporte, clima, la edad moderna temprana, Asia en el siglo XIX y Oceanía.",
+          "fr": "Des centaines de nouveaux événements, notamment sur le sport, le climat, le début de l’époque moderne, l’Asie au XIXe siècle et l’Océanie."
+        },
+        {
+          "sv": "Nya turer om Förintelsen och om hur historien har använts i politiken 1911–1938.",
+          "en": "New tours about the Holocaust and about how history was used in politics in 1911–1938.",
+          "de": "Neue Touren zum Holocaust und dazu, wie Geschichte 1911–1938 politisch benutzt wurde.",
+          "es": "Nuevos recorridos sobre el Holocausto y sobre cómo se usó la historia en la política entre 1911 y 1938.",
+          "fr": "De nouveaux parcours sur la Shoah et sur l’usage politique de l’histoire entre 1911 et 1938."
+        },
+        {
+          "sv": "Hjälpen förklarar skillnaden mellan land, stat och rike och visar vad som hände just i dag, och faktarutorna kan läsas upp.",
+          "en": "Help explains the difference between country, state and empire and shows what happened on this day, and fact boxes can be read aloud.",
+          "de": "Die Hilfe erklärt den Unterschied zwischen Land, Staat und Reich und zeigt, was an diesem Tag geschah; die Faktenfelder lassen sich vorlesen.",
+          "es": "La ayuda explica la diferencia entre país, estado e imperio y muestra qué ocurrió en este día, y las fichas de datos se pueden escuchar.",
+          "fr": "L’aide explique la différence entre pays, État et empire et montre ce qui s’est passé ce jour-là, et les fiches de faits peuvent être lues à voix haute."
+        }
+      ]
+    }
+  ]
+}

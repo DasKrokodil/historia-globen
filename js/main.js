@@ -2,12 +2,14 @@
 // tidsreglaget skickar ut året → lagret väljer händelser → globen och panelen ritar om.
 // Ansvaret ligger i js/controllers/ (#402): val av händelse, fokusläget, faktarutor om riken och religioner,
 // omritningen, uppspelningens pauser, krigets berättelse och etiketterna. Här skapas delarna och kopplas ihop.
-import { loadAll, loadAllEventDetails, loadReligionPolities, loadRoutes, loadSources, loadSpace, spaceFor, t, formatYear, formatEventTime, isVisibleReview, CAT } from './model.js';
+import { loadAll, loadAllEventDetails, loadMoments, loadReligionPolities, loadRoutes, loadSources, loadSpace, spaceFor, t, formatYear, formatEventTime, isVisibleReview, CAT } from './model.js';
+import { capitalPointsNear, nearestCapitalPoint, isCapitalPointGroup, STATE_HIT_MOUSE_PX, STATE_HIT_TOUCH_PX } from './capital-point.js';
 import { buildIndex, search as searchIndex } from './search-index.js';
 import { placeSuggestions, eventsNear, RADIUS_KM } from './place-search.js';
 import { applyStatic, setupLangPicker, takeReturnYear, LANG_INFO, ui } from './i18n.js';
 import { bindStatus, say } from './ui/status.js';
 import { Globe, paintBase } from './globe.js';
+import { paintRegionBase, loadWater, waterLoaded } from './region-paper.js';
 import { Timeline, setupYearJump } from './timeline.js';
 import { LevelSwitch } from './ui/level-switch.js';
 import { LAYERS } from './layers/index.js';
@@ -17,7 +19,7 @@ import { FunFacts } from './ui/funfact.js';
 import { SourcesDialog } from './ui/sources.js';
 import { MoonView } from './ui/moon.js';
 import { LayerMenu, loadViews } from './ui/layers.js';
-import { ReligionLegend, EmpireLegend } from './ui/legend.js';
+import { ReligionLegend, EmpireLegend, EmpireAreaPop } from './ui/legend.js';
 import { RoutePop } from './ui/routepop.js';
 import { Help } from './ui/help.js';
 import { Quiz } from './ui/quiz.js';
@@ -43,6 +45,7 @@ import { createRange } from './controllers/range.js';
 import { createLabels } from './controllers/labels.js';
 import { createPlaces } from './controllers/places.js';
 import { createRegion } from './controllers/region.js';
+import { createGround } from './controllers/ground.js';
 import { createAddress } from './controllers/address.js';
 import { createJumpBack } from './controllers/jump-back.js';
 import { createLinkNotice } from './controllers/link-notice.js';
@@ -50,6 +53,7 @@ import { createPresentation } from './controllers/presentation.js';
 import { startView, WIDE_QUERY } from './start-view.js';
 import { TeacherGuide } from './ui/teacher.js';
 import { createSurfaces, OVERLAY_IDS } from './surfaces.js';
+import { areaAt } from './area-lookup.js';
 
 const $ = id => document.getElementById(id);
 
@@ -90,7 +94,14 @@ async function start() {
     zoomIn: $('flat-in'), zoomOut: $('flat-out'), reset: $('flat-reset'),
     sources: () => [globe.baseCanvas, globe.overlayCanvas],
     // Regionvyns skarpa grundkarta (#1641): samma ritning som globens utsnitt, med den finare kusten när den har laddats
-    base: (ctx, W, H, widths) => { const land = globe.detail.fineLand ?? globe._land; if (land) paintBase(ctx, W, H, land, widths); },
+    // I den skarpa kartan vid stark inzoomning (#2572, widths.fine) hämtas den finare kusten första gången och kartan ritas om med den
+    base: (ctx, W, H, widths) => {
+      if (widths.fine && !globe.detail.fineLand) globe.detail.loadFineLand()?.then(land => { if (land) flatMap.regionLayersChanged(); });
+      // Platsens karta (#2699): papperskartans yta och vatten; sjöarna och floderna hämtas första gången och kartan ritas om med dem
+      if (widths.region && !waterLoaded()) loadWater().then(w => { if (w) flatMap.regionLayersChanged(); });
+      const land = globe.detail.fineLand ?? globe._land;
+      if (land) (widths.region ? paintRegionBase : paintBase)(ctx, W, H, land, widths);
+    },
     onToggle: open => {
       app.viewMode?.sync();
       globe.setFlatView(open); // Platt vy behåller 4096 × 2048 även när mobilens glob är mindre (#390)
@@ -127,13 +138,34 @@ async function start() {
     // En symbol som laddas klart ritas in på lagerbilden (en omritning per bildruta räcker)
     refreshSoon: () => { cancelAnimationFrame(glyphRaf); glyphRaf = requestAnimationFrame(() => app.refresh()); },
     showReligionFacts: id => app.showReligionFacts(id),
-    showEmpireFacts: (id, polity) => app.showEmpireFacts(id, polity),
+    showEmpireFacts: (...args) => app.showEmpireFacts(...args),
   };
   // Lagren anmäler sig i registret (layers/index.js), och raderna i Lager byggs ur det (före LayerMenu nedan)
   for (const make of LAYERS) for (const entry of [make(env)].flat()) registry.add(entry);
   registry.buildMenu($('layer-menu'), views?.groups);
   // Lagren som main.js gör mer med än att rita: klick, fokus, listan och etiketterna
   const layer = registry.get('events'), areas = registry.get('areas'), religions = registry.get('religions'), routes = registry.get('routes');
+  const empireGroups = new Map(data.empireGroups.map(g => [g.id, g]));
+  // tol = träffytan i grader ({ lon, lat }) för stater utan känd gräns (#2930), som bara har en romb på huvudstaden. På globen
+  // är romben en klickbar 3D-markör (empiremarks.js), så där behövs ingen; i Platt karta räknas den ur skärmpixlar (flatTol)
+  const empireChoicesAt = (ll, tol = null) => {
+    if (!ll || !areas.enabled || state.faded.has('areas')) return [];
+    const choices = new Map();
+    if (tol) for (const group of capitalPointsNear(areas.activeStates, areas.year, ll.lon, ll.lat, tol.lon, tol.lat)) {
+      choices.set(group.id, { group, polity: null, period: null, label: t(group.name), color: group.color });
+    }
+    for (const hit of areaAt(areas.active, ll.lon, ll.lat, { geometry: item => item.period.geometry }).items) {
+      const group = empireGroups.get(hit.polity.group);
+      if (!group?.file) continue;
+      const own = group.polityFacts?.[hit.polity.id]?.facts ? hit.polity : null;
+      const key = own ? `${group.id}:${own.id}` : group.id;
+      if (!choices.has(key)) choices.set(key, {
+        group, polity: own, period: hit.period, label: t(own ? own.name : group.name), color: hit.polity.color ?? group.color,
+      });
+    }
+    return [...choices.values()].sort((a, b) => a.group.id.localeCompare(b.group.id) || (a.polity?.id ?? '').localeCompare(b.polity?.id ?? ''));
+  };
+  app.empireAt = (ll, tol = null) => empireChoicesAt(ll, tol).length > 0;
   const panel = new Panel({
     root: $('panel'), list: $('event-list'), filters: $('filters'), chips: $('panel-filters'), detail: $('detail'),
     sub: $('panel-sub'), count: $('panel-count'), toggle: $('btn-panel'), close: $('panel-close'),
@@ -219,6 +251,7 @@ async function start() {
   $('layer-menu').querySelector('.view-chips')?.after(empireLegendButton);
   // Klickrutan för vägar och resor (#38); "Läs mer" öppnar den kopplade händelsen
   const routePop = new RoutePop($('route-pop'), data);
+  const empireAreaPop = new EmpireAreaPop($('empire-pop'));
   routePop.onEvent = id => app.select(id);
   relLegend.onFacts = id => app.showReligionFacts(id);
   relLegend.onAbout = () => app.showAboutReligions(); // "Läs om religionerna" (#308)
@@ -250,7 +283,13 @@ async function start() {
       app.refresh();
     });
   };
-  empireLegend.onPin = id => { pinnedEmpire = pinnedEmpire === id ? null : id; setEmpireHighlight(pinnedEmpire); };
+  empireLegend.onPin = id => {
+    pinnedEmpire = pinnedEmpire === id ? null : id; setEmpireHighlight(pinnedEmpire);
+    // En stat utan känd gräns (#2930) har ingen yta att klicka på: raden i teckenförklaringen öppnar också faktarutan, så att den
+    // nås med tangentbordet även i Platt karta, där romben inte är en knapp
+    const g = pinnedEmpire && empireGroups.get(pinnedEmpire);
+    if (isCapitalPointGroup(g)) app.showEmpireFacts(g.id);
+  };
   empireLegend.onClose = () => {
     empireLegend.setVisible(false);
     empireLegendButton.setAttribute('aria-expanded', 'false');
@@ -300,6 +339,8 @@ async function start() {
   Object.assign(app, { select: selection.select, orientToPanelHighlight: selection.orientToPanelHighlight,
     ensureReligions: facts.ensureReligions, setReligions: facts.setReligions, showReligionFacts: facts.showReligionFacts,
     showEmpireFacts: facts.showEmpireFacts, showAboutReligions: facts.showAboutReligions });
+  const showEmpireChoice = (choice, focus = false) => app.showEmpireFacts(choice.group.id, choice.polity, { period: choice.period, focus });
+  empireAreaPop.onChoose = choice => showEmpireChoice(choice, true);
   const focusCtl = createFocus(app);
   // Ögonblicksbilden från före ett läge (#893): det som en utgång kan återställa (MODE_RULES i js/state.js)
   app.modeSnapshot = () => {
@@ -337,6 +378,7 @@ async function start() {
   app.places = createPlaces(app);
   // Regionvyn (#1641): Visa i Platt karta för en liten plats ger en skarp, inzoomad karta med kantlinje
   app.region = createRegion(app);
+  createGround(app); // kartbotten i platsens karta (kind grund i data/bildlager.json, #2702)
 
   panel.onSelect = (...a) => app.select(...a);
   panel.onFocus = id => app.startFocus(`war:${id}`);
@@ -376,6 +418,7 @@ async function start() {
   };
   panel.onFilter = (...a) => { store.setFilters(panel.filters); app.refresh(...a); };
   ff.onSelect = (...a) => app.select(...a);
+  ff.onReveal = () => app.select(null); // samma som × i faktarutan
   ff.onArcs = pairs => { globe.setArcs(pairs); flatMap.setArcs(pairs); };
   // På dator och surfplatta får faktarutan ensam vara läsytan. FunFacts behåller
   // däremot sitt eget hopfällda/öppna val och visar det igen när rutan stängs.
@@ -408,6 +451,7 @@ async function start() {
   ff.onSources = f => sources.open(() => f.kind === 'empire' ? f.sources
     : [...new Set(f.events.flatMap(id => data.byId[id]?.sources ?? []))], f.kind ? 'card' : 'funfact'); // rätt ord överst (#1860)
   panel.onSources = () => sources.open(); // knappen Om källorna under (i) vid granskningsstatusen (#310)
+  panel.onAboutSources = () => sources.open(null, 'card');
   sources.onSettings = (...a) => app.refresh(...a);
 
   // Mobilpanelen (#239): när man drar i globen stängs Samtidigt-kortet, så att globen syns. Ett tryck räknas inte.
@@ -463,30 +507,100 @@ async function start() {
     if (rh) routePop.show(rh, x, y);
     return !!rh;
   };
+  const pickEmpireArea = (ll, x, y, tol = null) => {
+    showEmpireAreaTip(null);
+    const choices = empireChoicesAt(ll, tol);
+    if (!choices.length) return false;
+    if (choices.length > 1) empireAreaPop.show(choices, x, y);
+    else showEmpireChoice(choices[0]);
+    return true;
+  };
+  const empireAreaTip = $('empire-area-tip');
+  let empireAreaHintSeen = false;
+  try { empireAreaHintSeen = localStorage.getItem('hg-empire-area-hint') === '1'; } catch { /* utan lagring */ }
+  const showEmpireAreaTip = point => {
+    if (!point || empireAreaHintSeen) { empireAreaTip.hidden = true; return; }
+    empireAreaHintSeen = true;
+    try { localStorage.setItem('hg-empire-area-hint', '1'); } catch { /* utan lagring */ }
+    empireAreaTip.textContent = ui('empire.areaHint');
+    empireAreaTip.hidden = false;
+    const host = empireAreaTip.offsetParent?.getBoundingClientRect() ?? { left: 0, top: 0, width: innerWidth, height: innerHeight };
+    const w = empireAreaTip.offsetWidth;
+    empireAreaTip.style.left = `${Math.min(Math.max(8, point.x - host.left + 14), host.width - w - 8)}px`;
+    empireAreaTip.style.top = `${Math.max(8, point.y - host.top + 16)}px`;
+  };
+  const higherPriorityAreaAt = ll => !!(ll && (
+    routes.enabled && routes.active.length && routes.hitTest(ll.lon, ll.lat)
+    || religions.enabled && !state.faded.has('religions') && religions.active.length && religions.hitTest(ll.lon, ll.lat)
+  ));
+  // Romben för en stat utan känd gräns (#2930) i Platt karta: STATE_HIT_MOUSE_PX runt den med mus, STATE_HIT_TOUCH_PX med finger
+  const hitPx = pointerType => (!pointerType || pointerType === 'mouse' ? STATE_HIT_MOUSE_PX : STATE_HIT_TOUCH_PX);
+  const flatTol = pointerType => {
+    const d = flatMap.degPerPx(), px = hitPx(pointerType);
+    return { lon: d.lon * px, lat: d.lat * px };
+  };
+  // Ett tryck som träffar både en händelsemedalj (med fingrets marginal) och en romb går till romben när den ligger närmare
+  flatMap.preferMapClick = (ll, markerPx, pointerType) => {
+    if (!ll || !areas.enabled || state.faded.has('areas')) return false;
+    const near = nearestCapitalPoint(areas.activeStates, areas.year, ll.lon, ll.lat, flatMap.degPerPx(), hitPx(pointerType));
+    return !!near && near.px < markerPx;
+  };
+  flatMap.empireAt = ll => !higherPriorityAreaAt(ll) && !app.places.canTapAt(ll) && app.empireAt(ll, flatTol('mouse'));
+  flatMap.onEmpireHover = showEmpireAreaTip;
+  {
+    const canvas = $('globe-canvas');
+    let raf = 0;
+    canvas.addEventListener('pointermove', e => {
+      cancelAnimationFrame(raf);
+      if (e.pointerType !== 'mouse' || e.buttons) {
+        canvas.classList.remove('on-empire');
+        showEmpireAreaTip(null);
+        return;
+      }
+      raf = requestAnimationFrame(() => {
+        const ll = globe.pickLatLon(e.clientX, e.clientY);
+        const marker = globe.pick(e.clientX, e.clientY, layer.sprites.filter(s => s.visible));
+        const empire = !marker && !higherPriorityAreaAt(ll) && !app.places.canTapAt(ll) && app.empireAt(ll);
+        canvas.classList.toggle('on-empire', empire);
+        showEmpireAreaTip(empire ? { x: e.clientX, y: e.clientY } : null);
+      });
+    });
+    canvas.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(raf);
+      canvas.classList.remove('on-empire');
+      showEmpireAreaTip(null);
+    });
+  }
   // I Platt vy: klick bredvid markörerna (#38)
   flatMap.onMapClick = (ll, x, y, pointerType) => {
-    relLegend.hidePop(); routePop.hide(); popClick++;
+    showEmpireAreaTip(null);
+    relLegend.hidePop(); routePop.hide(); empireAreaPop.hide(); popClick++;
+    if (routeClick(ll, x, y)) return;
+    const rh = ll && religions.enabled && !state.faded.has('religions') && religions.active.length && religions.hitTest(ll.lon, ll.lat);
+    if (rh) { showReligionPop(rh, ll, x, y); return; }
     // sist: platsens kort (#1161). Platt vy har inget dubbeltryck som zoomar, men med finger väntar trycket ändå lite (#1978): kortet
     // som öppnas lägger sig annars över tryckpunkten innan webbläsaren har skickat sitt klick, som då träffar kortet
-    if (!routeClick(ll, x, y)) app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen');
+    if (app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen')) return;
+    pickEmpireArea(ll, x, y, flatTol(pointerType));
   };
   globe.onClick = (x, y, pointerType) => {
+    showEmpireAreaTip(null);
     // Regionvyn på globen (#1644): medaljerna är dolda och markörerna är knappar; ett tryck bredvid dem fäller ihop och avmarkerar
     if (app.region?.globeOpen) { app.region.background(); app.places.tap(globe.pickLatLon(x, y), pointerType === 'touch' || pointerType === 'pen'); return; } // och ett tryck på platsen öppnar kortet (#1791)
     const hit = globe.pick(x, y, layer.sprites.filter(s => s.visible));
-    relLegend.hidePop(); routePop.hide(); popClick++;
+    relLegend.hidePop(); routePop.hide(); empireAreaPop.hide(); popClick++;
     app.select(hit ? hit.userData.event.id : null);
+    const ll = globe.pickLatLon(x, y);
     // Händelsemarkörer har företräde, sedan vägar och resor (de ritas ovanpå områdena)
-    if (!hit && routes.active.length && routeClick(globe.pickLatLon(x, y), x, y)) return;
+    if (!hit && routes.active.length && routeClick(ll, x, y)) return;
     // Annars: vilken religion ligger under klicket? (#166)
     let rh = null;
     if (!hit && religions.enabled && !state.faded.has('religions') && religions.active.length) {
-      const ll = globe.pickLatLon(x, y);
       rh = ll && religions.hitTest(ll.lon, ll.lat);
       if (rh) showReligionPop(rh, ll, x, y);
     }
-    // Sist: konturen av en plats med kort (#1161). Markörer, vägar och religioner har företräde och är oförändrade
-    if (!hit && !rh) app.places.tap(globe.pickLatLon(x, y), pointerType === 'touch' || pointerType === 'pen');
+    // Sist: platsens kort och rikets yta. Markörer, vägar, religioner och platser har företräde
+    if (!hit && !rh && !app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen')) pickEmpireArea(ll, x, y);
   };
   // Riket på just den platsen (#194): rikenas gränser laddas vid det första klicket.
   // Ett senare klick vinner om laddningen hinner bli klar efter det.
@@ -561,6 +675,9 @@ async function start() {
   // Menyerna uppe till höger och sidopanelen: en öppnad yta stänger sin grupp (js/surfaces.js, #894)
   const { surfaces } = app;
   surfaces.register('panel', 'sidopanel', () => panel.setOpen(false), { isOpen: () => panel.root.classList.contains('open') });
+  const mapOpener = () => !$('flat-view').hidden ? $('flat-canvas') : $('globe-canvas');
+  empireAreaPop.onClose = () => { empireAreaPop.hide(); mapOpener().focus({ preventScroll: true }); };
+  surfaces.watch('empire-pop', $('empire-pop'), 'popover', () => empireAreaPop.hide(), { opener: mapOpener });
   // Platskortet (#1865) stänger som krysset (platsen följs kvar) och har egen Escape-lyssnare i panel.js, så det är inte med i det centrala Escape
   const placeCardOpen = () => !$('detail').hidden && $('detail').classList.contains('detail-place');
   surfaces.register('place-card', 'kort', () => { if (placeCardOpen()) app.select(null, false); }, { isOpen: placeCardOpen, central: false });
@@ -613,7 +730,22 @@ async function start() {
   let intro = null;
   const help = new Help({
     root: $('help'), button: $('btn-help'), close: $('help-close'),
+    events: data.events, canShowHistory: () => !timeline.locked && !timeline.focusLocked,
+    onHistoryEvent: id => {
+      if (timeline.locked || timeline.focusLocked) return;
+      timeline.pause();
+      app.endFocus(false);
+      app.range?.close();
+      timeline.year = data.byId[id].start;
+      app.select(id, false);
+    },
   });
+  panel.onGlossary = opener => {
+    help.open(false, opener);
+    const glossary = $('help-glossary');
+    glossary.open = true;
+    glossary.querySelector('summary').focus();
+  };
   // Inställningar (#1574): rörelse och pauser, flyttade från Lager till Mer
   const settingsCard = new Help({ root: $('settings'), button: $('btn-settings'), close: $('settings-close') });
   // Besökarnas förslag (docs/feedback.md): från Hjälp och från faktarutans "Rapportera faktafel"
@@ -750,7 +882,7 @@ async function start() {
   // dialogernas egen kod inte ändras. Escape stänger det översta öppna (dialog, årshopp eller intervallformulär, jakt, Turer-menyn)
   // också när fokus ligger utanför ytan, och fokus går tillbaka till ytans knapp.
   surfaces.onDialogOpen = () => { timeline.pause(); app.playback.stopCountdown(); };
-  surfaces.watch('help', $('help'), 'dialog', refocus => help.close(refocus !== false), { opener: $('btn-help') });
+  surfaces.watch('help', $('help'), 'dialog', refocus => help.close(refocus !== false), { opener: () => help.opener?.isConnected ? help.opener : $('btn-help') });
   surfaces.watch('settings', $('settings'), 'dialog', refocus => settingsCard.close(refocus !== false), { opener: $('btn-settings') });
   surfaces.watch('teacher', $('teacher'), 'dialog', refocus => teacher.close(refocus !== false), { opener: $('btn-teacher') });
   surfaces.watch('sources', $('sources-dialog'), 'dialog', () => sources.hide(), { opener: $('btn-sources') });
@@ -782,6 +914,24 @@ async function start() {
     const id = $('detail').dataset.eventId, e = id && data.byId[id];
     if (e && !$('detail').hidden && spaceFor(id, 'moon') && !moonButton() && panel.selectedId === id) panel.showDetail(e);
   });
+  // Ögonblick (#2605, beslut 2026-12-03-ogonblick-pulse.md): knappen Spela ögonblick i faktarutan spelar ringen på kartan (lagret
+  // layers/moments.js, på globen och i Platt vy) och lämnar en stilla markering. Inget startar av sig självt, Lugn rörelse ger bara
+  // markeringen, och raden Ögonblick i Lager stänger av både knappen och ringen. Knappen delar rad med Visa på månen (.detail-chips).
+  const moments = registry.get('moments');
+  const momentOf = id => { const m = moments.momentFor(id); return m && { state: moments.eventId === id ? moments.state : 'idle', replay: m.replay && !state.calm }; };
+  panel.momentFor = e => momentOf(e.id);
+  const shownEvent = () => { const id = $('detail').dataset.eventId; return id && !$('detail').hidden ? data.byId[id] : null; };
+  const redrawCard = () => { const e = shownEvent(); if (e && (moments.items.has(e.id) || $('detail').querySelector('[data-moment]'))) panel.showDetail(e); }; // knappen kommer eller går när datan laddats eller lagret slagits av eller på
+  moments.onChange = st => {
+    const e = shownEvent(), m = e && momentOf(e.id);
+    if (e && m) panel.refreshMoment(e, m);
+    const title = e ? t(e.title) : '';
+    if (e && st === 'playing') say(ui('moment.sayPlaying', { title }), 'ogonblick', { priority: 1, immediate: true });
+    else if (e && st === 'still' && moments.eventId === e.id) say(ui('moment.sayDone', { title }), 'ogonblick', { priority: 1, immediate: true });
+  };
+  moments.onToggle = redrawCard;
+  panel.onMoment = e => moments.play(e.id, { calm: state.calm });
+  loadMoments().then(doc => { moments.load(doc); redrawCard(); });
   surfaces.watch('hunt', $('hunt'), 'uppdrag', refocus => hunt.end(refocus !== false), { opener: $('btn-teacher') });
   surfaces.register('tours', 'meny', () => tour.closeMenu(), { isOpen: () => !$('tour-menu').hidden, opener: $('btn-tour'), central: true });
   document.addEventListener('keydown', e => {

@@ -4,8 +4,12 @@
 // Kartan är fortfarande ekvirektangulär (beslut 1), men lokalt: en grad i öst–väst ritas cos(mittbredden) gånger så bred
 // som en grad i nord–syd, så att platsen får sin form på marken. Utan det ser Skåne (56° N) ut 1,8 gånger för bred.
 
-/** Platser upp till så här många grader på marken (största av bredd · cos(mittbredd) och höjd) får regionvyn. */
-export const REGION_MAX_DEG = 5;
+/** Platser upp till så här många grader på marken (största av bredd · cos(mittbredd) och höjd) får regionvyn. Gränsen var 5 grader
+ *  (landskap, Danmark); #2700 höjde den till 15, så att länderna däremellan (Polen, Egypten, Tyskland, Frankrike, Sverige och
+ *  Etiopien med flera) också får platsens karta i stället för bara globens zoom. Den är samma tal som GLOBE_MIN_DEG: en plats får
+ *  antingen platsens karta (högst 15) eller globflyget (över 15), aldrig båda. Ramningen är oförändrad och räknas på den fria ytan,
+ *  så en större plats ger bara lägre skala; liggande telefon och arket prövas av MIN_FREE som förut. */
+export const REGION_MAX_DEG = 15;
 /** Hur stor del av den fria ytan platsen fyller; resten är den närmaste omgivningen. */
 export const REGION_FILL = 0.65;
 
@@ -22,10 +26,19 @@ export function regionSize({ west, east, south, north }) {
   return { lat0, kx, wide, high, ground: Math.max(wide, high) };
 }
 
-/** Får platsen regionvyn? Bara små platser (Skåne, Danmark); större behåller Platt vys vanliga inramning. */
+/** Får platsen regionvyn? Platser upp till REGION_MAX_DEG (landskap och länder som Polen och Egypten); större får globflyget (globeRegionEligible). */
 export function regionEligible(bounds) {
   const { ground } = regionSize(bounds);
   return Number.isFinite(ground) && ground > 0 && ground <= REGION_MAX_DEG;
+}
+
+/**
+ * Öppnas platsens karta av sig själv när man börjar följa platsen (#2514)? Bara landskap som får den (högst REGION_MAX_DEG på marken);
+ * länder (Danmark, Sverige, Aotearoa, Grönland) och större platser behåller sitt beteende, med knappen i kortet och fokusraden.
+ * type är platsens `type` i data/platser.json, bounds det som placeBounds ger.
+ */
+export function autoOpensRegion(type, bounds) {
+  return type === 'landskap' && !!bounds && regionEligible(bounds);
 }
 
 /**
@@ -55,19 +68,45 @@ export function regionFrame(bounds, view, free, fill = REGION_FILL) {
  * nertill, och regionvyns ruta en remsa till vänster eller upptill, efter platsens form. Ger rektangeln som blir kvar.
  */
 export function freeArea(view, rects, shape = null) {
-  let x0 = 0, y0 = 0, x1 = view.w, y1 = view.h;
   const score = (w, h) => (shape ? Math.min(w / Math.max(shape.wide, 1e-3), h / Math.max(shape.high, 1e-3)) : w * h);
+  // De fyra sätten att skära bort rektangeln r ur det som är kvar (a = { x0, y0, x1, y1 }); tomma remsor räknas inte
+  const cutsOf = (a, r) => [
+    { w: r.x0 - a.x0, h: a.y1 - a.y0, next: { ...a, x1: r.x0 } },
+    { w: a.x1 - r.x1, h: a.y1 - a.y0, next: { ...a, x0: r.x1 } },
+    { w: a.x1 - a.x0, h: a.y1 - r.y1, next: { ...a, y0: r.y1 } },
+    { w: a.x1 - a.x0, h: r.y0 - a.y0, next: { ...a, y1: r.y0 } },
+  ].filter(c => c.w > 0 && c.h > 0);
+  const outside = (a, r) => !r || r.x1 <= a.x0 || r.x0 >= a.x1 || r.y1 <= a.y0 || r.y0 >= a.y1; // utanför det som är kvar
+  const box = a => ({ x: a.x0, y: a.y0, w: Math.max(1, a.x1 - a.x0), h: Math.max(1, a.y1 - a.y0) });
+  // Girig väg: varje rektangel tar den remsa som ger störst skala just då
+  let a = { x0: 0, y0: 0, x1: view.w, y1: view.h };
   for (const r of rects) {
-    if (!r || r.x1 <= x0 || r.x0 >= x1 || r.y1 <= y0 || r.y0 >= y1) continue; // utanför det som är kvar
-    const cuts = [
-      { w: r.x0 - x0, h: y1 - y0, apply: () => { x1 = r.x0; } },
-      { w: x1 - r.x1, h: y1 - y0, apply: () => { x0 = r.x1; } },
-      { w: x1 - x0, h: y1 - r.y1, apply: () => { y0 = r.y1; } },
-      { w: x1 - x0, h: r.y0 - y0, apply: () => { y1 = r.y0; } },
-    ].filter(c => c.w > 0 && c.h > 0).sort((a, b) => score(b.w, b.h) - score(a.w, a.h));
-    cuts[0]?.apply();
+    if (outside(a, r)) continue;
+    const best = cutsOf(a, r).sort((p, q) => score(q.w, q.h) - score(p.w, p.h))[0];
+    if (best) a = best.next;
   }
-  return { x: x0, y: y0, w: Math.max(1, x1 - x0), h: Math.max(1, y1 - y0) };
+  const greedy = box(a);
+  // Utan form (shape) räcker den giriga ytan. Med form prövas alla sätt att skära och det som rymmer vyn och ger störst skala vinner: den
+  // giriga vägen kan ta en smal remsa som är bäst i det första snittet men sämst efter det sista. Sverige (#2781) fick en remsa på 252 px
+  // vänster om fokusraden, fast ytan mellan regionvyns ruta och zoomknapparna är 496 × 486 px. Ett högt och smalt landskap (Öland, #2697)
+  // kan också få en smal remsa vid sidan av rutan, som är störst i skala men för liten för vyn, fast en bred yta under rutan rymmer den.
+  // Ryms den inte med något sätt gäller den yta som ger störst skala (och reserven Platt vy, controllers/region.js).
+  if (!shape) return greedy;
+  let found = null, foundScore = -1, best = null, bestScore = -1;
+  const walk = (area, i) => {
+    while (i < rects.length && outside(area, rects[i])) i++;
+    if (i >= rects.length) {
+      const b = box(area), sc = score(b.w, b.h);
+      if (hasRoom(b) && sc > foundScore) { found = b; foundScore = sc; }
+      if (sc > bestScore) { best = b; bestScore = sc; }
+      return;
+    }
+    for (const c of cutsOf(area, rects[i])) walk(c.next, i + 1);
+  };
+  walk({ x0: 0, y0: 0, x1: view.w, y1: view.h }, 0);
+  // Ryms vyn inte med något sätt (ett halvt ark över en liten skärm) är den yta som ger platsen störst skala bättre än den giriga remsan,
+  // som kan bli några pixlar bred och ligga under zoomknapparna (Sverige i mobil med utfällt ark, #2781)
+  return found ?? best ?? greedy;
 }
 
 // ---- Regionvy steg 2 (#1644): globen flyger in för stora platser -------------------------------------------------------------
@@ -76,9 +115,10 @@ export function freeArea(view, rects, shape = null) {
 // projektion med mitten i platsen: sfären ger platsen rätt form. Ramningen är samma regel som i Platt vy (platsen fyller REGION_FILL av
 // den fria ytan och ligger mitt i den), räknad på klotet i stället för på kartan.
 
-/** Platser större än så här (grader på marken, regionSize) får globflyget. Sverige (13,7) väntar på DasKrokodils bedömning efter
- *  steg 1 (beslut 2026-11-15) och ligger därför under gränsen; Aotearoa (18,1) och Grönland (23,8) ligger över. Mellan
- *  REGION_MAX_DEG och den här gränsen ramas platsen in i Platt vy som förut. Obs: Aotearoa ligger över gränsen tack vare de
+/** Platser större än så här (grader på marken, regionSize) får globflyget. Aotearoa (18,1) och Grönland (23,8) ligger över. Sverige
+ *  (13,7) väntade länge på DasKrokodils bedömning (beslut 2026-11-15) och ligger under gränsen; sedan #2700 (beslut 2026-12-02) får
+ *  alla platser upp till den platsens karta, också Sverige. Gränserna REGION_MAX_DEG och GLOBE_MIN_DEG är nu samma tal, så ingen plats
+ *  ramas längre in i Platt vy utan regionvy (utom när den fria ytan är för liten, MIN_FREE). Obs: Aotearoa ligger över gränsen tack vare de
  *  subantarktiska öarna (Campbellön sätter sydgränsen, 52,6° S); utan dem och Aucklandöarna vore höjden cirka 13 grader, under 15.
  *  Ändras gränsen i data/platser.json ska regeln prövas igen (geografens granskning 2026-11-15). */
 export const GLOBE_MIN_DEG = 15;

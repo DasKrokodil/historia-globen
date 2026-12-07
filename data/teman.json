@@ -95,6 +95,62 @@
       ],
       "sources": [],
       "review": "source-checked"
+    },
+    {
+      "id": "forintelsen",
+      "name": {
+        "sv": "Förintelsen (Shoah)",
+        "en": "The Holocaust (Shoah)",
+        "de": "Der Holocaust (Schoah)",
+        "es": "El Holocausto (Shoá)",
+        "fr": "La Shoah"
+      },
+      "intro": {
+        "sv": "Händelser från 1933 till 1963 som visar nazistregimens förföljelse och mord på Europas judar som ett förlopp: från boykotten och lagarna via gettona, mordplatserna och dödsmarscherna till befrielsen, räddarna och rättegångarna. Aktion T4 ingår som föregångare. Urvalet är inte heltäckande; andra grupper förföljdes också. Siffror och osäkerhet står i varje händelse.",
+        "en": "Events from 1933 to 1963 that show the Nazi regime’s persecution and murder of Europe’s Jews as a process: from the boycott and the laws through the ghettos, the killing sites and the death marches to the liberation, the rescuers and the trials. Aktion T4 is included as a precursor. The selection is not comprehensive; other groups were persecuted too. Figures and uncertainty are given in each event.",
+        "de": "Ereignisse von 1933 bis 1963, die Verfolgung und Ermordung der Juden Europas durch das NS-Regime als Prozess zeigen: vom Boykott und den Gesetzen über Ghettos, Mordstätten und Todesmärsche bis zu Befreiung, Rettern und Prozessen. Die Aktion T4 ist als Vorläufer enthalten. Die Auswahl ist nicht vollständig; auch andere Gruppen wurden verfolgt. Zahlen und Unsicherheiten stehen bei jedem Ereignis.",
+        "es": "Acontecimientos de 1933 a 1963 que muestran como proceso la persecución y el asesinato de los judíos de Europa por el régimen nazi: del boicot y las leyes a los guetos, los lugares de exterminio y las marchas de la muerte, hasta la liberación, los rescatadores y los juicios. La Aktion T4 se incluye como precursora. Selección no exhaustiva; también se persiguió a otros grupos. Cifras e incertidumbre en cada acontecimiento.",
+        "fr": "Des événements de 1933 à 1963 qui montrent comme un processus la persécution et le meurtre des Juifs d’Europe par le régime nazi : du boycott et des lois aux ghettos, aux lieux de massacre et aux marches de la mort, jusqu’à la libération, les sauveteurs et les procès. L’Aktion T4 est incluse comme précurseur. Sélection non exhaustive ; d’autres groupes furent aussi persécutés. Chiffres et incertitudes dans chaque événement."
+      },
+      "events": [
+        "boykotten-av-judiska-affarer-1933",
+        "nurnberglagarna-1935",
+        "novemberpogromen-1938",
+        "koncentrationslagret-mauthausen",
+        "aktion-t4-1939",
+        "warszawas-getto-stangs-1940",
+        "lodz-getto-stangs-1940",
+        "babyn-jar-1941",
+        "chelmno-massmordet-borjar",
+        "gettot-i-theresienstadt",
+        "le-chambon-sur-lignon-raddar-1941",
+        "wannseekonferensen-1942",
+        "belzec-forintelselagret",
+        "sobibor-forintelselagret-och-upproret-1943",
+        "treblinka-forintelselagret",
+        "birkenau-massmordet-borjar-1942",
+        "deportationerna-fran-warszawas-getto-1942",
+        "deportationerna-fran-slovakien-1942",
+        "razzian-vid-vel-dhiv",
+        "rumbulamassakern",
+        "massakern-i-paneriai",
+        "lagret-i-lety",
+        "deportationerna-fran-saloniki-1943",
+        "upproret-i-warszawas-getto",
+        "raddningen-av-de-danska-judarna",
+        "wallenberg-i-budapest-1944",
+        "forintelsen-i-ungern",
+        "dodsmarscherna-1944-1945",
+        "romernas-familjelager-birkenau-1944",
+        "vita-bussarna-1945",
+        "auschwitz-befrias",
+        "nurnbergrattegangen-1945",
+        "folkmordskonventionen-1948",
+        "eichmannrattegangen-1961",
+        "frankfurter-auschwitzrattegangen-1963"
+      ],
+      "sources": [],
+      "review": "source-checked"
     }
   ]
 }

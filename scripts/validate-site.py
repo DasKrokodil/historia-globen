@@ -39,6 +39,7 @@ import sys
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlsplit
 
 DIST = Path(sys.argv[1] if len(sys.argv) > 1 else 'dist').resolve()
 ROOT = Path(__file__).resolve().parent.parent
@@ -134,11 +135,155 @@ def schema_errors(value, schema, path='$', root=None):
         for name, child in schema.get('properties', {}).items():
             if name in value:
                 found += schema_errors(value[name], child, f'{path}.{name}', root)
-    elif isinstance(value, list) and len(value) < schema.get('minItems', 0):
-        found.append(f"{path}: ska ha minst {schema['minItems']} post{'er' if schema['minItems'] > 1 else ''}")
+    if isinstance(value, list):
+        if len(value) < schema.get('minItems', 0):
+            found.append(f"{path}: ska ha minst {schema['minItems']} post{'er' if schema['minItems'] > 1 else ''}")
+        if 'maxItems' in schema and len(value) > schema['maxItems']:
+            found.append(f"{path}: ska ha högst {schema['maxItems']} {'post' if schema['maxItems'] == 1 else 'poster'}")
     if isinstance(value, list) and 'items' in schema:
         for i, item in enumerate(value):
             found += schema_errors(item, schema['items'], f'{path}[{i}]', root)
+    return found
+
+
+def watch_problems(event_id, watch, channel_ids):
+    if not isinstance(watch, list):
+        return []
+    found = []
+    swedish = [
+        index for index, video in enumerate(watch)
+        if isinstance(video, dict) and isinstance(video.get('lang'), str)
+        and video['lang'].split('-')[0].lower() == 'sv'
+    ]
+    if swedish and swedish[0] != 0:
+        found.append(f"data/events.json ({event_id}): svenska watch-videon ska ligga först")
+    for index, video in enumerate(watch):
+        if not isinstance(video, dict):
+            continue
+        where = f"data/events.json ({event_id}, watch[{index}])"
+        channel = video.get('channel')
+        if isinstance(channel, str) and channel not in channel_ids:
+            found.append(f"{where}: kanal-id {channel!r} finns inte i data/watch-kanaler.json")
+        url = video.get('url')
+        if isinstance(url, str):
+            try:
+                parts = urlsplit(url)
+            except ValueError:
+                found.append(f'{where}: url ska vara en HTTPS-länk med värdnamn och utan inloggningsuppgifter')
+            else:
+                if parts.scheme != 'https' or not parts.hostname or parts.username is not None \
+                        or parts.password is not None:
+                    found.append(f'{where}: url ska vara en HTTPS-länk med värdnamn och utan inloggningsuppgifter')
+        checked = video.get('checked')
+        if isinstance(checked, str):
+            try:
+                date.fromisoformat(checked)
+            except ValueError:
+                found.append(f'{where}: checked ska vara ett giltigt datum')
+    return found
+
+
+def perspective_problems(event, src_ids):
+    """Perspektiv (#558, #2609): bara på krig, varje källa finns, och start ligger inte efter end."""
+    perspectives = event.get('perspectives')
+    if not isinstance(perspectives, list):
+        return []
+    found = []
+    eid = event.get('id', '?')
+    if event.get('kind') != 'war':
+        found.append(f"data/events.json ({eid}): perspectives finns bara på krig (kind war)")
+    for index, p in enumerate(perspectives):
+        if not isinstance(p, dict):
+            continue  # JSON Schema ger ett tydligare formfel.
+        where = f"data/events.json ({eid}, perspectives[{index}])"
+        for s in p.get('sources') or []:
+            if isinstance(s, str) and s not in src_ids:
+                found.append(f"{where}: källan {s} finns inte i sources.json")
+        start, end = p.get('start'), p.get('end')
+        if isinstance(start, int) and isinstance(end, int) and start > end:
+            found.append(f"{where}: start ({start}) ligger efter end ({end})")
+    return found
+
+
+QUOTE_SHORT_MAX = 300  # tecken i original.text för rights short-quote (citaträtten, #566)
+
+
+def citat_problems(doc, src_ids, event_ids):
+    """Dagens citat (#566, #2616): det som den lilla schemakontrollen inte kan uttrycka."""
+    found = []
+    seen = set()
+    for index, q in enumerate((doc or {}).get('citat') or []):
+        if not isinstance(q, dict):
+            continue  # JSON Schema ger ett tydligare formfel.
+        qid = q.get('id', f'[{index}]')
+        where = f'data/citat.json ({qid})'
+        if qid in seen:
+            found.append(f'{where}: id finns flera gånger')
+        seen.add(qid)
+        if 'person' not in q and 'work' not in q:
+            found.append(f'{where}: person eller work (verk) krävs')
+        for s in q.get('sources') or []:
+            sid = s.get('id') if isinstance(s, dict) else None
+            if isinstance(sid, str) and sid not in src_ids:
+                found.append(f'{where}: källan {sid} finns inte i sources.json')
+        event = q.get('event')
+        if isinstance(event, str) and event not in event_ids:
+            found.append(f'{where}: händelsen {event} finns inte i events.json')
+        original = q.get('original') if isinstance(q.get('original'), dict) else {}
+        text = original.get('text')
+        if q.get('rights') == 'short-quote' and isinstance(text, str) and len(text) > QUOTE_SHORT_MAX:
+            found.append(f'{where}: ett kort citat (short-quote) får vara högst {QUOTE_SHORT_MAX} tecken, är {len(text)}')
+        lang = original.get('lang')
+        translation = q.get('translation')
+        if isinstance(lang, str) and isinstance(translation, dict) and lang.split('-')[0] in translation:
+            found.append(f'{where}: translation har originalets språk ({lang}); originalet visas i stället')
+        attributed = q.get('attributed')
+        if isinstance(attributed, dict) and q.get('review') == 'two-sources':
+            found.append(f'{where}: ett tillskrivet citat kan inte ha two-sources')
+    return found
+
+
+# Stat utan känd gräns (#2930, capitalPoint): fält som hör till en stat med gräns, ett försvunnet land eller ett område
+CAPITAL_POINT_FORBIDDEN = ('file', 'vanished', 'areaKind', 'symbol', 'flags', 'capitals', 'modernState', 'polityFacts',
+                           'lineage', 'labelAt', 'uncertainBorder', 'homeland', 'influence')
+
+
+def capital_point_problems(g):
+    """Det som schemat inte kan uttrycka för en grupp med capitalPoint (#2930), som text. Tom lista när gruppen är rätt."""
+    cp = g.get('capitalPoint')
+    if cp is None:
+        return []
+    where = f"data/empires/index.json ({g.get('id')})"
+    if not isinstance(cp, dict):
+        return [f'{where}: capitalPoint ska vara ett objekt']
+    found = [f'{where}: en stat utan känd gräns (capitalPoint) får inte ha {f} (#2930)' for f in CAPITAL_POINT_FORBIDDEN if f in g]
+    if g.get('polities'):
+        found.append(f'{where}: en stat utan känd gräns (capitalPoint) har ingen gräns, så polities ska vara tom (#2930)')
+    if not g.get('facts'):
+        found.append(f'{where}: en stat utan känd gräns (capitalPoint) måste ha en faktaruta (facts), förslaget 4a (#2930)')
+    founded, dissolved = cp.get('founded'), cp.get('dissolved')
+    if isinstance(founded, int) and isinstance(dissolved, int):
+        if founded > dissolved:
+            found.append(f'{where}: capitalPoint.founded ({founded}) är efter dissolved ({dissolved})')
+        if g.get('from') != founded or g.get('to') != dissolved:
+            found.append(f"{where}: from/to ({g.get('from')}–{g.get('to')}) ska vara capitalPoint.founded/dissolved ({founded}–{dissolved})")
+    # Precisionen och edtf hör ihop (förslaget 4d): grövre än år (århundrade 7, årtionde 8) skrivs med X i edtf ("12XX/13XX"),
+    # år eller finare utan X; precision utan edtf går inte att visa öppet
+    precision, edtf = cp.get('precision'), cp.get('edtf')
+    if isinstance(precision, int):
+        if not isinstance(edtf, str):
+            found.append(f'{where}: capitalPoint.precision kräver edtf (osäkerheten ska synas)')
+        elif precision <= 8 and 'X' not in edtf:
+            found.append(f'{where}: capitalPoint.precision {precision} (grövre än år) kräver X i edtf, till exempel "12XX/13XX"')
+        elif precision >= 9 and 'X' in edtf:
+            found.append(f'{where}: capitalPoint.edtf {edtf!r} har X men precision {precision} är år eller finare')
+    # Huvudstaden visas på alla språk: engelskan är reserven efter valt språk (CLAUDE.md, Datamodell)
+    if isinstance(cp.get('capital'), dict) and isinstance(cp['capital'].get('name'), dict) and not cp['capital']['name'].get('en'):
+        found.append(f'{where}: capitalPoint.capital.name saknar en')
+    coords = (cp.get('point') or {}).get('coordinates')
+    if isinstance(coords, list) and len(coords) == 2 and all(isinstance(c, (int, float)) for c in coords):
+        if not (-180 <= coords[0] <= 180 and -90 <= coords[1] <= 90):
+            found.append(f'{where}: capitalPoint.point ska vara [longitud, latitud], är {coords}')
     return found
 
 
@@ -221,7 +366,7 @@ for f in sorted(set(graph) - seen):
     err(f'{f} importeras inte från js/main.js (onödig fil i dist/, eller saknas importen?)')
 
 # 6. Datafiler som laddas med getJSON('…'). Valfria filer (sidan klarar sig utan dem) får saknas: data/rymd.json (#1527)
-OPTIONAL_DATA = {'data/rymd.json'}
+OPTIONAL_DATA = {'data/rymd.json', 'data/moments.json'}
 for p in sorted(DIST.rglob('*.js')):
     for path in re.findall(r'''getJSON\(\s*['"]([^'"]+)['"]''', p.read_text(encoding='utf-8')):
         if path in OPTIONAL_DATA and not (DIST / path).exists():
@@ -233,11 +378,15 @@ empires = load('data/empires/index.json') if (DIST / 'data/empires/index.json').
 group_ids = {g.get('id') for g in (empires or {}).get('groups', [])}
 for g in (empires or {}).get('groups', []):
     v = g.get('vanished') or {}
-    # Ett försvunnet land utan gräns i Cliopatria har ingen fil, bara en punkt (#72)
-    if 'file' in g or not v.get('point'):
+    # Ett försvunnet land utan gräns i Cliopatria har ingen fil, bara en punkt (#72), och en stat utan känd gräns bara en
+    # romb på huvudstaden (#2930, capitalPoint)
+    if 'file' in g or not (v.get('point') or 'capitalPoint' in g):
         exists(g.get('file', ''), f"data/empires/index.json ({g.get('id')})")
+    for problem in capital_point_problems(g):
+        err(problem)
     # Föregångare och efterträdare som är riken pekar på en grupp som finns (#72)
-    for x in v.get('predecessors', []) + v.get('successors', []):
+    ln = g.get('lineage') or {}  # släktband för ett rike som finns kvar (#1116)
+    for x in v.get('predecessors', []) + v.get('successors', []) + ln.get('predecessors', []) + ln.get('successors', []):
         if x.get('group') and x['group'] not in group_ids:
             err(f"data/empires/index.json ({g.get('id')}): gruppen {x['group']} finns inte")
     # Område som inte är en stat (#1300, areaKind): faktarutan är obligatorisk, och inget som hör till en stat
@@ -251,6 +400,7 @@ for g in (empires or {}).get('groups', []):
         if any((pf or {}).get('symbol') for pf in (g.get('polityFacts') or {}).values()):
             err(f'{where}: ett område med areaKind får inte ha symbol i polityFacts (punkt 5)')
 area_groups = {g.get('id') for g in (empires or {}).get('groups', []) if g.get('areaKind')}
+capital_point_groups = {g.get('id') for g in (empires or {}).get('groups', []) if 'capitalPoint' in g}  # #2930
 
 # Vägar och resor (#38): filerna i index.json finns och går att läsa (JSON-syntaxen kontrolleras i steg 3)
 routes = []
@@ -268,6 +418,10 @@ for f in (routes_index or {}).get('files', []):
             routes += [(path, r) for r in doc['routes']]
 
 events = load('data/events.json') or {'events': []}
+watch_channels = load('data/watch-kanaler.json')
+watch_channel_list = watch_channels.get('channels') if isinstance(watch_channels, dict) else None
+watch_channel_ids = {channel for channel in watch_channel_list if isinstance(channel, str)} \
+    if isinstance(watch_channel_list, list) else set()
 icons = {}
 for e in events['events']:
     if e.get('image', {}).get('file'):
@@ -312,6 +466,8 @@ for row, part in image_slices:
     exists(str(part.get('file', '')), f"data/bildlager.json ({part.get('id')}, file)")
     if part.get('mask'):  # masken för spridningslagret (#1565)
         exists(str(part['mask']), f"data/bildlager.json ({part.get('id')}, mask)")
+    if isinstance(part.get('small'), dict):  # mindre bild för smal skärm (#2694)
+        exists(str(part['small'].get('file', '')), f"data/bildlager.json ({part.get('id')}, small.file)")
 
 # 8. Källor och fun facts
 sources = load('data/sources.json') or {'sources': []}
@@ -327,6 +483,10 @@ for e in events['events']:
     # ligger i, och markören visar bara var området finns. Då är platsen ungefärlig; att punkten ligger i en plats kontrolleras under 8f
     if e.get('scope') == 'wide' and e.get('locationPrecision') not in ('region', 'country'):
         err(f"data/events.json ({e['id']}): scope \"wide\" kräver locationPrecision region eller country (markören visar bara var området finns)")
+    for problem in watch_problems(e['id'], e.get('watch'), watch_channel_ids):
+        err(problem)
+    for problem in perspective_problems(e, src_ids):
+        err(problem)
     for s in e.get('sources', []) + (e.get('story') or {}).get('sources', []):
         if s not in src_ids:
             err(f"data/events.json ({e['id']}): källan {s} finns inte i sources.json")
@@ -415,6 +575,20 @@ if space:
             err(f'data/rymd.json ({iid}): coord ska vara [längd, bredd] inom −180–180 och −90–90, är {c!r}')
         if item.get('review') == 'two-sources' and len(set(item.get('coordSources', []))) < 2:
             err(f'data/rymd.json ({iid}): two-sources kräver minst två källor i coordSources')
+# Ögonblick (#2605): varje händelse finns i events.json och har en punkt, och en händelse har högst ett ögonblick. Schemat prövas i 8b.
+moments = load('data/moments.json') if (DIST / 'data/moments.json').is_file() else None  # valfri: utan filen finns ingen knapp Spela ögonblick
+if moments:
+    seen_moments = set()
+    events_by_id = {e.get('id'): e for e in events['events']}
+    for m in moments.get('moments', []):
+        mid = m.get('event')
+        if mid in seen_moments:
+            err(f'data/moments.json: händelsen {mid} har flera ögonblick')
+        seen_moments.add(mid)
+        if mid not in ev_ids:
+            err(f'data/moments.json: händelsen {mid} finns inte i events.json')
+        elif not isinstance((events_by_id.get(mid) or {}).get('location', {}).get('coordinates'), list):
+            err(f'data/moments.json: händelsen {mid} saknar punkt (location) att rita ögonblicket på')
 funfacts = load('data/funfacts.json') or {'funfacts': []}
 for f in funfacts['funfacts']:
     for i in f.get('events', []):
@@ -473,7 +647,10 @@ for tid in (tours_index or {}).get('tours', []):
 # Rikenas faktarutor och försvunna länders årtal och efterträdare (#170, #72): källor och händelser finns
 for g in (empires or {}).get('groups', []):
     fa, v = g.get('facts') or {}, g.get('vanished') or {}
+    v = {**v, 'sources': v.get('sources', []) + (g.get('lineage') or {}).get('sources', [])}  # släktband (#1116)
     caps = [s for c in g.get('capitals', []) for s in c.get('sources', [])]  # huvudstäder (#474)
+    if isinstance(g.get('capitalPoint'), dict):
+        caps += g['capitalPoint'].get('sources', [])  # stat utan känd gräns (#2930)
     for s in fa.get('sources', []) + [s for m in fa.get('milestones', []) for s in m.get('sources', [])] + v.get('sources', []) + caps:
         if s not in src_ids:
             err(f"data/empires/index.json ({g.get('id')}): källan {s} finns inte i sources.json")
@@ -483,22 +660,36 @@ for g in (empires or {}).get('groups', []):
 
 # 8b. JSON Schema (#391): schemana ligger utanför dist/ och används bara vid bygg och kontroll.
 validate_schema_file('data/events.json', events, 'event.schema.json')
+validate_schema_file('data/watch-kanaler.json', watch_channels, 'watch-channels.schema.json')
 validate_schema_file('data/sources.json', sources, 'source.schema.json')
 validate_schema_file('data/empires/index.json', empires or {}, 'empire-index.schema.json')
 validate_schema_file('data/routes/index.json', routes_index or {}, 'routes-index.schema.json')
 for path, route in routes:
     validate_schema_file(path, {'routes': [route]}, 'route.schema.json')
 validate_schema_file('data/funfacts.json', funfacts, 'funfact.schema.json')
+validate_schema_file('data/nytt.json', load('data/nytt.json'), 'nytt.schema.json')
 if space:
     validate_schema_file('data/rymd.json', space, 'rymd.schema.json')  # rymden (#1527)
+if moments:
+    validate_schema_file('data/moments.json', moments, 'moments.schema.json')  # ögonblick (#2605)
+# Dagens citat (#566, #2616): data/citat.json finns inte än. Den läses ur repot (inte dist/) tills rutan byggs i #2617.
+if (ROOT / 'data/citat.json').is_file():
+    try:
+        quotes = json.loads((ROOT / 'data/citat.json').read_text(encoding='utf-8'))
+    except ValueError as e:
+        err(f'data/citat.json: går inte att läsa ({e})')
+    else:
+        validate_schema_file('data/citat.json', quotes, 'citat.schema.json')
+        for problem in citat_problems(quotes, src_ids, ev_ids):
+            err(problem)
 validate_schema_file('data/turer/index.json', tours_index or {}, 'tours-index.schema.json')
 for path, tour in tours:
     validate_schema_file(path, tour, 'tour.schema.json')
 
 # 8b2. Bildlager (#54, formatet @2 i #1325): schemat och det som den lilla schemakontrollen inte kan uttrycka.
-IMAGE_ROW_KEYS = {'id', 'kind', 'aliases', 'group', 'name', 'note', 'label', 'keys', 'slices'}
-IMAGE_SLICE_KEYS = {'id', 'title', 'format', 'file', 'mask', 'width', 'height', 'from', 'to', 'bounds', 'opacity',
-                    'caveat', 'sources', 'review', 'license'}
+IMAGE_ROW_KEYS = {'id', 'kind', 'aliases', 'group', 'name', 'note', 'label', 'keys', 'opacityControl', 'slices'}
+IMAGE_SLICE_KEYS = {'id', 'title', 'format', 'file', 'mask', 'width', 'height', 'small', 'from', 'to', 'fixed', 'bounds',
+                    'opacity', 'caveat', 'credit', 'sources', 'review', 'license'}
 IMAGE_MAX_PIXELS = 4096 * 2048  # en avkodad bild på 4096 × 2048 tar cirka 32 MB i minnet
 
 
@@ -519,8 +710,22 @@ def image_layer_problems(doc, reserved, groups):
             names[name] = rid
         if groups and row.get('group') is not None and row['group'] not in groups:
             found.append(f"({rid}): gruppen {row['group']!r} finns inte i data/vyer.json")
-        if row.get('kind') == 'grund' and 'label' not in row:
+        ground = row.get('kind') == 'grund'
+        if ground and 'label' not in row:
             found.append(f'({rid}): kind "grund" kräver label (en växlande grundkarta är alltid märkt)')
+        if ground and row.get('opacityControl'):
+            found.append(f'({rid}): opacityControl gäller bara kind "lager" (reglaget står i Lager, #2694)')
+        parts = [x for x in row['slices'] if isinstance(x, dict)] if isinstance(row.get('slices'), list) else []
+        # Fast tidsskiva (#2694): bilden visas vid alla år, så den ska vara radens enda skiva och sakna slutår
+        for part in parts:
+            if part.get('fixed') is True:
+                fid = part.get('id', '?')
+                if len(parts) > 1:
+                    found.append(f'({fid}): en fast skiva (fixed) ska vara radens enda skiva')
+                if 'to' in part:
+                    found.append(f'({fid}): en fast skiva (fixed) har bara kartans år i from, inte to')
+                if ground:
+                    found.append(f'({fid}): fixed gäller bara kind "lager"')
         spans = []
         for part in row.get('slices', []) if isinstance(row.get('slices'), list) else []:
             if not isinstance(part, dict):
@@ -540,6 +745,14 @@ def image_layer_problems(doc, reserved, groups):
                     found.append(f'({sid}): format "raster" kräver width och height')
                 elif w * h > IMAGE_MAX_PIXELS:
                     found.append(f'({sid}): bilden är {w} × {h}, mer än {IMAGE_MAX_PIXELS} bildpunkter')
+                small = part.get('small')
+                if isinstance(small, dict) and isinstance(w, int) and isinstance(h, int):
+                    sw, sh = small.get('width'), small.get('height')
+                    if isinstance(sw, int) and isinstance(sh, int) and (sw >= w or sh >= h):
+                        found.append(f'({sid}): small ({sw} × {sh}) ska vara mindre än bilden ({w} × {h})')
+                # Kartbotten för platsens karta (#2702): bara regionala skivor läses; en världsbild räcker inte i landskapsskala
+                if ground and 'bounds' not in part:
+                    found.append(f'({sid}): en rasterskiva med kind "grund" kräver bounds (platsens karta läser bara regionala skivor, #2702)')
             elif fmt == 'vektor':
                 if not file.endswith('.json'):
                     found.append(f'({sid}): format "vektor" ska peka på en JSON-fil, inte {file}')
@@ -555,12 +768,27 @@ def image_layer_problems(doc, reserved, groups):
             if isinstance(start, int):
                 if isinstance(end, int) and end < start:
                     found.append(f'({sid}): to ({end}) är före from ({start})')
-                spans.append((start, end if isinstance(end, int) else float('inf'), sid))
-        spans.sort()
-        for (_, end, a), (start, _, b) in zip(spans, spans[1:]):
-            if start <= end:
-                found.append(f'({rid}): skivorna {a} och {b} överlappar i tid')
+                box = b if isinstance(b, list) and len(b) == 4 and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in b) else None
+                spans.append((start, end if isinstance(end, int) else float('inf'), sid, box))
+        spans.sort(key=lambda s: (s[0], s[1], s[2]))
+        if ground:
+            # Kartbottnar (#2702): skivor för olika platser får gälla samma tid; bara skivor vars rutor möts får inte överlappa i tid
+            for i, (s1, e1, a, box_a) in enumerate(spans):
+                for s2, e2, b, box_b in spans[i + 1:]:
+                    if s2 <= e1 and s1 <= e2 and boxes_meet(box_a, box_b):
+                        found.append(f'({rid}): skivorna {a} och {b} överlappar i tid och på kartan')
+        else:
+            for (_, end, a, _), (start, _, b, _) in zip(spans, spans[1:]):
+                if start <= end:
+                    found.append(f'({rid}): skivorna {a} och {b} överlappar i tid')
     return found
+
+
+def boxes_meet(a, b):
+    """Möts två rutor [väst, syd, öst, nord]? En skiva utan ruta täcker hela jorden."""
+    if a is None or b is None:
+        return True
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
 
 if image_layers is not None:
@@ -702,7 +930,7 @@ def region_of(lat, lon):
                 edge = x + (lat - a) / (b - a) * (y - x)
                 break
         return lon >= edge
-    if lat > 50 and (lon < -168 or lon > 160): return 'Asien'
+    if (lat > 50 and lon > 160) or (lat >= 64 and lon < -168): return 'Asien'  # som js/model.js (#2898)
     if lon < -125 and lat < 35: return 'Oceanien'
     if lon < -105 and lat < -10: return 'Oceanien'
     if -32 <= lon < -20:  # Azorerna och Kap Verde (#1334)
@@ -1069,6 +1297,8 @@ for e in events['events']:
             err(f"data/events.json ({e['id']}): riket {g} finns inte i data/empires/index.json")
         elif g in area_groups:
             err(f"data/events.json ({e['id']}): {g} är ett område som inte är en stat (areaKind, #1300), och ett krig får inte peka på det")
+        elif g in capital_point_groups:
+            err(f"data/events.json ({e['id']}): {g} är en stat utan känd gräns (capitalPoint, #2930), och krig kopplas inte till dem i piloten")
 
 # 10. Byggda händelsefiler och uppdelade filer (#337, #394): samma innehåll som tools/dela_data.py skriver
 # ur redigeringsfilerna i repot (data/handelser/ publiceras inte, så de läses från ROOT, inte från dist/)

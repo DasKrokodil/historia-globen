@@ -9,7 +9,9 @@
 //   group       gruppen i Lager (#357), ett id ur groups i data/vyer.json: people, power, movement, perspective
 //               eller settings. Gruppernas namn och ordning och de förinställda vyerna står i data/vyer.json
 //   menu        { on, note, aria, sub: { id, label } }: raden i Lager, on = standardläget, note = förklaringen
-//               efter namnet, aria = egen aria-label, sub = en tom undermeny under raden (religionerna)
+//               efter namnet, aria = egen aria-label, sub = en tom undermeny under raden (religionerna),
+//               opacity = { value, label, aria, valueText(v), set(v) }: ett reglage för genomskinlighet (0–100 %) under raden,
+//               synligt bara när lagret är på (bildlager med opacityControl, #2694)
 //   layer       lagret självt (klassen i layers/), för det main.js gör med det utöver ritningen (klick, fokus)
 //   enabled(s)  om lagret syns i tillståndet s; registret sätter layer.enabled och s.on[id]
 //   apply(s)    körs när valen ändras (Lager, fokus, Lugn rörelse), efter att alla lager fått enabled
@@ -20,6 +22,10 @@
 //               4096 × 2048, och ett lager som räknar sina mått i bildpunkter (linjer, sken, namn: W / 2048) skulle bli
 //               grovt; bara lager som räknar i skärmpixlar anmäler sig. drawOverlay får då ett fjärde argument,
 //               view = { region: true, unit }, där unit är bildpunkter per skärmpixel
+//               I Platt kartas skarpa karta vid inzoomning (#2572) ritas alla lager, med view = { sharp: true, unit }; ett lager som
+//               inte bryr sig om view ritas som på 4096-bilden, bara i högre upplösning
+//   ground      sant för en kartbotten i platsens karta (kind "grund" i data/bildlager.json, #2702); controllers/ground.js ger den
+//               platsens ruta när platsens karta öppnas och null när den stängs
 //   fade        { name, own(focus) }: lagret dämpas i fokusläget när det inte hör till det man följer (#235)
 //   legend(s)   del av teckenförklaringen, till exempel { items } eller { war }; delarna slås ihop
 //   markers(s)  uppdaterar lagrets 3D-markörer när det är känt vilka lager som är dämpade
@@ -37,6 +43,7 @@ import { outsideCoverage } from '../layer-coverage.js';
 
 /** Ritordningen nedifrån och upp. Luckorna gör att ett nytt lager kan läggas in mellan två andra. */
 export const Z = {
+  ground: -10,    // kartbotten i platsens karta (kind "grund" i data/bildlager.json, #2702): direkt på grundkartan, under alla lager
   paper: 0,       // upptäcktsvyns papperskarta (#101)
   images: 5,      // tidsstyrda rasterbilder, till exempel nattljus (#54)
   areas: 10,      // riken
@@ -48,10 +55,34 @@ export const Z = {
   routes: 50,     // vägar och resor (#38)
   wars: 60,       // krigsområden (#27)
   events: 70,     // händelsernas sken
+  moments: 80,    // ögonblick: ringen som spelas vid en händelse och den stilla markeringen efteråt (#2605)
 };
 
 /** Hur starkt ett dämpat lager ritas (#235): religionernas fyllning blir då cirka 18 procent, rikenas cirka 11. */
 export const FADE = 0.35;
+
+/**
+ * Reglaget för genomskinlighet under en rad i Lager (#2694): ett vanligt range-reglage (piltangenterna ändrar 5 %, Page Up och
+ * Page Down mer, Home och End till ändarna), med en synlig etikett, ett namn som säger vilket lager det gäller och värdet i text
+ * (aria-valuetext). Det ligger utanför radens <label>, så att ett klick på reglaget inte slår av lagret.
+ */
+function opacityRow(id, o) {
+  const row = document.createElement('div');
+  row.className = 'layer-opacity'; row.dataset.opacityFor = id; row.hidden = true;
+  const label = document.createElement('label');
+  const input = document.createElement('input');
+  input.type = 'range'; input.id = `layer-opacity-${id}`; input.min = '0'; input.max = '100'; input.step = '5';
+  input.value = String(o.value);
+  label.htmlFor = input.id; label.className = 'layer-opacity-label'; label.textContent = o.label;
+  if (o.aria) input.setAttribute('aria-label', o.aria);
+  const out = document.createElement('output');
+  out.className = 'layer-opacity-value'; out.htmlFor = input.id; out.setAttribute('aria-hidden', 'true');
+  const show = () => { const text = o.valueText(Number(input.value)); out.textContent = text; input.setAttribute('aria-valuetext', text); };
+  input.addEventListener('input', () => { show(); o.set(Number(input.value)); });
+  show();
+  row.append(label, input, out);
+  return row;
+}
 
 export class LayerRegistry {
   constructor() {
@@ -122,6 +153,7 @@ export class LayerRegistry {
         sub.hidden = true;
         put(e, sub);
       }
+      if (e.menu.opacity) put(e, (e.menu.opacity.row = opacityRow(e.id, e.menu.opacity)));
     }
   }
 
@@ -138,6 +170,7 @@ export class LayerRegistry {
       const on = !!e.enabled(state);
       state.on[e.id] = on;
       if (e.layer && 'enabled' in e.layer) e.layer.enabled = on;
+      if (e.menu?.opacity?.row) e.menu.opacity.row.hidden = !on; // reglaget syns bara när lagret är på (#2694)
     }
     for (const e of this.entries) e.apply?.(state);
   }

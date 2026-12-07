@@ -23,12 +23,18 @@ Regeln (Rikards beslut 2026-11-03 på #556, se [beslut/2026-11-03-omstridda-gran
 | 8. Kosovo | Diplomatiska förbindelser sedan självständighetsförklaringen 2008, ambassad i Pristina | Egen stat 2000–2024 | `kosovo`, `serbien` | **Gjort 2026-11-06:** egen stat från 2008, utan stat 2000–2007, med not |
 | 9. Västsahara | Stöder FN-processen och Marockos autonomiplan som grund för förhandlingar; ingen uttalad hållning om vem området tillhör | Tomt (ingen stat) | inget ännu | Stämmer, bara en not |
 | 10. Taiwan | Inga diplomatiska förbindelser, handelskontor i Taipei, regeringen använder namnet Taiwan; ingen uttalad hållning om statusen hittad | Republiken Kina, egen stat | inget ännu | **Gjort 2026-11-06:** Cliopatrias gräns med not |
-| 11. Kashmir | Ingen uttalad hållning hittad; UD skriver "indiska unionsterritoriet Jammu och Kashmir" och "den Pakistan-kontrollerade delen av Kashmir" | Delat mellan Indien, Pakistan och Kina | `indien`, `pakistan` | **Gjort 2026-11-06:** Cliopatrias linjer med not |
+| 11. Kashmir | Ingen uttalad hållning hittad; UD skriver "indiska unionsterritoriet Jammu och Kashmir" och "den Pakistan-kontrollerade delen av Kashmir" | Delat mellan Indien, Pakistan och Kina | `indien`, `pakistan`, `kashmirsultanatet` | **Gjort 2026-11-06:** Cliopatrias linjer med not |
 | 12. Nagorno-Karabach | Azerbajdzjan återupprättade sin kontroll hösten 2023; den armeniska befolkningen flydde | Armenien, även 2024 | inget ännu | Omstritt till 2022, Azerbajdzjan från 2023 (svar 7) |
 | 13. Somaliland | Ingen text om Somaliland på UD:s sida om Somalia | Somalia | inget ännu | Stämmer, inget att ändra |
 | 14. Östtimor | Indonesiens ockupation 1975 erkändes aldrig av Sverige; självständigt 2002 | Indonesien 1976–2005, egen stat från 2006 | `indonesien`, `osttimor` | **Gjort 2026-11-06:** utan stat 1976–2001, Östtimor från 2002, med not |
 | 15. Södra Kurilerna (Kunashir, Iturup, Shikotan, Habomai) | Ingen uttalad hållning hittad på de sidor som öppnats (2026-11-28) | Inte kontrollerat | inget ännu (`japan`, landskort) | Japans kontur ur Natural Earth utan öarna, med not (#1267) |
 | 16. Dokdo/Takeshima | Ingen uttalad hållning hittad på de sidor som öppnats (2026-11-28) | Inte kontrollerat | inget ännu (`japan`, landskort) | Japans kontur ur Natural Earth utan klipporna, med not (#1267) |
+| 17. Halaib-triangeln och Bir Tawil (Egypten, Sudan) | Ingen uttalad hållning hittad: UD:s sida på regeringen.se gick inte att öppna (403) 2026-11-29 | Inte kontrollerat | inget ännu (`egypten`, landskort) | Egyptens kontur ur Natural Earth (Halaib hos Egypten, Bir Tawil hos Sudan), med öppen not; **fråga till DasKrokodil** (#2524) |
+| 18. Urfolksnationernas områden och stammars suveränitet (USA) | Inte undersökt: UD:s landsida gick inte att öppna | Inte kontrollerat | inget ännu (`usa`, landskort) | USA:s kontur ur Natural Earth visar delstaternas gräns, inte urfolksområden; noten i kortet säger det öppet; **beslut 2026-12-02 (#2544): urfolksområden ritas inte** (TIGER/Line visar bara nuvarande, statistiska gränser, och ingen källa med förenlig licens finns för historiska områden), se [beslutet](beslut/2026-12-02-version-9-efter-kallsokningen.md) |
+
+### Landskortet för Serbien – Donausträckan mot Kroatien
+
+DasKrokodil beslutade 2026-11-29 att kartan följer Cliopatrias linje längs Donau mellan den ungerska gränsen och Ilok. Kartnoten förklarar att gränsen är omstridd. Platskortets övriga kontur kommer från Natural Earth. Fall 8 ovan gäller Kosovo. [Beslutet i #1836](https://github.com/DasKrokodil/historia-globen/issues/1836#issuecomment-7251760297) · [Vukosav och Matijević om sträckans utbredning](https://hrcak.srce.hr/file/362479) · [Cliopatria v0.2.1](https://zenodo.org/records/23128623). Källorna kontrollerades 2026-11-29.
 
 ## Fallen ett och ett
 
@@ -129,6 +135,9 @@ Regeln (Rikards beslut 2026-11-03 på #556, se [beslut/2026-11-03-omstridda-gran
 - **Cliopatria:** Srinagar hör till Indien, Muzaffarabad och Gilgit till Pakistan, och Aksai Chin till Kina (2013–2024).
 - **Gjort (2026-11-06):** Cliopatrias linjer behålls. Rutan Om kartan för Indien och Pakistan säger att gränsen är omstridd, att kartan visar vem som kontrollerar områdena och inte vem de tillhör, och att Sverige inte har någon uttalad hållning som vi hittat. UD:s två reseavrådan står som källor.
 
+- **Landskortet för Indien (#2527, 2026-12-02):** DasKrokodil sa ja 2026-11-30 till att ingen sida väljs. Kortets kontur är Natural Earth admin 0 (1:50m) som den är. Punktprov mot den inlästa konturen visar att Srinagar och Leh (Jammu och Kashmir, Ladakh) och Tawang och Itanagar (Arunachal Pradesh) ligger innanför, medan Muzaffarabad och Gilgit (den Pakistan-förvaltade delen av Kashmir), Aksai Chin och Siachen-glaciären ligger utanför (Siachen ritas som eget område i kartdatan). Noten i `introNotes` använder formuleringen från Japan ("kortet visar den linje kartdatan visar, alltså vem som kontrollerar områdena och inte vem de tillhör") och säger vad som ingår och inte ingår. Gränsen mot Kina (Aksai Chin, som Kina förvaltar och Indien gör anspråk på, och Arunachal Pradesh söder om McMahonlinjen, som Indien förvaltar) nämns i samma not; källan är [Sino-Indian border dispute, Wikipedia](https://en.wikipedia.org/wiki/Sino-Indian_border_dispute) (sekundärkälla, öppnad 2026-12-02), och ingen svensk hållning har hittats. Inga händelser ligger på de omstridda områdena (kontrollerat mot alla händelser i `data/events.json`).
+- **Kashmirsultanatet (#645, medeltidens luckor omgång 4, 2026-12-04):** gruppen `kashmirsultanatet` (Cliopatrias Kashmiri Sultanate 1344–1587) har Cliopatrias gräns som den är, cirka 73–80° Ö och 31,6–36° N. Rutan Om kartan säger att gränsen gäller ett medeltida rike och inget säger om dagens gränser i Kashmir, som är omstridda mellan Indien, Pakistan och Kina. Ingen sida väljs.
+
 ### 12. Nagorno-Karabach
 - **Sveriges hållning:** UD skriver att Azerbajdzjan hösten 2023 genomförde en militär operation i Nagorno-Karabach och återupprättade sin kontroll över området, att regionens armeniska befolkning flydde till Armenien, och att parterna enades om ett utkast till fredsavtal 13 mars 2025.
 - **Källor:** [Azerbajdzjan](https://www.regeringen.se/sveriges-regering/utrikesdepartementet/sveriges-forbindelser-med-omvarlden/europa-och-centralasien/azerbajdzjan/) och [Armenien](https://www.regeringen.se/sveriges-regering/utrikesdepartementet/sveriges-forbindelser-med-omvarlden/europa-och-centralasien/armenien/), regeringen.se, kontrollerade 2026-11-06.
@@ -162,6 +171,19 @@ Regeln (Rikards beslut 2026-11-03 på #556, se [beslut/2026-11-03-omstridda-gran
 - **Vad vi ritar:** ett punktprov mot Japans kontur (2026-11-28) visar att Dokdo/Takeshima (131,87° Ö, 37,24° N) ligger utanför Japan. Konturen för Sydkorea är inte inläst ännu, så var klipporna ligger i den datan är inte kontrollerat.
 - **Förslag:** som fall 15: konturen behålls, en not på Japans kort (och på Sydkoreas när det läggs in), inga händelser på klipporna.
 - **Beslut av DasKrokodil:** som fall 15.
+
+### 19. Tibet och Xinjiang (Kina, #2528, 2026-12-02)
+- **Sveriges hållning:** ingen uttalad hållning om områdenas status hittad. [UD:s sida om Kina](https://www.regeringen.se/sveriges-regering/utrikesdepartementet/sveriges-forbindelser-med-omvarlden/asien-och-oceanien/kina/) (kontrollerad 2026-11-14) är den källa som redan fanns i `data/sources.json` (`ud-kina`); någon ny uttalad hållning har inte sökts fram.
+- **Beslut av DasKrokodil 2026-11-30 (#2528):** Tibet och Xinjiang är med i Kinas kontur (Natural Earth); frågor om självbestämmande och övergrepp finns beskrivna i källorna men avgörs inte på kortet. Händelser om dem tas bara ur källor som anger vem som påstår vad och skrivs "enligt …" där källorna skiljer sig.
+- **Gjort:** noten i `introNotes` säger det. `slaget-vid-chamdo-1950` återger engelska Wikipedia (start 6 eller 7 oktober, öppet i `note`) och avgör inte Tibets status; `xinjiang-fn-rapport-2022` återger FN:s människorättskontors slutsatser och Kinas svar, båda sidor i texten och i `note`. FN-rapporten själv (OHCHR) gick inte att öppna 2026-12-02 (403), så uppgifterna kommer via [Persecution of Uyghurs in China](https://en.wikipedia.org/wiki/Persecution_of_Uyghurs_in_China) (sekundärkälla); en granskare bör öppna rapporten före release.
+
+### 20. Sydkinesiska havet (Kina, #2528, 2026-12-02)
+- **Sveriges hållning:** inte undersökt.
+- **Beslut av DasKrokodil 2026-11-30 (#2528):** inga händelser läggs på de omstridda öarna och reven.
+- **Gjort:** Kinas kontur (Natural Earth 1:50m) innehåller bara Hainan i havet; punktprov visar att Woody Island (Paracelöarna, 112,33 Ö, 16,83 N) och en punkt vid Spratlyöarna ligger utanför. Noten säger det, och ingen händelse ligger där.
+
+### 21. Gränsen mellan Kina och Indien (Aksai Chin, Arunachal Pradesh) och Hongkong, Macao och Taiwan i Kinas kontur (#2528, 2026-12-02)
+- Punktprov mot Kinas kontur: Aksai Chin ligger innanför (Kina förvaltar området, Indien gör anspråk på det), Tawang i Arunachal Pradesh utanför, och Hongkong, Macao och Taipei utanför (de ritas som egna områden i Natural Earth). Noten på kortet säger det öppet och att kortet visar den linje kartdatan visar, alltså vem som kontrollerar områdena och inte vem de tillhör. Källa för gränsfrågan: [Sino-Indian border dispute, Wikipedia](https://en.wikipedia.org/wiki/Sino-Indian_border_dispute) (sekundärkälla). Taiwan har eget kort längre fram (fall 10).
 
 ## Ockupation och inbördeskrig (#1332, beslut 2026-11-13)
 
@@ -413,3 +435,17 @@ Krim rättades först, som Rikard bad om.
 4. ~~Noterna för `indien` och `pakistan` om Kashmir (svar 6).~~ Klart 2026-11-06.
 5. Därefter staterna i omgångar om cirka tio, störst lucka först enligt `tools/tackning_riken.py`; varje land i listan ovan får sin not när det läggs in.
 6. Hållningarna kontrolleras igen vid varje release som rör nutida gränser, och kontrolldatumet uppdateras.
+
+## Olivenza/Olivença vid Spaniens gräns mot Portugal (#1828)
+
+Rikard godkände 2026-11-29 att Spaniens landskort följer Cliopatrias gräns vid Olivenza/Olivença. Både Spanien och Portugal i Cliopatrias senaste kartår (2024) placerar orten på den spanska sidan. Noten på landskortet anger att Spanien förvaltar området och att Portugal inte erkänner spansk suveränitet där. Vid kontrollen 2026-11-29 hittades ingen uttrycklig svensk hållning på regeringen.se. [Portugals parlament, underlaget för petition 579/XIII/4, avsnitt II](https://app.parlamento.pt/webutils/docs/doc.pdf?Inline=true&fich=b5b18d8e-0bc5-4c9a-a687-cee04f9db6a2.pdf&path=6148523063446f764c324679626d56304c334e706447567a4c31684a53556c4d5a5763765130394e4c7a4a44546b56445543394562324e31625756756447397a5547563061574e68627939694e5749784f4751345a533077596d4d314c54526a4f574574595459344e79316a5a5755774e4759355a474932595449756347526d)
+
+För Portugals landskort (#1829) godkände Rikard samma gräns och not som för Spanien. De båda landskorten använder samma gemensamma båge vid Olivenza/Olivença.
+
+### Landskorten för Slovenien och Kroatien
+
+Kartan följer Cliopatrias linje på den gemensamma landgränsen och kartnoten upplyser om tvisten. [Beslut om landgränsen](beslut/2026-11-29-slovenien-kroatien-landgrans.md).
+
+### Kroatiens landskort vid Bosnien och Hercegovina och Montenegro
+
+Mot Bosnien och Hercegovina och vid Prevlaka följer landgränsen Natural Earth. Kartnoten förklarar det provisoriska läget. [Beslut om Kroatiens landgränser](beslut/2026-11-30-kroatiens-landskort.md).

@@ -1,6 +1,6 @@
 # 07. Valideringsplan: från antaganden till observationer (passiv)
 
-**Status:** omarbetad 2026-11-08 efter DasKrokodils besked: projektet **söker inte aktivt upp** lärare, elever eller andra användare och gör inga fältstudier. Input som kommer till oss tas gärna emot och diskuteras. Planen är därför **passiv**: den säger hur vi tar tillvara det som kommer, och innehåller protokoll att använda om ett tillfälle uppstår. Antagandena i [02](02-anvandare-och-intressenter.md), [05](05-ux-oversikt.md) och [06](06-granskningsperspektiv.md) förblir antaganden tills dess.
+**Status:** genomgånget inför v6.7.0 2026-12-06 (inga tester gjorda; V9 och V10 nya). Omarbetad 2026-11-08 efter DasKrokodils besked: projektet **söker inte aktivt upp** lärare, elever eller andra användare och gör inga fältstudier. Input som kommer till oss tas gärna emot och diskuteras. Planen är därför **passiv**: den säger hur vi tar tillvara det som kommer, och innehåller protokoll att använda om ett tillfälle uppstår. Antagandena i [02](02-anvandare-och-intressenter.md), [05](05-ux-oversikt.md) och [06](06-granskningsperspektiv.md) förblir antaganden tills dess.
 
 ## Vad vi har och inte har
 
@@ -21,6 +21,8 @@ Ordningen följer hur mycket det skulle ändra om antagandet är fel.
 | V6 | Skolnät och skoldatorer kan köra sidan (CDN, WebGL, Chromebook, surfplatta) | Om det inte går att starta spelar innehållet ingen roll | Enhetstest hos en lärare eller skolas IT (T5) | M3, M6 |
 | V7 | Urvalet förstås och uppfattas som rimligt | Historiker och intresserade frågar efter det | Fråga i T1; se [08](08-urvalsriktlinje.md) | M2, M4 |
 | V8 | Besökare med skärmläsare eller bara tangentbord kan genomföra huvudflödena | Tillgänglighet är bevisad bara delvis | Riktad attest (T6) | M5 |
+| V9 | Uppläsning av faktarutan hjälper yngre och lässvaga besökare (beslutets motivering, 2026-12-01) och en webbläsarröst räcker i kvalitet och uttal | Prototypen bygger på webbläsarens röst, som varierar mellan enhet och språk | Prova med en lärare eller förälder på riktiga enheter, på svenska och ett språk till (ny 2026-12-06) | M1, M5 |
+| V10 | En besökare förstår att landkortets och platsens kartas gräns är **dagens** gräns och inte den som gällde då | Ordlistan varnar för att dagens gräns läst som en gammal gräns ger fel bild ([13](13-ordlista.md)) | Fråga efter T1 eller T2: "Vad visar linjen?" (ny 2026-12-06) | M2 |
 
 ## Protokoll om ett tillfälle uppstår (ingen aktiv rekrytering)
 
@@ -69,5 +71,7 @@ Om någon ändå kommer till oss (en lärare som hör av sig, en vän som vill t
 - [ ] Har ett test gjorts? Uppdatera V-tabellen med status och datum.
 - [ ] Har ett antagande i 02, 05 eller 06 bytt status?
 - [ ] Finns ett nytt antagande som borde prövas?
+
+**Genomgång inför v6.7.0 (2026-12-06):** läst mot `main` `61486ea`. Inget test (T1–T6) har gjorts och ingen observation har kommit in som repot visar, så V1–V8 är oförändrade och obeprövade. Två nya antaganden är tillagda (V9, V10). V1 och V3 nämner "lektion 1 eller 2" och Samtidighetsjakten; det finns nu fler lektioner (Förintelsen, första världskriget, historiebruk), som V1 också gäller. Förslagsformuläret: `docs/feedback.md` säger fortfarande "påslaget på dev, avstängt i production" (läget 2026-10-30, filen ändrades senast 2026-11-21 för språk), och produktionsläget har inte kontrollerats här. Planen är passiv och behöver ingen annan ändring.
 
 **Genomgång inför v6.1.0 (2026-11-09):** läst. Inget test (T1–T6) har gjorts och ingen observation har kommit in, så V1–V8 är oförändrade och fortfarande obeprövade. Planen är passiv och behöver ingen ändring av 6.1.0.

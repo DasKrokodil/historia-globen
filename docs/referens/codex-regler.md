@@ -23,7 +23,7 @@ Andreas (GitHub `Einzbeng`) är medarbetare och kör egna agenter (Codex och Cla
 
 ## Aldrig
 
-- **Fakta ur minnet.** Varje uppgift (årtal, plats, påstående) ska komma från en källa som du har öppnat och som står i `data/sources.json`. Ny data är `draft` tills källan är kontrollerad. Källpolicyn i CLAUDE.md gäller fullt ut.
+- **Fakta ur minnet i det som visas.** Varje uppgift (årtal, plats, påstående) i data som appen läser ska komma från en källa som du har öppnat och som står i `data/sources.json`. Ny data är `draft` tills källan är kontrollerad. Utkast ur minnet får bara ligga i `data/utkast/minne/` och måste jämföras med källan (`python3 tools/kalla_hamta.py jamfor`) innan de flyttas (beslut 2026-12-01). Källpolicyn i CLAUDE.md gäller fullt ut.
 - **Pusha till `main` eller `production`.** Allt levereras som pull request mot `main` från en egen gren. Ingen force-push.
 - **Nya beroenden, ramverk eller byggsteg.** Inget byggsteg, vanliga ES-moduler, three.js 0.160.0 från jsDelivr (CLAUDE.md, Arkitektur). Fråga först.
 - **Ändra arkitektur, datamodell, kategorier eller licenser** utan Rikards godkännande. Beslut skrivs som egen fil i `docs/beslut/` (`ÅÅÅÅ-MM-DD-kortnamn.md`, se `docs/beslut/README.md`), inte som ny rad i `docs/beslut.md`, som är fryst.

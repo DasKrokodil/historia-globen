@@ -342,3 +342,61 @@ test('includeEvents (#2333): en händelse som ett land listar räknas inte till 
   }
   assert.ok(idsIn('danmark').has('stormningen-av-dybbol') && idsIn('skane').has('slaget-vid-helsingborg'));
 });
+
+test('Donausträckan på Serbiens kort och Kroatiens grannpolygon delar Cliopatrias linje (#1836)', () => {
+  const serbien = place('serbien');
+  const kroatien = serbien.boundary.neighbours.find(n => n.ne === '191');
+  // Två provpunkter på varsin sida om den avrundade Cliopatria-linjen vid 45,80° N.
+  for (const [lon, iSerbien] of [[18.84, false], [18.87, true]]) {
+    assert.equal(inGeometry(serbien.boundary.geometry, lon, 45.80), iSerbien);
+    assert.equal(inGeometry(kroatien.geometry, lon, 45.80), !iSerbien);
+    assert.equal(inPlace(serbien, lon, 45.80), iSerbien);
+  }
+});
+
+test('Spaniens kontur och grannytan för Portugal följer Cliopatria vid Olivenza/Olivença (#1828)', () => {
+  const { geometry, neighbours } = place('spanien').boundary;
+  const portugal = neighbours.find(n => n.ne === '620').geometry;
+  // Ortscentrum och en kontrollpunkt mellan Natural Earths och Cliopatrias linjer väster om orten.
+  for (const [lon, lat, spanish] of [[-7.10083, 38.68583, true], [-7.26, 38.71, false]]) {
+    assert.equal(inGeometry(geometry, lon, lat), spanish);
+    assert.equal(inGeometry(portugal, lon, lat), !spanish);
+  }
+});
+
+test('Slovenien och den kroatiska grannytan delar Cliopatrias landgräns (#1833)', () => {
+  const slovenien = place('slovenien');
+  const kroatien = slovenien.boundary.neighbours.find(n => n.ne === '191');
+  for (const [lat, iSlovenien] of [[45.48, false], [45.52, true]]) {
+    assert.equal(inGeometry(slovenien.boundary.geometry, 14.1, lat), iSlovenien);
+    assert.equal(inGeometry(kroatien.geometry, 14.1, lat), !iSlovenien);
+  }
+});
+
+test('Kroatien delar kartlinjerna med Sloveniens och Serbiens landskort (#1834)', () => {
+  const kroatien = place('kroatien');
+  for (const [id, kod, lon, lat, iKroatien] of [
+    ['slovenien', '705', 14.1, 45.48, true], ['slovenien', '705', 14.1, 45.52, false],
+    ['serbien', '688', 18.84, 45.80, true], ['serbien', '688', 18.87, 45.80, false],
+  ]) {
+    const granne = kroatien.boundary.neighbours.find(n => n.ne === kod);
+    assert.equal(inGeometry(kroatien.boundary.geometry, lon, lat), iKroatien);
+    assert.equal(inGeometry(granne.geometry, lon, lat), !iKroatien);
+    assert.equal(inGeometry(place(id).boundary.geometry, lon, lat), !iKroatien);
+  }
+});
+
+test('Ukrainas landskort följer kartbesluten om Krim och de fyra regionerna (#1843)', () => {
+  const { geometry, neighbours } = place('ukraina').boundary;
+  const russia = neighbours.find(n => n.ne === '643').geometry;
+  // Ortspunkter ur Natural Earth Populated Places 1:10m, avrundade till tre decimaler.
+  for (const [town, lon, lat] of [
+    ['Sevastopol', 33.524, 44.604], ['Simferopol', 34.099, 44.949],
+    ['Donetsk', 37.828, 48.002], ['Luhansk', 39.334, 48.570],
+    ['Cherson', 32.601, 46.633], ['Zaporizjzja', 35.175, 47.859],
+  ]) {
+    assert.ok(inGeometry(geometry, lon, lat), town);
+    assert.equal(inGeometry(russia, lon, lat), false, town);
+  }
+  assert.equal(inGeometry(geometry, 39.000, 45.020), false, 'Krasnodar');
+});

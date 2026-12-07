@@ -503,7 +503,6 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 | `pazyrykgravarna` | 2026-11-26: Händelsen gäller gravar med människor och hästar; bilder av gravar och kvarlevor avstås och ingen sökning gjordes. |
 | `belagringen-av-tyros` | 2026-11-26: Enda kandidaten är en karta på 738 × 563 px (Siege tryre.gif); en egen sökning gav bara böcker utan användbar bild. |
 | `nearchos-flotta-fran-indus` | 2026-11-26: Enda kandidaten är en bokbild med licensen "No restrictions", som programmet inte kan avgöra. |
-| `meroitisk-skrift` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `cuju-bollspel-i-kina` | 2026-11-26: Enda kandidaten är ett kinesiskt fotbollsamulett (mynt) av oklar datering och upphov ("Unknown authorship"); används inte. |
 | `dujiangyan` | 2026-11-26: Händelsen saknades i granskningslistan; sökningen på Dujiangyan gav inga träffar. |
 | `qins-enandekrig` | 2026-11-26: Enda kandidaten är en karta (Hou Xuanxuan, CC BY-SA 4.0); en karta visar inte händelsen och används inte när något bättre kan finnas. |
@@ -1066,3 +1065,34 @@ Bilder som först gav HTTP 429 hämtades i Actions (arbetsflödet `bild-ej-hamta
 
 Avstämning av de 14 ursprungslistorna i [#2342](https://github.com/DasKrokodil/historia-globen/issues/2342): 31 av 32 unika händelser har bild. För `ambryms-kaldera` kvarstår skälet i tillägget för #2113: satellitbilden visar mest moln och en askplym som skymmer kalderan.
 
+
+## Språk och skrift i Afrika, #2462 (2026-11-30)
+
+Narmerpaletten och en krukskärva med meroitisk skrift har fått bilder. Två händelser lämnas utan bild i denna omgång; ingen slutsats dras om att en lämplig fri bild saknas överallt.
+
+| Händelse | Vad som återstår |
+|---|---|
+| `vai-skriften` | Commons-sökningarna gav främst irrelevanta manuskript och en teckentabell (File:Vai-script.jpg) med antagen upphovsperson och bara ursprungligt uppladdningsdatum i metadata. Inget historiskt dokument med tillräckligt kontrollerat underlag valdes. Ny sökning behövs. |
+| `silbo-gomero-kulturarv` | Sökningen gav en minnessten och foton av personer som visslar. Personernas medgivande kunde inte styrkas i det lästa underlaget, och minnesstenens separata verksskydd är inte utrett. Lämnas till mänsklig bedömning eller ett annat motiv. |
+
+## Språk och skrift, bildomgång #2463–#2467 (2026-12-03)
+
+Commons svarade ofta 429 (Retry-After 600 s) från sessionen. Händelser där det står "söktes inte klart" är alltså inte avgjorda: ny sökning behövs, och ingen slutsats dras om att en fri bild saknas. Cascajalblocket, Runorna från Vimose och Maori officiellt språk prövades 2026-11-26 (se ovan) och prövades inte igen.
+
+| Händelse (id) | Varför ingen bild i den här omgången |
+|---|---|
+| `ogham-inskrifterna` | 2026-12-03: Enda kontrollerade kandidaten (File:Churchclara Church ogham stone.jpg, CC BY-SA 4.0) visar en sten under ett fönsterkarm där inga oghamskåror syns; fel motiv. Andra kandidater var nutida foton av andra stenar och söktes inte klart. |
+| `kyrilliska-skriften` | 2026-12-03: Inskriften från Rundkyrkan i Preslav (File:Round Church Preslav Chartophylax Paul inscription.png, PD-Art) är en reproduktion ur en bok från 1977; ursprunget är för osäkert för att användas utan mänsklig bedömning. |
+| `linear-b-tydd` | 2026-12-03: Enda kandidaten, ett dödsruneföto av Michael Ventris (File:Michael Ventris obituary photo.jpg), är bara public domain i USA (PD-US-not renewed) och brittiskt i ursprung; används inte. Linear B-tavlor söktes inte klart. |
+| `zapotekisk-skrift` | 2026-12-03: Kandidaterna var ett museirelief från Monte Albán (CC0, inte inskriften från San José Mogote) och Monument 3 (CC BY 2.5, bara 309 × 391 px). Fel motiv respektive för liten. |
+| `tibetansk-skrift` | 2026-12-03: Kandidaterna var nutida foton av tibetansk text på en vägg i Shangri-La; inte kopplat till skriftens tillkomst. |
+| `hangul-skapas` | 2026-12-03: Kandidaterna var moderna teckentabeller och en senare tryckt sida; Hunminjeongeum söktes inte klart (429). |
+| `forsta-boktryckeriet-i-amerika` | 2026-12-03: Kandidaterna var ett hus och en affisch från 1900-talet; fel motiv. Tryck från Juan Pablos söktes inte klart (429). |
+| `bibeln-oversatts-till-lettiska` | 2026-12-03: Kandidaterna var Alūksnes vapen; fel motiv. Glücks bibel söktes inte klart (429). |
+| `latgaliskan-forbjuds-i-tryck` | 2026-12-03: Söktes inte klart (429). |
+| `hawaiianska-forbjuds-som-undervisningssprak` | 2026-12-03: Söktes inte klart (429). |
+| `punana-leo-forsta-forskolan` | 2026-12-03: Söktes inte klart (429). Bilder på barn kräver dessutom fri licens och medgivande. |
+| `mayaskriften-tydd` | 2026-12-03: Kandidaterna var tidskriftsplanscher utan koppling till tolkningen; Dresdenkodexen och Knorozov söktes inte klart (429). |
+| `ned-maddrell-dor` | 2026-12-03: Söktes inte klart (429). En bild av en enskild person kräver fri licens och att fotot inte tagits utan medgivande. |
+| `tevfik-esenc-dor` | 2026-12-03: Söktes inte klart (429). En bild av en enskild person kräver fri licens och att fotot inte tagits utan medgivande. |
+| `marie-smith-jones-dor` | 2026-12-03: Enda träffen var ett flygfoto över Cordova, Alaska; fel motiv. Foton av henne söktes inte klart (429) och kräver fri licens och medgivande. |

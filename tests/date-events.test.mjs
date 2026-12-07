@@ -61,7 +61,7 @@ const reference = (from, to) => events.filter(e => e.start <= to && e.end >= fro
   && !(/\/\.\.$/.test(e.edtf ?? '') && e.start <= to - 100));
 
 for (const [name, from, to, expected] of [
-  ['1914–1918', 1914, 1918, 43], // 24 + vandringsduvan 1914 (#1336) + Kimberley 1871–1914 (#1015) + kvinnlig rösträtt i Danmark 1915 (#1263) + armeniska folkmordet 1915–1917 (#1018) + Finlands självständighet 1917 (#1809) + Estlands självständighet 1918 (#1811) + Kungariket Island 1918 (#1810) + Lettlands självständighet 1918 (#1812) + Litauens självständighetsakt 1918 (#1813) + rösträtt för kvinnor i Storbritannien 1918 (#1814) + påskupproret 1916 (#1815) + gasattacken vid Ypern 1915 (#1817) + kvinnlig rösträtt i Tyskland 1918–1919 (#1820) + republiken Tyskösterrike 1918 (#1821) + Polens självständighet 1918 och saltgruvan i Wieliczka 1201–1996 (#1823) + Tjeckoslovakiens självständighet 1918 (#1824) + White Australia-politiken 1901–1973 (#1272) + Ise-helgedomen byggs om vart 20:e år, 690–2013 (#1273)
+  ['1914–1918', 1914, 1918, 46], // 24 + vandringsduvan 1914 (#1336) + Kimberley 1871–1914 (#1015) + kvinnlig rösträtt i Danmark 1915 (#1263) + första samiska landsmötet 1918 (#2487) + Porjus kraftverk 1914–1915 (#2487) + armeniska folkmordet 1915–1917 (#1018) + Finlands självständighet 1917 (#1809) + Estlands självständighet 1918 (#1811) + Kungariket Island 1918 (#1810) + Lettlands självständighet 1918 (#1812) + Litauens självständighetsakt 1918 (#1813) + rösträtt för kvinnor i Storbritannien 1918 (#1814) + påskupproret 1916 (#1815) + gasattacken vid Ypern 1915 (#1817) + kvinnlig rösträtt i Tyskland 1918–1919 (#1820) + republiken Tyskösterrike 1918 (#1821) + Polens självständighet 1918 och saltgruvan i Wieliczka 1201–1996 (#1823) + Tjeckoslovakiens självständighet 1918 (#1824) + White Australia-politiken 1901–1973 (#1272) + Ise-helgedomen byggs om vart 20:e år, 690–2013 (#1273) + Lu Xuns En galnings dagbok 1918 (#2923)
   ['500–400 f.Kr. (−499 till −399)', -499, -399, undefined],
   ['1900–1999', 1900, 1999, undefined],
 ]) {
@@ -106,4 +106,16 @@ test('markörgränsen: intervallet 1900–1999 i datan hålls under förinställ
   const important = items.filter(i => i.top || i.major);
   if (important.length <= 50) assert.ok(important.every(i => !hide.has(i.id)), 'top och major ska visas före övriga');
   assert.ok(DEFAULT_RANGE_MARKER_LIMIT >= 250 && DEFAULT_RANGE_MARKER_LIMIT <= 300, 'förinställningen följer prestandarapporten (#752)');
+});
+
+test('årsdagar använder säkra startdatum och sorterar efter år (#489)', async () => {
+  const { selectEventsForMonthDay } = await import('../js/date-events.js');
+  const exact = (id, year, edtf = `${year}-12-01`, extra = {}) => ev(id, year, year, { precision: 11, edtf, ...extra });
+  const list = [exact('sen', 2000), exact('tidig', 1900), exact('annan-dag', 1901, '1901-11-30'),
+    exact('osaker', 1902, '1902-12-01?'), exact('ungefar', 1903, '1903-12-01~'), exact('manad', 1904, '1904-12', { precision: 10 }),
+    exact('osakert-slut', 1905, '1905-12-01/1906-12-01?'), exact('spann-slutar', 1906, '1906-11-30/1906-12-01'),
+    exact('gammal-bakgrund', 1907, '1907-12-01/..', { end: 2026 }), exact('ny-bakgrund', 2001, '2001-12-01/..', { end: 2026 })];
+  assert.deepEqual(selectEventsForMonthDay('12-01', list, 2026).map(e => e.id), ['tidig', 'sen', 'ny-bakgrund']);
+  assert.equal(selectEventsForMonthDay('02-29', list, 2026).length, 0);
+  assert.equal(list[0].id, 'sen', 'indata ska inte sorteras om');
 });

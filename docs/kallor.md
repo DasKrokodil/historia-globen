@@ -42,11 +42,25 @@ Nivån syns i faktarutan och under Om källorna, inte som eget märke på globen
 | Historiska museet (historiska.se) | Nordens forntid: urval, årtal och plats för fynd och fornlämningar (#1339), och åldrarnas årtal i `data/perioder.json` | Museets webbplats (bara länkad) | Bara länkad källa. Text kopieras aldrig. Föremålsbilderna är CC BY 4.0 men används inte. |
 | Forskningsartiklar i PubMed Central (PMC) | Andra källa, till exempel för förhistoriska dateringar | Oftast CC BY (kontrolleras per artikel) | Licensen står i artikeln |
 
+Vid Olivenza/Olivença följer Spaniens landskort gränsen i Cliopatria v0.2.1. Spanien förvaltar området. Portugal erkänner inte spansk suveränitet där. Projektet hittade ingen uttrycklig svensk hållning vid kontrollen den 29 november 2026. [Beslut och källa](omstridda-granser.md#olivenzaolivença-vid-spaniens-gräns-mot-portugal-1828)
+
 ### Cliopatrias årtal före vår tideräkning (#1989, kontrollerat 2026-11-20)
 
 Cliopatria skriver N f.Kr. som `-N`, inte som astronomiskt år. README:n på [GitHub](https://github.com/Seshat-Global-History-Databank/cliopatria) och artikeln i Scientific Data ([doi:10.1038/s41597-025-04516-9](https://doi.org/10.1038/s41597-025-04516-9), fulltext i [Europe PMC, PMC11822181](https://europepmc.org/article/PMC/PMC11822181)) säger "Years are recorded as integers, negative for BCE, positive for CE" och att datan går "from 3400BCE to 2024CE", och den första posten har `FromYear -3400`. Ändringsåren stämmer också med kända årtal: Persiska och Makedoniska riket ändras `-333` och `-331` (Wikidata: Issos 333 f.Kr., Q201526; Gaugamela 331 f.Kr., Q179670) och Romarriket börjar `-31` (Actium 31 f.Kr., Q160387). Med astronomisk läsning hade alla tre legat ett år före slaget. År 0 finns bara som slutår (`ToYear 0`, sex poster) direkt före en post som börjar år 1, och inget år `-1` finns; projektets öppna issues tar inte upp frågan.
 
 `tools/cliopatria_ar.py` räknar därför om vid läsningen: `-N` blir `1 - N`, år 0 och år efter Kristus är oförändrade. Det används av `tools/riken.py`, `tools/religioner.py`, `tools/religioner_riken.py` och `tools/tackning_riken.py`. Före #1989 lästes talen som astronomiska år, så alla riken före år 0 låg ett år för tidigt (Egyptens gamla rike visades från 2501 f.Kr. i stället för 2500 f.Kr.). Beslut: [docs/beslut/2026-11-20-cliopatria-artalskonvention-1989.md](beslut/2026-11-20-cliopatria-artalskonvention-1989.md).
+
+### Källposten `wikidata` och fältet `wikidata` (#2489, 2026-11-29)
+
+Många händelser med `two-sources` har `wikidata` som andra källa. Källposten `wikidata` i `data/sources.json` pekar medvetet bara på rotsidan (`https://www.wikidata.org/`): den står för "en post per händelse", och posten som gäller är den som händelsens fält `wikidata` (Q-nummer) pekar på. En läsare hittar alltså jämförelsen på `https://www.wikidata.org/wiki/<Q-nummer>`, inte via källposten. Det är en känd begränsning, inte ett fel som rättas post för post: att ändra datamodellen (en källpost per Q-nummer) kräver DasKrokodils ok. Källan som visas i detaljvyn och under Om källorna ska läsas så. Wikidata öppnades inte av någon expert under release 6.6.2 (429); där ingen öppnad post finns har `two-sources` bara Wikipedia och en källa som bekräftar, och nivån bör granskas om en händelse bygger på Wikidata ensam. Exempel som hittats: `champlainhavet` har `wikidata` som andra källa, men posten (Q1061490) har ingen start- eller slutdatering ("somevalue"), så den bekräftar inte spannet; nivån är `source-checked`, vilket är rätt.
+
+### Bildstilarnas tidsspann i `data/styles.json` (#2489, kontrollerat 2026-11-29)
+
+Spannet (`from`–`to`) för en regional bildstil ska gå att belägga i en öppnad källa. Utfallet för de tre västafrikanska stilarna från #2441:
+
+- **Yoruba (1000–1899):** Ogundiran i *African Studies Review* ([källan](https://www.cambridge.org/core/journals/african-studies-review/article/mosaic-of-yoruba-ontology-and-materiality-of-pleasure-since-ad-1000/3B9C6340E2B0286F64F350C58220BA7B)) skriver att glaspärlor tillverkades i Ife "ca. AD 1000–1400" och att pärlorna användes "in the ninth through the early fifteenth centuries". Efter det säger källan bara att "related traditions" fortsatte "in the seventeenth through the nineteenth centuries", alltså inte uttryckligen glaspärlor. **Starten 1000 är belagd. Slutåret 1899 är vårt eget val** (slutet av 1800-talet, så att stilen också täcker Oyo); det står inte i källan. Det tidigare slutåret 1826 stod inte heller där. Stilen är en ram för bilder, inget påstående om att glaspärlor tillverkades hela tiden.
+- **Sahel (1280–1899):** Siriman och Wang ([källan](https://www.scirp.org/html/6-1150529_107535.htm)) anger Djennés första moské till **1238** på ett ställe och Koi Komboros omvändelse och moské till **1280** på ett annat; källan är alltså oense med sig själv. Vi behåller 1280 eftersom det är det årtal som källan kopplar till moskén och omvändelsen, men 1238 är lika belagt. Källan nämner 1896 (restaurering) och 1906–1907 (dagens moské) men säger inget om hur länge lerarkitekturen varade, och inget "1900". **Slutåret 1899 är en ramavgränsning (som de andra stilarna), inte ett belägg.**
+- **Akan (1500–1899):** The Mets öppna API (`collectionapi.metmuseum.org/public/collection/v1/objects/<id>`; själva museisidorna svarar 429) ger objekt 317676 "16th–17th century" och 317673 "18th–19th century", båda "Akan peoples" (landet står som Côte d'Ivoire). Spannet bärs av de två posterna, men det är bara två föremål; det är en bildstil, inte ett påstående om guldvikternas kronologi.
 
 ### Källor som går att nå från molnmiljön
 
@@ -78,6 +92,17 @@ Så lyfts ett utkast till händelserna (`data/handelser/<period>.json`, #394):
 
 **Massimport per världsdel (#61, beslut 2026-11-05):** Wikidata används som lista över tänkbara händelser i alla kategorier och HCED för slag. Varje batch har högst 20 händelser, väljs ur den tommaste cellen i `python3 tools/tackning.py` och får ha högst en fjärdedel krig. En period är klar när varje världsdel har minst hälften så många händelser som den största världsdelen i samma period. Varje händelse kontrolleras som ovan: öppnad källa, Wikidata som andra källa för år och plats, och "Källorna skiljer sig" i `note` när de inte stämmer.
 
+**Faktapipelinen (#2583, beslut 2026-11-30, [docs/beslut/2026-11-30-faktapipeline.md](beslut/2026-11-30-faktapipeline.md)):** `python3 tools/faktakandidater.py --period <period> --region <världsdel>` (eller `--land <Wikidata-id>`) skriver kandidater ur Wikidata till `data/utkast/fakta/<namn>.json`. Det tar poster med koordinat och tidpunkt (P585) eller start (P580), och med `--grundade` också P571. De sorteras efter antal språkversioner och sorteras bort om de redan finns (samma Wikidata-id i `data/events.json` eller i ett annat faktautkast). Troliga dubbletter (år ±1 och inom 25 km, eller namnet i titeln) listas i `duplicates` men tas inte med i urvalet. Taket är 25 % krig. Årtalen läses ur Wikidatas JSON, där N f.Kr. räknas om till `1 - N`. Varje kandidat är `draft`, har `sources: ["wikidata"]` och saknar `summary` och `category`. `kandidat.kategoriForslag` är bara en gissning ur klassen (P31), och `kandidat.kontroll` säger när dateringen är grov.
+
+Så lyfts en faktakandidat:
+
+1. Öppna en källa om händelsen, till exempel Wikipedia-sidan i `kandidat.wikipedia`, och jämför år och plats med Wikidata-posten. Stämmer de inte: "Källorna skiljer sig" i `note`, och nivån stannar på `source-checked`.
+2. Avgör om kandidaten alls hör hemma på globen (urval och balans) och välj `category` själv.
+3. Skriv svensk titel och egen sammanfattning, med `precision` och `edtf` som visar osäkerheten, och översätt enligt [docs/referens/sprak.md](referens/sprak.md). Ge posten ett läsbart `id`.
+4. Lägg källan i `sources.json`, behåll `wikidata` i `sources` om Wikidata-posten bekräftar år och plats, ta bort fältet `kandidat`, flytta posten till periodfilen i `data/handelser/` och kör `python3 tools/dela_data.py`. Ta bort kandidaten ur utkastfilen.
+
+Hämtningen kan köras i GitHub Actions (arbetsflödet "Hämta faktakandidater", `.github/workflows/faktakandidater.yml`), som väntar på Wikidata utan agent och lägger resultatet på en gren `fakta/<namn>-<körning>` utan pull request. Kända begränsningar: Wikidata har slagsida mot Europa, och med `--land` används P17 (land), som för äldre händelser ofta är en historisk stat och inte dagens land, så kandidaterna för ett land blir färre.
+
 ## Pågående krig: hålla uppgifterna aktuella (#223)
 
 Ett pågående krig (`ongoing: true`) har uppgifter som åldras: läget i dag (`story.outcome`), dödssiffrorna (`story.casualties`) och nya händelser. Därför står kontrolldatumet i `story.asOf` och syns i kortet "Läget i dag (kontrollerat …)".
@@ -99,6 +124,7 @@ Gruppen Bilder (#195) listar varje bild på globen, inte bara de med `image.sour
 
 - Data får bara komma från källor med licensen CC0, CC BY, public domain eller GPL (för gränsdata). Inte CC BY-NC, inte "alla rättigheter förbehållna" och inte data med oklara villkor. Källor med NC-licens får däremot användas som länkade källor för fakta (årtal och plats), utan att text eller data kopieras (beslut 2026-10-29).
 - Undantag: historiska bildfiler får vara CC BY-SA och behåller sin egen licens.
+- Undantag: enskilda ljudfiler får vara CC BY-SA och behåller sin egen licens (beslut 2026-12-01, `docs/beslut/2026-12-01-ljudfiler-cc-by-sa.md`).
 - Nya datakällor läggs i `data/sources.json` och i README:ns licensavsnitt när de används.
 
 Licenskontroller som redan är gjorda står i respektive issue, till exempel GPlates (#51), ROAD (#50), OWTRAD och CLIWOC (#39) och Black Marble (#9).
@@ -119,6 +145,22 @@ Vägarna och resorna i version 4 bygger i stället på uppslagsverk och artiklar
 | Slave Voyages (slavevoyages.org), Trans-Atlantic Slave Trade Database | Resor, hamnar och antal förslavade i den transatlantiska slavhandeln | Webbplatsen går inte att nå från molnmiljön (både `www.slavevoyages.org` och `slavevoyages.org` stoppas), så villkoren kunde inte läsas. | **Nej, inte nu:** villkoren är okända. Används inte förrän en öppen licens (CC0, CC BY, public domain) har setts på källsidan. Siffror som Wikipedia citerar ur databasen används bara med Wikipedia som källa, och det står i texten. |
 
 Slavhandelns vägar i `data/routes/slavhandeln.json` bygger därför på Wikipedia, med typiska vägar i stället för enskilda resor. För att pröva databasen behöver molnmiljön släppa på `www.slavevoyages.org`.
+
+### Källsökning för version 9 och luckorna (#2585, kontrollerat 2026-11-30)
+
+Fullständig rapport med vad som öppnades och vad som inte gick: [docs/granskningar/2026-11-30-kallsokning-version-9-och-luckor.md](granskningar/2026-11-30-kallsokning-version-9-och-luckor.md). Inget av detta är inlagt i `data/sources.json` eller README:ns licensavsnitt, eftersom ingen källa används än (regeln i [versionsplanen](referens/versionsplan.md)).
+
+| Källa | Till vad | Licens enligt den öppnade sidan | Får användas? |
+|---|---|---|---|
+| Köppen-Geiger-kartor, Beck m.fl. (figshare 21789074 v2, nyare version med 30-årsperioder 1901–2020 och scenarier 2041–2100) och äldre version 2018 (figshare 6396959, *Scientific Data* 5:180214) | Klimatzoner (#55) | CC BY 4.0 (figshares poster; 2018-artikeln också) | **Ja**, men experterna (2026-12-02) rekommenderar inte ett lager i huvudflödet: se rapporten. Före 1901 finns inget |
+| HYDE 3.2, Klein Goldewijk 2017 (DANS, doi 10.17026/DANS-25G-GEZ3) | Odlingsmark, bete och befolkning över tid (#8) | CC0-1.0 på dataposten, CC BY 3.0 på artikeln. Citera enligt CC BY | **Ja**, märkt som modellerad uppskattning. 77,8 GB uppackat, förberäknas med skript |
+| USGS Mineral Resources Data System (mrdata.usgs.gov/mrds) | Mineralfyndigheter (#8) | USGS-skapad data är U.S. Public Domain (USGS Copyrights and Credits) | **Ja**, som statiskt lager. Ej uppdaterad sedan 2011 |
+| Library of Congress, Waldseemüllers världskarta 1507 (loc.gov/item/2003626426) | Historisk världskarta (#249) | "Free to use and reuse unless a Rights Advisory statement is present"; ingen finns på posten | **Ja** |
+| Allmaps (georeferering) | Georeferering av historiska kartor (#249) | Georeferensdata CC0, kod MIT och GPL-3.0 (README). Värdtjänsternas villkor inte lästa | **Ja** för georeferensdata, enligt README |
+| Census TIGER/Line, AIANNH 2024 (www2.census.gov/geo/tiger/TIGER2024/AIANNH) | Nuvarande reservat och statistiska områden i USA (#2544) | "Not copyrighted … free to use … acknowledgement must be given to the U.S. Census Bureau" | **Ja**, bara som nutida lager med öppen förklaring: gränserna är för statistik och avgör inte suveränitet |
+| Native Land Digital (native-land.ca) | Urfolksterritorier (#2544) | Utbildning, forskning och icke-kommersiellt bruk; "not … for monetary gain or commercial purposes" | **Nej**, bara länkad källa (inte CC BY-förenlig) |
+| IMF PortWatch (portwatch.imf.org) | Fartygstrafik (#58) | IMF Copyright and Usage: personligt, icke-kommersiellt bruk, ingen vidareutdelning eller bearbetning | **Nej**, bara länkad källa |
+| Global Energy Monitor, NOAA/BOEM Marine Cadastre, Global Fishing Watch, EMODnet, danska sjöfartsverket, ESA WorldCover, David Rumsey | Olja och gas (#8), sjöfart (#58), markanvändning, historiska kartor (#249) | **Licens inte läst eller sidan nåddes inte** | **Nej, inte nu** |
 
 ## Så kontrollerar du en uppgift
 

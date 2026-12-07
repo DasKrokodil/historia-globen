@@ -2,11 +2,14 @@
 """Visar att JSON Schema-kontrollen stoppar ett avsiktligt fel (#391)."""
 import copy
 import json
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / 'dist'
@@ -34,6 +37,29 @@ def rejects(fixture, expected):
 
 rejects(FIXTURE, "obligatoriska fältet 'title' saknas")
 rejects(EVIDENCE_FIXTURE, "evidence.date använder källan cliopatria, som saknas i händelsens sources")
+
+# Resetecken (#2598): mode är frivilligt och första versionen tillåter bara källbelagt skepp.
+with tempfile.TemporaryDirectory() as tmp:
+    site = Path(tmp) / 'dist'
+    shutil.copytree(DIST, site)
+    route_path = site / 'data' / 'routes' / 'columbus.json'
+    original = json.loads(route_path.read_text(encoding='utf-8'))
+
+    doc = copy.deepcopy(original)
+    legs = doc['routes'][0]['legs']
+    legs[0]['mode'] = 'ship'
+    legs[1]['mode'] = 'camel'
+    route_path.write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')
+    result = subprocess.run(
+        [sys.executable, '-I', 'scripts/validate-site.py', str(site)],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+    )
+    if result.returncode == 0 or "'camel' finns inte i enum" not in result.stderr \
+            or "'ship' finns inte i enum" in result.stderr:
+        raise SystemExit(f'ruttens mode "ship" ska godkännas och okänt värde underkännas:\n{result.stderr}')
+
 # Bildlager (#1325): exempelfilen övar hela formatet (grund, vektor, bounds), som riktig data ännu inte gör.
 # Den ska godkännas, och varje avsiktligt fel ska underkännas av rätt skäl.
 IMAGE_FIXTURE = ROOT / 'tests' / 'fixtures' / 'bildlager-exempel.json'
@@ -61,6 +87,19 @@ def image_layer_cases():
         ('bounds på vektor', lambda d: part(d, 0, 1).update(bounds=[0, 0, 1, 1]), 'bounds gäller bara format "raster"'),
         ('to före from', lambda d: part(d).update(to=1400), 'to (1400) är före from (1500)'),
         ('överlappande skivor', lambda d: part(d, 0, 1).update({'from': 1550}), 'överlappar i tid'),
+        # Kartbottnar för platsens karta (#2702): regionala skivor med bounds; två platser får dela tid, men inte samma ruta
+        ('bounds med fem tal', lambda d: part(d, 1, 1).update(bounds=[12, 55, 14, 56, 0]), 'ska ha högst 4 poster'),
+        ('grund-raster utan bounds', lambda d: part(d, 1, 1).pop('bounds'), 'kräver bounds'),
+        ('grund-skivor som möts i tid och på kartan', lambda d: part(d, 1, 2).update(bounds=[14, 55.5, 17, 57]), 'överlappar i tid och på kartan'),
+        # Historisk karta (#2694): fast tidsskiva, mindre bild för smal skärm och reglage för genomskinlighet
+        ('fast skiva bland flera', lambda d: part(d).update(fixed=True), 'ska vara radens enda skiva'),
+        ('fast skiva med to', lambda d: row(d).update(slices=[part(d)]) or part(d).update(fixed=True), 'har bara kartans år i from, inte to'),
+        ('fixed som inte är sant eller falskt', lambda d: part(d).update(fixed='ja'), 'ska vara boolean'),
+        ('small större än bilden', lambda d: part(d)['small'].update(width=4096, height=2048), 'ska vara mindre än bilden'),
+        ('small utan fil', lambda d: part(d)['small'].update(file='images/lager/finns-inte.webp'), 'finns-inte.webp saknas i dist/'),
+        ('small utan storlek', lambda d: part(d)['small'].pop('width'), "obligatoriska fältet 'width' saknas"),
+        ('credit utan franska', lambda d: part(d)['credit'].pop('fr'), "obligatoriska fältet 'fr' saknas"),
+        ('reglage på en kartbotten', lambda d: row(d, 1).update(opacityControl=True), 'opacityControl gäller bara kind "lager"'),
     ]
 
 
@@ -122,5 +161,186 @@ with tempfile.TemporaryDirectory() as tmp:
         if expected not in result.stderr:
             raise SystemExit(f'Ortnamn, {name}: underkändes av fel skäl:\n{result.stderr}')
 
-print(f'validate-schema-test: ok (saknad title och ogiltig evidence underkänns; bildlagrets exempel godkänns och {len(cases)} avsiktliga fel underkänns; '
-      f'{len(ortnamn_cases())} fel i ortnamnen underkänns)')
+validator_source = (ROOT / 'scripts' / 'validate-site.py').read_text(encoding='utf-8')
+helpers = {'date': date, 're': re, 'urlsplit': urlsplit}
+exec(validator_source[validator_source.index('def type_matches'):validator_source.index('\n\ndef load_schema')], helpers)
+schema_errors = helpers['schema_errors']
+watch_problems = helpers['watch_problems']
+event_schema = json.loads((ROOT / 'schemas' / 'event.schema.json').read_text(encoding='utf-8'))
+event_doc = json.loads((ROOT / 'data' / 'events.json').read_text(encoding='utf-8'))
+watch_channels = json.loads((ROOT / 'data' / 'watch-kanaler.json').read_text(encoding='utf-8'))['channels']
+
+
+def video(lang='en', channel='ur', url='https://example.test/video', checked='2026-12-01'):
+    return {'url': url, 'title': 'Example video', 'channel': channel, 'lang': lang, 'checked': checked}
+
+
+valid_watch = [video('sv'), video('en')]
+valid_doc = copy.deepcopy(event_doc)
+valid_doc['events'][0]['watch'] = valid_watch
+if schema_errors(valid_doc, event_schema):
+    raise SystemExit('Giltiga filmtips ska godkännas av händelseschemat.')
+if watch_problems(valid_doc['events'][0]['id'], valid_watch, set(watch_channels)):
+    raise SystemExit('Giltiga filmtips ska godkännas av watch-valideringen.')
+
+watch_cases = [
+    ('tre videor', [video(), video(), video()], 'ska ha högst 2 poster'),
+    ('saknat checked', [{key: value for key, value in video().items() if key != 'checked'}],
+     "obligatoriska fältet 'checked' saknas"),
+    ('HTTP-länk', [video(url='http://example.test/video')], 'matchar inte pattern'),
+]
+for name, watch, expected in watch_cases:
+    invalid_doc = copy.deepcopy(event_doc)
+    invalid_doc['events'][0]['watch'] = watch
+    problems = schema_errors(invalid_doc, event_schema)
+    if not any(expected in problem for problem in problems):
+        raise SystemExit(f'Filmtips, {name}: schemat underkändes inte av rätt skäl: {problems}')
+
+watch_validation_cases = [
+    ('okänd kanal', [video(channel='not-approved')], "kanal-id 'not-approved' finns inte i data/watch-kanaler.json"),
+    ('ogiltigt datum', [video(checked='2026-02-31')], 'checked ska vara ett giltigt datum'),
+    ('svenska sist', [video('en'), video('sv')], 'svenska watch-videon ska ligga först'),
+]
+for name, watch, expected in watch_validation_cases:
+    problems = watch_problems('exempel', watch, set(watch_channels))
+    if not any(expected in problem for problem in problems):
+        raise SystemExit(f'Filmtips, {name}: valideringen underkändes inte av rätt skäl: {problems}')
+
+# Perspektiv (#2609): fältet godkänns på ett krig och underkänns av rätt skäl.
+perspective_problems = helpers['perspective_problems']
+src_ids = {s['id'] for s in json.loads((ROOT / 'data' / 'sources.json').read_text(encoding='utf-8'))['sources']}
+war = copy.deepcopy(next(e for e in event_doc['events'] if e.get('kind') == 'war'))
+known = war['sources'][0]
+war['perspectives'] = [{'side': {'sv': 'Exempelsidan'}, 'title': {'sv': 'Exempelkriget'}, 'start': war['start'], 'end': war['end'],
+                        'sources': [known]}]
+if schema_errors({'schema': event_doc['schema'], 'events': [war]}, event_schema) or perspective_problems(war, src_ids):
+    raise SystemExit('Ett giltigt perspektiv ska godkännas av schemat och valideringen.')
+not_war = copy.deepcopy(next(e for e in event_doc['events'] if e.get('kind') != 'war'))
+not_war['perspectives'] = copy.deepcopy(war['perspectives'])
+bad_source = copy.deepcopy(war); bad_source['perspectives'][0]['sources'] = ['finns-inte']
+reversed_years = copy.deepcopy(war); reversed_years['perspectives'][0].update(start=2000, end=1900)
+no_title = copy.deepcopy(war); del no_title['perspectives'][0]['title']
+perspective_cases = [
+    ('inte krig', perspective_problems(not_war, src_ids), 'perspectives finns bara på krig'),
+    ('okänd källa', perspective_problems(bad_source, src_ids), 'källan finns-inte finns inte i sources.json'),
+    ('omvända år', perspective_problems(reversed_years, src_ids), 'start (2000) ligger efter end (1900)'),
+    ('saknad title', schema_errors({'schema': event_doc['schema'], 'events': [no_title]}, event_schema), "obligatoriska fältet 'title' saknas"),
+]
+for name, problems, expected in perspective_cases:
+    if not any(expected in problem for problem in problems):
+        raise SystemExit(f'Perspektiv, {name}: underkändes inte av rätt skäl: {problems}')
+
+# Dagens citat (#2616): ett påhittat testexempel (inga riktiga citat) godkänns, och fel underkänns av rätt skäl.
+citat_problems = helpers['citat_problems']
+citat_schema = json.loads((ROOT / 'schemas' / 'citat.schema.json').read_text(encoding='utf-8'))
+quote = {'id': 'testcitat', 'original': {'lang': 'en', 'text': 'Example words.'}, 'translation': {'sv': 'Exempelord.'},
+         'person': {'sv': 'Exempelperson'}, 'year': -99, 'event': event_doc['events'][0]['id'],
+         'sources': [{'id': known, 'locator': 's. 1'}], 'rights': 'short-quote', 'review': 'draft'}
+quote_doc = {'schema': 'historia-globen/citat@1', 'citat': [quote]}
+if schema_errors(quote_doc, citat_schema) or citat_problems(quote_doc, src_ids, {e['id'] for e in event_doc['events']}):
+    raise SystemExit('Ett giltigt citat ska godkännas av schemat och valideringen.')
+def quote_variant(**changes):
+    q = copy.deepcopy(quote)
+    for key, value in changes.items():
+        if value is None:
+            del q[key]
+        else:
+            q[key] = value
+    return {'schema': 'historia-globen/citat@1', 'citat': [q]}
+quote_ev_ids = {e['id'] for e in event_doc['events']}
+citat_cases = [
+    ('utan källa', schema_errors(quote_variant(sources=[]), citat_schema), 'minst 1 post'),
+    ('utan plats i källan', schema_errors(quote_variant(sources=[{'id': known}]), citat_schema), "obligatoriska fältet 'locator' saknas"),
+    ('okänd rätt', schema_errors(quote_variant(rights='fair-use'), citat_schema), 'finns inte i enum'),
+    ('utan person och verk', citat_problems(quote_variant(person=None), src_ids, quote_ev_ids), 'person eller work'),
+    ('okänd källa', citat_problems(quote_variant(sources=[{'id': 'finns-inte', 'locator': 's. 1'}]), src_ids, quote_ev_ids), 'källan finns-inte'),
+    ('okänd händelse', citat_problems(quote_variant(event='finns-inte'), src_ids, quote_ev_ids), 'händelsen finns-inte'),
+    ('för långt kort citat', citat_problems(quote_variant(original={'lang': 'en', 'text': 'x' * 301}), src_ids, quote_ev_ids), 'högst 300 tecken'),
+    ('översättning på originalspråket', citat_problems(quote_variant(translation={'sv': 'Exempelord.', 'en': 'Example.'}), src_ids, quote_ev_ids), 'originalets språk'),
+    ('tillskrivet utan skäl', schema_errors(quote_variant(attributed={}), citat_schema), "obligatoriska fältet 'reason' saknas"),
+    ('tillskrivet med two-sources', citat_problems(quote_variant(attributed={'reason': {'sv': 'Skäl.'}}, review='two-sources'), src_ids, quote_ev_ids), 'two-sources'),
+]
+for name, problems, expected in citat_cases:
+    if not any(expected in problem for problem in problems):
+        raise SystemExit(f'Citat, {name}: underkändes inte av rätt skäl: {problems}')
+
+# Stat utan känd gräns (#2930, capitalPoint). Testposten är påhittad och tydligt märkt (namn, id och punkt); den ligger bara
+# här och i en tillfällig kopia av dist/, aldrig i data/. Pilotdatan kommer i #2931.
+capital_point_problems = helpers['capital_point_problems']
+empire_schema = json.loads((ROOT / 'schemas' / 'empire-index.schema.json').read_text(encoding='utf-8'))
+
+
+def test_state(**changes):
+    g = {'id': 'teststat-2930', 'name': {'sv': 'Teststat (testpost)', 'en': 'Test state (test entry)'}, 'color': '#b07a3a',
+         'from': 1100, 'to': 1300, 'polities': [],
+         'capitalPoint': {'point': {'type': 'Point', 'coordinates': [10.0, 5.0]},
+                          'capital': {'name': {'sv': 'Teststaden', 'en': 'Test city'}},
+                          'founded': 1100, 'dissolved': 1300, 'edtf': '1100/1300', 'precision': 9,
+                          'note': {'sv': 'Testpost, inga riktiga uppgifter.'}, 'sources': ['wikidata'], 'review': 'source-checked'},
+         'facts': {'summary': {'sv': 'Testpost.'}, 'sources': ['wikidata'], 'review': 'source-checked'}}
+    for key, value in changes.items():
+        if key.startswith('cp_'):
+            if value is None:
+                g['capitalPoint'].pop(key[3:])
+            else:
+                g['capitalPoint'][key[3:]] = value
+        elif value is None:
+            g.pop(key)
+        else:
+            g[key] = value
+    return g
+
+
+def state_errors(g):
+    return schema_errors({'schema': 'historia-globen/empires-index@1', 'groups': [g]}, empire_schema) + capital_point_problems(g)
+
+
+if state_errors(test_state()):
+    raise SystemExit(f'Stat utan känd gräns: testposten ska godkännas: {state_errors(test_state())}')
+capital_point_cases = [
+    ('med gränsfil', test_state(file='data/empires/teststat.json'), 'får inte ha file'),
+    ('med försvunnet land', test_state(vanished={'founded': 1100}), 'får inte ha vanished'),
+    ('med areaKind', test_state(areaKind='culture'), 'får inte ha areaKind'),
+    ('med symbol', test_state(symbol='crown'), 'får inte ha symbol'),
+    ('med huvudstäder', test_state(capitals=[]), 'får inte ha capitals'),
+    ('med delar', test_state(polities=[{'id': 'x', 'name': {'sv': 'X'}, 'sources': [], 'review': 'draft'}]), 'polities ska vara tom'),
+    ('utan faktaruta', test_state(facts=None), 'måste ha en faktaruta'),
+    ('from/to skiljer sig', test_state(to=1350), 'ska vara capitalPoint.founded/dissolved'),
+    ('slut före start', test_state(cp_founded=1400, **{'from': 1400}), 'är efter dissolved'),
+    ('lat och lon omkastade', test_state(cp_point={'type': 'Point', 'coordinates': [5.0, 120.0]}), 'ska vara [longitud, latitud]'),
+    ('utan huvudstad', test_state(cp_capital=None), "obligatoriska fältet 'capital' saknas"),
+    ('utan källor', test_state(cp_sources=[]), 'ska ha minst 1 post'),
+    ('okänd status', test_state(cp_review='checked'), "'checked' finns inte i enum"),
+    ('fel geometri', test_state(cp_point={'type': 'Polygon', 'coordinates': [10.0, 5.0]}), "'Polygon' finns inte i enum"),
+    ('precision utan edtf', test_state(cp_edtf=None), 'precision kräver edtf'),
+    ('århundrade utan X', test_state(cp_precision=7), 'kräver X i edtf'),
+    ('år med X', test_state(cp_edtf='11XX/13XX'), 'har X men precision 9'),
+    ('huvudstad utan en', test_state(cp_capital={'name': {'sv': 'Teststaden'}}), 'capital.name saknar en'),
+]
+if state_errors(test_state(cp_precision=7, cp_edtf='11XX/13XX')):
+    raise SystemExit(f'Stat utan känd gräns: århundrade med X ska godkännas: {state_errors(test_state(cp_precision=7, cp_edtf="11XX/13XX"))}')
+for name, g, expected in capital_point_cases:
+    problems = state_errors(g)
+    if not any(expected in problem for problem in problems):
+        raise SystemExit(f'Stat utan känd gräns, {name}: underkändes inte av rätt skäl: {problems}')
+# Hela valideraren på en kopia av dist/ med testposten: en grupp utan fil godtas när den har capitalPoint, och källorna kontrolleras
+with tempfile.TemporaryDirectory() as tmp:
+    site = Path(tmp) / 'dist'
+    shutil.copytree(DIST, site)
+    target = site / 'data' / 'empires' / 'index.json'
+    doc = json.loads(target.read_text(encoding='utf-8'))
+    for name, g, expected in [('godkänd', test_state(), None),
+                              ('okänd källa', test_state(cp_sources=['finns-inte-2930']), 'källan finns-inte-2930 finns inte')]:
+        target.write_text(json.dumps({**doc, 'groups': doc['groups'] + [g]}, ensure_ascii=False), encoding='utf-8')
+        result = subprocess.run([sys.executable, '-I', 'scripts/validate-site.py', str(site)], cwd=ROOT, text=True, capture_output=True)
+        if expected is None and (result.returncode != 0 or 'teststat-2930' in result.stderr):
+            raise SystemExit(f'Stat utan känd gräns, {name}: testposten ska godkännas av valideraren:\n{result.stderr}')
+        if expected is not None and (result.returncode == 0 or expected not in result.stderr):
+            raise SystemExit(f'Stat utan känd gräns, {name}: underkändes inte av rätt skäl:\n{result.stderr}')
+
+print(f'validate-schema-test: ok (saknad title och ogiltig evidence underkänns; ruttens mode ship godkänns och okänt värde underkänns; '
+      f'bildlagrets exempel godkänns och {len(cases)} avsiktliga fel underkänns; '
+      f'{len(ortnamn_cases())} fel i ortnamnen underkänns; giltiga filmtips godkänns och '
+      f'{len(watch_cases) + len(watch_validation_cases)} filmtipsfel underkänns; ett perspektiv godkänns och '
+      f'{len(perspective_cases)} perspektivfel underkänns; ett citat godkänns och {len(citat_cases)} citatfel underkänns; '
+      f'en stat utan känd gräns godkänns och {len(capital_point_cases) + 1} fel underkänns)')

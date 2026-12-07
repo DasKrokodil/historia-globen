@@ -93,6 +93,8 @@
         <p id="flat-region-tap" class="flat-region-tap"></p>
         <p id="flat-region-next" class="flat-region-next" hidden></p>
         <p id="flat-region-legend" class="flat-region-legend"><span class="flat-region-ring" aria-hidden="true"></span><span id="flat-region-legend-text"></span></p>
+        <!-- Kartbottnens märkning (#2702): label, källor och licens när en kartbotten ritas; texten skrivs av js/controllers/ground.js -->
+        <p id="flat-region-ground" class="flat-region-ground" hidden></p>
         <button id="flat-region-back" class="flat-region-back" type="button"></button>
       </div>
     </div>
@@ -225,8 +227,16 @@
       <li><b data-i18n="help.s2">Byt år</b> <span data-i18n="help.s2t">Tryck på årtalet eller dra i tidslinjen.</span></li>
       <li><b data-i18n="help.s3">Följ en berättelse</b> <span data-i18n="help.s3t">Välj ett krig, ett rike eller en religion under Sök och följ.</span></li>
       <li><b data-i18n="help.s4">Läs om en plats</b> <span data-i18n="help.s4t">Zooma in: en prickad kontur runt en plats betyder att den har ett kort. Tryck på konturen, eller flytta vyn med piltangenterna så att platsen ligger i mitten och tryck Enter. I kortet öppnar ”Visa på kartan” ”Platsens karta” eller ramar in platsen på Platt karta.</span></li>
-      <li><b data-i18n="help.s5">Två reglage</b> <span data-i18n="help.s5t">Tidslinjen har två reglage, före 3000 f.Kr. och 3000 f.Kr.–i dag, och det som visas följer året. Ett drag stannar vid reglagets kant. Stegknapparna, piltangenterna, uppspelningen och Hoppa till ett år tar dig över gränsen. Home och End går till ändarna av reglaget som syns. Knapparna ovanför reglaget, Före 3000 f.Kr. och 3000 f.Kr.–i dag, byter reglage.</span></li>
+      <li><b data-i18n="help.s5">Två reglage</b> <span data-i18n="help.s5t">Tidslinjen har två reglage, och det som visas följer året. Knapparna ovanför reglaget, Före 3000 f.Kr. och 3000 f.Kr.–i dag, byter reglage. Ett drag stannar vid kanten, men stegknapparna, piltangenterna, uppspelningen och Hoppa till ett år tar dig över gränsen. Home och End går till reglagets ändar.</span></li>
     </ol>
+    <details id="help-glossary" class="help-marks">
+      <summary data-i18n="help.glossary.title">Vad betyder land, stat och rike?</summary>
+      <ul>
+        <li><span><b data-i18n="help.glossary.country">Land</b> · <span data-i18n="help.glossary.countryText">På landskortet är landet området innanför dagens gränser.</span></span></li>
+        <li><span><b data-i18n="help.glossary.state">Stat</b> · <span data-i18n="help.glossary.stateText">Staten styr ett område genom sin regering och sina myndigheter.</span></span></li>
+        <li><span><b data-i18n="help.glossary.empire">Rike</b> · <span data-i18n="help.glossary.empireText">På kartan visar ett rike vilka områden som styrdes tillsammans det valda året. Gränserna kan skilja sig från dagens.</span></span></li>
+      </ul>
+    </details>
     <details class="help-marks">
       <summary data-i18n="help.marks">Markörer, klungor och religioner</summary>
       <ul>
@@ -239,6 +249,7 @@
         <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><circle class="hm-ring" cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#b8433a" stroke-width="1"/><image href="img/icons/aquila.svg" x="10.5" y="10.5" width="11" height="11"/></svg><span data-i18n="help.m7">Riken: en medalj mitt i ett rike visar rikets symbol, till exempel örnen för Rom. Peka på den för att se namnet och klicka för att läsa om riket. Zoomar man in står namnet under symbolen.</span></li>
       </ul>
     </details>
+    <details class="help-marks jump-date-result" data-today-history hidden><summary></summary><ol></ol></details>
     <p class="help-teacher" data-i18n="help.teacher">Undervisar du? <button id="help-teacher" class="link-btn" type="button" aria-controls="teacher" data-i18n="help.teacherBtn">Öppna För lärare</button></p>
     <p class="help-feedback" data-i18n="help.feedback">Saknar du något eller har du hittat ett fel? <button id="help-feedback" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="feedback" data-i18n="help.feedbackBtn">Lämna förslag</button></p>
   </aside>
@@ -458,6 +469,8 @@
   <div id="religion-pop" class="religion-pop" role="dialog" aria-label="Religion i området" data-i18n-aria-label="pop.religion" hidden></div>
   <div id="religion-tip" class="religion-tip" aria-hidden="true" hidden></div>
   <div id="route-pop" class="religion-pop route-pop" role="dialog" aria-label="Väg eller resa" data-i18n-aria-label="pop.route" hidden></div>
+  <div id="empire-pop" class="religion-pop empire-area-pop" role="dialog" aria-label="Välj ett rike" data-i18n-aria-label="empire.areaChoose" hidden></div>
+  <div id="empire-area-tip" class="religion-tip empire-area-tip" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 
   <div id="focus-menu" class="layer-menu" hidden role="group" aria-label="Sök och följ" data-i18n-aria-label="top.focus"></div>
   <!-- Guidade turer (#47): listan över turerna i data/turer/index.json (js/ui/tour.js) -->
@@ -479,6 +492,7 @@
       <button id="panel-close" type="button" class="panel-x" aria-label="Stäng" data-i18n-aria-label="common.close">×</button>
       <h2 data-i18n="panel.title">Samtidigt i världen</h2>
       <p id="panel-sub" class="panel-sub"></p>
+      <p id="panel-count-note" class="panel-count-note" data-i18n="panel.countNote" hidden>Talet på knappen Samtidigt räknar bara det som pågår just då. Det som ligger nära i tid står i listan men räknas inte.</p>
     </div>
     <!-- Urvalsmarkeringen (#1139): syns bara när vyn Översikt är på; texten och knappen sätts av js/ui/panel.js -->
     <p id="panel-tag-note" class="panel-tag-note" hidden><span id="panel-tag-text"></span> <button id="panel-tag-all" type="button" class="link-btn"></button></p>
@@ -570,7 +584,11 @@
     <span class="focus-label" data-i18n="focus.label">Följer</span> <span id="focus-title" class="focus-title"></span>
     <span id="focus-state" class="focus-state"></span>
     <button id="focus-action" class="focus-action" type="button" data-i18n="focus.play">&#9654; Spela</button>
+    <button id="focus-prev-event" class="chip-btn focus-event-step" type="button" data-i18n="focus.prevEvent" hidden>Föregående händelse</button>
+    <button id="focus-next-event" class="chip-btn focus-event-step" type="button" data-i18n="focus.nextEvent" hidden>Nästa händelse</button>
     <button id="focus-facts" class="chip-btn" type="button" hidden aria-controls="detail" data-i18n="focus.facts">Fakta</button>
+    <!-- Genväg till platsens karta och tillbaka (#2514); js/controllers/region.js skriver texten och visar den för en plats som får vyn -->
+    <button id="focus-region" class="chip-btn" type="button" hidden></button>
     <!-- Väg tillbaka till platsen när riket följdes från platskortet (#1713); texten skrivs av js/controllers/focus.js (språkbyte laddar om sidan) -->
     <button id="focus-origin" class="chip-btn" type="button" hidden></button>
     <button id="focus-exit" class="chip-btn" type="button" data-i18n="focus.exit">Tillbaka till hela tiden</button>

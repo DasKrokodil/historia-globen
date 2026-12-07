@@ -330,13 +330,27 @@ export function entry({ globe, data }) {
   return {
     id: 'events', name: ui('layer.events'), group: 'people', menu: { on: true, note: ui('layer.eventsNote') }, layer, z: Z.events,
     enabled: s => s.layers.events,
-    update: s => layer.update({ year: s.year, window: s.window, windowBefore: s.windowBefore, windowAfter: s.windowAfter, filters: s.layers.events ? s.filters : none,
-      selectedId: s.selectedId, highlight: s.highlight, focusId: s.focusWar?.id, span: s.span, tag: s.tag, range: s.range, theme: themeOf(s) }),
+    update: s => (layer.heat = heatStyle(s.labels?.flatPx, !!s.on?.areas), layer.update({ year: s.year, window: s.window, windowBefore: s.windowBefore, windowAfter: s.windowAfter, filters: s.layers.events ? s.filters : none,
+      selectedId: s.selectedId, highlight: s.highlight, focusId: s.focusWar?.id, span: s.span, tag: s.tag, range: s.range, theme: themeOf(s) })),
     marks: s => layer.marks({ ...s, theme: themeOf(s) }),
     frame: (now, s) => layer.frame(now, s.selectedId),
     frameAnimating: s => !s.calm && layer.hasSelected(s.selectedId),
-    drawOverlay: (ctx, W, H) => layer.drawOverlay(ctx, W, H),
+    drawOverlay: (ctx, W, H, view) => layer.drawOverlay(ctx, W, H, view, layer.heat),
   };
+}
+
+/** Skenets största radie i skärmpixlar i Platt karta (#2572): vid stark inzoomning blev skenet stora fläckar över flera länder. */
+export const HEAT_FLAT_PX = 56;
+
+/**
+ * Hur händelsernas sken ritas (#2572): null på globen (som förut). I Platt karta (flatPx = skärmpixlar per bildpunkt i 4096-bilden)
+ * har radien ett tak i skärmpixlar, och skenet dämpas när rikena syns (rikesfärgerna och gränserna ska gå att läsa) och när man
+ * zoomar in från nivån Världsdel till Inzoomat (ui/zoomlevels.js). Returnerar { alpha, maxPx, pxPerImg }.
+ */
+export function heatStyle(flatPx, areasOn) {
+  if (!(flatPx > 0)) return null;
+  const close = Math.min(1, Math.max(0, (flatPx - 0.55) / (1.1 - 0.55)));
+  return { alpha: (areasOn ? 0.6 : 1) * (1 - 0.45 * close), maxPx: HEAT_FLAT_PX, pxPerImg: flatPx };
 }
 
 export class EventsLayer {
@@ -455,17 +469,22 @@ export class EventsLayer {
     return visible;
   }
 
-  /** Ritar ett mjukt sken per synlig händelse på den platta lagerbilden. */
-  drawOverlay(ctx, W, H) {
+  /**
+   * Ritar ett mjukt sken per synlig händelse på den platta lagerbilden. heat = heatStyle() (#2572): i Platt karta ett tak för
+   * radien i skärmpixlar och svagare sken; view.unit = bildpunkter per skärmpixel i Platt kartas skarpa karta.
+   */
+  drawOverlay(ctx, W, H, view = null, heat = null) {
     const k = W / 2048; // skenet blir lika stort oavsett bildens upplösning
+    // Största radien i bildpunkter: skärmpixlar gånger bildpunkter per skärmpixel (i 4096-bilden 1 / pxPerImg, skalat till W)
+    const rMax = heat ? heat.maxPx * (view?.unit ?? W / 4096 / heat.pxPerImg) : Infinity, a = heat?.alpha ?? 1;
     for (const e of this.events) {
       const st = this.state.get(e.id);
       if (!st || st.activity <= 0 || (!st.inside && !st.fought)) continue;
       const x = (e._lon + 180) / 360 * W, y = (90 - e._lat) / 180 * H;
-      const r = (26 + 18 * st.activity) * k;
+      const r = Math.min(rMax, (26 + 18 * st.activity) * k);
       const col = CAT[e.category]?.color ?? '#ffffff';
       const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, hexA(col, 0.55 * st.activity));
+      g.addColorStop(0, hexA(col, 0.55 * st.activity * a));
       g.addColorStop(1, hexA(col, 0));
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();

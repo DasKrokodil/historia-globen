@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Historia-globen: ögonblick (#454, #2605)",
+  "description": "data/moments.json. Det som schemat inte kan uttrycka (att varje event finns i events.json och att en händelse bara har ett ögonblick) kontrolleras i scripts/validate-site.py.",
+  "type": "object",
+  "required": ["schema", "notes", "moments"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "type": "string", "pattern": "^historia-globen/moments@1$" },
+    "notes": { "type": "string" },
+    "moments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["event", "type", "duration", "replay"],
+        "additionalProperties": false,
+        "properties": {
+          "event": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "type": { "enum": ["pulse"] },
+          "duration": { "type": "integer", "minimum": 500, "maximum": 4000 },
+          "replay": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

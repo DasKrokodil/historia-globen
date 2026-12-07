@@ -479,3 +479,15 @@ test('orter som alltid tas med (#2157): Visby står i Sveriges ortnamn, med namn
   for (const l of ['sv', 'en', 'de', 'es', 'fr']) assert.equal(visby.name[l], 'Visby');
   assert.ok(Math.abs(visby.coordinates[0] - 18.3) < 0.05 && Math.abs(visby.coordinates[1] - 57.63) < 0.05, 'Visby ligger på Gotland');
 });
+
+test('Kosovo har en etikett i grannlistan på korten som gränsar till det (#2782)', () => {
+  for (const id of ['serbien', 'albanien', 'nordmakedonien', 'montenegro']) {
+    const p = place(id);
+    const kosovo = p.boundary.neighbours.find(n => n.name === 'Kosovo');
+    assert.equal(kosovo?.ne, 'KOS', `${id}: Kosovo ska ha id KOS i boundary.neighbours`);
+    const nb = read(`data/ortnamn/${id}.json`).neighbours.find(n => n.ne === 'KOS');
+    assert.ok(nb, `${id}: Kosovo saknas bland grannetiketterna`);
+    for (const l of ['sv', 'en', 'de', 'es', 'fr']) assert.equal(nb.name[l], 'Kosovo');
+    assert.ok(inGeometry(kosovo.geometry, nb.label[0], nb.label[1]), `${id}: Kosovos etikett ligger inte i Kosovo`);
+  }
+});

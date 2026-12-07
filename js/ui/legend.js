@@ -159,8 +159,10 @@ export class ReligionLegend {
     const imagesHtml = !images ? '' : images.map(n => { const keyed = !!n.keys?.length; return `<div class="rl-images" data-image-note="${esc(n.id)}">
       ${n.title === title ? '' : `<p class="rl-note rl-row">${keyed ? '' : '<span class="swatch rl-shelf" aria-hidden="true"></span>'}<strong>${esc(n.title)}</strong></p>`}
       ${keyed ? n.keys.map(k => `<p class="rl-note rl-row" data-image-key="${esc(k.swatch)}"><span class="swatch rl-${esc(k.swatch)}" aria-hidden="true"></span>${esc(k.text)}</p>`).join('') : ''}
-      <p class="rl-image-text">${n.title === title && !keyed ? '<span class="swatch rl-shelf" aria-hidden="true"></span> ' : ''}${esc(n.text)}${n.sources.length ? ` ${esc(ui('legend.spreadSources'))} ${
-        n.sources.map((src, k) => `<a class="rl-spread-src" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">${k + 1}<span class="sr-only"> ${esc(src.title)} ${esc(ui('legend.newTab'))}</span></a>`).join(', ')}.` : ''}</p></div>`; }).join('');
+      ${n.fixed ? `<p class="rl-image-fixed" data-image-fixed>${esc(n.fixed)}</p>` : ''}
+      <p class="rl-image-text">${n.title === title && !keyed && !n.fixed ? '<span class="swatch rl-shelf" aria-hidden="true"></span> ' : ''}${esc(n.text)}${n.sources.length ? ` ${esc(ui('legend.spreadSources'))} ${
+        n.sources.map((src, k) => `<a class="rl-spread-src" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">${k + 1}<span class="sr-only"> ${esc(src.title)} ${esc(ui('legend.newTab'))}</span></a>`).join(', ')}.` : ''}</p>
+      ${n.credit ? `<p class="rl-note rl-image-credit" data-image-credit>${esc(n.credit)}</p>` : ''}</div>`; }).join('');
     // Vad symbolerna betyder (#271)
     const symbolsHtml = !items.length ? '' : `<p class="rl-note rl-sym-note">${esc(ui('legend.symbolsNote'))}</p>`;
     // Faktarutan på begäran (#308), när någon religion som syns har en
@@ -327,6 +329,43 @@ export class ReligionLegend {
   }
 }
 
+/** Välj ett rike när flera kartområden överlappar vid samma punkt. */
+export class EmpireAreaPop {
+  constructor(pop) {
+    this.pop = pop;
+    this.items = [];
+    this.onChoose = () => {};
+    this.onClose = () => {};
+    pop.addEventListener('click', e => {
+      if (e.target.closest('[data-close]')) { this.onClose(); return; }
+      const button = e.target.closest('[data-empire-choice]');
+      const item = button && this.items[Number(button.dataset.empireChoice)];
+      if (!item) return;
+      this.hide();
+      this.onChoose(item);
+    });
+  }
+
+  show(items, x, y) {
+    this.items = items;
+    this.pop.innerHTML = `<button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
+      <h3 class="rp-head">${esc(ui('empire.areaChoose'))}</h3>
+      <ul class="empire-area-choices">${items.map((item, i) => `<li><button type="button" class="empire-area-choice" data-empire-choice="${i}">
+        <span class="swatch" style="background:${esc(item.color)}"></span><span>${esc(item.label)}</span></button></li>`).join('')}</ul>`;
+    this.pop.hidden = false;
+    const host = this.pop.offsetParent?.getBoundingClientRect() ?? { left: 0, top: 0, width: innerWidth, height: innerHeight };
+    const w = this.pop.offsetWidth, h = this.pop.offsetHeight;
+    this.pop.style.left = `${Math.min(Math.max(8, x - host.left - w / 2), host.width - w - 8)}px`;
+    this.pop.style.top = `${Math.min(Math.max(8, y - host.top + 14), host.height - h - 8)}px`;
+    this.pop.querySelector('[data-empire-choice]')?.focus({ preventScroll: true });
+  }
+
+  hide() {
+    this.pop.hidden = true;
+    this.items = [];
+  }
+}
+
 /**
  * Rikesförklaringen (#437). Den delar placering, mobilformat och tangentbordsmönster med
  * ReligionLegend men visas bara när besökaren väljer "Vilket rike?" i Lager. Det gör att
@@ -382,18 +421,24 @@ export class EmpireLegend {
     if (!this.visible || !this.items.length) { this.legend.hidden = true; this.legend.textContent = ''; this._html = ''; return; }
     // Områden som inte är en stat (#1300) i en egen lista, med mönsterruta och typord i stället för stjärnan
     const areas = this.items.filter(item => item.group.areaKind).sort(byName);
-    const colonies = this.items.filter(item => item.colonial && !item.group.areaKind).sort(byName);
-    const others = this.items.filter(item => !item.colonial && !item.group.areaKind).sort(byName);
+    // Stater utan känd gräns (#2930, capitalPoint): en egen lista med romben, bara när någon sådan punkt syns
+    const states = this.items.filter(item => item.group.capitalPoint && !item.group.areaKind).sort(byName);
+    const colonies = this.items.filter(item => item.colonial && !item.group.areaKind && !item.group.capitalPoint).sort(byName);
+    const others = this.items.filter(item => !item.colonial && !item.group.areaKind && !item.group.capitalPoint).sort(byName);
     const item = ({ group, colonial }) => {
       const name = t(group.name);
       const kindWord = areaKindWord(group.areaKind);
       const label = kindWord ? `${name} · ${kindWord}` : colonial ? `${name} · ${this.text.colonies ?? ui('legend.colonies')}` : name;
       const mark = kindWord ? `<span class="el-area" aria-hidden="true" style="--area:${esc(group.color)}"></span>`
+        : group.capitalPoint ? `<span class="el-state" aria-hidden="true" style="--state:${esc(group.color)}"></span>`
         : symbolImg(group) || '<span class="el-star" aria-hidden="true">★</span>';
-      const aria = kindWord ? ` aria-label="${esc(`${name}, ${kindWord}`)}"` : '';
+      // En stat utan känd gräns (#2930): skärmläsaren hör vad romben betyder; raden öppnar också faktarutan (main.js, onPin)
+      const aria = kindWord ? ` aria-label="${esc(`${name}, ${kindWord}`)}"`
+        : group.capitalPoint ? ` aria-label="${esc(`${name}, ${ui('facts.kind.capitalPoint')}`)}"` : '';
       return `<li data-empire="${esc(group.id)}" tabindex="0" role="button"${aria} aria-pressed="${this.pinned === group.id}" class="${this.highlight === group.id ? 'on' : ''}" title="${esc(this.text.highlight ?? ui('legend.highlightEmpire'))}"><span class="swatch" style="background:${esc(group.color)}"></span>${mark}<span class="rl-name">${esc(label)}</span></li>`;
     };
     const areasHtml = areas.length ? `<p class="el-heading">${esc(ui('legend.areaKinds'))}</p><ul>${areas.map(item).join('')}</ul>` : '';
+    const statesHtml = states.length ? `<p class="el-heading">${esc(ui('legend.capitalPoint'))}</p><ul>${states.map(item).join('')}</ul>` : '';
     const more = (this.text.more ?? ui('legend.moreEmpires')).replace('{count}', others.length);
     const coloniesHtml = colonies.length ? `<p class="el-heading">${esc(this.text.colonial ?? ui('legend.colonialEmpires'))}</p><ul>${colonies.map(item).join('')}</ul>` : '';
     const othersHtml = others.length ? `<details class="el-more"><summary>${esc(more)}</summary><ul>${others.map(item).join('')}</ul></details>` : '';
@@ -402,7 +447,7 @@ export class EmpireLegend {
       this.items.length > 10 ? `<span class="rl-more">+${this.items.length - 10}</span>` : ''}</span>`;
     const html = `<button type="button" class="rl-toggle el-toggle" aria-expanded="${this.open}" aria-controls="el-body"><span class="rl-title">${esc(this.text.title ?? ui('legend.empires'))}</span><span class="rl-chev" aria-hidden="true"></span>${dots}</button>
       <button type="button" class="el-close" data-empire-close aria-label="${esc(ui('legend.closeEmpires'))}">×</button>
-      <div id="el-body" class="rl-body" ${this.open ? '' : 'hidden'}>${coloniesHtml}${areasHtml}${othersHtml}<p class="rl-note el-note">${esc(this.text.highlight ?? ui('legend.highlightEmpire'))}</p></div>`;
+      <div id="el-body" class="rl-body" ${this.open ? '' : 'hidden'}>${coloniesHtml}${areasHtml}${statesHtml}${othersHtml}<p class="rl-note el-note">${esc(this.text.highlight ?? ui('legend.highlightEmpire'))}</p></div>`;
     if (html !== this._html) {
       const focused = this.legend.contains(document.activeElement) && document.activeElement.dataset.empire;
       const scroll = this.legend.querySelector('.rl-body')?.scrollTop ?? 0;

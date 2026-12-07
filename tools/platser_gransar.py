@@ -3,7 +3,7 @@
 platsens fält boundary.geometry (#579): länder ur 1:50m admin 0 via world-atlas 2.0.2, län och delstater ur 1:10m admin 1 (#1159).
 
 Körs för hand: python3 tools/platser_gransar.py
-Ett land väljs med ISO 3166-1 numeriskt id (boundary.ne). Polygoner vars första punkt ligger i en ruta i boundary.exclude ([väst, syd, öst, nord]) tas bort; Natural Earth
+Ett land väljs med ISO 3166-1 numeriskt id (boundary.ne), eller KOS för Kosovos namngivna polygon utan id. Polygoner vars första punkt ligger i en ruta i boundary.exclude ([väst, syd, öst, nord]) tas bort; Natural Earth
 räknar Tokelau till Nya Zeeland, men Tokelau ingår inte i konturen (beslut 2026-11-10 i #579). Koordinaterna avrundas till två decimaler (cirka 1 km) och polygoner med färre än
 fyra punkter tas bort.
 Ett län eller en delstat väljs med adm1_code (boundary.admin1, till exempel SWE-3429 för Skåne län) ur Natural Earth 1:10m admin 1
@@ -39,6 +39,8 @@ LANDSKAP_MIN_DEL = 0.0005   # grader² (cirka 3,5 km²): mindre öar och skär t
 # COAST_MARGIN_KM i js/place-geo.js (20 km), eftersom bara punkter inom marginalen prövas mot dem; 10 km extra för det platta
 # närmevärdet och avrundningen. tests/place-geo.test.mjs kontrollerar att fältet boundary.neighbourKm är minst marginalen.
 NEIGHBOUR_KM = 30
+# Länder utan id i world-atlas som får ett eget id i grannlistan (#2782): Kosovo har ADM0_A3 KOS i Natural Earth (ISO_N3 är −99).
+NE_UTAN_ID = {'Kosovo': 'KOS'}
 # Gränsen delas i bitar som är högst så här många grader stora, och varje bit får en ruta runt sig (border_windows).
 CHUNK_DEG = 2.0
 FILE = Path(__file__).resolve().parent.parent / 'data' / 'platser.json'
@@ -56,6 +58,67 @@ def decode(topo):
             pts.append([x * sx + tx, y * sy + ty])
         arcs.append(pts)
     return arcs
+
+
+def krim_till_ukraina(topo):
+    """Följ kartbeslutets fall 1 även för landskorten och deras grannar (#1843).
+    I world-atlas 2.0.2 består halvön av den gemensamma landbågen (282 baklänges)
+    och kustbågen (639). Ersätt landbågen med kusten i Ukrainas ytterring.
+    """
+    lander = topo['objects']['countries']['geometries']
+    ukraina = next(g for g in lander if g.get('id') == '804')
+    ryssland = next(g for g in lander if g.get('id') == '643')
+    fastlandet = ukraina['arcs'][0][0]
+    halvon = [[~282, 639]]
+    if fastlandet.count(282) != 1 or halvon not in ryssland['arcs']:
+        raise ValueError('Kontrollera Krims kust och landgräns i world-atlas')
+    fastlandet[fastlandet.index(282)] = 639
+    ryssland['arcs'].remove(halvon)
+
+
+def serbien_donau(arcs):
+    """Donausträckan mot Kroatien enligt beslutet i #1836. Övriga gränser följer Natural Earth.
+    I world-atlas 2.0.2 går den gemensamma bågen 488 från Bosnien till Ungern, förbi Ilok vid punkt 18.
+    Mellan Ilok och trelandsgränsen används de gemensamma brytpunkterna för Republic of Serbia och
+    Republic of Croatia år 2024 i Cliopatria v0.2.1 (CC BY 4.0), i samma precision som platskortet.
+    Behåll anslutningarna till Natural Earth i båda ändar. Grannpolygonen läser samma båge baklänges.
+    """
+    delad = arcs[488]
+    if [round(v, 2) for v in delad[18]] != [19.33, 45.27] or [round(v, 2) for v in delad[-1]] != [18.91, 45.93]:
+        raise ValueError('Donaubågen i world-atlas har ändrats; kontrollera anslutningarna för Serbien')
+    donau = [[19.24, 45.30], [19.00, 45.37], [19.00, 45.50], [18.93, 45.56],
+             [18.93, 45.63], [18.93, 45.69], [18.85, 45.69], [18.85, 45.76],
+             [18.86, 45.82], [18.78, 45.82], [18.78, 45.89]]
+    anpassade = arcs.copy()
+    anpassade[488] = delad[:19] + donau + [delad[-1]]
+    return anpassade
+
+
+def slovenien_kroatien(arcs):
+    """Byt den gemensamma landgränsen mot Cliopatrias linje för 2024 (#1833, #1834)."""
+    arc = arcs[472]
+    if [[round(x, 2), round(y, 2)] for x, y in (arc[0], arc[-1])] != [[16.52, 46.50], [13.58, 45.52]]:
+        raise ValueError('Kontrollera anslutningarna för Slovenien och Kroatien i world-atlas')
+    # Republic of Croatia och Republic of Slovenia i Cliopatria v0.2.1 (CC BY 4.0).
+    # Anslut linjen till Natural Earths trelandsgräns och kust i varsin ände.
+    delad = [[16.10, 46.35], [15.60, 46.22], [15.68, 45.96],
+             [15.26, 45.76], [15.26, 45.63], [15.34, 45.63], [15.34, 45.56],
+             [14.93, 45.50], [14.45, 45.63], [14.36, 45.50], [13.71, 45.50]]
+    anpassade = arcs.copy()
+    anpassade[472] = [arc[0], *delad, arc[-1]]
+    return anpassade
+
+
+def olivenza_grans(arcs):
+    """Olivenza/Olivença (#1828): byt den lokala sträckan på Spaniens och Portugals gemensamma båge.
+    De fyra punkterna kommer ur Kingdom of Spain, kartåret 2024 i Cliopatria v0.2.1 (CC BY 4.0),
+    avrundade till kartans två decimaler. Portugals polygon har samma punkter i omvänd ordning.
+    """
+    # world-atlas 2.0.2: båge 412 går söderifrån mot norr. Behåll Natural Earth på båda sidor om avsnittet.
+    arc = arcs[412]
+    if [[round(x, 2), round(y, 2)] for x, y in (arc[13], arc[23])] != [[-7.10, 38.18], [-7.00, 39.06]]:
+        raise ValueError('Natural Earth: den gemensamma bågen vid Olivenza har ändrats')
+    arc[14:23] = [[-7.24, 38.35], [-7.27, 38.67], [-7.12, 38.74], [-6.99, 39.00]]
 
 
 def ring(arcs, idxs):
@@ -186,8 +249,16 @@ def point_in_ring(ring, lon, lat):
     return inside
 
 
+def country_matches(feature, key):
+    """I world-atlas saknar Kosovo numeriskt id. Matcha just den polygonen på namn."""
+    if feature.get('id') is not None:
+        return feature['id'] == key
+    name = feature.get('properties', {}).get('name')
+    return name in NE_UTAN_ID and NE_UTAN_ID[name] == key
+
+
 def geometry(topo, arcs, ne_id, exclude=()):
-    g = next(g for g in topo['objects']['countries']['geometries'] if g.get('id') == ne_id)
+    g = next(g for g in topo['objects']['countries']['geometries'] if country_matches(g, ne_id))
     polys = g['arcs'] if g['type'] == 'MultiPolygon' else [g['arcs']]
     out = []
     for poly in polys:
@@ -345,7 +416,7 @@ def own_country(countries, place):
     """Landets post i world-atlas för platsen: landet med id boundary.ne, eller för ett län (boundary.admin1) det land som rymmer
     flest av gränsens punkter. Ger None om inget land rymmer en enda av dem."""
     if 'ne' in place['boundary']:
-        return next(g for g, _ in countries if g.get('id') == place['boundary']['ne'])
+        return next(g for g, _ in countries if country_matches(g, place['boundary']['ne']))
     pts = [p for poly in place['boundary']['geometry']['coordinates'] for p in poly[0]]
     best, most = None, 0
     for g, rings in countries:
@@ -361,7 +432,7 @@ def clip_neighbours(countries, place, pad_km=None):
     hål i ett land är ett annat land, som är med här om det ligger nära). Platsens eget land är inte med: för ett län (Skåne) är det
     landet länet ligger i. Delarna ligger kvar i landets egna koordinater, så en granne på andra sidan om datumlinjen får
     längdgrader på andra sidan om 180°; rutorna som ligger över 180° prövas därför också flyttade ±360°. Ger en lista
-    [{'name', 'ne' (saknas för länder utan id i Natural Earth, som Kosovo), 'geometry'}] i namnordning. placeEvents() i
+    [{'name', 'ne' (ISO-numret; Kosovo saknar det och får KOS, se NE_UTAN_ID; saknas för andra länder utan id), 'geometry'}] i namnordning. placeEvents() i
     js/place-geo.js räknar en punkt inne i ett av dessa länder som utanför platsen, också inom kustmarginalen."""
     own = own_country(countries, place)
     wins = border_windows(place['boundary']['geometry'], pad_km)
@@ -384,6 +455,8 @@ def clip_neighbours(countries, place, pad_km=None):
             entry = {'name': g['properties'].get('name', '?')}
             if g.get('id') is not None:
                 entry['ne'] = g['id']
+            elif entry['name'] in NE_UTAN_ID:
+                entry['ne'] = NE_UTAN_ID[entry['name']]
             entry['geometry'] = {'type': 'MultiPolygon', 'coordinates': [[p] for p in pieces]}
             out.append(entry)
     return sorted(out, key=lambda n: n['name'])
@@ -403,13 +476,22 @@ def main():
         sys.exit(f"--plats: okänd plats {', '.join(sorted(only - {p['id'] for p in doc['places']}))}")
     with urllib.request.urlopen(URL, timeout=60) as r:
         topo = json.load(r)
+    krim_till_ukraina(topo)
     arcs = decode(topo)
+    olivenza_grans(arcs)
     countries = load_countries(topo, arcs)
     admin1 = landskap = None
     for place in doc['places']:
         if only and place['id'] not in only:
             continue
         b = place['boundary']
+        plats_arcs, grannar = arcs, countries
+        if place['id'] in ('slovenien', 'kroatien'):
+            plats_arcs = slovenien_kroatien(arcs)
+        if place['id'] in ('serbien', 'kroatien'):
+            plats_arcs = serbien_donau(plats_arcs)
+        if plats_arcs is not arcs:
+            grannar = load_countries(topo, plats_arcs)
         if 'landskap' in b:
             if landskap is None:
                 if landskap_fil:
@@ -427,11 +509,11 @@ def main():
                         admin1 = json.load(r)
             b['geometry'] = admin1_geometry(admin1, b['admin1'])
         else:
-            b['geometry'] = geometry(topo, arcs, b['ne'], b.get('exclude', []))
+            b['geometry'] = geometry(topo, plats_arcs, b['ne'], b.get('exclude', []))
         n = sum(len(p[0]) for p in b['geometry']['coordinates'])
         print(f"{place['id']}: {len(b['geometry']['coordinates'])} polygoner, {n} punkter")
         b['neighbourKm'] = NEIGHBOUR_KM
-        b['neighbours'] = clip_neighbours(countries, place)
+        b['neighbours'] = clip_neighbours(grannar, place)
         for nb in b['neighbours']:
             print(f"  granne {nb['name']}: {len(nb['geometry']['coordinates'])} delar, {sum(len(p[0]) for p in nb['geometry']['coordinates'])} punkter")
     FILE.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')

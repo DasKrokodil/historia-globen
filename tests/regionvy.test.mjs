@@ -1,12 +1,12 @@
 // Regionvyn i Platt vy (#1641): ramningen av en liten plats (js/region-frame.js). Ramen räknas ur platsens gräns i
-// data/platser.json (placeBounds), skalan i öst–väst är cos(mittbredden), och bara platser upp till cirka 5 grader på marken
+// data/platser.json (placeBounds), skalan i öst–väst är cos(mittbredden), och bara platser upp till 15 grader på marken (REGION_MAX_DEG; 5 före #2700)
 // får vyn. Ritningen och knapparna prövas av webbläsartestet (tests/webblasare.mjs, "regionvyn").
 // Kör: node --test 'tests/*.test.mjs'
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { placeBounds } from '../js/place-geo.js';
-import { regionSize, regionEligible, regionFrame, freeArea, REGION_MAX_DEG, REGION_FILL } from '../js/region-frame.js';
+import { regionSize, regionEligible, regionFrame, freeArea, hasRoom, REGION_MAX_DEG, REGION_FILL } from '../js/region-frame.js';
 import { PlacesLayer, entry } from '../js/layers/places.js';
 import { LayerRegistry } from '../js/layers/registry.js';
 
@@ -29,13 +29,13 @@ test('skalan i öst–väst är cos(mittbredden), så att platsen får sin form 
   close(regionSize({ west: -1, east: 1, south: -1, north: 1 }).kx, 1, 1e-12, 'ekvatorn');
 });
 
-test('Skåne och Danmark får regionvyn; Sverige, Aotearoa och Grönland behåller Platt vys inramning', () => {
-  for (const id of ['skane', 'danmark']) {
+test('Skåne, Danmark och länderna upp till 15 grader (#2700) får regionvyn; Aotearoa, Grönland och USA behåller sin inramning', () => {
+  for (const id of ['skane', 'danmark', 'osterrike', 'lappland', 'polen', 'grekland', 'tyskland', 'frankrike', 'finland', 'italien', 'storbritannien', 'egypten', 'sverige', 'etiopien']) {
     const b = placeBounds(place(id));
     assert.ok(regionEligible(b), `${id} ska få regionvyn: ${JSON.stringify(regionSize(b))}`);
     assert.ok(regionSize(b).ground <= REGION_MAX_DEG);
   }
-  for (const id of ['sverige', 'aotearoa', 'gronland']) {
+  for (const id of ['aotearoa', 'gronland', 'usa']) {
     const b = placeBounds(place(id));
     assert.ok(!regionEligible(b), `${id} är större än ${REGION_MAX_DEG} grader och ska inte få regionvyn: ${regionSize(b).ground.toFixed(1)}`);
   }
@@ -86,6 +86,16 @@ test('mobil: arket och fokusraden nertill och vyns ruta upptill lämnar en fri y
   assert.ok(f.box.y0 >= 160 && f.box.y1 <= 440 && f.box.x0 >= 0 && f.box.x1 <= 400, JSON.stringify(f.box));
 });
 
+test('mobil med utfällt ark (#2781): ryms vyn inte väljs den yta som ger störst skala, inte en smal remsa under zoomknapparna', () => {
+  const view = { w: 400, h: 800 };
+  const shape = regionSize(placeBounds(place('skane')));
+  // Arket upp till y 388, vyns ruta uppe till vänster, zoomknapparna i en kolumn till höger: ingen yta når MIN_FREE
+  const free = freeArea(view, [{ x0: 8, y0: 380, x1: 392, y1: 800 }, { x0: 8, y0: 60, x1: 300, y1: 235 }, { x0: 336, y0: 70, x1: 392, y1: 275 }], shape);
+  assert.ok(!hasRoom(free));
+  assert.ok(free.w >= 100 && free.h >= 100, `ytan är ${free.w}×${free.h}, en smal remsa`);
+  assert.ok(free.x + free.w <= 336 || free.y >= 275, 'ytan ligger inte under zoomknapparna');
+});
+
 test('den fria ytan väljer den remsa som ger platsen störst skala', () => {
   const view = { w: 1000, h: 600 };
   const box = { x0: 0, y0: 0, x1: 300, y1: 150 }; // rutan uppe till vänster
@@ -96,6 +106,18 @@ test('den fria ytan väljer den remsa som ger platsen störst skala', () => {
   assert.equal(freeArea(view, [box]).y, 150);
   // En rektangel utanför ytan eller null ändrar ingenting
   assert.deepEqual(freeArea(view, [null, { x0: 1200, y0: 0, x1: 1300, y1: 10 }]), { x: 0, y: 0, w: 1000, h: 600 });
+});
+
+test('Sverige på dator (#2781): ytan mellan regionrutan och zoomknapparna väljs, inte en smal remsa vänster om fokusraden', () => {
+  // Mått från platsens karta för Sverige i 1280 × 800 med kortet öppet: kort, fokusrad, regionvyns ruta och zoomknappar (kartans pixlar)
+  const view = { w: 1280, h: 537 };
+  const rects = [{ x0: 870, y0: 0, x1: 1264, y1: 478 }, { x0: 252, y0: 486, x1: 1028, y1: 535 }, { x0: 16, y0: 16, x1: 296, y1: 200 }, { x0: 792, y0: 12, x1: 858, y1: 190 }];
+  const shape = regionSize({ west: 11, east: 24.2, south: 55.3, north: 69.1 });
+  // Den giriga vägen tog först remsan vänster om fokusraden (252 px bred, poäng 39 mot 35) och blev kvar med 252 × 337 px
+  assert.deepEqual(freeArea(view, rects, shape), { x: 296, y: 0, w: 496, h: 486 });
+  // Utan form är det fortfarande den giriga ytan (störst yta först)
+  const greedy = freeArea(view, rects);
+  assert.ok(greedy.w > 0 && greedy.h > 0);
 });
 
 test('platsens lager ritas i regionvyns skarpa karta, och bara lager som anmäler region', () => {
@@ -160,4 +182,21 @@ test('regionvyn: omgivningen tonas ned utanför platsen och måttet kommer från
   assert.match(fills[0][1], /0\.25\)$/, 'omgivningen nedtonad cirka 25 %');
   assert.equal(fills[0][2], 'evenodd');
   close(log.filter(l => l[0] === 'stroke')[1][2], 5, 1e-9, 'kärnan 2,5 skärmpixlar · 2 bildpunkter per skärmpixel');
+});
+
+// #2697: Öland (0,4 × 1,14 grader på marken) är högt och smalt. Den giriga remsan vid sidan av rutan var störst i skala men bara
+// 96 px bred, under vyns minsta yta, så mobil föll tillbaka till Platt karta fast den breda ytan under rutan rymde vyn.
+test('ett högt och smalt landskap får en yta som rymmer vyn när en sådan finns (Öland i mobil, #2697)', () => {
+  const view = { w: 400, h: 440 };
+  const shape = regionSize(placeBounds(place('oland')));
+  const covers = [
+    { x0: 0, y0: 0, x1: 304, y1: 214 },    // rutan uppe till vänster
+    { x0: 304, y0: 0, x1: 400, y1: 214 },  // zoomknapparna uppe till höger
+    { x0: 0, y0: 389, x1: 400, y1: 440 },  // fokusraden nertill
+  ];
+  const free = freeArea(view, covers, shape);
+  assert.ok(hasRoom(free), `ytan ${free.w} × ${free.h} rymmer inte vyn`);
+  // Inga rutor över platsens yta, och en plats som inte är hög och smal väljer som förut
+  for (const c of covers) assert.ok(c.x1 <= free.x || c.x0 >= free.x + free.w || c.y1 <= free.y || c.y0 >= free.y + free.h, JSON.stringify([free, c]));
+  assert.ok(!hasRoom(freeArea({ w: 400, h: 200 }, [{ x0: 0, y0: 0, x1: 400, y1: 120 }], shape)), 'finns ingen yta som rymmer vyn gäller reserven');
 });

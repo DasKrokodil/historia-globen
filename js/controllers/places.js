@@ -51,6 +51,7 @@ export function createPlaces(app) {
   }
 
   const at = ll => (ll ? placeAt(cards, ll.lon, ll.lat) : null);
+  const canTapAt = ll => inFollowed(ll) || (!app.region?.place && allowed() && hintsOn() && !!at(ll));
   const follow = place => app.startFocus(`place:${place.id}`);
 
   // ---- tryck -----------------------------------------------------------------------------------------------------
@@ -90,7 +91,7 @@ export function createPlaces(app) {
     });
     canvas.addEventListener('pointerleave', () => { cancelAnimationFrame(raf); set(false); });
   }
-  flatMap.placeAt = ll => (followed() ? inFollowed(ll) : allowed() && hintsOn() && !!at(ll));
+  flatMap.placeAt = canTapAt;
 
   // ---- tangentbord och skärmläsare -------------------------------------------------------------------------------
   const flatOpen = () => !$('flat-view').hidden;
@@ -147,7 +148,7 @@ export function createPlaces(app) {
   // ---- knappen "Visa på Platt karta" i platsens kort --------------------------------------------------------------
   /**
    * Byt till Platt karta och ram in platsen. Kameran på globen flyger inte, och inget eget läge börjar. En liten plats (upp till
-   * cirka 5 grader, Skåne och Danmark) får regionvyn i stället (#1641, controllers/region.js): en skarp, inzoomad karta.
+   * högst 15 grader, Skåne, Danmark, Polen) får regionvyn i stället (#1641, controllers/region.js): en skarp, inzoomad karta.
    */
   function showInFlat(place) {
     // Regionvyn kommer ihåg vyn och kameran man kommer från, innan vyn byts, så att Lämna regionvyn kan ställa tillbaka dem (#1864)
@@ -206,5 +207,5 @@ export function createPlaces(app) {
     }
   }
 
-  return { allowed, ensure, tap, showInFlat, openStep, closeStep, markStep, lineStep, cards: () => cards };
+  return { allowed, ensure, tap, canTapAt, showInFlat, openStep, closeStep, markStep, lineStep, cards: () => cards };
 }

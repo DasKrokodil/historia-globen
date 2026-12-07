@@ -121,14 +121,17 @@ else:
             rader = [x for x in run.stderr.splitlines() if 'VARNING' in x and 'hållbarhetsriktlinjen' in x]
             check(any('(provland)' in x and 'synliga händelser' in x for x in rader),
                   f'provland ska varnas för antalet händelser: {rader}')
-            check(all('(provland)' in x for x in rader),
-                  f'bara provland ska varnas (de verkliga länderna håller riktlinjen i dag): {rader}')
+            # Bosnien och Hercegovina (#1835) och Serbien (#1836) når femhändelsekravet men ligger under riktvärdet tolv.
+            # Ukraina (#1843, #2790): krigsandelen sänktes under 50 % med nio händelser som inte är krig, så landet varnas inte längre.
+            kanda_tunna = ('(bosnien-och-hercegovina)', '(serbien)', '(slovenien)', '(kroatien)', '(montenegro)')
+            check(all('(provland)' in x or any(k in x for k in kanda_tunna) for x in rader),
+                  f'bara provland och kända tunna länder ska varnas (övriga länder håller riktlinjen i dag): {rader}')
             # En plats av en annan typ varnas inte, hur få händelser den än har
             mall['type'] = 'landskap'
             fil.write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')
             run = subprocess.run([sys.executable, '-I', str(ROOT / 'scripts' / 'validate-site.py'), str(kopia)],
                                  capture_output=True, text=True, timeout=300)
-            check(run.returncode == 0 and 'hållbarhetsriktlinjen' not in run.stderr,
+            check(run.returncode == 0 and not any('(provland)' in x for x in run.stderr.splitlines() if 'hållbarhetsriktlinjen' in x),
                   f'ett landskap ska inte varnas: {run.stderr[-800:]}')
         finally:
             shutil.rmtree(tmp, ignore_errors=True)

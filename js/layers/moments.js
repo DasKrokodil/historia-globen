@@ -1,0 +1,142 @@
+// Lagertyp "punkt" för ögonblick (#454, #2605, beslut docs/beslut/2026-12-03-ogonblick-pulse.md): ett kort sken på kartan vid en
+// händelse, som besökaren själv startar med knappen Spela ögonblick i faktarutan. Inget startar av sig självt.
+//
+// Ritas på den ekvirektangulära lagerbilden (beslut 1) som de andra lagren, så att samma ring syns både på globen och i Platt vy.
+// Tre lägen: 'idle' (inget ritas), 'playing' (ringarna sprider sig under `duration` millisekunder) och 'still' (en stilla markering
+// kvar efteråt). Tiden räknas med klockan, inte med tidslinjens år. `animating()` är sant bara under 'playing', så att lagerbilden
+// ritas om varje bildruta så länge ögonblicket spelas och annars inte alls. Med Lugn rörelse (s.calm) hoppar play() direkt till
+// 'still': samma markering utan rörelse. Markeringen försvinner när en annan händelse väljs eller faktarutan stängs, och när
+// lagret stängs av i Lager.
+//
+// Datan (data/moments.json) har bara händelsens id, typen, längden och om det går att spela om. Platsen kommer ur händelsen.
+import { Z } from './registry.js';
+import { ui } from '../i18n.js';
+
+/** Ringarnas fördröjning i förhållande till varandra (andelar av tiden) och hur långt de når. */
+const RINGS = [0, 0.16, 0.32, 0.48];
+const RING_SPAN = 0.52; // en ring lever så här stor andel av `duration`
+
+export function entry({ data, refresh }) {
+  const layer = new MomentsLayer(data, refresh);
+  return {
+    id: 'moments', name: ui('layer.moments'), group: 'settings', menu: { on: true, note: ui('layer.momentsNote') }, layer, z: Z.moments,
+    enabled: s => !!s.layers.moments,
+    update: s => { layer.sync(s); return layer.state; },
+    animating: () => layer.animating(),
+    drawOverlay: (ctx, W, H, view) => layer.drawOverlay(ctx, W, H, view),
+  };
+}
+
+export class MomentsLayer {
+  /** data: DATA (byId för platsen), refresh: ritar om lagerbilden (startar bildruteloopen i controllers/render.js). */
+  constructor(data, refresh = () => {}) {
+    this.data = data; this.refresh = refresh;
+    this.items = new Map(); // händelsens id → posten ur data/moments.json
+    this.enabled = false;
+    this.eventId = null; this.state = 'idle'; this.start = 0; this.duration = 0;
+    this.onToggle = () => {}; // main.js: knappen i faktarutan kommer och går med raden i Lager
+    this.onChange = () => {}; // main.js: knappen i faktarutan och statusraden följer läget
+    this.now = () => performance.now();
+  }
+
+  /** Läser in data/moments.json; poster vars händelse saknas eller inte har en punkt tas inte med. */
+  load(doc) {
+    this.items = new Map();
+    for (const m of doc?.moments ?? []) if (m.type === 'pulse' && this.at(m.event)) this.items.set(m.event, m);
+  }
+
+  /** Händelsens plats [längd, bredd] eller null. */
+  at(id) {
+    const c = this.data.byId?.[id]?.location?.coordinates;
+    return Array.isArray(c) && c.length >= 2 ? c : null;
+  }
+
+  /** Händelsens ögonblick, men bara när lagret är på i Lager. */
+  momentFor(id) { return this.enabled ? this.items.get(id) ?? null : null; }
+
+  /** Följer tillståndet: markeringen hör till händelsen som är vald och lagret som är på. */
+  sync(s) {
+    // registret har redan satt this.enabled när valen ändrades (registry.apply), så ändringen jämförs med det som sågs sist
+    this.enabled = !!s.layers?.moments;
+    if (this.seen !== this.enabled) { const first = this.seen === undefined; this.seen = this.enabled; if (!first) queueMicrotask(() => this.onToggle()); }
+    if (this.state !== 'idle' && (!this.enabled || s.selectedId !== this.eventId)) this.reset();
+  }
+
+  /** Spelar ögonblicket för händelsen id. calm: Lugn rörelse, då visas bara den stilla markeringen. */
+  play(id, { calm = false } = {}) {
+    const m = this.momentFor(id);
+    if (!m || this.state === 'playing') return false;
+    this.eventId = id; this.duration = m.duration; this.start = this.now();
+    this.state = calm ? 'still' : 'playing';
+    this.onChange(this.state);
+    this.refresh();
+    return true;
+  }
+
+  reset() {
+    if (this.state === 'idle') return;
+    this.state = 'idle'; this.eventId = null;
+    this.onChange('idle');
+    this.refresh();
+  }
+
+  /** Sant så länge lagerbilden behöver ritas om varje bildruta (registry.animating). */
+  animating() { return this.enabled && this.state === 'playing'; }
+
+  /** Hur långt ögonblicket har kommit, 0 till 1. */
+  progress() { return this.duration ? Math.min(1, (this.now() - this.start) / this.duration) : 1; }
+
+  drawOverlay(ctx, W, H, view = null) {
+    if (!this.enabled || this.state === 'idle') return;
+    const at = this.at(this.eventId);
+    if (!at) return;
+    let p = 0;
+    if (this.state === 'playing') {
+      p = this.progress();
+      if (p >= 1) { this.state = 'still'; queueMicrotask(() => this.onChange('still')); } // klart: den stilla markeringen ritas nu och står kvar
+    }
+    // Måtten räknas i skärmpixlar: registret ger bildpunkter per skärmpixel (Platt kartas skarpa bild), annars gäller 4096-bilden
+    // (cirka fyra bildpunkter per skärmpixel på globen, W / 1024)
+    const u = view?.unit ?? W / 1024, R = 70 * u;
+    const x = (at[0] + 180) / 360 * W, y = (90 - at[1]) / 180 * H;
+    ctx.save();
+    for (const dx of [0, -W, W]) { // en ring nära datumlinjen fortsätter på andra sidan bilden
+      if (dx && Math.abs(x + dx - W / 2) > W / 2 + R) continue;
+      if (this.state === 'playing') this.drawPulse(ctx, x + dx, y, R, p, u);
+      else this.drawStill(ctx, x + dx, y, R, u);
+    }
+    ctx.restore();
+  }
+
+  /** Fyra ringar som sprider sig från platsen och bleknar, med ett mjukt sken i mitten; alla färdiga när tiden är ute (kraftigare på DasKrokodils begäran, #2605). */
+  drawPulse(ctx, x, y, R, p, w) {
+    // Skenet i mitten: starkast i början och borta när sista ringen har nått ut
+    const glow = Math.max(0, 1 - p) * 0.55;
+    if (glow > 0) {
+      const g = ctx.createRadialGradient(x, y, 0, x, y, R * 0.8);
+      g.addColorStop(0, `rgba(255,236,170,${glow.toFixed(3)})`); g.addColorStop(1, 'rgba(255,236,170,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R * 0.8, 0, Math.PI * 2); ctx.fill();
+    }
+    for (const delay of RINGS) {
+      const q = (p - delay) / RING_SPAN;
+      if (q <= 0 || q >= 1) continue;
+      const ease = 1 - (1 - q) * (1 - q);
+      const alpha = 1 - q * q;
+      ctx.beginPath(); ctx.arc(x, y, Math.max(1, R * ease), 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(12,24,44,${(alpha * 0.8).toFixed(3)})`; ctx.lineWidth = 8 * w; ctx.stroke();
+      ctx.strokeStyle = `rgba(255,226,140,${alpha.toFixed(3)})`; ctx.lineWidth = 4 * w; ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(x, y, 5 * w, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,226,140,1)'; ctx.fill();
+  }
+
+  /** Efteråt: en stilla ring runt platsen, med mörk kant under så att den syns mot både land och hav. */
+  drawStill(ctx, x, y, R, w) {
+    // Streckad och svagare än klungornas och den valda händelsens hela mässingsring, så att den inte tas för en markering (UX-granskningen)
+    const r = R * 0.32;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.setLineDash([]); ctx.strokeStyle = 'rgba(12,24,44,0.55)'; ctx.lineWidth = 6 * w; ctx.stroke();
+    ctx.setLineDash([7 * w, 5 * w]); ctx.strokeStyle = 'rgba(255,226,140,0.85)'; ctx.lineWidth = 3 * w; ctx.stroke();
+    ctx.setLineDash([]);
+  }
+}

@@ -10606,5 +10606,37 @@
     "source": "commons-bild-slaget-vid-qadisiyya",
     "id": "slaget-vid-qadisiyya",
     "file": "slaget-vid-qadisiyya.webp"
+  },
+  {
+    "kind": "historisk",
+    "style": "grotta",
+    "caption": {
+      "sv": "Nutida foto (2023) av Narmerpaletten på Egyptiska museet, inte från händelsens tid. Foto: Mustang Joe. Licens: CC0.",
+      "en": "Modern photograph (2023) of the Narmer Palette at the Egyptian Museum, not from the time of the event. Photo: Mustang Joe. Licence: CC0.",
+      "de": "Heutiges Foto (2023) der Narmer-Palette im Ägyptischen Museum, nicht aus der Zeit des Ereignisses. Foto: Mustang Joe. Lizenz: CC0.",
+      "es": "Foto actual (2023) de la paleta de Narmer en el Museo Egipcio, no de la época del acontecimiento. Foto: Mustang Joe. Licencia: CC0.",
+      "fr": "Photo actuelle (2023) de la palette de Narmer au Musée égyptien, et non de l’époque de l’événement. Photo : Mustang Joe. Licence : CC0."
+    },
+    "credit": "Mustang Joe / Wikimedia Commons",
+    "license": "CC0",
+    "source": "commons-bild-hieroglyferna-i-egypten",
+    "id": "hieroglyferna-i-egypten",
+    "file": "hieroglyferna-i-egypten.webp"
+  },
+  {
+    "kind": "historisk",
+    "style": "antik",
+    "caption": {
+      "sv": "Nutida foto (2006) av en krukskärva med meroitisk kursivskrift på British Museum i London, inte från händelsens tid. Foto: Udimu. Licens: CC BY-SA 3.0.",
+      "en": "Modern photograph (2006) of a potsherd with Meroitic cursive writing at the British Museum in London, not from the time of the event. Photo: Udimu. Licence: CC BY-SA 3.0.",
+      "de": "Heutiges Foto (2006) einer Tonscherbe mit meroitischer Kursivschrift im British Museum in London, nicht aus der Zeit des Ereignisses. Foto: Udimu. Lizenz: CC BY-SA 3.0.",
+      "es": "Foto actual (2006) de un fragmento de cerámica con escritura cursiva meroítica en el British Museum de Londres, no de la época del acontecimiento. Foto: Udimu. Licencia: CC BY-SA 3.0.",
+      "fr": "Photo actuelle (2006) d’un tesson portant une écriture cursive méroïtique au British Museum de Londres, et non de l’époque de l’événement. Photo : Udimu. Licence : CC BY-SA 3.0."
+    },
+    "credit": "Udimu / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-meroitisk-skrift",
+    "id": "meroitisk-skrift",
+    "file": "meroitisk-skrift.webp"
   }
 ]

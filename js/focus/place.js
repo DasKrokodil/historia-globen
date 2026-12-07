@@ -60,9 +60,10 @@ export function showPlaceCard(app, place, events, { follow = true, note = '', fo
   const empires = periods.length ? { title: ui('place.empires', { count: rows.filter(r => r.kind === 'empire').length }),
     note: [ui('place.empiresNote'), ...(follow ? [ui('place.followLeaves')] : [])].join(' '), follow: ui('place.followEmpireShort'), rows: periods } : null;
   app.store.setSelected(null);
-  // Fast rad om vad kortet visar (#1260) och tillståndsraden för året som visas (bara i Fokus; i en tur styr steget året)
-  const today = placeTodayLine(place, rows.some(r => r.kind === 'empire'));
-  panel.showSelection({ label: ui('place.label'), name: place.name, lead: placeLead(place), today, state: follow ? panel.placeState ?? '' : '', emblems: place.emblems,
+  // Tillståndsraden gäller året i Fokus. I en tur styr steget året.
+  const countryCard = place.type === 'country';
+  panel.showSelection({ label: ui('place.label'), name: place.name, lead: placeLead(place), state: follow ? panel.placeState ?? '' : '', emblems: place.emblems,
+    placeId: place.id, countryCard, onGlossary: countryCard ? panel.onGlossary : null,
     intro: place.intro, introNotes: place.introNotes, mapNote: ui('place.mapContext'),
     // Visa i Platt karta (#1161): byter vy och ramar in platsen; knappen finns när main.js har kopplat återanropet
     // En liten plats får regionvyn (#1641), och knappen säger det, men bara när den ryms (#1692, controllers/region.js)
@@ -74,16 +75,6 @@ export function showPlaceCard(app, place, events, { follow = true, note = '', fo
   app.surfaces.opened('place-card'); // Samtidigt-panelen stängs, i bred skärm också (#1865): kortet och listan delar plats
   $('app').classList.add('has-detail');
   app.region?.refreshButton?.(follow ? place : null); // kortet syns nu: knappens text räknas om på det som täcker kartan (#1692)
-}
-
-/**
- * Den fasta raden på ett landkort (#1260): "Det här är dagens Sverige. Rikena visar var området hörde hemma då." Bara för en plats av
- * typen land; andra meningen bara när kortet har riken att visa (hasEmpires), annars pekar den på en lista som inte finns. Tom för
- * andra platstyper. Texten är gränssnittstext på alla fem språk (place.today, place.todayEmpires); landets namn ur platsen.
- */
-export function placeTodayLine(place, hasEmpires, tx = t, tui = ui) {
-  if (place?.type !== 'country') return '';
-  return [tui('place.today', { name: tx(place.name) }), hasEmpires ? tui('place.todayEmpires') : ''].filter(Boolean).join(' ');
 }
 
 /**
@@ -194,7 +185,10 @@ export function entry(app) {
     startsAtRangeEnd: true, // började platsen följas under ett tidsintervall visas den för intervallets slutår, som riken och Tillbaka till ett år (#1163)
     empty: { year: 'place.emptyYear', next: 'place.emptyYearNext' },
     async load(id) {
-      const place = (await loadPlaces()).find(x => x.id === id);
+      // retry: en delad länk som öppnas igen efter ett nätverksfel försöker hämta platserna på nytt (#2491)
+      const place = (await loadPlaces({ retry: true })).find(x => x.id === id);
+      // Platserna kunde inte hämtas: säg det, i stället för att säga att platsen saknas (#2491)
+      if (!place && placesLoadStatus() === 'error') return { unavailable: 'place.loadError' };
       const evs = place ? visible(place) : [];
       if (!evs.length) return { unavailable: 'place.unavailable' };
       await ensurePlaceFacts(place);
@@ -202,10 +196,14 @@ export function entry(app) {
       return { title: `${t(place.name)} · ${formatYearSpan(evs[0].start, lastEnd)}`, short: t(place.name), from, to,
         center: place.view.center, zoom: place.view.zoom, place, themeEvents: evs, eventIds: new Set(evs.map(e => e.id)) };
     },
-    start(f) {
+    start(f, { fromAddress = false } = {}) {
       showCard(f, true);
       // En jakt pågår samtidigt med platsen (#893). Platsen begränsar vad som syns, så säg det när uppdraget inte går att klara (#1439)
       warnHuntImpossible(app.hunt, f.themeEvents, 'place.huntImpossible');
+      // Ett landskap öppnar platsens karta av sig själv (#2514). Inte ur en adress: länken sätter vyn och kameran själv efteråt
+      // (js/controllers/address.js) och kan inte säga att platsens karta ska vara öppen, så en delad länk ger Fokus på globen som förut,
+      // och genvägen i fokusraden är vägen dit.
+      if (!fromAddress) app.region?.autoOpen(f.place);
     },
     facts: { has: () => true, show: f => showCard(f) },
     menuLoad: loadPlaces,

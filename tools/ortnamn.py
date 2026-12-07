@@ -93,8 +93,12 @@ SEA_EAST_LIMIT = {
 # ifrån. Naujaat (Nunavut): officiellt namn Naujaat sedan 2015-07-02 enligt Wikidata (Q1723761, P1448); NAME_SV har det äldre
 # Repulse Bay medan en, de, es och fr har Naujaat. Wikidatas svenska etikett är också Repulse Bay, men den har inget datum och är
 # inget officiellt namn.
+# Kuriska sjön (Curonian Lagoon, Q5596): Natural Earths en, es och fr har Kaliningrad, stadens namn, för lagunen. Namnen på sv och de är
+# redan rätt (Kuriska sjön, Kurisches Haff). en, es och fr följer språklänkarna i en.wikipedia för Q5596 (kontrollerade 2026-12-06):
+# Curonian Lagoon, Laguna de Curlandia, Lagune de Courlande (geografens granskning före v6.7.0, #2966).
 NAME_OVERRIDES = {
     1159151045: {'wikidata': 'Q1723761', 'name': {'sv': 'Naujaat'}},
+    1159120003: {'wikidata': 'Q5596', 'name': {'en': 'Curonian Lagoon', 'es': 'Laguna de Curlandia', 'fr': 'Lagune de Courlande'}},
 }
 # Orter i Natural Earth som alltid tas med i en plats fil, också när urvalet stannar vid MAX_PLACES (#2157): plats -> NE_ID.
 # Visby (SCALERANK 7) föll bort i Sveriges ram, som också räcker till Berlin, Riga och Sankt Petersburg, fast det är Gotlands
@@ -250,10 +254,19 @@ def label_point(geom, fr, reach=None, east=None):
 
 def iso_n3(props):
     v = props.get('ISO_N3')
-    return props.get('ISO_N3_EH') if v in (None, '', '-99') else v
+    v = props.get('ISO_N3_EH') if v in (None, '', '-99') else v
+    if v in (None, '', '-99') and props.get('ADM0_A3') in NE_UTAN_ISO_A3:
+        return props['ADM0_A3']  # Kosovo (#2782)
+    return v
 
 
 KOMPLETTERING_SOURCE = ['wikidata']
+# Länder utan ISO_N3 i Natural Earth (−99 också i ISO_N3_EH) som får sin ADM0_A3 som id i stället (#2782). Samma id står i
+# boundary.neighbours i data/platser.json (NE_UTAN_ID i tools/platser_gransar.py).
+NE_UTAN_ISO_A3 = {'KOS'}
+# Landsnamn där Natural Earths officiella namn skiljer sig från namnet på landets eget kort (#2782): Kina heter China på en, de och fr
+# (Natural Earth har People's Republic of China, Volksrepublik China och République populaire de Chine), som på kortet för kina.
+LAND_NAMN = {'156': {'en': 'China', 'de': 'China', 'fr': 'Chine'}}
 
 
 def komplettering():
@@ -393,6 +406,7 @@ def build(place, ne_places, marine, countries, country_ne):
         if pt is None:
             continue
         nm, fb = names(f['properties'], True)
+        nm = {**nm, **LAND_NAMN.get(str(nb['ne']), {})}
         item = {'ne': str(nb['ne']), 'label': pt, 'name': nm}
         if fb:
             item['fallback'] = fb
@@ -412,6 +426,7 @@ def build(place, ne_places, marine, countries, country_ne):
         if pt is None:
             continue
         nm, fb = names(f['properties'], True)
+        nm = {**nm, **LAND_NAMN.get(iso, {})}
         item = {'ne': iso, 'label': pt, 'name': nm, 'sea': True, 'km': km}
         if far:
             item['far'] = True
@@ -432,9 +447,15 @@ def build(place, ne_places, marine, countries, country_ne):
     out['seas'] = []
     for rank, ne_id, p, pt in seas[:MAX_SEAS]:
         nm, fb = names(p, False)
+        fix = NAME_OVERRIDES.get(ne_id)
+        if fix:
+            nm.update(fix['name'])
+            fb = [l for l in fb if l not in fix['name']]
         item = {'id': f'ne-{ne_id}', 'kind': p['featurecla'], 'rank': rank, 'label': pt, 'name': nm}
         if fb:
             item['fallback'] = fb
+        if fix:
+            item['wikidata'] = fix['wikidata']
         out['seas'].append(item)
     return out
 

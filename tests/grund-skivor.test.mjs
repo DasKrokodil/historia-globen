@@ -1,0 +1,131 @@
+// Kartbotten i platsens karta (#2702, del av #1420): raderna med kind "grund" i data/bildlager.json, giltiga bounds, valet av skiva
+// efter år och plats, att bilden bara ritas i platsens karta i Platt vy, och att den släpps när platsens karta stängs, året lämnar
+// skivans period eller raden slås av (#1421, #1521). Körs med node --test 'tests/*.test.mjs'.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { GroundLayer, groundRows, groundSliceFor, validBounds, boundsCover, entries, imageRows } from '../js/layers/images.js';
+import { Z } from '../js/layers/registry.js';
+
+const read = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
+const example = read('tests/fixtures/bildlager-exempel.json');
+const slice = (over = {}) => ({ id: 'a', format: 'raster', file: 'a.png', from: 1600, to: 1700, bounds: [12, 55, 15, 57], review: 'source-checked', ...over });
+const fakeImage = () => ({ complete: true, naturalWidth: 10, src: '' });
+const fakeCtx = () => { const calls = []; return { calls, save() {}, restore() {}, set globalAlpha(v) {}, drawImage(...a) { calls.push(a.slice(1)); } }; };
+// Platsernas rutor som placeBounds ger dem (ungefärliga, bara för testet)
+const SKANE = { west: 12.45, south: 55.34, east: 14.58, north: 56.46 };
+const OLAND = { west: 16.38, south: 56.19, east: 17.15, north: 57.37 };
+const REGION = { region: true, unit: 1 };
+
+test('bounds är giltiga bara som fyra tal, väst < öst inom ±180 och syd < nord inom ±90', () => {
+  assert.equal(validBounds([12, 55, 15, 57]), true);
+  assert.equal(validBounds([-180, -90, 180, 90]), true);
+  for (const bad of [undefined, null, [12, 55, 15], [12, 55, 15, 57, 0], [15, 55, 12, 57], [12, 57, 15, 55], [170, 0, -170, 10],
+    [12, -91, 15, 57], [12, 55, 15, 91], [-181, 0, 0, 1], [12, 55, 'x', 57], [12, 55, NaN, 57], [12, 55, 15, Infinity]]) {
+    assert.equal(validBounds(bad), false, JSON.stringify(bad));
+  }
+});
+
+test('bara rader med kind grund, label och regionala rasterskivor som inte är utkast blir kartbottnar', () => {
+  const rows = groundRows(example);
+  assert.deepEqual(rows.map(r => r.id), ['exempel-grund']);
+  assert.deepEqual(rows[0].slices.map(s => s.id), ['exempel-grund-skane', 'exempel-grund-oland'], 'vektorskivan hoppas över');
+  assert.deepEqual(imageRows(example).map(r => r.id), ['exempel-kallkarta'], 'grund-rader blir inga vanliga bildlager');
+  const doc = rows => ({ layers: rows });
+  const label = { sv: 'Märkt' };
+  assert.deepEqual(groundRows(doc([{ id: 'x', kind: 'grund', slices: [slice()] }])), [], 'utan label ingen kartbotten');
+  assert.deepEqual(groundRows(doc([{ id: 'x', kind: 'grund', label, slices: [slice({ bounds: undefined })] }])), [], 'en världsskiva läses inte än (#1420)');
+  assert.deepEqual(groundRows(doc([{ id: 'x', kind: 'grund', label, slices: [slice({ review: 'draft' })] }])), [], 'utkast visas inte');
+  assert.deepEqual(groundRows(doc([{ id: 'x', kind: 'grund', label, slices: [slice({ bounds: [15, 55, 12, 57] })] }])), [], 'ogiltig ruta hoppas över');
+  assert.deepEqual(groundRows(null), []);
+  // Den riktiga filen har ännu ingen kartbotten: mekanismen finns, innehållet kommer med piloten (förstudien #2556, steg 5)
+  assert.deepEqual(groundRows(read('data/bildlager.json')), []);
+});
+
+test('täckningen är andelen av platsens ruta som skivan täcker, också förbi datumlinjen', () => {
+  assert.equal(boundsCover([12, 55, 15, 57], SKANE), 1);
+  assert.equal(boundsCover([16, 56, 18, 58], SKANE), 0);
+  const half = boundsCover([13.515, 55, 15, 57], SKANE);
+  assert.ok(Math.abs(half - 0.5) < 1e-6, `halva Skåne: ${half}`);
+  // En plats vars ruta räknas runt sin mitt (östra kanten 182 = 178 W): skivan på andra sidan räknas ett varv bort
+  assert.equal(boundsCover([-180, -20, -175, -15], { west: 178, south: -19, east: 182, north: -16 }), 0.5);
+  assert.equal(boundsCover([12, 55, 15, 57], null), 0);
+});
+
+test('skivan väljs efter år och plats: mest täckning, sedan den minsta rutan, och ingen som inte når platsen', () => {
+  const skane = slice({ id: 'skane', bounds: [12.3, 55.2, 14.7, 56.6] });
+  const oland = slice({ id: 'oland', bounds: [16.2, 56.0, 17.3, 57.5] });
+  const sverige = slice({ id: 'sverige', bounds: [10, 55, 25, 70] });
+  const halv = slice({ id: 'halv', bounds: [13.5, 55, 15, 57] });
+  const senare = slice({ id: 'senare', from: 1701, to: undefined, bounds: [12.3, 55.2, 14.7, 56.6] });
+  const all = [sverige, halv, oland, skane, senare];
+  assert.equal(groundSliceFor(all, 1650, SKANE).id, 'skane', 'hela Skåne i den minsta rutan');
+  assert.equal(groundSliceFor(all, 1650, OLAND).id, 'oland');
+  assert.equal(groundSliceFor([sverige, halv], 1650, SKANE).id, 'sverige', 'hel täckning före halv, fast rutan är större');
+  assert.equal(groundSliceFor([halv], 1650, SKANE).id, 'halv', 'en skiva som når en del av platsen duger när ingen annan finns');
+  assert.equal(groundSliceFor(all, 1800, SKANE).id, 'senare', 'to som saknas betyder tills vidare');
+  assert.equal(groundSliceFor(all, 1599, SKANE), null, 'före alla skivor');
+  assert.equal(groundSliceFor([oland], 1650, SKANE), null, 'en skiva som inte når platsen väljs inte');
+  assert.equal(groundSliceFor(all, 1650, null), null, 'utan öppen platsens karta ingen skiva');
+  assert.equal(groundSliceFor(all, null, SKANE), null);
+});
+
+test('kartbotten ritas bara i platsens karta i Platt vy, i skivans ruta på den stora bilden', () => {
+  const layer = new GroundLayer([slice({ bounds: [0, 0, 36, 18] })], fakeImage);
+  layer.enabled = true;
+  layer.setPlace({ west: 10, south: 5, east: 20, north: 10 });
+  layer.update(1650);
+  for (const view of [null, { region: true }, { sharp: true, unit: 1 }]) {
+    const ctx = fakeCtx();
+    layer.drawOverlay(ctx, 360, 180, view);
+    assert.deepEqual(ctx.calls, [], `ingen ritning med view ${JSON.stringify(view)}`);
+  }
+  const ctx = fakeCtx();
+  layer.drawOverlay(ctx, 3600, 1800, REGION);
+  assert.deepEqual(ctx.calls, [[1800, 720, 360, 180]]);
+});
+
+test('bilden laddas först när platsens karta är öppen och släpps när den stängs, året lämnar skivan eller raden slås av', () => {
+  const made = [], changes = [];
+  const layer = new GroundLayer([slice({ id: 'skane', file: 'skane.png' }), slice({ id: 'oland', file: 'oland.png', bounds: [16, 56, 18, 58] })],
+    () => { const i = fakeImage(); made.push(i); return i; });
+  layer.onActive = x => changes.push(x?.id ?? null);
+  layer.enabled = true;
+  layer.update(1650);
+  assert.equal(layer.held, 0, 'utan platsens karta laddas ingenting');
+  layer.setPlace(SKANE);
+  assert.deepEqual([...layer.images.keys()], ['skane.png']);
+  layer.update(1660);
+  assert.equal(made.length, 1, 'samma skiva laddas inte om');
+  layer.setPlace(OLAND);
+  assert.deepEqual([...layer.images.keys()], ['oland.png'], 'en annan plats byter bild');
+  assert.equal(made[0].src, '', 'den förra bilden töms');
+  layer.update(1750);
+  assert.equal(layer.held, 0, 'ett år utan skiva håller ingen bild');
+  layer.update(1650);
+  layer.enabled = false;
+  layer.update(1650);
+  assert.equal(layer.held, 0, 'en avslagen rad håller ingen bild');
+  layer.enabled = true;
+  layer.update(1650);
+  assert.equal(layer.held, 1);
+  layer.setPlace(null);
+  assert.equal(layer.held, 0, 'platsens karta stängs: bilden släpps direkt');
+  assert.equal(made.at(-1).src, '');
+  const ctx = fakeCtx();
+  layer.drawOverlay(ctx, 360, 180, REGION);
+  assert.deepEqual(ctx.calls, [], 'och ingenting ritas');
+  assert.deepEqual(changes, ['skane', 'oland', null, 'oland', null, 'oland', null], 'märkningen får veta varje byte');
+});
+
+test('varje kartbotten blir en avslagen rad i Lager som ritas under alla lager och i platsens karta', () => {
+  const list = entries({ data: { imageLayers: example }, refreshSoon() {} });
+  assert.deepEqual(list.map(e => e.id), ['exempel-kallkarta', 'exempel-grund']);
+  const g = list[1];
+  assert.equal(g.ground, true);
+  assert.equal(g.region, true, 'ritas i regionvyns skarpa karta');
+  assert.equal(g.menu.on, false, 'aldrig förval');
+  assert.ok(g.z < Math.min(...Object.entries(Z).filter(([k]) => k !== 'ground').map(([, v]) => v)), 'under alla andra lager');
+  assert.equal(g.enabled({ layers: { 'exempel-grund': true } }), true);
+  assert.deepEqual(g.coverage({ areaYear: 1650 }).span.from, 1600);
+});

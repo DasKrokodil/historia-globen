@@ -15,6 +15,14 @@ export function themeStops(themeEvents = []) {
 /** Landskap med högst så här många händelser pausar vid alla (beslut 2026-11-27, #1847; alternativ A i #2453). */
 export const ALL_STOPS_MAX = 9;
 
+/** Glesa platsfokus: följ alla händelser när det finns färre än tolv. */
+export const SPARSE_PLACE_EVENT_LIMIT = 12;
+
+export function sparsePlaceEvents(placeEvents = []) {
+  if (placeEvents.length < 2 || placeEvents.length >= SPARSE_PLACE_EVENT_LIMIT) return null;
+  return [...placeEvents].sort((a, b) => a.start - b.start || (a.end ?? a.start) - (b.end ?? b.start));
+}
+
 /**
  * Stoppen när man följer en plats (#2453). Ett litet landskap (högst nio händelser) pausar vid alla sina händelser: en `major`
  * där kommer från Sveriges lista, inte från landskapet självt, och ska inte göra den till landskapets enda stopp (Södermanland,

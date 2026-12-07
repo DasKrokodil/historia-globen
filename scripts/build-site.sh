@@ -7,7 +7,7 @@
 #   css/style.css         stilmallen (inga url() till lokala filer)
 #   img/                  sidans ikoner, markörernas symboler och rikesflaggor (img/icons/ och img/flags/,
 #                         namnen kommer ur data och hämtas med fetch)
-#   data/*.json           filerna (perioder.json för epokknapparna, #965, teman.json för temana i Fokus, #398, platser.json för platserna i Fokus, #579) (inklusive land-10m.json för det skarpa utsnittet) som js/model.js och js/ui/layers.js (vyer.json, #357) laddar med getJSON (events.json läses också av functions/api/feedback.js)
+#   data/*.json           filerna (perioder.json för epokknapparna, #965, teman.json för temana i Fokus, #398, platser.json för platserna i Fokus, #579) (inklusive land-10m.json för det skarpa utsnittet och vatten.json för platsens karta, #2699) som js/model.js och js/ui/layers.js (vyer.json, #357) laddar med getJSON (events.json läses också av functions/api/feedback.js)
 #   data/licenses.json    licensuppgifter ur sources.json, genererad av tools/license_manifests.py (#393)
 #   data/genererat/       händelser och riken uppdelade i mindre filer (#337), som tools/dela_data.py skriver ur
 #                         data/events.json och data/empires/index.json; validate-site.py kontrollerar att de stämmer
@@ -19,6 +19,7 @@
 #   images/events/        bilderna som events.json pekar på (image.file)
 #   images/karta/         upptäcktsvyns bilder som data/upptackt.json pekar på (decorations[].file, #101)
 #   images/rymd/          månkartan som data/rymd.json pekar på (maps.<himlakropp>.file, #1527)
+#   data/moments.json     ögonblicken (#2605), valfri; kopieras för sig längst ned eftersom sidan klarar sig utan den
 #   _headers              Cloudflare Pages cache-regler (no-cache, så att en release inte blandas med gamla filer)
 #   LICENSE, data/LICENSE licenserna för kod (GPL-3.0) och data (CC BY 4.0) följer med de publicerade filerna
 #   robots.txt, sitemap.xml indexeringsfiler för startsidan (#467)
@@ -75,9 +76,11 @@ ls img/flags/*.svg >/dev/null 2>&1 || fail "inga flaggor i img/flags/"
 for f in img/flags/*.svg; do copy "$f"; done
 
 # Datafiler som js/model.js och UI-modulerna laddar, inklusive introduktionen (#363), elevuppdragen (#741), människans spridning (#1094) och rymden (#1527)
-for f in events funfacts missuppfattningar quiz perioder teman platser intro uppdrag sources land land-10m borders styles religions religions-polities upptackt upptackt-europa bildlager vyer version spridning; do
+for f in events funfacts missuppfattningar quiz perioder teman platser intro uppdrag sources land land-10m vatten borders styles religions religions-polities upptackt upptackt-europa bildlager vyer version nytt spridning; do
   copy "data/$f.json"
 done
+# Videokanalernas register kontrolleras av validate-site.py (#2619); det används inte i gränssnittet ännu.
+copy data/watch-kanaler.json
 copy data/licenses.json
 
 # Ortnamn för regionvyn (#1643): en fil per plats, skriven av tools/ortnamn.py
@@ -164,6 +167,8 @@ for layer in json.load(open('data/bildlager.json')).get('layers', []):
             print(part['file'])
         if part.get('mask'):  # masken för spridningslagret (#1565)
             print(part['mask'])
+        if isinstance(part.get('small'), dict) and part['small'].get('file'):  # mindre bild för smal skärm (#2694)
+            print(part['small']['file'])
 PY
 )
 
@@ -179,6 +184,10 @@ for m in json.load(open('data/rymd.json')).get('maps', {}).values():
 PY
 )
 fi
+
+# Ögonblick (#2605): data/moments.json är liten och valfri. Tas filen bort försvinner knappen Spela ögonblick, och bygget och
+# kontrollen fungerar som förut (docs/datamodell.md)
+[ -f data/moments.json ] && copy data/moments.json
 
 echo "build-site: $(find "$DIST" -type f | wc -l) filer i dist/ ($(du -sh "$DIST" | cut -f1))"
 

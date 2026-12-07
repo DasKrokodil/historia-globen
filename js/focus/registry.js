@@ -27,7 +27,7 @@
 //   follows(f)  valfritt: { war } eller { route }, det som ska stå i state.focusWar eller state.focusRoute
 //   prepare(f)  valfritt: körs när läget Fokus har börjat, före store.setFocus (temats vy i Lager)
 //   start(f)    valfritt: vad kortet säger när man börjar följa (krigets inledning, faktarutan, urvalets kort).
-//               Körs sist, efter omritningen
+//               Körs sist, efter omritningen. Andra argumentet är { fromAddress }: fokuset började ur en adress (länk, Bakåt, Framåt)
 //   facts       valfritt: { has(f), show(f) }, knappen Fakta i fokusraden
 //   startsAtRangeEnd  valfritt: true när typen börjar vid slutåret om ett tidsintervall pågick (platsen, #1163). Styrningen
 //               avslutar intervallet (lägeskontraktet), sätter året till slutåret och lägger intervallet i f.closedRange

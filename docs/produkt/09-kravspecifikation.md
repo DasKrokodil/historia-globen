@@ -1,6 +1,6 @@
 # 09. Kravspecifikation (PRS, produktnivå)
 
-**Status:** utkast 2026-11-08 (målen M1–M9 bekräftade samma dag). DasKrokodil har bestämt att en kravspecifikation ska skrivas. Det här är första versionen. Krav märkta **Beslutat** kommer från CLAUDE.md, beslutsfilerna eller DasKrokodils besked 2026-11-08 och hänvisar till sin källa i stället för att kopiera den. Krav märkta **Förslag** är mina och ska godkännas. Kolumnen *Läge* är **ej verifierad** överallt där jag inte har sett ett bevis; den fylls i vid varje release (se [README](README.md#så-hålls-dokumenten-levande)).
+**Status:** genomgånget inför v6.7.0 2026-12-06 mot `main` `61486ea` (K-INN-02 och K-INN-11 ändrade, K-INN-13, K-TIL-07 och K-INT-09 nya, K-DRI-06 uppdaterad; övriga rader är **inte** omprövade och hör till genomgången inför v6.1.0 eller äldre). Utkast 2026-11-08 (målen M1–M9 bekräftade samma dag). DasKrokodil har bestämt att en kravspecifikation ska skrivas. Det här är första versionen. Krav märkta **Beslutat** kommer från CLAUDE.md, beslutsfilerna eller DasKrokodils besked 2026-11-08 och hänvisar till sin källa i stället för att kopiera den. Krav märkta **Förslag** är mina och ska godkännas. Kolumnen *Läge* är **ej verifierad** överallt där jag inte har sett ett bevis; den fylls i vid varje release (se [README](README.md#så-hålls-dokumenten-levande)).
 
 Det här är en *produktkravsspecifikation*: den säger **vad** sidan ska uppfylla och **hur vi ser att den gör det**, inte hur den är byggd ([arkitektur.md](../arkitektur.md)) och inte vilka uppgifter som ska göras (issues).
 
@@ -16,6 +16,8 @@ Det här är en *produktkravsspecifikation*: den säger **vad** sidan ska uppfyl
 | **Status** | **Beslutat** eller **Förslag**. |
 | **Läge** | **Ok**, **Delvis**, **Ej**, **Ej verifierat**. Läget är daterat överst i varje grupp. |
 
+**Läget 2026-12-06:** bara raderna som nämns i statusraden ovan är nya eller ändrade. Alla andra "Ej verifierat" och "Delvis" står kvar oförändrade och är inte nytt bevis; i synnerhet är texterna om v6.1.0 och release-PR #988 i K-PLA-01 och K-PLA-07 gamla och inte omprövade.
+
 **Läget 2026-11-08 (genomgånget inför v6.1.0 2026-11-09, bara K-PLA-01 och K-PLA-07 ändrade; inget nytt bevis för övriga):** utgår från analyserna i `docs/granskningar/` (komplett analys, blind-spots-rapporten) och är **inte** nytt bevis.
 
 ## K-INN. Innehåll och källor (M2, M4)
@@ -23,7 +25,7 @@ Det här är en *produktkravsspecifikation*: den säger **vad** sidan ska uppfyl
 | ID | Krav | Källa | Prio | Bevis | Status | Läge |
 |---|---|---|---|---|---|---|
 | K-INN-01 | Varje händelse och fun fact ska ha minst en källa i källregistret. | CLAUDE.md: Källpolicy 1 | M | S | Beslutat | Ej verifierat |
-| K-INN-02 | Ingen uppgift får skrivas ur minnet; allt nytt är `draft` tills källan är öppnad och kontrollerad. | Källpolicy 3 | M | G | Beslutat | Ej verifierat |
+| K-INN-02 | Ingen uppgift får skrivas ur minnet i det som visas; allt nytt är `draft` tills källan är öppnad och kontrollerad. Utkast ur minnet får bara ligga i `data/utkast/minne/` (appen läser dem inte) och ska jämföras med källan innan något flyttas, och källans värde skrivs. | Källpolicy 3; beslut 2026-12-01 ([utkast ur minnet och källcache](../beslut/2026-12-01-utkast-ur-minnet-och-kallcache.md)) | M | G, S | Beslutat | Ej verifierat. Kravet är skärpt i text 2026-12-06 efter beslutet; verktyget `tools/kalla_hamta.py` har ett Python-test (`tests/kalla-hamta-test.py`) i `validate-site` |
 | K-INN-03 | Granskningsnivån (`draft`, `source-checked`, `two-sources`) ska synas i faktarutan och under Om källorna; `draft` ska inte visas på globen. | Källpolicy 2 | M | T, S | Beslutat | Ej verifierat |
 | K-INN-04 | Är källorna oense ska det stå öppet; nivån höjs inte till `two-sources`. | Källpolicy 4 | M | G | Beslutat | Ej verifierat |
 | K-INN-05 | Osäkerhet ska visas öppet ("cirka", spann), inte som falsk exakthet. | Källpolicy 6 | M | G | Beslutat | Ej verifierat |
@@ -32,7 +34,8 @@ Det här är en *produktkravsspecifikation*: den säger **vad** sidan ska uppfyl
 | K-INN-08 | Illustrationer ska märkas som illustrationer i en synlig bildtext och aldrig se ut som foton eller äkta dokument. | CLAUDE.md: Bilder 2 | M | G | Beslutat | Ej verifierat |
 | K-INN-09 | Profeten Muhammed avbildas aldrig. | CLAUDE.md: Bilder 4 | M | G | Beslutat | Ej verifierat |
 | K-INN-10 | Bildlicenser ska vara förenliga med projektets licenser och stå i bildtexten. | CLAUDE.md: Bilder 1, Licenser | M | S | Beslutat | Ej verifierat |
-| K-INN-11 | Innehållet ska ha bredd över världsdelar; täckning per världsdel, period och kategori ska mätas vid varje täckningsrunda. | M4; beslut 2026-11-03, 2026-11-07 | B | S, M | Beslutat | Delvis (skev balans kända 2026-11-07) |
+| K-INN-11 | Innehållet ska ha bredd över världsdelar; täckning per världsdel, period och kategori ska mätas vid varje täckningsrunda. | M4; beslut 2026-11-03, 2026-11-07 | B | S, M | Beslutat | Delvis. `python3 tools/tackning.py` 2026-12-06: 2715 händelser, varav Europa 1069 (39 %), Asien 633 (23 %), Amerika 394 (15 %), Afrika 367 (14 %) och Oceanien 252 (9 %); förhistoriens krig och sport är tomma i alla världsdelar. Balansen mot landytan (Europa 8 %, Asien 32 %, Afrika 22 %, Amerika 31 %, Oceanien 7 % enligt rapporten) är fortfarande skev |
+| K-INN-13 | En historisk stat som ingen öppen källa vi använder har en gräns för ska inte få en gräns ritad för hand; den visas som en romb på huvudstaden med raden "Ingen känd gräns". | beslut 2026-12-05 ([#2930](../beslut/2026-12-05-capitalpoint-2930.md)) | M | T, S | Beslutat | Format, ritning och validering byggda (`tests/capital-point.test.mjs`, `scripts/validate-site.py`); ingen stat inlagd än 2026-12-06 |
 | K-INN-12 | Sidan ska säga öppet att den visar ett **urval** gjort av en ensam redaktör ("Om urvalet"). | M4; [08](08-urvalsriktlinje.md); #916 | M | G | Beslutat | Ok: texten finns i Om källorna på alla fem språk (2026-11-08) |
 
 ## K-KÄL. Källkritik som mål (M9)
@@ -99,6 +102,7 @@ Stödmatris (beslut 2026-11-08): de **senaste två versionerna** av Chrome, Safa
 | K-TIL-03 | Rörelse ska kunna dämpas (Lugn rörelse; respekterar `prefers-reduced-motion`). | #246 | M | T | Beslutat | Ok |
 | K-TIL-04 | Ändringar i innehåll och steg ska annonseras för skärmläsare. | #878 | B | G | Beslutat | Delvis (#878, #883) |
 | K-TIL-05 | Skärmläsarupplevelsen och full tangentbordssekvens ska attesteras manuellt före stor release. | komplett analys 2026-11-08 | B | G, O | Förslag | **Ej attesterat** |
+| K-TIL-07 | Uppläsning av faktarutan ska använda webbläsarens egen talsyntes (ingen extern taltjänst), aldrig starta av sig själv, bara visas när en röst för sidans språk finns, meddela talfel i en statusrad och avbrytas när rutan stängs. | beslut 2026-12-01 ([#2661](../beslut/2026-12-01-rostrupplasning-2661.md)) | B | T, G | Beslutat | Byggt som prototyp (`js/ui/panel.js`). Webbläsartestet (`tests/webblasare.mjs`) provar den med en stubbad `speechSynthesis`; ingen riktig talsyntes eller skärmläsare är provad (UX-granskningen 2026-12-04, "Inte testat") |
 | K-TIL-06 | Kategorifärger ska kunna skiljas åt utan enbart färg (färgblindhet). | M5 | B | G | Förslag | Ej verifierat |
 
 ## K-SPR. Språk (M7)
@@ -121,6 +125,7 @@ Stödmatris (beslut 2026-11-08): de **senaste två versionerna** av Chrome, Safa
 | K-INT-03 | Sidan ska ha en skarp Content-Security-Policy. | #707 | M | S | Beslutat | Ej verifierat |
 | K-INT-04 | Förslagsformuläret ska skydda mot spam och begränsa storlek och ursprung. | docs/feedback.md | B | T | Beslutat | Ej verifierat |
 | K-INT-05 | Inget kommersiellt: ingen reklam eller försäljning. | DasKrokodil 2026-11-08 | M | B | Beslutat | Ok (en frivillig Ko-fi-länk finns i Hjälp, beslut 2026-10-30; fråga 7 i [12](12-integritet-och-licenser.md)) |
+| K-INT-09 | Enskilda ljudfiler får vara CC BY-SA och behåller sin licens, som bildfiler; licensen kontrolleras på filsidan, filsidan står i `data/sources.json` och licens och talare visas i detaljvyn. CC BY-NC och "alla rättigheter förbehållna" är inte tillåtet. | beslut 2026-12-01 ([ljudfiler](../beslut/2026-12-01-ljudfiler-cc-by-sa.md)) | M | S, G | Beslutat | Ej verifierat; inga ljudfiler är kontrollerade här, och uppläsningen (K-TIL-07) använder inga filer |
 | K-INT-07 | Integritets- och licensöversikten ([12](12-integritet-och-licenser.md)) ska läsas juridiskt en gång, av någon som kan reglerna för skolor, innan sidan marknadsförs till lärare. | #918 | B | B | Beslutat | Utkast finns; ej juridiskt läst |
 | K-INT-06 | Sidan ska vara öppen för all input från besökare (förslag, åsikter, hjälp), men DasKrokodil bestämmer ensam. | DasKrokodil 2026-11-08 | M | B | Beslutat | Ok (README: Bidra) |
 
@@ -143,7 +148,7 @@ Stödmatris (beslut 2026-11-08): de **senaste två versionerna** av Chrome, Safa
 | K-DRI-03 | Allt ska ritas först på en ekvirektangulär bild (beslut 1). | Arkitektur 4; [04](04-arkitekturoversikt.md) | M | G | Beslutat | Ok |
 | K-DRI-04 | three.js 0.160.0 ska vara enda externa beroende; inga andra utan DasKrokodils ok. | Arkitektur 6 | M | G | Beslutat | Ok |
 | K-DRI-05 | Ingen publicering till `main` utan pull request; `production` uppdateras bara via release-PR efter releasekontroll och DasKrokodils godkännande. | docs/DEPLOYMENT.md | M | S | Beslutat | Ok |
-| K-DRI-06 | Produktdokumentationen i `docs/produkt/` ska gås igenom och uppdateras vid varje release. | DasKrokodil 2026-11-08; releasemallen | M | B | Beslutat | Ny |
+| K-DRI-06 | Produktdokumentationen i `docs/produkt/` ska gås igenom och uppdateras vid varje release. | DasKrokodil 2026-11-08; releasemallen | M | B | Beslutat | Delvis: genomgångar 2026-11-09, 2026-11-21, 2026-11-27 och 2026-12-06 (se [README](README.md)); genomgångarna har varit ofullständiga (varje gång har några dokument sagts vara ogranskade), och ingen release har gått utan att något dokument ligger efter |
 | K-DRI-09 | Kostnader och villkor för Cloudflare, GitHub och jsDelivr ska vara dokumenterade ([11](11-kostnader-och-villkor.md)). | #918 | B | B | Beslutat | Delvis: tjänsterna listade, kostnader och villkor ska fyllas i |
 | K-DRI-08 | Förbättringar av rendering (skarpare zoom, mobilminne, kartprojektion i Platt vy) ska göras som små, egna issues när ett konkret problem visar sig, utan att ändra beslut 1. | DasKrokodil 2026-11-08; [04](04-arkitekturoversikt.md) | B | G, M | Beslutat | Ny |
 | K-DRI-07 | Dokumentationen ska hållas lätt så att den inte tar glädjen ur ett ensamt hobbyprojekt (M6, M8). | M6, M8 | B | G | Förslag | Ej verifierat |
@@ -161,7 +166,7 @@ Stödmatris (beslut 2026-11-08): de **senaste två versionerna** av Chrome, Safa
 | Mål | Krav (urval) |
 |---|---|
 | M1 förstå på en minut | K-KÄR-03, K-PLA-02, K-PLA-03 |
-| M2 pålitligt innehåll | K-INN-01–10, K-KÄL-01 |
+| M2 pålitligt innehåll | K-INN-01–10, K-INN-13, K-KÄL-01 |
 | M3 skolan, för den som vill | K-SKO-01–07 |
 | M4 global bredd och urval | K-INN-11, K-INN-12 |
 | M5 fungerar överallt | K-PLA-01–07, K-TIL-01–06, K-PRE-01–02 |
@@ -181,8 +186,8 @@ Ett krav utan mål, eller ett mål utan krav, är en lucka eller överflöd att 
 
 ## Att kontrollera vid uppdatering (varje release)
 
-- [ ] Fyll i **Läge** med bevis för de krav som berörts, och skriv datum överst.
-- [ ] Lägg till krav för nya funktioner och beslut; stryk (inte radera) krav som inte längre gäller.
-- [ ] Står något i CLAUDE.md eller en ny beslutsfil som saknas här?
+- [ ] Fyll i **Läge** med bevis för de krav som berörts, och skriv datum överst. *Delvis 2026-12-06: bara de rader som står i statusraden.*
+- [ ] Lägg till krav för nya funktioner och beslut; stryk (inte radera) krav som inte längre gäller. *Delvis 2026-12-06: tre krav nya (K-INN-13, K-TIL-07, K-INT-09). Beslut från 2026-11-27–12-05 som inte fått krav: humorläge, resespel, Dagens citat, filmtips, personer, krigare och vapen (alla ännu inte byggda), samt kartbotten och Idag i historien. Beslutet 2026-12-01 om humorläge har krav som borde skrivas (satir märkt och aldrig i lektion eller jakt) men det är ett val för DasKrokodil om kraven ska in före bygget.*
+- [ ] Står något i CLAUDE.md eller en ny beslutsfil som saknas här? *Se raden ovan; CLAUDE.md har inte genomlästs rad för rad mot kraven 2026-12-06.*
 - [ ] Har ett "Förslag" godkänts eller avslagits? Ändra status.
 - [ ] Stämmer mål-krav-tabellen?

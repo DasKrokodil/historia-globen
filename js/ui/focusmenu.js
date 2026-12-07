@@ -277,7 +277,10 @@ export class FocusMenu {
     const placeError = this.tab === PLACES && places?.loadError ? ui('focus.places.loadError') : '';
     const placeLoading = this.tab === PLACES && places?.loading;
     const countries = placeItems.filter(it => !it.parent || !placeItems.some(o => o.id === it.parent)).length;
-    const sample = this.tab === PLACES && countries ? `<p class="focus-sample">${esc(countText('focus.places.sample', countries))}</p>` : '';
+    // Landskapen räknas med i träffarna, så raden nämner dem när de finns (#2491): "29 länder och 25 landskap" bredvid "54 resultat"
+    const regions = placeItems.length - countries;
+    const sampleText = regions > 0 && countries > 1 ? ui('focus.places.sampleRegions', { countries, regions }) : countText('focus.places.sample', countries);
+    const sample = this.tab === PLACES && countries ? `<p class="focus-sample">${esc(sampleText)}</p>` : '';
     // Ett land som saknas: skriv det öppet och visa vägen vidare. Texten är dold för skärmläsare (aria-hidden) och sägs en gång i live-regionen,
     // som övriga tomma sökningar (renderPlace); knappen är inte dold.
     const missing = this.tab === PLACES && !placeError && !placeLoading && q && !found ? ui('focus.places.missing', { query: this.query.trim() }) : '';

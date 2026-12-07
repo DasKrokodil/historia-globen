@@ -7,7 +7,7 @@ Arbetsflödet för issues, etiketter, pull requests, agenter och releaser. Flytt
 - Ingen korsgranskning och ingen separat Codex-granskning av pull requests.
 - Fakta, data och källor granskas i batch före release av högst tre experter (se "Granskning av fakta före release" nedan).
 - Dirigenten granskar före ihopslagning bara arkitektur, säkerhet och `functions/`.
-- Källpolicyn gäller som förut för den som skriver: aldrig fakta ur minnet, och källan öppnas innan `source-checked`.
+- Källpolicyn gäller som förut för den som skriver: aldrig fakta ur minnet i det som visas, och källan öppnas innan `source-checked`. **Utkast ur minnet och källcache (beslut 2026-12-01, [docs/beslut/2026-12-01-utkast-ur-minnet-och-kallcache.md](../beslut/2026-12-01-utkast-ur-minnet-och-kallcache.md)):** utkast ur minnet får bara ligga i `data/utkast/minne/` och verifieras i batch med `tools/kalla_hamta.py jamfor` (källans värde gäller); en redan kontrollerad källa i `data/sources.json` öppnas inte om för varje ny händelse; hämtningar går via `tools/kalla_hamta.py` så att de cachas; kvarvarande minnesutkast listas för historikern före release.
 
 ## Arbetssätt
 

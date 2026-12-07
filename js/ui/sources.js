@@ -2,7 +2,8 @@
 // Källorna grupperas efter vad de används till (#141). Grupperna räknas fram ur datan:
 // vilka händelser, fun facts, riken, religioner, kartlager och bilder som pekar på varje källa.
 import { t, settings, loadReligions, loadForSources } from '../model.js';
-import { ui } from '../i18n.js';
+import { LANG, ui } from '../i18n.js';
+import { releaseNotes } from '../release-notes.js';
 import { imageRows } from '../layers/images.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -58,6 +59,10 @@ function collect({ sources, events, funfacts, polities, empireGroups = [], land,
   for (const g of empireGroups) {
     // Försvunna länder (#72): årtal, föregångare och efterträdare har egna källor och egen status
     if (g.vanished) add('empires', g.vanished.sources ?? [], ui('sources.successors', { name: t(g.name) }), g.vanished.review);
+    // Släktband (#1116): föregångare och efterföljare för ett rike som finns kvar har egna källor och egen status
+    if (g.lineage) add('empires', g.lineage.sources ?? [], ui('sources.lineage', { name: t(g.name) }), g.lineage.review);
+    // Stat utan känd gräns (#2930): årtalen och huvudstaden har egna källor och egen status
+    if (g.capitalPoint) add('empires', g.capitalPoint.sources ?? [], ui('sources.capitalPoint', { name: t(g.name) }), g.capitalPoint.review);
     // Osäker gräns (#73): källan som säger att gränsen var osäker
     if (g.uncertainBorder) add('empires', g.uncertainBorder.sources ?? [], ui('sources.uncertainBorder', { name: t(g.name) }), g.uncertainBorder.review);
     if (!g.facts) continue;
@@ -155,8 +160,8 @@ export class SourcesDialog {
     this.group = null;
     this.status = '';
     const { events, funfacts, polities, empireGroups = [] } = this.data;
-    const empireFacts = [...empireGroups.filter(g => g.facts).map(g => g.facts), ...empireGroups.filter(g => g.vanished).map(g => g.vanished),
-      ...empireGroups.filter(g => g.uncertainBorder).map(g => g.uncertainBorder)];
+    const empireFacts = [...empireGroups.filter(g => g.facts).map(g => g.facts), ...empireGroups.filter(g => g.vanished).map(g => g.vanished), ...empireGroups.filter(g => g.lineage).map(g => g.lineage),
+      ...empireGroups.filter(g => g.uncertainBorder).map(g => g.uncertainBorder), ...empireGroups.filter(g => g.capitalPoint).map(g => g.capitalPoint)];
     const religionsDoc = this.data.religionsDoc;
     const total = doc => {
       // Religionslagrets riken: med kontrollerat religionsbyte (conversion, #2162) har de en egen källa
@@ -191,6 +196,7 @@ export class SourcesDialog {
         <input type="checkbox" id="show-drafts" ${settings.showDrafts ? 'checked' : ''}>
         <label for="show-drafts">${esc(ui('sources.showDrafts'))}</label>
       </div>
+      <details class="src-method src-news" data-news hidden></details>
       <p class="src-version" hidden></p>
       <details class="src-method">
         <summary>${esc(ui('sources.methods'))}</summary>
@@ -227,6 +233,7 @@ export class SourcesDialog {
     this.groups = collect(this.data, religionsDoc);
     this.render();
     this.showVersion();
+    this.showNews();
     this._reveal();
     // Religionsdatan laddas först när den behövs; religionernas källor fylls i när den har kommit
     if (!religionsDoc) {
@@ -264,6 +271,38 @@ export class SourcesDialog {
     const opts = [['', ui('sourcesSummary.all')], ['checked', ui('sourcesSummary.checked.label')], ['two', ui('sourcesSummary.two.label')]];
     if (drafts || this.status === 'draft') opts.push(['draft', ui('sourcesSummary.draft')]);
     return opts;
+  }
+
+  showNews() {
+    const row = this.body.querySelector('[data-news]');
+    this.newsPromise ??= fetch('data/nytt.json').then(response => {
+      if (!response.ok) throw new Error(`data/nytt.json (${response.status})`);
+      return response.json();
+    }).then(releaseNotes);
+    this.newsPromise.then(entries => {
+      if (!row?.isConnected || !entries.length) return;
+      const summary = document.createElement('summary');
+      summary.textContent = ui('news.title');
+      row.replaceChildren(summary);
+      for (const entry of entries) {
+        const section = document.createElement('section'), heading = document.createElement('h3');
+        const date = document.createElement('time'), list = document.createElement('ul');
+        date.dateTime = entry.date;
+        date.textContent = new Intl.DateTimeFormat(LANG, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${entry.date}T00:00:00Z`));
+        heading.append(`${entry.version} · `, date);
+        for (const point of entry.points) {
+          const item = document.createElement('li');
+          item.textContent = t(point);
+          list.append(item);
+        }
+        section.append(heading, list);
+        row.append(section);
+      }
+      row.hidden = false;
+    }).catch(err => {
+      this.newsPromise = null; // ett tillfälligt nätfel får prövas igen när dialogen öppnas på nytt
+      console.warn('Ändringsloggen kunde inte laddas', err);
+    });
   }
 
   showVersion() {

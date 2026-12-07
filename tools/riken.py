@@ -15,7 +15,9 @@ utan gräns i Cliopatria, en punkt, och uncertainBorder för osäkra gränser (#
 Kör från projektets rot, med Cliopatria-filen (cliopatria_polities_only_v021.geojson ur cliopatria.geojson.zip
 i version 0.2.1 på Zenodo, https://zenodo.org/records/23128623, doi:10.5281/zenodo.23128623, CC BY 4.0;
 posten 13363121 är version 0.0.1 och ger andra riken, #1616):
-    python3 tools/riken.py <cliopatria.geojson> [--ut=<mapp>]
+    python3 tools/riken.py <cliopatria.geojson> [--ut=<mapp>] [--bara=<grupp>,<grupp>…]
+--bara bygger bara de angivna grupperna och lämnar övriga filer och index-poster orörda (#2903). Vilka befintliga filer
+en hel körning ändrar, och varför: docs/referens/riken-bygge.md.
 Kräver shapely 2.1 eller senare med GEOS 3.12 eller senare (pip install 'shapely>=2.1'; DasKrokodils ja i #1765 2026-11-20
 och 2026-11-26), för shapely.coverage_simplify och coverage_invalid_edges. Verktyget stannar med ett tydligt fel med en äldre.
 
@@ -40,7 +42,7 @@ from shapely.geometry import MultiPolygon, Polygon, box, mapping, shape
 from shapely.ops import unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from riken_bevara import KEEP, keep_langs, kept_fields, old_influence_names, order_like  # noqa: E402  (#1220)
+from riken_bevara import KEEP, keep_langs, kept_fields, old_influence_names, order_like, point_group  # noqa: E402  (#1220, #2930)
 from cliopatria_ar import las_cliopatria  # noqa: E402  (#1989)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -138,7 +140,9 @@ OVERRIDES = {'brittiska-imperiet': (0.3, 0.08, 0.08),
              # överlappar Purépecha med cirka 1 000 km² 1475–1520
              'aztekriket': (0.03, 0.02, 0.005), 'texcoco': (0.03, 0.02, 0.005),
              # Små stater ur Natural Earth (#722): nästan ingen förenkling, och alla öar behålls
-             **{g: (0.002, 0.02, 0) for g in SMALL_STATES}}
+             **{g: (0.002, 0.02, 0) for g in SMALL_STATES},
+             # Venedig (omgång 10, #1331): Istrien (cirka 60 km²) och öarna i lagunen tappas annars som för små delar
+             'republiken-venedig': (0.03, 0.02, 0)}
 
 # grupp: (svenskt namn, engelskt namn, [(Cliopatria-namn, id, svenskt namn, färg)])
 GROUPS = {
@@ -1476,7 +1480,11 @@ GROUPS = {
         ('Ayyubid Sultanate', 'ayyubiderna', 'Ayyubiderna', '#5a9ab0', {'en': 'Ayyubid dynasty'}),
     ]),
     'almohader': ('Almohader', 'Almohad Caliphate', [
-        ('Almohad Caliphate', 'almohader', 'Almohader', '#a05a8a', {'en': 'Almohad Caliphate'}),
+        # Almohader visas till 1259 (#2550, DasKrokodils val av alternativ 2): Cliopatrias post "Almohad Caliphate" 1260–1343 har
+        # exakt Mariniderna-polygonens form (symmetrisk differens 0,000 grader² mot Marinid Sultanate 1250–1259) och visas hos
+        # Mariniderna (plus nedan); Wikidata anger almohaderna 1121–1269. Almohadernas egen lilla post 1250–1259 (cirka 1 200 km²
+        # vid Spaniens östkust) står kvar.
+        ('Almohad Caliphate', 'almohader', 'Almohader', '#a05a8a', {'en': 'Almohad Caliphate', 'years': (1139, 1259)}),
     ]),
     'kalifatet-cordoba': ('Kalifatet Córdoba', 'Caliphate of Córdoba', [
         ('Caliphate of Córdoba', 'kalifatet-cordoba', 'Kalifatet Córdoba', '#7a9a3a', {'en': 'Caliphate of Córdoba'}),
@@ -1487,8 +1495,10 @@ GROUPS = {
     'kungariket-polen': ('Kungariket Polen', 'Kingdom of Poland', [
         ('Kingdom of Poland', 'kungariket-polen', 'Kungariket Polen', '#c07a8a', {'en': 'Kingdom of Poland'}),
     ]),
+    # Cliopatrias `Makuria Kingdom` (1415–1518) har samma Wikidata-id som `Makuria` (Q829356, kungariket, år 500 (400-talet enligt Wikipedia)–1518)
+    # och läggs till i samma del (#645, rikesomgång 3, 2026-11-30)
     'makuria': ('Makuria', 'Makuria', [
-        ('Makuria', 'makuria', 'Makuria', '#b08a5a', {'en': 'Makuria'}),
+        (['Makuria', 'Makuria Kingdom'], 'makuria', 'Makuria', '#b08a5a', {'en': 'Makuria'}),
     ]),
     'kara-khitan': ('Kara-Khitan', 'Qara Khitai', [
         ('Kara-Khitans', 'kara-khitan', 'Kara-Khitan', '#5a7ab0', {'en': 'Qara Khitai'}),
@@ -1631,7 +1641,9 @@ GROUPS = {
         ('Northern Wei', 'norra-wei', 'Norra Wei', '#5a7a9a', {'en': 'Northern Wei'}),
     ]),
     'kanem-bornu': ('Kanem-Bornu', 'Kanem-Bornu Empire', [
-        ('Bornu Empire', 'kanem-bornu', 'Kanem-Bornu', '#b09a4a', {'en': 'Kanem-Bornu Empire'}),
+        # Kanem 1072–1384 (Cliopatrias Empire of Kanem, två gränsperioder som slås ihop till en) och Bornu från 1385: samma stat enligt Wikipedia och
+        # Wikidata (Q1139762). Kanems gräns i Cliopatria är bara kärnområdet vid Tchadsjön (#2550).
+        (['Empire of Kanem', 'Bornu Empire'], 'kanem-bornu', 'Kanem-Bornu', '#b09a4a', {'en': 'Kanem-Bornu Empire'}),
     ]),
     'galizien-volynien': ('Furstendömet Galizien-Volynien', 'Principality of Galicia–Volhynia', [
         ('Halych-Volhynia occupation', 'galizien-volynien', 'Furstendömet Galizien-Volynien', '#7a5a9a',
@@ -1691,7 +1703,8 @@ GROUPS = {
         ('Nanzhao', 'nanzhaoriket', 'Nanzhaoriket', '#a07a9a', {'en': 'Kingdom of Nanzhao'}),
     ]),
     'mariniderna': ('Mariniderna', 'Marinid dynasty', [
-        ('Marinid Sultanate', 'mariniderna', 'Mariniderna', '#7a8a4a', {'en': 'Marinid dynasty'}),
+        ('Marinid Sultanate', 'mariniderna', 'Mariniderna', '#7a8a4a',
+         {'en': 'Marinid dynasty', 'plus': [('Almohad Caliphate', 1260, 1343)]}),
     ]),
     # Östgoternas rike (DasKrokodils beslut 2026-11-13): samma svenska namn som i INFLUENCE_NAMES, inte Wikidatas "Ostrogoternas rike"
     'ostgoternas-rike': ('Östgoternas rike', 'Ostrogothic Kingdom', [
@@ -1779,6 +1792,48 @@ GROUPS = {
     'ostra-wu': ('Östra Wu', 'Eastern Wu', [
         ('Eastern Wu', 'ostra-wu', 'Östra Wu', '#3a8a5a', {'en': 'Eastern Wu', 'years': (222, 280)}),
     ]),
+    # Rikesomgång 3 för antiken och medeltidens luckor (#646, #645, 2026-11-30): Afrika och Asien före mer Europa, bland
+    # de största kvarvarande luckorna enligt tools/tackning_riken.py där Wikidata-id:t är en stat (Special:EntityData
+    # 2026-11-30: historical country, kingdom, sultanate, empire eller sovereign state). Årtalen är jämförda mot engelska
+    # Wikipedia och Wikidata; `years` klipper bort Cliopatrias år efter båda källornas slut: Pontus till 62 (Cliopatria
+    # till 67), Lydien till 546 f.Kr. (Cliopatria till 541 f.Kr.), Khwarezmiderna till 1231 (Cliopatria till 1235),
+    # Rumsultanatet till 1308 (Wikipedia 1308, Wikidata 1307; Cliopatria till 1313), Ayutthaya till 1767 (Cliopatria
+    # till 1768) och Fristaten Island till 1262 (Cliopatria till 1271). Khwarezmiderna: Cliopatrias `Khwarezmid Dynasty`
+    # pekar på dynastin (Q486918) och `Khwarezmid Empire` på riket (Q63134381, omkring 1077–1231); båda delarna får rikets
+    # id. Svenska namn är Wikidatas etiketter och svenska Wikipedias titlar utan förtydligande parentes; Sultanatet Ifat
+    # saknar svensk etikett och artikel och har en egen översättning som Kungariket Lavo (#1702). Takrur saknar svensk
+    # etikett och har originalnamnet. Cliopatrias -N läses som N f.Kr. (#1989).
+    'mauretania': ('Mauretania', 'Mauretania', [
+        ('Mauretania', 'mauretania', 'Mauretania', '#a0703a', {'en': 'Mauretania'}),
+    ]),
+    'sultanatet-ifat': ('Sultanatet Ifat', 'Sultanate of Ifat', [
+        ('Ifat Sultanate', 'sultanatet-ifat', 'Sultanatet Ifat', '#5a9a7a', {'en': 'Sultanate of Ifat'}),
+    ]),
+    'takrur': ('Takrur', 'Takrur', [
+        ('Takrur', 'takrur', 'Takrur', '#9a6a4a', {'en': 'Takrur'}),
+    ]),
+    'adal': ('Adal', 'Adal Sultanate', [
+        ('Adal Sultanate', 'adal', 'Adal', '#4a8a9a', {'en': 'Adal Sultanate'}),
+    ]),
+    'pontus': ('Pontus', 'Kingdom of Pontus', [
+        ('Kingdom of Pontus', 'pontus', 'Pontus', '#8a4a7a', {'en': 'Kingdom of Pontus', 'years': (-280, 62)}),
+    ]),
+    'lydien': ('Lydien', 'Lydia', [
+        ('Lydia', 'lydien', 'Lydien', '#b08a3a', {'en': 'Lydia', 'years': (-699, -545)}),
+    ]),
+    'khwarezmiderna': ('Khwarezmiderna', 'Khwarazmian Empire', [
+        (['Khwarezmid Dynasty', 'Khwarezmid Empire'], 'khwarezmiderna', 'Khwarezmiderna', '#6a8a3a',
+         {'en': 'Khwarazmian Empire', 'wikidata': 'Q63134381', 'years': (1094, 1231)}),
+    ]),
+    'rumsultanatet': ('Rumsultanatet', 'Sultanate of Rum', [
+        ('Sultanate of Rum', 'rumsultanatet', 'Rumsultanatet', '#3a6a9a', {'en': 'Sultanate of Rum', 'years': (1094, 1308)}),
+    ]),
+    'ayutthaya': ('Ayutthaya', 'Ayutthaya Kingdom', [
+        ('Ayutthaya Kingdom', 'ayutthaya', 'Ayutthaya', '#c08a4a', {'en': 'Ayutthaya Kingdom', 'years': (1352, 1767)}),
+    ]),
+    'fristaten-island': ('Fristaten Island', 'Icelandic Commonwealth', [
+        ('Icelandic Commonwealth', 'fristaten-island', 'Fristaten Island', '#5a7aa0', {'en': 'Icelandic Commonwealth', 'years': (936, 1262)}),
+    ]),
     # Medeltidens luckor, åttonde omgången (#645, DasKrokodils ja 2026-11-13): Cliopatrias Wikidata-id är en stat men
     # saknar svensk etikett (SPARQL 2026-11-13), så namnet är det engelska enligt beslutet 2026-11-12. Cliopatrias
     # Oirat Confederation (1619–1676) har samma Wikidata-id som Four Oirats men ligger utanför Wikidatas spann (1399–1628)
@@ -1863,6 +1918,764 @@ GROUPS = {
     ]),
     'tibet': ('Tibet', 'Tibet', [
         ('Tibet', 'tibet', 'Tibet', '#b0604a', {'en': 'Tibet', 'wikidata': 'Q2444884', 'years': (1912, 1951)}),
+    ]),
+    'tibet-aldre': ('Tibet före 1912', 'Tibet before 1912', [
+        ('Tibet', 'tibet-aldre', 'Tibet före 1912', '#b0604a', {'en': 'Tibet before 1912', 'wikidata': 'Q521263', 'years': (1363, 1793)}),
+    ]),
+    'khoshut-khanatet': ('Khoshutkhanatet', 'Khoshut Khanate', [
+        ('Khoshut Khanate', 'khoshut-khanatet', 'Khoshutkhanatet', '#6a8a9a', {'en': 'Khoshut Khanate', 'wikidata': 'Q10921634'}),
+    ]),
+    'oiratforbundet': ('Oiratförbundet', 'Oirat Confederation', [
+        ('Oirat Confederation', 'oiratforbundet', 'Oiratförbundet', '#8a7ab0', {'en': 'Oirat Confederation', 'wikidata': 'Q4332415'}),
+    ]),
+    'tumed': ('Tümed', 'Tümed', [
+        ('Tümed', 'tumed', 'Tümed', '#a08a5a', {'en': 'Tümed', 'wikidata': 'Q3402317'}),
+    ]),
+    'saadi-sultanatet': ('Saadiska sultanatet', 'Saadi Sultanate', [
+        ('Saadi Sultanate', 'saadi-sultanatet', 'Saadiska sultanatet', '#6a9a5a', {'en': 'Saadi Sultanate', 'wikidata': 'Q1136188'}),
+    ]),
+    # Omgång 2 av Riken (#1714, #1388, 2026-12-04): Polen–Litauen 1450–1793 och Peru-bolivianska konfederationen. Cliopatria
+    # ritar unionen 1450–1571 som `House of Jagiellon` (Wikidata Q194355, den jagellonska ätten; namnet är Wikidatas etikett,
+    # eftersom Cliopatria anger det id:t för posten) och 1572–1793 som `Polish-Lithuanian Commonwealth`. Polen och Litauen har egna delar
+    # till och med 1449 (kungariket-polen, storfurstendomet-litauen).
+    'jagellonska-atten': ('Jagellonska ätten', 'Jagiellonian dynasty', [
+        ('House of Jagiellon', 'jagellonska-atten', 'Jagellonska ätten', '#b0507a', {'en': 'Jagiellonian dynasty'}),
+    ]),
+    'polsk-litauiska-samvaldet': ('Polsk-litauiska samväldet', 'Polish–Lithuanian Commonwealth', [
+        ('Polish-Lithuanian Commonwealth', 'polsk-litauiska-samvaldet', 'Polsk-litauiska samväldet', '#c06a8a',
+         {'en': 'Polish–Lithuanian Commonwealth'}),
+    ]),
+    'peru-bolivianska-konfederationen': ('Peru-bolivianska konfederationen', 'Peru–Bolivian Confederation', [
+        ('Peru-Bolivian Confederation', 'peru-bolivianska-konfederationen', 'Peru-bolivianska konfederationen', '#a0704a',
+         {'en': 'Peru–Bolivian Confederation'}),
+    ]),
+    # Omgång 3 (#1331, 2026-12-02). Små nogajhorden är Cliopatrias Small Horde 1564–1737 (Wikipedia: Lesser Nogai Horde,
+    # utbruten omkring 1557); Cliopatrias Wikidata-id för den är Nogajhordens (Q631210), så inget id anges här.
+    # Regentskapet Alger visas bara till 1829: Wikipedia anger 1516–1830, och Cliopatrias poster 1830–1845 följer den
+    # franska erövringen. Karamanlidynastin, Ségou (Cliopatrias Bamana Empire), Massina och Majeerteen visas med
+    # Cliopatrias år; Wikipedias år står i respektive faktaruta.
+    'lilla-nogajhorden': ('Lilla nogajhorden', 'Lesser Nogai Horde', [
+        ('Small Horde', 'lilla-nogajhorden', 'Lilla nogajhorden', '#b09a6a', {'en': 'Lesser Nogai Horde'}),
+    ]),
+    'lundariket': ('Lundariket', 'Lunda Empire', [
+        ('Kingdom of Lunda', 'lundariket', 'Lundariket', '#8a6a3a', {'en': 'Lunda Empire', 'wikidata': 'Q1796223'}),
+    ]),
+    'karamanlidynastin': ('Karamanlidynastin i Tripoli', 'Karamanli dynasty', [
+        ('Karamanli Dynasty', 'karamanlidynastin', 'Karamanlidynastin i Tripoli', '#9a7a4a', {'en': 'Karamanli dynasty', 'wikidata': 'Q1929987'}),
+    ]),
+    'regentskapet-alger': ('Regentskapet Alger', 'Regency of Algiers', [
+        ('Regency of Algiers', 'regentskapet-alger', 'Regentskapet Alger', '#4a8a6a', {'en': 'Regency of Algiers', 'wikidata': 'Q3045696', 'years': (1706, 1829)}),
+    ]),
+    'segou-riket': ('Bamanariket (Ségou)', 'Ségou Empire', [
+        ('Bamana Empire', 'segou-riket', 'Bamanariket (Ségou)', '#a87a5a', {'en': 'Ségou Empire', 'wikidata': 'Q762084'}),
+    ]),
+    'massinariket': ('Massinariket (Hamdullahi)', 'Massina Empire', [
+        ('Massina Empire', 'massinariket', 'Massinariket (Hamdullahi)', '#7a9a6a', {'en': 'Massina Empire', 'wikidata': 'Q635394'}),
+    ]),
+    'majeerteen': ('Majeerteensultanatet', 'Majeerteen Sultanate', [
+        ('Majeerteen Sultanate', 'majeerteen', 'Majeerteensultanatet', '#9a8a4a', {'en': 'Majeerteen Sultanate', 'wikidata': 'Q2257830'}),
+    ]),
+    # Omgång 4 (#1331, 2026-12-02): Eurasiens stäpp, Sydostasien, Indien, Persien och Himalaya 1500–1800. Cliopatrias Wikidata-id
+    # för First Toungoo Empire, Zand Dynasty och Afsharid Iran anges inte (ovanliga id som inte har kontrollerats).
+    # Sur-riket visas bara 1540–1556: Wikipedia anger 1538/1540–1556, medan Cliopatrias poster går till 1594.
+    'krimkhanatet': ('Krimkhanatet', 'Crimean Khanate', [
+        ('Crimean Khanate', 'krimkhanatet', 'Krimkhanatet', '#6a8f9f', {'en': 'Crimean Khanate', 'wikidata': 'Q160440'}),
+    ]),
+    'forsta-toungoo-riket': ('Första Toungooriket', 'First Toungoo Empire', [
+        ('First Toungoo Empire', 'forsta-toungoo-riket', 'Första Toungooriket', '#b0703a', {'en': 'First Toungoo Empire'}),
+    ]),
+    'lan-xang': ('Lan Xang', 'Lan Xang', [
+        ('Lan Xang', 'lan-xang', 'Lan Xang', '#a85a6a', {'en': 'Lan Xang', 'wikidata': 'Q853477'}),
+    ]),
+    'zanddynastin': ('Zanddynastin', 'Zand dynasty', [
+        ('Zand Dynasty', 'zanddynastin', 'Zanddynastin', '#6a9a7a', {'en': 'Zand dynasty'}),
+    ]),
+    'afsharidernas-iran': ('Afsharidernas Iran', 'Afsharid Iran', [
+        ('Afsharid Iran', 'afsharidernas-iran', 'Afsharidernas Iran', '#7a7ab0', {'en': 'Afsharid Iran'}),
+    ]),
+    'sur-riket': ('Sur-riket', 'Sur Empire', [
+        ('Sur Empire', 'sur-riket', 'Sur-riket', '#b08a4a', {'en': 'Sur Empire', 'wikidata': 'Q373650', 'years': (1540, 1556)}),
+    ]),
+    'bijapursultanatet': ('Bijapursultanatet', 'Bijapur Sultanate', [
+        ('Bijapur Sultanate', 'bijapursultanatet', 'Bijapursultanatet', '#8a5a9a', {'en': 'Bijapur Sultanate', 'wikidata': 'Q83821'}),
+    ]),
+    'golcondasultanatet': ('Golcondasultanatet', 'Golconda Sultanate', [
+        ('Golconda Sultanate', 'golcondasultanatet', 'Golcondasultanatet', '#5a8aa8', {'en': 'Golconda Sultanate', 'wikidata': 'Q1148042'}),
+    ]),
+    'gorkha': ('Kungariket Gorkha', 'Gorkha Kingdom', [
+        ('Gorkha Kingdom', 'gorkha', 'Kungariket Gorkha', '#9a6a4a', {'en': 'Gorkha Kingdom', 'wikidata': 'Q3332217'}),
+    ]),
+    'konbaungdynastin': ('Konbaungdynastin', 'Konbaung dynasty', [
+        ('Konbaung Dynasty', 'konbaungdynastin', 'Konbaungdynastin', '#c08a5a', {'en': 'Konbaung dynasty', 'wikidata': 'Q1062422'}),
+    ]),
+    # Omgång 5 (#1331, 2026-12-04): största kvarvarande luckor 1500–1800 i Sydostasien och Indien enligt mätningen 2026-12-04.
+    # Årtalen är Cliopatrias och jämförda med Wikidata (P571/P576); Malacka och Aceh begränsas med years eftersom
+    # Cliopatrias poster fortsätter efter det att sultanatet upphörde (Malacka 1511, Aceh 1903).
+    'sultanatet-johor': ('Sultanatet Johor', 'Johor Sultanate', [
+        ('Sultanate of Johor', 'sultanatet-johor', 'Sultanatet Johor', '#6a9a8a', {'en': 'Johor Sultanate'}),
+    ]),
+    'sultanatet-aceh': ('Sultanatet Aceh', 'Aceh Sultanate', [
+        ('Sultanate of Aceh', 'sultanatet-aceh', 'Sultanatet Aceh', '#8a6a9a', {'en': 'Aceh Sultanate', 'years': (1516, 1903)}),
+    ]),
+    'sultanatet-banten': ('Sultanatet Banten', 'Banten Sultanate', [
+        ('Sultanate of Banten', 'sultanatet-banten', 'Sultanatet Banten', '#9a8a6a', {'en': 'Banten Sultanate'}),
+    ]),
+    'sultanatet-malacka': ('Sultanatet Malacka', 'Malacca Sultanate', [
+        ('Sultanate of Malacca', 'sultanatet-malacka', 'Sultanatet Malacka', '#5a8aa0', {'en': 'Malacca Sultanate', 'years': (1459, 1511)}),
+    ]),
+    'mrauk-u': ('Mrauk U (Arakan)', 'Kingdom of Mrauk U', [
+        ('Kingdom of Mrauk U', 'mrauk-u', 'Mrauk U (Arakan)', '#a08a5a', {'en': 'Kingdom of Mrauk U'}),
+    ]),
+    'kungariket-mysore': ('Kungariket Mysore', 'Kingdom of Mysore', [
+        ('Kingdom of Mysore', 'kungariket-mysore', 'Kungariket Mysore', '#b07a5a', {'en': 'Kingdom of Mysore'}),
+    ]),
+    'hotakidynastin': ('Hotakidynastin', 'Hotak dynasty', [
+        ('Hotaki Dynasty', 'hotakidynastin', 'Hotakidynastin', '#7a9a5a', {'en': 'Hotak dynasty'}),
+    ]),
+    'trinh-herrarna': ('Trịnh-herrarna', 'Trịnh lords', [
+        ('Trịnh lords', 'trinh-herrarna', 'Trịnh-herrarna', '#a05a6a', {'en': 'Trịnh lords'}),
+    ]),
+    'nguyen-herrarna': ('Nguyễn-herrarna', 'Nguyễn lords', [
+        ('Nguyễn lords', 'nguyen-herrarna', 'Nguyễn-herrarna', '#5a9a7a', {'en': 'Nguyễn lords'}),
+    ]),
+    # Omgång 7 (#1331, 2026-12-04): dekkansultanaten, Madurai, Mataram, Ya'rubi, Jambi, Maguindanao och Thonburi.
+    # Årtalen är Cliopatrias och jämförda med Wikidata (P571/P576); skillnaderna står i varje grupps mapNote.
+    # Omgång 9 (#1331): antikens och nyare tidens luckor i Främre Orienten, Afrika och Amerika. Mayakulturen och zapotekerna är
+    # områden som inte är stater (areaKind, #1300, beslutet 2026-11-13); de märks för hand i index.json. Median Kingdom (Wikidata:
+    # en dynasti utan årtal), Gothia, Lysimachus (en person), Nabataeans och Haudenosaunee (folk) väntar på rätt Wikidata-post.
+    # New France och New Netherland är med inte: Cliopatrias polygoner är hela de franska respektive nederländska atlantkolonierna
+    # (Karibien, Guyana, Brasilien, Västafrika), inte bara Nordamerika, och skulle ge fel bild under de namnen.
+    'elam': ('Elam', 'Elam', [
+        ('Elam', 'elam', 'Elam', '#b07a4a', {'en': 'Elam'}),
+    ]),
+    'babylonien': ('Babylonien', 'Babylonia', [
+        ('Babylonia', 'babylonien', 'Babylonien', '#a0508a', {'en': 'Babylonia'}),
+    ]),
+    'frygien': ('Frygien', 'Phrygia', [
+        ('Phrygia', 'frygien', 'Frygien', '#9a8a5a', {'en': 'Phrygia'}),
+    ]),
+    'vandalriket': ('Vandalriket', 'Vandal Kingdom', [
+        ('Vandal Kingdom', 'vandalriket', 'Vandalriket', '#7a6ab0', {'en': 'Vandal Kingdom'}),
+    ]),
+    'republiken-natalia': ('Republiken Natalia', 'Natalia Republic', [
+        ('Natalia Republic', 'republiken-natalia', 'Republiken Natalia', '#c08a4a', {'en': 'Natalia Republic', 'years': (1840, 1843)}),
+    ]),
+    'sydafrikanska-republiken': ('Sydafrikanska republiken', 'South African Republic', [
+        ('South African Republic', 'sydafrikanska-republiken', 'Sydafrikanska republiken', '#5a9a5a', {'en': 'South African Republic'}),
+    ]),
+    'oranjefristaten': ('Oranjefristaten', 'Orange Free State', [
+        ('Free Orange State', 'oranjefristaten', 'Oranjefristaten', '#d08a3a', {'en': 'Orange Free State'}),
+    ]),
+    'mayakulturen': ('Mayakulturen', 'Maya civilization', [
+        (['Mayan City-States', 'Later Mayan City-States'], 'mayakulturen', 'Mayakulturen', '#6aa07a', {'en': 'Maya civilization', 'wikidata': 'Q28567'}),
+    ]),
+    'zapotec': ('Zapotec civilization', 'Zapotec civilization', [
+        ('Zapotec Civilization', 'zapotec', 'Zapotec civilization', '#a07a9a', {'en': 'Zapotec civilization', 'wikidata': 'Q844750'}),
+    ]),
+    'sultanatet-ahmednagar': ('Ahmednagarsultanatet', 'Ahmadnagar Sultanate', [
+        ('Ahmadnagar Sultanate', 'sultanatet-ahmednagar', 'Ahmednagarsultanatet', '#8a7a9a', {'en': 'Ahmadnagar Sultanate'}),
+    ]),
+    'sultanatet-bidar': ('Sultanatet Bidar', 'Bidar Sultanate', [
+        ('Bidar Sultanate', 'sultanatet-bidar', 'Sultanatet Bidar', '#7a9a8a', {'en': 'Bidar Sultanate'}),
+    ]),
+    'sultanatet-berar': ('Sultanatet Berar', 'Berar Sultanate', [
+        ('Berar Sultanate', 'sultanatet-berar', 'Sultanatet Berar', '#9a8a7a', {'en': 'Berar Sultanate'}),
+    ]),
+    'madurai-nayakerna': ('Madurai-nayakerna', 'Madurai Nayak dynasty', [
+        ('Nayaks of Madurai', 'madurai-nayakerna', 'Madurai-nayakerna', '#a07a6a', {'en': 'Madurai Nayak dynasty'}),
+    ]),
+    'sultanatet-mataram': ('Sultanatet Mataram', 'Mataram Sultanate', [
+        ('Mataram Sultanate', 'sultanatet-mataram', 'Sultanatet Mataram', '#6a9a9a', {'en': 'Mataram Sultanate'}),
+    ]),
+    'yarubidynastin': ('Yarubidynastin', 'Yaruba dynasty', [
+        ('Yarubid dynasty', 'yarubidynastin', 'Yarubidynastin', '#9a7a5a', {'en': 'Yaruba dynasty'}),
+    ]),
+    'sultanatet-jambi': ('Sultanatet Jambi', 'Jambi Sultanate', [
+        ('Sultanate of Jambi', 'sultanatet-jambi', 'Sultanatet Jambi', '#7a9a6a', {'en': 'Jambi Sultanate'}),
+    ]),
+    'sultanatet-maguindanao': ('Sultanatet Maguindanao', 'Sultanate of Maguindanao', [
+        ('Sultanate of Maguindanao', 'sultanatet-maguindanao', 'Sultanatet Maguindanao', '#a06a8a', {'en': 'Sultanate of Maguindanao', 'years': (1521, 1608)}),
+    ]),
+    'thonburi': ('Kungariket Thonburi', 'Thonburi Kingdom', [
+        ('Thonburi Kingdom', 'thonburi', 'Kungariket Thonburi', '#6a8aa0', {'en': 'Thonburi Kingdom'}),
+    ]),
+    # Omgång 8 (#1331): medeltida Europa och några riken i Nordafrika, Sydostasien och Arabien. Portugal tas bara före 1502, då
+    # Portugisiska imperiet (som har Kingdom of Portugal som hemland) tar över; Anurādhapura, Hadhramaut och Avarerna väntar eftersom
+    # Cliopatrias Wikidata-id pekar på staden, regionen respektive folket.
+    'kungariket-portugal': ('Kungariket Portugal', 'Kingdom of Portugal', [
+        ('Kingdom of Portugal', 'kungariket-portugal', 'Kungariket Portugal', '#4aa070', {'en': 'Kingdom of Portugal', 'years': (1147, 1501)}),
+    ]),
+    'kungariket-kastilien': ('Kungariket Kastilien', 'Kingdom of Castile', [
+        ('Kingdom of Castile', 'kungariket-kastilien', 'Kungariket Kastilien', '#c0a04a', {'en': 'Kingdom of Castile'}),
+    ]),
+    'kungariket-leon': ('Kungariket León', 'Kingdom of León', [
+        ('Kingdom of León', 'kungariket-leon', 'Kungariket León', '#a07a4a', {'en': 'Kingdom of León'}),
+    ]),
+    'kyrkostaten': ('Kyrkostaten', 'Papal States', [
+        ('Papal States', 'kyrkostaten', 'Kyrkostaten', '#d0b04a', {'en': 'Papal States'}),
+    ]),
+    'valakiet': ('Valakiet', 'Wallachia', [
+        ('Principality of Wallachia', 'valakiet', 'Valakiet', '#b05a4a', {'en': 'Wallachia', 'wikidata': 'Q171393'}),
+    ]),
+    'zayyaniderna': ('Zayyaniderna', 'Zayyanid dynasty', [
+        ('Zayyanid dynasty', 'zayyaniderna', 'Zayyaniderna', '#5a9a6a', {'en': 'Zayyanid dynasty'}),
+    ]),
+    'champa': ('Champa', 'Champa', [
+        ('Chámpa', 'champa', 'Champa', '#c08a5a', {'en': 'Champa', 'wikidata': 'Q216786'}),
+    ]),
+    'pyu-stadsstaterna': ('Pyu city-states', 'Pyu city-states', [
+        ('Pyu City-States', 'pyu-stadsstaterna', 'Pyu city-states', '#9a7ab0', {'en': 'Pyu city-states'}),
+    ]),
+    'lachmiderna': ('Lachmiderna', 'Lakhmids', [
+        ('Lakhmid Kingdom', 'lachmiderna', 'Lachmiderna', '#7a9ab0', {'en': 'Lakhmids'}),
+    ]),
+    'vladimir-suzdal': ('Vladimir-Suzdal', 'Vladimir-Suzdal', [
+        ('Principality of Vladimir-Suzdal', 'vladimir-suzdal', 'Vladimir-Suzdal', '#6a7ab0', {'en': 'Vladimir-Suzdal', 'years': (1294, 1462), 'label': (39.5, 57.8)}),
+    ]),
+    'mediska-riket': ('Mediska riket', 'Median Kingdom', [
+        ('Median Kingdom', 'mediska-riket', 'Mediska riket', '#8a7a9a', {'en': 'Median Kingdom', 'wikidata': 'Q1183338'}),
+    ]),
+    'skythien': ('Skythien', 'Scythia', [
+        ('Scythia', 'skythien', 'Skythien', '#b08a4a', {'en': 'Scythia', 'wikidata': 'Q131802'}),
+    ]),
+    'yuezhi': ('Yuezhi', 'Yuezhi', [
+        ('Yuezhi', 'yuezhi', 'Yuezhi', '#6a8a7a', {'en': 'Yuezhi', 'wikidata': 'Q467985'}),
+    ]),
+    'hettiterna': ('Hettiterna', 'Hittites', [
+        ('Hittites', 'hettiterna', 'Hettiterna', '#a06a4a', {'en': 'Hittites', 'wikidata': 'Q5406'}),
+    ]),
+    'xianbei': ('Xianbei', 'Xianbei', [
+        ('Xianbei', 'xianbei', 'Xianbei', '#7a9a6a', {'en': 'Xianbei', 'wikidata': 'Q861054'}),
+    ]),
+    'hunnerna': ('Hunnerna', 'Huns', [
+        ('Huns', 'hunnerna', 'Hunnerna', '#9a5a5a', {'en': 'Huns', 'wikidata': 'Q45813'}),
+    ]),
+    'indoskyterna': ('Indoskyterna', 'Indo-Scythians', [
+        ('Indo-Scythians', 'indoskyterna', 'Indoskyterna', '#5a7aa0', {'en': 'Indo-Scythians', 'wikidata': 'Q240123'}),
+    ]),
+    'avarkhanatet': ('Avarkhanatet', 'Avar Khaganate', [
+        ('Avar Khaganate', 'avarkhanatet', 'Avarkhanatet', '#a08a5a', {'en': 'Avar Khaganate', 'wikidata': 'Q68962'}),
+    ]),
+    'lysimachos-rike': ('Lysimachos rike', 'Kingdom of Lysimachus', [
+        ('Kingdom of Lysimachus', 'lysimachos-rike', 'Lysimachos rike', '#8a6a8a', {'en': 'Kingdom of Lysimachus', 'wikidata': 'Q32133'}),
+    ]),
+    # Omgång 10 (#1331): medeltidens och antikens luckor i Europa, Indien, Främre Orienten och Centralamerika. Svenska namn är
+    # Wikidatas svenska etiketter. First Spanish Republic (Cliopatria 1873–1876, 985 000 km²) väntar: ytan är större än Spanien och
+    # verkar omfatta kolonierna. Kingdom of Italy (medeltiden), Kashmir, Sumerian City-States och Mycenaean Greece väntar på rätt
+    # Wikidata-post eller på formatet för kulturområden.
+    'khaldjidynastin': ('Khaldjidynastin', 'Khalji dynasty', [
+        ('Khalji Dynasty', 'khaldjidynastin', 'Khaldjidynastin', '#b0605a', {'en': 'Khalji dynasty'}),
+    ]),
+    'andra-bulgariska-riket': ('Andra bulgariska riket', 'Second Bulgarian Empire', [
+        ('Second Bulgarian Empire', 'andra-bulgariska-riket', 'Andra bulgariska riket', '#4a9a6a', {'en': 'Second Bulgarian Empire'}),
+    ]),
+    'furstendomet-smolensk': ('Furstendömet Smolensk', 'Principality of Smolensk', [
+        ('Principality of Smolensk', 'furstendomet-smolensk', 'Furstendömet Smolensk', '#6a8ab0', {'en': 'Principality of Smolensk'}),
+    ]),
+    'republiken-venedig': ('Republiken Venedig', 'Republic of Venice', [
+        ('Republic of Venice', 'republiken-venedig', 'Republiken Venedig', '#c0504a', {'en': 'Republic of Venice', 'label': [12.3, 45.5]}),
+    ]),
+    'kungariket-asturien': ('Kungariket Asturien', 'Kingdom of Asturias', [
+        ('Kingdom of Asturias', 'kungariket-asturien', 'Kungariket Asturien', '#7a9a5a', {'en': 'Kingdom of Asturias'}),
+    ]),
+    'bosporanska-riket': ('Bosporanska riket', 'Bosporan Kingdom', [
+        ('Cimmerian Bosporus', 'bosporanska-riket', 'Bosporanska riket', '#5a8a9a', {'en': 'Bosporan Kingdom', 'wikidata': 'Q321371'}),
+    ]),
+    'centralamerikanska-federationen': ('Centralamerikanska federationen', 'Federal Republic of Central America', [
+        ('United Provinces of Central America', 'centralamerikanska-federationen', 'Centralamerikanska federationen', '#4a8ac0',
+         {'en': 'Federal Republic of Central America', 'wikidata': 'Q190025'}),
+    ]),
+    'tjugosjatte-dynastin': ('Egyptens tjugosjätte dynasti', 'Twenty-sixth Dynasty of Egypt', [
+        ('Twenty-sixth Dynasty of Egypt', 'tjugosjatte-dynastin', 'Egyptens tjugosjätte dynasti', '#3aa0a8', {'en': 'Twenty-sixth Dynasty of Egypt'}),
+    ]),
+    'hertigdomet-akvitanien': ('Hertigdömet Akvitanien', 'Duchy of Aquitaine', [
+        ('Duchy of Aquitaine', 'hertigdomet-akvitanien', 'Hertigdömet Akvitanien', '#a07a9a', {'en': 'Duchy of Aquitaine'}),
+    ]),
+    # Omgång 12 (#1331, 2026-12-04): Oghuzer, Buyider, Heianperiodens Japan, Habbaridynastin, Hadramawt, Anuradhapura, Turk Shahi,
+    # Indosasaniderna och Ngô-dynastin. Cliopatrias Wikidata-id är fel eller pekar på person, region, stad eller kejsardöme för fem av dem
+    # (SPARQL/Special:EntityData 2026-12-04): Oghuz Turks (Q2118293 är Oghuz Khagan; folket är Q494462), Buyid Dynasty (Q12536 är
+    # Abbasidkalifatet; Q273874), Hadhramaut (Q1517159 är regionen; kungariket är Q369778), Anurādhapura (Q5724 är staden; kungariket är
+    # Q1965597) och Turk Shahis (Q654380 är Kabul Shahi; Turk Shahi är Q39047075). Svenska namn är Wikidatas svenska etiketter där de finns
+    # (Oghuzer, Buyider); Hadramawt och Anuradhapurska kungariket får typordet kungariket, resten saknar svensk etikett och artikel.
+    'oghuzer': ('Oghuzer', 'Oghuz Turks', [
+        ('Oghuz Turks', 'oghuzer', 'Oghuzer', '#8a7a4a', {'en': 'Oghuz Turks', 'wikidata': 'Q494462'}),
+    ]),
+    'buyider': ('Buyider', 'Buyid dynasty', [
+        ('Buyid Dynasty', 'buyider', 'Buyider', '#5a8aa0', {'en': 'Buyid dynasty', 'wikidata': 'Q273874'}),
+    ]),
+    'heian-japan': ('Heianperiodens Japan', 'Heian Japan', [
+        ('Heian Japan', 'heian-japan', 'Heianperiodens Japan', '#b05a7a', {'en': 'Heian Japan'}),
+    ]),
+    'habbaridynastin': ('Habbaridynastin', 'Habbari dynasty', [
+        ('Sind-Habbari Dynasty', 'habbaridynastin', 'Habbaridynastin', '#a0805a', {'en': 'Habbari dynasty', 'years': (860, 1024)}),
+    ]),
+    'kungariket-hadramawt': ('Kungariket Hadramawt', 'Kingdom of Hadhramaut', [
+        ('Hadhramaut', 'kungariket-hadramawt', 'Kungariket Hadramawt', '#a08a3a', {'en': 'Kingdom of Hadhramaut', 'wikidata': 'Q369778'}),
+    ]),
+    'anuradhapurska-kungariket': ('Anuradhapurska kungariket', 'Anuradhapura Kingdom', [
+        ('Anurādhapura', 'anuradhapurska-kungariket', 'Anuradhapurska kungariket', '#7a9a5a', {'en': 'Anuradhapura Kingdom', 'wikidata': 'Q1965597'}),
+    ]),
+    'turk-shahi': ('Turk Shahi', 'Turk Shahi', [
+        ('Turk Shahis', 'turk-shahi', 'Turk Shahi', '#9a5a8a', {'en': 'Turk Shahi', 'wikidata': 'Q39047075', 'years': (665, 870)}),
+    ]),
+    'indosasaniderna': ('Indosasaniderna', 'Kushano-Sasanian Kingdom', [
+        ('Indo-Sasanian Empire', 'indosasaniderna', 'Indosasaniderna', '#5a9a8a', {'en': 'Kushano-Sasanian Kingdom'}),
+    ]),
+    # Cliopatrias "Ngô Dynasty" (947–1406) är Vietnams norra kärna under flera dynastier, inte bara Ngô (Wikidata 939–965, Cliopatria
+    # börjar 947). Gruppen delas efter engelska Wikipedias artikel Đại Việt: Ngô 947–965, Đại Cồ Việt 968–1054 (anarkin 966–967 har
+    # ingen stat, Cliopatria har gränsen men den visas inte) och Đại Việt 1054–1406 (Wikipedia: Đại Ngu 1400–1407 under Hồdynastin).
+    'medeltida-vietnam': ('Medeltida Vietnam', 'Medieval Vietnam', [
+        ('Ngô Dynasty', 'ngo-dynastin', 'Ngô-dynastin', '#c0805a', {'en': 'Ngô dynasty', 'wikidata': 'Q703919', 'years': (947, 965)}),
+        ('Ngô Dynasty', 'dai-co-viet', 'Đại Cồ Việt', '#c0805a', {'en': 'Đại Cồ Việt', 'wikidata': 'Q10841085', 'years': (968, 1053)}),
+        ('Ngô Dynasty', 'dai-viet', 'Đại Việt', '#c0805a', {'en': 'Đại Việt', 'wikidata': 'Q430309', 'years': (1054, 1406)}),
+    ]),
+    # Omgång 13 (#1331): Etrusker, saxare (kultur/stamförbund, areaKind sätts för hand), Furstendömet Ungern, Kungariket Arles,
+    # Hertigdömet Sandomierz, Kappadokien och Neapel. Scandinavian minor kingdoms (Cliopatria länkar till Vendeltiden och
+    # vikingatiden, två arkeologiska perioder) och Gothia (Wikidata-länken är en förgreningssida) väntar.
+    'etrusker': ('Etrusker', 'Etruscans', [
+        ('Etruscans', 'etrusker', 'Etrusker', '#b0805a', {'en': 'Etruscans', 'wikidata': 'Q17161'}),
+    ]),
+    'saxare': ('Saxare', 'Saxons', [
+        ('Saxons', 'saxare', 'Saxare', '#7a9a6a', {'en': 'Saxons', 'wikidata': 'Q101985'}),
+    ]),
+    'furstendomet-ungern': ('Furstendömet Ungern', 'Principality of Hungary', [
+        ('Principality of Hungary', 'furstendomet-ungern', 'Furstendömet Ungern', '#5a9a7a', {'en': 'Principality of Hungary', 'wikidata': 'Q2899771'}),
+    ]),
+    'kungariket-arles': ('Kungariket Arles', 'Kingdom of Arles', [
+        ('Kingdom of Arles', 'kungariket-arles', 'Kungariket Arles', '#9a7ab0', {'en': 'Kingdom of Arles', 'wikidata': 'Q3271735', 'years': (936, 1033)}),
+    ]),
+    'hertigdomet-sandomierz': ('Hertigdömet Sandomierz', 'Duchy of Sandomierz', [
+        ('Duchy of Sandomierz', 'hertigdomet-sandomierz', 'Hertigdömet Sandomierz', '#b06a7a', {'en': 'Duchy of Sandomierz', 'wikidata': 'Q16933165'}),
+    ]),
+    'kungariket-kappadokien': ('Kungariket Kappadokien', 'Kingdom of Cappadocia', [
+        ('Kingdom of Cappadocia', 'kungariket-kappadokien', 'Kungariket Kappadokien', '#a0805a', {'en': 'Kingdom of Cappadocia', 'wikidata': 'Q29654286'}),
+    ]),
+    'kungariket-neapel': ('Kungariket Neapel', 'Kingdom of Naples', [
+        ('Kingdom of Naples', 'kungariket-neapel', 'Kungariket Neapel', '#c0705a', {'en': 'Kingdom of Naples', 'wikidata': 'Q173065'}),
+    ]),
+    # Antiken omgång 1 (#646): störst lucka före 500 enligt tools/tackning_riken.py. Namnen är Wikidatas etiketter (Kidariterna som i
+    # INFLUENCE_NAMES; Wikidata saknar svensk etikett). Cliopatrias Wikidata-id för Kingdom of Numidia (Q156173) är kungen Jugurtha, så id:t
+    # är Wikipedias post för kungariket (Q102679). Mykensk kultur är ett kulturområde (areaKind sätts för hand). Greek City-States (id:t
+    # är begreppet polis), Xionites, Sabaeans, Minaeans och Nabataeans (id:na är folkgrupper), Gothia (förgreningssida) och Minyue (Wikidata
+    # saknar svensk och spansk etikett) väntar. (Greek City-States, Sabaeans, Nabataeans och Minyue togs i omgång 2, Minaeans som Ma'in i
+    # omgång 3.)
+    'akkadiska-riket': ('Akkadiska riket', 'Akkadian Empire', [
+        ('Akkadian Empire', 'akkadiska-riket', 'Akkadiska riket', '#b08a4a', {'en': 'Akkadian Empire', 'wikidata': 'Q4461035'}),
+    ]),
+    'indo-grekiska-riken': ('Indo-grekiska riken', 'Indo-Greek Kingdoms', [
+        ('Indo-Greeks', 'indo-grekiska-riken', 'Indo-grekiska riken', '#5a7ab0', {'en': 'Indo-Greek Kingdoms', 'wikidata': 'Q215643'}),
+    ]),
+    'kidariterna': ('Kidariterna', 'Kidarites', [
+        ('Kidarites', 'kidariterna', 'Kidariterna', '#9a5a8a', {'en': 'Kidarites', 'wikidata': 'Q26996'}),
+    ]),
+    'nanyue': ('Nanyue', 'Nanyue', [
+        ('Nanyue', 'nanyue', 'Nanyue', '#4a9a6a', {'en': 'Nanyue', 'wikidata': 'Q827040'}),
+    ]),
+    'numidien': ('Numidien', 'Kingdom of Numidia', [
+        ('Kingdom of Numidia', 'numidien', 'Numidien', '#b07a5a', {'en': 'Kingdom of Numidia', 'wikidata': 'Q102679'}),
+    ]),
+    'kaukasiska-albanien': ('Kaukasiska Albanien', 'Caucasian Albania', [
+        ('Caucasian Albania', 'kaukasiska-albanien', 'Kaukasiska Albanien', '#7a9ab0', {'en': 'Caucasian Albania', 'wikidata': 'Q177076'}),
+    ]),
+    'atropatene': ('Atropatene', 'Atropatene', [
+        ('Atropatene', 'atropatene', 'Atropatene', '#a06a5a', {'en': 'Atropatene', 'wikidata': 'Q260437'}),
+    ]),
+    'mykenska-kulturen': ('Mykenska kulturen', 'Mycenaean Greece', [
+        ('Mycenaean Greece', 'mykenska-kulturen', 'Mykenska kulturen', '#c09a6a', {'en': 'Mycenaean Greece', 'wikidata': 'Q181264'}),
+    ]),
+    'urartu': ('Urartu', 'Urartu', [
+        ('Kingdom of Urartu', 'urartu', 'Urartu', '#8a7a4a', {'en': 'Urartu', 'wikidata': 'Q185068'}),
+    ]),
+    'kungadomet-iberien': ('Kungadömet Iberien', 'Kingdom of Iberia', [
+        ('Caucasian Iberia', 'kungadomet-iberien', 'Kungadömet Iberien', '#6a8a5a', {'en': 'Kingdom of Iberia', 'wikidata': 'Q19083'}),
+    ]),
+    # Antiken omgång 2 (#646): störst lucka före 500 enligt tools/tackning_riken.py. Namnen är Wikidatas etiketter; Grekiska
+    # stadsstater (etiketten polis är begreppet) och Minyue (saknar svensk etikett) är egna avledningar (som Khaldjidynastin). Greek City-States är stadsstäder
+    # (areaKind city-states, beslutet 2026-11-13) och Olmec Civilization ett kulturområde; areaKind sätts för hand. Cliopatrias
+    # Wikidata-id för Yan, Lu och Song pekar på senare stater eller dynastier (Tidigare Yan, Aq Qoyunlu, Songdynastin), för Sabaeans
+    # och Nabataeans på folken, så id:na här är Wikipedias poster för staterna och kungarikena. Yan tas bara till 223 f.Kr.; Cliopatrias
+    # senare Yan (208–204 f.Kr.) är ett av de arton kungarikena. (Spring and Autumn States) och (Warring States China) är
+    # sammanslagningar av delarna, och delarna tas som i omgång 14. Gothia (förgreningssida) och Goths (folket, med en del i
+    # södra Sverige 30–153) väntar på ett beslut; Later Zhou (id:t är dynastin 951–960) och Wey (WD sv "Weiguo", utan svensk artikel; namnet behöver skiljas från Staten Wei) väntar.
+    'grekiska-stadsstater': ('Grekiska stadsstater', 'Greek city-states', [
+        ('Greek City-States', 'grekiska-stadsstater', 'Grekiska stadsstater', '#6a8ab0', {'en': 'Greek city-states', 'wikidata': 'Q148837'}),
+    ]),
+    'minyue': ('Minyue', 'Minyue', [
+        ('Minyue', 'minyue', 'Minyue', '#5a9a8a', {'en': 'Minyue', 'wikidata': 'Q1936158'}),
+    ]),
+    'saba': ('Saba', 'Sheba', [
+        ('Sabaeans', 'saba', 'Saba', '#b08a5a', {'en': 'Sheba', 'wikidata': 'Q216068'}),
+    ]),
+    'senare-yan': ('Senare Yan', 'Later Yan', [
+        ('Later Yan', 'senare-yan', 'Senare Yan', '#7a6aa0', {'en': 'Later Yan', 'wikidata': 'Q1534482'}),
+    ]),
+    'senare-qin': ('Senare Qin', 'Later Qin', [
+        ('Later Qin', 'senare-qin', 'Senare Qin', '#a06a6a', {'en': 'Later Qin', 'wikidata': 'Q1730130'}),
+    ]),
+    'staten-yan': ('Staten Yan', 'Yan (state)', [
+        ('Yan', 'staten-yan', 'Staten Yan', '#6a9a5a', {'en': 'Yan (state)', 'wikidata': 'Q1055713', 'years': (-800, -222)}),
+    ]),
+    'nabatea': ('Nabatea', 'Nabataean Kingdom', [
+        ('Nabataeans', 'nabatea', 'Nabatea', '#a0705a', {'en': 'Nabataean Kingdom', 'wikidata': 'Q11029653'}),
+    ]),
+    'staten-lu': ('Staten Lu', 'Lu (state)', [
+        ('Lu', 'staten-lu', 'Staten Lu', '#8a6a9a', {'en': 'Lu (state)', 'wikidata': 'Q736936'}),
+    ]),
+    'staten-song': ('Staten Song', 'Song (state)', [
+        ('Song', 'staten-song', 'Staten Song', '#5a8a6a', {'en': 'Song (state)', 'wikidata': 'Q1065073'}),
+    ]),
+    'tjugotredje-dynastin': ('Egyptens tjugotredje dynasti', 'Twenty-third Dynasty of Egypt', [
+        ('Twenty-third Dynasty of Egypt', 'tjugotredje-dynastin', 'Egyptens tjugotredje dynasti', '#4a8aa0', {'en': 'Twenty-third Dynasty of Egypt', 'wikidata': 'Q748170'}),
+    ]),
+    'olmeker': ('Olmeker', 'Olmecs', [
+        ('Olmec Civilization', 'olmeker', 'Olmeker', '#9a8a5a', {'en': 'Olmecs', 'wikidata': 'Q135364'}),
+    ]),
+    # Antiken omgång 3 (#646): störst lucka före 500 enligt tools/tackning_riken.py. Namnen är Wikidatas svenska etiketter (Ma'in,
+    # Kadambariket, Norra Liang, Västra Qin, Senare Liang, Antigoniderna, Fenicien, Osrhoëniska riket); Kalabhradynastin (ingen svensk
+    # etikett) är en egen avledning som Khaldjidynastin, Staten Han (etiketten "Han") har typordet som Staten Lu, och Staten Wey (etiketten
+    # "Weiguo" skiljer den inte från Staten Wei) är en egen avledning med engelska Wikipedias stavning. Cliopatrias id för Han (Q1968654)
+    # är Beylik of Saruhan, så id:t här är Wikidatas post för den gamla staten (Q1574130, en del av Sanjin); Han tas bara till 230 f.Kr.
+    # (Wikidatas slutår), inte Cliopatrias senare poster med samma namn 208–203 f.Kr. (Phoenician Empire) är en sammanslagning med bara delen
+    # Phoenicia, som tas. Xionites och Wusun (folk, utan svensk etikett), Early Pandyas, Early Cholas och Early Cheras (ingen svensk
+    # etikett), Eastern Kushans och Southern Xiongnu (fortsättningar på befintliga riken), Cao Cao (id:t är personen), Greek Dark Ages
+    # (en period) och Gutian Dynasty (id:t är en lista) väntar. Zheng (Q197598, Wikidata 806–375 f.Kr.) är en kandidat till nästa omgång
+    # (rymdes inte i omgången); Gojoseon (Q28405, Cliopatria 197–92 f.Kr., Wikidata 2333–108 f.Kr.) väntar på ett beslut om hur den
+    # omstridda början ska visas.
+    'main': ("Ma'in", "Ma'in", [
+        ('Minaeans', 'main', "Ma'in", '#a07a4a', {'en': "Ma'in", 'wikidata': 'Q1177379'}),
+    ]),
+    'kadambariket': ('Kadambariket', 'Kadamba dynasty', [
+        ('Kadamba Empire', 'kadambariket', 'Kadambariket', '#7a9a4a', {'en': 'Kadamba dynasty', 'wikidata': 'Q1479952'}),
+    ]),
+    'kalabhradynastin': ('Kalabhradynastin', 'Kalabhra dynasty', [
+        ('Kalabhra Dynasty', 'kalabhradynastin', 'Kalabhradynastin', '#9a5a6a', {'en': 'Kalabhra dynasty', 'wikidata': 'Q2572901'}),
+    ]),
+    'norra-liang': ('Norra Liang', 'Northern Liang', [
+        ('Northern Liang', 'norra-liang', 'Norra Liang', '#6a8a9a', {'en': 'Northern Liang', 'wikidata': 'Q1539360'}),
+    ]),
+    'vastra-qin': ('Västra Qin', 'Western Qin', [
+        ('Western Qin', 'vastra-qin', 'Västra Qin', '#9a7a5a', {'en': 'Western Qin', 'wikidata': 'Q1668970'}),
+    ]),
+    'antigoniderna': ('Antigoniderna', 'Antigonid dynasty', [
+        ('Antigonid Macedonia', 'antigoniderna', 'Antigoniderna', '#5a6ab0', {'en': 'Antigonid dynasty', 'wikidata': 'Q237325'}),
+    ]),
+    'fenicien': ('Fenicien', 'Phoenicia', [
+        ('Phoenicia', 'fenicien', 'Fenicien', '#8a4a8a', {'en': 'Phoenicia', 'wikidata': 'Q41642'}),
+    ]),
+    'osrhoeniska-riket': ('Osrhoëniska riket', 'Osroene', [
+        ('Kingdom of Osroene', 'osrhoeniska-riket', 'Osrhoëniska riket', '#6a9a7a', {'en': 'Osroene', 'wikidata': 'Q237234'}),
+    ]),
+    'staten-han': ('Staten Han', 'Han (Warring States)', [
+        ('Han', 'staten-han', 'Staten Han', '#a0605a', {'en': 'Han (Warring States)', 'wikidata': 'Q1574130', 'years': (-500, -229)}),
+    ]),
+    'senare-liang': ('Senare Liang', 'Later Liang', [
+        ('Later Liang', 'senare-liang', 'Senare Liang', '#8a8a5a', {'en': 'Later Liang', 'wikidata': 'Q2314869'}),
+    ]),
+    'staten-wey': ('Staten Wey', 'Wey (state)', [
+        ('Wey', 'staten-wey', 'Staten Wey', '#5a7a6a', {'en': 'Wey (state)', 'wikidata': 'Q1147897'}),
+    ]),
+    # Antiken omgång 4 (#646): störst lucka före 500 enligt tools/tackning_riken.py. Namnen är Wikidatas svenska etiketter (Pallava,
+    # Södra Yan, Xia, Södra Liang); Staten Zheng (etiketten "Zheng") har typordet som Staten Lu. Östra Kushan, Södra Xiongnu,
+    # Tidiga Pandyariket, Tidiga Cholariket, Tidiga Cherariket, Jin (Korea) och Kungariket Bithynien saknar svensk etikett och är egna
+    # avledningar (ordlistan 9.11). Östra Kushan och Södra Xiongnu har samma Wikidata-id som Kushan och Xiongnu (Cliopatria delar
+    # rikena efter 237 och 50) och är egna grupper; de befintliga grupperna ändras inte. Cliopatrias id för Xia (Q7427) är Xixia och
+    # för Southern Liang (Q1069868) Liangdynastin, så id:na här är Wikidatas poster för De sexton kungadömenas Xia (Q546282) och
+    # Södra Liang (Q1330290). Early Cheras har Wikidatas post för hela Cheradynastin (Q877155), vilket står i noten. Väntar:
+    # Western Kushans (238–259, samma Wikidata-post som Kushan och Östra Kushan och bara 22 år; en tredje grupp på samma post tas inte
+    # utan beslut), Western Liang och Dongye (id:na är förgreningssidor), Gojoseon (väntar på DasKrokodils beslut) och Burgundians
+    # (154–409; id:t Q13590051 är Wikidatas post för burgundernas kungarike 411–534, inte folket före riket, och Burgundian Kingdom
+    # med samma id fortsätter till 660, långt efter 500). Tabal Kingdom (Q727710, 900–701 f.Kr.) togs bort efter geografens
+    # granskning: Cliopatrias yta (34,5–38,1° Ö, 36,6–38,8° N) innehåller Adana och Tarsus men inte Kayseri, som engelska Wikipedia
+    # ("Tabal (state)") anger som kärnan, och Wikidata anger bara början till årtusendet; kartan skulle visa namnet på fel plats.
+    'ostra-kushan': ('Östra Kushan', 'Eastern Kushans', [
+        ('Eastern Kushans', 'ostra-kushan', 'Östra Kushan', '#8a6ab0', {'en': 'Eastern Kushans', 'wikidata': 'Q25979'}),
+    ]),
+    'sodra-xiongnu': ('Södra Xiongnu', 'Southern Xiongnu', [
+        ('Southern Xiongnu', 'sodra-xiongnu', 'Södra Xiongnu', '#9a7a4a', {'en': 'Southern Xiongnu', 'wikidata': 'Q188836'}),
+    ]),
+    'tidiga-pandyariket': ('Tidiga Pandyariket', 'Early Pandyan kingdom', [
+        ('Early Pandyas', 'tidiga-pandyariket', 'Tidiga Pandyariket', '#b06a5a', {'en': 'Early Pandyan kingdom', 'wikidata': 'Q3532152'}),
+    ]),
+    'tidiga-cholariket': ('Tidiga Cholariket', 'Early Cholas', [
+        ('Early Cholas', 'tidiga-cholariket', 'Tidiga Cholariket', '#5a8a6a', {'en': 'Early Cholas', 'wikidata': 'Q3532146'}),
+    ]),
+    'tidiga-cherariket': ('Tidiga Cherariket', 'Early Cheras', [
+        ('Early Cheras', 'tidiga-cherariket', 'Tidiga Cherariket', '#a09a4a', {'en': 'Early Cheras', 'wikidata': 'Q877155'}),
+    ]),
+    'jin-korea': ('Jin (Korea)', 'Jin (Korean state)', [
+        ('Korean Jin', 'jin-korea', 'Jin (Korea)', '#6a7ab0', {'en': 'Jin (Korean state)', 'wikidata': 'Q1155101'}),
+    ]),
+    'pallava': ('Pallava', 'Pallava dynasty', [
+        ('Late Pallava Empire', 'pallava', 'Pallava', '#9a4a6a', {'en': 'Pallava dynasty', 'wikidata': 'Q466803'}),
+    ]),
+    'kungariket-bithynien': ('Kungariket Bithynien', 'Kingdom of Bithynia', [
+        ('Kingdom of Bithynia', 'kungariket-bithynien', 'Kungariket Bithynien', '#4a7aa0', {'en': 'Kingdom of Bithynia', 'wikidata': 'Q3762571'}),
+    ]),
+    'staten-zheng': ('Staten Zheng', 'Zheng (state)', [
+        ('Zheng', 'staten-zheng', 'Staten Zheng', '#a07a6a', {'en': 'Zheng (state)', 'wikidata': 'Q197598'}),
+    ]),
+    'sodra-yan': ('Södra Yan', 'Southern Yan', [
+        ('Southern Yan', 'sodra-yan', 'Södra Yan', '#6a9aa0', {'en': 'Southern Yan', 'wikidata': 'Q1329439'}),
+    ]),
+    'xia-sexton-kungadomena': ('Xia', 'Xia', [
+        ('Xia', 'xia-sexton-kungadomena', 'Xia', '#8a5a4a', {'en': 'Xia', 'wikidata': 'Q546282'}),
+    ]),
+    'sodra-liang': ('Södra Liang', 'Southern Liang', [
+        ('Southern Liang', 'sodra-liang', 'Södra Liang', '#7a9a5a', {'en': 'Southern Liang', 'wikidata': 'Q1330290'}),
+    ]),
+    # Antiken omgång 7 (#646, 2026-12-05): de största kvarvarande luckorna 1500 f.Kr.–500 (otäckt yta × år, vart 5:e år) där
+    # Wikidata-id:t är staten eller kungariket och huvudstaden ligger i eller nära Cliopatrias yta. Cliopatrias id för Thracian
+    # Kingdom (Q104815700) är en förgreningssida, så id:t här är Wikidatas post för det sapaeiska kungariket (Q104834466, engelska
+    # Wikipedia "Sapaean kingdom"); ytan har till stor del samma form som Odrysiska riket (till 338 f.Kr.), når inte Egeiska
+    # havet och omfattar inte huvudstaden Bizye (cirka 64 km utanför), vilket står i rutan Om kartan. Svenska namn: Tarumanagara
+    # och Kosala är Wikidatas svenska etiketter; Kungariket Sophene, Thrakiska kungariket, Rugiland, Staten Teng, Surasena och
+    # Panchala saknar svensk etikett och artikel och är egna avledningar (ordlistan 9.18). Klippta med years till källornas år,
+    # som Galliska imperiet: Kungariket Sophene till 94 f.Kr. (Wikidata; engelska Wikipedia cirka 95 f.Kr.; Cliopatria till
+    # 88 f.Kr. och igen 63 f.Kr.–113, då Sophenes ställning enligt Wikipedia är omdebatterad), Thrakiska kungariket till
+    # 57 f.Kr.–46 (Wikipedias kungalista börjar med Cotys I 57 f.Kr., och Claudius gjorde Thrakien till provins 46; Cliopatria
+    # 87 f.Kr.–50) och Rugiland till 487 (Wikidata och Wikipedia; Cliopatria till 489). Sophenes label lägger namnet mitt i ytan
+    # i alla perioder. Tarumanagara behåller Cliopatrias 367–673: Wikidata och Wikipedias faktaruta anger 669, men Wikipedias
+    # text omkring 686, och 673 ligger mellan dem; ytan från 534 är större än Wikipedias västra Java (rutan Om kartan). Fälls eller väntar: Kingdom of Soissons (Q1247508; engelska Wikipedia: rikets
+    # utbredning och längd omstridda, och Cliopatria ritar 476–479 Dalmatien som en del av riket), Zhongshan (rätt id Q197913, men
+    # Cliopatrias yta ligger cirka 160 km från huvudstaden Lingshou), Cai (Q1025803; 124 km från Shangcai), Chen (Q1069690; 69 km
+    # från Wanqiu), Cao (Cliopatrias id är Cao Cao; staten Q284964 ligger 41 km från Taoqiu), Zhu/Zou (Q227007; 41–63 km från
+    # Zou) och Xu (Q2650109; Wikipedia: Xu erövrades 512 f.Kr. och låg i norra Jiangsu och Anhui, Cliopatria har en yta vid Tengzhou
+    # till 285 f.Kr.), mahajanapadas med huvudstaden långt utanför ytan (Gandhara 110 km från Taxila, Vatsa 41 km från Kausambi,
+    # Anga 40 km från Champapuri), Kuru (Wikidata 1200–900 f.Kr., Cliopatria 600–405 f.Kr.), Great Yuan/Dayuan (Cliopatrias id är
+    # Yuandynastin; Q1179260 är både folk och land, utan årtal i Wikidata och Wikipedia), Neo-Hittite states (Q770281, flera stater
+    # som en yta, som Grekiska stadsstater: kräver ett beslut), Philistia och Kingdom of Judah (inte prövade, nära den omdebatterade
+    # frågan om Kingdom of Israel), Judea (region; Hasmoneiska dynastin och Herodianska kungadömet delar Cliopatrias poster),
+    # Galatia, Paphlagonia, Cyrenaica och Kingdom of Gordyene (Wikidata: regioner), Kingdom of Alamannia (Wikidata: både område,
+    # rike och hertigdöme 300–911), Teotihuacan (id:t är en arkeologisk plats) samt tidigare bortval (Adiabene, Palmyrene Empire,
+    # Mahameghavahana, Âu Lạc, goterna, Gojoseon och Korea).
+    'kungariket-sophene': ('Kungariket Sophene', 'Kingdom of Sophene', [
+        ('Kingdom of Sophene', 'kungariket-sophene', 'Kungariket Sophene', '#8a6a5a', {'en': 'Kingdom of Sophene', 'wikidata': 'Q2626105',
+                                                                                     'years': (-255, -93), 'label': (39.7, 39.0)}),
+    ]),
+    'thrakiska-kungariket': ('Thrakiska kungariket', 'Thracian kingdom', [
+        ('Thracian Kingdom', 'thrakiska-kungariket', 'Thrakiska kungariket', '#9a5a7a', {'en': 'Thracian kingdom', 'wikidata': 'Q104834466',
+                                                                                         'years': (-56, 46)}),
+    ]),
+    'tarumanagara': ('Tarumanagara', 'Tarumanagara', [
+        ('Tarumanagara', 'tarumanagara', 'Tarumanagara', '#4a8a7a', {'en': 'Tarumanagara', 'wikidata': 'Q2247225'}),
+    ]),
+    'rugiland': ('Rugiland', 'Rugiland', [
+        ('Rugiland', 'rugiland', 'Rugiland', '#6a7a9a', {'en': 'Rugiland', 'wikidata': 'Q872644', 'years': (455, 487)}),
+    ]),
+    'staten-teng': ('Staten Teng', 'Teng (state)', [
+        ('Teng', 'staten-teng', 'Staten Teng', '#9a8a5a', {'en': 'Teng (state)', 'wikidata': 'Q1356151'}),
+    ]),
+    'kosala': ('Kosala', 'Kosala', [
+        ('Janapada of Kosala', 'kosala', 'Kosala', '#7aa06a', {'en': 'Kosala', 'wikidata': 'Q756854'}),
+    ]),
+    'surasena': ('Surasena', 'Surasena', [
+        ('Janapada of Surasena', 'surasena', 'Surasena', '#a0606a', {'en': 'Surasena', 'wikidata': 'Q1330149'}),
+    ]),
+    'panchala': ('Panchala', 'Panchala', [
+        ('Janapada of Pañcāla', 'panchala', 'Panchala', '#5a7aa0', {'en': 'Panchala', 'wikidata': 'Q558603'}),
+    ]),
+    # Antiken omgång 5 (#646): de största luckorna före 500 räknade år för år (otäckt yta × år), eftersom provåren var 100:e år i
+    # tools/tackning_riken.py hoppar över korta riken som Wang Mangs interregnum (Cliopatria 6–29) och Shu Han (224–262).
+    # Cliopatrias Wikidata-id är staten eller dynastin för alla tolv (Special:EntityData 2026-12-04). Svenska namn är svenska
+    # Wikipedias titlar (Tidigare Zhao; Wikidatas etikett är "Han Zhao") eller Wikidatas etiketter; Kanva och Indo-partiska riket
+    # saknar svensk etikett och artikel och är egna avledningar (ordlistan 9.14). Tidigare Qin har Cliopatrias id Q1471995, som
+    # gruppen qinriket inte använder (den har Q34756). Väntar: Later Zhao och Kingdom of Pergamon (nästa omgång), Haryanka dynasty
+    # (bara engelsk etikett), Yaudheya Republic (Wikidata: konfederation, årtalen bara till århundradet), Thracian Kingdom (id:t är
+    # en förgreningssida), Hunnic Empire (samma Wikidata-post som gruppen Hunnerna), Kingdom of the Suebi (till 585, medeltiden) och
+    # Palmyrene Empire (Cliopatria 261–269, Wikidata 270–273: kartan skulle ligga helt utanför källans år).
+    # Galliska imperiet klipps till 274 (Wikidata och engelska Wikipedia 260–274, Aurelianus besegrade Tetricus I 274; Cliopatria
+    # har gränsen till 282). Övriga visar Cliopatrias år med öppen not, eftersom klippning ger hål mellan grannarna (historikerns granskning).
+    'wang-mangs-interregnum': ('Wang Mangs interregnum', 'Xin dynasty', [
+        ('Xin Dynasty', 'wang-mangs-interregnum', 'Wang Mangs interregnum', '#b0705a', {'en': 'Xin dynasty', 'wikidata': 'Q504769'}),
+    ]),
+    'shu-han': ('Shu Han', 'Shu Han', [
+        ('Shu Han', 'shu-han', 'Shu Han', '#5a9a7a', {'en': 'Shu Han', 'wikidata': 'Q320925'}),
+    ]),
+    'tidigare-qin': ('Tidigare Qin', 'Former Qin', [
+        ('Former Qin', 'tidigare-qin', 'Tidigare Qin', '#6a7ac0', {'en': 'Former Qin', 'wikidata': 'Q1471995'}),
+    ]),
+    'trettionde-dynastin': ('Egyptens trettionde dynasti', 'Thirtieth Dynasty of Egypt', [
+        ('Thirtieth Dynasty of Egypt', 'trettionde-dynastin', 'Egyptens trettionde dynasti', '#3a90a0',
+         {'en': 'Thirtieth Dynasty of Egypt', 'wikidata': 'Q386303'}),
+    ]),
+    'nandariket': ('Nandariket', 'Nanda Empire', [
+        ('Nanda Empire', 'nandariket', 'Nandariket', '#a07a3a', {'en': 'Nanda Empire', 'wikidata': 'Q949268'}),
+    ]),
+    'kanva': ('Kanva', 'Kanva dynasty', [
+        ('Kanva Dynasty', 'kanva', 'Kanva', '#7aa05a', {'en': 'Kanva dynasty', 'wikidata': 'Q784974'}),
+    ]),
+    'indo-partiska-riket': ('Indo-partiska riket', 'Indo-Parthian kingdom', [
+        ('Indo-Parthians', 'indo-partiska-riket', 'Indo-partiska riket', '#8a8a3a', {'en': 'Indo-Parthian kingdom', 'wikidata': 'Q1255614'}),
+    ]),
+    'tidigare-yan': ('Tidigare Yan', 'Former Yan', [
+        ('Former Yan', 'tidigare-yan', 'Tidigare Yan', '#5a8ab0', {'en': 'Former Yan', 'wikidata': 'Q1472004'}),
+    ]),
+    'tidigare-zhao': ('Tidigare Zhao', 'Han-Zhao', [
+        ('Former Zhao', 'tidigare-zhao', 'Tidigare Zhao', '#a05a6a', {'en': 'Han-Zhao', 'wikidata': 'Q1574107'}),
+    ]),
+    'cheng-han': ('Cheng Han', 'Cheng Han', [
+        ('Cheng Han', 'cheng-han', 'Cheng Han', '#9a6a9a', {'en': 'Cheng Han', 'wikidata': 'Q1069905'}),
+    ]),
+    'tidigare-liang': ('Tidigare Liang', 'Former Liang', [
+        ('Former Liang', 'tidigare-liang', 'Tidigare Liang', '#6aa08a', {'en': 'Former Liang', 'wikidata': 'Q943392'}),
+    ]),
+    'galliska-imperiet': ('Galliska imperiet', 'Gallic Empire', [
+        ('Gallic Empire', 'galliska-imperiet', 'Galliska imperiet', '#b05a4a', {'en': 'Gallic Empire', 'wikidata': 'Q273025', 'years': (261, 274)}),
+    ]),
+    # Antiken omgång 6 (#646): de största kvarvarande luckorna före 500 (otäckt yta × år, var 5:e år 600 f.Kr.–500). Cliopatrias
+    # Wikidata-id är staten, kungariket eller dynastin för alla tio (Special:EntityData 2026-12-04). Svenska namn är Wikidatas svenska
+    # etiketter (Senare Zhao, Lazica, Qataban, Norra Yan, Västra Yan, Kommagene, Kolchis); Kungariket Pergamon, Haryankadynastin och
+    # Illyriska kungariket saknar svensk etikett och artikel och är egna avledningar (ordlistan 9.16). Klippta med years till källornas
+    # slutår, som Galliska imperiet i omgång 5: Senare Zhao till 351, Kungariket Pergamon till 129 f.Kr. (engelska Wikipedia; Wikidata
+    # 133 f.Kr.), Norra Yan till 436 och Kommagene till 72. Haryankadynastin behåller Cliopatrias år (till 405 f.Kr., källorna 413 f.Kr.):
+    # Wikipedia nämner en senare kronologi, och en klippning lämnar Magadha tomt fram till Shaishunaga-dynastin (från 404 f.Kr.). Qataban
+    # behåller Cliopatrias 154–183, som bara faktarutan i engelska Wikipedia stöder (slutet av första eller andra århundradet; texten
+    # säger slutet av första, Wikidata 150). Lazica: Cliopatrias Kingdom of Lazica 638–777 (samma Q136884) är en egen post och tas
+    # inte med här; medeltiden kan tas i #645. Kingdom of the Suebi tas i #645 omgång 6 och är inte med här. Väntar eller fälls: Kingdom of Adiabene (Q149747; Cliopatrias yta, 41,2–42,8° Ö, ligger väster
+    # om huvudstaden Arbela/Erbil, som är cirka 130 km utanför; kartan skulle visa namnet på fel plats, som Tabal i omgång 4), Âu Lạc (engelska
+    # Wikipedia: "a supposed polity", årtalen omstridda), Kingdom of Sophene (Cliopatria ritar riket också 63 f.Kr.–113 e.Kr.; källorna:
+    # erövrat cirka 95 f.Kr., läget efter 66 f.Kr. omdebatterat), Mahameghavahana Dynasty (Cliopatria 170–165 f.Kr. med 1,66 miljoner
+    # km², långt mer än Kalinga och Kosala som Wikipedia nämner), Kalinga (id:t är en förgreningssida), Galatia, Kingdom of Gordyene,
+    # Cyrenaica, Judea och Paphlagonia (Wikidata beskriver dem som regioner eller en provins), Achaean League (ett förbund, som Yaudheya), Zhongshan
+    # (id:t är en stad i Guangdong), Kingdom of Israel (den enade monarkin, enligt Wikipedia omdebatterad), Baekje, Silla, Mahan, Jinhan
+    # och Byeonhan (Korea, nära Gojoseon-frågan och medeltiden) samt Palmyrene Empire (som i omgång 5).
+    'senare-zhao': ('Senare Zhao', 'Later Zhao', [
+        ('Later Zhao', 'senare-zhao', 'Senare Zhao', '#9a6a4a', {'en': 'Later Zhao', 'wikidata': 'Q2314907', 'years': (337, 351)}),
+    ]),
+    'kungariket-pergamon': ('Kungariket Pergamon', 'Kingdom of Pergamon', [
+        ('Kingdom of Pergamon', 'kungariket-pergamon', 'Kungariket Pergamon', '#5a8aa0', {'en': 'Kingdom of Pergamon', 'wikidata': 'Q2022162',
+                                                                                           'years': (-278, -128)}),
+    ]),
+    'haryankadynastin': ('Haryankadynastin', 'Haryanka dynasty', [
+        ('Magadha - Haryanka dynasty', 'haryankadynastin', 'Haryankadynastin', '#a08a4a', {'en': 'Haryanka dynasty', 'wikidata': 'Q12459974'}),
+    ]),
+    'lazica': ('Lazica', 'Lazica', [
+        ('Lazica', 'lazica', 'Lazica', '#6a9a6a', {'en': 'Lazica', 'wikidata': 'Q136884'}),
+    ]),
+    'qataban': ('Qataban', 'Qataban', [
+        ('Qataban', 'qataban', 'Qataban', '#b07a6a', {'en': 'Qataban', 'wikidata': 'Q748595'}),
+    ]),
+    'norra-yan': ('Norra Yan', 'Northern Yan', [
+        ('Northern Yan', 'norra-yan', 'Norra Yan', '#7a7ab0', {'en': 'Northern Yan', 'wikidata': 'Q2006864', 'years': (410, 436)}),
+    ]),
+    'vastra-yan': ('Västra Yan', 'Western Yan', [
+        ('Western Yan', 'vastra-yan', 'Västra Yan', '#a06a8a', {'en': 'Western Yan', 'wikidata': 'Q1149230'}),
+    ]),
+    'kommagene': ('Kommagene', 'Commagene', [
+        ('Kingdom of Commagene', 'kommagene', 'Kommagene', '#6a6aa0', {'en': 'Commagene', 'wikidata': 'Q332137', 'years': (-62, 72)}),
+    ]),
+    'kolchis': ('Kolchis', 'Colchis', [
+        ('Colchis', 'kolchis', 'Kolchis', '#4a9a8a', {'en': 'Colchis', 'wikidata': 'Q183150'}),
+    ]),
+    'illyriska-kungariket': ('Illyriska kungariket', 'Illyrian kingdom', [
+        ('Illyrian Kingdom', 'illyriska-kungariket', 'Illyriska kungariket', '#8a5a7a', {'en': 'Illyrian kingdom', 'wikidata': 'Q16084290'}),
+    ]),
+    # Omgång 15 (#1331): de svagaste nivåerna 3400–1600 f.Kr. (Sumer, Induskulturen, Hyksos, Egyptens mellanperiod, Sjölandsdynastin).
+    # Cliopatrias Wikidata-id för Sumerian City-States (Q2345840) är en historieartikel, så id:t är Wikipedias post för Sumer.
+    'sumer': ('Sumer', 'Sumer', [
+        ('Sumerian City-States', 'sumer', 'Sumer', '#c0a050', {'en': 'Sumer', 'wikidata': 'Q35355'}),
+    ]),
+    'induskulturen': ('Induskulturen', 'Indus Valley Civilisation', [
+        ('Indus Valley Civilization', 'induskulturen', 'Induskulturen', '#c08a5a', {'en': 'Indus Valley Civilisation', 'wikidata': 'Q42534'}),
+    ]),
+    'hyksos': ('Hyksos', 'Hyksos', [
+        ('Hyksos', 'hyksos', 'Hyksos', '#9a7a5a', {'en': 'Hyksos', 'wikidata': 'Q192319'}),
+    ]),
+    'femtonde-dynastin': ('Egyptens femtonde dynasti', 'Fifteenth Dynasty of Egypt', [
+        ('Fifteenth Dynasty of Egypt', 'femtonde-dynastin', 'Egyptens femtonde dynasti', '#a08a4a', {'en': 'Fifteenth Dynasty of Egypt', 'wikidata': 'Q728479'}),
+    ]),
+    'sextonde-dynastin': ('Egyptens sextonde dynasti', 'Sixteenth Dynasty of Egypt', [
+        ('Sixteenth Dynasty of Egypt', 'sextonde-dynastin', 'Egyptens sextonde dynasti', '#4a9a8a', {'en': 'Sixteenth Dynasty of Egypt', 'wikidata': 'Q737695'}),
+    ]),
+    'sjuttonde-dynastin': ('Egyptens sjuttonde dynasti', 'Seventeenth Dynasty of Egypt', [
+        ('Seventeenth Dynasty of Egypt', 'sjuttonde-dynastin', 'Egyptens sjuttonde dynasti', '#5a8a9a', {'en': 'Seventeenth Dynasty of Egypt', 'wikidata': 'Q642301'}),
+    ]),
+    'sjolandsdynastin': ('Sjölandsdynastin', 'First Sealand dynasty', [
+        ('First Sealand Dynasty', 'sjolandsdynastin', 'Sjölandsdynastin', '#7a8a6a', {'en': 'First Sealand dynasty', 'wikidata': 'Q7440601'}),
+    ]),
+    # Omgång 14 (#1331): svaga årtal 800, 700 och 400 f.Kr. (kinesiska staterna, Magadha, Egypten, Thrakien). Cliopatrias Wikidata-id för
+    # Jin, Wu, Qi, Yue, Wei och Zhao pekar på senare stater med samma namn (till exempel Cao Wei), så id:na här är Wikipedias poster för de gamla staterna.
+    'shaishunaga-dynastin': ('Shaishunaga-dynastin', 'Shaishunaga dynasty', [
+        ('Magadha - Shaishunaga dynasty', 'shaishunaga-dynastin', 'Shaishunaga-dynastin', '#8a9a5a', {'en': 'Shaishunaga dynasty', 'wikidata': 'Q972165'}),
+    ]),
+    'staten-jin': ('Staten Jin', 'Jin (state)', [
+        ('Jin', 'staten-jin', 'Staten Jin', '#b0705a', {'en': 'Jin (state)', 'wikidata': 'Q912043'}),
+    ]),
+    'staten-wu': ('Staten Wu', 'Wu (state)', [
+        ('Wu', 'staten-wu', 'Staten Wu', '#5a8aa0', {'en': 'Wu (state)', 'wikidata': 'Q912068'}),
+    ]),
+    'staten-qi': ('Staten Qi', 'Qi (state)', [
+        ('Qi', 'staten-qi', 'Staten Qi', '#a09a5a', {'en': 'Qi (state)', 'wikidata': 'Q837855'}),
+    ]),
+    'staten-yue': ('Staten Yue', 'Yue (state)', [
+        ('Yue', 'staten-yue', 'Staten Yue', '#5aa08a', {'en': 'Yue (state)', 'wikidata': 'Q1137403'}),
+    ]),
+    'staten-wei': ('Staten Wei', 'Wei (state)', [
+        ('Wei', 'staten-wei', 'Staten Wei', '#9a6a9a', {'en': 'Wei (state)', 'wikidata': 'Q912052'}),
+    ]),
+    'staten-zhao': ('Staten Zhao', 'Zhao (state)', [
+        ('Zhao', 'staten-zhao', 'Staten Zhao', '#a0805a', {'en': 'Zhao (state)', 'wikidata': 'Q197430'}),
+    ]),
+    'tjugoandra-dynastin': ('Egyptens tjugoandra dynasti', 'Twenty-second Dynasty of Egypt', [
+        ('Twenty-second Dynasty of Egypt', 'tjugoandra-dynastin', 'Egyptens tjugoandra dynasti', '#3a9aa0', {'en': 'Twenty-second Dynasty of Egypt', 'wikidata': 'Q737629'}),
+    ]),
+    'odrysiska-riket': ('Odrysiska riket', 'Odrysian Kingdom', [
+        ('Odrysian Kingdom', 'odrysiska-riket', 'Odrysiska riket', '#8a5a5a', {'en': 'Odrysian Kingdom', 'wikidata': 'Q870517'}),
+    ]),
+    # Omgång 16 (#1331): de sista luckorna 3000–2100 f.Kr. (tidig dynastisk tid, Akkad, Nedre och Övre Egypten). Nedre och Övre Egypten
+    # är regioner i Wikidata (inte stater) och märks som områden för hand.
+    'tidig-dynastisk-tid': ('Tidig dynastisk tid', 'Early Dynastic Period of Egypt', [
+        ('Early Dynastic Period of Egypt', 'tidig-dynastisk-tid', 'Tidig dynastisk tid', '#b0a060', {'en': 'Early Dynastic Period of Egypt', 'wikidata': 'Q187979'}),
+    ]),
+    'akkadiska-riket': ('Akkadiska riket', 'Akkadian Empire', [
+        ('Akkadian Empire', 'akkadiska-riket', 'Akkadiska riket', '#a06a6a', {'en': 'Akkadian Empire', 'wikidata': 'Q4461035'}),
+    ]),
+    'nedre-egypten': ('Nedre Egypten', 'Lower Egypt', [
+        ('Lower Egypt', 'nedre-egypten', 'Nedre Egypten', '#6aa0a0', {'en': 'Lower Egypt', 'wikidata': 'Q463871'}),
+    ]),
+    'ovre-egypten': ('Övre Egypten', 'Upper Egypt', [
+        ('Upper Egypt', 'ovre-egypten', 'Övre Egypten', '#a0a06a', {'en': 'Upper Egypt', 'wikidata': 'Q203751'}),
+    ]),
+    'wattasiddynastin': ('Wattasiddynastin', 'Wattasid dynasty', [
+        ('Wattasid dynasty', 'wattasiddynastin', 'Wattasiddynastin', '#9a8a4a', {'en': 'Wattasid dynasty', 'wikidata': 'Q970799'}),
+    ]),
+    # Omgång 6 (#1331, 2026-12-04): Sydostasien, Indien och Vietnam efter mätningen 2026-12-04. Årtalen är Cliopatrias och
+    # jämförda med Wikidata och Wikipedias infoboxar; Palembang (Wikipedia 1659–1823), Talpur och Tây Sơn begränsas med years (Talpur till 1839: Cliopatrias polygoner 1840–1845
+    # ligger i Karakoram–Kashmir, inte i Sindh). Vientiane, Luang Prabang och Champasak väntar: Cliopatrias Wikidata-id pekar på städerna.
+    'sultanatet-palembang': ('Sultanatet Palembang', 'Palembang Sultanate', [
+        ('Sultanate of Palembang', 'sultanatet-palembang', 'Sultanatet Palembang', '#7a8aa0', {'en': 'Palembang Sultanate', 'years': (1659, 1821)}),
+    ]),
+    'sultanatet-sulu': ('Sultanatet Sulu', 'Sultanate of Sulu', [
+        ('Sultanate of Sulu', 'sultanatet-sulu', 'Sultanatet Sulu', '#6a8a5a', {'en': 'Sultanate of Sulu'}),
+    ]),
+    'sultanatet-banjar': ('Sultanatet Banjar', 'Sultanate of Banjar', [
+        ('Sultanate of Banjar', 'sultanatet-banjar', 'Sultanatet Banjar', '#9a6a7a', {'en': 'Sultanate of Banjar'}),
+    ]),
+    'nguyendynastin': ('Nguyendynastin', 'Nguyen dynasty', [
+        ('Nguyễn dynasty', 'nguyendynastin', 'Nguyendynastin', '#b08a4a', {'en': 'Nguyen dynasty'}),
+    ]),
+    'tay-son-dynastin': ('Tây Sơn-dynastin', 'Tây Sơn dynasty', [
+        ('Tây Sơn dynasty', 'tay-son-dynastin', 'Tây Sơn-dynastin', '#a07a9a', {'en': 'Tây Sơn dynasty', 'years': (1778, 1802)}),
+    ]),
+    'bengalens-nawaber': ('Bengalens nawaber', 'Nawabs of Bengal', [
+        ('Nawabs of Bengal', 'bengalens-nawaber', 'Bengalens nawaber', '#8a9a4a', {'en': 'Nawabs of Bengal'}),
+    ]),
+    'talpurdynastin': ('Talpurdynastin', 'Talpur dynasty', [
+        ('Talpur Dynasty', 'talpurdynastin', 'Talpurdynastin', '#5a7a9a', {'en': 'Talpur dynasty', 'years': (1820, 1839)}),
+    ]),
+    # Engelska namnet med typografisk apostrof, som i datan (#2903); Cliopatrias namn har rak apostrof
+    'ukrainska-folkrepubliken': ('Ukrainska folkrepubliken', 'Ukrainian People’s Republic', [
+        ("Ukrainian People's Republic", 'ukrainska-folkrepubliken', 'Ukrainska folkrepubliken', '#d4b43a', {'en': 'Ukrainian People’s Republic', 'wikidata': 'Q1508143'}),
+    ]),
+    'forsta-republiken-armenien': ('Första republiken Armenien', 'First Republic of Armenia', [
+        ('Armenia', 'forsta-republiken-armenien', 'Första republiken Armenien', '#c8704e', {'en': 'First Republic of Armenia', 'wikidata': 'Q399'}),
+    ]),
+    'azerbajdzjanska-demokratiska-republiken': ('Azerbajdzjanska demokratiska republiken', 'Azerbaijan Democratic Republic', [
+        ('Azerbaijan Democratic Republic', 'azerbajdzjanska-demokratiska-republiken', 'Azerbajdzjanska demokratiska republiken', '#3aa4b8', {'en': 'Azerbaijan Democratic Republic', 'wikidata': 'Q227'}),
+    ]),
+    'ryssland-1917-1921': ('Ryssland 1917–1921', 'Russia 1917–1921', [
+        ('Russian Republic', 'ryska-republiken', 'Ryska republiken', '#b04a4a', {'en': 'Russian Republic', 'wikidata': 'Q139319'}),
+        ('Republics of the Soviet Union', 'sovjetryssland', 'Sovjetryssland (RSFSR)', '#c0302a', {'en': 'Russian Soviet Federative Socialist Republic'}),
     ]),
     'egypten-muhammad-ali': ('Egypten under ätten Muhammed Ali', 'Egypt under the Muhammad Ali dynasty', [
         ('Muhammad Ali dynasty', 'egypten-muhammad-ali', 'Egypten under ätten Muhammed Ali', '#c9a23a',
@@ -1997,6 +2810,517 @@ GROUPS = {
     'tuvalu': ('Tuvalu', 'Tuvalu', [
         (None, 'tuvalu', 'Tuvalu', '#4aa0b0', {'en': 'Tuvalu', 'wikidata': 'Q672', 'years': (1978, 2024), 'ne': 'tuvalu', 'point': True,
                   'label': (179.117, -8.505)}),
+    ]),
+    # Medeltidens luckor, steg 3 omgång 1 (#645, 2026-12-04): de största luckorna 500–1500 med provår vart 25:e år (tackning_riken.py
+    # provar vart 100:e år och missar korta riken som Gökturkiska khaganatet 555–586). Cliopatrias Wikidata-id är staten för alla tio
+    # (Special:EntityData 2026-12-04). Svenska namn är Wikidatas svenska etiketter (Shogunatet Kamakura med versal); Zengid dynasty och
+    # Paramara dynasty saknar svensk etikett och svensk artikel (sitelinks), så namnet är det engelska med typordet översatt, som
+    # Khaldjidynastin. Väntar: Liang Dynasty (Cliopatrias id Q783489 är Senare Liang 907–923), Eastern Ganga, Sena och Bengalsultanatet
+    # (saknar svensk etikett och etikett eller årtal på något språk), White Horde och Blue Horde (överlappar Gyllene horden i regionen
+    # ryssland-sibirien) och Kashmir och Chauhan (Cliopatrias id är regionen och klanen). Kungariket Georgien stannar vid 1462: Wikidata
+    # anger 1008–1466, och Cliopatrias perioder med samma namn 1468–1578 och 1706–1802 ligger efter Wikidatas slutår. Sukhothai stannar
+    # vid 1449: Cliopatrias sista period, 1453–1458, är cirka 220 km² (Wikidata anger 1238–1438).
+    'gokturkiska-khaganatet': ('Gökturkiska khaganatet', 'First Turkic Khaganate', [
+        ('Göktürk Khaganate', 'gokturkiska-khaganatet', 'Gökturkiska khaganatet', '#5a8a9a', {'en': 'First Turkic Khaganate', 'wikidata': 'Q15146034'}),
+    ]),
+    'koryo': ('Koryo', 'Goryeo', [
+        ('Goryeo', 'koryo', 'Koryo', '#4a9a7a', {'en': 'Goryeo', 'wikidata': 'Q28208'}),
+    ]),
+    'kungariket-georgien': ('Kungariket Georgien', 'Kingdom of Georgia', [
+        ('Kingdom of Georgia', 'kungariket-georgien', 'Kungariket Georgien', '#a05a6a', {'en': 'Kingdom of Georgia', 'wikidata': 'Q154667', 'years': (1010, 1462)}),
+    ]),
+    'saffariderna': ('Saffariderna', 'Saffarid dynasty', [
+        ('Saffarid Dynasty', 'saffariderna', 'Saffariderna', '#b0804a', {'en': 'Saffarid dynasty', 'wikidata': 'Q45310'}),
+    ]),
+    'bahmanisultanatet': ('Bahmanisultanatet', 'Bahmani Sultanate', [
+        ('Bahmani Sultanate', 'bahmanisultanatet', 'Bahmanisultanatet', '#6a9a4a', {'en': 'Bahmani Sultanate', 'wikidata': 'Q374521'}),
+    ]),
+    'sukhothai': ('Sukhothai', 'Sukhothai Kingdom', [
+        ('Sukhothai Kingdom', 'sukhothai', 'Sukhothai', '#c09a4a', {'en': 'Sukhothai Kingdom', 'wikidata': 'Q863279', 'years': (1241, 1449)}),
+    ]),
+    'shogunatet-kamakura': ('Shogunatet Kamakura', 'Kamakura shogunate', [
+        ('Kamakura Shogunate', 'shogunatet-kamakura', 'Shogunatet Kamakura', '#9a5a7a', {'en': 'Kamakura shogunate', 'wikidata': 'Q736839'}),
+    ]),
+    'volgabulgariska-riket': ('Volgabulgariska riket', 'Volga Bulgaria', [
+        ('Volga Bulgaria', 'volgabulgariska-riket', 'Volgabulgariska riket', '#7a8a4a', {'en': 'Volga Bulgaria', 'wikidata': 'Q185488'}),
+    ]),
+    'zengiddynastin': ('Zengiddynastin', 'Zengid dynasty', [
+        ('Zengid dynasty', 'zengiddynastin', 'Zengiddynastin', '#8a6a4a', {'en': 'Zengid dynasty', 'wikidata': 'Q189545'}),
+    ]),
+    'paramaradynastin': ('Paramaradynastin', 'Paramara dynasty', [
+        ('Paramara Dynasty', 'paramaradynastin', 'Paramaradynastin', '#5a7aa0', {'en': 'Paramara dynasty', 'wikidata': 'Q7135130'}),
+    ]),
+    # Medeltidens luckor, steg 3 omgång 2 (#645, 2026-12-04): de största luckorna 500–1500 med provår vart 25:e år, som i omgång 1.
+    # Wikidata-id ur Special:EntityData 2026-12-04. Cliopatrias id för Liang Dynasty (Q783489) är Senare Liang 907–923; rätt är
+    # Q1069868 (Liangdynastin, Södra dynastierna), funnen via engelska Wikipedias titel "Liang dynasty" som Cliopatria anger.
+    # Hamdanid Emirates fortsätter i Cliopatria till 1259, men Wikidata anger 890–1004 för dynastin; delen stannar vid 1004 (perioderna
+    # efter 1027, upp till 1,1 miljoner km², överlappar bland annat Seldjukiska riket 1075–1125). Svenska namn: Liangdynastin,
+    # Chenla, Sundariket och Kakatiya-dynastin är Wikidatas svenska etiketter; övriga saknar svensk etikett och svensk artikel
+    # (sitelinks), så namnet är det engelska med typordet översatt, som Khaldjidynastin (#1702). Väntar: Kashmir (Cliopatrias id
+    # Q43100 är regionen, och Cliopatria ritar samtidigt Karkota Dynasty och Lohara Dynasty över samma område), Chauhan Dynasty
+    # (Q1068371 är klanen; vilket kungarike posten avser går inte att avgöra ur Cliopatria), White Horde och Blue Horde (överlappar
+    # Gyllene horden i regionen ryssland-sibirien), (Five Dynasties and Ten Kingdoms) och Scandinavian minor kingdoms (en period och
+    # en samlingspost, inte stater). Chenla tas som delen, inte sammanslagningen (Chenla), som har samma gränser. Eastern Ganga, Sena och
+    # Bengalsultanatet, som väntade i omgång 1, är med: namn som saknar etikett är egna översättningar (docs/ordlista-oversattning.md 9.8),
+    # och att Wikidata inte anger några år för Sena dynasty står öppet i rutan Om kartan.
+    'liangdynastin': ('Liangdynastin', 'Liang dynasty', [
+        ('Liang Dynasty', 'liangdynastin', 'Liangdynastin', '#6a9a8a', {'en': 'Liang dynasty', 'wikidata': 'Q1069868'}),
+    ]),
+    'hamdaniddynastin': ('Hamdaniddynastin', 'Hamdanid dynasty', [
+        ('Hamdanid Emirates', 'hamdaniddynastin', 'Hamdaniddynastin', '#9a7a5a', {'en': 'Hamdanid dynasty', 'wikidata': 'Q837187', 'years': (936, 1004)}),
+    ]),
+    'shanstaterna': ('Shanstaterna', 'Shan States', [
+        ('Shan States', 'shanstaterna', 'Shanstaterna', '#8a9a5a', {'en': 'Shan States', 'wikidata': 'Q4765854'}),
+    ]),
+    'ostra-gangadynastin': ('Östra Gangadynastin', 'Eastern Ganga dynasty', [
+        ('Eastern Ganga Kingdom', 'ostra-gangadynastin', 'Östra Gangadynastin', '#b07a5a', {'en': 'Eastern Ganga dynasty', 'wikidata': 'Q250515'}),
+    ]),
+    'maitrakadynastin': ('Maitrakadynastin', 'Maitraka dynasty', [
+        ('Maitraka Dynasty', 'maitrakadynastin', 'Maitrakadynastin', '#7a6aa0', {'en': 'Maitraka dynasty', 'wikidata': 'Q6737189'}),
+    ]),
+    'bengalsultanatet': ('Bengalsultanatet', 'Sultanate of Bengal', [
+        ('Sultanate of Bengal', 'bengalsultanatet', 'Bengalsultanatet', '#4a8a6a', {'en': 'Sultanate of Bengal', 'wikidata': 'Q4083686'}),
+    ]),
+    'chenla': ('Chenla', 'Chenla', [
+        ('Chenla', 'chenla', 'Chenla', '#a08a4a', {'en': 'Chenla', 'wikidata': 'Q1057118'}),
+    ]),
+    'senadynastin': ('Senadynastin', 'Sena dynasty', [
+        ('Sena Dynasty', 'senadynastin', 'Senadynastin', '#a06a7a', {'en': 'Sena dynasty', 'wikidata': 'Q2428714'}),
+    ]),
+    'sundariket': ('Sundariket', 'Sunda Kingdom', [
+        ('Sunda Kingdom', 'sundariket', 'Sundariket', '#5a9aa0', {'en': 'Sunda Kingdom', 'wikidata': 'Q1469742'}),
+    ]),
+    'kakatiya-dynastin': ('Kakatiya-dynastin', 'Kakatiya dynasty', [
+        ('Kakatiya Dynasty', 'kakatiya-dynastin', 'Kakatiya-dynastin', '#9a8a6a', {'en': 'Kakatiya dynasty', 'wikidata': 'Q2086556'}),
+    ]),
+    # Medeltidens luckor, steg 3 omgång 3 (#645, 2026-12-04): de största luckorna 500–1500 med provår vart 25:e år, som i omgång 1 och 2.
+    # Cliopatrias Wikidata-id är staten för alla elva (Special:EntityData 2026-12-04); Asuka Japan (Q210688) och Nara Japan (Q189178) är perioderna, som Heian Japan.
+    # Norra Kina 534–589 (Västra och Östra Wei, Norra Qi, Norra Zhou) och Chendynastin i söder saknades helt mellan Norra Wei (till 533),
+    # Liangdynastin (till 560) och Suidynastin (från 587); ingen av de elva överlappar ett rike vi har. Svenska namn är Wikidatas svenska
+    # etiketter (de fyra Wei-, Qi- och Zhoudynastierna, Chendynastin och Ashikaga-shogunatet). Kungariket Ganzhou, Kungariket Khotan och Enade
+    # Silla saknar svensk etikett och svensk artikel (sitelinks), så namnet är Cliopatrias eller engelska Wikipedias namn med typordet (Kingdom, Unified) översatt, som
+    # Khaldjidynastin; Asukaperiodens och Naraperiodens Japan är bildade som Heianperiodens Japan (docs/ordlista-oversattning.md 9.9). Ashikaga-shogunatet stannar
+    # vid 1467: Cliopatrias perioder 1468–1571 är cirka 900–1 100 km². Väntar: Lohara Dynasty (Cliopatrias gräns ligger norr och väster om
+    # Kashmirdalen, medan posten Kashmir samtidigt täcker dalen; vilken post som är staten går inte att avgöra ur Cliopatria), Ziyadid dynasty
+    # (Wikidata anger inga år, och Cliopatria fortsätter till 1138), Karkota Dynasty (Cliopatria ritar riket 592–625 i dagens norra
+    # Afghanistan, långt från Kashmir), Kingdom of Italy (Cliopatrias id Q172579 är kungariket 1861–1946; posterna 587–969 är både
+    # langobardernas rike och det medeltida kungariket) och Qara Qoyunlu och Jalayirid Sultanate (lydriken i INFLUENCE_NAMES).
+    'vastra-weidynastin': ('Västra Weidynastin', 'Western Wei', [
+        ('Western Wei', 'vastra-weidynastin', 'Västra Weidynastin', '#5a8aa8', {'en': 'Western Wei', 'wikidata': 'Q1143164'}),
+    ]),
+    'ostra-weidynastin': ('Östra Weidynastin', 'Eastern Wei', [
+        ('Eastern Wei', 'ostra-weidynastin', 'Östra Weidynastin', '#7a9a5a', {'en': 'Eastern Wei', 'wikidata': 'Q307069'}),
+    ]),
+    'norra-qidynastin': ('Norra Qidynastin', 'Northern Qi', [
+        ('Northern Qi', 'norra-qidynastin', 'Norra Qidynastin', '#a0805a', {'en': 'Northern Qi', 'wikidata': 'Q1143524'}),
+    ]),
+    'norra-zhoudynastin': ('Norra Zhoudynastin', 'Northern Zhou', [
+        ('Northern Zhou', 'norra-zhoudynastin', 'Norra Zhoudynastin', '#6a7aa8', {'en': 'Northern Zhou', 'wikidata': 'Q551067'}),
+    ]),
+    'chendynastin': ('Chendynastin', 'Chen dynasty', [
+        ('Chen Dynasty', 'chendynastin', 'Chendynastin', '#5a9a7a', {'en': 'Chen dynasty', 'wikidata': 'Q62454'}),
+    ]),
+    'kungariket-ganzhou': ('Kungariket Ganzhou', 'Ganzhou Uyghur Kingdom', [
+        ('Ganzhou Kingdom', 'kungariket-ganzhou', 'Kungariket Ganzhou', '#a09a5a', {'en': 'Ganzhou Uyghur Kingdom', 'wikidata': 'Q1000124'}),
+    ]),
+    'asukaperiodens-japan': ('Asukaperiodens Japan', 'Asuka Japan', [
+        ('Asuka Japan', 'asukaperiodens-japan', 'Asukaperiodens Japan', '#a05a6a', {'en': 'Asuka Japan', 'wikidata': 'Q210688'}),
+    ]),
+    # Nara Japan (Q189178, perioden) efter historikerns granskning: stänger luckan 710–792 mellan Asuka och Heian
+    'naraperiodens-japan': ('Naraperiodens Japan', 'Nara Japan', [
+        ('Nara Japan', 'naraperiodens-japan', 'Naraperiodens Japan', '#9a6a7a', {'en': 'Nara Japan', 'wikidata': 'Q189178'}),
+    ]),
+    'ashikaga-shogunatet': ('Ashikaga-shogunatet', 'Ashikaga shogunate', [
+        ('Ashikaga Shogunate', 'ashikaga-shogunatet', 'Ashikaga-shogunatet', '#8a5a9a',
+         {'en': 'Ashikaga shogunate', 'wikidata': 'Q1154406', 'years': (1344, 1467)}),
+    ]),
+    'kungariket-khotan': ('Kungariket Khotan', 'Kingdom of Khotan', [
+        ('Kingdom of Khotan', 'kungariket-khotan', 'Kungariket Khotan', '#5aa08a', {'en': 'Kingdom of Khotan', 'wikidata': 'Q914898'}),
+    ]),
+    'enade-silla': ('Enade Silla', 'Unified Silla', [
+        ('Unified Silla', 'enade-silla', 'Enade Silla', '#4a8aa0', {'en': 'Unified Silla', 'wikidata': 'Q715257'}),
+    ]),
+    # Medeltidens luckor, steg 3 omgång 5 (#645, 2026-12-04): de lägsta provåren 500–1500 (vart 25:e år) var 925, 950 och 1375. De två
+    # första är Kina under De fem dynastierna och De tio rikena: (Five Dynasties and Ten Kingdoms) är Cliopatrias samlade post, och delarna
+    # tas här som egna riken med Cliopatrias år (som följer den samlade postens perioder 911, 922, 926, 936, 947, 960 och 970; skillnaderna
+    # mot Wikidata står i rutan Om kartan). Efter historikerns granskning klipps de riken som Cliopatria ritar efter källornas slutår vid
+    # slutåret med years, som Hamdaniddynastin (Senare Liang 923, Senare Han 951, Chu 951, Senare Shu 965, Jingnan 963, Södra Han 971,
+    # Södra Tang 976, Wu 937, Sarbadarerna 1381); Wuyue och Min står kvar ett år efter. Senare Zhou byggs av Cliopatrias Later Han
+    # 952–959 och Later Zhou 960. label: geografens etikettpunkter i rikets kärna (Södra Han, Södra Tang, Wu). Wikidata-id ur Special:EntityData 2026-12-04. Cliopatrias id för Later Han (Q957429), Min
+    # (Q224634) och Southern Wu (Q107994370) är förgreningssidor; rätt id är Q1069829, Q1192067 och Q1323195 (Yang Wu), funna via engelska
+    # Wikipedias artiklar Later Han (Five Dynasties), Min (Ten Kingdoms) och förgreningssidan Southern Wu. Later Jin har också en post
+    # 911–921, före rikets grundande (Wikidata 936–947), som years tar bort. Sarbadars (Q1931074, staten 1337–1381) lyfter 1375. Svenska
+    # namn är Wikidatas svenska etiketter; Senare Liang, Senare Tang och Senare Jin får etiketternas dynastiform (Senare Liang är redan De
+    # sexton kungadömenas rike), Chu (De tio rikena) är svenska Wikipedias titel (Chu är staten före Kristus), och Sarbadarerna saknar
+    # svensk etikett och artikel och är bildat som Kartiderna; Wu och Min får svenska Wikipedias titlar Wu (De tio rikena) och Min (De tio
+    # rikena) (docs/ordlista-oversattning.md 9.13). Väntar eller fälls: Former Jin (Q6201794, Jin 896–923, Cliopatria 922–925), Qi Kingdom (Q1319681) och Yan
+    # Kingdom (Q1291919, Wikidata 911–914, Cliopatria 911–921) är korta eller ritade efter sitt slutår; Sind-Samma Dynasty, Kingdom of
+    # Sicily, Beylik of Karaman, Nicaean Empire, Hanthawaddy Kingdom, Lan Na Kingdom och Kingdom of Galicia lyfter inte de lägsta
+    # provåren och väntar på nästa omgång; White Horde och Blue Horde väntar som förut.
+    'senare-liangdynastin': ('Senare Liangdynastin', 'Later Liang dynasty', [
+        ('Later Liang Dynasty', 'senare-liangdynastin', 'Senare Liangdynastin', '#8a7a4a', {'en': 'Later Liang dynasty', 'wikidata': 'Q783489', 'years': (911, 923)}),
+    ]),
+    'senare-tangdynastin': ('Senare Tangdynastin', 'Later Tang', [
+        ('Later Tang', 'senare-tangdynastin', 'Senare Tangdynastin', '#a0704a', {'en': 'Later Tang', 'wikidata': 'Q1143126'}),
+    ]),
+    'senare-jindynastin': ('Senare Jindynastin', 'Later Jin dynasty', [
+        ('Later Jin', 'senare-jindynastin', 'Senare Jindynastin', '#7a8aa0', {'en': 'Later Jin dynasty', 'wikidata': 'Q1154540', 'years': (936, 946)}),
+    ]),
+    'senare-han': ('Senare Han', 'Later Han dynasty', [
+        ('Later Han', 'senare-han', 'Senare Han', '#9a6a5a', {'en': 'Later Han dynasty', 'wikidata': 'Q1069829', 'years': (947, 951)}),
+    ]),
+    # Senare Zhou (Wikidata 951–960): Cliopatria ritar Later Zhou bara 960; 952–959 är Cliopatrias Later Han-polygon (historikerns granskning)
+    'senare-zhou': ('Senare Zhou', 'Later Zhou dynasty', [
+        (['Later Han', 'Later Zhou'], 'senare-zhou', 'Senare Zhou', '#8a5a6a', {'en': 'Later Zhou dynasty', 'wikidata': 'Q1154556', 'years': (952, 960)}),
+    ]),
+    'tidigare-shu': ('Tidigare Shu', 'Former Shu', [
+        ('Former Shu', 'tidigare-shu', 'Tidigare Shu', '#5a9a6a', {'en': 'Former Shu', 'wikidata': 'Q571453'}),
+    ]),
+    'senare-shu': ('Senare Shu', 'Later Shu', [
+        ('Later Shu', 'senare-shu', 'Senare Shu', '#6aa07a', {'en': 'Later Shu', 'wikidata': 'Q526507', 'years': (936, 965)}),
+    ]),
+    'jingnan': ('Jingnan', 'Jingnan', [
+        ('Jingnan', 'jingnan', 'Jingnan', '#a08a6a', {'en': 'Jingnan', 'wikidata': 'Q1325075', 'years': (926, 963)}),
+    ]),
+    'norra-han': ('Norra Han', 'Northern Han', [
+        ('Northern Han', 'norra-han', 'Norra Han', '#6a6a9a', {'en': 'Northern Han', 'wikidata': 'Q1141471'}),
+    ]),
+    'chu-tio-rikena': ('Chu (De tio rikena)', 'Ma Chu', [
+        ('Southern Chu', 'chu-tio-rikena', 'Chu (De tio rikena)', '#9a5a7a', {'en': 'Ma Chu', 'wikidata': 'Q1192347', 'years': (911, 951)}),
+    ]),
+    'sodra-han': ('Södra Han', 'Southern Han', [
+        ('Southern Han', 'sodra-han', 'Södra Han', '#4a9a8a', {'en': 'Southern Han', 'wikidata': 'Q1198071', 'years': (911, 971), 'label': (112.5, 23.2)}),
+    ]),
+    'sodra-tang': ('Södra Tang', 'Southern Tang', [
+        ('Southern Tang', 'sodra-tang', 'Södra Tang', '#b0805a', {'en': 'Southern Tang', 'wikidata': 'Q1326742', 'years': (960, 976), 'label': (116.0, 28.6)}),
+    ]),
+    'wu-tio-rikena': ('Wu (De tio rikena)', 'Wu (Ten Kingdoms)', [
+        ('Southern Wu', 'wu-tio-rikena', 'Wu (De tio rikena)', '#7a9a4a', {'en': 'Wu (Ten Kingdoms)', 'wikidata': 'Q1323195', 'years': (911, 937),
+                                                                         'label': (118.0, 31.5)}),
+    ]),
+    'wuyue': ('Wuyue', 'Wuyue', [
+        ('Wuyue', 'wuyue', 'Wuyue', '#4a7aa0', {'en': 'Wuyue', 'wikidata': 'Q1193822'}),
+    ]),
+    'min-tio-rikena': ('Min (De tio rikena)', 'Min (Ten Kingdoms)', [
+        ('Min', 'min-tio-rikena', 'Min (De tio rikena)', '#a06a8a', {'en': 'Min (Ten Kingdoms)', 'wikidata': 'Q1192067'}),
+    ]),
+    'sarbadarerna': ('Sarbadarerna', 'Sarbadars', [
+        ('Sarbadars', 'sarbadarerna', 'Sarbadarerna', '#8a6a4a', {'en': 'Sarbadars', 'wikidata': 'Q1931074', 'years': (1344, 1381)}),
+    ]),
+    # Medeltidens luckor, steg 3 omgång 4 (#645, 2026-12-04): de största luckorna 500–1500 med provår vart 25:e år, som i omgång 1–3.
+    # Cliopatrias Wikidata-id är staten eller dynastin för alla tio (Special:EntityData 2026-12-04). Pallava (Late Pallava Empire,
+    # Q466803) tas i #646 omgång 4 (antikens luckor) och är därför inte med här. Pandya Dynasty (592–921) och
+    # Pandya Empire (1216–1325) har samma id (Q844910) och är en del. Svenska namn är Wikidatas svenska etiketter (Pandyas,
+    # Hoysala, Ghassaniderna, Kartiderna, Hertigdömet Bretagne med versal); Kungariket Ava, Kashmirsultanatet, Chandelariket,
+    # Gahadavaladynastin och Maukharidynastin saknar svensk etikett och svensk artikel (sitelinks), så namnet är engelska Wikipedias
+    # eller Cliopatrias namn med typordet översatt, som Khaldjidynastin (docs/ordlista-oversattning.md 9.12). Väntar eller fälls:
+    # Harsha's Empire (id:t Q216895 är kejsaren Harsha, en människa), Bavarians (Q13048507 är folket), Shirvan (Q638064 beskrivs som region),
+    # Mahdids (Wikidata 1159–1174, Cliopatria 1169–1506), Aquitaine (Q1179 är regionen), Magyars (folket), Barghawata Conference
+    # (id:t är staden Casablanca), Water Chenla (samma id som Chenla, som vi har) och delarna av (Five Dynasties and Ten Kingdoms):
+    # tillsammans den största luckan, men arton poster vars år följer Cliopatrias provår (till exempel Later Zhou bara 960, Wikidata
+    # 951–960), så de behöver en egen omgång. Kashmir, Lohara Dynasty och Karkota Dynasty väntar som förut (Kashmirs id är regionen).
+    'pandyas': ('Pandyas', 'Pandya dynasty', [
+        (['Pandya Dynasty', 'Pandya Empire'], 'pandyas', 'Pandyas', '#a07a4a', {'en': 'Pandya dynasty', 'wikidata': 'Q844910'}),
+    ]),
+    'kungariket-ava': ('Kungariket Ava', 'Kingdom of Ava', [
+        ('Ava Kingdom', 'kungariket-ava', 'Kungariket Ava', '#6a9a6a', {'en': 'Kingdom of Ava', 'wikidata': 'Q2500952'}),
+    ]),
+    'kashmirsultanatet': ('Kashmirsultanatet', 'Kashmir Sultanate', [
+        ('Kashmiri Sultanate', 'kashmirsultanatet', 'Kashmirsultanatet', '#5a8a7a', {'en': 'Kashmir Sultanate', 'wikidata': 'Q123027565'}),
+    ]),
+    'chandelariket': ('Chandelariket', 'Chandela Empire', [
+        ('Chandela Kingdom', 'chandelariket', 'Chandelariket', '#a0605a', {'en': 'Chandela Empire', 'wikidata': 'Q2039087'}),
+    ]),
+    'gahadavaladynastin': ('Gahadavaladynastin', 'Gahadavala dynasty', [
+        ('Gahadavala Dynasty', 'gahadavaladynastin', 'Gahadavaladynastin', '#7a7aa0', {'en': 'Gahadavala dynasty', 'wikidata': 'Q1147823'}),
+    ]),
+    'maukharidynastin': ('Maukharidynastin', 'Maukhari dynasty', [
+        ('Maukhari Dynasty', 'maukharidynastin', 'Maukharidynastin', '#9a8a5a', {'en': 'Maukhari dynasty', 'wikidata': 'Q12448145'}),
+    ]),
+    'ghassaniderna': ('Ghassaniderna', 'Ghassanids', [
+        ('Ghassanids', 'ghassaniderna', 'Ghassaniderna', '#b08a6a', {'en': 'Ghassanids', 'wikidata': 'Q733668'}),
+    ]),
+    'kartiderna': ('Kartiderna', 'Kartids', [
+        ('Kartids', 'kartiderna', 'Kartiderna', '#7a5a8a', {'en': 'Kartids', 'wikidata': 'Q1734616'}),
+    ]),
+    'hoysala': ('Hoysala', 'Hoysala Empire', [
+        ('Hoysala Kingdom', 'hoysala', 'Hoysala', '#8a9a5a', {'en': 'Hoysala Empire', 'wikidata': 'Q466581'}),
+    ]),
+    'hertigdomet-bretagne': ('Hertigdömet Bretagne', 'Duchy of Brittany', [
+        ('Duchy of Brittany', 'hertigdomet-bretagne', 'Hertigdömet Bretagne', '#4a7a9a', {'en': 'Duchy of Brittany', 'wikidata': 'Q71747'}),
+    ]),
+    # Medeltidens luckor, steg 3 omgång 6 (#645, 2026-12-04): de kandidater som väntade i omgång 5. Lägsta provåret 500–1500 (vart
+    # 25:e år) var 1375, där Cliopatria delar Gyllene horden i White Horde och Blue Horde 1363–1384 (Golden Horde saknas de åren).
+    # Cliopatrias Wikidata-id är staten eller dynastin för alla nio (Special:EntityData 2026-12-04). Klippning vid källornas slutår
+    # med years, som i omgång 5: Sind-Samma Dynasty 1524 (engelska Wikipedia 1351–1524, Wikidata 1335–1520, Cliopatria till 1525),
+    # Nicaean Empire 1261 (Wikidata och engelska Wikipedia 1204–1261, Cliopatria till 1278), Hanthawaddy Kingdom 1539 (källorna:
+    # Nedre Burma 1287–1539 och 1550–1552; Cliopatria ritar en mindre rest 1540–1546), Kingdom of the Suebi 585 (källorna 409–585,
+    # Cliopatria till 586) och Blue Horde 1384 (engelska Wikipedia: Toqtamysh enade horderna 1380, Wikidata till 1395; Cliopatria
+    # ritar Golden Horde över samma land från 1385 och en rest på Krim 1402–1449). Kingdom of Sicily: skip tar bort 1279–1284, en
+    # fläck på cirka 550 km² i södra Grekland. White Horde och Blue Horde väntade förut för att de överlappar Gyllene horden i
+    # regionen ryssland-sibirien; med Blue Horde klippt vid 1384 överlappar de inte Golden Horde i Cliopatria, och de förenklas för
+    # sig (inte i SHARED_REGIONS). Färgnamnen är omstridda i historieskrivningen (rutan Om kartan). Svenska namn: Kungariket
+    # Sicilien och Kejsardömet Nicaea är Wikidatas och svenska Wikipedias, Svebiska riket svenska Wikipedias titel (Wikidata
+    # "Suebiernas kungarike"); Sammadynastin, Karamaniderna, Kungariket Hanthawaddy, Lan Na, Vita horden och Blå horden saknar svensk
+    # etikett och artikel och är bildade som Khaldjidynastin, Kartiderna, Kungariket Ava och Gyllene horden (docs/ordlista-oversattning.md
+    # 9.15). Väntar: Kingdom of Galicia (Q303421). Engelska Wikipedia ger ett eget kungarike 910 (Ordoño II, som 914 också fick León)
+    # och 1065–1072 (García II), vilket passar Cliopatrias 911–921 och 1066–1071, och kröningen 1111; men Cliopatrias 1034–1039 saknar
+    # stöd i källorna, och Wikidata räknar riket 910–1833 som en statsunion (historikerns granskning). Okontrollerad lucka: Emirate of
+    # Sicily (Cliopatria 850–1093; id:t Q118780154 är inte öppnat). Fälls som förut: Qara Qoyunlu och Jalayirid Sultanate (lydriken i
+    # INFLUENCE_NAMES).
+    'sammadynastin': ('Sammadynastin', 'Samma dynasty', [
+        ('Sind-Samma Dynasty', 'sammadynastin', 'Sammadynastin', '#9a7a5a', {'en': 'Samma dynasty', 'wikidata': 'Q27260', 'years': (1344, 1524)}),
+    ]),
+    'kungariket-sicilien': ('Kungariket Sicilien', 'Kingdom of Sicily', [
+        ('Kingdom of Sicily', 'kungariket-sicilien', 'Kungariket Sicilien', '#a05a4a', {'en': 'Kingdom of Sicily', 'wikidata': 'Q188586',
+                                                                                       'skip': [(1279, 1284)]}),
+    ]),
+    'karamaniderna': ('Karamaniderna', 'Karamanids', [
+        ('Beylik of Karaman', 'karamaniderna', 'Karamaniderna', '#7a8a5a', {'en': 'Karamanids', 'wikidata': 'Q1469100'}),
+    ]),
+    'kejsardomet-nicaea': ('Kejsardömet Nicaea', 'Empire of Nicaea', [
+        ('Nicaean Empire', 'kejsardomet-nicaea', 'Kejsardömet Nicaea', '#8a5aa0', {'en': 'Empire of Nicaea', 'wikidata': 'Q181254', 'years': (1206, 1261)}),
+    ]),
+    'kungariket-hanthawaddy': ('Kungariket Hanthawaddy', 'Hanthawaddy Kingdom', [
+        ('Hanthawaddy Kingdom', 'kungariket-hanthawaddy', 'Kungariket Hanthawaddy', '#5a9a7a',
+         {'en': 'Hanthawaddy Kingdom', 'wikidata': 'Q1572529', 'years': (1294, 1539)}),
+    ]),
+    'lan-na': ('Lan Na', 'Lan Na', [
+        (['Lan Na Kingdom', 'Lan Na'], 'lan-na', 'Lan Na', '#a0904a', {'en': 'Lan Na', 'wikidata': 'Q1059707'}),
+    ]),
+    'vita-horden': ('Vita horden', 'White Horde', [
+        ('White Horde', 'vita-horden', 'Vita horden', '#b0a080', {'en': 'White Horde', 'wikidata': 'Q2553863'}),
+    ]),
+    'bla-horden': ('Blå horden', 'Blue Horde', [
+        ('Blue Horde', 'bla-horden', 'Blå horden', '#5a7aa0', {'en': 'Blue Horde', 'wikidata': 'Q644979', 'years': (1363, 1384)}),
+    ]),
+    'svebiska-riket': ('Svebiska riket', 'Kingdom of the Suebi', [
+        ('Kingdom of the Suebi', 'svebiska-riket', 'Svebiska riket', '#6a8aa0', {'en': 'Kingdom of the Suebi', 'wikidata': 'Q1048918', 'years': (414, 585)}),
+    ]),
+    # Antiken omgång 8 (#646, 2026-12-05): de kvarvarande luckorna 1500 f.Kr.–500 (otäckt yta × år, vart 5:e år, räknat med omgång 7)
+    # där Wikidata-id:t är staten (eller, för Minoiska kulturen, ett kulturområde som Mykenska kulturen) och huvudstaden ligger i eller
+    # nära Cliopatrias yta. Bara fem kandidater höll. Cliopatrias id för Western Chu (Q1151705) är Chu–Han-kriget, så id:t här är
+    # Wikidatas post för riket (Q13414776, utan artikel i engelska Wikipedia; noten bygger på artiklarna Eighteen Kingdoms och
+    # Chu–Han Contention). Svenska namn: Burgundernas kungarike och Minoiska kulturen är Wikidatas svenska etiketter; Västra Chu, Avanti
+    # och Matsya är egna (ordlistan 9.20). Minoiska kulturen är ett kulturområde (areaKind culture sätts i index.json, som för Mykenska
+    # kulturen). Klippta med years: Västra Chu från 206 f.Kr. (Wikidata; Cliopatria har ytan redan 208–207 f.Kr., då Chu var rebellernas
+    # rike före Xiang Yus arton kungariken) och Burgundernas kungarike till 534 (Wikidata och Wikipedia 411–534; Cliopatrias poster med
+    # samma namn 602–660 är ett frankiskt underkungarike). Cliopatrias andra post med Q13590051, Burgundians 154–346 (mittpunkt i dagens Polen), är
+    # folket före riket och har ett annat namn, så den tas inte med (som i omgång 4). Gruppernas ytor förenklas finare (OVERRIDES och
+    # DECIMALS nedan, geografens granskning). Fälls: Janapada of Kāśī (Wikidata och Wikipedia: erövrat av Kosala omkring
+    # 600 f.Kr., Cliopatria 600–451 f.Kr., alltså helt efter källornas slut), Janapada of Aśmaka (huvudstaden Bodhan cirka 85 km söder om
+    # ytan), Janapada of Malla (två republiker i Vajjiförbundet som en yta), Janapada of Vajji (ett förbund, som Achaean League),
+    # Janapada of Cedī och Kamboja (id:na är folk), Janapada of Magadha (Q234009 är både region, folk och kungariket genom alla senare
+    # dynastier, som har egna grupper; Wikipedia låter Haryankadynastin börja omkring 544 f.Kr.), Kingdom of Thuringia (id:t är drottning
+    # Basina; Wikidata har bara folket Q160892) och Thuringian states (id:t är 1900-talets delstater), övriga arton kungariken än Västra
+    # Chu (Cliopatrias id är listan Q5349053 eller Han = Saruhan; tre år var), Lombards, Visigoths, Angles, Molossians och Mamertines
+    # (folk), Aetolian League och Second Athenian League (förbund), Trưng sisters och Ankhwennefer (personer), Rhodes (Cliopatrias
+    # Wikipedia-sida är ön), Assyrian Egypt (en händelse), Laomedon och Perdiccas (personer), Italian City-States (stadsstater i bundsförvantskriget, kräver beslut),
+    # Tamna (Korea) och Kingdom of Armenia 429–489 (gruppen Kungariket Armenien slutar med years 428), samt tidigare bortval.
+    'burgundernas-kungarike': ('Burgundernas kungarike', 'Kingdom of the Burgundians', [
+        ('Burgundian Kingdom', 'burgundernas-kungarike', 'Burgundernas kungarike', '#9a6a8a',
+         {'en': 'Kingdom of the Burgundians', 'wikidata': 'Q13590051', 'years': (411, 534)}),
+    ]),
+    'vastra-chu': ('Västra Chu', 'Western Chu', [
+        ('Western Chu', 'vastra-chu', 'Västra Chu', '#a0704a', {'en': 'Western Chu', 'wikidata': 'Q13414776', 'years': (-205, -201)}),
+    ]),
+    'avanti': ('Avanti', 'Avanti', [
+        ('Janapada of Avanti', 'avanti', 'Avanti', '#8a7a4a', {'en': 'Avanti', 'wikidata': 'Q4827705'}),
+    ]),
+    'matsya': ('Matsya', 'Matsya', [
+        ('Janapada of Matsya', 'matsya', 'Matsya', '#4a7a8a', {'en': 'Matsya', 'wikidata': 'Q2665398'}),
+    ]),
+    'minoiska-kulturen': ('Minoiska kulturen', 'Minoan civilization', [
+        ('Minoan civilization', 'minoiska-kulturen', 'Minoiska kulturen', '#b08a6a', {'en': 'Minoan civilization', 'wikidata': 'Q134178'}),
+    ]),
+    # Medeltidens luckor, steg 3 omgång 7 (#645, 2026-12-05): de lägsta provåren 500–1500 (vart 25:e år, räknat med omgång 6 för
+    # #645 och #646) var 750, 925, 625, 1025, 1050 och 675 (89–90 %). Wikidata-id ur Special:EntityData 2026-12-05. Cliopatrias id för
+    # Harsha's Empire (Q216895) är kejsaren Harsha, en människa, och för Kannauj-Varman Dynasty (Q614890) staden Kannauj; rätt id är
+    # Pushyabhuti dynasty (Q28109312) och Varman dynasty of Kannauj (Q104880990), funna via engelska Wikipedias artiklar Harsha och
+    # Yashovarman (faktarutornas dynasty). Klippning med years vid källornas slutår, som i omgång 5 och 6: Varman till 770 (Cliopatria
+    # 771), Ziyadid till 1018 (engelska Wikipedia 819–1018, Wikidata utan år, Cliopatria till 1138) och Chandra till 1050 (engelska
+    # Wikipedia 370–1050, Cliopatria till 1055). Pushyabhuti stannar vid 646: Cliopatria ritar 647–655 bara cirka 161 000 km² i
+    # Bengalen, långt från huvudstäderna Thanesar och Kannauj, och Harsha dog omkring 647 utan arvinge. Taifa of Badajoz: skip tar bort
+    # 1147–1151, cirka 4 500 km² som helt ligger inom Almoravid Dynasty i Cliopatria (den andra taifan 1144–1150 saknas därför, rutan
+    # Om kartan). Svenska namn: Silla, Kungariket Mataram, Bagratidkungariket Armenien, Kungariket Kroatien och Hammadider är Wikidatas
+    # svenska etiketter; Pushyabhutidynastin, Varmandynastin (Kannauj), Dabuyiderna, Ziyadiderna, Khadgadynastin, Chandradynastin och
+    # Taifan Badajoz saknar svensk etikett och artikel och är bildade som Khaldjidynastin och Kartiderna (docs/ordlista-oversattning.md
+    # 9.17). Väntar eller fälls: Turks (id:t Q2118293 är den legendariske Oghuz Khagan; vilken stat posterna 666–756 avser går inte att
+    # avgöra ur Cliopatria), Upper Burgundy (Q33235; Cliopatria räknar riket till (Carolingian Empire), och frankerriket i repot täcker
+    # Cliopatrias Upper Burgundy 887–959 utom högst cirka 1 100 km² längs kanten, kontrollerat mot filerna 2026-12-05; bara Italien
+    # 922–925 är en lucka), Fihrids (Q5448100 är en släkt, och Cliopatria har bara 750–756), Samo's Empire (Cliopatrias id Q149427 är
+    # enligt historikergranskningen riket Samo's realm, 623/631–658, inte personen Samo, Q295168, som engelska Wikipedias artikel leder
+    # till; Cliopatria ritar det 623–660 med cirka 188 000–211 000 km²; väntar till nästa omgång), Old Great Bulgaria (den enda luckan,
+    # 674–681, ligger efter källornas slutår 668), Grand Principality of Serbia (Cliopatrias post Principality of Serbia 922–925 har
+    # id:t för storfurstendömet 1084–1217), Seljuk Dynasty 1000–1033 (cirka 292 000 km², dynastin före Seldjukiska riket; gränsen är
+    # omstridd och lämnas åt en människa), Emirate of Sicily (Q118780154, kontrollerat; Wikidata har P571 827, men beskrivningen säger
+    # 948–1091; luckan är bara cirka 22 000 km²), Kingdom of Lazica 638–777 (cirka 18 000–24 000 km²; hör till
+    # #646:s grupp lazica, som inte är ihopslagen), Carantania, Sajid Dynasty, Kingdom of Vaspurakan, Duchy of Bohemia och Taifa of
+    # Toledo (mindre luckor, nästa omgång). Kashmir, Lohara Dynasty, Karkota Dynasty, Kingdom of Italy och Kingdom of Galicia väntar som
+    # förut.
+    # Namnet anger både dynastin och att ytan är Harshas rike 612–646 (historikergranskningen 2026-12-05). Silla har en egen färg,
+    # skild från Enade Silla (#4a8aa0), Koguryo och Tangdynastin. label: geografens etikettpunkter, Ziyadiderna nära Zabid och
+    # Hammadider vid kusten, innanför alla perioder (prövat 2026-12-05).
+    # Engelska namnet med typografisk apostrof, som i datan (#2903); Cliopatrias namn har rak apostrof
+    'pushyabhutidynastin': ('Pushyabhutidynastin (Harshas rike)', 'Pushyabhuti dynasty (Harsha’s empire)', [
+        ("Harsha's Empire", 'pushyabhutidynastin', 'Pushyabhutidynastin (Harshas rike)', '#b08a4a',
+         {'en': 'Pushyabhuti dynasty (Harsha’s empire)', 'wikidata': 'Q28109312', 'years': (612, 646)}),
+    ]),
+    'varmandynastin-kannauj': ('Varmandynastin (Kannauj)', 'Varman dynasty of Kannauj', [
+        ('Kannauj-Varman Dynasty', 'varmandynastin-kannauj', 'Varmandynastin (Kannauj)', '#9a6a8a',
+         {'en': 'Varman dynasty of Kannauj', 'wikidata': 'Q104880990', 'years': (732, 770)}),
+    ]),
+    'dabuyiderna': ('Dabuyiderna', 'Dabuyid dynasty', [
+        ('Dabuyid Dynasty', 'dabuyiderna', 'Dabuyiderna', '#6a9a7a', {'en': 'Dabuyid dynasty', 'wikidata': 'Q2816439'}),
+    ]),
+    'silla': ('Silla', 'Silla', [
+        ('Silla', 'silla', 'Silla', '#b0905a', {'en': 'Silla', 'wikidata': 'Q28456'}),
+    ]),
+    'kungariket-mataram': ('Kungariket Mataram', 'Mataram kingdom', [
+        ('Mataram Kingdom', 'kungariket-mataram', 'Kungariket Mataram', '#a07a5a', {'en': 'Mataram kingdom', 'wikidata': 'Q402580'}),
+    ]),
+    'ziyadiderna': ('Ziyadiderna', 'Ziyadid dynasty', [
+        ('Ziyadid dynasty', 'ziyadiderna', 'Ziyadiderna', '#8a7a4a', {'en': 'Ziyadid dynasty', 'wikidata': 'Q207017', 'years': (866, 1018),
+                                                                                    'label': (43.3, 14.5)}),
+    ]),
+    'bagratidkungariket-armenien': ('Bagratidkungariket Armenien', 'Bagratid Armenia', [
+        ('Bagratid Armenia', 'bagratidkungariket-armenien', 'Bagratidkungariket Armenien', '#a05a6a', {'en': 'Bagratid Armenia', 'wikidata': 'Q2622868'}),
+    ]),
+    'khadgadynastin': ('Khadgadynastin', 'Khadga dynasty', [
+        ('Khadga Dynasty', 'khadgadynastin', 'Khadgadynastin', '#7a6aa0', {'en': 'Khadga dynasty', 'wikidata': 'Q6398879'}),
+    ]),
+    'chandradynastin': ('Chandradynastin', 'Chandra dynasty', [
+        ('Chandra Dynasty', 'chandradynastin', 'Chandradynastin', '#5a8a9a', {'en': 'Chandra dynasty', 'wikidata': 'Q5032034', 'years': (900, 1050)}),
+    ]),
+    'kungariket-kroatien': ('Kungariket Kroatien', 'Kingdom of Croatia', [
+        ('Kingdom of Croatia', 'kungariket-kroatien', 'Kungariket Kroatien', '#5a6aa0', {'en': 'Kingdom of Croatia', 'wikidata': 'Q858841'}),
+    ]),
+    'hammadider': ('Hammadider', 'Hammadid dynasty', [
+        ('Hammadid Dynasty', 'hammadider', 'Hammadider', '#9a8a6a', {'en': 'Hammadid dynasty', 'wikidata': 'Q588672', 'label': (4.5, 36.7)}),
+    ]),
+    'taifan-badajoz': ('Taifan Badajoz', 'Taifa of Badajoz', [
+        ('Taifa of Badajoz', 'taifan-badajoz', 'Taifan Badajoz', '#6a7a9a', {'en': 'Taifa of Badajoz', 'wikidata': 'Q276841',
+                                                                                    'skip': [(1147, 1151)]}),
+    ]),
+    # Medeltidens luckor, steg 3 omgång 8 (#645, 2026-12-05): kandidater bland de lägsta provåren 500–1500 (vart 25:e år; 675, 750,
+    # 925, 1025, 1050, 1475 och 1500 efter omgång 7 för #645 och #646), där Wikidata-id:t är staten eller dynastin (Special:EntityData/
+    # wbgetentities 2026-12-05) och huvudstaden ligger i eller nära Cliopatrias yta (haversine, koordinater ur Wikidata). Cliopatrias id
+    # för Tahirid Sultanate (Q373981) är tahiriderna i Khorasan 821–873; id:t här är Jemens Tahiridsultanat (Q2342941, engelska
+    # Wikipedia). Klippta med years till källornas år: Kungariket Vaspurakan till 1021 (Cliopatria
+    # till 1027), Taifan Toledo till 1084 (staden föll 1085; Cliopatrias gräns 1085–1093 omfattar inte Toledo), Kungariket Kediri till
+    # 1222 (Wikidata 1221, engelska Wikipedia 1222; Cliopatria till 1226), Lodhidynastin till 1526 (Cliopatria till 1528) och
+    # Lêdynastin till 1527 (Mạcdynastins maktövertagande; Cliopatria 1429–1528 och 1534–1571). Sex av rikena förenklas finare (tolerans 0,05, två decimaler; se OVERRIDES nedan). Jaunpursultanatet behåller Cliopatrias
+    # 1395–1481: källorna är oense (Wikidata till 1479, engelska Wikipedia till 1494). Svenska namn: Karantanien och Kungariket Kediri
+    # är Wikidatas, Furstendömet Kroatien svenska Wikipedias titel (Wikidata "Dalmatiska Kroatien"), Lodhidynastin svenska Wikipedias
+    # "Lodhi" med typordet; övriga saknar svensk etikett och artikel och är egna (docs/ordlista-oversattning.md 9.19). Fälls eller
+    # väntar: Upper Burgundy (Q33235; ingår i Cliopatrias samlade (Carolingian Empire), som är Frankerriket under karolingerna, och
+    # skulle ritas två gånger), Galuh Kingdom (engelska Wikipedias artikel har en varning om omtvistad korrekthet, och källorna är oense
+    # om slutet: 900-talet eller 1482), Turks (Q2118293 är Oghuz Khagan; vilken stat ytan kring 72–76° Ö 666–756 avser går inte att avgöra ur Cliopatria), Fihrids
+    # (Q5448100 är en släkt), Seljuk Dynasty 990–1039 (dynastin före rikets grundande 1037), Qarmatians (en religiös rörelse), Principality
+    # of Serbia (Q1311990 är storfurstendömet 1084–1217, inte Cliopatrias 768–961), Kingdom of Bohemia och Duchy of Bohemia (inom
+    # Tysk-romerska riket), Muzaffarids (förgreningssida), Gepids (folket) och Sajid Dynasty (Q3432153, 889–929; struken efter geografens
+    # granskning: båda huvudstäderna ligger utanför Cliopatrias yta 898–935, Maragheh cirka 78 km och Ardabil cirka 11 km (27 km från den
+    # förenklade ytan), som Tabal i antiken omgång 4; DasKrokodil kan ta med den igen om Cliopatria eller en annan öppen källa rättar ytan). Hubaekje (Q698239), Taifa of Zaragoza (Q33061), Emirate
+    # of Sicily (Q118780154, Wikidata 827–1091) och Sosso Empire (Q13099593) är prövade mot Cliopatria men inte källkontrollerade och
+    # väntar på nästa omgång.
+    'karantanien': ('Karantanien', 'Carantania', [
+        ('Carantania', 'karantanien', 'Karantanien', '#7a9a6a', {'en': 'Carantania', 'wikidata': 'Q501754'}),
+    ]),
+    'furstendomet-kroatien': ('Furstendömet Kroatien', 'Duchy of Croatia', [
+        ('Duchy of Croatia', 'furstendomet-kroatien', 'Furstendömet Kroatien', '#6a7aa0', {'en': 'Duchy of Croatia', 'wikidata': 'Q2576305'}),
+    ]),
+    'kungariket-vaspurakan': ('Kungariket Vaspurakan', 'Kingdom of Vaspurakan', [
+        ('Kingdom of Vaspurakan', 'kungariket-vaspurakan', 'Kungariket Vaspurakan', '#a06a7a',
+         {'en': 'Kingdom of Vaspurakan', 'wikidata': 'Q5228183', 'years': (911, 1021)}),
+    ]),
+    'taifan-toledo': ('Taifan Toledo', 'Taifa of Toledo', [
+        ('Taifa of Toledo', 'taifan-toledo', 'Taifan Toledo', '#7a8a9a', {'en': 'Taifa of Toledo', 'wikidata': 'Q13534654', 'years': (1010, 1084)}),
+    ]),
+    'kungariket-kediri': ('Kungariket Kediri', 'Kediri Kingdom', [
+        ('Kediri Kingdom', 'kungariket-kediri', 'Kungariket Kediri', '#6a9a8a', {'en': 'Kediri Kingdom', 'wikidata': 'Q756895', 'years': (1046, 1222)}),
+    ]),
+    'jaunpursultanatet': ('Jaunpursultanatet', 'Jaunpur Sultanate', [
+        ('Jaunpur Sultanate', 'jaunpursultanatet', 'Jaunpursultanatet', '#7a6a9a', {'en': 'Jaunpur Sultanate', 'wikidata': 'Q167134'}),
+    ]),
+    'lodhidynastin': ('Lodhidynastin', 'Lodi dynasty', [
+        ('Lodi Dynasty', 'lodhidynastin', 'Lodhidynastin', '#9a9a5a', {'en': 'Lodi dynasty', 'wikidata': 'Q11709', 'years': (1453, 1526)}),
+    ]),
+    'tahiridsultanatet': ('Tahiridsultanatet', 'Tahirid Sultanate', [
+        ('Tahirid Sultanate', 'tahiridsultanatet', 'Tahiridsultanatet', '#8a6a5a', {'en': 'Tahirid Sultanate', 'wikidata': 'Q2342941'}),
+    ]),
+    'ledynastin': ('Lêdynastin', 'Lê dynasty', [
+        ('Lê Dynasty', 'ledynastin', 'Lêdynastin', '#5a8a6a', {'en': 'Lê dynasty', 'wikidata': 'Q10800789', 'years': (1429, 1527)}),
+    ]),
+    # Täckningsluckor i Afrika och Amerika, steg 5 av #556 (#2917, 2026-12-05; källplanen
+    # docs/granskningar/2026-12-05-kallplan-afrika-amerika-fore-1500.md). Wikidata ur Special:EntityData 2026-12-05. Sossoriket är ett rike
+    # (Q13099593, historisk stat) mellan Ghanariket och Maliriket. De fyra andra är kulturområden (areaKind culture sätts i index.json, som
+    # för Olmeker och Minoiska kulturen). Cliopatrias id för Teotihuacan (Q172613) är den arkeologiska platsen; en post för Teotihuacán som
+    # kultur eller stat är inte kontrollerad, så platsens id står kvar och mapNote säger det. Toltec (Q187897) är i Wikidata ett
+    # ursprungsfolk som beskrivs som civilisation; Toltec Empire (Q17523945, historisk stat 674–1122) har omstridd status enligt engelska
+    # Wikipedia och passar inte ett kulturområde, så folkets id står kvar. Tolteker klipps vid 1168 (Wikidata och Wikipedias faktaruta;
+    # Cliopatria till 1187). Gruppen anasazikulturen är Cliopatrias två regionala system (Chaco 850–1151, Aztec 1152–1304) som en grupp;
+    # den heter Ancestral Puebloans på alla fem språk (#2917, DasKrokodils beslut: Wikidatas och engelska Wikipedias namn, tillfälligt,
+    # eftersom ingen källa för ett svenskt namn har hittats; ordlistan 9.22). Id och filnamn står kvar. mapNote säger att anasazi är det
+    # äldre namnet och att dagens pueblofolk ser ordet som nedsättande. Centrum mot ytan (haversine,
+    # förenklad yta): Sosso (Boron enligt Wikipedia) inom, Wikidatas huvudstad Koulikoro cirka 86 km utanför; Teotihuacan cirka 7 km,
+    # Tula cirka 17 km och El Tajín cirka 27 km utanför; Chaco Canyon och Aztec Ruins inom. Fälls: Norse Greenland (Q582948 är
+    # Skandinavernas kolonisering av Amerika, en historisk period; ingen kultur, ytan har en lucka 1272–1362 då Norges grupp täcker
+    # Grönland, och Cliopatrias Viking settlements 1028–1325 täcker hela ytan 1072–1271).
+    'sossoriket': ('Sossoriket', 'Sosso Empire', [
+        ('Sosso Empire', 'sossoriket', 'Sossoriket', '#9a5a4a', {'en': 'Sosso Empire', 'wikidata': 'Q13099593'}),
+    ]),
+    'teotihuacan': ('Teotihuacán', 'Teotihuacan', [
+        ('Teotihuacan', 'teotihuacan', 'Teotihuacán', '#b07a5a', {'en': 'Teotihuacan', 'wikidata': 'Q172613'}),
+    ]),
+    'tolteker': ('Tolteker', 'Toltecs', [
+        ('Toltec', 'tolteker', 'Tolteker', '#a08a5a', {'en': 'Toltecs', 'wikidata': 'Q187897', 'years': (875, 1168)}),
+    ]),
+    'klassisk-veracruzkultur': ('Klassisk Veracruzkultur', 'Classic Veracruz culture', [
+        ('Classic Veracruz Culture', 'klassisk-veracruzkultur', 'Klassisk Veracruzkultur', '#8a9a6a', {'en': 'Classic Veracruz culture', 'wikidata': 'Q2379418'}),
+    ]),
+    'anasazikulturen': ('Ancestral Puebloans', 'Ancestral Puebloans', [
+        (['Puebloans - Chaco Regional System', 'Puebloans - Aztec Regional System'], 'anasazikulturen', 'Ancestral Puebloans', '#b0905a',
+         {'en': 'Ancestral Puebloans', 'wikidata': 'Q478805'}),
+    ]),
+    # Täckningsluckor omgång 9 (#2904, 2026-12-05): kvarvarande luckor före 1500 där Wikidata-id:t är staten (eller dynastin som
+    # styrde den, som Tughlaqdynastin och Lodhidynastin) och huvudstaden ligger i eller nära Cliopatrias yta (haversine, koordinater ur
+    # Wikidata). Klippta med years till källornas år (beslutet 2026-12-05, docs/beslut/2026-12-05-riken-beslut-efter-tackningsomgangarna.md):
+    # Singhasari till 1292 (Cliopatria till 1293), Sayyiderna till 1451 (Cliopatria till 1452), Zirider till 1148 (normanderna tog
+    # Mahdia; Cliopatria till 1151), Stormähren till källornas 833–907 (Cliopatria 814–910) och Danishmenderna till 1178 (Cliopatria
+    # till 1187). Lilla Armenien börjar 1147: huvudstaden Tarsus (1080–1198) ligger cirka 37–67 km utanför Cliopatrias förenklade yta
+    # 1099–1146, som Taifan Toledo 1085–1093. Svenska namn är Wikidatas sv-etiketter (docs/ordlista-oversattning.md 9.21). Fälls:
+    # Samo's Empire (Q149427 är enligt Wikidata ett hövdingadöme (chiefdom) 631–658 och ett historiskt land först från 658; början
+    # 623 är den föredragna), Najahid Dynasty (Q1411866 saknar början och beskrivs som en östafrikansk tronföljd, Wikidata och engelska
+    # Wikipedia är oense med Cliopatria om slutet, 1158 mot 1168, och Zabid ligger cirka 36 km utanför den förenklade ytan 1072–1084),
+    # Kashmir (Q43100 är ett omstritt territorium, inte en stat), Karkota Dynasty (Q466433, 625–885) och Lohara Dynasty (Q1315339,
+    # 1003–1320): kandidater för nästa omgång, eftersom Cliopatrias ytor innehåller Srinagar en del av tiden (Karkota 626–859, Lohara
+    # 1056–1151; Lohara 1003–1055 och från 1152 och Utpala Dynasty ligger cirka 39–51 km från Srinagar); den omstridda regionen
+    # (docs/omstridda-granser.md) avgörs inte här. Chauhan Dynasty (Q1068371 är klanen), Mahdids (Wikidata 1159–1174, Cliopatria
+    # 1169–1506), Jalayirid Sultanate (lydrike i INFLUENCE_NAMES), Burgundian Kingdom (gruppen burgundernas-kungarike finns), Hunnic
+    # Empire (samma Wikidata-id, Q45813, som gruppen Hunnerna, men inte samma yta: gruppen visar Cliopatrias Huns 106–425, och Hunnic
+    # Empire 426–468, 1,2–1,9 miljoner km² under Attilas tid, visas ingenstans; 469–665 är posten under 200 km². Det är en lucka:
+    # kandidat att lägga som en andra del i gruppen Hunnerna eller att nämna i Hunnernas Om kartan, inte gjort nu), Gothia
+    # (förgreningssida), Wusun (folk) och Mahan (Q421372 är en förgreningssida).
+    'baekje': ('Baekje', 'Baekje', [
+        ('Baekje', 'baekje', 'Baekje', '#8a6a9a', {'en': 'Baekje', 'wikidata': 'Q28428'}),
+    ]),
+    'singhasari': ('Singhasari', 'Singhasari', [
+        ('Singhasari', 'singhasari', 'Singhasari', '#9a7a5a', {'en': 'Singhasari', 'wikidata': 'Q2060657', 'years': (1227, 1292)}),
+    ]),
+    'sayyiderna': ('Sayyiderna', 'Sayyid dynasty', [
+        ('Sayyid Dynasty', 'sayyiderna', 'Sayyiderna', '#6a8a5a', {'en': 'Sayyid dynasty', 'wikidata': 'Q1331421', 'years': (1415, 1451)}),
+    ]),
+    'zirider': ('Zirider', 'Zirid dynasty', [
+        ('Zirid dynasty', 'zirider', 'Zirider', '#7a6a4a', {'en': 'Zirid dynasty', 'wikidata': 'Q205718', 'years': (1056, 1148)}),
+    ]),
+    'stormahren': ('Stormähren', 'Great Moravia', [
+        ('Great Moravia', 'stormahren', 'Stormähren', '#6a7a5a', {'en': 'Great Moravia', 'wikidata': 'Q193152', 'years': (833, 907)}),
+    ]),
+    'danishmenderna': ('Danishmenderna', 'Danishmendids', [
+        ('Danishmendids', 'danishmenderna', 'Danishmenderna', '#9a6a5a', {'en': 'Danishmendids', 'wikidata': 'Q846670', 'years': (1094, 1178)}),
+    ]),
+    'lilla-armenien': ('Lilla Armenien', 'Armenian Kingdom of Cilicia', [
+        ('Armenian Kingdom of Cilicia', 'lilla-armenien', 'Lilla Armenien', '#8a5a6a', {'en': 'Armenian Kingdom of Cilicia', 'wikidata': 'Q335088', 'years': (1147, 1374)}),
     ]),
 }
 
@@ -3180,6 +4504,28 @@ def valid_rounded(g, nd):
     return geo
 
 
+def drop_flat_holes(geo):
+    """GeoJSON-geometrin utan de inre ringar (hål) som avrundningen har gjort ytlösa (#2903). En sådan ring gör polygonen
+    ogiltig men syns inte; den togs förut bort för hand i datan (Karamanlidynastin 1796–1835), så att en omkörning inte gav
+    samma fil. Ytterringen och övriga hål behåller sina koordinater."""
+    def flat(r):
+        return abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(r, r[1:]))) < 1e-12  # en ring med yta har minst 1e-10 med fem decimaler
+
+    def fix(poly):
+        return poly[:1] + [r for r in poly[1:] if not flat(r)]
+    c = geo['coordinates']
+    return {'type': geo['type'], 'coordinates': fix(c) if geo['type'] == 'Polygon' else [fix(x) for x in c]}
+
+
+def add_parts(q, parts):
+    """Lägger delarna (GeoJSON-polygoners koordinater) sist i periodens geometri och deras yta i areaKm2 (#2915). Övriga delar
+    behåller sina koordinater."""
+    g = q['geometry']
+    polys = [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
+    q['geometry'] = {'type': 'MultiPolygon', 'coordinates': polys + [json.loads(json.dumps(c)) for c in parts]}
+    q['areaKm2'] += round(sum(km2(Polygon(c[0], c[1:])) for c in parts))
+
+
 def drop_parts_within(g, area):
     """g utan de delar av en multipolygon som ligger helt inne i area (källfel, #1706). Övriga delar är oförändrade."""
     parts = list(g.geoms) if g.geom_type == 'MultiPolygon' else [g]
@@ -3310,14 +4656,50 @@ def extend(by_name, ext):
 DECIMALS = {'israel': 2, 'palestina': 2, 'osttyskland': 2, 'vasttyskland': 2, 'tyskland': 2, 'nederlanderna': 2, 'polen': 2, 'fria-staden-danzig': 2, **{g: 3 for g in SMALL_STATES},
             'chimor': 2, 'purepecha': 2, 'inkariket': 2,  # #556
             'aztekriket': 2, 'texcoco': 2,  # #1443
-            'oyoriket': 2, 'ashantiriket': 2, 'gronland-koloni': 2, 'danska-indien': 3, 'danska-guldkusten': 3}  # #1388
+            'oyoriket': 2, 'ashantiriket': 2, 'gronland-koloni': 2, 'danska-indien': 3, 'danska-guldkusten': 3,
+            'republiken-venedig': 2}  # #1388; Venedig: omgång 10, #1331
 
 
 # Grupper vars avrundade gräns görs giltig med valid_rounded (make_valid), eftersom förenklingen och avrundningen annars ger
 # en gräns som korsar sig själv. Bara de här grupperna, så att övriga rikens filer blir exakt som förut: Aragoniska kronan
 # vid norra Sicilien (15,4° Ö 38,2° N) 1450–1458 och från 1507 (#645, geografens granskning av PR #2037)
-MAKE_VALID = {'aragoniska-kronan'}
+MAKE_VALID = {'aragoniska-kronan', 'zayyaniderna', 'vandalriket'}  # zayyaniderna: ett litet hål 1519–1520, vandalriket: 490–522; degenererade vid avrundningen till 0,1 grad
 
+# Tjukotkas östra del, öster om datumgränsen (#2032, #2915): Cliopatrias polygon för Ryssland 1917–1921 slutar vid 180°, så de
+# två delarna (fastlandet till Kap Dezjnjov och Wrangelöns östra del) lades till för hand ur Natural Earth i #2570 (källan
+# natural-earth-countries: 1:50m admin 0 via world-atlas 2.0.2, public domain). Koordinaterna är de som ligger i datan, redan
+# förenklade och avrundade till 0,1 grad, och läggs till sist i varje period efter allt annat, med sin yta (km2) i areaKm2, så att
+# en omkörning ger samma fil. Det är dagens gräns och inte Cliopatrias (rikets mapNote säger det)
+ANTIMERIDIAN_PARTS = {'ryssland-1917-1921': [
+    [[[-180.0,69.0],[-178.9,68.8],[-178.5,68.6],[-178.8,68.7],[-178.7,68.5],[-178.1,68.4],[-178.0,68.3],[-178.1,68.3],[-177.8,68.3],[-178.4,68.6],[-177.5,68.3],[-177.6,68.2],[-177.6,68.2],[-177.3,68.2],[-175.3,67.7],[-175.2,67.5],[-175.4,67.4],[-175.0,67.4],[-174.8,67.3],[-174.9,67.1],[-174.8,66.9],[-174.8,66.8],[-174.9,66.6],[-174.5,66.5],[-174.4,66.3],[-174.1,66.5],[-174.0,66.4],[-174.1,66.2],[-173.8,66.4],[-174.2,66.6],[-174.2,66.6],[-174.0,66.8],[-174.1,66.9],[-174.6,67.1],[-173.7,67.1],[-173.2,67.1],[-173.3,66.9],[-173.3,66.8],[-173.3,66.8],[-173.2,66.9],[-173.2,67.0],[-173.2,67.0],[-172.5,67.0],[-173.0,67.1],[-171.8,66.9],[-170.5,66.3],[-170.6,66.2],[-170.3,66.3],[-170.2,66.2],[-170.2,66.2],[-169.8,66.1],[-169.7,66.1],[-170.4,65.9],[-170.5,65.9],[-170.6,65.7],[-170.7,65.6],[-171.4,65.8],[-171.1,65.5],[-171.2,65.5],[-171.9,65.5],[-172.4,65.7],[-172.8,65.7],[-172.3,65.5],[-172.4,65.5],[-172.2,65.4],[-172.3,65.3],[-172.7,65.2],[-172.3,65.2],[-172.2,65.0],[-172.6,64.9],[-173.1,64.8],[-172.8,64.8],[-172.9,64.7],[-172.9,64.6],[-172.5,64.5],[-172.4,64.4],[-172.7,64.4],[-172.9,64.5],[-173.0,64.3],[-173.2,64.3],[-173.4,64.3],[-173.3,64.5],[-173.6,64.4],[-173.7,64.4],[-174.6,64.7],[-175.4,64.8],[-175.8,65.0],[-175.9,65.3],[-176.1,65.5],[-177.1,65.6],[-177.5,65.5],[-178.4,65.5],[-178.5,65.6],[-178.5,65.7],[-178.8,65.9],[-178.9,66.0],[-178.8,66.0],[-178.5,66.4],[-178.9,66.2],[-179.1,66.2],[-179.1,66.4],[-179.3,66.3],[-179.3,66.2],[-179.7,66.2],[-179.8,65.9],[-179.7,65.8],[-179.4,65.6],[-179.3,65.5],[-179.7,65.2],[-180.0,65.1],[-180.0,69.0]]],
+    [[[-180.0,71.5],[-179.1,71.6],[-178.3,71.5],[-177.5,71.2],[-177.8,71.1],[-179.5,70.9],[-180.0,71.0],[-180.0,71.5]]],
+]}
+
+MAKE_VALID.add('republiken-venedig')  # små hål i lagunen blir degenererade vid avrundningen till 0,1 grad (omgång 10, #1331)
+MAKE_VALID.update(('nedre-egypten', 'tidig-dynastisk-tid'))  # spik med noll bredd efter förenklingen gav självskärande ring (omgång 16, #1331)
+OVERRIDES['sumer'] = (0.05, 0.02, 0.02)  # perioden 2100–2001 f.Kr. blev för stor över havet vid toleransen 0,2 (omgång 15, #1331)
+DECIMALS['sumer'] = 2
+# Antiken omgång 8 (#646, geografens granskning): små ytor blev grova vid toleransen 0,2 (Minoiska kulturen en tunn triangel)
+for _g in ('minoiska-kulturen', 'avanti', 'matsya', 'burgundernas-kungarike', 'vastra-chu'):
+    OVERRIDES[_g] = (0.05, MERGE, MIN_AREA)
+    DECIMALS[_g] = 2
+MAKE_VALID.add('grekiska-stadsstater')  # 32 perioder med självskärande ringar efter förenklingen (antiken omgång 2, #646)
+MAKE_VALID.add('staten-han')  # tre perioder 337–231 f.Kr. med självskärande ringar efter förenklingen (antiken omgång 3, #646)
+MAKE_VALID.add('staten-zhao')  # två perioder blir ogiltiga vid avrundningen till 0,1 grad (omgång 14, #1331)
+MAKE_VALID.add('norra-qidynastin')  # 555–560: en inre ring med för få punkter efter avrundningen till 0,1 grad (medeltiden omgång 3, #645)
+MAKE_VALID.add('trettionde-dynastin')  # självskärande ring vid Syrtenbukten efter förenklingen (antiken omgång 5, #646)
+MAKE_VALID.add('maukharidynastin')  # 555–611: en spets utan yta vid 88,2° Ö 22,1° N efter förenklingen gör polygonen ogiltig (medeltiden omgång 4, #645)
+MAKE_VALID.add('kungariket-sicilien')  # 1139–1278: självskärande ring vid Messinasundet efter förenklingen (geografens granskning, medeltiden omgång 6, #645)
+MAKE_VALID.add('khadgadynastin')  # 656–704: självskärande ring vid 88,2° Ö 22,1° N efter förenklingen (medeltiden omgång 7, #645)
+# Medeltiden omgång 8 (#645, geografens granskning): finare form för små ytor, som antiken omgång 8 (#646)
+for _g in ('karantanien', 'furstendomet-kroatien', 'kungariket-vaspurakan', 'kungariket-kediri', 'ledynastin', 'taifan-toledo'):
+    OVERRIDES[_g] = (0.05, MERGE, MIN_AREA)
+    DECIMALS[_g] = 2
+# Täckningsluckor omgång 9 (#2904): finare form för små ytor (21 000–89 000 km² under någon period; Sayyiderna efter geografens granskning), som omgång 8
+# Täckningsluckor i Afrika och Amerika (#2917): de små kulturområdena (5 000–65 000 km2) blev grova vid toleransen 0,2
+for _g in ('baekje', 'singhasari', 'sayyiderna', 'zirider', 'stormahren', 'danishmenderna', 'lilla-armenien', 'teotihuacan', 'tolteker', 'klassisk-veracruzkultur', 'anasazikulturen'):
+    OVERRIDES[_g] = (0.05, MERGE, MIN_AREA)
+    DECIMALS[_g] = 2
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
 # små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,
 # öst, nord) klipps havet bort efter förenklingen: allt som ligger längre än KUST_MARGINAL grader från land i Natural Earth 1:10m
@@ -3426,6 +4808,12 @@ def raw_periods(gid, cname, opts, by_name, disputed, ne):
         if opts.get('ne'):
             g1 = ne[opts['ne']]
             base = [(a, b, g1, km2(g1)) if a >= opts.get('ne_from', a) else (a, b, g, ar) for a, b, g, ar in base]
+    # plus: perioder ur andra Cliopatria-poster (namn, från, till) som läggs till som egna perioder, utan att slås ihop med
+    # gränsen i base. Används där Cliopatria ritar ett rikes gräns under ett annat rikes namn (Marocko 1260–1343, #2550)
+    if opts.get('plus'):
+        for n, a, b in opts['plus']:
+            base = base + member_periods(by_name, n, (a, b))
+        base.sort(key=lambda q: q[0])
     # skip: Cliopatria-perioder som ligger helt inom något av spannen (från, till) visas inte, till exempel en fläck
     # på några hundra km² mitt i spannet (Kungariket Armenien 208–207 f.Kr., #646)
     if opts.get('skip'):
@@ -3478,14 +4866,19 @@ SHARED_REGIONS = {
     'brittiska-oarna': {'groups': ('wessex', 'mercia', 'northumbria', 'dal-riata', 'strathclyde', 'kungariket-skottland',
                                    'kungariket-man', 'kungariket-england', 'nordsjovaldet', 'angevinska-riket'),
                         'years': (500, 1708), 'tol': 0.1, 'lat': None},
-    # Ryssland och Sibirien (#1743): Moskvariket från början (1294), Sibirkhanatet, Kazakkhanatet och deras grannar till 1600.
+    # Ryssland och Sibirien (#1743): Moskvariket från början (1294), Sibirkhanatet, Kazakkhanatet och deras grannar. Från
+    # 1600 till 1793 (Polen–Litauen–Ryssland, #1765) ingår Storfurstendömet Litauen, Jagellonska ätten, Polsk-litauiska samväldet
+    # och Krimkhanatet, så att Samväldet och Ryska tsardömet delar en gräns. Ryska imperiet (1721–) ingår inte: det når datumgränsen.
+    # Kungariket Frankrike ingår inte (steg 5 prövades och drogs tillbaka): med delad gräns når 1687–1690 inte Luxemburg (platser.json)
     # Kalmarunionen är med för Karelen (#1743); utan den överlappar Kalmarunionen och Moskvariket där upp till 0,24 kv.grader.
     # Toleransen 0,15: med 0,2 hamnar Köpenhamn utanför Kalmarunionen också med marginalen (tests/area-lookup.test.mjs, #1524)
     'ryssland-sibirien': {'groups': ('moskvariket', 'republiken-novgorod', ('ryska-imperiet', 'ryska-tsardomet'),
                                      ('mongolriket', 'gyllene-horden'), 'kazankhanatet', 'astrachankhanatet', 'nogajhorden',
                                      'sibirkhanatet', 'kazakkhanatet', 'mogulistan', 'timuridriket', 'buchara', 'khanatet-khiva',
-                                     'kalmarunionen'),
-                          'years': (1294, 1600), 'tol': 0.15, 'lat': 55},
+                                     'kalmarunionen', 'storfurstendomet-litauen', 'jagellonska-atten', 'polsk-litauiska-samvaldet',
+                                     'krimkhanatet', 'preussen', 'habsburgska-riket', 'svenska-stormaktsvaldet',
+                                     'konungariket-danmark', 'kungariket-ungern', 'republiken-venedig', 'kyrkostaten'),
+                          'years': (1294, 1793), 'tol': 0.15, 'lat': 55},
 }
 SHARED_DECIMALS = 2  # alla perioder i täckningen avrundas lika (DECIMALS), annars flyttas en gemensam hörnpunkt olika
 # Överlapp i underlaget (kvadratgrader): en yta som två riken delar ett år och som är större än så här (Isle of Man i både
@@ -3798,8 +5191,18 @@ def main():
     # alla årtal i GROUPS och i resten av skriptet är astronomiska.
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     flags = [a for a in sys.argv[1:] if a.startswith('--')]
-    if len(args) != 1 or any(not f.startswith('--ut=') for f in flags):
-        raise SystemExit('Användning: python3 tools/riken.py <cliopatria.geojson> [--ut=<mapp>]')
+    if len(args) != 1 or any(not f.startswith(('--ut=', '--bara=')) for f in flags):
+        raise SystemExit('Användning: python3 tools/riken.py <cliopatria.geojson> [--ut=<mapp>] [--bara=<grupp>,<grupp>…]')
+    # --bara=<id>,<id> (#2903): bygger bara de här grupperna. Övriga gruppers filer rörs inte, och deras poster i index.json
+    # skrivs som de står, så att en ny grupp kan läggas till utan att något annat i data/empires ändras
+    bara = next((set(f[len('--bara='):].split(',')) - {''} for f in flags if f.startswith('--bara=')), None)
+    if bara is not None:
+        okanda = sorted(bara - set(GROUPS))
+        if okanda or not bara:
+            raise SystemExit(f'--bara: okända grupper {okanda}' if okanda else '--bara: ingen grupp angiven')
+        oa = sorted(bara & {g for t, k, *_ in OA_GRANS for g in (t, k)})
+        if oa:
+            raise SystemExit(f'--bara: {oa} rör Östafrikas kust (oa_grans, #1787), som kräver alla grupper; bygg utan --bara')
     # De delade gränserna (#1765, steg 2) är på för regionerna i SHARED_REGIONS och kräver shapely 2.1 med GEOS 3.12
     if not hasattr(shapely, 'coverage_simplify') or shapely.geos_version < (3, 12, 0):
         raise SystemExit(f'De delade gränserna kräver shapely 2.1 eller senare med GEOS 3.12 eller senare (#1765), här shapely {shapely.__version__} '
@@ -3872,18 +5275,20 @@ def main():
     uncertain = {k: g['uncertainBorder'] for k, g in groups_old.items() if 'uncertainBorder' in g}
     index = []
     for gid, (sv, en, members, *gopts) in GROUPS.items():
+        if bara is not None and gid not in bara:
+            if gid in groups_old:
+                index.append(groups_old[gid])  # oförändrad (#2903)
+            continue
         tol, merge, min_area = OVERRIDES.get(gid, (TOL, MERGE, MIN_AREA))
         if not members:
-            # Ett land utan gräns i Cliopatria (#72): bara en post i index.json, med källornas årtal och en punkt
-            v = vanished.get(gid)
-            if not v or 'point' not in v:
-                print(f'{gid}: saknar vanished.point i index.json, hoppas över')
+            # Ett land utan gräns i Cliopatria (#72): bara en post i index.json, med källornas årtal och en punkt.
+            # En stat utan känd gräns (#2930) likadant, med capitalPoint (behålls som handskrivet fält, KEEP) i stället för vanished
+            g = point_group(gid, sv, en, gopts[0]['color'], groups_old.get(gid))
+            if g is None:
+                print(f'{gid}: saknar vanished.point eller capitalPoint.point i index.json, hoppas över')
                 continue
-            index.append({'id': gid, 'name': {'sv': sv, 'en': en}, 'color': gopts[0]['color'],
-                          'from': v['founded'], 'to': v['dissolved'], 'polities': [], 'vanished': v})
-            index[-1].update(kept.get(gid, {}))
-            index[-1] = order_like(index[-1], groups_old.get(gid))
-            print(f'{gid}: ingen gräns, punkt {v["point"]["coordinates"]}')
+            index.append(g)
+            print(f'{gid}: ingen gräns, punkt {(g.get("vanished") or g.get("capitalPoint"))["point"]["coordinates"]}')
             continue
         home = HOMELANDS.get(gid)
         polities = []
@@ -4008,6 +5413,11 @@ def main():
                 # Kustriken (#1444): havet klipps bort sist, efter förenklingen och DISPUTED, så att perioderna står kvar
                 if gid in KUST_KLIPP:
                     klipp_kust(q, gid)
+                # Hål som avrundningen har gjort ytlösa tas bort sist, i alla grupper (#2903, #2915): de gör geometrin ogiltig
+                # men syns inte. Förut bara Karamanlidynastin; 371 hål i 32 rikesfiler togs bort i datan i #2915
+                q['geometry'] = drop_flat_holes(q['geometry'])
+                if gid in ANTIMERIDIAN_PARTS:
+                    add_parts(q, ANTIMERIDIAN_PARTS[gid])  # Tjukotkas östra del (#2915), sist
                 del q['_shape']
                 q.pop('_g', None)
                 q.pop('_nd', None)
@@ -4073,7 +5483,19 @@ def main():
         index[-1] = order_like(index[-1], groups_old.get(gid))  # samma fältordning som förut, så att diffen blir tom (#1220)
         size = (out / f'{gid}.json').stat().st_size
         print(f'{gid}: {len(polities)} riken, {sum(len(p["periods"]) for p in polities)} perioder, {size // 1000} kB')
-    oa_grans(out)  # Östafrikas kust (#1787): gränsen mellan Kenyas och Tanzanias sida vid rutans kant
+    if bara is None:
+        oa_grans(out)  # Östafrikas kust (#1787): gränsen mellan Kenyas och Tanzanias sida vid rutans kant
+    # Grupperna i index.json i samma ordning som förut (#2903): ordningen i filen har vuxit fram för hand och följer inte alltid
+    # GROUPS. En ny grupp läggs efter den grupp som står före den i GROUPS
+    old_pos = {k: i for i, k in enumerate(groups_old)}
+    keys, last = [], -1
+    for n, g in enumerate(index):
+        if g['id'] in old_pos:
+            last = old_pos[g['id']]
+            keys.append((last, 0, n))
+        else:
+            keys.append((last, 1, n))
+    index = [g for _k, g in sorted(zip(keys, index), key=lambda kg: kg[0])]
     notes = ('Riken som områden (lagertyp område), ett rike per fil. Utdrag ur Cliopatria, datafil cliopatria_polities_only_v021 '
              '(version 0.2.1, Seshat Global History Databank, CC BY 4.0, https://zenodo.org/records/23128623), byggt med tools/riken.py. '
              f'Ändringar: geometrin är förenklad (Douglas-Peucker {TOL} grader, koordinater avrundade till 0.1 grad, öar under cirka 200 km2 '

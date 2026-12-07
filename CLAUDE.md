@@ -4,7 +4,7 @@ Instruktioner för Claude Code i det här repot. Läs den här kärnan och sedan
 
 ## Absoluta förbud (gäller alltid)
 
-- **Aldrig fakta ur minnet.** Allt som läggs in kommer från en källa som du har öppnat (Källpolicyn nedan).
+- **Aldrig fakta ur minnet i det som visas.** Allt som läggs i `data/handelser/` eller annan data appen läser kommer från en källa som du har öppnat (Källpolicyn nedan). Utkast ur minnet får bara ligga i `data/utkast/minne/` tills de är jämförda med källan (beslut 2026-12-01).
 - **Aldrig pusha till `main`** (eller `production`) och aldrig force-push. Allt levereras som pull request från en egen gren.
 - Inga personuppgifter eller hemligheter i repot, i issues eller till externa tjänster.
 - Inga nya beroenden eller ändrad arkitektur, datamodell, kategorier eller licenser utan DasKrokodils ok.
@@ -55,7 +55,7 @@ Rikard är mycket mån om att inget påhittat hamnar på globen. Följ detta str
 
 1. **Ingen uppgift utan källa.** Varje händelse och fun fact pekar på minst en post i `data/sources.json` (id, titel, url, licens, datum då den kontrollerades).
 2. **Granskningsstatus** i fältet `review`: `draft` → `source-checked` → `two-sources`. Alla utom `draft` visas på globen. Det är källkontrollen som gäller: vi litar på det källorna säger, och ingen människa granskar uppgifterna i efterhand (beslut 2026-10-30, #252). `two-sources` betyder att årtal och plats har jämförts med en andra, oberoende källa (till exempel Wikidata) och stämmer; båda källorna står i `sources`. Statusen syns i detaljvyn och under Om källorna, inte som eget märke på globen.
-3. **Du får aldrig skriva fakta ur minnet.** Allt du lägger till är `draft` tills du har öppnat källsidan och sett att årtal, plats och påståenden stämmer. Då får du sätta `source-checked`.
+3. **Du får aldrig lägga fakta ur minnet i data som visas.** Allt du lägger till är `draft` tills du har öppnat källsidan och sett att årtal, plats och påståenden stämmer. Då får du sätta `source-checked`. **Utkast ur minnet (beslut 2026-12-01, [docs/beslut/2026-12-01-utkast-ur-minnet-och-kallcache.md](docs/beslut/2026-12-01-utkast-ur-minnet-och-kallcache.md)):** får skrivas, men bara i `data/utkast/minne/` (läses inte av appen) och bara för att sedan jämföras med källan i batch med `python3 tools/kalla_hamta.py jamfor`; källans värde skrivs, inte utkastets. En redan kontrollerad källa i `data/sources.json` behöver inte öppnas om för varje ny händelse som stöds av samma sida.
 4. **Är källorna oense, skriv det öppet** i uppgiften (till exempel i händelsens `note`, "Källorna skiljer sig") i stället för att välja en av dem i tysthet. Nivån höjs inte till `two-sources` när källorna inte stämmer.
 5. **Fun facts** som jämför saker behöver källa för alla led. Siffror i texten (till exempel "229 år") ska gå att räkna fram ur händelsernas årtal.
 6. **Visa osäkerhet öppet** ("cirka", spann) i stället för falsk exakthet. Om källor är oense, skriv det.

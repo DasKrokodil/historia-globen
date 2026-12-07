@@ -531,6 +531,21 @@
       }
     },
     {
+      "eventId": "armeniska-alfabetet",
+      "eventTitle": "Mesrop Masjtots skapar det armeniska alfabetet",
+      "file": "images/events/armeniska-alfabetet.webp",
+      "kind": "historisk",
+      "credit": "Francesco Maggiotto / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-armeniska-alfabetet",
+        "title": "Mesrop Mashtots – målning av Francesco Maggiotto (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mesrop_Mashtots_by_Francesco_Maggiotto.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-03"
+      }
+    },
+    {
       "eventId": "arrhenius-koldioxid-och-temperatur",
       "eventTitle": "Arrhenius räknar på koldioxid och jordens temperatur",
       "file": "images/events/arrhenius-koldioxid-och-temperatur.webp",
@@ -1764,6 +1779,21 @@
       }
     },
     {
+      "eventId": "champollion-laser-hieroglyferna",
+      "eventTitle": "Champollion tyder hieroglyferna",
+      "file": "images/events/champollion-laser-hieroglyferna.webp",
+      "kind": "historisk",
+      "credit": "Librairie Firmin Didot (utgivare); skanning via Gallica / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-champollion-laser-hieroglyferna",
+        "title": "Lettre à M. Dacier (1822), titelsida – skanning via Gallica (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Lettre_%C3%A0_M._Dacier_(1822).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-03"
+      }
+    },
+    {
       "eventId": "chan-chan",
       "eventTitle": "Chan Chan, chimúfolkets huvudstad",
       "file": "images/events/chan-chan.webp",
@@ -1816,6 +1846,21 @@
       "credit": "AI-genererad med ChatGPT, 2026-10-29",
       "license": "CC BY 4.0",
       "source": null
+    },
+    {
+      "eventId": "cherokeeskriften",
+      "eventTitle": "Sequoyah skapar cherokeeskriften",
+      "file": "images/events/cherokeeskriften.webp",
+      "kind": "historisk",
+      "credit": "George Lehman och Peter S. Duval (litografi), efter Henry Inman efter Charles Bird King / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-cherokeeskriften",
+        "title": "Sequoyah – litografi av Lehman & Duval efter Henry Inman efter Charles Bird King (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sequoyah.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-03"
+      }
     },
     {
       "eventId": "chicago-pile-1",
@@ -3251,7 +3296,7 @@
         "title": "Garima-Gospels-1 (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Garima-Gospels-1.jpg",
         "license": "Public domain",
-        "checked": "2026-11-26"
+        "checked": "2026-12-03"
       }
     },
     {
@@ -3939,6 +3984,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Homo_Sapiens_Idaltu.JPG",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "hieroglyferna-i-egypten",
+      "eventTitle": "Hieroglyferna växer fram i Egypten",
+      "file": "images/events/hieroglyferna-i-egypten.webp",
+      "kind": "historisk",
+      "credit": "Mustang Joe / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-hieroglyferna-i-egypten",
+        "title": "The Narmer Palette (53250074700) – Mustang Joe (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Narmer_Palette_(53250074700).jpg",
+        "license": "CC0",
+        "checked": "2026-11-30"
       }
     },
     {
@@ -6567,6 +6627,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Sudan_Meroe_Pyramids_30sep2005_16.jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "meroitisk-skrift",
+      "eventTitle": "Kushriket får egen skrift: meroitisk skrift",
+      "file": "images/events/meroitisk-skrift.webp",
+      "kind": "historisk",
+      "credit": "Udimu / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-meroitisk-skrift",
+        "title": "Ostracon meroitic – Udimu (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ostracon_meroitic.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-11-30"
       }
     },
     {

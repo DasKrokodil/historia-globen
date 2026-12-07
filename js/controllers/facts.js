@@ -4,6 +4,7 @@ import { loadReligions, loadEmpire, loadEmpireFacts, loadPlaces, loadedPlaces, t
 import { ui } from '../i18n.js';
 import { areaKindWord } from '../area-kind.js';
 import { empirePlaces } from '../focus/place.js';
+import { isCapitalPointGroup, capitalPointSpan } from '../capital-point.js';
 
 export const formatYearSpan = (a, b) => formatEventTime({ start: a, end: b, edtf: '' });
 
@@ -67,17 +68,26 @@ export function createFacts(app) {
   // än rutans källor (#138), så rutan säger det.
   // polity = ett rike i gruppen med egen faktaruta (polityFacts, #301), till exempel Bysantinska riket; då visas
   // rikets egen ruta med dess symbol och kartdata för just det riket.
-  function showEmpireFacts(id, polity = null) {
+  function showEmpireFacts(id, polity = null, options = {}) {
     const focus = state.focus;
     const g = data.empireGroups.find(x => x.id === id);
     const own = polity && g?.polityFacts?.[polity.id];
     // Rikenas faktarutor laddas vid första klicket (#337); hasFacts säger att riket har en
     if (!own?.facts && g?.hasFacts && !g.facts) {
-      loadEmpireFacts().then(() => showEmpireFacts(id, polity)).catch(err => console.error(err));
+      loadEmpireFacts().then(() => showEmpireFacts(id, polity, options)).catch(err => console.error(err));
       return true;
     }
     const facts = own?.facts ?? g?.facts;
-    if (!facts) return false;
+    if (!facts) {
+      if (!g?.file) return false;
+      const period = options.period;
+      app.store.setSelected(null);
+      panel.showEmpireBoundaryCard({ name: t(g.name), color: g.color,
+        span: formatYearSpan(period?.start ?? g.from, period?.end ?? g.to), focus: !!options.focus });
+      app.surfaces.closeAll({ narrow: app.narrow.matches });
+      app.refresh();
+      return true;
+    }
     app.store.setSelected(null);
     // Ramen följer rikets tidsålder och platsen globen riktas mot i fokus
     const place = focus?.type === 'empire' && focus.id === id ? { start: g.from, _lat: focus.center[0], _lon: focus.center[1] } : null;
@@ -95,8 +105,12 @@ export function createFacts(app) {
     const wars = own ? (g._wars ?? []).filter(w => w.end >= from && w.start <= to) : g._wars;
     // Ett försvunnet land (#72) har årtal, föregångare och efterträdare; ett land utan gräns visas som en punkt
     const lineage = g.vanished && !own ? { ...g.vanished, groups: data.empireGroups } : null;
+    // Släktband för ett rike som finns kvar som rike (#1116, lineage): föregångare och efterföljare utan att riket blir ett försvunnet land
+    const ties = !g.vanished && g.lineage && !own ? { ...g.lineage, groups: data.empireGroups } : null;
+    // Stat utan känd gräns (#2930): årtalen och huvudstaden enligt källorna, och den fasta raden "Ingen känd gräns"
+    const capitalPoint = isCapitalPointGroup(g) && !own ? { ...g.capitalPoint, span: capitalPointSpan(g.capitalPoint) } : null;
     // Område som inte är en stat (#1300): kortet säger typordet och aldrig "rike"; rapporten behåller typen empire (feedback-rules.js)
-    const kind = lineage ? 'vanished' : g.areaKind ? 'area' : 'empire';
+    const kind = lineage ? 'vanished' : capitalPoint ? 'capitalPoint' : g.areaKind ? 'area' : 'empire';
     // Dagens länder vars kort nämner riket (#1955). Platserna laddas första gången ett rikeskort öppnas; har de inte kommit än
     // ritas kortet om när de har det, men bara om riket har något land och kortet fortfarande visar samma rike
     const placesFor = list => empirePlaces(list, g.id, own ? polity.id : null).map(p => ({ id: p.id, name: t(p.name),
@@ -106,7 +120,8 @@ export function createFacts(app) {
       if (placesFor(list).length && panel.detail.dataset.facts === cardKey && !panel.detail.hidden) showEmpireFacts(id, polity);
     });
     panel.showFacts({ kind, kindWord: areaKindWord(g.areaKind), name: t(own ? polity.name : g.name), color: g.color, facts, place, curveId, empireId: own || g.areaKind ? null : g.id, year: Math.round(timeline.year),
-      symbol: sym, symbolKind, wars, lineage, places: placesFor(loadedPlaces()), factsKey: cardKey,
+      symbol: sym, symbolKind, wars, lineage: lineage ?? ties, capitalPoint, places: placesFor(loadedPlaces()), factsKey: cardKey,
+      focusCard: !!options.focus,
       empireMap: !!g.file,
       report: { type: lineage ? 'vanished-country' : 'empire', id: own ? polity.id : g.id, label: t(own ? polity.name : g.name), year: Math.round(timeline.year) },
       mapNote: g.file ? `${ui('facts.mapNote', { source: g.borderSource ?? 'Cliopatria', span: formatYearSpan(from, to) })}${note ? ` ${note}` : ''}` : note });

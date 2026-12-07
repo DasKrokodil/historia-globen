@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { ImageLayer, imageRows, imageAliases, sliceAt, boundsRect, entries, imageNotes } from '../js/layers/images.js';
+import { ImageLayer, imageRows, imageAliases, sliceAt, sliceCoverage, sliceFile, boundsRect, entries, imageNotes, opacityControl } from '../js/layers/images.js';
 
 const read = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const example = read('tests/fixtures/bildlager-exempel.json');
@@ -14,7 +14,7 @@ const fakeCtx = () => { const calls = []; return { calls, save() {}, restore() {
 
 test('bara rader med kind lager och rasterskivor som inte är utkast visas', () => {
   const rows = imageRows(example);
-  assert.deepEqual(rows.map(r => r.id), ['exempel-kallkarta'], 'kind grund läses inte förrän version 8');
+  assert.deepEqual(rows.map(r => r.id), ['exempel-kallkarta'], 'kind grund är kartbotten för platsens karta (#2702), inte ett bildlager');
   assert.deepEqual(rows[0].slices.map(s => s.id), ['exempel-utsnitt'], 'vektor (och utkast) hoppas över');
   const drafts = { layers: [{ id: 'x', kind: 'lager', slices: [slice({ review: 'draft' })] }] };
   assert.deepEqual(imageRows(drafts), [], 'en rad med bara utkast får ingen rad i Lager');
@@ -143,4 +143,90 @@ test('istidens kust: skivorna följer på varandra utan glapp, och 20 000 år se
   assert.deepEqual(row.keys.map(k => k.swatch), ['shelf', 'ice']);
   for (const k of row.keys) assert.ok(k.text.sv && k.text.en && k.text.de && k.text.es && k.text.fr, `tecknet ${k.swatch} har text på fem språk`);
   for (const x of slices) assert.ok(!x.caveat.sv.includes('land eller is') && x.caveat.sv.includes('inlandsis'), `${x.id}: texten skiljer is från land`);
+});
+
+// Historisk karta (#2694): fast tidsskiva, reglage för genomskinlighet, kreditrad och mindre bild i smal skärm
+test('en fast skiva visas vid alla år och har ingen gräns i tiden (#2694)', () => {
+  const fixed = [slice({ id: 'karta', from: 1570, to: undefined, fixed: true })];
+  for (const year of [-50000, 0, 1570, 2026, undefined]) assert.equal(sliceAt(fixed, year)?.id, 'karta', `året ${year}`);
+  assert.equal(sliceCoverage(fixed), null, 'ingen rad om data som saknas i Lager');
+  assert.equal(sliceCoverage([slice()]).from, 1500, 'en vanlig skiva har kvar sin täckning');
+  const layer = new ImageLayer(fixed, fakeImage);
+  layer.enabled = true;
+  layer.update(-3000);
+  assert.deepEqual([...layer.images.keys()], ['a.jpg']);
+  layer.update(1900);
+  assert.equal(layer.active.id, 'karta', 'samma bild när året ändras');
+});
+
+test('i smal skärm laddas skivans mindre bild, och bara en storlek hålls i minnet (#2694)', () => {
+  const x = slice({ file: 'stor.webp', small: { file: 'liten.webp', width: 2048, height: 1024 } });
+  assert.equal(sliceFile(x, false), 'stor.webp');
+  assert.equal(sliceFile(x, true), 'liten.webp');
+  assert.equal(sliceFile(slice(), true), 'a.jpg', 'utan small används file också i smal skärm');
+  let narrow = true;
+  const layer = new ImageLayer([x], fakeImage, () => narrow);
+  layer.enabled = true;
+  layer.update(1550);
+  assert.deepEqual([...layer.images.keys()], ['liten.webp']);
+  const ctx = fakeCtx();
+  layer.drawOverlay(ctx, 360, 180);
+  assert.equal(ctx.calls.length, 2, 'den mindre bilden ritas');
+  narrow = false;
+  layer.update(1550);
+  assert.deepEqual([...layer.images.keys()], ['stor.webp'], 'den mindre bilden släpps när skärmen blir bred');
+});
+
+test('reglaget ändrar hur starkt bilden ritas, och börjar på skivans opacity (#2694)', () => {
+  const layer = new ImageLayer([slice({ opacity: 0.6 })], fakeImage);
+  layer.enabled = true; layer.update(1550);
+  let refreshed = 0;
+  const control = opacityControl({ name: { sv: 'Kartan' }, slices: layer.slices }, layer, () => refreshed++);
+  assert.equal(control.value, 40, '0,6 i täckning är 40 % genomskinlighet');
+  let ctx = fakeCtx(); layer.drawOverlay(ctx, 360, 180);
+  assert.deepEqual(ctx.calls[0], ['alpha', 0.6], 'utan ändring gäller skivans opacity');
+  control.set(75);
+  ctx = fakeCtx(); layer.drawOverlay(ctx, 360, 180);
+  assert.equal(ctx.calls[0][0], 'alpha');
+  assert.ok(Math.abs(ctx.calls[0][1] - 0.25) < 1e-9, `75 % genomskinlighet ritar med 0,25 (${ctx.calls[0][1]})`);
+  assert.equal(refreshed, 1, 'kartan ritas om');
+  control.set(140);
+  assert.equal(layer.opacity, 0, 'värdet hålls inom 0–100 %');
+  assert.match(control.valueText(40), /^40\s?%$/);
+});
+
+test('teckenförklaringen har kartans år och kreditraden för en fast skiva (#2694)', () => {
+  const layer = new ImageLayer([slice({ from: 1570, to: undefined, fixed: true, title: { sv: 'Kartan' }, caveat: { sv: 'Inramning' }, credit: { sv: 'Kredit' }, sources: [] })], fakeImage);
+  layer.enabled = true; layer.update(2000);
+  const [note] = imageNotes([{ row: { id: 'k', name: { sv: 'K' } }, layer }]);
+  assert.equal(note.text, 'Inramning');
+  assert.equal(note.credit, 'Kredit');
+  assert.match(note.fixed, /1570/);
+  const list = entries({ data: { imageLayers: { layers: [{ id: 'k', kind: 'lager', opacityControl: true, name: { sv: 'K' }, slices: [layer.slices[0]] }] } }, refreshSoon() {} });
+  assert.match(list[0].menu.note, /1570/, 'raden i Lager säger kartans år');
+  assert.equal(list[0].menu.opacity.value, 0, 'utan opacity börjar reglaget på 0 % genomskinlighet');
+  assert.equal(list[0].coverage({ areaYear: 0 }).span, null);
+});
+
+test('Ortelius 1570: en fast skiva med reglage, mindre bild, inramning, kreditrad och källor på fem språk (#2694)', () => {
+  const doc = read('data/bildlager.json');
+  const row = doc.layers.find(r => r.id === 'ortelius-1570');
+  assert.ok(row, 'raden ortelius-1570 finns');
+  assert.equal(row.kind, 'lager');
+  assert.equal(row.opacityControl, true);
+  assert.equal(row.slices.length, 1);
+  const [x] = row.slices;
+  assert.equal(x.fixed, true);
+  assert.equal(x.from, 1570);
+  assert.equal(x.to, undefined);
+  assert.deepEqual([x.width, x.height, x.small.width, x.small.height], [4096, 2048, 2048, 1024]);
+  assert.deepEqual(x.sources, ['ortelius-1570-typus', 'loc-theatrum-1570']);
+  for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
+    for (const field of ['caveat', 'credit']) assert.ok(x[field][lang], `${field} på ${lang}`);
+    assert.ok(row.name[lang], `namnet på ${lang}`);
+    assert.match(x.credit[lang], /Hogenberg/, `kreditraden nämner gravören på ${lang}`);
+    assert.match(x.credit[lang], /CC BY 4\.0/, `kreditraden har licensen på ${lang}`);
+  }
+  assert.ok(x.caveat.sv.includes('Den visar dåtidens kunskap, inte dagens. Därför ligger vissa kuster fel.'), 'historikerns inramning (beslut 2026-12-02)');
+  assert.ok(imageRows(doc).some(r => r.id === 'ortelius-1570'), 'raden visas i Lager');
 });

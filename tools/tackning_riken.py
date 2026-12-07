@@ -8,7 +8,13 @@ räknas ur statens mittpunkt.
 
 Kör från projektets rot, med Cliopatria-filen (cliopatria_polities_only_v021.geojson, CC BY 4.0):
     python3 tools/tackning_riken.py <cliopatria.geojson> [rapport.md]
-Kräver shapely. Skriptet ändrar inga datafiler; resultatet skrivs som Markdown (standard: till skärmen).
+Kräver shapely (pip install 'shapely>=2.1'). Skriptet ändrar inga datafiler; resultatet skrivs som Markdown (standard: till skärmen).
+
+Så hämtar du filen (#2879): version 0.2.1 på Zenodo, https://zenodo.org/records/23128623 (doi:10.5281/zenodo.23128623, CC BY 4.0). Hämta
+`Seshat-Global-History-Databank/cliopatria-v0.2.1.zip` (cirka 300 MB), packa upp `cliopatria.geojson.zip` ur den, och packa upp den i
+sin tur: då finns `cliopatria_polities_only_v021.geojson` (cirka 170 MB). Lägg filen utanför repot (till exempel i /tmp) eller
+under ett namn som .gitignore tar (cliopatria*.geojson); checka aldrig in den. Samma fil används av tools/riken.py och
+tools/religioner.py. Körningen tar några minuter. Hela stegen med kommandon: docs/arkitektur.md, tabellen över verktyg.
 
 Begränsningar: riken som tools/riken.py bygger ihop av andra poster (EXTEND, Tysk-romerska riket efter 1458)
 räknas bara med sina egna poster, och relationsposter (Type = RELATION) räknas inte.
@@ -42,6 +48,9 @@ def our_names():
             for n in (cname if isinstance(cname, list) else [cname]) + opts.get('join', []):
                 if n:
                     names.setdefault(n, []).append(years)
+            # plus: poster som tas med bara de år som anges (Almohad Caliphate 1260–1343 under Mariniderna)
+            for n, a, b in opts.get('plus', []):
+                names.setdefault(n, []).append((a, b))
     return names
 
 
@@ -66,6 +75,8 @@ def continent(lon, lat):
 
 
 def main():
+    if len(sys.argv) < 2 or not Path(sys.argv[1]).is_file():
+        sys.exit(__doc__)  # Cliopatria-filen saknas: visa hjälptexten, som säger var den hämtas (#2879)
     src = las_cliopatria(sys.argv[1])  # astronomiska år som i GROUPS (#1989)
     feats = []
     for f in src['features']:

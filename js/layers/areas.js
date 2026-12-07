@@ -17,6 +17,7 @@ import { Z } from './registry.js';
 import { ZOOM_LEVELS } from '../ui/zoomlevels.js';
 import { ui } from '../i18n.js';
 import { spanOf } from '../layer-coverage.js';
+import { isCapitalPointGroup, activeCapitalPoints, capitalPointSpan, drawRhombus, STATE_R, STATE_FLAT_MIN_PX } from '../capital-point.js';
 
 /**
  * Lagrets post i registret (#338): på som standard. I fokusläget syns riket man följer även om lagret är av, bara
@@ -28,6 +29,7 @@ export function entry({ globe, data, labelsEl, refreshSoon, showEmpireFacts }) {
   const layer = new AreasLayer();
   layer.setPoints(data.empireGroups); // försvunna länder utan gräns, som en punkt (#72)
   layer.setCapitals(data.empireGroups); // huvudstäder med årsspann (#474), syns när man följer ett rike
+  layer.setStatePoints(data.empireGroups); // stater utan känd gräns, som en romb på huvudstaden (#2930)
   // Flagga som gäller året i empires/index.json går före rikets symbol. Saknas belagd flagga används symbolen,
   // även för ett rike i gruppen med egen faktaruta (Bysantinska riket).
   const empireById = new Map(data.empireGroups.map(g => [g.id, g]));
@@ -90,8 +92,22 @@ export function entry({ globe, data, labelsEl, refreshSoon, showEmpireFacts }) {
     markers: s => marks.update(layer.marks(), layer.enabled && !s.faded.has('areas')),
     frame: () => marks.frame(),
     animating: () => layer.animating,
-    drawOverlay: (ctx, W, H) => layer.drawOverlay(ctx, W, H),
+    drawOverlay: (ctx, W, H, view) => layer.drawOverlay(ctx, W, H, view),
   };
+}
+
+// Platt karta (#2572): namnen och medaljerna räknas i skärmpixlar i stället för att växa med kartan.
+/** Medaljens (och stjärnans, huvudstadens) största radie i skärmpixlar i Platt karta. */
+const FLAT_MEDAL_PX = 14;
+/** Rikesnamnens storlek i skärmpixlar i Platt karta: efter rikets yta det året (areaKm2), från NAME_MIN_PX till NAME_MAX_PX. */
+const NAME_MIN_PX = 10, NAME_MAX_PX = 20;
+/** Gränslinjernas största tjocklek i Platt kartas skarpa karta, i skärmpixlar per grundmåttsenhet (gränsen blir högst cirka 2,6 px). */
+const FLAT_LINE = 1.6;
+
+/** Namnets storlek i skärmpixlar för ett rike med ytan area (km²) i Platt karta: 11 px vid 10 000 km², +3 px per tiopotens. */
+export function flatNamePx(area) {
+  const px = 11 + 3 * Math.log10(Math.max(1, area) / 1e4);
+  return Math.round(Math.min(NAME_MAX_PX, Math.max(NAME_MIN_PX + 1, px)) * 2) / 2;
 }
 
 export class AreasLayer {
@@ -154,6 +170,13 @@ export class AreasLayer {
       // På label-punkten, eller strax bredvid om den platsen var upptagen (_layout)
       if (d?.medal) out.push({ key: polity.id, ...d.medal, polity, area: period.areaKm2 ?? 0, lon: d.px / 2048 * 360 - 180, lat: 90 - d.py / 1024 * 180 });
     }
+    // Stater utan känd gräns (#2930): en klickbar romb på huvudstaden. Den går före medaljerna när två markörer möts på skärmen
+    // (area: Infinity), eftersom den inte kan flyttas och staten inte syns på något annat sätt
+    for (const { g } of this._lay.states ?? []) {
+      const [lon, lat] = g.capitalPoint.point.coordinates;
+      out.push({ key: 'cp:' + g.id, kind: 'state', symbol: '', color: g.color, name: t(g.name), span: capitalPointSpan(g.capitalPoint),
+        group: g.id, polity: null, own: false, area: Infinity, lon, lat });
+    }
     return out;
   }
 
@@ -177,12 +200,16 @@ export class AreasLayer {
    */
   _layout() {
     const v = this.view;
-    const key = `${this._rev}|${this.labelScale}|${this.showNames}|${this.modernFlags}|${this.onlyGroup}`;
+    const key = `${this._rev}|${this.labelScale}|${this.showNames}|${this.modernFlags}|${this.onlyGroup}`; // view ändras bara med _rev
     if (this._lay?.key === key) return this._lay.map;
     const map = new Map();
     const X = lon => (lon + 180) / 360 * 2048, Y = lat => (90 - lat) / 180 * 1024;
     const unit = Math.max(0.05, 2 * v.pxPerImg); // skärmpixlar per grundmåttsenhet
-    const sc = this.labelScale, size = 16 * sc, R = ORIGIN_R * sc;
+    // Platt karta (#2572): medaljerna inte större än FLAT_MEDAL_PX på skärmen, namnen efter rikets yta i skärmpixlar, och en
+    // grundmåttsenhet i öst–väst är kx gånger så bred som i nord–syd (#2573). På globen är allt som förut.
+    const flat = !!v.flat, kx = flat ? (v.kx || 1) : 1;
+    const sc = flat ? Math.min(this.labelScale, FLAT_MEDAL_PX / (ORIGIN_R * unit)) : this.labelScale, size = 16 * sc, R = ORIGIN_R * sc;
+    const mw = (text, f) => measure(text, f) / kx; // textens bredd i grundmått
     const Rm = Math.max(R * 1.15, (v.minMedalPx || 0) / 2 / unit); // medaljen som den syns (3D-medaljen kan vara större)
     const font = `italic ${size}px "IM Fell English", Georgia, serif`;
     const used = [], placed = [];
@@ -202,6 +229,16 @@ export class AreasLayer {
       take(sq(x, y, DOT * 1.6));
       return { polity, x, y };
     });
+    // Stater utan känd gräns (#2930, capitalPoint): romben står alltid på huvudstaden och tas före alla namn, så att den aldrig
+    // döljs av ett rikesnamn eller flyttas bort från staden. Namnet kommer efter rikenas namn (nedan), när det finns plats
+    // I Platt karta har romben ett golv i skärmpixlar (STATE_FLAT_MIN_PX), så att den syns på hela världen
+    const RH = flat ? Math.max(STATE_R * sc, STATE_FLAT_MIN_PX / unit) : STATE_R * sc;
+    const states = (this.activeStates ?? []).map(g => {
+      const [lon, lat] = g.capitalPoint.point.coordinates;
+      const x = X(lon), y = Y(lat);
+      take({ x0: x - RH / kx, x1: x + RH / kx, y0: y - RH, y1: y + RH });
+      return { g, x, y, r: RH, named: false, left: false };
+    });
     // label: null (#1189): ingen medalj och inget namn de åren, bara området
     // Riken får namnplats före områden som inte är en stat (#1300)
     const isArea = a => (this.areaKindOf?.(a.polity) ? 1 : 0);
@@ -212,14 +249,24 @@ export class AreasLayer {
     cands.forEach(({ polity, period }, rank) => {
       if (rank >= limit) return; // för litet för den här zoomnivån: bara området syns
       const px = X(period.label[0]), py = Y(period.label[1]);
-      const name = t(polity.name), w = measure(name, font);
+      const name = t(polity.name);
+      let w = mw(name, font), nsize = size;
+      if (flat) {
+        // Platt karta (#2572): namnets storlek efter rikets yta, i skärmpixlar. Är namnet bredare än riket blir det mindre, ner till
+        // NAME_MIN_PX; ryms det ändå inte syns bara medaljen eller området (i Fokus står namnet alltid)
+        const b = bbox(period), bw = (X(b.maxLon) - X(b.minLon)) * unit * kx;
+        let fs = flatNamePx(period.areaKm2 ?? 0), tw = measure(name, nameFont(fs));
+        if (tw > bw * 0.95) { fs = Math.max(NAME_MIN_PX, Math.floor(fs * bw * 0.95 / tw * 2) / 2); tw = measure(name, nameFont(fs)); }
+        nsize = fs / unit; w = tw / (unit * kx);
+        if (tw > bw * 0.95 && !keep) w = Infinity;
+      }
       const sym = this.markOf(polity, this.year, this.modernFlags);
-      const d = { px, py, medal: null, star: false, name: null, x: px, y: py, lead: null };
+      const d = { px, py, medal: null, star: false, name: null, x: px, y: py, lead: null, fs: nsize };
       if (sym) {
         // Medaljen står på label-punkten. Är platsen upptagen flyttas den lite inom området (rutan runt det); ryms den
         // inte alls syns bara området. Namnet står under medaljen (eller ovanför); ryms det inte syns bara medaljen.
         // På globen har 3D-medaljen samma storlek överallt, men bilden pressas ihop mot polerna: rutan blir bredare där.
-        const rx = v.minMedalPx ? Rm / Math.max(0.3, Math.cos(period.label[1] * Math.PI / 180)) : Rm;
+        const rx = v.minMedalPx ? Rm / Math.max(0.3, Math.cos(period.label[1] * Math.PI / 180)) : Rm / kx;
         // En flyttad medalj ska stå på rikets egen yta, inte bara inom ytterrutan: Danmark–Norges ruta spänner över Grönland, Island
         // och Norge, och en flagga i havet väster om Norge såg ut att höra till England som har sitt namn där (covers).
         const b = bbox(period);
@@ -233,16 +280,17 @@ export class AreasLayer {
         const [mx, my] = spot;
         take({ x0: mx - rx, x1: mx + rx, y0: my - Rm, y1: my + Rm });
         Object.assign(d, { px: mx, py: my, x: mx, medal: sym });
-        if (this.showNames) {
+        if (this.showNames && w < Infinity) {
           // Namnet under medaljen, eller ovanför om det är upptaget under
-          const gap = Math.max(R * 1.25, Rm) + size * 0.6;
-          const ny = [my + gap, my - gap].find((y, i) => (keep && i === 0) || free(box(mx, y, w, size)));
-          if (ny != null) { take(box(mx, ny, w, size)); Object.assign(d, { name, y: ny }); }
+          const gap = Math.max(R * 1.25, Rm) + nsize * 0.6;
+          const ny = [my + gap, my - gap].find((y, i) => (keep && i === 0) || free(box(mx, y, w, nsize)));
+          if (ny != null) { take(box(mx, ny, w, nsize)); Object.assign(d, { name, y: ny }); }
         }
         map.set(akey(polity, period), d);
         return;
       }
       let y0 = py;
+      if (w === Infinity && !period.homeland) return; // Platt karta: namnet är bredare än riket, bara området syns (#2572)
       if (period.homeland) {
         // Huvudland (#74): stjärnan i moderlandet och namnet strax ovanför eller under
         const sb = sq(px, py, 7 * sc);
@@ -252,12 +300,13 @@ export class AreasLayer {
         // Ryms namnet inte i området skrivs det ovanför, med ett streck ner, så att området syns
         const b = bbox(period);
         const bw = X(b.maxLon) - X(b.minLon), bh = Y(b.minLat) - Y(b.maxLat);
-        if (w > bw * 0.9 || bh < size * 2.5) {
+        // I Platt karta (#2572) står namnet i stället i riket, eftersom det redan är så litet att det ryms i bredd
+        if (!flat && (w > bw * 0.9 || bh < size * 2.5)) {
           const top = Y(b.maxLat);
           y0 = top - size * 1.6;
           d.lead = [px, top - 2, px, y0 + size * 0.6];
         }
-        const nb = box(px, y0, w, size);
+        const nb = box(px, y0, w, nsize);
         if (keep || free(nb)) {
           take(nb); Object.assign(d, { name, y: y0 });
           map.set(akey(polity, period), d);
@@ -265,33 +314,43 @@ export class AreasLayer {
         }
         d.lead = null;
       }
-      // Platsen är upptagen: namnet flyttas uppåt eller nedåt, med ett streck till label-punkten
-      const dy = offsets.find(o => free(box(px, y0 + o * size, w, size)));
+      // Platsen är upptagen: namnet flyttas uppåt eller nedåt, med ett streck till label-punkten. I Platt karta (#2572) bara ett
+      // steg, så att namnet inte hamnar över ett annat rike
+      const dy = w < Infinity ? (flat ? offsets.slice(0, 2) : offsets).find(o => free(box(px, y0 + o * nsize, w, nsize))) : null;
       if (dy == null) { if (d.star) map.set(akey(polity, period), d); return; }
-      const y = y0 + dy * size;
-      take(box(px, y, w, size));
-      if (Math.abs(dy) > 1.2 || !d.star) d.lead = [px, py + Math.sign(dy) * (d.star ? 8 * sc : 2), px, y - Math.sign(dy) * size * 0.55];
+      const y = y0 + dy * nsize;
+      take(box(px, y, w, nsize));
+      if (Math.abs(dy) > 1.2 || !d.star) d.lead = [px, py + Math.sign(dy) * (d.star ? 8 * sc : 2), px, y - Math.sign(dy) * nsize * 0.55];
       Object.assign(d, { name, y });
       map.set(akey(polity, period), d);
     });
     // Försvunna länder utan gräns (#72) sist: de har ingen yta och syns när det finns plats
     for (const g of this.activePoints ?? []) {
       const [lon, lat] = g.vanished.point.coordinates;
-      const x = X(lon), y = Y(lat), r = 5 * sc, w = measure(t(g.name), font);
-      const b = { x0: x - r * 1.9, x1: x + r * 2.8 + w, y0: y - size * 0.55, y1: y + size * 0.55 };
+      const x = X(lon), y = Y(lat), r = 5 * sc, w = mw(t(g.name), font);
+      const b = { x0: x - r * 1.9 / kx, x1: x + r * 2.8 / kx + w, y0: y - size * 0.55, y1: y + size * 0.55 };
       if (!keep && (v.level < ZOOM_LEVELS.length - 1 || !free(b))) continue;
       take(b); map.set('pt:' + g.id, true);
     }
     // Små staters namn (#722) till höger om punkten, annars till vänster, från zoomnivån världsdel och när det finns
     // plats (alltid i Fokus). Namnet får inte gå över kartans kant vid 180° (Tuvalu), där bilden tar slut
     for (const { polity, x, y } of dots) {
-      const w = measure(t(polity.name), font), g = DOT * 2.4;
+      const w = mw(t(polity.name), font), g = DOT * 2.4 / kx;
       const right = { x0: x + g, x1: x + g + w, y0: y - size * 0.55, y1: y + size * 0.55 };
       const left = { x0: x - g - w, x1: x - g, y0: right.y0, y1: right.y1 };
       const fits = b => b.x0 >= 0 && b.x1 <= 2048;
       const nb = [right, left].filter(fits).find(b => keep || (v.level >= 1 && free(b)));
       if (nb) take(nb);
       map.set('sp:' + polity.id, { x, y, r: DOT, named: !!nb, left: nb === left });
+    }
+    // Staternas namn (#2930) som de små staternas: till höger om romben, annars till vänster, från zoomnivån Världsdel och när
+    // det finns plats (alltid i Fokus). Utzoomat syns bara romben
+    for (const st of states) {
+      const w = mw(t(st.g.name), font), g = st.r * 1.6 / kx;
+      const right = { x0: st.x + g, x1: st.x + g + w, y0: st.y - size * 0.55, y1: st.y + size * 0.55 };
+      const left = { x0: st.x - g - w, x1: st.x - g, y0: right.y0, y1: right.y1 };
+      const nb = [right, left].filter(b => b.x0 >= 0 && b.x1 <= 2048).find(b => keep || (v.level >= 1 && free(b)));
+      if (nb) { take(nb); st.named = true; st.left = nb === left; }
     }
     // Huvudstäder (#474, #616): fyrkanten står alltid på stadens plats, och namnet står till höger om den. Ligger en
     // händelsemarkör, en etikett eller ett rikesnamn där flyttas namnet till vänster, ovanför eller under. Är alla
@@ -301,7 +360,7 @@ export class AreasLayer {
     const marks = (v.markers ?? []).map(m => sq(X(m.lon), Y(m.lat), m.r / unit));
     const capFree = b => free(b) && !marks.some(u => overlaps(u, b));
     const caps = (this.activeCapitals ?? []).map(c => {
-      const x = X(c.at[0]), y = Y(c.at[1]), name = t(c.name), w = measure(name, capFont);
+      const x = X(c.at[0]), y = Y(c.at[1]), name = t(c.name), w = mw(name, capFont);
       // Sidorna i tur och ordning (höger, vänster, ovanför, under), först tätt intill fyrkanten och sedan längre ut,
       // så att namnet hamnar strax bortom en markör som ligger på staden
       const at = g => [
@@ -316,7 +375,7 @@ export class AreasLayer {
       take(sq(x, y, cr)); take(side.b);
       return { name, sq: [x, y], ...side };
     });
-    this._lay = { key, map, placed, caps };
+    this._lay = { key, map, placed, caps, sc, states };
     return map;
   }
 
@@ -331,6 +390,12 @@ export class AreasLayer {
     this.points = groups.filter(g => g.vanished?.point);
   }
 
+  /** Stater utan känd gräns (#2930): grupper utan fil med capitalPoint. De ritas som en romb på huvudstaden under de år staten
+   *  fanns enligt källorna (capitalPoint.founded–dissolved). */
+  setStatePoints(groups) {
+    this.statePoints = groups.filter(isCapitalPointGroup);
+  }
+
   /** Huvudstäder (#474): capitals i varje grupp i empires/index.json, med årsspann (from/to, annars gruppens).
    *  De visas bara när man följer ett rike i Fokus (onlyGroup), så att kartan inte blir plottrig. */
   setCapitals(groups) {
@@ -341,6 +406,7 @@ export class AreasLayer {
   legendItems(groups) {
     const activeIds = new Set(this.active.map(({ polity }) => polity.group));
     for (const group of this.activePoints ?? []) activeIds.add(group.id);
+    for (const group of this.activeStates ?? []) activeIds.add(group.id); // stater utan känd gräns (#2930)
     return groups.filter(group => activeIds.has(group.id)).map(group => ({
       group,
       // Moderlandet är uttryckligt i den aktiva kartperioden (#74), inte en historisk gissning.
@@ -354,11 +420,14 @@ export class AreasLayer {
     const prev = this.active;
     this.active = [];
     this.activePoints = [];
+    this.activeStates = [];
     this.influence = [];
     this._rev++;
     if (!this.enabled) { this.transition.track(prev, this.active, year, false); return this.active; }
     this.activePoints = (this.points ?? []).filter(g => (!this.onlyGroup || g.id === this.onlyGroup)
       && isVisibleReview(g.vanished.review) && year >= g.vanished.founded && year <= g.vanished.dissolved);
+    // Stater utan känd gräns (#2930): de exakta åren founded–dissolved, utan mjuk övergång (det finns ingen gräns som ändras)
+    this.activeStates = activeCapitalPoints(this.statePoints, year, this.onlyGroup);
     for (const polity of this.polities) {
       if (!isVisibleReview(polity.review)) continue;
       if (this.onlyGroup && polity.group !== this.onlyGroup) continue; // fokusläge för ett rike
@@ -377,9 +446,15 @@ export class AreasLayer {
     return this.active;
   }
 
-  drawOverlay(ctx, W, H) {
+  /**
+   * view.unit (#2572): Platt kartas skarpa karta, där W × H är hela världen i skärmens upplösning (unit = bildpunkter per
+   * skärmpixel). Gränslinjerna får då ett tak i skärmpixlar (FLAT_LINE), och i öst–väst kan skalan vara en annan än i nord–syd (kx).
+   */
+  drawOverlay(ctx, W, H, view = null) {
     const X = lon => (lon + 180) / 360 * W, Y = lat => (90 - lat) / 180 * H;
     const k = W / 2048; // linjer och text ritas lika stora oavsett bildens upplösning
+    const ky = H / 1024; // nord–syd: samma som k utom i Platt kartas skarpa karta vid inzoomning (#2573)
+    const kl = view?.unit ? Math.min(k, FLAT_LINE * view.unit) : k; // linjernas och mönstrens skala
     ctx.save();
     ctx.lineJoin = 'round';
     // Under en övergång (#78) ritas gamla och nya läget, var och en med sin alpha; annars är alpha 1
@@ -394,29 +469,29 @@ export class AreasLayer {
       if (this.areaKindOf?.(polity)) { // område som inte är en stat (#1300): svag fyllning, ringmönster och tunn kant
         ctx.fillStyle = hexA(polity.color, 0.12 * alpha);
         ctx.fill('evenodd');
-        ctx.globalAlpha = alpha; ctx.fillStyle = areaPattern(ctx, polity.color, k); ctx.fill('evenodd'); ctx.globalAlpha = 1;
+        ctx.globalAlpha = alpha; ctx.fillStyle = areaPattern(ctx, polity.color, kl); ctx.fill('evenodd'); ctx.globalAlpha = 1;
         ctx.strokeStyle = hexA(polity.color, 0.7 * alpha);
-        ctx.lineWidth = 1.1 * k;
+        ctx.lineWidth = 1.1 * kl;
         strokeEdge(ctx, period.geometry, X, Y);
         continue;
       }
       if (polity.uncertainBorder) { // osäker gräns: mjuk kant (#73)
-        ctx.globalAlpha = alpha; softEdge(ctx, polity.color, k, () => strokeEdge(ctx, period.geometry, X, Y)); ctx.globalAlpha = 1; continue;
+        ctx.globalAlpha = alpha; softEdge(ctx, polity.color, kl, () => strokeEdge(ctx, period.geometry, X, Y)); ctx.globalAlpha = 1; continue;
       }
       ctx.fillStyle = hexA(polity.color, 0.32 * alpha);
       ctx.fill('evenodd');
       ctx.strokeStyle = hexA(polity.color, 0.95 * alpha);
-      ctx.lineWidth = 1.6 * k;
+      ctx.lineWidth = 1.6 * kl;
       strokeEdge(ctx, period.geometry, X, Y); // utan sömmen vid datumlinjen (#1227)
     }
     // Inflytandet (#75) ovanpå: glesa prickar, så att ett lydrike som själv är ett rike på kartan syns igenom
     const influence = this.influence ?? [];
     ctx.globalAlpha = this.highlight ? 0.25 : 1;
-    drawInfluence(ctx, influence, X, Y, k);
+    drawInfluence(ctx, influence, X, Y, kl);
     // Den valda gruppens lydriken och vasaller ska vara lika tydliga som dess egna områden.
     if (this.highlight) {
       ctx.globalAlpha = 1;
-      drawInfluence(ctx, influence.filter(({ polity }) => polity.group === this.highlight), X, Y, k);
+      drawInfluence(ctx, influence.filter(({ polity }) => polity.group === this.highlight), X, Y, kl);
     }
     ctx.globalAlpha = 1;
     // Huvudlandet i ett utspritt välde (#74): samma färg men tätare fyllning och en kraftig kant
@@ -432,32 +507,36 @@ export class AreasLayer {
       ctx.fillStyle = hexA(polity.color, 0.4);
       ctx.fill('evenodd');
       ctx.strokeStyle = 'rgba(16,22,30,0.85)';
-      ctx.lineWidth = 5 * k;
+      ctx.lineWidth = 5 * kl;
       strokeEdge(ctx, period.homeland, X, Y);
       ctx.strokeStyle = polity.color;
-      ctx.lineWidth = 2.6 * k;
+      ctx.lineWidth = 2.6 * kl;
       strokeEdge(ctx, period.homeland, X, Y);
     }
     ctx.globalAlpha = 1;
     // Namnen och medaljerna sist, så att de hamnar ovanpå alla områden. Vilka som syns och var namnen står
     // bestäms av _layout() (#358) i bildens grundmått (2048 i bredd) och skalas här med k.
+    // Text och medaljer räknas i nord–sydskalan ky, så att de inte pressas ihop när öst–väst är smalare (#2573). I Platt karta är
+    // namnens storlek olika för olika riken (d.fs, #2572) och medaljerna kan vara mindre än labelScale (sc från _layout)
     const L = this._layout();
-    const size = 16 * k * this.labelScale;
-    ctx.font = `italic ${size}px "IM Fell English", Georgia, serif`;
+    const sc = this._lay.sc ?? this.labelScale;
+    const size = 16 * ky * sc;
+    const font = px => { ctx.font = nameFont(px); };
+    font(size);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const R = ORIGIN_R * k * this.labelScale;
-    const lead = ([x1, y1, x2, y2]) => {
+    const R = ORIGIN_R * ky * sc;
+    const lead = ([x1, y1, x2, y2], fs = size) => {
       ctx.strokeStyle = 'rgba(246,231,196,0.8)';
-      ctx.lineWidth = 1.2 * k * this.labelScale;
-      ctx.beginPath(); ctx.moveTo(x1 * k, y1 * k); ctx.lineTo(x2 * k, y2 * k); ctx.stroke();
+      ctx.lineWidth = 1.2 * fs / 16;
+      ctx.beginPath(); ctx.moveTo(x1 * k, y1 * ky); ctx.lineTo(x2 * k, y2 * ky); ctx.stroke();
     };
-    const write = (name, x, y) => {
-      ctx.lineWidth = 3.5 * k * this.labelScale;
+    const write = (name, x, y, fs = size) => {
+      ctx.lineWidth = 3.5 * fs / 16;
       ctx.strokeStyle = 'rgba(16,22,30,0.8)';
-      ctx.strokeText(name, x * k, y * k);
+      ctx.strokeText(name, x * k, y * ky);
       ctx.fillStyle = '#f6e7c4';
-      ctx.fillText(name, x * k, y * k);
+      ctx.fillText(name, x * k, y * ky);
     };
     // Bara det läge (period) som gäller nu får namn; ett område som tonas ut (#78) visar bara gränsen
     for (const { polity, period, alpha: transitionAlpha } of items) {
@@ -466,29 +545,32 @@ export class AreasLayer {
       if (!d) continue;
       ctx.globalAlpha = alpha;
       // Rike med symbol (#301): medaljen på label-punkten
-      if (d.medal?.kind === 'flag') drawFlag(ctx, d.px * k, d.py * k, R, this._flag(d.medal.symbol), d.medal.symbol, d.medal.flagKind);
-      else if (d.medal) drawMedal(ctx, d.px * k, d.py * k, R, polity.color, this._glyph(d.medal.symbol));
+      if (d.medal?.kind === 'flag') drawFlag(ctx, d.px * k, d.py * ky, R, this._flag(d.medal.symbol), d.medal.symbol, d.medal.flagKind);
+      else if (d.medal) drawMedal(ctx, d.px * k, d.py * ky, R, polity.color, this._glyph(d.medal.symbol));
       // Huvudland (#74) utan symbol: mässingsstjärnan i moderlandet
-      if (d.star) star(ctx, d.px * k, d.py * k, 7 * k * this.labelScale);
+      if (d.star) star(ctx, d.px * k, d.py * ky, 7 * ky * sc);
       ctx.globalAlpha = this.labelAlpha * alpha;
       if (!d.name) continue;
-      if (d.lead) lead(d.lead);
-      write(d.name, d.x, d.y);
+      const fs = (d.fs ?? 16 * sc) * ky;
+      font(fs);
+      if (d.lead) lead(d.lead, fs);
+      write(d.name, d.x, d.y, fs);
     }
+    font(size);
     ctx.globalAlpha = this.labelAlpha;
     // Huvudstäder (#474): en liten fyrkant i pergament med mörk kant och stadens namn, så att den inte förväxlas
     // med moderlandets stjärna (#74) eller ringen för försvunna länder utan gräns (#72)
     for (const c of this._lay?.caps ?? []) {
-      const x = c.sq[0] * k, y = c.sq[1] * k, r = 3.6 * k * this.labelScale;
+      const x = c.sq[0] * k, y = c.sq[1] * ky, r = 3.6 * ky * sc;
       ctx.globalAlpha = 1;
       ctx.fillStyle = '#f6e7c4';
       ctx.strokeStyle = 'rgba(16,22,30,0.9)';
-      ctx.lineWidth = 1.6 * k * this.labelScale;
+      ctx.lineWidth = 1.6 * ky * sc;
       ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
       ctx.strokeRect(x - r, y - r, 2 * r, 2 * r);
       ctx.globalAlpha = this.labelAlpha;
       ctx.save();
-      ctx.font = `italic ${12 * k * this.labelScale}px "IM Fell English", Georgia, serif`;
+      ctx.font = nameFont(12 * ky * sc);
       ctx.textAlign = c.align; // namnets sida bestäms av _layout() (#616)
       write(c.name, c.x, c.y);
       ctx.restore();
@@ -499,15 +581,15 @@ export class AreasLayer {
     for (const g of this.activePoints ?? []) {
       if (!L.get('pt:' + g.id)) continue;
       const [lon, lat] = g.vanished.point.coordinates;
-      const x = X(lon), y = Y(lat), r = 5 * k * this.labelScale;
+      const x = X(lon), y = Y(lat), r = 5 * ky * sc;
       ctx.beginPath(); ctx.arc(x, y, r * 1.9, 0, Math.PI * 2);
-      ctx.lineWidth = 3 * k * this.labelScale; ctx.strokeStyle = 'rgba(16,22,30,0.85)'; ctx.stroke();
-      ctx.lineWidth = 1.6 * k * this.labelScale; ctx.strokeStyle = g.color; ctx.stroke();
+      ctx.lineWidth = 3 * ky * sc; ctx.strokeStyle = 'rgba(16,22,30,0.85)'; ctx.stroke();
+      ctx.lineWidth = 1.6 * ky * sc; ctx.strokeStyle = g.color; ctx.stroke();
       ctx.beginPath(); ctx.arc(x, y, r * 0.8, 0, Math.PI * 2);
       ctx.fillStyle = g.color; ctx.fill();
-      ctx.lineWidth = 1.2 * k * this.labelScale; ctx.strokeStyle = 'rgba(16,22,30,0.85)'; ctx.stroke();
+      ctx.lineWidth = 1.2 * ky * sc; ctx.strokeStyle = 'rgba(16,22,30,0.85)'; ctx.stroke();
       ctx.textAlign = 'left';
-      write(t(g.name), (x + r * 2.8) / k, y / k);
+      write(t(g.name), (x + r * 2.8) / k, y / ky);
       ctx.textAlign = 'center';
     }
     // Små stater (#722): en fylld punkt i landets färg med pergamentring och mörk kontur, så att den inte förväxlas med
@@ -516,16 +598,29 @@ export class AreasLayer {
       const d = polity.point && L.get('sp:' + polity.id);
       if (!d) continue;
       const alpha = transitionAlpha * (!this.highlight || polity.group === this.highlight ? 1 : 0.25);
-      const x = d.x * k, y = d.y * k, r = d.r * k;
+      const x = d.x * k, y = d.y * ky, r = d.r * ky;
       ctx.globalAlpha = alpha;
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fillStyle = polity.color; ctx.fill();
-      ctx.lineWidth = 3.2 * k * this.labelScale; ctx.strokeStyle = 'rgba(16,22,30,0.85)'; ctx.stroke();
-      ctx.lineWidth = 1.4 * k * this.labelScale; ctx.strokeStyle = '#f6e7c4'; ctx.stroke();
+      ctx.lineWidth = 3.2 * ky * sc; ctx.strokeStyle = 'rgba(16,22,30,0.85)'; ctx.stroke();
+      ctx.lineWidth = 1.4 * ky * sc; ctx.strokeStyle = '#f6e7c4'; ctx.stroke();
       if (!d.named) continue;
       ctx.globalAlpha = this.labelAlpha * alpha;
       ctx.textAlign = d.left ? 'right' : 'left';
-      write(t(polity.name), d.x + (d.left ? -1 : 1) * d.r * 2.4, d.y);
+      write(t(polity.name), d.x + (d.left ? -1 : 1) * d.r * 2.4 * ky / k, d.y);
+      ctx.textAlign = 'center';
+    }
+    // Stater utan känd gräns (#2930): en romb i statens färg med mörk kontur och en pergamentprick i mitten, på huvudstaden.
+    // Formen skiljer den från de små staternas punkt (#722), ringen för försvunna länder (#72), huvudstadens fyrkant (#474) och
+    // moderlandets stjärna (#74), inte bara färgen. Ingen ring eller yta runt den, som skulle läsas som statens storlek
+    for (const st of this._lay?.states ?? []) {
+      const alpha = !this.highlight || st.g.id === this.highlight ? 1 : 0.25;
+      ctx.globalAlpha = alpha;
+      drawRhombus(ctx, st.x * k, st.y * ky, st.r * ky, st.g.color, Math.max(sc * ky, st.r * ky / 6));
+      if (!st.named) continue;
+      ctx.globalAlpha = this.labelAlpha * alpha;
+      ctx.textAlign = st.left ? 'right' : 'left';
+      write(t(st.g.name), st.x + (st.left ? -1 : 1) * st.r * 1.6 * ky / k, st.y);
       ctx.textAlign = 'center';
     }
     ctx.restore();
@@ -536,6 +631,9 @@ const box = (x, y, w, h) => ({ x0: x - w / 2, x1: x + w / 2, y0: y - h * 0.55, y
 const overlaps = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
 const sq = (x, y, r) => ({ x0: x - r, x1: x + r, y0: y - r, y1: y + r });
 const akey = (polity, period) => polity.id + '|' + period.start;
+
+/** Rikesnamnens typsnitt i storleken px. */
+const nameFont = px => `italic ${px}px "IM Fell English", Georgia, serif`;
 
 // Textens bredd utan att rita (en liten canvas för mätningen, #358)
 let measureCtx = null;
