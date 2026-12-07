@@ -20509,6 +20509,17 @@
     "es": "Groenlandia y las Islas Feroe no forman parte del contorno; Groenlandia tiene su propia ficha. Siga en orden cronológico el territorio que hoy es Dinamarca: los acontecimientos del globo situados dentro de la frontera actual, en Jutlandia y las islas.",
     "fr": "Le Groenland et les îles Féroé ne font pas partie du contour ; le Groenland a sa propre fiche. Suivez dans l’ordre chronologique le territoire qui est aujourd’hui le Danemark : les événements du globe situés à l’intérieur de la frontière actuelle, dans le Jutland et les îles."
    },
+   "history": {
+    "sv": "Området har varit bebott i cirka 12 000 år, och Danmark som enat kungarike började på 700-talet. Det ingick i Kalmarunionen 1397–1523, och Norge lämnade 1814. Konstitutionell monarki infördes 1849, och Danmark var med och grundade Nato 1949.",
+    "en": "The area has been inhabited for about 12,000 years, and Denmark as a unified kingdom began in the 8th century. It was part of the Kalmar Union 1397–1523, and Norway left in 1814. A constitutional monarchy was introduced in 1849, and Denmark was a founding member of NATO in 1949.",
+    "de": "Das Gebiet ist seit etwa 12 000 Jahren besiedelt, und Dänemark als geeintes Königreich entstand im 8. Jahrhundert. Es gehörte 1397–1523 zur Kalmarer Union, und 1814 schied Norwegen aus. 1849 wurde eine konstitutionelle Monarchie eingeführt, und 1949 gehörte Dänemark zu den Gründern der NATO.",
+    "es": "La zona está habitada desde hace unos 12 000 años, y Dinamarca como reino unificado comenzó en el siglo VIII. Formó parte de la Unión de Kalmar entre 1397 y 1523, y Noruega se separó en 1814. En 1849 se instauró una monarquía constitucional, y en 1949 Dinamarca fue miembro fundador de la OTAN.",
+    "fr": "La région est habitée depuis environ 12 000 ans, et le Danemark comme royaume unifié naît au VIIIe siècle. Il fit partie de l’Union de Kalmar de 1397 à 1523, et la Norvège le quitta en 1814. Une monarchie constitutionnelle fut instaurée en 1849, et le Danemark fut membre fondateur de l’OTAN en 1949.",
+    "sources": [
+     "wp-history-of-denmark"
+    ],
+    "review": "source-checked"
+   },
    "view": {
     "center": [
      56.0,
@@ -61520,6 +61531,17 @@
     "es": "Åland no forma parte del contorno, porque Natural Earth lo trata como un territorio aparte. Para 1718–1720 y 1917 el mapa no sitúa Turku, Tampere ni Oulu en ningún reino, y la lista muestra esos años como vacíos. Siga en orden cronológico el territorio que hoy es Finlandia: los acontecimientos del globo situados dentro de la frontera actual, desde la cerámica de peine de la Edad de Piedra hasta hoy.",
     "fr": "Åland ne fait pas partie du contour, car Natural Earth le traite comme un territoire distinct. Pour 1718–1720 et 1917, la carte ne place Turku, Tampere et Oulu dans aucun royaume, et la liste montre ces années comme des lacunes. Suivez dans l’ordre chronologique le territoire qui est aujourd’hui la Finlande : les événements du globe situés à l’intérieur de la frontière actuelle, de la céramique à peigne de l’âge de pierre à nos jours."
    },
+   "history": {
+    "sv": "Isen smälte omkring 9000 f.Kr., och de första människorna kom strax därefter, enligt källan från omkring 8900 f.Kr. Från 1200-talet ingick landet i Sverige, överläts till Ryssland efter kriget 1809 och förklarade sig självständigt 1917. Finland gick med i EU 1995 och i Nato 2023.",
+    "en": "The ice melted around 9000 BC, and the first settlers came soon after, from about 8900 BC according to the source. From the 13th century the area was part of Sweden; it was ceded to Russia after the war of 1809 and declared independence in 1917. Finland joined the EU in 1995 and NATO in 2023.",
+    "de": "Das Eis schmolz um 9000 v. Chr., und die ersten Siedler kamen bald danach, laut Quelle ab etwa 8900 v. Chr. Ab dem 13. Jahrhundert gehörte das Land zu Schweden, nach dem Krieg von 1809 wurde es an Russland abgetreten, und 1917 erklärte es seine Unabhängigkeit. 1995 trat Finnland der EU bei, 2023 der NATO.",
+    "es": "El hielo se fundió hacia 9000 a. C. y los primeros pobladores llegaron poco después, según la fuente desde alrededor de 8900 a. C. Desde el siglo XIII el territorio formó parte de Suecia; tras la guerra de 1809 pasó a Rusia y en 1917 declaró su independencia. Finlandia ingresó en la UE en 1995 y en la OTAN en 2023.",
+    "fr": "La glace fondit vers 9000 av. J.-C. et les premiers habitants arrivèrent peu après, dès 8900 av. J.-C. environ selon la source. À partir du XIIIe siècle, le pays fit partie de la Suède ; il fut cédé à la Russie après la guerre de 1809 et déclara son indépendance en 1917. La Finlande a rejoint l’UE en 1995 et l’OTAN en 2023.",
+    "sources": [
+     "wp-history-of-finland"
+    ],
+    "review": "source-checked"
+   },
    "view": {
     "center": [
      64.5,
@@ -66237,6 +66259,17 @@
     "es": "Para 1422–1563, 1713–1720 y 1917 el mapa no sitúa Tallin, Tartu ni Pärnu en ningún reino, y para 1942–1944 cuenta el país como parte de la Alemania nazi; la lista muestra esos años como vacíos. Estonia no tiene superficie propia en el mapa para 1940–1991, que muestra en su lugar la Unión Soviética; la mayoría de los países occidentales nunca reconoció la anexión. Siga en orden cronológico el territorio que hoy es Estonia: los acontecimientos del globo situados dentro de la frontera actual, desde el asentamiento de la Edad de Piedra de Pulli hasta hoy.",
     "fr": "Pour 1422–1563, 1713–1720 et 1917, la carte ne place Tallinn, Tartu et Pärnu dans aucun royaume, et pour 1942–1944 elle rattache le pays à l’Allemagne nazie ; la liste montre ces années comme des lacunes. L’Estonie n’a pas de surface propre sur la carte pour 1940–1991, qui montre à la place l’Union soviétique ; la plupart des pays occidentaux n’ont jamais reconnu l’annexion. Suivez dans l’ordre chronologique le territoire qui est aujourd’hui l’Estonie : les événements du globe situés à l’intérieur de la frontière actuelle, du site d’habitat de l’âge de pierre de Pulli à nos jours."
    },
+   "history": {
+    "sv": "De första bofasta kom omkring 9000 f.Kr. Efter korstågen 1227 styrdes området av danskar och Tyska orden, från 1559 av Sverige och sedan av Ryssland. Estland blev självständigt 1918, annekterades av Sovjetunionen 1940, återfick självständigheten 1991 och gick med i EU och Nato 2004.",
+    "en": "The first permanent population arrived around 9000 BC. After the crusades of 1227, it was ruled by Danes and the Teutonic Order, from 1559 by Sweden and then by Russia. Estonia became independent in 1918, was annexed by the Soviet Union in 1940, regained independence in 1991 and joined the EU and NATO in 2004.",
+    "de": "Die ersten dauerhaften Bewohner kamen um 9000 v. Chr. Nachdem Kreuzfahrer das Gebiet bis 1227 erobert hatten, herrschten Dänen und der Deutsche Orden, ab 1559 Schweden und danach Russland. Estland wurde 1918 unabhängig, 1940 von der Sowjetunion annektiert, erlangte 1991 die Unabhängigkeit zurück und trat 2004 EU und NATO bei.",
+    "es": "Los primeros habitantes permanentes llegaron hacia 9000 a. C. Tras la conquista por los cruzados en 1227 gobernaron daneses y la Orden Teutónica, desde 1559 Suecia y después Rusia. Estonia se independizó en 1918, fue anexionada por la Unión Soviética en 1940, recuperó la independencia en 1991 e ingresó en la UE y la OTAN en 2004.",
+    "fr": "Les premiers habitants permanents arrivèrent vers 9000 av. J.-C. Après la conquête par les croisés en 1227, des Danois et l’ordre Teutonique gouvernèrent, puis la Suède dès 1559 et ensuite la Russie. L’Estonie devint indépendante en 1918, fut annexée par l’Union soviétique en 1940, recouvra son indépendance en 1991 et rejoignit l’UE et l’OTAN en 2004.",
+    "sources": [
+     "wp-history-of-estonia"
+    ],
+    "review": "source-checked"
+   },
    "view": {
     "center": [
      58.7,
@@ -67985,6 +68018,17 @@
     "de": "Vor 1272 liegt Island auf der Karte in keinem Reich. Für 1940–1945 rechnet die Karte die Insel zum Britischen Weltreich und zu den USA, und die Liste zeigt diese Jahre als Lücke. Verfolgen Sie das Gebiet des heutigen Islands in zeitlicher Reihenfolge: die Ereignisse auf dem Globus innerhalb der heutigen Grenze, von der Landnahme bis zur Gegenwart.",
     "es": "Antes de 1272 el mapa no sitúa Islandia en ningún reino. Para 1940–1945 el mapa cuenta la isla como parte del Imperio británico y de Estados Unidos, y la lista muestra esos años como un vacío. Siga en orden cronológico el territorio que hoy es Islandia: los acontecimientos del globo situados dentro de la frontera actual, desde la colonización hasta hoy.",
     "fr": "Avant 1272, la carte ne place l’Islande dans aucun royaume. Pour 1940–1945, la carte compte l’île dans l’Empire britannique et aux États-Unis, et la liste montre ces années comme une lacune. Suivez dans l’ordre chronologique le territoire qui est aujourd’hui l’Islande : les événements du globe situés à l’intérieur de la frontière actuelle, de la colonisation à nos jours."
+   },
+   "history": {
+    "sv": "Bosättningen brukar dateras till 874, men källan säger att tidpunkten är osäker och att irländska munkar kan ha kommit tidigare. Alltinget fanns senast 930, och Island stod senare under Norge och Danmark. Landet blev kungarike 1918 och republik 1944 och står i dag utanför EU.",
+    "en": "Settlement is conventionally dated to 874, but the source says the exact date is uncertain and Irish monks may have come earlier. The Althing existed by 930, and Iceland later came under Norway and Denmark. It became a kingdom in 1918 and a republic in 1944, and remains outside the EU.",
+    "de": "Die Besiedlung wird üblicherweise auf 874 datiert, doch laut Quelle ist der genaue Zeitpunkt unsicher, und irische Mönche könnten früher gekommen sein. Das Althing bestand spätestens 930, und Island stand später unter Norwegen und Dänemark. 1918 wurde es Königreich, 1944 Republik; es gehört bis heute nicht zur EU.",
+    "es": "El asentamiento suele datarse en 874, pero según la fuente la fecha exacta es incierta y es posible que monjes irlandeses llegaran antes. El Althing existía hacia 930 como muy tarde, e Islandia quedó después bajo Noruega y Dinamarca. Fue reino en 1918 y república en 1944, y sigue fuera de la UE.",
+    "fr": "L’installation est classiquement datée de 874, mais la source juge la date exacte incertaine et des moines irlandais ont pu arriver plus tôt. L’Althing existait au plus tard en 930, et l’Islande passa plus tard sous la Norvège puis le Danemark. Elle devint un royaume en 1918 et une république en 1944, et reste hors de l’UE.",
+    "sources": [
+     "wp-history-of-iceland"
+    ],
+    "review": "source-checked"
    },
    "view": {
     "center": [
@@ -78897,6 +78941,17 @@
     "es": "La isla está dividida, e Irlanda del Norte pertenece a la ficha del Reino Unido. Los reinos del mapa siguen a Dublín. El mapa cuenta la ciudad como parte del Reino de Mann y las Islas en 1094–1168, y para 1169–1176 no está en ningún reino. El Señorío de Irlanda (1177–1542) y el Reino de Irlanda (1542–1800) no son reinos propios en los datos del mapa, que muestra el Imperio angevino y desde 1210 el Reino de Inglaterra; gran parte de la isla no está en ningún reino del mapa antes de finales del siglo XVI. Irlanda pasó a formar parte del Reino Unido en 1801, pero el mapa muestra el Imperio británico para 1709–1921, y su frontera simplificada no llega a Dublín todos los años. Desde 1922 el mapa muestra Irlanda, también para el Estado Libre Irlandés de 1922–1937. Siga en orden cronológico el territorio que hoy es Irlanda: los acontecimientos del globo situados dentro de la frontera actual, desde los muros de piedra de los campos de Céide, en el cuarto milenio a. C., hasta hoy.",
     "fr": "L’île est divisée, et l’Irlande du Nord relève de la fiche du Royaume-Uni. Les royaumes de la carte suivent Dublin. La carte rattache la ville au royaume de Man et des Îles en 1094–1168, et pour 1169–1176 elle ne la place dans aucun royaume. La seigneurie d’Irlande (1177–1542) et le royaume d’Irlande (1542–1800) ne sont pas des royaumes distincts dans les données de la carte, qui montre l’empire Plantagenêt puis, à partir de 1210, le royaume d’Angleterre ; une grande partie de l’île n’est dans aucun royaume de la carte avant la fin du XVIe siècle. L’Irlande entra dans le Royaume-Uni en 1801, mais la carte montre l’Empire britannique pour 1709–1921, et sa frontière simplifiée n’atteint pas Dublin chaque année. À partir de 1922, la carte montre l’Irlande, y compris pour l’État libre d’Irlande de 1922–1937. Suivez dans l’ordre chronologique le territoire qui est aujourd’hui l’Irlande : les événements du globe situés à l’intérieur de la frontière actuelle, des murets de pierre des champs de Céide, au quatrième millénaire av. J.-C., à nos jours."
    },
+   "history": {
+    "sv": "De första säkra bosättarna kom omkring 7900 f.Kr., även om källan är osäker om tidigare fynd. Normanderna invaderade 1169, och 1801 förenades Irland med Storbritannien. Det mesta av ön bröt sig ur 1922 som Irländska fristaten, medan Nordirland blev kvar.",
+    "en": "The first secure settlers arrived around 7900 BC, although the source is unsure about earlier finds. The Normans invaded in 1169, and in 1801 Ireland was united with Great Britain. Most of the island left the United Kingdom in 1922 as the Irish Free State, while Northern Ireland remained.",
+    "de": "Die ersten gesicherten Siedler kamen um 7900 v. Chr.; ob es frühere Funde gibt, ist laut Quelle unsicher. 1169 fielen die Normannen ein, und 1801 wurde Irland mit Großbritannien vereinigt. Der Großteil der Insel löste sich 1922 als Irischer Freistaat vom Vereinigten Königreich, Nordirland blieb.",
+    "es": "Los primeros colonos seguros llegaron hacia 7900 a. C., aunque la fuente duda de hallazgos anteriores. Los normandos invadieron en 1169 y en 1801 Irlanda se unió a Gran Bretaña. La mayor parte de la isla se separó en 1922 como Estado Libre de Irlanda, mientras Irlanda del Norte permaneció.",
+    "fr": "Les premiers colons attestés arrivèrent vers 7900 av. J.-C., même si la source reste prudente sur des vestiges plus anciens. Les Normands envahirent l’île en 1169 et, en 1801, l’Irlande fut unie à la Grande-Bretagne. La majeure partie de l’île quitta le Royaume-Uni en 1922 sous le nom d’État libre d’Irlande, tandis que l’Irlande du Nord resta.",
+    "sources": [
+     "wp-history-of-ireland"
+    ],
+    "review": "source-checked"
+   },
    "view": {
     "center": [
      53.4,
@@ -80877,6 +80932,17 @@
     "de": "Die Karte gilt für Frankreich in Europa mit Korsika. Die Überseedepartements wie Französisch-Guayana und Réunion gehören nicht dazu, daher zählt etwa die Ariane-Rakete in Kourou hier nicht. Die Reiche auf der Karte richten sich nach Paris. Das griechische Massalia und die gallischen Völker sind nicht in den Kartendaten, und das Römische Reich erreicht Paris 50 v. Chr. Paris liegt 261–282, 476–489 und 661–673 auf der Karte in keinem Reich. Die Erste Republik und Napoleons Kaiserreich (1792–1814) fehlen in den Kartendaten. Die Karte rechnet Paris 1422–1439 zu England und 1871–1872 zum Deutschen Reich. Für 1940–1942 zeigt sie das Vichy-Regime, das auf der Karte Südfrankreich beherrscht, und für 1943–1944 rechnet sie das Land zu NS-Deutschland. Das Elsass und das nördliche Lothringen liegen 1871–1918 im Deutschen Reich, Nizza und Savoyen werden 1860 französisch, und Korsika fehlt auf der Karte in den meisten Jahren nach 1791, obwohl die Insel 1768–1769 französisch wurde. Verfolgen Sie das Gebiet des heutigen Frankreichs in zeitlicher Reihenfolge: die Ereignisse auf dem Globus innerhalb der heutigen Grenze in Europa, vom Menschen von Tautavel vor etwa 450.000 Jahren bis zur Gegenwart.",
     "es": "La ficha abarca Francia en Europa con Córcega. Los departamentos de ultramar, como la Guayana Francesa y Reunión, no se incluyen, de modo que, por ejemplo, el cohete Ariane de Kourou no cuenta aquí. Los reinos del mapa siguen a París. La Massalia de los griegos y los pueblos galos no están en los datos del mapa, y el dominio romano llega a París en el 50 a. C. París no está en ningún reino del mapa en 261–282, 476–489 y 661–673. La Primera República y el imperio de Napoleón (1792–1814) no están en los datos del mapa. El mapa cuenta París como parte de Inglaterra en 1422–1439 y del Imperio alemán en 1871–1872. Para 1940–1942 muestra el régimen de Vichy, que en el mapa gobierna el sur de Francia, y para 1943–1944 cuenta el país como parte de la Alemania nazi. Alsacia y el norte de Lorena están en el Imperio alemán en 1871–1918, Niza y Saboya pasan a Francia en 1860, y Córcega falta en el mapa la mayoría de los años posteriores a 1791, aunque la isla pasó a Francia en 1768–1769. Siga en orden cronológico el territorio que hoy es Francia: los acontecimientos del globo situados dentro de la frontera actual en Europa, desde el hombre de Tautavel, hace unos 450 000 años, hasta hoy.",
     "fr": "La fiche couvre la France en Europe avec la Corse. Les départements d’outre-mer, comme la Guyane et La Réunion, n’y figurent pas ; la fusée Ariane de Kourou, par exemple, n’est donc pas comptée ici. Les royaumes de la carte suivent Paris. La Massalia des Grecs et les peuples gaulois ne figurent pas dans les données de la carte, et l’empire romain atteint Paris en 50 av. J.-C. Paris n’est dans aucun royaume de la carte en 261–282, 476–489 et 661–673. La Première République et l’empire de Napoléon (1792–1814) ne figurent pas dans les données de la carte. La carte rattache Paris à l’Angleterre en 1422–1439 et à l’Empire allemand en 1871–1872. Pour 1940–1942, elle montre le régime de Vichy, qui sur la carte gouverne le sud de la France, et pour 1943–1944 elle rattache le pays à l’Allemagne nazie. L’Alsace et le nord de la Lorraine sont dans l’Empire allemand en 1871–1918, Nice et la Savoie deviennent françaises en 1860, et la Corse manque sur la carte la plupart des années après 1791, bien que l’île soit devenue française en 1768–1769. Suivez dans l’ordre chronologique le territoire qui est aujourd’hui la France : les événements du globe situés à l’intérieur de la frontière actuelle en Europe, de l’Homme de Tautavel, il y a environ 450 000 ans, à nos jours."
+   },
+   "history": {
+    "sv": "Gallien blev romerskt genom Caesars krig 58–51 f.Kr., och Clovis förenade det mesta av Gallien i slutet av 400-talet. Hundraårskriget 1337–1453 slutade med valoisisk seger. Revolutionen pågick 1789–1799, Napoleon blev kejsare 1804 och Femte republiken grundades 1958.",
+    "en": "Gaul became Roman through Caesar’s wars in 58–51 BC, and Clovis united most of Gaul in the late 5th century. The Hundred Years’ War, 1337–1453, ended in a Valois victory. The French Revolution lasted 1789–1799, Napoleon became emperor in 1804, and the Fifth Republic was founded in 1958.",
+    "de": "Gallien wurde durch Caesars Kriege 58–51 v. Chr. römisch, und Chlodwig einte im späten 5. Jahrhundert den Großteil Galliens. Der Hundertjährige Krieg 1337–1453 endete mit einem Sieg der Valois. Die Revolution dauerte von 1789 bis 1799, Napoleon wurde 1804 Kaiser, und 1958 wurde die Fünfte Republik gegründet.",
+    "es": "La Galia pasó a ser romana con las guerras de César (58–51 a. C.), y Clodoveo unió la mayor parte de la Galia a finales del siglo V. La guerra de los Cien Años (1337–1453) terminó con victoria de los Valois. La Revolución duró de 1789 a 1799, Napoleón fue emperador desde 1804 y en 1958 se fundó la Quinta República.",
+    "fr": "La Gaule devint romaine par la guerre des Gaules de César (58–51 av. J.-C.), et Clovis unifia l’essentiel de la Gaule à la fin du Ve siècle. La guerre de Cent Ans (1337–1453) se termina par une victoire des Valois. La Révolution dura de 1789 à 1799, Napoléon devint empereur en 1804 et la Ve République fut fondée en 1958.",
+    "sources": [
+     "wp-history-of-france"
+    ],
+    "review": "source-checked"
    },
    "view": {
     "center": [
@@ -86601,6 +86667,17 @@
     "de": "Die Reiche auf der Karte richten sich nach Brüssel. Das Römische Reich erreicht Brüssel 50 v. Chr., und Brüssel liegt 261–282, 439–489, 661–673 und 860–869 auf der Karte in keinem Reich. Der burgundische Staat fehlt in den Kartendaten: Der Herzog von Burgund erbte 1430 Brabant, und 1431–1481 liegt Brüssel in keinem Reich. Die Karte rechnet Brüssel 1582–1587 zur Republik der Vereinigten Niederlande und 1579–1581 und 1588–1594 zu keinem Reich. Die Spanischen Niederlande wurden 1714 österreichisch, die Karte zeigt das Habsburgerreich aber schon ab 1706. Frankreich annektierte das Land 1794–1795, doch die Erste Republik und Napoleons Kaiserreich fehlen in den Kartendaten, daher liegt Brüssel 1794–1814 in keinem Reich. Im Ersten Weltkrieg rechnet die Karte Brüssel 1915–1918 sowohl zu Belgien als auch zum Deutschen Reich und 1940–1944 zu NS-Deutschland. Eupen, das 1920 belgisch wurde, liegt 1830–1914 auf der Karte in keinem Reich. Belgisch-Kongo ist auf der Karte ein eigenes Reich und gehört nicht dazu. Verfolgen Sie das Gebiet des heutigen Belgiens in zeitlicher Reihenfolge: die Ereignisse auf dem Globus innerhalb der heutigen Grenze, vom Neandertalerkind von Engis vor etwa 35.000 Jahren bis zur Gegenwart.",
     "es": "Los reinos del mapa siguen a Bruselas. El dominio romano llega a Bruselas en el 50 a. C., y Bruselas no está en ningún reino del mapa en 261–282, 439–489, 661–673 y 860–869. El Estado borgoñón no está en los datos del mapa: el duque de Borgoña heredó Brabante en 1430, y en 1431–1481 Bruselas no está en ningún reino. El mapa cuenta Bruselas como parte de la República neerlandesa en 1582–1587 y en ningún reino en 1579–1581 y 1588–1594. Los Países Bajos españoles pasaron a Austria en 1714, pero el mapa muestra el reino de los Habsburgo ya desde 1706. Francia anexionó el país en 1794–1795, pero la Primera República y el imperio de Napoleón no están en los datos del mapa, de modo que en 1794–1814 Bruselas no está en ningún reino. Durante la Primera Guerra Mundial el mapa cuenta Bruselas como parte de Bélgica y a la vez del Imperio alemán en 1915–1918, y en 1940–1944 como parte de la Alemania nazi. Eupen, que pasó a Bélgica en 1920, no está en ningún reino del mapa en 1830–1914. El Congo Belga es un reino propio en el mapa y no se incluye aquí. Siga en orden cronológico el territorio que hoy es Bélgica: los acontecimientos del globo situados dentro de la frontera actual, desde el niño neandertal de Engis, hace unos 35 000 años, hasta hoy.",
     "fr": "Les royaumes de la carte suivent Bruxelles. L’empire romain atteint Bruxelles en 50 av. J.-C., et Bruxelles n’est dans aucun royaume de la carte en 261–282, 439–489, 661–673 et 860–869. L’État bourguignon ne figure pas dans les données de la carte : le duc de Bourgogne hérita du Brabant en 1430, et en 1431–1481 Bruxelles n’est dans aucun royaume. La carte rattache Bruxelles à la République des Provinces-Unies en 1582–1587 et à aucun royaume en 1579–1581 et 1588–1594. Les Pays-Bas espagnols devinrent autrichiens en 1714, mais la carte montre la monarchie des Habsbourg dès 1706. La France annexa le pays en 1794–1795, mais la Première République et l’empire de Napoléon ne figurent pas dans les données de la carte ; Bruxelles n’est donc dans aucun royaume en 1794–1814. Pendant la Première Guerre mondiale, la carte rattache Bruxelles à la fois à la Belgique et à l’Empire allemand en 1915–1918, et en 1940–1944 à l’Allemagne nazie. Eupen, devenue belge en 1920, n’est dans aucun royaume de la carte en 1830–1914. Le Congo belge est un royaume à part sur la carte et n’est pas inclus ici. Suivez dans l’ordre chronologique le territoire qui est aujourd’hui la Belgique : les événements du globe situés à l’intérieur de la frontière actuelle, de l’enfant néandertalien d’Engis, il y a environ 35 000 ans, à nos jours."
+   },
+   "history": {
+    "sv": "Området hette Gallia Belgica under romerskt styre och styrdes senare av frankerna. Det stod länge under burgundiska, habsburgska och spanska härskare, från 1795 under Frankrike och 1815–1830 i konungariket Nederländerna. Belgien blev självständigt efter revolutionen 1830 och har i dag tre regioner.",
+    "en": "The area was Gallia Belgica under Roman rule and was later ruled by the Franks. For centuries it was under Burgundian, Habsburg and Spanish rulers, then France from 1795 and the United Kingdom of the Netherlands in 1815–1830. Belgium became independent after the revolution of 1830 and today has three regions.",
+    "de": "Das Gebiet war unter römischer Herrschaft Gallia Belgica und wurde später von den Franken beherrscht. Lange stand es unter burgundischen, habsburgischen und spanischen Herrschern, ab 1795 unter Frankreich und 1815–1830 im Vereinigten Königreich der Niederlande. Belgien wurde nach der Revolution von 1830 unabhängig und hat heute drei Regionen.",
+    "es": "La zona fue la Galia Bélgica bajo dominio romano y más tarde la gobernaron los francos. Durante siglos estuvo bajo soberanos borgoñones, Habsburgo y españoles, desde 1795 bajo Francia y en 1815–1830 en el Reino Unido de los Países Bajos. Bélgica se independizó tras la revolución de 1830 y hoy tiene tres regiones.",
+    "fr": "La région fut la Gaule belgique sous domination romaine, puis fut gouvernée par les Francs. Elle resta des siècles aux mains de souverains bourguignons, Habsbourg et espagnols, puis à la France dès 1795 et au Royaume uni des Pays-Bas en 1815–1830. La Belgique devint indépendante après la révolution de 1830 et compte aujourd’hui trois régions.",
+    "sources": [
+     "wp-history-of-belgium"
+    ],
+    "review": "source-checked"
    },
    "view": {
     "center": [
@@ -144971,6 +145048,17 @@
     "es": "La ficha sigue la Etiopía actual. Aksum y D’mt se extendían más allá de la actual frontera con Eritrea, pero la ficha solo muestra lo que está dentro de la frontera actual de Etiopía. La ficha aún no tiene períodos de imperios. Siga Etiopía en orden cronológico: los acontecimientos del globo situados dentro de la frontera actual, desde Ardi en Aramis, de hace unos 4,4 millones de años, hasta hoy.",
     "fr": "La fiche suit l’Éthiopie actuelle. Aksoum et D’mt s’étendaient au-delà de l’actuelle frontière avec l’Érythrée, mais la fiche ne montre que ce qui se trouve à l’intérieur de la frontière actuelle de l’Éthiopie. La fiche n’a pas encore de périodes d’empires. Suivez l’Éthiopie dans l’ordre chronologique : les événements du globe situés à l’intérieur de la frontière actuelle, depuis Ardi à Aramis, il y a environ 4,4 millions d’années, jusqu’à nos jours. C’est une sélection, pas une histoire complète."
    },
+   "history": {
+    "sv": "Fynd vid Mai Adrasha (omkring 1250 f.Kr.) visar tidig bosättning, och Aksum växte fram i Tigray under 1:a århundradet e.Kr. Kristendomen blev statsreligion i början av 300-talet. Italien ockuperade landet 1936–1941, Derg-regimen tog makten 1974 och en ny grundlag antogs 1994.",
+    "en": "Finds at Mai Adrasha (around 1250 BC) show early settlement, and Aksum rose in Tigray in the 1st century AD. Christianity became the state religion in the early 4th century. Italy occupied the country in 1936–1941, the Derg regime took power in 1974, and a new constitution was adopted in 1994.",
+    "de": "Funde bei Mai Adrasha (um 1250 v. Chr.) belegen frühe Besiedlung, und Aksum entstand im 1. Jahrhundert n. Chr. in Tigray. Das Christentum wurde im frühen 4. Jahrhundert Staatsreligion. Italien besetzte das Land 1936–1941, 1974 übernahm das Derg-Regime die Macht, und 1994 wurde eine neue Verfassung angenommen.",
+    "es": "Los hallazgos de Mai Adrasha (hacia 1250 a. C.) muestran un asentamiento temprano, y Aksum surgió en Tigray en el siglo I d. C. El cristianismo pasó a ser religión de Estado a comienzos del siglo IV. Italia ocupó el país en 1936–1941, el régimen del Derg tomó el poder en 1974 y en 1994 se adoptó una nueva constitución.",
+    "fr": "Des vestiges à Mai Adrasha (vers 1250 av. J.-C.) attestent un peuplement ancien, et Aksoum naquit au Tigré au Ier siècle de notre ère. Le christianisme devint religion d’État au début du IVe siècle. L’Italie occupa le pays de 1936 à 1941, le Derg prit le pouvoir en 1974 et une nouvelle constitution fut adoptée en 1994.",
+    "sources": [
+     "wp-history-of-ethiopia"
+    ],
+    "review": "source-checked"
+   },
    "view": {
     "center": [
      9.0,
@@ -148879,6 +148967,17 @@
     "de": "Die Karte folgt dem heutigen Australien, nicht dem 1901 gegründeten Staat. Aborigines und Torres-Strait-Insulaner leben hier seit Zehntausenden von Jahren, und viele der ältesten Ereignisse der Karte handeln von ihnen. Die Karte hat noch keine Reichsperioden, weil die Reiche der Karte keine Nationen der Aborigines zeigen. Folgen Sie Australien in zeitlicher Reihenfolge: den Ereignissen auf dem Globus innerhalb der heutigen Grenze, von Madjedbebe vor etwa 65.000–53.000 Jahren bis heute.",
     "es": "La ficha sigue la Australia actual, no el Estado formado en 1901. Comunidades aborígenes y de las islas del estrecho de Torres viven aquí desde hace decenas de miles de años, y muchos de los acontecimientos más antiguos de la ficha tratan de ellas. La ficha aún no tiene períodos de imperios, porque los imperios del mapa no muestran naciones aborígenes. Siga Australia en orden cronológico: los acontecimientos del globo situados dentro de la frontera actual, desde Madjedbebe, de hace unos 65 000–53 000 años, hasta hoy.",
     "fr": "La fiche suit l’Australie actuelle, et non l’État formé en 1901. Des communautés aborigènes et des îles du détroit de Torrès vivent ici depuis des dizaines de milliers d’années, et beaucoup des plus anciens événements de la fiche les concernent. La fiche n’a pas encore de périodes d’empires, car les empires de la carte ne montrent pas de nations aborigènes. Suivez l’Australie dans l’ordre chronologique : les événements du globe situés à l’intérieur de la frontière actuelle, depuis Madjedbebe, il y a environ 65 000 à 53 000 ans, jusqu’à nos jours. C’est une sélection, pas une histoire complète."
+   },
+   "history": {
+    "sv": "Aboriginernas förfäder kom hit för mellan 50 000 och 65 000 år sedan. Britterna grundade en straffångekoloni vid Sydney Cove 1788, och 1901 förenades sex självstyrande kolonier i en federation. Australien deltog i världskrigen och är sedan länge allierat med USA.",
+    "en": "Aboriginal ancestors arrived between 50,000 and 65,000 years ago. The British founded a penal colony at Sydney Cove in 1788, and in 1901 six self-governing colonies united as a federation. Australia took part in the world wars and has long been allied with the United States.",
+    "de": "Die Vorfahren der Aborigines kamen vor 50 000 bis 65 000 Jahren. Die Briten gründeten 1788 bei Sydney Cove eine Sträflingskolonie, und 1901 schlossen sich sechs selbstverwaltete Kolonien zu einer Föderation zusammen. Australien nahm an den Weltkriegen teil und ist seit Langem mit den USA verbündet.",
+    "es": "Los antepasados de los aborígenes llegaron hace entre 50 000 y 65 000 años. Los británicos fundaron una colonia penal en Sydney Cove en 1788, y en 1901 seis colonias autónomas se unieron en una federación. Australia participó en las guerras mundiales y es desde hace tiempo aliada de Estados Unidos.",
+    "fr": "Les ancêtres des Aborigènes arrivèrent il y a 50 000 à 65 000 ans. Les Britanniques fondèrent une colonie pénitentiaire à Sydney Cove en 1788, et en 1901 six colonies autonomes s’unirent en une fédération. L’Australie a participé aux guerres mondiales et est depuis longtemps l’alliée des États-Unis.",
+    "sources": [
+     "wp-history-of-australia"
+    ],
+    "review": "source-checked"
    },
    "view": {
     "center": [
@@ -166690,6 +166789,17 @@
     "es": "La lista de imperios sigue un punto en Roma. Un hueco indica que el mapa no identifica allí un único imperio. Una muela de Villabruna conserva huellas de un tratamiento de hace unos 14 000 años. Alcmeón escribió sobre medicina en Crotona, Florencia acuñó florines de oro y en Turín se proclamó el Reino de Italia. Cuando se abrieron las puertas del gueto de Venecia en 1797, los judíos de la ciudad pudieron elegir dónde vivir.",
     "fr": "La liste des empires suit un point à Rome. Une lacune indique que la carte n’y identifie pas un empire unique. Une molaire de Villabruna porte les traces d’un soin pratiqué il y a environ 14 000 ans. Alcméon a écrit sur la médecine à Crotone, Florence a frappé des florins d’or et le royaume d’Italie a été proclamé à Turin. Quand les portes du ghetto de Venise se sont ouvertes en 1797, les Juifs de la ville ont pu choisir leur lieu de résidence."
    },
+   "history": {
+    "sv": "Rom grundades enligt legenden 753 f.Kr. och blev republik 509 f.Kr.; västromerska riket upphörde 476. Halvön var sedan delad i flera riken och stadsstater tills Italien blev nationalstat 1861. Fascismen tog makten 1922, monarkin avskaffades 1946, och Italien var med och grundade EU:s föregångare.",
+    "en": "According to legend Rome was founded in 753 BC and became a republic in 509 BC; the Western Roman Empire ended in 476. The peninsula was then divided among many kingdoms and city-states until Italy became a nation-state in 1861. Fascism took power in 1922, the monarchy was abolished in 1946, and Italy helped found the EU’s predecessor.",
+    "de": "Rom wurde der Legende nach 753 v. Chr. gegründet und 509 v. Chr. Republik; das Weströmische Reich endete 476. Danach war die Halbinsel auf viele Reiche und Stadtstaaten verteilt, bis Italien 1861 Nationalstaat wurde. 1922 kam der Faschismus an die Macht, 1946 wurde die Monarchie abgeschafft, und Italien gehörte zu den Gründern der Vorläufer der EU.",
+    "es": "Según la leyenda, Roma se fundó en 753 a. C. y fue república desde 509 a. C.; el Imperio romano de Occidente terminó en 476. Después la península se dividió en muchos reinos y ciudades-Estado hasta que Italia se convirtió en Estado nación en 1861. El fascismo tomó el poder en 1922, la monarquía se abolió en 1946 e Italia fue una de las fundadoras de los antecesores de la UE.",
+    "fr": "Selon la légende, Rome fut fondée en 753 av. J.-C. et devint une république en 509 av. J.-C. ; l’Empire romain d’Occident prit fin en 476. La péninsule fut ensuite divisée en royaumes et cités-États jusqu’à ce que l’Italie devienne un État-nation en 1861. Le fascisme prit le pouvoir en 1922, la monarchie fut abolie en 1946 et l’Italie contribua à fonder l’ancêtre de l’UE.",
+    "sources": [
+     "wp-history-of-italy"
+    ],
+    "review": "source-checked"
+   },
    "view": {
     "center": [
      42.5,
@@ -172834,6 +172944,17 @@
     "es": "La lista de imperios sigue un punto en Atenas. Un hueco indica que el mapa no identifica allí un único imperio. En Tesalia se encuentra el asentamiento prehistórico de Sesclo, llamado Seshklu en arrumano. En Creta se conservan vestigios de antiguos sistemas de escritura. Los monjes levantaron monasterios sobre las rocas de arenisca de Meteora. En 1896, Atenas acogió los Juegos Olímpicos modernos.",
     "fr": "La liste des empires suit un point à Athènes. Une lacune indique que la carte n’y identifie pas un empire unique. En Thessalie se trouve le site préhistorique de Sesklo, appelé Seshklu en aroumain. La Crète conserve des traces d’écritures anciennes. Des moines ont bâti des monastères sur les pitons de grès des Météores. En 1896, Athènes a accueilli les Jeux olympiques modernes."
    },
+   "history": {
+    "sv": "Jordbruk fanns i Grekland omkring 7000 f.Kr. Efter den hellenistiska tiden (323–146 f.Kr.) kom landet under romerskt, bysantinskt och osmanskt styre, och 1821 inleddes frihetskriget. Grekland gick med i EU 1981 och införde euron 2001.",
+    "en": "Farming existed in Greece around 7000 BC. After the Hellenistic period (323–146 BC) the land came under Roman, Byzantine and Ottoman rule, and the Greek War of Independence began in 1821. Greece joined the EU in 1981 and adopted the euro in 2001.",
+    "de": "Landwirtschaft gab es in Griechenland um 7000 v. Chr. Nach der hellenistischen Zeit (323–146 v. Chr.) stand das Land unter römischer, byzantinischer und osmanischer Herrschaft, und 1821 begann der Unabhängigkeitskrieg. 1981 trat Griechenland der EU bei, 2001 führte es den Euro ein.",
+    "es": "En Grecia había agricultura hacia 7000 a. C. Tras la época helenística (323–146 a. C.) el territorio quedó bajo dominio romano, bizantino y otomano, y en 1821 comenzó la guerra de independencia. Grecia ingresó en la UE en 1981 y adoptó el euro en 2001.",
+    "fr": "L’agriculture existait en Grèce vers 7000 av. J.-C. Après la période hellénistique (323–146 av. J.-C.), le pays passa sous domination romaine, byzantine puis ottomane, et la guerre d’indépendance commença en 1821. La Grèce a rejoint l’UE en 1981 et adopté l’euro en 2001.",
+    "sources": [
+     "wp-history-of-greece"
+    ],
+    "review": "source-checked"
+   },
    "view": {
     "center": [
      39,
@@ -172985,6 +173106,17 @@
     "de": "Die Grenze zu Russland bei den südlichen Kurilen und Dokdo/Takeshima gegenüber Südkorea sind umstritten. Die Karte zeigt die Linie der Kartendaten, also wer die Gebiete kontrolliert und nicht, wem sie gehören, und Die schwedische Regierung hat nach unserer Kenntnis keine erklärte Haltung. In diesen Gebieten liegen keine Ereignisse. Die Karte hat noch keine Reichsperioden. Folgen Sie Japan in zeitlicher Reihenfolge: den Ereignissen auf dem Globus innerhalb der heutigen Grenze, von den rot lackierten Gegenständen in Kakinoshima vor etwa 9.000 Jahren bis heute.",
     "es": "La frontera con Rusia en las islas Kuriles meridionales y Dokdo/Takeshima (rocas de Liancourt) frente a Corea del Sur son objeto de disputa. La ficha muestra la línea que muestran los datos del mapa, es decir, quién controla las zonas y no a quién pertenecen, y El Gobierno sueco no tiene una posición declarada que hayamos encontrado. No hay acontecimientos en esas zonas. La ficha aún no tiene períodos de imperios. Siga Japón en orden cronológico: los acontecimientos del globo situados dentro de la frontera actual, desde los objetos lacados en rojo de Kakinoshima, de hace unos 9000 años, hasta hoy.",
     "fr": "La frontière avec la Russie aux îles Kouriles du Sud et Dokdo/Takeshima face à la Corée du Sud sont contestées. La fiche montre la ligne que montrent les données de la carte, c’est-à-dire qui contrôle les zones et non à qui elles appartiennent, et nous n’avons trouvé aucune position déclarée de la Suède. Aucun événement ne se situe dans ces zones. La fiche n’a pas encore de périodes d’empires. Suivez le Japon dans l’ordre chronologique : les événements du globe situés à l’intérieur de la frontière actuelle, depuis les objets laqués de rouge de Kakinoshima, il y a environ 9 000 ans, jusqu’à nos jours. C’est une sélection, pas une histoire complète."
+   },
+   "history": {
+    "sv": "De första människorna kom hit för omkring 38 000–39 000 år sedan. Heian-tiden började 794, Tokugawa styrde 1600–1868, och Meiji-restaureringen följde 1868. Japan kapitulerade 1945 och var ockuperat till 1952; sedan 1956 är landet med i FN.",
+    "en": "The first people arrived about 38,000–39,000 years ago. The Heian period began in 794, the Tokugawa shogunate ruled 1600–1868, and the Meiji Restoration followed in 1868. Japan surrendered in 1945 and was occupied until 1952; it has been a member of the UN since 1956.",
+    "de": "Die ersten Menschen kamen vor etwa 38 000–39 000 Jahren. Die Heian-Zeit begann 794, die Tokugawa herrschten 1600–1868, und 1868 folgte die Meiji-Restauration. Japan kapitulierte 1945 und war bis 1952 besetzt; seit 1956 ist es Mitglied der UNO.",
+    "es": "Las primeras personas llegaron hace unos 38 000–39 000 años. El período Heian comenzó en 794, los Tokugawa gobernaron de 1600 a 1868 y en 1868 llegó la Restauración Meiji. Japón se rindió en 1945 y estuvo ocupado hasta 1952; es miembro de la ONU desde 1956.",
+    "fr": "Les premiers habitants arrivèrent il y a environ 38 000 à 39 000 ans. L’époque de Heian débuta en 794, les Tokugawa gouvernèrent de 1600 à 1868 et la restauration de Meiji suivit en 1868. Le Japon capitula en 1945 et fut occupé jusqu’en 1952 ; il est membre de l’ONU depuis 1956.",
+    "sources": [
+     "wp-history-of-japan"
+    ],
+    "review": "source-checked"
    },
    "view": {
     "center": [
@@ -180120,6 +180252,17 @@
     "de": "Die Liste der Reiche folgt einem Punkt in Sarajevo. Eine Lücke bedeutet, dass die Karte dort kein eindeutiges Reich ausweist. Bei Badanj nahe Stolac ist eine Tiergravur aus der Altsteinzeit erhalten. Im Mittelalter verwendeten Katholiken, orthodoxe Christen und Angehörige der Bosnischen Kirche Grabsteine, die als Stećci bekannt sind. In Mostar verbindet die wiederaufgebaute Alte Brücke die Ufer der Neretva.",
     "es": "La lista de imperios sigue un punto en Sarajevo. Un hueco indica que el mapa no identifica allí un único imperio. En Badanj, cerca de Stolac, se conserva un grabado de un animal del Paleolítico. En la Edad Media, los católicos, los ortodoxos y los miembros de la Iglesia bosnia usaban lápidas llamadas stećci. En Mostar, el Puente Viejo reconstruido une las orillas del Neretva.",
     "fr": "La liste des empires suit un point à Sarajevo. Une lacune indique que la carte n’y identifie pas un empire unique. À Badanj, près de Stolac, subsiste une gravure animalière du Paléolithique. Au Moyen Âge, les catholiques, les orthodoxes et les membres de l’Église bosnienne utilisaient des pierres tombales appelées stećci. À Mostar, le Vieux Pont reconstruit relie les rives de la Neretva."
+   },
+   "history": {
+    "sv": "Bosnien blev ett självständigt kungarike 1377 under Tvrtko I, föll under osmanskt styre 1463 (Hercegovina 1482) och kom under habsburgskt styre från 1878. Efter tiden i Jugoslavien förklarades självständighet 1992, och kriget som följde slutade med Daytonavtalet 1995.",
+    "en": "Bosnia became an independent kingdom in 1377 under Tvrtko I, fell under Ottoman rule in 1463 (Herzegovina in 1482) and came under Habsburg rule from 1878. After its time in Yugoslavia it declared independence in 1992, and the war that followed ended with the Dayton Agreement in 1995.",
+    "de": "Bosnien wurde 1377 unter Tvrtko I. ein unabhängiges Königreich, geriet 1463 unter osmanische Herrschaft (die Herzegowina 1482) und ab 1878 unter habsburgische. Nach der Zeit in Jugoslawien wurde 1992 die Unabhängigkeit erklärt; der folgende Krieg endete 1995 mit dem Abkommen von Dayton.",
+    "es": "Bosnia se convirtió en reino independiente en 1377 con Tvrtko I, cayó bajo dominio otomano en 1463 (Herzegovina en 1482) y bajo dominio de los Habsburgo desde 1878. Tras su etapa en Yugoslavia declaró la independencia en 1992, y la guerra posterior terminó con los Acuerdos de Dayton en 1995.",
+    "fr": "La Bosnie devint un royaume indépendant en 1377 sous Tvrtko Ier, passa sous domination ottomane en 1463 (l’Herzégovine en 1482), puis sous celle des Habsbourg dès 1878. Après la période yougoslave, l’indépendance fut déclarée en 1992 et la guerre qui suivit prit fin avec les accords de Dayton en 1995.",
+    "sources": [
+     "wp-history-of-bosnia-and-herzegovina"
+    ],
+    "review": "source-checked"
    },
    "view": {
     "center": [
@@ -188368,6 +188511,17 @@
     "de": "Die Karte folgt dem heutigen Ägypten nach Natural Earth. Das Halaib-Dreieck am Roten Meer ist zwischen Ägypten und dem Sudan umstritten; Ägypten verwaltet es faktisch, und die Kartendaten ordnen es Ägypten zu. Bir Tawil an der Grenze zum Sudan wird weder von Ägypten noch vom Sudan beansprucht, und die Kartendaten ordnen es dem Sudan zu. Die Karte entscheidet nicht, wem die Gebiete gehören, und eine Haltung der schwedischen Regierung haben wir nicht gefunden. In diesen Gebieten liegen keine Ereignisse. Die Karte hat noch keine Reichsperioden. Folgen Sie Ägypten in zeitlicher Reihenfolge: den Ereignissen auf dem Globus innerhalb der heutigen Grenze, von der Höhle der Schwimmer in Wadi Sura vor etwa 8.600 Jahren bis zur Revolution von 2011.",
     "es": "La ficha sigue el Egipto actual según Natural Earth. El triángulo de Halaib, en el mar Rojo, está en disputa entre Egipto y Sudán; Egipto lo administra en la práctica y los datos del mapa lo sitúan en Egipto. Ni Egipto ni Sudán reclaman Bir Tawil, en la frontera con Sudán, y los datos del mapa lo sitúan en Sudán. La ficha no decide a quién pertenecen esas zonas, y no hemos encontrado una posición del Gobierno sueco. No hay acontecimientos en esas zonas. La ficha aún no tiene períodos de imperios. Siga Egipto en orden cronológico: los acontecimientos del globo situados dentro de la frontera actual, desde la cueva de los Nadadores de Wadi Sura, de hace unos 8600 años, hasta la revolución de 2011.",
     "fr": "La fiche suit l’Égypte actuelle d’après Natural Earth. Le triangle de Halaïb, sur la mer Rouge, est disputé entre l’Égypte et le Soudan ; l’Égypte l’administre dans les faits et les données cartographiques le placent en Égypte. Ni l’Égypte ni le Soudan ne revendiquent Bir Tawil, à la frontière avec le Soudan, et les données cartographiques le placent au Soudan. La fiche ne tranche pas la question de savoir à qui appartiennent ces zones, et nous n’avons pas trouvé de position du gouvernement suédois. Aucun événement ne se situe dans ces zones. La fiche n’a pas encore de périodes d’empires. Suivez l’Égypte dans l’ordre chronologique : les événements du globe situés à l’intérieur de la frontière actuelle, depuis la grotte des Nageurs de Wadi Sura, il y a environ 8 600 ans, jusqu’à la révolution de 2011. C’est une sélection, pas une histoire complète."
+   },
+   "history": {
+    "sv": "Egypten enades omkring 3150 f.Kr., enligt källan av Narmer eller Menes, och pyramiderna i Giza byggdes under gamla riket. Perserna erövrade landet på 500-talet f.Kr. och araberna 639–642; osmanerna tog det 1517. Republiken utropades 1953 och Suezkanalen förstatligades 1956.",
+    "en": "Egypt was unified around 3150 BC, by Narmer or Menes according to the source, and the Giza pyramids were built in the Old Kingdom. The Persians conquered it in the 6th century BC and the Arabs in 639–642; the Ottomans took it in 1517. A republic was declared in 1953, and the Suez Canal was nationalised in 1956.",
+    "de": "Ägypten wurde um 3150 v. Chr. geeint, laut Quelle von Narmer oder Menes, und die Pyramiden von Gizeh entstanden im Alten Reich. Im 6. Jahrhundert v. Chr. eroberten es die Perser, 639–642 die Araber; 1517 nahmen es die Osmanen ein. 1953 wurde die Republik ausgerufen, 1956 der Sueskanal verstaatlicht.",
+    "es": "Egipto se unificó hacia 3150 a. C., según la fuente por Narmer o Menes, y las pirámides de Guiza se construyeron en el Imperio Antiguo. Los persas lo conquistaron en el siglo VI a. C. y los árabes en 639–642; los otomanos lo tomaron en 1517. En 1953 se proclamó la república y en 1956 se nacionalizó el canal de Suez.",
+    "fr": "L’Égypte fut unifiée vers 3150 av. J.-C., par Narmer ou Ménès selon la source, et les pyramides de Gizeh furent bâties sous l’Ancien Empire. Les Perses la conquirent au VIe siècle av. J.-C. et les Arabes en 639–642 ; les Ottomans la prirent en 1517. La république fut proclamée en 1953 et le canal de Suez nationalisé en 1956.",
+    "sources": [
+     "wp-history-of-egypt"
+    ],
+    "review": "source-checked"
    },
    "view": {
     "center": [
@@ -237145,6 +237299,17 @@
     "es": "La lista de imperios sigue un punto de Tirana. Un hueco indica que el mapa no identifica allí un único imperio.",
     "fr": "La liste des empires suit un point à Tirana. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté."
    },
+   "history": {
+    "sv": "Området var illyriskt och kom under romerskt styre från tidigt 100-tal f.Kr. Det hörde sedan till Bysans och till Osmanska riket, till 1912. Självständigheten förklarades 1912. Efter den kommunistiska enpartistaten, vars styre föll 1990, gick landet med i Nato 2009 och ansöker om EU-medlemskap.",
+    "en": "The area was Illyrian and came under Roman rule from the early 2nd century BC. It later belonged to Byzantium and then to the Ottoman Empire, until 1912, when independence was declared. After a communist one-party state whose rule fell in 1990, Albania joined NATO in 2009 and is applying to join the EU.",
+    "de": "Das Gebiet war illyrisch und stand ab dem frühen 2. Jahrhundert v. Chr. unter römischer Herrschaft. Später gehörte es zu Byzanz und dann bis 1912 zum Osmanischen Reich; in dem Jahr wurde die Unabhängigkeit erklärt. Nach der kommunistischen Einparteienherrschaft, die 1990 endete, trat Albanien 2009 der NATO bei und bemüht sich um den EU-Beitritt.",
+    "es": "El territorio era ilirio y quedó bajo dominio romano desde principios del siglo II a. C. Después perteneció a Bizancio y al Imperio otomano, hasta 1912, año en que se declaró la independencia. Tras un Estado comunista de partido único, cuyo régimen cayó en 1990, Albania ingresó en la OTAN en 2009 y solicita su adhesión a la UE.",
+    "fr": "Le territoire était illyrien et passa sous domination romaine dès le début du IIe siècle av. J.-C. Il releva ensuite de Byzance puis de l’Empire ottoman, jusqu’en 1912, année de la déclaration d’indépendance. Après un État communiste à parti unique, dont le régime tomba en 1990, l’Albanie a rejoint l’OTAN en 2009 et demande son adhésion à l’UE.",
+    "sources": [
+     "wp-history-of-albania"
+    ],
+    "review": "source-checked"
+   },
    "view": {
     "center": [
      41.1,
@@ -239000,6 +239165,17 @@
     "de": "Die Liste der Reiche folgt einem Punkt in Sofia. Lücken zeigen, wo die Karte an dieser Stelle kein eindeutiges Reich ausweist.",
     "es": "La lista de imperios sigue un punto de Sofía. Un hueco indica que el mapa no identifica allí un único imperio.",
     "fr": "La liste des empires suit un point à Sofia. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté."
+   },
+   "history": {
+    "sv": "Området var trakiskt, och det odrysiska riket erövrades av Rom 46 f.Kr. Första bulgariska riket varade 681–1018 och det andra 1185–1396; därefter styrde osmanerna till 1878. Bulgarien gick med i Nato 2004 och i EU 2007.",
+    "en": "The area was Thracian, and the Odrysian kingdom was conquered by Rome in 46 BC. The First Bulgarian Empire lasted 681–1018 and the Second 1185–1396; the Ottomans then ruled until 1878. Bulgaria joined NATO in 2004 and the EU in 2007.",
+    "de": "Das Gebiet war thrakisch, und das Odrysenreich wurde 46 v. Chr. von Rom erobert. Das Erste Bulgarische Reich bestand 681–1018, das Zweite 1185–1396; danach herrschten bis 1878 die Osmanen. Bulgarien trat 2004 der NATO und 2007 der EU bei.",
+    "es": "La zona era tracia, y el reino odrisio fue conquistado por Roma en 46 a. C. El Primer Imperio búlgaro duró de 681 a 1018 y el Segundo de 1185 a 1396; después gobernaron los otomanos hasta 1878. Bulgaria ingresó en la OTAN en 2004 y en la UE en 2007.",
+    "fr": "Le territoire était thrace, et le royaume odryse fut conquis par Rome en 46 av. J.-C. Le Premier Empire bulgare dura de 681 à 1018 et le Second de 1185 à 1396 ; les Ottomans y régnèrent ensuite jusqu’en 1878. La Bulgarie a rejoint l’OTAN en 2004 et l’UE en 2007.",
+    "sources": [
+     "wp-history-of-bulgaria"
+    ],
+    "review": "source-checked"
    },
    "view": {
     "center": [
@@ -241418,6 +241594,17 @@
     "de": "Die Karte folgt dem Festland der Volksrepublik China nach Natural Earth, einschließlich Hainan. Taiwan liegt nicht innerhalb der Kontur. Tibet und Xinjiang gehören dazu; Fragen von Selbstbestimmung und Übergriffe werden in den Quellen beschrieben, hier aber nicht entschieden, und die Ereignisse dazu geben wieder, was die Quellen sagen und wer es behauptet. Hongkong und Macau sind in den Kartendaten eigene Gebiete und gehören nicht dazu. Die Grenze zu Indien (Aksai Chin, das innerhalb der Kontur liegt, und Arunachal Pradesh, das nicht dazu gehört) und die Inseln und Riffe im Südchinesischen Meer sind umstritten. Die Karte zeigt die Linie der Kartendaten, also wer die Gebiete kontrolliert und nicht, wem sie gehören, und Schweden hat nach unserer Kenntnis keine erklärte Haltung zum Status Taiwans. In den umstrittenen Gebieten und auf den Inseln und Riffen im Südchinesischen Meer liegen keine Ereignisse. Die Liste der Reiche folgt einem Punkt in Peking. Eine Lücke bedeutet, dass die Karte an diesem Punkt kein eindeutiges Reich hat. Folgen Sie China in zeitlicher Reihenfolge: den Ereignissen auf dem Globus innerhalb der heutigen Grenze, von den Denisova-Menschen in der Baishiya-Höhle vor etwa 160.000 Jahren bis zum UN-Bericht über Xinjiang 2022.",
     "es": "La ficha sigue la China continental de la República Popular China según Natural Earth, con Hainan. Taiwán no está dentro del contorno. Tíbet y Xinjiang están incluidos; las cuestiones de autodeterminación y de abusos se describen en las fuentes pero aquí no se deciden, y los hechos sobre ellos recogen lo que dicen las fuentes y quién lo afirma. Hong Kong y Macao se dibujan como áreas propias en los datos del mapa y no están incluidos. La frontera con la India (Aksai Chin, que está dentro del contorno, y Arunachal Pradesh, que no lo está) y las islas y arrecifes del mar de la China Meridional son objeto de disputa. La ficha muestra la línea que muestran los datos del mapa, es decir, quién controla las zonas y no a quién pertenecen, y no hemos encontrado ninguna posición declarada de Suecia sobre el estatus de Taiwán. No hay acontecimientos en las zonas en disputa ni en las islas y arrecifes del mar de la China Meridional. La lista de imperios sigue un punto en Pekín. Un hueco indica que el mapa no identifica allí un único imperio. Siga China en orden cronológico: los acontecimientos del globo situados dentro de la frontera actual, desde los denisovanos de la cueva de Baishiya, hace unos 160 000 años, hasta el informe de la ONU sobre Xinjiang en 2022.",
     "fr": "La fiche suit la Chine continentale de la République populaire de Chine d’après Natural Earth, avec Hainan. Taïwan n’est pas dans le contour. Le Tibet et le Xinjiang en font partie ; les questions d’autodétermination et d’abus sont décrites dans les sources mais ne sont pas tranchées ici, et les événements qui les concernent rapportent ce que disent les sources et qui l’affirme. Hong Kong et Macao sont dessinés comme des zones distinctes dans les données cartographiques et n’en font pas partie. La frontière avec l’Inde (l’Aksai Chin, qui est dans le contour, et l’Arunachal Pradesh, qui n’y est pas) et les îles et récifs de la mer de Chine méridionale sont contestés. La fiche montre la ligne que montrent les données de la carte, c’est-à-dire qui contrôle les zones et non à qui elles appartiennent, et nous n’avons trouvé aucune position déclarée de la Suède sur le statut de Taïwan. Aucun événement ne se situe dans les zones contestées ni sur les îles et récifs de la mer de Chine méridionale. La liste des empires suit un point à Pékin. Une lacune signifie que la carte n’a pas d’empire unique à ce point. Suivez la Chine dans l’ordre chronologique : les événements du globe situés à l’intérieur de la frontière actuelle, depuis les Dénisoviens de la grotte de Baishiya, il y a environ 160 000 ans, jusqu’au rapport de l’ONU sur le Xinjiang en 2022."
+   },
+   "history": {
+    "sv": "Den äldsta bekräftade perioden börjar med Shangdynastin (källan anger omkring 1600 eller 1250 f.Kr.); om Xia-dynastin fanns är oklart. Qin Shi Huang enade riket 221 f.Kr., och kejsardömet varade till revolutionen 1911. Folkrepubliken utropades 1949, och Dengs reformer började 1978.",
+    "en": "The earliest confirmed historical period begins with the Shang dynasty (the source gives about 1600 or 1250 BC); whether the Xia dynasty existed is uncertain. Qin Shi Huang unified the empire in 221 BC, and imperial rule lasted until the revolution of 1911. The People’s Republic was proclaimed in 1949, and Deng Xiaoping’s reforms began in 1978.",
+    "de": "Die älteste gesicherte Epoche beginnt mit der Shang-Dynastie (die Quelle nennt etwa 1600 oder 1250 v. Chr.); ob die Xia-Dynastie existierte, ist ungeklärt. Qin Shihuangdi einte das Reich 221 v. Chr., und die Kaiserzeit dauerte bis zur Revolution von 1911. 1949 wurde die Volksrepublik ausgerufen, und 1978 begannen Dengs Reformen.",
+    "es": "El período histórico confirmado más antiguo comienza con la dinastía Shang (la fuente da hacia 1600 o 1250 a. C.); si existió la dinastía Xia sigue sin aclararse. Qin Shi Huang unificó el imperio en 221 a. C., y el dominio imperial duró hasta la revolución de 1911. En 1949 se proclamó la República Popular y en 1978 comenzaron las reformas de Deng.",
+    "fr": "La plus ancienne période historique attestée commence avec la dynastie Shang (la source donne vers 1600 ou 1250 av. J.-C.) ; l’existence de la dynastie Xia reste incertaine. Qin Shi Huang unifia l’empire en 221 av. J.-C., et le régime impérial dura jusqu’à la révolution de 1911. La République populaire fut proclamée en 1949 et les réformes de Deng commencèrent en 1978.",
+    "sources": [
+     "wp-history-of-china"
+    ],
+    "review": "source-checked"
    },
    "view": {
     "center": [
@@ -265615,6 +265802,17 @@
     "de": "Die Karte folgt dem heutigen Indien nach Natural Earth. Kaschmir und die Grenze zu China sind umstritten. Die Karte zeigt die Linie der Kartendaten, also wer die Gebiete kontrolliert und nicht, wem sie gehören. Jammu und Kaschmir, Ladakh und Arunachal Pradesh liegen innerhalb der Linie, nicht aber der von Pakistan verwaltete Teil Kaschmirs, Aksai Chin und der Siachen-Gletscher. Die schwedische Regierung hat nach unserer Kenntnis keine erklärte Haltung. In den umstrittenen Gebieten liegen keine Ereignisse. Die Geschichte des Landes beginnt lange vor dem Staat: die Städte des Indus-Tals, das Maurya-Reich, die Sultanate, das Mogulreich, die britische Herrschaft und die Unabhängigkeit 1947 gehören dazu, ebenso Buddhismus, Jainismus, Sikhismus, die Dalit-Bewegung und die Waldvölker, die ein Gesetz von 2006 betrifft. Die Liste der Reiche folgt einem Punkt in Delhi. Eine Lücke bedeutet, dass die Karte an diesem Punkt kein eindeutiges Reich hat. Folgen Sie Indien in zeitlicher Reihenfolge: den Ereignissen auf dem Globus innerhalb der heutigen Grenze, vom Sutlej, der vor etwa 15.000 Jahren sein altes Tal verlässt, bis zur Poliofreiheit Indiens 2014.",
     "es": "La ficha sigue la India actual según Natural Earth. Cachemira y la frontera con China son objeto de disputa. La ficha muestra la línea que muestran los datos del mapa, es decir, quién controla las zonas y no a quién pertenecen. Jammu y Cachemira, Ladakh y Arunachal Pradesh están dentro de la línea, pero no la parte de Cachemira administrada por Pakistán, Aksai Chin ni el glaciar Siachen. El Gobierno sueco no tiene una posición declarada que hayamos encontrado. No hay acontecimientos en las zonas en disputa. La historia del país empieza mucho antes del Estado: las ciudades del valle del Indo, el Imperio maurya, los sultanatos, el Imperio mogol, el dominio británico y la independencia de 1947 forman parte de ella, igual que el budismo, el jainismo, el sijismo, el movimiento dalit y los pueblos del bosque a los que se refiere una ley de 2006. La lista de imperios sigue un punto en Delhi. Un hueco indica que el mapa no identifica allí un único imperio. Siga la India en orden cronológico: los acontecimientos del globo situados dentro de la frontera actual, desde el Sutlej que abandona su antiguo valle hace unos 15 000 años hasta la India libre de polio en 2014.",
     "fr": "La fiche suit l’Inde actuelle d’après Natural Earth. Le Cachemire et la frontière avec la Chine sont contestés. La fiche montre la ligne que montrent les données de la carte, c’est-à-dire qui contrôle les zones et non à qui elles appartiennent. Le Jammu-et-Cachemire, le Ladakh et l’Arunachal Pradesh sont dans la ligne, mais pas la partie du Cachemire administrée par le Pakistan, l’Aksai Chin ni le glacier du Siachen. Le gouvernement suédois n’a pas de position déclarée que nous ayons trouvée. Aucun événement ne se situe dans les zones contestées. L’histoire du pays commence bien avant l’État : les villes de la vallée de l’Indus, l’Empire maurya, les sultanats, l’Empire moghol, la domination britannique et l’indépendance de 1947 en font partie, de même que le bouddhisme, le jaïnisme, le sikhisme, le mouvement dalit et les peuples de la forêt concernés par une loi de 2006. La liste des empires suit un point à Delhi. Une lacune signifie que la carte n’a pas d’empire unique à ce point. Suivez l’Inde dans l’ordre chronologique : les événements du globe situés à l’intérieur de la frontière actuelle, depuis la Sutlej qui quitte son ancienne vallée il y a environ 15 000 ans jusqu’à l’Inde exempte de polio en 2014."
+   },
+   "history": {
+    "sv": "Indusdalens civilisation anges till omkring 3300–1300 f.Kr. (källan ger olika årtal). På subkontinenten följde bland andra Maurya-riket (omkring 320–185 f.Kr.), Gupta-riket (omkring 240–579) och Mogulriket (1526–1857). Brittiskt styre 1858–1947, republik sedan 1950.",
+    "en": "The Indus Valley civilisation is dated to about 3300–1300 BC (the source gives differing dates). On the subcontinent the Maurya Empire (about 320–185 BC), the Gupta Empire (about AD 240–579) and the Mughal Empire (1526–1857) followed. British rule lasted 1858–1947, and India has been a republic since 1950.",
+    "de": "Die Indus-Kultur wird auf etwa 3300–1300 v. Chr. datiert (die Quelle nennt unterschiedliche Jahre). Auf dem Subkontinent folgten unter anderem das Maurya-Reich (etwa 320–185 v. Chr.), das Gupta-Reich (etwa 240–579 n. Chr.) und das Mogulreich (1526–1857). Die britische Herrschaft dauerte 1858–1947; seit 1950 ist Indien eine Republik.",
+    "es": "La civilización del Indo se data hacia 3300–1300 a. C. (la fuente da fechas distintas). En el subcontinente siguieron, entre otros, el Imperio maurya (hacia 320–185 a. C.), el Imperio gupta (hacia 240–579 d. C.) y el Imperio mogol (1526–1857). El dominio británico duró de 1858 a 1947, y la India es una república desde 1950.",
+    "fr": "La civilisation de la vallée de l’Indus est datée d’environ 3300–1300 av. J.-C. (la source donne des dates différentes). Sur le sous-continent se succédèrent notamment l’Empire maurya (vers 320–185 av. J.-C.), l’Empire gupta (vers 240–579) et l’Empire moghol (1526–1857). La domination britannique dura de 1858 à 1947, et l’Inde est une république depuis 1950.",
+    "sources": [
+     "wp-history-of-india"
+    ],
+    "review": "source-checked"
    },
    "view": {
     "center": [
@@ -290250,6 +290448,17 @@
     "es": "La lista de imperios sigue un punto de Minsk. Un hueco indica que el mapa no identifica allí un único imperio.",
     "fr": "La liste des empires suit un point à Minsk. Les lacunes indiquent les années où aucun empire ne peut y être identifié sans ambiguïté."
    },
+   "history": {
+    "sv": "Slaver bosatte sig här på 500–700-talen, och Polotsk var ledande makt på 800–1100-talen. Under 1200–1400-talen kom de västra furstendömena under Storhertigdömet Litauen, och 1569 bildades Polsk-litauiska samväldet. Landet hörde sedan till Ryssland, var sovjetrepublik och blev självständigt 1991.",
+    "en": "Slavs settled here from the 6th to 8th centuries, and Polotsk was a leading power between the 9th and 12th centuries. During the 13th–15th centuries the western principalities came under the Grand Duchy of Lithuania, and the Polish–Lithuanian Commonwealth formed in 1569. The land later belonged to Russia, was a Soviet republic and became independent in 1991.",
+    "de": "Slawen siedelten hier vom 6. bis 8. Jahrhundert, und Polozk war vom 9. bis 12. Jahrhundert eine führende Macht. Im 13. bis 15. Jahrhundert kamen die westlichen Fürstentümer unter das Großfürstentum Litauen, und 1569 entstand Polen-Litauen. Das Land gehörte später zu Russland, war Sowjetrepublik und ist seit 1991 unabhängig.",
+    "es": "Los eslavos se asentaron aquí entre los siglos VI y VIII, y Polotsk fue una potencia destacada entre los siglos IX y XII. Entre los siglos XIII y XV los principados occidentales pasaron al Gran Ducado de Lituania, y en 1569 se formó la República de las Dos Naciones. Después perteneció a Rusia, fue república soviética y es independiente desde 1991.",
+    "fr": "Des Slaves s’y installèrent entre le VIe et le VIIIe siècle, et Polotsk fut une puissance majeure du IXe au XIIe siècle. Du XIIIe au XVe siècle, les principautés occidentales passèrent au grand-duché de Lituanie, et la République des Deux Nations se forma en 1569. Le pays dépendit ensuite de la Russie, fut une république soviétique et est indépendant depuis 1991.",
+    "sources": [
+     "wp-history-of-belarus"
+    ],
+    "review": "source-checked"
+   },
    "view": {
     "center": [
      53.7,
@@ -307569,6 +307778,17 @@
     "de": "Die Karte folgt dem heutigen Kenia: den Ereignissen auf dem Globus innerhalb der heutigen Grenze in zeitlicher Reihenfolge. Die Karte hat noch keine Reichsperioden.",
     "es": "La ficha sigue Kenia actual: los acontecimientos del globo situados dentro de la frontera actual, en orden cronológico. La ficha aún no tiene períodos de imperios.",
     "fr": "La fiche suit le Kenya actuel : les événements du globe situés à l’intérieur de la frontière actuelle, dans l’ordre chronologique. La fiche n’a pas encore de périodes d’empires."
+   },
+   "history": {
+    "sv": "Människor har bott här mycket länge; fynd vid Olorgesailie är omkring 320 000 år gamla. Swahilikustens stadsstater växte fram mellan 1000 och 1500, Vasco da Gama besökte Mombasa 1498 och britterna gjorde landet till protektorat 1895. Kenya blev självständigt 12 december 1963 och republik 1964.",
+    "en": "People have lived here for a very long time; finds at Olorgesailie are about 320,000 years old. The Swahili coast city-states arose between 1000 and 1500, Vasco da Gama visited Mombasa in 1498, and the British made the area a protectorate in 1895. Kenya became independent on 12 December 1963 and a republic in 1964.",
+    "de": "Menschen leben hier seit sehr langer Zeit; Funde bei Olorgesailie sind etwa 320 000 Jahre alt. Die Stadtstaaten der Swahili-Küste entstanden zwischen 1000 und 1500, Vasco da Gama besuchte 1498 Mombasa, und die Briten machten das Gebiet 1895 zum Protektorat. Kenia wurde am 12. Dezember 1963 unabhängig und 1964 Republik.",
+    "es": "Hay presencia humana desde hace muchísimo tiempo; los hallazgos de Olorgesailie tienen unos 320 000 años. Las ciudades-Estado de la costa suajili surgieron entre 1000 y 1500, Vasco da Gama visitó Mombasa en 1498 y los británicos convirtieron la zona en protectorado en 1895. Kenia se independizó el 12 de diciembre de 1963 y fue república desde 1964.",
+    "fr": "Des humains vivent ici depuis très longtemps ; les vestiges d’Olorgesailie ont environ 320 000 ans. Les cités-États de la côte swahilie apparurent entre 1000 et 1500, Vasco de Gama visita Mombasa en 1498 et les Britanniques firent de la région un protectorat en 1895. Le Kenya devint indépendant le 12 décembre 1963 et une république en 1964.",
+    "sources": [
+     "wp-history-of-kenya"
+    ],
+    "review": "source-checked"
    },
    "view": {
     "center": [
