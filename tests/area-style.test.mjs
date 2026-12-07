@@ -1,7 +1,7 @@
 // Områden över datumlinjen (#1097, #1227): traceRing, hasSeam och strokeEdge i js/layers/area-style.js. Kör: node --test 'tests/*.test.mjs'
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { traceRing, tracePath, hasSeam, strokeEdge, covers, areaFirst, areaPattern } from '../js/layers/area-style.js';
+import { traceRing, tracePath, hasSeam, strokeEdge, covers, areaFirst, areaPattern, splitSmallParts, partAreaKm2, SMALL_PART_KM2 } from '../js/layers/area-style.js';
 
 const W = 2048, H = 1024;
 const X = lon => (lon + 180) / 360 * W, Y = lat => (90 - lat) / 180 * H;
@@ -154,4 +154,30 @@ test('areaPattern ritar ringar i rutor på minst 18 i grundmåttet och återanv�
     assert.ok(made[0].calls.some(c => c[0] === 'stroke') && !made[0].calls.some(c => c[0] === 'fill'), 'ringar (kant), inte fyllda prickar');
     assert.equal(p1.rep, 'repeat');
   } finally { delete globalThis.OffscreenCanvas; }
+});
+
+// Små delar som punkter (#2994, beslutet 2026-11-13 punkt 8): delar under cirka 1 000 km² blir punkter, resten yta.
+const box = (lon, lat, d) => [[[lon, lat], [lon + d, lat], [lon + d, lat + d], [lon, lat + d], [lon, lat]]];
+
+test('partAreaKm2: en grad vid ekvatorn är cirka 12 400 km², och hål räknas bort', () => {
+  assert.ok(Math.abs(partAreaKm2(box(0, 0, 1)) - 12392) < 200);
+  const withHole = [...box(0, 0, 1), [[0.25, 0.25], [0.25, 0.75], [0.75, 0.75], [0.75, 0.25], [0.25, 0.25]]];
+  assert.ok(Math.abs(partAreaKm2(withHole) - 12392 * 0.75) < 200);
+});
+
+test('splitSmallParts delar i yta och punkter vid tröskeln', () => {
+  assert.equal(SMALL_PART_KM2, 1000);
+  const geom = { type: 'MultiPolygon', coordinates: [box(10, 40, 0.4), box(20, 40, 1), box(30, 40, 0.1)] }; // cirka 1 500, 9 500 och 95 km²
+  const { rest, dots } = splitSmallParts(geom);
+  assert.equal(rest.coordinates.length, 2, 'delen på 1 500 km² och den på 9 500 km² är ytor');
+  assert.equal(dots.length, 1);
+  assert.deepEqual(dots[0].map(v => +v.toFixed(2)), [30.05, 40.05]);
+  assert.equal(splitSmallParts(geom), splitSmallParts(geom), 'sparas per geometri');
+});
+
+test('splitSmallParts: bara små delar ger ingen yta, bara stora inga punkter', () => {
+  assert.equal(splitSmallParts({ type: 'Polygon', coordinates: box(0, 0, 0.1) }).rest, null);
+  const big = splitSmallParts({ type: 'Polygon', coordinates: box(0, 0, 2) });
+  assert.equal(big.dots.length, 0);
+  assert.equal(big.rest.coordinates.length, 1);
 });
