@@ -54,3 +54,12 @@ Provinsernas yta efter snitten är 97 868 km² (Cliopatrias grova gränser, för
 - **Cliopatria-fynd att rapportera uppströms:** Rhenförbundets och Tyska förbundets polygoner är Preussens. Inget issue skapat hos Seshat.
 - **Kuriska sjön:** etiketten är redan rättad i v6.7.0 (`tools/ortnamn.py`, `NAME_OVERRIDES`): en "Curonian Lagoon", es "Laguna de Curlandia", fr "Lagune de Courlande", sv "Kuriska sjön", de "Kurisches Haff". Kontrollerad igen 2026-12-07 mot språklänkarna i en.wikipedia, Curonian Lagoon. "Kaliningrad" står kvar bara som stadens etikett.
 - **Habsburg–Frankrike (#2850, #1765):** ingen ändring här; Tyska förbunden delar ingen gräns med dem i datan.
+
+## Geografens granskning (2026-12-07) och vad som lämnas till DasKrokodil
+Stadsprovet (19 städer, koordinater ur Wikidata) visar att ingen stad i Östpreussen, Västpreussen eller Posen ligger i fel rike, och att inga remsor finns kvar i Masuren, Ermland eller Memelland. Berlin ligger i Preussen 1810 och 1813 och i förbundet 1815–1867.
+
+Fynd som **inte** åtgärdas här och som kräver beslut (designfrågor, ändrar vad förbunden föreställer):
+1. **Preussen 1814 saknas** (Berlin utan stat). Cliopatrias polygon 1814 är inte jämförd med en källa.
+2. **Tyska förbundet 1815–1867 är i praktiken Preussens kärnland** (Berlin, Breslau, Stettin, Köln ritas som förbundet, de östra provinserna som Preussen). Alternativ: ge Preussen hela gränsen och låt förbundet vara medlemmarnas union. Redovisat i faktarutan.
+3. **Medlemsstater som saknas som egna ytor 1815–1870:** Braunschweig, Anhalt, Lippe, Schwarzburg-Sondershausen, Sachsen-Weimar-Eisenach (och därmed Erfurt, som i Cliopatria hör till Sachsen-Weimar-Eisenach) och ett område vid 8,5° Ö 50,5° N 1866–1870. De finns i Cliopatria och kan läggas till som egna riken i en senare omgång.
+4. **Små överlapp och glipor av förenklingen:** 2 285 km² mellan Rhenförbundet och Preussen 1809–1813 och 625 km² (glipor 33–120 km²) mellan förbundet och Preussen 1815–1867, och en havsremsa på 357 km² i Preussen (Cliopatrias kust). Bestående befintliga överlapp: Hamburg i Brittiska imperiet 1820–1830 och Posen, Thorn och Gnesen i Ryska imperiet 1815–1820.
