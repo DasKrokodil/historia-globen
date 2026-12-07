@@ -7147,6 +7147,18 @@
     {"id": "wd-q70520", "title": "Wikidata: Great Chicago Fire (Q70520)", "url": "https://www.wikidata.org/wiki/Q70520", "license": "CC0", "checked": "2026-12-07"},
     {"id": "wd-q1184935", "title": "Wikidata: Lourdes apparitions (Q1184935)", "url": "https://www.wikidata.org/wiki/Q1184935", "license": "CC0", "checked": "2026-12-07"},
     {"id": "wd-q3646645", "title": "Wikidata: 1812 Caracas earthquake (Q3646645)", "url": "https://www.wikidata.org/wiki/Q3646645", "license": "CC0", "checked": "2026-12-07"},
-    {"id": "pmc-linseele-fayum-2014", "title": "Linseele m.fl. 2014, New archaeozoological data from the Fayum \"Neolithic\" with a critical assessment of the evidence for early stock keeping in Egypt – PLOS ONE (PMC4195595)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4195595/", "license": "CC BY 4.0", "checked": "2026-12-07"}
+    {"id": "pmc-linseele-fayum-2014", "title": "Linseele m.fl. 2014, New archaeozoological data from the Fayum \"Neolithic\" with a critical assessment of the evidence for early stock keeping in Egypt – PLOS ONE (PMC4195595)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4195595/", "license": "CC BY 4.0", "checked": "2026-12-07"},
+    {"id": "wd-aetolian-league", "title": "Aetolian League (Q245273) – Wikidata", "url": "https://www.wikidata.org/wiki/Q245273", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-achaean-league", "title": "Achaean League (Q244796) – Wikidata", "url": "https://www.wikidata.org/wiki/Q244796", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-malla", "title": "Malla (Q1376303) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1376303", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-vajji", "title": "Vajji (Q605199) – Wikidata", "url": "https://www.wikidata.org/wiki/Q605199", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wp-aetolian-league", "title": "Aetolian League – Wikipedia (engelska)", "url": "https://en.wikipedia.org/wiki/Aetolian_League", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
+    {"id": "wp-achaean-league", "title": "Achaean League – Wikipedia (engelska)", "url": "https://en.wikipedia.org/wiki/Achaean_League", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
+    {"id": "wp-vajjika-league", "title": "Vajjika League – Wikipedia (engelska)", "url": "https://en.wikipedia.org/wiki/Vajjika_League", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
+    {"id": "wp-mahajanapadas", "title": "Mahajanapadas, avsnittet Malla – Wikipedia (engelska)", "url": "https://en.wikipedia.org/wiki/Mahajanapadas", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
+    {"id": "wd-peloponnesian-league", "title": "Peloponnesian League (Q208742) – Wikidata", "url": "https://www.wikidata.org/wiki/Q208742", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-second-athenian-league", "title": "Second Athenian League (Q2338980) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2338980", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wp-peloponnesian-league", "title": "Peloponnesian League – Wikipedia (engelska)", "url": "https://en.wikipedia.org/wiki/Peloponnesian_League", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
+    {"id": "wp-second-athenian-league", "title": "Second Athenian League – Wikipedia (engelska)", "url": "https://en.wikipedia.org/wiki/Second_Athenian_League", "license": "CC BY-SA 4.0", "checked": "2026-12-07"}
   ]
 }

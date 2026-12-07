@@ -51722,6 +51722,282 @@
    "areaKind": "city-states"
   },
   {
+   "id": "aitoliska-forbundet",
+   "name": {
+    "sv": "Aitoliska förbundet",
+    "en": "Aetolian League",
+    "de": "Aitolischer Bund",
+    "es": "Liga Etolia",
+    "fr": "Ligue étolienne"
+   },
+   "color": "#7a9ab0",
+   "from": -283,
+   "to": -188,
+   "file": "data/empires/aitoliska-forbundet.json",
+   "polities": [
+    {
+     "id": "aitoliska-forbundet",
+     "name": {
+      "sv": "Aitoliska förbundet",
+      "en": "Aetolian League",
+      "de": "Aitolischer Bund",
+      "es": "Liga Etolia",
+      "fr": "Ligue étolienne"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är forskarnas modellerade utbredning, inte en känd statsgräns. Wikidata anger typen koinon, ett grekiskt förbund, och Wikipedia beskriver förbundet som ett förbund av stamsamhällen och städer. Kartan visar det som stadsstäder 284–189 f.Kr., alltså knappt hundra år, med en yta som växer från cirka 7 500 till cirka 11 800 km². Källorna skiljer sig: Wikipedia anger 300-talet f.Kr. till 100-talet f.Kr. och att förbundet blev en romersk lydstat efter aitoliska kriget 192–188 f.Kr., Wikidata anger bara starten, cirka 400 f.Kr., och Cliopatria börjar mer än ett sekel senare. Cliopatria klipper bort Antigoniderna och Grekiska stadsstater ur ytan, men deras förenklade gränser på kartan är grova, så upp till 12 procent av ytan (277–273 f.Kr.) ligger ändå inom Antigoniderna och upp till 10 procent (202–189 f.Kr.) inom Grekiska stadsstater.",
+     "en": "The border is the researchers’ modelled extent, not a known state border. Wikidata gives the type koinon, a Greek league, and Wikipedia describes the league as a confederation of tribal communities and cities. The map shows it as city-states for 284–189 BC, that is for just under a hundred years, with an area growing from about 7,500 to about 11,800 km². The sources differ: Wikipedia gives the 4th to the 2nd century BC and says that the league became a Roman client state after the Aetolian War of 192–188 BC, Wikidata gives only the start, about 400 BC, and Cliopatria begins more than a century later. Cliopatria cuts the Antigonid dynasty and the Greek city-states out of the area, but their simplified borders on the map are coarse, so up to 12 per cent of the area (277–273 BC) still lies within the Antigonid dynasty and up to 10 per cent (202–189 BC) within the Greek city-states.",
+     "de": "Die Grenze ist die von der Forschung modellierte Ausdehnung, keine bekannte Staatsgrenze. Wikidata nennt den Typ Koinon, einen griechischen Bund, und Wikipedia beschreibt den Bund als Zusammenschluss von Stammesgemeinschaften und Städten. Die Karte zeigt ihn als Stadtstaaten von 284 bis 189 v. Chr., also knapp hundert Jahre lang, mit einer Fläche, die von etwa 7.500 auf etwa 11.800 km² wächst. Die Quellen weichen ab: Wikipedia nennt das 4. bis 2. Jahrhundert v. Chr. und sagt, der Bund sei nach dem Ätolischen Krieg 192–188 v. Chr. ein römischer Klientelstaat geworden; Wikidata nennt nur den Beginn, etwa 400 v. Chr., und Cliopatria beginnt mehr als ein Jahrhundert später. Cliopatria schneidet die Antigoniden und die Griechischen Stadtstaaten aus der Fläche heraus, aber deren vereinfachte Grenzen auf der Karte sind grob, sodass bis zu 12 Prozent der Fläche (277–273 v. Chr.) dennoch innerhalb der Antigoniden und bis zu 10 Prozent (202–189 v. Chr.) innerhalb der Griechischen Stadtstaaten liegen.",
+     "es": "La frontera es la extensión modelada por los investigadores, no una frontera estatal conocida. Wikidata indica el tipo coinón, una liga griega, y Wikipedia describe la liga como una confederación de comunidades tribales y ciudades. El mapa la muestra como ciudades-estado de 284 a 189 a. C., es decir, durante algo menos de cien años, con una superficie que crece de unos 7500 a unos 11 800 km². Las fuentes difieren: Wikipedia indica del siglo IV al siglo II a. C. y que la liga pasó a ser un Estado cliente de Roma tras la guerra etolia de 192–188 a. C.; Wikidata indica solo el inicio, hacia 400 a. C., y Cliopatria empieza más de un siglo después. Cliopatria recorta la dinastía antigónida y las ciudades-estado griegas de la superficie, pero sus fronteras simplificadas en el mapa son toscas, de modo que hasta el 12 % de la superficie (277–273 a. C.) queda aun así dentro de la dinastía antigónida y hasta el 10 % (202–189 a. C.) dentro de las ciudades-estado griegas.",
+     "fr": "La frontière est l’étendue modélisée par les chercheurs, non une frontière d’État connue. Wikidata indique le type koinon, une ligue grecque, et Wikipédia décrit la ligue comme une confédération de communautés tribales et de villes. La carte la montre comme des cités-États de 284 à 189 av. J.-C., soit pendant un peu moins de cent ans, avec une surface qui passe d’environ 7 500 à environ 11 800 km². Les sources diffèrent : Wikipédia indique du IVe au IIe siècle av. J.-C. et précise que la ligue est devenue un État client de Rome après la guerre d’Étolie de 192–188 av. J.-C. ; Wikidata n’indique que le début, vers 400 av. J.-C., et Cliopatria commence plus d’un siècle plus tard. Cliopatria découpe les Antigonides et les cités-États grecques hors de la surface, mais leurs frontières simplifiées sur la carte sont grossières, si bien que jusqu’à 12 % de la surface (277–273 av. J.-C.) se trouvent tout de même dans les Antigonides et jusqu’à 10 % (202–189 av. J.-C.) dans les cités-États grecques."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-aetolian-league",
+     "wp-aetolian-league"
+    ],
+    "review": "source-checked"
+   },
+   "areaKind": "city-states"
+  },
+  {
+   "id": "achaiska-forbundet",
+   "name": {
+    "sv": "Achaiska förbundet",
+    "en": "Achaean League",
+    "de": "Achaiischer Bund",
+    "es": "Liga Aquea",
+    "fr": "Ligue achéenne"
+   },
+   "color": "#8a9a7a",
+   "from": -278,
+   "to": -144,
+   "file": "data/empires/achaiska-forbundet.json",
+   "polities": [
+    {
+     "id": "achaiska-forbundet",
+     "name": {
+      "sv": "Achaiska förbundet",
+      "en": "Achaean League",
+      "de": "Achaiischer Bund",
+      "es": "Liga Aquea",
+      "fr": "Ligue achéenne"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är forskarnas modellerade utbredning, inte en känd statsgräns. Wikidata anger typen koinon, ett grekiskt förbund, och Wikipedia beskriver förbundet som ett förbund av grekiska stadsstater. Kartan visar det som stadsstäder 279–145 f.Kr., alltså drygt 130 år, med en yta som växer från cirka 2 600 km² till cirka 11 800 km² från 225 f.Kr. Källorna skiljer sig med ett år: Cliopatria har 279–145 f.Kr., Wikipedia och Wikidata 280–146 f.Kr., då Romarriket erövrade förbundet i achaiska kriget. Cliopatria klipper bort Antigoniderna och Grekiska stadsstater ur ytan, men Antigonidernas förenklade gräns på kartan är grov, så 279–231 f.Kr. ligger mellan 8 och 35 procent av ytan ändå inom Antigoniderna. Därefter ligger högst 1 procent inom någon annan grupp.",
+     "en": "The border is the researchers’ modelled extent, not a known state border. Wikidata gives the type koinon, a Greek league, and Wikipedia describes the league as a confederation of Greek city-states. The map shows it as city-states for 279–145 BC, that is for just over 130 years, with an area growing from about 2,600 km² to about 11,800 km² from 225 BC. The sources differ by one year: Cliopatria has 279–145 BC, Wikipedia and Wikidata 280–146 BC, when the Roman Republic conquered the league in the Achaean War. Cliopatria cuts the Antigonid dynasty and the Greek city-states out of the area, but the simplified Antigonid border on the map is coarse, so in 279–231 BC between 8 and 35 per cent of the area still lies within the Antigonid dynasty. After that at most 1 per cent lies within any other group.",
+     "de": "Die Grenze ist die von der Forschung modellierte Ausdehnung, keine bekannte Staatsgrenze. Wikidata nennt den Typ Koinon, einen griechischen Bund, und Wikipedia beschreibt den Bund als Zusammenschluss griechischer Stadtstaaten. Die Karte zeigt ihn als Stadtstaaten von 279 bis 145 v. Chr., also gut 130 Jahre lang, mit einer Fläche, die von etwa 2.600 km² auf etwa 11.800 km² ab 225 v. Chr. wächst. Die Quellen weichen um ein Jahr ab: Cliopatria hat 279–145 v. Chr., Wikipedia und Wikidata 280–146 v. Chr., als die Römische Republik den Bund im Achäischen Krieg eroberte. Cliopatria schneidet die Antigoniden und die Griechischen Stadtstaaten aus der Fläche heraus, aber die vereinfachte Grenze der Antigoniden auf der Karte ist grob, sodass 279–231 v. Chr. zwischen 8 und 35 Prozent der Fläche dennoch innerhalb der Antigoniden liegen. Danach liegen höchstens 1 Prozent innerhalb einer anderen Gruppe.",
+     "es": "La frontera es la extensión modelada por los investigadores, no una frontera estatal conocida. Wikidata indica el tipo coinón, una liga griega, y Wikipedia describe la liga como una confederación de ciudades-estado griegas. El mapa la muestra como ciudades-estado de 279 a 145 a. C., es decir, durante algo más de 130 años, con una superficie que crece de unos 2600 km² a unos 11 800 km² desde 225 a. C. Las fuentes difieren en un año: Cliopatria tiene 279–145 a. C., Wikipedia y Wikidata 280–146 a. C., cuando la República romana conquistó la liga en la guerra aquea. Cliopatria recorta la dinastía antigónida y las ciudades-estado griegas de la superficie, pero la frontera simplificada de la dinastía antigónida en el mapa es tosca, de modo que en 279–231 a. C. entre el 8 y el 35 % de la superficie queda aun así dentro de la dinastía antigónida. Después, como máximo el 1 % queda dentro de otro grupo.",
+     "fr": "La frontière est l’étendue modélisée par les chercheurs, non une frontière d’État connue. Wikidata indique le type koinon, une ligue grecque, et Wikipédia décrit la ligue comme une confédération de cités-États grecques. La carte la montre comme des cités-États de 279 à 145 av. J.-C., soit pendant un peu plus de 130 ans, avec une surface qui passe d’environ 2 600 km² à environ 11 800 km² à partir de 225 av. J.-C. Les sources diffèrent d’un an : Cliopatria indique 279–145 av. J.-C., Wikipédia et Wikidata 280–146 av. J.-C., date à laquelle la République romaine a conquis la ligue lors de la guerre achéenne. Cliopatria découpe les Antigonides et les cités-États grecques hors de la surface, mais la frontière simplifiée des Antigonides sur la carte est grossière, si bien qu’en 279–231 av. J.-C. entre 8 et 35 % de la surface se trouvent tout de même dans les Antigonides. Ensuite, au plus 1 % se trouve dans un autre groupe."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-achaean-league",
+     "wp-achaean-league"
+    ],
+    "review": "source-checked"
+   },
+   "areaKind": "city-states"
+  },
+  {
+   "id": "peloponnesiska-forbundet",
+   "name": {
+    "sv": "Peloponnesiska förbundet",
+    "en": "Peloponnesian League",
+    "de": "Peloponnesischer Bund",
+    "es": "Liga del Peloponeso",
+    "fr": "Ligue du Péloponnèse"
+   },
+   "color": "#9a8a6a",
+   "from": -549,
+   "to": -337,
+   "file": "data/empires/peloponnesiska-forbundet.json",
+   "polities": [
+    {
+     "id": "peloponnesiska-forbundet",
+     "name": {
+      "sv": "Peloponnesiska förbundet",
+      "en": "Peloponnesian League",
+      "de": "Peloponnesischer Bund",
+      "es": "Liga del Peloponeso",
+      "fr": "Ligue du Péloponnèse"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är forskarnas modellerade utbredning, inte en känd statsgräns. Wikidata anger typen koinon, ett grekiskt förbund, och Wikipedia beskriver förbundet som en allians av grekiska stadsstater under Spartas ledning, med centrum på Peloponnesos. Namnet är ett modernt namn, och Wikipedia påpekar att det inte riktigt var ett förbund och att några medlemmar låg utanför Peloponnesos. Kartan visar det som stadsstäder 550–338 f.Kr., alltså drygt 200 år, med en yta mellan cirka 9 000 och 22 500 km². Källorna skiljer sig om slutet: Wikipedia och Wikidata anger 550–366 f.Kr., medan Cliopatria slutar 338 f.Kr., 28 år senare. Cliopatria klipper bort Grekiska stadsstater ur ytan, men deras förenklade gräns på kartan är grov, så upp till 17 procent av ytan (350–338 f.Kr.) ligger ändå inom Grekiska stadsstater.",
+     "en": "The border is the researchers’ modelled extent, not a known state border. Wikidata gives the type koinon, a Greek league, and Wikipedia describes the league as an alliance of Greek city-states led by Sparta and centred on the Peloponnese. The name is a modern one, and Wikipedia points out that it was not really a league and that some members lay outside the Peloponnese. The map shows it as city-states for 550–338 BC, that is for just over 200 years, with an area between about 9,000 and 22,500 km². The sources differ on the end: Wikipedia and Wikidata give 550–366 BC, whereas Cliopatria ends in 338 BC, 28 years later. Cliopatria cuts the Greek city-states out of the area, but their simplified border on the map is coarse, so up to 17 per cent of the area (350–338 BC) still lies within the Greek city-states.",
+     "de": "Die Grenze ist die von der Forschung modellierte Ausdehnung, keine bekannte Staatsgrenze. Wikidata nennt den Typ Koinon, einen griechischen Bund, und Wikipedia beschreibt den Bund als Allianz griechischer Stadtstaaten unter der Führung Spartas mit dem Schwerpunkt auf der Peloponnes. Der Name ist ein moderner Name, und Wikipedia weist darauf hin, dass es nicht wirklich ein Bund war und dass einige Mitglieder außerhalb der Peloponnes lagen. Die Karte zeigt ihn als Stadtstaaten von 550 bis 338 v. Chr., also gut 200 Jahre lang, mit einer Fläche zwischen etwa 9.000 und 22.500 km². Die Quellen weichen beim Ende ab: Wikipedia und Wikidata nennen 550–366 v. Chr., Cliopatria endet dagegen 338 v. Chr., 28 Jahre später. Cliopatria schneidet die Griechischen Stadtstaaten aus der Fläche heraus, aber deren vereinfachte Grenze auf der Karte ist grob, sodass bis zu 17 Prozent der Fläche (350–338 v. Chr.) dennoch innerhalb der Griechischen Stadtstaaten liegen.",
+     "es": "La frontera es la extensión modelada por los investigadores, no una frontera estatal conocida. Wikidata indica el tipo coinón, una liga griega, y Wikipedia describe la liga como una alianza de ciudades-estado griegas dirigida por Esparta y centrada en el Peloponeso. El nombre es moderno, y Wikipedia señala que en realidad no era una liga y que algunos miembros estaban fuera del Peloponeso. El mapa la muestra como ciudades-estado de 550 a 338 a. C., es decir, durante algo más de 200 años, con una superficie de entre unos 9000 y unos 22 500 km². Las fuentes difieren en el final: Wikipedia y Wikidata indican 550–366 a. C., mientras que Cliopatria termina en 338 a. C., 28 años después. Cliopatria recorta las ciudades-estado griegas de la superficie, pero su frontera simplificada en el mapa es tosca, de modo que hasta el 17 % de la superficie (350–338 a. C.) queda aun así dentro de las ciudades-estado griegas.",
+     "fr": "La frontière est l’étendue modélisée par les chercheurs, non une frontière d’État connue. Wikidata indique le type koinon, une ligue grecque, et Wikipédia décrit la ligue comme une alliance de cités-États grecques dirigée par Sparte et centrée sur le Péloponnèse. Le nom est moderne, et Wikipédia fait remarquer que ce n’était pas vraiment une ligue et que certains membres se trouvaient hors du Péloponnèse. La carte la montre comme des cités-États de 550 à 338 av. J.-C., soit pendant un peu plus de 200 ans, avec une surface comprise entre environ 9 000 et environ 22 500 km². Les sources diffèrent sur la fin : Wikipédia et Wikidata indiquent 550–366 av. J.-C., alors que Cliopatria s’arrête en 338 av. J.-C., 28 ans plus tard. Cliopatria découpe les cités-États grecques hors de la surface, mais leur frontière simplifiée sur la carte est grossière, si bien que jusqu’à 17 % de la surface (350–338 av. J.-C.) se trouvent tout de même dans les cités-États grecques."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-peloponnesian-league",
+     "wp-peloponnesian-league"
+    ],
+    "review": "source-checked"
+   },
+   "areaKind": "city-states"
+  },
+  {
+   "id": "andra-atenska-forbundet",
+   "name": {
+    "sv": "Andra atenska förbundet",
+    "en": "Second Athenian League",
+    "de": "Zweiter Athenischer Bund",
+    "es": "Segunda Liga ateniense",
+    "fr": "Seconde confédération athénienne"
+   },
+   "color": "#6a9a9a",
+   "from": -365,
+   "to": -337,
+   "file": "data/empires/andra-atenska-forbundet.json",
+   "polities": [
+    {
+     "id": "andra-atenska-forbundet",
+     "name": {
+      "sv": "Andra atenska förbundet",
+      "en": "Second Athenian League",
+      "de": "Zweiter Athenischer Bund",
+      "es": "Segunda Liga ateniense",
+      "fr": "Seconde confédération athénienne"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är forskarnas modellerade utbredning, inte en känd statsgräns. Wikidata anger typen koinon, ett grekiskt förbund, och Wikipedia beskriver förbundet som ett sjöförbund av grekiska stadsstater i Egeiska havet under Atens ledning, med över 60 medlemmar. Kartan visar det som stadsstäder 366–338 f.Kr., alltså knappt 30 år, med en yta mellan cirka 11 600 och 35 000 km². Källorna skiljer sig: Wikipedia anger 378–355 f.Kr. och Wikidata 377–355 f.Kr., medan Cliopatria börjar 12 år senare och slutar 17 år senare. Cliopatria klipper bort Grekiska stadsstater ur ytan, men upp till 6 procent av ytan (366–351 f.Kr.) ligger ändå inom Odrysiska riket.",
+     "en": "The border is the researchers’ modelled extent, not a known state border. Wikidata gives the type koinon, a Greek league, and Wikipedia describes the league as a maritime confederation of Greek city-states in the Aegean under the leadership of Athens, with more than 60 members. The map shows it as city-states for 366–338 BC, that is for just under 30 years, with an area between about 11,600 and 35,000 km². The sources differ: Wikipedia gives 378–355 BC and Wikidata 377–355 BC, whereas Cliopatria begins 12 years later and ends 17 years later. Cliopatria cuts the Greek city-states out of the area, but up to 6 per cent of the area (366–351 BC) still lies within the Odrysian Kingdom.",
+     "de": "Die Grenze ist die von der Forschung modellierte Ausdehnung, keine bekannte Staatsgrenze. Wikidata nennt den Typ Koinon, einen griechischen Bund, und Wikipedia beschreibt den Bund als Seebund griechischer Stadtstaaten in der Ägäis unter der Führung Athens mit mehr als 60 Mitgliedern. Die Karte zeigt ihn als Stadtstaaten von 366 bis 338 v. Chr., also knapp 30 Jahre lang, mit einer Fläche zwischen etwa 11.600 und 35.000 km². Die Quellen weichen ab: Wikipedia nennt 378–355 v. Chr. und Wikidata 377–355 v. Chr., während Cliopatria 12 Jahre später beginnt und 17 Jahre später endet. Cliopatria schneidet die Griechischen Stadtstaaten aus der Fläche heraus, aber bis zu 6 Prozent der Fläche (366–351 v. Chr.) liegen dennoch innerhalb des Odrysenreichs.",
+     "es": "La frontera es la extensión modelada por los investigadores, no una frontera estatal conocida. Wikidata indica el tipo coinón, una liga griega, y Wikipedia describe la liga como una confederación marítima de ciudades-estado griegas en el Egeo bajo el liderazgo de Atenas, con más de 60 miembros. El mapa la muestra como ciudades-estado de 366 a 338 a. C., es decir, durante casi 30 años, con una superficie de entre unos 11 600 y unos 35 000 km². Las fuentes difieren: Wikipedia indica 378–355 a. C. y Wikidata 377–355 a. C., mientras que Cliopatria empieza 12 años después y termina 17 años después. Cliopatria recorta las ciudades-estado griegas de la superficie, pero hasta el 6 % de la superficie (366–351 a. C.) queda aun así dentro del Reino de los odrisios.",
+     "fr": "La frontière est l’étendue modélisée par les chercheurs, non une frontière d’État connue. Wikidata indique le type koinon, une ligue grecque, et Wikipédia décrit la ligue comme une confédération maritime de cités-États grecques en mer Égée sous la direction d’Athènes, comptant plus de 60 membres. La carte la montre comme des cités-États de 366 à 338 av. J.-C., soit pendant près de 30 ans, avec une surface comprise entre environ 11 600 et environ 35 000 km². Les sources diffèrent : Wikipédia indique 378–355 av. J.-C. et Wikidata 377–355 av. J.-C., alors que Cliopatria commence 12 ans plus tard et s’arrête 17 ans plus tard. Cliopatria découpe les cités-États grecques hors de la surface, mais jusqu’à 6 % de la surface (366–351 av. J.-C.) se trouvent tout de même dans le royaume des Odryses."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-second-athenian-league",
+     "wp-second-athenian-league"
+    ],
+    "review": "source-checked"
+   },
+   "areaKind": "city-states"
+  },
+  {
+   "id": "malla",
+   "name": {
+    "sv": "Malla",
+    "en": "Malla",
+    "de": "Malla",
+    "es": "Malla",
+    "fr": "Malla"
+   },
+   "color": "#b08a6a",
+   "from": -599,
+   "to": -450,
+   "file": "data/empires/malla.json",
+   "polities": [
+    {
+     "id": "malla",
+     "name": {
+      "sv": "Malla",
+      "en": "Malla",
+      "de": "Malla",
+      "es": "Malla",
+      "fr": "Malla"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är forskarnas modellerade utbredning, inte en känd statsgräns. Wikidata anger typerna historiskt land och mahajanapada, och Wikipedia beskriver mallerna som ett folk som styrdes som en republik (gaṇasaṅgha) av nio förbundna klaner och som är känt främst ur buddhistiska och jainistiska skrifter. Det är alltså inte en stadsstat i vanlig mening; posten visas med samma ritsätt som stadsstater och förbund. Kartan visar Malla 600–451 f.Kr., alltså knappt 150 år, med en yta på cirka 5 500 km². Källorna skiljer sig om slutåret: Cliopatria har 451 f.Kr., Wikidata cirka 300 f.Kr. Wikipedia säger att Malla införlivades med Magadha kort efter Buddhas död, men uppgiften saknar belägg i Wikipedia. Ytan ligger inte inom någon annan grupp på kartan.",
+     "en": "The border is the researchers’ modelled extent, not a known state border. Wikidata gives the types historical country and Mahajanapada, and Wikipedia describes the Mallas as a people governed as a republic (gaṇasaṅgha) of nine confederated clans, known mainly from Buddhist and Jain texts. It is therefore not a city-state in the ordinary sense; the entry is drawn in the same way as city-states and leagues. The map shows Malla for 600–451 BC, that is for just under 150 years, with an area of about 5,500 km². The sources differ on the end year: Cliopatria has 451 BC, Wikidata about 300 BC. Wikipedia says that Malla was annexed to Magadha not long after the Buddha’s death, but the statement has no citation in Wikipedia. The area does not lie within any other group on the map.",
+     "de": "Die Grenze ist die von der Forschung modellierte Ausdehnung, keine bekannte Staatsgrenze. Wikidata nennt die Typen historisches Land und Mahajanapada, und Wikipedia beschreibt die Mallas als ein Volk, das als Republik (gaṇasaṅgha) aus neun verbündeten Clans regiert wurde und vor allem aus buddhistischen und jainistischen Schriften bekannt ist. Es ist also kein Stadtstaat im gewöhnlichen Sinn; der Eintrag wird auf dieselbe Weise gezeichnet wie Stadtstaaten und Bünde. Die Karte zeigt Malla von 600 bis 451 v. Chr., also knapp 150 Jahre lang, mit einer Fläche von etwa 5.500 km². Die Quellen weichen beim Endjahr ab: Cliopatria hat 451 v. Chr., Wikidata etwa 300 v. Chr. Wikipedia sagt, Malla sei kurz nach dem Tod des Buddha in Magadha eingegliedert worden, doch diese Angabe ist in Wikipedia nicht belegt. Die Fläche liegt auf der Karte in keiner anderen Gruppe.",
+     "es": "La frontera es la extensión modelada por los investigadores, no una frontera estatal conocida. Wikidata indica los tipos país histórico y mahajanapada, y Wikipedia describe a los mallas como un pueblo gobernado como una república (gaṇasaṅgha) de nueve clanes confederados, conocido sobre todo por textos budistas y jainistas. Por tanto, no es una ciudad-estado en sentido estricto; el elemento se dibuja del mismo modo que las ciudades-estado y las ligas. El mapa muestra Malla de 600 a 451 a. C., es decir, durante casi 150 años, con una superficie de unos 5500 km². Las fuentes difieren en el año final: Cliopatria tiene 451 a. C., Wikidata hacia 300 a. C. Wikipedia dice que Malla fue anexionada a Magadha poco después de la muerte de Buda, pero la afirmación no tiene cita en Wikipedia. La superficie no queda dentro de ningún otro grupo en el mapa.",
+     "fr": "La frontière est l’étendue modélisée par les chercheurs, non une frontière d’État connue. Wikidata indique les types pays historique et mahajanapada, et Wikipédia décrit les Malla comme un peuple gouverné comme une république (gaṇasaṅgha) de neuf clans confédérés, connu surtout par des textes bouddhiques et jaïns. Ce n’est donc pas une cité-État au sens strict ; l’élément est dessiné de la même manière que les cités-États et les ligues. La carte montre les Malla de 600 à 451 av. J.-C., soit pendant près de 150 ans, avec une surface d’environ 5 500 km². Les sources diffèrent sur l’année de fin : Cliopatria indique 451 av. J.-C., Wikidata vers 300 av. J.-C. Wikipédia dit que les Malla ont été annexés au Magadha peu après la mort du Bouddha, mais cette affirmation n’est pas sourcée dans Wikipédia. La surface ne se trouve dans aucun autre groupe sur la carte."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-malla",
+     "wp-mahajanapadas"
+    ],
+    "review": "source-checked"
+   },
+   "areaKind": "city-states"
+  },
+  {
+   "id": "vajji",
+   "name": {
+    "sv": "Vajji",
+    "en": "Vajji",
+    "de": "Vajji",
+    "es": "Vajji",
+    "fr": "Vajji"
+   },
+   "color": "#a07a8a",
+   "from": -599,
+   "to": -480,
+   "file": "data/empires/vajji.json",
+   "polities": [
+    {
+     "id": "vajji",
+     "name": {
+      "sv": "Vajji",
+      "en": "Vajji",
+      "de": "Vajji",
+      "es": "Vajji",
+      "fr": "Vajji"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är forskarnas modellerade utbredning, inte en känd statsgräns. Wikidata anger typerna historiskt land och mahajanapada, och Wikipedia beskriver Vajjika-förbundet som ett republikanskt förbund av stammar, med licchavi, videha och naya bland medlemmarna och Vesali som huvudstad. Det är alltså inte en stadsstat i vanlig mening; posten visas med samma ritsätt som stadsstater och förbund. Kartan visar Vajji 600–481 f.Kr., alltså knappt 120 år, med en yta på cirka 5 200 km². Källorna skiljer sig om tiden: Cliopatria har 600–481 f.Kr., Wikipedia 500-talet f.Kr. till cirka 468 f.Kr., då Magadha hade erövrat förbundet (484–468 f.Kr.), och Wikidata 700–400 f.Kr. Ytan ligger inte inom någon annan grupp på kartan.",
+     "en": "The border is the researchers’ modelled extent, not a known state border. Wikidata gives the types historical country and Mahajanapada, and Wikipedia describes the Vajjika League as a republican confederacy of tribes, with the Licchavi, Videha and Naya among its members and Vesali as its capital. It is therefore not a city-state in the ordinary sense; the entry is drawn in the same way as city-states and leagues. The map shows Vajji for 600–481 BC, that is for just under 120 years, with an area of about 5,200 km². The sources differ on the period: Cliopatria has 600–481 BC, Wikipedia the 6th century BC to about 468 BC, when Magadha had conquered the league (484–468 BC), and Wikidata 700–400 BC. The area does not lie within any other group on the map.",
+     "de": "Die Grenze ist die von der Forschung modellierte Ausdehnung, keine bekannte Staatsgrenze. Wikidata nennt die Typen historisches Land und Mahajanapada, und Wikipedia beschreibt den Vajjika-Bund als republikanischen Stammesbund, zu dessen Mitgliedern Licchavi, Videha und Naya gehörten und dessen Hauptstadt Vesali war. Es ist also kein Stadtstaat im gewöhnlichen Sinn; der Eintrag wird auf dieselbe Weise gezeichnet wie Stadtstaaten und Bünde. Die Karte zeigt Vajji von 600 bis 481 v. Chr., also knapp 120 Jahre lang, mit einer Fläche von etwa 5.200 km². Die Quellen weichen bei der Zeit ab: Cliopatria hat 600–481 v. Chr., Wikipedia das 6. Jahrhundert v. Chr. bis etwa 468 v. Chr., als Magadha den Bund erobert hatte (484–468 v. Chr.), und Wikidata 700–400 v. Chr. Die Fläche liegt auf der Karte in keiner anderen Gruppe.",
+     "es": "La frontera es la extensión modelada por los investigadores, no una frontera estatal conocida. Wikidata indica los tipos país histórico y mahajanapada, y Wikipedia describe la Liga Vajjika como una confederación republicana de tribus, con los licchavi, los videha y los naya entre sus miembros y Vesali como capital. Por tanto, no es una ciudad-estado en sentido estricto; el elemento se dibuja del mismo modo que las ciudades-estado y las ligas. El mapa muestra Vajji de 600 a 481 a. C., es decir, durante casi 120 años, con una superficie de unos 5200 km². Las fuentes difieren en el período: Cliopatria tiene 600–481 a. C., Wikipedia del siglo VI a. C. hasta hacia 468 a. C., cuando Magadha había conquistado la liga (484–468 a. C.), y Wikidata 700–400 a. C. La superficie no queda dentro de ningún otro grupo en el mapa.",
+     "fr": "La frontière est l’étendue modélisée par les chercheurs, non une frontière d’État connue. Wikidata indique les types pays historique et mahajanapada, et Wikipédia décrit la ligue Vajjika comme une confédération républicaine de tribus, comptant parmi ses membres les Licchavi, les Videha et les Naya, avec Vesali pour capitale. Ce n’est donc pas une cité-État au sens strict ; l’élément est dessiné de la même manière que les cités-États et les ligues. La carte montre le Vajji de 600 à 481 av. J.-C., soit pendant près de 120 ans, avec une surface d’environ 5 200 km². Les sources diffèrent sur la période : Cliopatria indique 600–481 av. J.-C., Wikipédia du VIe siècle av. J.-C. jusque vers 468 av. J.-C., lorsque le Magadha avait conquis la ligue (484–468 av. J.-C.), et Wikidata 700–400 av. J.-C. La surface ne se trouve dans aucun autre groupe sur la carte."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-vajji",
+     "wp-vajjika-league"
+    ],
+    "review": "source-checked"
+   },
+   "areaKind": "city-states"
+  },
+  {
    "id": "lachmiderna",
    "name": {
     "sv": "Lachmiderna",
