@@ -536,7 +536,7 @@ GROUPS = {
     'sultanatet-kilwa': ('Sultanatet Kilwa', 'Kilwa Sultanate', [], {'color': '#2f9aa8'}),
     'kungariket-benin': ('Kungariket Benin', 'Kingdom of Benin', [], {'color': '#d0603a'}),
     'jolof': ('Jolof', 'Jolof Empire', [], {'color': '#8a4aa8'}),
-    'dahomey': ('Dahomey', 'Dahomey', [], {'color': '#6a8f2e'}),
+    'dahomey': ('Dahomey', 'Dahomey', [], {'color': '#3a5fc0'}),
     'kungariket-kaffa': ('Kungariket Kaffa', 'Kingdom of Kaffa', [], {'color': '#b04a7a'}),
     # R7 (#407): stater i Amerika som krigen och resorna behöver (inbördeskriget, Paraguaykriget, mexikanska revolutionen)
     'usa': ('USA', 'United States', [
