@@ -15,19 +15,21 @@ export const nominal = y => (y < 0 && (1 - y) % 100 !== 0 ? y + 1 : y);
 
 const seamsOf = segments => segments.slice(0, -1).map((s, i) => ({ at: s.b, year: nominal(s.to), before: s, after: segments[i + 1] }));
 
-// De sex delarna är en skala, inte epoker: de heter bara sina årtal (#979). Epoknamnen, med källa och förenklingstext, finns bara i
+// De åtta delarna är en skala, inte epoker: de heter bara sina årtal (#979). Epoknamnen, med källa och förenklingstext, finns bara i
 // data/perioder.json. Det första reglaget delas vid 10 000 f.Kr. på hälften var (istid med glesa fynd, sedan holocen), och det
-// historiska reglaget behåller de fyra delarnas inbördes andelar från förut (13/54 × 3 och 15/54: modern tid 1800– fick
-// 25 % av det gamla reglaget och får nu 27,8 % av ett reglage som är lika brett, alltså fler pixlar per år, #49).
+// historiska reglaget har sex delar (åtta med det första) vars bredd följer hur många händelser som finns i dem (cirka 70 % efter antalet händelser och 30 %
+// efter antalet år, samma blandning som följläget, #3024), så att 1800-talet och framåt inte trängs ihop längst till höger (#3031).
 const prehistorySegments = [
   { from: MIN_YEAR, to: -10000, a: 0, b: 0.5 },
   { from: -10000, to: PREHISTORY_LAST, a: 0.5, b: 1 },
 ];
 const historySegments = [
-  { from: HISTORY_FIRST, to: -500, a: 0, b: 13 / 54 },
-  { from: -500, to: 1000, a: 13 / 54, b: 26 / 54 },
-  { from: 1000, to: 1800, a: 26 / 54, b: 39 / 54 },
-  { from: 1800, to: MAX_YEAR, a: 39 / 54, b: 1 },
+  { from: HISTORY_FIRST, to: -500, a: 0, b: 0.2 },
+  { from: -500, to: 1000, a: 0.2, b: 0.39 },
+  { from: 1000, to: 1500, a: 0.39, b: 0.51 },
+  { from: 1500, to: 1800, a: 0.51, b: 0.64 },
+  { from: 1800, to: 1950, a: 0.64, b: 0.85 },
+  { from: 1950, to: MAX_YEAR, a: 0.85, b: 1 },
 ];
 
 // Det som reglagen delar: upplösning för avrundning, steg och uppspelning (#1320; to är sista året i delen), stegknapparna och
@@ -60,7 +62,7 @@ export const HISTORY_SCALE = {
   segments: historySegments,
   ticks: [
     [HISTORY_FIRST, 1], [-1999, 2], [-999, 3], [-499, 2], [1, 1], [500, 2], [1000, 1],
-    [1200, 3], [1400, 2], [1600, 3], [1800, 1], [1900, 2], [1950, 3], [2000, 1],
+    [1250, 3], [1500, 2], [1650, 3], [1800, 1], [1900, 2], [1950, 1], [2000, 3],
   ],
   seams: seamsOf(historySegments),
 };

@@ -13412,7 +13412,7 @@ async function run(browser, vp) {
             if (!r.hasModern) throw new Error(`${where}: skalan (${r.reglage}) saknar sitt sista årtal "${r.last}": ${r.ticks.join(', ')}`);
             if ((year === -4999 || year === -2999) && !r.note.startsWith(`${r.windowYear} ·`)) throw new Error(`${where}: tidsfönstret börjar inte med året "${r.windowYear}": ${r.note}`);
           }
-          // Snabbhoppen i årshoppet: sex delar i två reglage (#1958) och i dag; deras namn ryms i sina rutor
+          // Snabbhoppen i årshoppet: åtta delar i två reglage (#1958) och i dag; deras namn ryms i sina rutor
           await pp.click('#year-jump');
           await pp.waitForSelector('#jump-pop:not([hidden])', { timeout: T.step });
           const chips = await pp.evaluate(() => {

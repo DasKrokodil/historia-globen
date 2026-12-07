@@ -217,8 +217,8 @@ test('hjälpen nämner reglagens gräns men säger inte att förhistorien slutar
   }
 });
 
-test('alla delar finns kvar: sex delar i två reglage', () => {
-  assert.equal(SEGMENTS.length, 6);
+test('alla delar finns kvar: åtta delar i två reglage', () => {
+  assert.equal(SEGMENTS.length, 8);
 });
 
 test('uppspelning över skarven: året går aldrig bakåt och reglaget byts en gång (#1958)', t => {

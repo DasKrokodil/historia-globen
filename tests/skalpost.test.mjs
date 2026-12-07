@@ -48,23 +48,23 @@ test('människans skala: två reglage med sex delar, namn och skalor', () => {
     { from: -10000, to: -3000, a: 0.5, b: 1 },
   ]);
   assert.deepEqual(HISTORY.segments, [
-    { from: -2999, to: -500, a: 0, b: 13 / 54 },
-    { from: -500, to: 1000, a: 13 / 54, b: 26 / 54 },
-    { from: 1000, to: 1800, a: 26 / 54, b: 39 / 54 },
-    { from: 1800, to: MAX_YEAR, a: 39 / 54, b: 1 },
+    { from: -2999, to: -500, a: 0, b: 0.2 },
+    { from: -500, to: 1000, a: 0.2, b: 0.39 },
+    { from: 1000, to: 1500, a: 0.39, b: 0.51 },
+    { from: 1500, to: 1800, a: 0.51, b: 0.64 },
+    { from: 1800, to: 1950, a: 0.64, b: 0.85 },
+    { from: 1950, to: MAX_YEAR, a: 0.85, b: 1 },
   ]);
   assert.deepEqual(SEGMENTS.map(s => segmentLabel(s)), [
-    '100 000–10 000 f.Kr.', '10 000–3000 f.Kr.', '3000–500 f.Kr.', '500 f.Kr.–1000', '1000–1800', 'sedan 1800',
+    '100 000–10 000 f.Kr.', '10 000–3000 f.Kr.', '3000–500 f.Kr.', '500 f.Kr.–1000', '1000–1500', '1500–1800', '1800–1950', 'sedan 1950',
   ]);
-  assert.deepEqual(SEGMENTS.map(yearsPerTenth), [18000, 1400, 1000, 620, 330, 81]);
-  // De historiska delarna har samma gränsår och inbördes andelar som förut (fyra av de gamla fem delarna); modern tid fick fler pixlar per år (#49)
-  const old = [[-2999, -500, 0.10, P_OLD[1]], [-500, 1000, P_OLD[1], P_OLD[2]], [1000, 1800, P_OLD[2], P_OLD[3]], [1800, MAX_YEAR, P_OLD[3], 1]];
-  HISTORY.segments.forEach((s, i) => {
-    assert.deepEqual([s.from, s.to], old[i].slice(0, 2));
-    assert.ok(Math.abs((s.b - s.a) - (old[i][3] - old[i][2]) / 0.9) < 1e-12, `del ${i}: andelen av reglaget`);
-  });
+  assert.deepEqual(SEGMENTS.map(yearsPerTenth), [18000, 1400, 1200, 790, 420, 230, 71, 51]);
+  // De historiska delarna är bredda efter var händelserna finns (#3031): modern tid (sedan 1800) får över en tredjedel av reglaget i stället
+  // för drygt en fjärdedel, och varje del är minst 12 % bred så att ingen skarv trycks ihop.
   const perYear = s => (s.b - s.a) / (s.to - s.from);
-  assert.ok(perYear(HISTORY.segments.at(-1)) > (1 - 0.75) / (MAX_YEAR - 1800), 'modern tid får fler pixlar per år än i det gamla reglaget');
+  HISTORY.segments.forEach(s => assert.ok(s.b - s.a >= 0.12, `del ${s.from}: bredden`));
+  assert.ok(HISTORY.segments.at(-1).a === 0.85 && HISTORY.segments.at(-2).a === 0.64, 'sedan 1800 har 36 % av reglaget');
+  assert.ok(perYear(HISTORY.segments.at(-1)) > 10 * perYear(HISTORY.segments[0]), 'senaste delen får mångfalt fler pixlar per år än den första');
   // varje reglage fyller sin bredd utan glapp
   for (const post of HUMAN_SCALES) {
     assert.equal(post.segments[0].a, 0);
@@ -79,13 +79,13 @@ test('människans skala: skalstreck, skarvarnas årtal och minsta fönster', () 
   ]);
   assert.deepEqual(HISTORY.ticks, [
     [-2999, 1], [-1999, 2], [-999, 3], [-499, 2], [1, 1], [500, 2], [1000, 1],
-    [1200, 3], [1400, 2], [1600, 3], [1800, 1], [1900, 2], [1950, 3], [2000, 1],
+    [1250, 3], [1500, 2], [1650, 3], [1800, 1], [1900, 2], [1950, 1], [2000, 3],
   ]);
   // skalstrecken från förut finns kvar (utom det som låg i förhistorien)
-  for (const [y] of [[-1999], [-999], [-499], [1], [500], [1000], [1200], [1400], [1600], [1800], [1900], [1950], [2000]]) assert.ok(HISTORY.ticks.some(t => t[0] === y), `skalstrecket ${y}`);
+  for (const [y] of [[-1999], [-999], [-499], [1], [500], [1000], [1500], [1800], [1900], [1950], [2000]]) assert.ok(HISTORY.ticks.some(t => t[0] === y), `skalstrecket ${y}`);
   assert.deepEqual(PRE.seams.map(s => ({ at: s.at, year: s.year })), [{ at: 0.5, year: -9999 }]);
   assert.deepEqual(HISTORY.seams.map(s => ({ at: s.at, year: s.year })), [
-    { at: 13 / 54, year: -499 }, { at: 26 / 54, year: 1000 }, { at: 39 / 54, year: 1800 },
+    { at: 0.2, year: -499 }, { at: 0.39, year: 1000 }, { at: 0.51, year: 1500 }, { at: 0.64, year: 1800 }, { at: 0.85, year: 1950 },
   ]);
   for (const post of HUMAN_SCALES) post.seams.forEach((seam, i) => {
     assert.equal(seam.before, post.segments[i]);
