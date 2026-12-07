@@ -189,7 +189,7 @@
   "quiz.next": "Question suivante",
   "help.glossary.title": "Que signifient pays, État et empire ?",
   "help.glossary.country": "Pays",
-  "help.glossary.countryText": "La fiche d’un pays montre le territoire à l’intérieur de ses frontières actuelles.",
+  "help.glossary.countryText": "Sur la fiche d’un pays, le pays est le territoire à l’intérieur des frontières actuelles.",
   "help.glossary.state": "État",
   "help.glossary.stateText": "L’État dirige un territoire par l’intermédiaire de son gouvernement et de ses administrations.",
   "help.glossary.empire": "Empire",

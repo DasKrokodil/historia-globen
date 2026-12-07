@@ -1086,3 +1086,16 @@ Rättat 2026-12-06 efter översättningspassen [2026-12-04](granskningar/underla
 **Översättningen lägger aldrig till uppgifter.** Granskningen hittade fem tillägg som svenskan saknar (byggtiden 1863–1869 för järnvägen, "UN-Generalversammlung", "auf Öland", "Genehmigungserfordernis lief ins Leere", "environ" före ett exakt tal). De är borttagna. Är en sådan uppgift riktig och önskad läggs den först in i svenskan och källkontrolleras av historikern.
 
 **Öppna frågor (inte avgjorda här):** Kyiv eller Kiev (de *Kiew (Kyjiw)*, fr *Kiev*) och riksdagens namn i äldre tyska texter beslutas i #2780; namn mot de.wikipedia och fr.wikipedia för *Anuschteginiden*, *Khoshut-Khanat*, *Chafadschi*, *Imperio jorezmita*, *Imperio Sur* och *Lydie* kontrolleras av historikern.
+
+## 19. Språkfynd ur översättningspasset före release 6.7.0 (#2978)
+
+Rättat 2026-12-07 efter [översättningspasset 2026-12-06](granskningar/underlag/2026-12-06-sprak.md). Formerna gäller från nu i nya texter.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| Panteleimon (helgonet, kyrkan i Gorno Nerezi) X |
+| notetiteln "Om årtalet" | *About the year* (inte *About the date*, som är "Om datumet") | *Zum Jahr* / *Zur Jahreszahl* | *Sobre el año* | *À propos de l’année* |
+| "Idag i historien" (`jump.onThisDay`, ett och flera) | *On this day* | *Heute in der Geschichte* | *Un día como hoy* i både singular och plural (inte *Tal día como hoy*) | *Ce jour dans l’histoire* |
+| landet i hjälptexten (`help.glossary.countryText`) | *On a country card, the country is the area inside present-day borders.* | *Auf der Länderkarte ist das Land das Gebiet innerhalb der heutigen Grenzen.* | *En la ficha de un país, el país es el territorio dentro de las fronteras actuales.* | *Sur la fiche d’un pays, le pays est le territoire à l’intérieur des frontières actuelles.* |
+
+**Spansk typografi (inte fransk):** inget mellanrum före `:` och `;`, inga mellanrum innanför «…», och klockslag utan mellanrum (*a las 5:17 h*). Det hårda mellanrummet före skiljetecken gäller bara franskan. `tests/typografi-fr-es.test.mjs` kontrollerar det.
