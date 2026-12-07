@@ -243,7 +243,7 @@ async function start() {
   const empireLegendButton = document.createElement('button');
   empireLegendButton.type = 'button';
   empireLegendButton.className = 'link-btn empire-legend-button';
-  empireLegendButton.textContent = views?.empireLegend?.show ?? 'Vilket rike?';
+  empireLegendButton.textContent = views?.empireLegend?.show ?? 'Vilket område?';
   empireLegendButton.setAttribute('aria-controls', 'empire-legend');
   empireLegendButton.setAttribute('aria-expanded', 'false');
   // Knappen hör till Lagermenyns första nivå: Riken kan vara på i en färdig vy utan att

@@ -107,12 +107,12 @@
     "filtered": { "sv": "med statusen {status}", "en": "with the status {status}", "de": "mit dem Status {status}", "fr": "avec le statut {status}", "es": "con el estado {status}" }
   },
   "empireLegend": {
-    "show": { "sv": "Vilket rike?", "en": "Which empire?", "de": "Welches Reich?", "fr": "Quel empire ?", "es": "¿Qué imperio?" },
+    "show": { "sv": "Vilket område?", "en": "Which state or area?", "de": "Welches Gebiet?", "fr": "Quelle aire ?", "es": "¿Qué área?" },
     "title": { "sv": "Stater och områden", "en": "States and areas", "de": "Staaten und Gebiete", "fr": "États et aires", "es": "Estados y áreas" },
     "colonial": { "sv": "Kolonialvälden", "en": "Colonial empires", "de": "Kolonialreiche", "fr": "Empires coloniaux", "es": "Imperios coloniales" },
     "colonies": { "sv": "kolonier", "en": "colonies", "de": "Kolonien", "fr": "colonies", "es": "colonias" },
-    "more": { "sv": "Fler riken ({count})", "en": "More empires ({count})", "de": "Weitere Reiche ({count})", "fr": "Autres empires ({count})", "es": "Más imperios ({count})" },
-    "highlight": { "sv": "Peka eller tryck för att lyfta fram riket på kartan.", "en": "Point or tap to highlight the empire on the map.", "de": "Zeigen oder tippen Sie, um das Reich auf der Karte hervorzuheben.", "fr": "Pointez ou appuyez pour mettre en évidence l’empire sur la carte.", "es": "Señale o pulse para resaltar el imperio en el mapa." },
+    "more": { "sv": "Fler stater och områden ({count})", "en": "More states and areas ({count})", "de": "Weitere Staaten und Gebiete ({count})", "fr": "Autres États et aires ({count})", "es": "Más Estados y áreas ({count})" },
+    "highlight": { "sv": "Peka eller tryck för att lyfta fram området på kartan.", "en": "Point or tap to highlight the area on the map.", "de": "Zeigen oder tippen Sie, um das Gebiet auf der Karte hervorzuheben.", "fr": "Pointez ou appuyez pour mettre en évidence l’aire sur la carte.", "es": "Señale o pulse para resaltar el área en el mapa." },
     "softEdge": { "sv": "Mjuk kant: källorna säger att gränsen är osäker.", "en": "Soft edge: the sources say the boundary is uncertain.", "de": "Weicher Rand: Die Quellen sagen, dass die Grenze unsicher ist.", "fr": "Bord flou : selon les sources, la frontière est incertaine.", "es": "Borde difuminado: según las fuentes, la frontera es incierta." },
     "influence": { "sv": "Glesa prickar med streckad kant: lydriken och vasaller enligt Cliopatria, inte rikets kärnområde.", "en": "Sparse dots with a dashed border: tributaries and vassals according to Cliopatria, not the empire's core area.", "de": "Lockere Punkte mit gestricheltem Rand: Tributärstaaten und Vasallen laut Cliopatria, nicht das Kerngebiet des Reiches.", "fr": "Points espacés avec un contour en tirets : États tributaires et vassaux selon Cliopatria, pas le territoire central de l’empire.", "es": "Puntos dispersos con borde discontinuo: estados tributarios y vasallos según Cliopatria, no el territorio central del imperio." }
   },

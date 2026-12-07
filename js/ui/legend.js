@@ -368,7 +368,7 @@ export class EmpireAreaPop {
 
 /**
  * Rikesförklaringen (#437). Den delar placering, mobilformat och tangentbordsmönster med
- * ReligionLegend men visas bara när besökaren väljer "Vilket rike?" i Lager. Det gör att
+ * ReligionLegend men visas bara när besökaren väljer "Vilket område?" i Lager. Det gör att
  * Riken fortfarande kan vara på vid start utan att en ruta täcker globen (#427, #428).
  */
 export class EmpireLegend {
