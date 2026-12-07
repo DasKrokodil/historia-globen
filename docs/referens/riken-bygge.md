@@ -43,3 +43,7 @@ Kontroll: `CLIOPATRIA=<fil> python3 tests/riken-delade-granser-test.py` kör hel
 1. (Gjort i #2914: `from`/`to` för Maguindanao, Tây Sơn och Talpur stämmer nu med rikesfilerna.)
 2. (Gjort i #2915: Tjukotkas östra del byggs i `riken.py`.)
 3. (Gjort i #2915: de ytlösa hålen är borttagna i alla rikesfiler.)
+
+## Skära och lägga till områden ur andra års gränser (`minusAt`, `addAt`, #2976)
+
+Där Cliopatria ritar en stat under ett annat namn kan en del klippas eller flyttas utan handritad geometri. `minusAt: [(spann, termer)]` klipper bort ett område ur en dels perioder bara under spannen (`[(från, till), …]`); `addAt: [(Cliopatria-namn, spann, termer eller None)]` lägger till en annan posts polygon (hela, eller bara snittet med termerna) som egna perioder, ihopslagna med delens egen gräns. En term är `(namn, år)` eller `(namn, år, namn2, år2)` (posten namn det året minus posten namn2 det året); funktionerna är `fixed_area`, `minus_fixed` och `add_fixed`. Används för Tyska förbundet och Preussen 1809–1867 (docs/granskningar/2026-12-07-tyska-forbunden-mot-cliopatria.md).

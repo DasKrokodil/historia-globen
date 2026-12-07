@@ -473,6 +473,11 @@ Grupperna i `data/empires/index.json`. "WD" är Wikidatas etikett (Special:Entit
 | Ayutthaya | Ayutthaya Kingdom | Königreich Ayutthaya | Reino de Ayutthaya | Royaume d’Ayutthaya | 2026-11-30: WD Q841364 och artiklarna; sv sv.wikipedia "Ayutthaya (kungarike)" utan parentes |
 | Fristaten Island | Icelandic Commonwealth | Freistaat Island | Mancomunidad Islandesa | État libre islandais | 2026-11-30: WD Q62389 och artiklarna. Skiljs från dagens Island (`island`) |
 | Makuria (förlängd till 1518) | Makuria | Makuria | Makuria | Makurie | Namnen oförändrade (avsnitt 9) |
+| Sultanatet Kilwa | Kilwa Sultanate | Sultanat Kliwa | Sultanato de Kilwa | Sultanat de Kilwa | 2026-12-07: WD Q3107156 (etiketterna sv, en, de, es, fr); sv även sv.wikipedia "Sultanatet Kilwa". Stat utan känd gräns (#2931) |
+| Kungariket Benin | Kingdom of Benin | Königreich Benin | Reino de Benín | Royaume du Bénin | 2026-12-07: sv sv.wikipedia "Kungariket Benin" och WD; en en.wikipedia "Kingdom of Benin" (WD "Benin Empire"); de, es och fr WD-etiketterna. Skiljs från dagens Benin (`benin`). Stat utan känd gräns (#2931) |
+| Jolof | Jolof Empire | Jolof | Imperio Jólof | Empire du Djolof | 2026-12-07: WD Q760893 (de, en, es); fr fr.wikipedia "Empire du Djolof" (WD "empire Diolof"); sv "Jolof" som i raden "Termer i rutorna Om kartan", inget svenskt namn i WD eller sv.wikipedia. Stat utan känd gräns (#2931) |
+| Dahomey | Dahomey | Königreich Dahomey | Reino de Dahomey | Royaume du Dahomey | 2026-12-07: WD Q468814 och artiklarna; sv sv.wikipedia "Dahomey" (artikeln kallar riket också Abomey). Skiljs från republiken Dahomey (dagens Benin). Stat utan känd gräns (#2931) |
+| Kungariket Kaffa | Kingdom of Kaffa | Königreich Kaffa | Reino de Kaffa | Royaume de Kaffa | 2026-12-07: WD Q1462877 (en, de, es, fr). **Svenskan är vår översättning** (varken WD eller sv.wikipedia har ett svenskt namn, och sv.wikipedia "Kaffa" betyder Feodosija); sägs öppet i statens `note`. Stat utan känd gräns (#2931) |
 
 Termer i rutorna Om kartan: *Walashmadynastin* (en *Walashma dynasty*, de *Walashma-Dynastie*, es *dinastía Walashma*, fr *dynastie Walashma*), *Jolof* på alla språk (originalnamnet; inget av språkens namn på riket är kontrollerat), *Sardes* (en *Sardis*), härskarna i Khwarezmiderna (sv *khwarezmiderna*, en *Khwarazmshahs* som en.wikipedias kortnamn, de *Anuschteginiden*, es *los gobernantes del Imperio jorezmita*, fr *Khwarezmchahs* som fr.wikipedias titel) och grannrikena med gruppernas namn i `index.json` (Seldjukiska riket, Kara-Khitan, Persiska riket (akemeniderna)). Kontrolleras av sprak-* före release.
 
@@ -995,7 +1000,8 @@ Definitionerna står i [docs/produkt/13-ordlista.md](produkt/13-ordlista.md) ("L
 | land | country | Land | país | pays | `place.type.country`, `review.subject.Landet` |
 | försvunnet land (fliken: Försvunna länder, #2281) | former country (fliken: Vanished countries) | ehemaliges Land (fliken: Verschwundene Länder) | país desaparecido (fliken: Países desaparecidos) | pays disparu (fliken: Pays disparus) | `facts.kind.vanished`, `focus.tab.vanished` |
 | självstyrt område | autonomous territory | autonomes Gebiet | territorio autónomo | territoire autonome | `place.type.autonomous` |
-| rike | empire | Reich | imperio | empire | `facts.kind.empire`, `layer.areas` (se avsnitt 7, 9 och 11) |
+| rike | empire | Reich | imperio | empire | `facts.kind.empire` (se avsnitt 7, 9 och 11) |
+| lagret och fliken som visar riken, stadsstäder, kulturområden och stater utan känd gräns (#2973; hette Riken) | States and areas | Staaten und Gebiete | Estados y áreas | États et aires | `layer.areas`, `focus.tab.empires`, `legend.empires`, `sources.group.empires` (neutralt namn: ordet "rike"/"empire" lovar för mycket; *Estado*/*État*/*State*/*Staat* med versal som i 9.1; spanska och franska skriver *áreas*/*aires* som i `area.kind.culture`) |
 | stat | state | Staat | Estado | État | inget eget ord i gränssnittet |
 | nation | nation | Nation | nación | nation | inget eget ord i gränssnittet |
 | region (= världsdel) | continent | Kontinent | continente | continent | `region.<id>`, `hunt.progress`, `legend.continentNote` |
