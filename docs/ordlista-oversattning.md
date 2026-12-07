@@ -1110,7 +1110,7 @@ Rättat 2026-12-07 efter [översättningspasset 2026-12-06](granskningar/underla
 
 - **Kyiv (beslut av DasKrokodil 2026-12-07):** staden skrivs *Kyiv* i alla franska texter (händelser, ortnamn, väg). *Rus’ de Kiev* behålls som namn på det historiska riket (så heter det på fr.wikipedia). Notera att fr.wikipedia själv skriver *Kiev* som artikeltitel (flyttskyddad; FN:s franska form är sedan 2022 *Kyïv*); beslutet gäller projektets enhetlighet med svenskan och engelskan.
 - **Autochtones:** versal bara för Kanada. Om USA och Alaska skrivs *autochtones* med liten bokstav (nio ställen i fem händelser).
-- **Procent:** *NN %* med hårt mellanrum (U+00A0); två fält kvar från #2957 rättade.
+- **Procent:** *NN %* med hårt mellanrum (U+00A0); fyra fält rättade (två händelse- och rikesfält från #2957, ett fun fact och ett turssteg om Förintelsen).
 - **Apostrof:** typografisk `’` i gränssnittstexten (`hunt.timeYear`). Raka apostrofer som är kvar står i namn och engelska titlar (*Tak'alik Ab'aj*, *Ma'in*, *Bunker's Hill*).
 - **Kontrollerat mot fr.wikipedia (2026-12-07):** *Lydie*, *État libre islandais* och *Empire khwarezmien* stämmer. *ibn/ben*: *Ibn* skrivs *Ibn* (exempel Ibn Battûta); *Saïd ben Sultan* gick inte att kontrollera (sidan fanns inte på den adressen) och står kvar.
 - **Avarga/Avraga:** inte avgjort här (historikern avgör). Fr.wikipedia har artikeln *Avarga* (texten skriver *Awarga*); *Avraga* finns inte där. Svenskan skriver *Avraga*; engelska, tyska, spanska och franska skriver *Avarga*. Raden är orörd.
