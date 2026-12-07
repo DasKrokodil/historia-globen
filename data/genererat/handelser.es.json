@@ -1343,7 +1343,7 @@
 "napoleon-intar-malta":{"place":{"es":"La Valeta (Malta)"},"title":{"es":"Napoleón toma Malta"}},
 "fort-zeelandia-byggs":{"place":{"es":"Fuerte Zelandia, Anping, Tainan"},"title":{"es":"Los neerlandeses construyen el fuerte Zelandia"}},
 "spanska-formosa":{"place":{"es":"Keelung (San Salvador)"},"title":{"es":"La Formosa española en el norte de Taiwán"}},
-"belagringen-av-fort-zeelandia":{"place":{"es":"Fuerte Zelandia, Anping, Tainan"},"title":{"es":"Koxinga sitia el fuerte Zelandia"}},
+"belagringen-av-fort-zeelandia":{"place":{"es":"Fuerte Zelandia, Anping, Tainan"},"title":{"es":"Koxinga sitia el fuerte Zelandia"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "tungningriket":{"place":{"es":"El reino de Tungning (en torno a la actual Tainan)"},"title":{"es":"El reino de Tungning gobierna el suroeste de Taiwán"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "grundlagen-i-cadiz":{"place":{"es":"Cádiz, España"},"title":{"es":"La Constitución de Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"es":"Lima"},"title":{"es":"Se proclama la independencia del Perú"}},
@@ -2125,8 +2125,8 @@
 "malta-blir-sjalvstandigt":{"place":{"es":"Malta"},"title":{"es":"Malta se independiza"}},
 "malta-blir-republik":{"place":{"es":"Malta"},"title":{"es":"Malta se convierte en república"}},
 "228-handelsen":{"place":{"es":"Taiwán (el marcador está en el centro de la isla)"},"title":{"es":"El incidente 228 (28 de febrero)"},"note":{"title":{"es":"Las fuentes difieren"}}},
-"regeringen-retirerar-till-taiwan":{"place":{"es":"Taiwán (el marcador está en Taipéi)"},"title":{"es":"El gobierno de la República de China se retira a Taiwán"}},
-"andra-sundskrisen-1958":{"place":{"es":"Kinmen (Quemoy)"},"title":{"es":"La segunda crisis del estrecho de Taiwán: el bombardeo de Kinmen"}},
+"regeringen-retirerar-till-taiwan":{"place":{"es":"Taiwán (el marcador está en Taipéi)"},"title":{"es":"El gobierno de la República de China se retira a Taiwán"},"note":{"title":{"es":"Las fuentes difieren"}}},
+"andra-sundskrisen-1958":{"place":{"es":"Kinmen (Quemoy)"},"title":{"es":"La segunda crisis del estrecho de Taiwán: el bombardeo de Kinmen"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"es":"Cusco y Machu Picchu, región del Cusco"},"title":{"es":"Cusco y Machu Picchu son declarados Patrimonio Mundial"}},
 "uluru-aterlamnas-1985":{"place":{"es":"Uluru–Kata Tjuta, Territorio del Norte"},"title":{"es":"Uluru se devuelve a los anangu"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "glasnost-i-sovjetunionen":{"place":{"es":"Unión Soviética (Moscú)"},"title":{"es":"Glásnost: la Unión Soviética se vuelve más abierta"},"note":{"title":{"es":"Uso de la historia en la Unión Soviética"}}},
@@ -2344,6 +2344,6 @@
 "hsinchu-science-park":{"place":{"es":"Hsinchu, Taiwán"},"title":{"es":"Se crea el parque científico de Hsinchu"}},
 "undantagstillstandet-havs":{"place":{"es":"Taiwán (el marcador está en Taipéi)"},"title":{"es":"Se levanta la ley marcial en Taiwán"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "forsta-direkta-presidentvalet":{"place":{"es":"Taiwán (el marcador está en Taipéi)"},"title":{"es":"La primera elección presidencial directa de Taiwán"}},
-"jiji-jordbavningen":{"place":{"es":"Epicentro cerca de Jiji (Chi-Chi), Nantou, Taiwán"},"title":{"es":"El terremoto de Jiji"}},
+"jiji-jordbavningen":{"place":{"es":"Epicentro cerca de Jiji (Chi-Chi), Nantou, Taiwán"},"title":{"es":"El terremoto de Jiji"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "aktenskap-for-par-av-samma-kon":{"place":{"es":"Taiwán (el marcador está en Taipéi)"},"title":{"es":"Taiwán legaliza el matrimonio entre personas del mismo sexo"}}
 }}

@@ -10,6 +10,11 @@
 5. **Hongkong:** Hongkongs tre händelser ligger utanför Kinas kontur och hör inte till Taiwan. De berörs inte här; förslag i issuet.
 6. **Språk:** alla nya texter på sv, en, de, es och fr; antalet oöversatta texter ökar inte.
 
+## Granskningen före pull requesten (historiker, geograf, sprak-de/en/es/fr)
+- **Källorna oense, nu öppet i `note`:** 228-händelsen (dödssiffran är en kommissions uppskattning från 1992, andra uppskattningar är lägre; början 27/28 februari), Andra sundskrisen (slutet: 22 september enligt Wikidata, 6 oktober eller 2 december enligt Wikipedia), belägringen av Fort Zeelandia (holländarna höll enligt en artikel Keelung till 1668), Jiji (2 415 mot 2 416 döda), regeringens reträtt (artikelns "omkring två miljoner soldater" motsäger artikelns egen totalsiffra 900 000–1,1 miljoner och används inte).
+- **Södra Ming 1662–1682** i periodlistan förklaras nu som kartdata, inte som att Mingdynastin styrde ön; Tungningriket styrde bara delar av sydvästra Taiwan och Penghu. Listan börjar 1642 vid Taipei, och luckan 1877–1894 är en begränsning i datan.
+- Språkfynden (huvudort i stället för huvudstad, "den svenska regeringen" i statusnoten, tempus och ordval) är rättade i alla fem språken.
+
 ## Det som inte gjordes
 - Inga händelser om Penghu eller Matsu (utanför konturen).
 - Ingen two-sources: Wikidata (importerad delvis från Wikipedia) och Wikipedia räknas inte som oberoende. Kvar för en tredje, oberoende källa (till exempel forskningsartiklar eller Taiwans myndigheter) om någon vill höja nivån.
