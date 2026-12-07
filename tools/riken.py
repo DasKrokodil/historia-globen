@@ -531,6 +531,13 @@ GROUPS = {
     # Saknas i Cliopatria (räknas till Tyska förbundet och Tyska riket). Utan gräns: en punkt (vanished.point i
     # index.json), och from/to är källornas årtal (vanished.founded/dissolved). Färgen står i inställningarna.
     'neutrala-moresnet': ('Neutrala Moresnet', 'Neutral Moresnet', [], {'color': '#e0a0c0'}),
+    # Stater utan känd gräns (#2930, pilot #2931): en romb på huvudstaden (capitalPoint i index.json, handskrivet och bevarat via
+    # KEEP), och from/to är källornas årtal (capitalPoint.founded/dissolved). Koordinat och årtal ur Wikidata (CC0). Färgen står här.
+    'sultanatet-kilwa': ('Sultanatet Kilwa', 'Kilwa Sultanate', [], {'color': '#2f9aa8'}),
+    'kungariket-benin': ('Kungariket Benin', 'Kingdom of Benin', [], {'color': '#d0603a'}),
+    'jolof': ('Jolof', 'Jolof Empire', [], {'color': '#8a4aa8'}),
+    'dahomey': ('Dahomey', 'Dahomey', [], {'color': '#6a8f2e'}),
+    'kungariket-kaffa': ('Kungariket Kaffa', 'Kingdom of Kaffa', [], {'color': '#b04a7a'}),
     # R7 (#407): stater i Amerika som krigen och resorna behöver (inbördeskriget, Paraguaykriget, mexikanska revolutionen)
     'usa': ('USA', 'United States', [
         # Cliopatria räknar Japan till USA 1947–1966 och Okinawa till och med 2005, också de år då Japan är eget land
