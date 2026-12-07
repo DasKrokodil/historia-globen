@@ -1093,9 +1093,9 @@ Rättat 2026-12-07 efter [översättningspasset 2026-12-06](granskningar/underla
 
 | Svenska | Engelska | Tyska | Spanska | Franska |
 |---|---|---|---|---|
-| Panteleimon (helgonet, kyrkan i Gorno Nerezi) X |
+| Panteleimon (helgonet, kyrkan i Gorno Nerezi) | *Saint Panteleimon* | *der heilige Panteleimon* (*dem heiligen Panteleimon geweiht*; inte *Pantaleon*), som svenskan | *San Pantaleón* (vedertaget spanskt namn, oförändrat) | *saint Pantéléimon* |
 | notetiteln "Om årtalet" | *About the year* (inte *About the date*, som är "Om datumet") | *Zum Jahr* / *Zur Jahreszahl* | *Sobre el año* | *À propos de l’année* |
 | "Idag i historien" (`jump.onThisDay`, ett och flera) | *On this day* | *Heute in der Geschichte* | *Un día como hoy* i både singular och plural (inte *Tal día como hoy*) | *Ce jour dans l’histoire* |
-| landet i hjälptexten (`help.glossary.countryText`) | *On a country card, the country is the area inside present-day borders.* | *Auf der Länderkarte ist das Land das Gebiet innerhalb der heutigen Grenzen.* | *En la ficha de un país, el país es el territorio dentro de las fronteras actuales.* | *Sur la fiche d’un pays, le pays est le territoire à l’intérieur des frontières actuelles.* |
+| landet i hjälptexten (`help.glossary.countryText`) | *On a country card, the country is the area inside present-day borders.* | *Auf der Länderkarte ist das Land das Gebiet innerhalb der heutigen Grenzen.* | *En la ficha de un país, el país es el territorio dentro de sus fronteras actuales.* | *Sur la fiche d’un pays, le pays est le territoire à l’intérieur des frontières actuelles.* |
 
-**Spansk typografi (inte fransk):** inget mellanrum före `:` och `;`, inga mellanrum innanför «…», och klockslag utan mellanrum (*a las 5:17 h*). Det hårda mellanrummet före skiljetecken gäller bara franskan. `tests/typografi-fr-es.test.mjs` kontrollerar det.
+**Spansk typografi (inte fransk):** inget mellanrum före `:` och `;`, inga mellanrum innanför «…», och klockslag utan mellanrum (*a las 5:17 h, hora local*). Det hårda mellanrummet före skiljetecken gäller bara franskan. `tests/typografi-fr-es.test.mjs` kontrollerar det.
