@@ -8,6 +8,7 @@ import { clampYear } from './year-clamp.js';
 import { MIN_YEAR, MAX_YEAR } from './state.js'; // gränserna bor i state.js (#1141), så att url-state.js inte behöver importera hela tidsreglaget
 export { MIN_YEAR, MAX_YEAR };
 
+import { warpPos, warpYear } from './focus-warp.js';
 import { HUMAN_SCALE, HUMAN_SCALES, scaleForYear, scaleEntryYear, nominal } from './time-scale.js';
 export { HUMAN_SCALE, HUMAN_SCALES, scaleForYear };
 // Alla delar och skarvar i tidsordning, över båda reglagen (människans reglage är "Före 3000 f.Kr." och "3000 f.Kr.–i dag", #1958)
@@ -290,15 +291,16 @@ export class Timeline extends EventTarget {
   /** Position (0–1) på reglaget för ett år, och tvärtom. I fokusläge är skalan linjär över spannet. */
   toPos(y) {
     if (!this.focus) return yearToPos(y, this.scale);
-    const { from, to } = this.focus;
+    const { from, to, warp } = this.focus;
+    if (warp) return warpPos(warp, y); // täthetsvägd skala för en plats (#3024)
     return Math.max(0, Math.min(1, (y - from) / (to - from)));
   }
   toYear(p) {
     // Reglagets upplösning (#1320): tusental eller hundratal i förhistorien. Ett drag byter aldrig reglage (#1958): avrundningen kan landa
     // på nästa reglages första år (-3000 avrundas till -2999), så resultatet klipps vid det synliga reglagets kanter.
     if (!this.focus) { const sc = this.scale; return clampYear(roundToStep(posToYear(p, sc), sc), sc); }
-    const { from, to } = this.focus;
-    const y = from + Math.max(0, Math.min(1, p)) * (to - from);
+    const { from, to, warp } = this.focus;
+    const y = warp ? warpYear(warp, p) : from + Math.max(0, Math.min(1, p)) * (to - from);
     return this.focus.fine ? y : Math.round(y);
   }
   /**
@@ -405,6 +407,7 @@ export class Timeline extends EventTarget {
       const slot = Math.max(90, Math.max(formatYear(from).length, formatYear(to).length) * TICK_CHAR_PX + 8);
       const fit = Math.max(3, Math.floor(this.track.clientWidth / slot));
       const step = focusTickStep(span, fit);
+      if (this.focus.warp) { this._drawWarpTicks(from, to, slot); return; }
       for (let v = Math.ceil(from / step) * step; v <= to + step; v += step) {
         const y = v < 0 ? v + 1 : v;
         if (v === 0 || y < from || y > to) continue;
@@ -496,6 +499,42 @@ export class Timeline extends EventTarget {
         prev = r;
       }
     }
+  }
+
+  /**
+   * Årtalen på en täthetsvägd skala (#3024): jämna år från de grövsta stegen till de finaste, där ett årtal tas med bara om det
+   * ligger minst en etikettplats från de som redan står. Det första årtalet är alltid spannets början.
+   */
+  _drawWarpTicks(from, to, slot) {
+    const width = Math.max(1, this.track.clientWidth), gap = slot / width;
+    const placed = [];
+    const add = (y, first) => {
+      const p = this.toPos(y);
+      if (placed.some(q => Math.abs(q - p) < gap)) return;
+      placed.push(p);
+      const d = document.createElement('div');
+      d.className = 'tick lvl1' + (first ? ' first' : '');
+      d.style.left = `${p * 100}%`;
+      d.textContent = formatYear(y);
+      this.ticksEl.append(d);
+    };
+    add(from, true);
+    for (let step = 10 ** Math.ceil(Math.log10(to - from)); step >= 1; step /= 10) {
+      for (const m of [1, 5, 2.5, 2]) {
+        const st = step * m;
+        if (st < 1 || (to - from) / st > 4000) continue;
+        for (let v = Math.ceil(from / st) * st; v <= to; v += st) {
+          const y = v < 0 ? v + 1 : v;
+          if (v === 0 || y <= from || y > to) continue;
+          add(Math.round(y), false);
+        }
+      }
+    }
+    this._keepTicksInView(true);
+    requestAnimationFrame(() => this._keepTicksInView(true));
+    const d = document.createElement('div');
+    d.className = 'seg'; d.style.width = '100%';
+    this.segsEl.append(d);
   }
 
   /** Skalan för korta krig (#204): månader, så många som får plats, med året vid den första och vid januari. */
