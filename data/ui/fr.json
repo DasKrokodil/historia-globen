@@ -843,7 +843,7 @@
   "hunt.lasting": "en cours à l’époque",
   "hunt.reflectLasting": "Lesquels de tes trois étaient quelque chose qui s’est produit, et lesquels ont duré longtemps ?",
   "hunt.time": "{title} est en dehors des années {from}–{to}.",
-  "hunt.timeYear": "{title} n'a pas eu lieu en {year}.",
+  "hunt.timeYear": "{title} n’a pas eu lieu en {year}.",
   "hunt.region": "Tu as déjà un événement de la zone {region}. Cherche-en un sur un autre continent.",
   "hunt.already": "Cet événement est déjà dans la chasse.",
   "hunt.place": "L’événement n’a pas de point sur le globe et ne peut pas compter.",
