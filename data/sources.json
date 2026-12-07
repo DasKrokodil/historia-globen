@@ -7122,6 +7122,18 @@
     {"id": "wd-q1026964", "title": "Wikidata: Windsor, New South Wales", "url": "https://www.wikidata.org/wiki/Q1026964", "license": "CC0", "checked": "2026-12-06"},
     {"id": "wp-sydney-observatory", "title": "Sydney Observatory – Wikipedia", "url": "https://en.wikipedia.org/wiki/Sydney_Observatory", "license": "CC BY-SA 4.0", "checked": "2026-12-06"},
     {"id": "wd-q7660067", "title": "Wikidata: Sydney Observatory", "url": "https://www.wikidata.org/wiki/Q7660067", "license": "CC0", "checked": "2026-12-06"},
-    {"id": "assa-lacaille-teleskop", "title": "lacaille_0.5i – teleskop som Lacaille använde i Kapstaden – ASSA (Astronomical Society of Southern Africa)", "url": "https://assa.saao.ac.za/?p=10158", "license": "© ASSA (bara länkad källa för plats, ingen text kopierad)", "checked": "2026-12-06"}
+    {"id": "assa-lacaille-teleskop", "title": "lacaille_0.5i – teleskop som Lacaille använde i Kapstaden – ASSA (Astronomical Society of Southern Africa)", "url": "https://assa.saao.ac.za/?p=10158", "license": "© ASSA (bara länkad källa för plats, ingen text kopierad)", "checked": "2026-12-06"},
+    {"id": "wd-aetolian-league", "title": "Aetolian League (Q245273) – Wikidata", "url": "https://www.wikidata.org/wiki/Q245273", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-achaean-league", "title": "Achaean League (Q244796) – Wikidata", "url": "https://www.wikidata.org/wiki/Q244796", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-malla", "title": "Malla (Q1376303) – Wikidata", "url": "https://www.wikidata.org/wiki/Q1376303", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-vajji", "title": "Vajji (Q605199) – Wikidata", "url": "https://www.wikidata.org/wiki/Q605199", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wp-aetolian-league", "title": "Aetolian League – Wikipedia (engelska)", "url": "https://en.wikipedia.org/wiki/Aetolian_League", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
+    {"id": "wp-achaean-league", "title": "Achaean League – Wikipedia (engelska)", "url": "https://en.wikipedia.org/wiki/Achaean_League", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
+    {"id": "wp-vajjika-league", "title": "Vajjika League – Wikipedia (engelska)", "url": "https://en.wikipedia.org/wiki/Vajjika_League", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
+    {"id": "wp-mahajanapadas", "title": "Mahajanapadas, avsnittet Malla – Wikipedia (engelska)", "url": "https://en.wikipedia.org/wiki/Mahajanapadas", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
+    {"id": "wd-peloponnesian-league", "title": "Peloponnesian League (Q208742) – Wikidata", "url": "https://www.wikidata.org/wiki/Q208742", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-second-athenian-league", "title": "Second Athenian League (Q2338980) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2338980", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wp-peloponnesian-league", "title": "Peloponnesian League – Wikipedia (engelska)", "url": "https://en.wikipedia.org/wiki/Peloponnesian_League", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
+    {"id": "wp-second-athenian-league", "title": "Second Athenian League – Wikipedia (engelska)", "url": "https://en.wikipedia.org/wiki/Second_Athenian_League", "license": "CC BY-SA 4.0", "checked": "2026-12-07"}
   ]
 }
