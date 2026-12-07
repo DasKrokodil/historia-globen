@@ -2162,6 +2162,32 @@ GROUPS = {
     'pyu-stadsstaterna': ('Pyu city-states', 'Pyu city-states', [
         ('Pyu City-States', 'pyu-stadsstaterna', 'Pyu city-states', '#9a7ab0', {'en': 'Pyu city-states'}),
     ]),
+    # Stadsstater och förbund (#2971, beslut 2026-12-07): areaKind city-states sätts för hand. Aetolian League och Achaean League klipps mot
+    # Antigonid Macedonia och Greek City-States, så att ingen yta ritas två gånger. Italian City-States (-91 till -88; Wikipedia-länken och
+    # Wikidata Q4115680 gäller medeltidens stadsstater, inte tiden) byggs inte; Peloponnesian League och
+    # Second Athenian League byggs (klipps mot Greek City-States). Mätningen står i docs/granskningar/riken-stadsstater-och-forbund-2026-12-07.md.
+    'aitoliska-forbundet': ('Aitoliska förbundet', 'Aetolian League', [
+        ('Aetolian League', 'aitoliska-forbundet', 'Aitoliska förbundet', '#7a9ab0',
+         {'en': 'Aetolian League', 'wikidata': 'Q245273', 'minus': ['Antigonid Macedonia', 'Greek City-States']}),
+    ]),
+    'achaiska-forbundet': ('Achaiska förbundet', 'Achaean League', [
+        ('Achaean League', 'achaiska-forbundet', 'Achaiska förbundet', '#8a9a7a',
+         {'en': 'Achaean League', 'wikidata': 'Q244796', 'minus': ['Antigonid Macedonia', 'Greek City-States']}),
+    ]),
+    'peloponnesiska-forbundet': ('Peloponnesiska förbundet', 'Peloponnesian League', [
+        ('Peloponnesian League', 'peloponnesiska-forbundet', 'Peloponnesiska förbundet', '#9a8a6a',
+         {'en': 'Peloponnesian League', 'wikidata': 'Q208742', 'minus': ['Greek City-States']}),
+    ]),
+    'andra-atenska-forbundet': ('Andra atenska förbundet', 'Second Athenian League', [
+        ('Second Athenian League', 'andra-atenska-forbundet', 'Andra atenska förbundet', '#6a9a9a',
+         {'en': 'Second Athenian League', 'wikidata': 'Q2338980', 'minus': ['Greek City-States']}),
+    ]),
+    'malla': ('Malla', 'Malla', [
+        ('Janapada of Malla', 'malla', 'Malla', '#b08a6a', {'en': 'Malla', 'wikidata': 'Q1376303'}),
+    ]),
+    'vajji': ('Vajji', 'Vajji', [
+        ('Janapada of Vajji', 'vajji', 'Vajji', '#a07a8a', {'en': 'Vajji', 'wikidata': 'Q605199'}),
+    ]),
     'lachmiderna': ('Lachmiderna', 'Lakhmids', [
         ('Lakhmid Kingdom', 'lachmiderna', 'Lachmiderna', '#7a9ab0', {'en': 'Lakhmids'}),
     ]),
@@ -4816,6 +4842,10 @@ for _g in ('karantanien', 'furstendomet-kroatien', 'kungariket-vaspurakan', 'kun
 # Täckningsluckor omgång 9 (#2904): finare form för små ytor (21 000–89 000 km² under någon period; Sayyiderna efter geografens granskning), som omgång 8
 # Täckningsluckor i Afrika och Amerika (#2917): de små kulturområdena (5 000–65 000 km2) blev grova vid toleransen 0,2
 for _g in ('baekje', 'singhasari', 'sayyiderna', 'zirider', 'stormahren', 'danishmenderna', 'lilla-armenien', 'teotihuacan', 'tolteker', 'klassisk-veracruzkultur', 'anasazikulturen'):
+    OVERRIDES[_g] = (0.05, MERGE, MIN_AREA)
+    DECIMALS[_g] = 2
+# Stadsstater och förbund (#2971): små ytor (2 000–12 000 km²) blir grova vid toleransen 0,2, som i omgång 8
+for _g in ('aitoliska-forbundet', 'achaiska-forbundet', 'peloponnesiska-forbundet', 'andra-atenska-forbundet', 'malla', 'vajji'):
     OVERRIDES[_g] = (0.05, MERGE, MIN_AREA)
     DECIMALS[_g] = 2
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för

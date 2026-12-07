@@ -525,6 +525,12 @@ Grupperna i `data/empires/index.json`. "WD" är Wikidatas etikett (Special:Entit
 | Svenska | Engelska | Tyska | Spanska | Franska | Kontrollerad |
 |---|---|---|---|---|---|
 | Grekiska stadsstater | Greek city-states | Griechische Stadtstaaten | Ciudades-estado griegas | Cités-États grecques | 2026-12-04: Cliopatria (Greek City-States)/WD Q148837, som är begreppet *polis* (WD sv "polis", sv.wikipedia "Polis (antiken)"); etiketten betecknar en enskild stadsstat och *polis* är tvetydigt på svenska, så alla fem namnen är egna beskrivningar efter Cliopatrias namn, i samma form som Pyu city-states (#1702, som Khaldjidynastin) |
+| Aitoliska förbundet | Aetolian League | Aitolischer Bund | Liga Etolia | Ligue étolienne | 2026-12-07: WD Q245273 (alla fem etiketter), typen koinon; areaKind city-states (#2971) |
+| Achaiska förbundet | Achaean League | Achaiischer Bund | Liga Aquea | Ligue achéenne | 2026-12-07: WD Q244796 (alla fem etiketter), typen koinon; areaKind city-states (#2971) |
+| Peloponnesiska förbundet | Peloponnesian League | Peloponnesischer Bund | Liga del Peloponeso | Ligue du Péloponnèse | 2026-12-07: WD Q208742 (alla fem etiketter); areaKind city-states (#2971) |
+| Andra atenska förbundet | Second Athenian League | Zweiter Athenischer Bund | Segunda Liga ateniense | Seconde confédération athénienne | 2026-12-07: WD Q2338980 har en, es och fr; sv och de är egna beskrivningar (ingen etikett i Wikidata); areaKind city-states (#2971) |
+| Malla | Malla | Malla | Malla | Malla | 2026-12-07: Cliopatria (Janapada of Malla)/WD Q1376303, etiketter en/es/fr Malla; en av mahajanapadas, areaKind city-states (#2971) |
+| Vajji | Vajji | Vajji | Vajji | Vajji | 2026-12-07: Cliopatria (Janapada of Vajji)/WD Q605199, etiketter en/es/fr Vajji; Vajjika-förbundet, areaKind city-states (#2971) |
 | Minyue | Minyue | Min-Yue | Minyue | Minyue | 2026-12-04: Cliopatria/WD Q1936158; sv och es saknar etikett och artikel, samma translitterering som en och fr (som Nanyue) |
 | Saba | Sheba | Königreich Saba | Reino de Saba | Royaume de Saba | 2026-12-04: WD Q216068 (sv också sv.wikipedias titel; de.wikipedia "Saba (Antike)"); de granskat av sprak-de (WD "Saba"), i samma form som Königreich Sukhothai; fr versal. Cliopatrias id Q940785 (Sabaeans) är folket |
 | Senare Yan | Later Yan | Spätere Yan | Yan Posterior | Yan postérieur | 2026-12-04: Cliopatria/WD Q1534482; es saknar etikett, es.wikipedias titel |
