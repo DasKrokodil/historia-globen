@@ -199,7 +199,7 @@ export function opacityControl(row, layer, refreshSoon = () => {}) {
  */
 export function groundEntries({ data, refreshSoon }) {
   return groundRows(data.imageLayers).map(row => {
-    const layer = new GroundLayer(row.slices);
+    const layer = new GroundLayer(row.slices, undefined, narrowScreen);
     layer.onLoad = refreshSoon;
     layer.row = row;
     return {
@@ -263,8 +263,8 @@ export class ImageLayer {
  * att platsens ruta kan visa märkningen.
  */
 export class GroundLayer extends ImageLayer {
-  constructor(slices = [], makeImage) {
-    super(slices, makeImage);
+  constructor(slices = [], makeImage, narrow = () => false) {
+    super(slices, makeImage, narrow);
     this.place = null; this.year = null; this.onActive = () => {};
   }
   /** Platsens ruta { west, south, east, north } när platsens karta är öppen, annars null (då släpps bilden direkt). */
@@ -276,8 +276,10 @@ export class GroundLayer extends ImageLayer {
     this.year = year ?? null;
     const before = this.active;
     this.active = this.enabled ? groundSliceFor(this.slices, this.year, this.place) : null;
-    this._purge(this.active?.file);
-    if (this.active) this._load(this.active.file);
+    // Smal skärm: skivans mindre bild (small, #2694, #2703); bara en storlek hålls i minnet
+    this.file = this.active ? sliceFile(this.active, this.narrow()) : null;
+    this._purge(this.file);
+    if (this.active) this._load(this.file);
     if (this.active !== before) this.onActive(this.active);
     return this.active;
   }

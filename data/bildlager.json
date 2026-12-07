@@ -197,6 +197,54 @@
           "license": "CC BY 4.0 för den härledda bilden (beslut 2026-12-02); originalet är public domain. Härledd bild: Historia-globen har passat in originalets pixlar i ekvirektangulär projektion med tools/ortelius_georeferera.py (thin-plate spline på 473 korsningar i kartans gradnät och längs ovalens kant, förskjutning 24,5° till Greenwich). Bilden är omsamplad, beskuren och maskad (polerna och ovalens kant), och färgerna kommer från tumnageln på 3 840 px. Den är inte originalet."
         }
       ]
+    },
+    {
+      "id": "terrang",
+      "kind": "grund",
+      "group": "perspective",
+      "name": { "sv": "Terräng (modern relief)", "en": "Terrain (modern relief)", "de": "Gelände (moderne Reliefschummerung)", "es": "Terreno (relieve moderno)", "fr": "Relief (moderne)" },
+      "note": { "sv": "dagens relief under platsens karta; just nu Öland, Polen och Egypten", "en": "today’s relief beneath the place map; for now Öland, Poland and Egypt", "de": "heutiges Relief unter der Karte des Ortes; vorerst Öland, Polen und Ägypten", "es": "relieve actual bajo el mapa del lugar; por ahora Öland, Polonia y Egipto", "fr": "relief actuel sous la carte du lieu ; pour l’instant Öland, la Pologne et l’Égypte" },
+      "label": { "sv": "Terräng i dag: skuggad relief ur modern höjddata, inte landskapet vid årets tid", "en": "Terrain today: shaded relief from modern elevation data, not the landscape of the year shown", "de": "Gelände heute: Schummerung aus modernen Höhendaten, nicht die Landschaft des gezeigten Jahres", "es": "Terreno actual: relieve sombreado a partir de datos de elevación modernos, no el paisaje del año mostrado", "fr": "Relief actuel : ombrage issu de données d’altitude modernes, et non le paysage de l’année affichée" },
+      "slices": [
+        {
+          "id": "terrang-oland",
+          "format": "raster",
+          "file": "images/karta/terrang-oland.webp",
+          "width": 506,
+          "height": 411,
+          "from": -99999,
+          "bounds": [15.35, 55.644, 18.163, 57.928],
+          "sources": ["natural-earth-relief"],
+          "review": "source-checked",
+          "license": "Public domain (Natural Earth); bearbetad med tools/terrang.py"
+        },
+        {
+          "id": "terrang-polen",
+          "format": "raster",
+          "file": "images/karta/terrang-polen.webp",
+          "width": 1600,
+          "height": 944,
+          "small": { "file": "images/karta/terrang-polen-small.webp", "width": 800, "height": 472 },
+          "from": -99999,
+          "bounds": [12.934, 48.282, 25.296, 55.578],
+          "sources": ["natural-earth-relief"],
+          "review": "source-checked",
+          "license": "Public domain (Natural Earth); bearbetad med tools/terrang.py"
+        },
+        {
+          "id": "terrang-egypten",
+          "format": "raster",
+          "file": "images/karta/terrang-egypten.webp",
+          "width": 1600,
+          "height": 1329,
+          "small": { "file": "images/karta/terrang-egypten-small.webp", "width": 800, "height": 664 },
+          "from": -99999,
+          "bounds": [21.049, 18.732, 40.521, 34.908],
+          "sources": ["natural-earth-relief"],
+          "review": "source-checked",
+          "license": "Public domain (Natural Earth); bearbetad med tools/terrang.py"
+        }
+      ]
     }
   ]
 }

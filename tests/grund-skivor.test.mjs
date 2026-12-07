@@ -38,8 +38,15 @@ test('bara rader med kind grund, label och regionala rasterskivor som inte är u
   assert.deepEqual(groundRows(doc([{ id: 'x', kind: 'grund', label, slices: [slice({ review: 'draft' })] }])), [], 'utkast visas inte');
   assert.deepEqual(groundRows(doc([{ id: 'x', kind: 'grund', label, slices: [slice({ bounds: [15, 55, 12, 57] })] }])), [], 'ogiltig ruta hoppas över');
   assert.deepEqual(groundRows(null), []);
-  // Den riktiga filen har ännu ingen kartbotten: mekanismen finns, innehållet kommer med piloten (förstudien #2556, steg 5)
-  assert.deepEqual(groundRows(read('data/bildlager.json')), []);
+  // Den riktiga filen har en kartbotten, terrängpiloten (#2703): tre skivor för Öland, Polen och Egypten
+  const real = groundRows(read('data/bildlager.json'));
+  assert.deepEqual(real.map(r => r.id), ['terrang']);
+  assert.deepEqual(real[0].slices.map(x => x.id), ['terrang-oland', 'terrang-polen', 'terrang-egypten']);
+  for (const x of real[0].slices) {
+    const ratio = (x.bounds[2] - x.bounds[0]) / (x.bounds[3] - x.bounds[1]);
+    assert.ok(Math.abs(x.width / x.height / ratio - 1) < 0.005, `${x.id}: bildens form följer bounds (lika många bildpunkter per grad i båda led)`);
+  }
+  for (const x of real[0].slices) assert.equal(groundSliceFor([x], 1680, { west: x.bounds[0] + 1, south: x.bounds[1] + 1, east: x.bounds[2] - 1, north: x.bounds[3] - 1 }), x, `${x.id} gäller alla år`);
 });
 
 test('täckningen är andelen av platsens ruta som skivan täcker, också förbi datumlinjen', () => {
@@ -128,4 +135,26 @@ test('varje kartbotten blir en avslagen rad i Lager som ritas under alla lager o
   assert.ok(g.z < Math.min(...Object.entries(Z).filter(([k]) => k !== 'ground').map(([, v]) => v)), 'under alla andra lager');
   assert.equal(g.enabled({ layers: { 'exempel-grund': true } }), true);
   assert.deepEqual(g.coverage({ areaYear: 1650 }).span.from, 1600);
+});
+
+test('smal skärm laddar skivans mindre bild och bara en storlek hålls i minnet (#2703)', () => {
+  const made = [];
+  const make = () => { const im = fakeImage(); made.push(im); return im; };
+  const big = slice({ id: 'stor', file: 'stor.webp', small: { file: 'liten.webp', width: 10, height: 10 }, from: -99999, to: undefined });
+  let narrow = true;
+  const layer = new GroundLayer([big], make, () => narrow);
+  layer.enabled = true;
+  layer.update(1680);
+  layer.setPlace(SKANE);
+  assert.equal(layer.file, 'liten.webp');
+  assert.deepEqual([...layer.images.keys()], ['liten.webp']);
+  narrow = false;
+  layer.update(1680);
+  assert.equal(layer.file, 'stor.webp');
+  assert.deepEqual([...layer.images.keys()], ['stor.webp'], 'den andra storleken släpps');
+  const ctx = fakeCtx();
+  layer.drawOverlay(ctx, 4096, 2048, REGION);
+  assert.equal(ctx.calls.length, 1);
+  layer.setPlace(null);
+  assert.equal(layer.held, 0);
 });
