@@ -2636,6 +2636,25 @@ async function run(browser, vp) {
         };
       });
       if (!(spread.area > 8 && spread.empire < 1)) throw new Error(`mönstret skiljer sig inte från en jämn fyllning: ${JSON.stringify(spread)}`);
+      // 4. Små delar som punkter (#2994): punkten ritas i områdets färg, och affischen lägger lagerbilden över kartan (så att
+      //    mönster och punkter kommer med)
+      const dotAndPoster = await ap.evaluate(async () => {
+        const { drawAreaDot } = await import('./js/layers/area-style.js');
+        const { createPoster } = await import('./js/ui/poster.js');
+        const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+        const dot = mk(40, 40), dg = dot.getContext('2d');
+        drawAreaDot(dg, 20, 20, 6, '#8a3b8f', 1);
+        const d = dg.getImageData(20, 20, 1, 1).data;
+        const overlay = mk(4096, 2048), og = overlay.getContext('2d');
+        drawAreaDot(og, 2048, 1024, 40, '#8a3b8f', 4);
+        const { canvas } = createPoster({ baseCanvas: mk(4096, 2048), overlayCanvas: overlay, year: 1300, events: [] });
+        // kartans mitt på affischen: x = 154 + 3200 / 2, y = 40 + 1600 / 2
+        const p = canvas.getContext('2d').getImageData(1754, 840, 1, 1).data;
+        return { dot: [d[0], d[1], d[2]], poster: [p[0], p[1], p[2]] };
+      });
+      const want = [0x8a, 0x3b, 0x8f];
+      if (dotAndPoster.dot.some((v, i) => Math.abs(v - want[i]) > 3)) throw new Error(`punkten har inte områdets färg: ${JSON.stringify(dotAndPoster)}`);
+      if (dotAndPoster.poster.some((v, i) => Math.abs(v - want[i]) > 3)) throw new Error(`affischen visar inte lagerbilden (punkten): ${JSON.stringify(dotAndPoster)}`);
       errs.push(...apAw.settle());
       if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
       return `"${word}" i teckenförklaringen och kortet (${card.label}); ljushetens spridning ${spread.area.toFixed(1)} mot ${spread.empire.toFixed(1)} för ett rike`;

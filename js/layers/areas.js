@@ -10,7 +10,7 @@
 import { t, isVisibleReview, loadEmpire } from '../model.js';
 import { glyph, flag, drawFlag } from './events.js';
 import { drawMedal, ORIGIN_R } from './religions.js';
-import { softEdge, influenceAt, drawInfluence, traceRing, strokeEdge, covers, areaFirst, areaPattern } from './area-style.js';
+import { softEdge, influenceAt, drawInfluence, traceRing, strokeEdge, covers, areaFirst, areaPattern, splitSmallParts, drawAreaDot } from './area-style.js';
 import { AreaTransition, MAX_JUMP_YEARS } from './area-transition.js';
 import { EmpireMarkers } from './empiremarks.js';
 import { Z } from './registry.js';
@@ -463,16 +463,24 @@ export class AreasLayer {
     for (const { polity, period, alpha: transitionAlpha } of items) {
       const alpha = transitionAlpha * (!this.highlight || polity.group === this.highlight ? 1 : 0.25);
       ctx.beginPath();
-      for (const rings of polygons(period.geometry)) {
+      // Område som inte är en stat: delar under cirka 1 000 km² ritas som punkter, resten som yta (#2994, punkt 8)
+      const small = this.areaKindOf?.(polity) ? splitSmallParts(period.geometry) : null;
+      const shape = small ? small.rest : period.geometry;
+      if (shape) for (const rings of polygons(shape)) {
         for (const ring of rings) traceRing(ctx, ring, X, Y); // också över datumlinjen (#1097)
       }
-      if (this.areaKindOf?.(polity)) { // område som inte är en stat (#1300): svag fyllning, ringmönster och tunn kant
-        ctx.fillStyle = hexA(polity.color, 0.12 * alpha);
-        ctx.fill('evenodd');
-        ctx.globalAlpha = alpha; ctx.fillStyle = areaPattern(ctx, polity.color, kl); ctx.fill('evenodd'); ctx.globalAlpha = 1;
-        ctx.strokeStyle = hexA(polity.color, 0.7 * alpha);
-        ctx.lineWidth = 1.1 * kl;
-        strokeEdge(ctx, period.geometry, X, Y);
+      if (small) { // område som inte är en stat (#1300): svag fyllning, ringmönster och tunn kant
+        if (shape) {
+          ctx.fillStyle = hexA(polity.color, 0.12 * alpha);
+          ctx.fill('evenodd');
+          ctx.globalAlpha = alpha; ctx.fillStyle = areaPattern(ctx, polity.color, kl); ctx.fill('evenodd'); ctx.globalAlpha = 1;
+          ctx.strokeStyle = hexA(polity.color, 0.7 * alpha);
+          ctx.lineWidth = 1.1 * kl;
+          strokeEdge(ctx, shape, X, Y);
+        }
+        ctx.globalAlpha = alpha;
+        for (const [lon, lat] of small.dots) drawAreaDot(ctx, X(lon), Y(lat), 3.2 * kl, polity.color, kl);
+        ctx.globalAlpha = 1;
         continue;
       }
       if (polity.uncertainBorder) { // osäker gräns: mjuk kant (#73)
