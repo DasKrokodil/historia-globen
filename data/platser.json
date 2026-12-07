@@ -78947,6 +78947,22 @@
      "to": 2024
     }
    ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "britain-union-flag",
+     "caption": {
+      "sv": "Storbritanniens flagga",
+      "en": "Flag of the United Kingdom",
+      "de": "Flagge des Vereinigten Königreichs",
+      "es": "Bandera del Reino Unido",
+      "fr": "Drapeau du Royaume-Uni"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-storbritannien"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -80934,6 +80950,22 @@
      "polity": "irland",
      "from": 1922,
      "to": 2024
+    }
+   ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "ireland",
+     "caption": {
+      "sv": "Irlands flagga",
+      "en": "Flag of Ireland",
+      "de": "Flagge Irlands",
+      "es": "Bandera de Irlanda",
+      "fr": "Drapeau de l’Irlande"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-irland"
     }
    ],
    "sources": [
@@ -86670,6 +86702,22 @@
      "to": 2024
     }
    ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "france-tricolour",
+     "caption": {
+      "sv": "Frankrikes flagga",
+      "en": "Flag of France",
+      "de": "Flagge Frankreichs",
+      "es": "Bandera de Francia",
+      "fr": "Drapeau de la France"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-frankrike"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -89324,6 +89372,22 @@
    ],
    "includeEvents": [
     "moresnet-blir-belgiskt"
+   ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "belgium",
+     "caption": {
+      "sv": "Belgiens flagga",
+      "en": "Flag of Belgium",
+      "de": "Flagge Belgiens",
+      "es": "Bandera de Bélgica",
+      "fr": "Drapeau de la Belgique"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-belgien"
+    }
    ],
    "sources": [
     "natural-earth-countries",
@@ -92062,6 +92126,22 @@
      "to": 2024
     }
    ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "netherlands",
+     "caption": {
+      "sv": "Nederländernas flagga",
+      "en": "Flag of the Netherlands",
+      "de": "Flagge der Niederlande",
+      "es": "Bandera de los Países Bajos",
+      "fr": "Drapeau des Pays-Bas"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-nederlanderna"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -92925,6 +93005,22 @@
    "includeEvents": [
     "klostret-i-echternach",
     "schengenavtalet"
+   ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "luxembourg",
+     "caption": {
+      "sv": "Luxemburgs flagga",
+      "en": "Flag of Luxembourg",
+      "de": "Flagge Luxemburgs",
+      "es": "Bandera de Luxemburgo",
+      "fr": "Drapeau du Luxembourg"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-luxemburg"
+    }
    ],
    "sources": [
     "natural-earth-countries",
@@ -99530,6 +99626,22 @@
      "to": 2024
     }
    ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "germany",
+     "caption": {
+      "sv": "Tysklands flagga",
+      "en": "Flag of Germany",
+      "de": "Flagge Deutschlands",
+      "es": "Bandera de Alemania",
+      "fr": "Drapeau de l’Allemagne"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-tyskland"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -103776,6 +103888,22 @@
      "to": 2024
     }
    ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "austria",
+     "caption": {
+      "sv": "Österrikes flagga",
+      "en": "Flag of Austria",
+      "de": "Flagge Österreichs",
+      "es": "Bandera de Austria",
+      "fr": "Drapeau de l’Autriche"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-osterrike"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -106622,6 +106750,22 @@
      "polity": "schweiz",
      "from": 1815,
      "to": 2024
+    }
+   ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "switzerland-cross",
+     "caption": {
+      "sv": "Schweiz flagga",
+      "en": "Flag of Switzerland",
+      "de": "Flagge der Schweiz",
+      "es": "Bandera de Suiza",
+      "fr": "Drapeau de la Suisse"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-schweiz"
     }
    ],
    "sources": [
@@ -110846,6 +110990,22 @@
      "to": 2024
     }
    ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "poland",
+     "caption": {
+      "sv": "Polens flagga",
+      "en": "Flag of Poland",
+      "de": "Flagge Polens",
+      "es": "Bandera de Polonia",
+      "fr": "Drapeau de la Pologne"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-polen"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -113917,6 +114077,22 @@
      "to": 2024
     }
    ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "czech",
+     "caption": {
+      "sv": "Tjeckiens flagga",
+      "en": "Flag of the Czech Republic",
+      "de": "Flagge Tschechiens",
+      "es": "Bandera de la República Checa",
+      "fr": "Drapeau de la Tchéquie"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-tjeckien"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -116366,6 +116542,22 @@
    ],
    "includeEvents": [
     "devin-i-stora-mahren"
+   ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "slovakia",
+     "caption": {
+      "sv": "Slovakiens flagga",
+      "en": "Flag of Slovakia",
+      "de": "Flagge der Slowakei",
+      "es": "Bandera de Eslovaquia",
+      "fr": "Drapeau de la Slovaquie"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-slovakien"
+    }
    ],
    "sources": [
     "natural-earth-countries",
@@ -119380,6 +119572,22 @@
    ],
    "includeEvents": [
     "paneuropeiska-picknicken"
+   ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "hungary",
+     "caption": {
+      "sv": "Ungerns flagga",
+      "en": "Flag of Hungary",
+      "de": "Flagge Ungarns",
+      "es": "Bandera de Hungría",
+      "fr": "Drapeau de la Hongrie"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-ungern"
+    }
    ],
    "sources": [
     "natural-earth-countries",
@@ -149064,6 +149272,22 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "ethiopia",
+     "caption": {
+      "sv": "Etiopiens flagga",
+      "en": "Flag of Ethiopia",
+      "de": "Flagge Äthiopiens",
+      "es": "Bandera de Etiopía",
+      "fr": "Drapeau de l’Éthiopie"
+     },
+     "credit": "Wikimedia Commons (kopia av filen, upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-etiopien"
+    }
+   ],
    "sources": [
     "natural-earth-countries"
    ],
@@ -156493,6 +156717,22 @@
     },
     "neighbours": []
    },
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "australia",
+     "caption": {
+      "sv": "Australiens flagga",
+      "en": "Flag of Australia",
+      "de": "Flagge Australiens",
+      "es": "Bandera de Australia",
+      "fr": "Drapeau de l’Australie"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-australien"
+    }
+   ],
    "sources": [
     "natural-earth-countries"
    ],
@@ -162092,6 +162332,22 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "peru-red-white-red",
+     "caption": {
+      "sv": "Perus flagga",
+      "en": "Flag of Peru",
+      "de": "Flagge Perus",
+      "es": "Bandera de Perú",
+      "fr": "Drapeau du Pérou"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-peru"
+    }
+   ],
    "sources": [
     "natural-earth-countries"
    ],
@@ -167034,6 +167290,22 @@
      "polity": "italien",
      "from": 1946,
      "to": 2024
+    }
+   ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "italy",
+     "caption": {
+      "sv": "Italiens flagga",
+      "en": "Flag of Italy",
+      "de": "Flagge Italiens",
+      "es": "Bandera de Italia",
+      "fr": "Drapeau de l’Italie"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-italien"
     }
    ],
    "sources": [
@@ -173209,6 +173481,22 @@
      "to": 2024
     }
    ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "greece",
+     "caption": {
+      "sv": "Greklands flagga",
+      "en": "Flag of Greece",
+      "de": "Flagge Griechenlands",
+      "es": "Bandera de Grecia",
+      "fr": "Drapeau de la Grèce"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-grekland"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -178097,6 +178385,22 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "japan",
+     "caption": {
+      "sv": "Japans flagga",
+      "en": "Flag of Japan",
+      "de": "Flagge Japans",
+      "es": "Bandera de Japón",
+      "fr": "Drapeau du Japon"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-japan"
+    }
+   ],
    "sources": [
     "natural-earth-countries"
    ],
@@ -180492,6 +180796,22 @@
      "polity": "bosnien-och-hercegovina",
      "from": 1992,
      "to": 2024
+    }
+   ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "bosnia",
+     "caption": {
+      "sv": "Bosnien och Hercegovinas flagga",
+      "en": "Flag of Bosnia and Herzegovina",
+      "de": "Flagge Bosnien und Herzegowinas",
+      "es": "Bandera de Bosnia y Herzegovina",
+      "fr": "Drapeau de la Bosnie-Herzégovine"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-bosnien-och-hercegovina"
     }
    ],
    "sources": [
@@ -184669,6 +184989,22 @@
      "to": 2024
     }
    ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "serbia",
+     "caption": {
+      "sv": "Serbiens flagga",
+      "en": "Flag of Serbia",
+      "de": "Flagge Serbiens",
+      "es": "Bandera de Serbia",
+      "fr": "Drapeau de la Serbie"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-serbien"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -188635,6 +188971,22 @@
      "to": 2024
     }
    ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "spain",
+     "caption": {
+      "sv": "Spaniens flagga",
+      "en": "Flag of Spain",
+      "de": "Flagge Spaniens",
+      "es": "Bandera de España",
+      "fr": "Drapeau de l’Espagne"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-spanien"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -191009,6 +191361,22 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "egypt",
+     "caption": {
+      "sv": "Egyptens flagga",
+      "en": "Flag of Egypt",
+      "de": "Flagge Ägyptens",
+      "es": "Bandera de Egipto",
+      "fr": "Drapeau de l’Égypte"
+     },
+     "credit": "Wikimedia Commons (kopia av filen, upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-egypten"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "wp-halaib-triangle",
@@ -196876,6 +197244,22 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "mexico",
+     "caption": {
+      "sv": "Mexikos flagga",
+      "en": "Flag of Mexico",
+      "de": "Flagge Mexikos",
+      "es": "Bandera de México",
+      "fr": "Drapeau du Mexique"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-mexiko"
+    }
+   ],
    "sources": [
     "natural-earth-countries"
    ],
@@ -198931,6 +199315,22 @@
      "to": 2024
     }
    ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "portugal",
+     "caption": {
+      "sv": "Portugals flagga",
+      "en": "Flag of Portugal",
+      "de": "Flagge Portugals",
+      "es": "Bandera de Portugal",
+      "fr": "Drapeau du Portugal"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-portugal"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -200464,6 +200864,22 @@
      "polity": "slovenien",
      "from": 1992,
      "to": 2024
+    }
+   ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "slovenia",
+     "caption": {
+      "sv": "Sloveniens flagga",
+      "en": "Flag of Slovenia",
+      "de": "Flagge Sloweniens",
+      "es": "Bandera de Eslovenia",
+      "fr": "Drapeau de la Slovénie"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-slovenien"
     }
    ],
    "sources": [
@@ -230790,6 +231206,22 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "united-states",
+     "caption": {
+      "sv": "USA:s flagga",
+      "en": "Flag of the United States",
+      "de": "Flagge der Vereinigten Staaten",
+      "es": "Bandera de Estados Unidos",
+      "fr": "Drapeau des États-Unis"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-usa"
+    }
+   ],
    "sources": [
     "natural-earth-countries"
    ],
@@ -234582,6 +235014,22 @@
      "to": 2024
     }
    ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "croatia",
+     "caption": {
+      "sv": "Kroatiens flagga",
+      "en": "Flag of Croatia",
+      "de": "Flagge Kroatiens",
+      "es": "Bandera de Croacia",
+      "fr": "Drapeau de la Croatie"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-kroatien"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -235983,6 +236431,22 @@
      "polity": "montenegro",
      "from": 2006,
      "to": 2024
+    }
+   ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "montenegro",
+     "caption": {
+      "sv": "Montenegros flagga",
+      "en": "Flag of Montenegro",
+      "de": "Flagge Montenegros",
+      "es": "Bandera de Montenegro",
+      "fr": "Drapeau du Monténégro"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-montenegro"
     }
    ],
    "sources": [
@@ -237497,6 +237961,22 @@
      "polity": "nordmakedonien",
      "from": 1992,
      "to": 2024
+    }
+   ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "north-macedonia",
+     "caption": {
+      "sv": "Nordmakedoniens flagga",
+      "en": "Flag of North Macedonia",
+      "de": "Flagge Nordmazedoniens",
+      "es": "Bandera de Macedonia del Norte",
+      "fr": "Drapeau de la Macédoine du Nord"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-nordmakedonien"
     }
    ],
    "sources": [
@@ -239368,6 +239848,22 @@
      "polity": "albanien",
      "from": 1991,
      "to": 2024
+    }
+   ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "albania",
+     "caption": {
+      "sv": "Albaniens flagga",
+      "en": "Flag of Albania",
+      "de": "Flagge Albaniens",
+      "es": "Bandera de Albania",
+      "fr": "Drapeau de l’Albanie"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-albanien"
     }
    ],
    "sources": [
@@ -241797,6 +242293,22 @@
      "polity": "bulgarien",
      "from": 1880,
      "to": 2024
+    }
+   ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "bulgaria",
+     "caption": {
+      "sv": "Bulgariens flagga",
+      "en": "Flag of Bulgaria",
+      "de": "Flagge Bulgariens",
+      "es": "Bandera de Bulgaria",
+      "fr": "Drapeau de la Bulgarie"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-bulgarien"
     }
    ],
    "sources": [
@@ -265876,6 +266388,22 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "china",
+     "caption": {
+      "sv": "Kinas flagga",
+      "en": "Flag of China",
+      "de": "Flagge Chinas",
+      "es": "Bandera de China",
+      "fr": "Drapeau de la Chine"
+     },
+     "credit": "Wikimedia Commons (kopia av filen, upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-kina"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -279618,6 +280146,22 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "india-tricolour",
+     "caption": {
+      "sv": "Indiens flagga",
+      "en": "Flag of India",
+      "de": "Flagge Indiens",
+      "es": "Bandera de la India",
+      "fr": "Drapeau de l’Inde"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-indien"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -283287,6 +283831,22 @@
      "polity": "rumanien",
      "from": 1990,
      "to": 2024
+    }
+   ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "romania",
+     "caption": {
+      "sv": "Rumäniens flagga",
+      "en": "Flag of Romania",
+      "de": "Flagge Rumäniens",
+      "es": "Bandera de Rumanía",
+      "fr": "Drapeau de la Roumanie"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-rumanien"
     }
    ],
    "sources": [
@@ -290673,6 +291233,22 @@
      "to": 2024
     }
    ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "ukraine",
+     "caption": {
+      "sv": "Ukrainas flagga",
+      "en": "Flag of Ukraine",
+      "de": "Flagge der Ukraine",
+      "es": "Bandera de Ucrania",
+      "fr": "Drapeau de l’Ukraine"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-ukraina"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -294823,6 +295399,22 @@
      "polity": "belarus",
      "from": 1992,
      "to": 2024
+    }
+   ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "belarus",
+     "caption": {
+      "sv": "Belarus flagga",
+      "en": "Flag of Belarus",
+      "de": "Flagge von Belarus",
+      "es": "Bandera de Bielorrusia",
+      "fr": "Drapeau de la Biélorussie"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-belarus"
     }
    ],
    "sources": [
@@ -299077,6 +299669,22 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "south-africa",
+     "caption": {
+      "sv": "Sydafrikas flagga",
+      "en": "Flag of South Africa",
+      "de": "Flagge Südafrikas",
+      "es": "Bandera de Sudáfrica",
+      "fr": "Drapeau de l’Afrique du Sud"
+     },
+     "credit": "Wikimedia Commons (kopia av filen, upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-sydafrika"
+    }
+   ],
    "sources": [
     "natural-earth-countries"
    ],
@@ -302639,6 +303247,22 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "nigeria-green-white-green",
+     "caption": {
+      "sv": "Nigerias flagga",
+      "en": "Flag of Nigeria",
+      "de": "Flagge Nigerias",
+      "es": "Bandera de Nigeria",
+      "fr": "Drapeau du Nigeria"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-nigeria"
+    }
+   ],
    "sources": [
     "natural-earth-countries"
    ],
@@ -308040,6 +308664,22 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "mali",
+     "caption": {
+      "sv": "Malis flagga",
+      "en": "Flag of Mali",
+      "de": "Flagge Malis",
+      "es": "Bandera de Malí",
+      "fr": "Drapeau du Mali"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-mali"
+    }
+   ],
    "sources": [
     "natural-earth-countries"
    ],
@@ -310595,6 +311235,22 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "kenya",
+     "caption": {
+      "sv": "Kenyas flagga",
+      "en": "Flag of Kenya",
+      "de": "Flagge Kenias",
+      "es": "Bandera de Kenia",
+      "fr": "Drapeau du Kenya"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-kenya"
+    }
+   ],
    "sources": [
     "natural-earth-countries"
    ],
@@ -311674,6 +312330,22 @@
      "polity": "kosovo",
      "from": 2008,
      "to": 2024
+    }
+   ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "kosovo",
+     "caption": {
+      "sv": "Kosovos flagga",
+      "en": "Flag of Kosovo",
+      "de": "Flagge des Kosovo",
+      "es": "Bandera de Kosovo",
+      "fr": "Drapeau du Kosovo"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-kosovo"
     }
    ],
    "sources": [
@@ -313744,6 +314416,22 @@
      "to": 2024
     }
    ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "moldova",
+     "caption": {
+      "sv": "Moldaviens flagga",
+      "en": "Flag of Moldova",
+      "de": "Flagge der Republik Moldau",
+      "es": "Bandera de Moldavia",
+      "fr": "Drapeau de la Moldavie"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-moldavien"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -314005,6 +314693,22 @@
      "polity": "malta",
      "from": 1967,
      "to": 2024
+    }
+   ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "malta",
+     "caption": {
+      "sv": "Maltas flagga",
+      "en": "Flag of Malta",
+      "de": "Flagge Maltas",
+      "es": "Bandera de Malta",
+      "fr": "Drapeau de Malte"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-malta"
     }
    ],
    "sources": [
@@ -314401,6 +315105,22 @@
      "polity": "cypern",
      "from": 1961,
      "to": 2024
+    }
+   ],
+   "emblems": [
+    {
+     "kind": "flag",
+     "file": "cyprus",
+     "caption": {
+      "sv": "Cyperns flagga",
+      "en": "Flag of Cyprus",
+      "de": "Flagge Zyperns",
+      "es": "Bandera de Chipre",
+      "fr": "Drapeau de Chypre"
+     },
+     "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
+     "license": "Public domain",
+     "source": "commons-flagga-cypern"
     }
    ],
    "sources": [
