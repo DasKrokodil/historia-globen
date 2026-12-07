@@ -10,6 +10,7 @@
 // (`view.unit`), och där tonas omgivningen utanför platsen ned.
 import { Z } from './registry.js';
 import { traceRing, hasSeam } from './area-style.js';
+import { t } from '../model.js';
 
 /** Grannlandskapens linje i platsens karta (drawSiblings, #2698): mått i skärmpixlar, färger som i drawHints men svagare. */
 export const SIBLING = { core: 1.5, dash: 7, gap: 5, line: 'rgba(246,230,190,0.7)', casing: 'rgba(12,24,44,0.8)' };
@@ -35,7 +36,7 @@ export function entry() {
 }
 
 export class PlacesLayer {
-  constructor() { this.place = null; this.step = null; this.stepMark = null; this.stepLine = null; this.cards = []; this.hints = false; this.px = 1; this.enabled = false; this._paths = new Map(); }
+  constructor() { this.place = null; this.step = null; this.stepMark = null; this.stepLine = null; this.cards = []; this.labelIds = new Set(); this.hints = false; this.px = 1; this.enabled = false; this._paths = new Map(); }
 
   /**
    * Konturen som banor på lagerbilden W × H: `fill` för fyllningen och `edge` för strokningen. Ringarna läggs med traceRing
@@ -229,6 +230,47 @@ export class PlacesLayer {
       ctx.strokeStyle = color;
       ctx.lineWidth = w;
       for (const place of this.cards) ctx.stroke(this.path(place, W, H).edge);
+    }
+    ctx.restore();
+    this.drawHintLabels(ctx, W, H, unit);
+  }
+
+  /**
+   * Namnet vid konturen (#1954) för platserna i raden "Länder och landskap här" (labelIds, js/ui/places-here.js), så att linjen inte
+   * skiljs från rikenas gränser bara med form och färg. Namnet står vid rutans mitt, i skärmpixlar, med mörk kant som andra etiketter.
+   */
+  /** Mitten av platsens största del (störst ruta), så att namnet hamnar på land och inte i havet mellan öarna (Aotearoa med Chathamöarna). */
+  labelPoint(place) {
+    const g = place.boundary.geometry;
+    let best = null, bestArea = -1;
+    for (const poly of g.type === 'Polygon' ? [g.coordinates] : g.coordinates) {
+      let w = Infinity, e = -Infinity, s = Infinity, n = -Infinity;
+      for (const [x, y] of poly[0]) { w = Math.min(w, x); e = Math.max(e, x); s = Math.min(s, y); n = Math.max(n, y); }
+      if ((e - w) * (n - s) > bestArea) { bestArea = (e - w) * (n - s); best = [(w + e) / 2, (s + n) / 2]; }
+    }
+    return best ?? [0, 0];
+  }
+
+  drawHintLabels(ctx, W, H, unit) {
+    if (!this.labelIds?.size) return;
+    ctx.save();
+    ctx.font = `italic ${17 * unit}px "IM Fell English", Georgia, serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineWidth = 3.4 * unit;
+    ctx.lineJoin = 'round';
+    for (const place of this.cards) {
+      if (!this.labelIds.has(place.id)) continue;
+      const [lon, lat] = this.labelPoint(place);
+      const x = (lon + 180) / 360 * W, y = (90 - lat) / 180 * H, name = t(place.name);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(1 / Math.max(0.35, Math.cos(lat * Math.PI / 180)), 1); // som markörens namn: bredden i bild, inte på ekvirektangeln
+      ctx.strokeStyle = 'rgba(12,24,44,0.85)';
+      ctx.strokeText(name, 0, 0);
+      ctx.fillStyle = 'rgba(250,240,214,1)';
+      ctx.fillText(name, 0, 0);
+      ctx.restore();
     }
     ctx.restore();
   }

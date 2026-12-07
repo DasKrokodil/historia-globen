@@ -14,6 +14,7 @@ import { placeAt, placeEvents, placeBounds } from '../place-geo.js';
 import { showPlaceCard, visibleEvents, ensurePlaceFacts } from '../focus/place.js';
 import { ui } from '../i18n.js';
 import { say } from '../ui/status.js';
+import { createPlacesHere } from '../ui/places-here.js';
 
 /** Hur länge ett tryck med finger väntar på ett eventuellt dubbeltryck (som zoomar, #233) innan det öppnar platsen. */
 const TOUCH_WAIT_MS = 380;
@@ -207,5 +208,8 @@ export function createPlaces(app) {
     }
   }
 
-  return { allowed, ensure, tap, canTapAt, showInFlat, openStep, closeStep, markStep, lineStep, cards: () => cards };
+  const api = { allowed, ensure, tap, canTapAt, showInFlat, openStep, closeStep, markStep, lineStep, follow, centre, cards: () => cards };
+  // Raden "Länder och landskap här" (#1954): upptäckten på kartan, med knappar som följer platsen direkt
+  if (typeof document !== 'undefined') createPlacesHere({ ...app, places: api }); // provet kör controllern utan webbläsare
+  return api;
 }

@@ -438,6 +438,8 @@
   "regionView.markedHint": "highlighted, Enter opens the fact box",
   "place.noneHere": "No place with its own card is in the middle of the view. Choose a place under Search and follow → Countries and provinces.",
   "place.hereKey": "{place}: a place with a card. Press Enter to follow it.",
+  "placesHere.label": "Countries and provinces here",
+  "placesHere.follow": "Follow {place}",
   "place.enterBusy.fokus": "Enter does not open a place while you are following something. Choose “Back to all of time” first.",
   "place.enterBusy.tur": "Enter does not open a place during a tour. Choose “Leave the tour” first.",
   "place.enterBusy.lektion": "Enter does not open a place in lesson mode. Places open only through the lesson’s steps.",

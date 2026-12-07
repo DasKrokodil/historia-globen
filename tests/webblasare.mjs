@@ -9458,6 +9458,31 @@ async function run(browser, vp) {
       return `pausade vid första händelsen (${first.start}): ${pause}; Skåne: ${stops.join(" → ")}; byte till Sverige 1658: ${swapped.length} stopp`;
     } finally { await tctx.close(); }
   });
+  // #1954 (alternativ C): inzoomat utan Fokus står raden "Länder och landskap här" med en knapp per plats under mitten av vyn;
+  // knappen går att nå med Tab, har en egen aria-label och följer platsen direkt med Enter eller tryck (ingen väntan på dubbeltryck).
+  await check('raden "Länder och landskap här": knapp för platsen under mitten, når med Tab, följer direkt, ingen sidleds rullning (#1954)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.goto(`${BASE}?ny=platsrad#y=1850&c=-41,174,4`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#places-here:not([hidden]) button', { timeout: T.step * 3 });
+      const row = await tp.evaluate(() => { const r = document.getElementById('places-here'), b = r.querySelector('button'); const box = r.getBoundingClientRect(); return { text: r.innerText, label: b.getAttribute('aria-label'), group: r.getAttribute('role'), named: r.getAttribute('aria-labelledby'), hs: document.documentElement.scrollWidth > innerWidth, inside: box.left >= 0 && box.right <= innerWidth, h: b.getBoundingClientRect().height }; });
+      if (!/Länder och landskap här/.test(row.text) || !/Aotearoa/.test(row.text)) throw new Error(`raden säger "${row.text}"`);
+      if (row.label !== 'Följ Nya Zeeland (Aotearoa)' || row.group !== 'group' || !row.named) throw new Error(`knappens eller gruppens namn: ${JSON.stringify(row)}`);
+      if (row.hs || !row.inside) throw new Error('raden ger sidleds rullning eller ligger utanför skärmen');
+      if (row.h < 44) throw new Error(`knappen är ${row.h} px hög, under 44 px`);
+      if (!/^Följ Nya Zeeland/.test(row.text.split('\n')[1] ?? '')) throw new Error(`knappens synliga text säger inte Följ: ${row.text}`);
+      let reached = false;
+      for (let i = 0; i < 60 && !reached; i++) { await tp.keyboard.press('Tab'); reached = await tp.evaluate(() => document.activeElement?.classList.contains('places-here-btn')); }
+      if (!reached) throw new Error('knappen nås inte med Tab');
+      await tp.keyboard.press('Enter');
+      await tp.waitForFunction(() => !document.getElementById('focus-bar').hidden && /Aotearoa/.test(document.getElementById('focus-title').textContent), null, { timeout: T.step });
+      if (!(await tp.isHidden('#places-here'))) throw new Error('raden står kvar medan platsen följs');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `${vp.width} px: raden, Tab och Enter följer platsen direkt, knappen ${Math.round(row.h)} px hög`;
+    } finally { await tctx.close(); }
+  });
+
 
   // #2554: glesa platser går igenom alla händelser, med kort automatisk paus och stegknappar som fungerar med tangentbord.
   await check('gles platsuppspelning stegar mellan händelser (#2554)', async () => {

@@ -438,6 +438,8 @@
   "regionView.markedHint": "en évidence, Entrée ouvre la fiche",
   "place.noneHere": "Aucun lieu avec fiche propre n’est au centre de la vue. Choisissez un lieu dans « Chercher et suivre » → « Pays et provinces historiques ».",
   "place.hereKey": "{place} : un lieu avec fiche. Appuyez sur Entrée pour le suivre.",
+  "placesHere.label": "Pays et provinces historiques ici",
+  "placesHere.follow": "Suivre {place}",
   "place.enterBusy.fokus": "La touche Entrée n’ouvre pas de lieu pendant que vous suivez quelque chose. Choisissez d’abord « Revenir à toute la chronologie ».",
   "place.enterBusy.tur": "La touche Entrée n’ouvre pas de lieu pendant une visite. Choisissez d’abord « Quitter la visite ».",
   "place.enterBusy.lektion": "La touche Entrée n’ouvre pas de lieu en mode leçon. Les lieux ne s’ouvrent que par les étapes de la leçon.",

@@ -438,6 +438,8 @@
   "regionView.markedHint": "resaltado, Intro abre la ficha",
   "place.noneHere": "Ningún lugar con ficha propia está en el centro de la vista. Elija un lugar en «Buscar y seguir» → «Países y provincias históricas».",
   "place.hereKey": "{place}: un lugar con ficha. Pulse Intro para seguirlo.",
+  "placesHere.label": "Países y provincias históricas aquí",
+  "placesHere.follow": "Seguir {place}",
   "place.enterBusy.fokus": "Intro no abre un lugar mientras usted sigue algo. Elija primero «Volver a todo el tiempo».",
   "place.enterBusy.tur": "Intro no abre un lugar durante un recorrido. Elija primero «Salir del recorrido».",
   "place.enterBusy.lektion": "Intro no abre un lugar en el modo lección. Los lugares solo se abren con los pasos de la lección.",
