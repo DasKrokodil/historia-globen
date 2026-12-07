@@ -31,7 +31,7 @@ test('länderna kommer ur platsernas periods: Sverige, Norge (Sverige-Norge), Fi
   assert.deepEqual(ids('tysk-romerska-riket'), ['estland', 'lettland', 'belgien', 'nederlanderna', 'luxemburg', 'tyskland', 'osterrike', 'schweiz', 'tjeckien', 'serbien', 'slovenien', 'kroatien']);
   assert.deepEqual(ids('habsburgska-riket'), ['belgien', 'nederlanderna', 'luxemburg', 'osterrike', 'tjeckien', 'slovakien', 'ungern', 'serbien', 'slovenien', 'kroatien', 'rumanien']);
   assert.deepEqual(ids('spanska-imperiet'), ['belgien', 'nederlanderna', 'luxemburg', 'spanien', 'portugal', 'kroatien']);
-  assert.deepEqual(ids('nederlandska-kolonialvaldet'), ['belgien', 'nederlanderna', 'luxemburg']);
+  assert.deepEqual(ids('nederlandska-kolonialvaldet'), ['belgien', 'nederlanderna', 'luxemburg', 'taiwan']);
   assert.deepEqual(ids('belgien'), ['belgien', 'luxemburg']);
   assert.deepEqual(ids('tyska-riket'), ['estland', 'lettland', 'litauen', 'belgien', 'luxemburg', 'tyskland', 'polen', 'ukraina', 'belarus']);
   assert.deepEqual(ids('nazityskland'), ['belgien', 'nederlanderna', 'luxemburg', 'tyskland', 'osterrike', 'grekland', 'serbien', 'slovenien', 'ukraina', 'belarus', 'kosovo']);
