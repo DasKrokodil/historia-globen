@@ -231,7 +231,7 @@ export class GlobeDetail {
         cx.globalAlpha = alpha; cx.drawImage(this.fade, 0, 0);
         cx.restore();
       };
-      this.layers(cx, W, H, drawFaded);
+      this.layers(cx, W, H, drawFaded, this.region.texelPerCss); // texelPerCss: så att linjerna kan hålla sig tunna på skärmen (#3027)
     });
     this.overlayTex.needsUpdate = true;
     this.layersDirty = false;
