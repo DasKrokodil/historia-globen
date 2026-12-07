@@ -11512,7 +11512,7 @@ async function run(browser, vp) {
     await page.click('#focus-menu [data-sort="alfabetiskt"]');
     await visible('#focus-menu .focus-active');
     const active = (await page.textContent('#focus-menu .focus-active')).replace(/\s+/g, ' ').trim();
-    if (!/Sök: “rom”/.test(active) || !/Filter: Riken/.test(active) || !/Sortering: Alfabetiskt/.test(active)) {
+    if (!/Sök: “rom”/.test(active) || !/Filter: Stater och områden/.test(active) || !/Sortering: Alfabetiskt/.test(active)) {
       throw new Error(`aktiva val saknas: ${active}`);
     }
     await page.fill('#focus-menu .focus-search', 'rom & "');
