@@ -7147,6 +7147,24 @@
     {"id": "wd-q70520", "title": "Wikidata: Great Chicago Fire (Q70520)", "url": "https://www.wikidata.org/wiki/Q70520", "license": "CC0", "checked": "2026-12-07"},
     {"id": "wd-q1184935", "title": "Wikidata: Lourdes apparitions (Q1184935)", "url": "https://www.wikidata.org/wiki/Q1184935", "license": "CC0", "checked": "2026-12-07"},
     {"id": "wd-q3646645", "title": "Wikidata: 1812 Caracas earthquake (Q3646645)", "url": "https://www.wikidata.org/wiki/Q3646645", "license": "CC0", "checked": "2026-12-07"},
-    {"id": "pmc-linseele-fayum-2014", "title": "Linseele m.fl. 2014, New archaeozoological data from the Fayum \"Neolithic\" with a critical assessment of the evidence for early stock keeping in Egypt – PLOS ONE (PMC4195595)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4195595/", "license": "CC BY 4.0", "checked": "2026-12-07"}
+    {"id": "pmc-linseele-fayum-2014", "title": "Linseele m.fl. 2014, New archaeozoological data from the Fayum \"Neolithic\" with a critical assessment of the evidence for early stock keeping in Egypt – PLOS ONE (PMC4195595)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4195595/", "license": "CC BY 4.0", "checked": "2026-12-07"},
+    {"id": "geonames-618132", "title": "GeoNames: Cărbuna", "url": "https://www.geonames.org/618132/", "license": "CC BY 4.0", "checked": "2026-12-04"},
+    {"id": "geonames-618572", "title": "GeoNames: Beșalma", "url": "https://www.geonames.org/618572/", "license": "CC BY 4.0", "checked": "2026-12-04"},
+    {"id": "geonames-618426", "title": "GeoNames: Chișinău", "url": "https://www.geonames.org/618426/", "license": "CC BY 4.0", "checked": "2026-12-04"},
+    {"id": "kiosak-tidig-trypillia", "title": "D. Kiosak m.fl.: The chronology of the Early Trypillian expansion, Radiocarbon", "url": "https://doi.org/10.1017/RDC.2024.88", "license": "CC BY 4.0", "checked": "2026-12-07"},
+    {"id": "md-monumentregister", "title": "Moldaviens parlament: Registrul monumentelor Republicii Moldova ocrotite de stat, beslut 1531-XII", "url": "https://dataset.gov.md/resources/2018-05/Registrul%20Monumntelor%20RM.pdf", "license": "Public domain", "checked": "2026-12-07"},
+    {"id": "md-museiregister", "title": "Moldaviens kulturministerium: Registrul muzeelor din Republica Moldova, beslut 82 och 561", "url": "https://mc.gov.md/sites/default/files/file-cloud/reg-muz-2025.pdf", "license": "Public domain", "checked": "2026-12-07"},
+    {"id": "frus-kisinjov-1903", "title": "USA:s utrikesdepartement: John Hays telegram till McCormick den 29 april 1903, FRUS 1903, dokument 676", "url": "https://history.state.gov/historicaldocuments/frus1903/d676", "license": "Public domain", "checked": "2026-12-07"},
+    {"id": "md-sjalvstandighetsforklaring", "title": "Moldaviens parlament: Declarația de independență a Republicii Moldova, lag 691-XII", "url": "https://www.constcourt.md/public/files/file/Baza%20legala/Declaratia_rom.pdf", "license": "Public domain", "checked": "2026-12-07"},
+    {"id": "eu-moldavien-utvidgning", "title": "Europeiska kommissionen: Moldova, EU enlargement policy", "url": "https://enlargement.ec.europa.eu/countries/moldova_en", "license": "CC BY 4.0", "checked": "2026-12-07"},
+    {"id": "wd-q2374273", "title": "Wikidata: Soroca Fort", "url": "https://www.wikidata.org/wiki/Q2374273", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-q7376959", "title": "Wikidata: Rudi Monastery", "url": "https://www.wikidata.org/wiki/Q7376959", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-q625814", "title": "Wikidata: National Library of Moldova", "url": "https://www.wikidata.org/wiki/Q625814", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-q1814439", "title": "Wikidata: Kishinev pogrom", "url": "https://www.wikidata.org/wiki/Q1814439", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-q1097810", "title": "Wikidata: Moldova State University", "url": "https://www.wikidata.org/wiki/Q1097810", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-q15212003", "title": "Wikidata: Cricova", "url": "https://www.wikidata.org/wiki/Q15212003", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-q2898951", "title": "Wikidata: Codru Reserve", "url": "https://www.wikidata.org/wiki/Q2898951", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-q12736098", "title": "Wikidata: National Museum of History of Moldova", "url": "https://www.wikidata.org/wiki/Q12736098", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-q15838244", "title": "Wikidata: Orhei National Park", "url": "https://www.wikidata.org/wiki/Q15838244", "license": "CC0", "checked": "2026-12-07"}
   ]
 }
