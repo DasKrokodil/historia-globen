@@ -216,7 +216,7 @@
           "bounds": [15.35, 55.644, 18.163, 57.928],
           "sources": ["natural-earth-relief"],
           "review": "source-checked",
-          "license": "Public domain (Natural Earth); bearbetad med tools/terrang.py"
+          "license": "Public domain, bearbetad"
         },
         {
           "id": "terrang-polen",
@@ -229,7 +229,7 @@
           "bounds": [12.934, 48.282, 25.296, 55.578],
           "sources": ["natural-earth-relief"],
           "review": "source-checked",
-          "license": "Public domain (Natural Earth); bearbetad med tools/terrang.py"
+          "license": "Public domain, bearbetad"
         },
         {
           "id": "terrang-egypten",
@@ -242,7 +242,7 @@
           "bounds": [21.049, 18.732, 40.521, 34.908],
           "sources": ["natural-earth-relief"],
           "review": "source-checked",
-          "license": "Public domain (Natural Earth); bearbetad med tools/terrang.py"
+          "license": "Public domain, bearbetad"
         }
       ]
     }
