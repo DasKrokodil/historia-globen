@@ -159,6 +159,8 @@ export function region(lat, lon) {
   if (lon >= 52 && lon < 64 && lat > -22 && lat < -3) return 'Afrika'; // Maskarenerna och Seychellerna (#1334)
   if (lat >= 36.6 && lat <= 40.45 && lon < 28.9 && lon > aegeanCoastLon(lat)) return 'Asien'; // västra Anatolien (#1334)
   if (northAnatolia(lat, lon)) return 'Asien'; // Svartahavskusten (#2017)
+  // Cypern (beslut DasKrokodil 2026-12-07, #1832): hela ön, även norr om 35° N, räknas som Europa (Natural Earth 1:10m: 34,55–35,71° N, 32,26–34,60° Ö).
+  if (lat >= 34.5 && lat <= 35.75 && lon >= 32.2 && lon <= 34.7) return 'Europa';
   if (lat >= 35 && (lon < 28.9 || (lat >= 41 && lon < 60 && northOfCaucasus(lat, lon)))) return 'Europa';
   return 'Asien';
 }
