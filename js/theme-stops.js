@@ -26,13 +26,35 @@ export function sparsePlaceEvents(placeEvents = []) {
 /**
  * Stoppen när man följer en plats (#2453). Ett litet landskap (högst nio händelser) pausar vid alla sina händelser: en `major`
  * där kommer från Sveriges lista, inte från landskapet självt, och ska inte göra den till landskapets enda stopp (Södermanland,
- * Småland, Bohuslän). Andra platser och större landskap (Skåne, Uppland) väljer de viktiga som förut, via themeStops().
+ * Småland, Bohuslän). Andra platser och större landskap (Skåne, Uppland) väljer de viktiga som förut, via themeStops(), men
+ * med högst tre krig bland pauserna (#2714).
  */
 export function placeStops(place, placeEvents = []) {
   if (place?.type === 'landskap' && placeEvents.length <= ALL_STOPS_MAX) {
     return [...placeEvents].sort((a, b) => a.start - b.start || (a.end ?? a.start) - (b.end ?? b.start));
   }
-  return themeStops(placeEvents);
+  return capWarStops(themeStops(placeEvents));
+}
+
+/** Högst så här många av en plats pauser får vara krig (beslut 2026-12-07, #2714). */
+export const WAR_STOPS_MAX = 3;
+
+/** Hur stark krigets markering är: `top` och `major` (krigets viktigaste) före bara `top`, före bara `major`. */
+const warRank = e => (e.top ? 2 : 0) + (e.major ? 1 : 0);
+
+/**
+ * Krigens `top` och `major` är satta för krigets egen vy och får inte ta över platsens pauser (#2714: Kina och Indien hade
+ * fem respektive sex krig bland nio pauser). Har platsen fler än tre krig bland sina markerade händelser pausar den bara vid
+ * de tre starkast markerade (`top` och `major` före `top` före `major`, därefter tidigast); platsens övriga pauser rörs inte.
+ * Omarkerade händelser (reserven när ingen är markerad) och platser med högst tre krig påverkas inte. Krigets egen vy,
+ * kartan och tidslinjen läser inte den här funktionen.
+ */
+function capWarStops(stops) {
+  const isWar = e => e.category === 'krig' && (e.top || e.major);
+  const wars = stops.filter(isWar);
+  if (wars.length <= WAR_STOPS_MAX) return stops;
+  const keep = new Set([...wars].sort((a, b) => warRank(b) - warRank(a) || a.start - b.start).slice(0, WAR_STOPS_MAX));
+  return stops.filter(e => !isWar(e) || keep.has(e));
 }
 
 /** Nyckeln som ett visat stopp sparas under (skild från krigens och resornas). */

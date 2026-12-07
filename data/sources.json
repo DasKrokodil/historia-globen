@@ -1283,7 +1283,7 @@
     {"id": "wp-cultural-revolution", "title": "Cultural Revolution – Wikipedia", "url": "https://en.wikipedia.org/wiki/Cultural_Revolution", "license": "CC BY-SA 4.0", "checked": "2026-11-05"},
     {"id": "wp-montreal-protocol", "title": "Montreal Protocol – Wikipedia", "url": "https://en.wikipedia.org/wiki/Montreal_Protocol", "license": "CC BY-SA 4.0", "checked": "2026-11-05"},
     {"id": "wp-montreal", "title": "Montreal – Wikipedia", "url": "https://en.wikipedia.org/wiki/Montreal", "license": "CC BY-SA 4.0", "checked": "2026-11-05"},
-    {"id": "wp-history-of-new-zealand", "title": "History of New Zealand – Wikipedia", "url": "https://en.wikipedia.org/wiki/History_of_New_Zealand", "license": "CC BY-SA 4.0", "checked": "2026-11-05"},
+    {"id": "wp-history-of-new-zealand", "title": "History of New Zealand – Wikipedia", "url": "https://en.wikipedia.org/wiki/History_of_New_Zealand", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
     {"id": "wp-great-zimbabwe", "title": "Great Zimbabwe – Wikipedia", "url": "https://en.wikipedia.org/wiki/Great_Zimbabwe", "license": "CC BY-SA 4.0", "checked": "2026-11-05"},
     {"id": "wp-marco-polo", "title": "Marco Polo – Wikipedia", "url": "https://en.wikipedia.org/wiki/Marco_Polo", "license": "CC BY-SA 4.0", "checked": "2026-11-05"},
     {"id": "wp-shangdu", "title": "Shangdu – Wikipedia", "url": "https://en.wikipedia.org/wiki/Shangdu", "license": "CC BY-SA 4.0", "checked": "2026-11-05"},
@@ -1792,6 +1792,7 @@
     { "id": "iho-hav-granser", "title": "Indian Ocean – Wikipedia, avsnittet Extent and data: IHO:s gräns mot Stilla havet söder om Australien, meridianen 146°49′ Ö från South East Cape på Tasmanien (Limits of Oceans and Seas, 3:e upplagan 1953); för havsnamnen i regionvyn (#1689)", "url": "https://en.wikipedia.org/wiki/Indian_Ocean", "license": "CC BY-SA 4.0", "checked": "2026-11-20" },
     { "id": "natural-earth-ortnamn", "title": "Natural Earth 1:10m, orter, hav och länders namn (ne_10m_populated_places, ne_10m_geography_marine_polys och ne_10m_admin_0_countries ur natural-earth-vector 5.1.2), ortnamn för regionvyn (#1643)", "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/", "license": "Public domain", "checked": "2026-11-14" },
     { "id": "natural-earth-vatten", "title": "Natural Earth 1:10m, sjöar och floder (ne_10m_lakes, ne_10m_lakes_europe, ne_10m_rivers_lake_centerlines och ne_10m_rivers_europe ur natural-earth-vector v5.1.2), vatten för platsens karta (#2699)", "url": "https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson", "license": "Public domain", "checked": "2026-12-03" },
+    { "id": "natural-earth-relief", "title": "Natural Earth 1:10m Shaded Relief (SR_HR 2.0.0, med ne_10m_land)", "url": "https://www.naturalearthdata.com/downloads/10m-raster-data/10m-shaded-relief/", "license": "Public domain", "checked": "2026-12-07" },
     { "id": "wp-land-saint-kitts-och-nevis", "title": "Saint Kitts and Nevis – Wikipedia (faktarutan: självständighet)", "url": "https://en.wikipedia.org/wiki/Saint_Kitts_and_Nevis", "license": "CC BY-SA 4.0", "checked": "2026-11-07" },
     { "id": "wp-land-mikronesiska-federationen", "title": "Federated States of Micronesia – Wikipedia (faktarutan: självständighet)", "url": "https://en.wikipedia.org/wiki/Federated_States_of_Micronesia", "license": "CC BY-SA 4.0", "checked": "2026-11-07" },
     { "id": "wp-land-kiribati", "title": "Kiribati – Wikipedia (faktarutan: självständighet)", "url": "https://en.wikipedia.org/wiki/Kiribati", "license": "CC BY-SA 4.0", "checked": "2026-11-07" },
@@ -7194,6 +7195,7 @@
     {"id": "hsg-malta", "title": "USA:s utrikesdepartement, Office of the Historian: A Guide to the United States’ History of Recognition, Diplomatic, and Consular Relations, by Country, since 1776: Malta", "url": "https://history.state.gov/countries/malta", "license": "Public domain", "checked": "2026-12-07"},
     {"id": "eu-landprofil-malta", "title": "Europeiska unionen: Malta", "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/malta_en", "license": "CC BY 4.0", "checked": "2026-12-07"},
     {"id": "eu-malta-euro", "title": "Europeiska kommissionen: Malta and the euro", "url": "https://economy-finance.ec.europa.eu/euro/eu-countries-and-euro/malta-and-euro_en", "license": "CC BY 4.0", "checked": "2026-12-07"},
+<<<<<<< HEAD
     {"id": "eu-valletta-2018", "title": "Europeiska kommissionen: Leeuwarden and Valletta 2018, European Capitals of Culture", "url": "https://culture.ec.europa.eu/policies/culture-in-cities-and-regions/designated-capitals-of-culture/leeuwarden-and-valletta", "license": "CC BY 4.0", "checked": "2026-12-07"},
     {"id": "wp-aetokremnos", "title": "Aetokremnos – Wikipedia", "url": "https://en.wikipedia.org/wiki/Aetokremnos", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
     {"id": "wd-q1752701", "title": "Wikidata: Aetokremnos (Q1752701)", "url": "https://www.wikidata.org/wiki/Q1752701", "license": "CC0", "checked": "2026-12-07"},
@@ -7235,5 +7237,10 @@
     {"id": "eu-aarhus-pafos-2017", "title": "Europeiska kommissionen: Aarhus and Pafos, European Capitals of Culture 2017", "url": "https://culture.ec.europa.eu/policies/culture-in-cities-and-regions/designated-capitals-of-culture/aarhus-and-pafos", "license": "CC BY 4.0", "checked": "2026-12-07"},
     {"id": "wd-q180918", "title": "Wikidata: Paphos (Q180918)", "url": "https://www.wikidata.org/wiki/Q180918", "license": "CC0", "checked": "2026-12-07"},
     {"id": "wd-q3856", "title": "Wikidata: Nicosia (Q3856)", "url": "https://www.wikidata.org/wiki/Q3856", "license": "CC0", "checked": "2026-12-07"}
+=======
+    {"id": "wp-history-of-sweden", "title": "History of Sweden – Wikipedia", "url": "https://en.wikipedia.org/wiki/History_of_Sweden", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
+    {"id": "wp-history-of-poland", "title": "History of Poland – Wikipedia", "url": "https://en.wikipedia.org/wiki/History_of_Poland", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
+    {"id": "eu-valletta-2018", "title": "Europeiska kommissionen: Leeuwarden and Valletta 2018, European Capitals of Culture", "url": "https://culture.ec.europa.eu/policies/culture-in-cities-and-regions/designated-capitals-of-culture/leeuwarden-and-valletta", "license": "CC BY 4.0", "checked": "2026-12-07"}
+>>>>>>> origin/main
   ]
 }

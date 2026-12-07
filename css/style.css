@@ -2710,6 +2710,10 @@ details.used-by summary:hover { color: var(--parchment); }
 .detail-country .place-head .place-flat { flex: 0 0 auto; margin: 0; }
 .place-card-intro { white-space: pre-line; }
 .place-sample { margin: 4px 0 8px; }
+/* Landets historia i korthet (#2557): en liten rubrik och några korta meningar under inledningen, oberoende av året */
+.place-history { margin: 6px 0 10px; }
+.place-history-title { margin: 0 0 2px; font: inherit; font-size: max(12px, 0.8em); letter-spacing: 0.06em; text-transform: uppercase; color: var(--brass); }
+.place-history-text { margin: 0; line-height: 1.45; }
 @media (max-width: 760px) and (min-height: 481px) {
   .detail-country .place-head { flex-wrap: nowrap; }
   .detail-country .place-head h3 { min-width: 0; overflow-wrap: anywhere; }
