@@ -10,6 +10,7 @@ import { FocusMenu } from '../ui/focusmenu.js';
 import { ui } from '../i18n.js';
 import { OVERLAY_IDS } from '../surfaces.js';
 import { warStory } from './story.js';
+import { buildWarp } from '../focus-warp.js';
 import { formatYearSpan } from './facts.js';
 import { createFocusTypes } from '../focus/registry.js';
 import { FOCUS_ENTRIES } from '../focus/index.js';
@@ -131,7 +132,9 @@ export function createFocus(app) {
     $('focus-bar').hidden = false;
     $('app').classList.add('focusing');
     app.surfaces.closeGroup('sidopanel'); // listan stängs så att det man följer syns
-    timeline.setFocus({ from: f.from, to: f.to, fine: !!f.fine });
+    // En plats följs på en täthetsvägd skala när dess händelser klumpar sig i tiden (#3024)
+    const warp = f.type === 'place' && !f.fine && f.themeEvents ? buildWarp(f.themeEvents.map(e => e.start), f.from, f.to) : null;
+    timeline.setFocus({ from: f.from, to: f.to, fine: !!f.fine, warp });
     // Krigets kapitel på tidslinjen hör till det man följer (state.focusWar), inte till en typ
     const focusWar = state.focusWar;
     if (focusWar) timeline.setStory(warStory(focusWar, { timeline, focus: f, end: app.playback.warEndOf() }));
