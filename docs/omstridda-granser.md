@@ -449,3 +449,6 @@ Kartan följer Cliopatrias linje på den gemensamma landgränsen och kartnoten u
 ### Kroatiens landskort vid Bosnien och Hercegovina och Montenegro
 
 Mot Bosnien och Hercegovina och vid Prevlaka följer landgränsen Natural Earth. Kartnoten förklarar det provisoriska läget. [Beslut om Kroatiens landgränser](beslut/2026-11-30-kroatiens-landskort.md).
+
+## Scandinavian minor kingdoms, strukna (#2972, beslut 2026-12-07)
+Cliopatria-posten "Scandinavian minor kingdoms" (500–1002, 43–45 delar, 380 000–426 000 km² 500–865) byggs inte. Skäl: (1) Cliopatria länkar posten till Wikipedia-sidorna *Vendel Period* (500–799, Q1275225) och *Viking Age* (800–1002, Q213649), alltså arkeologiska perioder och inte stater; (2) 43–45 delar över så stor yta är inte styrkt som småriken, och några hundra km² per del är långt under vad en yta på kartan visar; (3) området täcks av Danmark, Norgesväldet, Sverige och Nordsjöväldet i rikena. Mätt 2026-12-07 mot Cliopatria v0.2.1. Beslut: [docs/beslut/2026-12-07-champa-heian-skandinavien-2972.md](beslut/2026-12-07-champa-heian-skandinavien-2972.md).
