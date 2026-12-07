@@ -6799,7 +6799,7 @@ async function run(browser, vp) {
             active: document.activeElement?.matches('#detail .place-head h3') ?? false, where: document.activeElement?.id || document.activeElement?.tagName,
           }));
           if (!got.hash.includes(`f=place:${sc.id}`) || !got.title.includes(place)) throw new Error(`${sc.name}, ${kind}: trycket ändrade Fokus (${got.hash}, "${got.title}")`);
-          if (got.status !== `Plats: ${place}`) throw new Error(`${sc.name}, ${kind}: statusraden säger "${got.status}", väntade "Plats: ${place}"`);
+          if (got.status !== `Det här följer du: ${place}`) throw new Error(`${sc.name}, ${kind}: statusraden säger "${got.status}", väntade "Det här följer du: ${place}"`);
           if (!got.active) throw new Error(`${sc.name}, ${kind}: fokus står inte på kortets rubrik (#1260) utan på ${got.where}`);
           await closeCard(tp);
         }
@@ -7073,8 +7073,8 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
-  // #2702: kartbotten i platsens karta (kind "grund" med bounds i data/bildlager.json, del av #1420). Den riktiga filen har ingen
-  // kartbotten än, så testet lägger till en rad i svaret på data/bildlager.json och en enfärgad testbild (genererad här, inte i repot).
+  // #2702: kartbotten i platsens karta (kind "grund" med bounds i data/bildlager.json, del av #1420). Den riktiga filen har sedan #2703 raden "terrang"
+  // (Öland, Polen, Egypten), men inte för Skåne, så testet lägger till en rad i svaret på data/bildlager.json och en enfärgad testbild (genererad här, inte i repot).
   // Raden är avslagen från början; påslagen i Lager ritas bilden i Skånes ruta under platsens linje, märkningen står i platsens ruta
   // med källa och licens, och när platsens karta stängs släpps bilden (data-ground-held 0) och märkningen försvinner (#1421, #1521).
   await check('kartbotten i platsens karta: en regional skiva ritas i Skåne med märkning och släpps när vyn stängs (#2702)', async () => {

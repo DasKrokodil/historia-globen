@@ -933,7 +933,7 @@ export class Panel {
    * Kortet för ett urval (tema eller plats). empires (#1448, bara platser med periods): { title, note, follow, rows }, där en rad är
    * { years, name, label, run } (run saknas i en tur: raden är då bara text) eller { gap } (en lucka, en läsbar rad).
    */
-  showSelection({ label, name, lead = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, onGlossary = null, placeId = null }) {
+  showSelection({ label, name, lead = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, history = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, onGlossary = null, placeId = null }) {
     this.selectedId = null;
     // Ingen tidsålderns ram (#1713, punkt 4): plats- och temakortet är en ruta för läsning, i samma neutrala mörka kort som rikes-, religions-
     // och krigskorten. Ramen efter första händelsens epok gav olika kort för Skåne (grotta, 3,46:1) och Grönland (papyrus) och ockra text under AA.
@@ -941,7 +941,8 @@ export class Panel {
     // detail-selection: main.js läser upp etiketten (Plats, Tema), också när inget Fokus pågår (#1163). detail-place: platskortet, som är
     // en egen yta i stängregistret (kort, #1865)
     const shown = (emblems ?? []).filter(em => flagUrl(em));
-    const srcs = [...new Set([...(sources ?? []), ...shown.map(em => em.source)])].map(id => this.srcById[id]).filter(Boolean);
+    const historyShown = history && history.review !== 'draft' && t(history);
+    const srcs = [...new Set([...(sources ?? []), ...(historyShown ? history.sources ?? [] : []), ...shown.map(em => em.source)])].map(id => this.srcById[id]).filter(Boolean);
     // Platsens kort (aboutLabel, #1790, #1977): flaggan och vapnet är små (cirka 24 px) bredvid namnet. Bilder vars licens kräver
     // namnuppgift (CC BY, CC BY-SA) ligger sedan #2954 först bland krediterna i den hopfällda raden Om kartan och källor, inte före inledningen
     // (en källrad i första synfältet strider mot #1789); övriga krediter (public domain) står efter dem. Licensen läses ur varje emblem i data/platser.json, inte ur koden.
@@ -984,6 +985,8 @@ export class Panel {
     const introNotesHtml = placeCard && introNotes ? `<p class="theme-filter-note place-intro-notes"${langAttr(introNotes)}>${esc(t(introNotes))}</p>` : '';
     const mapNoteHtml = mapNote ? `<p class="place-map-note">${esc(mapNote)}</p>` : '';
     const introHtml = `<p class="place-intro">${esc(t(intro))}</p>`;
+    // Landets historia i korthet (#2557): fast text om landet, oberoende av året på tidslinjen. Rubriken är en h4 under namnet (h3), källorna står under Om kartan och källor.
+    const historyHtml = placeCard && countryCard && historyShown ? `<div class="place-history"><h4 class="place-history-title">${esc(ui('place.history'))}</h4><p class="place-history-text"${langAttr(history)}>${esc(t(history))}</p></div>` : '';
     const countryIntro = countryCard
       ? `<p class="place-intro place-card-intro"${langAttr(intro)}>${esc(t(intro))}</p><p class="theme-filter-note place-sample">${esc(ui('place.sample'))}</p>`
       : '';
@@ -1003,7 +1006,7 @@ export class Panel {
       ${placeCard ? `<p class="place-state" data-place-state${state ? '' : ' hidden'}>${esc(state)}</p>` : ''}
       ${countryCard ? '' : mapNoteHtml}
       ${emblemHtml}
-      ${countryCard ? countryIntro : introHtml}
+      ${countryCard ? countryIntro : introHtml}${historyHtml}
       ${body.filter(Boolean).join('\n      ')}</div>
       ${!placeCard && srcs.length ? srcLine(srcs, false) : ''}`;
     this.detail.scrollTop = 0;

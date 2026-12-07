@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Terrängskivor för platsens karta (#2703, del av #2556): en förberäknad, ekvirektangulär bild per plats som kartbotten
+(kind "grund" i data/bildlager.json, #2702). Körs för hand, aldrig i webbläsaren (arkitekturens punkt 1).
+
+Källan är Natural Earths gråskalade reliefskuggning "Shaded Relief" i 1:10m, SR_HR (version 2.0.0, 21 600 x 10 800 bildpunkter,
+en bågminut per bildpunkt, cirka 1,85 km vid ekvatorn). Den är public domain enligt Natural Earths användarvillkor
+(https://www.naturalearthdata.com/about/terms-of-use/), härledd ur SRTM Plus-höjddata och klippt mot Natural Earths 1:10m-kust.
+Vatten är en jämn grå ton. Landet inom bilden maskas därför mot Natural Earths 1:10m-landpolygoner (ne_10m_land, samma kust som
+grundkartan och data/vatten.json ritar), inte mot gråtonen: en slätt är lika grå som vatten.
+
+Vad verktyget gör för varje plats i PLATSER:
+  1. Ramen runt platsen: ortnamn.frame(plats, PLATSER[plats]) [väst, syd, öst, nord], samma beräkning som ortnamn och vatten.
+  2. Beskär reliefbilden till ramen och räknar om den till bildpunkter per grad (PPD) som ger högst LONG_SIDE bildpunkter på längsta
+     sidan och högst MAX_UPSCALE gånger källans upplösning. Bilden är ekvirektangulär: en grad i öst–väst och en grad i nord–syd är
+     lika många bildpunkter, och platsens karta sträcker den med cos(mittbredden) som resten av kartan.
+  3. Gör skuggorna till en sepiaton och ljuspartierna till en ljus pergamenton med alfakanal, så att bilden läggs ovanpå grundkartans
+     pergament utan att täcka det: en jämn yta blir genomskinlig och bara relief syns. Havet och allt utanför landmasken blir
+     genomskinligt.
+  4. Sparar WebP med alfa i images/karta/terrang-<id>.webp och, om bilden är större än SMALL_FROM bildpunkter på längsta sidan, en
+     mindre bild terrang-<id>-small.webp för smal skärm (#2694, #1421).
+Skivorna i data/bildlager.json (raden "terrang") skrivs för hand efter körningen; verktyget skriver ut bounds, storlekar och filstorlek.
+
+Kör från projektets rot:
+    python3 tools/terrang.py [--relief SR_HR.tif] [--land ne_10m_land.geojson] [--plats oland polen egypten]
+Saknas --relief hämtas SR_HR.zip (44 MB) från naciscdn.org och packas upp i en temporär mapp; saknas --land hämtas
+ne_10m_land.geojson ur natural-earth-vector v5.1.2. Indata behandlas som data, inte som kod. Kräver numpy och Pillow, som
+tools/istidens_kust.py: inga nya beroenden.
+"""
+import argparse
+import io
+import json
+import math
+import sys
+import tempfile
+import urllib.request
+import zipfile
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ortnamn  # noqa: E402  (ramen runt en plats; importen hämtar ingenting)
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / 'images' / 'karta'
+RELIEF_URL = 'https://naciscdn.org/naturalearth/10m/raster/SR_HR.zip'
+LAND_URL = ortnamn.BASE + 'ne_10m_land.geojson'
+SRC_PPD = 60.0                 # källans bildpunkter per grad: 21 600 / 360
+SRC_W, SRC_H = 21600, 10800
+# Marginal runt platsens ruta, andel av längsta sidan (ortnamn.frame), per plats. Rutorna får inte mötas (scripts/validate-site.py:
+# kartbottnar som gäller samma år ska inte överlappa, #2702), och Öland ligger inom Polens bredd: Polens marginal är därför smalare,
+# så att Polens ruta slutar söder om Ölands. Ett land som ligger över ett landskap får alltså en smalare kant än landskapet.
+PLATSER = {'oland': 0.5, 'polen': 0.12, 'egypten': 0.3}
+LONG_SIDE = 1600               # högst så många bildpunkter på längsta sidan (källan har bara 60 per grad)
+MAX_UPSCALE = 3                # högst så många gånger källans upplösning: mer ger bara en suddigare bild
+SMALL_SIDE = 800               # längsta sidan på bilden för smal skärm
+SMALL_FROM = 1100              # en mindre bild görs bara när den stora är större än så
+FLAT = 206                     # källans jämna grå ton: vatten och plan mark
+SHADOW, LIGHT = (70, 50, 32), (255, 248, 226)   # sepia i skuggorna, ljus pergamenton på ljuspartierna
+SHADOW_ALPHA, LIGHT_ALPHA = 0.62, 0.42          # högsta täckning
+SHADOW_RANGE, LIGHT_RANGE = 120.0, 40.0         # gråtonsavstånd från FLAT som ger full täckning
+GAMMA = 0.75                   # under 1 lyfter svag relief (Polens slätt) utan att Alperna mättas
+SUPERSAMPLE = 3                # landmasken ritas i denna storlek och räknas ned, så att kusten blir mjuk
+QUALITY = 60                   # WebP: reliefens brus är dyrt att lagra, så kvaliteten är låg
+ALPHA_QUALITY = 70
+
+
+def fetch(url):
+    with urllib.request.urlopen(url, timeout=600) as r:
+        return r.read()
+
+
+def open_relief(path):
+    """Reliefbilden som PIL-bild (L). Utan path hämtas zip-filen och tif-filen packas upp i en temporär mapp."""
+    Image.MAX_IMAGE_PIXELS = SRC_W * SRC_H + 1  # bildens kända storlek, 233 miljoner bildpunkter: bombskyddet står kvar för allt större
+    if path:
+        im = Image.open(path)
+    else:
+        tmp = Path(tempfile.mkdtemp(prefix='terrang-'))  # rensas inte av verktyget (233 MB): ta bort mappen efter körningen
+        print(f'Reliefbilden packas upp i {tmp}; ta bort mappen efteråt', file=sys.stderr)
+        with zipfile.ZipFile(io.BytesIO(fetch(RELIEF_URL))) as z:
+            member = next(n for n in z.namelist() if n.endswith('.tif') and '/' not in n)
+            z.extract(member, tmp)
+        im = Image.open(tmp / member)
+    if im.size != (SRC_W, SRC_H) or im.mode != 'L':
+        sys.exit(f'Oväntad reliefbild: {im.size} {im.mode}, väntade {SRC_W} x {SRC_H} L')
+    return im
+
+
+def land_polygons(path):
+    """Landpolygonerna som listor av ringar [[(lon, lat), ...], ...] (första ringen yttre, resten hål)."""
+    doc = json.loads(Path(path).read_text(encoding='utf-8')) if path else json.loads(fetch(LAND_URL))
+    polys = []
+    for f in doc['features']:
+        g = f['geometry']
+        polys += g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]
+    return polys
+
+
+def land_mask(polys, fr, w, h):
+    """Landmask 0–1 för ramen fr = [väst, syd, öst, nord] i w x h bildpunkter, mjuk kust. Yttre ringar fylls, hål töms."""
+    sw, sh = w * SUPERSAMPLE, h * SUPERSAMPLE
+    sx, sy = sw / (fr[2] - fr[0]), sh / (fr[3] - fr[1])
+    im = Image.new('L', (sw, sh), 0)
+    d = ImageDraw.Draw(im)
+    for rings in polys:
+        xs = [p[0] for p in rings[0]]
+        ys = [p[1] for p in rings[0]]
+        if max(xs) < fr[0] or min(xs) > fr[2] or max(ys) < fr[1] or min(ys) > fr[3]:
+            continue
+        for i, ring in enumerate(rings):
+            d.polygon([((x - fr[0]) * sx, (fr[3] - y) * sy) for x, y in ring], fill=255 if i == 0 else 0)
+    return np.asarray(im.resize((w, h), Image.LANCZOS), dtype=np.float32) / 255.0
+
+
+def tone(gray, mask):
+    """RGBA ur gråtonerna: skuggor i sepia, ljus i pergamenton, jämn mark och vatten genomskinligt, allt klippt mot landmasken."""
+    g = gray.astype(np.float32)
+    dark = np.clip((FLAT - g) / SHADOW_RANGE, 0, 1) ** GAMMA
+    light = np.clip((g - FLAT) / LIGHT_RANGE, 0, 1) ** GAMMA
+    use_dark = dark >= light
+    alpha = np.where(use_dark, dark * SHADOW_ALPHA, light * LIGHT_ALPHA) * mask
+    rgb = np.where(use_dark[..., None], np.array(SHADOW, np.float32), np.array(LIGHT, np.float32))
+    out = np.empty(g.shape + (4,), np.uint8)
+    out[..., :3] = rgb.astype(np.uint8)
+    out[..., 3] = np.round(np.clip(alpha, 0, 1) * 255).astype(np.uint8)
+    return out
+
+
+def size_for(fr):
+    """Bildens mått för ramen: bildpunkter per grad (lika i båda led) och w, h."""
+    span = max(fr[2] - fr[0], fr[3] - fr[1])
+    ppd = min(SRC_PPD * MAX_UPSCALE, LONG_SIDE / span)
+    return ppd, max(1, round((fr[2] - fr[0]) * ppd)), max(1, round((fr[3] - fr[1]) * ppd))
+
+
+def crop(relief, fr):
+    """Relieffönstret för ramen som gråtonsbild, med en bildpunkts marginal så att omräkningen får grannvärden."""
+    x0, x1 = (fr[0] + 180) * SRC_PPD, (fr[2] + 180) * SRC_PPD
+    y0, y1 = (90 - fr[3]) * SRC_PPD, (90 - fr[1]) * SRC_PPD
+    if x0 < 0 or x1 > SRC_W or y0 < 0 or y1 > SRC_H:
+        sys.exit(f'Ramen {fr} ligger utanför reliefbilden (en ram över datumlinjen delas i två skivor, inte byggt)')
+    # box i PIL kan ha bråktal: reducing_gap-fri omräkning direkt ur källan med exakt fönster
+    return relief.resize(round_size(fr), Image.BICUBIC, box=(x0, y0, x1, y1))
+
+
+def round_size(fr):
+    return size_for(fr)[1:]
+
+
+def save(rgba, path, w, h):
+    Image.fromarray(rgba, 'RGBA').resize((w, h), Image.LANCZOS).save(path, 'WEBP', quality=QUALITY, alpha_quality=ALPHA_QUALITY, method=6)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--relief', help='SR_HR.tif (annars hämtas SR_HR.zip)')
+    ap.add_argument('--land', help='ne_10m_land.geojson (annars hämtas den)')
+    ap.add_argument('--plats', nargs='+', default=list(PLATSER), help='id i data/platser.json; marginalen står i PLATSER')
+    args = ap.parse_args()
+    places = {p['id']: p for p in json.loads((ROOT / 'data' / 'platser.json').read_text(encoding='utf-8'))['places']}
+    relief = open_relief(args.relief)
+    polys = land_polygons(args.land)
+    OUT.mkdir(parents=True, exist_ok=True)
+    total = 0
+    for pid in args.plats:
+        if pid not in places:
+            sys.exit(f'Okänd plats: {pid}')
+        fr, box, _ = ortnamn.frame(places[pid], PLATSER.get(pid, 0.3))
+        fr = [round(v, 3) for v in fr]
+        ppd, w, h = size_for(fr)
+        gray = np.asarray(crop(relief, fr))
+        rgba = tone(gray, land_mask(polys, fr, w, h))
+        files = {}
+        path = OUT / f'terrang-{pid}.webp'
+        save(rgba, path, w, h)
+        files['file'] = (path, w, h)
+        if max(w, h) > SMALL_FROM:
+            k = SMALL_SIDE / max(w, h)
+            sw, sh = max(1, round(w * k)), max(1, round(h * k))
+            spath = OUT / f'terrang-{pid}-small.webp'
+            save(rgba, spath, sw, sh)
+            files['small'] = (spath, sw, sh)
+        print(f'  bounds för data/bildlager.json (skiva terrang-{pid}): {json.dumps(fr)}')
+        covered = float((rgba[..., 3] > 8).mean())
+        print(f'{pid}: bounds {fr}, {w} x {h} ({ppd:.0f} px/grad, källan {SRC_PPD:.0f}), synlig yta {covered:.0%}')
+        for k, (p, fw, fh) in files.items():
+            size = p.stat().st_size
+            total += size
+            print(f'  {k}: {p.relative_to(ROOT)} {fw} x {fh}, {size / 1024:.0f} kB, {fw * fh * 4 / 2**20:.1f} MiB avkodad')
+    print(f'Summa {total / 1024:.0f} kB')
+
+
+if __name__ == '__main__':
+    main()
