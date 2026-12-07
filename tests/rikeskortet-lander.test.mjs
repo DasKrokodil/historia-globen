@@ -14,10 +14,11 @@ const LANGS = ['sv', 'en', 'de', 'es', 'fr'];
 test('länderna kommer ur platsernas periods: Sverige, Norge (Sverige-Norge), Finland, Estland och Lettland för Sverige-gruppen, Danmark, Norge (Danmark-Norge), Estland och Island för Konungariket Danmark, alla fem nordiska för Kalmarunionen, Finland, Estland, Lettland och Litauen för Ryska imperiet, Norge och Island för Norgesväldet, Storbritannien och Frankrike för Romarriket, Storbritannien och Irland för Brittiska imperiet, Storbritannien, Irland och Frankrike för Kungariket England, Irland för Kungariket Man och Irland, Frankrike för Frankerriket, Kungariket Frankrike, Franska kolonialväldet och Frankrike, och Belgien för Romarriket, Frankerriket, Tysk-romerska riket, Habsburgska riket, Spanska imperiet, Nederländska kolonialväldet, Belgien, Tyska riket och Nazityskland, Nederländerna för Romarriket, Frankerriket, Tysk-romerska riket, Habsburgska riket, Spanska imperiet, Nederländska kolonialväldet, Nazityskland och Nederländerna, och Luxemburg för Romarriket, Frankerriket, Tysk-romerska riket, Habsburgska riket, Spanska imperiet, Kungariket Frankrike, Nederländska kolonialväldet, Belgien, Luxemburg, Tyska riket och Nazityskland, och Tyskland för Romarriket, Frankerriket, Tysk-romerska riket, Preussen, Tyska riket, Weimarrepubliken, Nazityskland, Sovjetunionen (med Estland, Lettland och Litauen), Brittiska imperiet, USA, Franska kolonialväldet, Östtyskland, Västtyskland och Tyskland, och Österrike för Romarriket, Östgoternas rike, Frankerriket, Tysk-romerska riket, Habsburgska riket, Kungariket Ungern, Österrike-Ungern, Österrike och Nazityskland (men inte Spanska imperiet), och Schweiz för Romarriket, Frankerriket, Tysk-romerska riket och Schweiz, och Polen för Kungariket Polen, Preussen, Ryska imperiet, Tyska riket och Polen (men inte Nazityskland), och Tjeckien för Tysk-romerska riket, Habsburgska riket, Österrike-Ungern, Tjeckoslovakien och Tjeckien (men inte Kungariket Polen, Spanska imperiet, Preussen eller Nazityskland), och Slovakien för Kungariket Ungern, Habsburgska riket, Österrike-Ungern, Tjeckoslovakien och Slovakien (men inte Kungariket Polen, Tysk-romerska riket, Osmanska riket, Spanska imperiet eller Nazityskland), och Ungern för Romarriket, Östgoternas rike, Frankerriket, Kungariket Ungern, Osmanska riket, Habsburgska riket, Österrike-Ungern och Ungern (men inte Tysk-romerska riket eller Nazityskland)', () => {
   const ids = empire => empirePlaces(places, empire).map(p => p.id);
   assert.deepEqual(ids('kosovo'), ['kosovo']);
+  assert.deepEqual(ids('moldavien'), ['moldavien']);
   assert.deepEqual(ids('svenska-stormaktsvaldet'), ['sverige', 'norge', 'finland', 'estland', 'lettland']);
   assert.deepEqual(ids('konungariket-danmark'), ['danmark', 'norge', 'estland', 'island']);
   assert.deepEqual(ids('kalmarunionen'), ['sverige', 'danmark', 'norge', 'finland', 'island']);
-  assert.deepEqual(ids('ryska-imperiet'), ['finland', 'estland', 'lettland', 'litauen', 'polen', 'rumanien', 'ukraina', 'belarus']);
+  assert.deepEqual(ids('ryska-imperiet'), ['finland', 'estland', 'lettland', 'litauen', 'polen', 'rumanien', 'ukraina', 'belarus', 'moldavien']);
   assert.deepEqual(ids('norgesvaldet'), ['norge', 'island']);
   assert.deepEqual(ids('romarriket'), ['storbritannien', 'frankrike', 'belgien', 'nederlanderna', 'luxemburg', 'tyskland', 'osterrike', 'schweiz', 'ungern', 'italien', 'grekland', 'bosnien-och-hercegovina', 'serbien', 'spanien', 'portugal', 'slovenien', 'kroatien', 'montenegro', 'nordmakedonien', 'albanien', 'bulgarien', 'rumanien', 'kosovo']);
   assert.deepEqual(ids('nya-zeeland'), ['aotearoa']);
@@ -35,7 +36,7 @@ test('länderna kommer ur platsernas periods: Sverige, Norge (Sverige-Norge), Fi
   assert.deepEqual(ids('nazityskland'), ['belgien', 'nederlanderna', 'luxemburg', 'tyskland', 'osterrike', 'grekland', 'serbien', 'slovenien', 'ukraina', 'belarus', 'kosovo']);
   assert.deepEqual(ids('ostgoternas-rike'), ['osterrike', 'ungern', 'italien', 'bosnien-och-hercegovina', 'slovenien', 'kroatien']);
   assert.deepEqual(ids('kungariket-ungern'), ['osterrike', 'slovakien', 'ungern', 'serbien', 'kroatien']);
-  assert.deepEqual(ids('osterrike-ungern'), ['osterrike', 'tjeckien', 'slovakien', 'ungern', 'bosnien-och-hercegovina', 'serbien', 'slovenien', 'kroatien', 'montenegro', 'albanien', 'rumanien', 'kosovo']);
+  assert.deepEqual(ids('osterrike-ungern'), ['osterrike', 'tjeckien', 'slovakien', 'ungern', 'bosnien-och-hercegovina', 'serbien', 'slovenien', 'kroatien', 'montenegro', 'albanien', 'rumanien', 'kosovo', 'moldavien']);
   assert.deepEqual(ids('tjeckoslovakien'), ['tjeckien', 'slovakien']);
   assert.deepEqual(ids('slovakien'), ['slovakien']);
   assert.deepEqual(ids('ungern'), ['ungern']);
@@ -48,7 +49,7 @@ test('länderna kommer ur platsernas periods: Sverige, Norge (Sverige-Norge), Fi
   assert.deepEqual(ids('kungariket-polen'), ['polen']);
   assert.deepEqual(ids('polen'), ['polen']);
   assert.deepEqual(ids('weimarrepubliken'), ['tyskland']);
-  assert.deepEqual(ids('sovjetunionen'), ['estland', 'lettland', 'litauen', 'tyskland', 'ukraina', 'belarus']);
+  assert.deepEqual(ids('sovjetunionen'), ['estland', 'lettland', 'litauen', 'tyskland', 'ukraina', 'belarus', 'moldavien']);
   assert.deepEqual(ids('usa'), ['tyskland']);
   assert.deepEqual(ids('osttyskland'), ['tyskland']);
   assert.deepEqual(ids('vasttyskland'), ['tyskland']);
