@@ -313179,6 +313179,256 @@
     "natural-earth-omstridda"
    ],
    "review": "source-checked"
+  },
+  {
+   "id": "malta",
+   "type": "country",
+   "name": {
+    "sv": "Malta",
+    "en": "Malta",
+    "de": "Malta",
+    "es": "Malta",
+    "fr": "Malte"
+   },
+   "nameIn": {
+    "sv": "på Malta",
+    "en": "in Malta",
+    "de": "auf Malta",
+    "es": "en Malta",
+    "fr": "à Malte"
+   },
+   "intro": {
+    "sv": "Följ Maltas historia från templen i Ġgantija till kulturåret i Valletta.\nTryck på Spela eller dra i tidslinjen.",
+    "en": "Explore Malta’s history from the Ġgantija temples to Valletta’s year as a capital of culture.\nPress Play or drag the timeline.",
+    "de": "Verfolgen Sie die Geschichte Maltas von den Tempeln von Ġgantija bis zum Kulturhauptstadtjahr in Valletta.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
+    "es": "Recorra la historia de Malta desde los templos de Ġgantija hasta el año de La Valeta como capital de la cultura.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "fr": "Parcourez l’histoire de Malte depuis les temples de Ġgantija jusqu’à l’année de La Valette comme capitale de la culture.\nAppuyez sur Lire ou faites glisser la frise chronologique."
+   },
+   "introNotes": {
+    "sv": "Rikeslistan följer en punkt vid Mdina. Kartan förenklar små öar, så riken vars gräns går inom cirka 2 km från punkten räknas med. Kartunderlaget saknar Malta under johanniterna (1530–1798) och britterna (1800–1964), och visar staten Malta först från 1967, fast landet blev självständigt 1964. Luckorna visar de åren.",
+    "en": "The list of realms follows a point near Mdina. The map simplifies small islands, so realms whose border runs within about 2 km of the point are included. The map data lacks Malta under the Knights Hospitaller (1530–1798) and the British (1800–1964), and shows the State of Malta only from 1967, although the country became independent in 1964. The gaps mark those years.",
+    "de": "Die Liste der Reiche folgt einem Punkt bei Mdina. Die Karte vereinfacht kleine Inseln, daher zählen Reiche mit, deren Grenze weniger als etwa 2 km vom Punkt entfernt verläuft. Im Kartenmaterial fehlt Malta unter den Johannitern (1530–1798) und den Briten (1800–1964), und der Staat Malta erscheint erst ab 1967, obwohl das Land 1964 unabhängig wurde. Die Lücken markieren diese Jahre.",
+    "es": "La lista de Estados sigue un punto cercano a Mdina. El mapa simplifica las islas pequeñas, por lo que se incluyen los Estados cuya frontera pasa a menos de unos 2 km del punto. Los datos del mapa no incluyen Malta bajo los caballeros de San Juan (1530–1798) ni bajo los británicos (1800–1964), y muestran el Estado de Malta solo desde 1967, aunque el país se independizó en 1964. Los intervalos vacíos señalan esos años.",
+    "fr": "La liste des États suit un point près de Mdina. La carte simplifie les petites îles : les États dont la frontière passe à moins d’environ 2 km du point sont donc pris en compte. Les données cartographiques ne couvrent pas Malte sous les Hospitaliers (1530–1798) ni sous les Britanniques (1800–1964), et ne montrent l’État de Malte qu’à partir de 1967, bien que le pays soit devenu indépendant en 1964. Les lacunes indiquent ces années."
+   },
+   "view": {
+    "center": [
+     35.92,
+     14.4
+    ],
+    "zoom": 5
+   },
+   "boundary": {
+    "ne": "470",
+    "source": "natural-earth-countries",
+    "neighbourKm": 30,
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         14.57,
+         35.85
+        ],
+        [
+         14.53,
+         35.82
+        ],
+        [
+         14.44,
+         35.82
+        ],
+        [
+         14.35,
+         35.87
+        ],
+        [
+         14.35,
+         35.98
+        ],
+        [
+         14.45,
+         35.96
+        ],
+        [
+         14.54,
+         35.89
+        ],
+        [
+         14.57,
+         35.85
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         14.31,
+         36.03
+        ],
+        [
+         14.25,
+         36.01
+        ],
+        [
+         14.19,
+         36.04
+        ],
+        [
+         14.18,
+         36.06
+        ],
+        [
+         14.26,
+         36.08
+        ],
+        [
+         14.3,
+         36.06
+        ],
+        [
+         14.32,
+         36.04
+        ],
+        [
+         14.31,
+         36.03
+        ]
+       ]
+      ]
+     ]
+    },
+    "neighbours": []
+   },
+   "periods": [
+    {
+     "empire": "fenicien",
+     "polity": "fenicien",
+     "from": -899,
+     "to": -800
+    },
+    {
+     "empire": "fenicien",
+     "polity": "fenicien",
+     "from": -529,
+     "to": -500
+    },
+    {
+     "empire": "kartago",
+     "polity": "kartago",
+     "from": -499,
+     "to": -216
+    },
+    {
+     "empire": "romarriket",
+     "polity": "romerska-republiken",
+     "from": -211,
+     "to": -210
+    },
+    {
+     "empire": "romarriket",
+     "polity": "romerska-republiken",
+     "from": -207,
+     "to": -206
+    },
+    {
+     "empire": "romarriket",
+     "polity": "romerska-republiken",
+     "from": -202,
+     "to": -170
+    },
+    {
+     "empire": "romarriket",
+     "polity": "romerska-republiken",
+     "from": -163,
+     "to": -144
+    },
+    {
+     "empire": "romarriket",
+     "polity": "romerska-republiken",
+     "from": -125,
+     "to": -31
+    },
+    {
+     "empire": "romarriket",
+     "polity": "romerska-kejsardomet",
+     "from": -29,
+     "to": 22
+    },
+    {
+     "empire": "romarriket",
+     "polity": "romerska-kejsardomet",
+     "from": 43,
+     "to": 394
+    },
+    {
+     "empire": "romarriket",
+     "polity": "ostromerska-riket",
+     "from": 396,
+     "to": 401
+    },
+    {
+     "empire": "vandalriket",
+     "polity": "vandalriket",
+     "from": 441,
+     "to": 442
+    },
+    {
+     "empire": "romarriket",
+     "polity": "ostromerska-riket",
+     "from": 469,
+     "to": 632
+    },
+    {
+     "empire": "romarriket",
+     "polity": "bysantinska-riket",
+     "from": 633,
+     "to": 874
+    },
+    {
+     "empire": "fatimiderna",
+     "polity": "fatimiderna",
+     "from": 911,
+     "to": 1098
+    },
+    {
+     "empire": "kungariket-sicilien",
+     "polity": "kungariket-sicilien",
+     "from": 1139,
+     "to": 1278
+    },
+    {
+     "empire": "aragoniska-kronan",
+     "polity": "aragoniska-kronan",
+     "from": 1285,
+     "to": 1304
+    },
+    {
+     "empire": "kungariket-sicilien",
+     "polity": "kungariket-sicilien",
+     "from": 1305,
+     "to": 1384
+    },
+    {
+     "empire": "aragoniska-kronan",
+     "polity": "aragoniska-kronan",
+     "from": 1385,
+     "to": 1515
+    },
+    {
+     "empire": "malta",
+     "polity": "malta",
+     "from": 1967,
+     "to": 2024
+    }
+   ],
+   "sources": [
+    "natural-earth-countries",
+    "cliopatria",
+    "wp-malta"
+   ],
+   "review": "source-checked"
   }
  ]
 }

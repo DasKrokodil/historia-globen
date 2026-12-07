@@ -7177,6 +7177,23 @@
     {"id": "wd-q15212003", "title": "Wikidata: Cricova", "url": "https://www.wikidata.org/wiki/Q15212003", "license": "CC0", "checked": "2026-12-07"},
     {"id": "wd-q2898951", "title": "Wikidata: Codru Reserve", "url": "https://www.wikidata.org/wiki/Q2898951", "license": "CC0", "checked": "2026-12-07"},
     {"id": "wd-q12736098", "title": "Wikidata: National Museum of History of Moldova", "url": "https://www.wikidata.org/wiki/Q12736098", "license": "CC0", "checked": "2026-12-07"},
-    {"id": "wd-q15838244", "title": "Wikidata: Orhei National Park", "url": "https://www.wikidata.org/wiki/Q15838244", "license": "CC0", "checked": "2026-12-07"}
+    {"id": "wd-q15838244", "title": "Wikidata: Orhei National Park", "url": "https://www.wikidata.org/wiki/Q15838244", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wp-malta", "title": "Malta – Wikipedia (avsnittet History)", "url": "https://en.wikipedia.org/wiki/Malta", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
+    {"id": "wp-tarxien-temples", "title": "Tarxien Temples – Wikipedia", "url": "https://en.wikipedia.org/wiki/Tarxien_Temples", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
+    {"id": "wp-melite", "title": "Melite (ancient city) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Melite_(ancient_city)", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
+    {"id": "wp-great-siege-of-malta", "title": "Great Siege of Malta – Wikipedia", "url": "https://en.wikipedia.org/wiki/Great_Siege_of_Malta", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
+    {"id": "wp-valletta", "title": "Valletta – Wikipedia", "url": "https://en.wikipedia.org/wiki/Valletta", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
+    {"id": "wp-george-cross-malta", "title": "Award of the George Cross to Malta – Wikipedia", "url": "https://en.wikipedia.org/wiki/Award_of_the_George_Cross_to_Malta", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
+    {"id": "wp-malta-summit", "title": "Malta Summit – Wikipedia (artikeln är märkt för att behöva fler källor)", "url": "https://en.wikipedia.org/wiki/Malta_Summit", "license": "CC BY-SA 4.0", "checked": "2026-12-07"},
+    {"id": "wd-q233", "title": "Wikidata: Malta (Q233)", "url": "https://www.wikidata.org/wiki/Q233", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-q1064331", "title": "Wikidata: Tarxien Temples (Q1064331)", "url": "https://www.wikidata.org/wiki/Q1064331", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-q58732", "title": "Wikidata: Siege of Malta, 1565 (Q58732)", "url": "https://www.wikidata.org/wiki/Q58732", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-q23800", "title": "Wikidata: Valletta (Q23800)", "url": "https://www.wikidata.org/wiki/Q23800", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-q1157030", "title": "Wikidata: Malta Summit (Q1157030)", "url": "https://www.wikidata.org/wiki/Q1157030", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "wd-q781921", "title": "Wikidata: Marsaxlokk (Q781921)", "url": "https://www.wikidata.org/wiki/Q781921", "license": "CC0", "checked": "2026-12-07"},
+    {"id": "hsg-malta", "title": "USA:s utrikesdepartement, Office of the Historian: A Guide to the United States’ History of Recognition, Diplomatic, and Consular Relations, by Country, since 1776: Malta", "url": "https://history.state.gov/countries/malta", "license": "Public domain", "checked": "2026-12-07"},
+    {"id": "eu-landprofil-malta", "title": "Europeiska unionen: Malta", "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/malta_en", "license": "CC BY 4.0", "checked": "2026-12-07"},
+    {"id": "eu-malta-euro", "title": "Europeiska kommissionen: Malta and the euro", "url": "https://economy-finance.ec.europa.eu/euro/eu-countries-and-euro/malta-and-euro_en", "license": "CC BY 4.0", "checked": "2026-12-07"},
+    {"id": "eu-valletta-2018", "title": "Europeiska kommissionen: Leeuwarden and Valletta 2018, European Capitals of Culture", "url": "https://culture.ec.europa.eu/policies/culture-in-cities-and-regions/designated-capitals-of-culture/leeuwarden-and-valletta", "license": "CC BY 4.0", "checked": "2026-12-07"}
   ]
 }

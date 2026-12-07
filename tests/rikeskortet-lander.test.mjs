@@ -15,12 +15,13 @@ test('länderna kommer ur platsernas periods: Sverige, Norge (Sverige-Norge), Fi
   const ids = empire => empirePlaces(places, empire).map(p => p.id);
   assert.deepEqual(ids('kosovo'), ['kosovo']);
   assert.deepEqual(ids('moldavien'), ['moldavien']);
+  assert.deepEqual(ids('malta'), ['malta']);
   assert.deepEqual(ids('svenska-stormaktsvaldet'), ['sverige', 'norge', 'finland', 'estland', 'lettland']);
   assert.deepEqual(ids('konungariket-danmark'), ['danmark', 'norge', 'estland', 'island']);
   assert.deepEqual(ids('kalmarunionen'), ['sverige', 'danmark', 'norge', 'finland', 'island']);
   assert.deepEqual(ids('ryska-imperiet'), ['finland', 'estland', 'lettland', 'litauen', 'polen', 'rumanien', 'ukraina', 'belarus', 'moldavien']);
   assert.deepEqual(ids('norgesvaldet'), ['norge', 'island']);
-  assert.deepEqual(ids('romarriket'), ['storbritannien', 'frankrike', 'belgien', 'nederlanderna', 'luxemburg', 'tyskland', 'osterrike', 'schweiz', 'ungern', 'italien', 'grekland', 'bosnien-och-hercegovina', 'serbien', 'spanien', 'portugal', 'slovenien', 'kroatien', 'montenegro', 'nordmakedonien', 'albanien', 'bulgarien', 'rumanien', 'kosovo']);
+  assert.deepEqual(ids('romarriket'), ['storbritannien', 'frankrike', 'belgien', 'nederlanderna', 'luxemburg', 'tyskland', 'osterrike', 'schweiz', 'ungern', 'italien', 'grekland', 'bosnien-och-hercegovina', 'serbien', 'spanien', 'portugal', 'slovenien', 'kroatien', 'montenegro', 'nordmakedonien', 'albanien', 'bulgarien', 'rumanien', 'kosovo', 'malta']);
   assert.deepEqual(ids('nya-zeeland'), ['aotearoa']);
   assert.deepEqual(ids('brittiska-imperiet'), ['aotearoa', 'storbritannien', 'irland', 'tyskland', 'indien']);
   assert.deepEqual(ids('kungariket-england'), ['storbritannien', 'irland', 'frankrike']);
