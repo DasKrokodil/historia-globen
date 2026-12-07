@@ -621,7 +621,7 @@
 "tarxientemplen":{"place":{"de":"Tarxien, Malta"},"title":{"de":"Die Tempel von Tarxien"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "rom-tar-malta":{"place":{"de":"Melite (heute Mdina und Rabat), Malta"},"title":{"de":"Rom nimmt Malta ein"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "baxian-grottorna":{"place":{"de":"Die Baxian-Höhlen, Changbin, Taitung"},"title":{"de":"Die Baxian-Höhlen: Menschen auf Taiwan"}},
-"dapenkeng-kulturen":{"place":{"de":"Bali, Neu-Taipeh (die Typlokalität)"},"title":{"de":"Die Dapenkeng-Kultur, eine frühjungsteinzeitliche Kultur"}},
+"dapenkeng-kulturen":{"place":{"de":"Bali, Neu-Taipeh (die Typlokalität)"},"title":{"de":"Die Dapenkeng-Kultur: eine frühjungsteinzeitliche Kultur"}},
 "forsta-hijra-till-aksum":{"place":{"de":"Das Königreich Aksum (Markierung bei Aksum)"},"title":{"de":"Die ersten Muslime suchen Zuflucht in Aksum"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "ise-helgedomen-byggs-om":{"place":{"de":"Ise"},"title":{"de":"Der Schrein von Ise wird alle zwanzig Jahre neu errichtet"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "todai-ji-stora-buddha-752":{"place":{"de":"Tōdai-ji in Nara"},"title":{"de":"Der Große Buddha des Tōdai-ji wird geweiht"},"note":{"title":{"de":"Zur Datierung"}}},
@@ -2472,9 +2472,9 @@
 "naturreservatet-codru":{"place":{"de":"Codru"},"title":{"de":"Gründung des wissenschaftlichen Reservats Codru"}},
 "malta-blir-sjalvstandigt":{"place":{"de":"Malta"},"title":{"de":"Malta wird unabhängig"}},
 "malta-blir-republik":{"place":{"de":"Malta"},"title":{"de":"Malta wird Republik"}},
-"228-handelsen":{"place":{"de":"Taiwan (die Markierung liegt in der Mitte der Insel)"},"title":{"de":"Der Zwischenfall vom 28. Februar"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
+"228-handelsen":{"place":{"de":"Taiwan (die Markierung liegt in der Mitte der Insel)"},"title":{"de":"Der 228-Zwischenfall (28. Februar)"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "regeringen-retirerar-till-taiwan":{"place":{"de":"Taiwan (die Markierung steht in Taipeh)"},"title":{"de":"Die Regierung der Republik China zieht sich nach Taiwan zurück"}},
-"andra-sundskrisen-1958":{"place":{"de":"Kinmen (Quemoy)"},"title":{"de":"Die Zweite Taiwanstraße-Krise: der Beschuss von Kinmen"}},
+"andra-sundskrisen-1958":{"place":{"de":"Kinmen (Quemoy)"},"title":{"de":"Die Zweite Taiwanstraßenkrise: der Beschuss von Kinmen"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"de":"Cusco und Machu Picchu, Region Cusco"},"title":{"de":"Cusco und Machu Picchu werden Welterbe"}},
 "uluru-aterlamnas-1985":{"place":{"de":"Uluru–Kata Tjuta, Northern Territory"},"title":{"de":"Uluru wird den Anangu zurückgegeben"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "glasnost-i-sovjetunionen":{"place":{"de":"Sowjetunion (Moskau)"},"title":{"de":"Glasnost: Die Sowjetunion wird offener"},"note":{"title":{"de":"Geschichtsgebrauch in der Sowjetunion"}}},
@@ -2759,6 +2759,6 @@
 "hsinchu-science-park":{"place":{"de":"Hsinchu, Taiwan"},"title":{"de":"Der Hsinchu Science Park wird gegründet"}},
 "undantagstillstandet-havs":{"place":{"de":"Taiwan (die Markierung steht in Taipeh)"},"title":{"de":"Das Kriegsrecht in Taiwan wird aufgehoben"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "forsta-direkta-presidentvalet":{"place":{"de":"Taiwan (die Markierung steht in Taipeh)"},"title":{"de":"Taiwans erste direkte Präsidentenwahl"}},
-"jiji-jordbavningen":{"place":{"de":"Jiji (Chi-Chi), Nantou, Taiwan"},"title":{"de":"Das Jiji-Erdbeben"}},
-"aktenskap-for-par-av-samma-kon":{"place":{"de":"Taiwan (die Markierung steht in Taipeh)"},"title":{"de":"Taiwan führt die Ehe für alle ein"}}
+"jiji-jordbavningen":{"place":{"de":"Epizentrum bei Jiji (Chi-Chi), Nantou, Taiwan"},"title":{"de":"Das Jiji-Erdbeben"}},
+"aktenskap-for-par-av-samma-kon":{"place":{"de":"Taiwan (die Markierung steht in Taipeh)"},"title":{"de":"Taiwan führt die Ehe für gleichgeschlechtliche Paare ein"}}
 }}

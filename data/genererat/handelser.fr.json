@@ -536,7 +536,7 @@
 "tarxientemplen":{"place":{"fr":"Tarxien, Malte"},"title":{"fr":"Les temples de Tarxien"},"note":{"title":{"fr":"Les sources divergent"}}},
 "rom-tar-malta":{"place":{"fr":"Melite (actuelles Mdina et Rabat), Malte"},"title":{"fr":"Rome prend Malte"},"note":{"title":{"fr":"Les sources divergent"}}},
 "baxian-grottorna":{"place":{"fr":"Les grottes de Baxian, Changbin, Taitung"},"title":{"fr":"Les grottes de Baxian : des humains à Taïwan"}},
-"dapenkeng-kulturen":{"place":{"fr":"Bali, Nouveau Taipei (le site éponyme)"},"title":{"fr":"La culture de Dapenkeng, une culture néolithique ancienne"}},
+"dapenkeng-kulturen":{"place":{"fr":"Bali, Nouveau Taipei (le site éponyme)"},"title":{"fr":"La culture de Dapenkeng : une culture néolithique ancienne"}},
 "forsta-hijra-till-aksum":{"place":{"fr":"Le royaume d’Aksoum (repère à Aksoum)"},"title":{"fr":"Les premiers musulmans cherchent refuge à Aksoum"},"note":{"title":{"fr":"Les sources divergent"}}},
 "ise-helgedomen-byggs-om":{"place":{"fr":"Ise"},"title":{"fr":"Le sanctuaire d’Ise est reconstruit tous les vingt ans"},"note":{"title":{"fr":"Les sources divergent"}}},
 "todai-ji-stora-buddha-752":{"place":{"fr":"Tōdai-ji, à Nara"},"title":{"fr":"Le Grand Bouddha du Tōdai-ji est consacré"},"note":{"title":{"fr":"À propos de la datation"}}},
@@ -2169,7 +2169,7 @@
 "naturreservatet-codru":{"place":{"fr":"Codru"},"title":{"fr":"Création de la réserve scientifique de Codru"}},
 "malta-blir-sjalvstandigt":{"place":{"fr":"Malte"},"title":{"fr":"Malte devient indépendante"}},
 "malta-blir-republik":{"place":{"fr":"Malte"},"title":{"fr":"Malte devient une république"}},
-"228-handelsen":{"place":{"fr":"Taïwan (le marqueur est au centre de l’île)"},"title":{"fr":"L’incident du 28 février"},"note":{"title":{"fr":"Les sources divergent"}}},
+"228-handelsen":{"place":{"fr":"Taïwan (le marqueur est au centre de l’île)"},"title":{"fr":"L’incident du 28 février (228)"},"note":{"title":{"fr":"Les sources divergent"}}},
 "regeringen-retirerar-till-taiwan":{"place":{"fr":"Taïwan (le marqueur est à Taipei)"},"title":{"fr":"Le gouvernement de la République de Chine se replie à Taïwan"}},
 "andra-sundskrisen-1958":{"place":{"fr":"Kinmen (Quemoy)"},"title":{"fr":"La deuxième crise du détroit de Taïwan : le bombardement de Kinmen"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"fr":"Cusco et Machu Picchu, région de Cusco"},"title":{"fr":"Cusco et Machu Picchu sont inscrits au patrimoine mondial"}},
@@ -2387,6 +2387,6 @@
 "hsinchu-science-park":{"place":{"fr":"Hsinchu, Taïwan"},"title":{"fr":"Le parc scientifique de Hsinchu est créé"}},
 "undantagstillstandet-havs":{"place":{"fr":"Taïwan (le marqueur est à Taipei)"},"title":{"fr":"La loi martiale est levée à Taïwan"},"note":{"title":{"fr":"Les sources divergent"}}},
 "forsta-direkta-presidentvalet":{"place":{"fr":"Taïwan (le marqueur est à Taipei)"},"title":{"fr":"La première élection présidentielle directe de Taïwan"}},
-"jiji-jordbavningen":{"place":{"fr":"Jiji (Chi-Chi), Nantou, Taïwan"},"title":{"fr":"Le séisme de Jiji"}},
+"jiji-jordbavningen":{"place":{"fr":"Épicentre près de Jiji (Chi-Chi), Nantou, Taïwan"},"title":{"fr":"Le séisme de Jiji"}},
 "aktenskap-for-par-av-samma-kon":{"place":{"fr":"Taïwan (le marqueur est à Taipei)"},"title":{"fr":"Taïwan légalise le mariage entre personnes de même sexe"}}
 }}
