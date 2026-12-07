@@ -210,10 +210,10 @@
           "id": "terrang-oland",
           "format": "raster",
           "file": "images/karta/terrang-oland.webp",
-          "width": 506,
-          "height": 411,
+          "width": 469,
+          "height": 391,
           "from": -99999,
-          "bounds": [15.35, 55.644, 18.163, 57.928],
+          "bounds": [15.454, 55.701, 18.059, 57.871],
           "sources": ["natural-earth-relief"],
           "review": "source-checked",
           "license": "Public domain, bearbetad"
