@@ -22126,6 +22126,342 @@
    }
   },
   {
+   "id": "sultanatet-kilwa",
+   "name": {
+    "sv": "Sultanatet Kilwa",
+    "en": "Kilwa Sultanate",
+    "de": "Sultanat Kliwa",
+    "es": "Sultanato de Kilwa",
+    "fr": "Sultanat de Kilwa"
+   },
+   "color": "#2f9aa8",
+   "from": 957,
+   "to": 1513,
+   "polities": [],
+   "capitalPoint": {
+    "wikidata": "Q3107156",
+    "point": {
+     "type": "Point",
+     "coordinates": [
+      39.51722,
+      -8.98173
+     ]
+    },
+    "capital": {
+     "name": {
+      "sv": "Kilwa Kisiwani",
+      "en": "Kilwa Kisiwani",
+      "de": "Kilwa Kisiwani",
+      "es": "Kilwa Kisiwani",
+      "fr": "Kilwa Kisiwani"
+     },
+     "wikidata": "Q1741475"
+    },
+    "founded": 957,
+    "dissolved": 1513,
+    "edtf": "0957/1513",
+    "precision": 9,
+    "note": {
+     "sv": "Wikidata och Wikipedia anger båda 957–1513 och huvudstaden Kilwa Kisiwani. Wikidatas egen punkt för sultanatet ligger cirka 2,7 km från huvudstadens; kartan använder huvudstadens koordinat. Enligt engelska Wikipedia börjar historien omkring 960–1000, och årtalet 957 bygger på traditionen om grundaren.",
+     "en": "Wikidata and Wikipedia both give 957–1513 and the capital Kilwa Kisiwani. Wikidata’s own point for the sultanate lies about 2.7 km from the capital’s; the map uses the capital’s coordinate. According to English Wikipedia the history begins around 960–1000, and the year 957 rests on the tradition about the founder.",
+     "de": "Wikidata und Wikipedia nennen beide 957–1513 und die Hauptstadt Kilwa Kisiwani. Wikidatas eigener Punkt für das Sultanat liegt rund 2,7 km von dem der Hauptstadt entfernt; die Karte verwendet die Koordinate der Hauptstadt. Laut der englischen Wikipedia beginnt die Geschichte um 960–1000, und das Jahr 957 beruht auf der Überlieferung über den Gründer.",
+     "es": "Wikidata y Wikipedia indican ambas 957–1513 y la capital Kilwa Kisiwani. El punto propio de Wikidata para el sultanato está a unos 2,7 km del de la capital; el mapa usa la coordenada de la capital. Según la Wikipedia en inglés la historia comienza hacia 960–1000, y el año 957 se basa en la tradición sobre el fundador.",
+     "fr": "Wikidata et Wikipédia donnent toutes deux 957–1513 et la capitale Kilwa Kisiwani. Le point propre de Wikidata pour le sultanat se trouve à environ 2,7 km de celui de la capitale ; la carte utilise la coordonnée de la capitale. Selon Wikipédia en anglais, l’histoire commence vers 960–1000, et l’année 957 repose sur la tradition concernant le fondateur."
+    },
+    "sources": [
+     "wd-kilwa-sultanate",
+     "wd-kilwa-kisiwani",
+     "wp-kilwa-sultanate",
+     "wp-sv-kilwa-sultanate"
+    ],
+    "review": "source-checked"
+   },
+   "facts": {
+    "summary": {
+     "sv": "Sultanatet Kilwa var ett medeltida sultanat med centrum på ön Kilwa Kisiwani i dagens Tanzania, vid den östafrikanska swahilikusten. Det fanns enligt källorna 957–1513.",
+     "en": "The Kilwa Sultanate was a medieval sultanate centred on the island of Kilwa Kisiwani in present-day Tanzania, on the East African Swahili coast. According to the sources it existed from 957 to 1513.",
+     "de": "Das Sultanat Kliwa (Kilwa) war ein mittelalterliches Sultanat mit Zentrum auf der Insel Kilwa Kisiwani im heutigen Tansania, an der ostafrikanischen Swahili-Küste. Nach den Quellen bestand es von 957 bis 1513.",
+     "es": "El sultanato de Kilwa fue un sultanato medieval con centro en la isla de Kilwa Kisiwani, en la actual Tanzania, en la costa suajili de África oriental. Según las fuentes existió entre 957 y 1513.",
+     "fr": "Le sultanat de Kilwa était un sultanat médiéval centré sur l’île de Kilwa Kisiwani, dans l’actuelle Tanzanie, sur la côte swahilie de l’Afrique de l’Est. Selon les sources, il a existé de 957 à 1513."
+    },
+    "sources": [
+     "wd-kilwa-sultanate",
+     "wd-kilwa-kisiwani",
+     "wp-kilwa-sultanate",
+     "wp-sv-kilwa-sultanate"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kungariket-benin",
+   "name": {
+    "sv": "Kungariket Benin",
+    "en": "Kingdom of Benin",
+    "de": "Königreich Benin",
+    "es": "Reino de Benín",
+    "fr": "Royaume du Bénin"
+   },
+   "color": "#d0603a",
+   "from": 1170,
+   "to": 1897,
+   "polities": [],
+   "capitalPoint": {
+    "wikidata": "Q171203",
+    "point": {
+     "type": "Point",
+     "coordinates": [
+      5.6145,
+      6.3176
+     ]
+    },
+    "capital": {
+     "name": {
+      "sv": "Benin City",
+      "en": "Benin City",
+      "de": "Benin City",
+      "es": "Benin City",
+      "fr": "Benin City"
+     },
+     "wikidata": "Q320704"
+    },
+    "founded": 1170,
+    "dissolved": 1897,
+    "edtf": "1170/1897",
+    "precision": 9,
+    "note": {
+     "sv": "Källorna skiljer sig om början. Wikidata anger 1170 (och 1180 i sin engelska beskrivning), engelska Wikipedia 1180, och svenska Wikipedia och Wikidatas svenska beskrivning 1440. Alla anger 1897 som slut. Kartan följer Wikidata (1170–1897). Staten låg i dagens Nigeria, inte i republiken Benin. Punkten är Wikidatas koordinat för Benin City, där huvudstaden Edo låg enligt Wikipedia. Svenska Wikipedia räknar 1180–1440 som en stadsstat före kungariket.",
+     "en": "The sources differ on the start. Wikidata gives 1170 (and 1180 in its English description), English Wikipedia 1180, and Swedish Wikipedia and Wikidata’s Swedish description 1440. All give 1897 as the end. The map follows Wikidata (1170–1897). The state lay in present-day Nigeria, not in the Republic of Benin. The point is Wikidata’s coordinate for Benin City, where the capital Edo lay according to Wikipedia. Swedish Wikipedia counts 1180–1440 as a city-state before the kingdom.",
+     "de": "Die Quellen weichen beim Beginn ab. Wikidata nennt 1170 (und 1180 in der englischen Beschreibung), die englische Wikipedia 1180, die schwedische Wikipedia und die schwedische Beschreibung von Wikidata 1440. Alle nennen 1897 als Ende. Die Karte folgt Wikidata (1170–1897). Der Staat lag im heutigen Nigeria, nicht in der Republik Benin. Der Punkt ist die Wikidata-Koordinate von Benin City, wo laut Wikipedia die Hauptstadt Edo lag. Die schwedische Wikipedia rechnet 1180–1440 als Stadtstaat vor dem Königreich.",
+     "es": "Las fuentes difieren en el inicio. Wikidata indica 1170 (y 1180 en su descripción en inglés), la Wikipedia en inglés 1180, y la Wikipedia en sueco y la descripción en sueco de Wikidata 1440. Todas indican 1897 como final. El mapa sigue a Wikidata (1170–1897). El Estado estaba en la actual Nigeria, no en la República de Benín. El punto es la coordenada de Wikidata para Benin City, donde según Wikipedia estaba la capital, Edo. La Wikipedia en sueco cuenta 1180–1440 como ciudad-Estado anterior al reino.",
+     "fr": "Les sources divergent sur le début. Wikidata indique 1170 (et 1180 dans sa description en anglais), Wikipédia en anglais 1180, et Wikipédia en suédois et la description en suédois de Wikidata 1440. Toutes indiquent 1897 comme fin. La carte suit Wikidata (1170–1897). L’État se trouvait dans l’actuel Nigeria, et non dans la République du Bénin. Le point est la coordonnée de Wikidata pour Benin City, où se trouvait la capitale Edo selon Wikipédia. Wikipédia en suédois compte 1180–1440 comme une cité-État précédant le royaume."
+    },
+    "sources": [
+     "wd-benin-empire",
+     "wd-benin-city",
+     "wp-kingdom-of-benin",
+     "wp-sv-kingdom-of-benin"
+    ],
+    "review": "source-checked"
+   },
+   "facts": {
+    "summary": {
+     "sv": "Kungariket Benin var en stat i dagens Nigeria i Västafrika, med huvudstaden Edo, där Benin City ligger i dag. Det ska inte förväxlas med republiken Benin, Nigerias västra granne. Årtalen skiljer sig mellan källorna (se anmärkningen). Det finns kvar som traditionellt kungadöme i Nigeria.",
+     "en": "The Kingdom of Benin was a state in present-day Nigeria in West Africa, with the capital Edo, where Benin City lies today. It should not be confused with the Republic of Benin, Nigeria’s western neighbour. The years differ between the sources (see the note). It still exists as a traditional kingdom in Nigeria.",
+     "de": "Das Königreich Benin war ein Staat im heutigen Nigeria in Westafrika mit der Hauptstadt Edo, wo heute Benin City liegt. Es ist nicht zu verwechseln mit der Republik Benin, dem westlichen Nachbarn Nigerias. Die Jahreszahlen weichen zwischen den Quellen ab (siehe Anmerkung). Es besteht als traditionelles Königreich in Nigeria fort.",
+     "es": "El reino de Benín fue un Estado de la actual Nigeria, en África occidental, con la capital Edo, donde hoy está Benin City. No debe confundirse con la República de Benín, vecina occidental de Nigeria. Los años difieren entre las fuentes (véase la nota). Sigue existiendo como reino tradicional en Nigeria.",
+     "fr": "Le royaume du Bénin était un État de l’actuel Nigeria, en Afrique de l’Ouest, avec pour capitale Edo, là où se trouve aujourd’hui Benin City. Il ne faut pas le confondre avec la République du Bénin, voisine occidentale du Nigeria. Les dates diffèrent selon les sources (voir la note). Il subsiste comme royaume traditionnel au Nigeria."
+    },
+    "sources": [
+     "wd-benin-empire",
+     "wd-benin-city",
+     "wp-kingdom-of-benin",
+     "wp-sv-kingdom-of-benin"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "jolof",
+   "name": {
+    "sv": "Jolof",
+    "en": "Jolof Empire",
+    "de": "Jolof",
+    "es": "Imperio Jólof",
+    "fr": "Empire du Djolof"
+   },
+   "color": "#8a4aa8",
+   "from": 1350,
+   "to": 1549,
+   "polities": [],
+   "capitalPoint": {
+    "wikidata": "Q760893",
+    "point": {
+     "type": "Point",
+     "coordinates": [
+      -15.110814979481312,
+      15.395823608556729
+     ]
+    },
+    "capital": {
+     "name": {
+      "sv": "Linguère",
+      "en": "Linguère",
+      "de": "Linguère",
+      "es": "Linguère",
+      "fr": "Linguère"
+     },
+     "wikidata": "Q3233968"
+    },
+    "founded": 1350,
+    "dissolved": 1549,
+    "edtf": "1350/1549",
+    "precision": 9,
+    "note": {
+     "sv": "Källorna skiljer sig. Wikidata anger 1350–1549 och huvudstaden Linguère. Engelska Wikipedia anger i ingressen mitten av 1300-talet (kanske tidigare) till 1549 och i faktarutan cirka 1360 som start och huvudstaden Ouarkhokh, och texten säger att huvudstaden flyttades (från Njiayeen Sabur till Thieung). Årtalet 1350 är Wikidatas. Kartan följer Wikidata, så huvudstadens läge är osäkert.",
+     "en": "The sources differ. Wikidata gives 1350–1549 and the capital Linguère. English Wikipedia’s lead gives the mid-14th century (possibly earlier) to 1549, and its infobox gives c. 1360 as the start and the capital Ouarkhokh, and the text says the capital was moved (from Njiayeen Sabur to Thieung). The year 1350 is Wikidata’s. The map follows Wikidata, so the position of the capital is uncertain.",
+     "de": "Die Quellen weichen ab. Wikidata nennt 1350–1549 und die Hauptstadt Linguère. Die englische Wikipedia nennt in der Einleitung die Mitte des 14. Jahrhunderts (möglicherweise früher) bis 1549, in der Infobox aber etwa 1360 als Beginn und die Hauptstadt Ouarkhokh, und im Text heißt es, die Hauptstadt sei verlegt worden (von Njiayeen Sabur nach Thieung). Das Jahr 1350 stammt von Wikidata. Die Karte folgt Wikidata; die Lage der Hauptstadt ist daher unsicher.",
+     "es": "Las fuentes difieren. Wikidata indica 1350–1549 y la capital Linguère. La Wikipedia en inglés da en la introducción mediados del siglo XIV (posiblemente antes) hasta 1549, y en la ficha hacia 1360 como inicio y la capital Ouarkhokh, y el texto dice que la capital se trasladó (de Njiayeen Sabur a Thieung). El año 1350 es de Wikidata. El mapa sigue a Wikidata, por lo que la ubicación de la capital es incierta.",
+     "fr": "Les sources divergent. Wikidata indique 1350–1549 et la capitale Linguère. Wikipédia en anglais donne dans l’introduction le milieu du XIVe siècle (peut-être plus tôt) jusqu’à 1549, et dans l’infobox vers 1360 pour le début et la capitale Ouarkhokh, et le texte dit que la capitale a été déplacée (de Njiayeen Sabur à Thieung). L’année 1350 vient de Wikidata. La carte suit Wikidata ; l’emplacement de la capitale est donc incertain."
+    },
+    "sources": [
+     "wd-jolof-empire",
+     "wd-linguere",
+     "wp-jolof-empire"
+    ],
+    "review": "source-checked"
+   },
+   "facts": {
+    "summary": {
+     "sv": "Jolof var en stat i dagens Senegal i Västafrika, som enligt engelska Wikipedia styrde delar av dagens Mauritanien och Gambia. Enligt Wikidata fanns den 1350–1549. Källorna är oense om var huvudstaden låg (se anmärkningen), så punkten visar bara ett möjligt läge.",
+     "en": "Jolof was a state in present-day Senegal in West Africa that, according to English Wikipedia, ruled parts of present-day Mauritania and the Gambia. According to Wikidata it existed from 1350 to 1549. The sources disagree about where the capital lay (see the note), so the point shows only one possible position.",
+     "de": "Jolof war ein Staat im heutigen Senegal in Westafrika, der laut der englischen Wikipedia Teile des heutigen Mauretanien und Gambia beherrschte. Nach Wikidata bestand es von 1350 bis 1549. Die Quellen sind uneins darüber, wo die Hauptstadt lag (siehe Anmerkung); der Punkt zeigt daher nur eine mögliche Lage.",
+     "es": "El Imperio Jólof fue un Estado de la actual Senegal, en África occidental, que según la Wikipedia en inglés dominó partes de las actuales Mauritania y Gambia. Según Wikidata existió entre 1350 y 1549. Las fuentes no coinciden sobre dónde estaba la capital (véase la nota), de modo que el punto muestra solo una posición posible.",
+     "fr": "Le Djolof (ou Jolof) était un État de l’actuel Sénégal, en Afrique de l’Ouest, qui, selon Wikipédia en anglais, dominait des parties de l’actuelle Mauritanie et de la Gambie. Selon Wikidata, il a existé de 1350 à 1549. Les sources ne s’accordent pas sur l’emplacement de la capitale (voir la note) ; le point n’indique donc qu’une position possible."
+    },
+    "sources": [
+     "wd-jolof-empire",
+     "wd-linguere",
+     "wp-jolof-empire"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "dahomey",
+   "name": {
+    "sv": "Dahomey",
+    "en": "Dahomey",
+    "de": "Königreich Dahomey",
+    "es": "Reino de Dahomey",
+    "fr": "Royaume du Dahomey"
+   },
+   "color": "#3a5fc0",
+   "from": 1600,
+   "to": 1894,
+   "polities": [],
+   "capitalPoint": {
+    "wikidata": "Q468814",
+    "point": {
+     "type": "Point",
+     "coordinates": [
+      1.9913888888889,
+      7.1852777777778
+     ]
+    },
+    "capital": {
+     "name": {
+      "sv": "Abomey",
+      "en": "Abomey",
+      "de": "Abomey",
+      "es": "Abomey",
+      "fr": "Abomey"
+     },
+     "wikidata": "Q189685"
+    },
+    "founded": 1600,
+    "dissolved": 1894,
+    "edtf": "1600~/1894",
+    "precision": 9,
+    "note": {
+     "sv": "Källorna skiljer sig om slutet. Wikidata anger slutdatumet 15 januari 1894 men beskriver riket som 1600–1904; engelska Wikipedia anger 1600–1904 (franskt protektorat 1894–1904) och svenska Wikipedia 12 februari 1900. Starten är omkring 1600 enligt Wikipedia, och Wikidata anger 1600 med decenniets precision. Kartan följer Wikidata: cirka 1600–1894. Svenska Wikipedia har 1900 i faktarutan och 1904 i ingressen, och engelska Wikipedia nämner 1900 som sista kungens slut.",
+     "en": "The sources differ on the end. Wikidata gives the end date 15 January 1894 but describes the kingdom as 1600–1904; English Wikipedia gives 1600–1904 (French protectorate 1894–1904) and Swedish Wikipedia 12 February 1900. The start is c. 1600 according to Wikipedia, and Wikidata gives 1600 with decade precision. The map follows Wikidata: c. 1600–1894. Swedish Wikipedia has 1900 in its infobox and 1904 in its lead, and English Wikipedia gives 1900 as the end of the last king.",
+     "de": "Die Quellen weichen beim Ende ab. Wikidata nennt als Enddatum den 15. Januar 1894, beschreibt das Reich aber als 1600–1904; die englische Wikipedia nennt 1600–1904 (französisches Protektorat 1894–1904) und die schwedische Wikipedia den 12. Februar 1900. Der Beginn liegt laut Wikipedia um 1600, und Wikidata gibt 1600 mit Jahrzehntgenauigkeit an. Die Karte folgt Wikidata: ca. 1600–1894. Die schwedische Wikipedia nennt 1900 in der Infobox und 1904 in der Einleitung, und die englische Wikipedia nennt 1900 als Ende des letzten Königs.",
+     "es": "Las fuentes difieren en el final. Wikidata indica como fecha final el 15 de enero de 1894, pero describe el reino como 1600–1904; la Wikipedia en inglés da 1600–1904 (protectorado francés 1894–1904) y la Wikipedia en sueco el 12 de febrero de 1900. El inicio es hacia 1600 según Wikipedia, y Wikidata indica 1600 con precisión de década. El mapa sigue a Wikidata: hacia 1600–1894. La Wikipedia en sueco tiene 1900 en la ficha y 1904 en la introducción, y la Wikipedia en inglés da 1900 como final del último rey.",
+     "fr": "Les sources divergent sur la fin. Wikidata indique comme date de fin le 15 janvier 1894, mais décrit le royaume comme 1600–1904 ; Wikipédia en anglais donne 1600–1904 (protectorat français 1894–1904) et Wikipédia en suédois le 12 février 1900. Le début se situe vers 1600 selon Wikipédia, et Wikidata indique 1600 avec une précision à la décennie. La carte suit Wikidata : vers 1600–1894. Wikipédia en suédois donne 1900 dans l’infobox et 1904 dans l’introduction, et Wikipédia en anglais donne 1900 comme fin du dernier roi."
+    },
+    "sources": [
+     "wd-dahomey",
+     "wd-abomey",
+     "wp-dahomey",
+     "wp-sv-dahomey"
+    ],
+    "review": "source-checked"
+   },
+   "facts": {
+    "summary": {
+     "sv": "Dahomey, också kallat Abomey, var ett kungarike i Västafrika med huvudstaden Abomey i dagens Benin. Det bildades omkring 1600 och blev franskt protektorat 1894; slutåret skiljer sig mellan källorna (se anmärkningen). Det ska inte förväxlas med republiken Dahomey, som i dag heter Benin.",
+     "en": "Dahomey, also called Abomey, was a kingdom in West Africa with its capital at Abomey in present-day Benin. It formed around 1600 and became a French protectorate in 1894; the end year differs between the sources (see the note). It should not be confused with the Republic of Dahomey, which is now called Benin.",
+     "de": "Dahomey, auch Abomey genannt, war ein Königreich in Westafrika mit der Hauptstadt Abomey im heutigen Benin. Es entstand um 1600 und wurde 1894 französisches Protektorat; das Endjahr weicht zwischen den Quellen ab (siehe Anmerkung). Es ist nicht zu verwechseln mit der Republik Dahomey, die heute Benin heißt.",
+     "es": "Dahomey, también llamado Abomey, fue un reino de África occidental con capital en Abomey, en el actual Benín. Se formó hacia 1600 y se convirtió en protectorado francés en 1894; el año final difiere entre las fuentes (véase la nota). No debe confundirse con la República de Dahomey, que hoy se llama Benín.",
+     "fr": "Le Dahomey, aussi appelé Abomey, était un royaume d’Afrique de l’Ouest dont la capitale était Abomey, dans l’actuel Bénin. Il s’est formé vers 1600 et est devenu protectorat français en 1894 ; l’année de fin diffère selon les sources (voir la note). Il ne faut pas le confondre avec la République du Dahomey, qui s’appelle aujourd’hui le Bénin."
+    },
+    "sources": [
+     "wd-dahomey",
+     "wd-abomey",
+     "wp-dahomey",
+     "wp-sv-dahomey"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
+   "id": "kungariket-kaffa",
+   "name": {
+    "sv": "Kungariket Kaffa",
+    "en": "Kingdom of Kaffa",
+    "de": "Königreich Kaffa",
+    "es": "Reino de Kaffa",
+    "fr": "Royaume de Kaffa"
+   },
+   "color": "#b04a7a",
+   "from": 1390,
+   "to": 1897,
+   "polities": [],
+   "capitalPoint": {
+    "wikidata": "Q1462877",
+    "point": {
+     "type": "Point",
+     "coordinates": [
+      36.26666667,
+      7.2
+     ]
+    },
+    "capital": {
+     "name": {
+      "sv": "Anderaccha",
+      "en": "Anderaccha",
+      "de": "Anderaccha",
+      "es": "Anderaccha",
+      "fr": "Anderaccha"
+     },
+     "wikidata": "Q2846091"
+    },
+    "founded": 1390,
+    "dissolved": 1897,
+    "edtf": "1390~/1897",
+    "precision": 9,
+    "note": {
+     "sv": "Wikidata och Wikipedia anger båda 1390–1897; Wikipedia skriver omkring 1390 som start. Wikidata har bara Anderaccha som huvudstad, med två koordinater cirka 1,8 km från varandra (kartan använder den som Wikidata markerar som föredragen), medan engelska Wikipedia säger att den första huvudstaden var Bonga och att Anderaccha senare ersatte den. Wikidata saknar svenskt namn på staten och Wikipedia saknar svensk artikel; ”Kungariket Kaffa” är vår översättning av den engelska etiketten och är inte belagt i en svensk källa.",
+     "en": "Wikidata and Wikipedia both give 1390–1897; Wikipedia writes c. 1390 for the start. Wikidata has only Anderaccha as capital, with two coordinates about 1.8 km apart (the map uses the one Wikidata marks as preferred), while English Wikipedia says the first capital was Bonga and that Anderaccha later replaced it. Wikidata has no Swedish name for the state and Wikipedia has no Swedish article; “Kungariket Kaffa” is our translation of the English label and is not attested in a Swedish source.",
+     "de": "Wikidata und Wikipedia nennen beide 1390–1897; Wikipedia gibt um 1390 als Beginn an. Wikidata nennt nur Anderaccha als Hauptstadt, mit zwei Koordinaten, die etwa 1,8 km auseinanderliegen (die Karte verwendet die in Wikidata als bevorzugt markierte), während die englische Wikipedia sagt, die erste Hauptstadt sei Bonga gewesen und Anderaccha habe sie später abgelöst. Wikidata hat keinen schwedischen Namen für den Staat und Wikipedia keinen schwedischen Artikel; „Kungariket Kaffa“ ist unsere Übersetzung der englischen Bezeichnung und in keiner schwedischen Quelle belegt.",
+     "es": "Wikidata y Wikipedia indican ambas 1390–1897; Wikipedia escribe hacia 1390 como inicio. Wikidata solo tiene Anderaccha como capital, con dos coordenadas a unos 1,8 km una de otra (el mapa usa la que Wikidata marca como preferida), mientras que la Wikipedia en inglés dice que la primera capital fue Bonga y que Anderaccha la sustituyó más tarde. Wikidata no tiene nombre sueco para el Estado y Wikipedia no tiene artículo en sueco; «Kungariket Kaffa» es nuestra traducción de la etiqueta inglesa y no está documentado en ninguna fuente sueca.",
+     "fr": "Wikidata et Wikipédia donnent toutes deux 1390–1897 ; Wikipédia écrit vers 1390 pour le début. Wikidata n’a qu’Anderaccha comme capitale, avec deux coordonnées distantes d’environ 1,8 km (la carte utilise celle que Wikidata marque comme préférée), alors que Wikipédia en anglais dit que la première capitale était Bonga et qu’Anderaccha l’a remplacée plus tard. Wikidata n’a pas de nom suédois pour l’État et Wikipédia n’a pas d’article en suédois ; « Kungariket Kaffa » est notre traduction de l’étiquette anglaise et n’est attesté dans aucune source suédoise."
+    },
+    "sources": [
+     "wd-kingdom-of-kaffa",
+     "wd-anderaccha",
+     "wp-kingdom-of-kaffa"
+    ],
+    "review": "source-checked"
+   },
+   "facts": {
+    "summary": {
+     "sv": "Kaffa var ett kungarike i det som i dag är södra Etiopien. Det fanns enligt Wikidata och Wikipedia 1390–1897, då det erövrades av det etiopiska kejsardömet och annekterades. Huvudstadens läge är osäkert (se anmärkningen).",
+     "en": "Kaffa was a kingdom in what is today southern Ethiopia. According to Wikidata and Wikipedia it existed from 1390 to 1897, when it was conquered by the Ethiopian Empire and annexed. The position of the capital is uncertain (see the note).",
+     "de": "Kaffa war ein Königreich im heutigen Süden Äthiopiens. Nach Wikidata und Wikipedia bestand es von 1390 bis 1897, als es vom Äthiopischen Kaiserreich erobert und annektiert wurde. Die Lage der Hauptstadt ist unsicher (siehe Anmerkung).",
+     "es": "Kaffa fue un reino en lo que hoy es el sur de Etiopía. Según Wikidata y Wikipedia existió entre 1390 y 1897, cuando fue conquistado y anexionado por el Imperio etíope. La ubicación de la capital es incierta (véase la nota).",
+     "fr": "Le Kaffa était un royaume situé dans ce qui est aujourd’hui le sud de l’Éthiopie. Selon Wikidata et Wikipédia, il a existé de 1390 à 1897, date à laquelle il a été conquis puis annexé par l’Empire éthiopien. L’emplacement de la capitale est incertain (voir la note)."
+    },
+    "sources": [
+     "wd-kingdom-of-kaffa",
+     "wd-anderaccha",
+     "wp-kingdom-of-kaffa"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
    "id": "usa",
    "modernState": true,
    "name": {
