@@ -158,3 +158,10 @@ test('smal skärm laddar skivans mindre bild och bara en storlek hålls i minnet
   layer.setPlace(null);
   assert.equal(layer.held, 0);
 });
+
+test('Ölands skiva ligger inom Polens och väljs för Öland; Polen får sin egen (#2703, nästlade rutor)', () => {
+  const [row] = groundRows(read('data/bildlager.json'));
+  const pick = place => groundSliceFor(row.slices, 1680, place)?.id;
+  assert.equal(pick({ west: 16.38, south: 56.19, east: 17.15, north: 57.37 }), 'terrang-oland');
+  assert.equal(pick({ west: 14.1, south: 49.0, east: 24.2, north: 54.8 }), 'terrang-polen');
+});

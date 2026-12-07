@@ -772,16 +772,26 @@ def image_layer_problems(doc, reserved, groups):
                 spans.append((start, end if isinstance(end, int) else float('inf'), sid, box))
         spans.sort(key=lambda s: (s[0], s[1], s[2]))
         if ground:
-            # Kartbottnar (#2702): skivor för olika platser får gälla samma tid; bara skivor vars rutor möts får inte överlappa i tid
+            # Kartbottnar (#2702, #2703): skivor för olika platser får gälla samma tid. En skiva som ligger helt inom en annan (nästlad ruta,
+            # till exempel Öland inom Polen) är tillåten: groundSliceFor väljer mest täckning och vid lika täckning den minsta rutan.
+            # Rutor som möts utan att den ena ligger inom den andra (delvis överlapp) och identiska rutor får inte överlappa i tid
             for i, (s1, e1, a, box_a) in enumerate(spans):
                 for s2, e2, b, box_b in spans[i + 1:]:
-                    if s2 <= e1 and s1 <= e2 and boxes_meet(box_a, box_b):
+                    if s2 <= e1 and s1 <= e2 and boxes_meet(box_a, box_b) and not boxes_nested(box_a, box_b):
                         found.append(f'({rid}): skivorna {a} och {b} överlappar i tid och på kartan')
         else:
             for (_, end, a, _), (start, _, b, _) in zip(spans, spans[1:]):
                 if start <= end:
                     found.append(f'({rid}): skivorna {a} och {b} överlappar i tid')
     return found
+
+
+def boxes_nested(a, b):
+    """Ligger den ena rutan helt inom den andra, och är de inte lika? Utan ruta (hela jorden) är det aldrig nästlat."""
+    if a is None or b is None or a == b:
+        return False
+    inside = lambda x, y: x[0] >= y[0] and x[1] >= y[1] and x[2] <= y[2] and x[3] <= y[3]
+    return inside(a, b) or inside(b, a)
 
 
 def boxes_meet(a, b):
