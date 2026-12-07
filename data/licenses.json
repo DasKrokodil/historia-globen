@@ -13,12 +13,6 @@
       ]
     },
     {
-      "license": "Amerikanskt federalt myndighetsverk (NOAA NCEI), citera doi:10.7289/V5TD9V7K; bara fakta (datum, plats, siffror) används, ingen text kopierad",
-      "sourceIds": [
-        "noaa-ncei-signifikanta-jordbavningar"
-      ]
-    },
-    {
       "license": "Bara länkad källa (Det Kongelige Bibliotek, licens inte läst)",
       "sourceIds": [
         "kb-guaman-poma"
@@ -492,6 +486,7 @@
         "pmc-kosintsev-2021-prokosjevgrottan",
         "pmc-kremering-beisamoun-2020",
         "pmc-lepenski-vir-ams-2018",
+        "pmc-linseele-fayum-2014",
         "pmc-maize-maya-droughts-2022",
         "pmc-maloney-2022-liang-tebo",
         "pmc-mannermaa-oleni-ostrov-2021",
@@ -1716,6 +1711,7 @@
         "wp-chaco",
         "wp-challenger-deep",
         "wp-chamdo",
+        "wp-champa",
         "wp-champa-rice",
         "wp-champlain-sea",
         "wp-champollion",
@@ -8462,6 +8458,12 @@
         "ushmm-treblinka",
         "ushmm-wannsee",
         "ushmm-warsaw"
+      ]
+    },
+    {
+      "license": "© författaren, länkad källa (ingen text kopieras)",
+      "sourceIds": [
+        "ari-vickery-champa-revised"
       ]
     },
     {
