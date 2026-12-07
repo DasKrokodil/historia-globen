@@ -76,6 +76,21 @@ def krim_till_ukraina(topo):
     ryssland['arcs'].remove(halvon)
 
 
+def norra_cypern_till_cypern(topo):
+    """Följ kartbeslutets fall 5 även för landskorten och deras grannar (#1832): hela ön räknas som Cypern.
+    I world-atlas 2.0.2 är N. Cyprus (utan id) ringen [1449, 1450] och Cyprus (196) ringen [~1449, 1451],
+    där båge 1449 är den gemensamma gränsen. Ta bort den och slå ihop ringarna till [1450, 1451], och ta
+    bort N. Cyprus ur listan så att den inte blir en egen granne.
+    """
+    lander = topo['objects']['countries']['geometries']
+    norr = next(g for g in lander if g.get('properties', {}).get('name') == 'N. Cyprus')
+    cypern = next(g for g in lander if g.get('id') == '196')
+    if norr['arcs'] != [[1449, 1450]] or cypern['arcs'] != [[~1449, 1451]]:
+        raise ValueError('Kontrollera Cyperns och Norra Cyperns bågar i world-atlas')
+    cypern['arcs'] = [[1450, 1451]]
+    lander.remove(norr)
+
+
 def serbien_donau(arcs):
     """Donausträckan mot Kroatien enligt beslutet i #1836. Övriga gränser följer Natural Earth.
     I world-atlas 2.0.2 går den gemensamma bågen 488 från Bosnien till Ungern, förbi Ilok vid punkt 18.
@@ -477,6 +492,7 @@ def main():
     with urllib.request.urlopen(URL, timeout=60) as r:
         topo = json.load(r)
     krim_till_ukraina(topo)
+    norra_cypern_till_cypern(topo)
     arcs = decode(topo)
     olivenza_grans(arcs)
     countries = load_countries(topo, arcs)
