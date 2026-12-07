@@ -79,6 +79,15 @@ export class FocusMenu {
     this.body = menu.querySelector('.focus-body');
     this.live = menu.querySelector('.focus-live');
     this.input = menu.querySelector('.focus-search');
+    // Flikraden rullar i sidled i smal skärm (#1947). Kanten bleknar åt det håll där fler flikar finns, så att det syns att raden fortsätter (#2491)
+    const tabRow = menu.querySelector('.focus-tabs');
+    const tabEdges = () => {
+      const max = tabRow.scrollWidth - tabRow.clientWidth;
+      tabRow.classList.toggle('has-more-left', max > 2 && tabRow.scrollLeft > 2);
+      tabRow.classList.toggle('has-more-right', max > 2 && tabRow.scrollLeft < max - 2);
+    };
+    tabRow.addEventListener('scroll', tabEdges, { passive: true });
+    if (typeof ResizeObserver === 'function') new ResizeObserver(tabEdges).observe(tabRow); // menyn är dold tills den öppnas, och bredden ändras med vyn
     this.input.addEventListener('input', () => { this.query = this.input.value; if (this.tab === PLACE) this.place = null; this.nodes.clear(); this.body.scrollTop = 0; this.render(); });
     const choose = (attr, key, prop) => {
       for (const b of menu.querySelectorAll(`[${attr}]`)) b.addEventListener('click', () => {
