@@ -948,6 +948,7 @@ def region_of(lat, lon):
     if 52 <= lon < 64 and -22 < lat < -3: return 'Afrika'  # Maskarenerna och Seychellerna (#1334)
     if 36.6 <= lat <= 40.45 and lon < 28.9 and lon > coast_lon(lat): return 'Asien'  # västra Anatolien (#1334)
     if north_anatolia(lat, lon): return 'Asien'  # Svartahavskusten (#2017)
+    if 34.5 <= lat <= 35.75 and 32.2 <= lon <= 34.7: return 'Europa'  # Cypern, hela ön (beslut 2026-12-07, #1832)
     if lat >= 35 and (lon < 28.9 or (lat >= 41 and lon < 60 and north_of_caucasus(lat, lon))): return 'Europa'
     return 'Asien'
 

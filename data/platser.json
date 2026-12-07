@@ -313463,6 +313463,404 @@
     "wp-malta"
    ],
    "review": "source-checked"
+  },
+  {
+   "id": "cypern",
+   "type": "country",
+   "name": {
+    "sv": "Cypern",
+    "en": "Cyprus",
+    "de": "Zypern",
+    "es": "Chipre",
+    "fr": "Chypre"
+   },
+   "nameIn": {
+    "sv": "på Cypern",
+    "en": "in Cyprus",
+    "de": "auf Zypern",
+    "es": "en Chipre",
+    "fr": "à Chypre"
+   },
+   "intro": {
+    "sv": "Följ Cyperns historia från de första spåren av människor vid Akrotiri till kulturåret i Pafos.\nTryck på Spela eller dra i tidslinjen.",
+    "en": "Explore the history of Cyprus from the first traces of people at Akrotiri to Paphos’s year as a capital of culture.\nPress Play or drag the timeline.",
+    "de": "Verfolgen Sie die Geschichte Zyperns von den ersten Spuren von Menschen bei Akrotiri bis zum Kulturhauptstadtjahr in Paphos.\nDrücken Sie auf Abspielen oder ziehen Sie die Zeitleiste.",
+    "es": "Recorra la historia de Chipre desde las primeras huellas humanas en Akrotiri hasta el año de Pafos como capital de la cultura.\nPulse Reproducir o arrastre la línea de tiempo.",
+    "fr": "Parcourez l’histoire de Chypre depuis les premières traces humaines à Akrotiri jusqu’à l’année de Paphos comme capitale de la culture.\nAppuyez sur Lire ou faites glisser la frise chronologique."
+   },
+   "introNotes": {
+    "sv": "Hela ön räknas som Cypern, också den norra delen som regeringen inte kontrollerar sedan 1974. Sverige erkänner inte Norra Cypern. Rikeslistan följer en punkt i Nicosia. Kartunderlaget saknar kungariket Cypern (1192–1489), visar Rom först från 49 f.Kr., fast ön annekterades 58 f.Kr., och britterna först från 1880, fast de tog över styret 1878. Luckorna visar de åren.",
+    "en": "The whole island counts as Cyprus, including the northern part that the government has not controlled since 1974. Sweden does not recognise Northern Cyprus. The list of realms follows a point in Nicosia. The map data lacks the Kingdom of Cyprus (1192–1489), shows Rome only from 49 BC, although the island was annexed in 58 BC, and the British only from 1880, although they took over the administration in 1878. The gaps mark those years.",
+    "de": "Die ganze Insel zählt als Zypern, auch der Norden, den die Regierung seit 1974 nicht kontrolliert. Schweden erkennt Nordzypern nicht an. Die Liste der Reiche folgt einem Punkt in Nikosia. Im Kartenmaterial fehlt das Königreich Zypern (1192–1489); Rom erscheint erst ab 49 v. Chr., obwohl die Insel 58 v. Chr. annektiert wurde, und die Briten erst ab 1880, obwohl sie 1878 die Verwaltung übernahmen. Die Lücken markieren diese Jahre.",
+    "es": "Toda la isla cuenta como Chipre, también la parte norte que el Gobierno no controla desde 1974. Suecia no reconoce el Norte de Chipre. La lista de Estados sigue un punto en Nicosia. Los datos del mapa no incluyen el reino de Chipre (1192–1489), muestran Roma solo desde el 49 a. C., aunque la isla fue anexionada en el 58 a. C., y a los británicos solo desde 1880, aunque asumieron la administración en 1878. Los intervalos vacíos señalan esos años.",
+    "fr": "Toute l’île compte comme Chypre, y compris la partie nord que le gouvernement ne contrôle plus depuis 1974. La Suède ne reconnaît pas Chypre du Nord. La liste des États suit un point à Nicosie. Les données cartographiques ne couvrent pas le royaume de Chypre (1192–1489), ne montrent Rome qu’à partir de 49 av. J.-C., bien que l’île ait été annexée en 58 av. J.-C., et les Britanniques qu’à partir de 1880, bien qu’ils aient pris l’administration en 1878. Les lacunes indiquent ces années."
+   },
+   "view": {
+    "center": [
+     35.1,
+     33.4
+    ],
+    "zoom": 4
+   },
+   "boundary": {
+    "ne": "196",
+    "source": "natural-earth-countries",
+    "neighbourKm": 30,
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         32.71,
+         35.17
+        ],
+        [
+         32.77,
+         35.16
+        ],
+        [
+         32.88,
+         35.18
+        ],
+        [
+         32.93,
+         35.28
+        ],
+        [
+         32.94,
+         35.39
+        ],
+        [
+         33.12,
+         35.36
+        ],
+        [
+         33.31,
+         35.34
+        ],
+        [
+         33.46,
+         35.34
+        ],
+        [
+         33.61,
+         35.35
+        ],
+        [
+         34.06,
+         35.47
+        ],
+        [
+         34.19,
+         35.55
+        ],
+        [
+         34.27,
+         35.57
+        ],
+        [
+         34.41,
+         35.63
+        ],
+        [
+         34.55,
+         35.66
+        ],
+        [
+         34.46,
+         35.59
+        ],
+        [
+         33.94,
+         35.29
+        ],
+        [
+         33.91,
+         35.2
+        ],
+        [
+         33.93,
+         35.14
+        ],
+        [
+         34.0,
+         35.06
+        ],
+        [
+         34.02,
+         35.05
+        ],
+        [
+         34.05,
+         34.99
+        ],
+        [
+         33.94,
+         34.97
+        ],
+        [
+         33.82,
+         34.97
+        ],
+        [
+         33.76,
+         34.97
+        ],
+        [
+         33.7,
+         34.97
+        ],
+        [
+         33.51,
+         34.81
+        ],
+        [
+         33.41,
+         34.75
+        ],
+        [
+         33.29,
+         34.72
+        ],
+        [
+         33.18,
+         34.7
+        ],
+        [
+         33.11,
+         34.7
+        ],
+        [
+         33.06,
+         34.68
+        ],
+        [
+         33.02,
+         34.64
+        ],
+        [
+         33.02,
+         34.6
+        ],
+        [
+         33.01,
+         34.57
+        ],
+        [
+         32.94,
+         34.58
+        ],
+        [
+         32.91,
+         34.64
+        ],
+        [
+         32.87,
+         34.66
+        ],
+        [
+         32.75,
+         34.65
+        ],
+        [
+         32.69,
+         34.65
+        ],
+        [
+         32.51,
+         34.71
+        ],
+        [
+         32.45,
+         34.73
+        ],
+        [
+         32.41,
+         34.78
+        ],
+        [
+         32.32,
+         34.95
+        ],
+        [
+         32.3,
+         35.08
+        ],
+        [
+         32.39,
+         35.05
+        ],
+        [
+         32.47,
+         35.09
+        ],
+        [
+         32.56,
+         35.16
+        ],
+        [
+         32.65,
+         35.18
+        ],
+        [
+         32.71,
+         35.17
+        ]
+       ]
+      ]
+     ]
+    },
+    "neighbours": []
+   },
+   "periods": [
+    {
+     "empire": "grekiska-stadsstater",
+     "polity": "grekiska-stadsstater",
+     "from": -799,
+     "to": -700
+    },
+    {
+     "empire": "assyriska-riket",
+     "polity": "nyassyriska-riket",
+     "from": -699,
+     "to": -615
+    },
+    {
+     "empire": "grekiska-stadsstater",
+     "polity": "grekiska-stadsstater",
+     "from": -649,
+     "to": -550
+    },
+    {
+     "empire": "tjugosjatte-dynastin",
+     "polity": "tjugosjatte-dynastin",
+     "from": -549,
+     "to": -500
+    },
+    {
+     "empire": "persiska-riket",
+     "polity": "akemenidiska-riket",
+     "from": -499,
+     "to": -383
+    },
+    {
+     "empire": "grekiska-stadsstater",
+     "polity": "grekiska-stadsstater",
+     "from": -382,
+     "to": -366
+    },
+    {
+     "empire": "persiska-riket",
+     "polity": "akemenidiska-riket",
+     "from": -336,
+     "to": -331
+    },
+    {
+     "empire": "grekiska-stadsstater",
+     "polity": "grekiska-stadsstater",
+     "from": -330,
+     "to": -307
+    },
+    {
+     "empire": "ptolemaiska-riket",
+     "polity": "ptolemaiska-riket",
+     "from": -304,
+     "to": -301
+    },
+    {
+     "empire": "alexanders-rike",
+     "polity": "makedoniska-riket",
+     "from": -300,
+     "to": -291
+    },
+    {
+     "empire": "ptolemaiska-riket",
+     "polity": "ptolemaiska-riket",
+     "from": -290,
+     "to": -31
+    },
+    {
+     "empire": "romarriket",
+     "polity": "romerska-republiken",
+     "from": -49,
+     "to": -31
+    },
+    {
+     "empire": "ptolemaiska-riket",
+     "polity": "ptolemaiska-riket",
+     "from": -30,
+     "to": -30
+    },
+    {
+     "empire": "romarriket",
+     "polity": "romerska-kejsardomet",
+     "from": -29,
+     "to": 394
+    },
+    {
+     "empire": "romarriket",
+     "polity": "ostromerska-riket",
+     "from": 395,
+     "to": 632
+    },
+    {
+     "empire": "romarriket",
+     "polity": "bysantinska-riket",
+     "from": 633,
+     "to": 655
+    },
+    {
+     "empire": "umayyadkalifatet",
+     "polity": "umayyadkalifatet",
+     "from": 656,
+     "to": 691
+    },
+    {
+     "empire": "romarriket",
+     "polity": "bysantinska-riket",
+     "from": 875,
+     "to": 895
+    },
+    {
+     "empire": "romarriket",
+     "polity": "bysantinska-riket",
+     "from": 960,
+     "to": 1191
+    },
+    {
+     "empire": "republiken-venedig",
+     "polity": "republiken-venedig",
+     "from": 1492,
+     "to": 1571
+    },
+    {
+     "empire": "osmanska-riket",
+     "polity": "osmanska-riket",
+     "from": 1572,
+     "to": 1879
+    },
+    {
+     "empire": "brittiska-imperiet",
+     "polity": "brittiska-imperiet",
+     "from": 1880,
+     "to": 1960
+    },
+    {
+     "empire": "cypern",
+     "polity": "cypern",
+     "from": 1961,
+     "to": 2024
+    }
+   ],
+   "sources": [
+    "natural-earth-countries",
+    "cliopatria",
+    "ud-cypern",
+    "wp-roman-cyprus",
+    "wp-cyprus-convention"
+   ],
+   "review": "source-checked"
   }
  ]
 }
