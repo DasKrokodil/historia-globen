@@ -79,7 +79,7 @@ test('människans skala: skalstreck, skarvarnas årtal och minsta fönster', () 
   ]);
   assert.deepEqual(HISTORY.ticks, [
     [-2999, 1], [-1999, 2], [-999, 3], [-499, 2], [1, 1], [500, 2], [1000, 1],
-    [1250, 3], [1500, 2], [1650, 3], [1800, 1], [1900, 2], [1950, 1], [2000, 3],
+    [1250, 3], [1500, 2], [1650, 3], [1800, 1], [1900, 2], [1950, 3], [2000, 1],
   ]);
   // skalstrecken från förut finns kvar (utom det som låg i förhistorien)
   for (const [y] of [[-1999], [-999], [-499], [1], [500], [1000], [1500], [1800], [1900], [1950], [2000]]) assert.ok(HISTORY.ticks.some(t => t[0] === y), `skalstrecket ${y}`);

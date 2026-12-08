@@ -1116,8 +1116,8 @@ async function run(browser, vp) {
     if (await page.isHidden('#jump-pop')) await page.click('#year-jump');
     await visible('#jump-epochs');
     const names = await page.locator('#jump-epochs .jump-epoch-name').allTextContents();
-    // Förhistorien sedan #1088; sedan #1958 i två delar på reglaget Före 3000 f.Kr. och fyra på 3000 f.Kr.–i dag
-    const want = ['100\u00a0000–10\u00a0000 f.Kr.', '10\u00a0000–3000 f.Kr.', '3000–500 f.Kr.', '500 f.Kr.–1000', '1000–1800', 'sedan 1800', 'Idag'];
+    // Förhistorien sedan #1088; sedan #1958 i två delar på reglaget Före 3000 f.Kr. och sedan #3031 sex på 3000 f.Kr.–i dag
+    const want = ['100\u00a0000–10\u00a0000 f.Kr.', '10\u00a0000–3000 f.Kr.', '3000–500 f.Kr.', '500 f.Kr.–1000', '1000–1500', '1500–1800', '1800–1950', 'sedan 1950', 'Idag'];
     if (JSON.stringify(names) !== JSON.stringify(want)) throw new Error(`snabbvalen heter ${JSON.stringify(names)}, väntade ${JSON.stringify(want)}`);
     const titles = await page.locator('#track-segments .seg[title]').evaluateAll(els => els.map(e => e.title));
     if (titles.some(x => /ålder|Antiken|Medeltid|Modern/i.test(x))) throw new Error(`segmenten har epoknamn: ${JSON.stringify(titles)}`);
@@ -4911,7 +4911,7 @@ async function run(browser, vp) {
       if (order.join() !== want.join()) throw new Error(`världsdelarna står ${order.join(', ')}, inte i Samtidigts ordning ${want.join(', ')}`);
       if (tree.regions.some(r => r.expanded !== 'true')) throw new Error('en världsdel är ihopfälld från början');
       const europa = tree.regions.find(r => r.id === 'Europa');
-      if (europa?.rows.join() !== 'place:albanien,place:belarus,place:belgien,place:bosnien-och-hercegovina,place:bulgarien,place:danmark,place:estland,place:finland,place:frankrike,place:grekland,place:irland,place:island,place:italien,place:kosovo,place:kroatien,place:lettland,place:litauen,place:luxemburg,place:malta,place:moldavien,place:montenegro,place:nederlanderna,place:nordmakedonien,place:norge,place:polen,place:portugal,place:rumanien,place:schweiz,place:serbien,place:slovakien,place:slovenien,place:spanien,place:storbritannien,place:sverige,place:tjeckien,place:tyskland,place:ukraina,place:ungern,place:osterrike') throw new Error(`Europa visar ${europa?.rows.join(', ')}, inte Albanien, Belgien, Bosnien och Hercegovina, Bulgarien, Danmark, Estland, Finland, Frankrike, Grekland, Irland, Island, Italien, Lettland, Litauen, Luxemburg, Nederländerna, Norge, Polen, Portugal, Rumänien, Schweiz, Slovakien, Storbritannien, Sverige, Tjeckien, Tyskland, Ukraina, Ungern och Österrike i namnordning`);
+      if (europa?.rows.join() !== 'place:albanien,place:belarus,place:belgien,place:bosnien-och-hercegovina,place:bulgarien,place:cypern,place:danmark,place:estland,place:finland,place:frankrike,place:grekland,place:irland,place:island,place:italien,place:kosovo,place:kroatien,place:lettland,place:litauen,place:luxemburg,place:malta,place:moldavien,place:montenegro,place:nederlanderna,place:nordmakedonien,place:norge,place:polen,place:portugal,place:rumanien,place:schweiz,place:serbien,place:slovakien,place:slovenien,place:spanien,place:storbritannien,place:sverige,place:tjeckien,place:tyskland,place:ukraina,place:ungern,place:osterrike') throw new Error(`Europa visar ${europa?.rows.join(', ')}, inte Albanien, Belgien, Bosnien och Hercegovina, Bulgarien, Cypern, Danmark, Estland, Finland, Frankrike, Grekland, Irland, Island, Italien, Lettland, Litauen, Luxemburg, Nederländerna, Norge, Polen, Portugal, Rumänien, Schweiz, Slovakien, Storbritannien, Sverige, Tjeckien, Tyskland, Ukraina, Ungern och Österrike i namnordning`);
       if (tree.regions.find(r => r.id === 'Amerika')?.rows.join() !== 'place:gronland,place:mexiko,place:peru,place:usa') throw new Error('Grönland, Mexiko, Peru och USA står inte under Amerika (som i Samtidigt)');
       // Landskapen är ihopfällda under sitt land, och knappen säger landets namn ur datan
       const kids = tp.locator('#focus-menu [data-node="c:sverige:landskap"]');
@@ -5477,7 +5477,7 @@ async function run(browser, vp) {
         await tp.waitForFunction(() => document.getElementById('flat-canvas').classList.contains('on-empire'), null, { timeout: T.step });
         if (year === 1000) {
           const hint = await tp.textContent('#empire-area-tip');
-          if (hint.trim() !== 'Tryck på ett rike för att läsa mer') throw new Error(`förstatipset har fel synlig text: "${hint.trim()}"`);
+          if (hint.trim() !== 'Tryck på en stat eller ett område för att läsa mer') throw new Error(`förstatipset har fel synlig text: "${hint.trim()}"`);
         }
         await clickFlat(ll);
         await waitForCard(ll.name);
@@ -10464,14 +10464,14 @@ async function run(browser, vp) {
       await fresh.reload();
       await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await fresh.waitForSelector('#track-segments .seam', { state: 'attached', timeout: T.step });
-      // 1. Tre skarvar i det historiska reglaget (startåret 1325 hör dit, #1958), i stigande ordning, på varje gräns mellan segmenten och inom reglaget
+      // 1. Fem skarvar i det historiska reglaget (startåret 1325 hör dit, #1958), i stigande ordning, på varje gräns mellan segmenten och inom reglaget
       const seams = await fresh.evaluate(() => {
         const track = document.getElementById('track').getBoundingClientRect();
         const segs = [...document.querySelectorAll('#track-segments .seg')].map(s => s.getBoundingClientRect());
         return { segs: segs.length, seams: [...document.querySelectorAll('#track-segments .seam')].map(s => { const r = s.getBoundingClientRect(); return { x: r.left + r.width / 2, w: r.width, h: r.height, hidden: s.getAttribute('aria-hidden') }; }),
           edges: segs.slice(0, -1).map(r => r.right), left: track.left, right: track.right };
       });
-      if (seams.segs !== 4 || seams.seams.length !== 3) throw new Error(`väntade 4 segment och 3 skarvar, fick ${seams.segs} och ${seams.seams.length}`);
+      if (seams.segs !== 6 || seams.seams.length !== 5) throw new Error(`väntade 6 segment och 5 skarvar, fick ${seams.segs} och ${seams.seams.length}`);
       seams.seams.forEach((s, i) => {
         if (Math.abs(s.x - seams.edges[i]) > 1.5) throw new Error(`skarv ${i + 1} ligger vid ${s.x}, segmentgränsen vid ${seams.edges[i]}`);
         if (s.w < 3 || s.h < 12) throw new Error(`skarv ${i + 1} är för liten (${s.w}×${s.h})`);
@@ -10480,18 +10480,18 @@ async function run(browser, vp) {
       });
       // 2. Titeln på varje segment säger skalan, och bara tal ur segmentens egna fält (inga epoknamn)
       const titles = await fresh.locator('#track-segments .seg[title]').evaluateAll(els => els.map(e => e.title));
-      if (titles.length !== 4 || titles.some(x => !/\d/.test(x) || /ålder|Antiken|Medeltid|Modern/i.test(x))) throw new Error(`segmentens titlar: ${JSON.stringify(titles)}`);
+      if (titles.length !== 6 || titles.some(x => !/\d/.test(x) || /ålder|Antiken|Medeltid|Modern/i.test(x))) throw new Error(`segmentens titlar: ${JSON.stringify(titles)}`);
       // 3. Dra över en skarv: raden säger "Ny skala", teckenförklaringen tonas ned, tidsraden ändrar inte höjd och inget går utanför skärmen
       const box = await fresh.locator('#track').boundingBox();
       const heightBefore = (await fresh.locator('.timebar').boundingBox()).height;
       const X = p => box.x + box.width * p, Y = box.y + 26; // under prickarnas rad (markeringarna stoppar draget)
       const note = fresh.locator('#timeline-scale-note');
       if (await note.isVisible()) throw new Error('skalraden syns innan något har flyttats');
-      await fresh.mouse.move(X(0.62), Y); await fresh.mouse.down(); await fresh.mouse.move(X(0.58), Y);
+      await fresh.mouse.move(X(0.47), Y); await fresh.mouse.down(); await fresh.mouse.move(X(0.44), Y); // inom 1000–1500 (0,39–0,51 av reglaget sedan #3031)
       await note.waitFor({ state: 'visible', timeout: T.step });
       const inSegment = (await note.textContent()).trim();
       if (!/^3000 f\.Kr\.–i dag: en tiondel ≈ \d/.test(inSegment)) throw new Error(`skalraden inne i ett segment (reglagets namn, sedan skalan, #1959): "${inSegment}"`);
-      await fresh.mouse.move(X(0.45), Y); // ett enda hopp över skarven, så att statusraden hinner läsa upp det en gång
+      await fresh.mouse.move(X(0.30), Y); // ett enda hopp över skarven, så att statusraden hinner läsa upp det en gång
       const crossed = (await note.textContent()).trim();
       if (!/^Ny skala: en tiondel ≈ \d[\d\s ]* år \(förut \d/.test(crossed)) throw new Error(`skalraden efter skarven: "${crossed}"`);
       const m = await fresh.evaluate(() => {
@@ -10514,7 +10514,7 @@ async function run(browser, vp) {
       // 5. Tangentbord: Home går till reglagets första år, över alla skarvar, och raden säger den nya skalan
       await fresh.focus('#track'); await fresh.keyboard.press('End'); await fresh.keyboard.press('Home');
       const afterHome = (await note.textContent()).trim();
-      if (!/≈ 1000 år/.test(afterHome)) throw new Error(`skalraden efter Home: "${afterHome}"`);
+      if (!/≈ 1200 år/.test(afterHome)) throw new Error(`skalraden efter Home: "${afterHome}"`);
       // 6. Raden försvinner av sig själv och teckenförklaringen kommer tillbaka
       await note.waitFor({ state: 'hidden', timeout: 9000 });
       if (await fresh.evaluate(() => getComputedStyle(document.getElementById('timeline-legend')).visibility) !== 'visible') throw new Error('teckenförklaringen kom inte tillbaka');
@@ -13425,7 +13425,7 @@ async function run(browser, vp) {
             }
             return { out, count: document.querySelectorAll('#jump-epochs .jump-epoch').length, scroll: document.documentElement.scrollWidth > innerWidth };
           });
-          if (chips.out.length || chips.scroll || chips.count !== 7) throw new Error(`${lang} ${width} px: snabbhoppens knappar: ${chips.count} st, utanför: ${chips.out.join(' | ')}, scroll ${chips.scroll}`);
+          if (chips.out.length || chips.scroll || chips.count !== 9) throw new Error(`${lang} ${width} px: snabbhoppens knappar: ${chips.count} st, utanför: ${chips.out.join(' | ')}, scroll ${chips.scroll}`);
           await pp.keyboard.press('Escape');
         }
         errors.push(...ppAw.settle());
@@ -15723,7 +15723,7 @@ async function run(browser, vp) {
       // Reglaget räknas ur året: -2999 är första året i det historiska, -3000 sista året i det första (adressen bär bara året)
       await open('#y=1325');
       const bounds = await timelineBounds(wp);
-      expect('1325', await read(), { label: HISTORY, min: -2999, max: bounds.max, segs: 4, seams: 3, first: '3000 f.Kr.' });
+      expect('1325', await read(), { label: HISTORY, min: -2999, max: bounds.max, segs: 6, seams: 5, first: '3000 f.Kr.' });
       await open('#y=-2999');
       expect('-2999', await read(), { label: HISTORY, now: -2999, min: -2999 });
       await open('#y=-3000');
