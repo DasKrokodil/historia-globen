@@ -1381,43 +1381,19 @@
     ]
    },
    "locationPrecision": "region",
-   "place": {
-    "sv": "Wayna Daga vid Tanasjön, Etiopien (exakt plats okänd)",
-    "en": "Wayna Daga by Lake Tana, Ethiopia (exact location unknown)",
-    "de": "Wayna Daga am Tanasee, Äthiopien (genauer Ort unbekannt)"
-   },
-   "title": {
-    "sv": "Etiopien segrar vid Wayna Daga",
-    "en": "Ethiopia wins at Wayna Daga",
-    "de": "Äthiopien siegt bei Wayna Daga"
-   },
-   "summary": {
-    "sv": "Den 21 februari 1543 besegrar kejsar Gelawdewos etiopisk-portugisiska armé imam Ahmads styrkor vid Tanasjön. Ahmad såras av ett muskötskott och halshuggs, och när hans soldater får veta det flyr de. Segern avgör kriget, och adalerna drar sig tillbaka från Etiopien.",
-    "en": "On 21 February 1543 Emperor Gelawdewos’s Ethiopian–Portuguese army defeats Imam Ahmad’s forces at Lake Tana. Ahmad is wounded by a musket shot and beheaded, and when his soldiers learn of it they flee. The victory decides the war, and the Adalites withdraw from Ethiopia.",
-    "de": "Am 21. Februar 1543 besiegt Kaiser Gelawdewos mit der äthiopisch-portugiesischen Armee die Truppen von Imam Ahmad am Tanasee. Ahmad wird durch einen Musketen-Schuss verwundet und enthauptet, und als seine Soldaten davon erfahren, fliehen sie. Der Sieg entscheidet den Krieg, und die Adaliten ziehen sich aus Äthiopien zurück."
-   },
+   "place": {"sv": "Wayna Daga vid Tanasjön, Etiopien (exakt plats okänd)", "en": "Wayna Daga by Lake Tana, Ethiopia (exact location unknown)", "de": "Wayna Daga am Tanasee, Äthiopien (genauer Ort unbekannt)", "es": "Wayna Daga, junto al lago Tana, Etiopía (ubicación exacta desconocida)"},
+   "title": {"sv": "Etiopien segrar vid Wayna Daga", "en": "Ethiopia wins at Wayna Daga", "de": "Äthiopien siegt bei Wayna Daga", "es": "Etiopía vence en Wayna Daga"},
+   "summary": {"sv": "Den 21 februari 1543 besegrar kejsar Gelawdewos etiopisk-portugisiska armé imam Ahmads styrkor vid Tanasjön. Ahmad såras av ett muskötskott och halshuggs, och när hans soldater får veta det flyr de. Segern avgör kriget, och adalerna drar sig tillbaka från Etiopien.", "en": "On 21 February 1543 Emperor Gelawdewos’s Ethiopian–Portuguese army defeats Imam Ahmad’s forces at Lake Tana. Ahmad is wounded by a musket shot and beheaded, and when his soldiers learn of it they flee. The victory decides the war, and the Adalites withdraw from Ethiopia.", "de": "Am 21. Februar 1543 besiegt Kaiser Gelawdewos mit der äthiopisch-portugiesischen Armee die Truppen von Imam Ahmad am Tanasee. Ahmad wird durch einen Musketen-Schuss verwundet und enthauptet, und als seine Soldaten davon erfahren, fliehen sie. Der Sieg entscheidet den Krieg, und die Adaliten ziehen sich aus Äthiopien zurück.", "es": "El 21 de febrero de 1543, el ejército etíope-portugués del emperador Gelawdewos derrota a las fuerzas del imán Ahmad junto al lago Tana. Ahmad es herido por un disparo de mosquete y decapitado, y cuando sus soldados se enteran, huyen. La victoria decide la guerra, y las fuerzas de Adel se retiran de Etiopía."},
    "note": {
     "kind": "date",
-    "title": {
-     "sv": "Om datum och plats",
-     "en": "About date and place",
-     "de": "Datum & & Standort"
-    },
-    "text": {
-     "sv": "Wikipedia skriver att de gamla källorna anger olika datum för slaget, men både Wikipedia och Wikidata anger 21 februari 1543 (juliansk kalender). Den exakta platsen är okänd; Wikipedia anger öster om Tanasjön, och historikern Whiteway placerade slaget nordost om sjön. Punkten visar Tanasjön.",
-     "en": "Wikipedia writes that the old sources give different dates for the battle, but both Wikipedia and Wikidata give 21 February 1543 (Julian calendar). The exact place is unknown; Wikipedia gives east of Lake Tana, and the historian Whiteway placed the battle northeast of the lake. The point shows Lake Tana.",
-     "de": "Wikipedia schreibt, dass die alten Quellen unterschiedliche Daten für die Schlacht angeben, aber sowohl Wikipedia als auch Wikidata geben den 21. Februar 1543 (Julianischer Kalender) an. Der genaue Ort ist unbekannt; Wikipedia gibt an, dass er östlich des Tanasjöns lag, und der Historiker Whiteway lokalisierte die Schlacht nordöstlich des Sees. Der Punkt zeigt den Tanasjön."
-    }
+    "title": {"sv": "Om datum och plats", "en": "About date and place", "de": "Datum & & Standort", "es": "Sobre la fecha y el lugar"},
+    "text": {"sv": "Wikipedia skriver att de gamla källorna anger olika datum för slaget, men både Wikipedia och Wikidata anger 21 februari 1543 (juliansk kalender). Den exakta platsen är okänd; Wikipedia anger öster om Tanasjön, och historikern Whiteway placerade slaget nordost om sjön. Punkten visar Tanasjön.", "en": "Wikipedia writes that the old sources give different dates for the battle, but both Wikipedia and Wikidata give 21 February 1543 (Julian calendar). The exact place is unknown; Wikipedia gives east of Lake Tana, and the historian Whiteway placed the battle northeast of the lake. The point shows Lake Tana.", "de": "Wikipedia schreibt, dass die alten Quellen unterschiedliche Daten für die Schlacht angeben, aber sowohl Wikipedia als auch Wikidata geben den 21. Februar 1543 (Julianischer Kalender) an. Der genaue Ort ist unbekannt; Wikipedia gibt an, dass er östlich des Tanasjöns lag, und der Historiker Whiteway lokalisierte die Schlacht nordöstlich des Sees. Der Punkt zeigt den Tanasjön.", "es": "Wikipedia señala que las fuentes antiguas dan distintas fechas para la batalla, pero tanto Wikipedia como Wikidata indican el 21 de febrero de 1543 (calendario juliano). La ubicación exacta se desconoce; Wikipedia indica al este del lago Tana, y el historiador Whiteway situó la batalla al noreste del lago. El punto muestra el lago Tana."}
    },
    "image": {
     "file": "images/events/slaget-vid-wayna-daga.webp",
     "kind": "historisk",
     "style": "islamisk",
-    "caption": {
-     "sv": "Imam Ahmads fall och död, skjuten av en portugisisk musketerare. Etiopisk folkteckning av Kegneketa Jemlieri Hailu från Gondar, cirka 1900, i Horniman Museum i London. Licens: CC0.",
-     "en": "The fall and death of Imam Ahmad, shot by a Portuguese musketeer. Ethiopian folk drawing by Kegneketa Jemlieri Hailu from Gondar, about 1900, in the Horniman Museum in London. Licence: CC0.",
-     "de": "Der Sturz und Tod von Imam Ahmad, der von einem portugiesischen Musketeer erschossen wurde. Äthiopische Volkszeichnung von Kegneketa Jemlieri Hailu aus Gondar, um 1900, im Horniman Museum in London. Lizenz: CC0."
-    },
+    "caption": {"sv": "Imam Ahmads fall och död, skjuten av en portugisisk musketerare. Etiopisk folkteckning av Kegneketa Jemlieri Hailu från Gondar, cirka 1900, i Horniman Museum i London. Licens: CC0.", "en": "The fall and death of Imam Ahmad, shot by a Portuguese musketeer. Ethiopian folk drawing by Kegneketa Jemlieri Hailu from Gondar, about 1900, in the Horniman Museum in London. Licence: CC0.", "de": "Der Sturz und Tod von Imam Ahmad, der von einem portugiesischen Musketeer erschossen wurde. Äthiopische Volkszeichnung von Kegneketa Jemlieri Hailu aus Gondar, um 1900, im Horniman Museum in London. Lizenz: CC0.", "es": "La caída y muerte del imán Ahmad, alcanzado por un mosquetero portugués. Dibujo popular etíope de Kegneketa Jemlieri Hailu, de Gondar, hacia 1900, en el Horniman Museum de Londres. Licencia: CC0."},
     "credit": "Kegneketa Jemlieri Hailu / Horniman Museum via Wikimedia Commons",
     "license": "CC0",
     "source": "commons-bild-slaget-vid-wayna-daga"
@@ -1452,33 +1428,13 @@
     ]
    },
    "locationPrecision": "region",
-   "place": {
-    "sv": "Centrala Mexiko (började vid golfkusten nära San Juan de Ulúa)",
-    "en": "Central Mexico (began on the Gulf coast near San Juan de Ulúa)",
-    "de": "Zentralmexiko (beginnend an der Golfküste in der Nähe von San Juan de Ulúa)"
-   },
-   "title": {
-    "sv": "Spanska erövringen av Aztekriket",
-    "en": "The Spanish Conquest of the Aztec Empire",
-    "de": "Die spanische Eroberung des Aztekenreiches"
-   },
-   "summary": {
-    "sv": "Mellan 1519 och 1521 störtar en liten spansk styrka under Hernán Cortés, tillsammans med tiotusentals krigare från ursprungsfolk som Tlaxcala, Trippelalliansen med huvudstaden Tenochtitlan. Smittkoppor dödar miljoner människor under kriget.",
-    "en": "Between 1519 and 1521 a small Spanish force under Hernán Cortés, together with tens of thousands of warriors from indigenous peoples such as Tlaxcala, overthrows the Triple Alliance with its capital Tenochtitlan. Smallpox kills millions of people during the war.",
-    "de": "Zwischen 1519 und 1521 stürzt eine kleine spanische Streitmacht unter Hernán Cortés zusammen mit Zehntausenden von Kriegern indigener Völker wie den Tlaxcalteken die sogenannte Dreifache Allianz mit der Hauptstadt Tenochtitlan. Pocken töten während des Krieges Millionen von Menschen."
-   },
+   "place": {"sv": "Centrala Mexiko (började vid golfkusten nära San Juan de Ulúa)", "en": "Central Mexico (began on the Gulf coast near San Juan de Ulúa)", "de": "Zentralmexiko (beginnend an der Golfküste in der Nähe von San Juan de Ulúa)", "es": "Centro de México (comenzó en la costa del golfo, cerca de San Juan de Ulúa)"},
+   "title": {"sv": "Spanska erövringen av Aztekriket", "en": "The Spanish Conquest of the Aztec Empire", "de": "Die spanische Eroberung des Aztekenreiches", "es": "La conquista española del Imperio azteca"},
+   "summary": {"sv": "Mellan 1519 och 1521 störtar en liten spansk styrka under Hernán Cortés, tillsammans med tiotusentals krigare från ursprungsfolk som Tlaxcala, Trippelalliansen med huvudstaden Tenochtitlan. Smittkoppor dödar miljoner människor under kriget.", "en": "Between 1519 and 1521 a small Spanish force under Hernán Cortés, together with tens of thousands of warriors from indigenous peoples such as Tlaxcala, overthrows the Triple Alliance with its capital Tenochtitlan. Smallpox kills millions of people during the war.", "de": "Zwischen 1519 und 1521 stürzt eine kleine spanische Streitmacht unter Hernán Cortés zusammen mit Zehntausenden von Kriegern indigener Völker wie den Tlaxcalteken die sogenannte Dreifache Allianz mit der Hauptstadt Tenochtitlan. Pocken töten während des Krieges Millionen von Menschen.", "es": "Entre 1519 y 1521, una pequeña fuerza española al mando de Hernán Cortés, junto con decenas de miles de guerreros de pueblos indígenas como Tlaxcala, derroca a la Triple Alianza, cuya capital es Tenochtitlan. La viruela mata a millones de personas durante la guerra."},
    "note": {
     "kind": "calendar",
-    "title": {
-     "sv": "Om kalendern",
-     "en": "About the calendar",
-     "de": "Über den Kalender"
-    },
-    "text": {
-     "sv": "Datumen gäller den julianska kalendern, som användes då och som källorna följer. Den gregorianska kalendern infördes först 1582. Källorna anger olika datum för flera händelser i kriget; det står i händelsernas egna rutor.",
-     "en": "The dates refer to the Julian calendar, which was in use at the time and which the sources follow. The Gregorian calendar was not introduced until 1582. The sources give different dates for several events in the war; this is stated in the events’ own boxes.",
-     "de": "Die Daten beziehen sich auf den julianischen Kalender, der damals verwendet wurde und dem die Quellen folgen. Der gregorianische Kalender wurde erst 1582 eingeführt. Die Quellen geben für mehrere Ereignisse im Krieg unterschiedliche Daten an; diese stehen in den jeweiligen Kästchen der Ereignisse."
-    }
+    "title": {"sv": "Om kalendern", "en": "About the calendar", "de": "Über den Kalender", "es": "Sobre el calendario"},
+    "text": {"sv": "Datumen gäller den julianska kalendern, som användes då och som källorna följer. Den gregorianska kalendern infördes först 1582. Källorna anger olika datum för flera händelser i kriget; det står i händelsernas egna rutor.", "en": "The dates refer to the Julian calendar, which was in use at the time and which the sources follow. The Gregorian calendar was not introduced until 1582. The sources give different dates for several events in the war; this is stated in the events’ own boxes.", "de": "Die Daten beziehen sich auf den julianischen Kalender, der damals verwendet wurde und dem die Quellen folgen. Der gregorianische Kalender wurde erst 1582 eingeführt. Die Quellen geben für mehrere Ereignisse im Krieg unterschiedliche Daten an; diese stehen in den jeweiligen Kästchen der Ereignisse.", "es": "Las fechas corresponden al calendario juliano, utilizado entonces y que siguen las fuentes. El calendario gregoriano no se introdujo hasta 1582. Las fuentes dan distintas fechas para varios acontecimientos de la guerra; se indica en las fichas de los propios acontecimientos."}
    },
    "story": {
     "intro": {
@@ -1567,33 +1523,13 @@
     ]
    },
    "locationPrecision": "region",
-   "place": {
-    "sv": "Tlaxcala, centrala Mexiko",
-    "en": "Tlaxcala, central Mexico",
-    "de": "Tlaxcala, Zentralmexiko"
-   },
-   "title": {
-    "sv": "Tlaxcala sluter förbund med spanjorerna",
-    "en": "Tlaxcala allies with the Spaniards",
-    "de": "Tlaxcala schließt ein Bündnis mit den Spaniern"
-   },
-   "summary": {
-    "sv": "Efter tre slag mot spanjorerna i början av september 1519 väljer Tlaxcalas ledare Xicotencatl den äldre och Maxixcatzin att alliera sig med dem mot sina gamla fiender i Tenochtitlan. Den 23 september tas Cortés emot i Tlaxcala. Förbundet blir avgörande för kriget.",
-    "en": "After three battles against the Spaniards in early September 1519, Tlaxcala’s leaders Xicotencatl the Elder and Maxixcatzin choose to ally with them against their old enemies in Tenochtitlan. On 23 September Cortés is received in Tlaxcala. The alliance becomes decisive for the war.",
-    "de": "Nach drei Schlachten gegen die Spanier Anfang September 1519 entscheiden sich die Anführer von Tlaxcala, Xicotencatl der Ältere und Maxixcatzin, sich mit ihnen gegen ihre alten Feinde in Tenochtitlan zu verbünden. Am 23. September wird Cortés in Tlaxcala empfangen. Das Bündnis wird für den Krieg entscheidend sein."
-   },
+   "place": {"sv": "Tlaxcala, centrala Mexiko", "en": "Tlaxcala, central Mexico", "de": "Tlaxcala, Zentralmexiko", "es": "Tlaxcala, centro de México"},
+   "title": {"sv": "Tlaxcala sluter förbund med spanjorerna", "en": "Tlaxcala allies with the Spaniards", "de": "Tlaxcala schließt ein Bündnis mit den Spaniern", "es": "Tlaxcala se alía con los españoles"},
+   "summary": {"sv": "Efter tre slag mot spanjorerna i början av september 1519 väljer Tlaxcalas ledare Xicotencatl den äldre och Maxixcatzin att alliera sig med dem mot sina gamla fiender i Tenochtitlan. Den 23 september tas Cortés emot i Tlaxcala. Förbundet blir avgörande för kriget.", "en": "After three battles against the Spaniards in early September 1519, Tlaxcala’s leaders Xicotencatl the Elder and Maxixcatzin choose to ally with them against their old enemies in Tenochtitlan. On 23 September Cortés is received in Tlaxcala. The alliance becomes decisive for the war.", "de": "Nach drei Schlachten gegen die Spanier Anfang September 1519 entscheiden sich die Anführer von Tlaxcala, Xicotencatl der Ältere und Maxixcatzin, sich mit ihnen gegen ihre alten Feinde in Tenochtitlan zu verbünden. Am 23. September wird Cortés in Tlaxcala empfangen. Das Bündnis wird für den Krieg entscheidend sein.", "es": "Tras tres batallas contra los españoles a comienzos de septiembre de 1519, los dirigentes de Tlaxcala, Xicohténcatl el Viejo y Maxixcatzin, deciden aliarse con ellos contra sus antiguos enemigos de Tenochtitlan. El 23 de septiembre, Cortés es recibido en Tlaxcala. La alianza será decisiva para la guerra."},
    "note": {
     "kind": "single-source",
-    "title": {
-     "sv": "Bara en källa",
-     "en": "Only one source",
-     "de": "Nur eine Quelle"
-    },
-    "text": {
-     "sv": "Datum och förlopp kommer från Wikipedias översiktsartikel. Wikidata har ingen egen post för förbundet.",
-     "en": "The date and course of events come from Wikipedia’s overview article. Wikidata has no entry of its own for the alliance.",
-     "de": "Datum und Verlauf stammen aus dem Übersichtsartikel von Wikipedia. Wikidata hat keinen eigenen Eintrag für den Verband."
-    }
+    "title": {"sv": "Bara en källa", "en": "Only one source", "de": "Nur eine Quelle", "es": "Una sola fuente"},
+    "text": {"sv": "Datum och förlopp kommer från Wikipedias översiktsartikel. Wikidata har ingen egen post för förbundet.", "en": "The date and course of events come from Wikipedia’s overview article. Wikidata has no entry of its own for the alliance.", "de": "Datum und Verlauf stammen aus dem Übersichtsartikel von Wikipedia. Wikidata hat keinen eigenen Eintrag für den Verband.", "es": "La fecha y el desarrollo de los acontecimientos proceden del artículo general de Wikipedia. Wikidata no tiene una entrada propia para la alianza."}
    },
    "image": {
     "file": "images/events/tlaxcala-forbund-1519.webp",
@@ -1631,33 +1567,13 @@
      19.057
     ]
    },
-   "place": {
-    "sv": "Cholula, centrala Mexiko",
-    "en": "Cholula, central Mexico",
-    "de": "Cholula, Zentralmexiko"
-   },
-   "title": {
-    "sv": "Massakern i Cholula",
-    "en": "The Cholula Massacre",
-    "de": "Das Massaker von Cholula"
-   },
-   "summary": {
-    "sv": "I oktober 1519 dödar spanjorerna och deras förbundna från Tlaxcala tusentals människor i den heliga staden Cholula, som var underställd Tenochtitlan. Cortés påstod att staden planerade ett bakhåll; de inhemska berättelserna som Sahagún samlade säger att de dödade var obeväpnade. Cortés skrev 3 000 döda, ett annat ögonvittne upp till 30 000.",
-    "en": "In October 1519 the Spaniards and their allies from Tlaxcala kill thousands of people in the holy city of Cholula, which was subject to Tenochtitlan. Cortés claimed that the city was planning an ambush; the indigenous accounts that Sahagún collected say that those killed were unarmed. Cortés wrote 3,000 dead, another eyewitness up to 30,000.",
-    "de": "Im Oktober 1519 töteten die Spanier und ihre Verbündeten aus Tlaxcala Tausende von Menschen in der heiligen Stadt Cholula, die Tenochtitlan unterstellt war. Cortés behauptete, die Stadt habe einen Hinterhalt geplant; die von Sahagún gesammelten Erzählungen der Ureinwohner besagen, dass die Getöteten unbewaffnet waren. Cortés schrieb von 3.000 Toten, ein anderer Augenzeuge von bis zu 30.000."
-   },
+   "place": {"sv": "Cholula, centrala Mexiko", "en": "Cholula, central Mexico", "de": "Cholula, Zentralmexiko", "es": "Cholula, centro de México"},
+   "title": {"sv": "Massakern i Cholula", "en": "The Cholula Massacre", "de": "Das Massaker von Cholula", "es": "La matanza de Cholula"},
+   "summary": {"sv": "I oktober 1519 dödar spanjorerna och deras förbundna från Tlaxcala tusentals människor i den heliga staden Cholula, som var underställd Tenochtitlan. Cortés påstod att staden planerade ett bakhåll; de inhemska berättelserna som Sahagún samlade säger att de dödade var obeväpnade. Cortés skrev 3 000 döda, ett annat ögonvittne upp till 30 000.", "en": "In October 1519 the Spaniards and their allies from Tlaxcala kill thousands of people in the holy city of Cholula, which was subject to Tenochtitlan. Cortés claimed that the city was planning an ambush; the indigenous accounts that Sahagún collected say that those killed were unarmed. Cortés wrote 3,000 dead, another eyewitness up to 30,000.", "de": "Im Oktober 1519 töteten die Spanier und ihre Verbündeten aus Tlaxcala Tausende von Menschen in der heiligen Stadt Cholula, die Tenochtitlan unterstellt war. Cortés behauptete, die Stadt habe einen Hinterhalt geplant; die von Sahagún gesammelten Erzählungen der Ureinwohner besagen, dass die Getöteten unbewaffnet waren. Cortés schrieb von 3.000 Toten, ein anderer Augenzeuge von bis zu 30.000.", "es": "En octubre de 1519, los españoles y sus aliados de Tlaxcala matan a miles de personas en la ciudad sagrada de Cholula, sometida a Tenochtitlan. Cortés afirmó que la ciudad preparaba una emboscada; los relatos indígenas recogidos por Sahagún dicen que las víctimas estaban desarmadas. Cortés escribió que hubo 3000 muertos; otro testigo presencial, hasta 30 000."},
    "note": {
     "kind": "disagreement",
-    "title": {
-     "sv": "Källorna skiljer sig",
-     "en": "The sources differ",
-     "de": "Die Quellen unterscheiden sich"
-    },
-    "text": {
-     "sv": "Wikipedia anger 18 oktober 1519. Wikidata anger 23–24 oktober 1519. Plats och år stämmer, men inte dagen.",
-     "en": "Wikipedia gives 18 October 1519. Wikidata gives 23–24 October 1519. The place and year agree, but not the day.",
-     "de": "Wikipedia gibt den 18. Oktober 1519 an. Wikidata gibt den 23.–24. Oktober 1519 an. Ort und Jahr stimmen, aber nicht das Datum."
-    }
+    "title": {"sv": "Källorna skiljer sig", "en": "The sources differ", "de": "Die Quellen unterscheiden sich", "es": "Las fuentes difieren"},
+    "text": {"sv": "Wikipedia anger 18 oktober 1519. Wikidata anger 23–24 oktober 1519. Plats och år stämmer, men inte dagen.", "en": "Wikipedia gives 18 October 1519. Wikidata gives 23–24 October 1519. The place and year agree, but not the day.", "de": "Wikipedia gibt den 18. Oktober 1519 an. Wikidata gibt den 23.–24. Oktober 1519 an. Ort und Jahr stimmen, aber nicht das Datum.", "es": "Wikipedia indica el 18 de octubre de 1519. Wikidata indica el 23–24 de octubre de 1519. El lugar y el año coinciden, pero no el día."}
    },
    "image": {
     "file": "images/events/massakern-i-cholula.webp",
@@ -1699,33 +1615,13 @@
      19.435
     ]
    },
-   "place": {
-    "sv": "Tenochtitlan (i dag Mexico City)",
-    "en": "Tenochtitlan (today Mexico City)",
-    "de": "Tenochtitlan (heute Mexiko-Stadt)"
-   },
-   "title": {
-    "sv": "Cortés möter Moctezuma i Tenochtitlan",
-    "en": "Cortés meets Moctezuma in Tenochtitlan",
-    "de": "Cortés trifft Moctezuma in Tenochtitlán"
-   },
-   "summary": {
-    "sv": "Den 8 november 1519 tar sig Cortés och hans förbundna in i Tenochtitlan och möts av huey tlatoani Moctezuma II. De får bo i staden. Cortés skrev att han snart tog Moctezuma som gisslan; forskare tror att det skedde senare än han påstod.",
-    "en": "On 8 November 1519 Cortés and his allies enter Tenochtitlan and are met by the huey tlatoani Moctezuma II. They are allowed to stay in the city. Cortés wrote that he soon took Moctezuma hostage; scholars believe that this happened later than he claimed.",
-    "de": "Am 8. November 1519 ziehen Cortés und seine Verbündeten in Tenochtitlan ein und werden vom Huey Tlatoani Moctezuma II. empfangen. Sie dürfen in der Stadt wohnen. Cortés schrieb, dass er Moctezuma bald als Geisel nahm; Forscher glauben, dass dies später geschah, als er behauptete."
-   },
+   "place": {"sv": "Tenochtitlan (i dag Mexico City)", "en": "Tenochtitlan (today Mexico City)", "de": "Tenochtitlan (heute Mexiko-Stadt)", "es": "Tenochtitlan (hoy Ciudad de México)"},
+   "title": {"sv": "Cortés möter Moctezuma i Tenochtitlan", "en": "Cortés meets Moctezuma in Tenochtitlan", "de": "Cortés trifft Moctezuma in Tenochtitlán", "es": "Cortés se reúne con Moctezuma en Tenochtitlan"},
+   "summary": {"sv": "Den 8 november 1519 tar sig Cortés och hans förbundna in i Tenochtitlan och möts av huey tlatoani Moctezuma II. De får bo i staden. Cortés skrev att han snart tog Moctezuma som gisslan; forskare tror att det skedde senare än han påstod.", "en": "On 8 November 1519 Cortés and his allies enter Tenochtitlan and are met by the huey tlatoani Moctezuma II. They are allowed to stay in the city. Cortés wrote that he soon took Moctezuma hostage; scholars believe that this happened later than he claimed.", "de": "Am 8. November 1519 ziehen Cortés und seine Verbündeten in Tenochtitlan ein und werden vom Huey Tlatoani Moctezuma II. empfangen. Sie dürfen in der Stadt wohnen. Cortés schrieb, dass er Moctezuma bald als Geisel nahm; Forscher glauben, dass dies später geschah, als er behauptete.", "es": "El 8 de noviembre de 1519, Cortés y sus aliados entran en Tenochtitlan, donde los recibe el huey tlatoani Moctezuma II. Se les permite alojarse en la ciudad. Cortés escribió que pronto tomó a Moctezuma como rehén; los investigadores creen que ocurrió más tarde de lo que afirmó."},
    "note": {
     "kind": "calendar",
-    "title": {
-     "sv": "Om kalendern",
-     "en": "About the calendar",
-     "de": "Über den Kalender"
-    },
-    "text": {
-     "sv": "Datumen gäller den julianska kalendern, som användes då och som källorna följer. Den gregorianska kalendern infördes först 1582.",
-     "en": "The dates refer to the Julian calendar, which was in use at the time and which the sources follow. The Gregorian calendar was not introduced until 1582.",
-     "de": "Die Daten beziehen sich auf den julianischen Kalender, der damals verwendet wurde und dem die Quellen folgen. Der gregorianische Kalender wurde erst 1582 eingeführt."
-    }
+    "title": {"sv": "Om kalendern", "en": "About the calendar", "de": "Über den Kalender", "es": "Sobre el calendario"},
+    "text": {"sv": "Datumen gäller den julianska kalendern, som användes då och som källorna följer. Den gregorianska kalendern infördes först 1582.", "en": "The dates refer to the Julian calendar, which was in use at the time and which the sources follow. The Gregorian calendar was not introduced until 1582.", "de": "Die Daten beziehen sich auf den julianischen Kalender, der damals verwendet wurde und dem die Quellen folgen. Der gregorianische Kalender wurde erst 1582 eingeführt.", "es": "Las fechas corresponden al calendario juliano, utilizado entonces y que siguen las fuentes. El calendario gregoriano no se introdujo hasta 1582."}
    },
    "image": {
     "file": "images/events/cortes-moter-moctezuma.webp",
@@ -1764,33 +1660,13 @@
      19.435
     ]
    },
-   "place": {
-    "sv": "Stora templet (Templo Mayor), Tenochtitlan",
-    "en": "The Great Temple (Templo Mayor), Tenochtitlan",
-    "de": "Großer Tempel (Templo Mayor), Tenochtitlán"
-   },
-   "title": {
-    "sv": "Massakern vid Toxcatl-festen",
-    "en": "The Massacre at the Toxcatl Festival",
-    "de": "Das Massaker beim Toxcatl-Fest"
-   },
-   "summary": {
-    "sv": "Den 22 maj 1520, medan Cortés är borta, angriper Pedro de Alvarados soldater mexica som firar festen Toxcatl vid Stora templet. Enligt alla berättelser var de firande i stort sett obeväpnade. Flera tusen dödas, och staden reser sig mot spanjorerna.",
-    "en": "On 22 May 1520, while Cortés is away, Pedro de Alvarado’s soldiers attack Mexica celebrating the Toxcatl festival at the Great Temple. According to all accounts, the celebrants were largely unarmed. Several thousand are killed, and the city rises against the Spaniards.",
-    "de": "Am 22. Mai 1520, während Cortés abwesend ist, greifen die Soldaten von Pedro de Alvarado die Mexica an, die das Fest Toxcatl im Großen Tempel feiern. Allen Berichten zufolge waren die Festteilnehmer weitgehend unbewaffnet. Mehrere Tausend werden getötet, und die Stadt erhebt sich gegen die Spanier."
-   },
+   "place": {"sv": "Stora templet (Templo Mayor), Tenochtitlan", "en": "The Great Temple (Templo Mayor), Tenochtitlan", "de": "Großer Tempel (Templo Mayor), Tenochtitlán", "es": "Templo Mayor, Tenochtitlan"},
+   "title": {"sv": "Massakern vid Toxcatl-festen", "en": "The Massacre at the Toxcatl Festival", "de": "Das Massaker beim Toxcatl-Fest", "es": "La matanza durante la fiesta de Tóxcatl"},
+   "summary": {"sv": "Den 22 maj 1520, medan Cortés är borta, angriper Pedro de Alvarados soldater mexica som firar festen Toxcatl vid Stora templet. Enligt alla berättelser var de firande i stort sett obeväpnade. Flera tusen dödas, och staden reser sig mot spanjorerna.", "en": "On 22 May 1520, while Cortés is away, Pedro de Alvarado’s soldiers attack Mexica celebrating the Toxcatl festival at the Great Temple. According to all accounts, the celebrants were largely unarmed. Several thousand are killed, and the city rises against the Spaniards.", "de": "Am 22. Mai 1520, während Cortés abwesend ist, greifen die Soldaten von Pedro de Alvarado die Mexica an, die das Fest Toxcatl im Großen Tempel feiern. Allen Berichten zufolge waren die Festteilnehmer weitgehend unbewaffnet. Mehrere Tausend werden getötet, und die Stadt erhebt sich gegen die Spanier.", "es": "El 22 de mayo de 1520, mientras Cortés está ausente, los soldados de Pedro de Alvarado atacan a los mexicas que celebran la fiesta de Tóxcatl en el Templo Mayor. Según todos los relatos, los participantes estaban en gran parte desarmados. Varios miles mueren, y la ciudad se subleva contra los españoles."},
    "note": {
     "kind": "calendar",
-    "title": {
-     "sv": "Om kalendern",
-     "en": "About the calendar",
-     "de": "Über den Kalender"
-    },
-    "text": {
-     "sv": "Datumen gäller den julianska kalendern, som användes då och som källorna följer. Den gregorianska kalendern infördes först 1582.",
-     "en": "The dates refer to the Julian calendar, which was in use at the time and which the sources follow. The Gregorian calendar was not introduced until 1582.",
-     "de": "Die Daten beziehen sich auf den julianischen Kalender, der damals verwendet wurde und dem die Quellen folgen. Der gregorianische Kalender wurde erst 1582 eingeführt."
-    }
+    "title": {"sv": "Om kalendern", "en": "About the calendar", "de": "Über den Kalender", "es": "Sobre el calendario"},
+    "text": {"sv": "Datumen gäller den julianska kalendern, som användes då och som källorna följer. Den gregorianska kalendern infördes först 1582.", "en": "The dates refer to the Julian calendar, which was in use at the time and which the sources follow. The Gregorian calendar was not introduced until 1582.", "de": "Die Daten beziehen sich auf den julianischen Kalender, der damals verwendet wurde und dem die Quellen folgen. Der gregorianische Kalender wurde erst 1582 eingeführt.", "es": "Las fechas corresponden al calendario juliano, utilizado entonces y que siguen las fuentes. El calendario gregoriano no se introdujo hasta 1582."}
    },
    "image": {
     "file": "images/events/massakern-vid-toxcatl.webp",
@@ -1833,33 +1709,13 @@
     ]
    },
    "locationPrecision": "region",
-   "place": {
-    "sv": "Tenochtitlan och dammvägarna över Texcocosjön",
-    "en": "Tenochtitlan and the causeways across Lake Texcoco",
-    "de": "Tenochtitlán und die Dammstraßen über den Texcoco-See"
-   },
-   "title": {
-    "sv": "Noche Triste – mexica driver ut spanjorerna",
-    "en": "Noche Triste – the Mexica drive out the Spaniards",
-    "de": "Noche Triste – Die Mexica vertreiben die Spanier"
-   },
-   "summary": {
-    "sv": "Natten 30 juni–1 juli 1520 driver mexica under Cuitláhuac ut spanjorerna och tlaxcalteker ur Tenochtitlan. Spanjorerna kallade natten Noche Triste, \"den sorgliga natten\"; i Mexiko kallas den officiellt Noche Victoriosa, \"den segerrika natten\". Omkring 800–1 200 spanjorer och cirka 4 000 tlaxcalteker dödas eller tas till fånga.",
-    "en": "On the night of 30 June–1 July 1520 the Mexica under Cuitláhuac drive the Spaniards and Tlaxcalans out of Tenochtitlan. The Spaniards called the night Noche Triste, “the sorrowful night”; in Mexico it is officially called Noche Victoriosa, “the victorious night”. About 800–1,200 Spaniards and about 4,000 Tlaxcalans are killed or taken prisoner.",
-    "de": "In der Nacht vom 30. Juni auf den 1. Juli 1520 vertreiben die Mexica unter Cuitláhuac die Spanier und Tlaxkalteken aus Tenochtitlan. Die Spanier nannten die Nacht Noche Triste, „die traurige Nacht“; in Mexiko wird sie offiziell Noche Victoriosa, „die siegreiche Nacht“, genannt. Etwa 800–1.200 Spanier und rund 4.000 Tlaxcalteken werden getötet oder gefangen genommen."
-   },
+   "place": {"sv": "Tenochtitlan och dammvägarna över Texcocosjön", "en": "Tenochtitlan and the causeways across Lake Texcoco", "de": "Tenochtitlán und die Dammstraßen über den Texcoco-See", "es": "Tenochtitlan y las calzadas sobre el lago de Texcoco"},
+   "title": {"sv": "Noche Triste – mexica driver ut spanjorerna", "en": "Noche Triste – the Mexica drive out the Spaniards", "de": "Noche Triste – Die Mexica vertreiben die Spanier", "es": "La Noche Triste: los mexicas expulsan a los españoles"},
+   "summary": {"sv": "Natten 30 juni–1 juli 1520 driver mexica under Cuitláhuac ut spanjorerna och tlaxcalteker ur Tenochtitlan. Spanjorerna kallade natten Noche Triste, \"den sorgliga natten\"; i Mexiko kallas den officiellt Noche Victoriosa, \"den segerrika natten\". Omkring 800–1 200 spanjorer och cirka 4 000 tlaxcalteker dödas eller tas till fånga.", "en": "On the night of 30 June–1 July 1520 the Mexica under Cuitláhuac drive the Spaniards and Tlaxcalans out of Tenochtitlan. The Spaniards called the night Noche Triste, “the sorrowful night”; in Mexico it is officially called Noche Victoriosa, “the victorious night”. About 800–1,200 Spaniards and about 4,000 Tlaxcalans are killed or taken prisoner.", "de": "In der Nacht vom 30. Juni auf den 1. Juli 1520 vertreiben die Mexica unter Cuitláhuac die Spanier und Tlaxkalteken aus Tenochtitlan. Die Spanier nannten die Nacht Noche Triste, „die traurige Nacht“; in Mexiko wird sie offiziell Noche Victoriosa, „die siegreiche Nacht“, genannt. Etwa 800–1.200 Spanier und rund 4.000 Tlaxcalteken werden getötet oder gefangen genommen.", "es": "En la noche del 30 de junio al 1 de julio de 1520, los mexicas al mando de Cuitláhuac expulsan de Tenochtitlan a los españoles y a los tlaxcaltecas. Los españoles llamaron a aquella noche Noche Triste, «la noche de la tristeza»; en México se denomina oficialmente Noche Victoriosa, «la noche de la victoria». Unos 800–1200 españoles y unos 4000 tlaxcaltecas mueren o son capturados."},
    "note": {
     "kind": "disagreement",
-    "title": {
-     "sv": "Källorna skiljer sig",
-     "en": "The sources differ",
-     "de": "Die Quellen unterscheiden sich"
-    },
-    "text": {
-     "sv": "Datumen stämmer mellan Wikipedia och Wikidata, men Wikidatas koordinater pekar på norra Mexiko (Sonora), långt från Texcocosjön. Platsen här följer Wikipedia.",
-     "en": "The dates agree between Wikipedia and Wikidata, but Wikidata’s coordinates point to northern Mexico (Sonora), far from Lake Texcoco. The place here follows Wikipedia.",
-     "de": "Die Daten stimmen zwischen Wikipedia und Wikidata überein, aber die Koordinaten von Wikidata weisen auf Nordmexiko (Sonora) hin, weit entfernt vom Texcoco-See. Der hier angegebene Ort entspricht Wikipedia."
-    }
+    "title": {"sv": "Källorna skiljer sig", "en": "The sources differ", "de": "Die Quellen unterscheiden sich", "es": "Las fuentes difieren"},
+    "text": {"sv": "Datumen stämmer mellan Wikipedia och Wikidata, men Wikidatas koordinater pekar på norra Mexiko (Sonora), långt från Texcocosjön. Platsen här följer Wikipedia.", "en": "The dates agree between Wikipedia and Wikidata, but Wikidata’s coordinates point to northern Mexico (Sonora), far from Lake Texcoco. The place here follows Wikipedia.", "de": "Die Daten stimmen zwischen Wikipedia und Wikidata überein, aber die Koordinaten von Wikidata weisen auf Nordmexiko (Sonora) hin, weit entfernt vom Texcoco-See. Der hier angegebene Ort entspricht Wikipedia.", "es": "Las fechas coinciden entre Wikipedia y Wikidata, pero las coordenadas de Wikidata apuntan al norte de México (Sonora), lejos del lago de Texcoco. El lugar que se muestra aquí sigue a Wikipedia."}
    },
    "image": {
     "file": "images/events/noche-triste.webp",
@@ -1900,33 +1756,13 @@
      19.697
     ]
    },
-   "place": {
-    "sv": "Slätten Temalcatitlán nära Otumba, centrala Mexiko",
-    "en": "The plain of Temalcatitlán near Otumba, central Mexico",
-    "de": "Die Ebene von Temalcatitlán bei Otumba, Zentralmexiko"
-   },
-   "title": {
-    "sv": "Slaget vid Otumba",
-    "en": "The Battle of Otumba",
-    "de": "Schlacht von Otumba"
-   },
-   "summary": {
-    "sv": "Några dagar efter Noche Triste försöker en aztekisk armé under cihuacoatl Matlatzincatl förinta de retirerande spanjorerna och tlaxcaltekerna. De klarar sig och tar sig till Tlaxcala, där de kan samla nya styrkor.",
-    "en": "A few days after Noche Triste an Aztec army under the cihuacoatl Matlatzincatl tries to annihilate the retreating Spaniards and Tlaxcalans. They survive and make their way to Tlaxcala, where they can gather new forces.",
-    "de": "Einige Tage nach der Noche Triste versucht eine aztekische Armee unter der Cihuacoatl Matlatzincatl, die sich zurückziehenden Spanier und Tlaxkalteken zu vernichten. Sie schaffen es und gelangen nach Tlaxcala, wo sie neue Kräfte sammeln können."
-   },
+   "place": {"sv": "Slätten Temalcatitlán nära Otumba, centrala Mexiko", "en": "The plain of Temalcatitlán near Otumba, central Mexico", "de": "Die Ebene von Temalcatitlán bei Otumba, Zentralmexiko", "es": "Llanura de Temalcatitlán, cerca de Otumba, centro de México"},
+   "title": {"sv": "Slaget vid Otumba", "en": "The Battle of Otumba", "de": "Schlacht von Otumba", "es": "La batalla de Otumba"},
+   "summary": {"sv": "Några dagar efter Noche Triste försöker en aztekisk armé under cihuacoatl Matlatzincatl förinta de retirerande spanjorerna och tlaxcaltekerna. De klarar sig och tar sig till Tlaxcala, där de kan samla nya styrkor.", "en": "A few days after Noche Triste an Aztec army under the cihuacoatl Matlatzincatl tries to annihilate the retreating Spaniards and Tlaxcalans. They survive and make their way to Tlaxcala, where they can gather new forces.", "de": "Einige Tage nach der Noche Triste versucht eine aztekische Armee unter der Cihuacoatl Matlatzincatl, die sich zurückziehenden Spanier und Tlaxkalteken zu vernichten. Sie schaffen es und gelangen nach Tlaxcala, wo sie neue Kräfte sammeln können.", "es": "Pocos días después de la Noche Triste, un ejército azteca al mando del cihuacoatl Matlatzincatl intenta aniquilar a los españoles y tlaxcaltecas en retirada. Logran sobrevivir y llegar a Tlaxcala, donde pueden reunir nuevas fuerzas."},
    "note": {
     "kind": "disagreement",
-    "title": {
-     "sv": "Källorna skiljer sig",
-     "en": "The sources differ",
-     "de": "Die Quellen unterscheiden sich"
-    },
-    "text": {
-     "sv": "Artikeln om slaget och Wikidata anger 7 juli 1520 (juliansk kalender), liksom tidslinjen i Wikipedias översiktsartikel. På ett annat ställe i översiktsartikeln står 14 juli.",
-     "en": "The article on the battle and Wikidata give 7 July 1520 (Julian calendar), as does the timeline in Wikipedia’s overview article. Elsewhere in the overview article 14 July is given.",
-     "de": "Der Artikel über die Schlacht und Wikidata geben den 7. Juli 1520 (Julianischer Kalender) an, ebenso wie die Zeitleiste im Übersichtsartikel der Wikipedia. An anderer Stelle im Übersichtsartikel steht der 14. Juli."
-    }
+    "title": {"sv": "Källorna skiljer sig", "en": "The sources differ", "de": "Die Quellen unterscheiden sich", "es": "Las fuentes difieren"},
+    "text": {"sv": "Artikeln om slaget och Wikidata anger 7 juli 1520 (juliansk kalender), liksom tidslinjen i Wikipedias översiktsartikel. På ett annat ställe i översiktsartikeln står 14 juli.", "en": "The article on the battle and Wikidata give 7 July 1520 (Julian calendar), as does the timeline in Wikipedia’s overview article. Elsewhere in the overview article 14 July is given.", "de": "Der Artikel über die Schlacht und Wikidata geben den 7. Juli 1520 (Julianischer Kalender) an, ebenso wie die Zeitleiste im Übersichtsartikel der Wikipedia. An anderer Stelle im Übersichtsartikel steht der 14. Juli.", "es": "El artículo sobre la batalla y Wikidata indican el 7 de julio de 1520 (calendario juliano), al igual que la cronología del artículo general de Wikipedia. En otro pasaje del artículo general aparece el 14 de julio."}
    },
    "image": {
     "file": "images/events/slaget-vid-otumba.webp",
@@ -1967,33 +1803,13 @@
     ]
    },
    "locationPrecision": "region",
-   "place": {
-    "sv": "Tenochtitlan och Mexikodalen",
-    "en": "Tenochtitlan and the Valley of Mexico",
-    "de": "Tenochtitlán und das Tal von Mexiko"
-   },
-   "title": {
-    "sv": "Smittkoppor drabbar Tenochtitlan",
-    "en": "Smallpox strikes Tenochtitlan",
-    "de": "Pocken treffen Tenochtitlan"
-   },
-   "summary": {
-    "sv": "Smittkopporna kom med Pánfilo de Narváez expedition till golfkusten 1520 och nådde Tenochtitlan på hösten. Bland de döda finns den nye härskaren Cuitláhuac, som dör den 4 december. Epidemin 1519–1520 dödade 5–8 miljoner människor i Mexiko, och de som överlevde var försvagade när spanjorerna kom tillbaka.",
-    "en": "Smallpox came with Pánfilo de Narváez’s expedition to the Gulf coast in 1520 and reached Tenochtitlan in the autumn. Among the dead is the new ruler Cuitláhuac, who dies on 4 December. The epidemic of 1519–1520 killed 5–8 million people in Mexico, and the survivors were weakened when the Spaniards returned.",
-    "de": "Die Pocken kamen mit der Expedition von Pánfilo de Narváez an die Golfküste im Jahr 1520 und erreichten im Herbst Tenochtitlan. Unter den Toten befindet sich der neue Herrscher Cuitláhuac, der am 4. Dezember stirbt. Die Epidemie von 1519–1520 tötete 5–8 Millionen Menschen in Mexiko, und die Überlebenden waren geschwächt, als die Spanier zurückkehrten."
-   },
+   "place": {"sv": "Tenochtitlan och Mexikodalen", "en": "Tenochtitlan and the Valley of Mexico", "de": "Tenochtitlán und das Tal von Mexiko", "es": "Tenochtitlan y el valle de México"},
+   "title": {"sv": "Smittkoppor drabbar Tenochtitlan", "en": "Smallpox strikes Tenochtitlan", "de": "Pocken treffen Tenochtitlan", "es": "La viruela llega a Tenochtitlan"},
+   "summary": {"sv": "Smittkopporna kom med Pánfilo de Narváez expedition till golfkusten 1520 och nådde Tenochtitlan på hösten. Bland de döda finns den nye härskaren Cuitláhuac, som dör den 4 december. Epidemin 1519–1520 dödade 5–8 miljoner människor i Mexiko, och de som överlevde var försvagade när spanjorerna kom tillbaka.", "en": "Smallpox came with Pánfilo de Narváez’s expedition to the Gulf coast in 1520 and reached Tenochtitlan in the autumn. Among the dead is the new ruler Cuitláhuac, who dies on 4 December. The epidemic of 1519–1520 killed 5–8 million people in Mexico, and the survivors were weakened when the Spaniards returned.", "de": "Die Pocken kamen mit der Expedition von Pánfilo de Narváez an die Golfküste im Jahr 1520 und erreichten im Herbst Tenochtitlan. Unter den Toten befindet sich der neue Herrscher Cuitláhuac, der am 4. Dezember stirbt. Die Epidemie von 1519–1520 tötete 5–8 Millionen Menschen in Mexiko, und die Überlebenden waren geschwächt, als die Spanier zurückkehrten.", "es": "La viruela llegó con la expedición de Pánfilo de Narváez a la costa del golfo en 1520 y alcanzó Tenochtitlan en otoño. Entre los muertos está el nuevo gobernante, Cuitláhuac, que muere el 4 de diciembre. La epidemia de 1519–1520 mató a entre 5 y 8 millones de personas en México, y los supervivientes estaban debilitados cuando regresaron los españoles."},
    "note": {
     "kind": "disagreement",
-    "title": {
-     "sv": "Källorna skiljer sig",
-     "en": "The sources differ",
-     "de": "Die Quellen unterscheiden sich"
-    },
-    "text": {
-     "sv": "Wikipedias översiktsartikel säger på ett ställe att epidemin började i september 1520 och varade i 70 dagar, och i tidslinjen att den pågick från mitten av oktober till mitten av december. Cuitláhuacs död den 4 december anges som \"kanske av smittkoppor\".",
-     "en": "Wikipedia’s overview article says in one place that the epidemic began in September 1520 and lasted 70 days, and in the timeline that it lasted from mid-October to mid-December. Cuitláhuac’s death on 4 December is given as “perhaps from smallpox”.",
-     "de": "Der Übersichtsartikel von Wikipedia besagt an einer Stelle, dass die Epidemie im September 1520 begann und 70 Tage dauerte, und in der Zeitleiste, dass sie von Mitte Oktober bis Mitte Dezember andauerte. Cuitláhuacs Tod am 4. Dezember wird als „möglicherweise an Pocken“ angegeben."
-    }
+    "title": {"sv": "Källorna skiljer sig", "en": "The sources differ", "de": "Die Quellen unterscheiden sich", "es": "Las fuentes difieren"},
+    "text": {"sv": "Wikipedias översiktsartikel säger på ett ställe att epidemin började i september 1520 och varade i 70 dagar, och i tidslinjen att den pågick från mitten av oktober till mitten av december. Cuitláhuacs död den 4 december anges som \"kanske av smittkoppor\".", "en": "Wikipedia’s overview article says in one place that the epidemic began in September 1520 and lasted 70 days, and in the timeline that it lasted from mid-October to mid-December. Cuitláhuac’s death on 4 December is given as “perhaps from smallpox”.", "de": "Der Übersichtsartikel von Wikipedia besagt an einer Stelle, dass die Epidemie im September 1520 begann und 70 Tage dauerte, und in der Zeitleiste, dass sie von Mitte Oktober bis Mitte Dezember andauerte. Cuitláhuacs Tod am 4. Dezember wird als „möglicherweise an Pocken“ angegeben.", "es": "El artículo general de Wikipedia dice en un pasaje que la epidemia comenzó en septiembre de 1520 y duró 70 días, y en la cronología, que duró desde mediados de octubre hasta mediados de diciembre. La muerte de Cuitláhuac el 4 de diciembre se describe como «quizá de viruela»."}
    },
    "sources": [
     "wp-smallpox-mexico",
@@ -2020,43 +1836,19 @@
      19.435
     ]
    },
-   "place": {
-    "sv": "Tenochtitlan (i dag Mexico City)",
-    "en": "Tenochtitlan (today Mexico City)",
-    "de": "Tenochtitlan (heute Mexiko-Stadt)"
-   },
-   "title": {
-    "sv": "Tenochtitlan faller",
-    "en": "Tenochtitlan falls",
-    "de": "Tenochtitlán fällt"
-   },
-   "summary": {
-    "sv": "Efter en belägring från maj 1521, med tretton spanskbyggda brigantiner på sjön och tiotusentals förbundna krigare, ger Tenochtitlans och Tlatelolcos försvarare upp den 13 augusti. Cuauhtémoc tas till fånga när han försöker fly i en kanot. Staden plundras, och de överlevande utsätts för våld.",
-    "en": "After a siege from May 1521, with thirteen Spanish-built brigantines on the lake and tens of thousands of allied warriors, the defenders of Tenochtitlan and Tlatelolco surrender on 13 August. Cuauhtémoc is taken prisoner as he tries to flee in a canoe. The city is plundered, and the survivors are subjected to violence.",
-    "de": "Nach einer Belagerung ab Mai 1521 mit dreizehn von den Spaniern gebauten Brigantinen auf dem See und Zehntausenden von verbündeten Kriegern geben die Verteidiger von Tenochtitlan und Tlatelolco am 13. August auf. Cuauhtémoc wird gefangen genommen, als er versucht, in einem Kanu zu fliehen. Die Stadt wird geplündert, und die Überlebenden werden Opfer von Gewalt."
-   },
+   "place": {"sv": "Tenochtitlan (i dag Mexico City)", "en": "Tenochtitlan (today Mexico City)", "de": "Tenochtitlan (heute Mexiko-Stadt)", "es": "Tenochtitlan (hoy Ciudad de México)"},
+   "title": {"sv": "Tenochtitlan faller", "en": "Tenochtitlan falls", "de": "Tenochtitlán fällt", "es": "Cae Tenochtitlan"},
+   "summary": {"sv": "Efter en belägring från maj 1521, med tretton spanskbyggda brigantiner på sjön och tiotusentals förbundna krigare, ger Tenochtitlans och Tlatelolcos försvarare upp den 13 augusti. Cuauhtémoc tas till fånga när han försöker fly i en kanot. Staden plundras, och de överlevande utsätts för våld.", "en": "After a siege from May 1521, with thirteen Spanish-built brigantines on the lake and tens of thousands of allied warriors, the defenders of Tenochtitlan and Tlatelolco surrender on 13 August. Cuauhtémoc is taken prisoner as he tries to flee in a canoe. The city is plundered, and the survivors are subjected to violence.", "de": "Nach einer Belagerung ab Mai 1521 mit dreizehn von den Spaniern gebauten Brigantinen auf dem See und Zehntausenden von verbündeten Kriegern geben die Verteidiger von Tenochtitlan und Tlatelolco am 13. August auf. Cuauhtémoc wird gefangen genommen, als er versucht, in einem Kanu zu fliehen. Die Stadt wird geplündert, und die Überlebenden werden Opfer von Gewalt.", "es": "Tras un asedio iniciado en mayo de 1521, con trece bergantines construidos por los españoles en el lago y decenas de miles de guerreros aliados, los defensores de Tenochtitlan y Tlatelolco se rinden el 13 de agosto. Cuauhtémoc es capturado cuando intenta huir en una canoa. La ciudad es saqueada, y los supervivientes sufren violencia."},
    "note": {
     "kind": "date",
-    "title": {
-     "sv": "Om datumen",
-     "en": "About the dates",
-     "de": "Zu den Terminen"
-    },
-    "text": {
-     "sv": "Alla källor anger 13 augusti 1521 som slutet. Belägringen började 26 maj enligt artikeln om Tenochtitlans fall och 10 maj enligt tidslinjen i översiktsartikeln; Wikidata har båda datumen.",
-     "en": "All sources give 13 August 1521 as the end. The siege began on 26 May according to the article on the fall of Tenochtitlan and on 10 May according to the timeline in the overview article; Wikidata has both dates.",
-     "de": "Alle Quellen geben den 13. August 1521 als Enddatum an. Die Belagerung begann laut dem Artikel über den Fall von Tenochtitlan am 26. Mai und laut der Zeitleiste im Übersichtsartikel am 10. Mai; Wikidata führt beide Daten auf."
-    }
+    "title": {"sv": "Om datumen", "en": "About the dates", "de": "Zu den Terminen", "es": "Sobre las fechas"},
+    "text": {"sv": "Alla källor anger 13 augusti 1521 som slutet. Belägringen började 26 maj enligt artikeln om Tenochtitlans fall och 10 maj enligt tidslinjen i översiktsartikeln; Wikidata har båda datumen.", "en": "All sources give 13 August 1521 as the end. The siege began on 26 May according to the article on the fall of Tenochtitlan and on 10 May according to the timeline in the overview article; Wikidata has both dates.", "de": "Alle Quellen geben den 13. August 1521 als Enddatum an. Die Belagerung begann laut dem Artikel über den Fall von Tenochtitlan am 26. Mai und laut der Zeitleiste im Übersichtsartikel am 10. Mai; Wikidata führt beide Daten auf.", "es": "Todas las fuentes indican el 13 de agosto de 1521 como fecha final. El asedio comenzó el 26 de mayo según el artículo sobre la caída de Tenochtitlan y el 10 de mayo según la cronología del artículo general; Wikidata incluye ambas fechas."}
    },
    "image": {
     "file": "images/events/tenochtitlans-fall.webp",
     "kind": "historisk",
     "style": "aztekisk-kodex",
-    "caption": {
-     "sv": "Tenochtitlans fall, ur en målningsserie om erövringen av Mexiko från andra hälften av 1600-talet. Okänd konstnär. Utsnitt. Licens: Public domain.",
-     "en": "The fall of Tenochtitlan, from a series of paintings on the conquest of Mexico from the second half of the 17th century. Unknown artist. Detail. Licence: Public domain.",
-     "de": "Der Fall von Tenochtitlan, aus einer Gemäldeserie über die Eroberung Mexikos aus der zweiten Hälfte des 17. Jahrhunderts. Unbekannter Künstler. Ausschnitt. Lizenz: gemeinfrei."
-    },
+    "caption": {"sv": "Tenochtitlans fall, ur en målningsserie om erövringen av Mexiko från andra hälften av 1600-talet. Okänd konstnär. Utsnitt. Licens: Public domain.", "en": "The fall of Tenochtitlan, from a series of paintings on the conquest of Mexico from the second half of the 17th century. Unknown artist. Detail. Licence: Public domain.", "de": "Der Fall von Tenochtitlan, aus einer Gemäldeserie über die Eroberung Mexikos aus der zweiten Hälfte des 17. Jahrhunderts. Unbekannter Künstler. Ausschnitt. Lizenz: gemeinfrei.", "es": "La caída de Tenochtitlan, de una serie de pinturas sobre la conquista de México de la segunda mitad del siglo XVII. Artista desconocido. Detalle. Licencia: dominio público."},
     "credit": "Okänd konstnär / Wikimedia Commons",
     "license": "Public domain",
     "source": "commons-bild-tenochtitlans-fall"
@@ -2091,33 +1883,13 @@
     ]
    },
    "locationPrecision": "region",
-   "place": {
-    "sv": "Anderna, från Ecuador till Peru (började vid Tumbes på Perus nordkust)",
-    "en": "The Andes, from Ecuador to Peru (began at Tumbes on the north coast of Peru)",
-    "de": "Die Anden, von Ecuador bis Peru (beginnend in Tumbes an der Nordküste Perus)"
-   },
-   "title": {
-    "sv": "Spanska erövringen av Inkariket",
-    "en": "The Spanish Conquest of the Inca Empire",
-    "de": "Die spanische Eroberung des Inka-Reiches"
-   },
-   "summary": {
-    "sv": "Från 1532 erövrar spanjorerna under Francisco Pizarro, med hjälp av folk som inkafolket hade underkuvat, Tawantinsuyu, inkafolkets rike i Anderna. Motståndet fortsätter i fyrtio år från den nya inkastaten i Vilcabamba, tills den siste inkan Túpac Amaru avrättas 1572.",
-    "en": "From 1532 the Spaniards under Francisco Pizarro, with the help of peoples whom the Inca had subjugated, conquer Tawantinsuyu, the empire of the Inca in the Andes. Resistance continues for forty years from the new Inca state in Vilcabamba, until the last Inca, Túpac Amaru, is executed in 1572.",
-    "de": "Ab 1532 erobern die Spanier unter Francisco Pizarro mit Hilfe von Völkern, die die Inkas unterjocht hatten, Tawantinsuyu, das Reich der Inkas in den Anden. Der Widerstand dauert vierzig Jahre lang vom neuen Inka-Staat in Vilcabamba an, bis der letzte Inka, Túpac Amaru, 1572 hingerichtet wird."
-   },
+   "place": {"sv": "Anderna, från Ecuador till Peru (började vid Tumbes på Perus nordkust)", "en": "The Andes, from Ecuador to Peru (began at Tumbes on the north coast of Peru)", "de": "Die Anden, von Ecuador bis Peru (beginnend in Tumbes an der Nordküste Perus)", "es": "Andes, desde Ecuador hasta Perú (comenzó en Tumbes, en la costa norte de Perú)"},
+   "title": {"sv": "Spanska erövringen av Inkariket", "en": "The Spanish Conquest of the Inca Empire", "de": "Die spanische Eroberung des Inka-Reiches", "es": "La conquista española del Imperio inca"},
+   "summary": {"sv": "Från 1532 erövrar spanjorerna under Francisco Pizarro, med hjälp av folk som inkafolket hade underkuvat, Tawantinsuyu, inkafolkets rike i Anderna. Motståndet fortsätter i fyrtio år från den nya inkastaten i Vilcabamba, tills den siste inkan Túpac Amaru avrättas 1572.", "en": "From 1532 the Spaniards under Francisco Pizarro, with the help of peoples whom the Inca had subjugated, conquer Tawantinsuyu, the empire of the Inca in the Andes. Resistance continues for forty years from the new Inca state in Vilcabamba, until the last Inca, Túpac Amaru, is executed in 1572.", "de": "Ab 1532 erobern die Spanier unter Francisco Pizarro mit Hilfe von Völkern, die die Inkas unterjocht hatten, Tawantinsuyu, das Reich der Inkas in den Anden. Der Widerstand dauert vierzig Jahre lang vom neuen Inka-Staat in Vilcabamba an, bis der letzte Inka, Túpac Amaru, 1572 hingerichtet wird.", "es": "Desde 1532, los españoles al mando de Francisco Pizarro, con ayuda de pueblos sometidos por los incas, conquistan Tawantinsuyu, el imperio de los incas en los Andes. La resistencia continúa durante cuarenta años desde el nuevo Estado inca de Vilcabamba, hasta que el último inca, Túpac Amaru, es ejecutado en 1572."},
    "note": {
     "kind": "calendar",
-    "title": {
-     "sv": "Om kalendern",
-     "en": "About the calendar",
-     "de": "Über den Kalender"
-    },
-    "text": {
-     "sv": "Datumen gäller den julianska kalendern, som användes då och som källorna följer. Den gregorianska kalendern infördes först 1582. Källorna anger olika datum för flera händelser; det står i händelsernas egna rutor.",
-     "en": "The dates refer to the Julian calendar, which was in use at the time and which the sources follow. The Gregorian calendar was not introduced until 1582. The sources give different dates for several events; this is stated in the events’ own boxes.",
-     "de": "Die Daten beziehen sich auf den julianischen Kalender, der damals verwendet wurde und dem die Quellen folgen. Der gregorianische Kalender wurde erst 1582 eingeführt. Die Quellen geben für mehrere Ereignisse unterschiedliche Daten an; diese stehen in den jeweiligen Feldern der Ereignisse."
-    }
+    "title": {"sv": "Om kalendern", "en": "About the calendar", "de": "Über den Kalender", "es": "Sobre el calendario"},
+    "text": {"sv": "Datumen gäller den julianska kalendern, som användes då och som källorna följer. Den gregorianska kalendern infördes först 1582. Källorna anger olika datum för flera händelser; det står i händelsernas egna rutor.", "en": "The dates refer to the Julian calendar, which was in use at the time and which the sources follow. The Gregorian calendar was not introduced until 1582. The sources give different dates for several events; this is stated in the events’ own boxes.", "de": "Die Daten beziehen sich auf den julianischen Kalender, der damals verwendet wurde und dem die Quellen folgen. Der gregorianische Kalender wurde erst 1582 eingeführt. Die Quellen geben für mehrere Ereignisse unterschiedliche Daten an; diese stehen in den jeweiligen Feldern der Ereignisse.", "es": "Las fechas corresponden al calendario juliano, utilizado entonces y que siguen las fuentes. El calendario gregoriano no se introdujo hasta 1582. Las fuentes dan distintas fechas para varios acontecimientos; se indica en las fichas de los propios acontecimientos."}
    },
    "story": {
     "intro": {
@@ -2207,43 +1979,19 @@
      -7.157
     ]
    },
-   "place": {
-    "sv": "Torget i Cajamarca, norra Peru",
-    "en": "The square in Cajamarca, northern Peru",
-    "de": "Der Marktplatz in Cajamarca, Nordperu"
-   },
-   "title": {
-    "sv": "Atahualpa tillfångatas i Cajamarca",
-    "en": "Atahualpa is captured at Cajamarca",
-    "de": "Atahualpa wird in Cajamarca gefangen genommen"
-   },
-   "summary": {
-    "sv": "Den 16 november 1532 överfaller Pizarros 168 män inkan Atahualpa och hans till stor del obeväpnade följe på torget i Cajamarca. Tusentals dödas, och därför kallar många forskare händelsen massakern i Cajamarca. Atahualpa tas till fånga.",
-    "en": "On 16 November 1532 Pizarro’s 168 men ambush the Inca Atahualpa and his largely unarmed retinue in the square at Cajamarca. Thousands are killed, and for that reason many scholars call the event the Cajamarca massacre. Atahualpa is taken prisoner.",
-    "de": "Am 16. November 1532 griffen Pizarros 168 Männer den Inka Atahualpa und sein größtenteils unbewaffnetes Gefolge auf dem Marktplatz von Cajamarca an. Tausende werden getötet, und deshalb bezeichnen viele Forscher das Ereignis als das Massaker von Cajamarca. Atahualpa wird gefangen genommen."
-   },
+   "place": {"sv": "Torget i Cajamarca, norra Peru", "en": "The square in Cajamarca, northern Peru", "de": "Der Marktplatz in Cajamarca, Nordperu", "es": "Plaza de Cajamarca, norte de Perú"},
+   "title": {"sv": "Atahualpa tillfångatas i Cajamarca", "en": "Atahualpa is captured at Cajamarca", "de": "Atahualpa wird in Cajamarca gefangen genommen", "es": "Atahualpa es capturado en Cajamarca"},
+   "summary": {"sv": "Den 16 november 1532 överfaller Pizarros 168 män inkan Atahualpa och hans till stor del obeväpnade följe på torget i Cajamarca. Tusentals dödas, och därför kallar många forskare händelsen massakern i Cajamarca. Atahualpa tas till fånga.", "en": "On 16 November 1532 Pizarro’s 168 men ambush the Inca Atahualpa and his largely unarmed retinue in the square at Cajamarca. Thousands are killed, and for that reason many scholars call the event the Cajamarca massacre. Atahualpa is taken prisoner.", "de": "Am 16. November 1532 griffen Pizarros 168 Männer den Inka Atahualpa und sein größtenteils unbewaffnetes Gefolge auf dem Marktplatz von Cajamarca an. Tausende werden getötet, und deshalb bezeichnen viele Forscher das Ereignis als das Massaker von Cajamarca. Atahualpa wird gefangen genommen.", "es": "El 16 de noviembre de 1532, los 168 hombres de Pizarro atacan por sorpresa al inca Atahualpa y a su séquito, en gran parte desarmado, en la plaza de Cajamarca. Mueren miles de personas, por lo que muchos investigadores llaman al acontecimiento la matanza de Cajamarca. Atahualpa es capturado."},
    "note": {
     "kind": "calendar",
-    "title": {
-     "sv": "Om kalendern",
-     "en": "About the calendar",
-     "de": "Über den Kalender"
-    },
-    "text": {
-     "sv": "Wikipedia anger 16 november 1532 (juliansk kalender, som användes då). Wikidata anger samma datum men märker det som gregoriansk kalender.",
-     "en": "Wikipedia gives 16 November 1532 (Julian calendar, which was in use at the time). Wikidata gives the same date but marks it as Gregorian calendar.",
-     "de": "Wikipedia gibt den 16. November 1532 an (Julianischer Kalender, der damals verwendet wurde). Wikidata gibt das gleiche Datum an, bezeichnet es aber als gregorianischen Kalender."
-    }
+    "title": {"sv": "Om kalendern", "en": "About the calendar", "de": "Über den Kalender", "es": "Sobre el calendario"},
+    "text": {"sv": "Wikipedia anger 16 november 1532 (juliansk kalender, som användes då). Wikidata anger samma datum men märker det som gregoriansk kalender.", "en": "Wikipedia gives 16 November 1532 (Julian calendar, which was in use at the time). Wikidata gives the same date but marks it as Gregorian calendar.", "de": "Wikipedia gibt den 16. November 1532 an (Julianischer Kalender, der damals verwendet wurde). Wikidata gibt das gleiche Datum an, bezeichnet es aber als gregorianischen Kalender.", "es": "Wikipedia indica el 16 de noviembre de 1532 (calendario juliano, utilizado entonces). Wikidata indica la misma fecha, pero la etiqueta como calendario gregoriano."}
    },
    "image": {
     "file": "images/events/slaget-vid-cajamarca.webp",
     "kind": "historisk",
     "style": "inka",
-    "caption": {
-     "sv": "Atahualpa tillfångatas i Cajamarca. Oljemålning av Juan Lepiani, cirka 1920–1927, nästan 400 år efter händelsen. Utsnitt. Licens: Public domain.",
-     "en": "Atahualpa is captured at Cajamarca. Oil painting by Juan Lepiani, about 1920–1927, almost 400 years after the event. Detail. Licence: Public domain.",
-     "de": "Atahualpa wird in Cajamarca gefangen genommen. Ölgemälde von Juan Lepiani, um 1920–1927, fast 400 Jahre nach dem Ereignis. Ausschnitt. Lizenz: gemeinfrei."
-    },
+    "caption": {"sv": "Atahualpa tillfångatas i Cajamarca. Oljemålning av Juan Lepiani, cirka 1920–1927, nästan 400 år efter händelsen. Utsnitt. Licens: Public domain.", "en": "Atahualpa is captured at Cajamarca. Oil painting by Juan Lepiani, about 1920–1927, almost 400 years after the event. Detail. Licence: Public domain.", "de": "Atahualpa wird in Cajamarca gefangen genommen. Ölgemälde von Juan Lepiani, um 1920–1927, fast 400 Jahre nach dem Ereignis. Ausschnitt. Lizenz: gemeinfrei.", "es": "Atahualpa es capturado en Cajamarca. Óleo de Juan Lepiani, hacia 1920–1927, casi 400 años después del acontecimiento. Detalle. Licencia: dominio público."},
     "credit": "Juan Lepiani / Wikimedia Commons",
     "license": "Public domain",
     "source": "commons-bild-slaget-vid-cajamarca"
@@ -2272,33 +2020,13 @@
      -7.157
     ]
    },
-   "place": {
-    "sv": "Cajamarca, norra Peru",
-    "en": "Cajamarca, northern Peru",
-    "de": "Cajamarca, Nordperu"
-   },
-   "title": {
-    "sv": "Atahualpa avrättas",
-    "en": "Atahualpa is executed",
-    "de": "Atahualpa wird hingerichtet"
-   },
-   "summary": {
-    "sv": "Atahualpa har betalat en lösensumma i guld och silver, men spanjorerna friger honom inte. Efter en skenrättegång stryps han med garrott i Cajamarca 1533.",
-    "en": "Atahualpa has paid a ransom in gold and silver, but the Spaniards do not release him. After a sham trial he is strangled with a garrotte in Cajamarca in 1533.",
-    "de": "Atahualpa hat ein Lösegeld in Gold und Silber gezahlt, aber die Spanier lassen ihn nicht frei. Nach einem Schauprozess wird er 1533 in Cajamarca mit der Garotte erwürgt."
-   },
+   "place": {"sv": "Cajamarca, norra Peru", "en": "Cajamarca, northern Peru", "de": "Cajamarca, Nordperu", "es": "Cajamarca, norte de Perú"},
+   "title": {"sv": "Atahualpa avrättas", "en": "Atahualpa is executed", "de": "Atahualpa wird hingerichtet", "es": "Atahualpa es ejecutado"},
+   "summary": {"sv": "Atahualpa har betalat en lösensumma i guld och silver, men spanjorerna friger honom inte. Efter en skenrättegång stryps han med garrott i Cajamarca 1533.", "en": "Atahualpa has paid a ransom in gold and silver, but the Spaniards do not release him. After a sham trial he is strangled with a garrotte in Cajamarca in 1533.", "de": "Atahualpa hat ein Lösegeld in Gold und Silber gezahlt, aber die Spanier lassen ihn nicht frei. Nach einem Schauprozess wird er 1533 in Cajamarca mit der Garotte erwürgt.", "es": "Atahualpa ha pagado un rescate en oro y plata, pero los españoles no lo liberan. Tras un juicio simulado, es estrangulado con garrote en Cajamarca en 1533."},
    "note": {
     "kind": "disagreement",
-    "title": {
-     "sv": "Källorna skiljer sig",
-     "en": "The sources differ",
-     "de": "Die Quellen unterscheiden sich"
-    },
-    "text": {
-     "sv": "Artikeln om Atahualpa anger att han avrättades den 26 juli 1533 och begravdes den 29 augusti. Artiklarna om erövringen och om inkafolkets inbördeskrig anger 29 augusti som dagen för avrättningen. Wikidata har båda datumen.",
-     "en": "The article on Atahualpa states that he was executed on 26 July 1533 and buried on 29 August. The articles on the conquest and on the Inca civil war give 29 August as the day of the execution. Wikidata has both dates.",
-     "de": "Der Artikel über Atahualpa besagt, dass er am 26. Juli 1533 hingerichtet und am 29. August begraben wurde. Die Artikel über die Eroberung und den Bürgerkrieg des Inka-Volkes nennen den 29. August als Datum der Hinrichtung. Wikidata hat beide Daten."
-    }
+    "title": {"sv": "Källorna skiljer sig", "en": "The sources differ", "de": "Die Quellen unterscheiden sich", "es": "Las fuentes difieren"},
+    "text": {"sv": "Artikeln om Atahualpa anger att han avrättades den 26 juli 1533 och begravdes den 29 augusti. Artiklarna om erövringen och om inkafolkets inbördeskrig anger 29 augusti som dagen för avrättningen. Wikidata har båda datumen.", "en": "The article on Atahualpa states that he was executed on 26 July 1533 and buried on 29 August. The articles on the conquest and on the Inca civil war give 29 August as the day of the execution. Wikidata has both dates.", "de": "Der Artikel über Atahualpa besagt, dass er am 26. Juli 1533 hingerichtet und am 29. August begraben wurde. Die Artikel über die Eroberung und den Bürgerkrieg des Inka-Volkes nennen den 29. August als Datum der Hinrichtung. Wikidata hat beide Daten.", "es": "El artículo sobre Atahualpa indica que fue ejecutado el 26 de julio de 1533 y enterrado el 29 de agosto. Los artículos sobre la conquista y sobre la guerra civil inca dan el 29 de agosto como día de la ejecución. Wikidata incluye ambas fechas."}
    },
    "wikidata": "Q179577",
    "sources": [
@@ -2325,33 +2053,13 @@
      -13.517
     ]
    },
-   "place": {
-    "sv": "Cusco, inkarikets huvudstad (i dag Peru)",
-    "en": "Cusco, capital of the Inca Empire (today Peru)",
-    "de": "Cusco, die Hauptstadt des Inkareichs (heute Peru)"
-   },
-   "title": {
-    "sv": "Manco Inca belägrar Cusco",
-    "en": "Manco Inca besieges Cusco",
-    "de": "Manco Inca belagert Cusco"
-   },
-   "summary": {
-    "sv": "Manco Inca, som spanjorerna hade gjort till inka, gör uppror och belägrar från den 6 maj 1536 Cusco med en armé på 40 000–100 000 krigare. Staden sätts i brand, men spanjorerna och deras förbundna erövrar fästningen Sacsayhuamán och håller staden. Efter tio månader drar sig Manco Inca tillbaka.",
-    "en": "Manco Inca, whom the Spaniards had made Inca, rebels and from 6 May 1536 besieges Cusco with an army of 40,000–100,000 warriors. The city is set on fire, but the Spaniards and their allies capture the fortress of Sacsayhuamán and hold the city. After ten months Manco Inca withdraws.",
-    "de": "Manco Inca, den die Spanier zum Inka gemacht hatten, rebelliert und belagert ab dem 6. Mai 1536 Cusco mit einer Armee von 40.000–100.000 Kriegern. Die Stadt wird in Brand gesteckt, aber die Spanier und ihre Verbündeten erobern die Festung Sacsayhuamán und halten die Stadt. Nach zehn Monaten zieht sich Manco Inca zurück."
-   },
+   "place": {"sv": "Cusco, inkarikets huvudstad (i dag Peru)", "en": "Cusco, capital of the Inca Empire (today Peru)", "de": "Cusco, die Hauptstadt des Inkareichs (heute Peru)", "es": "Cusco, capital del Imperio inca (hoy Perú)"},
+   "title": {"sv": "Manco Inca belägrar Cusco", "en": "Manco Inca besieges Cusco", "de": "Manco Inca belagert Cusco", "es": "Manco Inca asedia Cusco"},
+   "summary": {"sv": "Manco Inca, som spanjorerna hade gjort till inka, gör uppror och belägrar från den 6 maj 1536 Cusco med en armé på 40 000–100 000 krigare. Staden sätts i brand, men spanjorerna och deras förbundna erövrar fästningen Sacsayhuamán och håller staden. Efter tio månader drar sig Manco Inca tillbaka.", "en": "Manco Inca, whom the Spaniards had made Inca, rebels and from 6 May 1536 besieges Cusco with an army of 40,000–100,000 warriors. The city is set on fire, but the Spaniards and their allies capture the fortress of Sacsayhuamán and hold the city. After ten months Manco Inca withdraws.", "de": "Manco Inca, den die Spanier zum Inka gemacht hatten, rebelliert und belagert ab dem 6. Mai 1536 Cusco mit einer Armee von 40.000–100.000 Kriegern. Die Stadt wird in Brand gesteckt, aber die Spanier und ihre Verbündeten erobern die Festung Sacsayhuamán und halten die Stadt. Nach zehn Monaten zieht sich Manco Inca zurück.", "es": "Manco Inca, a quien los españoles habían nombrado inca, se rebela y, desde el 6 de mayo de 1536, asedia Cusco con un ejército de 40 000–100 000 guerreros. Se incendia la ciudad, pero los españoles y sus aliados conquistan la fortaleza de Sacsayhuamán y mantienen la ciudad. Tras diez meses, Manco Inca se retira."},
    "note": {
     "kind": "disagreement",
-    "title": {
-     "sv": "Källorna skiljer sig",
-     "en": "The sources differ",
-     "de": "Die Quellen weichen voneinander ab"
-    },
-    "text": {
-     "sv": "Wikipedia anger att belägringen slutade i början av mars 1537. Wikidata anger 18 april 1537. Början, 6 maj 1536, stämmer.",
-     "en": "Wikipedia states that the siege ended in early March 1537. Wikidata gives 18 April 1537. The beginning, 6 May 1536, agrees.",
-     "de": "Wikipedia gibt an, dass die Belagerung Anfang März 1537 endete. Wikidata nennt den 18. April 1537. Der Beginn, der 6. Mai 1536, stimmt überein."
-    }
+    "title": {"sv": "Källorna skiljer sig", "en": "The sources differ", "de": "Die Quellen weichen voneinander ab", "es": "Las fuentes difieren"},
+    "text": {"sv": "Wikipedia anger att belägringen slutade i början av mars 1537. Wikidata anger 18 april 1537. Början, 6 maj 1536, stämmer.", "en": "Wikipedia states that the siege ended in early March 1537. Wikidata gives 18 April 1537. The beginning, 6 May 1536, agrees.", "de": "Wikipedia gibt an, dass die Belagerung Anfang März 1537 endete. Wikidata nennt den 18. April 1537. Der Beginn, der 6. Mai 1536, stimmt überein.", "es": "Wikipedia indica que el asedio terminó a comienzos de marzo de 1537. Wikidata indica el 18 de abril de 1537. El inicio, el 6 de mayo de 1536, coincide."}
    },
    "image": {
     "file": "images/events/belagringen-av-cusco-1536.webp",
@@ -2392,21 +2100,9 @@
      -13.258
     ]
    },
-   "place": {
-    "sv": "Ollantaytambo i Urubambadalen (i dag Peru)",
-    "en": "Ollantaytambo in the Urubamba Valley (today Peru)",
-    "de": "Ollantaytambo im Urubambatal (heute Peru)"
-   },
-   "title": {
-    "sv": "Inkasegern vid Ollantaytambo",
-    "en": "The Inca victory at Ollantaytambo",
-    "de": "Der Inka-Sieg bei Ollantaytambo"
-   },
-   "summary": {
-    "sv": "I januari 1537 slår Manco Incas armé tillbaka en spansk styrka under Hernando Pizarro från terrasserna vid Ollantaytambo. Inkakrigarna leder in vatten från Urubambafloden och dränker slätten, så att rytteriet inte kan anfalla. Spanjorerna drar sig tillbaka till Cusco om natten.",
-    "en": "In January 1537 Manco Inca’s army repels a Spanish force under Hernando Pizarro from the terraces at Ollantaytambo. The Inca warriors divert water from the Urubamba River and flood the plain, so that the cavalry cannot attack. The Spaniards withdraw to Cusco at night.",
-    "de": "Im Januar 1537 schlägt das Heer von Manco Inca eine spanische Streitmacht unter Hernando Pizarro von den Terrassen bei Ollantaytambo zurück. Die Inka-Krieger leiten Wasser aus dem Fluss Urubamba um und setzen die Ebene unter Wasser, sodass die Reiterei nicht angreifen kann. Die Spanier ziehen sich nachts nach Cusco zurück."
-   },
+   "place": {"sv": "Ollantaytambo i Urubambadalen (i dag Peru)", "en": "Ollantaytambo in the Urubamba Valley (today Peru)", "de": "Ollantaytambo im Urubambatal (heute Peru)", "es": "Ollantaytambo, en el valle del Urubamba (hoy Perú)"},
+   "title": {"sv": "Inkasegern vid Ollantaytambo", "en": "The Inca victory at Ollantaytambo", "de": "Der Inka-Sieg bei Ollantaytambo", "es": "La victoria inca en Ollantaytambo"},
+   "summary": {"sv": "I januari 1537 slår Manco Incas armé tillbaka en spansk styrka under Hernando Pizarro från terrasserna vid Ollantaytambo. Inkakrigarna leder in vatten från Urubambafloden och dränker slätten, så att rytteriet inte kan anfalla. Spanjorerna drar sig tillbaka till Cusco om natten.", "en": "In January 1537 Manco Inca’s army repels a Spanish force under Hernando Pizarro from the terraces at Ollantaytambo. The Inca warriors divert water from the Urubamba River and flood the plain, so that the cavalry cannot attack. The Spaniards withdraw to Cusco at night.", "de": "Im Januar 1537 schlägt das Heer von Manco Inca eine spanische Streitmacht unter Hernando Pizarro von den Terrassen bei Ollantaytambo zurück. Die Inka-Krieger leiten Wasser aus dem Fluss Urubamba um und setzen die Ebene unter Wasser, sodass die Reiterei nicht angreifen kann. Die Spanier ziehen sich nachts nach Cusco zurück.", "es": "En enero de 1537, el ejército de Manco Inca rechaza desde las terrazas de Ollantaytambo a una fuerza española al mando de Hernando Pizarro. Los guerreros incas desvían agua del río Urubamba e inundan la llanura para impedir el ataque de la caballería. Los españoles se retiran a Cusco de noche."},
    "image": {
     "file": "images/events/slaget-vid-ollantaytambo.webp",
     "kind": "historisk",
@@ -2445,33 +2141,13 @@
      -12.903
     ]
    },
-   "place": {
-    "sv": "Vilcabamba (Willkapampa), i dag Espíritu Pampa i Peru",
-    "en": "Vilcabamba (Willkapampa), today Espíritu Pampa in Peru",
-    "de": "Vilcabamba (Willkapampa), heute Espíritu Pampa in Peru"
-   },
-   "title": {
-    "sv": "Spanjorerna intar Vilcabamba",
-    "en": "The Spaniards take Vilcabamba",
-    "de": "Die Spanier nehmen Vilcabamba ein"
-   },
-   "summary": {
-    "sv": "Vicekungen Francisco de Toledo förklarar krig mot den nya inkastaten i april 1572. Den 24 juni tar spanjorerna sig in i huvudstaden Vilcabamba och finner den övergiven och förstörd. Túpac Amaru har flytt in i skogen dagen innan.",
-    "en": "The viceroy Francisco de Toledo declares war on the new Inca state in April 1572. On 24 June the Spaniards enter the capital Vilcabamba and find it abandoned and destroyed. Túpac Amaru had fled into the forest the day before.",
-    "de": "Der Vizekönig Francisco de Toledo erklärt dem neuen Inka-Staat im April 1572 den Krieg. Am 24. Juni dringen die Spanier in die Hauptstadt Vilcabamba ein und finden sie verlassen und zerstört vor. Túpac Amaru ist am Tag zuvor in den Wald geflohen."
-   },
+   "place": {"sv": "Vilcabamba (Willkapampa), i dag Espíritu Pampa i Peru", "en": "Vilcabamba (Willkapampa), today Espíritu Pampa in Peru", "de": "Vilcabamba (Willkapampa), heute Espíritu Pampa in Peru", "es": "Vilcabamba (Willkapampa), hoy Espíritu Pampa, Perú"},
+   "title": {"sv": "Spanjorerna intar Vilcabamba", "en": "The Spaniards take Vilcabamba", "de": "Die Spanier nehmen Vilcabamba ein", "es": "Los españoles toman Vilcabamba"},
+   "summary": {"sv": "Vicekungen Francisco de Toledo förklarar krig mot den nya inkastaten i april 1572. Den 24 juni tar spanjorerna sig in i huvudstaden Vilcabamba och finner den övergiven och förstörd. Túpac Amaru har flytt in i skogen dagen innan.", "en": "The viceroy Francisco de Toledo declares war on the new Inca state in April 1572. On 24 June the Spaniards enter the capital Vilcabamba and find it abandoned and destroyed. Túpac Amaru had fled into the forest the day before.", "de": "Der Vizekönig Francisco de Toledo erklärt dem neuen Inka-Staat im April 1572 den Krieg. Am 24. Juni dringen die Spanier in die Hauptstadt Vilcabamba ein und finden sie verlassen und zerstört vor. Túpac Amaru ist am Tag zuvor in den Wald geflohen.", "es": "El virrey Francisco de Toledo declara la guerra al nuevo Estado inca en abril de 1572. El 24 de junio, los españoles entran en la capital, Vilcabamba, y la encuentran abandonada y destruida. Túpac Amaru había huido al bosque el día anterior."},
    "note": {
     "kind": "sources",
-    "title": {
-     "sv": "Om källorna",
-     "en": "About the sources",
-     "de": "Zu den Quellen"
-    },
-    "text": {
-     "sv": "Wikidata anger 24 juni 1572 som slutet på hela erövringen, samma dag som Wikipedia anger för intagandet av Vilcabamba. Wikidata har ingen egen post för händelsen.",
-     "en": "Wikidata gives 24 June 1572 as the end of the whole conquest, the same day that Wikipedia gives for the taking of Vilcabamba. Wikidata has no entry of its own for the event.",
-     "de": "Wikidata nennt den 24. Juni 1572 als Ende der gesamten Eroberung, denselben Tag, den Wikipedia für die Einnahme von Vilcabamba angibt. Wikidata hat keinen eigenen Eintrag für das Ereignis."
-    }
+    "title": {"sv": "Om källorna", "en": "About the sources", "de": "Zu den Quellen", "es": "Sobre las fuentes"},
+    "text": {"sv": "Wikidata anger 24 juni 1572 som slutet på hela erövringen, samma dag som Wikipedia anger för intagandet av Vilcabamba. Wikidata har ingen egen post för händelsen.", "en": "Wikidata gives 24 June 1572 as the end of the whole conquest, the same day that Wikipedia gives for the taking of Vilcabamba. Wikidata has no entry of its own for the event.", "de": "Wikidata nennt den 24. Juni 1572 als Ende der gesamten Eroberung, denselben Tag, den Wikipedia für die Einnahme von Vilcabamba angibt. Wikidata hat keinen eigenen Eintrag für das Ereignis.", "es": "Wikidata indica el 24 de junio de 1572 como final de toda la conquista, el mismo día que Wikipedia indica para la toma de Vilcabamba. Wikidata no tiene una entrada propia para el acontecimiento."}
    },
    "sources": [
     "wp-tupac-amaru",
@@ -2497,33 +2173,13 @@
      -13.517
     ]
    },
-   "place": {
-    "sv": "Cusco, vicekungadömet Peru",
-    "en": "Cusco, Viceroyalty of Peru",
-    "de": "Cusco, Vizekönigreich Peru"
-   },
-   "title": {
-    "sv": "Den siste inkan, Túpac Amaru, avrättas",
-    "en": "The last Inca, Túpac Amaru, is executed",
-    "de": "Der letzte Inka, Túpac Amaru, wird hingerichtet"
-   },
-   "summary": {
-    "sv": "Túpac Amaru tas till fånga i skogarna efter en lång jakt och förs till Cusco. Den 24 september 1572 halshuggs han efter en rättegång, fast präster bad om att han skulle skickas till Spanien. Den nya inkastaten är därmed borta.",
-    "en": "Túpac Amaru is captured in the forests after a long pursuit and taken to Cusco. On 24 September 1572 he is beheaded after a trial, although priests asked for him to be sent to Spain. The new Inca state is thereby gone.",
-    "de": "Túpac Amaru wird nach langer Verfolgung in den Wäldern gefangen genommen und nach Cusco gebracht. Am 24. September 1572 wird er nach einem Prozess enthauptet, obwohl Priester darum baten, ihn nach Spanien zu schicken. Der neue Inka-Staat ist damit verschwunden."
-   },
+   "place": {"sv": "Cusco, vicekungadömet Peru", "en": "Cusco, Viceroyalty of Peru", "de": "Cusco, Vizekönigreich Peru", "es": "Cusco, virreinato del Perú"},
+   "title": {"sv": "Den siste inkan, Túpac Amaru, avrättas", "en": "The last Inca, Túpac Amaru, is executed", "de": "Der letzte Inka, Túpac Amaru, wird hingerichtet", "es": "El último inca, Túpac Amaru, es ejecutado"},
+   "summary": {"sv": "Túpac Amaru tas till fånga i skogarna efter en lång jakt och förs till Cusco. Den 24 september 1572 halshuggs han efter en rättegång, fast präster bad om att han skulle skickas till Spanien. Den nya inkastaten är därmed borta.", "en": "Túpac Amaru is captured in the forests after a long pursuit and taken to Cusco. On 24 September 1572 he is beheaded after a trial, although priests asked for him to be sent to Spain. The new Inca state is thereby gone.", "de": "Túpac Amaru wird nach langer Verfolgung in den Wäldern gefangen genommen und nach Cusco gebracht. Am 24. September 1572 wird er nach einem Prozess enthauptet, obwohl Priester darum baten, ihn nach Spanien zu schicken. Der neue Inka-Staat ist damit verschwunden.", "es": "Túpac Amaru es capturado en los bosques tras una larga persecución y llevado a Cusco. El 24 de septiembre de 1572 es decapitado tras un juicio, aunque los sacerdotes pidieron que fuera enviado a España. Con ello desaparece el nuevo Estado inca."},
    "note": {
     "kind": "calendar",
-    "title": {
-     "sv": "Om kalendern",
-     "en": "About the calendar",
-     "de": "Zum Kalender"
-    },
-    "text": {
-     "sv": "Datumen gäller den julianska kalendern, som användes då och som källorna följer. Den gregorianska kalendern infördes först 1582.",
-     "en": "The dates refer to the Julian calendar, which was in use at the time and which the sources follow. The Gregorian calendar was not introduced until 1582.",
-     "de": "Die Daten gelten nach dem julianischen Kalender, der damals in Gebrauch war und dem die Quellen folgen. Der gregorianische Kalender wurde erst 1582 eingeführt."
-    }
+    "title": {"sv": "Om kalendern", "en": "About the calendar", "de": "Zum Kalender", "es": "Sobre el calendario"},
+    "text": {"sv": "Datumen gäller den julianska kalendern, som användes då och som källorna följer. Den gregorianska kalendern infördes först 1582.", "en": "The dates refer to the Julian calendar, which was in use at the time and which the sources follow. The Gregorian calendar was not introduced until 1582.", "de": "Die Daten gelten nach dem julianischen Kalender, der damals in Gebrauch war und dem die Quellen folgen. Der gregorianische Kalender wurde erst 1582 eingeführt.", "es": "Las fechas corresponden al calendario juliano, utilizado entonces y que siguen las fuentes. El calendario gregoriano no se introdujo hasta 1582."}
    },
    "image": {
     "file": "images/events/tupac-amaru-avrattas.webp",
@@ -2564,30 +2220,14 @@
      59.377
     ]
    },
-   "place": {
-    "sv": "Strängnäs, Sverige",
-    "en": "Strängnäs, Sweden",
-    "de": "Strängnäs, Schweden"
-   },
-   "title": {
-    "sv": "Gustav Vasa väljs till kung",
-    "en": "Gustav Vasa is elected king",
-    "de": "Gustav Vasa wird zum König gewählt"
-   },
-   "summary": {
-    "sv": "Gustav Vasa väljs till kung i Strängnäs den 6 juni 1523. Datumet blir senare Sveriges nationaldag.",
-    "en": "Gustav Vasa is elected king in Strängnäs on 6 June 1523. The date later becomes Sweden’s National Day.",
-    "de": "Gustav Vasa wird am 6. Juni 1523 in Strängnäs zum König gewählt. Das Datum wird später zum Nationalfeiertag Schwedens."
-   },
+   "place": {"sv": "Strängnäs, Sverige", "en": "Strängnäs, Sweden", "de": "Strängnäs, Schweden", "es": "Strängnäs, Suecia"},
+   "title": {"sv": "Gustav Vasa väljs till kung", "en": "Gustav Vasa is elected king", "de": "Gustav Vasa wird zum König gewählt", "es": "Gustavo Vasa es elegido rey"},
+   "summary": {"sv": "Gustav Vasa väljs till kung i Strängnäs den 6 juni 1523. Datumet blir senare Sveriges nationaldag.", "en": "Gustav Vasa is elected king in Strängnäs on 6 June 1523. The date later becomes Sweden’s National Day.", "de": "Gustav Vasa wird am 6. Juni 1523 in Strängnäs zum König gewählt. Das Datum wird später zum Nationalfeiertag Schwedens.", "es": "Gustavo Vasa es elegido rey en Strängnäs el 6 de junio de 1523. La fecha se convertirá más tarde en la fiesta nacional de Suecia."},
    "image": {
     "file": "images/events/gustav-vasa.webp",
     "kind": "illustration",
     "style": "renassans",
-    "caption": {
-     "sv": "Illustration i stil med svartvitt träsnitt från 1500-talet, inte en historisk bild.",
-     "en": "Illustration in the style of a black-and-white 16th-century woodcut, not a historical image.",
-     "de": "Illustration im Stil eines schwarz-weißen Holzschnitts aus dem 16. Jahrhundert, kein historisches Bild."
-    },
+    "caption": {"sv": "Illustration i stil med svartvitt träsnitt från 1500-talet, inte en historisk bild.", "en": "Illustration in the style of a black-and-white 16th-century woodcut, not a historical image.", "de": "Illustration im Stil eines schwarz-weißen Holzschnitts aus dem 16. Jahrhundert, kein historisches Bild.", "es": "Ilustración al estilo de un grabado en madera en blanco y negro del siglo XVI; no es una imagen histórica."},
     "credit": "AI-genererad med ChatGPT, 2026-10-29",
     "license": "CC BY 4.0",
     "prompt": "A richly detailed black-and-white woodcut-style scene shows a dense 16th-century crowd gathered outdoors before a raised platform, where a formally dressed man presents a document or addresses the attentive townspeople. Framed by trees and a distant river, the composition features a grand Gothic church rising on the right, all rendered in heavy linework, crosshatching, stippling, and a thick antique-print border on aged paper."
@@ -2613,30 +2253,14 @@
      42.374
     ]
    },
-   "place": {
-    "sv": "Cambridge, Massachusetts",
-    "en": "Cambridge, Massachusetts",
-    "de": "Cambridge, Massachusetts"
-   },
-   "title": {
-    "sv": "Harvard grundas",
-    "en": "Harvard is founded",
-    "de": "Harvard wird gegründet"
-   },
-   "summary": {
-    "sv": "Harvard, det äldsta universitetet i dagens USA, grundas 1636.",
-    "en": "Harvard, the oldest university in today’s USA, is founded in 1636.",
-    "de": "Harvard, die älteste Universität im heutigen Gebiet der USA, wird 1636 gegründet."
-   },
+   "place": {"sv": "Cambridge, Massachusetts", "en": "Cambridge, Massachusetts", "de": "Cambridge, Massachusetts", "es": "Cambridge, Massachusetts"},
+   "title": {"sv": "Harvard grundas", "en": "Harvard is founded", "de": "Harvard wird gegründet", "es": "Se funda Harvard"},
+   "summary": {"sv": "Harvard, det äldsta universitetet i dagens USA, grundas 1636.", "en": "Harvard, the oldest university in today’s USA, is founded in 1636.", "de": "Harvard, die älteste Universität im heutigen Gebiet der USA, wird 1636 gegründet.", "es": "Harvard, la universidad más antigua del actual Estados Unidos, se funda en 1636."},
    "image": {
     "file": "images/events/harvard.webp",
     "kind": "illustration",
     "style": "renassans",
-    "caption": {
-     "sv": "Illustration i stil med svartvitt historiskt kopparstick, inte en historisk bild.",
-     "en": "Illustration in the style of a black-and-white historical copper engraving, not a historical image.",
-     "de": "Illustration im Stil eines schwarz-weißen historischen Kupferstichs, kein historisches Bild."
-    },
+    "caption": {"sv": "Illustration i stil med svartvitt historiskt kopparstick, inte en historisk bild.", "en": "Illustration in the style of a black-and-white historical copper engraving, not a historical image.", "de": "Illustration im Stil eines schwarz-weißen historischen Kupferstichs, kein historisches Bild.", "es": "Ilustración al estilo de un grabado histórico en cobre en blanco y negro; no es una imagen histórica."},
     "credit": "AI-genererad med ChatGPT, 2026-10-29",
     "license": "CC BY 4.0",
     "prompt": "A panoramic, text-free black-and-white copperplate engraving depicts a tranquil early-colonial riverside settlement surrounded by dense wilderness, rendered with meticulous hatching, crosshatching, and a thin antique-print border. A wooded, rocky foreground frames a small rowboat with period-clad figures, while across the calm inlet sit a pitched-roof house, outbuildings, fencing, dock, workers, and scattered tools; distant islands, forested hills, a sailboat, reflective water, and expansive etched clouds complete the historic New England atmosphere."
@@ -2673,21 +2297,9 @@
     ]
    },
    "locationPrecision": "region",
-   "place": {
-    "sv": "Östra Nordamerika, Karibien och Atlanten (började vid Lexington och Concord i Massachusetts)",
-    "en": "Eastern North America, the Caribbean and the Atlantic (began at Lexington and Concord in Massachusetts)",
-    "de": "Östliches Nordamerika, Karibik und Atlantik (begann bei Lexington und Concord in Massachusetts)"
-   },
-   "title": {
-    "sv": "Amerikanska frihetskriget",
-    "en": "The American War of Independence",
-    "de": "Der Amerikanische Unabhängigkeitskrieg"
-   },
-   "summary": {
-    "sv": "Kriget 1775–1783 där tretton brittiska kolonier i Nordamerika, med stöd av Frankrike, Spanien och Nederländerna, vann sin självständighet från Storbritannien och blev USA. Det var också ett inbördeskrig mellan patrioter och lojalister, och ursprungsfolk och förslavade fanns på båda sidor.",
-    "en": "The war of 1775–1783 in which thirteen British colonies in North America, with the support of France, Spain and the Netherlands, won their independence from Britain and became the USA. It was also a civil war between patriots and loyalists, and indigenous peoples and enslaved people were on both sides.",
-    "de": "Der Krieg von 1775–1783, in dem dreizehn britische Kolonien in Nordamerika mit Unterstützung Frankreichs, Spaniens und der Niederlande ihre Unabhängigkeit von Großbritannien errangen und zu den USA wurden. Es war auch ein Bürgerkrieg zwischen Patrioten und Loyalisten, und indigene Völker und versklavte Menschen standen auf beiden Seiten."
-   },
+   "place": {"sv": "Östra Nordamerika, Karibien och Atlanten (började vid Lexington och Concord i Massachusetts)", "en": "Eastern North America, the Caribbean and the Atlantic (began at Lexington and Concord in Massachusetts)", "de": "Östliches Nordamerika, Karibik und Atlantik (begann bei Lexington und Concord in Massachusetts)", "es": "Este de Norteamérica, Caribe y Atlántico (comenzó en Lexington y Concord, Massachusetts)"},
+   "title": {"sv": "Amerikanska frihetskriget", "en": "The American War of Independence", "de": "Der Amerikanische Unabhängigkeitskrieg", "es": "La guerra de Independencia de Estados Unidos"},
+   "summary": {"sv": "Kriget 1775–1783 där tretton brittiska kolonier i Nordamerika, med stöd av Frankrike, Spanien och Nederländerna, vann sin självständighet från Storbritannien och blev USA. Det var också ett inbördeskrig mellan patrioter och lojalister, och ursprungsfolk och förslavade fanns på båda sidor.", "en": "The war of 1775–1783 in which thirteen British colonies in North America, with the support of France, Spain and the Netherlands, won their independence from Britain and became the USA. It was also a civil war between patriots and loyalists, and indigenous peoples and enslaved people were on both sides.", "de": "Der Krieg von 1775–1783, in dem dreizehn britische Kolonien in Nordamerika mit Unterstützung Frankreichs, Spaniens und der Niederlande ihre Unabhängigkeit von Großbritannien errangen und zu den USA wurden. Es war auch ein Bürgerkrieg zwischen Patrioten und Loyalisten, und indigene Völker und versklavte Menschen standen auf beiden Seiten.", "es": "La guerra de 1775–1783 en la que trece colonias británicas de Norteamérica, con el apoyo de Francia, España y los Países Bajos, lograron independizarse del Reino Unido y se convirtieron en Estados Unidos. También fue una guerra civil entre patriotas y lealistas, y había indígenas y personas esclavizadas en ambos bandos."},
    "story": {
     "intro": {
      "sv": "Sjuårskriget slutade 1763 med att Frankrike förlorade sina besittningar i Nordamerika, men Storbritannien hade fått stora skulder. Parlamentet ville att kolonierna skulle betala för sitt eget försvar och införde nya skatter och tullar, som Stämpelakten. Protesterna växte: Bostonmassakern 1770, Bostons tebjudning 1773 och de hårda lagar mot Massachusetts som följde 1774. Kolonierna svarade med en gemensam kongress och bojkott av brittiska varor. Den 19 april 1775 skulle brittiska soldater förstöra milisens vapenförråd i Concord, och kriget bröt ut. Den 4 juli 1776 förklarade kolonierna sig självständiga. Kriget delade också kolonisterna: uppskattningsvis en femtedel var lojalister som höll fast vid kronan.",
@@ -2773,21 +2385,9 @@
      42.449
     ]
    },
-   "place": {
-    "sv": "Lexington och Concord, Massachusetts",
-    "en": "Lexington and Concord, Massachusetts",
-    "de": "Lexington und Concord, Massachusetts"
-   },
-   "title": {
-    "sv": "Striderna vid Lexington och Concord",
-    "en": "The Battles of Lexington and Concord",
-    "de": "Die Gefechte bei Lexington und Concord"
-   },
-   "summary": {
-    "sv": "Den 19 april 1775 ska brittiska soldater förstöra milisens vapenförråd i Concord. Efter en kort skärmytsling i Lexington följer en dags strider medan soldaterna drar sig tillbaka till Boston, som milisen sedan belägrar. Det är krigets första strider.",
-    "en": "On 19 April 1775 British soldiers are to destroy the militia’s weapons store in Concord. After a brief skirmish at Lexington, a day of fighting follows as the soldiers retreat to Boston, which the militia then besieges. These are the first battles of the war.",
-    "de": "Am 19. April 1775 sollen britische Soldaten das Waffenlager der Miliz in Concord zerstören. Nach einem kurzen Scharmützel in Lexington folgt ein Tag voller Kämpfe, während sich die Soldaten nach Boston zurückziehen, das die Miliz anschließend belagert. Es sind die ersten Kämpfe des Krieges."
-   },
+   "place": {"sv": "Lexington och Concord, Massachusetts", "en": "Lexington and Concord, Massachusetts", "de": "Lexington und Concord, Massachusetts", "es": "Lexington y Concord, Massachusetts"},
+   "title": {"sv": "Striderna vid Lexington och Concord", "en": "The Battles of Lexington and Concord", "de": "Die Gefechte bei Lexington und Concord", "es": "Los combates de Lexington y Concord"},
+   "summary": {"sv": "Den 19 april 1775 ska brittiska soldater förstöra milisens vapenförråd i Concord. Efter en kort skärmytsling i Lexington följer en dags strider medan soldaterna drar sig tillbaka till Boston, som milisen sedan belägrar. Det är krigets första strider.", "en": "On 19 April 1775 British soldiers are to destroy the militia’s weapons store in Concord. After a brief skirmish at Lexington, a day of fighting follows as the soldiers retreat to Boston, which the militia then besieges. These are the first battles of the war.", "de": "Am 19. April 1775 sollen britische Soldaten das Waffenlager der Miliz in Concord zerstören. Nach einem kurzen Scharmützel in Lexington folgt ein Tag voller Kämpfe, während sich die Soldaten nach Boston zurückziehen, das die Miliz anschließend belagert. Es sind die ersten Kämpfe des Krieges.", "es": "El 19 de abril de 1775, los soldados británicos tienen la misión de destruir el arsenal de la milicia en Concord. Tras una breve escaramuza en Lexington, se libra una jornada de combates mientras los soldados se retiran a Boston, que la milicia asedia después. Son los primeros combates de la guerra."},
    "image": {
     "file": "images/events/lexington-och-concord.webp",
     "kind": "historisk",
@@ -2827,21 +2427,9 @@
      42.376
     ]
    },
-   "place": {
-    "sv": "Charlestown vid Boston, Massachusetts",
-    "en": "Charlestown by Boston, Massachusetts",
-    "de": "Charlestown bei Boston, Massachusetts"
-   },
-   "title": {
-    "sv": "Slaget vid Bunker Hill",
-    "en": "The Battle of Bunker Hill",
-    "de": "Die Schlacht bei Bunker Hill"
-   },
-   "summary": {
-    "sv": "Den 17 juni 1775 tar britterna Charlestownhalvön utanför det belägrade Boston. De vinner först i tredje anfallet och får över 1 000 man i förluster, långt fler än kolonisterna. Det mesta av striden stod på grannkullen Breed's Hill.",
-    "en": "On 17 June 1775 the British take the Charlestown peninsula outside the besieged Boston. They win only on the third assault and suffer over 1,000 casualties, far more than the colonists. Most of the fighting took place on the neighbouring hill, Breed’s Hill.",
-    "de": "Am 17. Juni 1775 nehmen die Briten die Halbinsel Charlestown vor dem belagerten Boston ein. Sie siegen erst beim dritten Angriff und erleiden über 1.000 Mann Verluste, weit mehr als die Kolonisten. Der größte Teil des Kampfes fand auf dem Nachbarhügel Breed's Hill statt."
-   },
+   "place": {"sv": "Charlestown vid Boston, Massachusetts", "en": "Charlestown by Boston, Massachusetts", "de": "Charlestown bei Boston, Massachusetts", "es": "Charlestown, junto a Boston, Massachusetts"},
+   "title": {"sv": "Slaget vid Bunker Hill", "en": "The Battle of Bunker Hill", "de": "Die Schlacht bei Bunker Hill", "es": "La batalla de Bunker Hill"},
+   "summary": {"sv": "Den 17 juni 1775 tar britterna Charlestownhalvön utanför det belägrade Boston. De vinner först i tredje anfallet och får över 1 000 man i förluster, långt fler än kolonisterna. Det mesta av striden stod på grannkullen Breed's Hill.", "en": "On 17 June 1775 the British take the Charlestown peninsula outside the besieged Boston. They win only on the third assault and suffer over 1,000 casualties, far more than the colonists. Most of the fighting took place on the neighbouring hill, Breed’s Hill.", "de": "Am 17. Juni 1775 nehmen die Briten die Halbinsel Charlestown vor dem belagerten Boston ein. Sie siegen erst beim dritten Angriff und erleiden über 1.000 Mann Verluste, weit mehr als die Kolonisten. Der größte Teil des Kampfes fand auf dem Nachbarhügel Breed's Hill statt.", "es": "El 17 de junio de 1775, los británicos toman la península de Charlestown, a las afueras de la sitiada Boston. Solo vencen en el tercer ataque y sufren más de 1000 bajas, muchas más que los colonos. La mayor parte de los combates se libraron en la colina vecina, Breed's Hill."},
    "image": {
     "file": "images/events/slaget-vid-bunker-hill.webp",
     "kind": "historisk",
