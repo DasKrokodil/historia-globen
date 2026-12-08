@@ -2,6 +2,8 @@
 
 **Datum:** 2026-12-08 (DasKrokodil sa ja till rekommendationen 2026-11-30: en liten omgång först, licens per fil, bara det som finns)
 
+**Bekräftat av DasKrokodil 2026-12-08 (i chatten, ja på båda frågorna):** (1) CC BY-SA 2.5 godkänns för landskapsvapnen, som för Skåne; (2) märkningen `insignia-Sweden` bedöms som för Skåne (information om platsen, inget kommersiellt syfte), och avsnittet Osäkerhet nedan gäller som underlag.
+
 ## Beslut
 1. Första omgången är de svenska landskapen. Finland, Danmark och Norge har inga landskaps- eller regionkort i dag (bara landskortet), så inget saknas där; egna platskort för dem är ett eget issue.
 2. Vapnen läggs som `emblems` (`kind: arms`) på landskapets kort, på samma sätt som Skåne ([beslut 2026-11-14](2026-11-14-emblem-skane-sverige-danmark-1619.md)): filen i `img/flags/<id>-arms.svg`, filsidan som källa i `data/sources.json` (`commons-landskapsvapen-<id>`), kredit och licens i "Om kartan och källor", rad i `THIRD-PARTY-NOTICES.md`.
