@@ -1440,43 +1440,50 @@
     "intro": {
      "sv": "Trippelalliansen, som spanjorerna kallade Aztekriket, var ett förbund mellan Tenochtitlan, Texcoco och Tlacopan från 1428. Mexica i Tenochtitlan styrde centrala Mexiko genom lokala härskare som betalade tribut, och makten vilade på att ingen vågade utmana deras krigsmakt. Grannar som Tlaxcala hade krigat mot dem i nästan ett sekel. I februari 1519 seglade Hernán Cortés från Kuba, fast guvernören Diego Velázquez hade dragit tillbaka hans uppdrag. Han slöt förbund med städer som ville bli fria från Tenochtitlan, först totonakerna i Cempoala och sedan Tlaxcala.",
      "en": "The Triple Alliance, which the Spaniards called the Aztec Empire, was a league between Tenochtitlan, Texcoco and Tlacopan from 1428. The Mexica of Tenochtitlan ruled central Mexico through local rulers who paid tribute, and their power rested on no one daring to challenge their military might. Neighbours such as Tlaxcala had been at war with them for almost a century. In February 1519 Hernán Cortés sailed from Cuba, even though the governor Diego Velázquez had withdrawn his commission. He made alliances with cities that wanted to be free of Tenochtitlan, first the Totonacs in Cempoala and then Tlaxcala.",
-     "de": "Der Dreibund (Triple Alliance), den die Spanier das Aztekenreich nannten, war seit 1428 ein Bund zwischen Tenochtitlan, Texcoco und Tlacopan. Die Mexica von Tenochtitlan beherrschten Zentralmexiko durch lokale Herrscher, die Tribut zahlten, und ihre Macht beruhte darauf, dass niemand wagte, ihre Kriegsmacht herauszufordern. Nachbarn wie Tlaxcala hatten fast ein Jahrhundert lang gegen sie gekämpft. Im Februar 1519 segelte Hernán Cortés von Kuba ab, obwohl der Gouverneur Diego Velázquez seinen Auftrag zurückgezogen hatte. Er schloss Bündnisse mit Städten, die sich von Tenochtitlan befreien wollten, zuerst mit den Totonaken in Cempoala und dann mit Tlaxcala."
+     "de": "Der Dreibund (Triple Alliance), den die Spanier das Aztekenreich nannten, war seit 1428 ein Bund zwischen Tenochtitlan, Texcoco und Tlacopan. Die Mexica von Tenochtitlan beherrschten Zentralmexiko durch lokale Herrscher, die Tribut zahlten, und ihre Macht beruhte darauf, dass niemand wagte, ihre Kriegsmacht herauszufordern. Nachbarn wie Tlaxcala hatten fast ein Jahrhundert lang gegen sie gekämpft. Im Februar 1519 segelte Hernán Cortés von Kuba ab, obwohl der Gouverneur Diego Velázquez seinen Auftrag zurückgezogen hatte. Er schloss Bündnisse mit Städten, die sich von Tenochtitlan befreien wollten, zuerst mit den Totonaken in Cempoala und dann mit Tlaxcala.",
+     "es": "La Triple Alianza, a la que los españoles llamaron Imperio azteca, era una liga entre Tenochtitlan, Texcoco y Tlacopan desde 1428. Los mexicas de Tenochtitlan gobernaban el centro de México a través de gobernantes locales que pagaban tributo, y su poder se basaba en que nadie se atrevía a desafiar su fuerza militar. Vecinos como Tlaxcala llevaban casi un siglo en guerra con ellos. En febrero de 1519, Hernán Cortés zarpó de Cuba, aunque el gobernador Diego Velázquez le había retirado el encargo. Se alió con ciudades que querían liberarse de Tenochtitlan, primero los totonacas de Cempoala y después Tlaxcala."
     },
     "parties": [
      {
       "name": {
        "sv": "Spanjorerna och deras förbundna",
        "en": "The Spaniards and their allies",
-       "de": "Die Spanier und ihre Verbündeten"
+       "de": "Die Spanier und ihre Verbündeten",
+       "es": "Los españoles y sus aliados"
       },
       "members": {
        "sv": "Spanska conquistadorer under Hernán Cortés, 2 500–3 000 fotsoldater över hela kriget. De flesta krigarna kom från ursprungsfolk: Tlaxcala (80 000–200 000 enligt uppskattningarna), totonakerna i Cempoala, Huejotzingo, delar av Texcoco under Ixtlilxochitl II och mot slutet städer runt Texcocosjön.",
        "en": "Spanish conquistadors under Hernán Cortés, 2,500–3,000 foot soldiers over the whole war. Most of the warriors came from indigenous peoples: Tlaxcala (80,000–200,000 according to estimates), the Totonacs of Cempoala, Huejotzingo, parts of Texcoco under Ixtlilxochitl II and, towards the end, cities around Lake Texcoco.",
-       "de": "Spanische Konquistadoren unter Hernán Cortés, 2.500–3.000 Infanteristen während des gesamten Krieges. Die meisten Krieger stammten aus indigenen Völkern: Tlaxcala (schätzungsweise 80.000–200.000), die Totonaken in Cempoala, Huejotzingo, Teile von Texcoco unter Ixtlilxochitl II. und gegen Ende Städte rund um den Texcoco-See."
+       "de": "Spanische Konquistadoren unter Hernán Cortés, 2.500–3.000 Infanteristen während des gesamten Krieges. Die meisten Krieger stammten aus indigenen Völkern: Tlaxcala (schätzungsweise 80.000–200.000), die Totonaken in Cempoala, Huejotzingo, Teile von Texcoco unter Ixtlilxochitl II. und gegen Ende Städte rund um den Texcoco-See.",
+       "es": "Conquistadores españoles al mando de Hernán Cortés, 2500–3000 soldados de a pie en toda la guerra. La mayoría de los guerreros procedían de pueblos indígenas: Tlaxcala (80 000–200 000 según las estimaciones), los totonacas de Cempoala, Huejotzingo, parte de Texcoco bajo Ixtlilxóchitl II y, hacia el final, ciudades en torno al lago de Texcoco."
       }
      },
      {
       "name": {
        "sv": "Trippelalliansen (mexica)",
        "en": "The Triple Alliance (Mexica)",
-       "de": "Dreifachallianz (Mexika)"
+       "de": "Dreifachallianz (Mexika)",
+       "es": "La Triple Alianza (mexicas)"
       },
       "members": {
        "sv": "Tenochtitlan med Tlatelolco, Tlacopan och en del av Texcoco, ledda av huey tlatoani Moctezuma II, efter hans död Cuitláhuac och sist Cuauhtémoc.",
        "en": "Tenochtitlan with Tlatelolco, Tlacopan and part of Texcoco, led by the huey tlatoani Moctezuma II, after his death Cuitláhuac and finally Cuauhtémoc.",
-       "de": "Tenochtitlan mit Tlatelolco, Tlacopan und einem Teil von Texcoco, angeführt von Huey Tlatoani Moctezuma II., nach dessen Tod von Cuitláhuac und zuletzt von Cuauhtémoc."
+       "de": "Tenochtitlan mit Tlatelolco, Tlacopan und einem Teil von Texcoco, angeführt von Huey Tlatoani Moctezuma II., nach dessen Tod von Cuitláhuac und zuletzt von Cuauhtémoc.",
+       "es": "Tenochtitlan con Tlatelolco, Tlacopan y parte de Texcoco, dirigidos por el huey tlatoani Moctezuma II, tras su muerte por Cuitláhuac y por último por Cuauhtémoc."
       }
      }
     ],
     "outcome": {
      "sv": "Tenochtitlan föll den 13 augusti 1521 och Cuauhtémoc togs till fånga. Spanien gjorde området till Nya Spanien, och Mexico City byggdes på Tenochtitlans ruiner. Cuauhtémoc och de andra två alliansstädernas härskare avrättades 1525. Ursprungsfolken, också de som hade stridit på spanjorernas sida, hamnade under spanskt styre, och epidemierna fortsatte under hela 1500-talet.",
      "en": "Tenochtitlan fell on 13 August 1521 and Cuauhtémoc was taken prisoner. Spain made the area New Spain, and Mexico City was built on the ruins of Tenochtitlan. Cuauhtémoc and the rulers of the other two alliance cities were executed in 1525. The indigenous peoples, including those who had fought on the Spanish side, came under Spanish rule, and the epidemics continued throughout the 16th century.",
-     "de": "Tenochtitlan fiel am 13. August 1521, und Cuauhtémoc wurde gefangen genommen. Spanien machte das Gebiet zum Vizekönigreich Neuspanien, und Mexiko-Stadt wurde auf den Ruinen von Tenochtitlan erbaut. Cuauhtémoc und die Herrscher der beiden anderen Allianzstädte wurden 1525 hingerichtet. Die indigenen Völker, auch diejenigen, die auf der Seite der Spanier gekämpft hatten, gerieten unter spanische Herrschaft, und die Epidemien hielten während des gesamten 16. Jahrhunderts an."
+     "de": "Tenochtitlan fiel am 13. August 1521, und Cuauhtémoc wurde gefangen genommen. Spanien machte das Gebiet zum Vizekönigreich Neuspanien, und Mexiko-Stadt wurde auf den Ruinen von Tenochtitlan erbaut. Cuauhtémoc und die Herrscher der beiden anderen Allianzstädte wurden 1525 hingerichtet. Die indigenen Völker, auch diejenigen, die auf der Seite der Spanier gekämpft hatten, gerieten unter spanische Herrschaft, und die Epidemien hielten während des gesamten 16. Jahrhunderts an.",
+     "es": "Tenochtitlan cayó el 13 de agosto de 1521 y Cuauhtémoc fue hecho prisionero. España convirtió la zona en Nueva España, y la Ciudad de México se construyó sobre las ruinas de Tenochtitlan. Cuauhtémoc y los gobernantes de las otras dos ciudades de la alianza fueron ejecutados en 1525. Los pueblos indígenas, también los que habían luchado del lado español, quedaron bajo dominio español, y las epidemias continuaron durante todo el siglo XVI."
     },
     "casualties": {
      "sv": "Uppskattningar: cirka 200 000 aztekiska dödsoffer inklusive civila (Clodfelter, citerad av Wikipedia) och 100 000–240 000 döda krigare och civila i hela fälttåget enligt andra källor. Omkring 1 800 spanjorer dog (Hugh Thomas). Tlaxcalas och de andra förbundnas förluster är okända men räknas i tiotusental. Smittkoppsepidemin 1519–1520 dödade 5–8 miljoner människor enligt Acuna-Soto m.fl. (2002).",
      "en": "Estimates: about 200,000 Aztec dead including civilians (Clodfelter, cited by Wikipedia) and 100,000–240,000 dead warriors and civilians in the whole campaign according to other sources. About 1,800 Spaniards died (Hugh Thomas). The losses of Tlaxcala and the other allies are unknown but are counted in the tens of thousands. The smallpox epidemic of 1519–1520 killed 5–8 million people according to Acuna-Soto et al. (2002).",
-     "de": "Schätzungen: Etwa 200.000 aztekische Todesopfer, darunter Zivilisten (Clodfelter, zitiert von Wikipedia), und 100.000–240.000 getötete Krieger und Zivilisten während des gesamten Feldzugs laut anderen Quellen. Etwa 1.800 Spanier starben (Hugh Thomas). Die Verluste der Tlaxcalteken und der anderen Verbündeten sind unbekannt, werden aber auf Zehntausende geschätzt. Die Pockenepidemie von 1519–1520 forderte laut Acuna-Soto et al. (2002) 5–8 Millionen Todesopfer."
+     "de": "Schätzungen: Etwa 200.000 aztekische Todesopfer, darunter Zivilisten (Clodfelter, zitiert von Wikipedia), und 100.000–240.000 getötete Krieger und Zivilisten während des gesamten Feldzugs laut anderen Quellen. Etwa 1.800 Spanier starben (Hugh Thomas). Die Verluste der Tlaxcalteken und der anderen Verbündeten sind unbekannt, werden aber auf Zehntausende geschätzt. Die Pockenepidemie von 1519–1520 forderte laut Acuna-Soto et al. (2002) 5–8 Millionen Todesopfer.",
+     "es": "Estimaciones: unos 200 000 muertos aztecas, civiles incluidos (Clodfelter, citado por Wikipedia), y 100 000–240 000 guerreros y civiles muertos en toda la campaña según otras fuentes. Murieron unos 1800 españoles (Hugh Thomas). Las pérdidas de Tlaxcala y los demás aliados se desconocen, pero se cuentan por decenas de miles. La epidemia de viruela de 1519–1520 mató a 5–8 millones de personas según Acuna-Soto et al. (2002)."
     },
     "sources": [
      "wp-conquest-aztec",
@@ -1895,43 +1902,50 @@
     "intro": {
      "sv": "Tawantinsuyu, \"de fyra delarnas rike\", var det i särklass största av de stora rikena i Amerika före Columbus och sträckte sig från dagens södra Colombia till Chile, med 12–16 miljoner invånare enligt forskarnas uppskattningar. Omkring 1527–1528 dog inkan Huayna Capac, troligen av smittkoppor som hade spridits från spanjorerna innan de själva kom dit. Hans söner Huáscar i Cusco och Atahualpa i Quito stred om tronen i ett inbördeskrig 1529–1532, som Atahualpa vann. Samtidigt kom Francisco Pizarro, som hade fått spanska kronans tillstånd att erövra landet, till Tumbes 1532 med 168 soldater. Folk som inkafolket hade underkuvat, som huanca, cañari, chanka och chachapoya, slöt sig till spanjorerna.",
      "en": "Tawantinsuyu, “the realm of the four parts”, was by far the largest of the great empires of the Americas before Columbus and stretched from today’s southern Colombia to Chile, with 12–16 million inhabitants according to scholars’ estimates. Around 1527–1528 the Inca Huayna Capac died, probably of smallpox that had spread from the Spaniards before they themselves arrived there. His sons Huáscar in Cusco and Atahualpa in Quito fought over the throne in a civil war in 1529–1532, which Atahualpa won. Meanwhile Francisco Pizarro, who had received permission from the Spanish crown to conquer the country, came to Tumbes in 1532 with 168 soldiers. Peoples whom the Inca had subjugated, such as the Huanca, Cañari, Chanka and Chachapoya, joined the Spaniards.",
-     "de": "Tawantinsuyu, „das Reich der vier Teile“, war das mit Abstand größte der großen Reiche Amerikas vor Kolumbus und reichte vom heutigen Süden Kolumbiens bis nach Chile, mit 12–16 Millionen Einwohnern nach Schätzungen der Forschung. Um 1527–1528 starb der Inka Huayna Capac, vermutlich an Pocken, die sich von den Spaniern aus verbreitet hatten, noch bevor diese selbst dort ankamen. Seine Söhne Huáscar in Cusco und Atahualpa in Quito kämpften 1529–1532 in einem Bürgerkrieg um den Thron, den Atahualpa gewann. Gleichzeitig kam Francisco Pizarro, der von der spanischen Krone die Erlaubnis zur Eroberung des Landes erhalten hatte, 1532 mit 168 Soldaten nach Tumbes. Völker, die die Inka unterworfen hatten, wie die Huanca, Cañari, Chanka und Chachapoya, schlossen sich den Spaniern an."
+     "de": "Tawantinsuyu, „das Reich der vier Teile“, war das mit Abstand größte der großen Reiche Amerikas vor Kolumbus und reichte vom heutigen Süden Kolumbiens bis nach Chile, mit 12–16 Millionen Einwohnern nach Schätzungen der Forschung. Um 1527–1528 starb der Inka Huayna Capac, vermutlich an Pocken, die sich von den Spaniern aus verbreitet hatten, noch bevor diese selbst dort ankamen. Seine Söhne Huáscar in Cusco und Atahualpa in Quito kämpften 1529–1532 in einem Bürgerkrieg um den Thron, den Atahualpa gewann. Gleichzeitig kam Francisco Pizarro, der von der spanischen Krone die Erlaubnis zur Eroberung des Landes erhalten hatte, 1532 mit 168 Soldaten nach Tumbes. Völker, die die Inka unterworfen hatten, wie die Huanca, Cañari, Chanka und Chachapoya, schlossen sich den Spaniern an.",
+     "es": "El Tahuantinsuyo, «el reino de las cuatro partes», era con diferencia el mayor de los grandes imperios de América antes de Colón y se extendía desde el sur de la actual Colombia hasta Chile, con 12–16 millones de habitantes según las estimaciones de los investigadores. Hacia 1527–1528 murió el inca Huayna Cápac, probablemente de viruela, que se había propagado desde los españoles antes de que ellos mismos llegaran. Sus hijos Huáscar, en Cusco, y Atahualpa, en Quito, se disputaron el trono en una guerra civil en 1529–1532, que ganó Atahualpa. Al mismo tiempo, Francisco Pizarro, que había recibido de la Corona española permiso para conquistar el país, llegó a Tumbes en 1532 con 168 soldados. Pueblos que los incas habían sometido, como los huancas, cañaris, chancas y chachapoyas, se unieron a los españoles."
     },
     "parties": [
      {
       "name": {
        "sv": "Spanjorerna och deras förbundna",
        "en": "The Spaniards and their allies",
-       "de": "Die Spanier und ihre Verbündeten"
+       "de": "Die Spanier und ihre Verbündeten",
+       "es": "Los españoles y sus aliados"
       },
       "members": {
        "sv": "Spanska conquistadorer under Francisco Pizarro och hans bröder, Diego de Almagro och senare vicekungen Francisco de Toledo. Krigare från huanca, cañari, chanka, chachapoya och andra folk, och inkas som hade stött Huáscar.",
        "en": "Spanish conquistadors under Francisco Pizarro and his brothers, Diego de Almagro and later the viceroy Francisco de Toledo. Warriors from the Huanca, Cañari, Chanka, Chachapoya and other peoples, and Incas who had supported Huáscar.",
-       "de": "Spanische Konquistadoren unter Francisco Pizarro und seinen Brüdern, Diego de Almagro und später dem Vizekönig Francisco de Toledo. Krieger der Huanca, Cañari, Chanka, Chachapoya und anderer Völker sowie Inkas, die Huáscar unterstützt hatten."
+       "de": "Spanische Konquistadoren unter Francisco Pizarro und seinen Brüdern, Diego de Almagro und später dem Vizekönig Francisco de Toledo. Krieger der Huanca, Cañari, Chanka, Chachapoya und anderer Völker sowie Inkas, die Huáscar unterstützt hatten.",
+       "es": "Conquistadores españoles al mando de Francisco Pizarro y sus hermanos, Diego de Almagro y más tarde el virrey Francisco de Toledo. Guerreros huancas, cañaris, chancas, chachapoyas y de otros pueblos, e incas que habían apoyado a Huáscar."
       }
      },
      {
       "name": {
        "sv": "Inkafolket",
        "en": "The Inca",
-       "de": "Die Inka"
+       "de": "Die Inka",
+       "es": "Los incas"
       },
       "members": {
        "sv": "Tawantinsuyu under Atahualpa och hans generaler Quizquiz, Chalcuchimac och Rumiñawi (1532–1535). Från 1536 Manco Inca och hans efterföljare Sayri Túpac, Titu Cusi och Túpac Amaru i den nya inkastaten i Vilcabamba (1537–1572).",
        "en": "Tawantinsuyu under Atahualpa and his generals Quizquiz, Chalcuchimac and Rumiñawi (1532–1535). From 1536 Manco Inca and his successors Sayri Túpac, Titu Cusi and Túpac Amaru in the new Inca state in Vilcabamba (1537–1572).",
-       "de": "Tawantinsuyu unter Atahualpa und seinen Generälen Quizquiz, Chalcuchimac und Rumiñawi (1532–1535). Ab 1536 Manco Inca und seine Nachfolger Sayri Túpac, Titu Cusi und Túpac Amaru im neuen Inkastaat von Vilcabamba (1537–1572)."
+       "de": "Tawantinsuyu unter Atahualpa und seinen Generälen Quizquiz, Chalcuchimac und Rumiñawi (1532–1535). Ab 1536 Manco Inca und seine Nachfolger Sayri Túpac, Titu Cusi und Túpac Amaru im neuen Inkastaat von Vilcabamba (1537–1572).",
+       "es": "El Tahuantinsuyo bajo Atahualpa y sus generales Quizquiz, Chalcuchímac y Rumiñahui (1532–1535). Desde 1536, Manco Inca y sus sucesores Sayri Túpac, Titu Cusi y Túpac Amaru en el nuevo estado inca de Vilcabamba (1537–1572)."
       }
      }
     ],
     "outcome": {
      "sv": "Spanien vann. Vilcabamba intogs i juni 1572 och Túpac Amaru avrättades i Cusco i september samma år. Området blev vicekungadömet Peru, och vicekungen Toledo flyttade ursprungsbefolkningen till byar efter spansk förebild och använde inkarikets arbetsplikt, mita, för tvångsarbete i silvergruvorna i Potosí.",
      "en": "Spain won. Vilcabamba was taken in June 1572 and Túpac Amaru was executed in Cusco in September of the same year. The area became the Viceroyalty of Peru, and the viceroy Toledo moved the indigenous population to villages on the Spanish model and used the Inca empire’s labour obligation, the mita, for forced labour in the silver mines of Potosí.",
-     "de": "Spanien gewann. Vilcabamba wurde im Juni 1572 eingenommen, und Túpac Amaru wurde im September desselben Jahres in Cusco hingerichtet. Das Gebiet wurde zum Vizekönigreich Peru, und der Vizekönig Toledo siedelte die indigene Bevölkerung nach spanischem Vorbild in Dörfern an und nutzte die Arbeitspflicht des Inka-Reiches, die Mita, für Zwangsarbeit in den Silberminen von Potosí."
+     "de": "Spanien gewann. Vilcabamba wurde im Juni 1572 eingenommen, und Túpac Amaru wurde im September desselben Jahres in Cusco hingerichtet. Das Gebiet wurde zum Vizekönigreich Peru, und der Vizekönig Toledo siedelte die indigene Bevölkerung nach spanischem Vorbild in Dörfern an und nutzte die Arbeitspflicht des Inka-Reiches, die Mita, für Zwangsarbeit in den Silberminen von Potosí.",
+     "es": "Ganó España. Vilcabamba fue tomada en junio de 1572 y Túpac Amaru fue ejecutado en Cusco en septiembre del mismo año. La zona se convirtió en el Virreinato del Perú, y el virrey Toledo trasladó a la población indígena a pueblos según el modelo español y utilizó la obligación de trabajo del Imperio inca, la mita, para el trabajo forzoso en las minas de plata de Potosí."
     },
     "casualties": {
      "sv": "Ingen säker siffra för kriget. I Cajamarca 1532 dödades 2 000–3 000 människor ur Atahualpas följe. Befolkningen i det tidigare Inkariket minskade från uppskattningsvis 10–15 miljoner år 1520 till under 3 miljoner år 1570 (Newson 1985), främst genom epidemier men också genom krig, tvångsarbete och förslavning. Siffrorna är uppskattningar.",
      "en": "No reliable figure for the war. At Cajamarca in 1532, 2,000–3,000 people from Atahualpa’s retinue were killed. The population of the former Inca Empire fell from an estimated 10–15 million in 1520 to under 3 million in 1570 (Newson 1985), mainly through epidemics but also through war, forced labour and enslavement. The figures are estimates.",
-     "de": "Keine sichere Zahl für den Krieg. In Cajamarca wurden 1532 2.000–3.000 Menschen aus Atahualpas Gefolge getötet. Die Bevölkerung des ehemaligen Inkareichs ging von schätzungsweise 10–15 Millionen im Jahr 1520 auf unter 3 Millionen im Jahr 1570 zurück (Newson 1985), vor allem durch Epidemien, aber auch durch Kriege, Zwangsarbeit und Versklavung. Die Zahlen sind Schätzungen."
+     "de": "Keine sichere Zahl für den Krieg. In Cajamarca wurden 1532 2.000–3.000 Menschen aus Atahualpas Gefolge getötet. Die Bevölkerung des ehemaligen Inkareichs ging von schätzungsweise 10–15 Millionen im Jahr 1520 auf unter 3 Millionen im Jahr 1570 zurück (Newson 1985), vor allem durch Epidemien, aber auch durch Kriege, Zwangsarbeit und Versklavung. Die Zahlen sind Schätzungen.",
+     "es": "No hay una cifra segura para la guerra. En Cajamarca, en 1532, murieron 2000–3000 personas del séquito de Atahualpa. La población del antiguo Imperio inca disminuyó de unos 10–15 millones en 1520 a menos de 3 millones en 1570 (Newson 1985), sobre todo por las epidemias, pero también por la guerra, el trabajo forzoso y la esclavización. Las cifras son estimaciones."
     },
     "sources": [
      "wp-conquest-inca",
@@ -2304,43 +2318,50 @@
     "intro": {
      "sv": "Sjuårskriget slutade 1763 med att Frankrike förlorade sina besittningar i Nordamerika, men Storbritannien hade fått stora skulder. Parlamentet ville att kolonierna skulle betala för sitt eget försvar och införde nya skatter och tullar, som Stämpelakten. Protesterna växte: Bostonmassakern 1770, Bostons tebjudning 1773 och de hårda lagar mot Massachusetts som följde 1774. Kolonierna svarade med en gemensam kongress och bojkott av brittiska varor. Den 19 april 1775 skulle brittiska soldater förstöra milisens vapenförråd i Concord, och kriget bröt ut. Den 4 juli 1776 förklarade kolonierna sig självständiga. Kriget delade också kolonisterna: uppskattningsvis en femtedel var lojalister som höll fast vid kronan.",
      "en": "The Seven Years’ War ended in 1763 with France losing its possessions in North America, but Britain had incurred large debts. Parliament wanted the colonies to pay for their own defence and introduced new taxes and duties, such as the Stamp Act. Protests grew: the Boston Massacre in 1770, the Boston Tea Party in 1773 and the harsh laws against Massachusetts that followed in 1774. The colonies responded with a joint congress and a boycott of British goods. On 19 April 1775 British soldiers were to destroy the militia’s weapons store in Concord, and the war broke out. On 4 July 1776 the colonies declared themselves independent. The war also divided the colonists: an estimated one fifth were loyalists who held fast to the Crown.",
-     "de": "Der Siebenjährige Krieg endete 1763 damit, dass Frankreich seine Besitzungen in Nordamerika verlor, doch Großbritannien hatte hohe Schulden angehäuft. Das Parlament wollte, dass die Kolonien ihre eigene Verteidigung bezahlten, und führte neue Steuern und Zölle ein, etwa den Stamp Act. Die Proteste wuchsen: das Massaker von Boston 1770, die Boston Tea Party 1773 und die harten Gesetze gegen Massachusetts, die 1774 folgten. Die Kolonien antworteten mit einem gemeinsamen Kongress und einem Boykott britischer Waren. Am 19. April 1775 sollten britische Soldaten das Waffenlager der Miliz in Concord zerstören, und der Krieg brach aus. Am 4. Juli 1776 erklärten sich die Kolonien für unabhängig. Der Krieg spaltete auch die Kolonisten: Schätzungsweise ein Fünftel waren Loyalisten, die an der Krone festhielten."
+     "de": "Der Siebenjährige Krieg endete 1763 damit, dass Frankreich seine Besitzungen in Nordamerika verlor, doch Großbritannien hatte hohe Schulden angehäuft. Das Parlament wollte, dass die Kolonien ihre eigene Verteidigung bezahlten, und führte neue Steuern und Zölle ein, etwa den Stamp Act. Die Proteste wuchsen: das Massaker von Boston 1770, die Boston Tea Party 1773 und die harten Gesetze gegen Massachusetts, die 1774 folgten. Die Kolonien antworteten mit einem gemeinsamen Kongress und einem Boykott britischer Waren. Am 19. April 1775 sollten britische Soldaten das Waffenlager der Miliz in Concord zerstören, und der Krieg brach aus. Am 4. Juli 1776 erklärten sich die Kolonien für unabhängig. Der Krieg spaltete auch die Kolonisten: Schätzungsweise ein Fünftel waren Loyalisten, die an der Krone festhielten.",
+     "es": "La guerra de los Siete Años terminó en 1763 con la pérdida de las posesiones francesas en Norteamérica, pero Gran Bretaña había contraído grandes deudas. El Parlamento quería que las colonias pagaran su propia defensa e introdujo nuevos impuestos y aranceles, como la Ley del Timbre. Las protestas crecieron: la masacre de Boston en 1770, el motín del té de Boston en 1773 y las duras leyes contra Massachusetts que siguieron en 1774. Las colonias respondieron con un congreso común y un boicot a los productos británicos. El 19 de abril de 1775, soldados británicos debían destruir el depósito de armas de la milicia en Concord, y estalló la guerra. El 4 de julio de 1776 las colonias se declararon independientes. La guerra también dividió a los colonos: se calcula que una quinta parte eran leales que se mantuvieron fieles a la Corona."
     },
     "parties": [
      {
       "name": {
        "sv": "Patrioterna och deras förbundna",
        "en": "The Patriots and their allies",
-       "de": "Die Patrioten und ihre Verbündeten"
+       "de": "Die Patrioten und ihre Verbündeten",
+       "es": "Los patriotas y sus aliados"
       },
       "members": {
        "sv": "De tretton kolonierna, från 1776 USA, med kontinentalarmén under George Washington och delstaternas milis. Frankrike från 1778, Spanien från 1779 (i förbund med Frankrike men inte formellt med USA) och Nederländerna, som Storbritannien förklarade krig mot i december 1780. Bland ursprungsfolken stod många oneida och tuscarora på patrioternas sida. Omkring 5 000 afroamerikaner tjänade i kontinentalarmén och flottan, och omkring 4 000 till i milis och på andra sätt.",
        "en": "The thirteen colonies, from 1776 the USA, with the Continental Army under George Washington and the states’ militias. France from 1778, Spain from 1779 (allied with France but not formally with the USA) and the Netherlands, against which Britain declared war in December 1780. Among the indigenous peoples, many Oneida and Tuscarora stood on the patriots’ side. About 5,000 African Americans served in the Continental Army and the navy, and about 4,000 more in the militia and in other ways.",
-       "de": "Die dreizehn Kolonien, ab 1776 die USA, mit der Kontinentalarmee unter George Washington und den Milizen der Bundesstaaten. Frankreich ab 1778, Spanien ab 1779 (mit Frankreich verbündet, aber nicht formell mit den USA) und die Niederlande, denen Großbritannien im Dezember 1780 den Krieg erklärte. Unter den indigenen Völkern standen viele Oneida und Tuscarora auf der Seite der Patrioten. Etwa 5.000 Afroamerikaner dienten in der Kontinentalarmee und der Marine, und etwa 4.000 weitere in der Miliz und auf andere Weise."
+       "de": "Die dreizehn Kolonien, ab 1776 die USA, mit der Kontinentalarmee unter George Washington und den Milizen der Bundesstaaten. Frankreich ab 1778, Spanien ab 1779 (mit Frankreich verbündet, aber nicht formell mit den USA) und die Niederlande, denen Großbritannien im Dezember 1780 den Krieg erklärte. Unter den indigenen Völkern standen viele Oneida und Tuscarora auf der Seite der Patrioten. Etwa 5.000 Afroamerikaner dienten in der Kontinentalarmee und der Marine, und etwa 4.000 weitere in der Miliz und auf andere Weise.",
+       "es": "Las trece colonias, desde 1776 Estados Unidos, con el Ejército Continental al mando de George Washington y las milicias de los estados. Francia desde 1778, España desde 1779 (aliada de Francia, pero no formalmente de Estados Unidos) y los Países Bajos, a los que Gran Bretaña declaró la guerra en diciembre de 1780. Entre los pueblos indígenas, muchos oneidas y tuscaroras se pusieron del lado de los patriotas. Unos 5000 afroamericanos sirvieron en el Ejército Continental y en la Armada, y unos 4000 más en la milicia y de otras formas."
       }
      },
      {
       "name": {
        "sv": "Storbritannien och dess förbundna",
        "en": "Britain and its allies",
-       "de": "Großbritannien und seine Verbündeten"
+       "de": "Großbritannien und seine Verbündeten",
+       "es": "Gran Bretaña y sus aliados"
       },
       "members": {
        "sv": "Storbritannien, omkring 25 000 lojalister som stred för kronan, omkring 30 000 inhyrda soldater från tyska stater som Hessen-Kassel, Hessen-Hanau och Braunschweig, och omkring 13 000 krigare från ursprungsfolk, bland andra seneca, cayuga, onondaga, en del av mohawk, cherokee och muskogee. Britterna lovade frihet åt förslavade hos patrioter som gick över till dem (1775 och 1779). Uppskattningarna av hur många som tjänade britterna varierar från 25 000 till 50 000.",
        "en": "Britain, about 25,000 loyalists who fought for the Crown, about 30,000 hired soldiers from German states such as Hesse-Kassel, Hesse-Hanau and Brunswick, and about 13,000 warriors from indigenous peoples, among others the Seneca, Cayuga, Onondaga, part of the Mohawk, Cherokee and Muscogee. The British promised freedom to the enslaved people of patriots who went over to them (1775 and 1779). Estimates of how many served the British vary from 25,000 to 50,000.",
-       "de": "Großbritannien, etwa 25.000 Loyalisten, die für die Krone kämpften, etwa 30.000 gemietete Soldaten aus deutschen Staaten wie Hessen-Kassel, Hessen-Hanau und Braunschweig, und etwa 13.000 Krieger indigener Völker, darunter Seneca, Cayuga, Onondaga, ein Teil der Mohawk, Cherokee und Muskogee. Die Briten versprachen den Versklavten von Patrioten, die zu ihnen übergingen, die Freiheit (1775 und 1779). Die Schätzungen, wie viele den Briten dienten, schwanken zwischen 25.000 und 50.000."
+       "de": "Großbritannien, etwa 25.000 Loyalisten, die für die Krone kämpften, etwa 30.000 gemietete Soldaten aus deutschen Staaten wie Hessen-Kassel, Hessen-Hanau und Braunschweig, und etwa 13.000 Krieger indigener Völker, darunter Seneca, Cayuga, Onondaga, ein Teil der Mohawk, Cherokee und Muskogee. Die Briten versprachen den Versklavten von Patrioten, die zu ihnen übergingen, die Freiheit (1775 und 1779). Die Schätzungen, wie viele den Briten dienten, schwanken zwischen 25.000 und 50.000.",
+       "es": "Gran Bretaña, unos 25 000 leales que lucharon por la Corona, unos 30 000 soldados contratados de estados alemanes como Hesse-Kassel, Hesse-Hanau y Brunswick, y unos 13 000 guerreros de pueblos indígenas, entre ellos los senecas, cayugas, onondagas, parte de los mohawks, cheroquis y muscoguis. Los británicos prometieron la libertad a las personas esclavizadas por patriotas que se pasaran a su lado (1775 y 1779). Las estimaciones de cuántos sirvieron a los británicos varían entre 25 000 y 50 000."
       }
      }
     ],
     "outcome": {
      "sv": "Efter nederlaget vid Yorktown 1781 upphörde de stora striderna i Nordamerika. I freden i Paris den 3 september 1783 erkände Storbritannien USA:s självständighet och lämnade över landet öster om Mississippi, söder om Stora sjöarna och norr om Florida. I fredsavtalen med Frankrike och Spanien fick Frankrike Tobago och Senegal, och Spanien fick Menorca och Florida. Ursprungsfolken var inte med i förhandlingarna, och striderna om landet i väster fortsatte efter kriget. Britterna förde bort 8 000–10 000 frigivna svarta från Charleston, Savannah och New York, medan vita lojalister tog med sig 15 000 förslavade till Jamaica och Bahamas. Många som hade utlovats frihet lämnades tillbaka till sina ägare.",
      "en": "After the defeat at Yorktown in 1781 the major fighting in North America ceased. In the Peace of Paris on 3 September 1783 Britain recognised the independence of the USA and handed over the land east of the Mississippi, south of the Great Lakes and north of Florida. In the peace treaties with France and Spain, France received Tobago and Senegal, and Spain received Menorca and Florida. The indigenous peoples were not part of the negotiations, and the fighting over the land in the west continued after the war. The British carried off 8,000–10,000 freed Black people from Charleston, Savannah and New York, while white loyalists took 15,000 enslaved people with them to Jamaica and the Bahamas. Many who had been promised freedom were returned to their owners.",
-     "de": "Nach der Niederlage bei Yorktown 1781 endeten die großen Kämpfe in Nordamerika. Im Frieden von Paris am 3. September 1783 erkannte Großbritannien die Unabhängigkeit der USA an und trat das Land östlich des Mississippi, südlich der Großen Seen und nördlich von Florida ab. In den Friedensverträgen mit Frankreich und Spanien erhielt Frankreich Tobago und Senegal, und Spanien erhielt Menorca und Florida. Die indigenen Völker waren an den Verhandlungen nicht beteiligt, und die Kämpfe um das Land im Westen gingen nach dem Krieg weiter. Die Briten brachten 8.000–10.000 freigelassene Schwarze aus Charleston, Savannah und New York fort, während weiße Loyalisten 15.000 Versklavte nach Jamaika und auf die Bahamas mitnahmen. Viele, denen die Freiheit versprochen worden war, wurden ihren Besitzern zurückgegeben."
+     "de": "Nach der Niederlage bei Yorktown 1781 endeten die großen Kämpfe in Nordamerika. Im Frieden von Paris am 3. September 1783 erkannte Großbritannien die Unabhängigkeit der USA an und trat das Land östlich des Mississippi, südlich der Großen Seen und nördlich von Florida ab. In den Friedensverträgen mit Frankreich und Spanien erhielt Frankreich Tobago und Senegal, und Spanien erhielt Menorca und Florida. Die indigenen Völker waren an den Verhandlungen nicht beteiligt, und die Kämpfe um das Land im Westen gingen nach dem Krieg weiter. Die Briten brachten 8.000–10.000 freigelassene Schwarze aus Charleston, Savannah und New York fort, während weiße Loyalisten 15.000 Versklavte nach Jamaika und auf die Bahamas mitnahmen. Viele, denen die Freiheit versprochen worden war, wurden ihren Besitzern zurückgegeben.",
+     "es": "Tras la derrota de Yorktown en 1781 cesaron los grandes combates en Norteamérica. En la Paz de París, el 3 de septiembre de 1783, Gran Bretaña reconoció la independencia de Estados Unidos y le cedió las tierras al este del Misisipi, al sur de los Grandes Lagos y al norte de Florida. En los tratados de paz con Francia y España, Francia obtuvo Tobago y Senegal, y España, Menorca y Florida. Los pueblos indígenas no participaron en las negociaciones, y los combates por las tierras del oeste continuaron después de la guerra. Los británicos se llevaron a 8000–10 000 personas negras liberadas de Charleston, Savannah y Nueva York, mientras que los leales blancos se llevaron consigo a 15 000 personas esclavizadas a Jamaica y las Bahamas. Muchos a quienes se había prometido la libertad fueron devueltos a sus dueños."
     },
     "casualties": {
      "sv": "Hur många som dog totalt är till stor del okänt, och siffrorna är uppskattningar. På patrioternas sida dog mer än 25 000 i militärtjänst, varav omkring 6 800 i strid och minst 17 000 av sjukdom, många som krigsfångar. Den brittiska militären förlorade 43 633 döda 1775–1783 på alla krigsskådeplatser (utan officerare), och omkring 7 774 tyska soldater dog i brittisk tjänst. Frankrike förlorade 2 112 stupade i USA och Spanien 124 i Västflorida. Förlusterna bland ursprungsfolken är okända. En smittkoppsepidemi i Nordamerika 1775–1782 dödade uppskattningsvis 130 000 människor.",
      "en": "How many died in total is largely unknown, and the figures are estimates. On the patriots’ side more than 25,000 died in military service, of whom about 6,800 in battle and at least 17,000 of disease, many as prisoners of war. The British military lost 43,633 dead in 1775–1783 in all theatres (excluding officers), and about 7,774 German soldiers died in British service. France lost 2,112 killed in the USA and Spain 124 in West Florida. The losses among the indigenous peoples are unknown. A smallpox epidemic in North America in 1775–1782 killed an estimated 130,000 people.",
-     "de": "Wie viele insgesamt starben, ist weitgehend unbekannt, und die Zahlen sind Schätzungen. Auf der Seite der Patrioten starben mehr als 25.000 im Militärdienst, davon etwa 6.800 im Kampf und mindestens 17.000 an Krankheiten, viele als Kriegsgefangene. Das britische Militär verlor 1775–1783 auf allen Kriegsschauplätzen 43.633 Tote (ohne Offiziere), und etwa 7.774 deutsche Soldaten starben in britischen Diensten. Frankreich verlor 2.112 Gefallene in den USA und Spanien 124 in Westflorida. Die Verluste der indigenen Völker sind unbekannt. Eine Pockenepidemie in Nordamerika 1775–1782 tötete schätzungsweise 130.000 Menschen."
+     "de": "Wie viele insgesamt starben, ist weitgehend unbekannt, und die Zahlen sind Schätzungen. Auf der Seite der Patrioten starben mehr als 25.000 im Militärdienst, davon etwa 6.800 im Kampf und mindestens 17.000 an Krankheiten, viele als Kriegsgefangene. Das britische Militär verlor 1775–1783 auf allen Kriegsschauplätzen 43.633 Tote (ohne Offiziere), und etwa 7.774 deutsche Soldaten starben in britischen Diensten. Frankreich verlor 2.112 Gefallene in den USA und Spanien 124 in Westflorida. Die Verluste der indigenen Völker sind unbekannt. Eine Pockenepidemie in Nordamerika 1775–1782 tötete schätzungsweise 130.000 Menschen.",
+     "es": "Cuántos murieron en total se desconoce en gran medida, y las cifras son estimaciones. Del lado patriota murieron más de 25 000 en el servicio militar, de ellos unos 6800 en combate y al menos 17 000 de enfermedad, muchos como prisioneros de guerra. El ejército británico perdió 43 633 muertos en 1775–1783 en todos los escenarios de guerra (sin contar a los oficiales), y unos 7774 soldados alemanes murieron al servicio británico. Francia perdió 2112 caídos en Estados Unidos y España, 124 en Florida Occidental. Las pérdidas entre los pueblos indígenas se desconocen. Una epidemia de viruela en Norteamérica en 1775–1782 mató a unas 130 000 personas, según las estimaciones."
     },
     "sources": [
      "wp-american-revolutionary-war"
@@ -3179,43 +3200,50 @@
     "intro": {
      "sv": "Saint-Domingue var Frankrikes mest lönsamma koloni. Rikedomen kom från socker-, kaffe- och indigoplantager där förslavade afrikaner arbetade under mycket hårda villkor, och många dog kort efter att de förts dit. De förslavade var ungefär tio gånger fler än de vita kolonisterna och de fria färgade tillsammans. Franska revolutionen och deklarationen om människans och medborgarens rättigheter 1789 väckte frågan om vilka friheten gällde. Fria färgade krävde medborgarrätt, och de vita plantageägarna vägrade. Natten till den 22 augusti 1791 gjorde de förslavade på norra slätten uppror.",
      "en": "Saint-Domingue was France’s most profitable colony. Its wealth came from sugar, coffee and indigo plantations where enslaved Africans worked under very harsh conditions, and many died soon after being brought there. The enslaved outnumbered the white colonists and the free people of colour combined by about ten to one. The French Revolution and the Declaration of the Rights of Man and of the Citizen in 1789 raised the question of whom freedom applied to. Free people of colour demanded citizenship rights, and the white plantation owners refused. On the night of 22 August 1791, the enslaved on the northern plain rose up.",
-     "de": "Saint-Domingue war Frankreichs einträglichste Kolonie. Der Reichtum stammte aus Zucker-, Kaffee- und Indigoplantagen, auf denen versklavte Afrikaner unter sehr harten Bedingungen arbeiteten, und viele starben kurz nach ihrer Verschleppung dorthin. Die Versklavten waren etwa zehnmal so zahlreich wie die weißen Kolonisten und die freien Farbigen zusammen. Die Französische Revolution und die Erklärung der Menschen- und Bürgerrechte 1789 warfen die Frage auf, für wen die Freiheit galt. Freie Farbige forderten Bürgerrechte, und die weißen Plantagenbesitzer weigerten sich. In der Nacht zum 22. August 1791 erhoben sich die Versklavten in der Nordebene."
+     "de": "Saint-Domingue war Frankreichs einträglichste Kolonie. Der Reichtum stammte aus Zucker-, Kaffee- und Indigoplantagen, auf denen versklavte Afrikaner unter sehr harten Bedingungen arbeiteten, und viele starben kurz nach ihrer Verschleppung dorthin. Die Versklavten waren etwa zehnmal so zahlreich wie die weißen Kolonisten und die freien Farbigen zusammen. Die Französische Revolution und die Erklärung der Menschen- und Bürgerrechte 1789 warfen die Frage auf, für wen die Freiheit galt. Freie Farbige forderten Bürgerrechte, und die weißen Plantagenbesitzer weigerten sich. In der Nacht zum 22. August 1791 erhoben sich die Versklavten in der Nordebene.",
+     "es": "Saint-Domingue era la colonia más rentable de Francia. Su riqueza procedía de plantaciones de azúcar, café e índigo en las que africanos esclavizados trabajaban en condiciones durísimas, y muchos morían poco después de ser llevados allí. Las personas esclavizadas superaban aproximadamente en diez a uno a los colonos blancos y las personas libres de color juntos. La Revolución francesa y la Declaración de los Derechos del Hombre y del Ciudadano de 1789 plantearon la pregunta de a quién se aplicaba la libertad. Las personas libres de color exigieron derechos de ciudadanía, y los dueños blancos de las plantaciones se negaron. En la noche del 22 de agosto de 1791, las personas esclavizadas de la llanura del norte se sublevaron."
     },
     "parties": [
      {
       "name": {
        "sv": "Upprorsmännen, senare Haitis armé",
        "en": "The insurgents, later the Haitian army",
-       "de": "Die Aufständischen, später die haitianische Armee"
+       "de": "Die Aufständischen, später die haitianische Armee",
+       "es": "Los insurrectos, más tarde el ejército de Haití"
       },
       "members": {
        "sv": "De förslavade som gjorde uppror 1791, först under ledare som Dutty Boukman, Jean-François Papillon och Georges Biassou, senare under Toussaint Louverture och Jean-Jacques Dessalines. Till 1794 stred många på Spaniens sida; Toussaint gick över till Frankrike i maj 1794, sedan Frankrike avskaffat slaveriet. Från oktober 1802 stred Dessalines och Alexandre Pétion mot Frankrike, och 1803 blockerade Storbritannien de franska hamnarna.",
        "en": "The enslaved people who rose up in 1791, at first under leaders such as Dutty Boukman, Jean-François Papillon and Georges Biassou, later under Toussaint Louverture and Jean-Jacques Dessalines. Until 1794 many fought on the Spanish side; Toussaint went over to France in May 1794, after France had abolished slavery. From October 1802, Dessalines and Alexandre Pétion fought against France, and in 1803 Britain blockaded the French ports.",
-       "de": "Die Versklavten, die sich 1791 erhoben, zunächst unter Anführern wie Dutty Boukman, Jean-François Papillon und Georges Biassou, später unter Toussaint Louverture und Jean-Jacques Dessalines. Bis 1794 kämpften viele auf der Seite Spaniens; Toussaint wechselte im Mai 1794 zu Frankreich, nachdem Frankreich die Sklaverei abgeschafft hatte. Ab Oktober 1802 kämpften Dessalines und Alexandre Pétion gegen Frankreich, und 1803 blockierte Großbritannien die französischen Häfen."
+       "de": "Die Versklavten, die sich 1791 erhoben, zunächst unter Anführern wie Dutty Boukman, Jean-François Papillon und Georges Biassou, später unter Toussaint Louverture und Jean-Jacques Dessalines. Bis 1794 kämpften viele auf der Seite Spaniens; Toussaint wechselte im Mai 1794 zu Frankreich, nachdem Frankreich die Sklaverei abgeschafft hatte. Ab Oktober 1802 kämpften Dessalines und Alexandre Pétion gegen Frankreich, und 1803 blockierte Großbritannien die französischen Häfen.",
+       "es": "Las personas esclavizadas que se sublevaron en 1791, primero bajo líderes como Dutty Boukman, Jean-François Papillon y Georges Biassou, más tarde bajo Toussaint Louverture y Jean-Jacques Dessalines. Hasta 1794 muchos lucharon del lado de España; Toussaint se pasó a Francia en mayo de 1794, después de que Francia aboliera la esclavitud. Desde octubre de 1802, Dessalines y Alexandre Pétion lucharon contra Francia, y en 1803 Gran Bretaña bloqueó los puertos franceses."
       }
      },
      {
       "name": {
        "sv": "Kolonialmakterna",
        "en": "The colonial powers",
-       "de": "Die Kolonialmächte"
+       "de": "Die Kolonialmächte",
+       "es": "Las potencias coloniales"
       },
       "members": {
        "sv": "Frankrike (kungadömet, sedan republiken och till sist Napoleon Bonaparte som förste konsul) och de vita kolonisterna. Spanien (1793–1795) och Storbritannien (1793–1798) gick in i kolonin under kriget mot det revolutionära Frankrike och försökte ta den för egen räkning. Napoleons armé, som kom 1802, hade hemliga instruktioner om att återinföra slaveriet, åtminstone i den tidigare spanska delen av ön.",
        "en": "France (the monarchy, then the republic and finally Napoleon Bonaparte as First Consul) and the white colonists. Spain (1793–1795) and Britain (1793–1798) entered the colony during the war against revolutionary France and tried to take it for themselves. Napoleon’s army, which arrived in 1802, had secret instructions to reintroduce slavery, at least in the former Spanish part of the island.",
-       "de": "Frankreich (das Königtum, dann die Republik und zuletzt Napoleon Bonaparte als Erster Konsul) und die weißen Kolonisten. Spanien (1793–1795) und Großbritannien (1793–1798) drangen während des Krieges gegen das revolutionäre Frankreich in die Kolonie ein und versuchten, sie für sich zu nehmen. Napoleons Armee, die 1802 kam, hatte geheime Anweisungen, die Sklaverei wieder einzuführen, zumindest im früher spanischen Teil der Insel."
+       "de": "Frankreich (das Königtum, dann die Republik und zuletzt Napoleon Bonaparte als Erster Konsul) und die weißen Kolonisten. Spanien (1793–1795) und Großbritannien (1793–1798) drangen während des Krieges gegen das revolutionäre Frankreich in die Kolonie ein und versuchten, sie für sich zu nehmen. Napoleons Armee, die 1802 kam, hatte geheime Anweisungen, die Sklaverei wieder einzuführen, zumindest im früher spanischen Teil der Insel.",
+       "es": "Francia (la monarquía, después la república y por último Napoleón Bonaparte como primer cónsul) y los colonos blancos. España (1793–1795) y Gran Bretaña (1793–1798) entraron en la colonia durante la guerra contra la Francia revolucionaria e intentaron quedársela. El ejército de Napoleón, que llegó en 1802, tenía instrucciones secretas de restablecer la esclavitud, al menos en la antigua parte española de la isla."
       }
      }
     ],
     "outcome": {
      "sv": "De sista franska trupperna lämnade kolonin i slutet av 1803, och den 1 januari 1804 förklarade Dessalines Haiti självständigt. Haiti blev den första självständiga staten i Latinamerika och den första som leddes av tidigare förslavade. Från februari till april 1804 dödades på Dessalines order mellan 3 000 och 5 000 av de vita som fanns kvar. Frankrike erkände Haitis självständighet först 1825, mot ett skadestånd på 150 miljoner franc som blev en tung börda för landet. Revolutionen påverkade debatten om slaveriet i hela Amerika.",
      "en": "The last French troops left the colony at the end of 1803, and on 1 January 1804 Dessalines declared Haiti independent. Haiti became the first independent state in Latin America and the first led by formerly enslaved people. From February to April 1804, between 3,000 and 5,000 of the remaining white people were killed on Dessalines’ orders. France recognised Haiti’s independence only in 1825, in return for an indemnity of 150 million francs that became a heavy burden for the country. The revolution influenced the debate on slavery throughout the Americas.",
-     "de": "Die letzten französischen Truppen verließen die Kolonie Ende 1803, und am 1. Januar 1804 erklärte Dessalines Haiti für unabhängig. Haiti wurde der erste unabhängige Staat in Lateinamerika und der erste, der von früher Versklavten geführt wurde. Von Februar bis April 1804 wurden auf Befehl von Dessalines zwischen 3.000 und 5.000 der verbliebenen Weißen getötet. Frankreich erkannte die Unabhängigkeit Haitis erst 1825 an, gegen eine Entschädigung von 150 Millionen Franc, die zu einer schweren Last für das Land wurde. Die Revolution beeinflusste die Debatte über die Sklaverei in ganz Amerika."
+     "de": "Die letzten französischen Truppen verließen die Kolonie Ende 1803, und am 1. Januar 1804 erklärte Dessalines Haiti für unabhängig. Haiti wurde der erste unabhängige Staat in Lateinamerika und der erste, der von früher Versklavten geführt wurde. Von Februar bis April 1804 wurden auf Befehl von Dessalines zwischen 3.000 und 5.000 der verbliebenen Weißen getötet. Frankreich erkannte die Unabhängigkeit Haitis erst 1825 an, gegen eine Entschädigung von 150 Millionen Franc, die zu einer schweren Last für das Land wurde. Die Revolution beeinflusste die Debatte über die Sklaverei in ganz Amerika.",
+     "es": "Las últimas tropas francesas abandonaron la colonia a finales de 1803, y el 1 de enero de 1804 Dessalines declaró la independencia de Haití. Haití se convirtió en el primer estado independiente de América Latina y el primero dirigido por personas antes esclavizadas. De febrero a abril de 1804, por orden de Dessalines, fueron asesinados entre 3000 y 5000 de los blancos que quedaban. Francia no reconoció la independencia de Haití hasta 1825, a cambio de una indemnización de 150 millones de francos que se convirtió en una pesada carga para el país. La revolución influyó en el debate sobre la esclavitud en toda América."
     },
     "casualties": {
      "sv": "Uppskattningarna skiljer sig mycket. Omkring 200 000 haitier dog enligt de flesta uppgifter, men historikern Robert Scheina har uppskattat 350 000. Frankrike förlorade 57 000–75 000 döda, och de brittiska förlusterna uppges till omkring 100 000 döda eller skadade. Omkring 25 000 vita kolonister dog. De flesta europeiska soldaterna dog av gula febern, medan de flesta haitier dödades genom våld. Siffrorna är uppskattningar.",
      "en": "Estimates differ widely. According to most accounts, about 200,000 Haitians died, but the historian Robert Scheina has estimated 350,000. France lost 57,000–75,000 dead, and British losses are given as about 100,000 dead or wounded. About 25,000 white colonists died. Most of the European soldiers died of yellow fever, while most Haitians were killed by violence. The figures are estimates.",
-     "de": "Die Schätzungen gehen weit auseinander. Etwa 200.000 Haitianer starben nach den meisten Angaben, doch der Historiker Robert Scheina hat 350.000 geschätzt. Frankreich verlor 57.000–75.000 Tote, und die britischen Verluste werden mit etwa 100.000 Toten oder Verwundeten angegeben. Etwa 25.000 weiße Kolonisten starben. Die meisten europäischen Soldaten starben am Gelbfieber, während die meisten Haitianer durch Gewalt getötet wurden. Die Zahlen sind Schätzungen."
+     "de": "Die Schätzungen gehen weit auseinander. Etwa 200.000 Haitianer starben nach den meisten Angaben, doch der Historiker Robert Scheina hat 350.000 geschätzt. Frankreich verlor 57.000–75.000 Tote, und die britischen Verluste werden mit etwa 100.000 Toten oder Verwundeten angegeben. Etwa 25.000 weiße Kolonisten starben. Die meisten europäischen Soldaten starben am Gelbfieber, während die meisten Haitianer durch Gewalt getötet wurden. Die Zahlen sind Schätzungen.",
+     "es": "Las estimaciones difieren mucho. Según la mayoría de los datos murieron unos 200 000 haitianos, pero el historiador Robert Scheina ha estimado 350 000. Francia perdió 57 000–75 000 muertos, y las pérdidas británicas se cifran en unos 100 000 muertos o heridos. Murieron unos 25 000 colonos blancos. La mayoría de los soldados europeos murieron de fiebre amarilla, mientras que la mayoría de los haitianos murieron por la violencia. Las cifras son estimaciones."
     },
     "sources": [
      "wp-haitian-revolution"
@@ -3226,7 +3254,8 @@
       "text": {
        "sv": "Revolutionen är ett av de enda kända slavuppror i historien som ledde till att en stat grundades. Den påverkade synen på slaveriet i hela Amerika och stärkte kampen för att avskaffa det.",
        "en": "The revolution is one of the only known slave revolts in history that led to the founding of a state. It influenced views on slavery throughout the Americas and strengthened the struggle to abolish it.",
-       "de": "Die Revolution ist einer der einzigen bekannten Sklavenaufstände der Geschichte, die zur Gründung eines Staates führten. Sie beeinflusste die Sicht auf die Sklaverei in ganz Amerika und stärkte den Kampf für ihre Abschaffung."
+       "de": "Die Revolution ist einer der einzigen bekannten Sklavenaufstände der Geschichte, die zur Gründung eines Staates führten. Sie beeinflusste die Sicht auf die Sklaverei in ganz Amerika und stärkte den Kampf für ihre Abschaffung.",
+       "es": "La revolución es una de las únicas revueltas de esclavos conocidas de la historia que llevó a la fundación de un estado. Influyó en la visión de la esclavitud en toda América y fortaleció la lucha por abolirla."
       },
       "sources": [
        "wp-haitian-revolution"
@@ -3237,7 +3266,8 @@
       "text": {
        "sv": "Skadeståndet till Frankrike tömde Haitis statskassa och gav landet en lång tid av instabilitet. Skulden var inte betald förrän 1947.",
        "en": "The indemnity to France drained Haiti’s treasury and gave the country a long period of instability. The debt was not paid off until 1947.",
-       "de": "Die Entschädigung an Frankreich leerte die Staatskasse Haitis und brachte dem Land eine lange Zeit der Instabilität. Die Schuld war erst 1947 abbezahlt."
+       "de": "Die Entschädigung an Frankreich leerte die Staatskasse Haitis und brachte dem Land eine lange Zeit der Instabilität. Die Schuld war erst 1947 abbezahlt.",
+       "es": "La indemnización a Francia vació el tesoro de Haití y dio al país un largo periodo de inestabilidad. La deuda no se terminó de pagar hasta 1947."
       },
       "sources": [
        "wp-haitian-revolution"
@@ -3248,7 +3278,8 @@
       "text": {
        "sv": "Historiker är fortfarande oense om hur mycket revolutionen betydde. David Geggus menar att den gjorde begränsad skillnad, eftersom slaveriet fanns kvar i Amerika i många decennier till. W. E. B. Du Bois såg den som ett ekonomiskt tryck, utan vilket det brittiska parlamentet inte hade ställt sig bakom abolitionismen, rörelsen mot slaveriet.",
        "en": "Historians still disagree about how much the revolution mattered. David Geggus argues that it made limited difference, since slavery remained in the Americas for many decades more. W. E. B. Du Bois saw it as an economic pressure, without which the British Parliament would not have backed abolitionism, the movement against slavery.",
-       "de": "Historiker sind sich noch immer uneinig, wie viel die Revolution bedeutete. David Geggus meint, sie habe nur begrenzt etwas verändert, da die Sklaverei in Amerika noch viele Jahrzehnte weiterbestand. W. E. B. Du Bois sah sie als wirtschaftlichen Druck, ohne den das britische Parlament den Abolitionismus, die Bewegung gegen die Sklaverei, nicht unterstützt hätte."
+       "de": "Historiker sind sich noch immer uneinig, wie viel die Revolution bedeutete. David Geggus meint, sie habe nur begrenzt etwas verändert, da die Sklaverei in Amerika noch viele Jahrzehnte weiterbestand. W. E. B. Du Bois sah sie als wirtschaftlichen Druck, ohne den das britische Parlament den Abolitionismus, die Bewegung gegen die Sklaverei, nicht unterstützt hätte.",
+       "es": "Los historiadores siguen sin ponerse de acuerdo sobre la importancia de la revolución. David Geggus sostiene que tuvo un efecto limitado, ya que la esclavitud siguió existiendo en América durante muchas décadas más. W. E. B. Du Bois la veía como una presión económica sin la cual el Parlamento británico no habría respaldado el abolicionismo, el movimiento contra la esclavitud."
       },
       "sources": [
        "wp-haitian-revolution"
@@ -3259,7 +3290,8 @@
       "text": {
        "sv": "Ingen vet säkert hur många som dog. De flesta uppgifter säger omkring 200 000 haitier, men andra uppskattningar är högre.",
        "en": "No one knows for certain how many died. Most accounts say about 200,000 Haitians, but other estimates are higher.",
-       "de": "Niemand weiß sicher, wie viele starben. Die meisten Angaben nennen etwa 200.000 Haitianer, andere Schätzungen sind höher."
+       "de": "Niemand weiß sicher, wie viele starben. Die meisten Angaben nennen etwa 200.000 Haitianer, andere Schätzungen sind höher.",
+       "es": "Nadie sabe con certeza cuántas personas murieron. La mayoría de los datos hablan de unos 200 000 haitianos, pero otras estimaciones son más altas."
       },
       "sources": [
        "wp-haitian-revolution"
@@ -3444,43 +3476,50 @@
     "intro": {
      "sv": "I januari 1788 grundade Storbritannien en straffkoloni vid Sydney Cove, på eora-folkets land. Guvernören hade order att leva i vänskap med urfolken, men när kolonisterna röjde mark, fiskade och betade sin boskap på deras jaktmarker och vattenställen blev det strider. Mönstret upprepades i 150 år när kolonierna växte: nybyggare, guldgrävare och boskapsägare tog land, och urfolken gjorde motstånd med räder, angrepp på boskap och ibland öppna strider. Kolonisterna svarade ofta med straffexpeditioner och massakrer. Till det kom sjukdomar som smittkoppor, och enligt historikern Geoffrey Blainey var sjukdomarna den största erövraren.",
      "en": "In January 1788, Britain founded a penal colony at Sydney Cove, on the land of the Eora people. The governor had orders to live in friendship with the Indigenous peoples, but when the colonists cleared land, fished and grazed their cattle on their hunting grounds and watering places, fighting broke out. The pattern was repeated for 150 years as the colonies grew: settlers, gold diggers and cattle owners took land, and the Indigenous peoples resisted with raids, attacks on cattle and sometimes open battles. The colonists often responded with punitive expeditions and massacres. On top of this came diseases such as smallpox, and according to the historian Geoffrey Blainey, disease was the greatest conqueror.",
-     "de": "Im Januar 1788 gründete Großbritannien bei Sydney Cove, auf dem Land des Volkes der Eora, eine Strafkolonie. Der Gouverneur hatte den Auftrag, in Freundschaft mit den indigenen Völkern zu leben, doch als die Kolonisten Land rodeten, fischten und ihr Vieh auf deren Jagdgründen und an deren Wasserstellen weiden ließen, kam es zu Kämpfen. Das Muster wiederholte sich 150 Jahre lang, als die Kolonien wuchsen: Siedler, Goldgräber und Viehhalter nahmen Land, und die indigenen Völker leisteten Widerstand mit Überfällen, Angriffen auf das Vieh und manchmal offenen Kämpfen. Die Kolonisten antworteten oft mit Strafexpeditionen und Massakern. Hinzu kamen Krankheiten wie die Pocken, und nach Ansicht des Historikers Geoffrey Blainey waren die Krankheiten der größte Eroberer."
+     "de": "Im Januar 1788 gründete Großbritannien bei Sydney Cove, auf dem Land des Volkes der Eora, eine Strafkolonie. Der Gouverneur hatte den Auftrag, in Freundschaft mit den indigenen Völkern zu leben, doch als die Kolonisten Land rodeten, fischten und ihr Vieh auf deren Jagdgründen und an deren Wasserstellen weiden ließen, kam es zu Kämpfen. Das Muster wiederholte sich 150 Jahre lang, als die Kolonien wuchsen: Siedler, Goldgräber und Viehhalter nahmen Land, und die indigenen Völker leisteten Widerstand mit Überfällen, Angriffen auf das Vieh und manchmal offenen Kämpfen. Die Kolonisten antworteten oft mit Strafexpeditionen und Massakern. Hinzu kamen Krankheiten wie die Pocken, und nach Ansicht des Historikers Geoffrey Blainey waren die Krankheiten der größte Eroberer.",
+     "es": "En enero de 1788, Gran Bretaña fundó una colonia penal en Sydney Cove, en tierra del pueblo eora. El gobernador tenía órdenes de vivir en amistad con los pueblos aborígenes, pero cuando los colonos desbrozaron tierras, pescaron y llevaron a pastar su ganado en sus cotos de caza y abrevaderos, estallaron los combates. El patrón se repitió durante 150 años a medida que crecían las colonias: colonos, buscadores de oro y ganaderos se apropiaban de tierras, y los pueblos aborígenes resistían con incursiones, ataques al ganado y a veces batallas abiertas. Los colonos respondían a menudo con expediciones de castigo y masacres. A ello se sumaron enfermedades como la viruela, y según el historiador Geoffrey Blainey las enfermedades fueron el mayor conquistador."
     },
     "parties": [
      {
       "name": {
        "sv": "Australiens urfolk",
        "en": "Australia’s Indigenous peoples",
-       "de": "Die indigenen Völker Australiens"
+       "de": "Die indigenen Völker Australiens",
+       "es": "Los pueblos aborígenes de Australia"
       },
       "members": {
        "sv": "Många olika folk som oftast gjorde motstånd var för sig, bland andra Bidjigal och Darug under Pemulwuy kring Sydney, Wiradjuri under Windradyne, Noongar under Yagan i Västaustralien, folken i Tasmanien, Kamilaroi, Gunditjmara, Kalkadoon i Queensland, Bunuba under Jandamarra, Warlpiri och Yolngu. Inte alla gjorde motstånd, och många urfolksmän tjänstgjorde i den beridna polisen.",
        "en": "Many different peoples who mostly resisted separately, among them the Bidjigal and Darug under Pemulwuy around Sydney, the Wiradjuri under Windradyne, the Noongar under Yagan in Western Australia, the peoples of Tasmania, the Kamilaroi, Gunditjmara, Kalkadoon in Queensland, the Bunuba under Jandamarra, the Warlpiri and the Yolngu. Not all resisted, and many Indigenous men served in the mounted police.",
-       "de": "Viele verschiedene Völker, die meist einzeln Widerstand leisteten, darunter die Bidjigal und Darug unter Pemulwuy um Sydney, die Wiradjuri unter Windradyne, die Noongar unter Yagan in Westaustralien, die Völker Tasmaniens, die Kamilaroi, Gunditjmara, Kalkadoon in Queensland, die Bunuba unter Jandamarra, die Warlpiri und die Yolngu. Nicht alle leisteten Widerstand, und viele indigene Männer dienten in der berittenen Polizei."
+       "de": "Viele verschiedene Völker, die meist einzeln Widerstand leisteten, darunter die Bidjigal und Darug unter Pemulwuy um Sydney, die Wiradjuri unter Windradyne, die Noongar unter Yagan in Westaustralien, die Völker Tasmaniens, die Kamilaroi, Gunditjmara, Kalkadoon in Queensland, die Bunuba unter Jandamarra, die Warlpiri und die Yolngu. Nicht alle leisteten Widerstand, und viele indigene Männer dienten in der berittenen Polizei.",
+       "es": "Muchos pueblos distintos que en su mayoría resistieron por separado, entre ellos los bidjigal y darug bajo Pemulwuy en torno a Sídney, los wiradjuri bajo Windradyne, los noongar bajo Yagan en Australia Occidental, los pueblos de Tasmania, los kamilaroi, los gunditjmara, los kalkadoon en Queensland, los bunuba bajo Jandamarra, los warlpiri y los yolngu. No todos resistieron, y muchos hombres aborígenes sirvieron en la policía montada."
       }
      },
      {
       "name": {
        "sv": "Kolonisterna",
        "en": "The colonists",
-       "de": "Die Kolonisten"
+       "de": "Die Kolonisten",
+       "es": "Los colonos"
       },
       "members": {
        "sv": "Brittiska soldater, nybyggare, straffångar och boskapsfolk, kolonial polis och beriden polis, och i Queensland den särskilda styrkan Native Police med poliser ur urfolken.",
        "en": "British soldiers, settlers, convicts and stockmen, colonial police and mounted police, and in Queensland the special force Native Police, with officers drawn from the Indigenous peoples.",
-       "de": "Britische Soldaten, Siedler, Sträflinge und Viehhirten, Kolonialpolizei und berittene Polizei, und in Queensland die Sondertruppe Native Police, mit Polizisten aus den indigenen Völkern."
+       "de": "Britische Soldaten, Siedler, Sträflinge und Viehhirten, Kolonialpolizei und berittene Polizei, und in Queensland die Sondertruppe Native Police, mit Polizisten aus den indigenen Völkern.",
+       "es": "Soldados británicos, colonos, convictos y vaqueros, policía colonial y policía montada, y en Queensland la fuerza especial Native Police, con policías procedentes de los pueblos aborígenes."
       }
      }
     ],
     "outcome": {
      "sv": "Kolonisterna tog land över hela kontinenten. Urfolkens befolkning minskade från uppskattningsvis mellan 300 000 och 3 miljoner 1788 till cirka 90 000 år 1901, genom sjukdomar, svält, fördrivning och våld. I Victoria kom Yoorrook-kommissionen fram till att den brittiska politiken var ett folkmord. Gränskrigen har länge saknats på Australiens krigsminnesmärke i Canberra, men 2022 lovade dess ledning en bredare skildring av våldet mot urfolken.",
      "en": "The colonists took land across the whole continent. The Indigenous population fell from an estimated 300,000 to 3 million in 1788 to about 90,000 in 1901, through disease, starvation, displacement and violence. In Victoria, the Yoorrook Commission concluded that British policy amounted to genocide. The frontier wars have long been absent from the Australian War Memorial in Canberra, but in 2022 its leadership promised a broader account of the violence against Indigenous peoples.",
-     "de": "Die Kolonisten nahmen auf dem ganzen Kontinent Land. Die indigene Bevölkerung ging von schätzungsweise 300.000 bis 3 Millionen im Jahr 1788 auf etwa 90.000 im Jahr 1901 zurück, durch Krankheiten, Hunger, Vertreibung und Gewalt. In Victoria kam die Yoorrook-Kommission zu dem Schluss, dass die britische Politik ein Völkermord war. Die Grenzkriege fehlten lange im Australian War Memorial in Canberra, doch 2022 versprach dessen Leitung eine breitere Darstellung der Gewalt gegen die indigenen Völker."
+     "de": "Die Kolonisten nahmen auf dem ganzen Kontinent Land. Die indigene Bevölkerung ging von schätzungsweise 300.000 bis 3 Millionen im Jahr 1788 auf etwa 90.000 im Jahr 1901 zurück, durch Krankheiten, Hunger, Vertreibung und Gewalt. In Victoria kam die Yoorrook-Kommission zu dem Schluss, dass die britische Politik ein Völkermord war. Die Grenzkriege fehlten lange im Australian War Memorial in Canberra, doch 2022 versprach dessen Leitung eine breitere Darstellung der Gewalt gegen die indigenen Völker.",
+     "es": "Los colonos se apropiaron de tierras en todo el continente. La población aborigen disminuyó de una cifra estimada de entre 300 000 y 3 millones en 1788 a unas 90 000 personas en 1901, por enfermedades, hambre, desplazamiento y violencia. En Victoria, la Comisión Yoorrook concluyó que la política británica fue un genocidio. Las guerras de frontera estuvieron ausentes durante mucho tiempo del Memorial de Guerra Australiano en Canberra, pero en 2022 su dirección prometió una representación más amplia de la violencia contra los pueblos aborígenes."
     },
     "casualties": {
      "sv": "Uppskattningarna skiljer sig mycket. Projektet Colonial Frontier Massacres (Lyndall Ryan) räknar 11 000–14 000 dödade i massakrer med minst sex offer. Henry Reynolds uppskattade 2022 över 30 000 döda. Robert Ørsted-Jensen och Raymond Evans menar att minst 100 000 urfolksmänniskor dödades, varav cirka 65 000 i Queensland, men andra forskare har kritiserat deras metod. Bland kolonisterna och deras medhjälpare har dödssiffran uppskattats till 2 000–2 500.",
      "en": "Estimates differ widely. The Colonial Frontier Massacres project (Lyndall Ryan) counts 11,000–14,000 killed in massacres with at least six victims. Henry Reynolds estimated over 30,000 dead in 2022. Robert Ørsted-Jensen and Raymond Evans argue that at least 100,000 Indigenous people were killed, about 65,000 of them in Queensland, but other researchers have criticised their method. Among the colonists and their helpers, the death toll has been estimated at 2,000–2,500.",
-     "de": "Die Schätzungen gehen weit auseinander. Das Projekt Colonial Frontier Massacres (Lyndall Ryan) zählt 11.000–14.000 Getötete bei Massakern mit mindestens sechs Opfern. Henry Reynolds schätzte 2022 über 30.000 Tote. Robert Ørsted-Jensen und Raymond Evans meinen, dass mindestens 100.000 Angehörige der indigenen Völker getötet wurden, davon etwa 65.000 in Queensland, doch andere Forscher haben ihre Methode kritisiert. Unter den Kolonisten und ihren Helfern wurde die Zahl der Toten auf 2.000–2.500 geschätzt."
+     "de": "Die Schätzungen gehen weit auseinander. Das Projekt Colonial Frontier Massacres (Lyndall Ryan) zählt 11.000–14.000 Getötete bei Massakern mit mindestens sechs Opfern. Henry Reynolds schätzte 2022 über 30.000 Tote. Robert Ørsted-Jensen und Raymond Evans meinen, dass mindestens 100.000 Angehörige der indigenen Völker getötet wurden, davon etwa 65.000 in Queensland, doch andere Forscher haben ihre Methode kritisiert. Unter den Kolonisten und ihren Helfern wurde die Zahl der Toten auf 2.000–2.500 geschätzt.",
+     "es": "Las estimaciones difieren mucho. El proyecto Colonial Frontier Massacres (Lyndall Ryan) cuenta 11 000–14 000 muertos en masacres con al menos seis víctimas. Henry Reynolds estimó en 2022 más de 30 000 muertos. Robert Ørsted-Jensen y Raymond Evans sostienen que murieron al menos 100 000 personas aborígenes, unas 65 000 de ellas en Queensland, pero otros investigadores han criticado su método. Entre los colonos y sus colaboradores, el número de muertos se ha estimado en 2000–2500."
     },
     "sources": [
      "wp-australian-frontier-wars"
@@ -3547,72 +3586,84 @@
    "place": {
     "sv": "Hawaiiöarna (började vid Kealakekuabukten på ön Hawaiʻi)",
     "en": "The Hawaiian Islands (began at Kealakekua Bay on the island of Hawaiʻi)",
-    "de": "Die Hawaii-Inseln (begann bei der Kealakekua-Bucht auf der Insel Hawaiʻi)"
+    "de": "Die Hawaii-Inseln (begann bei der Kealakekua-Bucht auf der Insel Hawaiʻi)",
+    "es": "Islas de Hawái (comenzó en la bahía de Kealakekua, en la isla de Hawái)"
    },
    "title": {
     "sv": "Kamehamehas krig och Hawaiis enande",
     "en": "Kamehameha’s wars and the unification of Hawaii",
-    "de": "Kamehamehas Kriege und die Einigung Hawaiis"
+    "de": "Kamehamehas Kriege und die Einigung Hawaiis",
+    "es": "Las guerras de Kamehameha y la unificación de Hawái"
    },
    "summary": {
     "sv": "Krig mellan hawaiiska hövdingar (aliʻi) om makten över Hawaiiöarna 1782–1810. Kamehameha, som på hawaiiska kallas Ka Naʻi aupuni, \"den som enade riket\", erövrade först ön Hawaiʻi och sedan Maui, Molokaʻi och Oʻahu, och 1810 underkastade sig kungen av Kauaʻi. Därmed blev öarna ett enat kungarike.",
     "en": "Wars between Hawaiian chiefs (aliʻi) for power over the Hawaiian Islands in 1782–1810. Kamehameha, who in Hawaiian is called Ka Naʻi aupuni, “the one who unified the kingdom”, first conquered the island of Hawaiʻi and then Maui, Molokaʻi and Oʻahu, and in 1810 the king of Kauaʻi submitted. The islands thereby became a unified kingdom.",
-    "de": "Kriege zwischen hawaiianischen Häuptlingen (aliʻi) um die Macht über die Hawaii-Inseln 1782–1810. Kamehameha, auf Hawaiianisch Ka Naʻi aupuni genannt, „der das Reich einte“, eroberte zuerst die Insel Hawaiʻi und dann Maui, Molokaʻi und Oʻahu, und 1810 unterwarf sich der König von Kauaʻi. Damit wurden die Inseln zu einem geeinten Königreich."
+    "de": "Kriege zwischen hawaiianischen Häuptlingen (aliʻi) um die Macht über die Hawaii-Inseln 1782–1810. Kamehameha, auf Hawaiianisch Ka Naʻi aupuni genannt, „der das Reich einte“, eroberte zuerst die Insel Hawaiʻi und dann Maui, Molokaʻi und Oʻahu, und 1810 unterwarf sich der König von Kauaʻi. Damit wurden die Inseln zu einem geeinten Königreich.",
+    "es": "Guerras entre jefes hawaianos (aliʻi) por el poder sobre las islas de Hawái en 1782–1810. Kamehameha, al que en hawaiano se llama Ka Naʻi aupuni, «el que unificó el reino», conquistó primero la isla de Hawái y después Maui, Molokaʻi y Oʻahu, y en 1810 el rey de Kauaʻi se sometió. Así las islas se convirtieron en un reino unificado."
    },
    "note": {
     "kind": "disagreement",
     "title": {
      "sv": "Källorna skiljer sig",
      "en": "The sources differ",
-     "de": "Die Quellen weichen voneinander ab"
+     "de": "Die Quellen weichen voneinander ab",
+     "es": "Las fuentes difieren"
     },
     "text": {
      "sv": "Uppgifterna bygger på Wikipedia, och Wikidata har ingen egen post för kriget, bara för slagen. Wikipedia säger på ett ställe att Kamehameha började sitt fälttåg 1783, men hans första stora seger, vid Mokuʻōhai, var 1782. Om invasionen 1795 anger artikeln om slaget vid Nuʻuanu cirka 12 000 man och 1 200 krigskanoter, medan artikeln om Kamehameha anger 10 000 man och 960 kanoter.",
      "en": "The information is based on Wikipedia, and Wikidata has no entry of its own for the war, only for the battles. Wikipedia says in one place that Kamehameha began his campaign in 1783, but his first major victory, at Mokuʻōhai, was in 1782. For the invasion of 1795, the article on the Battle of Nuʻuanu gives about 12,000 men and 1,200 war canoes, while the article on Kamehameha gives 10,000 men and 960 canoes.",
-     "de": "Die Angaben beruhen auf Wikipedia, und Wikidata hat keinen eigenen Eintrag für den Krieg, nur für die Schlachten. Wikipedia sagt an einer Stelle, Kamehameha habe seinen Feldzug 1783 begonnen, doch sein erster großer Sieg, bei Mokuʻōhai, war 1782. Zur Invasion von 1795 nennt der Artikel über die Schlacht bei Nuʻuanu etwa 12.000 Mann und 1.200 Kriegskanus, während der Artikel über Kamehameha 10.000 Mann und 960 Kanus nennt."
+     "de": "Die Angaben beruhen auf Wikipedia, und Wikidata hat keinen eigenen Eintrag für den Krieg, nur für die Schlachten. Wikipedia sagt an einer Stelle, Kamehameha habe seinen Feldzug 1783 begonnen, doch sein erster großer Sieg, bei Mokuʻōhai, war 1782. Zur Invasion von 1795 nennt der Artikel über die Schlacht bei Nuʻuanu etwa 12.000 Mann und 1.200 Kriegskanus, während der Artikel über Kamehameha 10.000 Mann und 960 Kanus nennt.",
+     "es": "Los datos se basan en Wikipedia, y Wikidata no tiene una entrada propia para la guerra, solo para las batallas. Wikipedia dice en un lugar que Kamehameha comenzó su campaña en 1783, pero su primera gran victoria, en Mokuʻōhai, fue en 1782. Sobre la invasión de 1795, el artículo sobre la batalla de Nuʻuanu da unos 12 000 hombres y 1200 canoas de guerra, mientras que el artículo sobre Kamehameha da 10 000 hombres y 960 canoas."
     }
    },
    "story": {
     "intro": {
      "sv": "När Kalaniʻōpuʻu, härskare (aliʻi nui) över ön Hawaiʻi, dog 1782 ärvdes riket av hans son Kīwalaʻō. Brorsonen Kamehameha fick i stället ett religiöst uppdrag, att vårda krigsguden Kūkaʻilimoku, och dalen Waipiʻo. När hövdingar från Kona valde att stödja Kamehameha blev det krig. De andra öarna styrdes av egna hövdingar, främst Kahekili II på Maui och Oʻahu. Under kriget köpte Kamehameha gevär och ammunition av brittiska och amerikanska handelsmän, och britterna John Young och Isaac Davis blev hans rådgivare.",
      "en": "When Kalaniʻōpuʻu, ruler (aliʻi nui) of the island of Hawaiʻi, died in 1782, the kingdom was inherited by his son Kīwalaʻō. His nephew Kamehameha was instead given a religious task, to tend the war god Kūkaʻilimoku, and the valley of Waipiʻo. When chiefs from Kona chose to support Kamehameha, war broke out. The other islands were ruled by their own chiefs, chiefly Kahekili II on Maui and Oʻahu. During the war Kamehameha bought guns and ammunition from British and American traders, and the Britons John Young and Isaac Davis became his advisers.",
-     "de": "Als Kalaniʻōpuʻu, Herrscher (aliʻi nui) der Insel Hawaiʻi, 1782 starb, erbte sein Sohn Kīwalaʻō das Reich. Der Neffe Kamehameha erhielt stattdessen eine religiöse Aufgabe, nämlich den Kriegsgott Kūkaʻilimoku und das Tal Waipiʻo zu betreuen. Als Häuptlinge aus Kona beschlossen, Kamehameha zu unterstützen, kam es zum Krieg. Die anderen Inseln wurden von eigenen Häuptlingen regiert, vor allem von Kahekili II. auf Maui und Oʻahu. Während des Krieges kaufte Kamehameha Gewehre und Munition von britischen und amerikanischen Händlern, und die Briten John Young und Isaac Davis wurden seine Berater."
+     "de": "Als Kalaniʻōpuʻu, Herrscher (aliʻi nui) der Insel Hawaiʻi, 1782 starb, erbte sein Sohn Kīwalaʻō das Reich. Der Neffe Kamehameha erhielt stattdessen eine religiöse Aufgabe, nämlich den Kriegsgott Kūkaʻilimoku und das Tal Waipiʻo zu betreuen. Als Häuptlinge aus Kona beschlossen, Kamehameha zu unterstützen, kam es zum Krieg. Die anderen Inseln wurden von eigenen Häuptlingen regiert, vor allem von Kahekili II. auf Maui und Oʻahu. Während des Krieges kaufte Kamehameha Gewehre und Munition von britischen und amerikanischen Händlern, und die Briten John Young und Isaac Davis wurden seine Berater.",
+     "es": "Cuando Kalaniʻōpuʻu, gobernante (aliʻi nui) de la isla de Hawái, murió en 1782, su hijo Kīwalaʻō heredó el reino. Su sobrino Kamehameha recibió en cambio una tarea religiosa, la de cuidar del dios de la guerra Kūkaʻilimoku, y el valle de Waipiʻo. Cuando jefes de Kona decidieron apoyar a Kamehameha, estalló la guerra. Las demás islas las gobernaban sus propios jefes, sobre todo Kahekili II en Maui y Oʻahu. Durante la guerra, Kamehameha compró fusiles y munición a comerciantes británicos y estadounidenses, y los británicos John Young e Isaac Davis se convirtieron en sus consejeros."
     },
     "parties": [
      {
       "name": {
        "sv": "Kamehameha",
        "en": "Kamehameha",
-       "de": "Kamehameha"
+       "de": "Kamehameha",
+       "es": "Kamehameha"
       },
       "members": {
        "sv": "Kamehameha och hans släktingar och bundsförvanter bland hövdingarna i Kona, bland andra Keʻeaumoku, Keaweaheulu, Kekūhaupiʻo och tvillingarna Kameʻeiamoku och Kamanawa, med rådgivarna John Young och Isaac Davis.",
        "en": "Kamehameha and his relatives and allies among the chiefs of Kona, among them Keʻeaumoku, Keaweaheulu, Kekūhaupiʻo and the twins Kameʻeiamoku and Kamanawa, with the advisers John Young and Isaac Davis.",
-       "de": "Kamehameha und seine Verwandten und Verbündeten unter den Häuptlingen von Kona, darunter Keʻeaumoku, Keaweaheulu, Kekūhaupiʻo und die Zwillinge Kameʻeiamoku und Kamanawa, mit den Beratern John Young und Isaac Davis."
+       "de": "Kamehameha und seine Verwandten und Verbündeten unter den Häuptlingen von Kona, darunter Keʻeaumoku, Keaweaheulu, Kekūhaupiʻo und die Zwillinge Kameʻeiamoku und Kamanawa, mit den Beratern John Young und Isaac Davis.",
+       "es": "Kamehameha y sus parientes y aliados entre los jefes de Kona, entre ellos Keʻeaumoku, Keaweaheulu, Kekūhaupiʻo y los gemelos Kameʻeiamoku y Kamanawa, con los consejeros John Young e Isaac Davis."
       }
      },
      {
       "name": {
        "sv": "Hans motståndare",
        "en": "His opponents",
-       "de": "Seine Gegner"
+       "de": "Seine Gegner",
+       "es": "Sus adversarios"
       },
       "members": {
        "sv": "På ön Hawaiʻi Kīwalaʻō och senare hans halvbror Keōua Kūʻahuʻula; på Maui, Molokaʻi och Oʻahu Kahekili II och hans son Kalanikūpule, som 1795 fick hjälp av hövdingen Kaʻiana när denne gick över från Kamehameha; på Kauaʻi Kāʻeokūlani och sedan Kaumualiʻi.",
        "en": "On the island of Hawaiʻi, Kīwalaʻō and later his half-brother Keōua Kūʻahuʻula; on Maui, Molokaʻi and Oʻahu, Kahekili II and his son Kalanikūpule, who in 1795 was helped by the chief Kaʻiana when he went over from Kamehameha; on Kauaʻi, Kāʻeokūlani and then Kaumualiʻi.",
-       "de": "Auf der Insel Hawaiʻi Kīwalaʻō und später sein Halbbruder Keōua Kūʻahuʻula; auf Maui, Molokaʻi und Oʻahu Kahekili II. und sein Sohn Kalanikūpule, dem 1795 der Häuptling Kaʻiana half, als dieser von Kamehameha überlief; auf Kauaʻi Kāʻeokūlani und danach Kaumualiʻi."
+       "de": "Auf der Insel Hawaiʻi Kīwalaʻō und später sein Halbbruder Keōua Kūʻahuʻula; auf Maui, Molokaʻi und Oʻahu Kahekili II. und sein Sohn Kalanikūpule, dem 1795 der Häuptling Kaʻiana half, als dieser von Kamehameha überlief; auf Kauaʻi Kāʻeokūlani und danach Kaumualiʻi.",
+       "es": "En la isla de Hawái, Kīwalaʻō y más tarde su medio hermano Keōua Kūʻahuʻula; en Maui, Molokaʻi y Oʻahu, Kahekili II y su hijo Kalanikūpule, que en 1795 recibió la ayuda del jefe Kaʻiana cuando este abandonó a Kamehameha; en Kauaʻi, Kāʻeokūlani y después Kaumualiʻi."
       }
      }
     ],
     "outcome": {
      "sv": "Efter segern vid Nuʻuanu 1795 kallades Kamehamehas rike för första gången kungariket Hawaiʻi. Två försök att erövra Kauaʻi misslyckades, 1796 i storm och 1803 på grund av sjukdom, men 1810 erkände Kauaʻis kung Kaumualiʻi Kamehameha som högste härskare och fick fortsätta att styra ön under honom. Kamehameha gav riket ett gemensamt rättssystem.",
      "en": "After the victory at Nuʻuanu in 1795, Kamehameha’s realm was for the first time called the Kingdom of Hawaiʻi. Two attempts to conquer Kauaʻi failed, in 1796 because of a storm and in 1803 because of disease, but in 1810 Kauaʻi’s king Kaumualiʻi recognised Kamehameha as supreme ruler and was allowed to keep governing the island under him. Kamehameha gave the kingdom a common legal system.",
-     "de": "Nach dem Sieg bei Nuʻuanu 1795 wurde Kamehamehas Reich zum ersten Mal Königreich Hawaiʻi genannt. Zwei Versuche, Kauaʻi zu erobern, scheiterten, 1796 an einem Sturm und 1803 wegen einer Krankheit, doch 1810 erkannte Kauaʻis König Kaumualiʻi Kamehameha als obersten Herrscher an und durfte die Insel weiter unter ihm regieren. Kamehameha gab dem Reich ein gemeinsames Rechtssystem."
+     "de": "Nach dem Sieg bei Nuʻuanu 1795 wurde Kamehamehas Reich zum ersten Mal Königreich Hawaiʻi genannt. Zwei Versuche, Kauaʻi zu erobern, scheiterten, 1796 an einem Sturm und 1803 wegen einer Krankheit, doch 1810 erkannte Kauaʻis König Kaumualiʻi Kamehameha als obersten Herrscher an und durfte die Insel weiter unter ihm regieren. Kamehameha gab dem Reich ein gemeinsames Rechtssystem.",
+     "es": "Tras la victoria de Nuʻuanu en 1795, el reino de Kamehameha se llamó por primera vez Reino de Hawái. Dos intentos de conquistar Kauaʻi fracasaron, en 1796 por una tormenta y en 1803 por una enfermedad, pero en 1810 el rey de Kauaʻi, Kaumualiʻi, reconoció a Kamehameha como soberano supremo y pudo seguir gobernando la isla bajo su autoridad. Kamehameha dio al reino un sistema jurídico común."
     },
     "casualties": {
      "sv": "Källorna har inga samlade uppskattningar av hur många som dog. Vid Kepaniwai 1790 dog så många att floden enligt traditionen \"dämdes upp\" av de döda, och vid Nuʻuanu 1795 föll eller knuffades över 700 krigare från Oʻahu utför klippan Nuʻuanu Pali. När en väg byggdes där 1898 hittades 800 dödskallar.",
      "en": "The sources have no overall estimates of how many died. At Kepaniwai in 1790 so many died that, according to tradition, the stream was “dammed up” by the dead, and at Nuʻuanu in 1795 over 700 Oʻahu warriors fell or were pushed over the Nuʻuanu Pali cliff. When a road was built there in 1898, 800 skulls were found.",
-     "de": "Die Quellen haben keine Gesamtschätzungen, wie viele starben. Bei Kepaniwai 1790 starben so viele, dass der Bach der Überlieferung nach von den Toten „aufgestaut“ wurde, und bei Nuʻuanu 1795 fielen oder wurden über 700 Krieger von Oʻahu die Klippe Nuʻuanu Pali hinabgestoßen. Als dort 1898 eine Straße gebaut wurde, fand man 800 Schädel."
+     "de": "Die Quellen haben keine Gesamtschätzungen, wie viele starben. Bei Kepaniwai 1790 starben so viele, dass der Bach der Überlieferung nach von den Toten „aufgestaut“ wurde, und bei Nuʻuanu 1795 fielen oder wurden über 700 Krieger von Oʻahu die Klippe Nuʻuanu Pali hinabgestoßen. Als dort 1898 eine Straße gebaut wurde, fand man 800 Schädel.",
+     "es": "Las fuentes no ofrecen estimaciones generales de cuántos murieron. En Kepaniwai, en 1790, murieron tantos que, según la tradición, el río quedó «represado» por los muertos, y en Nuʻuanu, en 1795, más de 700 guerreros de Oʻahu cayeron o fueron empujados por el acantilado de Nuʻuanu Pali. Cuando se construyó allí una carretera en 1898, se encontraron 800 cráneos."
     },
     "sources": [
      "wp-kamehameha-i",
@@ -3662,29 +3713,34 @@
    "place": {
     "sv": "Mokuʻōhai söder om Kealakekuabukten, ön Hawaiʻi",
     "en": "Mokuʻōhai south of Kealakekua Bay, island of Hawaiʻi",
-    "de": "Mokuʻōhai südlich der Kealakekua-Bucht, Insel Hawaiʻi"
+    "de": "Mokuʻōhai südlich der Kealakekua-Bucht, Insel Hawaiʻi",
+    "es": "Mokuʻōhai, al sur de la bahía de Kealakekua, isla de Hawái"
    },
    "title": {
     "sv": "Slaget vid Mokuʻōhai",
     "en": "Battle of Mokuʻōhai",
-    "de": "Schlacht bei Mokuʻōhai"
+    "de": "Schlacht bei Mokuʻōhai",
+    "es": "Batalla de Mokuʻōhai"
    },
    "summary": {
     "sv": "Kamehameha och hövdingarna från Kona besegrar Kīwalaʻō, som dödas i slaget. Kvinnor och barn från båda sidor söker skydd i fristaden Puʻuhonua o Hōnaunau. Efter segern styr Kamehameha norra och västra delen av ön Hawaiʻi.",
     "en": "Kamehameha and the chiefs from Kona defeat Kīwalaʻō, who is killed in the battle. Women and children from both sides seek shelter at the place of refuge Puʻuhonua o Hōnaunau. After the victory, Kamehameha rules the northern and western parts of the island of Hawaiʻi.",
-    "de": "Kamehameha und die Häuptlinge aus Kona besiegen Kīwalaʻō, der in der Schlacht getötet wird. Frauen und Kinder beider Seiten suchen Schutz an der Zufluchtsstätte Puʻuhonua o Hōnaunau. Nach dem Sieg herrscht Kamehameha über den nördlichen und westlichen Teil der Insel Hawaiʻi."
+    "de": "Kamehameha und die Häuptlinge aus Kona besiegen Kīwalaʻō, der in der Schlacht getötet wird. Frauen und Kinder beider Seiten suchen Schutz an der Zufluchtsstätte Puʻuhonua o Hōnaunau. Nach dem Sieg herrscht Kamehameha über den nördlichen und westlichen Teil der Insel Hawaiʻi.",
+    "es": "Kamehameha y los jefes de Kona derrotan a Kīwalaʻō, que muere en la batalla. Mujeres y niños de ambos bandos buscan refugio en el lugar de asilo de Puʻuhonua o Hōnaunau. Tras la victoria, Kamehameha gobierna el norte y el oeste de la isla de Hawái."
    },
    "note": {
     "kind": "date",
     "title": {
      "sv": "Om datumet",
      "en": "About the date",
-     "de": "Zum Datum"
+     "de": "Zum Datum",
+     "es": "Sobre la fecha"
     },
     "text": {
      "sv": "Wikipedia anger bara året 1782. Wikidata anger juli 1782.",
      "en": "Wikipedia gives only the year 1782. Wikidata gives July 1782.",
-     "de": "Wikipedia gibt nur das Jahr 1782 an. Wikidata gibt Juli 1782 an."
+     "de": "Wikipedia gibt nur das Jahr 1782 an. Wikidata gibt Juli 1782 an.",
+     "es": "Wikipedia indica solo el año 1782. Wikidata indica julio de 1782."
     }
    },
    "image": {
@@ -3728,17 +3784,20 @@
    "place": {
     "sv": "ʻĪaodalen, Maui",
     "en": "ʻĪao Valley, Maui",
-    "de": "ʻĪao-Tal, Maui"
+    "de": "ʻĪao-Tal, Maui",
+    "es": "Valle de ʻĪao, Maui"
    },
    "title": {
     "sv": "Slaget vid Kepaniwai",
     "en": "Battle of Kepaniwai",
-    "de": "Schlacht bei Kepaniwai"
+    "de": "Schlacht bei Kepaniwai",
+    "es": "Batalla de Kepaniwai"
    },
    "summary": {
     "sv": "Kamehamehas armé på cirka 1 200 krigare landstiger på Maui och möter Kalanikūpules styrkor i ʻĪaodalen. Efter två dagars jämna strider avgör två kanoner, skötta av John Young och Isaac Davis. Slaget hör till de blodigaste i Hawaiis historia, och namnet Kepaniwai betyder ungefär \"de uppdämda vattnen\".",
     "en": "Kamehameha’s army of about 1,200 warriors lands on Maui and meets Kalanikūpule’s forces in ʻĪao Valley. After two days of evenly matched fighting, two cannon, operated by John Young and Isaac Davis, decide the outcome. The battle is among the bloodiest in Hawaiian history, and the name Kepaniwai means roughly “the dammed waters”.",
-    "de": "Kamehamehas Armee von etwa 1.200 Kriegern landet auf Maui und trifft im ʻĪao-Tal auf Kalanikūpules Streitkräfte. Nach zwei Tagen ausgeglichener Kämpfe entscheiden zwei Kanonen, bedient von John Young und Isaac Davis. Die Schlacht gehört zu den blutigsten in der Geschichte Hawaiis, und der Name Kepaniwai bedeutet ungefähr „die aufgestauten Wasser“."
+    "de": "Kamehamehas Armee von etwa 1.200 Kriegern landet auf Maui und trifft im ʻĪao-Tal auf Kalanikūpules Streitkräfte. Nach zwei Tagen ausgeglichener Kämpfe entscheiden zwei Kanonen, bedient von John Young und Isaac Davis. Die Schlacht gehört zu den blutigsten in der Geschichte Hawaiis, und der Name Kepaniwai bedeutet ungefähr „die aufgestauten Wasser“.",
+    "es": "El ejército de Kamehameha, de unos 1200 guerreros, desembarca en Maui y se enfrenta a las fuerzas de Kalanikūpule en el valle de ʻĪao. Tras dos días de combates igualados, deciden la batalla dos cañones manejados por John Young e Isaac Davis. La batalla es una de las más sangrientas de la historia de Hawái, y el nombre Kepaniwai significa aproximadamente «las aguas represadas»."
    },
    "image": {
     "file": "images/events/slaget-vid-kepaniwai.webp",
@@ -3780,29 +3839,34 @@
    "place": {
     "sv": "Puʻukoholā Heiau vid Kawaihae, ön Hawaiʻi",
     "en": "Puʻukoholā Heiau at Kawaihae, island of Hawaiʻi",
-    "de": "Puʻukoholā Heiau bei Kawaihae, Insel Hawaiʻi"
+    "de": "Puʻukoholā Heiau bei Kawaihae, Insel Hawaiʻi",
+    "es": "Puʻukoholā Heiau, junto a Kawaihae, isla de Hawái"
    },
    "title": {
     "sv": "Keōua dödas vid Puʻukoholā",
     "en": "Keōua is killed at Puʻukoholā",
-    "de": "Keōua wird bei Puʻukoholā getötet"
+    "de": "Keōua wird bei Puʻukoholā getötet",
+    "es": "Keōua muere en Puʻukoholā"
    },
    "summary": {
     "sv": "Sommaren 1791 står Kamehamehas stora tempel Puʻukoholā Heiau klart. Han bjuder dit sin kusin och rival Keōua Kūʻahuʻula, till synes för fredsförhandlingar. När Keōua stiger i land dödas han och hans följe. Kamehameha härskar nu över hela ön Hawaiʻi.",
     "en": "In the summer of 1791, Kamehameha’s great temple Puʻukoholā Heiau is completed. He invites his cousin and rival Keōua Kūʻahuʻula there, seemingly for peace negotiations. When Keōua steps ashore, he and his entourage are killed. Kamehameha now rules the whole island of Hawaiʻi.",
-    "de": "Im Sommer 1791 ist Kamehamehas großer Tempel Puʻukoholā Heiau fertiggestellt. Er lädt seinen Cousin und Rivalen Keōua Kūʻahuʻula dorthin ein, scheinbar zu Friedensverhandlungen. Als Keōua an Land geht, werden er und sein Gefolge getötet. Kamehameha herrscht nun über die ganze Insel Hawaiʻi."
+    "de": "Im Sommer 1791 ist Kamehamehas großer Tempel Puʻukoholā Heiau fertiggestellt. Er lädt seinen Cousin und Rivalen Keōua Kūʻahuʻula dorthin ein, scheinbar zu Friedensverhandlungen. Als Keōua an Land geht, werden er und sein Gefolge getötet. Kamehameha herrscht nun über die ganze Insel Hawaiʻi.",
+    "es": "En el verano de 1791 se termina el gran templo de Kamehameha, Puʻukoholā Heiau. Invita allí a su primo y rival Keōua Kūʻahuʻula, en apariencia para negociar la paz. Cuando Keōua desembarca, él y su séquito son asesinados. Kamehameha gobierna ahora toda la isla de Hawái."
    },
    "note": {
     "kind": "single-source",
     "title": {
      "sv": "Bara en källa",
      "en": "Only one source",
-     "de": "Nur eine Quelle"
+     "de": "Nur eine Quelle",
+     "es": "Solo una fuente"
     },
     "text": {
      "sv": "Händelsen bygger bara på Wikipedia (artiklarna om Kamehameha I och Puʻukoholā Heiau). Källorna anger olika versioner av hur Keōua dog.",
      "en": "The event is based only on Wikipedia (the articles on Kamehameha I and Puʻukoholā Heiau). The sources give different versions of how Keōua died.",
-     "de": "Das Ereignis beruht nur auf Wikipedia (die Artikel über Kamehameha I. und Puʻukoholā Heiau). Die Quellen nennen verschiedene Versionen davon, wie Keōua starb."
+     "de": "Das Ereignis beruht nur auf Wikipedia (die Artikel über Kamehameha I. und Puʻukoholā Heiau). Die Quellen nennen verschiedene Versionen davon, wie Keōua starb.",
+     "es": "El acontecimiento se basa solo en Wikipedia (los artículos sobre Kamehameha I y Puʻukoholā Heiau). Las fuentes dan distintas versiones de cómo murió Keōua."
     }
    },
    "image": {
@@ -3847,29 +3911,34 @@
    "place": {
     "sv": "Nuʻuanudalen och Nuʻuanu Pali, Oʻahu",
     "en": "Nuʻuanu Valley and Nuʻuanu Pali, Oʻahu",
-    "de": "Nuʻuanu-Tal und Nuʻuanu Pali, Oʻahu"
+    "de": "Nuʻuanu-Tal und Nuʻuanu Pali, Oʻahu",
+    "es": "Valle de Nuʻuanu y Nuʻuanu Pali, Oʻahu"
    },
    "title": {
     "sv": "Slaget vid Nuʻuanu",
     "en": "Battle of Nuʻuanu",
-    "de": "Schlacht bei Nuʻuanu"
+    "de": "Schlacht bei Nuʻuanu",
+    "es": "Batalla de Nuʻuanu"
    },
    "summary": {
     "sv": "I maj 1795 landstiger Kamehamehas armé vid Waikīkī och driver Kalanikūpules styrkor uppför Nuʻuanudalen. Vid klippan Nuʻuanu Pali faller eller knuffas över 700 krigare från Oʻahu utför stupet. På hawaiiska kallas slaget Kalelekaʻanae, \"den hoppande multen\". Efter segern kallas Kamehamehas rike för första gången kungariket Hawaiʻi.",
     "en": "In May 1795, Kamehameha’s army lands at Waikīkī and drives Kalanikūpule’s forces up Nuʻuanu Valley. At the Nuʻuanu Pali cliff, over 700 Oʻahu warriors fall or are pushed over the precipice. In Hawaiian the battle is called Kalelekaʻanae, “the leaping mullet”. After the victory, Kamehameha’s realm is for the first time called the Kingdom of Hawaiʻi.",
-    "de": "Im Mai 1795 landet Kamehamehas Armee bei Waikīkī und treibt Kalanikūpules Streitkräfte das Nuʻuanu-Tal hinauf. An der Klippe Nuʻuanu Pali fallen oder werden über 700 Krieger von Oʻahu über den Abgrund gestoßen. Auf Hawaiianisch heißt die Schlacht Kalelekaʻanae, „die springende Meeräsche“. Nach dem Sieg wird Kamehamehas Reich zum ersten Mal Königreich Hawaiʻi genannt."
+    "de": "Im Mai 1795 landet Kamehamehas Armee bei Waikīkī und treibt Kalanikūpules Streitkräfte das Nuʻuanu-Tal hinauf. An der Klippe Nuʻuanu Pali fallen oder werden über 700 Krieger von Oʻahu über den Abgrund gestoßen. Auf Hawaiianisch heißt die Schlacht Kalelekaʻanae, „die springende Meeräsche“. Nach dem Sieg wird Kamehamehas Reich zum ersten Mal Königreich Hawaiʻi genannt.",
+    "es": "En mayo de 1795, el ejército de Kamehameha desembarca en Waikīkī y empuja a las fuerzas de Kalanikūpule valle de Nuʻuanu arriba. En el acantilado de Nuʻuanu Pali, más de 700 guerreros de Oʻahu caen o son empujados al precipicio. En hawaiano la batalla se llama Kalelekaʻanae, «el mújol que salta». Tras la victoria, el reino de Kamehameha se llama por primera vez Reino de Hawái."
    },
    "note": {
     "kind": "disagreement",
     "title": {
      "sv": "Källorna skiljer sig",
      "en": "The sources differ",
-     "de": "Die Quellen weichen voneinander ab"
+     "de": "Die Quellen weichen voneinander ab",
+     "es": "Las fuentes difieren"
     },
     "text": {
      "sv": "Wikipedia och Wikidata anger båda maj 1795 och Nuʻuanu, men koordinaterna skiljer sig: Wikipedia anger en punkt vid 21,233° N, söder om dalen, medan Wikidata anger 21,367° N vid Nuʻuanu Pali. Globen använder Wikidatas punkt. Wikipedia påpekar också att det finns \"olika och ibland motstridiga\" berättelser om slaget.",
      "en": "Wikipedia and Wikidata both give May 1795 and Nuʻuanu, but the coordinates differ: Wikipedia gives a point at 21.233° N, south of the valley, while Wikidata gives 21.367° N at Nuʻuanu Pali. The globe uses Wikidata’s point. Wikipedia also points out that there are “varying and sometimes conflicting” accounts of the battle.",
-     "de": "Wikipedia und Wikidata geben beide Mai 1795 und Nuʻuanu an, doch die Koordinaten unterscheiden sich: Wikipedia gibt einen Punkt bei 21,233° N südlich des Tals an, während Wikidata 21,367° N bei Nuʻuanu Pali angibt. Der Globus verwendet den Punkt von Wikidata. Wikipedia weist außerdem darauf hin, dass es „unterschiedliche und manchmal widersprüchliche“ Berichte über die Schlacht gibt."
+     "de": "Wikipedia und Wikidata geben beide Mai 1795 und Nuʻuanu an, doch die Koordinaten unterscheiden sich: Wikipedia gibt einen Punkt bei 21,233° N südlich des Tals an, während Wikidata 21,367° N bei Nuʻuanu Pali angibt. Der Globus verwendet den Punkt von Wikidata. Wikipedia weist außerdem darauf hin, dass es „unterschiedliche und manchmal widersprüchliche“ Berichte über die Schlacht gibt.",
+     "es": "Wikipedia y Wikidata indican ambas mayo de 1795 y Nuʻuanu, pero las coordenadas difieren: Wikipedia da un punto a 21,233° N, al sur del valle, mientras que Wikidata da 21,367° N, en Nuʻuanu Pali. El globo usa el punto de Wikidata. Wikipedia señala además que hay relatos «distintos y a veces contradictorios» de la batalla."
     }
    },
    "image": {
@@ -3879,7 +3948,8 @@
     "caption": {
      "sv": "Illustration i stil med en gravyr från en resa i Stilla havet, inte en historisk bild.",
      "en": "Illustration in the style of an engraving from a Pacific voyage, not a historical image.",
-     "de": "Illustration im Stil eines Stichs von einer Reise im Pazifik, kein historisches Bild."
+     "de": "Illustration im Stil eines Stichs von einer Reise im Pazifik, kein historisches Bild.",
+     "es": "Ilustración al estilo de un grabado de un viaje por el Pacífico, no una imagen histórica."
     },
     "credit": "AI-genererad med ChatGPT, 2026-10-30",
     "license": "CC BY 4.0",
@@ -3922,59 +3992,69 @@
    "place": {
     "sv": "Centraleuropa (började i Prag)",
     "en": "Central Europe (began in Prague)",
-    "de": "Mitteleuropa (begann in Prag)"
+    "de": "Mitteleuropa (begann in Prag)",
+    "es": "Europa Central (comenzó en Praga)"
    },
    "title": {
     "sv": "Trettioåriga kriget",
     "en": "Thirty Years’ War",
-    "de": "Dreißigjähriger Krieg"
+    "de": "Dreißigjähriger Krieg",
+    "es": "Guerra de los Treinta Años"
    },
    "summary": {
     "sv": "Ett av de mest förödande krigen i Europas historia, främst utkämpat i Centraleuropa. Uppskattningsvis 4,5–8 miljoner soldater och civila dog av strider, svält eller sjukdom.",
     "en": "One of the most devastating wars in the history of Europe, fought mainly in Central Europe. An estimated 4.5–8 million soldiers and civilians died of fighting, starvation or disease.",
-    "de": "Einer der verheerendsten Kriege in der Geschichte Europas, vor allem in Mitteleuropa ausgetragen. Schätzungsweise 4,5–8 Millionen Soldaten und Zivilisten starben durch Kämpfe, Hunger oder Krankheit."
+    "de": "Einer der verheerendsten Kriege in der Geschichte Europas, vor allem in Mitteleuropa ausgetragen. Schätzungsweise 4,5–8 Millionen Soldaten und Zivilisten starben durch Kämpfe, Hunger oder Krankheit.",
+    "es": "Una de las guerras más devastadoras de la historia de Europa, librada sobre todo en Europa Central. Se calcula que entre 4,5 y 8 millones de soldados y civiles murieron por los combates, el hambre o las enfermedades."
    },
    "story": {
     "intro": {
      "sv": "Reformationen hade delat det tysk-romerska riket mellan katoliker och protestanter. Freden i Augsburg 1555 skulle hålla isär dem, men den höll inte när protestantismen spreds. Kriget bröt ut 1618, när den protestantiske Fredrik V av Pfalz blev kung av Böhmen i stället för den katolske Ferdinand II. Det som började som en strid inom riket blev ett europeiskt krig: Danmark och Sverige gick in för att vinna land och skydda protestanterna, och från 1635 stred Frankrike mot sina rivaler habsburgarna.",
      "en": "The Reformation had divided the Holy Roman Empire between Catholics and Protestants. The Peace of Augsburg in 1555 was meant to keep them apart, but it did not hold as Protestantism spread. The war broke out in 1618, when the Protestant Frederick V of the Palatinate became king of Bohemia instead of the Catholic Ferdinand II. What began as a conflict within the empire became a European war: Denmark and Sweden entered to win land and protect the Protestants, and from 1635 France fought against its rivals the Habsburgs.",
-     "de": "Die Reformation hatte das Heilige Römische Reich zwischen Katholiken und Protestanten gespalten. Der Augsburger Friede von 1555 sollte sie auseinanderhalten, doch er hielt nicht, als sich der Protestantismus ausbreitete. Der Krieg brach 1618 aus, als der protestantische Friedrich V. von der Pfalz statt des katholischen Ferdinand II. König von Böhmen wurde. Was als Streit innerhalb des Reiches begann, wurde zu einem europäischen Krieg: Dänemark und Schweden griffen ein, um Land zu gewinnen und die Protestanten zu schützen, und ab 1635 kämpfte Frankreich gegen seine Rivalen, die Habsburger."
+     "de": "Die Reformation hatte das Heilige Römische Reich zwischen Katholiken und Protestanten gespalten. Der Augsburger Friede von 1555 sollte sie auseinanderhalten, doch er hielt nicht, als sich der Protestantismus ausbreitete. Der Krieg brach 1618 aus, als der protestantische Friedrich V. von der Pfalz statt des katholischen Ferdinand II. König von Böhmen wurde. Was als Streit innerhalb des Reiches begann, wurde zu einem europäischen Krieg: Dänemark und Schweden griffen ein, um Land zu gewinnen und die Protestanten zu schützen, und ab 1635 kämpfte Frankreich gegen seine Rivalen, die Habsburger.",
+     "es": "La Reforma había dividido el Sacro Imperio Romano Germánico entre católicos y protestantes. La Paz de Augsburgo de 1555 debía mantenerlos separados, pero no se sostuvo a medida que se extendía el protestantismo. La guerra estalló en 1618, cuando el protestante Federico V del Palatinado se convirtió en rey de Bohemia en lugar del católico Fernando II. Lo que empezó como un conflicto dentro del imperio se convirtió en una guerra europea: Dinamarca y Suecia intervinieron para ganar territorio y proteger a los protestantes, y desde 1635 Francia luchó contra sus rivales, los Habsburgo."
     },
     "parties": [
      {
       "name": {
        "sv": "Mot habsburgarna",
        "en": "Against the Habsburgs",
-       "de": "Gegen die Habsburger"
+       "de": "Gegen die Habsburger",
+       "es": "Contra los Habsburgo"
       },
       "members": {
        "sv": "Böhmen, Pfalz, Danmark–Norge, Sverige, Nederländerna, Hessen-Kassel med flera, och från 1635 Frankrike. Sachsen och Brandenburg stod på denna sida till freden i Prag 1635.",
        "en": "Bohemia, the Palatinate, Denmark–Norway, Sweden, the Netherlands, Hesse-Kassel and others, and from 1635 France. Saxony and Brandenburg were on this side until the Peace of Prague in 1635.",
-       "de": "Böhmen, die Pfalz, Dänemark-Norwegen, Schweden, die Niederlande, Hessen-Kassel und andere, und ab 1635 Frankreich. Sachsen und Brandenburg standen bis zum Prager Frieden 1635 auf dieser Seite."
+       "de": "Böhmen, die Pfalz, Dänemark-Norwegen, Schweden, die Niederlande, Hessen-Kassel und andere, und ab 1635 Frankreich. Sachsen und Brandenburg standen bis zum Prager Frieden 1635 auf dieser Seite.",
+       "es": "Bohemia, el Palatinado, Dinamarca-Noruega, Suecia, los Países Bajos, Hesse-Kassel y otros, y desde 1635 Francia. Sajonia y Brandeburgo estuvieron de este lado hasta la Paz de Praga de 1635."
       }
      },
      {
       "name": {
        "sv": "För habsburgarna",
        "en": "For the Habsburgs",
-       "de": "Für die Habsburger"
+       "de": "Für die Habsburger",
+       "es": "Con los Habsburgo"
       },
       "members": {
        "sv": "Kejsaren och den habsburgska monarkin, Spanien, Bayern och Katolska ligan.",
        "en": "The Emperor and the Habsburg monarchy, Spain, Bavaria and the Catholic League.",
-       "de": "Der Kaiser und die Habsburgermonarchie, Spanien, Bayern und die Katholische Liga."
+       "de": "Der Kaiser und die Habsburgermonarchie, Spanien, Bayern und die Katholische Liga.",
+       "es": "El emperador y la monarquía de los Habsburgo, España, Baviera y la Liga Católica."
       }
      }
     ],
     "outcome": {
      "sv": "Westfaliska freden 1648. Staterna i riket, som Bayern och Sachsen, fick större självständighet. Sverige fick land i norra Tyskland, bland annat Vorpommern, Wismar och Bremen-Verden. Frankrike fick Dekapolis och Sundgau, och Spanien erkände Nederländernas självständighet.",
      "en": "The Peace of Westphalia in 1648. The states of the empire, such as Bavaria and Saxony, gained greater independence. Sweden gained land in northern Germany, including Western Pomerania, Wismar and Bremen-Verden. France gained the Decapolis and Sundgau, and Spain recognised the independence of the Netherlands.",
-     "de": "Der Westfälische Friede 1648. Die Reichsstände, etwa Bayern und Sachsen, erhielten größere Selbstständigkeit. Schweden erhielt Land in Norddeutschland, darunter Vorpommern, Wismar und Bremen-Verden. Frankreich erhielt die Dekapolis und den Sundgau, und Spanien erkannte die Unabhängigkeit der Niederlande an."
+     "de": "Der Westfälische Friede 1648. Die Reichsstände, etwa Bayern und Sachsen, erhielten größere Selbstständigkeit. Schweden erhielt Land in Norddeutschland, darunter Vorpommern, Wismar und Bremen-Verden. Frankreich erhielt die Dekapolis und den Sundgau, und Spanien erkannte die Unabhängigkeit der Niederlande an.",
+     "es": "La Paz de Westfalia de 1648. Los estados del imperio, como Baviera y Sajonia, obtuvieron mayor independencia. Suecia obtuvo territorios en el norte de Alemania, entre ellos la Pomerania Occidental, Wismar y Bremen-Verden. Francia obtuvo la Decápolis y el Sundgau, y España reconoció la independencia de los Países Bajos."
     },
     "casualties": {
      "sv": "Cirka 4,5–8 miljoner soldater och civila dog av strider, svält och sjukdomar, varav 1,3–1,8 miljoner soldater. På sina håll i Tyskland minskade befolkningen med mer än hälften. Siffrorna är uppskattningar och anges som spann.",
      "en": "About 4.5–8 million soldiers and civilians died of fighting, starvation and disease, of whom 1.3–1.8 million were soldiers. In places in Germany the population fell by more than half. The figures are estimates and are given as ranges.",
-     "de": "Etwa 4,5–8 Millionen Soldaten und Zivilisten starben durch Kämpfe, Hunger und Krankheiten, davon 1,3–1,8 Millionen Soldaten. Stellenweise in Deutschland ging die Bevölkerung um mehr als die Hälfte zurück. Die Zahlen sind Schätzungen und werden als Spannen angegeben."
+     "de": "Etwa 4,5–8 Millionen Soldaten und Zivilisten starben durch Kämpfe, Hunger und Krankheiten, davon 1,3–1,8 Millionen Soldaten. Stellenweise in Deutschland ging die Bevölkerung um mehr als die Hälfte zurück. Die Zahlen sind Schätzungen und werden als Spannen angegeben.",
+     "es": "Unos 4,5–8 millones de soldados y civiles murieron por los combates, el hambre y las enfermedades, de ellos 1,3–1,8 millones de soldados. En algunas partes de Alemania la población se redujo a menos de la mitad. Las cifras son estimaciones y se indican como intervalos."
     },
     "sources": [
      "wp-thirty-years-war"
@@ -3987,7 +4067,8 @@
     "caption": {
      "sv": "Defenestrationen i Prag 1618, då kriget började. Kopparstick av Matthäus Merian i krönikan Theatrum Europaeum (band 1, upplagan från 1662). Public domain.",
      "en": "The Defenestration of Prague in 1618, when the war began. Copper engraving by Matthäus Merian in the chronicle Theatrum Europaeum (volume 1, 1662 edition). Public domain.",
-     "de": "Der Prager Fenstersturz 1618, mit dem der Krieg begann. Kupferstich von Matthäus Merian in der Chronik Theatrum Europaeum (Band 1, Ausgabe von 1662). Public domain."
+     "de": "Der Prager Fenstersturz 1618, mit dem der Krieg begann. Kupferstich von Matthäus Merian in der Chronik Theatrum Europaeum (Band 1, Ausgabe von 1662). Public domain.",
+     "es": "La defenestración de Praga en 1618, cuando comenzó la guerra. Grabado en cobre de Matthäus Merian en la crónica Theatrum Europaeum (tomo 1, edición de 1662). Dominio público."
     },
     "credit": "Matthäus Merian, Theatrum Europaeum / Universitätsbibliothek Augsburg via Wikimedia Commons",
     "license": "Public domain",
@@ -4020,17 +4101,20 @@
    "place": {
     "sv": "Prag, Böhmen",
     "en": "Prague, Bohemia",
-    "de": "Prag, Böhmen"
+    "de": "Prag, Böhmen",
+    "es": "Praga, Bohemia"
    },
    "title": {
     "sv": "Defenestrationen i Prag",
     "en": "Defenestration of Prague",
-    "de": "Prager Fenstersturz"
+    "de": "Prager Fenstersturz",
+    "es": "Defenestración de Praga"
    },
    "summary": {
     "sv": "Den 23 maj 1618 kastas ombud för kejsaren ut genom ett fönster i Prag. Händelsen markerar krigets början.",
     "en": "On 23 May 1618, representatives of the Emperor are thrown out of a window in Prague. The event marks the start of the war.",
-    "de": "Am 23. Mai 1618 werden Gesandte des Kaisers in Prag aus einem Fenster geworfen. Das Ereignis markiert den Beginn des Krieges."
+    "de": "Am 23. Mai 1618 werden Gesandte des Kaisers in Prag aus einem Fenster geworfen. Das Ereignis markiert den Beginn des Krieges.",
+    "es": "El 23 de mayo de 1618, representantes del emperador son arrojados por una ventana en Praga. El acontecimiento marca el comienzo de la guerra."
    },
    "image": {
     "file": "images/events/defenestrationen-1618.webp",
@@ -4076,17 +4160,20 @@
    "place": {
     "sv": "Vita berget nära Prag, Böhmen",
     "en": "White Mountain near Prague, Bohemia",
-    "de": "Weißer Berg bei Prag, Böhmen"
+    "de": "Weißer Berg bei Prag, Böhmen",
+    "es": "Montaña Blanca, cerca de Praga, Bohemia"
    },
    "title": {
     "sv": "Slaget vid Vita berget",
     "en": "Battle of White Mountain",
-    "de": "Schlacht am Weißen Berg"
+    "de": "Schlacht am Weißen Berg",
+    "es": "Batalla de la Montaña Blanca"
    },
    "summary": {
     "sv": "Slaget den 8 november 1620 nära Prag hör till det böhmiska upproret, krigets första fas.",
     "en": "The battle on 8 November 1620 near Prague belongs to the Bohemian Revolt, the first phase of the war.",
-    "de": "Die Schlacht am 8. November 1620 bei Prag gehört zum Böhmischen Aufstand, der ersten Phase des Krieges."
+    "de": "Die Schlacht am 8. November 1620 bei Prag gehört zum Böhmischen Aufstand, der ersten Phase des Krieges.",
+    "es": "La batalla del 8 de noviembre de 1620, cerca de Praga, forma parte de la rebelión bohemia, la primera fase de la guerra."
    },
    "image": {
     "file": "images/events/slaget-vid-vita-berget.webp",
@@ -4130,17 +4217,20 @@
    "place": {
     "sv": "Breitenfeld vid Leipzig, Sachsen",
     "en": "Breitenfeld near Leipzig, Saxony",
-    "de": "Breitenfeld bei Leipzig, Sachsen"
+    "de": "Breitenfeld bei Leipzig, Sachsen",
+    "es": "Breitenfeld, cerca de Leipzig, Sajonia"
    },
    "title": {
     "sv": "Slaget vid Breitenfeld",
     "en": "Battle of Breitenfeld",
-    "de": "Schlacht bei Breitenfeld"
+    "de": "Schlacht bei Breitenfeld",
+    "es": "Batalla de Breitenfeld"
    },
    "summary": {
     "sv": "Den 17 september 1631 leder Gustav II Adolf svenska och sachsiska trupper till seger över kejsarens och Katolska ligans arméer.",
     "en": "On 17 September 1631, Gustavus Adolphus leads Swedish and Saxon troops to victory over the armies of the Emperor and the Catholic League.",
-    "de": "Am 17. September 1631 führt Gustav II. Adolf schwedische und sächsische Truppen zum Sieg über die Armeen des Kaisers und der Katholischen Liga."
+    "de": "Am 17. September 1631 führt Gustav II. Adolf schwedische und sächsische Truppen zum Sieg über die Armeen des Kaisers und der Katholischen Liga.",
+    "es": "El 17 de septiembre de 1631, Gustavo II Adolfo lleva a las tropas suecas y sajonas a la victoria sobre los ejércitos del emperador y de la Liga Católica."
    },
    "image": {
     "file": "images/events/slaget-vid-breitenfeld-1631.webp",
@@ -4185,17 +4275,20 @@
    "place": {
     "sv": "Lützen, Sachsen",
     "en": "Lützen, Saxony",
-    "de": "Lützen, Sachsen"
+    "de": "Lützen, Sachsen",
+    "es": "Lützen, Sajonia"
    },
    "title": {
     "sv": "Gustav II Adolf stupar vid Lützen",
     "en": "Gustavus Adolphus falls at Lützen",
-    "de": "Gustav II. Adolf fällt bei Lützen"
+    "de": "Gustav II. Adolf fällt bei Lützen",
+    "es": "Gustavo II Adolfo cae en Lützen"
    },
    "summary": {
     "sv": "Den 16 november 1632 möts svenska och kejserliga arméer vid Lützen. Gustav II Adolf stupar under slaget.",
     "en": "On 16 November 1632, Swedish and Imperial armies meet at Lützen. Gustavus Adolphus is killed during the battle.",
-    "de": "Am 16. November 1632 treffen bei Lützen schwedische und kaiserliche Armeen aufeinander. Gustav II. Adolf fällt während der Schlacht."
+    "de": "Am 16. November 1632 treffen bei Lützen schwedische und kaiserliche Armeen aufeinander. Gustav II. Adolf fällt während der Schlacht.",
+    "es": "El 16 de noviembre de 1632, los ejércitos sueco e imperial se enfrentan en Lützen. Gustavo II Adolfo muere durante la batalla."
    },
    "image": {
     "file": "images/events/slaget-vid-lutzen-1632.webp",
@@ -4204,7 +4297,8 @@
     "caption": {
      "sv": "Gustav II Adolfs död vid Lützen. Målning av Carl Wahlbom, 1855. Utsnitt. Licens: Public domain.",
      "en": "The death of Gustavus Adolphus at Lützen. Painting by Carl Wahlbom, 1855. Detail. Licence: Public domain.",
-     "de": "Der Tod Gustavs II. Adolf bei Lützen. Gemälde von Carl Wahlbom, 1855. Ausschnitt. Lizenz: Public domain."
+     "de": "Der Tod Gustavs II. Adolf bei Lützen. Gemälde von Carl Wahlbom, 1855. Ausschnitt. Lizenz: Public domain.",
+     "es": "La muerte de Gustavo II Adolfo en Lützen. Pintura de Carl Wahlbom, 1855. Detalle. Licencia: dominio público."
     },
     "credit": "Carl Wahlbom / Wikimedia Commons",
     "license": "Public domain",
@@ -4237,17 +4331,20 @@
    "place": {
     "sv": "Nördlingen, Bayern",
     "en": "Nördlingen, Bavaria",
-    "de": "Nördlingen, Bayern"
+    "de": "Nördlingen, Bayern",
+    "es": "Nördlingen, Baviera"
    },
    "title": {
     "sv": "Slaget vid Nördlingen",
     "en": "Battle of Nördlingen",
-    "de": "Schlacht bei Nördlingen"
+    "de": "Schlacht bei Nördlingen",
+    "es": "Batalla de Nördlingen"
    },
    "summary": {
     "sv": "Den 5–6 september 1634 besegrar kejserliga och spanska trupper svenskarna och deras tyska förbundna.",
     "en": "On 5–6 September 1634, Imperial and Spanish troops defeat the Swedes and their German allies.",
-    "de": "Am 5.–6. September 1634 besiegen kaiserliche und spanische Truppen die Schweden und ihre deutschen Verbündeten."
+    "de": "Am 5.–6. September 1634 besiegen kaiserliche und spanische Truppen die Schweden und ihre deutschen Verbündeten.",
+    "es": "Los días 5 y 6 de septiembre de 1634, tropas imperiales y españolas derrotan a los suecos y a sus aliados alemanes."
    },
    "wikidata": "Q312212",
    "sources": [
@@ -4275,17 +4372,20 @@
    "place": {
     "sv": "Wittstock, Brandenburg",
     "en": "Wittstock, Brandenburg",
-    "de": "Wittstock, Brandenburg"
+    "de": "Wittstock, Brandenburg",
+    "es": "Wittstock, Brandeburgo"
    },
    "title": {
     "sv": "Slaget vid Wittstock",
     "en": "Battle of Wittstock",
-    "de": "Schlacht bei Wittstock"
+    "de": "Schlacht bei Wittstock",
+    "es": "Batalla de Wittstock"
    },
    "summary": {
     "sv": "Den 4 oktober 1636 vinner en svensk armé under Johan Banér ett slag vid Wittstock.",
     "en": "On 4 October 1636, a Swedish army under Johan Banér wins a battle at Wittstock.",
-    "de": "Am 4. Oktober 1636 gewinnt eine schwedische Armee unter Johan Banér eine Schlacht bei Wittstock."
+    "de": "Am 4. Oktober 1636 gewinnt eine schwedische Armee unter Johan Banér eine Schlacht bei Wittstock.",
+    "es": "El 4 de octubre de 1636, un ejército sueco al mando de Johan Banér gana una batalla en Wittstock."
    },
    "image": {
     "file": "images/events/slaget-vid-wittstock.webp",
@@ -4329,17 +4429,20 @@
    "place": {
     "sv": "Rocroi, Frankrike",
     "en": "Rocroi, France",
-    "de": "Rocroi, Frankreich"
+    "de": "Rocroi, Frankreich",
+    "es": "Rocroi, Francia"
    },
    "title": {
     "sv": "Slaget vid Rocroi",
     "en": "Battle of Rocroi",
-    "de": "Schlacht bei Rocroi"
+    "de": "Schlacht bei Rocroi",
+    "es": "Batalla de Rocroi"
    },
    "summary": {
     "sv": "Den 19 maj 1643 besegrar franska trupper en spansk armé vid Rocroi.",
     "en": "On 19 May 1643, French troops defeat a Spanish army at Rocroi.",
-    "de": "Am 19. Mai 1643 besiegen französische Truppen bei Rocroi eine spanische Armee."
+    "de": "Am 19. Mai 1643 besiegen französische Truppen bei Rocroi eine spanische Armee.",
+    "es": "El 19 de mayo de 1643, tropas francesas derrotan a un ejército español en Rocroi."
    },
    "wikidata": "Q728480",
    "sources": [
@@ -4367,17 +4470,20 @@
    "place": {
     "sv": "Jankov, Böhmen",
     "en": "Jankov, Bohemia",
-    "de": "Jankov, Böhmen"
+    "de": "Jankov, Böhmen",
+    "es": "Jankov, Bohemia"
    },
    "title": {
     "sv": "Slaget vid Jankau",
     "en": "Battle of Jankau",
-    "de": "Schlacht bei Jankau"
+    "de": "Schlacht bei Jankau",
+    "es": "Batalla de Jankau"
    },
    "summary": {
     "sv": "Den 6 mars 1645 vinner Sverige ett slag vid Jankov i Böhmen.",
     "en": "On 6 March 1645, Sweden wins a battle at Jankov in Bohemia.",
-    "de": "Am 6. März 1645 gewinnt Schweden eine Schlacht bei Jankov in Böhmen."
+    "de": "Am 6. März 1645 gewinnt Schweden eine Schlacht bei Jankov in Böhmen.",
+    "es": "El 6 de marzo de 1645, Suecia gana una batalla en Jankov, en Bohemia."
    },
    "wikidata": "Q1415925",
    "sources": [
@@ -4407,17 +4513,20 @@
    "place": {
     "sv": "Osnabrück och Münster, Westfalen",
     "en": "Osnabrück and Münster, Westphalia",
-    "de": "Osnabrück und Münster, Westfalen"
+    "de": "Osnabrück und Münster, Westfalen",
+    "es": "Osnabrück y Münster, Westfalia"
    },
    "title": {
     "sv": "Westfaliska freden",
     "en": "Peace of Westphalia",
-    "de": "Westfälischer Friede"
+    "de": "Westfälischer Friede",
+    "es": "Paz de Westfalia"
    },
    "summary": {
     "sv": "Fredsavtalen i Osnabrück och Münster undertecknas den 24 oktober 1648 och avslutar kriget.",
     "en": "The peace treaties in Osnabrück and Münster are signed on 24 October 1648 and end the war.",
-    "de": "Die Friedensverträge in Osnabrück und Münster werden am 24. Oktober 1648 unterzeichnet und beenden den Krieg."
+    "de": "Die Friedensverträge in Osnabrück und Münster werden am 24. Oktober 1648 unterzeichnet und beenden den Krieg.",
+    "es": "Los tratados de paz de Osnabrück y Münster se firman el 24 de octubre de 1648 y ponen fin a la guerra."
    },
    "image": {
     "file": "images/events/westfaliska-freden.webp",
@@ -4469,72 +4578,84 @@
    "place": {
     "sv": "Norra, mellersta och östra Europa (började vid Riga i svenska Livland)",
     "en": "Northern, central and eastern Europe (began at Riga in Swedish Livonia)",
-    "de": "Nord-, Mittel- und Osteuropa (begann bei Riga in Schwedisch-Livland)"
+    "de": "Nord-, Mittel- und Osteuropa (begann bei Riga in Schwedisch-Livland)",
+    "es": "Norte, centro y este de Europa (comenzó en Riga, en la Livonia sueca)"
    },
    "title": {
     "sv": "Stora nordiska kriget",
     "en": "Great Northern War",
-    "de": "Großer Nordischer Krieg"
+    "de": "Großer Nordischer Krieg",
+    "es": "Gran Guerra del Norte"
    },
    "summary": {
     "sv": "Ett krig om makten kring Östersjön 1700–1721. En koalition ledd av Ryssland bröt Sveriges ställning som stormakt, och Ryssland blev den ledande makten i regionen. Troligen dog mer än en miljon människor.",
     "en": "A war over power around the Baltic Sea in 1700–1721. A coalition led by Russia broke Sweden’s position as a great power, and Russia became the leading power in the region. Probably more than a million people died.",
-    "de": "Ein Krieg um die Macht rund um die Ostsee 1700–1721. Eine von Russland angeführte Koalition brach Schwedens Stellung als Großmacht, und Russland wurde zur führenden Macht in der Region. Wahrscheinlich starben mehr als eine Million Menschen."
+    "de": "Ein Krieg um die Macht rund um die Ostsee 1700–1721. Eine von Russland angeführte Koalition brach Schwedens Stellung als Großmacht, und Russland wurde zur führenden Macht in der Region. Wahrscheinlich starben mehr als eine Million Menschen.",
+    "es": "Una guerra por el poder en torno al mar Báltico en 1700–1721. Una coalición encabezada por Rusia quebró la posición de Suecia como gran potencia, y Rusia se convirtió en la potencia dominante de la región. Probablemente murieron más de un millón de personas."
    },
    "note": {
     "kind": "calendar",
     "title": {
      "sv": "Om kalendern",
      "en": "About the calendar",
-     "de": "Zum Kalender"
+     "de": "Zum Kalender",
+     "es": "Sobre el calendario"
     },
     "text": {
      "sv": "Källorna anger datum i tre olika kalendrar: den julianska (gamla stilen), den gregorianska (nya stilen) och den svenska. Sverige hoppade över skottdagen 1700 och hade en egen svensk kalender från 1 mars 1700 till 30 februari 1712, en dag före den julianska och tio dagar efter den gregorianska. Sedan återgick Sverige till den julianska kalendern och gick över till den gregorianska först 1753. Slaget vid Poltava står därför som 27 juni (juliansk), 28 juni (svensk) eller 8 juli 1709 (gregoriansk). På globen anges alla datum i gregoriansk kalender.",
      "en": "The sources give dates in three different calendars: the Julian (Old Style), the Gregorian (New Style) and the Swedish. Sweden skipped the leap day in 1700 and had its own Swedish calendar from 1 March 1700 to 30 February 1712, one day ahead of the Julian and ten days behind the Gregorian. Sweden then returned to the Julian calendar and did not switch to the Gregorian until 1753. The Battle of Poltava is therefore given as 27 June (Julian), 28 June (Swedish) or 8 July 1709 (Gregorian). On the globe, all dates are given in the Gregorian calendar.",
-     "de": "Die Quellen geben Daten in drei verschiedenen Kalendern an: dem julianischen (Alter Stil), dem gregorianischen (Neuer Stil) und dem schwedischen. Schweden ließ den Schalttag 1700 aus und hatte vom 1. März 1700 bis zum 30. Februar 1712 einen eigenen schwedischen Kalender, einen Tag vor dem julianischen und zehn Tage hinter dem gregorianischen. Danach kehrte Schweden zum julianischen Kalender zurück und ging erst 1753 zum gregorianischen über. Die Schlacht bei Poltawa wird deshalb als 27. Juni (julianisch), 28. Juni (schwedisch) oder 8. Juli 1709 (gregorianisch) angegeben. Auf dem Globus werden alle Daten im gregorianischen Kalender angegeben."
+     "de": "Die Quellen geben Daten in drei verschiedenen Kalendern an: dem julianischen (Alter Stil), dem gregorianischen (Neuer Stil) und dem schwedischen. Schweden ließ den Schalttag 1700 aus und hatte vom 1. März 1700 bis zum 30. Februar 1712 einen eigenen schwedischen Kalender, einen Tag vor dem julianischen und zehn Tage hinter dem gregorianischen. Danach kehrte Schweden zum julianischen Kalender zurück und ging erst 1753 zum gregorianischen über. Die Schlacht bei Poltawa wird deshalb als 27. Juni (julianisch), 28. Juni (schwedisch) oder 8. Juli 1709 (gregorianisch) angegeben. Auf dem Globus werden alle Daten im gregorianischen Kalender angegeben.",
+     "es": "Las fuentes dan fechas en tres calendarios distintos: el juliano (estilo antiguo), el gregoriano (estilo nuevo) y el sueco. Suecia omitió el día bisiesto de 1700 y tuvo un calendario sueco propio desde el 1 de marzo de 1700 hasta el 30 de febrero de 1712, un día por delante del juliano y diez días por detrás del gregoriano. Después Suecia volvió al calendario juliano y no adoptó el gregoriano hasta 1753. Por eso la batalla de Poltava figura como 27 de junio (juliano), 28 de junio (sueco) u 8 de julio de 1709 (gregoriano). En el globo, todas las fechas se dan en el calendario gregoriano."
     }
    },
    "story": {
     "intro": {
      "sv": "Mellan 1560 och 1658 byggde Sverige upp ett välde runt Östersjön, med Karelen, Ingermanland, Estland och Livland, och efter trettioåriga kriget även land i norra Tyskland. När den unge Karl XII blev kung såg grannarna en chans att ta land från Sverige. Tsar Peter I av Ryssland, Fredrik IV av Danmark–Norge och August II, kurfurste av Sachsen och kung av Polen–Litauen, slöt ett förbund mot Sverige 1699. År 1700 anföll Danmark Sveriges bundsförvant Holstein-Gottorp, Sachsen anföll Livland och belägrade Riga, och Ryssland gick in i Ingermanland.",
      "en": "Between 1560 and 1658, Sweden built up an empire around the Baltic Sea, with Karelia, Ingria, Estonia and Livonia, and after the Thirty Years’ War also land in northern Germany. When the young Charles XII became king, the neighbours saw a chance to take land from Sweden. Tsar Peter I of Russia, Frederick IV of Denmark–Norway and Augustus II, Elector of Saxony and King of Poland–Lithuania, formed an alliance against Sweden in 1699. In 1700 Denmark attacked Sweden’s ally Holstein-Gottorp, Saxony attacked Livonia and besieged Riga, and Russia entered Ingria.",
-     "de": "Zwischen 1560 und 1658 baute Schweden rund um die Ostsee ein Reich auf, mit Karelien, Ingermanland, Estland und Livland, und nach dem Dreißigjährigen Krieg auch mit Land in Norddeutschland. Als der junge Karl XII. König wurde, sahen die Nachbarn eine Chance, Schweden Land abzunehmen. Zar Peter I. von Russland, Friedrich IV. von Dänemark-Norwegen und August II., Kurfürst von Sachsen und König von Polen-Litauen, schlossen 1699 ein Bündnis gegen Schweden. Im Jahr 1700 griff Dänemark Schwedens Verbündeten Holstein-Gottorf an, Sachsen griff Livland an und belagerte Riga, und Russland rückte in Ingermanland ein."
+     "de": "Zwischen 1560 und 1658 baute Schweden rund um die Ostsee ein Reich auf, mit Karelien, Ingermanland, Estland und Livland, und nach dem Dreißigjährigen Krieg auch mit Land in Norddeutschland. Als der junge Karl XII. König wurde, sahen die Nachbarn eine Chance, Schweden Land abzunehmen. Zar Peter I. von Russland, Friedrich IV. von Dänemark-Norwegen und August II., Kurfürst von Sachsen und König von Polen-Litauen, schlossen 1699 ein Bündnis gegen Schweden. Im Jahr 1700 griff Dänemark Schwedens Verbündeten Holstein-Gottorf an, Sachsen griff Livland an und belagerte Riga, und Russland rückte in Ingermanland ein.",
+     "es": "Entre 1560 y 1658, Suecia construyó un dominio en torno al mar Báltico, con Carelia, Ingria, Estonia y Livonia, y después de la guerra de los Treinta Años también territorios en el norte de Alemania. Cuando el joven Carlos XII se convirtió en rey, los vecinos vieron una oportunidad de quitarle territorio a Suecia. El zar Pedro I de Rusia, Federico IV de Dinamarca-Noruega y Augusto II, elector de Sajonia y rey de Polonia-Lituania, formaron una alianza contra Suecia en 1699. En 1700 Dinamarca atacó a Holstein-Gottorp, aliado de Suecia, Sajonia atacó Livonia y sitió Riga, y Rusia entró en Ingria."
     },
     "parties": [
      {
       "name": {
        "sv": "Sverige och dess förbundna",
        "en": "Sweden and its allies",
-       "de": "Schweden und seine Verbündeten"
+       "de": "Schweden und seine Verbündeten",
+       "es": "Suecia y sus aliados"
       },
       "members": {
        "sv": "Sverige och Holstein-Gottorp, polska stormän under Stanisław I (1705–1709) och kosacker under hetman Ivan Mazepa (1708–1714). Osmanska riket tog emot Karl XII i Bender och gick 1710–1713 emot Ryssland.",
        "en": "Sweden and Holstein-Gottorp, Polish nobles under Stanisław I (1705–1709) and Cossacks under hetman Ivan Mazepa (1708–1714). The Ottoman Empire received Charles XII at Bender and in 1710–1713 went to war against Russia.",
-       "de": "Schweden und Holstein-Gottorf, polnische Adlige unter Stanisław I. (1705–1709) und Kosaken unter Hetman Ivan Mazepa (1708–1714). Das Osmanische Reich nahm Karl XII. in Bender auf und zog 1710–1713 gegen Russland in den Krieg."
+       "de": "Schweden und Holstein-Gottorf, polnische Adlige unter Stanisław I. (1705–1709) und Kosaken unter Hetman Ivan Mazepa (1708–1714). Das Osmanische Reich nahm Karl XII. in Bender auf und zog 1710–1713 gegen Russland in den Krieg.",
+       "es": "Suecia y Holstein-Gottorp, nobles polacos bajo Estanislao I (1705–1709) y cosacos bajo el atamán Iván Mazepa (1708–1714). El Imperio otomano acogió a Carlos XII en Bender y en 1710–1713 entró en guerra contra Rusia."
       }
      },
      {
       "name": {
        "sv": "Koalitionen mot Sverige",
        "en": "The coalition against Sweden",
-       "de": "Die Koalition gegen Schweden"
+       "de": "Die Koalition gegen Schweden",
+       "es": "La coalición contra Suecia"
       },
       "members": {
        "sv": "Ryssland, Danmark–Norge (1700 och 1709–1720), Sachsen och Polen–Litauen under August II (till 1706 och från 1709), Preussen (1715–1720) och Hannover (1715–1719), med stöd av Storbritannien (1715–1719).",
        "en": "Russia, Denmark–Norway (1700 and 1709–1720), Saxony and Poland–Lithuania under Augustus II (until 1706 and from 1709), Prussia (1715–1720) and Hanover (1715–1719), with the support of Britain (1715–1719).",
-       "de": "Russland, Dänemark-Norwegen (1700 und 1709–1720), Sachsen und Polen-Litauen unter August II. (bis 1706 und ab 1709), Preußen (1715–1720) und Hannover (1715–1719), mit Unterstützung Großbritanniens (1715–1719)."
+       "de": "Russland, Dänemark-Norwegen (1700 und 1709–1720), Sachsen und Polen-Litauen unter August II. (bis 1706 und ab 1709), Preußen (1715–1720) und Hannover (1715–1719), mit Unterstützung Großbritanniens (1715–1719).",
+       "es": "Rusia, Dinamarca-Noruega (1700 y 1709–1720), Sajonia y Polonia-Lituania bajo Augusto II (hasta 1706 y desde 1709), Prusia (1715–1720) y Hannover (1715–1719), con el apoyo de Gran Bretaña (1715–1719)."
       }
      }
     ],
     "outcome": {
      "sv": "Sverige förlorade. Freden slöts i flera avtal: med Hannover och Preussen i Stockholm 1719–1720, med Danmark–Norge i Frederiksborg 1720 och med Ryssland i Nystad 1721. Ryssland fick Estland, Livland, Ingermanland och delar av Karelen, medan Finland återgick till Sverige. Preussen fick en del av Svenska Pommern med Oders mynning, Hannover fick Bremen-Verden och Danmark stärkte sin ställning i Schleswig. Ryssland blev den ledande makten kring Östersjön. I Sverige tog enväldet slut efter Karl XII:s död, och frihetstiden började.",
      "en": "Sweden lost. Peace was concluded in several treaties: with Hanover and Prussia in Stockholm in 1719–1720, with Denmark–Norway at Frederiksborg in 1720 and with Russia at Nystad in 1721. Russia gained Estonia, Livonia, Ingria and parts of Karelia, while Finland was returned to Sweden. Prussia gained part of Swedish Pomerania with the mouth of the Oder, Hanover gained Bremen-Verden and Denmark strengthened its position in Schleswig. Russia became the leading power around the Baltic Sea. In Sweden, absolutism ended after the death of Charles XII, and the Age of Liberty began.",
-     "de": "Schweden verlor. Der Friede wurde in mehreren Verträgen geschlossen: mit Hannover und Preußen in Stockholm 1719–1720, mit Dänemark-Norwegen in Frederiksborg 1720 und mit Russland in Nystad 1721. Russland erhielt Estland, Livland, Ingermanland und Teile Kareliens, während Finnland an Schweden zurückging. Preußen erhielt einen Teil von Schwedisch-Pommern mit der Odermündung, Hannover erhielt Bremen-Verden, und Dänemark stärkte seine Stellung in Schleswig. Russland wurde zur führenden Macht rund um die Ostsee. In Schweden endete die Alleinherrschaft nach dem Tod Karls XII., und die Freiheitszeit begann."
+     "de": "Schweden verlor. Der Friede wurde in mehreren Verträgen geschlossen: mit Hannover und Preußen in Stockholm 1719–1720, mit Dänemark-Norwegen in Frederiksborg 1720 und mit Russland in Nystad 1721. Russland erhielt Estland, Livland, Ingermanland und Teile Kareliens, während Finnland an Schweden zurückging. Preußen erhielt einen Teil von Schwedisch-Pommern mit der Odermündung, Hannover erhielt Bremen-Verden, und Dänemark stärkte seine Stellung in Schleswig. Russland wurde zur führenden Macht rund um die Ostsee. In Schweden endete die Alleinherrschaft nach dem Tod Karls XII., und die Freiheitszeit begann.",
+     "es": "Suecia perdió. La paz se concluyó en varios tratados: con Hannover y Prusia en Estocolmo en 1719–1720, con Dinamarca-Noruega en Frederiksborg en 1720 y con Rusia en Nystad en 1721. Rusia obtuvo Estonia, Livonia, Ingria y partes de Carelia, mientras que Finlandia volvió a Suecia. Prusia obtuvo una parte de la Pomerania sueca con la desembocadura del Óder, Hannover obtuvo Bremen-Verden y Dinamarca reforzó su posición en Schleswig. Rusia se convirtió en la potencia dominante en torno al Báltico. En Suecia, el absolutismo terminó tras la muerte de Carlos XII y comenzó la Era de la Libertad."
     },
     "casualties": {
      "sv": "Troligen dog mer än en miljon människor. Sverige förlorade minst 200 000 soldater, och med civila uppskattas Sverige med sina besittningar ha förlorat cirka 350 000 av 2,5 miljoner invånare. På koalitionens sida dog minst 400 000 soldater, varav cirka 300 000 i den ryska armén. Polen–Litauens befolkning minskade från 8 till 6,5 miljoner fram till 1720. Siffrorna är uppskattningar och skiljer sig mellan forskarna.",
      "en": "Probably more than a million people died. Sweden lost at least 200,000 soldiers, and including civilians Sweden with its possessions is estimated to have lost about 350,000 of 2.5 million inhabitants. On the coalition’s side at least 400,000 soldiers died, of whom about 300,000 in the Russian army. The population of Poland–Lithuania fell from 8 to 6.5 million up to 1720. The figures are estimates and differ between researchers.",
-     "de": "Wahrscheinlich starben mehr als eine Million Menschen. Schweden verlor mindestens 200.000 Soldaten, und einschließlich der Zivilisten hat Schweden mit seinen Besitzungen schätzungsweise etwa 350.000 von 2,5 Millionen Einwohnern verloren. Auf der Seite der Koalition starben mindestens 400.000 Soldaten, davon etwa 300.000 in der russischen Armee. Die Bevölkerung Polen-Litauens ging bis 1720 von 8 auf 6,5 Millionen zurück. Die Zahlen sind Schätzungen und unterscheiden sich zwischen den Forschern."
+     "de": "Wahrscheinlich starben mehr als eine Million Menschen. Schweden verlor mindestens 200.000 Soldaten, und einschließlich der Zivilisten hat Schweden mit seinen Besitzungen schätzungsweise etwa 350.000 von 2,5 Millionen Einwohnern verloren. Auf der Seite der Koalition starben mindestens 400.000 Soldaten, davon etwa 300.000 in der russischen Armee. Die Bevölkerung Polen-Litauens ging bis 1720 von 8 auf 6,5 Millionen zurück. Die Zahlen sind Schätzungen und unterscheiden sich zwischen den Forschern.",
+     "es": "Probablemente murieron más de un millón de personas. Suecia perdió al menos 200 000 soldados, y contando a los civiles se calcula que Suecia y sus posesiones perdieron unos 350 000 de sus 2,5 millones de habitantes. Del lado de la coalición murieron al menos 400 000 soldados, de ellos unos 300 000 en el ejército ruso. La población de Polonia-Lituania se redujo de 8 a 6,5 millones hasta 1720. Las cifras son estimaciones y difieren entre los investigadores."
     },
     "sources": [
      "wp-great-northern-war",
@@ -4585,29 +4706,34 @@
    "place": {
     "sv": "Riga, svenska Livland (i dag Lettland)",
     "en": "Riga, Swedish Livonia (today Latvia)",
-    "de": "Riga, Schwedisch-Livland (heute Lettland)"
+    "de": "Riga, Schwedisch-Livland (heute Lettland)",
+    "es": "Riga, Livonia sueca (hoy Letonia)"
    },
    "title": {
     "sv": "Sachsen anfaller Riga",
     "en": "Saxony attacks Riga",
-    "de": "Sachsen greift Riga an"
+    "de": "Sachsen greift Riga an",
+    "es": "Sajonia ataca Riga"
    },
    "summary": {
     "sv": "Den 22 februari 1700 belägrar sachsiska trupper, som tjänar August II, Riga i svenska Livland. Den svenska garnisonen under Erik Dahlberg håller staden. Källorna anger samma dag som krigets början.",
     "en": "On 22 February 1700, Saxon troops in the service of Augustus II besiege Riga in Swedish Livonia. The Swedish garrison under Erik Dahlberg holds the city. The sources give the same day as the start of the war.",
-    "de": "Am 22. Februar 1700 belagern sächsische Truppen im Dienst Augusts II. Riga in Schwedisch-Livland. Die schwedische Garnison unter Erik Dahlberg hält die Stadt. Die Quellen geben denselben Tag als Beginn des Krieges an."
+    "de": "Am 22. Februar 1700 belagern sächsische Truppen im Dienst Augusts II. Riga in Schwedisch-Livland. Die schwedische Garnison unter Erik Dahlberg hält die Stadt. Die Quellen geben denselben Tag als Beginn des Krieges an.",
+    "es": "El 22 de febrero de 1700, tropas sajonas al servicio de Augusto II sitian Riga, en la Livonia sueca. La guarnición sueca al mando de Erik Dahlberg defiende la ciudad. Las fuentes dan ese mismo día como el comienzo de la guerra."
    },
    "note": {
     "kind": "calendar",
     "title": {
      "sv": "Om kalendern",
      "en": "About the calendar",
-     "de": "Zum Kalender"
+     "de": "Zum Kalender",
+     "es": "Sobre el calendario"
     },
     "text": {
      "sv": "Wikipedia anger 12 februari 1700 i juliansk kalender och 22 februari i gregoriansk. Wikidata anger 22 februari (gregoriansk).",
      "en": "Wikipedia gives 12 February 1700 in the Julian calendar and 22 February in the Gregorian. Wikidata gives 22 February (Gregorian).",
-     "de": "Wikipedia gibt den 12. Februar 1700 im julianischen Kalender und den 22. Februar im gregorianischen an. Wikidata gibt den 22. Februar (gregorianisch) an."
+     "de": "Wikipedia gibt den 12. Februar 1700 im julianischen Kalender und den 22. Februar im gregorianischen an. Wikidata gibt den 22. Februar (gregorianisch) an.",
+     "es": "Wikipedia indica el 12 de febrero de 1700 en el calendario juliano y el 22 de febrero en el gregoriano. Wikidata indica el 22 de febrero (gregoriano)."
     }
    },
    "image": {
@@ -4653,29 +4779,34 @@
    "place": {
     "sv": "Narva, svenska Ingermanland (i dag Estland)",
     "en": "Narva, Swedish Ingria (today Estonia)",
-    "de": "Narwa, schwedisches Ingermanland (heute Estland)"
+    "de": "Narwa, schwedisches Ingermanland (heute Estland)",
+    "es": "Narva, Ingria sueca (hoy Estonia)"
    },
    "title": {
     "sv": "Slaget vid Narva",
     "en": "Battle of Narva",
-    "de": "Schlacht bei Narwa"
+    "de": "Schlacht bei Narwa",
+    "es": "Batalla de Narva"
    },
    "summary": {
     "sv": "Den 30 november 1700 besegrar en svensk undsättningsarmé under Karl XII den ryska armé som belägrar Narva, fast ryssarna är tre till fyra gånger fler.",
     "en": "On 30 November 1700, a Swedish relief army under Charles XII defeats the Russian army besieging Narva, even though the Russians outnumber them three or four to one.",
-    "de": "Am 30. November 1700 besiegt ein schwedisches Entsatzheer unter Karl XII. das russische Heer, das Narwa belagert, obwohl die Russen drei- bis viermal so zahlreich sind."
+    "de": "Am 30. November 1700 besiegt ein schwedisches Entsatzheer unter Karl XII. das russische Heer, das Narwa belagert, obwohl die Russen drei- bis viermal so zahlreich sind.",
+    "es": "El 30 de noviembre de 1700, un ejército sueco de socorro al mando de Carlos XII derrota al ejército ruso que sitia Narva, aunque los rusos los superan en número de tres o cuatro a uno."
    },
    "note": {
     "kind": "calendar",
     "title": {
      "sv": "Om kalendern",
      "en": "About the calendar",
-     "de": "Zum Kalender"
+     "de": "Zum Kalender",
+     "es": "Sobre el calendario"
     },
     "text": {
      "sv": "Wikipedia anger 19 november (juliansk kalender), 20 november (svensk kalender) och 30 november 1700 (gregoriansk). Wikidata anger 30 november (gregoriansk).",
      "en": "Wikipedia gives 19 November (Julian calendar), 20 November (Swedish calendar) and 30 November 1700 (Gregorian). Wikidata gives 30 November (Gregorian).",
-     "de": "Wikipedia nennt den 19. November (julianischer Kalender), den 20. November (schwedischer Kalender) und den 30. November 1700 (gregorianisch). Wikidata nennt den 30. November (gregorianisch)."
+     "de": "Wikipedia nennt den 19. November (julianischer Kalender), den 20. November (schwedischer Kalender) und den 30. November 1700 (gregorianisch). Wikidata nennt den 30. November (gregorianisch).",
+     "es": "Wikipedia indica el 19 de noviembre (calendario juliano), el 20 de noviembre (calendario sueco) y el 30 de noviembre de 1700 (gregoriano). Wikidata indica el 30 de noviembre (gregoriano)."
     }
    },
    "image": {
@@ -4721,29 +4852,34 @@
    "place": {
     "sv": "Poltava, kosackhetmanatet (i dag Ukraina)",
     "en": "Poltava, Cossack Hetmanate (today Ukraine)",
-    "de": "Poltawa, Hetmanat der Kosaken (heute Ukraine)"
+    "de": "Poltawa, Hetmanat der Kosaken (heute Ukraine)",
+    "es": "Poltava, Hetmanato cosaco (hoy Ucrania)"
    },
    "title": {
     "sv": "Slaget vid Poltava",
     "en": "Battle of Poltava",
-    "de": "Schlacht bei Poltawa"
+    "de": "Schlacht bei Poltawa",
+    "es": "Batalla de Poltava"
    },
    "summary": {
     "sv": "Den 8 juli 1709 besegrar en rysk armé under tsar Peter I den svenska armén vid Poltava. Det är krigets största och mest avgörande slag, och det blir början på slutet för Sverige som stormakt.",
     "en": "On 8 July 1709, a Russian army under Tsar Peter I defeats the Swedish army at Poltava. It is the largest and most decisive battle of the war, and it becomes the beginning of the end for Sweden as a great power.",
-    "de": "Am 8. Juli 1709 besiegt ein russisches Heer unter Zar Peter I. das schwedische Heer bei Poltawa. Es ist die größte und entscheidendste Schlacht des Krieges und der Anfang vom Ende Schwedens als Großmacht."
+    "de": "Am 8. Juli 1709 besiegt ein russisches Heer unter Zar Peter I. das schwedische Heer bei Poltawa. Es ist die größte und entscheidendste Schlacht des Krieges und der Anfang vom Ende Schwedens als Großmacht.",
+    "es": "El 8 de julio de 1709, un ejército ruso al mando del zar Pedro I derrota al ejército sueco en Poltava. Es la batalla más grande y decisiva de la guerra, y marca el principio del fin de Suecia como gran potencia."
    },
    "note": {
     "kind": "calendar",
     "title": {
      "sv": "Om kalendern",
      "en": "About the calendar",
-     "de": "Zum Kalender"
+     "de": "Zum Kalender",
+     "es": "Sobre el calendario"
     },
     "text": {
      "sv": "Wikipedia anger 27 juni (juliansk kalender), 28 juni (svensk kalender) och 8 juli 1709 (gregoriansk). Wikidata anger samma datum i juliansk och gregoriansk kalender.",
      "en": "Wikipedia gives 27 June (Julian calendar), 28 June (Swedish calendar) and 8 July 1709 (Gregorian). Wikidata gives the same date in the Julian and Gregorian calendars.",
-     "de": "Wikipedia nennt den 27. Juni (julianischer Kalender), den 28. Juni (schwedischer Kalender) und den 8. Juli 1709 (gregorianisch). Wikidata nennt dasselbe Datum im julianischen und im gregorianischen Kalender."
+     "de": "Wikipedia nennt den 27. Juni (julianischer Kalender), den 28. Juni (schwedischer Kalender) und den 8. Juli 1709 (gregorianisch). Wikidata nennt dasselbe Datum im julianischen und im gregorianischen Kalender.",
+     "es": "Wikipedia indica el 27 de junio (calendario juliano), el 28 de junio (calendario sueco) y el 8 de julio de 1709 (gregoriano). Wikidata indica la misma fecha en el calendario juliano y en el gregoriano."
     }
    },
    "image": {
@@ -4753,7 +4889,8 @@
     "caption": {
      "sv": "Slaget vid Poltava i en målning av Pierre-Denis Martin, 1726, i Katarinapalatset. Utsnitt. Licens: Public domain.",
      "en": "The Battle of Poltava in a painting by Pierre-Denis Martin, 1726, in the Catherine Palace. Detail. Licence: Public domain.",
-     "de": "Die Schlacht bei Poltawa auf einem Gemälde von Pierre-Denis Martin, 1726, im Katharinenpalast. Ausschnitt. Lizenz: Public domain."
+     "de": "Die Schlacht bei Poltawa auf einem Gemälde von Pierre-Denis Martin, 1726, im Katharinenpalast. Ausschnitt. Lizenz: Public domain.",
+     "es": "La batalla de Poltava en una pintura de Pierre-Denis Martin, 1726, en el Palacio de Catalina. Detalle. Licencia: dominio público."
     },
     "credit": "Pierre-Denis Martin / Katarinapalatset via Wikimedia Commons",
     "license": "Public domain",
@@ -4785,29 +4922,34 @@
    "place": {
     "sv": "Perevolotjna vid Dnepr (i dag Ukraina)",
     "en": "Perevolochna on the Dnieper (today Ukraine)",
-    "de": "Perewolotschna am Dnjepr (heute Ukraine)"
+    "de": "Perewolotschna am Dnjepr (heute Ukraine)",
+    "es": "Perevolochna, junto al Dniéper (hoy Ucrania)"
    },
    "title": {
     "sv": "Kapitulationen vid Perevolotjna",
     "en": "Surrender at Perevolochna",
-    "de": "Kapitulation bei Perewolotschna"
+    "de": "Kapitulation bei Perewolotschna",
+    "es": "Capitulación de Perevolochna"
    },
    "summary": {
     "sv": "Den 11 juli 1709, tre dagar efter Poltava, kapitulerar nästan hela den svenska armén vid floden Dnepr. Karl XII har redan tagit sig över floden och flyr till Moldavien, en vasallstat under Osmanska riket.",
     "en": "On 11 July 1709, three days after Poltava, almost the entire Swedish army surrenders at the Dnieper river. Charles XII has already crossed the river and flees to Moldavia, a vassal state under the Ottoman Empire.",
-    "de": "Am 11. Juli 1709, drei Tage nach Poltawa, kapituliert fast das gesamte schwedische Heer am Fluss Dnjepr. Karl XII. hat den Fluss bereits überquert und flieht in die Moldau, einen Vasallenstaat des Osmanischen Reiches."
+    "de": "Am 11. Juli 1709, drei Tage nach Poltawa, kapituliert fast das gesamte schwedische Heer am Fluss Dnjepr. Karl XII. hat den Fluss bereits überquert und flieht in die Moldau, einen Vasallenstaat des Osmanischen Reiches.",
+    "es": "El 11 de julio de 1709, tres días después de Poltava, capitula casi todo el ejército sueco junto al río Dniéper. Carlos XII ya ha cruzado el río y huye a Moldavia, un estado vasallo del Imperio otomano."
    },
    "note": {
     "kind": "disagreement",
     "title": {
      "sv": "Källorna skiljer sig",
      "en": "The sources differ",
-     "de": "Die Quellen weichen voneinander ab"
+     "de": "Die Quellen weichen voneinander ab",
+     "es": "Las fuentes difieren"
     },
     "text": {
      "sv": "Wikipedia anger 30 juni (juliansk kalender), 1 juli (svensk kalender) och 11 juli 1709 (gregoriansk). Wikidata anger 1 juli 1709 men märker det som juliansk kalender, vilket skulle motsvara 12 juli. År och plats stämmer, men inte dagen.",
      "en": "Wikipedia gives 30 June (Julian calendar), 1 July (Swedish calendar) and 11 July 1709 (Gregorian). Wikidata gives 1 July 1709 but marks it as the Julian calendar, which would correspond to 12 July. The year and place agree, but not the day.",
-     "de": "Wikipedia nennt den 30. Juni (julianischer Kalender), den 1. Juli (schwedischer Kalender) und den 11. Juli 1709 (gregorianisch). Wikidata nennt den 1. Juli 1709, kennzeichnet ihn aber als julianischen Kalender, was dem 12. Juli entsprechen würde. Jahr und Ort stimmen überein, der Tag aber nicht."
+     "de": "Wikipedia nennt den 30. Juni (julianischer Kalender), den 1. Juli (schwedischer Kalender) und den 11. Juli 1709 (gregorianisch). Wikidata nennt den 1. Juli 1709, kennzeichnet ihn aber als julianischen Kalender, was dem 12. Juli entsprechen würde. Jahr und Ort stimmen überein, der Tag aber nicht.",
+     "es": "Wikipedia indica el 30 de junio (calendario juliano), el 1 de julio (calendario sueco) y el 11 de julio de 1709 (gregoriano). Wikidata indica el 1 de julio de 1709, pero lo marca como calendario juliano, lo que correspondería al 12 de julio. El año y el lugar coinciden, pero no el día."
     }
    },
    "wikidata": "Q2671292",
@@ -4836,17 +4978,20 @@
    "place": {
     "sv": "Ringstorpshöjden vid Helsingborg, Skåne",
     "en": "Ringstorp Heights at Helsingborg, Scania",
-    "de": "Ringstorpshöjden bei Helsingborg, Schonen"
+    "de": "Ringstorpshöjden bei Helsingborg, Schonen",
+    "es": "Las alturas de Ringstorp, junto a Helsingborg, Escania"
    },
    "title": {
     "sv": "Slaget vid Helsingborg",
     "en": "Battle of Helsingborg",
-    "de": "Schlacht bei Helsingborg"
+    "de": "Schlacht bei Helsingborg",
+    "es": "Batalla de Helsingborg"
    },
    "summary": {
     "sv": "Den 10 mars 1710 slår en svensk armé under Magnus Stenbock en lika stor dansk armé utanför Helsingborg. Danmarks försök att ta tillbaka Skåne misslyckas, och det blir krigets sista stora slag på svensk mark.",
     "en": "On 10 March 1710, a Swedish army under Magnus Stenbock defeats an equally large Danish army outside Helsingborg. Denmark’s attempt to retake Scania fails, and it becomes the last major battle of the war on Swedish soil.",
-    "de": "Am 10. März 1710 schlägt ein schwedisches Heer unter Magnus Stenbock vor Helsingborg ein gleich großes dänisches Heer. Dänemarks Versuch, Schonen zurückzuerobern, scheitert, und es ist die letzte große Schlacht des Krieges auf schwedischem Boden."
+    "de": "Am 10. März 1710 schlägt ein schwedisches Heer unter Magnus Stenbock vor Helsingborg ein gleich großes dänisches Heer. Dänemarks Versuch, Schonen zurückzuerobern, scheitert, und es ist die letzte große Schlacht des Krieges auf schwedischem Boden.",
+    "es": "El 10 de marzo de 1710, un ejército sueco al mando de Magnus Stenbock derrota a un ejército danés de igual tamaño a las afueras de Helsingborg. El intento de Dinamarca de recuperar Escania fracasa, y es la última gran batalla de la guerra en suelo sueco."
    },
    "note": {
     "kind": "calendar",
@@ -4906,29 +5051,34 @@
    "place": {
     "sv": "Wakenstädt vid Gadebusch, Mecklenburg (i dag Tyskland)",
     "en": "Wakenstädt near Gadebusch, Mecklenburg (today Germany)",
-    "de": "Wakenstädt bei Gadebusch, Mecklenburg (heute Deutschland)"
+    "de": "Wakenstädt bei Gadebusch, Mecklenburg (heute Deutschland)",
+    "es": "Wakenstädt, junto a Gadebusch, Mecklemburgo (hoy Alemania)"
    },
    "title": {
     "sv": "Slaget vid Gadebusch",
     "en": "Battle of Gadebusch",
-    "de": "Schlacht bei Gadebusch"
+    "de": "Schlacht bei Gadebusch",
+    "es": "Batalla de Gadebusch"
    },
    "summary": {
     "sv": "Den 20 december 1712 besegrar svenska trupper under Magnus Stenbock en dansk och sachsisk armé i Mecklenburg. Det blir Sveriges sista stora seger i kriget.",
     "en": "On 20 December 1712, Swedish troops under Magnus Stenbock defeat a Danish and Saxon army in Mecklenburg. It becomes Sweden’s last major victory in the war.",
-    "de": "Am 20. Dezember 1712 besiegen schwedische Truppen unter Magnus Stenbock ein dänisches und sächsisches Heer in Mecklenburg. Es ist Schwedens letzter großer Sieg in dem Krieg."
+    "de": "Am 20. Dezember 1712 besiegen schwedische Truppen unter Magnus Stenbock ein dänisches und sächsisches Heer in Mecklenburg. Es ist Schwedens letzter großer Sieg in dem Krieg.",
+    "es": "El 20 de diciembre de 1712, tropas suecas al mando de Magnus Stenbock derrotan a un ejército danés y sajón en Mecklemburgo. Es la última gran victoria de Suecia en la guerra."
    },
    "note": {
     "kind": "calendar",
     "title": {
      "sv": "Om kalendern",
      "en": "About the calendar",
-     "de": "Zum Kalender"
+     "de": "Zum Kalender",
+     "es": "Sobre el calendario"
     },
     "text": {
      "sv": "Wikipedia anger 9 december (juliansk kalender, som Sverige då hade återgått till) och 20 december 1712 (gregoriansk). Wikidata anger 20 december (gregoriansk).",
      "en": "Wikipedia gives 9 December (Julian calendar, to which Sweden had by then returned) and 20 December 1712 (Gregorian). Wikidata gives 20 December (Gregorian).",
-     "de": "Wikipedia nennt den 9. Dezember (julianischer Kalender, zu dem Schweden damals zurückgekehrt war) und den 20. Dezember 1712 (gregorianisch). Wikidata nennt den 20. Dezember (gregorianisch)."
+     "de": "Wikipedia nennt den 9. Dezember (julianischer Kalender, zu dem Schweden damals zurückgekehrt war) und den 20. Dezember 1712 (gregorianisch). Wikidata nennt den 20. Dezember (gregorianisch).",
+     "es": "Wikipedia indica el 9 de diciembre (calendario juliano, al que Suecia había vuelto entonces) y el 20 de diciembre de 1712 (gregoriano). Wikidata indica el 20 de diciembre (gregoriano)."
     }
    },
    "image": {
