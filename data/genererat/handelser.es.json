@@ -2417,7 +2417,7 @@
 "slaget-vid-kinesiska-farmen":{"place":{"es":"Al norte del Gran Lago Amargo, al este del canal de Suez"},"title":{"es":"Batalla de la Granja China"}},
 "slaget-om-suez-1973":{"place":{"es":"La ciudad de Suez, Egipto"},"title":{"es":"Batalla de Suez y último alto el fuego"}},
 "sputnik":{"place":{"es":"Baikonur, Kazajistán"},"title":{"es":"Sputnik 1, el primer satélite"}},
-"apollo-11":{"place":{"es":"Centro Espacial Kennedy, Florida (lanzamiento)"},"title":{"es":"El Apolo 11 aluniza"}},
+"apollo-11":{"place":{"es":"Centro Espacial Kennedy, Florida (lanzamiento)"},"title":{"es":"El Apolo 11 aluniza"},"note":{"title":{"es":"Las fuentes difieren sobre las primeras palabras de Armstrong"}}},
 "koreakriget":{"place":{"es":"La península de Corea y los mares que la rodean (comenzó en el paralelo 38)"},"title":{"es":"Guerra de Corea"}},
 "nordkoreas-anfall-1950":{"place":{"es":"A lo largo del paralelo 38, Corea del Sur"},"title":{"es":"Corea del Norte ataca a Corea del Sur"}},
 "slaget-om-pusanperimetern":{"place":{"es":"El perímetro de Pusan alrededor de la ciudad portuaria de Pusan (Busan), sureste de Corea del Sur"},"title":{"es":"Batalla del perímetro de Pusan"}},

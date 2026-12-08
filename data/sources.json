@@ -7656,6 +7656,9 @@
     {"id": "wp-median-kingdom", "title": "Median kingdom – Wikipedia", "url": "https://en.wikipedia.org/wiki/Median_kingdom", "license": "CC BY-SA 4.0", "checked": "2026-12-10"},
     {"id": "wp-wei-state", "title": "Wei (state) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Wei_(state)", "license": "CC BY-SA 4.0", "checked": "2026-12-10"},
     {"id": "wp-bosporan-kingdom", "title": "Bosporan Kingdom – Wikipedia", "url": "https://en.wikipedia.org/wiki/Bosporan_Kingdom", "license": "CC BY-SA 4.0", "checked": "2026-12-10"},
-    {"id": "wp-jin-dynasty-266-420", "title": "Jin dynasty (266–420) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Jin_dynasty_(266%E2%80%93420)", "license": "CC BY-SA 4.0", "checked": "2026-12-10"}
+    {"id": "wp-jin-dynasty-266-420", "title": "Jin dynasty (266–420) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Jin_dynasty_(266%E2%80%93420)", "license": "CC BY-SA 4.0", "checked": "2026-12-10"},
+    {"id": "nasa-apollo11-sp4029", "title": "NASA, Apollo by the Numbers: Apollo 11, Mission Summary", "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm", "license": "Public domain", "checked": "2026-12-08"},
+    {"id": "nasa-apollo11-goss-377", "title": "NASA: Apollo 11 Technical Air-to-Ground Voice Transcription, GOSS NET 1, band 70/24, s. 377", "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11transcript_tec.html", "license": "Public domain", "checked": "2026-12-08"},
+    {"id": "nasa-apollo11-presskonferens", "title": "NASA: Apollo 11 30th Anniversary Press Conference, frågan till Neil Armstrong om ordet ”a”", "url": "https://www.nasa.gov/wp-content/uploads/static/history/ap11ann/pressconf.htm", "license": "Public domain", "checked": "2026-12-08"}
   ]
 }
