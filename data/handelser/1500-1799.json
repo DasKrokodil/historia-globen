@@ -2470,33 +2470,13 @@
     ]
    },
    "locationPrecision": "region",
-   "place": {
-    "sv": "Ombord på skeppet William utanför Norfolk, Virginia",
-    "en": "On board the ship William off Norfolk, Virginia",
-    "de": "An Bord des Schiffes William vor Norfolk, Virginia"
-   },
-   "title": {
-    "sv": "Dunmores proklamation",
-    "en": "Dunmore’s Proclamation",
-    "de": "Dunmores Proklamation"
-   },
-   "summary": {
-    "sv": "Den 7 november 1775 lovar Virginias brittiske guvernör, lord Dunmore, frihet åt förslavade och tjänare hos patrioterna som tar värvning för kronan. Mellan 800 och 2 000 förslavade flyr till honom. Löftet gällde inte lojalisternas förslavade. År 1779 utvidgade britterna erbjudandet till alla kolonier, och minst 20 000 förslavade flydde till brittisk tjänst under kriget.",
-    "en": "On 7 November 1775 Virginia’s British governor, Lord Dunmore, promises freedom to enslaved people and servants of the patriots who enlist for the Crown. Between 800 and 2,000 enslaved people flee to him. The promise did not apply to the loyalists’ enslaved people. In 1779 the British extended the offer to all colonies, and at least 20,000 enslaved people fled to British service during the war.",
-    "de": "Am 7. November 1775 verspricht der britische Gouverneur von Virginia, Lord Dunmore, Versklavten und Dienern von Patrioten, die sich für die Krone anwerben lassen, die Freiheit. Zwischen 800 und 2.000 Versklavte fliehen zu ihm. Das Versprechen galt nicht für die Versklavten der Loyalisten. Im Jahr 1779 weiteten die Briten das Angebot auf alle Kolonien aus, und mindestens 20.000 Versklavte flohen während des Krieges in britische Dienste."
-   },
+   "place": {"sv": "Ombord på skeppet William utanför Norfolk, Virginia", "en": "On board the ship William off Norfolk, Virginia", "de": "An Bord des Schiffes William vor Norfolk, Virginia", "es": "A bordo del buque William, frente a Norfolk, Virginia"},
+   "title": {"sv": "Dunmores proklamation", "en": "Dunmore’s Proclamation", "de": "Dunmores Proklamation", "es": "La proclamación de Dunmore"},
+   "summary": {"sv": "Den 7 november 1775 lovar Virginias brittiske guvernör, lord Dunmore, frihet åt förslavade och tjänare hos patrioterna som tar värvning för kronan. Mellan 800 och 2 000 förslavade flyr till honom. Löftet gällde inte lojalisternas förslavade. År 1779 utvidgade britterna erbjudandet till alla kolonier, och minst 20 000 förslavade flydde till brittisk tjänst under kriget.", "en": "On 7 November 1775 Virginia’s British governor, Lord Dunmore, promises freedom to enslaved people and servants of the patriots who enlist for the Crown. Between 800 and 2,000 enslaved people flee to him. The promise did not apply to the loyalists’ enslaved people. In 1779 the British extended the offer to all colonies, and at least 20,000 enslaved people fled to British service during the war.", "de": "Am 7. November 1775 verspricht der britische Gouverneur von Virginia, Lord Dunmore, Versklavten und Dienern von Patrioten, die sich für die Krone anwerben lassen, die Freiheit. Zwischen 800 und 2.000 Versklavte fliehen zu ihm. Das Versprechen galt nicht für die Versklavten der Loyalisten. Im Jahr 1779 weiteten die Briten das Angebot auf alle Kolonien aus, und mindestens 20.000 Versklavte flohen während des Krieges in britische Dienste.", "es": "El 7 de noviembre de 1775, el gobernador británico de Virginia, lord Dunmore, promete la libertad a las personas esclavizadas y a los sirvientes de los patriotas que se alisten al servicio de la Corona. Entre 800 y 2000 personas esclavizadas huyen hacia él. La promesa no se aplicaba a las personas esclavizadas de los lealistas. En 1779, los británicos ampliaron la oferta a todas las colonias, y al menos 20 000 personas esclavizadas huyeron para ponerse al servicio británico durante la guerra."},
    "note": {
     "kind": "single-source",
-    "title": {
-     "sv": "Bara en källa",
-     "en": "Only one source",
-     "de": "Nur eine Quelle"
-    },
-    "text": {
-     "sv": "Wikidatas post om proklamationen har inget datum eller någon plats, så årtal och plats har inte kunnat jämföras med en andra, oberoende källa. Uppgifterna kommer från Wikipedia.",
-     "en": "Wikidata’s entry on the proclamation has no date or place, so the year and place could not be compared with a second, independent source. The information comes from Wikipedia.",
-     "de": "Der Wikidata-Eintrag zur Proklamation enthält weder ein Datum noch einen Ort, daher konnten Jahr und Ort nicht mit einer zweiten, unabhängigen Quelle verglichen werden. Die Angaben stammen von Wikipedia."
-    }
+    "title": {"sv": "Bara en källa", "en": "Only one source", "de": "Nur eine Quelle", "es": "Una sola fuente"},
+    "text": {"sv": "Wikidatas post om proklamationen har inget datum eller någon plats, så årtal och plats har inte kunnat jämföras med en andra, oberoende källa. Uppgifterna kommer från Wikipedia.", "en": "Wikidata’s entry on the proclamation has no date or place, so the year and place could not be compared with a second, independent source. The information comes from Wikipedia.", "de": "Der Wikidata-Eintrag zur Proklamation enthält weder ein Datum noch einen Ort, daher konnten Jahr und Ort nicht mit einer zweiten, unabhängigen Quelle verglichen werden. Die Angaben stammen von Wikipedia.", "es": "La entrada de Wikidata sobre la proclamación no tiene fecha ni lugar, por lo que el año y el lugar no se han podido comparar con una segunda fuente independiente. Los datos proceden de Wikipedia."}
    },
    "image": {
     "file": "images/events/dunmores-proklamation.webp",
@@ -2539,30 +2519,14 @@
      39.949
     ]
    },
-   "place": {
-    "sv": "Pennsylvania State House (Independence Hall), Philadelphia",
-    "en": "Pennsylvania State House (Independence Hall), Philadelphia",
-    "de": "Pennsylvania State House (Independence Hall), Philadelphia"
-   },
-   "title": {
-    "sv": "USA:s självständighetsförklaring",
-    "en": "The US Declaration of Independence",
-    "de": "Die Unabhängigkeitserklärung der USA"
-   },
-   "summary": {
-    "sv": "Den 4 juli 1776 antar den andra kontinentalkongressen i Philadelphia självständighetsförklaringen, som nästan helt skrevs av Thomas Jefferson. De tretton kolonierna förklarar sig fria från Storbritannien. Det är en av de första gångerna som kolonierna kallas ”United States”. Kongressen hade röstat för självständighet den 2 juli.",
-    "en": "On 4 July 1776 the Second Continental Congress in Philadelphia adopts the Declaration of Independence, which was written almost entirely by Thomas Jefferson. The thirteen colonies declare themselves free from Britain. It is one of the first times that the colonies are called “United States”. Congress had voted for independence on 2 July.",
-    "de": "Am 4. Juli 1776 verabschiedet der Zweite Kontinentalkongress in Philadelphia die Unabhängigkeitserklärung, die fast ganz von Thomas Jefferson verfasst wurde. Die dreizehn Kolonien erklären sich von Großbritannien frei. Es ist eines der ersten Male, dass die Kolonien „United States“ genannt werden. Der Kongress hatte am 2. Juli für die Unabhängigkeit gestimmt."
-   },
+   "place": {"sv": "Pennsylvania State House (Independence Hall), Philadelphia", "en": "Pennsylvania State House (Independence Hall), Philadelphia", "de": "Pennsylvania State House (Independence Hall), Philadelphia", "es": "Pennsylvania State House (Independence Hall), Filadelfia"},
+   "title": {"sv": "USA:s självständighetsförklaring", "en": "The US Declaration of Independence", "de": "Die Unabhängigkeitserklärung der USA", "es": "La Declaración de Independencia de Estados Unidos"},
+   "summary": {"sv": "Den 4 juli 1776 antar den andra kontinentalkongressen i Philadelphia självständighetsförklaringen, som nästan helt skrevs av Thomas Jefferson. De tretton kolonierna förklarar sig fria från Storbritannien. Det är en av de första gångerna som kolonierna kallas ”United States”. Kongressen hade röstat för självständighet den 2 juli.", "en": "On 4 July 1776 the Second Continental Congress in Philadelphia adopts the Declaration of Independence, which was written almost entirely by Thomas Jefferson. The thirteen colonies declare themselves free from Britain. It is one of the first times that the colonies are called “United States”. Congress had voted for independence on 2 July.", "de": "Am 4. Juli 1776 verabschiedet der Zweite Kontinentalkongress in Philadelphia die Unabhängigkeitserklärung, die fast ganz von Thomas Jefferson verfasst wurde. Die dreizehn Kolonien erklären sich von Großbritannien frei. Es ist eines der ersten Male, dass die Kolonien „United States“ genannt werden. Der Kongress hatte am 2. Juli für die Unabhängigkeit gestimmt.", "es": "El 4 de julio de 1776, el Segundo Congreso Continental, reunido en Filadelfia, adopta la Declaración de Independencia, escrita casi por completo por Thomas Jefferson. Las trece colonias se declaran libres de Gran Bretaña. Es una de las primeras ocasiones en que se llama a las colonias «United States». El Congreso había votado a favor de la independencia el 2 de julio."},
    "image": {
     "file": "images/events/sjalvstandighetsforklaringen.webp",
     "kind": "historisk",
     "style": "barock",
-    "caption": {
-     "sv": "USA:s självständighetsförklaring i William Stones faksimil från 1823 av originaldokumentet från 1776. Licens: Public domain.",
-     "en": "The US Declaration of Independence in William Stone’s 1823 facsimile of the original document from 1776. Licence: Public domain.",
-     "de": "Die Unabhängigkeitserklärung der USA in William Stones Faksimile von 1823 nach dem Originaldokument von 1776. Lizenz: Public domain."
-    },
+    "caption": {"sv": "USA:s självständighetsförklaring i William Stones faksimil från 1823 av originaldokumentet från 1776. Licens: Public domain.", "en": "The US Declaration of Independence in William Stone’s 1823 facsimile of the original document from 1776. Licence: Public domain.", "de": "Die Unabhängigkeitserklärung der USA in William Stones Faksimile von 1823 nach dem Originaldokument von 1776. Lizenz: Public domain.", "es": "La Declaración de Independencia de Estados Unidos en el facsímil realizado por William Stone en 1823 del documento original de 1776. Licencia: dominio público."},
     "credit": "Andra kontinentalkongressen (original), William Stone (faksimil) / Wikimedia Commons",
     "license": "Public domain",
     "source": "commons-bild-sjalvstandighetsforklaringen"
@@ -2591,21 +2555,9 @@
      43.177
     ]
    },
-   "place": {
-    "sv": "Nära Oriskany, New York",
-    "en": "Near Oriskany, New York",
-    "de": "Nahe Oriskany, New York"
-   },
-   "title": {
-    "sv": "Slaget vid Oriskany",
-    "en": "Battle of Oriskany",
-    "de": "Die Schlacht bei Oriskany"
-   },
-   "summary": {
-    "sv": "Den 6 augusti 1777 går amerikansk milis och oneidakrigare i ett bakhåll, lagt av lojalister och krigare från mohawk, seneca, cayuga, onondaga och mississauga i brittisk tjänst. Slaget räknas som början på ett inbördeskrig inom Haudenosaunee (irokesförbundet), där oneida och tuscarora stod på patrioternas sida. I Haudenosaunees muntliga historia kallas platsen ”en plats av stor sorg”.",
-    "en": "On 6 August 1777, American militia and Oneida warriors walk into an ambush laid by Loyalists and Mohawk, Seneca, Cayuga, Onondaga and Mississauga warriors in British service. The battle is regarded as the start of a civil war within the Haudenosaunee (the Iroquois Confederacy), in which the Oneida and Tuscarora sided with the Patriots. In Haudenosaunee oral history, the place is called “a place of great sorrow”.",
-    "de": "Am 6. August 1777 geraten amerikanische Miliz und Oneida-Krieger in einen Hinterhalt, den Loyalisten und Krieger der Mohawk, Seneca, Cayuga, Onondaga und Mississauga in britischen Diensten gelegt haben. Die Schlacht gilt als Beginn eines Bürgerkriegs innerhalb der Haudenosaunee (des Irokesenbundes), in dem Oneida und Tuscarora auf der Seite der Patrioten standen. In der mündlichen Überlieferung der Haudenosaunee wird der Ort „ein Ort großer Trauer“ genannt."
-   },
+   "place": {"sv": "Nära Oriskany, New York", "en": "Near Oriskany, New York", "de": "Nahe Oriskany, New York", "es": "Cerca de Oriskany, Nueva York"},
+   "title": {"sv": "Slaget vid Oriskany", "en": "Battle of Oriskany", "de": "Die Schlacht bei Oriskany", "es": "La batalla de Oriskany"},
+   "summary": {"sv": "Den 6 augusti 1777 går amerikansk milis och oneidakrigare i ett bakhåll, lagt av lojalister och krigare från mohawk, seneca, cayuga, onondaga och mississauga i brittisk tjänst. Slaget räknas som början på ett inbördeskrig inom Haudenosaunee (irokesförbundet), där oneida och tuscarora stod på patrioternas sida. I Haudenosaunees muntliga historia kallas platsen ”en plats av stor sorg”.", "en": "On 6 August 1777, American militia and Oneida warriors walk into an ambush laid by Loyalists and Mohawk, Seneca, Cayuga, Onondaga and Mississauga warriors in British service. The battle is regarded as the start of a civil war within the Haudenosaunee (the Iroquois Confederacy), in which the Oneida and Tuscarora sided with the Patriots. In Haudenosaunee oral history, the place is called “a place of great sorrow”.", "de": "Am 6. August 1777 geraten amerikanische Miliz und Oneida-Krieger in einen Hinterhalt, den Loyalisten und Krieger der Mohawk, Seneca, Cayuga, Onondaga und Mississauga in britischen Diensten gelegt haben. Die Schlacht gilt als Beginn eines Bürgerkriegs innerhalb der Haudenosaunee (des Irokesenbundes), in dem Oneida und Tuscarora auf der Seite der Patrioten standen. In der mündlichen Überlieferung der Haudenosaunee wird der Ort „ein Ort großer Trauer“ genannt.", "es": "El 6 de agosto de 1777, milicianos estadounidenses y guerreros oneida caen en una emboscada tendida por lealistas y guerreros mohawk, seneca, cayuga, onondaga y mississauga al servicio británico. La batalla se considera el inicio de una guerra civil dentro de los haudenosaunee (la Confederación Iroquesa), en la que los oneida y los tuscarora estaban del lado de los patriotas. En la historia oral haudenosaunee, el lugar se llama «un lugar de gran dolor»."},
    "image": {
     "file": "images/events/slaget-vid-oriskany.webp",
     "kind": "historisk",
@@ -2645,33 +2597,13 @@
      42.999
     ]
    },
-   "place": {
-    "sv": "Stillwater nära Saratoga, New York",
-    "en": "Stillwater near Saratoga, New York",
-    "de": "Stillwater bei Saratoga, New York"
-   },
-   "title": {
-    "sv": "Slagen vid Saratoga",
-    "en": "Battles of Saratoga",
-    "de": "Die Schlachten bei Saratoga"
-   },
-   "summary": {
-    "sv": "Efter två slag nära Saratoga, den 19 september och den 7 oktober 1777, kapitulerar den brittiske generalen John Burgoyne den 17 oktober med omkring 6 200 soldater. Segern övertygar Frankrike om att USA kan vinna, och i februari 1778 sluter Frankrike och USA förbund.",
-    "en": "After two battles near Saratoga, on 19 September and 7 October 1777, the British general John Burgoyne surrenders on 17 October with about 6,200 soldiers. The victory convinces France that the United States can win, and in February 1778 France and the United States form an alliance.",
-    "de": "Nach zwei Schlachten bei Saratoga, am 19. September und am 7. Oktober 1777, kapituliert der britische General John Burgoyne am 17. Oktober mit etwa 6.200 Soldaten. Der Sieg überzeugt Frankreich davon, dass die USA gewinnen können, und im Februar 1778 schließen Frankreich und die USA ein Bündnis."
-   },
+   "place": {"sv": "Stillwater nära Saratoga, New York", "en": "Stillwater near Saratoga, New York", "de": "Stillwater bei Saratoga, New York", "es": "Stillwater, cerca de Saratoga, Nueva York"},
+   "title": {"sv": "Slagen vid Saratoga", "en": "Battles of Saratoga", "de": "Die Schlachten bei Saratoga", "es": "Las batallas de Saratoga"},
+   "summary": {"sv": "Efter två slag nära Saratoga, den 19 september och den 7 oktober 1777, kapitulerar den brittiske generalen John Burgoyne den 17 oktober med omkring 6 200 soldater. Segern övertygar Frankrike om att USA kan vinna, och i februari 1778 sluter Frankrike och USA förbund.", "en": "After two battles near Saratoga, on 19 September and 7 October 1777, the British general John Burgoyne surrenders on 17 October with about 6,200 soldiers. The victory convinces France that the United States can win, and in February 1778 France and the United States form an alliance.", "de": "Nach zwei Schlachten bei Saratoga, am 19. September und am 7. Oktober 1777, kapituliert der britische General John Burgoyne am 17. Oktober mit etwa 6.200 Soldaten. Der Sieg überzeugt Frankreich davon, dass die USA gewinnen können, und im Februar 1778 schließen Frankreich und die USA ein Bündnis.", "es": "Tras dos batallas cerca de Saratoga, el 19 de septiembre y el 7 de octubre de 1777, el general británico John Burgoyne se rinde el 17 de octubre con unos 6200 soldados. La victoria convence a Francia de que Estados Unidos puede ganar, y en febrero de 1778 Francia y Estados Unidos firman una alianza."},
    "note": {
     "kind": "disagreement",
-    "title": {
-     "sv": "Källorna skiljer sig",
-     "en": "The sources differ",
-     "de": "Die Quellen weichen voneinander ab"
-    },
-    "text": {
-     "sv": "Wikipedia anger slagen den 19 september och 7 oktober och kapitulationen den 17 oktober 1777. Wikidata anger samma start, men 17 december 1777 som slut.",
-     "en": "Wikipedia gives the battles as 19 September and 7 October and the surrender as 17 October 1777. Wikidata gives the same start, but 17 December 1777 as the end.",
-     "de": "Wikipedia nennt die Schlachten am 19. September und 7. Oktober und die Kapitulation am 17. Oktober 1777. Wikidata nennt denselben Beginn, aber den 17. Dezember 1777 als Ende."
-    }
+    "title": {"sv": "Källorna skiljer sig", "en": "The sources differ", "de": "Die Quellen weichen voneinander ab", "es": "Las fuentes difieren"},
+    "text": {"sv": "Wikipedia anger slagen den 19 september och 7 oktober och kapitulationen den 17 oktober 1777. Wikidata anger samma start, men 17 december 1777 som slut.", "en": "Wikipedia gives the battles as 19 September and 7 October and the surrender as 17 October 1777. Wikidata gives the same start, but 17 December 1777 as the end.", "de": "Wikipedia nennt die Schlachten am 19. September und 7. Oktober und die Kapitulation am 17. Oktober 1777. Wikidata nennt denselben Beginn, aber den 17. Dezember 1777 als Ende.", "es": "Wikipedia indica las batallas del 19 de septiembre y el 7 de octubre y la rendición del 17 de octubre de 1777. Wikidata indica el mismo comienzo, pero el 17 de diciembre de 1777 como final."}
    },
    "image": {
     "file": "images/events/slaget-vid-saratoga.webp",
@@ -2712,21 +2644,9 @@
      32.794
     ]
    },
-   "place": {
-    "sv": "Charleston, South Carolina",
-    "en": "Charleston, South Carolina",
-    "de": "Charleston, South Carolina"
-   },
-   "title": {
-    "sv": "Belägringen av Charleston",
-    "en": "Siege of Charleston",
-    "de": "Die Belagerung von Charleston"
-   },
-   "summary": {
-    "sv": "Britterna flyttar kriget till södern, där de räknar med stöd från lojalister. Efter omkring sex veckors belägring kapitulerar den amerikanske generalen Benjamin Lincoln den 12 maj 1780, och över 5 000 soldater tas till fånga. Det är ett av patrioternas värsta nederlag.",
-    "en": "The British move the war to the South, where they count on support from Loyalists. After a siege of about six weeks, the American general Benjamin Lincoln surrenders on 12 May 1780, and over 5,000 soldiers are taken prisoner. It is one of the Patriots’ worst defeats.",
-    "de": "Die Briten verlegen den Krieg in den Süden, wo sie mit der Unterstützung von Loyalisten rechnen. Nach etwa sechs Wochen Belagerung kapituliert der amerikanische General Benjamin Lincoln am 12. Mai 1780, und über 5.000 Soldaten werden gefangen genommen. Es ist eine der schlimmsten Niederlagen der Patrioten."
-   },
+   "place": {"sv": "Charleston, South Carolina", "en": "Charleston, South Carolina", "de": "Charleston, South Carolina", "es": "Charleston, Carolina del Sur"},
+   "title": {"sv": "Belägringen av Charleston", "en": "Siege of Charleston", "de": "Die Belagerung von Charleston", "es": "El sitio de Charleston"},
+   "summary": {"sv": "Britterna flyttar kriget till södern, där de räknar med stöd från lojalister. Efter omkring sex veckors belägring kapitulerar den amerikanske generalen Benjamin Lincoln den 12 maj 1780, och över 5 000 soldater tas till fånga. Det är ett av patrioternas värsta nederlag.", "en": "The British move the war to the South, where they count on support from Loyalists. After a siege of about six weeks, the American general Benjamin Lincoln surrenders on 12 May 1780, and over 5,000 soldiers are taken prisoner. It is one of the Patriots’ worst defeats.", "de": "Die Briten verlegen den Krieg in den Süden, wo sie mit der Unterstützung von Loyalisten rechnen. Nach etwa sechs Wochen Belagerung kapituliert der amerikanische General Benjamin Lincoln am 12. Mai 1780, und über 5.000 Soldaten werden gefangen genommen. Es ist eine der schlimmsten Niederlagen der Patrioten.", "es": "Los británicos trasladan la guerra al sur, donde cuentan con el apoyo de los lealistas. Tras unas seis semanas de asedio, el general estadounidense Benjamin Lincoln se rinde el 12 de mayo de 1780, y más de 5000 soldados son capturados. Es una de las peores derrotas de los patriotas."},
    "image": {
     "file": "images/events/belagringen-av-charleston-1780.webp",
     "kind": "historisk",
@@ -2768,21 +2688,9 @@
      37.231
     ]
    },
-   "place": {
-    "sv": "Yorktown och Gloucester, Virginia",
-    "en": "Yorktown and Gloucester, Virginia",
-    "de": "Yorktown und Gloucester, Virginia"
-   },
-   "title": {
-    "sv": "Belägringen av Yorktown",
-    "en": "Siege of Yorktown",
-    "de": "Die Belagerung von Yorktown"
-   },
-   "summary": {
-    "sv": "En amerikansk och fransk armé under George Washington och Rochambeau omringar den brittiske generalen Cornwallis i Yorktown, medan den franska flottan under de Grasse stänger vägen över havet. Den 19 oktober 1781 kapitulerar britterna, och mer än 7 000 soldater tas till fånga. Det är krigets sista stora slag på land, och det leder till fredsförhandlingar.",
-    "en": "An American and French army under George Washington and Rochambeau surrounds the British general Cornwallis at Yorktown, while the French fleet under de Grasse closes the route by sea. On 19 October 1781 the British surrender, and more than 7,000 soldiers are taken prisoner. It is the last major land battle of the war, and it leads to peace negotiations.",
-    "de": "Ein amerikanisches und französisches Heer unter George Washington und Rochambeau umzingelt den britischen General Cornwallis in Yorktown, während die französische Flotte unter de Grasse den Weg über das Meer versperrt. Am 19. Oktober 1781 kapitulieren die Briten, und mehr als 7.000 Soldaten werden gefangen genommen. Es ist die letzte große Landschlacht des Krieges, und sie führt zu Friedensverhandlungen."
-   },
+   "place": {"sv": "Yorktown och Gloucester, Virginia", "en": "Yorktown and Gloucester, Virginia", "de": "Yorktown und Gloucester, Virginia", "es": "Yorktown y Gloucester, Virginia"},
+   "title": {"sv": "Belägringen av Yorktown", "en": "Siege of Yorktown", "de": "Die Belagerung von Yorktown", "es": "El sitio de Yorktown"},
+   "summary": {"sv": "En amerikansk och fransk armé under George Washington och Rochambeau omringar den brittiske generalen Cornwallis i Yorktown, medan den franska flottan under de Grasse stänger vägen över havet. Den 19 oktober 1781 kapitulerar britterna, och mer än 7 000 soldater tas till fånga. Det är krigets sista stora slag på land, och det leder till fredsförhandlingar.", "en": "An American and French army under George Washington and Rochambeau surrounds the British general Cornwallis at Yorktown, while the French fleet under de Grasse closes the route by sea. On 19 October 1781 the British surrender, and more than 7,000 soldiers are taken prisoner. It is the last major land battle of the war, and it leads to peace negotiations.", "de": "Ein amerikanisches und französisches Heer unter George Washington und Rochambeau umzingelt den britischen General Cornwallis in Yorktown, während die französische Flotte unter de Grasse den Weg über das Meer versperrt. Am 19. Oktober 1781 kapitulieren die Briten, und mehr als 7.000 Soldaten werden gefangen genommen. Es ist die letzte große Landschlacht des Krieges, und sie führt zu Friedensverhandlungen.", "es": "Un ejército estadounidense y francés al mando de George Washington y Rochambeau rodea al general británico Cornwallis en Yorktown, mientras la flota francesa de De Grasse cierra la salida por mar. El 19 de octubre de 1781, los británicos se rinden y más de 7000 soldados son capturados. Es la última gran batalla terrestre de la guerra y conduce a negociaciones de paz."},
    "image": {
     "file": "images/events/belagringen-av-yorktown.webp",
     "kind": "historisk",
@@ -2823,33 +2731,13 @@
      48.857
     ]
    },
-   "place": {
-    "sv": "Paris, Frankrike",
-    "en": "Paris, France",
-    "de": "Paris, Frankreich"
-   },
-   "title": {
-    "sv": "Freden i Paris",
-    "en": "Peace of Paris",
-    "de": "Der Frieden von Paris"
-   },
-   "summary": {
-    "sv": "Den 3 september 1783 undertecknas fredsavtalet mellan Storbritannien och USA i Paris. Storbritannien erkänner USA:s självständighet, och kriget är slut. USA får landet öster om Mississippi, söder om Stora sjöarna och norr om Florida, men ursprungsfolken som bodde där var inte med i förhandlingarna.",
-    "en": "On 3 September 1783 the peace treaty between Great Britain and the United States is signed in Paris. Great Britain recognises the independence of the United States, and the war is over. The United States receives the land east of the Mississippi, south of the Great Lakes and north of Florida, but the Indigenous peoples who lived there were not part of the negotiations.",
-    "de": "Am 3. September 1783 wird in Paris der Friedensvertrag zwischen Großbritannien und den USA unterzeichnet. Großbritannien erkennt die Unabhängigkeit der USA an, und der Krieg ist zu Ende. Die USA erhalten das Land östlich des Mississippi, südlich der Großen Seen und nördlich von Florida, doch die indigenen Völker, die dort lebten, waren an den Verhandlungen nicht beteiligt."
-   },
+   "place": {"sv": "Paris, Frankrike", "en": "Paris, France", "de": "Paris, Frankreich", "es": "París, Francia"},
+   "title": {"sv": "Freden i Paris", "en": "Peace of Paris", "de": "Der Frieden von Paris", "es": "La Paz de París"},
+   "summary": {"sv": "Den 3 september 1783 undertecknas fredsavtalet mellan Storbritannien och USA i Paris. Storbritannien erkänner USA:s självständighet, och kriget är slut. USA får landet öster om Mississippi, söder om Stora sjöarna och norr om Florida, men ursprungsfolken som bodde där var inte med i förhandlingarna.", "en": "On 3 September 1783 the peace treaty between Great Britain and the United States is signed in Paris. Great Britain recognises the independence of the United States, and the war is over. The United States receives the land east of the Mississippi, south of the Great Lakes and north of Florida, but the Indigenous peoples who lived there were not part of the negotiations.", "de": "Am 3. September 1783 wird in Paris der Friedensvertrag zwischen Großbritannien und den USA unterzeichnet. Großbritannien erkennt die Unabhängigkeit der USA an, und der Krieg ist zu Ende. Die USA erhalten das Land östlich des Mississippi, südlich der Großen Seen und nördlich von Florida, doch die indigenen Völker, die dort lebten, waren an den Verhandlungen nicht beteiligt.", "es": "El 3 de septiembre de 1783 se firma en París el tratado de paz entre Gran Bretaña y Estados Unidos. Gran Bretaña reconoce la independencia de Estados Unidos y la guerra termina. Estados Unidos recibe el territorio al este del Misisipi, al sur de los Grandes Lagos y al norte de Florida, pero los pueblos indígenas que vivían allí no participaron en las negociaciones."},
    "note": {
     "kind": "date",
-    "title": {
-     "sv": "Om datumet",
-     "en": "About the date",
-     "de": "Zum Datum"
-    },
-    "text": {
-     "sv": "En mening i Wikipedias artikel om kriget säger att avtalet undertecknades den 2 september och gällde från dagen efter. Artikelns inledning, artikeln om fredsavtalet och Wikidata anger 3 september 1783.",
-     "en": "One sentence in Wikipedia’s article on the war says that the treaty was signed on 2 September and took effect from the following day. The article’s introduction, the article on the peace treaty and Wikidata give 3 September 1783.",
-     "de": "Ein Satz im Wikipedia-Artikel über den Krieg besagt, dass der Vertrag am 2. September unterzeichnet wurde und ab dem folgenden Tag galt. Die Einleitung des Artikels, der Artikel über den Friedensvertrag und Wikidata nennen den 3. September 1783."
-    }
+    "title": {"sv": "Om datumet", "en": "About the date", "de": "Zum Datum", "es": "Sobre la fecha"},
+    "text": {"sv": "En mening i Wikipedias artikel om kriget säger att avtalet undertecknades den 2 september och gällde från dagen efter. Artikelns inledning, artikeln om fredsavtalet och Wikidata anger 3 september 1783.", "en": "One sentence in Wikipedia’s article on the war says that the treaty was signed on 2 September and took effect from the following day. The article’s introduction, the article on the peace treaty and Wikidata give 3 September 1783.", "de": "Ein Satz im Wikipedia-Artikel über den Krieg besagt, dass der Vertrag am 2. September unterzeichnet wurde und ab dem folgenden Tag galt. Die Einleitung des Artikels, der Artikel über den Friedensvertrag und Wikidata nennen den 3. September 1783.", "es": "Una frase del artículo de Wikipedia sobre la guerra dice que el tratado se firmó el 2 de septiembre y entró en vigor al día siguiente. La introducción del artículo, el artículo sobre el tratado de paz y Wikidata indican el 3 de septiembre de 1783."}
    },
    "image": {
     "file": "images/events/freden-i-paris-1783.webp",
@@ -2890,30 +2778,14 @@
     ]
    },
    "locationPrecision": "region",
-   "place": {
-    "sv": "England",
-    "en": "England",
-    "de": "England"
-   },
-   "title": {
-    "sv": "Newton tar fram infinitesimalkalkylen",
-    "en": "Newton develops infinitesimal calculus",
-    "de": "Newton entwickelt die Infinitesimalrechnung"
-   },
-   "summary": {
-    "sv": "Isaac Newton formulerar sin infinitesimalkalkyl 1664–1666, under isoleringen när pesten härjade. Leibniz kommer fram till den på egen hand runt 1675.",
-    "en": "Isaac Newton formulates his infinitesimal calculus in 1664–1666, during the isolation when the plague raged. Leibniz arrives at it independently around 1675.",
-    "de": "Isaac Newton formuliert seine Infinitesimalrechnung 1664–1666, während der Isolation, als die Pest wütete. Leibniz gelangt um 1675 selbstständig zu ihr."
-   },
+   "place": {"sv": "England", "en": "England", "de": "England", "es": "Inglaterra"},
+   "title": {"sv": "Newton tar fram infinitesimalkalkylen", "en": "Newton develops infinitesimal calculus", "de": "Newton entwickelt die Infinitesimalrechnung", "es": "Newton desarrolla el cálculo infinitesimal"},
+   "summary": {"sv": "Isaac Newton formulerar sin infinitesimalkalkyl 1664–1666, under isoleringen när pesten härjade. Leibniz kommer fram till den på egen hand runt 1675.", "en": "Isaac Newton formulates his infinitesimal calculus in 1664–1666, during the isolation when the plague raged. Leibniz arrives at it independently around 1675.", "de": "Isaac Newton formuliert seine Infinitesimalrechnung 1664–1666, während der Isolation, als die Pest wütete. Leibniz gelangt um 1675 selbstständig zu ihr.", "es": "Isaac Newton formula su cálculo infinitesimal en 1664–1666, durante el aislamiento mientras azotaba la peste. Leibniz llega a él de forma independiente hacia 1675."},
    "image": {
     "file": "images/events/newton-kalkyl.webp",
     "kind": "illustration",
     "style": "barock",
-    "caption": {
-     "sv": "Illustration i stil med akvarellerad kopparsticksgravyr från 1600-talet, inte en historisk bild.",
-     "en": "Illustration in the style of a watercoloured 17th-century copperplate engraving, not a historical image.",
-     "de": "Illustration im Stil eines aquarellierten Kupferstichs aus dem 17. Jahrhundert, kein historisches Bild."
-    },
+    "caption": {"sv": "Illustration i stil med akvarellerad kopparsticksgravyr från 1600-talet, inte en historisk bild.", "en": "Illustration in the style of a watercoloured 17th-century copperplate engraving, not a historical image.", "de": "Illustration im Stil eines aquarellierten Kupferstichs aus dem 17. Jahrhundert, kein historisches Bild.", "es": "Ilustración al estilo de un grabado en cobre coloreado con acuarela del siglo XVII; no es una imagen histórica."},
     "credit": "AI-genererad med ChatGPT, 2026-10-29",
     "license": "CC BY 4.0",
     "prompt": "Render a sunlit scholar’s study as a hand-colored antique engraving, rich with crosshatching, warm browns, and soft watercolor washes: a cluttered wooden desk holds aged books, mathematical sketches, drafting tools, an inkpot and quill, brass instruments, and a prism casting a vivid rainbow, while an open mullioned window reveals an apple tree and peaceful countryside beyond. No people appear; the Newtonian atmosphere is emphasized by geometric diagrams, scientific apparatus, dramatic chiaroscuro, and the balanced contrast between the rustic interior and the luminous pastoral landscape."
@@ -2939,21 +2811,9 @@
      35.1861
     ]
    },
-   "place": {
-    "sv": "Komaki och Nagakute i Owari, nära dagens Nagoya, Japan",
-    "en": "Komaki and Nagakute in Owari, near present-day Nagoya, Japan",
-    "de": "Komaki und Nagakute in Owari, nahe dem heutigen Nagoya, Japan"
-   },
-   "title": {
-    "sv": "Striderna vid Komaki och Nagakute",
-    "en": "Fighting at Komaki and Nagakute",
-    "de": "Die Kämpfe bei Komaki und Nagakute"
-   },
-   "summary": {
-    "sv": "Från mars till november 1584 strider Hashiba Hideyoshi, som senare tar namnet Toyotomi Hideyoshi, mot Oda Nobukatsu och Tokugawa Ieyasu i en rad slag kring Komaki och Nagakute. Ingen sida vinner avgörande. Striderna slutar när Nobukatsu sluter fred med Hideyoshi i november, och då har Ieyasu inte längre skäl att fortsätta.",
-    "en": "From March to November 1584, Hashiba Hideyoshi, who later takes the name Toyotomi Hideyoshi, fights Oda Nobukatsu and Tokugawa Ieyasu in a series of battles around Komaki and Nagakute. Neither side wins decisively. The fighting ends when Nobukatsu makes peace with Hideyoshi in November, and Ieyasu then no longer has a reason to continue.",
-    "de": "Von März bis November 1584 kämpft Hashiba Hideyoshi, der später den Namen Toyotomi Hideyoshi annimmt, in einer Reihe von Schlachten bei Komaki und Nagakute gegen Oda Nobukatsu und Tokugawa Ieyasu. Keine Seite siegt entscheidend. Die Kämpfe enden, als Nobukatsu im November Frieden mit Hideyoshi schließt, und dann hat Ieyasu keinen Grund mehr, weiterzumachen."
-   },
+   "place": {"sv": "Komaki och Nagakute i Owari, nära dagens Nagoya, Japan", "en": "Komaki and Nagakute in Owari, near present-day Nagoya, Japan", "de": "Komaki und Nagakute in Owari, nahe dem heutigen Nagoya, Japan", "es": "Komaki y Nagakute, Owari, cerca de la actual Nagoya, Japón"},
+   "title": {"sv": "Striderna vid Komaki och Nagakute", "en": "Fighting at Komaki and Nagakute", "de": "Die Kämpfe bei Komaki und Nagakute", "es": "Los combates de Komaki y Nagakute"},
+   "summary": {"sv": "Från mars till november 1584 strider Hashiba Hideyoshi, som senare tar namnet Toyotomi Hideyoshi, mot Oda Nobukatsu och Tokugawa Ieyasu i en rad slag kring Komaki och Nagakute. Ingen sida vinner avgörande. Striderna slutar när Nobukatsu sluter fred med Hideyoshi i november, och då har Ieyasu inte längre skäl att fortsätta.", "en": "From March to November 1584, Hashiba Hideyoshi, who later takes the name Toyotomi Hideyoshi, fights Oda Nobukatsu and Tokugawa Ieyasu in a series of battles around Komaki and Nagakute. Neither side wins decisively. The fighting ends when Nobukatsu makes peace with Hideyoshi in November, and Ieyasu then no longer has a reason to continue.", "de": "Von März bis November 1584 kämpft Hashiba Hideyoshi, der später den Namen Toyotomi Hideyoshi annimmt, in einer Reihe von Schlachten bei Komaki und Nagakute gegen Oda Nobukatsu und Tokugawa Ieyasu. Keine Seite siegt entscheidend. Die Kämpfe enden, als Nobukatsu im November Frieden mit Hideyoshi schließt, und dann hat Ieyasu keinen Grund mehr, weiterzumachen.", "es": "De marzo a noviembre de 1584, Hashiba Hideyoshi, que más tarde adopta el nombre de Toyotomi Hideyoshi, combate contra Oda Nobukatsu y Tokugawa Ieyasu en una serie de batallas en torno a Komaki y Nagakute. Ningún bando obtiene una victoria decisiva. Los combates terminan cuando Nobukatsu firma la paz con Hideyoshi en noviembre, y entonces Ieyasu ya no tiene motivos para continuar."},
    "wikidata": "Q1353633",
    "sources": [
     "wp-komaki-nagakute",
@@ -2978,33 +2838,13 @@
     ]
    },
    "locationPrecision": "region",
-   "place": {
-    "sv": "Ridaniya, strax utanför Kairo, Egypten",
-    "en": "Ridaniya, just outside Cairo, Egypt",
-    "de": "Ridaniya, unmittelbar vor Kairo, Ägypten"
-   },
-   "title": {
-    "sv": "Slaget vid Ridaniya",
-    "en": "Battle of Ridaniya",
-    "de": "Die Schlacht bei Ridaniya"
-   },
-   "summary": {
-    "sv": "Den 22 januari 1517 besegrar den osmanske sultanen Selim I:s armé mamlukerna under sultan Tumanbay II vid deras befästningar strax utanför Kairo. Osmanerna tar sedan Kairo, och Mamluksultanatet går under. Den osmanske storvesiren Hadım Sinan pasha stupar i slaget.",
-    "en": "On 22 January 1517, the army of the Ottoman sultan Selim I defeats the Mamluks under Sultan Tumanbay II at their fortifications just outside Cairo. The Ottomans then take Cairo, and the Mamluk Sultanate comes to an end. The Ottoman grand vizier Hadım Sinan Pasha is killed in the battle.",
-    "de": "Am 22. Januar 1517 besiegt das Heer des osmanischen Sultans Selim I. die Mamluken unter Sultan Tumanbay II. bei ihren Befestigungen unmittelbar vor Kairo. Die Osmanen nehmen danach Kairo ein, und das Mamlukensultanat geht unter. Der osmanische Großwesir Hadım Sinan Pascha fällt in der Schlacht."
-   },
+   "place": {"sv": "Ridaniya, strax utanför Kairo, Egypten", "en": "Ridaniya, just outside Cairo, Egypt", "de": "Ridaniya, unmittelbar vor Kairo, Ägypten", "es": "Ridaniya, a las afueras de El Cairo, Egipto"},
+   "title": {"sv": "Slaget vid Ridaniya", "en": "Battle of Ridaniya", "de": "Die Schlacht bei Ridaniya", "es": "La batalla de Ridaniya"},
+   "summary": {"sv": "Den 22 januari 1517 besegrar den osmanske sultanen Selim I:s armé mamlukerna under sultan Tumanbay II vid deras befästningar strax utanför Kairo. Osmanerna tar sedan Kairo, och Mamluksultanatet går under. Den osmanske storvesiren Hadım Sinan pasha stupar i slaget.", "en": "On 22 January 1517, the army of the Ottoman sultan Selim I defeats the Mamluks under Sultan Tumanbay II at their fortifications just outside Cairo. The Ottomans then take Cairo, and the Mamluk Sultanate comes to an end. The Ottoman grand vizier Hadım Sinan Pasha is killed in the battle.", "de": "Am 22. Januar 1517 besiegt das Heer des osmanischen Sultans Selim I. die Mamluken unter Sultan Tumanbay II. bei ihren Befestigungen unmittelbar vor Kairo. Die Osmanen nehmen danach Kairo ein, und das Mamlukensultanat geht unter. Der osmanische Großwesir Hadım Sinan Pascha fällt in der Schlacht.", "es": "El 22 de enero de 1517, el ejército del sultán otomano Selim I derrota a los mamelucos del sultán Tumanbay II en sus fortificaciones a las afueras de El Cairo. Los otomanos toman después El Cairo y el sultanato mameluco desaparece. El gran visir otomano Hadım Sinan pachá muere en la batalla."},
    "note": {
     "kind": "place",
-    "title": {
-     "sv": "Om platsen",
-     "en": "About the place",
-     "de": "Zum Ort"
-    },
-    "text": {
-     "sv": "Wikipedia och Wikidata anger samma datum men ingen koordinat, bara att slaget stod strax utanför Kairo. Punkten kommer från Historical Conflict Event Dataset och är ungefärlig.",
-     "en": "Wikipedia and Wikidata give the same date but no coordinates, only that the battle took place just outside Cairo. The point comes from the Historical Conflict Event Dataset and is approximate.",
-     "de": "Wikipedia und Wikidata nennen dasselbe Datum, aber keine Koordinaten, sondern nur, dass die Schlacht unmittelbar vor Kairo stattfand. Der Punkt stammt aus dem Historical Conflict Event Dataset und ist ungefähr."
-    }
+    "title": {"sv": "Om platsen", "en": "About the place", "de": "Zum Ort", "es": "Sobre el lugar"},
+    "text": {"sv": "Wikipedia och Wikidata anger samma datum men ingen koordinat, bara att slaget stod strax utanför Kairo. Punkten kommer från Historical Conflict Event Dataset och är ungefärlig.", "en": "Wikipedia and Wikidata give the same date but no coordinates, only that the battle took place just outside Cairo. The point comes from the Historical Conflict Event Dataset and is approximate.", "de": "Wikipedia und Wikidata nennen dasselbe Datum, aber keine Koordinaten, sondern nur, dass die Schlacht unmittelbar vor Kairo stattfand. Der Punkt stammt aus dem Historical Conflict Event Dataset und ist ungefähr.", "es": "Wikipedia y Wikidata indican la misma fecha, pero ninguna coordenada, solo que la batalla se libró a las afueras de El Cairo. El punto procede del Historical Conflict Event Dataset y es aproximado."}
    },
    "wikidata": "Q537923",
    "sources": [
@@ -3030,33 +2870,13 @@
     ]
    },
    "locationPrecision": "region",
-   "place": {
-    "sv": "Nära Tondibi, norr om Gao vid Niger, Mali",
-    "en": "Near Tondibi, north of Gao on the Niger, Mali",
-    "de": "Nahe Tondibi, nördlich von Gao am Niger, Mali"
-   },
-   "title": {
-    "sv": "Slaget vid Tondibi",
-    "en": "Battle of Tondibi",
-    "de": "Die Schlacht bei Tondibi"
-   },
-   "summary": {
-    "sv": "Den marockanske sultanen Ahmad al-Mansur skickar i oktober 1590 en armé med kanoner mot Songhairiket. Den 13 mars 1591 möter den under Judar pasha songhaiarmén under Askia Ishaq II nära Tondibi, norr om huvudstaden Gao. Marockanerna vinner, och Songhairiket faller samman.",
-    "en": "In October 1590 the Moroccan sultan Ahmad al-Mansur sends an army with cannon against the Songhai Empire. On 13 March 1591 it, under Judar Pasha, meets the Songhai army under Askia Ishaq II near Tondibi, north of the capital Gao. The Moroccans win, and the Songhai Empire collapses.",
-    "de": "Der marokkanische Sultan Ahmad al-Mansur schickt im Oktober 1590 ein Heer mit Kanonen gegen das Songhai-Reich. Am 13. März 1591 trifft es unter Judar Pascha nahe Tondibi, nördlich der Hauptstadt Gao, auf das Songhai-Heer unter Askia Ishaq II. Die Marokkaner siegen, und das Songhai-Reich bricht zusammen."
-   },
+   "place": {"sv": "Nära Tondibi, norr om Gao vid Niger, Mali", "en": "Near Tondibi, north of Gao on the Niger, Mali", "de": "Nahe Tondibi, nördlich von Gao am Niger, Mali", "es": "Cerca de Tondibi, al norte de Gao, junto al Níger, Mali"},
+   "title": {"sv": "Slaget vid Tondibi", "en": "Battle of Tondibi", "de": "Die Schlacht bei Tondibi", "es": "La batalla de Tondibi"},
+   "summary": {"sv": "Den marockanske sultanen Ahmad al-Mansur skickar i oktober 1590 en armé med kanoner mot Songhairiket. Den 13 mars 1591 möter den under Judar pasha songhaiarmén under Askia Ishaq II nära Tondibi, norr om huvudstaden Gao. Marockanerna vinner, och Songhairiket faller samman.", "en": "In October 1590 the Moroccan sultan Ahmad al-Mansur sends an army with cannon against the Songhai Empire. On 13 March 1591 it, under Judar Pasha, meets the Songhai army under Askia Ishaq II near Tondibi, north of the capital Gao. The Moroccans win, and the Songhai Empire collapses.", "de": "Der marokkanische Sultan Ahmad al-Mansur schickt im Oktober 1590 ein Heer mit Kanonen gegen das Songhai-Reich. Am 13. März 1591 trifft es unter Judar Pascha nahe Tondibi, nördlich der Hauptstadt Gao, auf das Songhai-Heer unter Askia Ishaq II. Die Marokkaner siegen, und das Songhai-Reich bricht zusammen.", "es": "En octubre de 1590, el sultán marroquí Ahmad al-Mansur envía un ejército con cañones contra el Imperio songhai. El 13 de marzo de 1591, al mando de Yuder Pachá, se enfrenta al ejército songhai de Askia Ishaq II cerca de Tondibi, al norte de la capital, Gao. Los marroquíes vencen y el Imperio songhai se desmorona."},
    "note": {
     "kind": "disagreement",
-    "title": {
-     "sv": "Källorna skiljer sig",
-     "en": "The sources differ",
-     "de": "Die Quellen weichen voneinander ab"
-    },
-    "text": {
-     "sv": "Wikipedia anger den 13 mars 1591 och Wikidata den 12 mars 1591. Ingen av dem har en koordinat, så punkten kommer från Historical Conflict Event Dataset och är ungefärlig.",
-     "en": "Wikipedia gives 13 March 1591 and Wikidata 12 March 1591. Neither has coordinates, so the point comes from the Historical Conflict Event Dataset and is approximate.",
-     "de": "Wikipedia nennt den 13. März 1591 und Wikidata den 12. März 1591. Keine von beiden hat Koordinaten, daher stammt der Punkt aus dem Historical Conflict Event Dataset und ist ungefähr."
-    }
+    "title": {"sv": "Källorna skiljer sig", "en": "The sources differ", "de": "Die Quellen weichen voneinander ab", "es": "Las fuentes difieren"},
+    "text": {"sv": "Wikipedia anger den 13 mars 1591 och Wikidata den 12 mars 1591. Ingen av dem har en koordinat, så punkten kommer från Historical Conflict Event Dataset och är ungefärlig.", "en": "Wikipedia gives 13 March 1591 and Wikidata 12 March 1591. Neither has coordinates, so the point comes from the Historical Conflict Event Dataset and is approximate.", "de": "Wikipedia nennt den 13. März 1591 und Wikidata den 12. März 1591. Keine von beiden hat Koordinaten, daher stammt der Punkt aus dem Historical Conflict Event Dataset und ist ungefähr.", "es": "Wikipedia indica el 13 de marzo de 1591 y Wikidata el 12 de marzo de 1591. Ninguna de las dos tiene coordenadas, por lo que el punto procede del Historical Conflict Event Dataset y es aproximado."}
    },
    "image": {
     "file": "images/events/slaget-vid-tondibi.webp",
@@ -3097,21 +2917,9 @@
      34.4578
     ]
    },
-   "place": {
-    "sv": "Moore's Creek Bridge nära Wilmington, North Carolina",
-    "en": "Moore’s Creek Bridge near Wilmington, North Carolina",
-    "de": "Moore's Creek Bridge bei Wilmington, North Carolina"
-   },
-   "title": {
-    "sv": "Slaget vid Moore's Creek Bridge",
-    "en": "Battle of Moore’s Creek Bridge",
-    "de": "Die Schlacht bei Moore's Creek Bridge"
-   },
-   "summary": {
-    "sv": "Den 27 februari 1776 besegrar North Carolinas milis förstärkningar till den brittiske guvernören Josiah Martin vid en bro nära Wilmington. Slaget är litet men blir en vändpunkt i kriget, mindre än fem månader före självständighetsförklaringen.",
-    "en": "On 27 February 1776, North Carolina militia defeat reinforcements for the British governor Josiah Martin at a bridge near Wilmington. The battle is small but becomes a turning point in the war, less than five months before the Declaration of Independence.",
-    "de": "Am 27. Februar 1776 besiegt die Miliz von North Carolina an einer Brücke bei Wilmington Verstärkungen für den britischen Gouverneur Josiah Martin. Die Schlacht ist klein, wird aber zu einem Wendepunkt des Krieges, weniger als fünf Monate vor der Unabhängigkeitserklärung."
-   },
+   "place": {"sv": "Moore's Creek Bridge nära Wilmington, North Carolina", "en": "Moore’s Creek Bridge near Wilmington, North Carolina", "de": "Moore's Creek Bridge bei Wilmington, North Carolina", "es": "Moore's Creek Bridge, cerca de Wilmington, Carolina del Norte"},
+   "title": {"sv": "Slaget vid Moore's Creek Bridge", "en": "Battle of Moore’s Creek Bridge", "de": "Die Schlacht bei Moore's Creek Bridge", "es": "La batalla de Moore's Creek Bridge"},
+   "summary": {"sv": "Den 27 februari 1776 besegrar North Carolinas milis förstärkningar till den brittiske guvernören Josiah Martin vid en bro nära Wilmington. Slaget är litet men blir en vändpunkt i kriget, mindre än fem månader före självständighetsförklaringen.", "en": "On 27 February 1776, North Carolina militia defeat reinforcements for the British governor Josiah Martin at a bridge near Wilmington. The battle is small but becomes a turning point in the war, less than five months before the Declaration of Independence.", "de": "Am 27. Februar 1776 besiegt die Miliz von North Carolina an einer Brücke bei Wilmington Verstärkungen für den britischen Gouverneur Josiah Martin. Die Schlacht ist klein, wird aber zu einem Wendepunkt des Krieges, weniger als fünf Monate vor der Unabhängigkeitserklärung.", "es": "El 27 de febrero de 1776, la milicia de Carolina del Norte derrota a los refuerzos del gobernador británico Josiah Martin junto a un puente cerca de Wilmington. La batalla es pequeña, pero se convierte en un punto de inflexión de la guerra, menos de cinco meses antes de la Declaración de Independencia."},
    "image": {
     "file": "images/events/slaget-vid-moores-creek-bridge.webp",
     "kind": "historisk",
@@ -3151,21 +2959,9 @@
      33.4073
     ]
    },
-   "place": {
-    "sv": "Eutaw Springs, South Carolina",
-    "en": "Eutaw Springs, South Carolina",
-    "de": "Eutaw Springs, South Carolina"
-   },
-   "title": {
-    "sv": "Slaget vid Eutaw Springs",
-    "en": "Battle of Eutaw Springs",
-    "de": "Die Schlacht bei Eutaw Springs"
-   },
-   "summary": {
-    "sv": "Den 8 september 1781 möts amerikanska och brittiska trupper vid Eutaw Springs. Det blir krigets sista stora slag i Carolinastaterna, och båda sidor hävdar efteråt att de vann.",
-    "en": "On 8 September 1781, American and British troops meet at Eutaw Springs. It is the last major battle of the war in the Carolinas, and both sides afterwards claim to have won.",
-    "de": "Am 8. September 1781 treffen amerikanische und britische Truppen bei Eutaw Springs aufeinander. Es ist die letzte große Schlacht des Krieges in den Carolinas, und beide Seiten behaupten hinterher, gesiegt zu haben."
-   },
+   "place": {"sv": "Eutaw Springs, South Carolina", "en": "Eutaw Springs, South Carolina", "de": "Eutaw Springs, South Carolina", "es": "Eutaw Springs, Carolina del Sur"},
+   "title": {"sv": "Slaget vid Eutaw Springs", "en": "Battle of Eutaw Springs", "de": "Die Schlacht bei Eutaw Springs", "es": "La batalla de Eutaw Springs"},
+   "summary": {"sv": "Den 8 september 1781 möts amerikanska och brittiska trupper vid Eutaw Springs. Det blir krigets sista stora slag i Carolinastaterna, och båda sidor hävdar efteråt att de vann.", "en": "On 8 September 1781, American and British troops meet at Eutaw Springs. It is the last major battle of the war in the Carolinas, and both sides afterwards claim to have won.", "de": "Am 8. September 1781 treffen amerikanische und britische Truppen bei Eutaw Springs aufeinander. Es ist die letzte große Schlacht des Krieges in den Carolinas, und beide Seiten behaupten hinterher, gesiegt zu haben.", "es": "El 8 de septiembre de 1781, tropas estadounidenses y británicas se enfrentan en Eutaw Springs. Es la última gran batalla de la guerra en las Carolinas y después ambos bandos afirman haber vencido."},
    "image": {
     "file": "images/events/slaget-vid-eutaw-springs.webp",
     "kind": "historisk",
@@ -3205,21 +3001,9 @@
      55.9
     ]
    },
-   "place": {
-    "sv": "Ylleshed utanför Landskrona, Skåne",
-    "en": "Ylleshed outside Landskrona, Scania",
-    "de": "Ylleshed bei Landskrona, Schonen"
-   },
-   "title": {
-    "sv": "Slaget vid Landskrona",
-    "en": "Battle of Landskrona",
-    "de": "Die Schlacht bei Landskrona"
-   },
-   "summary": {
-    "sv": "Under skånska kriget möts Sveriges och Danmarks arméer på Yllesheds hed utanför Landskrona den 14 juli 1677. Den svenska armén, förstärkt med 4 000 bönder från Småland, hade marscherat söderut för att anfalla danskarna innan förstärkningar hann fram. Sverige vinner.",
-    "en": "During the Scanian War, the armies of Sweden and Denmark meet on Yllesheds heath outside Landskrona on 14 July 1677. The Swedish army, reinforced with 4,000 peasants from Småland, had marched south to attack the Danes before reinforcements could arrive. Sweden wins.",
-    "de": "Im Schonischen Krieg treffen die Heere Schwedens und Dänemarks am 14. Juli 1677 auf der Heide von Ylleshed bei Landskrona aufeinander. Das schwedische Heer, verstärkt durch 4.000 Bauern aus Småland, war nach Süden marschiert, um die Dänen anzugreifen, bevor Verstärkung eintreffen konnte. Schweden siegt."
-   },
+   "place": {"sv": "Ylleshed utanför Landskrona, Skåne", "en": "Ylleshed outside Landskrona, Scania", "de": "Ylleshed bei Landskrona, Schonen", "es": "Ylleshed, a las afueras de Landskrona, Escania"},
+   "title": {"sv": "Slaget vid Landskrona", "en": "Battle of Landskrona", "de": "Die Schlacht bei Landskrona", "es": "La batalla de Landskrona"},
+   "summary": {"sv": "Under skånska kriget möts Sveriges och Danmarks arméer på Yllesheds hed utanför Landskrona den 14 juli 1677. Den svenska armén, förstärkt med 4 000 bönder från Småland, hade marscherat söderut för att anfalla danskarna innan förstärkningar hann fram. Sverige vinner.", "en": "During the Scanian War, the armies of Sweden and Denmark meet on Yllesheds heath outside Landskrona on 14 July 1677. The Swedish army, reinforced with 4,000 peasants from Småland, had marched south to attack the Danes before reinforcements could arrive. Sweden wins.", "de": "Im Schonischen Krieg treffen die Heere Schwedens und Dänemarks am 14. Juli 1677 auf der Heide von Ylleshed bei Landskrona aufeinander. Das schwedische Heer, verstärkt durch 4.000 Bauern aus Småland, war nach Süden marschiert, um die Dänen anzugreifen, bevor Verstärkung eintreffen konnte. Schweden siegt.", "es": "Durante la guerra de Escania, los ejércitos de Suecia y Dinamarca se enfrentan en el páramo de Ylleshed, a las afueras de Landskrona, el 14 de julio de 1677. El ejército sueco, reforzado con 4000 campesinos de Småland, había marchado hacia el sur para atacar a los daneses antes de que llegaran refuerzos. Suecia vence."},
    "note": {
     "kind": "calendar",
     "title": {
@@ -3261,30 +3045,14 @@
      40.417
     ]
    },
-   "place": {
-    "sv": "Madrid, Spanien",
-    "en": "Madrid, Spain",
-    "de": "Madrid, Spanien"
-   },
-   "title": {
-    "sv": "Cervantes dör",
-    "en": "Cervantes dies",
-    "de": "Cervantes stirbt"
-   },
-   "summary": {
-    "sv": "Miguel de Cervantes, författaren till Don Quijote och en av de största författarna på spanska, dör i Madrid den 22 april 1616.",
-    "en": "Miguel de Cervantes, the author of Don Quixote and one of the greatest writers in Spanish, dies in Madrid on 22 April 1616.",
-    "de": "Miguel de Cervantes, der Autor des Don Quijote und einer der größten Schriftsteller in spanischer Sprache, stirbt am 22. April 1616 in Madrid."
-   },
+   "place": {"sv": "Madrid, Spanien", "en": "Madrid, Spain", "de": "Madrid, Spanien", "es": "Madrid, España"},
+   "title": {"sv": "Cervantes dör", "en": "Cervantes dies", "de": "Cervantes stirbt", "es": "Muere Cervantes"},
+   "summary": {"sv": "Miguel de Cervantes, författaren till Don Quijote och en av de största författarna på spanska, dör i Madrid den 22 april 1616.", "en": "Miguel de Cervantes, the author of Don Quixote and one of the greatest writers in Spanish, dies in Madrid on 22 April 1616.", "de": "Miguel de Cervantes, der Autor des Don Quijote und einer der größten Schriftsteller in spanischer Sprache, stirbt am 22. April 1616 in Madrid.", "es": "Miguel de Cervantes, autor de Don Quijote y uno de los mayores escritores en español, muere en Madrid el 22 de abril de 1616."},
    "image": {
     "file": "images/events/cervantes-dor.webp",
     "kind": "historisk",
     "style": "renassans",
-    "caption": {
-     "sv": "Porträtt av Miguel de Cervantes, tillskrivet Juan de Jáuregui, cirka 1600. Enligt filsidan anser dagens forskning inte att något porträtt av Cervantes är äkta. Licens: Public domain.",
-     "en": "Portrait of Miguel de Cervantes, attributed to Juan de Jáuregui, around 1600. According to the file page, current scholarship does not consider any portrait of Cervantes to be authentic. Licence: Public domain.",
-     "de": "Porträt von Miguel de Cervantes, Juan de Jáuregui zugeschrieben, um 1600. Laut der Dateiseite hält die heutige Forschung kein Porträt von Cervantes für echt. Lizenz: Public domain."
-    },
+    "caption": {"sv": "Porträtt av Miguel de Cervantes, tillskrivet Juan de Jáuregui, cirka 1600. Enligt filsidan anser dagens forskning inte att något porträtt av Cervantes är äkta. Licens: Public domain.", "en": "Portrait of Miguel de Cervantes, attributed to Juan de Jáuregui, around 1600. According to the file page, current scholarship does not consider any portrait of Cervantes to be authentic. Licence: Public domain.", "de": "Porträt von Miguel de Cervantes, Juan de Jáuregui zugeschrieben, um 1600. Laut der Dateiseite hält die heutige Forschung kein Porträt von Cervantes für echt. Lizenz: Public domain.", "es": "Retrato de Miguel de Cervantes, atribuido a Juan de Jáuregui, hacia 1600. Según la página del archivo, los investigadores actuales no consideran auténtico ningún retrato de Cervantes. Licencia: dominio público."},
     "credit": "Tillskriven Juan de Jáuregui / Wikimedia Commons",
     "license": "Public domain",
     "source": "commons-bild-cervantes-dor"
@@ -3312,43 +3080,19 @@
      52.193
     ]
    },
-   "place": {
-    "sv": "Stratford-upon-Avon, England",
-    "en": "Stratford-upon-Avon, England",
-    "de": "Stratford-upon-Avon, England"
-   },
-   "title": {
-    "sv": "Shakespeare dör",
-    "en": "Shakespeare dies",
-    "de": "Shakespeare stirbt"
-   },
-   "summary": {
-    "sv": "William Shakespeare dör den 23 april 1616 i Stratford-upon-Avon, där han också föddes. Han räknas som den största författaren på engelska.",
-    "en": "William Shakespeare dies on 23 April 1616 in Stratford-upon-Avon, where he was also born. He is regarded as the greatest writer in English.",
-    "de": "William Shakespeare stirbt am 23. April 1616 in Stratford-upon-Avon, wo er auch geboren wurde. Er gilt als der größte Schriftsteller in englischer Sprache."
-   },
+   "place": {"sv": "Stratford-upon-Avon, England", "en": "Stratford-upon-Avon, England", "de": "Stratford-upon-Avon, England", "es": "Stratford-upon-Avon, Inglaterra"},
+   "title": {"sv": "Shakespeare dör", "en": "Shakespeare dies", "de": "Shakespeare stirbt", "es": "Muere Shakespeare"},
+   "summary": {"sv": "William Shakespeare dör den 23 april 1616 i Stratford-upon-Avon, där han också föddes. Han räknas som den största författaren på engelska.", "en": "William Shakespeare dies on 23 April 1616 in Stratford-upon-Avon, where he was also born. He is regarded as the greatest writer in English.", "de": "William Shakespeare stirbt am 23. April 1616 in Stratford-upon-Avon, wo er auch geboren wurde. Er gilt als der größte Schriftsteller in englischer Sprache.", "es": "William Shakespeare muere el 23 de abril de 1616 en Stratford-upon-Avon, donde también nació. Se le considera el mayor escritor en inglés."},
    "note": {
     "kind": "calendar",
-    "title": {
-     "sv": "Om kalendern",
-     "en": "About the calendar",
-     "de": "Zum Kalender"
-    },
-    "text": {
-     "sv": "Shakespeare dog den 23 april 1616 enligt den julianska kalender som England använde då. Enligt den gregorianska kalendern, som katolska länder hade infört 1582, var det den 3 maj.",
-     "en": "Shakespeare died on 23 April 1616 according to the Julian calendar that England used at the time. According to the Gregorian calendar, which Catholic countries had introduced in 1582, it was 3 May.",
-     "de": "Shakespeare starb am 23. April 1616 nach dem julianischen Kalender, den England damals verwendete. Nach dem gregorianischen Kalender, den katholische Länder 1582 eingeführt hatten, war es der 3. Mai."
-    }
+    "title": {"sv": "Om kalendern", "en": "About the calendar", "de": "Zum Kalender", "es": "Sobre el calendario"},
+    "text": {"sv": "Shakespeare dog den 23 april 1616 enligt den julianska kalender som England använde då. Enligt den gregorianska kalendern, som katolska länder hade infört 1582, var det den 3 maj.", "en": "Shakespeare died on 23 April 1616 according to the Julian calendar that England used at the time. According to the Gregorian calendar, which Catholic countries had introduced in 1582, it was 3 May.", "de": "Shakespeare starb am 23. April 1616 nach dem julianischen Kalender, den England damals verwendete. Nach dem gregorianischen Kalender, den katholische Länder 1582 eingeführt hatten, war es der 3. Mai.", "es": "Shakespeare murió el 23 de abril de 1616 según el calendario juliano que Inglaterra utilizaba entonces. Según el calendario gregoriano, que los países católicos habían introducido en 1582, era el 3 de mayo."}
    },
    "image": {
     "file": "images/events/shakespeare-dor.webp",
     "kind": "historisk",
     "style": "renassans",
-    "caption": {
-     "sv": "William Shakespeare i Chandosporträttet, tillskrivet John Taylor, i National Portrait Gallery i London. Det är ett av få porträtt som kan ha målats medan han levde. Licens: Public domain.",
-     "en": "William Shakespeare in the Chandos portrait, attributed to John Taylor, in the National Portrait Gallery in London. It is one of few portraits that may have been painted during his lifetime. Licence: Public domain.",
-     "de": "William Shakespeare im Chandos-Porträt, John Taylor zugeschrieben, in der National Portrait Gallery in London. Es ist eines der wenigen Porträts, die zu seinen Lebzeiten gemalt worden sein könnten. Lizenz: Public domain."
-    },
+    "caption": {"sv": "William Shakespeare i Chandosporträttet, tillskrivet John Taylor, i National Portrait Gallery i London. Det är ett av få porträtt som kan ha målats medan han levde. Licens: Public domain.", "en": "William Shakespeare in the Chandos portrait, attributed to John Taylor, in the National Portrait Gallery in London. It is one of few portraits that may have been painted during his lifetime. Licence: Public domain.", "de": "William Shakespeare im Chandos-Porträt, John Taylor zugeschrieben, in der National Portrait Gallery in London. Es ist eines der wenigen Porträts, die zu seinen Lebzeiten gemalt worden sein könnten. Lizenz: Public domain.", "es": "William Shakespeare en el retrato Chandos, atribuido a John Taylor, en la National Portrait Gallery de Londres. Es uno de los pocos retratos que pudieron pintarse en vida del escritor. Licencia: dominio público."},
     "credit": "Tillskriven John Taylor / National Portrait Gallery, London, via Wikimedia Commons",
     "license": "Public domain",
     "source": "commons-bild-shakespeare-dor"
@@ -3375,43 +3119,19 @@
      34.979
     ]
    },
-   "place": {
-    "sv": "Sunpu, Japan",
-    "en": "Sunpu, Japan",
-    "de": "Sunpu, Japan"
-   },
-   "title": {
-    "sv": "Tokugawa Ieyasu dör",
-    "en": "Tokugawa Ieyasu dies",
-    "de": "Tokugawa Ieyasu stirbt"
-   },
-   "summary": {
-    "sv": "Tokugawa Ieyasu, som grundade Tokugawa-shogunatet i Japan, dör på slottet Sunpu den 1 juni 1616.",
-    "en": "Tokugawa Ieyasu, who founded the Tokugawa shogunate in Japan, dies at Sunpu Castle on 1 June 1616.",
-    "de": "Tokugawa Ieyasu, der das Tokugawa-Shogunat in Japan gründete, stirbt am 1. Juni 1616 auf der Burg Sunpu."
-   },
+   "place": {"sv": "Sunpu, Japan", "en": "Sunpu, Japan", "de": "Sunpu, Japan", "es": "Sunpu, Japón"},
+   "title": {"sv": "Tokugawa Ieyasu dör", "en": "Tokugawa Ieyasu dies", "de": "Tokugawa Ieyasu stirbt", "es": "Muere Tokugawa Ieyasu"},
+   "summary": {"sv": "Tokugawa Ieyasu, som grundade Tokugawa-shogunatet i Japan, dör på slottet Sunpu den 1 juni 1616.", "en": "Tokugawa Ieyasu, who founded the Tokugawa shogunate in Japan, dies at Sunpu Castle on 1 June 1616.", "de": "Tokugawa Ieyasu, der das Tokugawa-Shogunat in Japan gründete, stirbt am 1. Juni 1616 auf der Burg Sunpu.", "es": "Tokugawa Ieyasu, fundador del shogunato Tokugawa en Japón, muere en el castillo de Sunpu el 1 de junio de 1616."},
    "note": {
     "kind": "calendar",
-    "title": {
-     "sv": "Om kalendern",
-     "en": "About the calendar",
-     "de": "Zum Kalender"
-    },
-    "text": {
-     "sv": "Ieyasu dog den 17:e dagen i fjärde månaden år Genna 2 enligt den japanska kalendern. Det motsvarar den 1 juni 1616 i västerländsk kalender.",
-     "en": "Ieyasu died on the 17th day of the fourth month in the year Genna 2 according to the Japanese calendar. This corresponds to 1 June 1616 in the Western calendar.",
-     "de": "Ieyasu starb nach dem japanischen Kalender am 17. Tag des vierten Monats im Jahr Genna 2. Das entspricht dem 1. Juni 1616 im westlichen Kalender."
-    }
+    "title": {"sv": "Om kalendern", "en": "About the calendar", "de": "Zum Kalender", "es": "Sobre el calendario"},
+    "text": {"sv": "Ieyasu dog den 17:e dagen i fjärde månaden år Genna 2 enligt den japanska kalendern. Det motsvarar den 1 juni 1616 i västerländsk kalender.", "en": "Ieyasu died on the 17th day of the fourth month in the year Genna 2 according to the Japanese calendar. This corresponds to 1 June 1616 in the Western calendar.", "de": "Ieyasu starb nach dem japanischen Kalender am 17. Tag des vierten Monats im Jahr Genna 2. Das entspricht dem 1. Juni 1616 im westlichen Kalender.", "es": "Ieyasu murió el día 17 del cuarto mes del año Genna 2 según el calendario japonés. Corresponde al 1 de junio de 1616 en el calendario occidental."}
    },
    "image": {
     "file": "images/events/ieyasu-dor.webp",
     "kind": "historisk",
     "style": "japan-ukiyoe",
-    "caption": {
-     "sv": "Porträtt av Tokugawa Ieyasu, målat av Kanō Tan'yū under tidig Edo-tid. Licens: Public domain.",
-     "en": "Portrait of Tokugawa Ieyasu, painted by Kanō Tan'yū in the early Edo period. Licence: Public domain.",
-     "de": "Porträt von Tokugawa Ieyasu, gemalt von Kanō Tan'yū in der frühen Edo-Zeit. Lizenz: Public domain."
-    },
+    "caption": {"sv": "Porträtt av Tokugawa Ieyasu, målat av Kanō Tan'yū under tidig Edo-tid. Licens: Public domain.", "en": "Portrait of Tokugawa Ieyasu, painted by Kanō Tan'yū in the early Edo period. Licence: Public domain.", "de": "Porträt von Tokugawa Ieyasu, gemalt von Kanō Tan'yū in der frühen Edo-Zeit. Lizenz: Public domain.", "es": "Retrato de Tokugawa Ieyasu, pintado por Kanō Tan'yū a comienzos del período Edo. Licencia: dominio público."},
     "credit": "Kanō Tan'yū / Osaka slott via Wikimedia Commons",
     "license": "Public domain",
     "source": "commons-bild-ieyasu-dor"
@@ -3447,33 +3167,13 @@
     ]
    },
    "locationPrecision": "region",
-   "place": {
-    "sv": "Saint-Domingue, i dag Haiti (började på norra slätten vid Le Cap, i dag Cap-Haïtien)",
-    "en": "Saint-Domingue, today Haiti (began on the northern plain at Le Cap, today Cap-Haïtien)",
-    "de": "Saint-Domingue, heute Haiti (begann in der Nordebene bei Le Cap, heute Cap-Haïtien)"
-   },
-   "title": {
-    "sv": "Haitiska revolutionen",
-    "en": "Haitian Revolution",
-    "de": "Die Haitianische Revolution"
-   },
-   "summary": {
-    "sv": "Förslavade afrikaner i den franska kolonin Saint-Domingue gjorde uppror 1791. Det blev början på tretton års krig, där även Spanien och Storbritannien blandade sig i. Revolutionen slutade med att Haiti blev självständigt 1804, som den enda stat som har grundats efter ett lyckat slavuppror.",
-    "en": "Enslaved Africans in the French colony of Saint-Domingue rose up in 1791. It became the start of thirteen years of war, in which Spain and Britain also became involved. The revolution ended with Haiti becoming independent in 1804, the only state to have been founded after a successful slave revolt.",
-    "de": "Versklavte Afrikaner in der französischen Kolonie Saint-Domingue erhoben sich 1791. Das war der Beginn von dreizehn Jahren Krieg, in den auch Spanien und Großbritannien eingriffen. Die Revolution endete damit, dass Haiti 1804 unabhängig wurde, als der einzige Staat, der nach einem erfolgreichen Sklavenaufstand gegründet wurde."
-   },
+   "place": {"sv": "Saint-Domingue, i dag Haiti (började på norra slätten vid Le Cap, i dag Cap-Haïtien)", "en": "Saint-Domingue, today Haiti (began on the northern plain at Le Cap, today Cap-Haïtien)", "de": "Saint-Domingue, heute Haiti (begann in der Nordebene bei Le Cap, heute Cap-Haïtien)", "es": "Saint-Domingue, hoy Haití (comenzó en la llanura del norte, junto a Le Cap, hoy Cap-Haïtien)"},
+   "title": {"sv": "Haitiska revolutionen", "en": "Haitian Revolution", "de": "Die Haitianische Revolution", "es": "La Revolución haitiana"},
+   "summary": {"sv": "Förslavade afrikaner i den franska kolonin Saint-Domingue gjorde uppror 1791. Det blev början på tretton års krig, där även Spanien och Storbritannien blandade sig i. Revolutionen slutade med att Haiti blev självständigt 1804, som den enda stat som har grundats efter ett lyckat slavuppror.", "en": "Enslaved Africans in the French colony of Saint-Domingue rose up in 1791. It became the start of thirteen years of war, in which Spain and Britain also became involved. The revolution ended with Haiti becoming independent in 1804, the only state to have been founded after a successful slave revolt.", "de": "Versklavte Afrikaner in der französischen Kolonie Saint-Domingue erhoben sich 1791. Das war der Beginn von dreizehn Jahren Krieg, in den auch Spanien und Großbritannien eingriffen. Die Revolution endete damit, dass Haiti 1804 unabhängig wurde, als der einzige Staat, der nach einem erfolgreichen Sklavenaufstand gegründet wurde.", "es": "Los africanos esclavizados de la colonia francesa de Saint-Domingue se rebelaron en 1791. Fue el comienzo de trece años de guerra, en la que también intervinieron España y Gran Bretaña. La revolución terminó con la independencia de Haití en 1804, el único Estado fundado tras una rebelión de esclavos victoriosa."},
    "note": {
     "kind": "disagreement",
-    "title": {
-     "sv": "Källorna skiljer sig",
-     "en": "The sources differ",
-     "de": "Die Quellen weichen voneinander ab"
-    },
-    "text": {
-     "sv": "Wikipedia räknar revolutionens början från upproret natten till den 22 augusti 1791. Wikidata anger både den 14 augusti (mötet där upproret planerades) och den 22 augusti. Slutet, självständighetsförklaringen den 1 januari 1804, är detsamma i båda.",
-     "en": "Wikipedia counts the start of the revolution from the uprising on the night of 22 August 1791. Wikidata gives both 14 August (the meeting where the uprising was planned) and 22 August. The end, the declaration of independence on 1 January 1804, is the same in both.",
-     "de": "Wikipedia rechnet den Beginn der Revolution ab dem Aufstand in der Nacht zum 22. August 1791. Wikidata nennt sowohl den 14. August (das Treffen, bei dem der Aufstand geplant wurde) als auch den 22. August. Das Ende, die Unabhängigkeitserklärung am 1. Januar 1804, ist in beiden gleich."
-    }
+    "title": {"sv": "Källorna skiljer sig", "en": "The sources differ", "de": "Die Quellen weichen voneinander ab", "es": "Las fuentes difieren"},
+    "text": {"sv": "Wikipedia räknar revolutionens början från upproret natten till den 22 augusti 1791. Wikidata anger både den 14 augusti (mötet där upproret planerades) och den 22 augusti. Slutet, självständighetsförklaringen den 1 januari 1804, är detsamma i båda.", "en": "Wikipedia counts the start of the revolution from the uprising on the night of 22 August 1791. Wikidata gives both 14 August (the meeting where the uprising was planned) and 22 August. The end, the declaration of independence on 1 January 1804, is the same in both.", "de": "Wikipedia rechnet den Beginn der Revolution ab dem Aufstand in der Nacht zum 22. August 1791. Wikidata nennt sowohl den 14. August (das Treffen, bei dem der Aufstand geplant wurde) als auch den 22. August. Das Ende, die Unabhängigkeitserklärung am 1. Januar 1804, ist in beiden gleich.", "es": "Wikipedia cuenta el comienzo de la revolución desde la rebelión en la noche que dio paso al 22 de agosto de 1791. Wikidata indica tanto el 14 de agosto (la reunión en la que se planeó la rebelión) como el 22 de agosto. El final, la Declaración de Independencia del 1 de enero de 1804, es el mismo en ambas."}
    },
    "story": {
     "intro": {
@@ -3593,33 +3293,13 @@
     ]
    },
    "locationPrecision": "region",
-   "place": {
-    "sv": "Norra slätten vid Le Cap (i dag Cap-Haïtien), Saint-Domingue",
-    "en": "The northern plain at Le Cap (today Cap-Haïtien), Saint-Domingue",
-    "de": "Die Nordebene bei Le Cap (heute Cap-Haïtien), Saint-Domingue"
-   },
-   "title": {
-    "sv": "Slavupproret i Saint-Domingue",
-    "en": "The slave uprising in Saint-Domingue",
-    "de": "Der Sklavenaufstand in Saint-Domingue"
-   },
-   "summary": {
-    "sv": "Natten mellan den 21 och 22 augusti 1791 gör de förslavade på plantagerna i norra Saint-Domingue uppror. Inom några veckor har tiotusentals anslutit sig, och plantage efter plantage bränns. Upproret blir början på den haitiska revolutionen.",
-    "en": "On the night between 21 and 22 August 1791, the enslaved people on the plantations of northern Saint-Domingue rise up. Within a few weeks tens of thousands have joined, and plantation after plantation is burned. The uprising becomes the start of the Haitian Revolution.",
-    "de": "In der Nacht vom 21. auf den 22. August 1791 erheben sich die Versklavten auf den Plantagen im Norden von Saint-Domingue. Innerhalb weniger Wochen haben sich Zehntausende angeschlossen, und eine Plantage nach der anderen wird niedergebrannt. Der Aufstand wird zum Beginn der Haitianischen Revolution."
-   },
+   "place": {"sv": "Norra slätten vid Le Cap (i dag Cap-Haïtien), Saint-Domingue", "en": "The northern plain at Le Cap (today Cap-Haïtien), Saint-Domingue", "de": "Die Nordebene bei Le Cap (heute Cap-Haïtien), Saint-Domingue", "es": "Llanura del norte, junto a Le Cap (hoy Cap-Haïtien), Saint-Domingue"},
+   "title": {"sv": "Slavupproret i Saint-Domingue", "en": "The slave uprising in Saint-Domingue", "de": "Der Sklavenaufstand in Saint-Domingue", "es": "La rebelión de esclavos en Saint-Domingue"},
+   "summary": {"sv": "Natten mellan den 21 och 22 augusti 1791 gör de förslavade på plantagerna i norra Saint-Domingue uppror. Inom några veckor har tiotusentals anslutit sig, och plantage efter plantage bränns. Upproret blir början på den haitiska revolutionen.", "en": "On the night between 21 and 22 August 1791, the enslaved people on the plantations of northern Saint-Domingue rise up. Within a few weeks tens of thousands have joined, and plantation after plantation is burned. The uprising becomes the start of the Haitian Revolution.", "de": "In der Nacht vom 21. auf den 22. August 1791 erheben sich die Versklavten auf den Plantagen im Norden von Saint-Domingue. Innerhalb weniger Wochen haben sich Zehntausende angeschlossen, und eine Plantage nach der anderen wird niedergebrannt. Der Aufstand wird zum Beginn der Haitianischen Revolution.", "es": "En la noche del 21 al 22 de agosto de 1791, las personas esclavizadas de las plantaciones del norte de Saint-Domingue se rebelan. En pocas semanas se han unido decenas de miles y se incendia una plantación tras otra. La rebelión marca el comienzo de la Revolución haitiana."},
    "note": {
     "kind": "disagreement",
-    "title": {
-     "sv": "Om Bois Caïman",
-     "en": "About Bois Caïman",
-     "de": "Zu Bois Caïman"
-    },
-    "text": {
-     "sv": "Enligt traditionen sattes upproret i gång vid en vodouceremoni i skogen Bois Caïman, ledd av Dutty Boukman och Cécile Fatiman. Det finns inga ögonvittnesskildringar, och källorna anger olika datum (14, 21 eller 24 augusti). Vissa historiker tvivlar på att ceremonin ägde rum som den berättas.",
-     "en": "According to tradition, the uprising was set off at a Vodou ceremony in the forest of Bois Caïman, led by Dutty Boukman and Cécile Fatiman. There are no eyewitness accounts, and the sources give different dates (14, 21 or 24 August). Some historians doubt that the ceremony took place as it is told.",
-     "de": "Der Überlieferung nach wurde der Aufstand bei einer Vodou-Zeremonie im Wald von Bois Caïman ausgelöst, die von Dutty Boukman und Cécile Fatiman geleitet wurde. Es gibt keine Augenzeugenberichte, und die Quellen nennen verschiedene Daten (14., 21. oder 24. August). Einige Historiker bezweifeln, dass die Zeremonie so stattfand, wie sie erzählt wird."
-    }
+    "title": {"sv": "Om Bois Caïman", "en": "About Bois Caïman", "de": "Zu Bois Caïman", "es": "Sobre Bois Caïman"},
+    "text": {"sv": "Enligt traditionen sattes upproret i gång vid en vodouceremoni i skogen Bois Caïman, ledd av Dutty Boukman och Cécile Fatiman. Det finns inga ögonvittnesskildringar, och källorna anger olika datum (14, 21 eller 24 augusti). Vissa historiker tvivlar på att ceremonin ägde rum som den berättas.", "en": "According to tradition, the uprising was set off at a Vodou ceremony in the forest of Bois Caïman, led by Dutty Boukman and Cécile Fatiman. There are no eyewitness accounts, and the sources give different dates (14, 21 or 24 August). Some historians doubt that the ceremony took place as it is told.", "de": "Der Überlieferung nach wurde der Aufstand bei einer Vodou-Zeremonie im Wald von Bois Caïman ausgelöst, die von Dutty Boukman und Cécile Fatiman geleitet wurde. Es gibt keine Augenzeugenberichte, und die Quellen nennen verschiedene Daten (14., 21. oder 24. August). Einige Historiker bezweifeln, dass die Zeremonie so stattfand, wie sie erzählt wird.", "es": "Según la tradición, la rebelión se puso en marcha en una ceremonia vudú en el bosque de Bois Caïman, dirigida por Dutty Boukman y Cécile Fatiman. No hay relatos de testigos presenciales y las fuentes indican distintas fechas (14, 21 o 24 de agosto). Algunos historiadores dudan de que la ceremonia ocurriera como se cuenta."}
    },
    "image": {
     "file": "images/events/slavupproret-1791.webp",
@@ -3662,33 +3342,13 @@
     ]
    },
    "locationPrecision": "region",
-   "place": {
-    "sv": "Norra provinsen i Saint-Domingue (Le Cap, i dag Cap-Haïtien)",
-    "en": "The Northern Province of Saint-Domingue (Le Cap, today Cap-Haïtien)",
-    "de": "Die Nordprovinz von Saint-Domingue (Le Cap, heute Cap-Haïtien)"
-   },
-   "title": {
-    "sv": "Slaveriet avskaffas i Saint-Domingue",
-    "en": "Slavery is abolished in Saint-Domingue",
-    "de": "Die Sklaverei wird in Saint-Domingue abgeschafft"
-   },
-   "summary": {
-    "sv": "Den 29 augusti 1793 förklarar den franske kommissarien Léger-Félicité Sonthonax alla förslavade i kolonins norra provins fria, för att vinna dem till Frankrikes sida mot Spanien och Storbritannien. Kommissarien Étienne Polverel gör detsamma i resten av kolonin den 31 oktober. Den 4 februari 1794 avskaffar Nationalkonventet i Paris slaveriet i alla franska kolonier.",
-    "en": "On 29 August 1793, the French commissioner Léger-Félicité Sonthonax declares all enslaved people in the colony’s northern province free, in order to win them over to the French side against Spain and Britain. The commissioner Étienne Polverel does the same in the rest of the colony on 31 October. On 4 February 1794, the National Convention in Paris abolishes slavery in all French colonies.",
-    "de": "Am 29. August 1793 erklärt der französische Kommissar Léger-Félicité Sonthonax alle Versklavten in der Nordprovinz der Kolonie für frei, um sie für die französische Seite gegen Spanien und Großbritannien zu gewinnen. Der Kommissar Étienne Polverel tut am 31. Oktober dasselbe im Rest der Kolonie. Am 4. Februar 1794 schafft der Nationalkonvent in Paris die Sklaverei in allen französischen Kolonien ab."
-   },
+   "place": {"sv": "Norra provinsen i Saint-Domingue (Le Cap, i dag Cap-Haïtien)", "en": "The Northern Province of Saint-Domingue (Le Cap, today Cap-Haïtien)", "de": "Die Nordprovinz von Saint-Domingue (Le Cap, heute Cap-Haïtien)", "es": "Provincia del Norte de Saint-Domingue (Le Cap, hoy Cap-Haïtien)"},
+   "title": {"sv": "Slaveriet avskaffas i Saint-Domingue", "en": "Slavery is abolished in Saint-Domingue", "de": "Die Sklaverei wird in Saint-Domingue abgeschafft", "es": "Se abole la esclavitud en Saint-Domingue"},
+   "summary": {"sv": "Den 29 augusti 1793 förklarar den franske kommissarien Léger-Félicité Sonthonax alla förslavade i kolonins norra provins fria, för att vinna dem till Frankrikes sida mot Spanien och Storbritannien. Kommissarien Étienne Polverel gör detsamma i resten av kolonin den 31 oktober. Den 4 februari 1794 avskaffar Nationalkonventet i Paris slaveriet i alla franska kolonier.", "en": "On 29 August 1793, the French commissioner Léger-Félicité Sonthonax declares all enslaved people in the colony’s northern province free, in order to win them over to the French side against Spain and Britain. The commissioner Étienne Polverel does the same in the rest of the colony on 31 October. On 4 February 1794, the National Convention in Paris abolishes slavery in all French colonies.", "de": "Am 29. August 1793 erklärt der französische Kommissar Léger-Félicité Sonthonax alle Versklavten in der Nordprovinz der Kolonie für frei, um sie für die französische Seite gegen Spanien und Großbritannien zu gewinnen. Der Kommissar Étienne Polverel tut am 31. Oktober dasselbe im Rest der Kolonie. Am 4. Februar 1794 schafft der Nationalkonvent in Paris die Sklaverei in allen französischen Kolonien ab.", "es": "El 29 de agosto de 1793, el comisario francés Léger-Félicité Sonthonax declara libres a todas las personas esclavizadas de la provincia del norte de la colonia para atraerlas al bando francés contra España y Gran Bretaña. El comisario Étienne Polverel hace lo mismo en el resto de la colonia el 31 de octubre. El 4 de febrero de 1794, la Convención Nacional de París abole la esclavitud en todas las colonias francesas."},
    "note": {
     "kind": "disagreement",
-    "title": {
-     "sv": "Källorna skiljer sig",
-     "en": "The sources differ",
-     "de": "Die Quellen weichen voneinander ab"
-    },
-    "text": {
-     "sv": "Wikipedias artiklar om lagen den 4 februari 1794 och om Napoleons expedition anger den 29 augusti 1793. Ett avsnitt i Wikipedias artikel om revolutionen skriver 1792, men samma artikel anger 1793 på ett annat ställe.",
-     "en": "Wikipedia’s articles on the law of 4 February 1794 and on Napoleon’s expedition give 29 August 1793. One section of Wikipedia’s article on the revolution says 1792, but the same article gives 1793 in another place.",
-     "de": "Die Wikipedia-Artikel über das Gesetz vom 4. Februar 1794 und über Napoleons Expedition geben den 29. August 1793 an. Ein Abschnitt im Wikipedia-Artikel über die Revolution nennt 1792, doch derselbe Artikel nennt an anderer Stelle 1793."
-    }
+    "title": {"sv": "Källorna skiljer sig", "en": "The sources differ", "de": "Die Quellen weichen voneinander ab", "es": "Las fuentes difieren"},
+    "text": {"sv": "Wikipedias artiklar om lagen den 4 februari 1794 och om Napoleons expedition anger den 29 augusti 1793. Ett avsnitt i Wikipedias artikel om revolutionen skriver 1792, men samma artikel anger 1793 på ett annat ställe.", "en": "Wikipedia’s articles on the law of 4 February 1794 and on Napoleon’s expedition give 29 August 1793. One section of Wikipedia’s article on the revolution says 1792, but the same article gives 1793 in another place.", "de": "Die Wikipedia-Artikel über das Gesetz vom 4. Februar 1794 und über Napoleons Expedition geben den 29. August 1793 an. Ein Abschnitt im Wikipedia-Artikel über die Revolution nennt 1792, doch derselbe Artikel nennt an anderer Stelle 1793.", "es": "Los artículos de Wikipedia sobre la ley del 4 de febrero de 1794 y sobre la expedición de Napoleón indican el 29 de agosto de 1793. Un apartado del artículo de Wikipedia sobre la revolución dice 1792, pero el mismo artículo indica 1793 en otro pasaje."}
    },
    "image": {
     "file": "images/events/slaveriet-avskaffas-1793.webp",
@@ -3728,43 +3388,19 @@
      27.175
     ]
    },
-   "place": {
-    "sv": "Agra, Indien",
-    "en": "Agra, India",
-    "de": "Agra, Indien"
-   },
-   "title": {
-    "sv": "Taj Mahal byggs",
-    "en": "The Taj Mahal is built",
-    "de": "Der Taj Mahal wird gebaut"
-   },
-   "summary": {
-    "sv": "Bygget av Taj Mahal i Agra, ett gravmonument över Mumtaz Mahal, börjar 1632. Hela anläggningen tros vara klar 1653.",
-    "en": "Construction of the Taj Mahal in Agra, a tomb monument for Mumtaz Mahal, begins in 1632. The whole complex is believed to have been completed in 1653.",
-    "de": "Der Bau des Taj Mahal in Agra, eines Grabmals für Mumtaz Mahal, beginnt 1632. Die gesamte Anlage soll 1653 fertiggestellt gewesen sein."
-   },
+   "place": {"sv": "Agra, Indien", "en": "Agra, India", "de": "Agra, Indien", "es": "Agra, India"},
+   "title": {"sv": "Taj Mahal byggs", "en": "The Taj Mahal is built", "de": "Der Taj Mahal wird gebaut", "es": "Se construye el Taj Mahal"},
+   "summary": {"sv": "Bygget av Taj Mahal i Agra, ett gravmonument över Mumtaz Mahal, börjar 1632. Hela anläggningen tros vara klar 1653.", "en": "Construction of the Taj Mahal in Agra, a tomb monument for Mumtaz Mahal, begins in 1632. The whole complex is believed to have been completed in 1653.", "de": "Der Bau des Taj Mahal in Agra, eines Grabmals für Mumtaz Mahal, beginnt 1632. Die gesamte Anlage soll 1653 fertiggestellt gewesen sein.", "es": "La construcción del Taj Mahal en Agra, un monumento funerario dedicado a Mumtaz Mahal, comienza en 1632. Se cree que el complejo entero quedó terminado en 1653."},
    "note": {
     "kind": "disagreement",
-    "title": {
-     "sv": "Källorna skiljer sig",
-     "en": "The sources differ",
-     "de": "Die Quellen weichen voneinander ab"
-    },
-    "text": {
-     "sv": "Wikipedia anger att bygget började 1632 och att hela anläggningen var klar 1653. World History Encyclopedia anger också 1632 som start, men 1649 som året då Taj Mahal blev klar.",
-     "en": "Wikipedia states that construction began in 1632 and that the whole complex was completed in 1653. World History Encyclopedia also gives 1632 as the start, but 1649 as the year the Taj Mahal was completed.",
-     "de": "Wikipedia gibt an, dass der Bau 1632 begann und die gesamte Anlage 1653 fertig war. Die World History Encyclopedia nennt ebenfalls 1632 als Beginn, aber 1649 als das Jahr, in dem der Taj Mahal fertig wurde."
-    }
+    "title": {"sv": "Källorna skiljer sig", "en": "The sources differ", "de": "Die Quellen weichen voneinander ab", "es": "Las fuentes difieren"},
+    "text": {"sv": "Wikipedia anger att bygget började 1632 och att hela anläggningen var klar 1653. World History Encyclopedia anger också 1632 som start, men 1649 som året då Taj Mahal blev klar.", "en": "Wikipedia states that construction began in 1632 and that the whole complex was completed in 1653. World History Encyclopedia also gives 1632 as the start, but 1649 as the year the Taj Mahal was completed.", "de": "Wikipedia gibt an, dass der Bau 1632 begann und die gesamte Anlage 1653 fertig war. Die World History Encyclopedia nennt ebenfalls 1632 als Beginn, aber 1649 als das Jahr, in dem der Taj Mahal fertig wurde.", "es": "Wikipedia indica que la construcción comenzó en 1632 y que el complejo entero quedó terminado en 1653. World History Encyclopedia también indica 1632 como inicio, pero 1649 como año de terminación del Taj Mahal."}
    },
    "image": {
     "file": "images/events/taj-mahal.webp",
     "kind": "historisk",
     "style": "miniatyr",
-    "caption": {
-     "sv": "Taj Mahal i Agra med trädgården framför. Fotokrom (färglagt tryck efter fotografi) från Photoglob Co. i Zürich, cirka 1890–1910. Library of Congress anger inga kända restriktioner för publicering.",
-     "en": "The Taj Mahal in Agra with the garden in front. Photochrom (a colour-printed image after a photograph) from Photoglob Co. in Zurich, around 1890–1910. The Library of Congress states no known restrictions on publication.",
-     "de": "Der Taj Mahal in Agra mit dem Garten davor. Photochrom (ein farbig gedrucktes Bild nach einer Fotografie) der Photoglob Co. in Zürich, um 1890–1910. Die Library of Congress gibt keine bekannten Einschränkungen für die Veröffentlichung an."
-    },
+    "caption": {"sv": "Taj Mahal i Agra med trädgården framför. Fotokrom (färglagt tryck efter fotografi) från Photoglob Co. i Zürich, cirka 1890–1910. Library of Congress anger inga kända restriktioner för publicering.", "en": "The Taj Mahal in Agra with the garden in front. Photochrom (a colour-printed image after a photograph) from Photoglob Co. in Zurich, around 1890–1910. The Library of Congress states no known restrictions on publication.", "de": "Der Taj Mahal in Agra mit dem Garten davor. Photochrom (ein farbig gedrucktes Bild nach einer Fotografie) der Photoglob Co. in Zürich, um 1890–1910. Die Library of Congress gibt keine bekannten Einschränkungen für die Veröffentlichung an.", "es": "El Taj Mahal en Agra, con el jardín delante. Fotocromo (impresión en color a partir de una fotografía) de Photoglob Co., Zúrich, hacia 1890–1910. La Library of Congress indica que no se conocen restricciones para su publicación."},
     "credit": "Photoglob Co., Zürich / Library of Congress, Prints & Photographs Division (LC-DIG-ppmsca-41418)",
     "license": "Inga kända restriktioner (Library of Congress)",
     "source": "loc-taj-mahal-photochrom"
@@ -3796,33 +3432,13 @@
     ]
    },
    "locationPrecision": "region",
-   "place": {
-    "sv": "Hela Australien (började vid Sydney Cove, Warrane på eora)",
-    "en": "All of Australia (began at Sydney Cove, Warrane of the Eora)",
-    "de": "Ganz Australien (begann bei Sydney Cove, Warrane der Eora)"
-   },
-   "title": {
-    "sv": "De australiska gränskrigen",
-    "en": "The Australian frontier wars",
-    "de": "Die australischen Grenzkriege"
-   },
-   "summary": {
-    "sv": "Våldsamma konflikter mellan Australiens urfolk och främst brittiska nybyggare, soldater och polis, från de första månaderna efter att den brittiska kolonin grundades 1788 till åtminstone 1928, på sina håll till 1934. Striderna var lokala och spridda över hela kontinenten, ofta som räder och massakrer snarare än slag. Antalet döda är omstritt, men tiotusentals aboriginer dödades.",
-    "en": "Violent conflicts between Australia’s Indigenous peoples and mainly British settlers, soldiers and police, from the first months after the British colony was founded in 1788 until at least 1928, in some places until 1934. The fighting was local and scattered across the whole continent, often in the form of raids and massacres rather than battles. The number of dead is disputed, but tens of thousands of Aboriginal people were killed.",
-    "de": "Gewaltsame Konflikte zwischen den indigenen Völkern Australiens und vor allem britischen Siedlern, Soldaten und Polizisten, von den ersten Monaten nach der Gründung der britischen Kolonie 1788 bis mindestens 1928, stellenweise bis 1934. Die Kämpfe waren lokal und über den ganzen Kontinent verstreut, oft in Form von Überfällen und Massakern statt von Schlachten. Die Zahl der Toten ist umstritten, doch Zehntausende Aborigines wurden getötet."
-   },
+   "place": {"sv": "Hela Australien (började vid Sydney Cove, Warrane på eora)", "en": "All of Australia (began at Sydney Cove, Warrane of the Eora)", "de": "Ganz Australien (begann bei Sydney Cove, Warrane der Eora)", "es": "Toda Australia (comenzó en Sydney Cove, Warrane en lengua eora)"},
+   "title": {"sv": "De australiska gränskrigen", "en": "The Australian frontier wars", "de": "Die australischen Grenzkriege", "es": "Las guerras de frontera de Australia"},
+   "summary": {"sv": "Våldsamma konflikter mellan Australiens urfolk och främst brittiska nybyggare, soldater och polis, från de första månaderna efter att den brittiska kolonin grundades 1788 till åtminstone 1928, på sina håll till 1934. Striderna var lokala och spridda över hela kontinenten, ofta som räder och massakrer snarare än slag. Antalet döda är omstritt, men tiotusentals aboriginer dödades.", "en": "Violent conflicts between Australia’s Indigenous peoples and mainly British settlers, soldiers and police, from the first months after the British colony was founded in 1788 until at least 1928, in some places until 1934. The fighting was local and scattered across the whole continent, often in the form of raids and massacres rather than battles. The number of dead is disputed, but tens of thousands of Aboriginal people were killed.", "de": "Gewaltsame Konflikte zwischen den indigenen Völkern Australiens und vor allem britischen Siedlern, Soldaten und Polizisten, von den ersten Monaten nach der Gründung der britischen Kolonie 1788 bis mindestens 1928, stellenweise bis 1934. Die Kämpfe waren lokal und über den ganzen Kontinent verstreut, oft in Form von Überfällen und Massakern statt von Schlachten. Die Zahl der Toten ist umstritten, doch Zehntausende Aborigines wurden getötet.", "es": "Conflictos violentos entre los pueblos indígenas de Australia y, principalmente, colonos británicos, soldados y policías, desde los primeros meses tras la fundación de la colonia británica en 1788 hasta al menos 1928, en algunos lugares hasta 1934. Los combates eran locales y estaban dispersos por todo el continente, a menudo en forma de incursiones y matanzas más que de batallas. El número de muertos es controvertido, pero murieron decenas de miles de aborígenes."},
    "note": {
     "kind": "disagreement",
-    "title": {
-     "sv": "Källorna skiljer sig",
-     "en": "The sources differ",
-     "de": "Die Quellen weichen voneinander ab"
-    },
-    "text": {
-     "sv": "Wikipedia beskriver gränskrigen från 1788 till åtminstone 1928, med enstaka konflikter så sent som 1934. Wikidata anger i stället september 1794 till 1899. Kriget saknar tydlig början och slut, och länge kallades det inte ens krig: antropologen W. E. H. Stanner talade 1968 om \"den stora australiska tystnaden\" om urfolkens motstånd i historieskrivningen.",
-     "en": "Wikipedia describes the frontier wars as lasting from 1788 to at least 1928, with isolated conflicts as late as 1934. Wikidata instead gives September 1794 to 1899. The war has no clear beginning or end, and for a long time it was not even called a war: in 1968 the anthropologist W. E. H. Stanner spoke of “the great Australian silence” about Indigenous resistance in historical writing.",
-     "de": "Wikipedia beschreibt die Grenzkriege von 1788 bis mindestens 1928, mit einzelnen Konflikten noch 1934. Wikidata gibt stattdessen September 1794 bis 1899 an. Der Krieg hat keinen klaren Anfang und kein klares Ende, und lange wurde er nicht einmal Krieg genannt: Der Anthropologe W. E. H. Stanner sprach 1968 vom „großen australischen Schweigen“ über den Widerstand der indigenen Völker in der Geschichtsschreibung."
-    }
+    "title": {"sv": "Källorna skiljer sig", "en": "The sources differ", "de": "Die Quellen weichen voneinander ab", "es": "Las fuentes difieren"},
+    "text": {"sv": "Wikipedia beskriver gränskrigen från 1788 till åtminstone 1928, med enstaka konflikter så sent som 1934. Wikidata anger i stället september 1794 till 1899. Kriget saknar tydlig början och slut, och länge kallades det inte ens krig: antropologen W. E. H. Stanner talade 1968 om \"den stora australiska tystnaden\" om urfolkens motstånd i historieskrivningen.", "en": "Wikipedia describes the frontier wars as lasting from 1788 to at least 1928, with isolated conflicts as late as 1934. Wikidata instead gives September 1794 to 1899. The war has no clear beginning or end, and for a long time it was not even called a war: in 1968 the anthropologist W. E. H. Stanner spoke of “the great Australian silence” about Indigenous resistance in historical writing.", "de": "Wikipedia beschreibt die Grenzkriege von 1788 bis mindestens 1928, mit einzelnen Konflikten noch 1934. Wikidata gibt stattdessen September 1794 bis 1899 an. Der Krieg hat keinen klaren Anfang und kein klares Ende, und lange wurde er nicht einmal Krieg genannt: Der Anthropologe W. E. H. Stanner sprach 1968 vom „großen australischen Schweigen“ über den Widerstand der indigenen Völker in der Geschichtsschreibung.", "es": "Wikipedia describe las guerras de frontera desde 1788 hasta al menos 1928, con conflictos aislados hasta 1934. Wikidata indica, en cambio, de septiembre de 1794 a 1899. La guerra no tiene un comienzo ni un final claros, y durante mucho tiempo ni siquiera se la llamó guerra: en 1968, el antropólogo W. E. H. Stanner habló del «gran silencio australiano» sobre la resistencia indígena en la historiografía."}
    },
    "story": {
     "intro": {
@@ -3895,33 +3511,13 @@
      -33.815
     ]
    },
-   "place": {
-    "sv": "Parramatta väster om Sydney, Australien",
-    "en": "Parramatta, west of Sydney, Australia",
-    "de": "Parramatta westlich von Sydney, Australien"
-   },
-   "title": {
-    "sv": "Slaget vid Parramatta",
-    "en": "Battle of Parramatta",
-    "de": "Schlacht bei Parramatta"
-   },
-   "summary": {
-    "sv": "Bidjigal-krigaren Pemulwuy, från Darug-folket, leder sedan 1790 ett gerillakrig mot kolonisterna. I mars 1797 möter han och upp till 100 krigare beväpnade nybyggare och soldater vid Parramatta. Pemulwuy träffas av sju kulor och tas till fånga, men tillfrisknar och flyr. Han dödades 1802.",
-    "en": "The Bidjigal warrior Pemulwuy, of the Darug people, has been leading a guerrilla war against the colonists since 1790. In March 1797, he and up to 100 warriors meet armed settlers and soldiers at Parramatta. Pemulwuy is hit by seven bullets and taken prisoner, but recovers and escapes. He was killed in 1802.",
-    "de": "Der Bidjigal-Krieger Pemulwuy, vom Volk der Darug, führt seit 1790 einen Guerillakrieg gegen die Kolonisten. Im März 1797 trifft er mit bis zu 100 Kriegern bei Parramatta auf bewaffnete Siedler und Soldaten. Pemulwuy wird von sieben Kugeln getroffen und gefangen genommen, erholt sich aber und flieht. Er wurde 1802 getötet."
-   },
+   "place": {"sv": "Parramatta väster om Sydney, Australien", "en": "Parramatta, west of Sydney, Australia", "de": "Parramatta westlich von Sydney, Australien", "es": "Parramatta, al oeste de Sídney, Australia"},
+   "title": {"sv": "Slaget vid Parramatta", "en": "Battle of Parramatta", "de": "Schlacht bei Parramatta", "es": "La batalla de Parramatta"},
+   "summary": {"sv": "Bidjigal-krigaren Pemulwuy, från Darug-folket, leder sedan 1790 ett gerillakrig mot kolonisterna. I mars 1797 möter han och upp till 100 krigare beväpnade nybyggare och soldater vid Parramatta. Pemulwuy träffas av sju kulor och tas till fånga, men tillfrisknar och flyr. Han dödades 1802.", "en": "The Bidjigal warrior Pemulwuy, of the Darug people, has been leading a guerrilla war against the colonists since 1790. In March 1797, he and up to 100 warriors meet armed settlers and soldiers at Parramatta. Pemulwuy is hit by seven bullets and taken prisoner, but recovers and escapes. He was killed in 1802.", "de": "Der Bidjigal-Krieger Pemulwuy, vom Volk der Darug, führt seit 1790 einen Guerillakrieg gegen die Kolonisten. Im März 1797 trifft er mit bis zu 100 Kriegern bei Parramatta auf bewaffnete Siedler und Soldaten. Pemulwuy wird von sieben Kugeln getroffen und gefangen genommen, erholt sich aber und flieht. Er wurde 1802 getötet.", "es": "El guerrero bidjigal Pemulwuy, del pueblo darug, libra desde 1790 una guerra de guerrillas contra los colonos. En marzo de 1797, él y hasta 100 guerreros se enfrentan a colonos armados y soldados en Parramatta. Pemulwuy recibe siete disparos y es capturado, pero se recupera y escapa. Murió en 1802."},
    "note": {
     "kind": "date",
-    "title": {
-     "sv": "Om datumet",
-     "en": "About the date",
-     "de": "Zum Datum"
-    },
-    "text": {
-     "sv": "Wikipedia anger slutet av mars 1797 utan dag. Wikidata anger den 22 mars 1797.",
-     "en": "Wikipedia gives the end of March 1797 without a day. Wikidata gives 22 March 1797.",
-     "de": "Wikipedia gibt das Ende des Monats März 1797 ohne Tag an. Wikidata gibt den 22. März 1797 an."
-    }
+    "title": {"sv": "Om datumet", "en": "About the date", "de": "Zum Datum", "es": "Sobre la fecha"},
+    "text": {"sv": "Wikipedia anger slutet av mars 1797 utan dag. Wikidata anger den 22 mars 1797.", "en": "Wikipedia gives the end of March 1797 without a day. Wikidata gives 22 March 1797.", "de": "Wikipedia gibt das Ende des Monats März 1797 ohne Tag an. Wikidata gibt den 22. März 1797 an.", "es": "Wikipedia indica finales de marzo de 1797 sin precisar el día. Wikidata indica el 22 de marzo de 1797."}
    },
    "wikidata": "Q55605038",
    "sources": [
