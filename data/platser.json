@@ -18724,13 +18724,30 @@
     "neighbourKm": 30,
     "neighbours": []
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "gotland-arms",
+     "caption": {
+      "sv": "Gotlands landskapsvapen",
+      "en": "Provincial coat of arms of Gotland",
+      "de": "Provinzwappen von Gotland",
+      "es": "Escudo provincial de Gotland",
+      "fr": "Armoiries provinciales de Gotland"
+     },
+     "credit": "Marmelad och Leonid 2, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-gotland"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-gotland",
     "lex-gotland",
     "wp-sv-gotland",
-    "wd-gotland"
+    "wd-gotland",
+    "commons-landskapsvapen-gotland"
    ],
    "review": "source-checked"
   },
