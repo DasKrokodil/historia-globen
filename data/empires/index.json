@@ -7073,7 +7073,8 @@
    "id": "aksumriket",
    "name": {
     "sv": "Aksumriket",
-    "en": "Kingdom of Aksum"
+    "en": "Kingdom of Aksum",
+    "es": "Reino de Aksum"
    },
    "color": "#c06a9a",
    "from": -49,
@@ -7084,7 +7085,8 @@
      "id": "aksumriket",
      "name": {
       "sv": "Aksumriket",
-      "en": "Kingdom of Axum"
+      "en": "Kingdom of Axum",
+      "es": "Reino de Aksum"
      },
      "sources": [
       "cliopatria"
@@ -7095,77 +7097,92 @@
    "facts": {
     "summary": {
      "sv": "Aksum var ett rike på Afrikas horn, med centrum i dagens Eritrea och norra Etiopien. Det var en stormakt på handelsvägen mellan Romarriket och Indien och styrde under perioder också delar av södra Arabien.",
-     "en": "Aksum was a kingdom in the Horn of Africa, centred in present-day Eritrea and northern Ethiopia. It was a great power on the trade route between the Roman Empire and India and at times also ruled parts of southern Arabia."
+     "en": "Aksum was a kingdom in the Horn of Africa, centred in present-day Eritrea and northern Ethiopia. It was a great power on the trade route between the Roman Empire and India and at times also ruled parts of southern Arabia.",
+     "es": "Aksum fue un reino del Cuerno de África, con centro en las actuales Eritrea y el norte de Etiopía. Fue una gran potencia en la ruta comercial entre el Imperio romano y la India y, en algunos períodos, gobernó también partes del sur de Arabia."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "es": "Cuándo y dónde surgió"
       },
       "text": {
        "sv": "Riket växte fram ur den äldre Dʿmt-kulturen och grundades under första århundradet e.Kr., med staden Aksum som huvudstad.",
-       "en": "The kingdom emerged from the older Dʿmt culture and was founded in the first century AD, with the city of Aksum as its capital."
+       "en": "The kingdom emerged from the older Dʿmt culture and was founded in the first century AD, with the city of Aksum as its capital.",
+       "es": "El reino surgió de la antigua cultura Dʿmt y se fundó en el siglo I d. C., con la ciudad de Aksum como capital."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "es": "Cómo terminó"
       },
       "text": {
        "sv": "Nedgången hade börjat på 600-talet, då myntpräglingen upphörde, och persernas och senare muslimernas närvaro i Röda havet försvagade handeln. Källorna skiljer sig om slutet: enligt Wikipedia föll riket under oklara omständigheter omkring 960, enligt World History Encyclopedia levde det kvar som en mycket mindre stat in på 700-talet.",
-       "en": "The decline had begun in the 7th century, when coin minting ceased, and the presence of the Persians and later the Muslims in the Red Sea weakened trade. The sources differ about the end: according to Wikipedia the kingdom fell in unclear circumstances around 960, according to World History Encyclopedia it lived on as a much smaller state into the 8th century."
+       "en": "The decline had begun in the 7th century, when coin minting ceased, and the presence of the Persians and later the Muslims in the Red Sea weakened trade. The sources differ about the end: according to Wikipedia the kingdom fell in unclear circumstances around 960, according to World History Encyclopedia it lived on as a much smaller state into the 8th century.",
+       "es": "La decadencia había comenzado en el siglo VII, cuando cesó la acuñación de monedas, y la presencia de los persas y, más tarde, de los musulmanes en el mar Rojo debilitó el comercio. Las fuentes difieren sobre el final: según Wikipedia, el reino cayó en circunstancias poco claras hacia el 960; según la World History Encyclopedia, sobrevivió como un Estado mucho más pequeño hasta entrado el siglo VIII."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "es": "Capitales"
       },
       "text": {
        "sv": "Aksum, och efter cirka 800 Kubar.",
-       "en": "Aksum, and after about 800 Kubar."
+       "en": "Aksum, and after about 800 Kubar.",
+       "es": "Aksum y, a partir de aproximadamente el 800, Kubar."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "es": "Gobernantes célebres"
       },
       "text": {
        "sv": "Gedara (cirka 200–230), Endubis (270–310), Ezana (320-talet till cirka 360) och Kaleb (514–542).",
-       "en": "Gedara (about 200–230), Endubis (270–310), Ezana (320s to about 360) and Kaleb (514–542)."
+       "en": "Gedara (about 200–230), Endubis (270–310), Ezana (320s to about 360) and Kaleb (514–542).",
+       "es": "Gedara (hacia 200–230), Endubis (270–310), Ezana (de la década de 320 a hacia 360) y Kaleb (514–542)."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "es": "Mayor extensión"
       },
       "text": {
        "sv": "Under Kaleb, som erövrade Himyar i Jemen. Wikipedia anger cirka 2,5 miljoner km² år 525 och 1,25 miljoner km² år 350.",
-       "en": "Under Kaleb, who conquered Himyar in Yemen. Wikipedia gives about 2.5 million km² in 525 and 1.25 million km² in 350."
+       "en": "Under Kaleb, who conquered Himyar in Yemen. Wikipedia gives about 2.5 million km² in 525 and 1.25 million km² in 350.",
+       "es": "Bajo Kaleb, que conquistó Himyar, en Yemen. Wikipedia indica unos 2,5 millones de km² en el 525 y 1,25 millones de km² en el 350."
       }
      },
      {
       "label": {
        "sv": "Språk och religion",
-       "en": "Language and religion"
+       "en": "Language and religion",
+       "es": "Idioma y religión"
       },
       "text": {
        "sv": "Ge’ez, sabeiska och grekiska. Kristendomen blev statsreligion under Ezana; dessförinnan dyrkades flera gudar. Källorna daterar omvändelsen olika, till 325 eller 328 (Wikipedias faktaruta) och omkring 350 (World History Encyclopedia).",
-       "en": "Ge’ez, Sabaean and Greek. Christianity became the state religion under Ezana; before that several gods were worshipped. The sources date the conversion differently, to 325 or 328 (Wikipedia’s fact box) and around 350 (World History Encyclopedia)."
+       "en": "Ge’ez, Sabaean and Greek. Christianity became the state religion under Ezana; before that several gods were worshipped. The sources date the conversion differently, to 325 or 328 (Wikipedia’s fact box) and around 350 (World History Encyclopedia).",
+       "es": "Ge’ez, sabeo y griego. El cristianismo se convirtió en religión del Estado bajo Ezana; antes se adoraba a varios dioses. Las fuentes fechan la conversión de forma distinta: en el 325 o el 328 (el cuadro de datos de Wikipedia) y hacia el 350 (World History Encyclopedia)."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "es": "Más datos"
       },
       "text": {
        "sv": "Aksum var det första riket söder om Sahara som präglade egna mynt, och mynten har hittats så långt bort som i Caesarea och södra Indien. Mani, manikeismens grundare, räknade Aksum till 200-talets fyra stormakter, tillsammans med Persien, Rom och Kina.",
-       "en": "Aksum was the first kingdom south of the Sahara to mint its own coins, and the coins have been found as far away as Caesarea and southern India. Mani, the founder of Manichaeism, counted Aksum among the four great powers of the 3rd century, together with Persia, Rome and China."
+       "en": "Aksum was the first kingdom south of the Sahara to mint its own coins, and the coins have been found as far away as Caesarea and southern India. Mani, the founder of Manichaeism, counted Aksum among the four great powers of the 3rd century, together with Persia, Rome and China.",
+       "es": "Aksum fue el primer reino al sur del Sahara que acuñó moneda propia, y sus monedas se han encontrado tan lejos como en Cesarea y el sur de la India. Mani, el fundador del maniqueísmo, contaba a Aksum entre las cuatro grandes potencias del siglo III, junto con Persia, Roma y China."
       }
      }
     ],
@@ -7174,15 +7191,18 @@
       "year": 1,
       "label": {
        "sv": "första århundradet e.Kr.",
-       "en": "first century AD"
+       "en": "first century AD",
+       "es": "siglo I d. C."
       },
       "title": {
        "sv": "Riket grundas",
-       "en": "The empire is founded"
+       "en": "The empire is founded",
+       "es": "Se funda el reino"
       },
       "text": {
        "sv": "Ur den äldre Dʿmt-kulturen växer ett kungarike fram med staden Aksum som huvudstad.",
-       "en": "From the older Dʿmt culture a kingdom emerges with the city of Aksum as its capital."
+       "en": "From the older Dʿmt culture a kingdom emerges with the city of Aksum as its capital.",
+       "es": "De la antigua cultura Dʿmt surge un reino con la ciudad de Aksum como capital."
       },
       "sources": [
        "wp-aksum",
@@ -7190,22 +7210,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket redan från 50 f.Kr.",
-       "en": "The map shows the empire already from 50 BC."
+       "en": "The map shows the empire already from 50 BC.",
+       "es": "El mapa muestra el reino ya desde el 50 a. C."
       }
      },
      {
       "year": 330,
       "label": {
        "sv": "cirka 330–350",
-       "en": "about 330–350"
+       "en": "about 330–350",
+       "es": "hacia 330–350"
       },
       "title": {
        "sv": "Ezana blir kristen",
-       "en": "Ezana becomes Christian"
+       "en": "Ezana becomes Christian",
+       "es": "Ezana se hace cristiano"
       },
       "text": {
        "sv": "Kung Ezana gör kristendomen till statsreligion och erövrar en kort tid Meroë i Kush, 330. Aksum ärver då det grekiska namnet Etiopien. Källorna daterar omvändelsen till 325 eller 328, eller omkring 350.",
-       "en": "King Ezana makes Christianity the state religion and for a short time conquers Meroë in Kush, in 330. Aksum then inherits the Greek name Ethiopia. The sources date the conversion to 325 or 328, or around 350."
+       "en": "King Ezana makes Christianity the state religion and for a short time conquers Meroë in Kush, in 330. Aksum then inherits the Greek name Ethiopia. The sources date the conversion to 325 or 328, or around 350.",
+       "es": "El rey Ezana convierte el cristianismo en religión del Estado y conquista por poco tiempo Meroe, en Kush, en el 330. Aksum hereda entonces el nombre griego de Etiopía. Las fuentes fechan la conversión en el 325 o el 328, o hacia el 350."
       },
       "sources": [
        "wp-aksum",
@@ -7216,59 +7240,70 @@
       "year": 518,
       "label": {
        "sv": "518–525",
-       "en": "518–525"
+       "en": "518–525",
+       "es": "518–525"
       },
       "title": {
        "sv": "Kaleb erövrar Himyar",
-       "en": "Kaleb conquers Himyar"
+       "en": "Kaleb conquers Himyar",
+       "es": "Kaleb conquista Himyar"
       },
       "text": {
        "sv": "På den bysantinske kejsaren Justinus I:s begäran anfaller Kaleb Himyar i Jemen för att stoppa kung Dhu Nuwas förföljelse av kristna, och riket når sin största utbredning. Enligt källan behåller Aksum södra Arabien bara till 525, då Abraha tar makten.",
-       "en": "At the request of the Byzantine emperor Justin I, Kaleb attacks Himyar in Yemen to stop King Dhu Nuwas’s persecution of Christians, and the empire reaches its greatest extent. According to the source Aksum keeps southern Arabia only until 525, when Abraha takes power."
+       "en": "At the request of the Byzantine emperor Justin I, Kaleb attacks Himyar in Yemen to stop King Dhu Nuwas’s persecution of Christians, and the empire reaches its greatest extent. According to the source Aksum keeps southern Arabia only until 525, when Abraha takes power.",
+       "es": "A petición del emperador bizantino Justino I, Kaleb ataca Himyar, en Yemen, para detener la persecución de los cristianos por parte del rey Dhu Nuwas, y el reino alcanza su mayor extensión. Según la fuente, Aksum conserva el sur de Arabia solo hasta el 525, cuando Abraha toma el poder."
       },
       "sources": [
        "wp-aksum"
       ],
       "mapNote": {
        "sv": "Kartan visar området i Jemen först 534–601.",
-       "en": "The map shows the area in Yemen only in 534–601."
+       "en": "The map shows the area in Yemen only in 534–601.",
+       "es": "El mapa muestra la zona de Yemen solo en 534–601."
       }
      },
      {
       "year": 570,
       "label": {
        "sv": "570–578",
-       "en": "570–578"
+       "en": "570–578",
+       "es": "570–578"
       },
       "title": {
        "sv": "Krigen mot Persien",
-       "en": "The wars against Persia"
+       "en": "The wars against Persia",
+       "es": "Las guerras contra Persia"
       },
       "text": {
        "sv": "I krigen mot Persien förlorar Aksum sina områden i Arabien.",
-       "en": "In the wars against Persia Aksum loses its territories in Arabia."
+       "en": "In the wars against Persia Aksum loses its territories in Arabia.",
+       "es": "En las guerras contra Persia, Aksum pierde sus territorios en Arabia."
       },
       "sources": [
        "wp-aksum"
       ],
       "mapNote": {
        "sv": "Kartan visar området i Jemen till och med 601.",
-       "en": "The map shows the area in Yemen up to and including 601."
+       "en": "The map shows the area in Yemen up to and including 601.",
+       "es": "El mapa muestra la zona de Yemen hasta el 601 inclusive."
       }
      },
      {
       "year": 960,
       "label": {
        "sv": "cirka 960",
-       "en": "about 960"
+       "en": "about 960",
+       "es": "hacia 960"
       },
       "title": {
        "sv": "Riket faller",
-       "en": "The empire falls"
+       "en": "The empire falls",
+       "es": "Cae el reino"
       },
       "text": {
        "sv": "Rikets sista tre århundraden räknas som en mörk tid, och det faller under oklara omständigheter omkring 960. World History Encyclopedia säger i stället att riket levde kvar som en mindre stat in på 700-talet.",
-       "en": "The empire’s last three centuries are regarded as a dark age, and it falls in unclear circumstances around 960. World History Encyclopedia says instead that the empire lived on as a smaller state into the 8th century."
+       "en": "The empire’s last three centuries are regarded as a dark age, and it falls in unclear circumstances around 960. World History Encyclopedia says instead that the empire lived on as a smaller state into the 8th century.",
+       "es": "Los tres últimos siglos del reino se consideran una época oscura, y cae en circunstancias poco claras hacia el 960. La World History Encyclopedia dice, en cambio, que el reino sobrevivió como un Estado más pequeño hasta entrado el siglo VIII."
       },
       "sources": [
        "wp-aksum",
@@ -7276,13 +7311,15 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket till och med 946.",
-       "en": "The map shows the empire up to and including 946."
+       "en": "The map shows the empire up to and including 946.",
+       "es": "El mapa muestra el reino hasta el 946 inclusive."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger första århundradet e.Kr. till omkring 960 (Wikipedia) eller in på 700-talet (World History Encyclopedia). Kartan visar riket 50 f.Kr.–946 e.Kr. Kartans yta, oftast cirka 100 000 km², är mycket mindre än Wikipedias uppskattningar.",
-     "en": "The sources give the first century AD to around 960 (Wikipedia) or into the 8th century (World History Encyclopedia). The map shows the empire 50 BC–946 AD. The map’s area, mostly about 100,000 km², is much smaller than Wikipedia’s estimates."
+     "en": "The sources give the first century AD to around 960 (Wikipedia) or into the 8th century (World History Encyclopedia). The map shows the empire 50 BC–946 AD. The map’s area, mostly about 100,000 km², is much smaller than Wikipedia’s estimates.",
+     "es": "Las fuentes indican del siglo I d. C. hasta hacia el 960 (Wikipedia) o hasta entrado el siglo VIII (World History Encyclopedia). El mapa muestra el reino en 50 a. C.–946 d. C. La superficie del mapa, por lo general de unos 100 000 km², es mucho menor que las estimaciones de Wikipedia."
     },
     "sources": [
      "wp-aksum",
@@ -7294,7 +7331,8 @@
     {
      "name": {
       "sv": "Aksum",
-      "en": "Axum"
+      "en": "Axum",
+      "es": "Aksum"
      },
      "wikidata": "Q5832",
      "at": [
@@ -7309,7 +7347,8 @@
      "review": "source-checked",
      "note": {
       "sv": "Källan anger att huvudstaden från omkring 800 var Kubar, en stad som nämns i arabiska källor men vars plats inte är känd. Därför visas ingen huvudstad efter omkring 800.",
-      "en": "The source states that from around 800 the capital was Kubar, a city mentioned in Arabic sources but whose location is not known. No capital is therefore shown after around 800."
+      "en": "The source states that from around 800 the capital was Kubar, a city mentioned in Arabic sources but whose location is not known. No capital is therefore shown after around 800.",
+      "es": "La fuente indica que, desde aproximadamente el 800, la capital fue Kubar, una ciudad mencionada en fuentes árabes cuya ubicación no se conoce. Por eso no se muestra ninguna capital después de aproximadamente el 800."
      }
     }
    ]
@@ -7318,7 +7357,8 @@
    "id": "umayyadkalifatet",
    "name": {
     "sv": "Umayyadkalifatet",
-    "en": "Umayyad Caliphate"
+    "en": "Umayyad Caliphate",
+    "es": "Califato omeya"
    },
    "color": "#4e9a2e",
    "from": 656,
@@ -7329,7 +7369,8 @@
      "id": "umayyadkalifatet",
      "name": {
       "sv": "Umayyadkalifatet",
-      "en": "Umayyad Caliphate"
+      "en": "Umayyad Caliphate",
+      "es": "Califato omeya"
      },
      "sources": [
       "cliopatria"
@@ -7340,77 +7381,92 @@
    "facts": {
     "summary": {
      "sv": "Umayyadkalifatet var det andra islamiska kalifatet, styrt av umayyadsläkten från Damaskus. Under umayyaderna fortsatte de tidiga muslimska erövringarna, och riket blev ett av de största i historien.",
-     "en": "The Umayyad Caliphate was the second Islamic caliphate, ruled by the Umayyad family from Damascus. Under the Umayyads the early Muslim conquests continued, and the empire became one of the largest in history."
+     "en": "The Umayyad Caliphate was the second Islamic caliphate, ruled by the Umayyad family from Damascus. Under the Umayyads the early Muslim conquests continued, and the empire became one of the largest in history.",
+     "es": "El Califato omeya fue el segundo califato islámico, gobernado por la familia omeya desde Damasco. Con los omeyas continuaron las primeras conquistas musulmanas, y el imperio llegó a ser uno de los más grandes de la historia."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "es": "Cuándo y dónde surgió"
       },
       "text": {
        "sv": "Mu'awiya, som länge varit guvernör i Syrien, blev kalif 661 efter att ha vunnit det första inbördeskriget (första fitna). Han efterträdde Rashidunkalifatet och gjorde styret ärftligt i den egna släkten. Syrien blev rikets kärnland.",
-       "en": "Mu'awiya, who had long been governor of Syria, became caliph in 661 after winning the first civil war (the First Fitna). He succeeded the Rashidun Caliphate and made rule hereditary in his own family. Syria became the empire’s core land."
+       "en": "Mu'awiya, who had long been governor of Syria, became caliph in 661 after winning the first civil war (the First Fitna). He succeeded the Rashidun Caliphate and made rule hereditary in his own family. Syria became the empire’s core land.",
+       "es": "Mu'awiya, que había sido durante mucho tiempo gobernador de Siria, se convirtió en califa en el 661 tras ganar la primera guerra civil (la primera fitna). Sucedió al Califato ortodoxo e hizo hereditario el gobierno dentro de su propia familia. Siria se convirtió en el territorio central del imperio."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "es": "Cómo terminó"
       },
       "text": {
        "sv": "De ständiga krigen tömde rikets resurser, och uppror och rivalitet mellan stammar försvagade det inifrån. År 750 störtade abbasiderna den siste kalifen, Marwan II, och de flesta i umayyadfamiljen dödades. En sonson till kalifen Hisham, Abd al-Rahman I, kom undan och grundade 756 ett eget rike i al-Andalus med Córdoba som huvudstad.",
-       "en": "The constant wars drained the empire’s resources, and revolts and rivalry between tribes weakened it from within. In 750 the Abbasids overthrew the last caliph, Marwan II, and most of the Umayyad family were killed. A grandson of Caliph Hisham, Abd al-Rahman I, escaped and in 756 founded a realm of his own in al-Andalus with Córdoba as its capital."
+       "en": "The constant wars drained the empire’s resources, and revolts and rivalry between tribes weakened it from within. In 750 the Abbasids overthrew the last caliph, Marwan II, and most of the Umayyad family were killed. A grandson of Caliph Hisham, Abd al-Rahman I, escaped and in 756 founded a realm of his own in al-Andalus with Córdoba as its capital.",
+       "es": "Las guerras constantes agotaron los recursos del imperio, y las revueltas y la rivalidad entre tribus lo debilitaron desde dentro. En el 750, los abasíes derrocaron al último califa, Marwán II, y la mayor parte de la familia omeya fue asesinada. Un nieto del califa Hisham, Abd al-Rahmán I, logró escapar y en el 756 fundó un reino propio en al-Ándalus, con Córdoba como capital."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "es": "Capitales"
       },
       "text": {
        "sv": "Damaskus (661–744) och Harran (744–750).",
-       "en": "Damascus (661–744) and Harran (744–750)."
+       "en": "Damascus (661–744) and Harran (744–750).",
+       "es": "Damasco (661–744) y Harrán (744–750)."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "es": "Gobernantes célebres"
       },
       "text": {
        "sv": "Mu'awiya I (661–680), den förste; Abd al-Malik, som vann det andra inbördeskriget 692 och gjorde förvaltningen mer centraliserad; och Marwan II (744–750), den siste.",
-       "en": "Mu'awiya I (661–680), the first; Abd al-Malik, who won the second civil war in 692 and made the administration more centralised; and Marwan II (744–750), the last."
+       "en": "Mu'awiya I (661–680), the first; Abd al-Malik, who won the second civil war in 692 and made the administration more centralised; and Marwan II (744–750), the last.",
+       "es": "Mu'awiya I (661–680), el primero; Abd al-Malik, que ganó la segunda guerra civil en el 692 y centralizó más la administración; y Marwán II (744–750), el último."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "es": "Mayor extensión"
       },
       "text": {
        "sv": "Cirka 11–15 miljoner km² omkring år 720, enligt Wikipedia. Riket sträckte sig då från Maghreb och Iberiska halvön till Centralasien och Sindh. Kartdatan (Cliopatria) ger som mest cirka 9,9 miljoner km² på 730- och 740-talen.",
-       "en": "About 11–15 million km² around the year 720, according to Wikipedia. The empire then stretched from the Maghreb and the Iberian Peninsula to Central Asia and Sindh. The map data (Cliopatria) gives at most about 9.9 million km² in the 730s and 740s."
+       "en": "About 11–15 million km² around the year 720, according to Wikipedia. The empire then stretched from the Maghreb and the Iberian Peninsula to Central Asia and Sindh. The map data (Cliopatria) gives at most about 9.9 million km² in the 730s and 740s.",
+       "es": "Unos 11–15 millones de km² hacia el año 720, según Wikipedia. El imperio se extendía entonces desde el Magreb y la península ibérica hasta Asia Central y el Sind. Los datos del mapa (Cliopatria) dan como máximo unos 9,9 millones de km² en las décadas de 730 y 740."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "es": "Más datos"
       },
       "text": {
        "sv": "Språk: arabiska (officiellt). Religion: islam som statsreligion. Kristna, som fortfarande var en majoritet av befolkningen, och judar fick utöva sin religion mot att de betalade skatten jizya. Umayyadernas mest kända byggnader är Klippdomen i Jerusalem, färdig 691/692, och den stora moskén i Damaskus.",
-       "en": "Language: Arabic (official). Religion: Islam as the state religion. Christians, who were still a majority of the population, and Jews were allowed to practise their religion on payment of the jizya tax. The Umayyads’ best-known buildings are the Dome of the Rock in Jerusalem, completed in 691/692, and the Great Mosque of Damascus."
+       "en": "Language: Arabic (official). Religion: Islam as the state religion. Christians, who were still a majority of the population, and Jews were allowed to practise their religion on payment of the jizya tax. The Umayyads’ best-known buildings are the Dome of the Rock in Jerusalem, completed in 691/692, and the Great Mosque of Damascus.",
+       "es": "Idioma: árabe (oficial). Religión: el islam como religión del Estado. Los cristianos, que todavía eran mayoría de la población, y los judíos podían practicar su religión a cambio de pagar el impuesto de la yizia. Los edificios más conocidos de los omeyas son la Cúpula de la Roca en Jerusalén, terminada en 691/692, y la Gran Mezquita de Damasco."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "es": "El símbolo en el mapa"
       },
       "text": {
        "sv": "Den vita fanan. Umayyadernas fanor var vita, efter Muawiyas fana, och vitt var dynastins färg. Fanan visas utan text.",
-       "en": "The white banner. The Umayyads’ banners were white, after Muawiya’s banner, and white was the dynasty’s colour. The banner is shown without text."
+       "en": "The white banner. The Umayyads’ banners were white, after Muawiya’s banner, and white was the dynasty’s colour. The banner is shown without text.",
+       "es": "El estandarte blanco. Los estandartes de los omeyas eran blancos, siguiendo el de Muawiya, y el blanco era el color de la dinastía. El estandarte se muestra sin texto."
       }
      }
     ],
@@ -7419,15 +7475,18 @@
       "year": 661,
       "label": {
        "sv": "661",
-       "en": "661"
+       "en": "661",
+       "es": "661"
       },
       "title": {
        "sv": "Mu'awiya blir kalif",
-       "en": "Mu'awiya becomes caliph"
+       "en": "Mu'awiya becomes caliph",
+       "es": "Mu'awiya se convierte en califa"
       },
       "text": {
        "sv": "Mu'awiya vinner det första inbördeskriget och blir kalif. Damaskus blir huvudstad, och umayyadernas ärftliga styre börjar.",
-       "en": "Mu'awiya wins the first civil war and becomes caliph. Damascus becomes the capital, and the Umayyads’ hereditary rule begins."
+       "en": "Mu'awiya wins the first civil war and becomes caliph. Damascus becomes the capital, and the Umayyads’ hereditary rule begins.",
+       "es": "Mu'awiya gana la primera guerra civil y se convierte en califa. Damasco pasa a ser la capital, y comienza el gobierno hereditario de los omeyas."
       },
       "sources": [
        "wp-umayyad-caliphate",
@@ -7435,22 +7494,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar kalifatet som ett stort rike först från 666. Före dess räknar Cliopatria det mesta till Rashidunkalifatet, som inte finns med här.",
-       "en": "The map shows the caliphate as a large empire only from 666. Before that Cliopatria counts most of it as the Rashidun Caliphate, which is not included here."
+       "en": "The map shows the caliphate as a large empire only from 666. Before that Cliopatria counts most of it as the Rashidun Caliphate, which is not included here.",
+       "es": "El mapa muestra el califato como un gran imperio solo a partir del 666. Antes, Cliopatria atribuye la mayor parte al Califato ortodoxo, que no se incluye aquí."
       }
      },
      {
       "year": 692,
       "label": {
        "sv": "692",
-       "en": "692"
+       "en": "692",
+       "es": "692"
       },
       "title": {
        "sv": "Andra inbördeskriget slutar",
-       "en": "The second civil war ends"
+       "en": "The second civil war ends",
+       "es": "Termina la segunda guerra civil"
       },
       "text": {
        "sv": "Abd al-Malik besegrar zubayriderna och får åter kontroll över hela kalifatet. Han gör förvaltningen mer centraliserad och inför arabiska och islam i byråkratin. Klippdomen i Jerusalem blir färdig 691/692.",
-       "en": "Abd al-Malik defeats the Zubayrids and regains control of the whole caliphate. He makes the administration more centralised and introduces Arabic and Islam into the bureaucracy. The Dome of the Rock in Jerusalem is completed in 691/692."
+       "en": "Abd al-Malik defeats the Zubayrids and regains control of the whole caliphate. He makes the administration more centralised and introduces Arabic and Islam into the bureaucracy. The Dome of the Rock in Jerusalem is completed in 691/692.",
+       "es": "Abd al-Malik derrota a los zubayríes y recupera el control de todo el califato. Centraliza más la administración e introduce el árabe y el islam en la burocracia. La Cúpula de la Roca de Jerusalén se termina en 691/692."
       },
       "sources": [
        "wp-umayyad-caliphate",
@@ -7458,22 +7521,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar en mindre yta 682–691 och växer igen 692.",
-       "en": "The map shows a smaller area in 682–691 and grows again in 692."
+       "en": "The map shows a smaller area in 682–691 and grows again in 692.",
+       "es": "El mapa muestra una superficie menor en 682–691 y vuelve a crecer en el 692."
       }
      },
      {
       "year": 711,
       "label": {
        "sv": "711",
-       "en": "711"
+       "en": "711",
+       "es": "711"
       },
       "title": {
        "sv": "Iberiska halvön, Sindh och Centralasien",
-       "en": "The Iberian Peninsula, Sindh and Central Asia"
+       "en": "The Iberian Peninsula, Sindh and Central Asia",
+       "es": "La península ibérica, el Sind y Asia Central"
       },
       "text": {
        "sv": "Tariq ibn Ziyad går in i Västgoternas rike 711, och inom fem år är större delen av Iberiska halvön erövrad. Från 708/709 erövras Sindh i Indien, och 711–712 tar Qutayba Khwarazm och Samarkand i Centralasien.",
-       "en": "Tariq ibn Ziyad enters the Visigothic Kingdom in 711, and within five years most of the Iberian Peninsula is conquered. From 708/709 Sindh in India is conquered, and in 711–712 Qutayba takes Khwarazm and Samarkand in Central Asia."
+       "en": "Tariq ibn Ziyad enters the Visigothic Kingdom in 711, and within five years most of the Iberian Peninsula is conquered. From 708/709 Sindh in India is conquered, and in 711–712 Qutayba takes Khwarazm and Samarkand in Central Asia.",
+       "es": "Táriq ibn Ziyad entra en el Reino visigodo en el 711, y en cinco años la mayor parte de la península ibérica está conquistada. A partir de 708/709 se conquista el Sind, en la India, y en 711–712 Qutayba toma Corasmia y Samarcanda, en Asia Central."
       },
       "sources": [
        "wp-umayyad-caliphate",
@@ -7484,22 +7551,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Iberiska halvön först från 718. Kartdatan räknar inte Buchara och Samarkand till kalifatet.",
-       "en": "The map shows the Iberian Peninsula only from 718. The map data does not count Bukhara and Samarkand as part of the caliphate."
+       "en": "The map shows the Iberian Peninsula only from 718. The map data does not count Bukhara and Samarkand as part of the caliphate.",
+       "es": "El mapa muestra la península ibérica solo a partir del 718. Los datos del mapa no incluyen Bujará ni Samarcanda en el califato."
       }
      },
      {
       "year": 732,
       "label": {
        "sv": "732",
-       "en": "732"
+       "en": "732",
+       "es": "732"
       },
       "title": {
        "sv": "Slaget vid Tours",
-       "en": "The Battle of Tours"
+       "en": "The Battle of Tours",
+       "es": "La batalla de Tours"
       },
       "text": {
        "sv": "Frankerna under Karl Martell besegrar en umayyadarmé vid Tours, och expansionen i väst stannar av. Den sista fästningen norr om Pyrenéerna, Narbonne, förloras 759.",
-       "en": "The Franks under Charles Martel defeat an Umayyad army at Tours, and the expansion in the west comes to a halt. The last fortress north of the Pyrenees, Narbonne, is lost in 759."
+       "en": "The Franks under Charles Martel defeat an Umayyad army at Tours, and the expansion in the west comes to a halt. The last fortress north of the Pyrenees, Narbonne, is lost in 759.",
+       "es": "Los francos, dirigidos por Carlos Martel, derrotan a un ejército omeya en Tours, y la expansión hacia el oeste se detiene. La última fortaleza al norte de los Pirineos, Narbona, se pierde en el 759."
       },
       "sources": [
        "wp-umayyad-caliphate",
@@ -7513,15 +7584,18 @@
       "year": 750,
       "label": {
        "sv": "750",
-       "en": "750"
+       "en": "750",
+       "es": "750"
       },
       "title": {
        "sv": "Abbasiderna tar makten",
-       "en": "The Abbasids take power"
+       "en": "The Abbasids take power",
+       "es": "Los abasíes toman el poder"
       },
       "text": {
        "sv": "Abbasiderna besegrar kalifen Marwan II vid floden Zab och störtar umayyaderna. De flesta i umayyadfamiljen dödas.",
-       "en": "The Abbasids defeat Caliph Marwan II at the river Zab and overthrow the Umayyads. Most of the Umayyad family are killed."
+       "en": "The Abbasids defeat Caliph Marwan II at the river Zab and overthrow the Umayyads. Most of the Umayyad family are killed.",
+       "es": "Los abasíes derrotan al califa Marwán II junto al río Zab y derrocan a los omeyas. La mayor parte de la familia omeya es asesinada."
       },
       "sources": [
        "wp-umayyad-caliphate",
@@ -7532,13 +7606,15 @@
       ],
       "mapNote": {
        "sv": "Kartdatan visar Iberiska halvön som umayyadisk 751–756, innan Abd al-Rahman I grundar sitt rike i Córdoba 756.",
-       "en": "The map data shows the Iberian Peninsula as Umayyad in 751–756, before Abd al-Rahman I founds his realm in Córdoba in 756."
+       "en": "The map data shows the Iberian Peninsula as Umayyad in 751–756, before Abd al-Rahman I founds his realm in Córdoba in 756.",
+       "es": "Los datos del mapa muestran la península ibérica como omeya en 751–756, antes de que Abd al-Rahmán I funde su reino en Córdoba en el 756."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger 661–750. Kartdatan (Cliopatria) går 656–756: Mu'awiyas Syrien redan under inbördeskriget 656–661 och Iberiska halvön 751–756.",
-     "en": "The sources give 661–750. The map data (Cliopatria) runs 656–756: Mu'awiya’s Syria already during the civil war of 656–661 and the Iberian Peninsula in 751–756."
+     "en": "The sources give 661–750. The map data (Cliopatria) runs 656–756: Mu'awiya’s Syria already during the civil war of 656–661 and the Iberian Peninsula in 751–756.",
+     "es": "Las fuentes indican 661–750. Los datos del mapa (Cliopatria) abarcan 656–756: la Siria de Mu'awiya ya durante la guerra civil de 656–661 y la península ibérica en 751–756."
     },
     "sources": [
      "wp-umayyad-caliphate",
@@ -7552,7 +7628,8 @@
     {
      "name": {
       "sv": "Damaskus",
-      "en": "Damascus"
+      "en": "Damascus",
+      "es": "Damasco"
      },
      "wikidata": "Q3766",
      "at": [
@@ -7570,7 +7647,8 @@
     {
      "name": {
       "sv": "Harran",
-      "en": "Harran"
+      "en": "Harran",
+      "es": "Harrán"
      },
      "wikidata": "Q199547",
      "at": [
@@ -7591,7 +7669,8 @@
    "id": "abbasidkalifatet",
    "name": {
     "sv": "Abbasidkalifatet",
-    "en": "Abbasid Caliphate"
+    "en": "Abbasid Caliphate",
+    "es": "Califato abasí"
    },
    "color": "#2a6f97",
    "from": 750,
@@ -7602,7 +7681,8 @@
      "id": "abbasidkalifatet",
      "name": {
       "sv": "Abbasidkalifatet",
-      "en": "Abbasid Caliphate"
+      "en": "Abbasid Caliphate",
+      "es": "Califato abasí"
      },
      "sources": [
       "cliopatria"
@@ -7613,7 +7693,8 @@
      "id": "abbasidkalifatet-buyiderna",
      "name": {
       "sv": "Abbasidkalifatet under buyiderna",
-      "en": "Abbasid Caliphate/Buyid Dynasty"
+      "en": "Abbasid Caliphate/Buyid Dynasty",
+      "es": "Califato abasí bajo los búyidas"
      },
      "sources": [
       "cliopatria"
@@ -7626,7 +7707,8 @@
      "polity": "abbasidkalifatet",
      "name": {
       "sv": "Ziyadiderna",
-      "en": "Ziyadid dynasty"
+      "en": "Ziyadid dynasty",
+      "es": "Dinastía ziyadí"
      },
      "relation": "allegiance",
      "from": 866,
@@ -7636,7 +7718,8 @@
      "polity": "abbasidkalifatet",
      "name": {
       "sv": "Ayyubiderna",
-      "en": "Ayyubid dynasty"
+      "en": "Ayyubid dynasty",
+      "es": "Dinastía ayubí"
      },
      "relation": "allegiance",
      "from": 1202,
@@ -7646,7 +7729,8 @@
      "polity": "abbasidkalifatet",
      "name": {
       "sv": "Rumsultanatet",
-      "en": "Sultanate of Rum"
+      "en": "Sultanate of Rum",
+      "es": "Sultanato de Rum"
      },
      "relation": "allegiance",
      "from": 1202,
@@ -7656,7 +7740,8 @@
      "polity": "abbasidkalifatet",
      "name": {
       "sv": "Delhisultanatet",
-      "en": "Delhi Sultanate"
+      "en": "Delhi Sultanate",
+      "es": "Sultanato de Delhi"
      },
      "relation": "allegiance",
      "from": 1210,
@@ -7666,77 +7751,92 @@
    "facts": {
     "summary": {
      "sv": "Abbasidkalifatet var det tredje islamiska kalifatet, styrt av en dynasti som härstammade från Muhammeds farbror Abbas. Huvudstaden Bagdad blev ett centrum för vetenskap och kultur under det som kallas islams guldålder.",
-     "en": "The Abbasid Caliphate was the third Islamic caliphate, ruled by a dynasty descended from Muhammad’s uncle Abbas. The capital Baghdad became a centre of science and culture during what is called the Islamic Golden Age."
+     "en": "The Abbasid Caliphate was the third Islamic caliphate, ruled by a dynasty descended from Muhammad’s uncle Abbas. The capital Baghdad became a centre of science and culture during what is called the Islamic Golden Age.",
+     "es": "El Califato abasí fue el tercer califato islámico, gobernado por una dinastía que descendía de Abbás, tío de Mahoma. La capital, Bagdad, se convirtió en un centro de la ciencia y la cultura durante lo que se conoce como la edad de oro del islam."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "es": "Cuándo y dónde surgió"
       },
       "text": {
        "sv": "Abbasidernas revolution började i Khurasan, långt från umayyadernas Syrien, och störtade umayyaderna 750. Kalifen styrde först från Kufa i Irak.",
-       "en": "The Abbasid Revolution began in Khurasan, far from the Umayyads’ Syria, and overthrew the Umayyads in 750. The caliph first ruled from Kufa in Iraq."
+       "en": "The Abbasid Revolution began in Khurasan, far from the Umayyads’ Syria, and overthrew the Umayyads in 750. The caliph first ruled from Kufa in Iraq.",
+       "es": "La revolución abasí comenzó en Jorasán, lejos de la Siria de los omeyas, y derrocó a los omeyas en el 750. Al principio, el califa gobernó desde Kufa, en Irak."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "es": "Cómo terminó"
       },
       "text": {
        "sv": "Under 800-talet blev många provinser självstyrande under egna dynastier, och på 900-talet blev kalifen en galjonsfigur. Den verkliga makten låg hos buyiderna, som tog Bagdad 945, och seldjukerna, som tog staden 1055. Abbasiderna tog tillbaka Irak under 1100-talet, men 1258 plundrade mongolerna under Hulagu Bagdad och avrättade kalifen al-Musta'sim. En gren av släkten var kalifer utan politisk makt i Kairo under mamlukerna 1261–1517.",
-       "en": "In the 9th century many provinces became self-governing under dynasties of their own, and in the 10th century the caliph became a figurehead. Real power lay with the Buyids, who took Baghdad in 945, and the Seljuks, who took the city in 1055. The Abbasids took back Iraq in the 12th century, but in 1258 the Mongols under Hulagu sacked Baghdad and executed the caliph al-Musta'sim. A branch of the family were caliphs without political power in Cairo under the Mamluks in 1261–1517."
+       "en": "In the 9th century many provinces became self-governing under dynasties of their own, and in the 10th century the caliph became a figurehead. Real power lay with the Buyids, who took Baghdad in 945, and the Seljuks, who took the city in 1055. The Abbasids took back Iraq in the 12th century, but in 1258 the Mongols under Hulagu sacked Baghdad and executed the caliph al-Musta'sim. A branch of the family were caliphs without political power in Cairo under the Mamluks in 1261–1517.",
+       "es": "Durante el siglo IX, muchas provincias pasaron a gobernarse por sí mismas bajo dinastías propias, y en el siglo X el califa se convirtió en una figura decorativa. El poder real estaba en manos de los búyidas, que tomaron Bagdad en el 945, y de los selyúcidas, que tomaron la ciudad en 1055. Los abasíes recuperaron Irak en el siglo XII, pero en 1258 los mongoles, dirigidos por Hulagu, saquearon Bagdad y ejecutaron al califa al-Musta'sim. Una rama de la familia fueron califas sin poder político en El Cairo bajo los mamelucos en 1261–1517."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "es": "Capitales"
       },
       "text": {
        "sv": "Kufa (750–762), Bagdad (762–836 och 892–1258) och Samarra (836–892). Skuggkaliferna 1261–1517 satt i Kairo.",
-       "en": "Kufa (750–762), Baghdad (762–836 and 892–1258) and Samarra (836–892). The shadow caliphs of 1261–1517 sat in Cairo."
+       "en": "Kufa (750–762), Baghdad (762–836 and 892–1258) and Samarra (836–892). The shadow caliphs of 1261–1517 sat in Cairo.",
+       "es": "Kufa (750–762), Bagdad (762–836 y 892–1258) y Samarra (836–892). Los califas en la sombra de 1261–1517 residían en El Cairo."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "es": "Gobernantes célebres"
       },
       "text": {
        "sv": "al-Saffah (750–754), den förste; al-Mansur, som grundade Bagdad 762; Harun al-Rashid (786–809), vars tid räknas som abbasidernas höjdpunkt; och al-Musta'sim (1242–1258), den siste kalifen i Bagdad.",
-       "en": "al-Saffah (750–754), the first; al-Mansur, who founded Baghdad in 762; Harun al-Rashid (786–809), whose time is regarded as the Abbasids’ high point; and al-Musta'sim (1242–1258), the last caliph in Baghdad."
+       "en": "al-Saffah (750–754), the first; al-Mansur, who founded Baghdad in 762; Harun al-Rashid (786–809), whose time is regarded as the Abbasids’ high point; and al-Musta'sim (1242–1258), the last caliph in Baghdad.",
+       "es": "al-Saffah (750–754), el primero; al-Mansur, que fundó Bagdad en el 762; Harún al-Rashid (786–809), cuya época se considera el apogeo de los abasíes; y al-Musta'sim (1242–1258), el último califa en Bagdad."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "es": "Mayor extensión"
       },
       "text": {
        "sv": "Kartdatan (Cliopatria) ger som mest cirka 8,1 miljoner km² under andra hälften av 700-talet. Därefter krymper riket, kraftigast 875 och 899.",
-       "en": "The map data (Cliopatria) gives at most about 8.1 million km² in the second half of the 8th century. After that the empire shrinks, most sharply in 875 and 899."
+       "en": "The map data (Cliopatria) gives at most about 8.1 million km² in the second half of the 8th century. After that the empire shrinks, most sharply in 875 and 899.",
+       "es": "Los datos del mapa (Cliopatria) dan como máximo unos 8,1 millones de km² en la segunda mitad del siglo VIII. Después, el imperio se reduce, sobre todo en el 875 y el 899."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "es": "Más datos"
       },
       "text": {
        "sv": "Språk: arabiska (officiellt). Religion: islam som statsreligion, med kristna, judar och zoroastrier som minoriteter. I Bagdad fanns lärdomscentret Visdomens hus. Efter ett inbördeskrig på 800-talet byggde kaliferna upp en yrkesarmé av främst turkiska slavsoldater.",
-       "en": "Language: Arabic (official). Religion: Islam as the state religion, with Christians, Jews and Zoroastrians as minorities. In Baghdad there was the centre of learning the House of Wisdom. After a civil war in the 9th century the caliphs built up a professional army of mainly Turkish slave soldiers."
+       "en": "Language: Arabic (official). Religion: Islam as the state religion, with Christians, Jews and Zoroastrians as minorities. In Baghdad there was the centre of learning the House of Wisdom. After a civil war in the 9th century the caliphs built up a professional army of mainly Turkish slave soldiers.",
+       "es": "Idioma: árabe (oficial). Religión: el islam como religión del Estado, con cristianos, judíos y zoroastrianos como minorías. En Bagdad se encontraba el centro de saber llamado la Casa de la Sabiduría. Tras una guerra civil en el siglo IX, los califas formaron un ejército profesional compuesto principalmente por soldados esclavos turcos."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "es": "El símbolo en el mapa"
       },
       "text": {
        "sv": "Den svarta fanan. Abbasidernas uppror mot umayyaderna 747 gick under svarta fanor, och efter segern 750 behöll abbasiderna svart som dynastins färg, på fanor och på kalifernas kläder, som en kontrast mot umayyadernas vita. Fanan visas här utan text.",
-       "en": "The black banner. The Abbasids’ revolt against the Umayyads in 747 took place under black banners, and after the victory in 750 the Abbasids kept black as the dynasty’s colour, on banners and on the caliphs’ clothing, as a contrast to the Umayyads’ white. The banner is shown here without text."
+       "en": "The black banner. The Abbasids’ revolt against the Umayyads in 747 took place under black banners, and after the victory in 750 the Abbasids kept black as the dynasty’s colour, on banners and on the caliphs’ clothing, as a contrast to the Umayyads’ white. The banner is shown here without text.",
+       "es": "El estandarte negro. La revuelta de los abasíes contra los omeyas en el 747 se hizo bajo estandartes negros, y tras la victoria del 750 los abasíes conservaron el negro como color de la dinastía, en los estandartes y en la vestimenta de los califas, en contraste con el blanco de los omeyas. El estandarte se muestra aquí sin texto."
       }
      }
     ],
@@ -7745,15 +7845,18 @@
       "year": 750,
       "label": {
        "sv": "750",
-       "en": "750"
+       "en": "750",
+       "es": "750"
       },
       "title": {
        "sv": "Abbasidernas revolution",
-       "en": "The Abbasid Revolution"
+       "en": "The Abbasid Revolution",
+       "es": "La revolución abasí"
       },
       "text": {
        "sv": "Abbasiderna besegrar den siste umayyadkalifen, Marwan II, vid floden Zab. al-Saffah utropas till kalif i Kufa.",
-       "en": "The Abbasids defeat the last Umayyad caliph, Marwan II, at the river Zab. al-Saffah is proclaimed caliph in Kufa."
+       "en": "The Abbasids defeat the last Umayyad caliph, Marwan II, at the river Zab. al-Saffah is proclaimed caliph in Kufa.",
+       "es": "Los abasíes derrotan al último califa omeya, Marwán II, junto al río Zab. al-Saffah es proclamado califa en Kufa."
       },
       "sources": [
        "wp-abbasid-caliphate",
@@ -7764,22 +7867,26 @@
       ],
       "mapNote": {
        "sv": "Kartan visar en mindre yta 750 och hela riket från 751.",
-       "en": "The map shows a smaller area in 750 and the whole empire from 751."
+       "en": "The map shows a smaller area in 750 and the whole empire from 751.",
+       "es": "El mapa muestra una superficie menor en el 750 y todo el imperio a partir del 751."
       }
      },
      {
       "year": 762,
       "label": {
        "sv": "762",
-       "en": "762"
+       "en": "762",
+       "es": "762"
       },
       "title": {
        "sv": "Bagdad grundas",
-       "en": "Baghdad is founded"
+       "en": "Baghdad is founded",
+       "es": "Se funda Bagdad"
       },
       "text": {
        "sv": "Kalifen al-Mansur grundar Bagdad vid Tigris och gör staden till huvudstad. Den blir ett centrum för vetenskap, kultur och konst.",
-       "en": "Caliph al-Mansur founds Baghdad on the Tigris and makes the city the capital. It becomes a centre of science, culture and art."
+       "en": "Caliph al-Mansur founds Baghdad on the Tigris and makes the city the capital. It becomes a centre of science, culture and art.",
+       "es": "El califa al-Mansur funda Bagdad a orillas del Tigris y la convierte en capital. La ciudad se convierte en un centro de la ciencia, la cultura y el arte."
       },
       "sources": [
        "wp-abbasid-caliphate",
@@ -7790,15 +7897,18 @@
       "year": 836,
       "label": {
        "sv": "836",
-       "en": "836"
+       "en": "836",
+       "es": "836"
       },
       "title": {
        "sv": "Huvudstaden flyttas till Samarra",
-       "en": "The capital moves to Samarra"
+       "en": "The capital moves to Samarra",
+       "es": "La capital se traslada a Samarra"
       },
       "text": {
        "sv": "Efter inbördeskriget och med den nya armén av turkiska slavsoldater bygger kalifen en ny huvudstad, Samarra. Kalifens säte flyttas tillbaka till Bagdad 892.",
-       "en": "After the civil war and with the new army of Turkish slave soldiers, the caliph builds a new capital, Samarra. The caliph’s seat moves back to Baghdad in 892."
+       "en": "After the civil war and with the new army of Turkish slave soldiers, the caliph builds a new capital, Samarra. The caliph’s seat moves back to Baghdad in 892.",
+       "es": "Tras la guerra civil y con el nuevo ejército de soldados esclavos turcos, el califa construye una nueva capital, Samarra. La sede del califa vuelve a Bagdad en el 892."
       },
       "sources": [
        "wp-abbasid-caliphate"
@@ -7808,37 +7918,44 @@
       "year": 875,
       "label": {
        "sv": "800-talet",
-       "en": "9th century"
+       "en": "9th century",
+       "es": "siglo IX"
       },
       "title": {
        "sv": "Provinserna blir självstyrande",
-       "en": "The provinces become self-governing"
+       "en": "The provinces become self-governing",
+       "es": "Las provincias pasan a gobernarse por sí mismas"
       },
       "text": {
        "sv": "Under 800-talet tar lokala dynastier över i provinserna, bland annat aghlabider, tahirider, samanider, saffarider och tuluniderna.",
-       "en": "In the 9th century local dynasties take over in the provinces, among them the Aghlabids, Tahirids, Samanids, Saffarids and Tulunids."
+       "en": "In the 9th century local dynasties take over in the provinces, among them the Aghlabids, Tahirids, Samanids, Saffarids and Tulunids.",
+       "es": "Durante el siglo IX, dinastías locales toman el control de las provincias, entre ellas los aglabíes, los tahiríes, los samánidas, los safáridas y los tulúnidas."
       },
       "sources": [
        "wp-abbasid-caliphate"
       ],
       "mapNote": {
        "sv": "Kartan visar stora minskningar 875 och 899.",
-       "en": "The map shows large decreases in 875 and 899."
+       "en": "The map shows large decreases in 875 and 899.",
+       "es": "El mapa muestra grandes reducciones en el 875 y el 899."
       }
      },
      {
       "year": 945,
       "label": {
        "sv": "945",
-       "en": "945"
+       "en": "945",
+       "es": "945"
       },
       "title": {
        "sv": "Buyiderna tar Bagdad",
-       "en": "The Buyids take Baghdad"
+       "en": "The Buyids take Baghdad",
+       "es": "Los búyidas toman Bagdad"
       },
       "text": {
        "sv": "Den iranska buyiddynastin tar Bagdad. Kalifen blir en galjonsfigur, och den verkliga makten ligger hos buyiderna och från 1055 hos seldjukerna.",
-       "en": "The Iranian Buyid dynasty takes Baghdad. The caliph becomes a figurehead, and real power lies with the Buyids and from 1055 with the Seljuks."
+       "en": "The Iranian Buyid dynasty takes Baghdad. The caliph becomes a figurehead, and real power lies with the Buyids and from 1055 with the Seljuks.",
+       "es": "La dinastía iraní de los búyidas toma Bagdad. El califa se convierte en una figura decorativa, y el poder real está en manos de los búyidas y, a partir de 1055, de los selyúcidas."
       },
       "sources": [
        "wp-abbasid-caliphate",
@@ -7846,22 +7963,26 @@
       ],
       "mapNote": {
        "sv": "Kartdatan visar buyidernas styre i Bagdad som en egen del, Abbasidkalifatet under buyiderna, 947–969. Mellan 970 och 1201 saknar Cliopatria abbasidkalifatet helt.",
-       "en": "The map data shows the Buyids’ rule in Baghdad as a separate part, the Abbasid Caliphate under the Buyids, in 947–969. Between 970 and 1201 Cliopatria lacks the Abbasid Caliphate entirely."
+       "en": "The map data shows the Buyids’ rule in Baghdad as a separate part, the Abbasid Caliphate under the Buyids, in 947–969. Between 970 and 1201 Cliopatria lacks the Abbasid Caliphate entirely.",
+       "es": "Los datos del mapa muestran el gobierno de los búyidas en Bagdad como una entidad propia, el Califato abasí bajo los búyidas, en 947–969. Entre 970 y 1201, Cliopatria no incluye en absoluto el Califato abasí."
       }
      },
      {
       "year": 1258,
       "label": {
        "sv": "1258",
-       "en": "1258"
+       "en": "1258",
+       "es": "1258"
       },
       "title": {
        "sv": "Bagdads fall",
-       "en": "The fall of Baghdad"
+       "en": "The fall of Baghdad",
+       "es": "La caída de Bagdad"
       },
       "text": {
        "sv": "Mongolerna under Hulagu plundrar Bagdad och avrättar kalifen al-Musta'sim. Det blir i praktiken slutet på kalifatet.",
-       "en": "The Mongols under Hulagu sack Baghdad and execute the caliph al-Musta'sim. It becomes in practice the end of the caliphate."
+       "en": "The Mongols under Hulagu sack Baghdad and execute the caliph al-Musta'sim. It becomes in practice the end of the caliphate.",
+       "es": "Los mongoles, dirigidos por Hulagu, saquean Bagdad y ejecutan al califa al-Musta'sim. En la práctica, es el fin del califato."
       },
       "sources": [
        "wp-abbasid-caliphate",
@@ -7872,13 +7993,15 @@
       ],
       "mapNote": {
        "sv": "Kartdatan visar abbasiderna i Irak 1202–1259.",
-       "en": "The map data shows the Abbasids in Iraq in 1202–1259."
+       "en": "The map data shows the Abbasids in Iraq in 1202–1259.",
+       "es": "Los datos del mapa muestran a los abasíes en Irak en 1202–1259."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger 750–1258, och därefter skuggkalifer i Kairo till 1517. Kartdatan (Cliopatria) går 750–969, saknar kalifatet 970–1201 och visar det igen i Irak 1202–1259.",
-     "en": "The sources give 750–1258, and after that shadow caliphs in Cairo until 1517. The map data (Cliopatria) runs 750–969, lacks the caliphate in 970–1201 and shows it again in Iraq in 1202–1259."
+     "en": "The sources give 750–1258, and after that shadow caliphs in Cairo until 1517. The map data (Cliopatria) runs 750–969, lacks the caliphate in 970–1201 and shows it again in Iraq in 1202–1259.",
+     "es": "Las fuentes indican 750–1258 y, después, califas en la sombra en El Cairo hasta 1517. Los datos del mapa (Cliopatria) abarcan 750–969, no incluyen el califato en 970–1201 y vuelven a mostrarlo en Irak en 1202–1259."
     },
     "sources": [
      "wp-abbasid-caliphate",
@@ -7892,7 +8015,8 @@
     {
      "name": {
       "sv": "Bagdad",
-      "en": "Baghdad"
+      "en": "Baghdad",
+      "es": "Bagdad"
      },
      "wikidata": "Q1530",
      "at": [
@@ -7910,7 +8034,8 @@
     {
      "name": {
       "sv": "Samarra",
-      "en": "Samarra"
+      "en": "Samarra",
+      "es": "Samarra"
      },
      "wikidata": "Q170047",
      "at": [
@@ -7928,7 +8053,8 @@
     {
      "name": {
       "sv": "Bagdad",
-      "en": "Baghdad"
+      "en": "Baghdad",
+      "es": "Bagdad"
      },
      "wikidata": "Q1530",
      "at": [
