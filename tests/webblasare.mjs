@@ -13378,7 +13378,6 @@ async function run(browser, vp) {
               const sc = scaleForYear(Number(document.getElementById('track').getAttribute('aria-valuenow')));
               const out = { problems: [], first: formatYear(nominal(sc.from)), last: sc.id === 'human-pre' ? formatYear(nominal(sc.to)) : '2000', reglage: sc.id };
               const shown = e => { const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
-              // Sedan #3031 är 1950 en skarv och får företräde framför 2000 på smala skärmar: skalan ska visa sin sista skarv eller 2000
               // Texten får inte sticka ut ur sin ruta eller ur skärmen
               const textBox = e => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); };
               const inside = (e, name) => {
@@ -13395,7 +13394,7 @@ async function run(browser, vp) {
                 if (ra.left < rb.right && ra.right > rb.left) out.problems.push(`årtalen "${a.textContent}" och "${b.textContent}" ligger över varandra`);
               }));
               out.hasFirst = ticks.some(e => e.classList.contains('first') && e.textContent === out.first);
-              out.hasModern = ticks.some(e => (e.textContent === out.last || (out.reglage === 'human-history' && e.textContent === '1950')) && (out.reglage !== 'human-pre' || e.classList.contains('last')));
+              out.hasModern = ticks.some(e => e.textContent === out.last && (out.reglage !== 'human-pre' || e.classList.contains('last')));
               document.querySelectorAll('.controls .step, .controls .play').forEach(e => { if (shown(e)) inside(e, 'knapp'); });
               // Årtalet i huvudet får inte täckas av knapparna bredvid
               const big = document.getElementById('year-big').getBoundingClientRect(), row = document.querySelector('.top-actions').getBoundingClientRect();
