@@ -6114,7 +6114,8 @@
    "id": "sasanidriket",
    "name": {
     "sv": "Sasanidriket",
-    "en": "Sasanian Empire"
+    "en": "Sasanian Empire",
+    "es": "Imperio sasánida"
    },
    "color": "#3f9a5f",
    "from": 215,
@@ -6125,7 +6126,8 @@
      "id": "sasanidriket",
      "name": {
       "sv": "Sasanidriket",
-      "en": "Sasanian Empire"
+      "en": "Sasanian Empire",
+      "es": "Imperio sasánida"
      },
      "sources": [
       "cliopatria"
@@ -6138,7 +6140,8 @@
      "polity": "sasanidriket",
      "name": {
       "sv": "Kidariterna",
-      "en": "Kidarites"
+      "en": "Kidarites",
+      "es": "Reino kidarita"
      },
      "relation": "allegiance",
      "from": 390,
@@ -6148,87 +6151,104 @@
    "facts": {
     "summary": {
      "sv": "Sasanidriket var det sista iranska riket före islam, styrt av den sasanidiska ätten 224–651. Det var Roms och Bysans stora rival och en höjdpunkt i den iranska kulturen.",
-     "en": "The Sasanian Empire was the last Iranian empire before Islam, ruled by the Sasanian dynasty in 224–651. It was the great rival of Rome and Byzantium and a high point of Iranian culture."
+     "en": "The Sasanian Empire was the last Iranian empire before Islam, ruled by the Sasanian dynasty in 224–651. It was the great rival of Rome and Byzantium and a high point of Iranian culture.",
+     "es": "El Imperio sasánida fue el último imperio iraní antes del islam, gobernado por la dinastía sasánida entre 224 y 651. Fue el gran rival de Roma y Bizancio y un momento cumbre de la cultura iraní."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "es": "Cuándo y dónde surgió"
       },
       "text": {
        "sv": "Ardashir I, härskare i Istakhr i Persis, besegrade partherkungen Artabanos IV i slaget vid Hormozdgan 224 och grundade riket.",
-       "en": "Ardashir I, ruler in Istakhr in Persis, defeated the Parthian king Artabanus IV at the Battle of Hormozdgan in 224 and founded the empire."
+       "en": "Ardashir I, ruler in Istakhr in Persis, defeated the Parthian king Artabanus IV at the Battle of Hormozdgan in 224 and founded the empire.",
+       "es": "Ardacher I, gobernante de Istajr en Persis, derrotó al rey parto Artabano IV en la batalla de Hormozdgán en el año 224 y fundó el imperio."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "es": "Cómo terminó"
       },
       "text": {
        "sv": "Ett förödande krig mot Bysans 602–628 och fyra år av inbördeskrig försvagade riket. Det föll för de muslimska erövringarna, med nederlag vid al-Qadisiyya 636 och Nahavand 642. Den siste kungen, Yazdegerd III, mördades i Merv 651.",
-       "en": "A devastating war against Byzantium in 602–628 and four years of civil war weakened the empire. It fell to the Muslim conquests, with defeats at al-Qadisiyya in 636 and Nahavand in 642. The last king, Yazdegerd III, was murdered in Merv in 651."
+       "en": "A devastating war against Byzantium in 602–628 and four years of civil war weakened the empire. It fell to the Muslim conquests, with defeats at al-Qadisiyya in 636 and Nahavand in 642. The last king, Yazdegerd III, was murdered in Merv in 651.",
+       "es": "Una guerra devastadora contra Bizancio entre 602 y 628 y cuatro años de guerra civil debilitaron el imperio. Cayó ante las conquistas musulmanas, con derrotas en al-Qadisiyya en 636 y en Nahavand en 642. El último rey, Yazdgerd III, fue asesinado en Merv en 651."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "es": "Capitales"
       },
       "text": {
        "sv": "Istakhr (224–226) och sedan Ktesifon (226–637).",
-       "en": "Istakhr (224–226) and then Ctesiphon (226–637)."
+       "en": "Istakhr (224–226) and then Ctesiphon (226–637).",
+       "es": "Istajr (224–226) y después Ctesifonte (226–637)."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "es": "Gobernantes célebres"
       },
       "text": {
        "sv": "Ardashir I (224–241), Shapur I, Khosrov I (531–579), Khosrov II (590–628) och Yazdegerd III (632–651).",
-       "en": "Ardashir I (224–241), Shapur I, Khosrow I (531–579), Khosrow II (590–628) and Yazdegerd III (632–651)."
+       "en": "Ardashir I (224–241), Shapur I, Khosrow I (531–579), Khosrow II (590–628) and Yazdegerd III (632–651).",
+       "es": "Ardacher I (224–241), Sapor I, Cosroes I (531–579), Cosroes II (590–628) y Yazdgerd III (632–651)."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "es": "Mayor extensión"
       },
       "text": {
        "sv": "Under Khosrov II, vars styrkor intog Jerusalem 614, Alexandria 619 och resten av Egypten 621. Wikipedias faktaruta anger cirka 3,5 miljoner km² år 550.",
-       "en": "Under Khosrow II, whose forces took Jerusalem in 614, Alexandria in 619 and the rest of Egypt in 621. Wikipedia’s fact box gives about 3.5 million km² in 550."
+       "en": "Under Khosrow II, whose forces took Jerusalem in 614, Alexandria in 619 and the rest of Egypt in 621. Wikipedia’s fact box gives about 3.5 million km² in 550.",
+       "es": "Bajo Cosroes II, cuyas fuerzas tomaron Jerusalén en 614, Alejandría en 619 y el resto de Egipto en 621. La ficha de Wikipedia indica unos 3,5 millones de km² en el año 550."
       }
      },
      {
       "label": {
        "sv": "Språk och religion",
-       "en": "Language and religion"
+       "en": "Language and religion",
+       "es": "Idioma y religión"
       },
       "text": {
        "sv": "Mellanpersiska. Zoroastrismen var statsreligion; i riket fanns också kristna, manikéer, judar och mazdakiter.",
-       "en": "Middle Persian. Zoroastrianism was the state religion; in the empire there were also Christians, Manichaeans, Jews and Mazdakites."
+       "en": "Middle Persian. Zoroastrianism was the state religion; in the empire there were also Christians, Manichaeans, Jews and Mazdakites.",
+       "es": "Persa medio. El zoroastrismo era la religión del Estado; en el imperio había también cristianos, maniqueos, judíos y mazdakitas."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "es": "Más datos"
       },
       "text": {
        "sv": "Shapur I tog den romerske kejsaren Valerianus till fånga vid Edessa 260 och firade segern med klippreliefer vid Naqsh-e Rostam. Khosrov I är känd för sina reformer av skatterna och förvaltningen.",
-       "en": "Shapur I took the Roman emperor Valerian prisoner at Edessa in 260 and celebrated the victory with rock reliefs at Naqsh-e Rostam. Khosrow I is known for his reforms of taxes and administration."
+       "en": "Shapur I took the Roman emperor Valerian prisoner at Edessa in 260 and celebrated the victory with rock reliefs at Naqsh-e Rostam. Khosrow I is known for his reforms of taxes and administration.",
+       "es": "Sapor I capturó al emperador romano Valeriano en Edesa en 260 y celebró la victoria con relieves rupestres en Naqsh-e Rostam. Cosroes I es conocido por sus reformas de los impuestos y de la administración."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "es": "El símbolo en el mapa"
       },
       "text": {
        "sv": "Derafsh Kaviani, den kungliga fanan, var Sasanidrikets officiella standar och ett tecken för kungamakten. Under sasaniderna hade den en stjärna som emblem och tofsar i rött, guld och purpur. Enligt legenden var den smeden Kavehs läderförkläde. När araberna erövrade fanan i slaget vid al-Qadisiyya blev det en symbol för rikets fall.",
-       "en": "The Derafsh Kaviani, the royal banner, was the Sasanian Empire’s official standard and a sign of royal power. Under the Sasanians it had a star as its emblem and tassels in red, gold and purple. According to legend it was the blacksmith Kaveh’s leather apron. When the Arabs captured the banner at the Battle of al-Qadisiyya it became a symbol of the empire’s fall."
+       "en": "The Derafsh Kaviani, the royal banner, was the Sasanian Empire’s official standard and a sign of royal power. Under the Sasanians it had a star as its emblem and tassels in red, gold and purple. According to legend it was the blacksmith Kaveh’s leather apron. When the Arabs captured the banner at the Battle of al-Qadisiyya it became a symbol of the empire’s fall.",
+       "es": "El Derafsh Kaviani, el estandarte real, era el estandarte oficial del Imperio sasánida y un signo del poder real. Bajo los sasánidas tenía una estrella como emblema y borlas rojas, doradas y púrpuras. Según la leyenda, era el delantal de cuero del herrero Kaveh. Cuando los árabes capturaron el estandarte en la batalla de al-Qadisiyya, se convirtió en un símbolo de la caída del imperio."
       }
      }
     ],
@@ -6237,15 +6257,18 @@
       "year": 224,
       "label": {
        "sv": "224",
-       "en": "224"
+       "en": "224",
+       "es": "224"
       },
       "title": {
        "sv": "Slaget vid Hormozdgan",
-       "en": "The Battle of Hormozdgan"
+       "en": "The Battle of Hormozdgan",
+       "es": "La batalla de Hormozdgán"
       },
       "text": {
        "sv": "Ardashir I besegrar partherkungen Artabanos IV och grundar riket.",
-       "en": "Ardashir I defeats the Parthian king Artabanus IV and founds the empire."
+       "en": "Ardashir I defeats the Parthian king Artabanus IV and founds the empire.",
+       "es": "Ardacher I derrota al rey parto Artabano IV y funda el imperio."
       },
       "sources": [
        "wp-sasanian-empire",
@@ -6253,88 +6276,104 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Ardashirs rike redan från 215, som ett litet område i dagens södra Iran.",
-       "en": "The map shows Ardashir’s realm already from 215, as a small area in present-day southern Iran."
+       "en": "The map shows Ardashir’s realm already from 215, as a small area in present-day southern Iran.",
+       "es": "El mapa muestra el reino de Ardacher ya desde el año 215, como una pequeña zona en el sur del actual Irán."
       }
      },
      {
       "year": 260,
       "label": {
        "sv": "260",
-       "en": "260"
+       "en": "260",
+       "es": "260"
       },
       "title": {
        "sv": "Valerianus tillfångatas",
-       "en": "Valerian is captured"
+       "en": "Valerian is captured",
+       "es": "Valeriano es capturado"
       },
       "text": {
        "sv": "Shapur I besegrar romarna vid Edessa och tar kejsar Valerianus till fånga. Han går in i Anatolien men drar sig tillbaka efter nederlag.",
-       "en": "Shapur I defeats the Romans at Edessa and takes Emperor Valerian prisoner. He enters Anatolia but withdraws after a defeat."
+       "en": "Shapur I defeats the Romans at Edessa and takes Emperor Valerian prisoner. He enters Anatolia but withdraws after a defeat.",
+       "es": "Sapor I derrota a los romanos en Edesa y captura al emperador Valeriano. Entra en Anatolia, pero se retira tras una derrota."
       },
       "sources": [
        "wp-sasanian-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar en ökning med cirka 17 procent 260–262.",
-       "en": "The map shows an increase of about 17 per cent in 260–262."
+       "en": "The map shows an increase of about 17 per cent in 260–262.",
+       "es": "El mapa muestra un aumento de aproximadamente un 17 % entre los años 260 y 262."
       }
      },
      {
       "year": 614,
       "label": {
        "sv": "614–621",
-       "en": "614–621"
+       "en": "614–621",
+       "es": "614–621"
       },
       "title": {
        "sv": "Khosrov II tar Jerusalem och Egypten",
-       "en": "Khosrow II takes Jerusalem and Egypt"
+       "en": "Khosrow II takes Jerusalem and Egypt",
+       "es": "Cosroes II toma Jerusalén y Egipto"
       },
       "text": {
        "sv": "Under kriget mot Bysans intar persiska styrkor Jerusalem 614, Alexandria 619 och resten av Egypten 621. Drömmen om att återställa akemenidernas gränser är nästan uppfylld.",
-       "en": "During the war against Byzantium Persian forces take Jerusalem in 614, Alexandria in 619 and the rest of Egypt in 621. The dream of restoring the Achaemenids’ borders is almost fulfilled."
+       "en": "During the war against Byzantium Persian forces take Jerusalem in 614, Alexandria in 619 and the rest of Egypt in 621. The dream of restoring the Achaemenids’ borders is almost fulfilled.",
+       "es": "Durante la guerra contra Bizancio, las fuerzas persas toman Jerusalén en 614, Alejandría en 619 y el resto de Egipto en 621. El sueño de restaurar las fronteras de los aqueménidas está casi cumplido."
       },
       "sources": [
        "wp-sasanian-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar riket som störst 623–625, nära 5 miljoner km².",
-       "en": "The map shows the empire at its largest in 623–625, close to 5 million km²."
+       "en": "The map shows the empire at its largest in 623–625, close to 5 million km².",
+       "es": "El mapa muestra el imperio en su máxima extensión entre los años 623 y 625, cerca de 5 millones de km²."
       }
      },
      {
       "year": 628,
       "label": {
        "sv": "628",
-       "en": "628"
+       "en": "628",
+       "es": "628"
       },
       "title": {
        "sv": "Khosrov II störtas",
-       "en": "Khosrow II is overthrown"
+       "en": "Khosrow II is overthrown",
+       "es": "Cosroes II es derrocado"
       },
       "text": {
        "sv": "Efter kejsar Herakleios motanfall störtas Khosrov II av sin son Kavad II, som slutar kriget och lämnar alla ockuperade områden. Fyra år av inbördeskrig följer.",
-       "en": "After Emperor Heraclius’s counterattack Khosrow II is overthrown by his son Kavad II, who ends the war and gives up all the occupied territories. Four years of civil war follow."
+       "en": "After Emperor Heraclius’s counterattack Khosrow II is overthrown by his son Kavad II, who ends the war and gives up all the occupied territories. Four years of civil war follow.",
+       "es": "Tras el contraataque del emperador Heraclio, Cosroes II es derrocado por su hijo Kavad II, que pone fin a la guerra y abandona todos los territorios ocupados. Siguen cuatro años de guerra civil."
       },
       "sources": [
        "wp-sasanian-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar en minskning med cirka 26 procent från 629.",
-       "en": "The map shows a decrease of about 26 per cent from 629."
+       "en": "The map shows a decrease of about 26 per cent from 629.",
+       "es": "El mapa muestra una disminución de aproximadamente un 26 % a partir del año 629."
       }
      },
      {
       "year": 651,
       "label": {
        "sv": "636–651",
-       "en": "636–651"
+       "en": "636–651",
+       "es": "636–651"
       },
       "title": {
        "sv": "Riket faller",
-       "en": "The empire falls"
+       "en": "The empire falls",
+       "es": "El imperio cae"
       },
       "text": {
        "sv": "De muslimska arméerna vinner vid al-Qadisiyya 636 och Nahavand 642. Yazdegerd III flyr österut och mördas i Merv 651.",
-       "en": "The Muslim armies win at al-Qadisiyya in 636 and Nahavand in 642. Yazdegerd III flees east and is murdered in Merv in 651."
+       "en": "The Muslim armies win at al-Qadisiyya in 636 and Nahavand in 642. Yazdegerd III flees east and is murdered in Merv in 651.",
+       "es": "Los ejércitos musulmanes vencen en al-Qadisiyya en 636 y en Nahavand en 642. Yazdgerd III huye hacia el este y es asesinado en Merv en 651."
       },
       "sources": [
        "wp-sasanian-empire",
@@ -6342,13 +6381,15 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket till och med 643.",
-       "en": "The map shows the empire up to and including 643."
+       "en": "The map shows the empire up to and including 643.",
+       "es": "El mapa muestra el imperio hasta el año 643 inclusive."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger 224–651. Kartan visar riket 215–643.",
-     "en": "The sources give 224–651. The map shows the empire 215–643."
+     "en": "The sources give 224–651. The map shows the empire 215–643.",
+     "es": "Las fuentes indican 224–651. El mapa muestra el imperio entre 215 y 643."
     },
     "sources": [
      "wp-sasanian-empire",
@@ -6362,7 +6403,8 @@
     {
      "name": {
       "sv": "Istakhr",
-      "en": "Istakhr"
+      "en": "Istakhr",
+      "es": "Istajr"
      },
      "wikidata": "Q862251",
      "at": [
@@ -6380,7 +6422,8 @@
     {
      "name": {
       "sv": "Ktesifon",
-      "en": "Ctesiphon"
+      "en": "Ctesiphon",
+      "es": "Ctesifonte"
      },
      "wikidata": "Q192541",
      "at": [
@@ -6401,7 +6444,8 @@
    "id": "qinriket",
    "name": {
     "sv": "Qin: staten och Qindynastin",
-    "en": "Qin: the state and the Qin dynasty"
+    "en": "Qin: the state and the Qin dynasty",
+    "es": "Qin: el Estado y la dinastía Qin"
    },
    "color": "#5a7fc0",
    "from": -749,
@@ -6412,7 +6456,8 @@
      "id": "qin-staten",
      "name": {
       "sv": "Staten Qin",
-      "en": "Qin"
+      "en": "Qin",
+      "es": "Estado de Qin"
      },
      "sources": [
       "cliopatria"
@@ -6423,7 +6468,8 @@
      "id": "qindynastin",
      "name": {
       "sv": "Qindynastin",
-      "en": "Qin Dynasty"
+      "en": "Qin Dynasty",
+      "es": "Dinastía Qin"
      },
      "sources": [
       "cliopatria"
@@ -6434,77 +6480,92 @@
    "facts": {
     "summary": {
      "sv": "Qin var en stat i västra Kina under Zhoudynastin. Efter omfattande reformer erövrade den de andra krigförande staterna och enade Kina 221 f.Kr. Qindynastin blev Kinas första kejserliga dynasti men varade bara till 206 f.Kr.",
-     "en": "Qin was a state in western China under the Zhou dynasty. After extensive reforms it conquered the other warring states and united China in 221 BC. The Qin dynasty became China’s first imperial dynasty but lasted only until 206 BC."
+     "en": "Qin was a state in western China under the Zhou dynasty. After extensive reforms it conquered the other warring states and united China in 221 BC. The Qin dynasty became China’s first imperial dynasty but lasted only until 206 BC.",
+     "es": "Qin fue un Estado del oeste de China durante la dinastía Zhou. Tras amplias reformas, conquistó los demás Reinos Combatientes y unificó China en el 221 a. C. La dinastía Qin fue la primera dinastía imperial de China, pero solo duró hasta el 206 a. C."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "es": "Cuándo y dónde surgió"
       },
       "text": {
        "sv": "Staten Qin dateras traditionellt till 897 f.Kr. Den låg i västra utkanten av den kinesiska kulturen, vilket gav utrymme att växa. År 770 f.Kr. fick Qin ett förläningsbrev av kung Ping av Zhou.",
-       "en": "The state of Qin is traditionally dated to 897 BC. It lay on the western edge of Chinese culture, which gave room to grow. In 770 BC Qin received a letter of enfeoffment from King Ping of Zhou."
+       "en": "The state of Qin is traditionally dated to 897 BC. It lay on the western edge of Chinese culture, which gave room to grow. In 770 BC Qin received a letter of enfeoffment from King Ping of Zhou.",
+       "es": "El Estado de Qin se fecha tradicionalmente en el 897 a. C. Estaba en el extremo occidental de la cultura china, lo que le dio espacio para crecer. En el 770 a. C., Qin recibió una carta de enfeudación del rey Ping de Zhou."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "es": "Cómo terminó"
       },
       "text": {
        "sv": "När Qin Shi Huang dog 210 f.Kr. satte två rådgivare en arvinge på tronen för att själva styra. Uppror bröt ut, och riket föll till Xiang Yu och Liu Bang, generaler från Chu. Huvudstaden Xianyang förstördes 206 f.Kr., och Liu Bang grundade Hanriket.",
-       "en": "When Qin Shi Huang died in 210 BC two advisers put an heir on the throne in order to rule themselves. Revolts broke out, and the empire fell to Xiang Yu and Liu Bang, generals from Chu. The capital Xianyang was destroyed in 206 BC, and Liu Bang founded the Han Empire."
+       "en": "When Qin Shi Huang died in 210 BC two advisers put an heir on the throne in order to rule themselves. Revolts broke out, and the empire fell to Xiang Yu and Liu Bang, generals from Chu. The capital Xianyang was destroyed in 206 BC, and Liu Bang founded the Han Empire.",
+       "es": "Cuando Qin Shi Huang murió en el 210 a. C., dos consejeros pusieron a un heredero en el trono para gobernar ellos mismos. Estallaron revueltas, y el imperio cayó ante Xiang Yu y Liu Bang, generales de Chu. La capital, Xianyang, fue destruida en el 206 a. C., y Liu Bang fundó el Imperio Han."
       }
      },
      {
       "label": {
        "sv": "Huvudstad",
-       "en": "Capital"
+       "en": "Capital",
+       "es": "Capital"
       },
       "text": {
        "sv": "Staten Qin flyttade sin huvudstad flera gånger, bland annat till Yong. Den sista var Xianyang, som också var Qindynastins huvudstad.",
-       "en": "The state of Qin moved its capital several times, among other places to Yong. The last was Xianyang, which was also the capital of the Qin dynasty."
+       "en": "The state of Qin moved its capital several times, among other places to Yong. The last was Xianyang, which was also the capital of the Qin dynasty.",
+       "es": "El Estado de Qin trasladó su capital varias veces, entre otros lugares a Yong. La última fue Xianyang, que fue también la capital de la dinastía Qin."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "es": "Gobernantes célebres"
       },
       "text": {
        "sv": "Hertig Xiao, som stödde Shang Yangs reformer på 300-talet f.Kr., kung Ying Zheng, som blev Qin Shi Huang, den förste kejsaren (221–210 f.Kr.), och Qin Er Shi (210–207 f.Kr.).",
-       "en": "Duke Xiao, who supported Shang Yang’s reforms in the 4th century BC, King Ying Zheng, who became Qin Shi Huang, the First Emperor (221–210 BC), and Qin Er Shi (210–207 BC)."
+       "en": "Duke Xiao, who supported Shang Yang’s reforms in the 4th century BC, King Ying Zheng, who became Qin Shi Huang, the First Emperor (221–210 BC), and Qin Er Shi (210–207 BC).",
+       "es": "El duque Xiao, que apoyó las reformas de Shang Yang en el siglo IV a. C.; el rey Ying Zheng, que se convirtió en Qin Shi Huang, el primer emperador (221–210 a. C.), y Qin Er Shi (210–207 a. C.)."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "es": "Mayor extensión"
       },
       "text": {
        "sv": "Wikipedias faktaruta anger cirka 2,3 miljoner km² år 220 f.Kr. Från 214 f.Kr. gick Qin också söderut mot de områden där baiyuefolken bodde.",
-       "en": "Wikipedia’s fact box gives about 2.3 million km² in 220 BC. From 214 BC Qin also advanced south towards the areas where the Baiyue peoples lived."
+       "en": "Wikipedia’s fact box gives about 2.3 million km² in 220 BC. From 214 BC Qin also advanced south towards the areas where the Baiyue peoples lived.",
+       "es": "La ficha de Wikipedia indica unos 2,3 millones de km² en el 220 a. C. A partir del 214 a. C., Qin avanzó también hacia el sur, hacia las zonas donde vivían los pueblos baiyue."
       }
      },
      {
       "label": {
        "sv": "Språk och religion",
-       "en": "Language and religion"
+       "en": "Language and religion",
+       "es": "Idioma y religión"
       },
       "text": {
        "sv": "Fornkinesiska. Kinesisk folkreligion och förfäderskult.",
-       "en": "Old Chinese. Chinese folk religion and ancestor worship."
+       "en": "Old Chinese. Chinese folk religion and ancestor worship.",
+       "es": "Chino antiguo. Religión popular china y culto a los antepasados."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "es": "Más datos"
       },
       "text": {
        "sv": "Qin standardiserade valuta, mått, vikter och skrift, kopplade ihop murar längs norra gränsen till det som skulle bli kinesiska muren och byggde ett stort vägnät. Qin Shi Huangs gravanläggning vaktas av terrakottaarmén, soldater i naturlig storlek.",
-       "en": "Qin standardised currency, measures, weights and script, linked walls along the northern border into what would become the Great Wall of China, and built a large road network. Qin Shi Huang’s tomb complex is guarded by the Terracotta Army, life-size soldiers."
+       "en": "Qin standardised currency, measures, weights and script, linked walls along the northern border into what would become the Great Wall of China, and built a large road network. Qin Shi Huang’s tomb complex is guarded by the Terracotta Army, life-size soldiers.",
+       "es": "Qin unificó la moneda, las medidas, los pesos y la escritura, unió murallas a lo largo de la frontera norte en lo que llegaría a ser la Gran Muralla china y construyó una gran red de caminos. El complejo funerario de Qin Shi Huang está custodiado por los guerreros de terracota, soldados de tamaño natural."
       }
      }
     ],
@@ -6513,15 +6574,18 @@
       "year": -769,
       "label": {
        "sv": "770 f.Kr.",
-       "en": "770 BC"
+       "en": "770 BC",
+       "es": "770 a. C."
       },
       "title": {
        "sv": "Qin blir förläning",
-       "en": "Qin becomes a fief"
+       "en": "Qin becomes a fief",
+       "es": "Qin se convierte en feudo"
       },
       "text": {
        "sv": "Kung Ping av Zhou ger Qin ett förläningsbrev. Qin är länge en mindre makt i väster.",
-       "en": "King Ping of Zhou gives Qin a letter of enfeoffment. For a long time Qin is a lesser power in the west."
+       "en": "King Ping of Zhou gives Qin a letter of enfeoffment. For a long time Qin is a lesser power in the west.",
+       "es": "El rey Ping de Zhou da a Qin una carta de enfeudación. Durante mucho tiempo, Qin es una potencia menor en el oeste."
       },
       "sources": [
        "wp-qin-state",
@@ -6529,44 +6593,52 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Qin från 750 f.Kr.",
-       "en": "The map shows Qin from 750 BC."
+       "en": "The map shows Qin from 750 BC.",
+       "es": "El mapa muestra Qin a partir del 750 a. C."
       }
      },
      {
       "year": -315,
       "label": {
        "sv": "316 f.Kr.",
-       "en": "316 BC"
+       "en": "316 BC",
+       "es": "316 a. C."
       },
       "title": {
        "sv": "Ba och Shu erövras",
-       "en": "Ba and Shu are conquered"
+       "en": "Ba and Shu are conquered",
+       "es": "Conquista de Ba y Shu"
       },
       "text": {
        "sv": "Qin erövrar staterna Ba och Shu i dagens Sichuan. De bördiga och svåråtkomliga områdena ger Qin mat, soldater och en bas för anfall mot Chu.",
-       "en": "Qin conquers the states of Ba and Shu in present-day Sichuan. The fertile and hard-to-reach areas give Qin food, soldiers and a base for attacks on Chu."
+       "en": "Qin conquers the states of Ba and Shu in present-day Sichuan. The fertile and hard-to-reach areas give Qin food, soldiers and a base for attacks on Chu.",
+       "es": "Qin conquista los Estados de Ba y Shu, en el actual Sichuan. Estas zonas fértiles y de difícil acceso dan a Qin alimentos, soldados y una base para atacar a Chu."
       },
       "sources": [
        "wp-qin-state"
       ],
       "mapNote": {
        "sv": "Kartan visar Qin sju gånger större från 315 f.Kr.",
-       "en": "The map shows Qin seven times larger from 315 BC."
+       "en": "The map shows Qin seven times larger from 315 BC.",
+       "es": "El mapa muestra Qin siete veces más grande a partir del 315 a. C."
       }
      },
      {
       "year": -229,
       "label": {
        "sv": "230–221 f.Kr.",
-       "en": "230–221 BC"
+       "en": "230–221 BC",
+       "es": "230–221 a. C."
       },
       "title": {
        "sv": "Kina enas",
-       "en": "China is united"
+       "en": "China is united",
+       "es": "China se unifica"
       },
       "text": {
        "sv": "Kung Ying Zheng erövrar de rivaliserande staterna en efter en. År 221 f.Kr. är Kina enat, och han tar namnet Qin Shi Huang, den förste kejsaren.",
-       "en": "King Ying Zheng conquers the rival states one by one. In 221 BC China is united, and he takes the name Qin Shi Huang, the First Emperor."
+       "en": "King Ying Zheng conquers the rival states one by one. In 221 BC China is united, and he takes the name Qin Shi Huang, the First Emperor.",
+       "es": "El rey Ying Zheng conquista uno tras otro los Estados rivales. En el 221 a. C. China está unificada, y él adopta el nombre de Qin Shi Huang, el primer emperador."
       },
       "sources": [
        "wp-qin-dynasty",
@@ -6577,44 +6649,52 @@
       ],
       "mapNote": {
        "sv": "Kartan visar den största tillväxten 223–222 f.Kr.",
-       "en": "The map shows the greatest growth in 223–222 BC."
+       "en": "The map shows the greatest growth in 223–222 BC.",
+       "es": "El mapa muestra el mayor crecimiento entre el 223 y el 222 a. C."
       }
      },
      {
       "year": -213,
       "label": {
        "sv": "214 f.Kr.",
-       "en": "214 BC"
+       "en": "214 BC",
+       "es": "214 a. C."
       },
       "title": {
        "sv": "Fälttåget söderut",
-       "en": "The campaign to the south"
+       "en": "The campaign to the south",
+       "es": "La campaña hacia el sur"
       },
       "text": {
        "sv": "Qin Shi Huang sänder huvuddelen av sin armé söderut mot baiyuefolken. Armén förlorar över 100 000 man men bygger en kanal för att föra fram förstärkningar.",
-       "en": "Qin Shi Huang sends the main part of his army south against the Baiyue peoples. The army loses over 100,000 men but builds a canal to bring up reinforcements."
+       "en": "Qin Shi Huang sends the main part of his army south against the Baiyue peoples. The army loses over 100,000 men but builds a canal to bring up reinforcements.",
+       "es": "Qin Shi Huang envía la mayor parte de su ejército hacia el sur contra los pueblos baiyue. El ejército pierde más de 100 000 hombres, pero construye un canal para hacer llegar refuerzos."
       },
       "sources": [
        "wp-qin-dynasty"
       ],
       "mapNote": {
        "sv": "Kartan visar en ökning med cirka 18 procent från 212 f.Kr.",
-       "en": "The map shows an increase of about 18 per cent from 212 BC."
+       "en": "The map shows an increase of about 18 per cent from 212 BC.",
+       "es": "El mapa muestra un aumento de aproximadamente un 18 % a partir del 212 a. C."
       }
      },
      {
       "year": -205,
       "label": {
        "sv": "206 f.Kr.",
-       "en": "206 BC"
+       "en": "206 BC",
+       "es": "206 a. C."
       },
       "title": {
        "sv": "Qindynastin faller",
-       "en": "The Qin dynasty falls"
+       "en": "The Qin dynasty falls",
+       "es": "Cae la dinastía Qin"
       },
       "text": {
        "sv": "Efter Qin Shi Huangs död bryter uppror ut. Qin ger upp för Liu Bang 207 f.Kr., och Xianyang förstörs 206 f.Kr.",
-       "en": "After Qin Shi Huang’s death revolts break out. Qin surrenders to Liu Bang in 207 BC, and Xianyang is destroyed in 206 BC."
+       "en": "After Qin Shi Huang’s death revolts break out. Qin surrenders to Liu Bang in 207 BC, and Xianyang is destroyed in 206 BC.",
+       "es": "Tras la muerte de Qin Shi Huang estallan revueltas. Qin se rinde ante Liu Bang en el 207 a. C., y Xianyang es destruida en el 206 a. C."
       },
       "sources": [
        "wp-qin-dynasty",
@@ -6622,13 +6702,15 @@
       ],
       "mapNote": {
        "sv": "Kartan visar Qindynastin till och med 209 f.Kr.",
-       "en": "The map shows the Qin dynasty up to and including 209 BC."
+       "en": "The map shows the Qin dynasty up to and including 209 BC.",
+       "es": "El mapa muestra la dinastía Qin hasta el 209 a. C. inclusive."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna daterar staten Qin traditionellt till 897 f.Kr. och Qindynastin till 221–206 f.Kr. Kartan visar staten Qin 750–219 f.Kr. och Qindynastin 218–209 f.Kr.",
-     "en": "The sources date the state of Qin traditionally to 897 BC and the Qin dynasty to 221–206 BC. The map shows the state of Qin 750–219 BC and the Qin dynasty 218–209 BC."
+     "en": "The sources date the state of Qin traditionally to 897 BC and the Qin dynasty to 221–206 BC. The map shows the state of Qin 750–219 BC and the Qin dynasty 218–209 BC.",
+     "es": "Las fuentes fechan tradicionalmente el Estado de Qin en el 897 a. C. y la dinastía Qin en 221–206 a. C. El mapa muestra el Estado de Qin entre el 750 y el 219 a. C. y la dinastía Qin entre el 218 y el 209 a. C."
     },
     "sources": [
      "wp-qin-state",
@@ -6641,7 +6723,8 @@
     {
      "name": {
       "sv": "Xianyang",
-      "en": "Xianyang"
+      "en": "Xianyang",
+      "es": "Xianyang"
      },
      "wikidata": "Q2360265",
      "at": [
@@ -6656,7 +6739,8 @@
      "review": "source-checked",
      "note": {
       "sv": "Visas bara för Qindynastin. Staten Qin hade åtta huvudstäder före den, och källan anger årtal för bara några av dem, så de visas inte.",
-      "en": "Shown only for the Qin dynasty. The state of Qin had eight capitals before it, and the source gives years for only some of them, so they are not shown."
+      "en": "Shown only for the Qin dynasty. The state of Qin had eight capitals before it, and the source gives years for only some of them, so they are not shown.",
+      "es": "Se muestra solo para la dinastía Qin. Antes, el Estado de Qin tuvo ocho capitales, y la fuente da fechas solo para algunas de ellas, por lo que no se muestran."
      }
     }
    ]
@@ -6665,7 +6749,8 @@
    "id": "guptariket",
    "name": {
     "sv": "Guptariket",
-    "en": "Gupta Empire"
+    "en": "Gupta Empire",
+    "es": "Imperio Gupta"
    },
    "color": "#d9a03a",
    "from": 324,
@@ -6676,7 +6761,8 @@
      "id": "guptariket",
      "name": {
       "sv": "Guptariket",
-      "en": "Gupta Empire"
+      "en": "Gupta Empire",
+      "es": "Imperio Gupta"
      },
      "sources": [
       "cliopatria"
@@ -6687,87 +6773,104 @@
    "facts": {
     "summary": {
      "sv": "Guptariket var ett indiskt rike som från mitten av 200-talet till mitten av 500-talet styrde stora delar av norra Indien. Perioden har kallats Indiens guldålder, men den beskrivningen är omstridd.",
-     "en": "The Gupta Empire was an Indian empire that from the middle of the 3rd century to the middle of the 6th century ruled large parts of northern India. The period has been called India’s golden age, but that description is disputed."
+     "en": "The Gupta Empire was an Indian empire that from the middle of the 3rd century to the middle of the 6th century ruled large parts of northern India. The period has been called India’s golden age, but that description is disputed.",
+     "es": "El Imperio Gupta fue un imperio indio que, desde mediados del siglo III hasta mediados del siglo VI, gobernó gran parte del norte de la India. El periodo se ha llamado la edad de oro de la India, pero esa descripción es discutida."
     },
     "items": [
      {
       "label": {
        "sv": "När och var det uppstod",
-       "en": "When and where it arose"
+       "en": "When and where it arose",
+       "es": "Cuándo y dónde surgió"
       },
       "text": {
        "sv": "Dynastin grundades av en kung som hette Gupta, cirka 240–280, i Magadha i Gangesslätten. Den stora expansionen började med Chandragupta I, som kröntes 320.",
-       "en": "The dynasty was founded by a king called Gupta, about 240–280, in Magadha on the Ganges plain. The great expansion began with Chandragupta I, who was crowned in 320."
+       "en": "The dynasty was founded by a king called Gupta, about 240–280, in Magadha on the Ganges plain. The great expansion began with Chandragupta I, who was crowned in 320.",
+       "es": "La dinastía fue fundada por un rey llamado Gupta, hacia 240–280, en Magadha, en la llanura del Ganges. La gran expansión comenzó con Chandragupta I, coronado en el año 320."
       }
      },
      {
       "label": {
        "sv": "Hur det slutade",
-       "en": "How it ended"
+       "en": "How it ended",
+       "es": "Cómo terminó"
       },
       "text": {
        "sv": "Riket förlorade land och makt till sina egna vasaller och anfölls av hunner från Centralasien (kidariter och alchonhunner). Efter Skandaguptas död 467 gick det utför. Källorna skiljer sig om slutet: Wikipedia anger cirka 579, World History Encyclopedia cirka 550.",
-       "en": "The empire lost land and power to its own vassals and was attacked by Huns from Central Asia (Kidarites and Alchon Huns). After Skandagupta’s death in 467 it went downhill. The sources differ about the end: Wikipedia gives about 579, World History Encyclopedia about 550."
+       "en": "The empire lost land and power to its own vassals and was attacked by Huns from Central Asia (Kidarites and Alchon Huns). After Skandagupta’s death in 467 it went downhill. The sources differ about the end: Wikipedia gives about 579, World History Encyclopedia about 550.",
+       "es": "El imperio perdió tierras y poder en favor de sus propios vasallos y fue atacado por hunos de Asia central (kidaritas y hunos alchon). Tras la muerte de Skandagupta en 467 entró en declive. Las fuentes difieren sobre el final: Wikipedia da hacia 579 y World History Encyclopedia hacia 550."
       }
      },
      {
       "label": {
        "sv": "Huvudstäder",
-       "en": "Capitals"
+       "en": "Capitals",
+       "es": "Capitales"
       },
       "text": {
        "sv": "Pataliputra, och efter 455 Ayodhya.",
-       "en": "Pataliputra, and after 455 Ayodhya."
+       "en": "Pataliputra, and after 455 Ayodhya.",
+       "es": "Pataliputra y, después de 455, Ayodhya."
       }
      },
      {
       "label": {
        "sv": "Kända härskare",
-       "en": "Famous rulers"
+       "en": "Famous rulers",
+       "es": "Gobernantes célebres"
       },
       "text": {
        "sv": "Chandragupta I (från 320), Samudragupta (från cirka 335 eller 350 till cirka 375), Chandragupta II (375–415), Kumaragupta I (till 455) och Skandagupta (till 467).",
-       "en": "Chandragupta I (from 320), Samudragupta (from about 335 or 350 to about 375), Chandragupta II (375–415), Kumaragupta I (until 455) and Skandagupta (until 467)."
+       "en": "Chandragupta I (from 320), Samudragupta (from about 335 or 350 to about 375), Chandragupta II (375–415), Kumaragupta I (until 455) and Skandagupta (until 467).",
+       "es": "Chandragupta I (desde 320), Samudragupta (desde hacia 335 o 350 hasta hacia 375), Chandragupta II (375–415), Kumaragupta I (hasta 455) y Skandagupta (hasta 467)."
       }
      },
      {
       "label": {
        "sv": "Största utbredning",
-       "en": "Greatest extent"
+       "en": "Greatest extent",
+       "es": "Mayor extensión"
       },
       "text": {
        "sv": "Riket växte genom Samudraguptas fälttåg, och Chandragupta II besegrade de västra satraperna i Malwa, Gujarat och Saurashtra i ett fälttåg som varade till 409. Källorna skiljer sig om ytan: Wikipedias faktaruta anger både cirka 3,5 miljoner km² år 400 och 1,7 miljoner km² år 440.",
-       "en": "The empire grew through Samudragupta’s campaigns, and Chandragupta II defeated the Western Satraps in Malwa, Gujarat and Saurashtra in a campaign that lasted until 409. The sources differ about the area: Wikipedia’s fact box gives both about 3.5 million km² in 400 and 1.7 million km² in 440."
+       "en": "The empire grew through Samudragupta’s campaigns, and Chandragupta II defeated the Western Satraps in Malwa, Gujarat and Saurashtra in a campaign that lasted until 409. The sources differ about the area: Wikipedia’s fact box gives both about 3.5 million km² in 400 and 1.7 million km² in 440.",
+       "es": "El imperio creció con las campañas de Samudragupta, y Chandragupta II derrotó a los sátrapas occidentales en Malwa, Gujarat y Saurashtra en una campaña que duró hasta 409. Las fuentes difieren sobre la superficie: la ficha de Wikipedia indica tanto unos 3,5 millones de km² en el año 400 como 1,7 millones de km² en el año 440."
       }
      },
      {
       "label": {
        "sv": "Språk och religion",
-       "en": "Language and religion"
+       "en": "Language and religion",
+       "es": "Idioma y religión"
       },
       "text": {
        "sv": "Sanskrit i litteratur och lärdom, prakrit i vardagen. Vishnuism var officiell religion, och också buddhism och jainism fanns. Härskarna var hinduer men toleranta mot andra religioner.",
-       "en": "Sanskrit in literature and learning, Prakrit in everyday life. Vaishnavism was the official religion, and Buddhism and Jainism also existed. The rulers were Hindus but tolerant of other religions."
+       "en": "Sanskrit in literature and learning, Prakrit in everyday life. Vaishnavism was the official religion, and Buddhism and Jainism also existed. The rulers were Hindus but tolerant of other religions.",
+       "es": "Sánscrito en la literatura y el saber, prácrito en la vida cotidiana. El vishnuismo era la religión oficial, y también existían el budismo y el jainismo. Los gobernantes eran hindúes, pero tolerantes con otras religiones."
       }
      },
      {
       "label": {
        "sv": "Fler fakta",
-       "en": "More facts"
+       "en": "More facts",
+       "es": "Más datos"
       },
       "text": {
        "sv": "Mahabharata och Ramayana fick sin fastställda form under perioden, och här verkade lärda som diktaren Kalidasa och astronomerna Aryabhata och Varahamihira.",
-       "en": "The Mahabharata and the Ramayana received their fixed form during the period, and scholars such as the poet Kalidasa and the astronomers Aryabhata and Varahamihira were active here."
+       "en": "The Mahabharata and the Ramayana received their fixed form during the period, and scholars such as the poet Kalidasa and the astronomers Aryabhata and Varahamihira were active here.",
+       "es": "El Mahabharata y el Ramayana recibieron su forma definitiva durante el periodo, y aquí trabajaron eruditos como el poeta Kalidasa y los astrónomos Aryabhata y Varahamihira."
       }
      },
      {
       "label": {
        "sv": "Symbolen på kartan",
-       "en": "The symbol on the map"
+       "en": "The symbol on the map",
+       "es": "El símbolo en el mapa"
       },
       "text": {
        "sv": "Garuda, en mytisk fågel, var guptakungarnas emblem och fanns på rikets sigill och mynt (Garudadhvaja). Garuda är guden Vishnus riddjur, och emblemet visar att guptakungarna dyrkade Vishnu. Det används här eftersom källorna uttryckligen kallar det rikets kungliga emblem.",
-       "en": "Garuda, a mythical bird, was the emblem of the Gupta kings and was on the empire’s seals and coins (Garudadhvaja). Garuda is the god Vishnu’s mount, and the emblem shows that the Gupta kings worshipped Vishnu. It is used here because the sources expressly call it the empire’s royal emblem."
+       "en": "Garuda, a mythical bird, was the emblem of the Gupta kings and was on the empire’s seals and coins (Garudadhvaja). Garuda is the god Vishnu’s mount, and the emblem shows that the Gupta kings worshipped Vishnu. It is used here because the sources expressly call it the empire’s royal emblem.",
+       "es": "Garuda, un ave mítica, era el emblema de los reyes Gupta y figuraba en los sellos y las monedas del imperio (Garudadhvaja). Garuda es la montura del dios Vishnu, y el emblema muestra que los reyes Gupta veneraban a Vishnu. Se usa aquí porque las fuentes lo llaman expresamente el emblema real del imperio."
       }
      }
     ],
@@ -6776,15 +6879,18 @@
       "year": 320,
       "label": {
        "sv": "320",
-       "en": "320"
+       "en": "320",
+       "es": "320"
       },
       "title": {
        "sv": "Chandragupta I kröns",
-       "en": "Chandragupta I is crowned"
+       "en": "Chandragupta I is crowned",
+       "es": "Coronación de Chandragupta I"
       },
       "text": {
        "sv": "Chandragupta I kröns och inleder en snabb utvidgning av riket från Magadha.",
-       "en": "Chandragupta I is crowned and begins a rapid expansion of the empire from Magadha."
+       "en": "Chandragupta I is crowned and begins a rapid expansion of the empire from Magadha.",
+       "es": "Chandragupta I es coronado e inicia una rápida expansión del imperio desde Magadha."
       },
       "sources": [
        "wp-gupta-empire",
@@ -6792,101 +6898,119 @@
       ],
       "mapNote": {
        "sv": "Kartan visar riket från 324.",
-       "en": "The map shows the empire from 324."
+       "en": "The map shows the empire from 324.",
+       "es": "El mapa muestra el imperio a partir del año 324."
       }
      },
      {
       "year": 335,
       "label": {
        "sv": "cirka 335 eller 350",
-       "en": "about 335 or 350"
+       "en": "about 335 or 350",
+       "es": "hacia 335 o 350"
       },
       "title": {
        "sv": "Samudraguptas fälttåg",
-       "en": "Samudragupta’s campaigns"
+       "en": "Samudragupta’s campaigns",
+       "es": "Las campañas de Samudragupta"
       },
       "text": {
        "sv": "Samudragupta efterträder sin far. Enligt en inskrift på Allahabadpelaren besegrar han kungar i norr och tolv härskare i söder, längs Indiens östkust.",
-       "en": "Samudragupta succeeds his father. According to an inscription on the Allahabad Pillar he defeats kings in the north and twelve rulers in the south, along India’s east coast."
+       "en": "Samudragupta succeeds his father. According to an inscription on the Allahabad Pillar he defeats kings in the north and twelve rulers in the south, along India’s east coast.",
+       "es": "Samudragupta sucede a su padre. Según una inscripción en el pilar de Allahabad, derrota a reyes del norte y a doce gobernantes del sur, a lo largo de la costa oriental de la India."
       },
       "sources": [
        "wp-gupta-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar riket elva gånger större från 347.",
-       "en": "The map shows the empire eleven times larger from 347."
+       "en": "The map shows the empire eleven times larger from 347.",
+       "es": "El mapa muestra el imperio once veces más grande a partir del año 347."
       }
      },
      {
       "year": 375,
       "label": {
        "sv": "375–409",
-       "en": "375–409"
+       "en": "375–409",
+       "es": "375–409"
       },
       "title": {
        "sv": "Chandragupta II går västerut",
-       "en": "Chandragupta II goes west"
+       "en": "Chandragupta II goes west",
+       "es": "Chandragupta II avanza hacia el oeste"
       },
       "text": {
        "sv": "Chandragupta II utvidgar riket västerut och besegrar de västra satraperna i Malwa, Gujarat och Saurashtra i ett fälttåg som varar till 409.",
-       "en": "Chandragupta II extends the empire westward and defeats the Western Satraps in Malwa, Gujarat and Saurashtra in a campaign that lasts until 409."
+       "en": "Chandragupta II extends the empire westward and defeats the Western Satraps in Malwa, Gujarat and Saurashtra in a campaign that lasts until 409.",
+       "es": "Chandragupta II extiende el imperio hacia el oeste y derrota a los sátrapas occidentales en Malwa, Gujarat y Saurashtra en una campaña que dura hasta 409."
       },
       "sources": [
        "wp-gupta-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar riket som störst 410–450, cirka 2,5 miljoner km².",
-       "en": "The map shows the empire at its largest in 410–450, about 2.5 million km²."
+       "en": "The map shows the empire at its largest in 410–450, about 2.5 million km².",
+       "es": "El mapa muestra el imperio en su máxima extensión entre los años 410 y 450, unos 2,5 millones de km²."
       }
      },
      {
       "year": 455,
       "label": {
        "sv": "cirka 455",
-       "en": "about 455"
+       "en": "about 455",
+       "es": "hacia 455"
       },
       "title": {
        "sv": "Hunnerna anfaller",
-       "en": "The Huns attack"
+       "en": "The Huns attack",
+       "es": "Los hunos atacan"
       },
       "text": {
        "sv": "Skandagupta slår tillbaka ett anfall av hunner, men krigen tömmer rikets resurser. Kidariterna verkar ha behållit rikets västra del.",
-       "en": "Skandagupta repels an attack by Huns, but the war drains the empire’s resources. The Kidarites seem to have kept the western part of the empire."
+       "en": "Skandagupta repels an attack by Huns, but the war drains the empire’s resources. The Kidarites seem to have kept the western part of the empire.",
+       "es": "Skandagupta rechaza un ataque de los hunos, pero las guerras agotan los recursos del imperio. Los kidaritas parecen haber conservado la parte occidental del imperio."
       },
       "sources": [
        "wp-gupta-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar en minskning med cirka 11 procent från 451.",
-       "en": "The map shows a decrease of about 11 per cent from 451."
+       "en": "The map shows a decrease of about 11 per cent from 451.",
+       "es": "El mapa muestra una disminución de aproximadamente un 11 % a partir del año 451."
       }
      },
      {
       "year": 467,
       "label": {
        "sv": "467",
-       "en": "467"
+       "en": "467",
+       "es": "467"
       },
       "title": {
        "sv": "Skandagupta dör",
-       "en": "Skandagupta dies"
+       "en": "Skandagupta dies",
+       "es": "Muere Skandagupta"
       },
       "text": {
        "sv": "Efter Skandaguptas död går riket utför. Mynten visar att guptakungarna förlorar kontrollen över stora delar av västra Indien efter 467–469.",
-       "en": "After Skandagupta’s death the empire goes downhill. The coins show that the Gupta kings lose control of large parts of western India after 467–469."
+       "en": "After Skandagupta’s death the empire goes downhill. The coins show that the Gupta kings lose control of large parts of western India after 467–469.",
+       "es": "Tras la muerte de Skandagupta, el imperio entra en declive. Las monedas muestran que los reyes Gupta pierden el control de gran parte del oeste de la India después de 467–469."
       },
       "sources": [
        "wp-gupta-empire"
       ],
       "mapNote": {
        "sv": "Kartan visar riket halverat från 490.",
-       "en": "The map shows the empire halved from 490."
+       "en": "The map shows the empire halved from 490.",
+       "es": "El mapa muestra el imperio reducido a la mitad a partir del año 490."
       }
      }
     ],
     "mapNote": {
      "sv": "Källorna anger mitten av 200-talet till cirka 579 (Wikipedia) eller cirka 550 (World History Encyclopedia). Kartan visar riket 324–554, från Chandragupta I:s tid.",
-     "en": "The sources give the middle of the 3rd century to about 579 (Wikipedia) or about 550 (World History Encyclopedia). The map shows the empire 324–554, from Chandragupta I’s time."
+     "en": "The sources give the middle of the 3rd century to about 579 (Wikipedia) or about 550 (World History Encyclopedia). The map shows the empire 324–554, from Chandragupta I’s time.",
+     "es": "Las fuentes indican desde mediados del siglo III hasta hacia 579 (Wikipedia) o hacia 550 (World History Encyclopedia). El mapa muestra el imperio entre 324 y 554, desde la época de Chandragupta I."
     },
     "sources": [
      "wp-gupta-empire",
@@ -6900,7 +7024,8 @@
     {
      "name": {
       "sv": "Pataliputra",
-      "en": "Pataliputra"
+      "en": "Pataliputra",
+      "es": "Pataliputra"
      },
      "wikidata": "Q389755",
      "at": [
@@ -6915,13 +7040,15 @@
      "review": "source-checked",
      "note": {
       "sv": "Källan anger att huvudstaden flyttades till Ayodhya på 400-talet, under Kumaragupta eller Skandagupta, och sätter Ayodhya till \"efter 455\". Chandragupta II hade en andra huvudstad i Ujjain, utan årtal. Wikidata anger bara Pataliputra.",
-      "en": "The source states that the capital was moved to Ayodhya in the 5th century, under Kumaragupta or Skandagupta, and sets Ayodhya at “after 455”. Chandragupta II had a second capital at Ujjain, without years. Wikidata gives only Pataliputra."
+      "en": "The source states that the capital was moved to Ayodhya in the 5th century, under Kumaragupta or Skandagupta, and sets Ayodhya at “after 455”. Chandragupta II had a second capital at Ujjain, without years. Wikidata gives only Pataliputra.",
+      "es": "La fuente indica que la capital se trasladó a Ayodhya en el siglo V, bajo Kumaragupta o Skandagupta, y sitúa Ayodhya «después de 455». Chandragupta II tuvo una segunda capital en Ujjain, sin fechas. Wikidata solo indica Pataliputra."
      }
     },
     {
      "name": {
       "sv": "Ayodhya",
-      "en": "Ayodhya"
+      "en": "Ayodhya",
+      "es": "Ayodhya"
      },
      "wikidata": "Q186040",
      "at": [
@@ -6936,7 +7063,8 @@
      "review": "source-checked",
      "note": {
       "sv": "Källan anger \"efter 455\", under Kumaragupta eller Skandagupta; året är ungefärligt.",
-      "en": "The source gives “after 455”, under Kumaragupta or Skandagupta; the year is approximate."
+      "en": "The source gives “after 455”, under Kumaragupta or Skandagupta; the year is approximate.",
+      "es": "La fuente indica «después de 455», bajo Kumaragupta o Skandagupta; el año es aproximado."
      }
     }
    ]
