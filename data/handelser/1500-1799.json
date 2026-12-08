@@ -5122,29 +5122,34 @@
    "place": {
     "sv": "Rilaxfjärden vid Hangö udd, Finland",
     "en": "Rilax Bay at Hanko Peninsula, Finland",
-    "de": "Rilaxfjärden bei Hangö udd, Finnland"
+    "de": "Rilaxfjärden bei Hangö udd, Finnland",
+    "es": "Bahía de Rilax, junto a la península de Hanko, Finlandia"
    },
    "title": {
     "sv": "Sjöslaget vid Hangö udd",
     "en": "Naval Battle of Hanko Peninsula",
-    "de": "Seeschlacht bei Hangö udd"
+    "de": "Seeschlacht bei Hangö udd",
+    "es": "Batalla naval de Hanko"
    },
    "summary": {
     "sv": "Den 7 augusti 1714 besegrar den ryska flottan svenska fartyg vid Hangö udd. Det är den ryska flottans första viktiga seger, och efteråt tar Ryssland Åland.",
     "en": "On 7 August 1714, the Russian fleet defeats Swedish ships at Hanko Peninsula. It is the Russian fleet’s first important victory, and afterwards Russia takes Åland.",
-    "de": "Am 7. August 1714 besiegt die russische Flotte schwedische Schiffe bei Hangö udd. Es ist der erste wichtige Sieg der russischen Flotte, und danach nimmt Russland Åland ein."
+    "de": "Am 7. August 1714 besiegt die russische Flotte schwedische Schiffe bei Hangö udd. Es ist der erste wichtige Sieg der russischen Flotte, und danach nimmt Russland Åland ein.",
+    "es": "El 7 de agosto de 1714, la flota rusa derrota a barcos suecos junto a la península de Hanko. Es la primera victoria importante de la flota rusa, y después Rusia toma Åland."
    },
    "note": {
     "kind": "disagreement",
     "title": {
      "sv": "Källorna skiljer sig",
      "en": "The sources differ",
-     "de": "Die Quellen weichen voneinander ab"
+     "de": "Die Quellen weichen voneinander ab",
+     "es": "Las fuentes difieren"
     },
     "text": {
      "sv": "Wikipedia anger 27 juli (juliansk kalender) och 7 augusti 1714 (gregoriansk). Wikidata anger 26 juli 1714 (juliansk), alltså en dag tidigare. År och plats stämmer, men inte dagen.",
      "en": "Wikipedia gives 27 July (Julian calendar) and 7 August 1714 (Gregorian). Wikidata gives 26 July 1714 (Julian), that is, one day earlier. The year and place agree, but not the day.",
-     "de": "Wikipedia nennt den 27. Juli (julianischer Kalender) und den 7. August 1714 (gregorianisch). Wikidata nennt den 26. Juli 1714 (julianisch), also einen Tag früher. Jahr und Ort stimmen überein, der Tag aber nicht."
+     "de": "Wikipedia nennt den 27. Juli (julianischer Kalender) und den 7. August 1714 (gregorianisch). Wikidata nennt den 26. Juli 1714 (julianisch), also einen Tag früher. Jahr und Ort stimmen überein, der Tag aber nicht.",
+     "es": "Wikipedia indica el 27 de julio (calendario juliano) y el 7 de agosto de 1714 (gregoriano). Wikidata indica el 26 de julio de 1714 (juliano), es decir, un día antes. El año y el lugar coinciden, pero no el día."
     }
    },
    "image": {
@@ -5188,29 +5193,34 @@
    "place": {
     "sv": "Fredrikstens fästning vid Fredrikshald (Halden), Norge",
     "en": "Fredriksten Fortress at Fredrikshald (Halden), Norway",
-    "de": "Festung Fredriksten bei Fredrikshald (Halden), Norwegen"
+    "de": "Festung Fredriksten bei Fredrikshald (Halden), Norwegen",
+    "es": "Fortaleza de Fredriksten, junto a Fredrikshald (Halden), Noruega"
    },
    "title": {
     "sv": "Karl XII stupar vid Fredriksten",
     "en": "Charles XII is killed at Fredriksten",
-    "de": "Karl XII. fällt bei Fredriksten"
+    "de": "Karl XII. fällt bei Fredriksten",
+    "es": "Carlos XII cae en Fredriksten"
    },
    "summary": {
     "sv": "Under belägringen av den norska fästningen Fredriksten träffas Karl XII i huvudet av en projektil, troligen en kula, och dör den 11 december 1718. Svenskarna avbryter anfallet mot Norge, och hans död blir slutet på enväldet i Sverige.",
     "en": "During the siege of the Norwegian fortress of Fredriksten, Charles XII is hit in the head by a projectile, probably a bullet, and dies on 11 December 1718. The Swedes call off the attack on Norway, and his death marks the end of absolutism in Sweden.",
-    "de": "Während der Belagerung der norwegischen Festung Fredriksten wird Karl XII. von einem Geschoss, wahrscheinlich einer Kugel, am Kopf getroffen und stirbt am 11. Dezember 1718. Die Schweden brechen den Angriff auf Norwegen ab, und sein Tod bedeutet das Ende der Alleinherrschaft in Schweden."
+    "de": "Während der Belagerung der norwegischen Festung Fredriksten wird Karl XII. von einem Geschoss, wahrscheinlich einer Kugel, am Kopf getroffen und stirbt am 11. Dezember 1718. Die Schweden brechen den Angriff auf Norwegen ab, und sein Tod bedeutet das Ende der Alleinherrschaft in Schweden.",
+    "es": "Durante el asedio de la fortaleza noruega de Fredriksten, Carlos XII recibe en la cabeza el impacto de un proyectil, probablemente una bala, y muere el 11 de diciembre de 1718. Los suecos suspenden el ataque contra Noruega, y su muerte marca el fin del absolutismo en Suecia."
    },
    "note": {
     "kind": "disagreement",
     "title": {
      "sv": "Källorna skiljer sig",
      "en": "The sources differ",
-     "de": "Die Quellen weichen voneinander ab"
+     "de": "Die Quellen weichen voneinander ab",
+     "es": "Las fuentes difieren"
     },
     "text": {
      "sv": "Wikipedia anger att Karl XII dog 30 november 1718 enligt gammal stil, vilket är 11 december enligt ny stil. Enligt Wikipedias sida om den svenska kalendern gick Sverige tillbaka till den julianska kalendern 1712 och bytte till den gregorianska först 1753. Wikidata anger 30 november 1718 men märker det som gregoriansk kalender. År och plats stämmer, men inte kalendern.",
      "en": "Wikipedia states that Charles XII died on 30 November 1718 Old Style, which is 11 December New Style. According to Wikipedia’s page on the Swedish calendar, Sweden returned to the Julian calendar in 1712 and did not switch to the Gregorian calendar until 1753. Wikidata gives 30 November 1718 but marks it as the Gregorian calendar. The year and place agree, but not the calendar.",
-     "de": "Wikipedia nennt, dass Karl XII. am 30. November 1718 nach altem Stil starb, was dem 11. Dezember nach neuem Stil entspricht. Nach der Wikipedia-Seite über den schwedischen Kalender kehrte Schweden 1712 zum julianischen Kalender zurück und wechselte erst 1753 zum gregorianischen. Wikidata nennt den 30. November 1718, kennzeichnet ihn aber als gregorianischen Kalender. Jahr und Ort stimmen überein, der Kalender aber nicht."
+     "de": "Wikipedia nennt, dass Karl XII. am 30. November 1718 nach altem Stil starb, was dem 11. Dezember nach neuem Stil entspricht. Nach der Wikipedia-Seite über den schwedischen Kalender kehrte Schweden 1712 zum julianischen Kalender zurück und wechselte erst 1753 zum gregorianischen. Wikidata nennt den 30. November 1718, kennzeichnet ihn aber als gregorianischen Kalender. Jahr und Ort stimmen überein, der Kalender aber nicht.",
+     "es": "Wikipedia indica que Carlos XII murió el 30 de noviembre de 1718 según el estilo antiguo, que es el 11 de diciembre según el estilo nuevo. Según la página de Wikipedia sobre el calendario sueco, Suecia volvió al calendario juliano en 1712 y no adoptó el gregoriano hasta 1753. Wikidata indica el 30 de noviembre de 1718, pero lo marca como calendario gregoriano. El año y el lugar coinciden, pero no el calendario."
     }
    },
    "image": {
@@ -5257,29 +5267,34 @@
    "place": {
     "sv": "Nystad (Uusikaupunki), Finland",
     "en": "Nystad (Uusikaupunki), Finland",
-    "de": "Nystad (Uusikaupunki), Finnland"
+    "de": "Nystad (Uusikaupunki), Finnland",
+    "es": "Nystad (Uusikaupunki), Finlandia"
    },
    "title": {
     "sv": "Freden i Nystad",
     "en": "Peace of Nystad",
-    "de": "Friede von Nystad"
+    "de": "Friede von Nystad",
+    "es": "Paz de Nystad"
    },
    "summary": {
     "sv": "Ryssland och Sverige sluter fred i Nystad den 10 september 1721, vilket avslutar kriget. Sverige avträder Estland, Livland, Ingermanland och delar av Karelen till Ryssland, och Finland återgår till Sverige.",
     "en": "Russia and Sweden make peace at Nystad on 10 September 1721, ending the war. Sweden cedes Estonia, Livonia, Ingria and parts of Karelia to Russia, and Finland is returned to Sweden.",
-    "de": "Russland und Schweden schließen am 10. September 1721 in Nystad Frieden und beenden damit den Krieg. Schweden tritt Estland, Livland, Ingermanland und Teile Kareliens an Russland ab, und Finnland kommt zu Schweden zurück."
+    "de": "Russland und Schweden schließen am 10. September 1721 in Nystad Frieden und beenden damit den Krieg. Schweden tritt Estland, Livland, Ingermanland und Teile Kareliens an Russland ab, und Finnland kommt zu Schweden zurück.",
+    "es": "Rusia y Suecia firman la paz en Nystad el 10 de septiembre de 1721, lo que pone fin a la guerra. Suecia cede a Rusia Estonia, Livonia, Ingria y partes de Carelia, y Finlandia vuelve a Suecia."
    },
    "note": {
     "kind": "calendar",
     "title": {
      "sv": "Om kalendern",
      "en": "About the calendar",
-     "de": "Zum Kalender"
+     "de": "Zum Kalender",
+     "es": "Sobre el calendario"
     },
     "text": {
      "sv": "Wikipedia anger 30 augusti (juliansk kalender) och 10 september 1721 (gregoriansk). Wikidata anger 30 augusti (juliansk), samma dag.",
      "en": "Wikipedia gives 30 August (Julian calendar) and 10 September 1721 (Gregorian). Wikidata gives 30 August (Julian), the same day.",
-     "de": "Wikipedia nennt den 30. August (julianischer Kalender) und den 10. September 1721 (gregorianisch). Wikidata nennt den 30. August (julianisch), also denselben Tag."
+     "de": "Wikipedia nennt den 30. August (julianischer Kalender) und den 10. September 1721 (gregorianisch). Wikidata nennt den 30. August (julianisch), also denselben Tag.",
+     "es": "Wikipedia indica el 30 de agosto (calendario juliano) y el 10 de septiembre de 1721 (gregoriano). Wikidata indica el 30 de agosto (juliano), el mismo día."
     }
    },
    "image": {
@@ -5324,17 +5339,20 @@
    "place": {
     "sv": "Gamla Goa, Indien",
     "en": "Old Goa, India",
-    "de": "Alt-Goa, Indien"
+    "de": "Alt-Goa, Indien",
+    "es": "Goa la Vieja, India"
    },
    "title": {
     "sv": "Portugal erövrar Goa",
     "en": "Portugal conquers Goa",
-    "de": "Portugal erobert Goa"
+    "de": "Portugal erobert Goa",
+    "es": "Portugal conquista Goa"
    },
    "summary": {
     "sv": "Den portugisiske guvernören Afonso de Albuquerque tar staden Goa från sultanatet Bijapur, med stöd av Timoji och hans trupper. Soldaterna får plundra den i fyra dagar, och de muslimer som inte har flytt dödas på guvernörens order. Goa blir huvudstad i Portugisiska Indien och förblir portugisiskt i över 450 år, tills Indien tar området i december 1961.",
     "en": "The Portuguese governor Afonso de Albuquerque takes the city of Goa from the Bijapur Sultanate, with the support of Timoji and his troops. The soldiers are allowed to plunder it for four days, and the Muslims who have not fled are killed on the governor’s orders. Goa becomes the capital of Portuguese India and remains Portuguese for over 450 years, until India takes the territory in December 1961.",
-    "de": "Der portugiesische Gouverneur Afonso de Albuquerque nimmt die Stadt Goa dem Sultanat Bijapur ab, unterstützt von Timoji und seinen Truppen. Die Soldaten dürfen die Stadt vier Tage lang plündern, und die Muslime, die nicht geflohen sind, werden auf Befehl des Gouverneurs getötet. Goa wird Hauptstadt von Portugiesisch-Indien und bleibt über 450 Jahre portugiesisch, bis Indien das Gebiet im Dezember 1961 einnimmt."
+    "de": "Der portugiesische Gouverneur Afonso de Albuquerque nimmt die Stadt Goa dem Sultanat Bijapur ab, unterstützt von Timoji und seinen Truppen. Die Soldaten dürfen die Stadt vier Tage lang plündern, und die Muslime, die nicht geflohen sind, werden auf Befehl des Gouverneurs getötet. Goa wird Hauptstadt von Portugiesisch-Indien und bleibt über 450 Jahre portugiesisch, bis Indien das Gebiet im Dezember 1961 einnimmt.",
+    "es": "El gobernador portugués Afonso de Albuquerque arrebata la ciudad de Goa al sultanato de Bijapur, con el apoyo de Timoji y sus tropas. Los soldados pueden saquearla durante cuatro días, y los musulmanes que no han huido son asesinados por orden del gobernador. Goa se convierte en la capital de la India portuguesa y sigue siendo portuguesa durante más de 450 años, hasta que la India toma el territorio en diciembre de 1961."
    },
    "image": {
     "file": "images/events/goa-1510.webp",
@@ -5377,17 +5395,20 @@
    "place": {
     "sv": "Jayakarta, i dag Jakarta, Indonesien",
     "en": "Jayakarta, today Jakarta, Indonesia",
-    "de": "Jayakarta, heute Jakarta, Indonesien"
+    "de": "Jayakarta, heute Jakarta, Indonesien",
+    "es": "Jayakarta, hoy Yakarta, Indonesia"
    },
    "title": {
     "sv": "Nederländarna grundar Batavia på Jayakartas ruiner",
     "en": "The Dutch found Batavia on the ruins of Jayakarta",
-    "de": "Die Niederländer gründen Batavia auf den Ruinen von Jayakarta"
+    "de": "Die Niederländer gründen Batavia auf den Ruinen von Jayakarta",
+    "es": "Los neerlandeses fundan Batavia sobre las ruinas de Jayakarta"
    },
    "summary": {
     "sv": "Det nederländska Ostindiska kompaniets guvernör Jan Pieterszoon Coen kommer tillbaka med förstärkningar den 28 maj 1619 och låter två dagar senare jämna staden Jayakarta med marken och driva bort invånarna. På ruinerna byggs ett fort och en stad som får namnet Batavia 1621. Den blir centrum för kompaniets handel i Asien och sedan huvudstad i Nederländska Ostindien. I det självständiga Indonesien heter staden Jakarta.",
     "en": "The governor of the Dutch East India Company, Jan Pieterszoon Coen, returns with reinforcements on 28 May 1619 and two days later has the city of Jayakarta razed to the ground and its inhabitants driven away. On the ruins a fort and a city are built, which are named Batavia in 1621. It becomes the centre of the Company’s trade in Asia and then the capital of the Dutch East Indies. In independent Indonesia the city is called Jakarta.",
-    "de": "Der Gouverneur der niederländischen Ostindien-Kompanie, Jan Pieterszoon Coen, kehrt am 28. Mai 1619 mit Verstärkung zurück und lässt zwei Tage später die Stadt Jayakarta dem Erdboden gleichmachen und die Einwohner vertreiben. Auf den Ruinen werden ein Fort und eine Stadt gebaut, die 1621 den Namen Batavia erhält. Sie wird das Zentrum des Handels der Kompanie in Asien und später die Hauptstadt von Niederländisch-Ostindien. Im unabhängigen Indonesien heißt die Stadt Jakarta."
+    "de": "Der Gouverneur der niederländischen Ostindien-Kompanie, Jan Pieterszoon Coen, kehrt am 28. Mai 1619 mit Verstärkung zurück und lässt zwei Tage später die Stadt Jayakarta dem Erdboden gleichmachen und die Einwohner vertreiben. Auf den Ruinen werden ein Fort und eine Stadt gebaut, die 1621 den Namen Batavia erhält. Sie wird das Zentrum des Handels der Kompanie in Asien und später die Hauptstadt von Niederländisch-Ostindien. Im unabhängigen Indonesien heißt die Stadt Jakarta.",
+    "es": "El gobernador de la Compañía Neerlandesa de las Indias Orientales, Jan Pieterszoon Coen, regresa con refuerzos el 28 de mayo de 1619 y dos días después manda arrasar la ciudad de Jayakarta y expulsar a sus habitantes. Sobre las ruinas se construyen un fuerte y una ciudad que en 1621 recibe el nombre de Batavia. Se convierte en el centro del comercio de la compañía en Asia y después en la capital de las Indias Orientales Neerlandesas. En la Indonesia independiente, la ciudad se llama Yakarta."
    },
    "image": {
     "file": "images/events/batavia-1619.webp",
@@ -5396,7 +5417,8 @@
     "caption": {
      "sv": "Batavias grundande som Barend Wijnveld målade det på 1800-talet, inte en bild från 1619. Licens: Public domain.",
      "en": "The founding of Batavia as Barend Wijnveld painted it in the 19th century, not an image from 1619. Licence: Public domain.",
-     "de": "Die Gründung Batavias, wie Barend Wijnveld sie im 19. Jahrhundert malte, kein Bild aus dem Jahr 1619. Lizenz: Public domain."
+     "de": "Die Gründung Batavias, wie Barend Wijnveld sie im 19. Jahrhundert malte, kein Bild aus dem Jahr 1619. Lizenz: Public domain.",
+     "es": "La fundación de Batavia tal como la pintó Barend Wijnveld en el siglo XIX, no una imagen de 1619. Licencia: dominio público."
     },
     "credit": "Barend Wijnveld / Amsterdam Museum via Wikimedia Commons",
     "license": "Public domain",
@@ -5428,17 +5450,20 @@
    "place": {
     "sv": "Kapstaden, Sydafrika",
     "en": "Cape Town, South Africa",
-    "de": "Kapstadt, Südafrika"
+    "de": "Kapstadt, Südafrika",
+    "es": "Ciudad del Cabo, Sudáfrica"
    },
    "title": {
     "sv": "Nederländarna grundar Kapkolonin",
     "en": "The Dutch found the Cape Colony",
-    "de": "Die Niederländer gründen die Kapkolonie"
+    "de": "Die Niederländer gründen die Kapkolonie",
+    "es": "Los neerlandeses fundan la colonia del Cabo"
    },
    "summary": {
     "sv": "En expedition från Ostindiska kompaniet under Jan van Riebeeck grundar 1652 en station vid Godahoppsudden. Den blir Kapstaden och början på Kapkolonin. Marken vid foten av Taffelberget var khoikhoifolkets betesmark, och när nybyggarna tog den började det första av krigen mellan khoikhoi och nederländarna. Krig och smittkoppor, bland annat 1713 och 1755, bröt sedan ner khoikhoisamhällena, och de drevs bort bortom kolonins gränser.",
     "en": "In 1652 an expedition from the Dutch East India Company under Jan van Riebeeck founds a station at the Cape of Good Hope. It becomes Cape Town and the beginning of the Cape Colony. The land at the foot of Table Mountain was the grazing ground of the Khoikhoi, and when the settlers took it, the first of the wars between the Khoikhoi and the Dutch began. War and smallpox, including in 1713 and 1755, then broke down Khoikhoi societies, and they were driven out beyond the borders of the colony.",
-    "de": "Eine Expedition der Ostindien-Kompanie unter Jan van Riebeeck gründet 1652 eine Station am Kap der Guten Hoffnung. Sie wird zu Kapstadt und zum Anfang der Kapkolonie. Das Land am Fuß des Tafelbergs war das Weideland der Khoikhoi, und als die Siedler es nahmen, begann der erste der Kriege zwischen den Khoikhoi und den Niederländern. Krieg und Pocken, unter anderem 1713 und 1755, brachen danach die Gesellschaften der Khoikhoi auseinander, und sie wurden über die Grenzen der Kolonie hinaus vertrieben."
+    "de": "Eine Expedition der Ostindien-Kompanie unter Jan van Riebeeck gründet 1652 eine Station am Kap der Guten Hoffnung. Sie wird zu Kapstadt und zum Anfang der Kapkolonie. Das Land am Fuß des Tafelbergs war das Weideland der Khoikhoi, und als die Siedler es nahmen, begann der erste der Kriege zwischen den Khoikhoi und den Niederländern. Krieg und Pocken, unter anderem 1713 und 1755, brachen danach die Gesellschaften der Khoikhoi auseinander, und sie wurden über die Grenzen der Kolonie hinaus vertrieben.",
+    "es": "En 1652, una expedición de la Compañía Neerlandesa de las Indias Orientales al mando de Jan van Riebeeck funda una estación en el cabo de Buena Esperanza. Se convierte en Ciudad del Cabo y en el comienzo de la colonia del Cabo. La tierra al pie de la montaña de la Mesa eran los pastos del pueblo joijoi, y cuando los colonos se apropiaron de ella comenzó la primera de las guerras entre los joijoi y los neerlandeses. La guerra y la viruela, entre otras en 1713 y 1755, destruyeron después las sociedades joijoi, que fueron expulsadas más allá de las fronteras de la colonia."
    },
    "image": {
     "file": "images/events/kapkolonin-1652.webp",
@@ -5480,17 +5505,20 @@
    "place": {
     "sv": "Jamestown, Virginia, USA",
     "en": "Jamestown, Virginia, USA",
-    "de": "Jamestown, Virginia, USA"
+    "de": "Jamestown, Virginia, USA",
+    "es": "Jamestown, Virginia, Estados Unidos"
    },
    "title": {
     "sv": "Engelsmännen grundar Jamestown",
     "en": "The English found Jamestown",
-    "de": "Die Engländer gründen Jamestown"
+    "de": "Die Engländer gründen Jamestown",
+    "es": "Los ingleses fundan Jamestown"
    },
    "summary": {
     "sv": "Virginiakompaniet i London grundar James Fort vid James River den 14 maj 1607 (4 maj enligt den gamla kalendern). Det blir den första bestående engelska bosättningen i Amerika. Ön de valde användes av paspaheghfolket, och bara 60 av de 214 första bosättarna överlevde svältvintern 1609–1610. I augusti 1619 kom de första dokumenterade förslavade afrikanerna till kolonin, och 1622 slog urfolket tillbaka i ett uppror som ödelade bosättningarna runt Jamestown.",
     "en": "The Virginia Company of London founds James Fort on the James River on 14 May 1607 (4 May according to the old calendar). It becomes the first lasting English settlement in America. The island they chose was used by the Paspahegh people, and only 60 of the first 214 settlers survived the starving winter of 1609–1610. In August 1619 the first documented enslaved Africans arrived in the colony, and in 1622 the indigenous people struck back in an uprising that devastated the settlements around Jamestown.",
-    "de": "Die Virginia Company of London gründet am 14. Mai 1607 (4. Mai nach dem alten Kalender) James Fort am James River. Es wird die erste dauerhafte englische Siedlung in Amerika. Die Insel, die sie wählten, wurde vom Volk der Paspahegh genutzt, und nur 60 der ersten 214 Siedler überlebten den Hungerwinter 1609–1610. Im August 1619 kamen die ersten dokumentierten versklavten Afrikaner in die Kolonie, und 1622 schlug die indigene Bevölkerung in einem Aufstand zurück, der die Siedlungen rund um Jamestown verwüstete."
+    "de": "Die Virginia Company of London gründet am 14. Mai 1607 (4. Mai nach dem alten Kalender) James Fort am James River. Es wird die erste dauerhafte englische Siedlung in Amerika. Die Insel, die sie wählten, wurde vom Volk der Paspahegh genutzt, und nur 60 der ersten 214 Siedler überlebten den Hungerwinter 1609–1610. Im August 1619 kamen die ersten dokumentierten versklavten Afrikaner in die Kolonie, und 1622 schlug die indigene Bevölkerung in einem Aufstand zurück, der die Siedlungen rund um Jamestown verwüstete.",
+    "es": "La Compañía de Virginia de Londres funda James Fort junto al río James el 14 de mayo de 1607 (4 de mayo según el calendario antiguo). Se convierte en el primer asentamiento inglés duradero en América. La isla que eligieron la usaba el pueblo paspahegh, y solo 60 de los 214 primeros colonos sobrevivieron al invierno de hambre de 1609–1610. En agosto de 1619 llegaron a la colonia los primeros africanos esclavizados documentados, y en 1622 los indígenas contraatacaron con un levantamiento que asoló los asentamientos en torno a Jamestown."
    },
    "image": {
     "file": "images/events/jamestown-1607.webp",
@@ -5499,7 +5527,8 @@
     "caption": {
      "sv": "Engelsmännens ankomst till Jamestown 1607, illustration ur en bok från 1919, inte en bild från händelsens tid. Licens: CC0.",
      "en": "The English arrival at Jamestown in 1607, illustration from a book of 1919, not an image from the time of the event. Licence: CC0.",
-     "de": "Die Ankunft der Engländer in Jamestown 1607, Illustration aus einem Buch von 1919, kein Bild aus der Zeit des Ereignisses. Lizenz: CC0."
+     "de": "Die Ankunft der Engländer in Jamestown 1607, Illustration aus einem Buch von 1919, kein Bild aus der Zeit des Ereignisses. Lizenz: CC0.",
+     "es": "La llegada de los ingleses a Jamestown en 1607, ilustración de un libro de 1919, no una imagen de la época del acontecimiento. Licencia: CC0."
     },
     "credit": "Alfred R. Waud / Internet Archive Book Images via Wikimedia Commons",
     "license": "CC0",
@@ -5530,29 +5559,34 @@
    "place": {
     "sv": "Mexikos högland, Nya Spanien (troligen först i trakten kring Puebla)",
     "en": "The highlands of Mexico, New Spain (probably first in the area around Puebla)",
-    "de": "Hochland von Mexiko, Neuspanien (wahrscheinlich zuerst in der Gegend um Puebla)"
+    "de": "Hochland von Mexiko, Neuspanien (wahrscheinlich zuerst in der Gegend um Puebla)",
+    "es": "El altiplano de México, Nueva España (probablemente primero en la zona de Puebla)"
    },
    "title": {
     "sv": "Cocoliztli, den stora farsoten i Mexiko",
     "en": "Cocoliztli, the great epidemic in Mexico",
-    "de": "Cocoliztli, die große Seuche in Mexiko"
+    "de": "Cocoliztli, die große Seuche in Mexiko",
+    "es": "Cocoliztli, la gran epidemia de México"
    },
    "summary": {
     "sv": "Mellan 1545 och 1548 drabbas Mexikos högland av en farsot med hög feber och blödningar, som aztekerna kallar cocoliztli, \"pest\" på nahuatl. Uppskattningsvis 5–15 miljoner människor dör, upp till 80 procent av urbefolkningen, varav omkring 800 000 i Mexikodalen. Det är en av de värsta befolkningskatastroferna i historien. Bristen på arbetskraft leder till hungersnöd, och spanjorerna lägger beslag på marken som de döda lämnar efter sig.",
     "en": "Between 1545 and 1548 the highlands of Mexico are struck by an epidemic with high fever and bleeding, which the Aztecs call cocoliztli, “plague” in Nahuatl. An estimated 5–15 million people die, up to 80 per cent of the indigenous population, including about 800,000 in the Valley of Mexico. It is one of the worst population catastrophes in history. The shortage of labour leads to famine, and the Spaniards seize the land left behind by the dead.",
-    "de": "Zwischen 1545 und 1548 wird das Hochland von Mexiko von einer Seuche mit hohem Fieber und Blutungen heimgesucht, die die Azteken cocoliztli nennen, „Pest“ auf Nahuatl. Schätzungsweise 5–15 Millionen Menschen sterben, bis zu 80 Prozent der indigenen Bevölkerung, davon etwa 800.000 im Tal von Mexiko. Es ist eine der schlimmsten Bevölkerungskatastrophen der Geschichte. Der Mangel an Arbeitskräften führt zu Hungersnot, und die Spanier beschlagnahmen das Land, das die Toten hinterlassen."
+    "de": "Zwischen 1545 und 1548 wird das Hochland von Mexiko von einer Seuche mit hohem Fieber und Blutungen heimgesucht, die die Azteken cocoliztli nennen, „Pest“ auf Nahuatl. Schätzungsweise 5–15 Millionen Menschen sterben, bis zu 80 Prozent der indigenen Bevölkerung, davon etwa 800.000 im Tal von Mexiko. Es ist eine der schlimmsten Bevölkerungskatastrophen der Geschichte. Der Mangel an Arbeitskräften führt zu Hungersnot, und die Spanier beschlagnahmen das Land, das die Toten hinterlassen.",
+    "es": "Entre 1545 y 1548, el altiplano de México sufre una epidemia con fiebre alta y hemorragias que los aztecas llaman cocoliztli, «peste» en náhuatl. Se calcula que mueren entre 5 y 15 millones de personas, hasta el 80 por ciento de la población indígena, de ellas unas 800 000 en el valle de México. Es una de las peores catástrofes demográficas de la historia. La falta de mano de obra provoca hambrunas, y los españoles se apropian de las tierras que dejan los muertos."
    },
    "note": {
     "kind": "other",
     "title": {
      "sv": "Vad var cocoliztli?",
      "en": "What was cocoliztli?",
-     "de": "Was war cocoliztli?"
+     "de": "Was war cocoliztli?",
+     "es": "¿Qué era el cocoliztli?"
     },
     "text": {
      "sv": "Ingen vet säkert. Forskare har föreslagit en inhemsk virusorsakad blödarfeber som spreds av gnagare och förvärrades av torkan, medan DNA-analyser 2018 av skelett från Oaxaca hittade bakterien Salmonella Paratyphi C, som ger paratyfus. Andra forskare menar att symptomen inte stämmer med paratyfus. Dödssiffrorna är uppskattningar med stor osäkerhet.",
      "en": "Nobody knows for certain. Researchers have proposed a native virus-caused haemorrhagic fever spread by rodents and made worse by the drought, while DNA analyses in 2018 of skeletons from Oaxaca found the bacterium Salmonella Paratyphi C, which causes paratyphoid fever. Other researchers argue that the symptoms do not match paratyphoid. The death tolls are estimates with great uncertainty.",
-     "de": "Niemand weiß es sicher. Forschende haben ein einheimisches, durch ein Virus verursachtes hämorrhagisches Fieber vorgeschlagen, das von Nagetieren verbreitet und durch die Dürre verschlimmert wurde, während DNA-Analysen von Skeletten aus Oaxaca im Jahr 2018 das Bakterium Salmonella Paratyphi C fanden, das Paratyphus verursacht. Andere Forschende meinen, die Symptome passten nicht zu Paratyphus. Die Todeszahlen sind Schätzungen mit großer Unsicherheit."
+     "de": "Niemand weiß es sicher. Forschende haben ein einheimisches, durch ein Virus verursachtes hämorrhagisches Fieber vorgeschlagen, das von Nagetieren verbreitet und durch die Dürre verschlimmert wurde, während DNA-Analysen von Skeletten aus Oaxaca im Jahr 2018 das Bakterium Salmonella Paratyphi C fanden, das Paratyphus verursacht. Andere Forschende meinen, die Symptome passten nicht zu Paratyphus. Die Todeszahlen sind Schätzungen mit großer Unsicherheit.",
+     "es": "Nadie lo sabe con certeza. Los investigadores han propuesto una fiebre hemorrágica autóctona causada por un virus, transmitida por roedores y agravada por la sequía, mientras que análisis de ADN realizados en 2018 en esqueletos de Oaxaca encontraron la bacteria Salmonella Paratyphi C, que causa la fiebre paratifoidea. Otros investigadores sostienen que los síntomas no coinciden con la paratifoidea. Las cifras de muertos son estimaciones muy inciertas."
     }
    },
    "sources": [
@@ -5579,29 +5613,34 @@
    "place": {
     "sv": "Mexikos högland, Nya Spanien",
     "en": "The highlands of Mexico, New Spain",
-    "de": "Hochland von Mexiko, Neuspanien"
+    "de": "Hochland von Mexiko, Neuspanien",
+    "es": "El altiplano de México, Nueva España"
    },
    "title": {
     "sv": "Cocoliztli slår till igen",
     "en": "Cocoliztli strikes again",
-    "de": "Cocoliztli schlägt erneut zu"
+    "de": "Cocoliztli schlägt erneut zu",
+    "es": "El cocoliztli vuelve a golpear"
    },
    "summary": {
     "sv": "1576 kommer en ny stor cocoliztli-epidemi, efter en torka som sträckte sig från Venezuela till Kanada. Omkring 2–2,5 miljoner människor dör, ungefär hälften av den urbefolkning som fanns kvar efter farsoten 1545–1548. Läkaren Francisco Hernández ser sjukdomen på nära håll och beskriver hög feber, svår huvudvärk, svart tunga, gulsot och kraftiga blödningar. Efter epidemin bestämmer spanjorerna 1577 att skatten från urfolken bara får betalas i majs och pengar. Mexikos befolkning nådde inte samma nivå som före erövringen förrän på 1900-talet.",
     "en": "In 1576 a new great cocoliztli epidemic comes, after a drought that stretched from Venezuela to Canada. About 2–2.5 million people die, roughly half of the indigenous population that remained after the epidemic of 1545–1548. The physician Francisco Hernández sees the disease at close quarters and describes high fever, severe headache, black tongue, jaundice and heavy bleeding. After the epidemic the Spaniards decide in 1577 that the tax from the indigenous peoples may be paid only in maize and money. The population of Mexico did not reach the same level as before the conquest until the 20th century.",
-    "de": "1576 kommt eine neue große cocoliztli-Epidemie, nach einer Dürre, die sich von Venezuela bis Kanada erstreckte. Etwa 2–2,5 Millionen Menschen sterben, ungefähr die Hälfte der indigenen Bevölkerung, die nach der Seuche von 1545–1548 übrig war. Der Arzt Francisco Hernández sieht die Krankheit aus der Nähe und beschreibt hohes Fieber, starke Kopfschmerzen, schwarze Zunge, Gelbsucht und heftige Blutungen. Nach der Epidemie beschließen die Spanier 1577, dass die Abgaben der indigenen Völker nur in Mais und Geld gezahlt werden dürfen. Die Bevölkerung Mexikos erreichte erst im 20. Jahrhundert wieder den Stand vor der Eroberung."
+    "de": "1576 kommt eine neue große cocoliztli-Epidemie, nach einer Dürre, die sich von Venezuela bis Kanada erstreckte. Etwa 2–2,5 Millionen Menschen sterben, ungefähr die Hälfte der indigenen Bevölkerung, die nach der Seuche von 1545–1548 übrig war. Der Arzt Francisco Hernández sieht die Krankheit aus der Nähe und beschreibt hohes Fieber, starke Kopfschmerzen, schwarze Zunge, Gelbsucht und heftige Blutungen. Nach der Epidemie beschließen die Spanier 1577, dass die Abgaben der indigenen Völker nur in Mais und Geld gezahlt werden dürfen. Die Bevölkerung Mexikos erreichte erst im 20. Jahrhundert wieder den Stand vor der Eroberung.",
+    "es": "En 1576 llega una nueva gran epidemia de cocoliztli, tras una sequía que se extendió desde Venezuela hasta Canadá. Mueren unos 2–2,5 millones de personas, aproximadamente la mitad de la población indígena que quedaba tras la epidemia de 1545–1548. El médico Francisco Hernández observa la enfermedad de cerca y describe fiebre alta, fuertes dolores de cabeza, lengua negra, ictericia y hemorragias intensas. Tras la epidemia, los españoles deciden en 1577 que el tributo de los pueblos indígenas solo podrá pagarse en maíz y en dinero. La población de México no alcanzó el mismo nivel que antes de la conquista hasta el siglo XX."
    },
    "note": {
     "kind": "disagreement",
     "title": {
      "sv": "Källorna skiljer sig",
      "en": "The sources differ",
-     "de": "Die Quellen weichen voneinander ab"
+     "de": "Die Quellen weichen voneinander ab",
+     "es": "Las fuentes difieren"
     },
     "text": {
      "sv": "Wikipedia skriver att epidemin varade till omkring 1580 och dödade omkring två miljoner. Artikeln av Acuna-Soto med flera (2002) anger 1576–1578 och 2–2,5 miljoner döda. Vilken sjukdom det var är lika osäkert som för epidemin 1545.",
      "en": "Wikipedia says the epidemic lasted until about 1580 and killed about two million. The article by Acuna-Soto and others (2002) gives 1576–1578 and 2–2.5 million dead. Which disease it was is as uncertain as for the epidemic of 1545.",
-     "de": "Wikipedia schreibt, die Epidemie habe bis etwa 1580 gedauert und etwa zwei Millionen Menschen getötet. Der Artikel von Acuna-Soto und anderen (2002) nennt 1576–1578 und 2–2,5 Millionen Tote. Welche Krankheit es war, ist ebenso unsicher wie bei der Epidemie von 1545."
+     "de": "Wikipedia schreibt, die Epidemie habe bis etwa 1580 gedauert und etwa zwei Millionen Menschen getötet. Der Artikel von Acuna-Soto und anderen (2002) nennt 1576–1578 und 2–2,5 Millionen Tote. Welche Krankheit es war, ist ebenso unsicher wie bei der Epidemie von 1545.",
+     "es": "Wikipedia escribe que la epidemia duró hasta hacia 1580 y mató a unos dos millones de personas. El artículo de Acuna-Soto et al. (2002) indica 1576–1578 y 2–2,5 millones de muertos. Qué enfermedad era es tan incierto como en la epidemia de 1545."
     }
    },
    "sources": [
@@ -5628,17 +5667,20 @@
    "place": {
     "sv": "Barcelona (lagarna gällde de spanska kolonierna i Amerika)",
     "en": "Barcelona (the laws applied to the Spanish colonies in America)",
-    "de": "Barcelona (die Gesetze galten für die spanischen Kolonien in Amerika)"
+    "de": "Barcelona (die Gesetze galten für die spanischen Kolonien in Amerika)",
+    "es": "Barcelona (las leyes se aplicaban a las colonias españolas de América)"
    },
    "title": {
     "sv": "Nya lagarna ska skydda urfolken i Amerika",
     "en": "The New Laws are meant to protect the indigenous peoples of America",
-    "de": "Die Neuen Gesetze sollen die indigenen Völker Amerikas schützen"
+    "de": "Die Neuen Gesetze sollen die indigenen Völker Amerikas schützen",
+    "es": "Las Leyes Nuevas deben proteger a los pueblos indígenas de América"
    },
    "summary": {
     "sv": "Den 20 november 1542 utfärdar kejsar Karl V de Nya lagarna. Sedan 1502 hade spanska kolonister i Amerika kunnat få rätt att kräva arbete och skatt av grupper av urinvånare, encomienda, ett system som i praktiken blev ett slags slaveri. Efter protester från bland andra dominikanen Bartolomé de las Casas förbjuder nu de Nya lagarna att urinvånare görs till slavar, och encomiendan ska avvecklas genom att den inte längre får gå i arv. Delar av lagarna dras tillbaka 1545, men tusentals arbetare befrias.",
     "en": "On 20 November 1542 Emperor Charles V issues the New Laws. Since 1502 Spanish colonists in America had been able to obtain the right to demand labour and tribute from groups of indigenous inhabitants, the encomienda, a system that in practice became a kind of slavery. After protests from, among others, the Dominican Bartolomé de las Casas, the New Laws now forbid indigenous people to be made slaves, and the encomienda is to be phased out by no longer being allowed to be inherited. Parts of the laws are withdrawn in 1545, but thousands of workers are freed.",
-    "de": "Am 20. November 1542 erlässt Kaiser Karl V. die Neuen Gesetze. Seit 1502 konnten spanische Kolonisten in Amerika das Recht erhalten, von Gruppen von Ureinwohnern Arbeit und Abgaben zu verlangen, die Encomienda, ein System, das in der Praxis zu einer Art Sklaverei wurde. Nach Protesten unter anderem des Dominikaners Bartolomé de las Casas verbieten die Neuen Gesetze nun, Ureinwohner zu Sklaven zu machen, und die Encomienda soll abgeschafft werden, indem sie nicht mehr vererbt werden darf. Teile der Gesetze werden 1545 zurückgenommen, aber Tausende Arbeiter werden befreit."
+    "de": "Am 20. November 1542 erlässt Kaiser Karl V. die Neuen Gesetze. Seit 1502 konnten spanische Kolonisten in Amerika das Recht erhalten, von Gruppen von Ureinwohnern Arbeit und Abgaben zu verlangen, die Encomienda, ein System, das in der Praxis zu einer Art Sklaverei wurde. Nach Protesten unter anderem des Dominikaners Bartolomé de las Casas verbieten die Neuen Gesetze nun, Ureinwohner zu Sklaven zu machen, und die Encomienda soll abgeschafft werden, indem sie nicht mehr vererbt werden darf. Teile der Gesetze werden 1545 zurückgenommen, aber Tausende Arbeiter werden befreit.",
+    "es": "El 20 de noviembre de 1542, el emperador Carlos V promulga las Leyes Nuevas. Desde 1502, los colonos españoles en América podían obtener el derecho a exigir trabajo y tributo a grupos de indígenas, la encomienda, un sistema que en la práctica se convirtió en una especie de esclavitud. Tras las protestas, entre otros, del dominico Bartolomé de las Casas, las Leyes Nuevas prohíben ahora esclavizar a los indígenas, y la encomienda debe desaparecer al dejar de poder heredarse. Parte de las leyes se revoca en 1545, pero miles de trabajadores quedan libres."
    },
    "image": {
     "file": "images/events/nya-lagarna-1542.webp",
@@ -5647,7 +5689,8 @@
     "caption": {
      "sv": "Titelsidan till 1543 års tryck av Nya lagarna. Licens: Public domain.",
      "en": "The title page of the 1543 printing of the New Laws. Licence: Public domain.",
-     "de": "Titelseite des Drucks der Neuen Gesetze von 1543. Lizenz: Public domain."
+     "de": "Titelseite des Drucks der Neuen Gesetze von 1543. Lizenz: Public domain.",
+     "es": "La portada de la edición de 1543 de las Leyes Nuevas. Licencia: dominio público."
     },
     "credit": "Juan de Brocar och Jean de Vingles / Biblioteca Digital Hispánica via Wikimedia Commons",
     "license": "Public domain",
@@ -5679,29 +5722,34 @@
    "place": {
     "sv": "Potosí, Vicekungadömet Peru (i dag Bolivia)",
     "en": "Potosí, Viceroyalty of Peru (today Bolivia)",
-    "de": "Potosí, Vizekönigreich Peru (heute Bolivien)"
+    "de": "Potosí, Vizekönigreich Peru (heute Bolivien)",
+    "es": "Potosí, Virreinato del Perú (hoy Bolivia)"
    },
    "title": {
     "sv": "Tvångsarbetet mit'a börjar i silvergruvorna i Potosí",
     "en": "The forced labour system mit'a begins in the silver mines of Potosí",
-    "de": "Die Zwangsarbeit mit'a beginnt in den Silberminen von Potosí"
+    "de": "Die Zwangsarbeit mit'a beginnt in den Silberminen von Potosí",
+    "es": "Comienza el trabajo forzoso de la mita en las minas de plata de Potosí"
    },
    "summary": {
     "sv": "Vicekungen Francisco de Toledo gör om inkarikets arbetsplikt, mit'a, till tvångsarbete för Spaniens silvergruvor i berget Cerro Rico. De första arbetarna kommer till Potosí 1573. Byarna måste skicka var sjunde vuxen man, omkring 13 000 män om året. De bär malm i säckar på 45–135 kilo uppför stegar i trånga schakt, och många dör i olyckor, av lunginflammation och av kvicksilverförgiftning. I slutet av 1600-talet har Övre Peru förlorat nästan hälften av sin urbefolkning jämfört med drygt hundra år tidigare.",
     "en": "The viceroy Francisco de Toledo turns the labour obligation of the Inca Empire, mit'a, into forced labour for Spain’s silver mines on the mountain Cerro Rico. The first workers arrive in Potosí in 1573. The villages must send every seventh adult man, about 13,000 men a year. They carry ore in sacks of 45–135 kilograms up ladders in narrow shafts, and many die in accidents, of pneumonia and of mercury poisoning. By the end of the 17th century Upper Peru has lost almost half of its indigenous population compared with a little over a hundred years earlier.",
-    "de": "Der Vizekönig Francisco de Toledo macht aus der Arbeitspflicht des Inkareichs, mit'a, Zwangsarbeit für Spaniens Silberminen im Berg Cerro Rico. Die ersten Arbeiter kommen 1573 nach Potosí. Die Dörfer müssen jeden siebten erwachsenen Mann schicken, etwa 13.000 Männer im Jahr. Sie tragen Erz in Säcken von 45–135 Kilogramm über Leitern in engen Schächten nach oben, und viele sterben bei Unfällen, an Lungenentzündung und an Quecksilbervergiftung. Ende des 17. Jahrhunderts hat Oberperu im Vergleich zu gut hundert Jahren zuvor fast die Hälfte seiner indigenen Bevölkerung verloren."
+    "de": "Der Vizekönig Francisco de Toledo macht aus der Arbeitspflicht des Inkareichs, mit'a, Zwangsarbeit für Spaniens Silberminen im Berg Cerro Rico. Die ersten Arbeiter kommen 1573 nach Potosí. Die Dörfer müssen jeden siebten erwachsenen Mann schicken, etwa 13.000 Männer im Jahr. Sie tragen Erz in Säcken von 45–135 Kilogramm über Leitern in engen Schächten nach oben, und viele sterben bei Unfällen, an Lungenentzündung und an Quecksilbervergiftung. Ende des 17. Jahrhunderts hat Oberperu im Vergleich zu gut hundert Jahren zuvor fast die Hälfte seiner indigenen Bevölkerung verloren.",
+    "es": "El virrey Francisco de Toledo convierte la obligación de trabajo del Imperio inca, la mita, en trabajo forzoso para las minas de plata españolas del Cerro Rico. Los primeros trabajadores llegan a Potosí en 1573. Los pueblos deben enviar a uno de cada siete hombres adultos, unos 13 000 hombres al año. Cargan el mineral en sacos de 45–135 kilos por escaleras en pozos estrechos, y muchos mueren en accidentes, de neumonía y por intoxicación con mercurio. A finales del siglo XVII, el Alto Perú ha perdido casi la mitad de su población indígena en comparación con algo más de cien años antes."
    },
    "note": {
     "kind": "disagreement",
     "title": {
      "sv": "Källorna skiljer sig",
      "en": "The sources differ",
-     "de": "Die Quellen weichen voneinander ab"
+     "de": "Die Quellen weichen voneinander ab",
+     "es": "Las fuentes difieren"
     },
     "text": {
      "sv": "Wikipedia om mit'a och om Potosí anger att de första arbetarna kom 1573, medan artikeln om Cerro Rico skriver att Toledo införde mit'a 1574. Hur många som dog i gruvorna är mycket osäkert: en uppskattning är åtta miljoner, men andra källor talar om hundratusentals och menar att åtta miljoner gäller hela Vicekungadömet Peru.",
      "en": "Wikipedia on mit'a and on Potosí states that the first workers came in 1573, while the article on Cerro Rico says that Toledo introduced mit'a in 1574. How many died in the mines is very uncertain: one estimate is eight million, but other sources speak of hundreds of thousands and argue that eight million refers to the whole Viceroyalty of Peru.",
-     "de": "Wikipedia zu mit'a und zu Potosí nennt, dass die ersten Arbeiter 1573 kamen, während der Artikel zum Cerro Rico schreibt, dass Toledo die mit'a 1574 einführte. Wie viele in den Minen starben, ist sehr unsicher: Eine Schätzung lautet acht Millionen, andere Quellen sprechen aber von Hunderttausenden und meinen, die acht Millionen gälten für das gesamte Vizekönigreich Peru."
+     "de": "Wikipedia zu mit'a und zu Potosí nennt, dass die ersten Arbeiter 1573 kamen, während der Artikel zum Cerro Rico schreibt, dass Toledo die mit'a 1574 einführte. Wie viele in den Minen starben, ist sehr unsicher: Eine Schätzung lautet acht Millionen, andere Quellen sprechen aber von Hunderttausenden und meinen, die acht Millionen gälten für das gesamte Vizekönigreich Peru.",
+     "es": "Wikipedia, en los artículos sobre la mita y sobre Potosí, indica que los primeros trabajadores llegaron en 1573, mientras que el artículo sobre el Cerro Rico dice que Toledo introdujo la mita en 1574. Cuántos murieron en las minas es muy incierto: una estimación habla de ocho millones, pero otras fuentes hablan de cientos de miles y sostienen que los ocho millones se refieren a todo el Virreinato del Perú."
     }
    },
    "sources": [
@@ -5729,29 +5777,34 @@
    "place": {
     "sv": "Port Jackson vid Sydney, eora-folkets land, Australien",
     "en": "Port Jackson at Sydney, the land of the Eora people, Australia",
-    "de": "Port Jackson bei Sydney, Land des Volkes der Eora, Australien"
+    "de": "Port Jackson bei Sydney, Land des Volkes der Eora, Australien",
+    "es": "Port Jackson, en Sídney, tierra del pueblo eora, Australia"
    },
    "title": {
     "sv": "Smittkoppor drabbar eora-folket vid Sydney",
     "en": "Smallpox strikes the Eora people at Sydney",
-    "de": "Pocken treffen das Volk der Eora bei Sydney"
+    "de": "Pocken treffen das Volk der Eora bei Sydney",
+    "es": "La viruela azota al pueblo eora en Sídney"
    },
    "summary": {
     "sv": "Omkring 16 månader efter att den brittiska kolonin grundats bryter en epidemi ut bland urfolken runt Port Jackson. Både guvernören Arthur Phillip och eoramannen Bennelong trodde att ungefär hälften av eora-folket i Sydneytrakten dog. Historikern Peter Dowling menar att epidemin troligen gjorde det omöjligt för urfolken att anfalla och förstöra kolonin under dess första år.",
     "en": "About 16 months after the British colony was founded, an epidemic breaks out among the indigenous peoples around Port Jackson. Both the governor Arthur Phillip and the Eora man Bennelong believed that about half of the Eora people in the Sydney area died. The historian Peter Dowling argues that the epidemic probably made it impossible for the indigenous peoples to attack and destroy the colony in its first years.",
-    "de": "Etwa 16 Monate nach der Gründung der britischen Kolonie bricht unter den indigenen Völkern rund um Port Jackson eine Epidemie aus. Sowohl der Gouverneur Arthur Phillip als auch der Eora Bennelong glaubten, dass etwa die Hälfte des Volkes der Eora in der Gegend von Sydney starb. Der Historiker Peter Dowling meint, die Epidemie habe es den indigenen Völkern wahrscheinlich unmöglich gemacht, die Kolonie in ihren ersten Jahren anzugreifen und zu zerstören."
+    "de": "Etwa 16 Monate nach der Gründung der britischen Kolonie bricht unter den indigenen Völkern rund um Port Jackson eine Epidemie aus. Sowohl der Gouverneur Arthur Phillip als auch der Eora Bennelong glaubten, dass etwa die Hälfte des Volkes der Eora in der Gegend von Sydney starb. Der Historiker Peter Dowling meint, die Epidemie habe es den indigenen Völkern wahrscheinlich unmöglich gemacht, die Kolonie in ihren ersten Jahren anzugreifen und zu zerstören.",
+    "es": "Unos 16 meses después de la fundación de la colonia británica estalla una epidemia entre los pueblos aborígenes en torno a Port Jackson. Tanto el gobernador Arthur Phillip como el eora Bennelong creían que había muerto aproximadamente la mitad del pueblo eora de la zona de Sídney. El historiador Peter Dowling sostiene que la epidemia probablemente impidió a los pueblos aborígenes atacar y destruir la colonia en sus primeros años."
    },
    "note": {
     "kind": "other",
     "title": {
      "sv": "Osäkert vilken sjukdom det var",
      "en": "Uncertain which disease it was",
-     "de": "Unsicher, welche Krankheit es war"
+     "de": "Unsicher, welche Krankheit es war",
+     "es": "No se sabe con certeza qué enfermedad era"
     },
     "text": {
      "sv": "De flesta historiker kallar sjukdomen smittkoppor, som kolonisterna själva gjorde. Några läkare och forskare menar att det kan ha varit vattkoppor, som britterna var immuna mot men inte urfolken. Hur sjukdomen kom till Sydney, och hur många som dog, är fortfarande omdebatterat.",
      "en": "Most historians call the disease smallpox, as the colonists themselves did. Some physicians and researchers argue that it may have been chickenpox, to which the British were immune but the indigenous peoples were not. How the disease reached Sydney, and how many died, is still debated.",
-     "de": "Die meisten Historiker nennen die Krankheit Pocken, wie es die Kolonisten selbst taten. Einige Ärzte und Forschende meinen, es könnten Windpocken gewesen sein, gegen die die Briten immun waren, die indigenen Völker aber nicht. Wie die Krankheit nach Sydney kam und wie viele starben, ist weiterhin umstritten."
+     "de": "Die meisten Historiker nennen die Krankheit Pocken, wie es die Kolonisten selbst taten. Einige Ärzte und Forschende meinen, es könnten Windpocken gewesen sein, gegen die die Briten immun waren, die indigenen Völker aber nicht. Wie die Krankheit nach Sydney kam und wie viele starben, ist weiterhin umstritten.",
+     "es": "La mayoría de los historiadores llaman viruela a la enfermedad, como hacían los propios colonos. Algunos médicos e investigadores sostienen que pudo ser varicela, a la que los británicos eran inmunes pero los pueblos aborígenes no. Cómo llegó la enfermedad a Sídney, y cuántos murieron, sigue siendo objeto de debate."
     }
    },
    "image": {
@@ -5795,17 +5848,20 @@
    "place": {
     "sv": "Wittenberg, Tysk-romerska riket (i dag Tyskland)",
     "en": "Wittenberg, Holy Roman Empire (today Germany)",
-    "de": "Wittenberg, Heiliges Römisches Reich (heute Deutschland)"
+    "de": "Wittenberg, Heiliges Römisches Reich (heute Deutschland)",
+    "es": "Wittenberg, Sacro Imperio Romano Germánico (hoy Alemania)"
    },
    "title": {
     "sv": "Luthers 95 teser",
     "en": "Luther’s 95 Theses",
-    "de": "Luthers 95 Thesen"
+    "de": "Luthers 95 Thesen",
+    "es": "Las 95 tesis de Lutero"
    },
    "summary": {
     "sv": "Den 31 oktober 1517 skickar Martin Luther sina 95 teser till ärkebiskop Albrekt av Brandenburg. Teserna kritiserar handeln med avlat och hur den hänger ihop med ånger, botgöring och påvens makt. Enligt traditionen spikade Luther också upp dem på dörren till Allhelgonakyrkan i Wittenberg, men det är omstritt. I efterhand räknas teserna som början på den protestantiska reformationen.",
     "en": "On 31 October 1517 Martin Luther sends his 95 Theses to Archbishop Albrecht of Brandenburg. The theses criticise the trade in indulgences and how it relates to repentance, penance and the power of the pope. According to tradition Luther also nailed them to the door of the All Saints’ Church in Wittenberg, but this is disputed. In retrospect the theses are regarded as the beginning of the Protestant Reformation.",
-    "de": "Am 31. Oktober 1517 schickt Martin Luther seine 95 Thesen an Erzbischof Albrecht von Brandenburg. Die Thesen kritisieren den Ablasshandel und seinen Zusammenhang mit Reue, Buße und der Macht des Papstes. Der Überlieferung nach schlug Luther sie auch an die Tür der Allerheiligenkirche in Wittenberg, was jedoch umstritten ist. Im Rückblick gelten die Thesen als Beginn der protestantischen Reformation."
+    "de": "Am 31. Oktober 1517 schickt Martin Luther seine 95 Thesen an Erzbischof Albrecht von Brandenburg. Die Thesen kritisieren den Ablasshandel und seinen Zusammenhang mit Reue, Buße und der Macht des Papstes. Der Überlieferung nach schlug Luther sie auch an die Tür der Allerheiligenkirche in Wittenberg, was jedoch umstritten ist. Im Rückblick gelten die Thesen als Beginn der protestantischen Reformation.",
+    "es": "El 31 de octubre de 1517, Martín Lutero envía sus 95 tesis al arzobispo Alberto de Brandeburgo. Las tesis critican el comercio de indulgencias y su relación con el arrepentimiento, la penitencia y el poder del papa. Según la tradición, Lutero también las clavó en la puerta de la iglesia de Todos los Santos de Wittenberg, pero esto es discutido. En retrospectiva, las tesis se consideran el comienzo de la Reforma protestante."
    },
    "image": {
     "file": "images/events/luthers-teser.webp",
@@ -5814,7 +5870,8 @@
     "caption": {
      "sv": "Första sidan av de 95 teserna i en tryckt utgåva från Basel, 1517. Licens: Public domain.",
      "en": "The first page of the 95 Theses in a printed edition from Basel, 1517. Licence: Public domain.",
-     "de": "Erste Seite der 95 Thesen in einer gedruckten Ausgabe aus Basel, 1517. Lizenz: Public domain."
+     "de": "Erste Seite der 95 Thesen in einer gedruckten Ausgabe aus Basel, 1517. Lizenz: Public domain.",
+     "es": "La primera página de las 95 tesis en una edición impresa de Basilea, 1517. Licencia: dominio público."
     },
     "credit": "Martin Luther / e-rara via Wikimedia Commons",
     "license": "Public domain",
@@ -5846,17 +5903,20 @@
    "place": {
     "sv": "Sevilla och Sanlúcar de Barrameda, Spanien (start och mål)",
     "en": "Seville and Sanlúcar de Barrameda, Spain (start and finish)",
-    "de": "Sevilla und Sanlúcar de Barrameda, Spanien (Start und Ziel)"
+    "de": "Sevilla und Sanlúcar de Barrameda, Spanien (Start und Ziel)",
+    "es": "Sevilla y Sanlúcar de Barrameda, España (salida y llegada)"
    },
    "title": {
     "sv": "Den första seglingen jorden runt",
     "en": "The first voyage around the world",
-    "de": "Die erste Weltumsegelung"
+    "de": "Die erste Weltumsegelung",
+    "es": "La primera vuelta al mundo"
    },
    "summary": {
     "sv": "Den 10 augusti 1519 lämnar Ferdinand Magellans flotta Sevilla, och den 20 september seglar de fem fartygen med omkring 270 man ut från Sanlúcar de Barrameda. Magellan dödas i strid på Mactan i Filippinerna i april 1521. I september 1522 kommer fartyget Victoria under Juan Sebastián Elcano tillbaka till Spanien med bara 18 av de 270 männen. Det är den första seglingen runt jorden.",
     "en": "On 10 August 1519 Ferdinand Magellan’s fleet leaves Seville, and on 20 September the five ships with about 270 men sail out from Sanlúcar de Barrameda. Magellan is killed in battle on Mactan in the Philippines in April 1521. In September 1522 the ship Victoria under Juan Sebastián Elcano returns to Spain with only 18 of the 270 men. It is the first voyage around the world.",
-    "de": "Am 10. August 1519 verlässt die Flotte Ferdinand Magellans Sevilla, und am 20. September laufen die fünf Schiffe mit etwa 270 Mann aus Sanlúcar de Barrameda aus. Magellan wird im April 1521 bei einem Kampf auf Mactan auf den Philippinen getötet. Im September 1522 kommt das Schiff Victoria unter Juan Sebastián Elcano mit nur 18 der 270 Männer nach Spanien zurück. Es ist die erste Umsegelung der Erde."
+    "de": "Am 10. August 1519 verlässt die Flotte Ferdinand Magellans Sevilla, und am 20. September laufen die fünf Schiffe mit etwa 270 Mann aus Sanlúcar de Barrameda aus. Magellan wird im April 1521 bei einem Kampf auf Mactan auf den Philippinen getötet. Im September 1522 kommt das Schiff Victoria unter Juan Sebastián Elcano mit nur 18 der 270 Männer nach Spanien zurück. Es ist die erste Umsegelung der Erde.",
+    "es": "El 10 de agosto de 1519, la flota de Fernando de Magallanes parte de Sevilla, y el 20 de septiembre los cinco barcos, con unos 270 hombres, salen de Sanlúcar de Barrameda. Magallanes muere en combate en Mactán, en Filipinas, en abril de 1521. En septiembre de 1522, la nao Victoria, al mando de Juan Sebastián Elcano, regresa a España con solo 18 de los 270 hombres. Es la primera vuelta al mundo."
    },
    "image": {
     "file": "images/events/magellans-jordenruntsegling.webp",
@@ -5865,7 +5925,8 @@
     "caption": {
      "sv": "Magellans resa i en allegorisk bild av Johannes Stradanus från omkring 1592. Senare bild. Licens: Public domain.",
      "en": "Magellan’s voyage in an allegorical image by Johannes Stradanus from about 1592. A later image. Licence: Public domain.",
-     "de": "Magellans Reise in einem allegorischen Bild von Johannes Stradanus aus der Zeit um 1592. Späteres Bild. Lizenz: Public domain."
+     "de": "Magellans Reise in einem allegorischen Bild von Johannes Stradanus aus der Zeit um 1592. Späteres Bild. Lizenz: Public domain.",
+     "es": "El viaje de Magallanes en una imagen alegórica de Johannes Stradanus de hacia 1592. Imagen posterior. Licencia: dominio público."
     },
     "credit": "Johannes Stradanus / Wikimedia Commons",
     "license": "Public domain",
@@ -5898,17 +5959,20 @@
    "place": {
     "sv": "Nürnberg, Tysk-romerska riket (i dag Tyskland)",
     "en": "Nuremberg, Holy Roman Empire (today Germany)",
-    "de": "Nürnberg, Heiliges Römisches Reich (heute Deutschland)"
+    "de": "Nürnberg, Heiliges Römisches Reich (heute Deutschland)",
+    "es": "Núremberg, Sacro Imperio Romano Germánico (hoy Alemania)"
    },
    "title": {
     "sv": "Kopernikus: jorden kretsar kring solen",
     "en": "Copernicus: the Earth orbits the Sun",
-    "de": "Kopernikus: Die Erde kreist um die Sonne"
+    "de": "Kopernikus: Die Erde kreist um die Sonne",
+    "es": "Copérnico: la Tierra gira alrededor del Sol"
    },
    "summary": {
     "sv": "År 1543 trycks Nicolaus Copernicus bok De revolutionibus orbium coelestium i Nürnberg, strax före hans död samma år. Boken lägger fram en modell där solen står i mitten och jorden är en av planeterna som kretsar runt den. Övergången till den världsbilden hjälpte till att inleda den vetenskapliga revolutionen.",
     "en": "In 1543 Nicolaus Copernicus’s book De revolutionibus orbium coelestium is printed in Nuremberg, shortly before his death the same year. The book puts forward a model in which the Sun stands in the centre and the Earth is one of the planets orbiting it. The transition to that view of the world helped to start the Scientific Revolution.",
-    "de": "Im Jahr 1543 wird das Buch De revolutionibus orbium coelestium von Nikolaus Kopernikus in Nürnberg gedruckt, kurz vor seinem Tod im selben Jahr. Das Buch legt ein Modell vor, in dem die Sonne in der Mitte steht und die Erde einer der Planeten ist, die sie umkreisen. Der Übergang zu diesem Weltbild trug dazu bei, die wissenschaftliche Revolution einzuleiten."
+    "de": "Im Jahr 1543 wird das Buch De revolutionibus orbium coelestium von Nikolaus Kopernikus in Nürnberg gedruckt, kurz vor seinem Tod im selben Jahr. Das Buch legt ein Modell vor, in dem die Sonne in der Mitte steht und die Erde einer der Planeten ist, die sie umkreisen. Der Übergang zu diesem Weltbild trug dazu bei, die wissenschaftliche Revolution einzuleiten.",
+    "es": "En 1543 se imprime en Núremberg el libro de Nicolás Copérnico De revolutionibus orbium coelestium, poco antes de su muerte ese mismo año. El libro presenta un modelo en el que el Sol está en el centro y la Tierra es uno de los planetas que giran a su alrededor. El paso a esa visión del mundo contribuyó a iniciar la Revolución científica."
    },
    "image": {
     "file": "images/events/kopernikus-de-revolutionibus.webp",
@@ -5917,7 +5981,8 @@
     "caption": {
      "sv": "Kopernikus bild av solsystemet med solen i mitten, ur De revolutionibus (1543). Licens: Public domain.",
      "en": "Copernicus’s image of the solar system with the Sun in the centre, from De revolutionibus (1543). Licence: Public domain.",
-     "de": "Das Bild des Sonnensystems von Kopernikus mit der Sonne in der Mitte, aus De revolutionibus (1543). Lizenz: Public domain."
+     "de": "Das Bild des Sonnensystems von Kopernikus mit der Sonne in der Mitte, aus De revolutionibus (1543). Lizenz: Public domain.",
+     "es": "La imagen del sistema solar de Copérnico, con el Sol en el centro, de De revolutionibus (1543). Licencia: dominio público."
     },
     "credit": "Nicolaus Copernicus / Wikimedia Commons",
     "license": "Public domain",
@@ -5950,17 +6015,20 @@
    "place": {
     "sv": "Republiken Venedig (i dag Italien)",
     "en": "Republic of Venice (today Italy)",
-    "de": "Republik Venedig (heute Italien)"
+    "de": "Republik Venedig (heute Italien)",
+    "es": "República de Venecia (hoy Italia)"
    },
    "title": {
     "sv": "Galileo riktar teleskopet mot himlen",
     "en": "Galileo points the telescope at the sky",
-    "de": "Galileo richtet das Teleskop auf den Himmel"
+    "de": "Galileo richtet das Teleskop auf den Himmel",
+    "es": "Galileo apunta el telescopio al cielo"
    },
    "summary": {
     "sv": "Den 13 mars 1610 ger Galileo Galilei ut Sidereus Nuncius (Stjärnbudbäraren) i Republiken Venedig. Där beskriver han vad han har sett genom sitt teleskop: att månens yta är ojämn och bergig, att Vintergatan består av hundratals stjärnor som inte syns med blotta ögat och att himlakroppar kretsar runt Jupiter. Det är det första vetenskapliga verket som bygger på observationer genom ett teleskop.",
     "en": "On 13 March 1610 Galileo Galilei publishes Sidereus Nuncius (The Starry Messenger) in the Republic of Venice. In it he describes what he has seen through his telescope: that the surface of the Moon is uneven and mountainous, that the Milky Way consists of hundreds of stars not visible to the naked eye, and that celestial bodies orbit Jupiter. It is the first scientific work based on observations through a telescope.",
-    "de": "Am 13. März 1610 veröffentlicht Galileo Galilei in der Republik Venedig den Sidereus Nuncius (Sternenbote). Darin beschreibt er, was er durch sein Teleskop gesehen hat: dass die Oberfläche des Mondes uneben und gebirgig ist, dass die Milchstraße aus Hunderten von Sternen besteht, die mit bloßem Auge nicht zu sehen sind, und dass Himmelskörper um den Jupiter kreisen. Es ist das erste wissenschaftliche Werk, das auf Beobachtungen durch ein Teleskop beruht."
+    "de": "Am 13. März 1610 veröffentlicht Galileo Galilei in der Republik Venedig den Sidereus Nuncius (Sternenbote). Darin beschreibt er, was er durch sein Teleskop gesehen hat: dass die Oberfläche des Mondes uneben und gebirgig ist, dass die Milchstraße aus Hunderten von Sternen besteht, die mit bloßem Auge nicht zu sehen sind, und dass Himmelskörper um den Jupiter kreisen. Es ist das erste wissenschaftliche Werk, das auf Beobachtungen durch ein Teleskop beruht.",
+    "es": "El 13 de marzo de 1610, Galileo Galilei publica Sidereus Nuncius (El mensajero sideral) en la República de Venecia. En él describe lo que ha visto con su telescopio: que la superficie de la Luna es irregular y montañosa, que la Vía Láctea está formada por cientos de estrellas que no se ven a simple vista y que hay cuerpos celestes que giran alrededor de Júpiter. Es la primera obra científica basada en observaciones con un telescopio."
    },
    "image": {
     "file": "images/events/galileo-sidereus-nuncius.webp",
@@ -5969,7 +6037,8 @@
     "caption": {
      "sv": "Två teckningar av månen med skuggor och kratrar, ur Galileos Sidereus nuncius. Licens: CC BY 4.0.",
      "en": "Two drawings of the Moon with shadows and craters, from Galileo’s Sidereus nuncius. Licence: CC BY 4.0.",
-     "de": "Zwei Zeichnungen des Mondes mit Schatten und Kratern, aus Galileos Sidereus nuncius. Lizenz: CC BY 4.0."
+     "de": "Zwei Zeichnungen des Mondes mit Schatten und Kratern, aus Galileos Sidereus nuncius. Lizenz: CC BY 4.0.",
+     "es": "Dos dibujos de la Luna con sombras y cráteres, del Sidereus nuncius de Galileo. Licencia: CC BY 4.0."
     },
     "credit": "Wellcome Collection / Wikimedia Commons",
     "license": "CC BY 4.0",
@@ -6002,17 +6071,20 @@
    "place": {
     "sv": "England (utgiven i London)",
     "en": "England (published in London)",
-    "de": "England (veröffentlicht in London)"
+    "de": "England (veröffentlicht in London)",
+    "es": "Inglaterra (publicado en Londres)"
    },
    "title": {
     "sv": "Newtons Principia",
     "en": "Newton’s Principia",
-    "de": "Newtons Principia"
+    "de": "Newtons Principia",
+    "es": "Los Principia de Newton"
    },
    "summary": {
     "sv": "I juli 1687 kommer Isaac Newtons bok Principia ut. Den lägger fram Newtons rörelselagar och lagen om den allmänna gravitationen och blir den matematiska grunden för den klassiska mekaniken. Edmond Halley betalade utgivningen på egen risk, eftersom Royal Society hade gjort av med sina pengar för böcker. Boken räknas som ett av de viktigaste verken i vetenskapens historia.",
     "en": "In July 1687 Isaac Newton’s book Principia is published. It sets out Newton’s laws of motion and the law of universal gravitation and becomes the mathematical foundation of classical mechanics. Edmond Halley paid for the publication at his own risk, because the Royal Society had used up its money on books. The book is regarded as one of the most important works in the history of science.",
-    "de": "Im Juli 1687 erscheint Isaac Newtons Buch Principia. Es legt Newtons Bewegungsgesetze und das Gesetz der allgemeinen Gravitation dar und wird zur mathematischen Grundlage der klassischen Mechanik. Edmond Halley bezahlte die Veröffentlichung auf eigenes Risiko, weil die Royal Society ihr Geld für Bücher aufgebraucht hatte. Das Buch gilt als eines der wichtigsten Werke der Wissenschaftsgeschichte."
+    "de": "Im Juli 1687 erscheint Isaac Newtons Buch Principia. Es legt Newtons Bewegungsgesetze und das Gesetz der allgemeinen Gravitation dar und wird zur mathematischen Grundlage der klassischen Mechanik. Edmond Halley bezahlte die Veröffentlichung auf eigenes Risiko, weil die Royal Society ihr Geld für Bücher aufgebraucht hatte. Das Buch gilt als eines der wichtigsten Werke der Wissenschaftsgeschichte.",
+    "es": "En julio de 1687 se publica el libro de Isaac Newton Principia. Expone las leyes del movimiento de Newton y la ley de la gravitación universal, y se convierte en la base matemática de la mecánica clásica. Edmond Halley pagó la publicación por su cuenta y riesgo, porque la Royal Society había gastado su dinero en libros. El libro se considera una de las obras más importantes de la historia de la ciencia."
    },
    "image": {
     "file": "images/events/newtons-principia.webp",
@@ -6021,7 +6093,8 @@
     "caption": {
      "sv": "Titelsidan till första upplagan av Newtons Principia, 1687. Licens: Public domain.",
      "en": "The title page of the first edition of Newton’s Principia, 1687. Licence: Public domain.",
-     "de": "Titelseite der ersten Ausgabe von Newtons Principia, 1687. Lizenz: Public domain."
+     "de": "Titelseite der ersten Ausgabe von Newtons Principia, 1687. Lizenz: Public domain.",
+     "es": "La portada de la primera edición de los Principia de Newton, 1687. Licencia: dominio público."
     },
     "credit": "Isaac Newton / Wikimedia Commons",
     "license": "Public domain",
@@ -6053,17 +6126,20 @@
    "place": {
     "sv": "Botany Bay, Australien",
     "en": "Botany Bay, Australia",
-    "de": "Botany Bay, Australien"
+    "de": "Botany Bay, Australien",
+    "es": "Botany Bay, Australia"
    },
    "title": {
     "sv": "James Cook når Australiens östkust",
     "en": "James Cook reaches the east coast of Australia",
-    "de": "James Cook erreicht Australiens Ostküste"
+    "de": "James Cook erreicht Australiens Ostküste",
+    "es": "James Cook llega a la costa este de Australia"
    },
    "summary": {
     "sv": "I april 1770 ser James Cook och besättningen på HMS Endeavour Australiens östkust. Den 29 april går de i land för första gången, vid Botany Bay, där två män från gweagalfolket kommer ned till båten. Cook följer sedan kusten norrut och gör i augusti 1770 anspråk på hela östkusten för Storbritannien, på en ö som han kallar Possession Island.",
     "en": "In April 1770 James Cook and the crew of HMS Endeavour sight the east coast of Australia. On 29 April they go ashore for the first time, at Botany Bay, where two men of the Gweagal people come down to the boat. Cook then follows the coast northwards and in August 1770 claims the whole east coast for Great Britain, on an island that he calls Possession Island.",
-    "de": "Im April 1770 sichten James Cook und die Besatzung der HMS Endeavour Australiens Ostküste. Am 29. April gehen sie zum ersten Mal an Land, bei Botany Bay, wo zwei Männer des Volkes der Gweagal zum Boot herunterkommen. Cook folgt dann der Küste nach Norden und nimmt im August 1770 die gesamte Ostküste für Großbritannien in Besitz, auf einer Insel, die er Possession Island nennt."
+    "de": "Im April 1770 sichten James Cook und die Besatzung der HMS Endeavour Australiens Ostküste. Am 29. April gehen sie zum ersten Mal an Land, bei Botany Bay, wo zwei Männer des Volkes der Gweagal zum Boot herunterkommen. Cook folgt dann der Küste nach Norden und nimmt im August 1770 die gesamte Ostküste für Großbritannien in Besitz, auf einer Insel, die er Possession Island nennt.",
+    "es": "En abril de 1770, James Cook y la tripulación del HMS Endeavour avistan la costa este de Australia. El 29 de abril desembarcan por primera vez, en Botany Bay, donde dos hombres del pueblo gweagal bajan hasta el bote. Después, Cook sigue la costa hacia el norte y en agosto de 1770 reclama toda la costa este para Gran Bretaña, en una isla a la que llama Possession Island."
    },
    "image": {
     "file": "images/events/cook-nar-australien.webp",
@@ -6072,7 +6148,8 @@
     "caption": {
      "sv": "Människor i en kanot i Botany Bay, tecknade av Tupaia, som reste med Cook, i april 1770. Licens: Public domain.",
      "en": "People in a canoe in Botany Bay, drawn by Tupaia, who travelled with Cook, in April 1770. Licence: Public domain.",
-     "de": "Menschen in einem Kanu in Botany Bay, gezeichnet von Tupaia, der mit Cook reiste, im April 1770. Lizenz: Public domain."
+     "de": "Menschen in einem Kanu in Botany Bay, gezeichnet von Tupaia, der mit Cook reiste, im April 1770. Lizenz: Public domain.",
+     "es": "Personas en una canoa en Botany Bay, dibujadas por Tupaia, que viajaba con Cook, en abril de 1770. Licencia: dominio público."
     },
     "credit": "Tupaia / British Library via Wikimedia Commons",
     "license": "Public domain",
@@ -6105,17 +6182,20 @@
    "place": {
     "sv": "Sydney Cove, Port Jackson, Australien",
     "en": "Sydney Cove, Port Jackson, Australia",
-    "de": "Sydney Cove, Port Jackson, Australien"
+    "de": "Sydney Cove, Port Jackson, Australien",
+    "es": "Sydney Cove, Port Jackson, Australia"
    },
    "title": {
     "sv": "Första flottan når Sydney",
     "en": "The First Fleet reaches Sydney",
-    "de": "Die Erste Flotte erreicht Sydney"
+    "de": "Die Erste Flotte erreicht Sydney",
+    "es": "La Primera Flota llega a Sídney"
    },
    "summary": {
     "sv": "Den 13 maj 1787 lämnar elva brittiska fartyg med omkring 1 420 människor Portsmouth under kapten Arthur Phillip. Den 26 januari ankrar flottan i Sydney Cove och hissar den brittiska flaggan. Där grundas kolonin New South Wales som straffkoloni, början på den brittiska bosättningen i Australien. Snart uppstår konflikter, och eorafolket och Pemulwuy från bidjigalklanen gör motstånd mot kolonisterna.",
     "en": "On 13 May 1787 eleven British ships with about 1,420 people leave Portsmouth under Captain Arthur Phillip. On 26 January the fleet anchors in Sydney Cove and raises the British flag. There the colony of New South Wales is founded as a penal colony, the beginning of British settlement in Australia. Conflicts soon arise, and the Eora people and Pemulwuy of the Bidjigal clan resist the colonists.",
-    "de": "Am 13. Mai 1787 verlassen elf britische Schiffe mit etwa 1.420 Menschen unter Kapitän Arthur Phillip Portsmouth. Am 26. Januar ankert die Flotte in Sydney Cove und hisst die britische Flagge. Dort wird die Kolonie New South Wales als Strafkolonie gegründet, der Beginn der britischen Besiedlung Australiens. Bald entstehen Konflikte, und das Volk der Eora und Pemulwuy vom Clan der Bidjigal leisten den Kolonisten Widerstand."
+    "de": "Am 13. Mai 1787 verlassen elf britische Schiffe mit etwa 1.420 Menschen unter Kapitän Arthur Phillip Portsmouth. Am 26. Januar ankert die Flotte in Sydney Cove und hisst die britische Flagge. Dort wird die Kolonie New South Wales als Strafkolonie gegründet, der Beginn der britischen Besiedlung Australiens. Bald entstehen Konflikte, und das Volk der Eora und Pemulwuy vom Clan der Bidjigal leisten den Kolonisten Widerstand.",
+    "es": "El 13 de mayo de 1787, once barcos británicos con unas 1420 personas zarpan de Portsmouth al mando del capitán Arthur Phillip. El 26 de enero, la flota fondea en Sydney Cove e iza la bandera británica. Allí se funda la colonia de Nueva Gales del Sur como colonia penal, el comienzo del asentamiento británico en Australia. Pronto surgen conflictos, y el pueblo eora y Pemulwuy, del clan bidjigal, resisten a los colonos."
    },
    "image": {
     "file": "images/events/forsta-flottan-sydney.webp",
@@ -6124,7 +6204,8 @@
     "caption": {
      "sv": "Första flottan seglar in i Port Jackson den 27 januari 1788. Lavering av William Bradley, som var med, ur hans resedagbok från omkring 1802. Licens: Public domain.",
      "en": "The First Fleet sailing into Port Jackson on 27 January 1788. Wash drawing by William Bradley, who was on board, from his journal of about 1802. Licence: Public domain.",
-     "de": "Die Erste Flotte segelt am 27. Januar 1788 in Port Jackson ein. Lavierte Zeichnung von William Bradley, der dabei war, aus seinem Reisetagebuch von etwa 1802. Lizenz: Public domain."
+     "de": "Die Erste Flotte segelt am 27. Januar 1788 in Port Jackson ein. Lavierte Zeichnung von William Bradley, der dabei war, aus seinem Reisetagebuch von etwa 1802. Lizenz: Public domain.",
+     "es": "La Primera Flota entra en Port Jackson el 27 de enero de 1788. Aguada de William Bradley, que iba a bordo, de su diario de viaje de hacia 1802. Licencia: dominio público."
     },
     "credit": "William Bradley / State Library of New South Wales via Wikimedia Commons",
     "license": "Public domain",
@@ -6157,17 +6238,20 @@
    "place": {
     "sv": "Paris, Frankrike",
     "en": "Paris, France",
-    "de": "Paris, Frankreich"
+    "de": "Paris, Frankreich",
+    "es": "París, Francia"
    },
    "title": {
     "sv": "Bastiljen stormas",
     "en": "The Bastille is stormed",
-    "de": "Die Bastille wird gestürmt"
+    "de": "Die Bastille wird gestürmt",
+    "es": "Toma de la Bastilla"
    },
    "summary": {
     "sv": "Den 14 juli 1789 stormas Bastiljen i Paris, en medeltida fästning som används som vapenförråd och politiskt fängelse. Där finns bara sju fångar. Fästningens guvernör de Launay dödas efter att ha gett upp. Bastiljens fall blir startskottet för franska revolutionen, och 14 juli är i dag Frankrikes nationaldag.",
     "en": "On 14 July 1789 the Bastille in Paris is stormed, a medieval fortress used as an arsenal and political prison. There are only seven prisoners there. The fortress’s governor de Launay is killed after surrendering. The fall of the Bastille becomes the starting signal of the French Revolution, and 14 July is today France’s national day.",
-    "de": "Am 14. Juli 1789 wird die Bastille in Paris gestürmt, eine mittelalterliche Festung, die als Waffenlager und politisches Gefängnis dient. Dort sind nur sieben Gefangene. Der Gouverneur der Festung, de Launay, wird getötet, nachdem er sich ergeben hat. Der Fall der Bastille wird zum Startschuss der Französischen Revolution, und der 14. Juli ist heute Frankreichs Nationalfeiertag."
+    "de": "Am 14. Juli 1789 wird die Bastille in Paris gestürmt, eine mittelalterliche Festung, die als Waffenlager und politisches Gefängnis dient. Dort sind nur sieben Gefangene. Der Gouverneur der Festung, de Launay, wird getötet, nachdem er sich ergeben hat. Der Fall der Bastille wird zum Startschuss der Französischen Revolution, und der 14. Juli ist heute Frankreichs Nationalfeiertag.",
+    "es": "El 14 de julio de 1789 es tomada en París la Bastilla, una fortaleza medieval que se usa como arsenal y prisión política. Solo hay siete presos. El gobernador de la fortaleza, De Launay, es asesinado después de rendirse. La caída de la Bastilla marca el inicio de la Revolución francesa, y el 14 de julio es hoy la fiesta nacional de Francia."
    },
    "image": {
     "file": "images/events/stormningen-av-bastiljen.webp",
@@ -6176,7 +6260,8 @@
     "caption": {
      "sv": "Stormningen av Bastiljen, målning av en okänd konstnär i Versailles samlingar. Licens: Public domain.",
      "en": "The storming of the Bastille, painting by an unknown artist in the collections of Versailles. Licence: Public domain.",
-     "de": "Der Sturm auf die Bastille, Gemälde eines unbekannten Künstlers in den Sammlungen von Versailles. Lizenz: Public domain."
+     "de": "Der Sturm auf die Bastille, Gemälde eines unbekannten Künstlers in den Sammlungen von Versailles. Lizenz: Public domain.",
+     "es": "La toma de la Bastilla, pintura de un artista desconocido de las colecciones de Versalles. Licencia: dominio público."
     },
     "credit": "Okänd konstnär / Château de Versailles via Wikimedia Commons",
     "license": "Public domain",
@@ -6207,17 +6292,20 @@
    "place": {
     "sv": "Berkeley, Gloucestershire, England (där Jenner bodde)",
     "en": "Berkeley, Gloucestershire, England (where Jenner lived)",
-    "de": "Berkeley, Gloucestershire, England (wo Jenner lebte)"
+    "de": "Berkeley, Gloucestershire, England (wo Jenner lebte)",
+    "es": "Berkeley, Gloucestershire, Inglaterra (donde vivía Jenner)"
    },
    "title": {
     "sv": "Edward Jenner och det första vaccinet",
     "en": "Edward Jenner and the first vaccine",
-    "de": "Edward Jenner und der erste Impfstoff"
+    "de": "Edward Jenner und der erste Impfstoff",
+    "es": "Edward Jenner y la primera vacuna"
    },
    "summary": {
     "sv": "Den 14 maj 1796 prövar Edward Jenner sin idé: han ympar in var från kokoppsblåsor hos mjölkerskan Sarah Nelmes på James Phipps, son till hans trädgårdsmästare. När Phipps senare utsätts för smittkoppor blir han inte sjuk. Jenner tar fram smittkoppsvaccinet, världens första vaccin, och kallas ofta immunologins fader.",
     "en": "On 14 May 1796 Edward Jenner tests his idea: he inoculates pus from cowpox blisters on the milkmaid Sarah Nelmes into James Phipps, the son of his gardener. When Phipps is later exposed to smallpox he does not fall ill. Jenner develops the smallpox vaccine, the world’s first vaccine, and is often called the father of immunology.",
-    "de": "Am 14. Mai 1796 erprobt Edward Jenner seine Idee: Er impft Eiter aus Kuhpockenbläschen der Melkerin Sarah Nelmes in James Phipps, den Sohn seines Gärtners. Als Phipps später den Pocken ausgesetzt wird, erkrankt er nicht. Jenner entwickelt den Pockenimpfstoff, den ersten Impfstoff der Welt, und wird oft der Vater der Immunologie genannt."
+    "de": "Am 14. Mai 1796 erprobt Edward Jenner seine Idee: Er impft Eiter aus Kuhpockenbläschen der Melkerin Sarah Nelmes in James Phipps, den Sohn seines Gärtners. Als Phipps später den Pocken ausgesetzt wird, erkrankt er nicht. Jenner entwickelt den Pockenimpfstoff, den ersten Impfstoff der Welt, und wird oft der Vater der Immunologie genannt.",
+    "es": "El 14 de mayo de 1796, Edward Jenner pone a prueba su idea: inocula a James Phipps, hijo de su jardinero, pus de las ampollas de viruela bovina de la ordeñadora Sarah Nelmes. Cuando más tarde Phipps se expone a la viruela, no enferma. Jenner desarrolla la vacuna contra la viruela, la primera vacuna del mundo, y a menudo se le llama el padre de la inmunología."
    },
    "image": {
     "file": "images/events/jenners-vaccin.webp",
@@ -6226,7 +6314,8 @@
     "caption": {
      "sv": "Edward Jenner. Mezzotint av John Raphael Smith från 1800. Licens: CC BY 4.0.",
      "en": "Edward Jenner. Mezzotint by John Raphael Smith from 1800. Licence: CC BY 4.0.",
-     "de": "Edward Jenner. Schabkunstblatt von John Raphael Smith aus dem Jahr 1800. Lizenz: CC BY 4.0."
+     "de": "Edward Jenner. Schabkunstblatt von John Raphael Smith aus dem Jahr 1800. Lizenz: CC BY 4.0.",
+     "es": "Edward Jenner. Grabado a la manera negra de John Raphael Smith de 1800. Licencia: CC BY 4.0."
     },
     "credit": "John Raphael Smith / Wellcome Collection via Wikimedia Commons",
     "license": "CC BY 4.0",
@@ -6258,17 +6347,20 @@
    "place": {
     "sv": "Väst- och Centralafrika till Amerika (Gorée, Senegal, som exempel)",
     "en": "West and Central Africa to the Americas (Gorée, Senegal, as an example)",
-    "de": "Von West- und Zentralafrika nach Amerika (Gorée, Senegal, als Beispiel)"
+    "de": "Von West- und Zentralafrika nach Amerika (Gorée, Senegal, als Beispiel)",
+    "es": "De África Occidental y Central a América (Gorea, Senegal, como ejemplo)"
    },
    "title": {
     "sv": "Den transatlantiska slavhandeln",
     "en": "The transatlantic slave trade",
-    "de": "Der transatlantische Sklavenhandel"
+    "de": "Der transatlantische Sklavenhandel",
+    "es": "La trata atlántica de esclavos"
    },
    "summary": {
     "sv": "Under mer än 300 år fördes förslavade afrikaner med fartyg över Atlanten till Amerika. Den första kända direkta resan från Afrika gick 1519, och det sista kända slavskeppet till Kuba kom 1867. De flesta kom från Väst- och Centralafrika och tvingades arbeta på plantager, i gruvor och i hushåll. Enligt nuvarande uppskattningar lastades omkring 12,75 miljoner människor på slavskepp, och upp till 2 miljoner av dem dog under resan.",
     "en": "For more than 300 years enslaved Africans were carried by ship across the Atlantic to the Americas. The first known direct voyage from Africa took place in 1519, and the last known slave ship to Cuba arrived in 1867. Most came from West and Central Africa and were forced to work on plantations, in mines and in households. According to current estimates about 12.75 million people were loaded onto slave ships, and up to 2 million of them died during the voyage.",
-    "de": "Mehr als 300 Jahre lang wurden versklavte Afrikaner mit Schiffen über den Atlantik nach Amerika gebracht. Die erste bekannte direkte Fahrt von Afrika aus fand 1519 statt, und das letzte bekannte Sklavenschiff nach Kuba kam 1867 an. Die meisten stammten aus West- und Zentralafrika und wurden gezwungen, auf Plantagen, in Minen und in Haushalten zu arbeiten. Nach heutigen Schätzungen wurden etwa 12,75 Millionen Menschen auf Sklavenschiffe verladen, und bis zu 2 Millionen von ihnen starben auf der Überfahrt."
+    "de": "Mehr als 300 Jahre lang wurden versklavte Afrikaner mit Schiffen über den Atlantik nach Amerika gebracht. Die erste bekannte direkte Fahrt von Afrika aus fand 1519 statt, und das letzte bekannte Sklavenschiff nach Kuba kam 1867 an. Die meisten stammten aus West- und Zentralafrika und wurden gezwungen, auf Plantagen, in Minen und in Haushalten zu arbeiten. Nach heutigen Schätzungen wurden etwa 12,75 Millionen Menschen auf Sklavenschiffe verladen, und bis zu 2 Millionen von ihnen starben auf der Überfahrt.",
+    "es": "Durante más de 300 años, africanos esclavizados fueron llevados en barco a través del Atlántico hasta América. El primer viaje directo conocido desde África tuvo lugar en 1519, y el último barco negrero conocido llegó a Cuba en 1867. La mayoría procedían de África Occidental y Central y fueron obligados a trabajar en plantaciones, minas y casas. Según las estimaciones actuales, unos 12,75 millones de personas fueron embarcadas en barcos negreros, y hasta 2 millones de ellas murieron durante la travesía."
    },
    "image": {
     "file": "images/events/atlantiska-slavhandeln.webp",
@@ -6312,29 +6404,34 @@
    "place": {
     "sv": "Japan (Dejima, Nagasaki)",
     "en": "Japan (Dejima, Nagasaki)",
-    "de": "Japan (Dejima, Nagasaki)"
+    "de": "Japan (Dejima, Nagasaki)",
+    "es": "Japón (Dejima, Nagasaki)"
    },
    "title": {
     "sv": "Japan stänger sig (sakoku)",
     "en": "Japan closes itself off (sakoku)",
-    "de": "Japan schließt sich ab (Sakoku)"
+    "de": "Japan schließt sich ab (Sakoku)",
+    "es": "Japón se cierra (sakoku)"
    },
    "summary": {
     "sv": "Med en rad påbud mellan 1633 och 1639 begränsade Tokugawashogunatet Japans kontakter med omvärlden kraftigt. Nästan alla utlänningar förbjöds att komma in i landet, och vanliga japaner fick inte resa ut. Handel fanns ändå kvar, bland annat med Kina i Nagasaki och med nederländarna på ön Dejima, den enda europeiska handelsstationen. Politiken tog slut efter 1853, när en amerikansk flotta under Matthew Perry tvingade Japan att öppna sig för handel.",
     "en": "With a series of edicts between 1633 and 1639 the Tokugawa shogunate greatly restricted Japan’s contacts with the outside world. Almost all foreigners were forbidden to enter the country, and ordinary Japanese were not allowed to travel abroad. Trade nevertheless remained, including with China at Nagasaki and with the Dutch on the island of Dejima, the only European trading post. The policy ended after 1853, when an American fleet under Matthew Perry forced Japan to open up to trade.",
-    "de": "Mit einer Reihe von Erlassen zwischen 1633 und 1639 schränkte das Tokugawa-Shogunat Japans Kontakte zur Außenwelt stark ein. Fast allen Ausländern wurde die Einreise verboten, und gewöhnliche Japaner durften nicht ins Ausland reisen. Handel blieb dennoch bestehen, unter anderem mit China in Nagasaki und mit den Niederländern auf der Insel Dejima, dem einzigen europäischen Handelsposten. Die Politik endete nach 1853, als eine amerikanische Flotte unter Matthew Perry Japan zwang, sich für den Handel zu öffnen."
+    "de": "Mit einer Reihe von Erlassen zwischen 1633 und 1639 schränkte das Tokugawa-Shogunat Japans Kontakte zur Außenwelt stark ein. Fast allen Ausländern wurde die Einreise verboten, und gewöhnliche Japaner durften nicht ins Ausland reisen. Handel blieb dennoch bestehen, unter anderem mit China in Nagasaki und mit den Niederländern auf der Insel Dejima, dem einzigen europäischen Handelsposten. Die Politik endete nach 1853, als eine amerikanische Flotte unter Matthew Perry Japan zwang, sich für den Handel zu öffnen.",
+    "es": "Con una serie de edictos entre 1633 y 1639, el shogunato Tokugawa restringió mucho los contactos de Japón con el exterior. Se prohibió la entrada en el país a casi todos los extranjeros, y los japoneses corrientes no podían viajar al extranjero. Aun así, el comercio continuó, entre otros con China en Nagasaki y con los neerlandeses en la isla de Dejima, el único puesto comercial europeo. La política terminó después de 1853, cuando una flota estadounidense al mando de Matthew Perry obligó a Japón a abrirse al comercio."
    },
    "note": {
     "kind": "disagreement",
     "title": {
      "sv": "Källorna skiljer sig",
      "en": "The sources differ",
-     "de": "Die Quellen weichen voneinander ab"
+     "de": "Die Quellen weichen voneinander ab",
+     "es": "Las fuentes difieren"
     },
     "text": {
      "sv": "Wikipedia anger att politiken infördes 1633–1639 och tog slut efter 1853. Wikidata anger 1639–1854 (då Kanagawafördraget slöts).",
      "en": "Wikipedia states that the policy was introduced in 1633–1639 and ended after 1853. Wikidata gives 1639–1854 (when the Convention of Kanagawa was concluded).",
-     "de": "Wikipedia nennt, dass die Politik 1633–1639 eingeführt wurde und nach 1853 endete. Wikidata nennt 1639–1854 (als der Vertrag von Kanagawa geschlossen wurde)."
+     "de": "Wikipedia nennt, dass die Politik 1633–1639 eingeführt wurde und nach 1853 endete. Wikidata nennt 1639–1854 (als der Vertrag von Kanagawa geschlossen wurde).",
+     "es": "Wikipedia indica que la política se introdujo en 1633–1639 y terminó después de 1853. Wikidata indica 1639–1854 (cuando se firmó el Tratado de Kanagawa)."
     }
    },
    "image": {
@@ -6378,17 +6475,20 @@
    "place": {
     "sv": "Glasgow Green, Glasgow, Skottland",
     "en": "Glasgow Green, Glasgow, Scotland",
-    "de": "Glasgow Green, Glasgow, Schottland"
+    "de": "Glasgow Green, Glasgow, Schottland",
+    "es": "Glasgow Green, Glasgow, Escocia"
    },
    "title": {
     "sv": "Watt kommer på den separata kondensorn",
     "en": "Watt devises the separate condenser",
-    "de": "Watt hat die Idee des separaten Kondensators"
+    "de": "Watt hat die Idee des separaten Kondensators",
+    "es": "Watt idea el condensador separado"
    },
    "summary": {
     "sv": "James Watt arbetade som instrumentmakare vid universitetet i Glasgow och såg att Newcomens ångmaskin slösade energi genom att cylindern kyldes och värmdes om vid varje slag. I maj 1765 fick han idén att låta ångan kondensera i en egen kammare, en kondensor, så att cylindern kunde hållas varm. Han fick patent på uppfinningen 1769. Förbättringen gjorde ångmaskinen mycket effektivare och fick stor betydelse för den industriella revolutionen.",
     "en": "James Watt worked as an instrument maker at the University of Glasgow and saw that Newcomen’s steam engine wasted energy because the cylinder was cooled and reheated at every stroke. In May 1765, he got the idea of letting the steam condense in a separate chamber, a condenser, so that the cylinder could be kept hot. He received a patent for the invention in 1769. The improvement made the steam engine much more efficient and was of great importance for the Industrial Revolution.",
-    "de": "James Watt arbeitete als Instrumentenbauer an der Universität Glasgow und sah, dass Newcomens Dampfmaschine Energie verschwendete, weil der Zylinder bei jedem Hub abgekühlt und wieder erwärmt wurde. Im Mai 1765 kam er auf die Idee, den Dampf in einer eigenen Kammer, einem Kondensator, kondensieren zu lassen, sodass der Zylinder heiß bleiben konnte. 1769 erhielt er ein Patent auf die Erfindung. Die Verbesserung machte die Dampfmaschine viel effizienter und hatte große Bedeutung für die industrielle Revolution."
+    "de": "James Watt arbeitete als Instrumentenbauer an der Universität Glasgow und sah, dass Newcomens Dampfmaschine Energie verschwendete, weil der Zylinder bei jedem Hub abgekühlt und wieder erwärmt wurde. Im Mai 1765 kam er auf die Idee, den Dampf in einer eigenen Kammer, einem Kondensator, kondensieren zu lassen, sodass der Zylinder heiß bleiben konnte. 1769 erhielt er ein Patent auf die Erfindung. Die Verbesserung machte die Dampfmaschine viel effizienter und hatte große Bedeutung für die industrielle Revolution.",
+    "es": "James Watt trabajaba como fabricante de instrumentos en la Universidad de Glasgow y vio que la máquina de vapor de Newcomen desperdiciaba energía porque el cilindro se enfriaba y se volvía a calentar en cada embolada. En mayo de 1765 se le ocurrió hacer que el vapor se condensara en una cámara aparte, un condensador, para que el cilindro pudiera mantenerse caliente. Obtuvo la patente del invento en 1769. La mejora hizo la máquina de vapor mucho más eficiente y tuvo gran importancia para la Revolución industrial."
    },
    "image": {
     "file": "images/events/watt-separat-kondensor.webp",
@@ -6432,17 +6532,20 @@
    "place": {
     "sv": "Guam i Marianerna, traditionellt vid Umatac (i dag Guam, USA)",
     "en": "Guam in the Marianas, traditionally at Umatac (today Guam, USA)",
-    "de": "Guam auf den Marianen, traditionell bei Umatac (heute Guam, USA)"
+    "de": "Guam auf den Marianen, traditionell bei Umatac (heute Guam, USA)",
+    "es": "Guam, en las Marianas, tradicionalmente en Umatac (hoy Guam, Estados Unidos)"
    },
    "title": {
     "sv": "Magellans flotta når Guam",
     "en": "Magellan’s fleet reaches Guam",
-    "de": "Magellans Flotte erreicht Guam"
+    "de": "Magellans Flotte erreicht Guam",
+    "es": "La flota de Magallanes llega a Guam"
    },
    "summary": {
     "sv": "Den 6 mars 1521 nådde Magellans spanska expedition Marianerna och ankrade vid Guam, efter tre månader och tjugo dagar över Stilla havet. Det var den första kända kontakten mellan européer och chamorrofolket. Efter en sammandrabbning där minst en chamorro dödades lät Magellan bränna 40–50 hus och döda sju män, och den 9 mars seglade flottan vidare. Landstigningsplatsen anges traditionellt som Umatac, men den kan ha varit Tumon.",
     "en": "On 6 March 1521 Magellan’s Spanish expedition reached the Marianas and anchored at Guam, after three months and twenty days across the Pacific. It was the first known contact between Europeans and the Chamorro people. After a clash in which at least one Chamorro was killed, Magellan had 40–50 houses burned and seven men killed, and on 9 March the fleet sailed on. The landing place is traditionally given as Umatac, but it may have been Tumon.",
-    "de": "Am 6. März 1521 erreichte Magellans spanische Expedition nach drei Monaten und zwanzig Tagen über den Pazifik die Marianen und ankerte bei Guam. Es war der erste bekannte Kontakt zwischen Europäern und dem Volk der Chamorro. Nach einem Zusammenstoß, bei dem mindestens ein Chamorro getötet wurde, ließ Magellan 40–50 Häuser niederbrennen und sieben Männer töten, und am 9. März segelte die Flotte weiter. Als Landungsplatz wird traditionell Umatac angegeben, es kann aber auch Tumon gewesen sein."
+    "de": "Am 6. März 1521 erreichte Magellans spanische Expedition nach drei Monaten und zwanzig Tagen über den Pazifik die Marianen und ankerte bei Guam. Es war der erste bekannte Kontakt zwischen Europäern und dem Volk der Chamorro. Nach einem Zusammenstoß, bei dem mindestens ein Chamorro getötet wurde, ließ Magellan 40–50 Häuser niederbrennen und sieben Männer töten, und am 9. März segelte die Flotte weiter. Als Landungsplatz wird traditionell Umatac angegeben, es kann aber auch Tumon gewesen sein.",
+    "es": "El 6 de marzo de 1521, la expedición española de Magallanes llegó a las Marianas y fondeó en Guam, tras tres meses y veinte días cruzando el Pacífico. Fue el primer contacto conocido entre europeos y el pueblo chamorro. Tras un enfrentamiento en el que murió al menos un chamorro, Magallanes mandó quemar 40–50 casas y matar a siete hombres, y el 9 de marzo la flota siguió su viaje. El lugar del desembarco se sitúa tradicionalmente en Umatac, pero pudo ser Tumon."
    },
    "image": {
     "file": "images/events/magellan-nar-guam.webp",
@@ -6485,17 +6588,20 @@
    "place": {
     "sv": "Santa Isabel (i dag Salomonöarna)",
     "en": "Santa Isabel (today the Solomon Islands)",
-    "de": "Santa Isabel (heute Salomonen)"
+    "de": "Santa Isabel (heute Salomonen)",
+    "es": "Santa Isabel (hoy Islas Salomón)"
    },
    "title": {
     "sv": "Mendaña når Salomonöarna",
     "en": "Mendaña reaches the Solomon Islands",
-    "de": "Mendaña erreicht die Salomonen"
+    "de": "Mendaña erreicht die Salomonen",
+    "es": "Mendaña llega a las Islas Salomón"
    },
    "summary": {
     "sv": "Den spanske sjöfararen Álvaro de Mendaña lämnade Callao i Peru i november 1567 med två skepp och omkring 150 personer. Den 7 februari 1568 fick expeditionen syn på Santa Isabel och landsteg där några dagar senare, som de första kända européerna på Salomonöarna. När de försökte byta till sig mat gick mötena med öborna gång på gång från vänligt mottagande till missförstånd, stölder och våldsamma hämnder. I augusti 1568 beslöt de att vända tillbaka till Peru.",
     "en": "The Spanish navigator Álvaro de Mendaña left Callao in Peru in November 1567 with two ships and about 150 people. On 7 February 1568 the expedition sighted Santa Isabel and landed there a few days later, as the first known Europeans in the Solomon Islands. When they tried to trade for food, the encounters with the islanders time and again went from friendly reception to misunderstandings, thefts and violent reprisals. In August 1568 they decided to turn back to Peru.",
-    "de": "Der spanische Seefahrer Álvaro de Mendaña verließ Callao in Peru im November 1567 mit zwei Schiffen und etwa 150 Personen. Am 7. Februar 1568 sichtete die Expedition Santa Isabel und ging einige Tage später dort an Land, als die ersten bekannten Europäer auf den Salomonen. Als sie versuchten, Nahrung einzutauschen, verliefen die Begegnungen mit den Inselbewohnern immer wieder von freundlichem Empfang über Missverständnisse und Diebstähle bis zu gewaltsamer Vergeltung. Im August 1568 beschlossen sie, nach Peru zurückzukehren."
+    "de": "Der spanische Seefahrer Álvaro de Mendaña verließ Callao in Peru im November 1567 mit zwei Schiffen und etwa 150 Personen. Am 7. Februar 1568 sichtete die Expedition Santa Isabel und ging einige Tage später dort an Land, als die ersten bekannten Europäer auf den Salomonen. Als sie versuchten, Nahrung einzutauschen, verliefen die Begegnungen mit den Inselbewohnern immer wieder von freundlichem Empfang über Missverständnisse und Diebstähle bis zu gewaltsamer Vergeltung. Im August 1568 beschlossen sie, nach Peru zurückzukehren.",
+    "es": "El navegante español Álvaro de Mendaña partió del Callao, en Perú, en noviembre de 1567 con dos barcos y unas 150 personas. El 7 de febrero de 1568, la expedición avistó Santa Isabel y desembarcó allí unos días después; fueron los primeros europeos conocidos en las Islas Salomón. Cuando intentaban obtener comida a cambio de otros bienes, los encuentros con los isleños pasaban una y otra vez de la acogida amistosa a los malentendidos, los robos y las represalias violentas. En agosto de 1568 decidieron regresar a Perú."
    },
    "wikidata": "Q713182",
    "sources": [
@@ -6522,17 +6628,20 @@
    "place": {
     "sv": "Espiritu Santo (i dag Vanuatu)",
     "en": "Espiritu Santo (today Vanuatu)",
-    "de": "Espiritu Santo (heute Vanuatu)"
+    "de": "Espiritu Santo (heute Vanuatu)",
+    "es": "Espíritu Santo (hoy Vanuatu)"
    },
    "title": {
     "sv": "Queirós på Espiritu Santo",
     "en": "Queirós on Espiritu Santo",
-    "de": "Queirós auf Espiritu Santo"
+    "de": "Queirós auf Espiritu Santo",
+    "es": "Queirós en Espíritu Santo"
    },
    "summary": {
     "sv": "I maj 1606 nådde Pedro Fernandes de Queirós, en portugisisk sjöfarare i spansk tjänst, de öar som i dag är Vanuatu. Han landsteg på en stor ö som han trodde var en del av det sökta sydlandet och kallade den Austrialia del Espíritu Santo; ön heter fortfarande Espiritu Santo. Queirós ville grunda en koloni där, Nova Jerusalem, men inom några veckor övergavs planen på grund av ni-vanuatus fientlighet och oenighet i besättningen.",
     "en": "In May 1606 Pedro Fernandes de Queirós, a Portuguese navigator in Spanish service, reached the islands that are today Vanuatu. He landed on a large island that he believed was part of the sought-after southern continent and called it Austrialia del Espíritu Santo; the island is still called Espiritu Santo. Queirós wanted to found a colony there, Nova Jerusalem, but within a few weeks the plan was abandoned because of the hostility of the ni-Vanuatu and disagreement among the crew.",
-    "de": "Im Mai 1606 erreichte Pedro Fernandes de Queirós, ein portugiesischer Seefahrer in spanischen Diensten, die Inseln, die heute Vanuatu sind. Er ging auf einer großen Insel an Land, die er für einen Teil des gesuchten Südlandes hielt, und nannte sie Austrialia del Espíritu Santo; die Insel heißt noch immer Espiritu Santo. Queirós wollte dort eine Kolonie gründen, Nova Jerusalem, doch innerhalb weniger Wochen wurde der Plan wegen der Feindseligkeit der Ni-Vanuatu und der Uneinigkeit der Besatzung aufgegeben."
+    "de": "Im Mai 1606 erreichte Pedro Fernandes de Queirós, ein portugiesischer Seefahrer in spanischen Diensten, die Inseln, die heute Vanuatu sind. Er ging auf einer großen Insel an Land, die er für einen Teil des gesuchten Südlandes hielt, und nannte sie Austrialia del Espíritu Santo; die Insel heißt noch immer Espiritu Santo. Queirós wollte dort eine Kolonie gründen, Nova Jerusalem, doch innerhalb weniger Wochen wurde der Plan wegen der Feindseligkeit der Ni-Vanuatu und der Uneinigkeit der Besatzung aufgegeben.",
+    "es": "En mayo de 1606, Pedro Fernandes de Queirós, un navegante portugués al servicio de España, llegó a las islas que hoy forman Vanuatu. Desembarcó en una isla grande que creyó parte de la buscada tierra austral y la llamó Austrialia del Espíritu Santo; la isla sigue llamándose Espíritu Santo. Queirós quería fundar allí una colonia, Nueva Jerusalén, pero en pocas semanas se abandonó el plan por la hostilidad de los ni-vanuatu y los desacuerdos en la tripulación."
    },
    "image": {
     "file": "images/events/queiros-pa-espiritu-santo.webp",
@@ -6573,29 +6682,34 @@
    "place": {
     "sv": "Pennefather River på Kap Yorkhalvöns västkust (i dag Queensland, Australien)",
     "en": "Pennefather River on the west coast of the Cape York Peninsula (today Queensland, Australia)",
-    "de": "Pennefather River an der Westküste der Kap-York-Halbinsel (heute Queensland, Australien)"
+    "de": "Pennefather River an der Westküste der Kap-York-Halbinsel (heute Queensland, Australien)",
+    "es": "Río Pennefather, en la costa oeste de la península del Cabo York (hoy Queensland, Australia)"
    },
    "title": {
     "sv": "Willem Janszoon och Duyfken når Australien",
     "en": "Willem Janszoon and the Duyfken reach Australia",
-    "de": "Willem Janszoon und die Duyfken erreichen Australien"
+    "de": "Willem Janszoon und die Duyfken erreichen Australien",
+    "es": "Willem Janszoon y el Duyfken llegan a Australia"
    },
    "summary": {
     "sv": "Den 26 februari 1606 landsteg nederländaren Willem Janszoon och besättningen på skeppet Duyfken vid Pennefather River på Kap Yorkhalvön. Det är den första kända europeiska landstigningen i Australien. Janszoon kartlade omkring 320 kilometer kust, som han trodde var en del av Nya Guinea, och vände vid en udde som han kallade Kaap Keerweer. Mötet med aboriginerna blev våldsamt: nio av besättningen dödades under resan, men var och när är oklart, och vissa aboriginska muntliga traditioner förlägger alla nio dödsfallen till Kaap Keerweer.",
     "en": "On 26 February 1606 the Dutchman Willem Janszoon and the crew of the ship Duyfken landed at the Pennefather River on the Cape York Peninsula. It is the first known European landing in Australia. Janszoon charted about 320 kilometres of coast, which he believed was part of New Guinea, and turned back at a cape that he called Kaap Keerweer. The meeting with the Aboriginal people became violent: nine of the crew were killed during the voyage, but where and when is unclear, and some Aboriginal oral traditions place all nine deaths at Kaap Keerweer.",
-    "de": "Am 26. Februar 1606 ging der Niederländer Willem Janszoon mit der Besatzung des Schiffes Duyfken am Pennefather River auf der Kap-York-Halbinsel an Land. Es ist die erste bekannte europäische Landung in Australien. Janszoon kartierte etwa 320 Kilometer Küste, die er für einen Teil von Neuguinea hielt, und kehrte an einem Kap um, das er Kaap Keerweer nannte. Die Begegnung mit den Aborigines wurde gewalttätig: Neun der Besatzung wurden während der Reise getötet, doch wo und wann, ist unklar, und einige mündliche Überlieferungen der Aborigines verlegen alle neun Todesfälle nach Kaap Keerweer."
+    "de": "Am 26. Februar 1606 ging der Niederländer Willem Janszoon mit der Besatzung des Schiffes Duyfken am Pennefather River auf der Kap-York-Halbinsel an Land. Es ist die erste bekannte europäische Landung in Australien. Janszoon kartierte etwa 320 Kilometer Küste, die er für einen Teil von Neuguinea hielt, und kehrte an einem Kap um, das er Kaap Keerweer nannte. Die Begegnung mit den Aborigines wurde gewalttätig: Neun der Besatzung wurden während der Reise getötet, doch wo und wann, ist unklar, und einige mündliche Überlieferungen der Aborigines verlegen alle neun Todesfälle nach Kaap Keerweer.",
+    "es": "El 26 de febrero de 1606, el neerlandés Willem Janszoon y la tripulación del barco Duyfken desembarcaron en el río Pennefather, en la península del Cabo York. Es el primer desembarco europeo conocido en Australia. Janszoon cartografió unos 320 kilómetros de costa, que creyó parte de Nueva Guinea, y dio la vuelta en un cabo al que llamó Kaap Keerweer. El encuentro con los aborígenes fue violento: nueve tripulantes murieron durante el viaje, pero no está claro dónde ni cuándo, y algunas tradiciones orales aborígenes sitúan las nueve muertes en Kaap Keerweer."
    },
    "note": {
     "kind": "disagreement",
     "title": {
      "sv": "Källorna skiljer sig",
      "en": "The sources differ",
-     "de": "Die Quellen weichen voneinander ab"
+     "de": "Die Quellen weichen voneinander ab",
+     "es": "Las fuentes difieren"
     },
     "text": {
      "sv": "Var de nio sjömännen dödades är omstritt. Historikern Miriam Estensen menar att åtta dog på ön Yos Sudarso vid Nya Guinea och en vid Australiens kust. Dutch Australian Cultural Centre, som också bygger på berättelser från aboriginska äldste, menar att tre dog vid Kaap Keerweer och fem vid Yos Sudarso på hemvägen. Vissa aboriginska muntliga traditioner placerar alla nio vid Kaap Keerweer.",
      "en": "Where the nine sailors were killed is disputed. The historian Miriam Estensen argues that eight died on the island of Yos Sudarso near New Guinea and one on the Australian coast. The Dutch Australian Cultural Centre, which also builds on accounts from Aboriginal elders, argues that three died at Kaap Keerweer and five at Yos Sudarso on the way home. Some Aboriginal oral traditions place all nine at Kaap Keerweer.",
-     "de": "Wo die neun Seeleute getötet wurden, ist umstritten. Die Historikerin Miriam Estensen meint, acht seien auf der Insel Yos Sudarso bei Neuguinea gestorben und einer an der Küste Australiens. Das Dutch Australian Cultural Centre, das sich ebenfalls auf Berichte von Ältesten der Aborigines stützt, meint, drei seien bei Kaap Keerweer gestorben und fünf auf dem Heimweg bei Yos Sudarso. Einige mündliche Überlieferungen der Aborigines verorten alle neun bei Kaap Keerweer."
+     "de": "Wo die neun Seeleute getötet wurden, ist umstritten. Die Historikerin Miriam Estensen meint, acht seien auf der Insel Yos Sudarso bei Neuguinea gestorben und einer an der Küste Australiens. Das Dutch Australian Cultural Centre, das sich ebenfalls auf Berichte von Ältesten der Aborigines stützt, meint, drei seien bei Kaap Keerweer gestorben und fünf auf dem Heimweg bei Yos Sudarso. Einige mündliche Überlieferungen der Aborigines verorten alle neun bei Kaap Keerweer.",
+     "es": "Dónde murieron los nueve marineros es objeto de debate. La historiadora Miriam Estensen sostiene que ocho murieron en la isla de Yos Sudarso, cerca de Nueva Guinea, y uno en la costa australiana. El Dutch Australian Cultural Centre, que también se basa en relatos de ancianos aborígenes, sostiene que tres murieron en Kaap Keerweer y cinco en Yos Sudarso en el viaje de regreso. Algunas tradiciones orales aborígenes sitúan a los nueve en Kaap Keerweer."
     }
    },
    "image": {
@@ -6639,17 +6753,20 @@
    "place": {
     "sv": "Torressundet mellan Nya Guinea och Kap Yorkhalvön (i dag Papua Nya Guinea och Australien)",
     "en": "The Torres Strait between New Guinea and the Cape York Peninsula (today Papua New Guinea and Australia)",
-    "de": "Torres-Straße zwischen Neuguinea und der Kap-York-Halbinsel (heute Papua-Neuguinea und Australien)"
+    "de": "Torres-Straße zwischen Neuguinea und der Kap-York-Halbinsel (heute Papua-Neuguinea und Australien)",
+    "es": "El estrecho de Torres, entre Nueva Guinea y la península del Cabo York (hoy Papúa Nueva Guinea y Australia)"
    },
    "title": {
     "sv": "Torres seglar genom Torressundet",
     "en": "Torres sails through the Torres Strait",
-    "de": "Torres segelt durch die Torres-Straße"
+    "de": "Torres segelt durch die Torres-Straße",
+    "es": "Torres navega por el estrecho de Torres"
    },
    "summary": {
     "sv": "Sedan Luís Vaz de Torres skilts från Queirós vid Espiritu Santo seglade han i slutet av juni 1606 mot Manila. Han följde Nya Guineas sydkust, där spanjorerna kom i ibland våldsam kontakt med lokalbefolkningen och tog tjugo människor tillfånga. Därefter tog han sig genom det omkring 150 kilometer breda sundet mellan Nya Guinea och Australien, som i dag bär hans namn. Det är den första kända europeiska seglingen genom sundet, men Duyfken hade varit där några månader tidigare utan att förstå att det var ett sund.",
     "en": "After Luís Vaz de Torres was separated from Queirós at Espiritu Santo, he sailed towards Manila at the end of June 1606. He followed the south coast of New Guinea, where the Spaniards came into sometimes violent contact with the local population and took twenty people captive. He then made his way through the roughly 150-kilometre-wide strait between New Guinea and Australia, which today bears his name. It is the first known European voyage through the strait, but the Duyfken had been there a few months earlier without realising that it was a strait.",
-    "de": "Nachdem Luís Vaz de Torres bei Espiritu Santo von Queirós getrennt worden war, segelte er Ende Juni 1606 Richtung Manila. Er folgte der Südküste Neuguineas, wo die Spanier in teils gewaltsamen Kontakt mit der einheimischen Bevölkerung kamen und zwanzig Menschen gefangen nahmen. Danach fuhr er durch die etwa 150 Kilometer breite Meerenge zwischen Neuguinea und Australien, die heute seinen Namen trägt. Es ist die erste bekannte europäische Fahrt durch die Meerenge, doch die Duyfken war einige Monate zuvor dort gewesen, ohne zu verstehen, dass es eine Meerenge war."
+    "de": "Nachdem Luís Vaz de Torres bei Espiritu Santo von Queirós getrennt worden war, segelte er Ende Juni 1606 Richtung Manila. Er folgte der Südküste Neuguineas, wo die Spanier in teils gewaltsamen Kontakt mit der einheimischen Bevölkerung kamen und zwanzig Menschen gefangen nahmen. Danach fuhr er durch die etwa 150 Kilometer breite Meerenge zwischen Neuguinea und Australien, die heute seinen Namen trägt. Es ist die erste bekannte europäische Fahrt durch die Meerenge, doch die Duyfken war einige Monate zuvor dort gewesen, ohne zu verstehen, dass es eine Meerenge war.",
+    "es": "Después de separarse de Queirós en Espíritu Santo, Luis Váez de Torres navegó a finales de junio de 1606 rumbo a Manila. Siguió la costa sur de Nueva Guinea, donde los españoles tuvieron contactos a veces violentos con la población local y tomaron prisioneras a veinte personas. Después cruzó el estrecho de unos 150 kilómetros de ancho entre Nueva Guinea y Australia, que hoy lleva su nombre. Es la primera travesía europea conocida del estrecho, pero el Duyfken había estado allí unos meses antes sin darse cuenta de que era un estrecho."
    },
    "wikidata": "Q179188",
    "sources": [
@@ -6676,17 +6793,20 @@
    "place": {
     "sv": "Dirk Hartog Island vid Shark Bay (i dag Västaustralien, Australien)",
     "en": "Dirk Hartog Island at Shark Bay (today Western Australia, Australia)",
-    "de": "Dirk Hartog Island bei Shark Bay (heute Westaustralien, Australien)"
+    "de": "Dirk Hartog Island bei Shark Bay (heute Westaustralien, Australien)",
+    "es": "Isla Dirk Hartog, junto a Shark Bay (hoy Australia Occidental, Australia)"
    },
    "title": {
     "sv": "Dirk Hartog lämnar en tennplatta vid Shark Bay",
     "en": "Dirk Hartog leaves a pewter plate at Shark Bay",
-    "de": "Dirk Hartog lässt eine Zinnplatte bei Shark Bay zurück"
+    "de": "Dirk Hartog lässt eine Zinnplatte bei Shark Bay zurück",
+    "es": "Dirk Hartog deja una placa de peltre en Shark Bay"
    },
    "summary": {
     "sv": "Den 25 oktober 1616 kom Nederländska Ostindiska kompaniets skepp Eendracht, med Dirk Hartog som skeppare, till en ö utanför Shark Bay som i dag heter Dirk Hartog Island. Det var den andra kända europeiska landstigningen i Australien och den första på västkusten. Innan skeppet seglade vidare den 27 oktober spikade Hartog upp en tennplatta på en stolpe med en inskription om besöket.",
     "en": "On 25 October 1616 the Dutch East India Company’s ship Eendracht, with Dirk Hartog as skipper, came to an island off Shark Bay that today is called Dirk Hartog Island. It was the second known European landing in Australia and the first on the west coast. Before the ship sailed on 27 October, Hartog nailed a pewter plate to a post with an inscription about the visit.",
-    "de": "Am 25. Oktober 1616 kam das Schiff Eendracht der Niederländischen Ostindien-Kompanie mit Dirk Hartog als Schiffsführer zu einer Insel vor Shark Bay, die heute Dirk Hartog Island heißt. Es war die zweite bekannte europäische Landung in Australien und die erste an der Westküste. Bevor das Schiff am 27. Oktober weitersegelte, nagelte Hartog eine Zinnplatte mit einer Inschrift über den Besuch an einen Pfosten."
+    "de": "Am 25. Oktober 1616 kam das Schiff Eendracht der Niederländischen Ostindien-Kompanie mit Dirk Hartog als Schiffsführer zu einer Insel vor Shark Bay, die heute Dirk Hartog Island heißt. Es war die zweite bekannte europäische Landung in Australien und die erste an der Westküste. Bevor das Schiff am 27. Oktober weitersegelte, nagelte Hartog eine Zinnplatte mit einer Inschrift über den Besuch an einen Pfosten.",
+    "es": "El 25 de octubre de 1616, el barco Eendracht de la Compañía Neerlandesa de las Indias Orientales, con Dirk Hartog como patrón, llegó a una isla frente a Shark Bay que hoy se llama isla Dirk Hartog. Fue el segundo desembarco europeo conocido en Australia y el primero en la costa oeste. Antes de que el barco zarpara el 27 de octubre, Hartog clavó en un poste una placa de peltre con una inscripción sobre la visita."
    },
    "image": {
     "file": "images/events/hartogs-tennplatta.webp",
@@ -6727,17 +6847,20 @@
    "place": {
     "sv": "Houtman Abrolhos utanför Västaustraliens kust (i dag Australien)",
     "en": "Houtman Abrolhos off the coast of Western Australia (today Australia)",
-    "de": "Houtman Abrolhos vor der Küste Westaustraliens (heute Australien)"
+    "de": "Houtman Abrolhos vor der Küste Westaustraliens (heute Australien)",
+    "es": "Houtman Abrolhos, frente a la costa de Australia Occidental (hoy Australia)"
    },
    "title": {
     "sv": "Skeppet Batavia förliser vid Houtman Abrolhos",
     "en": "The ship Batavia is wrecked at Houtman Abrolhos",
-    "de": "Das Schiff Batavia strandet bei Houtman Abrolhos"
+    "de": "Das Schiff Batavia strandet bei Houtman Abrolhos",
+    "es": "El barco Batavia naufraga en Houtman Abrolhos"
    },
    "summary": {
     "sv": "Den 4 juni 1629 gick Nederländska Ostindiska kompaniets flaggskepp Batavia, på sin första resa, på grund på ett rev vid Houtman Abrolhos utanför Västaustralien. Medan befälhavaren Francisco Pelsaert seglade i en öppen båt till Batavia (i dag Jakarta) efter hjälp tog Jeronimus Cornelisz makten bland de överlevande, och under flera veckor mördades omkring 125 människor, bland dem kvinnor och barn. När Pelsaert kom tillbaka med ett räddningsskepp dömdes Cornelisz och flera av hans män och avrättades.",
     "en": "On 4 June 1629 the Dutch East India Company’s flagship Batavia, on her first voyage, ran aground on a reef at Houtman Abrolhos off Western Australia. While the commander Francisco Pelsaert sailed in an open boat to Batavia (today Jakarta) for help, Jeronimus Cornelisz took power among the survivors, and over several weeks about 125 people were murdered, among them women and children. When Pelsaert returned with a rescue ship, Cornelisz and several of his men were sentenced and executed.",
-    "de": "Am 4. Juni 1629 lief das Flaggschiff der Niederländischen Ostindien-Kompanie, die Batavia, auf ihrer ersten Reise bei Houtman Abrolhos vor Westaustralien auf ein Riff. Während der Kommandant Francisco Pelsaert in einem offenen Boot nach Batavia (heute Jakarta) segelte, um Hilfe zu holen, übernahm Jeronimus Cornelisz unter den Überlebenden die Macht, und im Lauf mehrerer Wochen wurden etwa 125 Menschen ermordet, darunter Frauen und Kinder. Als Pelsaert mit einem Rettungsschiff zurückkam, wurden Cornelisz und mehrere seiner Männer verurteilt und hingerichtet."
+    "de": "Am 4. Juni 1629 lief das Flaggschiff der Niederländischen Ostindien-Kompanie, die Batavia, auf ihrer ersten Reise bei Houtman Abrolhos vor Westaustralien auf ein Riff. Während der Kommandant Francisco Pelsaert in einem offenen Boot nach Batavia (heute Jakarta) segelte, um Hilfe zu holen, übernahm Jeronimus Cornelisz unter den Überlebenden die Macht, und im Lauf mehrerer Wochen wurden etwa 125 Menschen ermordet, darunter Frauen und Kinder. Als Pelsaert mit einem Rettungsschiff zurückkam, wurden Cornelisz und mehrere seiner Männer verurteilt und hingerichtet.",
+    "es": "El 4 de junio de 1629, el buque insignia de la Compañía Neerlandesa de las Indias Orientales, el Batavia, en su primer viaje, encalló en un arrecife de Houtman Abrolhos, frente a Australia Occidental. Mientras el comandante Francisco Pelsaert navegaba en un bote abierto hasta Batavia (hoy Yakarta) en busca de ayuda, Jeronimus Cornelisz tomó el poder entre los supervivientes, y durante varias semanas fueron asesinadas unas 125 personas, entre ellas mujeres y niños. Cuando Pelsaert regresó con un barco de rescate, Cornelisz y varios de sus hombres fueron condenados y ejecutados."
    },
    "wikidata": "Q810735",
    "image": {
@@ -6779,17 +6902,20 @@
    "place": {
     "sv": "Tasmaniens västkust norr om Macquarie Harbour (i dag Australien)",
     "en": "The west coast of Tasmania north of Macquarie Harbour (today Australia)",
-    "de": "Westküste Tasmaniens nördlich von Macquarie Harbour (heute Australien)"
+    "de": "Westküste Tasmaniens nördlich von Macquarie Harbour (heute Australien)",
+    "es": "La costa oeste de Tasmania, al norte de Macquarie Harbour (hoy Australia)"
    },
    "title": {
     "sv": "Abel Tasman når Tasmanien",
     "en": "Abel Tasman reaches Tasmania",
-    "de": "Abel Tasman erreicht Tasmanien"
+    "de": "Abel Tasman erreicht Tasmanien",
+    "es": "Abel Tasman llega a Tasmania"
    },
    "summary": {
     "sv": "Den 24 november 1642 fick Abel Tasman, på en upptäcktsresa för Nederländska Ostindiska kompaniet, syn på Tasmaniens västkust norr om Macquarie Harbour. Han kallade landet Van Diemens land efter generalguvernören i Nederländska Ostindien, och i dag bär ön Tasmans namn. Den 3 december gjorde han formellt anspråk på landet.",
     "en": "On 24 November 1642 Abel Tasman, on a voyage of discovery for the Dutch East India Company, sighted the west coast of Tasmania north of Macquarie Harbour. He called the land Van Diemen’s Land after the governor-general of the Dutch East Indies, and today the island bears Tasman’s name. On 3 December he formally claimed the land.",
-    "de": "Am 24. November 1642 sichtete Abel Tasman auf einer Entdeckungsreise für die Niederländische Ostindien-Kompanie die Westküste Tasmaniens nördlich von Macquarie Harbour. Er nannte das Land Van-Diemens-Land nach dem Generalgouverneur von Niederländisch-Ostindien, und heute trägt die Insel Tasmans Namen. Am 3. Dezember nahm er das Land förmlich in Besitz."
+    "de": "Am 24. November 1642 sichtete Abel Tasman auf einer Entdeckungsreise für die Niederländische Ostindien-Kompanie die Westküste Tasmaniens nördlich von Macquarie Harbour. Er nannte das Land Van-Diemens-Land nach dem Generalgouverneur von Niederländisch-Ostindien, und heute trägt die Insel Tasmans Namen. Am 3. Dezember nahm er das Land förmlich in Besitz.",
+    "es": "El 24 de noviembre de 1642, Abel Tasman, en un viaje de exploración para la Compañía Neerlandesa de las Indias Orientales, avistó la costa oeste de Tasmania al norte de Macquarie Harbour. Llamó a la tierra Tierra de Van Diemen, por el gobernador general de las Indias Orientales Neerlandesas, y hoy la isla lleva el nombre de Tasman. El 3 de diciembre reclamó formalmente la tierra."
    },
    "image": {
     "file": "images/events/tasman-nar-tasmanien.webp",
@@ -6830,17 +6956,20 @@
    "place": {
     "sv": "Golden Bay / Mohua på Sydöns nordspets (i dag Nya Zeeland)",
     "en": "Golden Bay / Mohua at the northern tip of the South Island (today New Zealand)",
-    "de": "Golden Bay / Mohua an der Nordspitze der Südinsel (heute Neuseeland)"
+    "de": "Golden Bay / Mohua an der Nordspitze der Südinsel (heute Neuseeland)",
+    "es": "Golden Bay / Mohua, en el extremo norte de la isla Sur (hoy Nueva Zelanda)"
    },
    "title": {
     "sv": "Tasmans möte med Ngāti Tūmatakōkiri i Mohua",
     "en": "Tasman’s encounter with Ngāti Tūmatakōkiri in Mohua",
-    "de": "Tasmans Begegnung mit den Ngāti Tūmatakōkiri in Mohua"
+    "de": "Tasmans Begegnung mit den Ngāti Tūmatakōkiri in Mohua",
+    "es": "El encuentro de Tasman con los Ngāti Tūmatakōkiri en Mohua"
    },
    "summary": {
     "sv": "I december 1642 blev Abel Tasman den förste kände europé som nådde Nya Zeeland, och hans två skepp ankrade utanför bukten som i dag heter Golden Bay / Mohua, där maorier hade bott sedan åtminstone 1450. Ngāti Tūmatakōkiri gick ut i en waka (kanot), rammade en av de nederländska båtarna och dödade fyra sjömän. När skeppen lämnade bukten sköt skeppet Zeehaen mot de waka som närmade sig och träffade en man, och Tasman kallade platsen Mördarbukten.",
     "en": "In December 1642 Abel Tasman became the first known European to reach New Zealand, and his two ships anchored off the bay that today is called Golden Bay / Mohua, where Māori had lived since at least 1450. Ngāti Tūmatakōkiri went out in a waka (canoe), rammed one of the Dutch boats and killed four sailors. When the ships left the bay, the ship Zeehaen fired at the waka approaching and hit one man, and Tasman called the place Murderers’ Bay.",
-    "de": "Im Dezember 1642 wurde Abel Tasman der erste bekannte Europäer, der Neuseeland erreichte, und seine beiden Schiffe ankerten vor der Bucht, die heute Golden Bay / Mohua heißt, wo Māori seit mindestens 1450 gelebt hatten. Die Ngāti Tūmatakōkiri fuhren in einem Waka (Kanu) hinaus, rammten eines der niederländischen Boote und töteten vier Seeleute. Als die Schiffe die Bucht verließen, schoss das Schiff Zeehaen auf die sich nähernden Waka und traf einen Mann, und Tasman nannte den Ort Mörderbucht."
+    "de": "Im Dezember 1642 wurde Abel Tasman der erste bekannte Europäer, der Neuseeland erreichte, und seine beiden Schiffe ankerten vor der Bucht, die heute Golden Bay / Mohua heißt, wo Māori seit mindestens 1450 gelebt hatten. Die Ngāti Tūmatakōkiri fuhren in einem Waka (Kanu) hinaus, rammten eines der niederländischen Boote und töteten vier Seeleute. Als die Schiffe die Bucht verließen, schoss das Schiff Zeehaen auf die sich nähernden Waka und traf einen Mann, und Tasman nannte den Ort Mörderbucht.",
+    "es": "En diciembre de 1642, Abel Tasman se convirtió en el primer europeo conocido en llegar a Nueva Zelanda, y sus dos barcos fondearon frente a la bahía que hoy se llama Golden Bay / Mohua, donde los maoríes vivían desde al menos 1450. Los Ngāti Tūmatakōkiri salieron en una waka (canoa), embistieron uno de los botes neerlandeses y mataron a cuatro marineros. Cuando los barcos abandonaron la bahía, el Zeehaen disparó contra las waka que se acercaban e hirió a un hombre, y Tasman llamó al lugar bahía de los Asesinos."
    },
    "wikidata": "Q1512616",
    "image": {
@@ -6884,17 +7013,20 @@
    "place": {
     "sv": "Marianerna, började i Hagåtña på Guam (i dag Guam och Nordmarianerna, USA)",
     "en": "The Marianas, began at Hagåtña on Guam (today Guam and the Northern Mariana Islands, USA)",
-    "de": "Marianen, begann in Hagåtña auf Guam (heute Guam und Nördliche Marianen, USA)"
+    "de": "Marianen, begann in Hagåtña auf Guam (heute Guam und Nördliche Marianen, USA)",
+    "es": "Las Marianas, comenzaron en Hagåtña, en Guam (hoy Guam y las Islas Marianas del Norte, Estados Unidos)"
    },
    "title": {
     "sv": "De spansk-chamorriska krigen",
     "en": "The Spanish–Chamorro Wars",
-    "de": "Die spanisch-chamorrischen Kriege"
+    "de": "Die spanisch-chamorrischen Kriege",
+    "es": "Las guerras hispano-chamorras"
    },
    "summary": {
     "sv": "Från 1670 till 1699 gjorde chamorrofolket på Marianerna motstånd mot den spanska koloniseringen. Efter att Matå'pang dödat missionären San Vitores 1672 brände spanjorerna byar, och de flesta invånarna i omkring 180 byar på Guam flyttades till sju orter. Spanjorernas och deras allierades våld mot chamorrofolket har beskrivits som ett brutalt folkmord.",
     "en": "From 1670 to 1699 the Chamorro people of the Marianas resisted Spanish colonisation. After Matå'pang killed the missionary San Vitores in 1672, the Spaniards burned villages, and most of the inhabitants of about 180 villages on Guam were moved to seven places. The violence of the Spaniards and their allies against the Chamorro people has been described as a brutal genocide.",
-    "de": "Von 1670 bis 1699 leistete das Volk der Chamorro auf den Marianen der spanischen Kolonisierung Widerstand. Nachdem Matå'pang 1672 den Missionar San Vitores getötet hatte, brannten die Spanier Dörfer nieder, und die meisten Bewohner von etwa 180 Dörfern auf Guam wurden in sieben Orte umgesiedelt. Die Gewalt der Spanier und ihrer Verbündeten gegen das Volk der Chamorro ist als brutaler Völkermord beschrieben worden."
+    "de": "Von 1670 bis 1699 leistete das Volk der Chamorro auf den Marianen der spanischen Kolonisierung Widerstand. Nachdem Matå'pang 1672 den Missionar San Vitores getötet hatte, brannten die Spanier Dörfer nieder, und die meisten Bewohner von etwa 180 Dörfern auf Guam wurden in sieben Orte umgesiedelt. Die Gewalt der Spanier und ihrer Verbündeten gegen das Volk der Chamorro ist als brutaler Völkermord beschrieben worden.",
+    "es": "De 1670 a 1699, el pueblo chamorro de las Marianas resistió a la colonización española. Después de que Matå'pang matara al misionero San Vitores en 1672, los españoles quemaron aldeas, y la mayoría de los habitantes de unas 180 aldeas de Guam fueron trasladados a siete localidades. La violencia de los españoles y sus aliados contra el pueblo chamorro se ha descrito como un genocidio brutal."
    },
    "wikidata": "Q105973572",
    "sources": [
@@ -6920,29 +7052,34 @@
    "place": {
     "sv": "Sennar vid Blå Nilen (i dag Sudan)",
     "en": "Sennar on the Blue Nile (today Sudan)",
-    "de": "Sennar am Blauen Nil (heute Sudan)"
+    "de": "Sennar am Blauen Nil (heute Sudan)",
+    "es": "Sennar, junto al Nilo Azul (hoy Sudán)"
    },
    "title": {
     "sv": "Funjsultanatet grundas i Sennar",
     "en": "The Funj Sultanate is founded at Sennar",
-    "de": "Das Funj-Sultanat wird in Sennar gegründet"
+    "de": "Das Funj-Sultanat wird in Sennar gegründet",
+    "es": "Se funda el sultanato funj en Sennar"
    },
    "summary": {
     "sv": "År 1504 grundade sultanen Amara Dunqas Funjsultanatet, ett islamiskt rike i nuvarande Sudan, med huvudstaden Sennar vid Blå Nilen. Riket efterträdde de kristna nubiska rikena och var som störst i slutet av 1600-talet. Det bjöd in sufiska lärda, vilket spred islam i området. År 1821 gav den siste sultanen upp inför den turkisk-egyptiska erövringen.",
     "en": "In 1504 Sultan Amara Dunqas founded the Funj Sultanate, an Islamic kingdom in present-day Sudan, with its capital Sennar on the Blue Nile. The kingdom succeeded the Christian Nubian kingdoms and was at its largest at the end of the 17th century. It invited Sufi scholars, which spread Islam in the area. In 1821 the last sultan surrendered to the Turkish-Egyptian conquest.",
-    "de": "Im Jahr 1504 gründete Sultan Amara Dunqas das Funj-Sultanat, ein islamisches Reich im heutigen Sudan, mit der Hauptstadt Sennar am Blauen Nil. Das Reich folgte auf die christlichen nubischen Reiche und war Ende des 17. Jahrhunderts am größten. Es lud sufische Gelehrte ein, wodurch sich der Islam in der Gegend verbreitete. Im Jahr 1821 gab der letzte Sultan angesichts der türkisch-ägyptischen Eroberung auf."
+    "de": "Im Jahr 1504 gründete Sultan Amara Dunqas das Funj-Sultanat, ein islamisches Reich im heutigen Sudan, mit der Hauptstadt Sennar am Blauen Nil. Das Reich folgte auf die christlichen nubischen Reiche und war Ende des 17. Jahrhunderts am größten. Es lud sufische Gelehrte ein, wodurch sich der Islam in der Gegend verbreitete. Im Jahr 1821 gab der letzte Sultan angesichts der türkisch-ägyptischen Eroberung auf.",
+    "es": "En 1504, el sultán Amara Dunqas fundó el sultanato funj, un reino islámico en el actual Sudán, con capital en Sennar, junto al Nilo Azul. El reino sucedió a los reinos cristianos de Nubia y alcanzó su mayor extensión a finales del siglo XVII. Invitó a eruditos sufíes, lo que difundió el islam en la región. En 1821, el último sultán se rindió ante la conquista turco-egipcia."
    },
    "note": {
     "kind": "disagreement",
     "title": {
      "sv": "Källorna skiljer sig",
      "en": "The sources differ",
-     "de": "Die Quellen weichen voneinander ab"
+     "de": "Die Quellen weichen voneinander ab",
+     "es": "Las fuentes difieren"
     },
     "text": {
      "sv": "Wikipedia anger 1504 som året då sultanatet grundades. Wikidata anger 1505.",
      "en": "Wikipedia gives 1504 as the year the sultanate was founded. Wikidata gives 1505.",
-     "de": "Wikipedia nennt 1504 als das Jahr, in dem das Sultanat gegründet wurde. Wikidata nennt 1505."
+     "de": "Wikipedia nennt 1504 als das Jahr, in dem das Sultanat gegründet wurde. Wikidata nennt 1505.",
+     "es": "Wikipedia da 1504 como el año de fundación del sultanato. Wikidata indica 1505."
     }
    },
    "wikidata": "Q1475713",
@@ -6970,29 +7107,34 @@
    "place": {
     "sv": "Mbanza Kongo, kungadömet Kongo (i dag Angola)",
     "en": "Mbanza Kongo, Kingdom of Kongo (today Angola)",
-    "de": "Mbanza Kongo, Königreich Kongo (heute Angola)"
+    "de": "Mbanza Kongo, Königreich Kongo (heute Angola)",
+    "es": "Mbanza Kongo, Reino del Congo (hoy Angola)"
    },
    "title": {
     "sv": "Afonso I blir kung av Kongo",
     "en": "Afonso I becomes king of Kongo",
-    "de": "Afonso I. wird König von Kongo"
+    "de": "Afonso I. wird König von Kongo",
+    "es": "Afonso I se convierte en rey del Congo"
    },
    "summary": {
     "sv": "Mvemba a Nzinga, som tog namnet Afonso, blev kung av Kongo 1509 efter ett kort inbördeskrig mot sin bror. Han var katolik hela livet och arbetade för att göra riket kristet. Under hans tid växte utbytet med Portugal, både i handel och religion, men också den atlantiska slavhandeln. Han styrde från huvudstaden Mbanza Kongo till 1542 eller 1543.",
     "en": "Mvemba a Nzinga, who took the name Afonso, became king of Kongo in 1509 after a short civil war against his brother. He was a Catholic all his life and worked to make the kingdom Christian. During his time exchange with Portugal grew, both in trade and in religion, but so did the Atlantic slave trade. He ruled from the capital Mbanza Kongo until 1542 or 1543.",
-    "de": "Mvemba a Nzinga, der den Namen Afonso annahm, wurde 1509 nach einem kurzen Bürgerkrieg gegen seinen Bruder König von Kongo. Er war sein Leben lang Katholik und arbeitete daran, das Reich christlich zu machen. Zu seiner Zeit wuchs der Austausch mit Portugal, sowohl im Handel als auch in der Religion, aber auch der atlantische Sklavenhandel. Er regierte von der Hauptstadt Mbanza Kongo aus bis 1542 oder 1543."
+    "de": "Mvemba a Nzinga, der den Namen Afonso annahm, wurde 1509 nach einem kurzen Bürgerkrieg gegen seinen Bruder König von Kongo. Er war sein Leben lang Katholik und arbeitete daran, das Reich christlich zu machen. Zu seiner Zeit wuchs der Austausch mit Portugal, sowohl im Handel als auch in der Religion, aber auch der atlantische Sklavenhandel. Er regierte von der Hauptstadt Mbanza Kongo aus bis 1542 oder 1543.",
+    "es": "Mvemba a Nzinga, que adoptó el nombre de Afonso, se convirtió en rey del Congo en 1509 tras una breve guerra civil contra su hermano. Fue católico toda su vida y trabajó para hacer cristiano el reino. Durante su reinado creció el intercambio con Portugal, tanto comercial como religioso, pero también la trata atlántica de esclavos. Gobernó desde la capital, Mbanza Kongo, hasta 1542 o 1543."
    },
    "note": {
     "kind": "date",
     "title": {
      "sv": "Osäkert slutår",
      "en": "Uncertain final year",
-     "de": "Unsicheres Endjahr"
+     "de": "Unsicheres Endjahr",
+     "es": "Año final incierto"
     },
     "text": {
      "sv": "Wikipedia säger att Afonso dog 1542 eller 1543. Wikidata anger 1543.",
      "en": "Wikipedia says that Afonso died in 1542 or 1543. Wikidata gives 1543.",
-     "de": "Wikipedia sagt, dass Afonso 1542 oder 1543 starb. Wikidata nennt 1543."
+     "de": "Wikipedia sagt, dass Afonso 1542 oder 1543 starb. Wikidata nennt 1543.",
+     "es": "Wikipedia dice que Afonso murió en 1542 o 1543. Wikidata indica 1543."
     }
    },
    "image": {
@@ -7035,17 +7177,20 @@
    "place": {
     "sv": "Mombasaön (i dag Kenya)",
     "en": "Mombasa Island (today Kenya)",
-    "de": "Insel Mombasa (heute Kenia)"
+    "de": "Insel Mombasa (heute Kenia)",
+    "es": "Isla de Mombasa (hoy Kenia)"
    },
    "title": {
     "sv": "Portugiserna bygger Fort Jesus i Mombasa",
     "en": "The Portuguese build Fort Jesus in Mombasa",
-    "de": "Die Portugiesen bauen Fort Jesus in Mombasa"
+    "de": "Die Portugiesen bauen Fort Jesus in Mombasa",
+    "es": "Los portugueses construyen Fort Jesus en Mombasa"
    },
    "summary": {
     "sv": "Mellan 1593 och 1596 byggdes Fort Jesus på Mombasaön för att skydda den gamla hamnen. Fästningen ritades av den italienske arkitekten Giovanni Battista Cairati, men byggmaterial, murteknik och arbetskraft kom troligen från swahilifolket. Efter en belägring 1696–1698 tog araber från Oman fortet, vilket i stort sett gjorde slut på den portugisiska närvaron på kusten.",
     "en": "Between 1593 and 1596 Fort Jesus was built on Mombasa Island to protect the old harbour. The fortress was designed by the Italian architect Giovanni Battista Cairati, but building materials, masonry technique and labour probably came from the Swahili people. After a siege in 1696–1698, Arabs from Oman took the fort, which largely put an end to the Portuguese presence on the coast.",
-    "de": "Zwischen 1593 und 1596 wurde Fort Jesus auf der Insel Mombasa gebaut, um den alten Hafen zu schützen. Die Festung wurde vom italienischen Architekten Giovanni Battista Cairati entworfen, doch Baumaterial, Mauertechnik und Arbeitskräfte kamen wahrscheinlich vom Volk der Swahili. Nach einer Belagerung 1696–1698 nahmen Araber aus Oman das Fort ein, was die portugiesische Präsenz an der Küste im Großen und Ganzen beendete."
+    "de": "Zwischen 1593 und 1596 wurde Fort Jesus auf der Insel Mombasa gebaut, um den alten Hafen zu schützen. Die Festung wurde vom italienischen Architekten Giovanni Battista Cairati entworfen, doch Baumaterial, Mauertechnik und Arbeitskräfte kamen wahrscheinlich vom Volk der Swahili. Nach einer Belagerung 1696–1698 nahmen Araber aus Oman das Fort ein, was die portugiesische Präsenz an der Küste im Großen und Ganzen beendete.",
+    "es": "Entre 1593 y 1596 se construyó Fort Jesus en la isla de Mombasa para proteger el puerto antiguo. La fortaleza la diseñó el arquitecto italiano Giovanni Battista Cairati, pero los materiales, la técnica de mampostería y la mano de obra probablemente procedían del pueblo suajili. Tras un asedio en 1696–1698, árabes de Omán tomaron el fuerte, lo que en gran medida puso fin a la presencia portuguesa en la costa."
    },
    "image": {
     "file": "images/events/fort-jesus-byggs.webp",
@@ -7087,17 +7232,20 @@
    "place": {
     "sv": "Kabasa, Ndongos huvudstad (i dag Caculo Cabaça, Angola)",
     "en": "Kabasa, capital of Ndongo (today Caculo Cabaça, Angola)",
-    "de": "Kabasa, Hauptstadt von Ndongo (heute Caculo Cabaça, Angola)"
+    "de": "Kabasa, Hauptstadt von Ndongo (heute Caculo Cabaça, Angola)",
+    "es": "Kabasa, capital de Ndongo (hoy Caculo Cabaça, Angola)"
    },
    "title": {
     "sv": "Nzinga, drottning av Ndongo och Matamba",
     "en": "Nzinga, queen of Ndongo and Matamba",
-    "de": "Nzinga, Königin von Ndongo und Matamba"
+    "de": "Nzinga, Königin von Ndongo und Matamba",
+    "es": "Nzinga, reina de Ndongo y Matamba"
    },
    "summary": {
     "sv": "År 1624 tog Nzinga makten i Ndongo, ett mbundu-rike i nuvarande norra Angola, efter sin bror. Hon kämpade i decennier mot Portugal, som förklarade krig mot Ndongo 1626. Hon erövrade grannriket Matamba 1631–1635 och slöt förbund med nederländarna. Ett fredsavtal med Portugal undertecknades 1656, och hon styrde till sin död den 17 december 1663. I dag ses hon som en viktig historisk gestalt i Angola.",
     "en": "In 1624 Nzinga took power in Ndongo, a Mbundu kingdom in present-day northern Angola, after her brother. She fought for decades against Portugal, which declared war on Ndongo in 1626. She conquered the neighbouring kingdom of Matamba in 1631–1635 and allied herself with the Dutch. A peace treaty with Portugal was signed in 1656, and she ruled until her death on 17 December 1663. Today she is seen as an important historical figure in Angola.",
-    "de": "Im Jahr 1624 übernahm Nzinga nach ihrem Bruder die Macht in Ndongo, einem Mbundu-Reich im heutigen Nordangola. Sie kämpfte jahrzehntelang gegen Portugal, das Ndongo 1626 den Krieg erklärte. Sie eroberte 1631–1635 das Nachbarreich Matamba und verbündete sich mit den Niederländern. Ein Friedensvertrag mit Portugal wurde 1656 unterzeichnet, und sie regierte bis zu ihrem Tod am 17. Dezember 1663. Heute gilt sie als wichtige historische Gestalt in Angola."
+    "de": "Im Jahr 1624 übernahm Nzinga nach ihrem Bruder die Macht in Ndongo, einem Mbundu-Reich im heutigen Nordangola. Sie kämpfte jahrzehntelang gegen Portugal, das Ndongo 1626 den Krieg erklärte. Sie eroberte 1631–1635 das Nachbarreich Matamba und verbündete sich mit den Niederländern. Ein Friedensvertrag mit Portugal wurde 1656 unterzeichnet, und sie regierte bis zu ihrem Tod am 17. Dezember 1663. Heute gilt sie als wichtige historische Gestalt in Angola.",
+    "es": "En 1624, Nzinga tomó el poder en Ndongo, un reino mbundu en el norte de la actual Angola, tras su hermano. Luchó durante décadas contra Portugal, que declaró la guerra a Ndongo en 1626. Conquistó el reino vecino de Matamba en 1631–1635 y se alió con los neerlandeses. En 1656 se firmó un tratado de paz con Portugal, y gobernó hasta su muerte, el 17 de diciembre de 1663. Hoy se la considera una figura histórica importante en Angola."
    },
    "image": {
     "file": "images/events/nzinga-drottning-av-ndongo.webp",
@@ -7139,29 +7287,34 @@
    "place": {
     "sv": "Gondar norr om Tanasjön (i dag Etiopien)",
     "en": "Gondar north of Lake Tana (today Ethiopia)",
-    "de": "Gondar nördlich des Tanasees (heute Äthiopien)"
+    "de": "Gondar nördlich des Tanasees (heute Äthiopien)",
+    "es": "Gondar, al norte del lago Tana (hoy Etiopía)"
    },
    "title": {
     "sv": "Fasilides gör Gondar till Etiopiens huvudstad",
     "en": "Fasilides makes Gondar the capital of Ethiopia",
-    "de": "Fasilides macht Gondar zur Hauptstadt Äthiopiens"
+    "de": "Fasilides macht Gondar zur Hauptstadt Äthiopiens",
+    "es": "Fasilides convierte Gondar en la capital de Etiopía"
    },
    "summary": {
     "sv": "Kejsar Fasilides, som styrde Etiopien 1632–1667, valde 1636 Gondar som sitt kungliga läger och gjorde staden till rikets huvudstad. Där lät han bygga borgen som i dag kallas Fasil Ghebbi och är ett världsarv. Fasilides återinförde den etiopisk-ortodoxa kyrkan som statskyrka och förvisade jesuiterna. Tiden därefter kallas den gondarinska perioden.",
     "en": "Emperor Fasilides, who ruled Ethiopia in 1632–1667, chose Gondar in 1636 as his royal camp and made the town the capital of the kingdom. There he had the fortress built that today is called Fasil Ghebbi and is a World Heritage Site. Fasilides restored the Ethiopian Orthodox Church as the state church and banished the Jesuits. The period afterwards is called the Gondarine period.",
-    "de": "Kaiser Fasilides, der Äthiopien 1632–1667 regierte, wählte 1636 Gondar als sein königliches Lager und machte die Stadt zur Hauptstadt des Reiches. Dort ließ er die Burganlage bauen, die heute Fasil Ghebbi heißt und Weltkulturerbe ist. Fasilides führte die äthiopisch-orthodoxe Kirche als Staatskirche wieder ein und verwies die Jesuiten des Landes. Die Zeit danach heißt die gondarinische Periode."
+    "de": "Kaiser Fasilides, der Äthiopien 1632–1667 regierte, wählte 1636 Gondar als sein königliches Lager und machte die Stadt zur Hauptstadt des Reiches. Dort ließ er die Burganlage bauen, die heute Fasil Ghebbi heißt und Weltkulturerbe ist. Fasilides führte die äthiopisch-orthodoxe Kirche als Staatskirche wieder ein und verwies die Jesuiten des Landes. Die Zeit danach heißt die gondarinische Periode.",
+    "es": "El emperador Fasilides, que gobernó Etiopía en 1632–1667, eligió Gondar en 1636 como su campamento real e hizo de la ciudad la capital del reino. Allí mandó construir la fortaleza que hoy se llama Fasil Ghebbi y es Patrimonio de la Humanidad. Fasilides restableció la Iglesia ortodoxa etíope como iglesia del Estado y expulsó a los jesuitas. El periodo siguiente se llama periodo gondarino."
    },
    "note": {
     "kind": "disagreement",
     "title": {
      "sv": "Källorna skiljer sig",
      "en": "The sources differ",
-     "de": "Die Quellen weichen voneinander ab"
+     "de": "Die Quellen weichen voneinander ab",
+     "es": "Las fuentes difieren"
     },
     "text": {
      "sv": "Wikipedia säger att Fasilides grundade Gondar 1636. Wikidata anger 1635 som året då staden grundades.",
      "en": "Wikipedia says that Fasilides founded Gondar in 1636. Wikidata gives 1635 as the year the town was founded.",
-     "de": "Wikipedia sagt, dass Fasilides Gondar 1636 gründete. Wikidata nennt 1635 als das Jahr, in dem die Stadt gegründet wurde."
+     "de": "Wikipedia sagt, dass Fasilides Gondar 1636 gründete. Wikidata nennt 1635 als das Jahr, in dem die Stadt gegründet wurde.",
+     "es": "Wikipedia dice que Fasilides fundó Gondar en 1636. Wikidata da 1635 como el año de fundación de la ciudad."
     }
    },
    "image": {
@@ -7205,29 +7358,34 @@
    "place": {
     "sv": "Zimbabweplatån (i dag Zimbabwe)",
     "en": "The Zimbabwe Plateau (today Zimbabwe)",
-    "de": "Simbabwe-Plateau (heute Simbabwe)"
+    "de": "Simbabwe-Plateau (heute Simbabwe)",
+    "es": "La meseta de Zimbabue (hoy Zimbabue)"
    },
    "title": {
     "sv": "Rozviriket på Zimbabweplatån",
     "en": "The Rozvi Empire on the Zimbabwe Plateau",
-    "de": "Das Rozvi-Reich auf dem Simbabwe-Plateau"
+    "de": "Das Rozvi-Reich auf dem Simbabwe-Plateau",
+    "es": "El Imperio rozvi en la meseta de Zimbabue"
    },
    "summary": {
     "sv": "Rozviriket var en shonastat som grundades av Changamire Dombo. Han besegrade portugiserna och Mutapariket och erövrade Butua omkring 1683. På 1690-talet drev han ut de portugisiska handelsmännen från platån. Riket försvagades av torka och inbördeskrig och föll på 1830-talet under invasioner från ngunifolk under Mfecane. Det sista motståndet upphörde 1866.",
     "en": "The Rozvi Empire was a Shona state founded by Changamire Dombo. He defeated the Portuguese and the Mutapa Empire and conquered Butua around 1683. In the 1690s he drove the Portuguese traders out from the plateau. The empire was weakened by drought and civil war and fell in the 1830s under invasions by Nguni peoples during the Mfecane. The last resistance ended in 1866.",
-    "de": "Das Rozvi-Reich war ein Shona-Staat, der von Changamire Dombo gegründet wurde. Er besiegte die Portugiesen und das Mutapa-Reich und eroberte um 1683 Butua. In den 1690er Jahren vertrieb er die portugiesischen Händler vom Plateau. Das Reich wurde durch Dürre und Bürgerkrieg geschwächt und fiel in den 1830er Jahren unter Invasionen von Nguni-Völkern während der Mfecane. Der letzte Widerstand endete 1866."
+    "de": "Das Rozvi-Reich war ein Shona-Staat, der von Changamire Dombo gegründet wurde. Er besiegte die Portugiesen und das Mutapa-Reich und eroberte um 1683 Butua. In den 1690er Jahren vertrieb er die portugiesischen Händler vom Plateau. Das Reich wurde durch Dürre und Bürgerkrieg geschwächt und fiel in den 1830er Jahren unter Invasionen von Nguni-Völkern während der Mfecane. Der letzte Widerstand endete 1866.",
+    "es": "El Imperio rozvi fue un estado shona fundado por Changamire Dombo. Derrotó a los portugueses y al Imperio mutapa y conquistó Butua hacia 1683. En la década de 1690 expulsó de la meseta a los comerciantes portugueses. El imperio se debilitó por la sequía y las guerras civiles y cayó en la década de 1830 ante las invasiones de pueblos nguni durante el Mfecane. La última resistencia terminó en 1866."
    },
    "note": {
     "kind": "disagreement",
     "title": {
      "sv": "Källorna skiljer sig",
      "en": "The sources differ",
-     "de": "Die Quellen weichen voneinander ab"
+     "de": "Die Quellen weichen voneinander ab",
+     "es": "Las fuentes difieren"
     },
     "text": {
      "sv": "Wikipedia låter riket börja omkring 1683. Wikidata anger 1660. Källorna har få samtida uppgifter, eftersom portugiserna inte släpptes in i riket.",
      "en": "Wikipedia has the empire begin around 1683. Wikidata gives 1660. The sources have few contemporary accounts, because the Portuguese were not let into the kingdom.",
-     "de": "Wikipedia lässt das Reich um 1683 beginnen. Wikidata nennt 1660. Die Quellen enthalten nur wenige zeitgenössische Angaben, weil die Portugiesen nicht in das Reich gelassen wurden."
+     "de": "Wikipedia lässt das Reich um 1683 beginnen. Wikidata nennt 1660. Die Quellen enthalten nur wenige zeitgenössische Angaben, weil die Portugiesen nicht in das Reich gelassen wurden.",
+     "es": "Wikipedia hace comenzar el imperio hacia 1683. Wikidata indica 1660. Las fuentes tienen pocos datos contemporáneos, porque a los portugueses no se les permitía entrar en el reino."
     }
    },
    "image": {
@@ -7270,29 +7428,34 @@
    "place": {
     "sv": "Kumasi (i dag Ghana)",
     "en": "Kumasi (today Ghana)",
-    "de": "Kumasi (heute Ghana)"
+    "de": "Kumasi (heute Ghana)",
+    "es": "Kumasi (hoy Ghana)"
    },
    "title": {
     "sv": "Asanteriket växer fram",
     "en": "The Asante Empire emerges",
-    "de": "Das Aschantireich entsteht"
+    "de": "Das Aschantireich entsteht",
+    "es": "Surge el Imperio asante"
    },
    "summary": {
     "sv": "Asantekungen Osei Tutu och hans präst Okomfo Anokye förenade asantefolkets stater kring den gyllene pallen som gemensam symbol. År 1701 besegrade asantehären Denkyira och fick därmed tillgång till kusthandeln med européerna. Riket, med huvudstaden Kumasi, byggde sin rikedom på guld, jordbruk och slavhandel. Det bestod till 1902, då det blev en del av den brittiska kolonin Guldkusten.",
     "en": "The Asante king Osei Tutu and his priest Okomfo Anokye united the states of the Asante people around the Golden Stool as a common symbol. In 1701 the Asante army defeated Denkyira and thereby gained access to the coastal trade with the Europeans. The kingdom, with its capital Kumasi, built its wealth on gold, agriculture and the slave trade. It lasted until 1902, when it became part of the British colony of the Gold Coast.",
-    "de": "Der Asante-König Osei Tutu und sein Priester Okomfo Anokye vereinten die Staaten des Volkes der Asante um den Goldenen Stuhl als gemeinsames Symbol. Im Jahr 1701 besiegte das Asante-Heer Denkyira und erhielt dadurch Zugang zum Küstenhandel mit den Europäern. Das Reich mit der Hauptstadt Kumasi gründete seinen Reichtum auf Gold, Landwirtschaft und Sklavenhandel. Es bestand bis 1902, als es Teil der britischen Kolonie Goldküste wurde."
+    "de": "Der Asante-König Osei Tutu und sein Priester Okomfo Anokye vereinten die Staaten des Volkes der Asante um den Goldenen Stuhl als gemeinsames Symbol. Im Jahr 1701 besiegte das Asante-Heer Denkyira und erhielt dadurch Zugang zum Küstenhandel mit den Europäern. Das Reich mit der Hauptstadt Kumasi gründete seinen Reichtum auf Gold, Landwirtschaft und Sklavenhandel. Es bestand bis 1902, als es Teil der britischen Kolonie Goldküste wurde.",
+    "es": "El rey asante Osei Tutu y su sacerdote Okomfo Anokye unieron los estados del pueblo asante en torno al Taburete de Oro como símbolo común. En 1701, el ejército asante derrotó a Denkyira y obtuvo así acceso al comercio costero con los europeos. El reino, con capital en Kumasi, basó su riqueza en el oro, la agricultura y la trata de esclavos. Duró hasta 1902, cuando pasó a formar parte de la colonia británica de Costa de Oro."
    },
    "note": {
     "kind": "disagreement",
     "title": {
      "sv": "Källorna skiljer sig",
      "en": "The sources differ",
-     "de": "Die Quellen weichen voneinander ab"
+     "de": "Die Quellen weichen voneinander ab",
+     "es": "Las fuentes difieren"
     },
     "text": {
      "sv": "Wikipedia anger 1701 som året då riket uppstod. Wikidata anger 1670.",
      "en": "Wikipedia gives 1701 as the year the kingdom arose. Wikidata gives 1670.",
-     "de": "Wikipedia nennt 1701 als das Jahr, in dem das Reich entstand. Wikidata nennt 1670."
+     "de": "Wikipedia nennt 1701 als das Jahr, in dem das Reich entstand. Wikidata nennt 1670.",
+     "es": "Wikipedia da 1701 como el año en que surgió el reino. Wikidata indica 1670."
     }
    },
    "wikidata": "Q722071",
@@ -7322,17 +7485,20 @@
    "place": {
     "sv": "Ouidah (Whydah) vid kusten (i dag Benin)",
     "en": "Ouidah (Whydah) on the coast (today Benin)",
-    "de": "Ouidah (Whydah) an der Küste (heute Benin)"
+    "de": "Ouidah (Whydah) an der Küste (heute Benin)",
+    "es": "Uidá (Whydah), en la costa (hoy Benín)"
    },
    "title": {
     "sv": "Dahomey erövrar hamnstaden Ouidah",
     "en": "Dahomey conquers the port town of Ouidah",
-    "de": "Dahomey erobert die Hafenstadt Ouidah"
+    "de": "Dahomey erobert die Hafenstadt Ouidah",
+    "es": "Dahomey conquista la ciudad portuaria de Uidá"
    },
    "summary": {
     "sv": "Den 26 februari 1727 anföll kung Agaja av Dahomey hamnstaden Whydah, i dag Ouidah, och brände palatset. Enligt rapporter från striderna dödades omkring 5 000 människor och 10 000–11 000 togs till fånga. Erövringen gav Dahomey kontroll över viktiga handelsvägar för den atlantiska slavhandeln. Historiker är oense om Agajas skäl.",
     "en": "On 26 February 1727 King Agaja of Dahomey attacked the port town of Whydah, today Ouidah, and burned the palace. According to reports from the fighting, about 5,000 people were killed and 10,000–11,000 were taken prisoner. The conquest gave Dahomey control of important trade routes for the Atlantic slave trade. Historians disagree about Agaja’s reasons.",
-    "de": "Am 26. Februar 1727 griff König Agaja von Dahomey die Hafenstadt Whydah, heute Ouidah, an und brannte den Palast nieder. Nach Berichten von den Kämpfen wurden etwa 5.000 Menschen getötet und 10.000–11.000 gefangen genommen. Die Eroberung gab Dahomey die Kontrolle über wichtige Handelswege des atlantischen Sklavenhandels. Historiker sind sich über Agajas Gründe uneinig."
+    "de": "Am 26. Februar 1727 griff König Agaja von Dahomey die Hafenstadt Whydah, heute Ouidah, an und brannte den Palast nieder. Nach Berichten von den Kämpfen wurden etwa 5.000 Menschen getötet und 10.000–11.000 gefangen genommen. Die Eroberung gab Dahomey die Kontrolle über wichtige Handelswege des atlantischen Sklavenhandels. Historiker sind sich über Agajas Gründe uneinig.",
+    "es": "El 26 de febrero de 1727, el rey Agaja de Dahomey atacó la ciudad portuaria de Whydah, hoy Uidá, e incendió el palacio. Según informes de los combates, murieron unas 5000 personas y 10 000–11 000 fueron hechas prisioneras. La conquista dio a Dahomey el control de importantes rutas comerciales de la trata atlántica de esclavos. Los historiadores no se ponen de acuerdo sobre los motivos de Agaja."
    },
    "image": {
     "file": "images/events/dahomey-erovrar-ouidah.webp",
@@ -7373,17 +7539,20 @@
    "place": {
     "sv": "Ambohimanga på Madagaskars högland",
     "en": "Ambohimanga in the highlands of Madagascar",
-    "de": "Ambohimanga im Hochland von Madagaskar"
+    "de": "Ambohimanga im Hochland von Madagaskar",
+    "es": "Ambohimanga, en el altiplano de Madagascar"
    },
    "title": {
     "sv": "Andrianampoinimerina enar Imerina",
     "en": "Andrianampoinimerina unites Imerina",
-    "de": "Andrianampoinimerina vereint Imerina"
+    "de": "Andrianampoinimerina vereint Imerina",
+    "es": "Andrianampoinimerina unifica Imerina"
    },
    "summary": {
     "sv": "Från 1787 styrde Andrianampoinimerina kungadömet Imerina på Madagaskar från den befästa staden Ambohimanga, i dag ett världsarv. Han återförenade Imerina efter 77 år av inbördeskrig och utvidgade sedan riket över höglandet. Hans mål var att ena hela Madagaskar, och sonen Radama I kom långt mot det målet under de följande två decennierna.",
     "en": "From 1787 Andrianampoinimerina ruled the kingdom of Imerina on Madagascar from the fortified town of Ambohimanga, today a World Heritage Site. He reunited Imerina after 77 years of civil war and then expanded the kingdom across the highlands. His goal was to unite all of Madagascar, and his son Radama I came far towards that goal during the following two decades.",
-    "de": "Ab 1787 regierte Andrianampoinimerina das Königreich Imerina auf Madagaskar von der befestigten Stadt Ambohimanga aus, heute Weltkulturerbe. Er vereinte Imerina nach 77 Jahren Bürgerkrieg wieder und dehnte das Reich dann über das Hochland aus. Sein Ziel war, ganz Madagaskar zu vereinen, und sein Sohn Radama I. kam diesem Ziel in den folgenden zwei Jahrzehnten weit näher."
+    "de": "Ab 1787 regierte Andrianampoinimerina das Königreich Imerina auf Madagaskar von der befestigten Stadt Ambohimanga aus, heute Weltkulturerbe. Er vereinte Imerina nach 77 Jahren Bürgerkrieg wieder und dehnte das Reich dann über das Hochland aus. Sein Ziel war, ganz Madagaskar zu vereinen, und sein Sohn Radama I. kam diesem Ziel in den folgenden zwei Jahrzehnten weit näher.",
+    "es": "Desde 1787, Andrianampoinimerina gobernó el reino de Imerina, en Madagascar, desde la ciudad fortificada de Ambohimanga, hoy Patrimonio de la Humanidad. Reunificó Imerina tras 77 años de guerras civiles y después extendió el reino por el altiplano. Su objetivo era unificar todo Madagascar, y su hijo Radama I avanzó mucho hacia ese objetivo en las dos décadas siguientes."
    },
    "image": {
     "file": "images/events/andrianampoinimerina-enar-imerina.webp",
