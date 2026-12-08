@@ -450,6 +450,22 @@ async function run(browser, vp) {
     // Stora år visas med språkets tusentalsavgränsare (#1085), så mellanrum räknas inte
     await page.waitForFunction(v => document.getElementById('year-big').textContent.replace(/\s/g, '') === v, String(y < 1 ? 1 - y : y), { timeout: T.step });
   };
+  // Återställer sidan till det tillstånd Samtidigt-kontrollerna utgår från (#2959): inga öppna ytor och ett år där Samtidigt-kortet har kort att visa.
+  // Samtidighetsjakten och Samtidigt-kortet delar sida, och jakten (För lärare) startar alltid på 1500, där datan saknar fun facts, så #funfact
+  // är dolt tills året byts. Hjälpen gör som en besökare: stänger jakten, panelen, faktarutan, menyerna och dialogerna, och hoppar tillbaka
+  // till SAMTIDIGT_ÅR om året har lämnats. Kravet i kontrollen (att kortet syns) är oförändrat; hjälpen bara ställer det tillstånd kontrollen förutsätter.
+  const SAMTIDIGT_ÅR = 1325;
+  const återställSamtidigt = async () => {
+    const quick = { timeout: 3000 };
+    if (await page.isVisible('#hunt')) await page.click('#hunt-end', quick).catch(() => {});
+    if (await page.isVisible('#panel-close')) await page.click('#panel-close', quick).catch(() => {});
+    if (await page.isVisible('#detail [data-close]')) await page.click('#detail [data-close]', quick).catch(() => {});
+    for (let i = 0; i < 4 && await page.evaluate(ids => ids.some(id => { const el = document.getElementById(id); return el && !el.hidden && el.getClientRects().length; }),
+      ['hunt', 'teacher', 'help', 'sources-dialog', 'layer-menu', 'focus-menu', 'jump-pop', 'search-pop', 'detail', 'panel']); i++) await page.keyboard.press('Escape');
+    if (await page.evaluate(() => document.querySelector('.top-actions')?.classList.contains('more-open')) && await page.isVisible('#more-toggle')) await page.click('#more-toggle', quick).catch(() => {});
+    if (await year() !== String(SAMTIDIGT_ÅR)) await jumpTo(SAMTIDIGT_ÅR);
+    await page.waitForFunction(() => !location.hash.includes('u='), null, { timeout: T.step });
+  };
   // Väntar tills den platta kartan står still (två bilder i rad nästan lika) och sparar den som jämförelsebild.
   const settleFlat = async () => {
     await page.evaluate(installPixelHelpers);
@@ -1653,8 +1669,8 @@ async function run(browser, vp) {
       await hidden('#hunt');
       return 'Källor, Hjälp och För lärare (med Quiz och Samtidighetsjakten) når klicket med Samtidigt öppen';
     } finally {
-      if (await page.isVisible('#hunt')) await page.click('#hunt-end').catch(() => {});
-      if (await page.isVisible('#panel-close')) await page.click('#panel-close').catch(() => {});
+      // Jakten hoppar till 1500, där Samtidigt-kortet saknas: stäng ytorna och hoppa tillbaka till året Samtidigt-kontrollerna utgår från (#2959)
+      await återställSamtidigt().catch(() => {});
     }
   });
 
@@ -9615,6 +9631,7 @@ async function run(browser, vp) {
   // uppspelningsraden, i 400 × 800 och i den lägre 360 × 640.
   await check('Samtidigt-kortets knapprad syns ovanför tidslinjen i mobil (#706)', async () => {
     if (vp.width > 760) return 'bara i smal skärm';
+    await återställSamtidigt();
     await visible('#funfact');
     const measure = () => page.evaluate(() => {
       const box = id => document.getElementById(id).getBoundingClientRect();
@@ -9991,6 +10008,7 @@ async function run(browser, vp) {
   });
 
   await check('Samtidigt-kortet går till nästa händelse', async () => {
+    await återställSamtidigt();
     await visible('#funfact');
     if (await page.locator('#panel').isHidden()) await page.click('#btn-panel');
     await visible('#panel');
