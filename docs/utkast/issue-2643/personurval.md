@@ -235,6 +235,8 @@ Provurval kring tröskeln, 10 strax över och 10 strax under, för DasKrokodils 
 
 ## Gränsfall utanför de fem fälten (inte med i tabellen)
 
+> **Uppdatering 2026-12-09:** DasKrokodil har beslutat att **upptäcktsresande tas med** som sjätte fält ("upptäckt och resor"), alltså Columbus (262, klarar tröskeln), Marco Polo och övriga enligt den fullständiga poängkörningen i #3108. Populärmusik och film (Michael Jackson, Marilyn Monroe, Elvis Presley, Walt Disney) lämnas fortfarande. Se [beslutet](../../beslut/2026-12-09-personer-urval-godkant-161.md).
+
 Dessa är avlidna, har högt poäng men ligger enligt min bedömning utanför politik, vetenskap, konst, religion och idéer (främst populärkultur, näringsliv och upptäcktsresor). Poängen är beräknad på samma sätt.
 
 | Namn | Wikidata | Yrken (P106) | Poäng |
