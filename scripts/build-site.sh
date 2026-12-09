@@ -5,6 +5,7 @@
 #   index.html            ikoner, stilmall och js/main.js (src/href)
 #   js/                   ES-moduler som importeras från js/main.js
 #   css/style.css         stilmallen (inga url() till lokala filer)
+#   affisch-a.html, css/affisch-a.css, data/affisch-a.json  prototypen av affisch A, utskriftsvyn (#2582)
 #   img/                  sidans ikoner, markörernas symboler och rikesflaggor (img/icons/ och img/flags/,
 #                         namnen kommer ur data och hämtas med fetch)
 #   data/*.json           filerna (perioder.json för epokknapparna, #965, teman.json för temana i Fokus, #398, platser.json för platserna i Fokus, #579) (inklusive land-10m.json för det skarpa utsnittet och vatten.json för platsens karta, #2699) som js/model.js och js/ui/layers.js (vyer.json, #357) laddar med getJSON (events.json läses också av functions/api/feedback.js)
@@ -52,6 +53,10 @@ mkdir -p "$DIST"
 # Sidan, stilmallen och licenserna
 copy index.html
 copy css/style.css
+# Prototypen av affisch A, utskriftsvyn (#2582): egen sida, stilmall och urvalsfil; js/affisch-a.js följer med js/
+copy affisch-a.html
+copy css/affisch-a.css
+copy data/affisch-a.json
 copy LICENSE
 copy data/LICENSE
 copy robots.txt
