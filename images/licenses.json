@@ -78,6 +78,21 @@
       }
     },
     {
+      "eventId": "agricolas-abc-bok",
+      "eventTitle": "Agricolas ABC-bok, den första boken på finska",
+      "file": "images/events/agricolas-abc-bok.webp",
+      "kind": "historisk",
+      "credit": "Mikael Agricola / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-agricolas-abc-bok",
+        "title": "Abckiria – Mikael Agricola (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Abckiria.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-09"
+      }
+    },
+    {
       "eventId": "akahoya-utbrottet-i-kikai",
       "eventTitle": "Akahoyautbrottet drabbar södra Kyushu",
       "file": "images/events/akahoya-utbrottet-i-kikai.webp",
@@ -9690,6 +9705,21 @@
       }
     },
     {
+      "eventId": "slaget-vid-gingindlovu",
+      "eventTitle": "Slaget vid Gingindlovu",
+      "file": "images/events/slaget-vid-gingindlovu.webp",
+      "kind": "historisk",
+      "credit": "William James Palmer, efter William Heysham Overend / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-gingindlovu",
+        "title": "Inside the laager at Ginghilovo during the Zulu attack – The Illustrated London News (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Inside_the_laager_at_Ginghilovo_during_the_Zulu_attack.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-09"
+      }
+    },
+    {
       "eventId": "slaget-vid-granikos",
       "eventTitle": "Slaget vid Granikos",
       "file": "images/events/slaget-vid-granikos.webp",
@@ -11823,6 +11853,21 @@
       }
     },
     {
+      "eventId": "tryckforbudet-i-litauen",
+      "eventTitle": "Förbud mot litauiska med latinska bokstäver",
+      "file": "images/events/tryckforbudet-i-litauen.webp",
+      "kind": "historisk",
+      "credit": "Upphovsperson anges inte på filsidan / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-tryckforbudet-i-litauen",
+        "title": "Auksa altorius cirillics (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Auksa_altorius_cirillics.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-09"
+      }
+    },
+    {
       "eventId": "tsunamin-i-indiska-oceanen-2004",
       "eventTitle": "Tsunamin i Indiska oceanen",
       "file": "images/events/tsunamin-i-indiska-oceanen-2004.webp",
@@ -12339,6 +12384,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Treatyofwaitangi.jpg",
         "license": "Public domain",
         "checked": "2026-11-06"
+      }
+    },
+    {
+      "eventId": "walesiska-bibeln-1588",
+      "eventTitle": "Bibeln på walesiska",
+      "file": "images/events/walesiska-bibeln-1588.webp",
+      "kind": "historisk",
+      "credit": "William Morgan (1545–1604) / National Library of Wales / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-walesiska-bibeln-1588",
+        "title": "1588 First Welsh Bible – William Morgan (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:1588_First_Welsh_Bible.jpg",
+        "license": "CC0",
+        "checked": "2026-12-09"
       }
     },
     {

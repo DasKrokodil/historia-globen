@@ -1144,3 +1144,13 @@ python3 tools/hamta_lokalt.py --namn emukriget --lista emukriget.txt --push
 ```
 
 Skriv sedan till Claude Code: "Grenen `inkommande/emukriget` finns". Licensen på varje fil kontrolleras då på filsidan.
+
+## Hämtade hemifrån, äldre "ej hämtade" (2026-12-09)
+
+Sju filer ur de äldre listorna hämtades hemifrån (gren `inkommande/gamla-ej-hamtade`, beslutet 2026-12-09). Fyra fick bild (walesiska-bibeln-1588, agricolas-abc-bok, tryckforbudet-i-litauen, slaget-vid-gingindlovu). Tre lämnas utan bild:
+
+| Händelse | Skäl |
+|---|---|
+| `ambryms-kaldera` | Kandidaten är en molntäckt satellitbild av Ambrym från 2012 (NASA). Den visar inte kalderan och inte händelsen (kalderan bildades enligt datan omkring år 50). |
+| `pulemelei` | Kandidaten är ett turistfoto med en person i förgrunden och utsikt över havet; själva stenhögen syns inte. |
+| `nya-zeeland-blir-dominion` | Kandidaten är en reklamgrafik ("Archive of the Moment") med ett litet utkast till vapen; inte en samtida avbildning av händelsen. |
