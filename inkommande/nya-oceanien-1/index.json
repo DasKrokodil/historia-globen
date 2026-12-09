@@ -1,0 +1,303 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:New Zealand Becomes a Dominion (15149497056).jpg",
+   "id": "nya-zeeland-egen-kronkoloni",
+   "status": "ok",
+   "fil": "nya-zeeland-egen-kronkoloni__New_Zealand_Becomes_a_Dominion_(15149497056).jpg",
+   "bytes": 96754,
+   "sha256": "2bd5eaee82b77075dd4894484bc26d080d70e451ed7633afb9c0c84b8024f9ba",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/New_Zealand_Becomes_a_Dominion_%2815149497056%29.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:SydneyObservatory1 gobeirne.jpg",
+   "id": "sydneyobservatoriet-1858",
+   "status": "ok",
+   "fil": "sydneyobservatoriet-1858__SydneyObservatory1_gobeirne.jpg",
+   "bytes": 172747,
+   "sha256": "4dcf8eeaa94423f54bd3b736d017a82557a689847da82f5ba4761961ca03cc47",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/SydneyObservatory1_gobeirne.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:Sydney Observatory at night.JPG",
+   "id": "sydneyobservatoriet-1858",
+   "status": "ok",
+   "fil": "sydneyobservatoriet-1858__Sydney_Observatory_at_night.jpg",
+   "bytes": 127892,
+   "sha256": "d140adb15acd82233568582f43f17cf11e7957a102130942697fd0a5dc0200b0",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sydney_Observatory_at_night.JPG?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:Great Comet 1861 (128495343).jpg",
+   "id": "tebbutts-komet-1861",
+   "status": "ok",
+   "fil": "tebbutts-komet-1861__Great_Comet_1861_(128495343).jpg",
+   "bytes": 265356,
+   "sha256": "eccebd6aacd4ed8eaceeea6e98a11db0610159b32c01cb9c5710cd42cdcfae60",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Great_Comet_1861_%28128495343%29.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:Starr-141025-2553-aerial view-Kalaupapa Peninsula with Kalawao-north coast-Molokai (24880252769).jpg",
+   "id": "leprakolonin-pa-molokai-1866",
+   "status": "ok",
+   "fil": "leprakolonin-pa-molokai-1866__Starr-141025-2553-aerial_view-Kalaupapa_Peninsula_with_Kalawao-north_coast-Molokai_(24880252769).jpg",
+   "bytes": 139151,
+   "sha256": "3438706bb794208d66a11210a8c29b900c4ca11755feb1332407d05dc853b32b",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Starr-141025-2553-aerial_view-Kalaupapa_Peninsula_with_Kalawao-north_coast-Molokai_%2824880252769%29.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:Sea cliffs on the Kalawao side of the peninsula.jpg",
+   "id": "leprakolonin-pa-molokai-1866",
+   "status": "ok",
+   "fil": "leprakolonin-pa-molokai-1866__Sea_cliffs_on_the_Kalawao_side_of_the_peninsula.jpg",
+   "bytes": 161024,
+   "sha256": "877844707455395cb338b5517af92ac7f057cf73d112c704fb0df3a760154040",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sea_cliffs_on_the_Kalawao_side_of_the_peninsula.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:Australian Aboriginal cricket team in England 1868.jpg",
+   "id": "aboriginskt-cricketlag-i-england-1868",
+   "status": "ok",
+   "fil": "aboriginskt-cricketlag-i-england-1868__Australian_Aboriginal_cricket_team_in_England_1868.jpg",
+   "bytes": 183196,
+   "sha256": "26a02a0acb4c48584f98d1d2c72e82fb9b6ae9e541a042a42c5ac121632f4d5b",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Australian_Aboriginal_cricket_team_in_England_1868.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:Aboriginal cricket team at MCG in 1867.jpg",
+   "id": "aboriginskt-cricketlag-i-england-1868",
+   "status": "ok",
+   "fil": "aboriginskt-cricketlag-i-england-1868__Aboriginal_cricket_team_at_MCG_in_1867.jpg",
+   "bytes": 257185,
+   "sha256": "2b1a5ab78cd6bcc008625fbf9aa1c41fb5977266e62c7fe49654f7edc748367d",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Aboriginal_cricket_team_at_MCG_in_1867.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:An act to provide a Government for the territory of Hawaii (27543871774).jpg",
+   "id": "hawaiis-annektering-1898",
+   "status": "ok",
+   "fil": "hawaiis-annektering-1898__An_act_to_provide_a_Government_for_the_territory_of_Hawaii_(27543871774).jpg",
+   "bytes": 549307,
+   "sha256": "98dcc0a44b5ddaef79d1a20a88a25adc43340a1e560a7a57496838f98ae691bb",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/An_act_to_provide_a_Government_for_the_territory_of_Hawaii_%2827543871774%29.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:Cafeteria, President William McKinley High School, King Street, Ala Moana, Honolulu, HI.jpg",
+   "id": "hawaiis-annektering-1898",
+   "status": "ok",
+   "fil": "hawaiis-annektering-1898__Cafeteria,_President_William_McKinley_High_School,_King_Street,_Ala_Moana,_Honolulu,_HI.jpg",
+   "bytes": 668463,
+   "sha256": "461b1ab61b6c13aaa09eca296f861c5126d8d3f98420b9623187efcd453e41ac",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cafeteria%2C_President_William_McKinley_High_School%2C_King_Street%2C_Ala_Moana%2C_Honolulu%2C_HI.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:Skywriting of 'Sorry' above the Sydney Harbour Bridge.jpg",
+   "id": "bringing-them-home-1997",
+   "status": "ok",
+   "fil": "bringing-them-home-1997__Skywriting_of_Sorry_above_the_Sydney_Harbour_Bridge.jpg",
+   "bytes": 101393,
+   "sha256": "a27c58150289e1451e8cba1ed848921e0ae64d20d56a6bf6c6257ca995c98ed0",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Skywriting_of_%27Sorry%27_above_the_Sydney_Harbour_Bridge.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:REPORT OF THE MINISTER OF EDUCATION, ONTARIO, 1909 (1910) (14750630576).jpg",
+   "id": "bringing-them-home-1997",
+   "status": "ok",
+   "fil": "bringing-them-home-1997__REPORT_OF_THE_MINISTER_OF_EDUCATION,_ONTARIO,_1909_(1910)_(14750630576).jpg",
+   "bytes": 229587,
+   "sha256": "55bc54111ddbcfbd9a344bdd881cc4faebe6799865949fe0b371bf6f57f6efc0",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/REPORT_OF_THE_MINISTER_OF_EDUCATION%2C_ONTARIO%2C_1909_%281910%29_%2814750630576%29.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:WYD-2008.JPG",
+   "id": "varldsungdomsdagen-i-sydney-2008",
+   "status": "ok",
+   "fil": "varldsungdomsdagen-i-sydney-2008__WYD-2008.jpg",
+   "bytes": 322273,
+   "sha256": "30c8944375d432324b90aac3922554854a81c74ca03b53e4cb9321af20908123",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/WYD-2008.JPG?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:Locked out - Extinction Declaration left behind barred doors - Commonwealth offices in Melbourne - IMG 4448 (47441043301).jpg",
+   "id": "bramble-cay-melomys-dor-ut-2016",
+   "status": "ok",
+   "fil": "bramble-cay-melomys-dor-ut-2016__Locked_out_-_Extinction_Declaration_left_behind_barred_doors_-_Commonwealth_offices_in_Melbourne_-_IMG_4448_(47441043301.jpg",
+   "bytes": 260874,
+   "sha256": "efbe88ec3e34ea16bc2276fc090350b6f3c1c2176d34f80df1a9ba7fc241e751",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Locked_out_-_Extinction_Declaration_left_behind_barred_doors_-_Commonwealth_offices_in_Melbourne_-_IMG_4448_%2847441043301%29.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:Folklore and Science Meet at Tiwi.jpeg",
+   "id": "tiwioarna-bildas",
+   "status": "ok",
+   "fil": "tiwioarna-bildas__Folklore_and_Science_Meet_at_Tiwi.jpg",
+   "bytes": 259324,
+   "sha256": "0c9f0b0bf7d71fc822c0334fe0806d5cb838d335e576798a3d43f4b14f3ab558",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Folklore_and_Science_Meet_at_Tiwi.jpeg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:Paeroa-Ngapouri-Rotomahana Faults.jpg",
+   "id": "rotomakalderans-utbrott",
+   "status": "ok",
+   "fil": "rotomakalderans-utbrott__Paeroa-Ngapouri-Rotomahana_Faults.jpg",
+   "bytes": 287170,
+   "sha256": "80da886772a17bcc7c769d6f5253ca8cb3b20cb98e1767c495aecaedf68696a8",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paeroa-Ngapouri-Rotomahana_Faults.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:Bulletin of the Geological Society of America (1923) (14595149158).jpg",
+   "id": "stora-barriarrevet-borjar-vaxa",
+   "status": "ok",
+   "fil": "stora-barriarrevet-borjar-vaxa__Bulletin_of_the_Geological_Society_of_America_(1923)_(14595149158).jpg",
+   "bytes": 243462,
+   "sha256": "a3454dce456e00dca84a38fb2bed166764e6a4621599667598495b24ef5d758e",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bulletin_of_the_Geological_Society_of_America_%281923%29_%2814595149158%29.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:Shoreline at Crater Bay, Mayor Island PB154625.JPG",
+   "id": "tuhuas-utbrott",
+   "status": "ok",
+   "fil": "tuhuas-utbrott__Shoreline_at_Crater_Bay,_Mayor_Island_PB154625.jpg",
+   "bytes": 272412,
+   "sha256": "0ab47154cf11296c603b95976b81d0b3408df9a0ed7ef3c1fb6e0944bf44ed3e",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shoreline_at_Crater_Bay%2C_Mayor_Island_PB154625.JPG?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:View from Pulemelei Mound - Samoa.jpg",
+   "id": "pulemelei",
+   "status": "ok",
+   "fil": "pulemelei__View_from_Pulemelei_Mound_-_Samoa.jpg",
+   "bytes": 253753,
+   "sha256": "2e553acb59fde8b578763244e7c663f3fc571728b7c1e5ce527569bc2ae1bba1",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/View_from_Pulemelei_Mound_-_Samoa.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:Anaweka waka 00 (cropped).jpg",
+   "id": "anaweka-kanoten",
+   "status": "ok",
+   "fil": "anaweka-kanoten__Anaweka_waka_00_(cropped).jpg",
+   "bytes": 206957,
+   "sha256": "6aa280785f0a2fdb00b7d101426db02348890bd5f1e49c3c2282f6cb8794fd03",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Anaweka_waka_00_%28cropped%29.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:Rongorongo Staff 8-11.png",
+   "id": "rongorongo",
+   "status": "ok",
+   "fil": "rongorongo__Rongorongo_Staff_8-11.png",
+   "bytes": 439291,
+   "sha256": "4b5622e84710790e22d1421786e3bbf0710c73accb63f602e7a628956784d3db",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rongorongo_Staff_8-11.png?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:New Zealand in evolution, industrial, economic and political; (1909) (14594931157).jpg",
+   "id": "merkuriuspassagen-i-mercury-bay-1769",
+   "status": "ok",
+   "fil": "merkuriuspassagen-i-mercury-bay-1769__New_Zealand_in_evolution,_industrial,_economic_and_political_(1909)_(14594931157).jpg",
+   "bytes": 218722,
+   "sha256": "6863780eb48984f4fd15ed695d06957fe8cca0d55c1c7a28c1465e3f963c0d2a",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/New_Zealand_in_evolution%2C_industrial%2C_economic_and_political%3B_%281909%29_%2814594931157%29.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:The story of Captain Cook's three voyages round the world (1870) (14578077777).jpg",
+   "id": "merkuriuspassagen-i-mercury-bay-1769",
+   "status": "ok",
+   "fil": "merkuriuspassagen-i-mercury-bay-1769__The_story_of_Captain_Cook_s_three_voyages_round_the_world_(1870)_(14578077777).jpg",
+   "bytes": 197166,
+   "sha256": "8855861dc01ef31e4bea74deb0df950e5b8923e8006f75347359624abb3dd3a5",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The_story_of_Captain_Cook%27s_three_voyages_round_the_world_%281870%29_%2814578077777%29.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:Carte géographique de l'Asie Mineure rédigée à l'échelle de 1- 1 000 000, par A. de Bolotoff, général à l'Etat-Major de (IA dr carte-gographique-de-lasie-mineure-rdige-lchelle-de-1-1-000-000-p-15009002).jpg",
+   "id": "naturforskning-vid-endeavour-river-1770",
+   "status": "ok",
+   "fil": "naturforskning-vid-endeavour-river-1770__Carte_géographique_de_l_Asie_Mineure_rédigée_à_l_échelle_de_1-_1_000_000,_par_A._de_Bolotoff,_général_à_l_Etat-Major_de_.jpg",
+   "bytes": 251524,
+   "sha256": "4f6aabfb6878ca607c21919238da1a8ed87da4dd1e3e7cac3a4c69a66160b61d",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Carte_g%C3%A9ographique_de_l%27Asie_Mineure_r%C3%A9dig%C3%A9e_%C3%A0_l%27%C3%A9chelle_de_1-_1_000_000%2C_par_A._de_Bolotoff%2C_g%C3%A9n%C3%A9ral_%C3%A0_l%27Etat-Major_de_%28IA_dr_carte-gographique-de-lasie-mineure-rdige-lchelle-de-1-1-000-000-p-15009002%29.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:(Covers to) Carte géographique de l'Asie Mineure rédigée à l'échelle de 1- 1 000 000, par A. de Bolotoff (IA dr covers-to-carte-gographique-de-lasie-mineure-rdige-lchelle-de-1-15009001).jpg",
+   "id": "naturforskning-vid-endeavour-river-1770",
+   "status": "ok",
+   "fil": "naturforskning-vid-endeavour-river-1770__(Covers_to)_Carte_géographique_de_l_Asie_Mineure_rédigée_à_l_échelle_de_1-_1_000_000,_par_A._de_Bolotoff_(IA_dr_covers-t.jpg",
+   "bytes": 279452,
+   "sha256": "33f9d97fe2177e659bba8a8b4924e0d2d4c1aac9bc25f60970a36ef95636bc60",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%28Covers_to%29_Carte_g%C3%A9ographique_de_l%27Asie_Mineure_r%C3%A9dig%C3%A9e_%C3%A0_l%27%C3%A9chelle_de_1-_1_000_000%2C_par_A._de_Bolotoff_%28IA_dr_covers-to-carte-gographique-de-lasie-mineure-rdige-lchelle-de-1-15009001%29.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:'View in Pickersgill Harbour, Dusky Bay, New Zealand' RMG L8610.jpg",
+   "id": "observatoriet-i-dusky-sound-1773",
+   "status": "ok",
+   "fil": "observatoriet-i-dusky-sound-1773__View_in_Pickersgill_Harbour,_Dusky_Bay,_New_Zealand_RMG_L8610.jpg",
+   "bytes": 288639,
+   "sha256": "818ee219ef3ae6492938898e291853b4be94a5441310c81bb0b0e43a4d849c2f",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%27View_in_Pickersgill_Harbour%2C_Dusky_Bay%2C_New_Zealand%27_RMG_L8610.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:'View in Pickersgill Harbour, Dusky Bay, New Zealand' RMG F3422.tiff",
+   "id": "observatoriet-i-dusky-sound-1773",
+   "status": "ok",
+   "fil": "observatoriet-i-dusky-sound-1773__View_in_Pickersgill_Harbour,_Dusky_Bay,_New_Zealand_RMG_F3422.jpg",
+   "bytes": 309215,
+   "sha256": "12ddc9d9bb2600669ca4495abaa4783cd48b624093582b59bca1bcbbbd984748",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%27View_in_Pickersgill_Harbour%2C_Dusky_Bay%2C_New_Zealand%27_RMG_F3422.tiff?width=960",
+   "datum": "2026-12-09"
+  }
+ ],
+ "stoppad": null
+}
