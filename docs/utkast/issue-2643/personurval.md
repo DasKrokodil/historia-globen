@@ -1,6 +1,6 @@
 # Personer: förslag på urval om 100 personer (#2643, del av #161)
 
-**Status:** FÖRSLAG för DasKrokodils godkännande. Inget är skrivet in i `data/` och ingenting i `data/handelser/` eller `data/events.json` har rörts. Filen läses inte av appen. Gjord av Claude Code (2026-12-09), underlag: kandidatlistan `data/utkast/teman/personer.json` ([#2584](https://github.com/DasKrokodil/historia-globen/issues/2584)) och urvalsreglerna i [docs/beslut/2026-12-01-personer-urvalsregler-161.md](../../beslut/2026-12-01-personer-urvalsregler-161.md) ([#2642](https://github.com/DasKrokodil/historia-globen/issues/2642)).
+**Status:** GODKÄNT 2026-12-09 enligt rekommendationerna i frågeavsnittet (beslut: [2026-12-09-personer-urval-godkant-161](../../beslut/2026-12-09-personer-urval-godkant-161.md)). Ursprungligen FÖRSLAG för DasKrokodils godkännande. Inget är skrivet in i `data/` och ingenting i `data/handelser/` eller `data/events.json` har rörts. Filen läses inte av appen. Gjord av Claude Code (2026-12-09), underlag: kandidatlistan `data/utkast/teman/personer.json` ([#2584](https://github.com/DasKrokodil/historia-globen/issues/2584)) och urvalsreglerna i [docs/beslut/2026-12-01-personer-urvalsregler-161.md](../../beslut/2026-12-01-personer-urvalsregler-161.md) ([#2642](https://github.com/DasKrokodil/historia-globen/issues/2642)).
 
 ## Kortfattat
 
