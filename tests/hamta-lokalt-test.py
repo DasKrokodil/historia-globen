@@ -174,6 +174,36 @@ def main():
         check([(p['ref'], p['id'], p['passa']) for p in bb] == [('File:A.jpg', 'saknas', False), ('File:B.jpg', 'saknas-ocksa', True)],
               f'bildbacklogg: {bb}')
 
+    # --- bildkandidater: bara händelser utan bild, trolig före flagga, aldrig avvisad, bred före smal, en fil en gång, region och hopp över
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'data' / 'utkast' / 'bildkandidater').mkdir(parents=True)
+        (rot / 'images' / 'events').mkdir(parents=True)
+        (rot / 'images' / 'events' / 'har-bild.webp').write_bytes(b'x')
+
+        def kand(fil, status, smal=False):
+            return {'fil': fil, 'licensstatus': status, 'smal': smal}
+        (rot / 'data' / 'utkast' / 'bildkandidater' / 'a.json').write_text(json.dumps({'handelser': [
+            {'id': 'har-bild', 'varldsdel': 'Afrika', 'kandidater': [kand('File:X.jpg', 'trolig')]},
+            {'id': 'h1', 'varldsdel': 'Afrika', 'kandidater': [kand('File:Avvisad.jpg', 'avvisad'), kand('File:Flagga.jpg', 'flagga'),
+                                                               kand('File:Smal.jpg', 'trolig', True), kand('File:Bred.jpg', 'trolig'), kand('File:Tredje.jpg', 'trolig')]},
+            {'id': 'h2', 'varldsdel': 'Asien', 'kandidater': [kand('File:Bred.jpg', 'trolig'), kand('File:Asien.jpg', 'trolig')]},
+            {'id': 'h3', 'varldsdel': 'Asien', 'kandidater': [kand('File:Bara avvisad.jpg', 'avvisad')]}]}), encoding='utf-8')
+        alla = hl.bildkandidater(rot)
+        check([(p['ref'], p['id']) for p in alla] == [('File:Bred.jpg', 'h1'), ('File:Tredje.jpg', 'h1'), ('File:Asien.jpg', 'h2')],
+              f'bildkandidater: {[(p["ref"], p["id"]) for p in alla]}')
+        check([p['ref'] for p in hl.bildkandidater(rot, region='asien')] == ['File:Bred.jpg', 'File:Asien.jpg'], 'region utan hänsyn till versaler')
+        check([p['ref'] for p in hl.bildkandidater(rot, per_handelse=1)] == ['File:Bred.jpg', 'File:Asien.jpg'], '--per-handelse 1')
+        check([p['ref'] for p in hl.bildkandidater(rot, hoppa_over={'File:Bred.jpg'})] == ['File:Tredje.jpg', 'File:Smal.jpg', 'File:Asien.jpg'],
+              'redan hämtade filer hoppas över och nästa kandidat tar platsen')
+        # redan_hamtade läser index.json i syskonmappar
+        (rot / 'inkommande' / 'a').mkdir(parents=True)
+        (rot / 'inkommande' / 'a' / 'f.jpg').write_bytes(JPEG)
+        (rot / 'inkommande' / 'a' / 'index.json').write_text(json.dumps({'filer': [
+            {'ref': 'File:Bred.jpg', 'status': 'ok', 'fil': 'f.jpg'}, {'ref': 'File:Borta.jpg', 'status': 'ok', 'fil': 'saknas.jpg'},
+            {'ref': 'File:Ej.jpg', 'status': 'ej hämtad'}]}), encoding='utf-8')
+        check(hl.redan_hamtade(rot / 'inkommande') == {'File:Bred.jpg'}, 'redan_hamtade tar bara ok-filer som finns på disk')
+
     # --- git: egen gren, bara mappen, tillbaka till ursprunglig gren, aldrig main
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)

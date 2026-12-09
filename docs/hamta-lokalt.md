@@ -36,6 +36,30 @@ git switch main && git pull
 python3 tools/hamta_lokalt.py --namn bilder --bildbacklogg
 ```
 
+**Kandidatbilder till händelser som saknar bild** (334 händelser har förslag i `data/utkast/bildkandidater/`, de två främsta per händelse, cirka 440 filer; ingen bild godkänns av nedladdningen, agenten ser bilderna och bedömer licens och motiv). En världsdel i taget:
+
+```bash
+python3 tools/hamta_lokalt.py --namn kandidater-oceanien --bildkandidater --region Oceanien --push
+```
+
+```bash
+python3 tools/hamta_lokalt.py --namn kandidater-afrika --bildkandidater --region Afrika --push
+```
+
+```bash
+python3 tools/hamta_lokalt.py --namn kandidater-amerika --bildkandidater --region Amerika --push
+```
+
+```bash
+python3 tools/hamta_lokalt.py --namn kandidater-europa --bildkandidater --region Europa --push
+```
+
+```bash
+python3 tools/hamta_lokalt.py --namn kandidater-asien --bildkandidater --region Asien --push
+```
+
+Filer som redan hämtats till en annan mapp under `inkommande/` hoppas över, så du kan köra dem i valfri ordning och om samma kommando om det stoppar.
+
 **En färdig lista** (till exempel en agents lista över vapen eller flaggor, en rad per fil: `File:Namn.svg`, ev. tabb och id). SVG-filer ska alltid hämtas som original:
 
 ```bash
