@@ -1,0 +1,87 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Ambrym ali 2012348 lrg.jpg",
+   "id": "ambryms-kaldera",
+   "status": "ok",
+   "fil": "ambryms-kaldera__Ambrym_ali_2012348_lrg.jpg",
+   "bytes": 124909,
+   "sha256": "9c4407d2b43061a0013df548924db530a1d5fdd749930f44e456ce57eb33b20f",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ambrym_ali_2012348_lrg.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:1588 First Welsh Bible.jpg",
+   "id": "walesiska-bibeln-1588",
+   "status": "ok",
+   "fil": "walesiska-bibeln-1588__1588_First_Welsh_Bible.jpg",
+   "bytes": 298859,
+   "sha256": "27851c45de73a0b778d0b1c354b2e78a04e49fe48682d056628d6fd2e2be166f",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/1588_First_Welsh_Bible.jpg?width=960",
+   "datum": "2026-12-09",
+   "passa": true
+  },
+  {
+   "ref": "File:Auksa altorius cirillics.jpg",
+   "id": "tryckforbudet-i-litauen",
+   "status": "ok",
+   "fil": "tryckforbudet-i-litauen__Auksa_altorius_cirillics.jpg",
+   "bytes": 56585,
+   "sha256": "0af04c06748d2b1126fa216518139a96afb5cb80a22a12af1c80f2efeb8e1b57",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Auksa_altorius_cirillics.jpg?width=960",
+   "datum": "2026-12-09",
+   "passa": true
+  },
+  {
+   "ref": "File:Abckiria.jpg",
+   "id": "agricolas-abc-bok",
+   "status": "ok",
+   "fil": "agricolas-abc-bok__Abckiria.jpg",
+   "bytes": 198281,
+   "sha256": "35c0dae942b1fdb82f0072bd1b30fa99062aafb8a098a36c24b23d755956f469",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Abckiria.jpg?width=960",
+   "datum": "2026-12-09",
+   "passa": true
+  },
+  {
+   "ref": "File:Inside the laager at Ginghilovo during the Zulu attack.jpg",
+   "id": "slaget-vid-gingindlovu",
+   "status": "ok",
+   "fil": "slaget-vid-gingindlovu__Inside_the_laager_at_Ginghilovo_during_the_Zulu_attack.jpg",
+   "bytes": 87851,
+   "sha256": "6fc70b6f0a0dacf19d41cea2d762c3a9fb6f773610897bf2d679f9601137d734",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Inside_the_laager_at_Ginghilovo_during_the_Zulu_attack.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:View from Pulemelei Mound - Samoa.jpg",
+   "id": "pulemelei",
+   "status": "ok",
+   "fil": "pulemelei__View_from_Pulemelei_Mound_-_Samoa.jpg",
+   "bytes": 253753,
+   "sha256": "2e553acb59fde8b578763244e7c663f3fc571728b7c1e5ce527569bc2ae1bba1",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/View_from_Pulemelei_Mound_-_Samoa.jpg?width=960",
+   "datum": "2026-12-09"
+  },
+  {
+   "ref": "File:New Zealand Becomes a Dominion (15149497056).jpg",
+   "id": "nya-zeeland-blir-dominion",
+   "status": "ok",
+   "fil": "nya-zeeland-blir-dominion__New_Zealand_Becomes_a_Dominion_(15149497056).jpg",
+   "bytes": 96754,
+   "sha256": "2bd5eaee82b77075dd4894484bc26d080d70e451ed7633afb9c0c84b8024f9ba",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/New_Zealand_Becomes_a_Dominion_%2815149497056%29.jpg?width=960",
+   "datum": "2026-12-09",
+   "passa": true
+  }
+ ],
+ "stoppad": null
+}
