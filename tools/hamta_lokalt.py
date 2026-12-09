@@ -401,8 +401,22 @@ def git(args, cwd, check=True):
     return r.stdout.strip()
 
 
+def kontrollera_git_identitet(mapp):
+    """Kastar RuntimeError med exakta kommandon om git inte vet vem du är (annars faller commit först efter nedladdningen)."""
+    try:
+        rot = Path(git(['rev-parse', '--show-toplevel'], Path(mapp).resolve() if Path(mapp).exists() else Path.cwd()))
+    except (RuntimeError, OSError) as e:
+        raise RuntimeError('du står inte i en git-kopia av repot: kör verktyget från historia-globen-mappen') from e
+    if not git(['config', 'user.email'], rot, check=False) or not git(['config', 'user.name'], rot, check=False):
+        raise RuntimeError('git vet inte vem du är (namn och e-post saknas). Kör detta en gång i projektmappen, med ditt eget namn och din e-post, '
+                           'och kör sedan samma kommando igen:\n'
+                           '  git config user.name "Ditt Namn"\n'
+                           '  git config user.email "din.epost@example.com"')
+
+
 def push(mapp, namn, logg=print):
-    """Egen gren inkommande/<namn>, bara den här mappen committas, grenen pushas, och du hamnar på din gren igen."""
+    """Egen gren inkommande/<namn>, bara den här mappen committas, grenen pushas, och du hamnar på din gren igen.
+    Misslyckas commit eller push städas grenen och indexet bort, så att ett nytt försök börjar rent."""
     mapp = Path(mapp).resolve()
     try:
         rot = Path(git(['rev-parse', '--show-toplevel'], mapp))
@@ -410,6 +424,7 @@ def push(mapp, namn, logg=print):
         raise RuntimeError('mappen ligger inte i en git-kopia av repot: kör verktyget från historia-globen-mappen') from e
     if rot not in mapp.parents and rot != mapp:
         raise RuntimeError('mappen ligger utanför repot')
+    kontrollera_git_identitet(mapp)
     ursprung = git(['rev-parse', '--abbrev-ref', 'HEAD'], rot)
     gren = f'inkommande/{sakert_filnamn(namn)}'
     finns = git(['branch', '--list', gren], rot) or git(['ls-remote', '--heads', 'origin', gren], rot, check=False)
@@ -419,13 +434,19 @@ def push(mapp, namn, logg=print):
         raise RuntimeError('vägrar använda main eller production')
     rel = str(mapp.relative_to(rot))
     git(['switch', '-c', gren], rot)
+    klart = False
     try:
         git(['add', '--', rel], rot)
         git(['commit', '-m', f'Inkommande filer: {namn} (hämtade lokalt med tools/hamta_lokalt.py)', '--', rel], rot)
         git(['push', '-u', 'origin', gren], rot)
+        klart = True
     finally:
         if ursprung and ursprung != 'HEAD':
             git(['switch', ursprung], rot, check=False)
+            if not klart:
+                git(['reset', '-q', '--', rel], rot, check=False)
+                if git(['rev-list', '--count', f'{ursprung}..{gren}'], rot, check=False) in ('', '0'):
+                    git(['branch', '-D', gren], rot, check=False)  # inget committades: ta bort den tomma grenen
     logg(f'Uppladdat på grenen {gren}. Skriv till Claude Code att grenen {gren} finns, så läggs filerna in.')
     return gren
 
@@ -470,6 +491,12 @@ def main(argv=None):
             unika.append(p)
     mapp = Path(a.ut) / a.namn
     print(f'Hämtar {len(unika)} filer till {mapp} (Ctrl+C avbryter; kör om samma kommando för att fortsätta).')
+    if a.push:
+        try:
+            kontrollera_git_identitet(Path.cwd())  # före nedladdningen, så att ingen väntar i onödan
+        except RuntimeError as e:
+            print(f'\nKan inte använda --push än: {e}')
+            return 2
     hamtare = Hamtare(max_vanta=a.max_vanta, max_mb=a.max_mb)
     try:
         index = kor(unika, mapp, hamtare, original=a.original, bredd=0 if a.original else a.bredd, paus=a.paus)
