@@ -1290,6 +1290,21 @@
       }
     },
     {
+      "eventId": "black-friday-skogsbranderna-1939",
+      "eventTitle": "Skogsbränderna på ”Black Friday” i Australien",
+      "file": "images/events/black-friday-skogsbranderna-1939.webp",
+      "kind": "historisk",
+      "credit": "Okänd upphovsperson, State Library of Victoria (enligt filsidan) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-black-friday-skogsbranderna-1939",
+        "title": "Black Friday 1939 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Black_Friday_1939.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-09"
+      }
+    },
+    {
       "eventId": "black-saturday-branderna-2009",
       "eventTitle": "Black Saturday-bränderna i Victoria",
       "file": "images/events/black-saturday-branderna-2009.webp",
@@ -5292,6 +5307,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Kilwa_Kisiwani,_11th_-_18th_cents_(5)_(28963308352).jpg",
         "license": "CC BY 2.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "kingitanga-forsta-maorikungen",
+      "eventTitle": "Kīngitanga: den förste maorikungen kröns",
+      "file": "images/events/kingitanga-forsta-maorikungen.webp",
+      "kind": "historisk",
+      "credit": "John Houston / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-kingitanga-forsta-maorikungen",
+        "title": "Te Paki o Matariki door Turanga-waewae Marae – John Houston (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Te_Paki_o_Matariki_door_Turanga-waewae_Marae.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-09"
       }
     },
     {
