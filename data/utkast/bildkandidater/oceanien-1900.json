@@ -3,10 +3,10 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 38,
-    "kandidater": 52,
-    "troliga": 51,
-    "flaggade": 1,
+    "handelser": 49,
+    "kandidater": 57,
+    "troliga": 52,
+    "flaggade": 5,
     "avvisade": 0,
     "smala": 8,
     "ej_hamtade": 0
@@ -49,6 +49,32 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "white-australia-politiken",
+      "titel": "White Australia-politiken: lag 1901, avveckling till 1973",
+      "plats": "Hela Australien (invandringslagstiftning)",
+      "start": 1901,
+      "varldsdel": "Oceanien",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The White Australia policy: law in 1901, dismantled by 1973"
+    },
+    {
+      "id": "kvinnor-far-rostratt-1902",
+      "titel": "Australiska kvinnor får rösträtt, men inte aboriginerna",
+      "plats": "Hela Australien (federal lag)",
+      "start": 1902,
+      "varldsdel": "Oceanien",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "two-sources",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Australian women win the vote, but Aboriginal people are excluded"
     },
     {
       "id": "nya-zeeland-blir-dominion",
@@ -223,6 +249,19 @@
       "anmarkningar": [
         "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
       ]
+    },
+    {
+      "id": "flying-doctor-startar-1928",
+      "titel": "Flygande läkare börjar flyga i outbacken",
+      "plats": "Cloncurry, Queensland",
+      "start": 1928,
+      "varldsdel": "Oceanien",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Flying Doctor service takes to the air in the outback Cloncurry"
     },
     {
       "id": "caledon-bay-krisen",
@@ -709,6 +748,19 @@
       ]
     },
     {
+      "id": "snowy-mountains-scheme-bors",
+      "titel": "Snowy Mountains Scheme sätter igång",
+      "plats": "Adaminaby, New South Wales (arbetena i Snowy Mountains)",
+      "start": 1949,
+      "varldsdel": "Oceanien",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Snowy Mountains Scheme gets under way Adaminaby"
+    },
+    {
       "id": "mount-lamingtons-utbrott",
       "titel": "Mount Lamingtons utbrott",
       "plats": "Mount Lamington, Oroprovinsen (Papua Nya Guinea)",
@@ -1170,6 +1222,19 @@
       ]
     },
     {
+      "id": "folkomrostningen-1967",
+      "titel": "Folkomröstningen 1967 om aboriginerna i grundlagen",
+      "plats": "Hela Australien (folkomröstning i alla delstater)",
+      "start": 1967,
+      "varldsdel": "Oceanien",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "two-sources",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The 1967 referendum on Aboriginal people in the Constitution"
+    },
+    {
       "id": "fiji-blir-sjalvstandigt",
       "titel": "Fiji blir självständigt",
       "plats": "Suva (Fiji)",
@@ -1210,6 +1275,32 @@
       ]
     },
     {
+      "id": "aboriginernas-flagga-1971",
+      "titel": "Aboriginernas flagga hissas första gången",
+      "plats": "Victoria Square/Tarntanyangga i Adelaide, South Australia",
+      "start": 1971,
+      "varldsdel": "Oceanien",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Aboriginal flag is flown for the first time"
+    },
+    {
+      "id": "papunya-tula-malarrorelsen",
+      "titel": "Papunya Tula: aboriginsk acrylmålning tar form",
+      "plats": "Papunya, Northern Territory",
+      "start": 1971,
+      "varldsdel": "Oceanien",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "two-sources",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Papunya Tula: Aboriginal acrylic painting takes shape Papunya"
+    },
+    {
       "id": "prospero-black-arrow",
       "titel": "Prospero, Storbritanniens satellit med egen raket",
       "plats": "Woomera, South Australia, Australien",
@@ -1244,6 +1335,19 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "aboriginernas-taltambassad",
+      "titel": "Aboriginernas tältambassad startar i Canberra",
+      "plats": "Gräsmattan framför Old Parliament House, Canberra",
+      "start": 1972,
+      "varldsdel": "Oceanien",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "two-sources",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Aboriginal Tent Embassy begins in Canberra"
     },
     {
       "id": "sydneyoperan-invigs",
@@ -1611,6 +1715,19 @@
       ]
     },
     {
+      "id": "uluru-aterlamnas-1985",
+      "titel": "Uluru lämnas tillbaka till Anangu",
+      "plats": "Uluru–Kata Tjuta, Northern Territory",
+      "start": 1985,
+      "varldsdel": "Oceanien",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Uluru is handed back to the Anangu Uluru–Kata Tjuta"
+    },
+    {
       "id": "constitution-act-1986",
       "titel": "Nya Zeeland får en egen konstitutionslag",
       "plats": "Wellington, Nya Zeeland",
@@ -1826,6 +1943,156 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "The Crown apologises to Waikato-Tainui Waikato"
+    },
+    {
+      "id": "wik-domen-1996",
+      "titel": "Wik-domen: native title kan finnas kvar på betesmark",
+      "plats": "High Court of Australia, Canberra (målet gällde Cape York, Queensland)",
+      "start": 1996,
+      "varldsdel": "Oceanien",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Wik decision: native title can coexist with pastoral leases"
+    },
+    {
+      "id": "bringing-them-home-1997",
+      "titel": "Rapporten Bringing Them Home läggs fram",
+      "plats": "Parlamentet i Canberra (rapport om hela Australien)",
+      "start": 1997,
+      "varldsdel": "Oceanien",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "two-sources",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:REPORT OF THE MINISTER OF EDUCATION, ONTARIO, 1909 (1910) (14750630576).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:REPORT_OF_THE_MINISTER_OF_EDUCATION,_ONTARIO,_1909_(1910)_(14750630576).jpg",
+          "kalla": "commons-sok",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Ontario. Dept. of Education; Ontario. Ministry of Education; ONTARIO. DEPT. OF PUBLIC INSTRUCTION",
+          "datum": "1910",
+          "datum_original": "1910",
+          "datum_fil": "2015-09-26 18:43:26",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14750630576/ Source book page: https://archive.org/stream/reportofminister1909onta/reportofminister1909onta#page/n181/mode/1up",
+          "beskrivning": "Identifier : reportofminister1909onta ( find matches ) Title : REPORT OF THE MINISTER OF EDUCATION, ONTARIO, 1909 Year : 1910 ( 1910s ) Authors : Ontario. Dept. of Education Ontario. Ministry of Education ONTARIO. DEPT. OF PUBLIC INSTRUCTION Subjects : Publisher : Contributing Library : Robarts - University of Toronto Digitizing Sponsor : University of Guelph, University of Windsor, York University and University of Toronto Libraries View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: It seemedto form a connecting link between home and school. I found the girls neat andclean and always anxious to do things right, though in the cases of the totallyblind ones much watchful care had to be given; however, when they could workunaided, it afforded them the greatest pleasure to find they were becoming useful.We had theory once a week, Avhen general talks on cooking were given, and recipeswere written down for future use. In the practical work the pupils were given achance to perform the different household duties in the kitchen, and they managedto keep it in good order all the time, while they learned the correct methodof cooking many substantial and nutritious dishes, suitable for each meal in aday. We had soups, fish, meats, puddings, cakes, cookies, scalloped dishes, omelets,poached eggs on toast, croquettes, biscuits, cocoa and several other dishes: and whenthe food was ready, the class usually set the table properly, sometimes invited one 14G THE REPORT OF THE Xo. 16 Text Appearing After Image: cqd a c3 -2 13 1909 DEPARTMENT OF EDUCATION. 147 guest (a school friend) and had a social period, eating the result of their efforts.This part of the programme afforded an opportunity for a general talk on how toserve things, and to learn what knives, forks, etc., should be used with the differenteatables. Though the work in this department was quite satisfactory, I feel thatmuch more could still be learned by our girls in the way of household duties bygiving them certain tasks daily in the school. This of course would require thesupervision of an officer, but the effect would be to make the pupils more indus-trious and better women. I always have some pupils in my Domestic Scienceclass who are old enough to be expected to know how to perform at least thesimplest household tasks, but who are absolutely ignorant along that line. To mymind, there is no excuse for a parent bringing up a child that way, even thoughthe child is blind. Such neglect, even though intended as an excess of kind Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2832,
+          "hojd": 1794,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/REPORT_OF_THE_MINISTER_OF_EDUCATION%2C_ONTARIO%2C_1909_%281910%29_%2814750630576%29.jpg/960px-REPORT_OF_THE_MINISTER_OF_EDUCATION%2C_ONTARIO%2C_1909_%281910%29_%2814750630576%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Report of the Minister of Education, Province of Ontario, for the year 1909 (1910)"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        },
+        {
+          "fil": "File:American homes and gardens (1912) (17530649484).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:American_homes_and_gardens_(1912)_(17530649484).jpg",
+          "kalla": "commons-sok",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1912",
+          "datum_original": "1912",
+          "datum_fil": "2015-07-27 05:29:44",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/17530649484/",
+          "beskrivning": "Title : American homes and gardens Identifier : americanhomesgar91912newy ( find matches ) Year : 1905 ( 1900s ) Authors : Subjects : Architecture, Domestic ; Landscape gardening Publisher : New York : Munn and Co Contributing Library : Smithsonian Libraries Digitizing Sponsor : Biodiversity Heritage Library View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: Feb ruary, 191! AMERICAN HOMES AND GARDENS IX Text Appearing After Image: FOR MARCH, THE ANNUAL HORTICULTURAL NUMBER WHEN one sits in his easy chair, drawn up before the cheery blazing fire of the Winter months, he may be dreaming of the delights of Summer and of all that Na- ture's loveliest season now holds in store for him to be dis- closed when the months to come shall clothe the earth in gay raiment of emerald verdure, patterned with countless gorgeous flowers. But if he would assist in making the days to come more joyful in all the happiness the possession of a beautiful garden (even though it may be a tiny one) brings to everyone, he must begin early in the year to busy himself with all the things that concern planting. That is one of the reasons why the March number of American Homes and Gardens, this magazine's annual horticultural number, will devote much of its space to gardening articles. Indeed, no amateur gardener can afford to be without it, for it will serve as a veritable garden primer of the subjects of which it will treat. The opening article will tell the reader all that it is probably necessary for him to know about the flower garden, while the original and very helpful planting table for flowers, as well as the exquisite illustrations that accompany the text, will make this March gardening guide invaluable not only to the amateur, but to the professional gardener as well. Moreover, the article will be of interest to every reader whether or not he is or has been interested in the subject, for it is approached from an unhackneyed point of view in a manner that should make a wide appeal. The Editor of American Homes and Gardens believes that many of the gardening articles appearing from time to time in various publications that assume the task of helping the home-builder are, after all, little more than \"dry bones\" of compilation dug out of encyclopaedias of horticulture, culled from agricultural bulletins, or government reports, with little reference to their constructive value outside of specialization. Of course, a magazine devoted solely to the subject of gardening may be expected, in the course of its run throughout several years, to have covered its field pretty thoroughly, and for novelty to be depending somewhat upon specialized subjects with a limited interest. However, know- ing that there exists a perennial interest in the planning, planting and care of a garden, the Editor of American Homes and Gardens seeks writers on horticultural sub- jects who are also alive in their interest to the fact that our readers should have, and are having horticultural articles placed before them in the pages of this magazine, designed to have a definite constructive bearing upon the relationship of the garden to the home and home life. American Homes and Gardens does not seek to present mere horti- cultural novelties, compilations or specialized agricultural experiment notes, but instead gives every one of its readers horticultural information that will prove of value to all, and presents it clothed in readable text that is more than mere pen-task. Mr. F. F. Rockwell, an American agri- culturist and horticulturist of recognized authority, will con- tribute an unusually valuable article to the March number on \"Planning and Planting the Vegetable Garden,\" which will be copiously illustrated with reproductions of the finest photographs procurable, and further enhanced in both utility and interest by the accompaniment of one of the best and most practical planting tables ever devised. There will be other gardening articles in the March number, and two architectural articles on two attractive Western houses, to- gether with a description of \"A Chalet on the Maine Coast.\" FARMING AND EDUCATION AT the time of its recent national convention in New _ Orleans, the American Bankers' Association appointed a committee, to be known as the Committee on Agricultural Development and Education, for the purpose of referring to it the matter of looking into the financing of farmers on small tracts of land. This follows the example set by the Minnesota Bankers' Association, appointed some time ago to investigate the subject of agricultural development in Minnesota. It was found by the Minnesota committee that out of the state's 435,000 school children, some 1,800 were taking the agricultural courses offered by the state's various schools and colleges. From these figures, the committee reasoned that 99.6 per cent, of the coming generation were being educated by the state primarily to be consumers, whereas the future producers were represented by only four tenths per cent. With Minnesota's 45,000,000 acres of uncultivated land, against some 19,000 million acres of farm land under cultivation, as has been pointed out in a recent review of the situation by Mr. Joseph Chapman, Jr., chairman of the American Bankers' Association committee, it would seem that there must be some definite connection between the educational problem and the agricultural problem, suggesting the necessity of bringing about a re- construction of our present school system to meet the neces- sity of fitting our children for meeting the more practical problems of life, that must be faced by an earlier training for pursuits, trades or professions that will enable them to earn their own livelihood. This is a matter which the Editor of American Homes and Gardens believes to be one of the most important questions of the day. We have been prone to admit everything from bead-stringing to basketry into the curriculum of our schools, but we have paid very little attention either to discovering the natural bent of the child in school or of developing it in accordance with natural interests. The old-time apprenticeship system, fraught with hardships and rigors our civilization could not tolerate to-day, still offers to us much in the way of valuable suggestion that our educators could well afford to study, inasmuch as the seriousness of our present drifting away from the responsibility of beginning early enough in the child's life to help him to help himself in the matter of choosing the vocation that shall make his future a happy one is definite enough to call for some decided reaction against its pernicious tendencies. Of course, the Editor does not mean that we must return- solely to the three R's, nor does he ignore the value of the manual training and like courses in our schools, but he does believe that we waste an enormous amount of time over pedagogic foolishness, to the detriment of our national advance, and he wishes that for every library donated to a municipality there would stand someone ready to follow it—or, better still, precede it— with a trade, technical, agricultural or vocational school. Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2842,
+          "hojd": 804,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/American_homes_and_gardens_%281912%29_%2817530649484%29.jpg/960px-American_homes_and_gardens_%281912%29_%2817530649484%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "American homes and gardens (1912)"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        },
+        {
+          "fil": "File:The American florist - a weekly journal for the trade (1908) (17521063014).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_American_florist_-_a_weekly_journal_for_the_trade_(1908)_(17521063014).jpg",
+          "kalla": "commons-sok",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1908",
+          "datum_original": "1908",
+          "datum_fil": "2015-10-01 13:11:43",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/17521063014/ Source book page: https://archive.org/stream/americanfloristw3008amer/#page/n234/mode/1up",
+          "beskrivning": "Title : The American florist : a weekly journal for the trade Identifier : americanfloristw3008amer ( find matches ) Year : 1885 ( 1880s ) Authors : American Florists Company Subjects : Floriculture ; Florists Publisher : Chicago : American Florist Company Contributing Library : UMass Amherst Libraries Digitizing Sponsor : Boston Library Consortium Member Libraries View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: igo8. The American Florist. 225 Text Appearing After Image: FINE FLORAL'J WORK BY J. L. DILLON, BLOOMSBURG, PA. Elk's Design on Left. Wreath of Callus, Roses, Carnations and Narcissi on Right. Look carefully after the young -rose stock the ■first few days after it is removed from the grafting cases and see the plants do not wilt. IN THE STORE. Violets tied with a flat bow and a few lily ■of the valley make a charming corsage bunch. Mixed pansies give a finer effect than mixed \"varieties of almost any other flower. The yellow antirrhinums offering now are very choice, and more graceful for decoration than anj* other yellow stock in season. Cool conditions are good for keeping flowers, ?)ut avoid drafty positions. Freesias are too heavily scented to be much oised for table decoration, though a few are acceptable. OUTDOORS. Good solid manure and salt, or nitrate of £oda, should be laid on the late asparagus. Choose a well prepared and only moderately Tich soil for seed sowing. Very rich soil in the early stages is bad for all seedlings. Allow about eight weeks after covering rhu- ibarb with pots and manure before good stems are pulled. Ashes from a rubbish fire or smother is ex- - <rellent material to sow in the drills with the ■early seeds. Shade anything tender that may be touched with frost in the morning and let it thaw out :gr?.dually. Unless for forcing, never lift rhubarb roots ^until a little sign of life appears at the -crowns. A little nitrate of soda to each plant is the hast stimulant to early cabbage. Harden off all frame plants by giving them ' iuU exposure to the air every mild day. Plants ■so treated may, if necessary, be covered for a ' ^'eck or more of severe weather without in- jury. OBITUARY. Robert Petrie. Robt. Petrie, of the Alameda Floral Co., Alameda, Cal., died February 7, after two weeks' ilhiess. In August last, Mr. Petrie bought the business of H. Gresens. He was 29 years of age and had only been nine months in Cali- fornia. He was a member of the Horticultural Society of Oakland, the members of which paid their last tribute at his funeral. Alexander Forsyth. After a short illness Alexander Forsyth, a pi- oneer horticulturist of Denver, Col., died at his home, 1S92 Humboldt street, February 19. Mr. Forsyth had lived in Denver since the early 70's and was one time superintendent of River- side cemetery. Mrs. Forsyth and one daughter. Miss Jennie Forsyth, survive. Mr. Forsythe was 53 years old and had served 15 years for the Riverside Cemetery Association. John A. Freeman. John A. Freeman, Aurora, 111., died at his home, comer of Illinois avenue and North Lake street, February IS, after a severe illness ex- tending over a period of two months. Previous to the beginning of that period he had been in ill health but was able to be about. He suffered from tubercular trouble in his stomach and bowels and an operation was performed several weeks ago at the Aurora City hospital in hopes of bringing relief. For a time he appeared to be better. Deceased was bom in the province of Hal- land, Sweden, November 4, 1355, and came to America in 1872. Following a residence of sev- eral years in Batavia, where he was engaged in the greenhouse business he removed to Aurora in 1880 and had resided there since. For the past 15 years he successfully conducted a large green- house business at the comer of North Lake street and Illinois avenue. Michael Coneenj. Michiiel Coneeny died at the home of his son, John J. Coneeny, 15 Ellsworth street, Somer- ville, Mass., February 8, from pneumonia. Mr. Coneeny was bom in Ireland 62 years ago. He was one of the first to engage in the florist business in Winter hill. Of late years he de- voted his time to the caring of private estates. OaiAHA_. Neb.—Mrs. Anna Hess, mother of Jacob J. Hess, of Hess & Swoboda, died at Bur- lington, Wis., February 21, and was buried two days later on the anniversaiy of her marriage. She was born October 10, 1825, in Zurich, Switzerland. She is survived by three sons and one daughter. Her husband, John George Hess, died July IS, 1366. BiRSiiNGHAM, AtjA.—^Thc fifth annual meet- ing of the State Horticultural Society was held in the rooms of the Commercial club F^ebruary 13-14:. Many valuable papers were read and the members of the organization received a cordial welcome at the hands of the citizens. W. F. Heikes, Huntsville, was elected presi- dent and R. S. Mackintosh, Auburn, secretary. SedatjIA, Mo.—S. Pfeffer spoke on \"Horticul- ture\" to the members of the Anti-Trespass As- sociation of Pettis county recently. Apple cul- ture was a prominent point in his speech. The report of the secretary of agriculture on \"The Southern Appalachian and White Moun- tain Watersheds,\" giving commercial import- ance, area, condition, advisability of their pur- chase for national forests and probable cost with map, may be had of the Department of Agri- culture on application. Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2046,
+          "hojd": 1446,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/The_American_florist_-_a_weekly_journal_for_the_trade_%281908%29_%2817521063014%29.jpg/960px-The_American_florist_-_a_weekly_journal_for_the_trade_%281908%29_%2817521063014%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "The American florist - a weekly journal for the trade (1908)"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        },
+        {
+          "fil": "File:The funny side of physic - or, The mysteries of medicine, presenting the humorous and serious sides of medical practice. An exposé of medical humbugs, quacks, and charlatans in all ages and all (14783997865).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_funny_side_of_physic_-_or,_The_mysteries_of_medicine,_presenting_the_humorous_and_serious_sides_of_medical_practice._An_expos%C3%A9_of_medical_humbugs,_quacks,_and_charlatans_in_all_ages_and_all_(14783997865).jpg",
+          "kalla": "commons-sok",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1874",
+          "datum_original": "1874",
+          "datum_fil": "2015-10-01 19:25:09",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14783997865/ Source book page: https://archive.org/stream/funnysideofphysi01unse/funnysideofphysi01unse#page/n639/mode/1up",
+          "beskrivning": "Identifier : funnysideofphysi01unse ( find matches ) Title : The funny side of physic : or, The mysteries of medicine, presenting the humorous and serious sides of medical practice. An exposé of medical humbugs, quacks, and charlatans in all ages and all countries Year : 1874 ( 1870s ) Authors : Crabtre, A. D.(Addison Darre) Subjects : Medicine Medicine Quacks and quackery Quackery Publisher : Hartford, The J. B. Burr publishing co. Contributing Library : Yale University, Cushing/Whitney Medical Library Digitizing Sponsor : Open Knowledge Commons and Yale University, Cushing/Whitney Medical Library View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: back, in a low attic room, I beheld a pictureof abject misery. The mother was sick, and lay uncomfort-ably upon an old sofa, which, with two rickety chairs and alarge box, which served the double purpose of table andcupboard, were the only furniture of the apartment. Shewas totally dependent upon her little sons earnings for asustenance. She had nothing in the house to eat; no moneywith which to obtain anything. Her boys earnings hadfallen off unaccountably, and for two days they had not tastedfood. When she learned that he had brought in no money(for it was now near nightfall), she fell to weeping and up-braiding the lazy, idle wretch for not bringing home some-thing to eat. The boy began to cry bitterly, and acknowl-edged his error in spending his earnings for confectionery.I then exacted a solemn promise from him that he neverwould buy another pennys worth of the poison, gave himsome change to purchase a bountiful meal, and left with adetermination to ventilate street candy stands. Text Appearing After Image: XXV. ALL ABOUT TOBACCO. The doctors admit snuffs a hurtful thing,And troubles the brain and sight,But it helps their trade; so they do not say Quite as much as they otherwise might. — L. H. S. HOW MCCIl ? — AMOUNT IN THE WORLD. — SIAMESE TWINS. A MIGHTY ARMY. — ITS NAME AND NATIVITY. A DONKEY RIDE. — LITTLE BREECHES. WHIPPING SCHOOL GIRLS AND BOYS TO MAKE THEM SMOKE. — TOMS LET-TER. PURE SOCIETY. HOW A YOUNG MAN WAS TOOK IN. —DE-LICIOUS MORSELS.—THE STREET NUISANCE. — A SQCIUTER. — ANOTHER.—IT BEGETS LAZINESS. — NATIONAL RUIN. — BLACK EYES. — DISEASE ANDINSANITY. USES OF THE WEED. — GETS RID OF SUPERFLUOUS POPULA-TION.— TOBACCO WORSE THAN RUM. — THE OLD FARMERS DOG AND THEWOODCHUCK. — WHAT KILLED HIM. HOW MUCH? Do you know how much money is being squandered to-day,in the United States, in the filthy, health-destroying use oftobacco ? No. Only $410,958 ! Thats all. In Commissioner Wellss report, it is shown that in thefiscal year ending June 30, 1868 Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2370,
+          "hojd": 1648,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/The_funny_side_of_physic_-_or%2C_The_mysteries_of_medicine%2C_presenting_the_humorous_and_serious_sides_of_medical_practice._An_expos%C3%A9_of_medical_humbugs%2C_quacks%2C_and_charlatans_in_all_ages_and_all_%2814783997865%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "The funny side of physic (1874)"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        },
+        {
+          "fil": "File:Skywriting of 'Sorry' above the Sydney Harbour Bridge.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Skywriting_of_%27Sorry%27_above_the_Sydney_Harbour_Bridge.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "butupa",
+          "datum": "2011-02-06",
+          "datum_original": "2011-02-06",
+          "datum_fil": "2021-10-12 05:43:28",
+          "kredit": "https://www.flickr.com/photos/25792994@N04/5424377128/",
+          "beskrivning": "www.sorrysong.com.au www.youtube.com/watch?v=xvRFvSt3JAA Sky writing on Survival / Australia Day , 26.1.2008 as we await the National Apology to the \"Stolen Generations\" of Aboriginal and Torres Strait Islander Peoples, presented by Australias Prime Minister on 13.2.2008. Photo by Michael Davies. NATIONAL SORRY DAY is on 26 May, the anniversary of the day that the \" Bringing Them Home Report \" was tabled in Federal Parliament in 1997. NATIONAL APOLOGY DAY is on 13 Feb, the anniversary of Kevin Rudd's speech and a unanimous vote for a motion of apology in the Federal Parliament in 2008. In the words of Brian Doyle- \" I can only bow and pray quietly against such unthinkable pain.....\"",
+          "bredd": 1024,
+          "hojd": 669,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Skywriting_of_%27Sorry%27_above_the_Sydney_Harbour_Bridge.jpg/960px-Skywriting_of_%27Sorry%27_above_the_Sydney_Harbour_Bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Apology signs",
+            "Sorry (text)",
+            "Sydney Harbour Bridge from the northeast",
+            "Sydney Opera House and Sydney Harbour Bridge",
+            "Sydney Opera House from the east"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Bringing Them Home report is tabled"
     },
     {
       "id": "fredssamtalen-i-nya-zeeland",

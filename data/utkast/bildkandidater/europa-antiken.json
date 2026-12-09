@@ -3,15 +3,172 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 90,
-    "kandidater": 97,
-    "troliga": 91,
-    "flaggade": 6,
+    "handelser": 129,
+    "kandidater": 156,
+    "troliga": 146,
+    "flaggade": 10,
     "avvisade": 0,
-    "smala": 14,
+    "smala": 19,
     "ej_hamtade": 0
   },
   "handelser": [
+    {
+      "id": "hallmalningarna-pa-flatruet",
+      "titel": "Hällmålningarna på Flatruet",
+      "plats": "Ruändan, Flatruet, Härjedalen",
+      "start": -2999,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The rock paintings on Flatruet Ruändan"
+    },
+    {
+      "id": "hallristningarna-i-glosa",
+      "titel": "Hällristningarna i Glösa",
+      "plats": "Glösa, Alsen, Jämtland",
+      "start": -2999,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Hällristning från Glösa i Jämtland.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:H%C3%A4llristning_fr%C3%A5n_Gl%C3%B6sa_i_J%C3%A4mtland.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Inga Trix",
+          "datum": "2011-09-10",
+          "datum_original": "2011-09-10",
+          "datum_fil": "2011-09-29 23:55:28",
+          "kredit": "Own work",
+          "beskrivning": "Rock carvings from Glösa in Krokom Municipality, Jämtland, Sweden",
+          "bredd": 2444,
+          "hojd": 1816,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/H%C3%A4llristning_fr%C3%A5n_Gl%C3%B6sa_i_J%C3%A4mtland.jpg/960px-H%C3%A4llristning_fr%C3%A5n_Gl%C3%B6sa_i_J%C3%A4mtland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2011 in Krokom Municipality",
+            "Glösa rock carvings",
+            "Petroglyphs of deers",
+            "September 2011 in Jämtland County"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Glösa - KMB - 16000300024056.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Gl%C3%B6sa_-_KMB_-_16000300024056.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.5",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.5",
+          "upphovsperson": "Jan Norrman",
+          "datum": "6 September 1996 date QS:P571,+1996-09-06T00:00:00Z/11",
+          "datum_original": "6 September 1996 date QS:P571,+1996-09-06T00:00:00Z/11",
+          "datum_fil": "2020-10-20 17:21:27",
+          "kredit": "Jan Norrman / Kulturmiljöbild, Riksantikvarieämbetet This file was provided to Wikimedia Commons by the Swedish National Heritage Board as part of the cooperation project Connected Open Heritage with Wikimedia Sverige . This file was made available by Riksantikvarieämbetet as part of the Connected Open Heritage project. The project is led by Wikimedia Sverige in cooperation with UNESCO, Wikimedia Italia and Cultural Heritage without Borders and is financed by a project grant from the Culture Foundation of the Swedish Postcode Lottery .",
+          "beskrivning": "Notera Av dokumentationsskäl har originalbeskrivningen från Riksantikvarieämbetet behållits. Tillrättalägganden och alternativa beskrivningar bör införas separat från nedanstående information. Felaktigheter kan även anmälas till denna sida . Motiv: Glösa Nyckelord: Flygbilder, Riksintressen Kategori: Miljöer, Odlingslandskap",
+          "bredd": 745,
+          "hojd": 479,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/7/77/Gl%C3%B6sa_-_KMB_-_16000300024056.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Aerial photographs of Krokom Municipality",
+            "Areas of national interest for cultural heritage in Sweden",
+            "Fields in Sweden",
+            "Glösa rock carvings",
+            "Photographs by Jan Norrman"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Hällristningar vid Glösa.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:H%C3%A4llristningar_vid_Gl%C3%B6sa.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Andreaze",
+          "datum": "2017-09-17 10:08:50",
+          "datum_original": "2017-09-17 10:08:50",
+          "datum_fil": "2017-09-24 16:01:23",
+          "kredit": "Own work",
+          "beskrivning": "Rockcarvings at Glösa",
+          "bredd": 3530,
+          "hojd": 3303,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/H%C3%A4llristningar_vid_Gl%C3%B6sa.jpg/960px-H%C3%A4llristningar_vid_Gl%C3%B6sa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Archaeological monuments in Jämtland County",
+            "Glösa rock carvings",
+            "Krokom Municipality"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Elanden van Glosa 20juli2005.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Elanden_van_Glosa_20juli2005.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "Zoef de Haas at Dutch Wikipedia ( Original text: Zoef de Haas )",
+          "datum": "3 November 2007 (original upload date) ( Original text: 20 juli 2005 )",
+          "datum_original": "3 November 2007 (original upload date) ( Original text: 20 juli 2005 )",
+          "datum_fil": "2007-11-11 00:02:23",
+          "kredit": "Transferred from nl.wikipedia to Commons. Transfer was stated to be made by User:Heimvennar . ( Original text: Eigen werk )",
+          "beskrivning": "This is a picture of a Working Life Museums in Sweden, number",
+          "bredd": 2048,
+          "hojd": 1536,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Elanden_van_Glosa_20juli2005.jpg/960px-Elanden_van_Glosa_20juli2005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2005 in Krokom Municipality",
+            "Glösa rock carvings",
+            "July 2005 in Jämtland County",
+            "Petroglyphs of deers"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Hällristning Glösa20070818.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:H%C3%A4llristning_Gl%C3%B6sa20070818.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "Erik Svanberg",
+          "datum": "2007-08-18",
+          "datum_original": "2007-08-18",
+          "datum_fil": "2007-08-19 08:21:19",
+          "kredit": "Own work",
+          "beskrivning": "Hällristningarna vid Glösa i Jämtland",
+          "bredd": 1280,
+          "hojd": 1024,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/H%C3%A4llristning_Gl%C3%B6sa20070818.JPG/960px-H%C3%A4llristning_Gl%C3%B6sa20070818.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2007 in Krokom Municipality",
+            "August 2007 in Jämtland County",
+            "Glösa rock carvings",
+            "Petroglyphs of deers"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The rock carvings at Glösa Glösa"
+    },
     {
       "id": "kopparbrytning-i-kargaly",
       "titel": "Kopparbrytningen i Kargaly",
@@ -539,6 +696,45 @@
       "soktext": "Plague in Bronze Age Britain"
     },
     {
+      "id": "kretensiska-hieroglyfer",
+      "titel": "Kretensiska hieroglyfer",
+      "plats": "Kreta (fynd bland annat från Knossos och Malia; markören i Knossos)",
+      "start": -2099,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q966893",
+      "kandidater": [
+        {
+          "fil": "File:Pini-plombe-orig-II2 316d 3.2.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Pini-plombe-orig-II2_316d_3.2.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Ingo Pini",
+          "datum": "2010",
+          "datum_original": "2010",
+          "datum_fil": "2010-05-21 09:40:50",
+          "kredit": "Own work",
+          "beskrivning": "ancient seal, original, currently in the archaeological museum of Iraklion, origin unknown",
+          "bredd": 732,
+          "hojd": 531,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Pini-plombe-orig-II2_316d_3.2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Archaeological seals (device)",
+            "Cretan hieroglyphic inscriptions in AM Heraklion",
+            "Minoan seal impressions",
+            "Minoan seals"
+          ],
+          "smal": true
+        }
+      ]
+    },
+    {
       "id": "metallen-till-sydskandinavien-byter-vag",
       "titel": "Metallen till Sydskandinavien byter väg",
       "plats": "Sydskandinavien, främst Danmark; punkten är ungefär Danmarks mitt",
@@ -965,6 +1161,42 @@
       ]
     },
     {
+      "id": "sagaholmshogen",
+      "titel": "Gravhögen vid Sagaholm",
+      "plats": "Sagaholm söder om Jönköping, Småland",
+      "start": -1474,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q1559140",
+      "kandidater": [
+        {
+          "fil": "File:Översikt m stensättningar.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:%C3%96versikt_m_stens%C3%A4ttningar.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Anders Franzen (Jönköpings läns museum)",
+          "datum": "1971-01-01",
+          "datum_original": "1971-01-01",
+          "datum_fil": "2017-09-19 13:43:40",
+          "kredit": "Own work",
+          "beskrivning": "Sagaholmshögen under utgrävning plan",
+          "bredd": 2543,
+          "hojd": 2866,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/%C3%96versikt_m_stens%C3%A4ttningar.jpg/960px-%C3%96versikt_m_stens%C3%A4ttningar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Sagaholmshögen"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
       "id": "tjurhoppning-pa-knossos",
       "titel": "Tjurhopp på väggarna i Knossos",
       "plats": "Palatset i Knossos, Kreta, Grekland",
@@ -1143,6 +1375,19 @@
       "soktext": "The Egtved Girl is buried Egtved"
     },
     {
+      "id": "alashiya-koppar-till-egypten",
+      "titel": "Kopparriket Alashiya skriver till farao",
+      "plats": "Alashiya, Cypern",
+      "start": -1349,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Copper-rich Alashiya writes to the pharaoh Alashiya"
+    },
+    {
       "id": "hekla-3-utbrottet",
       "titel": "Hekla får ett av sina största utbrott",
       "plats": "Hekla, Island",
@@ -1221,6 +1466,199 @@
       "soktext": "Fortified hilltop settlements in eastern Lithuania"
     },
     {
+      "id": "hallristningarna-i-hogsbyn",
+      "titel": "Hällristningarna i Högsbyn",
+      "plats": "Högsbyn, Tisselskog, Dalsland",
+      "start": -999,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Rock carving by night, Högsbyn, Tisselskog, Dalsland, Sweden (30385057685).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Rock_carving_by_night,_H%C3%B6gsbyn,_Tisselskog,_Dalsland,_Sweden_(30385057685).jpg",
+          "kalla": "commons-sok",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Swedish National Heritage Board",
+          "datum": "1938-01-01 00:00:00",
+          "datum_original": "1938-01-01 00:00:00",
+          "datum_fil": "2016-11-25 12:05:57",
+          "kredit": "https://www.flickr.com/photos/swedish_heritage_board/30385057685/",
+          "beskrivning": "Prehistoric rock carving from the Bronze Age (1800–500 B.C.) on a flat rock at Ronarudden in Högsbyn i Tisselskog. Night photography with lamps. Förhistorisk hällristning från bronsåldern (1800–500 f.Kr.) på en berghäll öster vid Ronarudden i Högsbyn i Tisselskog. Nattfotografering med lampor. Parish (socken): Tisselskog Province (landskap): Dalsland Municipality (kommun): Bengtsfors County (län): Västra Götaland Photograph by: Claes Claesson Date: 1938 Format: Glass plate negative Persistent URL: http://kmb.raa.se/cocoon/bild/show-image.html?id=16001000540763 Read more about the photo database (in english): http://www.kms.raa.se/cocoon/bild/about.html",
+          "bredd": 3000,
+          "hojd": 2107,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Rock_carving_by_night%2C_H%C3%B6gsbyn%2C_Tisselskog%2C_Dalsland%2C_Sweden_%2830385057685%29.jpg/960px-Rock_carving_by_night%2C_H%C3%B6gsbyn%2C_Tisselskog%2C_Dalsland%2C_Sweden_%2830385057685%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Högsbyns hällristningsområde"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        }
+      ],
+      "soktext": "The rock carvings at Högsbyn Högsbyn"
+    },
+    {
+      "id": "kition-fenicisk-stad",
+      "titel": "Fenicierna grundar Kition",
+      "plats": "Kition, dagens Larnaca, Cypern",
+      "start": -999,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:A Phoenician bowl from Kition (3).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:A_Phoenician_bowl_from_Kition_(3).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "פעמי-עליון",
+          "datum": "2023-03-09 11:56:13",
+          "datum_original": "2023-03-09 11:56:13",
+          "datum_fil": "2024-01-25 19:55:36",
+          "kredit": "Own work",
+          "beskrivning": "A Phoenician inscription on an bowl, maybe a dedication, including the theonym \"mlqrt\" (maybe to dedicate the bowl to him and maybe as a part of a theophoric name), found in Kathari site in Laranca (ancient Kition), 6th century BC. Now exhibited in Larnaca district museum.",
+          "bredd": 4735,
+          "hojd": 3167,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/A_Phoenician_bowl_from_Kition_%283%29.jpg/960px-A_Phoenician_bowl_from_Kition_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "6th-century BC inscriptions",
+            "Kition",
+            "Larnaca District Museum",
+            "Phoenician inscriptions in Cyprus",
+            "Phoenician inscriptions on clay"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:A Phoenician bowl from Kition (2).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:A_Phoenician_bowl_from_Kition_(2).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "פעמי-עליון",
+          "datum": "2023-03-09 11:55:53",
+          "datum_original": "2023-03-09 11:55:53",
+          "datum_fil": "2024-01-25 19:54:33",
+          "kredit": "Own work",
+          "beskrivning": "A Phoenician inscription on an bowl, maybe a dedication, including the theonym \"mlqrt\" (maybe to dedicate the bowl to him and maybe as a part of a theophoric name), found in Kathari site in Laranca (ancient Kition), 6th century BC. Now exhibited in Larnaca district museum.",
+          "bredd": 3960,
+          "hojd": 2744,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/A_Phoenician_bowl_from_Kition_%282%29.jpg/960px-A_Phoenician_bowl_from_Kition_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "6th-century BC inscriptions",
+            "Kition",
+            "Larnaca District Museum",
+            "Phoenician inscriptions in Cyprus",
+            "Phoenician inscriptions on clay"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:A Phoenician bowl from Kition (1).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:A_Phoenician_bowl_from_Kition_(1).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "פעמי-עליון",
+          "datum": "2023-03-09 11:55:51",
+          "datum_original": "2023-03-09 11:55:51",
+          "datum_fil": "2024-01-25 19:53:08",
+          "kredit": "Own work",
+          "beskrivning": "A Phoenician inscription on an bowl, maybe a dedication, including the theonym \"mlqrt\" (maybe to dedicate the bowl to him and maybe as a part of a theophoric name), found in Kathari site in Laranca (ancient Kition), 6th century BC. Now exhibited in Larnaca district museum.",
+          "bredd": 4123,
+          "hojd": 3018,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/A_Phoenician_bowl_from_Kition_%281%29.jpg/960px-A_Phoenician_bowl_from_Kition_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "6th-century BC inscriptions",
+            "Kition",
+            "Larnaca District Museum",
+            "Phoenician inscriptions in Cyprus",
+            "Phoenician inscriptions on clay"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:A Phoenician ostracon with a name list from Kition (2).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:A_Phoenician_ostracon_with_a_name_list_from_Kition_(2).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "פעמי-עליון",
+          "datum": "2023-03-09 11:56:59",
+          "datum_original": "2023-03-09 11:56:59",
+          "datum_fil": "2024-01-25 19:59:38",
+          "kredit": "Own work",
+          "beskrivning": "A name list on a terracotta and ink Phoenician ostracon, found in Kathari site in Laranca (ancient Kition), 6th century BC. Now exhibited in Larnaca district museum.",
+          "bredd": 2887,
+          "hojd": 4579,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/A_Phoenician_ostracon_with_a_name_list_from_Kition_%282%29.jpg/960px-A_Phoenician_ostracon_with_a_name_list_from_Kition_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "6th-century BC inscriptions",
+            "Ink",
+            "Kition",
+            "Larnaca District Museum",
+            "Name lists",
+            "Phoenician inscriptions in Cyprus",
+            "Phoenician ostraca",
+            "Terracotta"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:A Phoenician ostracon with a name list from Kition (1).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:A_Phoenician_ostracon_with_a_name_list_from_Kition_(1).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "פעמי-עליון",
+          "datum": "2023-03-09 11:56:53",
+          "datum_original": "2023-03-09 11:56:53",
+          "datum_fil": "2024-01-25 20:09:53",
+          "kredit": "Own work",
+          "beskrivning": "A name list on a terracotta and ink Phoenician ostracon, found in Kathari site in Laranca (ancient Kition), 6th century BC. Now exhibited in Larnaca district museum.",
+          "bredd": 3044,
+          "hojd": 4637,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/A_Phoenician_ostracon_with_a_name_list_from_Kition_%281%29.jpg/960px-A_Phoenician_ostracon_with_a_name_list_from_Kition_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "6th-century BC inscriptions",
+            "Ink",
+            "Kition",
+            "Larnaca District Museum",
+            "Name lists",
+            "Phoenician inscriptions in Cyprus",
+            "Phoenician ostraca",
+            "Terracotta"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Phoenicians found Kition Kition"
+    },
+    {
       "id": "hastutrustningen-fran-eskelhem",
       "titel": "Hästutrustningen från Eskelhem",
       "plats": "Eskelhems prästgård, Gotland, Sverige",
@@ -1286,6 +1724,19 @@
       "soktext": "The fortified settlement of Biskupin is built Biskupin near Żnin"
     },
     {
+      "id": "dipylonkannan",
+      "titel": "Dipylonkannan: tidig grekisk alfabetsskrift",
+      "plats": "Dipylon-kyrkogården, Kerameikos, Aten",
+      "start": -739,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Dipylon jug: early Greek alphabetic writing The Dipylon cemetery"
+    },
+    {
       "id": "mjolkproteiner-i-skyternas-tandsten",
       "titel": "Mjölkproteiner i tandsten från skytisk tid",
       "plats": "Bilsk i Poltava oblast och Mamai-Gora vid Dnepr, Ukraina; punkten är borgen i Bilsk",
@@ -1297,6 +1748,58 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Milk proteins in dental calculus from the Scythian era"
+    },
+    {
+      "id": "massalia-grundas",
+      "titel": "Greker från Fokaia grundar Massalia",
+      "plats": "Gamla hamnen i Marseille, Frankrike",
+      "start": -599,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "two-sources",
+      "wikidata": "Q2566850",
+      "kandidater": [
+        {
+          "fil": "File:Heavy drachm Massilia reverse CdM Paris.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Heavy_drachm_Massilia_reverse_CdM_Paris.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY 2.5",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.5",
+          "upphovsperson": "Unknown",
+          "datum": "2008-04-27 18:15:45",
+          "datum_original": null,
+          "datum_fil": "2008-04-27 18:15:45",
+          "kredit": "Marie-Lan Nguyen ( User:Jastrow ), 2008-04-13",
+          "beskrivning": "Silver drachm (so-called heavy drachm) of Massilia, ca. 390–220 BC, reverse: lion walking right.",
+          "bredd": 1600,
+          "hojd": 1600,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Heavy_drachm_Massilia_reverse_CdM_Paris.jpg/960px-Heavy_drachm_Massilia_reverse_CdM_Paris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Coins of Massalia collected by Honoré d'Albert de Luynes",
+            "Gaul coins in the Musée de la BnF",
+            "Lions on coins of Massalia",
+            "Silver drachm of Massalia"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
+      "id": "duenos-inskriften",
+      "titel": "Duenos-inskriften: tidig latinsk skrift",
+      "plats": "Quirinalen, Rom (fyndplatsen; kärlet finns i Berlin)",
+      "start": -549,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Duenos inscription: early Latin writing The Quirinal Hill"
     },
     {
       "id": "alkmaion-fran-kroton",
@@ -1362,6 +1865,19 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "The Skedemosse sacrificial site on Öland Skedemosse"
+    },
+    {
+      "id": "terparna-vid-kusten",
+      "titel": "De första terparna byggs",
+      "plats": "Friesland och Groningen, Nederländerna (markören i Friesland)",
+      "start": -499,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The first terps are built Friesland and Groningen"
     },
     {
       "id": "slaget-vid-marathon",
@@ -1682,6 +2198,19 @@
       ]
     },
     {
+      "id": "zenon-fran-kition",
+      "titel": "Zenon från Kition, stoicismens grundare, föds",
+      "plats": "Kition, Cypern",
+      "start": -333,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Zeno of Citium, founder of Stoicism, is born Kition"
+    },
+    {
       "id": "pytheas-seglar-norrut",
       "titel": "Pytheas seglar till norra Europa",
       "plats": "Norra spetsen av Storbritannien, som Pytheas kallade Orcas (punkten är Dunnet Head; han reste från Massalia, i dag Marseille)",
@@ -1693,6 +2222,165 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Pytheas sails to northern Europe"
+    },
+    {
+      "id": "glaucias-i-durres",
+      "titel": "Glaucias tar Durrës",
+      "plats": "Durrës",
+      "start": -311,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Glaucias takes Durrës Durrës"
+    },
+    {
+      "id": "fyndplatsen-la-tene",
+      "titel": "Fyndplatsen La Tène",
+      "plats": "La Tène vid Neuchâtelsjön, Schweiz",
+      "start": -299,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:La Tène (Fundplatz).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:La_T%C3%A8ne_(Fundplatz).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Hadi",
+          "datum": "2024-03-10",
+          "datum_original": "2024-03-10",
+          "datum_fil": "2024-03-10 15:27:10",
+          "kredit": "Own work",
+          "beskrivning": "La Tène, Referenzfundstelle der La-Tène-Zeit: Informationstafel auf dem Gelände der Grabungen anfangs 20. Jahrhundert",
+          "bredd": 4608,
+          "hojd": 3456,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/La_T%C3%A8ne_%28Fundplatz%29.jpg/960px-La_T%C3%A8ne_%28Fundplatz%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Cultural properties of national significance in the canton of Neuchâtel",
+            "Epagnier",
+            "La Tène (site)"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Artistic depiction of the Cornaux Les Sauges bridge, Switzerland, La Tene Period c. 150 BC.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Artistic_depiction_of_the_Cornaux_Les_Sauges_bridge,_Switzerland,_La_Tene_Period_c._150_BC.png",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Artistic depiction of the Cornaux/Les Sauges bridge by P. Roeschli, courtesy of Laténium—Archaeology Park and Museum Neuchâtel.",
+          "datum": "2024-06-18",
+          "datum_original": "2024-06-18",
+          "datum_fil": "2024-06-18 02:00:27",
+          "kredit": "Laffranchi, Z., Zingale, S., Indra, L. et al. Geographic origin, ancestry, and death circumstances at the Cornaux/Les Sauges Iron Age bridge, Switzerland. Sci Rep 14, 12180 (2024). https://doi.org/10.1038/s41598-024-62524-y https://www.nature.com/articles/s41598-024-62524-y",
+          "beskrivning": "Artistic depiction of the Cornaux/Les Sauges bridge, Switzerland, La Tene period. By P. Roeschli, courtesy of Laténium—Archaeology Park and Museum Neuchâtel.",
+          "bredd": 1707,
+          "hojd": 597,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Artistic_depiction_of_the_Cornaux_Les_Sauges_bridge%2C_Switzerland%2C_La_Tene_Period_c._150_BC.png/960px-Artistic_depiction_of_the_Cornaux_Les_Sauges_bridge%2C_Switzerland%2C_La_Tene_Period_c._150_BC.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2nd-century BC bridges",
+            "Bridges in Switzerland in art",
+            "Bridges in the canton of Neuchâtel",
+            "Cornaux",
+            "La Tène (site)",
+            "La Tène culture"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Armes des Celtes de la Tène (Laténium, Hauterive, Suisse).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Armes_des_Celtes_de_la_T%C3%A8ne_(Lat%C3%A9nium,_Hauterive,_Suisse).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "Jean-Pierre Dalbéra",
+          "datum": "2018-07-22 14:16:31",
+          "datum_original": "2018-07-22 14:16:31",
+          "datum_fil": "2022-07-05 23:25:19",
+          "kredit": "https://www.flickr.com/photos/dalbera/28850803407/",
+          "beskrivning": "Armement présenté dans la salle consacrée aux celtes de la Tène Laténium, Hauterive, Suisse Le site archéologique de la Tène, est situé dans le lit de la rivière reliant le lac de Neuchâtel à celui de Bienne. Le site a été découvert en 1857 puis fouillé de 1907 à 1918. Il a permis de trouver 2500 objets très bien conservés, en fer, bronze, bois, céramique. Une partie des objets date du 3è siècle av. J.-C., une autre remonte à l'époque romaine. Ce gisement extraordinaire de la Tène a donné son nom à la civilisation celtique du second âge du fer, de 450 environ à la fin du 1er siècle av. J.-C. Dans l'Antiquité, la Tène fut un important centre régional le long de l'axe Rhône-Rhin, où des produits manufacturés étaient transportés par voie d'eau ou par route. Site officiel du Laténium, parc et musée d'archéologie de Neuchâtel latenium.ch/",
+          "bredd": 1501,
+          "hojd": 1600,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Armes_des_Celtes_de_la_T%C3%A8ne_%28Lat%C3%A9nium%2C_Hauterive%2C_Suisse%29.jpg/960px-Armes_des_Celtes_de_la_T%C3%A8ne_%28Lat%C3%A9nium%2C_Hauterive%2C_Suisse%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "La Tène culture artefacts"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:02022 0104 Photographs of representative celtic pottery fragments from Wawel Hill in Kraków, La Tène culture artefacts.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:02022_0104_Photographs_of_representative_celtic_pottery_fragments_from_Wawel_Hill_in_Krak%C3%B3w,_La_T%C3%A8ne_culture_artefacts.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Silar",
+          "datum": "2022-03-20 12:00:11",
+          "datum_original": "2022-03-20 12:00:11",
+          "datum_fil": "2024-01-10 11:08:45",
+          "kredit": "Own work",
+          "beskrivning": "Photographs of representative celtic pottery fragments from the Wawel Hill in Kraków",
+          "bredd": 3221,
+          "hojd": 2147,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/02022_0104_Photographs_of_representative_celtic_pottery_fragments_from_Wawel_Hill_in_Krak%C3%B3w%2C_La_T%C3%A8ne_culture_artefacts.jpg/960px-02022_0104_Photographs_of_representative_celtic_pottery_fragments_from_Wawel_Hill_in_Krak%C3%B3w%2C_La_T%C3%A8ne_culture_artefacts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1st-century BC pottery in Kraków",
+            "2nd-century BC pottery in Kraków",
+            "Archaeology of Wawel",
+            "Carrodunum",
+            "Celtic painted pottery",
+            "La Tène culture artefacts",
+            "Pottery from the La Tène period found in archaeological excavations on Wawel Hill",
+            "Site 1, Kraków-Wawel"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Iron Age La Tene Sacrificial Site (28472054990).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Iron_Age_La_Tene_Sacrificial_Site_(28472054990).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Gary Todd from Xinzheng, China",
+          "datum": "2016-08-03 22:00",
+          "datum_original": "2016-08-03 22:00",
+          "datum_fil": "2021-03-07 18:41:45",
+          "kredit": "Iron Age La Tene Sacrificial Site",
+          "beskrivning": "Iron Age Europe Gallery, Neues Museum, Berlin, Germany. Complete indexed photo collection at WorldHistoryPics.com.",
+          "bredd": 3456,
+          "hojd": 5184,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Iron_Age_La_Tene_Sacrificial_Site_%2828472054990%29.jpg/960px-Iron_Age_La_Tene_Sacrificial_Site_%2828472054990%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Celtic swords",
+            "Iron Age collections in the Museum für Vor- und Frühgeschichte Berlin",
+            "La Tène culture",
+            "La Tène culture artefacts"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The La Tène site"
     },
     {
       "id": "handelsstaden-tanais-grundas",
@@ -2044,6 +2732,166 @@
       ]
     },
     {
+      "id": "rom-tar-malta",
+      "titel": "Rom tar Malta",
+      "plats": "Melite (dagens Mdina och Rabat), Malta",
+      "start": -217,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Rome, Italy ESA24383157.jpeg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Rome,_Italy_ESA24383157.jpeg",
+          "kalla": "commons-sok",
+          "licens": "Attribution",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": null,
+          "upphovsperson": "European Space Agency",
+          "datum": "27 July 2022 (upload date)",
+          "datum_original": "27 July 2022 (upload date)",
+          "datum_fil": "2022-07-28 16:36:42",
+          "kredit": "Rome, Italy",
+          "beskrivning": "ESA has 22 Member States: Austria, Belgium, the Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Luxembourg, the Netherlands, Norway, Poland, Portugal, Romania, Spain, Sweden, Switzerland and the United Kingdom. Latvia, Lithuania and Slovenia are Associate Members. Canada takes part in certain programmes under a cooperation agreement. ESA has signed European Cooperating States Agreements with Bulgaria, Cyprus and Slovakia, and cooperation agreements with Croatia and Malta. Rome, Italy is featured in this image captured by the Copernicus Sentinel-2 mission. The full set of ESA Member and Cooperating States Capitals can be accessed here.",
+          "bredd": 4724,
+          "hojd": 3149,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Rome%2C_Italy_ESA24383157.jpeg/960px-Rome%2C_Italy_ESA24383157.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Photos of Italy by Sentinel-2",
+            "Satellite pictures of Rome"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: Attribution"
+        },
+        {
+          "fil": "File:Rome, Italy ESA24383157 (cropped).jpeg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Rome,_Italy_ESA24383157_(cropped).jpeg",
+          "kalla": "commons-sok",
+          "licens": "Attribution",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": null,
+          "upphovsperson": "European Space Agency",
+          "datum": "27 July 2022 (upload date)",
+          "datum_original": "27 July 2022 (upload date)",
+          "datum_fil": "2025-07-10 01:07:59",
+          "kredit": "Rome, Italy",
+          "beskrivning": "ESA has 22 Member States: Austria, Belgium, the Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Luxembourg, the Netherlands, Norway, Poland, Portugal, Romania, Spain, Sweden, Switzerland and the United Kingdom. Latvia, Lithuania and Slovenia are Associate Members. Canada takes part in certain programmes under a cooperation agreement. ESA has signed European Cooperating States Agreements with Bulgaria, Cyprus and Slovakia, and cooperation agreements with Croatia and Malta. Rome, Italy is featured in this image captured by the Copernicus Sentinel-2 mission. The full set of ESA Member and Cooperating States Capitals can be accessed here.",
+          "bredd": 931,
+          "hojd": 889,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Rome%2C_Italy_ESA24383157_%28cropped%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Photos of Italy by Sentinel-2",
+            "Satellite pictures of Rome"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: Attribution"
+        },
+        {
+          "fil": "File:La Comtesse d'Artois et ses enfants Charles Leclercq Versailles MV 8572.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:La_Comtesse_d%27Artois_et_ses_enfants_Charles_Leclercq_Versailles_MV_8572.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Charles Le Clercq",
+          "datum": "1780",
+          "datum_original": "1780",
+          "datum_fil": "2011-06-05 20:52:27",
+          "kredit": "Own photograph by Jebulon , 25 mai 2011. Référence: Exposition \"Marie-Antoinette\", Galeries Nationales du Grand-Palais, 15 mars/30 juin 2008, catalogue éditions RMN, page 162.",
+          "beskrivning": "Maria Theresa of Savoy , comtesse d'Artois, wife of the future Charles X of France ; the dukes of Angoulême and Berry, with their sister Sophie of Artois",
+          "bredd": 2064,
+          "hojd": 2804,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/La_Comtesse_d%27Artois_et_ses_enfants_Charles_Leclercq_Versailles_MV_8572.jpg/960px-La_Comtesse_d%27Artois_et_ses_enfants_Charles_Leclercq_Versailles_MV_8572.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1780s portrait paintings from France (female)",
+            "1783 oil on canvas paintings in France",
+            "1783 paintings in Versailles",
+            "1783 portrait paintings from France",
+            "18th-century family portraits of French rulers",
+            "18th-century oil on canvas portrait paintings in France",
+            "18th-century oil portraits of children at full length",
+            "18th-century oil portraits of sitting women at full length",
+            "18th-century portrait paintings in the Musée national du Château de Versailles",
+            "18th-century portrait paintings of mothers and children",
+            "18th-century portrait paintings of royalty of France",
+            "18th-century portrait paintings with dogs",
+            "Big hair",
+            "Charles Emmanuel Leclercq",
+            "Female hair fashion in art",
+            "Group portraits with 4 people",
+            "Insignia of the Sovereign Military Order of Malta in portrait paintings",
+            "Louis-Antoine, Duke of Angoulême",
+            "Petit appartement de la reine (Versailles), second floor",
+            "Portrait paintings of Charles Ferdinand, Duke of Berry",
+            "Portrait paintings of Maria Theresa of Savoy",
+            "Quality images of interior of palace of Versailles",
+            "Skeleton suits",
+            "Sophie d'Artois"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Ducros-vue-du-pantheon.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ducros-vue-du-pantheon.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Abraham-Louis-Rodolphe Ducros (Moudon, 1748 - Lausanne, 1810), Swiss engraver and watercolourist",
+          "datum": "(1784 onwards)",
+          "datum_original": "(1784 onwards)",
+          "datum_fil": "2023-04-22 07:30:18",
+          "kredit": "https://galerieheim.com/oeuvres/ducros-vue-du-pantheon-rome/",
+          "beskrivning": "Titre: \"Vue du Panthéon, Rome\" par Abraham-Louis-Rodolphe DUCROS (1748 - 1810) Technique: Aquarelle, gouache, et encre brune, partiellement vernie, Dimensions: H. 775 mm ; L. 1105 mm Etiquette au dos : Avis Inscription à l’encre : Pantheon Marque sur le châssis : GHEH Provenance: Collection privée, Angleterre (début du XIXe siècle) Dr Emil Hulmark, Suède Textes de Madame Annie Gilet: << A la fin du XVIIIème – début du XIXème , les artistes et collectionneurs considéraient Louis Ducros comme l’une des figures marquantes des paysagistes parmi les aquarellistes. Son travail se réfère au goût des collectionneurs ayant visité Rome et Naples pendant leur « Grand Tour », et il est destiné à meubler leur intérieur avec des vues topographiques des lieux les plus connus du « Tour ». Ducros passe ses premières années à Genève puis voyage à Rome en 1778. Il achève une série de paysages et de vues d’anciens monuments lors d’un voyage dans le Royaume des Deux Siciles. Les esquisses faites lui fournissent le vocabulaire artistique et de nombreux motifs qui s’avèreront inestimables. A son retour de Rome, il se consacre à des vues pittoresques destinées aux étrangers. Avec l’imprimeur Giovanni Volpato , il publie, en 1780, le grand format « Vues de Rome et ses environs ». La série fut un grand succès. La vue du Panthéon publiée dans cette série servit de base à notre aquarelle. La seule autre version connue est dans une collection privée à Genève (Cat. exp. \"A.L.R. Ducros, Paysages d’Italie à l’époque de Goethe\" , Musée cantonal des Beaux-arts de Lausanne, 1986, p. 81, cat. 29f; cat. 30 mentionne une aquarelle dans une collection privée à Genève, H. 77 cm ; L. 114 cm.). Sans doute encouragé par le succès de ses gravures romaines et par l’exemple de Jakob Philipp Hackert , John ‘Warwick’ Smith , Carlo Labruzzi et de John Robert Cozens , Ducros entreprend en 1784 une série d’aquarelles, regardées aujourd’hui comme ses œuvres les plus abouties. Il est le premier artiste à utiliser l’aquarelle au-delà de la tradition. Ses dessins sont rehaussés de gouache et touches de vernis pour donner un meilleur effet. Leurs dimensions supposent de joindre plusieurs feuilles de papier jointées et collées sur une toile. Les œuvres étaient encadrées et vernies pour la vente. Elles sont décoratives plus que destinées à un cabinet d’amateur ou portfolios. Notre aquarelle est un rare exemple de ces œuvres, bien conservé, monté sur sa toile et châssis d’origine , dans son cadre avec les instructions de conservation données par l’artiste lui-même, encore présentes au dos. (C’est exceptionnel. Le restaurateur Olivier Masson note dans son chapitre sur la conservation des aquarelles de Ducros pour l’exposition de Lausanne en 1986 qu’elles avaient du toutes être séparées de leur toile abîmée et montées sur de nouveaux châssis et de nouvelles toiles, sans parler des restaurations des aquarelles elles-même ; voir Jacob, op. cit., p.43 . Ducros avait l’habitude de donner ses instructions au dos de ses aquarelles dans l’intention de les protéger. Par chance les instructions pour cette aquarelle sont toujours présentes.) L’œuvre de Ducros fut largement admiré par les collectionneurs et amateurs du début du XIXème en Angleterre et en Russie et son nom apparaît souvent dans la presse. Parmi ses clients, on compte Catherine La Grande , le Grand Duc Paul , Sir Richard Colt Hoare of Stourhead , Sir John Acton et le roi Gustaf III de Suède . A Londres, ses œuvres sont vendues à des prix très élevés à la vente de la Collection Cawdor en juin 1800, atteignant quatre fois le prix payé par Lord Cawdor lors de son Grand Tour quinze ans plus tôt. Le Panthéon est le monument le mieux conservé de Rome. Construit par l’Empereur Hadrien en 118-125, il fut transformé en église par le pape Boniface IV en 609. Bernin lui ajoute deux tourelles et deux portes monumentales en 1630. L’aquarelle de Ducros ignore les ajouts baroques du Bernin, en lui conservant l’esprit de son temps, et montre le monument dans son aspect général. Piranèse adopte la même approche en 1761 : la fontaine de la place Rotonde , dessinée en 1578 par Giacomo della Porta , est montrée dans le fond à gauche. Elle est surmontée d’un obélisque découvert en 1711 lors de fouilles près de l’église St Ignace de Loyola. >> English: Title: \" View of the Pantheon, Rome \" [ 1 ] Abraham-Louis-Rodolphe Ducros (Moudon 1748 - 1810 Lausanne) Technique: Water-colour, body-colour and brown ink, partly varnished, Dimensions: H. 775 mm; W. 1105 mm Verso engraving of Ducros: Avis Label inscribed in ink: Pantheon Branded mark on the stretcher: GHEH Provenance: Private collection, England (early 19th century) Dr Emil Hulmark, Sweden Text by Mrs Annie Gilet: << Late 18th and early 19th century artists and collectors regarded Louis Ducros as one of the leading figures in landscape painting in the medium of watercolour. His work was intended to appeal to the taste of collectors who had visited Rome and Naples on the Grand Tour. They were to furnish their houses with topographical renderings of the famous Grand Tour-sights. Ducros spent his formative years in Geneva and travelled to Rome in 1778. He was to complete a series of landscapes and views of ancient monuments while travelling in the employ of a Dutchman in the Kingdom of the Two Sicilies . The sketches he made provided him with an artistic vocabulary and a range of motifs that later proved invaluable. On his return to Rome he concentrated on picturesque views designed to interest foreign visitors. He published the large-format work \" Vues de Rome et ses Environs \" together with the printmaker Giovanni Volpato in 1780. The series was a runaway success. The \" view of the Pantheon \" published in the series served as a basis for the present watercolour. The only other known version is in a private collection in Geneva. In 1784 he embarked on the large-scale watercolours which are now seen as his finest artistic achievement, no doubt encouraged by the success of his Roman prints and by the examples set by Jakob Philipp Hackert , John ‘Warwick’ Smith , Carlo Labruzzi and John Robert Cozens . He was one of the first artists to take the medium of watercolour further than tradition dictated. His drawings were heightened with body-colour and touches of varnish to achieve greater effect. The dimensions demanded the use of a number of sheets which he joined together and pasted on to the canvas. The works were framed and glazed for sale. His watercolours were intended to be hung for decorative effect rather than assigned to collectors’ cabinets or portfolios. The present watercolour is a rare example of a well-preserved work still mounted on its original canvas and stretcher and in its original frame – with the artist’s own conservatorial instructions still on the verso. Ducros’s work was widely admired by early 19th-century collectors and connoisseurs – particularly in England and Russia – and his name frequently appeared in the press. His clients included Catherine the Great , Grand Duke Paul , Sir Richard Colt Hoare of Stourhead , Sir John Acton and King Gustaf III of Sweden . In London his works sold for extraordinarily high prices: at the sale of the Cawdor Collection in June 1800 they made four times the price Lord Cawdor had paid for them on his Grand Tour fifteen years earlier. The Pantheon is the best-preserved ancient building in Rome. Built by Emperor Hadrian in AD 118-25, it was converted into a church by Pope Boniface IV in 609. Bernini added two turrets and two monumental bronze entrance doors in 1630. Ducros’s watercolour omits – in keeping with the spirit of his times – Bernini’s Baroque additions and shows the building in its ancient guise. Piranesi had adopted the same approach in 1761. The Piazza Rotonda fountain , designed in 1578 by Giacomo della Porta , is shown in the foreground to the left. It is surmounted by an obelisk discovered in 1711 when excavations were carried out near the Church of St. Ignatius Loyola.>>",
+          "bredd": 2000,
+          "hojd": 1324,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Ducros-vue-du-pantheon.jpg/960px-Ducros-vue-du-pantheon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "18th-century paintings",
+            "Italy by Abraham-Louis-Rodolphe Ducros",
+            "Paintings of fountains in Rome",
+            "Pantheon (Rome) in art",
+            "Watercolor paintings"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Spada - Concert 01.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Spada_-_Concert_01.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Pierre-Yves Beaudouin",
+          "datum": "2014-12-07 12:07:07",
+          "datum_original": "2014-12-07 12:07:07",
+          "datum_fil": "2014-12-07 15:11:27",
+          "kredit": "Own work",
+          "beskrivning": null,
+          "bredd": 3217,
+          "hojd": 2736,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Spada_-_Concert_01.jpg/960px-Spada_-_Concert_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Concert by Leonello Spada"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "Rome takes Malta"
+    },
+    {
       "id": "slaget-vid-cannae",
       "titel": "Slaget vid Cannae",
       "plats": "Cannae i Apulien, sydöstra Italien",
@@ -2080,6 +2928,19 @@
           "smal": true
         }
       ]
+    },
+    {
+      "id": "rhizon-under-rom",
+      "titel": "Rhizon underkastar sig Rom",
+      "plats": "Risan",
+      "start": -167,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Rhizon submits to Rome Risan"
     },
     {
       "id": "corlea-vagen-byggs",
@@ -2372,6 +3233,43 @@
       "soktext": "The Boii mint Biatec coins Bratislava"
     },
     {
+      "id": "titelberg",
+      "titel": "Treverernas stad på Titelberg",
+      "plats": "Titelberg vid Pétange och Differdange, Luxemburg",
+      "start": -99,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q1463952",
+      "kandidater": [
+        {
+          "fil": "File:Titelberg west 07.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Titelberg_west_07.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": null,
+          "datum": "8 September 2017, 15:37",
+          "datum_original": "8 September 2017, 15:37",
+          "datum_fil": "2019-12-11 00:27:37",
+          "kredit": "Jona Lendering",
+          "beskrivning": "Titelberg – West",
+          "bredd": 4928,
+          "hojd": 3264,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Titelberg_west_07.jpg/960px-Titelberg_west_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Oppidum Tëtelbierg",
+            "September 2017 Luxembourg photographs"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
       "id": "uppakra",
       "titel": "Uppåkra, järnålderns centralplats",
       "plats": "Uppåkra, sydväst om Lund, Skåne",
@@ -2396,6 +3294,120 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "The ship carrying the Antikythera mechanism sinks"
+    },
+    {
+      "id": "rom-annekterar-cypern",
+      "titel": "Rom annekterar Cypern",
+      "plats": "Cypern (huvudstad Nea Pafos)",
+      "start": -57,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Great men and famous women - a series of pen and pencil sketches of the lives of more than 200 of the most prominent personages in history Volume 1 (1894) (14596614490).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Great_men_and_famous_women_-_a_series_of_pen_and_pencil_sketches_of_the_lives_of_more_than_200_of_the_most_prominent_personages_in_history_Volume_1_(1894)_(14596614490).jpg",
+          "kalla": "commons-sok",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1894",
+          "datum_original": "1894",
+          "datum_fil": "2015-09-24 10:01:38",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14596614490/ Source book page: https://archive.org/stream/greatfamous01hornuoft/greatfamous01hornuoft#page/n86/mode/1up",
+          "beskrivning": "Identifier : greatfamous01hornuoft ( find matches ) Title : Great men and famous women : a series of pen and pencil sketches of the lives of more than 200 of the most prominent personages in history Volume 1 Year : 1894 ( 1890s ) Authors : Horne, Charles F. (Charles Francis), 1870-1942 Subjects : Biography Publisher : New York : Selmar Hess Contributing Library : Kelly - University of Toronto View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: ROME UNDER TRAJAN —A CHARIOT RACE by ULPIANO CHECO Text Appearing After Image: TRAJAN 49 though brilliant failure. In the retreat from Ctesiphon (117), the old emper- or tasted for almost the first time the bitterness of defeat in the field. He at- tacked the desert city of Hatra, westward of the Tigris, whose importance is still attested by grand ruins. The want of water made it impossible to maintain a large force near the city, and the brave Arabs routed the Roman cavalry. Tra- jan, who narrowly escaped being killed, was forced to withdraw. A more alarming difficulty lay before him. Taking advantage of the absence of the emperor in the far East, and possibly by an understanding with the leaders of the rising in Armenia and the annexed portions of Parthia, the Jews all over the East had taken up arms at the same moment, and at a given signal. The massacres they committed were portentous. In Cyprus 240,000 men are said to have been put to death, and at Cyrene 220,000. At Alexandria, on the other hand, many Jews were killed. The Romans punished massacre by massacre, and Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2288,
+          "hojd": 1460,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Great_men_and_famous_women_-_a_series_of_pen_and_pencil_sketches_of_the_lives_of_more_than_200_of_the_most_prominent_personages_in_history_Volume_1_%281894%29_%2814596614490%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ancient Rome in history paintings",
+            "Chariot racing",
+            "Collections of the Museo Ulpiano Checa",
+            "Great men and famous women - a series of pen and pencil sketches of the lives of more than 200 of the most prominent personages in history (1894)",
+            "Paintings of horses by Ulpiano Checa"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        }
+      ],
+      "soktext": "Rome annexes Cyprus"
+    },
+    {
+      "id": "augusta-raurica-grundas",
+      "titel": "Augusta Raurica grundas",
+      "plats": "Augst öster om Basel, Schweiz",
+      "start": -43,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "two-sources",
+      "wikidata": "Q610371",
+      "kandidater": [
+        {
+          "fil": "File:Augusta Raurica - Pratteln (CH) - Amphiteatro.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Augusta_Raurica_-_Pratteln_(CH)_-_Amphiteatro.JPG",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Guido Radig",
+          "datum": "2007-09-18",
+          "datum_original": "2007-09-18",
+          "datum_fil": "2010-05-04 18:08:14",
+          "kredit": "Own work",
+          "beskrivning": "Roman Theatre, Augusta Raurica (Colonia Augusta Rauricorum), Augst (CH), Switzerland",
+          "bredd": 2048,
+          "hojd": 1152,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Augusta_Raurica_-_Pratteln_%28CH%29_-_Amphiteatro.JPG/960px-Augusta_Raurica_-_Pratteln_%28CH%29_-_Amphiteatro.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ancient Roman theatre (Augusta Raurica)"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
+      "id": "tongeren-grundas",
+      "titel": "Romarna anlägger Tongeren",
+      "plats": "Tongeren, Belgien",
+      "start": -9,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q190113",
+      "kandidater": [
+        {
+          "fil": "File:20100706 tongeren25-c.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:20100706_tongeren25-c.JPG",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "original: Jeanhousen derivative work: P199",
+          "datum": "2009-10-25",
+          "datum_original": "2009-10-25",
+          "datum_fil": "2015-03-08 15:49:54",
+          "kredit": "This file was derived from: 20100706 tongeren25.JPG :",
+          "beskrivning": "Grote Markt, Tongeren, Belgium",
+          "bredd": 3872,
+          "hojd": 2100,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/20100706_tongeren25-c.JPG/960px-20100706_tongeren25-c.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Grote Markt (Tongeren)"
+          ],
+          "smal": false
+        }
+      ]
     },
     {
       "id": "damhjortar-fors-till-britannien",
@@ -2582,6 +3594,172 @@
       "soktext": "The Hoby grave on Lolland Hoby on Lolland"
     },
     {
+      "id": "templet-i-evora",
+      "titel": "Ett romerskt tempel i Évora",
+      "plats": "Évora",
+      "start": 1,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Evora - Roman Temple - Wall.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Evora_-_Roman_Temple_-_Wall.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Ingo Mehling",
+          "datum": "2022-01-15 15:46:45",
+          "datum_original": "2022-01-15 15:46:45",
+          "datum_fil": "2022-02-15 10:13:50",
+          "kredit": "Own work",
+          "beskrivning": "Évora / Portugal, Alentejo - Wall of Socket of Roman Temple",
+          "bredd": 6000,
+          "hojd": 4000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Evora_-_Roman_Temple_-_Wall.jpg/960px-Evora_-_Roman_Temple_-_Wall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Templo Romano de Évora"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Roman Temple Evora Portugal 01.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Roman_Temple_Evora_Portugal_01.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Norbert Nagel",
+          "datum": "2015-08-01 11:29:34",
+          "datum_original": "2015-08-01 11:29:34",
+          "datum_fil": "2023-02-25 18:13:24",
+          "kredit": "Own work",
+          "beskrivning": "Roman Temple, Evora, Portugal.",
+          "bredd": 6500,
+          "hojd": 4459,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Roman_Temple_Evora_Portugal_01.jpg/960px-Roman_Temple_Evora_Portugal_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Templo Romano de Évora"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Roman Temple Evora Portugal 02.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Roman_Temple_Evora_Portugal_02.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Norbert Nagel",
+          "datum": "2015-08-01 11:33:12",
+          "datum_original": "2015-08-01 11:33:12",
+          "datum_fil": "2023-02-25 18:13:23",
+          "kredit": "Own work",
+          "beskrivning": "Roman Temple Evora Portugal",
+          "bredd": 6800,
+          "hojd": 4399,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Roman_Temple_Evora_Portugal_02.jpg/960px-Roman_Temple_Evora_Portugal_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Templo Romano de Évora"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Evora - Roman Temple - Columns.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Evora_-_Roman_Temple_-_Columns.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Ingo Mehling",
+          "datum": "2022-01-14 15:44:15",
+          "datum_original": "2022-01-14 15:44:15",
+          "datum_fil": "2022-02-15 10:13:53",
+          "kredit": "Own work",
+          "beskrivning": "Évora / Portugal, Alentejo - Columns of Roman Temple",
+          "bredd": 3943,
+          "hojd": 3834,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Evora_-_Roman_Temple_-_Columns.jpg/960px-Evora_-_Roman_Temple_-_Columns.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Templo Romano de Évora from the west"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Evora - Roman Temple - Backside.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Evora_-_Roman_Temple_-_Backside.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Ingo Mehling",
+          "datum": "2022-01-15 15:57:03",
+          "datum_original": "2022-01-15 15:57:03",
+          "datum_fil": "2022-02-15 10:13:49",
+          "kredit": "Own work",
+          "beskrivning": "Évora / Portugal, Alentejo - Backside of Roman Temple",
+          "bredd": 5704,
+          "hojd": 3856,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Evora_-_Roman_Temple_-_Backside.jpg/960px-Evora_-_Roman_Temple_-_Backside.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Templo Romano de Évora from the southeast"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "A Roman temple in Évora Évora"
+    },
+    {
+      "id": "varusslaget",
+      "titel": "Slaget i Teutoburgerskogen",
+      "plats": "Troligen vid Kalkriese, Tyskland",
+      "start": 9,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "two-sources",
+      "wikidata": "Q87779",
+      "kandidater": [
+        {
+          "fil": "File:Varus01.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Varus01.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": null,
+          "datum": "2009-03-24 13:28:11",
+          "datum_original": null,
+          "datum_fil": "2009-03-24 13:28:11",
+          "kredit": null,
+          "beskrivning": null,
+          "bredd": 989,
+          "hojd": 674,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Varus01.jpg/960px-Varus01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Battle of the Teutoburg Forest",
+            "Reconstructions of Germanic fortifications of the battle of the Teutoburg Forest"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
       "id": "claudius-tunnel-vid-fucinosjon",
       "titel": "Claudius tunnel ska sänka Fucinosjön",
       "plats": "Claudius tunnlar vid berget Salviano nära Avezzano, Abruzzo, Italien",
@@ -2620,6 +3798,19 @@
         }
       ],
       "soktext": "Claudius's tunnel to lower the Fucine Lake"
+    },
+    {
+      "id": "paulus-och-barnabas-pa-cypern",
+      "titel": "Paulus och Barnabas reser på Cypern",
+      "plats": "Cypern",
+      "start": 45,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Paul and Barnabas travel through Cyprus Cyprus"
     },
     {
       "id": "guldgruvan-i-las-medulas",
@@ -2671,6 +3862,19 @@
       "soktext": "Nero starts digging a canal across the Isthmus of Corinth Isthmus of Corinth"
     },
     {
+      "id": "batavernas-uppror",
+      "titel": "Batavernas uppror mot Rom",
+      "plats": "Nijmegen (Noviomagus), Gelderland, Nederländerna; upproret gällde hela Rhendeltat",
+      "start": 69,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The revolt of the Batavi against Rome Nijmegen (Noviomagus)"
+    },
+    {
       "id": "herkules-torn-i-a-coruna",
       "titel": "Herkules torn, en romersk fyr vid Atlanten",
       "plats": "A Coruña, Galicien, Spanien",
@@ -2719,6 +3923,55 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Roman objects at Drumanagh on Ireland’s east coast Drumanagh near Loughshinny"
+    },
+    {
+      "id": "legionen-i-aquincum",
+      "titel": "Legionen i Aquincum",
+      "plats": "Aquincum i Óbuda, Budapest, Ungern",
+      "start": 89,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q623345",
+      "kandidater": [
+        {
+          "fil": "File:Polgárváros1.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Polg%C3%A1rv%C3%A1ros1.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY 3.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/3.0",
+          "upphovsperson": "Civertan",
+          "datum": "2008-05-14",
+          "datum_original": "2008-05-14",
+          "datum_fil": "2009-05-13 16:09:52",
+          "kredit": "Own work",
+          "beskrivning": "Aquincum, Hungary, Budapest, aerial photography",
+          "bredd": 402,
+          "hojd": 600,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Polg%C3%A1rv%C3%A1ros1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Aerial views of Aquincum"
+          ],
+          "smal": true
+        }
+      ]
+    },
+    {
+      "id": "garden-pa-genesmon",
+      "titel": "Järnåldersgården på Genesmon",
+      "plats": "Genesmon, Gene, Ångermanland",
+      "start": 100,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Iron Age farm at Genesmon Genesmon"
     },
     {
       "id": "gravfaltet-vid-driffield-terrace",
@@ -2991,6 +4244,43 @@
       ]
     },
     {
+      "id": "hadrianus-mur",
+      "titel": "Hadrianus mur börjar byggas",
+      "plats": "Hadrianus mur, Northumberland, England",
+      "start": 122,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "two-sources",
+      "wikidata": "Q57357",
+      "kandidater": [
+        {
+          "fil": "File:Section of Hadrian's Wall 1.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Section_of_Hadrian%27s_Wall_1.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "quisnovus from Gloucester, England",
+          "datum": "2010-10-28 11:47",
+          "datum_original": "2010-10-28 11:47",
+          "datum_fil": "2021-03-18 12:25:25",
+          "kredit": "Hadrian's Wall",
+          "beskrivning": "A section of Hadrian's Wall located in the North of the United Kingdom",
+          "bredd": 2288,
+          "hojd": 1712,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Section_of_Hadrian%27s_Wall_1.jpg/960px-Section_of_Hadrian%27s_Wall_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Hadrian's Wall",
+            "Hadrian's Wall Path"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
       "id": "vaxtavlan-fran-alburnus-maior",
       "titel": "Gruvstaden Alburnus Maior nämns på en vaxtavla",
       "plats": "Roșia Montană (Alburnus Maior), Alba, Rumänien",
@@ -3101,6 +4391,177 @@
       ]
     },
     {
+      "id": "marcus-aurelius-i-carnuntum",
+      "titel": "Marcus Aurelius i Carnuntum",
+      "plats": "Carnuntum vid Donau, mellan Wien och Bratislava, Niederösterreich, Österrike",
+      "start": 172,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q508815",
+      "kandidater": [
+        {
+          "fil": "File:Aerial image of Carnuntum (view from the southeast).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Carnuntum_(view_from_the_southeast).jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Carsten Steger",
+          "datum": "2026-06-27 10:03:11",
+          "datum_original": "2026-06-27 10:03:11",
+          "datum_fil": "2026-09-12 17:09:37",
+          "kredit": "Own work",
+          "beskrivning": "Aerial image of Carnuntum (view from the southeast)",
+          "bredd": 4400,
+          "hojd": 2600,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Aerial_image_of_Carnuntum_%28view_from_the_southeast%29.jpg/960px-Aerial_image_of_Carnuntum_%28view_from_the_southeast%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2026 aerial photographs of Austria",
+            "2026 in Bezirk Bruck an der Leitha",
+            "Aerial photographs of Lower Austria",
+            "Carnuntum",
+            "June 2026 in Lower Austria",
+            "Open air museum Petronell"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
+      "id": "romersk-inskription-i-trencin",
+      "titel": "Romersk inskription i Trenčín",
+      "plats": "Borgklippan i Trenčín, Slovakien",
+      "start": 179,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Mommsen & Hirschfeld transcription of Roman inscription in Trenčín (1893).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Mommsen_%26_Hirschfeld_transcription_of_Roman_inscription_in_Tren%C4%8D%C3%ADn_(1893).png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Theodor Mommsen/Otto Hirschfeld (authors of transcription), József Hampel (published)",
+          "datum": "1893",
+          "datum_original": "1893",
+          "datum_fil": "2017-08-23 00:17:24",
+          "kredit": "[Hampel, József]. VI. MOMMSEN a trencséni várszikla föliratáról. In Archaeologiai Értesítő (Pest: Magyar Tudományos Akadémia). XIII. kötet. 1893, p. 265. PDF .",
+          "beskrivning": "Transcription of Roman inscription in Trenčín made by Theodor Mommsen and Otto Hirschfeld in 1893 and published by József Hampel in Archaeologiai Értesítő .",
+          "bredd": 902,
+          "hojd": 578,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Mommsen_%26_Hirschfeld_transcription_of_Roman_inscription_in_Tren%C4%8D%C3%ADn_%281893%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Roman inscription in Trenčín"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:2016 Roman inscription in Trencin.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:2016_Roman_inscription_in_Trencin.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Qasinka",
+          "datum": "2016-04-30 14:53:28",
+          "datum_original": "2016-04-30 14:53:28",
+          "datum_fil": "2016-04-30 18:16:35",
+          "kredit": "Own work",
+          "beskrivning": "Roman inscription in Trenčín",
+          "bredd": 2560,
+          "hojd": 1920,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/2016_Roman_inscription_in_Trencin.jpg/960px-2016_Roman_inscription_in_Trencin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Roman inscription in Trenčín"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Trenčín, římský nápis, informační tabule (1).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Tren%C4%8D%C3%ADn,_%C5%99%C3%ADmsk%C3%BD_n%C3%A1pis,_informa%C4%8Dn%C3%AD_tabule_(1).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Jan Polák",
+          "datum": "2012-10-04 12:58:03",
+          "datum_original": "2012-10-04 12:58:03",
+          "datum_fil": "2012-10-10 21:29:24",
+          "kredit": "Own work This file was uploaded with Commonist .",
+          "beskrivning": "Informační tabule u římského nápisu na skále ve slovenském Trenčíně.",
+          "bredd": 3072,
+          "hojd": 2304,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Tren%C4%8D%C3%ADn%2C_%C5%99%C3%ADmsk%C3%BD_n%C3%A1pis%2C_informa%C4%8Dn%C3%AD_tabule_%281%29.jpg/960px-Tren%C4%8D%C3%ADn%2C_%C5%99%C3%ADmsk%C3%BD_n%C3%A1pis%2C_informa%C4%8Dn%C3%AD_tabule_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Information boards in Trenčín District",
+            "Roman inscription in Trenčín"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Trenčín, římský nápis (1).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Tren%C4%8D%C3%ADn,_%C5%99%C3%ADmsk%C3%BD_n%C3%A1pis_(1).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Jan Polák",
+          "datum": "2012-10-04 12:56:52",
+          "datum_original": "2012-10-04 12:56:52",
+          "datum_fil": "2012-10-10 21:27:59",
+          "kredit": "Own work This file was uploaded with Commonist .",
+          "beskrivning": "Římský nápis na skále v Trenčíně.",
+          "bredd": 3072,
+          "hojd": 2304,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Tren%C4%8D%C3%ADn%2C_%C5%99%C3%ADmsk%C3%BD_n%C3%A1pis_%281%29.jpg/960px-Tren%C4%8D%C3%ADn%2C_%C5%99%C3%ADmsk%C3%BD_n%C3%A1pis_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Roman inscription in Trenčín"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Trencin-Roman2.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Trencin-Roman2.JPG",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": null,
+          "datum": "2006-09-21 17:32:00",
+          "datum_original": null,
+          "datum_fil": "2006-09-21 17:32:00",
+          "kredit": null,
+          "beskrivning": "To the victory of emperor dedicated by 855 soldiers of II. Legion of an army stationed in Laugaricio. Made to order of Marcus Valerius Maximianus, a legate of the Second Auxiliary legion.",
+          "bredd": 2048,
+          "hojd": 1536,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Trencin-Roman2.JPG/960px-Trencin-Roman2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Roman inscription in Trenčín"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "A Roman inscription in Trenčín"
+    },
+    {
       "id": "guldet-i-timra",
       "titel": "Guldet i Timrå och handeln i Medelpad",
       "plats": "Indalsälvens mynning vid Timrå, Medelpad, Sverige",
@@ -3164,6 +4625,171 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "The horses in Lithuania's graves"
+    },
+    {
+      "id": "anundshog",
+      "titel": "Anundshög",
+      "plats": "Anundshög, Badelunda, Västmanland",
+      "start": 210,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q612476",
+      "kandidater": [
+        {
+          "fil": "File:Anundshög, Västerås1004.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Anundsh%C3%B6g,_V%C3%A4ster%C3%A5s1004.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 2.5",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.5",
+          "upphovsperson": "Christer Johansson",
+          "datum": "2006-06-30",
+          "datum_original": "2006-06-30",
+          "datum_fil": "2006-06-30 11:54:25",
+          "kredit": "Own work (File produced by Christer Johansson )",
+          "beskrivning": "Anundshög, Västerås",
+          "bredd": 3008,
+          "hojd": 2000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Anundsh%C3%B6g%2C_V%C3%A4ster%C3%A5s1004.jpg/960px-Anundsh%C3%B6g%2C_V%C3%A4ster%C3%A5s1004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Anundshög"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
+      "id": "musmosaiken-i-vichten",
+      "titel": "Musmosaiken i Vichten",
+      "plats": "Vichten, Luxemburg",
+      "start": 240,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Vichten Roman Mosaic (51187784649).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Vichten_Roman_Mosaic_(51187784649).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "TimeTravelRome",
+          "datum": "2021-05-16 14:15",
+          "datum_original": "2021-05-16 14:15",
+          "datum_fil": "2021-07-14 19:29:06",
+          "kredit": "Vichten Roman Mosaic",
+          "beskrivning": "The Vichten mosaic depicts Homer discussing with Calliope, the Muse of epic and elegiac poetry. They are surrounded by 8 other muses. The mosaic was produced n 240 AD in Trier and found in 1995 in Vichten. The original is now in the in the Luxembourg National Museum of History and Art (MNHA).",
+          "bredd": 6000,
+          "hojd": 4000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Vichten_Roman_Mosaic_%2851187784649%29.jpg/960px-Vichten_Roman_Mosaic_%2851187784649%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ancient Roman mosaic in Vichten"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Vichten Roman Mosaic (51187227013).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Vichten_Roman_Mosaic_(51187227013).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "TimeTravelRome",
+          "datum": "2021-05-16 14:16",
+          "datum_original": "2021-05-16 14:16",
+          "datum_fil": "2021-07-14 19:29:32",
+          "kredit": "Vichten Roman Mosaic",
+          "beskrivning": "The Vichten mosaic depicts Homer discussing with Calliope, the Muse of epic and elegiac poetry. They are surrounded by 8 other muses. The mosaic was produced n 240 AD in Trier and found in 1995 in Vichten. The original is now in the in the Luxembourg National Museum of History and Art (MNHA).",
+          "bredd": 6000,
+          "hojd": 4000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Vichten_Roman_Mosaic_%2851187227013%29.jpg/960px-Vichten_Roman_Mosaic_%2851187227013%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ancient Roman mosaic in Vichten"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Vichten Roman Mosaic (51187227173).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Vichten_Roman_Mosaic_(51187227173).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "TimeTravelRome",
+          "datum": "2021-05-16 14:14",
+          "datum_original": "2021-05-16 14:14",
+          "datum_fil": "2021-07-14 19:29:19",
+          "kredit": "Vichten Roman Mosaic",
+          "beskrivning": "The Vichten mosaic depicts Homer discussing with Calliope, the Muse of epic and elegiac poetry. They are surrounded by 8 other muses. The mosaic was produced n 240 AD in Trier and found in 1995 in Vichten. The original is now in the in the Luxembourg National Museum of History and Art (MNHA).",
+          "bredd": 6000,
+          "hojd": 4000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Vichten_Roman_Mosaic_%2851187227173%29.jpg/960px-Vichten_Roman_Mosaic_%2851187227173%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ancient Roman mosaic in Vichten"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Vichten Roman Mosaic (51186309172).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Vichten_Roman_Mosaic_(51186309172).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "TimeTravelRome",
+          "datum": "2021-05-16 14:17",
+          "datum_original": "2021-05-16 14:17",
+          "datum_fil": "2021-07-14 19:28:48",
+          "kredit": "Vichten Roman Mosaic",
+          "beskrivning": "The Vichten mosaic depicts Homer discussing with Calliope, the Muse of epic and elegiac poetry. They are surrounded by 8 other muses. The mosaic was produced n 240 AD in Trier and found in 1995 in Vichten. The original is now in the in the Luxembourg National Museum of History and Art (MNHA).",
+          "bredd": 6000,
+          "hojd": 4000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Vichten_Roman_Mosaic_%2851186309172%29.jpg/960px-Vichten_Roman_Mosaic_%2851186309172%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ancient Roman mosaic in Vichten"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Vichten Roman Mosaic (51188075985).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Vichten_Roman_Mosaic_(51188075985).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "TimeTravelRome",
+          "datum": "2021-05-16 14:15",
+          "datum_original": "2021-05-16 14:15",
+          "datum_fil": "2021-07-14 19:28:42",
+          "kredit": "Vichten Roman Mosaic",
+          "beskrivning": "The Vichten mosaic depicts Homer discussing with Calliope, the Muse of epic and elegiac poetry. They are surrounded by 8 other muses. The mosaic was produced n 240 AD in Trier and found in 1995 in Vichten. The original is now in the in the Luxembourg National Museum of History and Art (MNHA).",
+          "bredd": 6000,
+          "hojd": 4000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Vichten_Roman_Mosaic_%2851188075985%29.jpg/960px-Vichten_Roman_Mosaic_%2851188075985%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ancient Roman mosaic in Vichten"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Muses mosaic of Vichten Vichten"
     },
     {
       "id": "kyla-i-syditalien-245-275",
@@ -3308,6 +4934,43 @@
       "soktext": "Cold and dry in southern Italy"
     },
     {
+      "id": "bjorkebaten",
+      "titel": "Björkebåten",
+      "plats": "Björke, Hille, Gästrikland",
+      "start": 250,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q879501",
+      "kandidater": [
+        {
+          "fil": "File:Hillebåten (2).JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Hilleb%C3%A5ten_(2).JPG",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Boatbuilder",
+          "datum": "2009-11",
+          "datum_original": "2009-11",
+          "datum_fil": "2009-12-21 19:34:36",
+          "kredit": "Own work",
+          "beskrivning": "Boat from Hille--Hillebåten Replika from Vikingshipmuseum",
+          "bredd": 4288,
+          "hojd": 2848,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Hilleb%C3%A5ten_%282%29.JPG/960px-Hilleb%C3%A5ten_%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Björke boat",
+            "Viking Ship Museum (Roskilde)"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
       "id": "aldsta-hona-i-finland-pa-aland",
       "titel": "Finlands äldsta daterade höns fanns på Åland",
       "plats": "Kvarnbo i Saltvik, Åland, Finland (punkten är byn)",
@@ -3321,6 +4984,19 @@
       "soktext": "Finland's oldest dated chicken remains came from Åland Kvarnbo in Saltvik"
     },
     {
+      "id": "den-senantika-bosattningen-ulpiana",
+      "titel": "Bosättningen Ulpiana under senantiken",
+      "plats": "Ulpiana",
+      "start": 300,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The settlement of Ulpiana in Late Antiquity Ulpiana"
+    },
+    {
       "id": "idrottande-kvinnor-i-villa-romana-del-casale",
       "titel": "Idrottande kvinnor i Villa Romana del Casale",
       "plats": "Villa Romana del Casale vid Piazza Armerina, Sicilien, Italien",
@@ -3332,6 +5008,128 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Women athletes in the Villa Romana del Casale"
+    },
+    {
+      "id": "tureholmsskatten",
+      "titel": "Tureholmsskatten",
+      "plats": "Tuna på Tureholms ägor vid Trosa, Södermanland",
+      "start": 300,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q10706538",
+      "kandidater": [
+        {
+          "fil": "File:Ledad halsring Tureholmsskatten - Historiska museet - 108881 HST - 323523.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ledad_halsring_Tureholmsskatten_-_Historiska_museet_-_108881_HST_-_323523.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": null,
+          "datum": "1995-05-15",
+          "datum_original": "1995-05-15",
+          "datum_fil": "2024-02-22 14:43:38",
+          "kredit": "National Historical Museums of Sweden",
+          "beskrivning": "Image depicting torque from Tureholm treasure with object number 108881_HST in the collection of the Swedish History Museum.",
+          "bredd": 3072,
+          "hojd": 2048,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Ledad_halsring_Tureholmsskatten_-_Historiska_museet_-_108881_HST_-_323523.jpg/960px-Ledad_halsring_Tureholmsskatten_-_Historiska_museet_-_108881_HST_-_323523.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [],
+          "smal": false
+        },
+        {
+          "fil": "File:Ledad halsring Tureholmsskatten - Historiska museet - 108881 HST - 14258.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ledad_halsring_Tureholmsskatten_-_Historiska_museet_-_108881_HST_-_14258.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": null,
+          "datum": "2000-12-08",
+          "datum_original": "2000-12-08",
+          "datum_fil": "2024-02-22 14:41:12",
+          "kredit": "National Historical Museums of Sweden",
+          "beskrivning": "Image depicting torque from the Tureholm treasure with object number 108881_HST in the collection of the Swedish History Museum.",
+          "bredd": 6144,
+          "hojd": 4096,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Ledad_halsring_Tureholmsskatten_-_Historiska_museet_-_108881_HST_-_14258.jpg/960px-Ledad_halsring_Tureholmsskatten_-_Historiska_museet_-_108881_HST_-_14258.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [],
+          "smal": false
+        },
+        {
+          "fil": "File:Ledad halsring Tureholmsskatten - Historiska museet - 108881 HST - 323520.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ledad_halsring_Tureholmsskatten_-_Historiska_museet_-_108881_HST_-_323520.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": null,
+          "datum": "1995-05-15",
+          "datum_original": "1995-05-15",
+          "datum_fil": "2024-02-22 14:43:20",
+          "kredit": "National Historical Museums of Sweden",
+          "beskrivning": "Image depicting torque from Tureholm treasure with object number 108881_HST in the collection of the Swedish History Museum.",
+          "bredd": 3072,
+          "hojd": 2048,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Ledad_halsring_Tureholmsskatten_-_Historiska_museet_-_108881_HST_-_323520.jpg/960px-Ledad_halsring_Tureholmsskatten_-_Historiska_museet_-_108881_HST_-_323520.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [],
+          "smal": false
+        },
+        {
+          "fil": "File:Ledad halsring Tureholmsskatten - Historiska museet - 108881 HST - 323522.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ledad_halsring_Tureholmsskatten_-_Historiska_museet_-_108881_HST_-_323522.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": null,
+          "datum": "1995-05-15",
+          "datum_original": "1995-05-15",
+          "datum_fil": "2024-02-22 14:43:32",
+          "kredit": "National Historical Museums of Sweden",
+          "beskrivning": "Image depicting torque from Tureholm treasure with object number 108881_HST in the collection of the Swedish History Museum.",
+          "bredd": 3072,
+          "hojd": 2048,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Ledad_halsring_Tureholmsskatten_-_Historiska_museet_-_108881_HST_-_323522.jpg/960px-Ledad_halsring_Tureholmsskatten_-_Historiska_museet_-_108881_HST_-_323522.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [],
+          "smal": false
+        },
+        {
+          "fil": "File:Ledad halsring Tureholmsskatten - Historiska museet - 108881 HST - 323521.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ledad_halsring_Tureholmsskatten_-_Historiska_museet_-_108881_HST_-_323521.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": null,
+          "datum": "1995-05-15",
+          "datum_original": "1995-05-15",
+          "datum_fil": "2024-02-22 14:43:26",
+          "kredit": "National Historical Museums of Sweden",
+          "beskrivning": "Image depicting torque from Tureholm treasure with object number 108881_HST in the collection of the Swedish History Museum.",
+          "bredd": 3072,
+          "hojd": 2048,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Ledad_halsring_Tureholmsskatten_-_Historiska_museet_-_108881_HST_-_323521.jpg/960px-Ledad_halsring_Tureholmsskatten_-_Historiska_museet_-_108881_HST_-_323521.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [],
+          "smal": false
+        }
+      ],
+      "soktext": "The Tureholm Treasure",
+      "anmarkningar": [
+        "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+      ]
     },
     {
       "id": "vattengraven-i-levanluhta",
@@ -3496,6 +5294,42 @@
       "soktext": "The Imenkovo culture on the Middle Volga The Middle Volga"
     },
     {
+      "id": "nekropolen-i-sopianae",
+      "titel": "Den tidigkristna nekropolen i Sopianae",
+      "plats": "Pécs (romerska Sopianae), Ungern",
+      "start": 301,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q927535",
+      "kandidater": [
+        {
+          "fil": "File:Pécs - Early Christian Mausoleum 02.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:P%C3%A9cs_-_Early_Christian_Mausoleum_02.JPG",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Lestat (Jan Mehlich)",
+          "datum": "2012-07-17",
+          "datum_original": "2012-07-17",
+          "datum_fil": "2013-09-30 18:40:56",
+          "kredit": "Own work",
+          "beskrivning": "Early Christian Mausoleum in Pécs (Hungary).",
+          "bredd": 3888,
+          "hojd": 2592,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/P%C3%A9cs_-_Early_Christian_Mausoleum_02.JPG/960px-P%C3%A9cs_-_Early_Christian_Mausoleum_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Early Christian Necropolis of Pécs"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
       "id": "goternas-gravar-i-bulgarien",
       "titel": "Arvsmassa från gravplatser med gotisk anknytning i Bulgarien",
       "plats": "Aquae Calidae vid Burgas, Bulgarien (en av två gravplatser; den andra är Khan Omurtags aul vid Sjumen)",
@@ -3507,6 +5341,44 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "DNA from Gothic-associated burial sites in Bulgaria"
+    },
+    {
+      "id": "judarna-i-koln-321",
+      "titel": "Judarna i Köln nämns",
+      "plats": "Köln, Tyskland",
+      "start": 321,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Arms of Nottingham - Essex Borough arms and the traditional arms of Essex and the arms of Chelmsford diocese.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Arms_of_Nottingham_-_Essex_Borough_arms_and_the_traditional_arms_of_Essex_and_the_arms_of_Chelmsford_diocese.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Benham, W. Gurney (William Gurney), Sir, 1859-1944",
+          "datum": "1916",
+          "datum_original": "1916",
+          "datum_fil": "2022-08-12 14:45:22",
+          "kredit": "Essex Borough arms and the traditional arms of Essex and the arms of Chelmsford diocese",
+          "beskrivning": "Arms of Nottingham. Identical with those authorised for Colchester in 1558 except that the staves forming the cross are ' vert ' (green), instead of ' argent ' (white or silver). Text: COLCHESTER. THE ARMES OF THE TOWNE OF COLCHESTER. Gules, two staves raguly and couped, one in pale surmounted by the other in fess, both argent, between two ducal coronets in chief or, the bottom part of the staff [in pale*] enfiled with a ducal coronet of the last. Taken in the tyme of John Best and John Maynard Bayly ffes the xxvjth of August 155S. It is not necessary to translate the heraldic terms, as this is the description of the arms shown in Fig. i of coloured Plate I. Why were these arms different from the older form ? Why had the three nails vanished, why had the two staves become argent (silver or white) instead of green, and why were they simply crossed instead of being conjoined ? There is every reason to suppose that the motive for these alterations, or at any rate for two of them, is to be found in the famihar cry of * No Popery.* At the time of the Reforma- tion, the College of Arms had instructions, presumably from high quarters, to purge armorial bearings, when opportunity occurred, of what had become regarded as Romish superstitions. Many cases are on record — notably, the arms of the Merchant Taylors' Company of London — of coats of arms which were ' reformed ' in this way. The movement Lad begun in the reign of Henry VIII. , and had no doubt continued with additional vigour during the time of Edward VI. It need not. therefore, be regarded as strange that the record of the altered arms happens to be dated in the last month but three of the reign of Queen Mary. The alteration was no doubt some years earher, and the entry of 26th August 1558, only professes to be a record of arms existing and recognised at that date. What then was the hidden meaning of the older Arms of the Borough ? It is not at all difficult to elucidate, and it is • Thc»e words have been accidentally omitted. COLCrtESTER. 5 worth elucidation, for those arms are really a beautiful, ingenious, and at the same time decorative specimen of heraldic symboHsm. Clearly they must be considered in conjunction with the repre- sentation of St. Helena which accompanies them both on the charter and on the borough seal. On the charter in a scroll round the figure of Helena is the inscription : ' Sancta Elena nata fuit in Colcestria. Mater Constantini fuit et Sanctam Crucem invenit Elena.' (St. Helen was born in Colchester. Helen was the mother of Constantine and she found the Holy Cross.) There is plenty of other evidence to show that Helena was regarded as the patron Saint of Colchester, and that the legend of her birth in the town (she was reputed to be the daugh- ter of King Coel Godebog) was devoutly believed, and was regarded as the great glory of Colchester: The story of Helen and of her discovery of relics, held in extraordinary veneration throughout Europe, had greatly impressed the imagination of all Christendom. Her chief exploits were the finding of the Holy Cross and of the three Holy Nails, and last, but not least, her discovery of the bodies of the three Holy Kings, otherwise the Magi, whose reputed remains are still magnificently enshrined in Cologne Cathedral. The arms of Colchester seem to have been clearly intended to represent the Holy Cross, the three Holy Nails, and (by means of the crowns) the Three Holy Kings, who are similarly indicated by three crowns in the City Arms of Cologne. No one has hitherto tried to explain the markings in the centre of the ' cross,' dividing it into four portions. The legends about the Invention of the Cross were well known to clerics and laity in all Christian countries, and were doubtless specially well-known in Colchester in medieval times, for Colchester swarmed with ecclesiastics. The cult of St. Helen was an inherited tradition ; there was an important Guild of St. Helen in the borough, and also a church specially dedicated to her. There are many versions of the story of her discovery of the Cross, and it is not necessary here to labour the slight points of difference between them and to show how embelUshments and corruptions varied the original story. As accepted in England in the fifteenth century the story was 6 AkMS OF THE ESSEX BOROUGHS. that the cross when discovered, was in four pieces — (i) the upright portion. (2) the cross beam which supported the arms, (3) the socket in which the base of the cross was fixed, and (4) the tablet or inscription board. Thus the actual cross consisted of two beams. The well-known ' Cursor Mundi,' of which numerous manuscript copies were dispersed throughout England, says that the mystic tree from which the cross was originally made (a tree whose curious legendary history is too long to be narrated here) was still in the temple at Jersualem when Helena miraculously found the True Cross. It ' gave out a sweet smell ' which indicated its connection with the cross. A Jew informed Helena of this fact and she prayed for guidance, and especially as to what she should do with the cross. Then (according to the * Cursor Mundi ') an angel was sent to her by our Lord. The angel bade her divide the cross into four parts — one was to be left in the temple at Jerusalem, one to be sent to Rome, one to Alexandria, and the fourth portion she was to take herself to her son, the Emperor Const antine.* This legend of the division of the cross seems to explain sufficiently the partition of the cross in the Colchester Borough Arms into four portions. In fact the designer has contrived to indicate the two legendary details (i) that the cross itself consisted of two separate beams ; (2) that it was divided by Helena into four pieces. These legends were at the time of the Reformation regarded as fantastic superstitions to be rooted out. So the reforming heralds omitted the nails. They chose to call the crowTis ' ducal,* though these were of the form which had always been known as royal. They changed the tincture of the cross from green or ' proper ' to argent (silver) . One excuse for doing this was that it is not correct heraldically for colour to be placed upon colour. The original intention of the green colouring (as of the ragged projections) was presumably to indicate wood. By converting this tincture into metal (argent) the symbolism of the * True Cross ' was partially destroyed. To further destroy Other versions state that it was the sacred tree in the temple — and not the cross itself — • which Helena by divine guidance cut into four pieces and sent to the four quarters of the world. This seems to be the genuine legend, but that which appears in the ' Cursor Mundi ' was prevalent in England an.i was no doubt generally accepted there. On the other hand it may be an open question whether the cross' in the arms was intended not for the • True Cross ' but for the * Holy 1 ree.' It is more likely, having regard to the inscription on the old Borough seal and the inscription (already mentioned) on the Charter, that the cross wu intended. COLCHESTER. 7 the resemblance the * cross ' was not described as such, but was made into two staves one placed over the other. By this time the heralds no doubt felt that they had purged the design of all the Romish allusiveness. They were not far wrong. For over three centuries the arms have been used in this mutilated condition, and though it was vaguely surmised by Morant and others that the crossed staves were in allusion to Helena, the rest of the symbolism has remained unsuspected and forgotten. Perhaps the time has now come when the ancient design might be safelv restored to use. ARMS OF NOTTINGHAM. Identical with those authorised for Colchester in 1558 except that the staves forming the cross are ' vert ' (green), instead of ' argent ' (whit3 or silver). As to the resemblance between the arms of Nottingham aiid Colchester, it is only necessary to state that there are iwo ancient traditions which connect Nottingham with Coel and Helena. One of these alleges that Nottingham was the burial-place of Coilus, the . British king. The other affirms that Lucius founded Nottingham and that he was son of Helena. Finally it may be added that the proper way of representing the excrescences branching out from the horizontal staff in the arms is as shown in coloured Plate I. (Fig. i), namely, pointing to the sinister side of the shield. The College of Arms has insisted on sending drawings to Colchester in which these projections are made pointing to the dexter. This error is founded on a drawing in Sir William Bysshe's ' Visitation ol Essex,' 1664 — i6b8 (see p. 9), which contains other inaccuracies of drawing (referred to under the account of th^ 8 ARMS OF THE ESSEX BOROUGHS. Maldon arms and seal). It is clear that the staff should be laid across the field of the shield in the same way as a sword or other charge of similar kind, pointing from the dexter side to the sinister. Moreover, this direction is correctly observed in drawing the horizontal staff of the cross in the arms on the Colchester Borough Charter of 1413.",
+          "bredd": 599,
+          "hojd": 596,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Arms_of_Nottingham_-_Essex_Borough_arms_and_the_traditional_arms_of_Essex_and_the_arms_of_Chelmsford_diocese.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Coats of arms of Nottingham",
+            "William Gurney Benham"
+          ],
+          "smal": true
+        }
+      ],
+      "soktext": "The Jews of Cologne are mentioned Cologne"
     },
     {
       "id": "hovdingagravarna-i-snartemo",
@@ -3585,6 +5457,49 @@
       ]
     },
     {
+      "id": "fornborgen-pa-rogstaklippen",
+      "titel": "Fornborgen på Rogstaklippen",
+      "plats": "Rogstaklippen, Torsåker, Ångermanland",
+      "start": 400,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q10656400",
+      "kandidater": [
+        {
+          "fil": "File:Torsåker - KMB - 16000300024762.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Tors%C3%A5ker_-_KMB_-_16000300024762.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.5",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.5",
+          "upphovsperson": "Jan Norrman",
+          "datum": "17 June 1988 date QS:P571,+1988-06-17T00:00:00Z/11",
+          "datum_original": "17 June 1988 date QS:P571,+1988-06-17T00:00:00Z/11",
+          "datum_fil": "2017-09-28 20:32:52",
+          "kredit": "Jan Norrman / Kulturmiljöbild, Riksantikvarieämbetet This file was provided to Wikimedia Commons by the Swedish National Heritage Board as part of the cooperation project Connected Open Heritage with Wikimedia Sverige . This file was made available by Riksantikvarieämbetet as part of the Connected Open Heritage project. The project is led by Wikimedia Sverige in cooperation with UNESCO, Wikimedia Italia and Cultural Heritage without Borders and is financed by a project grant from the Culture Foundation of the Swedish Postcode Lottery .",
+          "beskrivning": "Notera Av dokumentationsskäl har originalbeskrivningen från Riksantikvarieämbetet behållits. Tillrättalägganden och alternativa beskrivningar bör införas separat från nedanstående information. Felaktigheter kan även anmälas till denna sida . Rogstaklippen, fornborg (fornlämningsnummer, RAÄnr 2503:8). Motiv: Torsåker Nyckelord: Flygbilder Kategori: Miljöer, Odlingslandskap",
+          "bredd": 768,
+          "hojd": 512,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/2/23/Tors%C3%A5ker_-_KMB_-_16000300024762.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "1988 aerial photographs of Sweden",
+            "Aerial photographs of Kramfors Municipality",
+            "Fields in Sweden",
+            "Photographs by Jan Norrman"
+          ],
+          "smal": true
+        }
+      ],
+      "soktext": "The hillfort on Rogstaklippen Rogstaklippen",
+      "anmarkningar": [
+        "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+      ]
+    },
+    {
       "id": "guldhornen-fran-gallehus",
       "titel": "Guldhornen från Gallehus",
       "plats": "Gallehus nära Møgeltønder, Danmark",
@@ -3617,6 +5532,44 @@
             "Golden horns of Gallehus"
           ],
           "smal": true
+        }
+      ]
+    },
+    {
+      "id": "storhogarna-i-hogom",
+      "titel": "Storhögarna i Högom",
+      "plats": "Högom, Selånger, Medelpad",
+      "start": 400,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q1486714",
+      "kandidater": [
+        {
+          "fil": "File:Högomfältet panorama.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:H%C3%B6gomf%C3%A4ltet_panorama.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Freddan183",
+          "datum": "2009-09-10",
+          "datum_original": "2009-09-10",
+          "datum_fil": "2009-09-11 19:00:13",
+          "kredit": "Own work",
+          "beskrivning": "180 grader panoramavy mot nordost över Högomfältet från platsen vid Runstenen.",
+          "bredd": 3047,
+          "hojd": 1000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/H%C3%B6gomf%C3%A4ltet_panorama.jpg/960px-H%C3%B6gomf%C3%A4ltet_panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2009 in Granlo",
+            "Högom",
+            "Panoramas of Sweden"
+          ],
+          "smal": false
         }
       ]
     },
@@ -3671,6 +5624,45 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Ash from Vesuvius reaches Constantinople"
+    },
+    {
+      "id": "klodvig-dops-i-reims",
+      "titel": "Frankernas kung Klodvig döps",
+      "plats": "Reims, Frankrike (nära nuvarande Saint-Remi)",
+      "start": 496,
+      "varldsdel": "Europa",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Clovis - Grandes Chroniques de France (BNF, FR 2609), f. 18r.jpeg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Clovis_-_Grandes_Chroniques_de_France_(BNF,_FR_2609),_f._18r.jpeg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Robinet Testard",
+          "datum": "1471",
+          "datum_original": "1471",
+          "datum_fil": "2020-06-14 15:56:14",
+          "kredit": "This file comes from Gallica Digital Library and is available under the digital ID /btv1b10507341p/f49",
+          "beskrivning": "Clovis à la bataille (de Soissons ?). Baptême de Clovis. Enluminure des Grandes chroniques de France (1471). BNF, manuscrit français 2609, fol. 18 r.",
+          "bredd": 868,
+          "hojd": 1296,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/9/99/Clovis_-_Grandes_Chroniques_de_France_%28BNF%2C_FR_2609%29%2C_f._18r.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Attributed arms of Clovis",
+            "Grandes Chroniques de France (BNF, FR 2609)",
+            "Miniatures of Baptism of Clovis I"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "Clovis, king of the Franks, is baptised Reims"
     }
   ]
 }

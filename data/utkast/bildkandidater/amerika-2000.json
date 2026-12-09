@@ -3,15 +3,54 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 8,
-    "kandidater": 10,
-    "troliga": 10,
+    "handelser": 19,
+    "kandidater": 21,
+    "troliga": 21,
     "flaggade": 0,
     "avvisade": 0,
-    "smala": 0,
+    "smala": 1,
     "ej_hamtade": 0
   },
   "handelser": [
+    {
+      "id": "presidentvalet-i-mexiko-2000",
+      "titel": "Presidentvalet 2000 avslutar PRI:s styre",
+      "plats": "Mexiko (källan anger ingen stad)",
+      "start": 2000,
+      "varldsdel": "Amerika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The 2000 presidential election ends PRI rule"
+    },
+    {
+      "id": "juan-diego-helgonforklaras-2002",
+      "titel": "Juan Diego helgonförklaras",
+      "plats": "Basilikan för Vår Fru av Guadalupe, Mexico City, Mexiko",
+      "start": 2002,
+      "varldsdel": "Amerika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Juan Diego is canonised"
+    },
+    {
+      "id": "sanningskommissionen-peru-2003",
+      "titel": "Sanningskommissionen lägger fram sin slutrapport",
+      "plats": "Ayacucho, där konflikten var som hårdast (rapporten gäller hela Peru)",
+      "start": 2003,
+      "varldsdel": "Amerika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Truth Commission presents its final report Ayacucho"
+    },
     {
       "id": "orkanen-katrina",
       "titel": "Orkanen Katrina",
@@ -48,6 +87,32 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "senora-de-cao-2006",
+      "titel": "Señora de Cao, en tatuerad mochamumie, blir känd",
+      "plats": "Huaca Cao Viejo, El Brujo, Chicamadalen",
+      "start": 2006,
+      "varldsdel": "Amerika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Señora de Cao, a tattooed Moche mummy, becomes known Huaca Cao Viejo"
+    },
+    {
+      "id": "kene-kulturarv-2008",
+      "titel": "Shipibo-konibos kené blir nationellt kulturarv",
+      "plats": "Pucallpa och Ucayalifloden i Perus Amazonas",
+      "start": 2008,
+      "varldsdel": "Amerika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "two-sources",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The kené art of the Shipibo-Konibo becomes national heritage"
     },
     {
       "id": "obama-valjs-till-president",
@@ -195,6 +260,19 @@
       ]
     },
     {
+      "id": "caral-varldsarv-2009",
+      "titel": "Caral-Supe blir världsarv",
+      "plats": "Caral i Supedalen",
+      "start": 2009,
+      "varldsdel": "Amerika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Caral-Supe becomes a World Heritage Site"
+    },
+    {
       "id": "gronlands-sjalvstyre",
       "titel": "Grönland får självstyre",
       "plats": "Nuuk",
@@ -280,6 +358,341 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "torkan-i-kalifornien-2011",
+      "titel": "Kaliforniens torka 2011–2017",
+      "plats": "Kalifornien, USA",
+      "start": 2011,
+      "varldsdel": "Amerika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Dried Lakebed (Novato, CA).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Dried_Lakebed_(Novato,_CA).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "AnonymousEditor95",
+          "datum": "2017-05-14 16:52:41",
+          "datum_original": "2017-05-14 16:52:41",
+          "datum_fil": "2025-09-29 06:23:47",
+          "kredit": "Own work",
+          "beskrivning": "A dried lake in the Rush Creek Open Space Preserve, Novato, CA, during the 2011–2017 California drought",
+          "bredd": 2104,
+          "hojd": 2104,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Dried_Lakebed_%28Novato%2C_CA%29.jpg/960px-Dried_Lakebed_%28Novato%2C_CA%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Drought in California"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Dried Lakebed (Novato, CA) 2.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Dried_Lakebed_(Novato,_CA)_2.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "AnonymousEditor95",
+          "datum": "2017-05-14 16:52:41",
+          "datum_original": "2017-05-14 16:52:41",
+          "datum_fil": "2025-09-29 06:26:36",
+          "kredit": "Own work",
+          "beskrivning": "A dried lake in the Rush Creek Open Space Preserve, Novato, CA, during the 2011–2017 California drought",
+          "bredd": 4032,
+          "hojd": 3024,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Dried_Lakebed_%28Novato%2C_CA%29_2.jpg/960px-Dried_Lakebed_%28Novato%2C_CA%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Drought in California"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:California drought status (March 2014-2017) (33564436186).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:California_drought_status_(March_2014-2017)_(33564436186).png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "U.S. Energy Information Administration",
+          "datum": "2017-03-22 00:00",
+          "datum_original": "2017-03-22 00:00",
+          "datum_fil": "2019-12-27 04:07:15",
+          "kredit": "California drought status (March 2014-2017)",
+          "beskrivning": "For the first time since 2011, California’s drought is significantly weakening—a result of one of the wettest winters on record. <a href=\" https://www.eia.gov/todayinenergy/detail.php?id=30452 \" rel=\"nofollow\">www.eia.gov/todayinenergy/detail.php?id=30452</a> March 22, 2017",
+          "bredd": 576,
+          "hojd": 287,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/f/f1/California_drought_status_%28March_2014-2017%29_%2833564436186%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "2010s maps of California",
+            "Drought in California",
+            "Energy Information Administration",
+            "Maps of weather events in the United States",
+            "United States in the 2010s",
+            "Weather and climate of the United States"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Sierra-Nevada-snowpack-comparison-web-quality.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sierra-Nevada-snowpack-comparison-web-quality.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA/Modis",
+          "datum": "2015-09-14",
+          "datum_original": "2015-09-14",
+          "datum_fil": "2015-09-16 08:56:59",
+          "kredit": "NASA’s Aqua satellite, https://www.ncdc.noaa.gov/sites/default/files/Sierra-Nevada-snowpack-comparison-web-quality.jpg",
+          "beskrivning": "Comparison of snow cover March 27th 2010, which was the last year that had average snowfall in the region, and March 29th 2015 over Sierra Nevada Mountains.",
+          "bredd": 2004,
+          "hojd": 1146,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Sierra-Nevada-snowpack-comparison-web-quality.jpg/960px-Sierra-Nevada-snowpack-comparison-web-quality.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "California drought 2014",
+            "NASA MODIS images of California",
+            "Nevadan Orogeny",
+            "Satellite pictures of the Sierra Nevada (United States)",
+            "Snow in California"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Ripon, California Outdoor Watering Schedule.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ripon,_California_Outdoor_Watering_Schedule.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "TaurusEmerald",
+          "datum": "2020-09-06 14:15:06",
+          "datum_original": "2020-09-06 14:15:06",
+          "datum_fil": "2020-09-06 22:30:58",
+          "kredit": "Own work",
+          "beskrivning": "Ever since the drought in California from 2011 to 2017, certain cities provided an outdoor watering schedule to help perverse water. Currently in Ripon, houses containing even addresses water on Tuesdays, Thursdays and Saturdays. Those with odd addresses water on Wednesdays, Fridays and Sundays.",
+          "bredd": 4000,
+          "hojd": 2620,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Ripon%2C_California_Outdoor_Watering_Schedule.jpg/960px-Ripon%2C_California_Outdoor_Watering_Schedule.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Drought in California"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "California’s drought of 2011–2017 California"
+    },
+    {
+      "id": "ensamme-george-dor-2012",
+      "titel": "Ensamme George dör",
+      "plats": "Santa Cruz, Galápagos, Ecuador",
+      "start": 2012,
+      "varldsdel": "Amerika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Lonesome George -Pinta giant tortoise -Santa Cruz.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Lonesome_George_-Pinta_giant_tortoise_-Santa_Cruz.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "putneymark",
+          "datum": "2007-08-16 16:34:13",
+          "datum_original": "2007-08-16 16:34:13",
+          "datum_fil": "2008-04-16 23:15:03",
+          "kredit": "originally posted to Flickr as Lonesome George Pinta giant tortoise Santa Cruz",
+          "beskrivning": "Lonesome George, the last surviving Pinta giant tortoise, ( Geochelone nigra abingdoni ) on Santa Cruz. He died on June 24, 2012",
+          "bredd": 2073,
+          "hojd": 1186,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Lonesome_George_-Pinta_giant_tortoise_-Santa_Cruz.jpg/960px-Lonesome_George_-Pinta_giant_tortoise_-Santa_Cruz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Chelonoidis of Santa Cruz (Galápagos)",
+            "Lonesome George"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "Lonesome George dies Santa Cruz"
+    },
+    {
+      "id": "qhapaq-nan-varldsarv-2014",
+      "titel": "Qhapaq Ñan, inkavägarna, blir världsarv",
+      "plats": "Inkavägnätet i Anderna, här vid Cusco, inkarikets huvudstad",
+      "start": 2014,
+      "varldsdel": "Amerika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Qhapaq Ñan, the Inca roads, becomes a World Heritage Site"
+    },
+    {
+      "id": "gravitationsvagor-observeras-2015",
+      "titel": "Gravitationsvågor fångas upp för första gången",
+      "plats": "LIGO i Livingston (Louisiana) och Hanford (Washington), USA",
+      "start": 2015,
+      "varldsdel": "Amerika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:How Gravitational Waves Can Reveal New Worlds (SVS15117 - YTframe Design LISA GW Exo).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:How_Gravitational_Waves_Can_Reveal_New_Worlds_(SVS15117_-_YTframe_Design_LISA_GW_Exo).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA's Scientific Visualization Studio - NASA Goddard Space Flight Center Music: “A Light Left Burning” Lukas Knoebl [SESAC], Universal Production MusicWatch this video on the NASA Goddard YouTube channel.Alt text: Video explainer of LISA exoplanet detection0:00 Distorting orange waves travel outward as black holes orbit on a purple gradient background with lines and crosses on a grid.0:04 Text reads \"Orbiting objects make gravitational waves, outward-moving ripples in space-time.\"0:11 Orbiting white dwarf stars appear against a starry background. We first view the system from above its orbital plane and tip toward a nearly side-on view. Text reads \"Close binaries made of white dwarfs, neutron stars, and stellar-mass black holes produce strong gravitational wave signals.\" A purple spiral emanates from the binary as the camera pulls back.0:21 A pure tone sounds as a graph appears below the binary. The left axis is labeled \"Power,\" the bottom axis reads \"Frequency.\" A single purple bar rises midway across the graph. Text reads \"This tone, boosted into the range of human hearing, simulates that signal.\"0:30 Text reads \"If planets orbit such binaries, those signals become modified in a simple way.\"0:31 A new system fades in, where a big planet orbits two white dwarfs. 0:36 Purple gravitational waves again appear, but in a different configuration. Text reads: \"The planet’s gravitational tug moves the binary.\" 0:43 The graph reappears, and the central bar now has two smaller companions on each side. The smallest ones are farthest from the center. Text reads \"And this changes the signal.\"0:45 A tone again emerges but now resembles a ringing signal.0:49 Against a starry sky, a yellow Sun appears with Earth tracing an orbit around it. A red triangle representing the LISA observatory spins as it follows Earth, and a red line traces its orbit. 0:53 Text reads \"A space-based gravitational wave detector like ESA’s LISA mission\"1:01 The camera sweeps through a starfield and settles on a smattering of stars. Double circles appear around four of them. Text reads \"could find a wide range of planets throughout our galaxy in this way.\"1:04 A flash and a grid showing 12 exoplanets appears.1:07 The camera pulls back and more planets appear. 1:09 The NASA insignia appears.",
+          "datum": "10 November 2026 (upload date)",
+          "datum_original": "10 November 2026 (upload date)",
+          "datum_fil": "2026-11-12 20:07:41",
+          "kredit": "How Gravitational Waves Can Reveal New Worlds",
+          "beskrivning": "Watch to learn how the presence of a planet modifies the gravitational wave signal from tightly orbiting white dwarfs. The LISA (Laser Interferometer Space Antenna) observatory could detect a Jupiter-mass planet in such systems up to thousands of light-years away.Credit: NASA Goddard Space Flight Center Music: “A Light Left Burning” Lukas Knoebl [SESAC], Universal Production MusicWatch this video on the NASA Goddard YouTube channel.Alt text: Video explainer of LISA exoplanet detection0:00 Distorting orange waves travel outward as black holes orbit on a purple gradient background with lines and crosses on a grid.0:04 Text reads \"Orbiting objects make gravitational waves, outward-moving ripples in space-time.\"0:11 Orbiting white dwarf stars appear against a starry background. We first view the system from above its orbital plane and tip toward a nearly side-on view. Text reads \"Close binaries made of white dwarfs, neutron stars, and stellar-mass black holes produce strong gravitational wave signals.\" A purple spiral emanates from the binary as the camera pulls back.0:21 A pure tone sounds as a graph appears below the binary. The left axis is labeled \"Power,\" the bottom axis reads \"Frequency.\" A single purple bar rises midway across the graph. Text reads \"This tone, boosted into the range of human hearing, simulates that signal.\"0:30 Text reads \"If planets orbit such binaries, those signals become modified in a simple way.\"0:31 A new system fades in, where a big planet orbits two white dwarfs. 0:36 Purple gravitational waves again appear, but in a different configuration. Text reads: \"The planet’s gravitational tug moves the binary.\" 0:43 The graph reappears, and the central bar now has two smaller companions on each side. The smallest ones are farthest from the center. Text reads \"And this changes the signal.\"0:45 A tone again emerges but now resembles a ringing signal.0:49 Against a starry sky, a yellow Sun appears with Earth tracing an orbit around it. A red triangle representing the LISA observatory spins as it follows Earth, and a red line traces its orbit. 0:53 Text reads \"A space-based gravitational wave detector like ESA’s LISA mission\"1:01 The camera sweeps through a starfield and settles on a smattering of stars. Double circles appear around four of them. Text reads \"could find a wide range of planets throughout our galaxy in this way.\"1:04 A flash and a grid showing 12 exoplanets appears.1:07 The camera pulls back and more planets appear. 1:09 The NASA insignia appears.",
+          "bredd": 1280,
+          "hojd": 720,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/How_Gravitational_Waves_Can_Reveal_New_Worlds_%28SVS15117_-_YTframe_Design_LISA_GW_Exo%29.jpg/960px-How_Gravitational_Waves_Can_Reveal_New_Worlds_%28SVS15117_-_YTframe_Design_LISA_GW_Exo%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Gravitational waves"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Researchers announce LIGO detection of gravitational waves (26515506803).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Researchers_announce_LIGO_detection_of_gravitational_waves_(26515506803).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "National Science Foundation",
+          "datum": "2016-02-11 10:30",
+          "datum_original": "2016-02-11 10:30",
+          "datum_fil": "2018-01-19 14:27:47",
+          "kredit": "Researchers announce LIGO detection of gravitational waves",
+          "beskrivning": "Scientists from the California Institute of Technology, the Massachusetts Institute of Technology and the Laser Interferometer Gravitational-wave Observatory Scientific Collaboration joined NSF Director France Córdova on Feb. 11, 2016, at the National Press Club in Washington, D.C., to announce the first direct detection of gravitational waves, ripples in the fabric of space-time, predicted by Albert Einstein a century ago. The gravitational waves were detected on Sept. 14, 2015, at 5:51 a.m. EDT (09:51 UTC) by twin LIGO detectors located in Livingston, Louisiana, and Hanford, Washington. NSF’s funding of LIGO and the science behind its operation and research began in the 1970s. The LIGO observatories were conceived, built and are operated by Caltech and MIT. Read more in this special report. Credit: Glorymar Fernández-Rivera, NSF",
+          "bredd": 1000,
+          "hojd": 672,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Researchers_announce_LIGO_detection_of_gravitational_waves_%2826515506803%29.jpg/960px-Researchers_announce_LIGO_detection_of_gravitational_waves_%2826515506803%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "France Cordova"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Hubble observes first kilonova (eso1733n).tiff",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Hubble_observes_first_kilonova_(eso1733n).tiff",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "NASA and ESA. Acknowledgment: N. Tanvir (U. Leicester), A. Levan (U. Warwick), and A. Fruchter and O. Fox (STScI)",
+          "datum": "16 October 2017 (upload date)",
+          "datum_original": "16 October 2017 (upload date)",
+          "datum_fil": "2025-07-19 01:47:58",
+          "kredit": "This media was produced by the European Southern Observatory (ESO), under the identifier eso1733n This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing .",
+          "beskrivning": "On 17 August 2017, the Laser Interferometer Gravitational-Wave Observatory (LIGO) and the Virgo Interferometer both detected gravitational waves from the collision between two neutron stars. Within 12 hours observatories had identified the source of the event within the lenticular galaxy NGC 4993, shown in this image gathered with the NASA/ESA Hubble Space Telescope. The associated stellar flare, a kilonova, is clearly visible in the Hubble observations. This is the first time the optical counterpart of a gravitational wave event was observed.Hubble observed the kilonova gradually fading over the course of six days, as shown in these observations taken in between 22 and 28 August (insets).",
+          "bredd": 1365,
+          "hojd": 1458,
+          "mime": "image/tiff",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Hubble_observes_first_kilonova_%28eso1733n%29.tiff/lossy-page1-960px-Hubble_observes_first_kilonova_%28eso1733n%29.tiff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Elliptical galaxies",
+            "Hubble Space Telescope",
+            "Neutron stars"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Gravitational Wave Kicks Monster Black Hole Out of Galactic Core (33568284956).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Gravitational_Wave_Kicks_Monster_Black_Hole_Out_of_Galactic_Core_(33568284956).png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA Hubble Space Telescope",
+          "datum": "2017-03-22 16:33",
+          "datum_original": "2017-03-22 16:33",
+          "datum_fil": "2018-07-13 15:32:55",
+          "kredit": "Gravitational Wave Kicks Monster Black Hole Out of Galactic Core",
+          "beskrivning": "Astronomers have uncovered a supermassive black hole that has been propelled out of the center of a distant galaxy by what could be the awesome power of gravitational waves. Though there have been several other suspected, similarly booted black holes elsewhere, none has been confirmed so far. Astronomers think this object, detected by NASA's Hubble Space Telescope, is a very strong case. Weighing more than 1 billion suns, the rogue black hole is the most massive black hole ever detected to have been kicked out of its central home. Researchers estimate that it took the equivalent energy of 100 million supernovas exploding simultaneously to jettison the black hole. The most plausible explanation for this propulsive energy is that the monster object was given a kick by gravitational waves unleashed by the merger of two hefty black holes at the center of the host galaxy. First predicted by Albert Einstein, gravitational waves are ripples in space that are created when two massive objects collide. The ripples are similar to the concentric circles produced when a hefty rock is thrown into a pond. Last year, the Laser Interferometer Gravitational-Wave Observatory (LIGO) helped astronomers prove that gravitational waves exist by detecting them emanating from the union of two stellar-mass black holes, which are several times more massive than the Sun. Hubble's observations of the wayward black hole surprised the research team. \"When I first saw this, I thought we were seeing something very peculiar,\" said team leader Marco Chiaberge of the Space Telescope Science Institute (STScI) and Johns Hopkins University in Baltimore, Maryland. \"When we combined observations from Hubble, the Chandra X-ray Observatory, and the Sloan Digital Sky Survey, it all pointed towards the same scenario. The amount of data we collected, from X-rays to ultraviolet to near-infrared light, is definitely larger than for any of the other candidate rogue black holes.\" Hubble images taken in visible and near-infrared light provided the first clue that the galaxy was unusual. The images revealed a bright quasar, the energetic signature of a black hole, residing far from the galactic core. Black holes cannot be observed directly, but they are the energy source at the heart of quasars — intense, compact gushers of radiation that can outshine an entire galaxy. The quasar, named 3C 186, and its host galaxy reside 8 billion light-years away in a galaxy cluster. The team discovered the galaxy's peculiar features while conducting a Hubble survey of distant galaxies unleashing powerful blasts of radiation in the throes of galaxy mergers. \"I was anticipating seeing a lot of merging galaxies, and I was expecting to see messy host galaxies around the quasars, but I wasn't really expecting to see a quasar that was clearly offset from the core of a regularly shaped galaxy,\" Chiaberge recalled. \"Black holes reside in the center of galaxies, so it's unusual to see a quasar not in the center.\" The team calculated the black hole's distance from the core by comparing the distribution of starlight in the host galaxy with that of a normal elliptical galaxy from a computer model. The black hole had traveled more than 35,000 light-years from the center, which is more than the distance between the sun and the center of the Milky Way. Based on spectroscopic observations taken by Hubble and the Sloan survey, the researchers estimated the black hole's mass and measured the speed of gas trapped near the behemoth object. Spectroscopy divides light into its component colors, which can be used to measure velocities in space. \"To our surprise, we discovered that the gas around the black hole was flying away from the galaxy's center at 4.7 million miles an hour,\" said team member Justin Ely of STScI. This measurement is also a gauge of the black hole's velocity, because the gas is gravitationally locked to the monster object. The astronomers calculated that the black hole is moving so fast it would travel from Earth to the moon in three minutes. That's fast enough for the black hole to escape the galaxy in 20 million years and roam through the universe forever. The Hubble image revealed an interesting clue that helped explain the black hole's wayward location. The host galaxy has faint arc-shaped features called tidal tails, produced by a gravitational tug between two colliding galaxies. This evidence suggests a possible union between the 3C 186 system and another galaxy, each with central, massive black holes that may have eventually merged. Based on this visible evidence, along with theoretical work, the researchers developed a scenario to describe how the behemoth black hole could be expelled from its central home. According to their theory, two galaxies merge, and their black holes settle into the center of the newly formed elliptical galaxy. As the black holes whirl around each other, gravity waves are flung out like water from a lawn sprinkler. The hefty objects move closer to each other over time as they radiate away gravitational energy. If the two black holes do not have the same mass and rotation rate, they emit gravitational waves more strongly along one direction. When the two black holes collide, they stop producing gravitational waves. The newly merged black hole then recoils in the opposite direction of the strongest gravitational waves and shoots off like a rocket. The researchers are lucky to have caught this unique event because not every black-hole merger produces imbalanced gravitational waves that propel a black hole in the opposite direction. \"This asymmetry depends on properties such as the mass and the relative orientation of the back holes' rotation axes before the merger,\" said team member Colin Norman of STScI and Johns Hopkins University. \"That's why these objects are so rare.\" An alternative explanation for the offset quasar, although unlikely, proposes that the bright object does not reside within the galaxy. Instead, the quasar is located behind the galaxy, but the Hubble image gives the illusion that it is at the same distance as the galaxy. If this were the case, the researchers should have detected a galaxy in the background hosting the quasar. If the researchers' interpretation is correct, the observations may provide strong evidence that supermassive black holes can actually merge. Astronomers have evidence of black-hole collisions for stellar-mass black holes, but the process regulating supermassive black holes is more complex and not completely understood. The team hopes to use Hubble again, in combination with the Atacama Large Millimeter/submillimeter Array (ALMA) and other facilities, to more accurately measure the speed of the black hole and its gas disk, which may yield more insight into the nature of this bizarre object.",
+          "bredd": 1920,
+          "hojd": 1080,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Gravitational_Wave_Kicks_Monster_Black_Hole_Out_of_Galactic_Core_%2833568284956%29.png/960px-Gravitational_Wave_Kicks_Monster_Black_Hole_Out_of_Galactic_Core_%2833568284956%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "3C 186",
+            "Hubble images of galaxies"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:GW150914 Strain-diagrams whitebg.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:GW150914_Strain-diagrams_whitebg.png",
+          "kalla": "commons-sok",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Caltech/MIT/LIGO Lab",
+          "datum": "2015-09-14",
+          "datum_original": "2015-09-14",
+          "datum_fil": "2017-11-10 13:39:37",
+          "kredit": "https://www.ligo.caltech.edu/image/ligo20160211a",
+          "beskrivning": "Gravitational Waves, As Einstein Predicted These plots show the signals of gravitational waves detected by the twin LIGO observatories at Livingston, Louisiana, and Hanford, Washington. The signals came from two merging black holes, each about 30 times the mass of our sun, lying 1.3 billion light-years away. This first gravitational wave event is called GW150914 . The top two plots show data received at Livingston and Hanford, along with the predicted shapes for the waveform. These predicted waveforms show what two merging black holes should look like according to the equations of Albert Einstein's general theory of relativity, along with the instrument's ever-present noise. Time is plotted on the X-axis and strain on the Y-axis. Strain represents the fractional amount by which distances are distorted. As the plots reveal, the LIGO data very closely match Einstein's predictions. The final plot compares data from both detectors. The Hanford data have been inverted for comparison, due to the differences in orientation of the detectors at the two sites. The data were also shifted to correct for the travel time of the gravitational-wave signals between Livingston and Hanford (the signal first reached Livingston, and then, traveling at the speed of light, reached Hanford seven thousandths of a second later). As the plot demonstrates, both detectors witnessed the same event, confirming the detection.",
+          "bredd": 2400,
+          "hojd": 3000,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/GW150914_Strain-diagrams_whitebg.png/960px-GW150914_Strain-diagrams_whitebg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "GW150914",
+            "Gravitational waves"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "Gravitational waves are detected for the first time"
+    },
+    {
+      "id": "kuba-hiv-och-syfilis-mor-till-barn-2015",
+      "titel": "Kuba stoppar smitta av hiv och syfilis från mor till barn",
+      "plats": "Kuba",
+      "start": 2015,
+      "varldsdel": "Amerika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Cuba ends mother-to-child transmission of HIV and syphilis Cuba"
     },
     {
       "id": "fredsavtalet-med-farc",

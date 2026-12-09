@@ -3,7 +3,7 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 29,
+    "handelser": 33,
     "kandidater": 17,
     "troliga": 10,
     "flaggade": 7,
@@ -370,6 +370,19 @@
       ]
     },
     {
+      "id": "ris-vid-ritidian",
+      "titel": "Ris i ritualer hos de första öborna på Guam",
+      "plats": "Ritidian på norra Guam, Marianerna",
+      "start": -1550,
+      "varldsdel": "Oceanien",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Rice in rituals among the first islanders on Guam"
+    },
+    {
       "id": "ambumstenen",
       "titel": "Ambumstenen huggs",
       "plats": "Ambumdalen på Nya Guineas högland (i dag Papua Nya Guinea)",
@@ -545,6 +558,19 @@
       "soktext": "From sea food to farmed food on Uripiv"
     },
     {
+      "id": "taro-vid-teouma",
+      "titel": "Taroodling från början på Efate",
+      "plats": "Emaotferträsket vid Teouma på Efate (i dag Vanuatu)",
+      "start": -850,
+      "varldsdel": "Oceanien",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Taro farming from the start on Efate"
+    },
+    {
       "id": "fyndplatsen-lapita",
       "titel": "Fyndplatsen Lapita på Nya Kaledonien",
       "plats": "Fyndplatsen Lapita på halvön Foué vid Koné, Grande Terre (i dag Nya Kaledonien)",
@@ -571,6 +597,19 @@
       "soktext": "DNA from Watom in the Lapita period"
     },
     {
+      "id": "benforlust-i-talasiu",
+      "titel": "Mikroskopiska tecken på benförlust i Talasiu",
+      "plats": "Talasiu norr om Lapaha på Tongatapu (i dag Tonga)",
+      "start": -700,
+      "varldsdel": "Oceanien",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Microscopic signs of bone loss at Talasiu"
+    },
+    {
       "id": "polynesisk-kultur-i-tonga",
       "titel": "Polynesisk kultur växer fram i Tonga",
       "plats": "Haʻapai och Tongatapu (i dag Tonga)",
@@ -595,6 +634,19 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "A second wave of immigration to Vanuatu"
+    },
+    {
+      "id": "dingobegravning-i-curracurrang",
+      "titel": "En tam dingo begravs i Curracurrang",
+      "plats": "Klippskyddet Curracurrang i Royal National Park söder om Sydney, Australien (punkten markerar nationalparken)",
+      "start": -192,
+      "varldsdel": "Oceanien",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "A tame dingo is buried at Curracurrang"
     },
     {
       "id": "melanesisk-invandring-till-fiji",
@@ -737,11 +789,11 @@
       "start": 50,
       "varldsdel": "Oceanien",
       "period": "antiken",
-      "hamtad": "2026-11-22",
+      "hamtad": "2026-12-09",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
-      "soktext": "Ambrym's great caldera forms Ambrym"
+      "soktext": "Ambrym’s great caldera forms Ambrym"
     },
     {
       "id": "kost-och-halsa-vid-sigatoka",
