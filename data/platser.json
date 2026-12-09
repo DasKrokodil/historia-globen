@@ -20492,13 +20492,30 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "jamtland-arms",
+     "caption": {
+      "sv": "Jämtlands landskapsvapen",
+      "en": "Provincial coat of arms of Jämtland",
+      "de": "Provinzwappen von Jämtland",
+      "es": "Escudo provincial de Jämtland",
+      "fr": "Armoiries provinciales de Jämtland"
+     },
+     "credit": "Marmelad, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-jamtland"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-jamtland",
     "lex-jamtland",
     "wp-sv-jamtland",
-    "wd-jamtland"
+    "wd-jamtland",
+    "commons-landskapsvapen-jamtland"
    ],
    "review": "source-checked"
   },
@@ -35638,13 +35655,30 @@
     "neighbourKm": 30,
     "neighbours": []
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "medelpad-arms",
+     "caption": {
+      "sv": "Medelpads landskapsvapen",
+      "en": "Provincial coat of arms of Medelpad",
+      "de": "Provinzwappen von Medelpad",
+      "es": "Escudo provincial de Medelpadia",
+      "fr": "Armoiries provinciales de Medelpad"
+     },
+     "credit": "Lokal_Profil, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-medelpad"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-medelpad",
     "lex-medelpad",
     "wp-sv-medelpad",
-    "wd-medelpad"
+    "wd-medelpad",
+    "commons-landskapsvapen-medelpad"
    ],
    "review": "source-checked"
   },
@@ -37871,13 +37905,30 @@
     "neighbourKm": 30,
     "neighbours": []
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "angermanland-arms",
+     "caption": {
+      "sv": "Ångermanlands landskapsvapen",
+      "en": "Provincial coat of arms of Ångermanland",
+      "de": "Provinzwappen von Ångermanland",
+      "es": "Escudo provincial de Angermania",
+      "fr": "Armoiries provinciales de Ångermanland"
+     },
+     "credit": "Lokal_Profil, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-angermanland"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-angermanland",
     "lex-angermanland",
     "wp-sv-angermanland",
-    "wd-angermanland"
+    "wd-angermanland",
+    "commons-landskapsvapen-angermanland"
    ],
    "review": "source-checked"
   },
@@ -39454,13 +39505,30 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "vasterbotten-arms",
+     "caption": {
+      "sv": "Västerbottens landskapsvapen",
+      "en": "Provincial coat of arms of Västerbotten",
+      "de": "Provinzwappen von Västerbotten",
+      "es": "Escudo provincial de Vestrobotnia",
+      "fr": "Armoiries provinciales de Västerbotten"
+     },
+     "credit": "Lokal_Profil, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-vasterbotten"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-vasterbotten",
     "lex-vasterbotten",
     "wp-sv-vasterbotten",
-    "wd-vasterbotten"
+    "wd-vasterbotten",
+    "commons-landskapsvapen-vasterbotten"
    ],
    "review": "source-checked"
   },
@@ -41981,13 +42049,30 @@
     "neighbourKm": 30,
     "neighbours": []
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "vastmanland-arms",
+     "caption": {
+      "sv": "Västmanlands landskapsvapen",
+      "en": "Provincial coat of arms of Västmanland",
+      "de": "Provinzwappen von Västmanland",
+      "es": "Escudo provincial de Vestmania",
+      "fr": "Armoiries provinciales de Västmanland"
+     },
+     "credit": "Lokal_Profil, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-vastmanland"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-vastmanland",
     "lex-vastmanland",
     "wp-sv-vastmanland",
-    "wd-vastmanland"
+    "wd-vastmanland",
+    "commons-landskapsvapen-vastmanland"
    ],
    "review": "source-checked"
   },
@@ -44392,13 +44477,30 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "varmland-arms",
+     "caption": {
+      "sv": "Värmlands landskapsvapen",
+      "en": "Provincial coat of arms of Värmland",
+      "de": "Provinzwappen von Värmland",
+      "es": "Escudo provincial de Värmland",
+      "fr": "Armoiries provinciales de Värmland"
+     },
+     "credit": "Lokal_Profil, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-varmland"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-varmland",
     "lex-varmland",
     "wp-sv-varmland",
-    "wd-varmland"
+    "wd-varmland",
+    "commons-landskapsvapen-varmland"
    ],
    "review": "source-checked"
   },
@@ -47526,13 +47628,30 @@
     "neighbourKm": 30,
     "neighbours": []
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "halsingland-arms",
+     "caption": {
+      "sv": "Hälsinglands landskapsvapen",
+      "en": "Provincial coat of arms of Hälsingland",
+      "de": "Provinzwappen von Hälsingland",
+      "es": "Escudo provincial de Helsingia",
+      "fr": "Armoiries provinciales de Hälsingland"
+     },
+     "credit": "Lokal_Profil, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-halsingland"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-halsingland",
     "lex-halsingland",
     "wp-sv-halsingland",
-    "wd-halsingland"
+    "wd-halsingland",
+    "commons-landskapsvapen-halsingland"
    ],
    "review": "source-checked"
   },
@@ -51840,13 +51959,30 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "lappland-arms",
+     "caption": {
+      "sv": "Lapplands landskapsvapen",
+      "en": "Provincial coat of arms of Lapland",
+      "de": "Provinzwappen von Lappland",
+      "es": "Escudo provincial de Laponia sueca",
+      "fr": "Armoiries provinciales de Laponie"
+     },
+     "credit": "Lokal_Profil, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-lappland"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-lappland",
     "lex-lappland",
     "wp-sv-lappland",
-    "wd-lappland"
+    "wd-lappland",
+    "commons-landskapsvapen-lappland"
    ],
    "review": "source-checked"
   },
@@ -55117,13 +55253,30 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "uppland-arms",
+     "caption": {
+      "sv": "Upplands landskapsvapen",
+      "en": "Provincial coat of arms of Uppland",
+      "de": "Provinzwappen von Uppland",
+      "es": "Escudo provincial de Uppland",
+      "fr": "Armoiries provinciales de Uppland"
+     },
+     "credit": "Lokal_Profil, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-uppland"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-uppland",
     "lex-uppland",
     "wp-sv-uppland",
-    "wd-uppland"
+    "wd-uppland",
+    "commons-landskapsvapen-uppland"
    ],
    "review": "source-checked"
   },
@@ -56018,13 +56171,30 @@
     "neighbourKm": 30,
     "neighbours": []
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "gastrikland-arms",
+     "caption": {
+      "sv": "Gästriklands landskapsvapen",
+      "en": "Provincial coat of arms of Gästrikland",
+      "de": "Provinzwappen von Gästrikland",
+      "es": "Escudo provincial de Gestricia",
+      "fr": "Armoiries provinciales de Gästrikland"
+     },
+     "credit": "Marmelad, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-gastrikland"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-gastrikland",
     "lex-gastrikland",
     "wp-sv-gastrikland",
-    "wd-gastrikland"
+    "wd-gastrikland",
+    "commons-landskapsvapen-gastrikland"
    ],
    "review": "source-checked"
   },
@@ -59295,13 +59465,30 @@
     "neighbourKm": 30,
     "neighbours": []
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "vastergotland-arms",
+     "caption": {
+      "sv": "Västergötlands landskapsvapen",
+      "en": "Provincial coat of arms of Västergötland",
+      "de": "Provinzwappen von Västergötland",
+      "es": "Escudo provincial de Västergötland",
+      "fr": "Armoiries provinciales de Västergötland"
+     },
+     "credit": "Lokal_Profil, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-vastergotland"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-vastergotland",
     "lex-vastergotland",
     "wp-sv-vastergotland",
-    "wd-vastergotland"
+    "wd-vastergotland",
+    "commons-landskapsvapen-vastergotland"
    ],
    "review": "source-checked"
   },
@@ -61518,13 +61705,30 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "dalarna-arms",
+     "caption": {
+      "sv": "Dalarnas landskapsvapen",
+      "en": "Provincial coat of arms of Dalarna",
+      "de": "Provinzwappen von Dalarna",
+      "es": "Escudo provincial de Dalecarlia",
+      "fr": "Armoiries provinciales de Dalécarlie"
+     },
+     "credit": "Lokal_Profil, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-dalarna"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-dalarna",
     "lex-dalarna",
     "wp-sv-dalarna",
-    "wd-dalarna"
+    "wd-dalarna",
+    "commons-landskapsvapen-dalarna"
    ],
    "review": "source-checked"
   },
@@ -122188,13 +122392,30 @@
     "neighbourKm": 30,
     "neighbours": []
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "sodermanland-arms",
+     "caption": {
+      "sv": "Södermanlands landskapsvapen",
+      "en": "Provincial coat of arms of Södermanland",
+      "de": "Provinzwappen von Södermanland",
+      "es": "Escudo provincial de Sudermania",
+      "fr": "Armoiries provinciales de Södermanland"
+     },
+     "credit": "Lokal_Profil, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-sodermanland"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-sodermanland",
     "lex-sodermanland",
     "wp-sv-sodermanland",
-    "wd-sodermanland"
+    "wd-sodermanland",
+    "commons-landskapsvapen-sodermanland"
    ],
    "review": "source-checked"
   },
@@ -124287,13 +124508,30 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "halland-arms",
+     "caption": {
+      "sv": "Hallands landskapsvapen",
+      "en": "Provincial coat of arms of Halland",
+      "de": "Provinzwappen von Halland",
+      "es": "Escudo provincial de Halland",
+      "fr": "Armoiries provinciales de Halland"
+     },
+     "credit": "Lokal_Profil, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-halland"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-halland",
     "lex-halland",
     "wp-sv-halland",
-    "wd-halland"
+    "wd-halland",
+    "commons-landskapsvapen-halland"
    ],
    "review": "source-checked"
   },
@@ -128706,13 +128944,30 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "norrbotten-arms",
+     "caption": {
+      "sv": "Norrbottens landskapsvapen",
+      "en": "Provincial coat of arms of Norrbotten",
+      "de": "Provinzwappen von Norrbotten",
+      "es": "Escudo provincial de Norrbotten",
+      "fr": "Armoiries provinciales de Norrbotten"
+     },
+     "credit": "Lokal_Profil, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-norrbotten"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-norrbotten",
     "lex-norrbotten",
     "wp-sv-norrbotten",
-    "wd-norrbotten"
+    "wd-norrbotten",
+    "commons-landskapsvapen-norrbotten"
    ],
    "review": "source-checked"
   },
@@ -130575,13 +130830,30 @@
     "neighbourKm": 30,
     "neighbours": []
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "narke-arms",
+     "caption": {
+      "sv": "Närkes landskapsvapen",
+      "en": "Provincial coat of arms of Närke",
+      "de": "Provinzwappen von Närke",
+      "es": "Escudo provincial de Nericia",
+      "fr": "Armoiries provinciales de Närke"
+     },
+     "credit": "Lokal_Profil, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-narke"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-narke",
     "lex-narke",
     "wp-sv-narke",
-    "wd-narke"
+    "wd-narke",
+    "commons-landskapsvapen-narke"
    ],
    "review": "source-checked"
   },
@@ -135724,13 +135996,30 @@
     },
     "neighbours": []
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "smaland-arms",
+     "caption": {
+      "sv": "Smålands landskapsvapen",
+      "en": "Provincial coat of arms of Småland",
+      "de": "Provinzwappen von Småland",
+      "es": "Escudo provincial de Småland",
+      "fr": "Armoiries provinciales de Småland"
+     },
+     "credit": "Lokal_Profil, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-smaland"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-smaland",
     "lex-smaland",
     "wp-sv-smaland",
-    "wd-smaland"
+    "wd-smaland",
+    "commons-landskapsvapen-smaland"
    ],
    "review": "source-checked"
   },
@@ -137343,13 +137632,30 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "dalsland-arms",
+     "caption": {
+      "sv": "Dalslands landskapsvapen",
+      "en": "Provincial coat of arms of Dalsland",
+      "de": "Provinzwappen von Dalsland",
+      "es": "Escudo provincial de Dalia",
+      "fr": "Armoiries provinciales de Dalsland"
+     },
+     "credit": "Lokal_Profil, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-dalsland"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-dalsland",
     "lex-dalsland",
     "wp-sv-dalsland",
-    "wd-dalsland"
+    "wd-dalsland",
+    "commons-landskapsvapen-dalsland"
    ],
    "review": "source-checked"
   },
@@ -140460,13 +140766,30 @@
     },
     "neighbours": []
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "ostergotland-arms",
+     "caption": {
+      "sv": "Östergötlands landskapsvapen",
+      "en": "Provincial coat of arms of Östergötland",
+      "de": "Provinzwappen von Östergötland",
+      "es": "Escudo provincial de Ostrogotia",
+      "fr": "Armoiries provinciales de Östergötland"
+     },
+     "credit": "Lokal_Profil, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-ostergotland"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-ostergotland",
     "lex-ostergotland",
     "wp-sv-ostergotland",
-    "wd-ostergotland"
+    "wd-ostergotland",
+    "commons-landskapsvapen-ostergotland"
    ],
    "review": "source-checked"
   },
@@ -142221,13 +142544,30 @@
     "neighbourKm": 30,
     "neighbours": []
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "blekinge-arms",
+     "caption": {
+      "sv": "Blekinges landskapsvapen",
+      "en": "Provincial coat of arms of Blekinge",
+      "de": "Provinzwappen von Blekinge",
+      "es": "Escudo provincial de Blekinge",
+      "fr": "Armoiries provinciales de Blekinge"
+     },
+     "credit": "Lokal_Profil, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-blekinge"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-blekinge",
     "lex-blekinge",
     "wp-sv-blekinge",
-    "wd-blekinge"
+    "wd-blekinge",
+    "commons-landskapsvapen-blekinge"
    ],
    "review": "source-checked"
   },
@@ -144851,13 +145191,30 @@
      }
     ]
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "bohuslan-arms",
+     "caption": {
+      "sv": "Bohusläns landskapsvapen",
+      "en": "Provincial coat of arms of Bohuslän",
+      "de": "Provinzwappen von Bohuslän",
+      "es": "Escudo provincial de Bahusia",
+      "fr": "Armoiries provinciales de Bohuslän"
+     },
+     "credit": "Lokal_Profil, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-bohuslan"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-bohuslan",
     "lex-bohuslan",
     "wp-sv-bohuslan",
-    "wd-bohuslan"
+    "wd-bohuslan",
+    "commons-landskapsvapen-bohuslan"
    ],
    "review": "source-checked"
   },
@@ -145364,13 +145721,30 @@
     "neighbourKm": 30,
     "neighbours": []
    },
+   "emblems": [
+    {
+     "kind": "arms",
+     "file": "oland-arms",
+     "caption": {
+      "sv": "Ölands landskapsvapen",
+      "en": "Provincial coat of arms of Öland",
+      "de": "Provinzwappen von Öland",
+      "es": "Escudo provincial de Öland",
+      "fr": "Armoiries provinciales de Öland"
+     },
+     "credit": "Lokal_Profil, Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-landskapsvapen-oland"
+    }
+   ],
    "sources": [
     "svenska-landskap-geojson",
     "lantmateriet-distriktsindelning",
     "snl-oland",
     "lex-oland",
     "wp-sv-oland",
-    "wd-oland"
+    "wd-oland",
+    "commons-landskapsvapen-oland"
    ],
    "review": "source-checked"
   },
