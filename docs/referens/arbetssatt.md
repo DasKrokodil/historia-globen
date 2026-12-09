@@ -9,6 +9,10 @@ Arbetsflödet för issues, etiketter, pull requests, agenter och releaser. Flytt
 - Dirigenten granskar före ihopslagning bara arkitektur, säkerhet och `functions/`.
 - Källpolicyn gäller som förut för den som skriver: aldrig fakta ur minnet i det som visas, och källan öppnas innan `source-checked`. **Utkast ur minnet och källcache (beslut 2026-12-01, [docs/beslut/2026-12-01-utkast-ur-minnet-och-kallcache.md](../beslut/2026-12-01-utkast-ur-minnet-och-kallcache.md)):** utkast ur minnet får bara ligga i `data/utkast/minne/` och verifieras i batch med `tools/kalla_hamta.py jamfor` (källans värde gäller); en redan kontrollerad källa i `data/sources.json` öppnas inte om för varje ny händelse; hämtningar går via `tools/kalla_hamta.py` så att de cachas; kvarvarande minnesutkast listas för historikern före release.
 
+## Stora eller stoppade nedladdningar (beslut 2026-12-09)
+
+Standard för många filer, originalfiler, SVG eller 429 från Wikimedia i molnet: agenten förbereder en lista och ger DasKrokodil kommandot (`python3 tools/hamta_lokalt.py … --push`, ett kodblock per kommando), läser sedan in grenen `inkommande/<namn>` med `bild_hamta.py --lokal-mapp` och kontrollerar licens och motiv själv. Mappen tas bort i agentens pull request. Ingen väntan på `Retry-After` och inga upprepade försök i molnet. Full text: [docs/beslut/2026-12-09-hamta-hemifran-som-arbetssatt.md](../beslut/2026-12-09-hamta-hemifran-som-arbetssatt.md); guide: [docs/hamta-lokalt.md](../hamta-lokalt.md).
+
 ## Arbetssätt
 
 

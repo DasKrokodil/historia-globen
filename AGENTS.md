@@ -51,6 +51,10 @@ Gäller Claude Code, Codex och Copilot.
 4. **Tar kvoten, tiden eller kontexten slut:** gör som i punkt 3 direkt, med det du har.
 5. **Claude Code tar över** vid kökontrollen (läser rapporten och loggen, rättar på samma gren, byter ägare i en kommentar). **Samma kontroll röd i flera pull requests (beslut 2026-11-11):** lägg en kommentar i ett befintligt issue om samma kontroll (sök först) i stället för ett nytt; saknas det skapar Claude Code ett. Skriv en rad om issuet i pull requesten.
 
+## Stora eller stoppade nedladdningar (beslut 2026-12-09, [docs/beslut/2026-12-09-hamta-hemifran-som-arbetssatt.md](docs/beslut/2026-12-09-hamta-hemifran-som-arbetssatt.md))
+
+Många filer, originalfiler, SVG eller 429 från Wikimedia: försök inte om i molnet. Förbered en lista, be den som äger issuet köra `python3 tools/hamta_lokalt.py … --push` hemma (kommandot som kodblock, ett per block; guide: [docs/hamta-lokalt.md](docs/hamta-lokalt.md)), läs in grenen `inkommande/<namn>` med `tools/bild_hamta.py --lokal-mapp inkommande/<namn>`, kontrollera licens och motiv själv och ta bort mappen i din pull request.
+
 ## Testa innan pull request (full text: [docs/referens/testa.md](docs/referens/testa.md))
 
 Kör `bash scripts/build-site.sh` och de kontroller som hör till det du ändrat (listan i CLAUDE.md, "Testa innan du är klar", och i referensfilen). Webbläsartestet `tests/webblasare.mjs` körs lokalt när något som syns ändras, inte vid bara dokumentation. Ny gränssnittstext läggs i alla fem filerna i `data/ui/` i samma pull request. Testa beteendet, inte bara att inget kraschar.

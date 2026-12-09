@@ -79,7 +79,7 @@ Full text: [docs/referens/sprak.md](docs/referens/sprak.md).
 
 ## Bilder (#129)
 
-Full text: [docs/referens/bilder.md](docs/referens/bilder.md). Riktig bild från Wikimedia Commons eller liknande först, illustration bara som reserv och alltid märkt. Bilden förmedlar stämning, inte fakta. Agenter kan inte generera bilder. Läs hela bildavsnittet innan du rör `images/` eller fältet `image`.
+Full text: [docs/referens/bilder.md](docs/referens/bilder.md). Riktig bild från Wikimedia Commons eller liknande först, illustration bara som reserv och alltid märkt. Bilden förmedlar stämning, inte fakta. Agenter kan inte generera bilder. Läs hela bildavsnittet innan du rör `images/` eller fältet `image`. **Stora eller stoppade nedladdningar görs hemifrån (beslut 2026-12-09, [docs/beslut/2026-12-09-hamta-hemifran-som-arbetssatt.md](docs/beslut/2026-12-09-hamta-hemifran-som-arbetssatt.md)):** många filer, originalfiler, SVG eller 429 från Wikimedia i molnet: försök inte om i molnet, förbered en lista och ge DasKrokodil kommandot (`python3 tools/hamta_lokalt.py … --push`, kodblock) och läs sedan in grenen `inkommande/<namn>` med `bild_hamta.py --lokal-mapp`. Licens och motiv kontrollerar du själv; mappen tas bort i din pull request. Guide: [docs/hamta-lokalt.md](docs/hamta-lokalt.md).
 
 ## Utseende
 
