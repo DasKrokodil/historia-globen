@@ -59,6 +59,8 @@ THIRD-PARTY-NOTICES.md licenser för externa komponenter och datakällor
 AGENTS.md             regler för Codex och andra agenter; pekar på CLAUDE.md
 _headers              Cloudflare Pages cache-regler (no-cache, så att en release inte blandas med gamla filer)
 css/style.css
+affisch-a.html       prototyp av affisch A, "Vad hände samtidigt?": HTML-utskriftsvy för A4 och A3 (?year=1000&lang=sv&size=a4), egen sida utan att röra nuvarande affisch (#2582)
+css/affisch-a.css     den ljusa utskriftsvyns stilmall och print-CSS (#2582)
 js/main.js            startar allt och kopplar ihop registret, tidslinjen och panelerna
 js/controllers/       main.js uppdelad: val, fokus, faktarutor, omritning, uppspelning, berättelse, etiketter (#402), adressen (#501), tidsintervallet (range.js, #755), raden om en trasig länk (link-notice.js, #1324) återgång efter hopp (jump-back.js, #997), fokus när faktarutan stängs (detail-focus.js, #1436), tryck på platsens kontur (places.js, #1161), regionvyn i Platt vy (region.js, #1641, markörerna och listan #1642), kartbotten i platsens karta (ground.js, #2702) och presentationsläget (presentation.js, #488, #1315)
 js/state.js           det gemensamma tillståndet som lagren läser (år, fokus, filter, valda lager, #338), åtgärder och JSON (#403), och lägeskontraktet med uteslutningstabellen (#893); teman och platser är fokustyper, inga egna lägen
@@ -133,6 +135,8 @@ js/ui/region-marks.js regionvyns numrerade markörer, bricka, högar och ortnamn
 js/ui/places-here.js   raden "Länder och landskap här": knappar för platserna under mitten av vyn när konturerna syns (#1954)
 js/ui/globe-region.js samma markörer ovanpå globen när den har flugit in till en stor plats (regionvyn på globen, #1644)
 js/ui/poster.js       A4-affisch som PNG från Platt vy (knappen Affisch)
+js/affisch-a.js       utskriftsvyn för affisch A: läser år, språk och papper ur adressen och bygger bladet med karta, sex kort och numrerade källor (#2582)
+js/poster-a.js       urval (godkänt blad eller spridning över världsdelar), korttexter, källnummer och kartpunkter för affisch A; ren logik som tests/affisch-a.test.mjs prövar (#2582)
 js/ui/feedback.js     formuläret Lämna förslag / Rapportera faktafel (avstängt som standard, docs/feedback.md)
 js/feedback-rules.js  förslagens kategorier, gränser och validering (delas med serverfunktionen)
 js/ui/layers.js       lagerväljaren: slå av och på lager
@@ -171,6 +175,7 @@ data/uppdrag.json     elevuppdragen (Samtidighetsjakten): år, spann, antal vär
 data/turer/           guidade turer: index.json och en fil per tur med steg (år, kamera, text, lager, händelse, källor) (#47)
 data/sources.json     källregister
 data/version.json     versionsnummer och länk till releaserna
+data/affisch-a.json   godkända blad för affisch A: vilka händelser och källor år 1000 har (#2582, #2586)
 data/nytt.json        3–6 releasepunkter på fem språk, skrivs i release-PR:en (#553)
 data/licenses.json    genererat register över källornas licensuppgifter
 images/turer/         bilder till steg i guidade turer, <namn>.webp, 800 × 600 (#1794)

@@ -335,13 +335,16 @@ class Refs(HTMLParser):
                 self.refs.append(v)
 
 
-if (DIST / 'index.html').is_file():
-    parser = Refs()
-    parser.feed((DIST / 'index.html').read_text(encoding='utf-8'))
-    for ref in parser.refs:
-        if re.match(r'^([a-z]+:|//|#)', ref):
-            continue  # extern adress, e-post eller ankare
-        exists(ref.split('#')[0].split('?')[0], 'index.html')
+# Sidor utöver startsidan med egna ingångar: prototypen av affisch A (#2582), som har js/affisch-a.js som ingång
+PAGES = ['index.html', 'affisch-a.html']
+for page in PAGES:
+    if (DIST / page).is_file():
+        parser = Refs()
+        parser.feed((DIST / page).read_text(encoding='utf-8'))
+        for ref in parser.refs:
+            if re.match(r'^([a-z]+:|//|#)', ref):
+                continue  # extern adress, e-post eller ankare
+            exists(ref.split('#')[0].split('?')[0], page)
 
 # 5. JS-importer, och att varje modul nås från js/main.js
 IMPORT = re.compile(r'''(?:^|\s)(?:import|export)\s[^'"]*?from\s*['"](\.{1,2}/[^'"]+)['"]|import\(\s*['"](\.{1,2}/[^'"]+)['"]\s*\)''', re.M)
@@ -355,7 +358,7 @@ for p in sorted(DIST.rglob('*.js')):
             err(f'{rel(p)}: importen {m.group(1) or m.group(2)} saknas')
         else:
             graph[rel(p)].append(rel(target))
-seen, todo = set(), ['js/main.js']
+seen, todo = set(), ['js/main.js', 'js/affisch-a.js']
 while todo:
     f = todo.pop()
     if f in seen or f not in graph:
@@ -363,7 +366,7 @@ while todo:
     seen.add(f)
     todo += graph[f]
 for f in sorted(set(graph) - seen):
-    err(f'{f} importeras inte från js/main.js (onödig fil i dist/, eller saknas importen?)')
+    err(f'{f} importeras inte från js/main.js eller js/affisch-a.js (onödig fil i dist/, eller saknas importen?)')
 
 # 6. Datafiler som laddas med getJSON('…'). Valfria filer (sidan klarar sig utan dem) får saknas: data/rymd.json (#1527)
 OPTIONAL_DATA = {'data/rymd.json', 'data/moments.json'}
