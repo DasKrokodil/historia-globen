@@ -3564,6 +3564,21 @@
      "wp-australian-frontier-wars"
     ]
    },
+   "image": {
+    "file": "images/events/australiska-granskrigen.webp",
+    "kind": "historisk",
+    "style": "barock",
+    "caption": {
+     "sv": "Teckning från 1888 av Carl Lumholtz av en massaker som Queenslands ”native police” utförde vid Skull Hole, Mistake Creek, nära Winton. Lumholtz ritade den efter att ha visats många skallar efter skjutna människor flera år tidigare (filsidan). En senare avbildning av ett enskilt tillfälle, inte av gränskrigens början 1788; bilden visar våld mot aboriginer. Licens: Public domain.",
+     "en": "Drawing from 1888 by Carl Lumholtz of a massacre carried out by Queensland’s “native police” at Skull Hole, Mistake Creek, near Winton. Lumholtz drew it after being shown many skulls of people who had been shot, several years earlier (file page). A later depiction of a single incident, not of the start of the frontier wars in 1788; the image shows violence against Aboriginal people. Licence: Public domain.",
+     "de": "Zeichnung von 1888 von Carl Lumholtz von einem Massaker, das Queenslands „Native Police“ bei Skull Hole, Mistake Creek, nahe Winton verübte. Lumholtz zeichnete sie, nachdem man ihm Jahre zuvor viele Schädel erschossener Menschen gezeigt hatte (Dateiseite). Eine spätere Darstellung eines einzelnen Vorfalls, nicht des Beginns der Grenzkriege 1788; das Bild zeigt Gewalt gegen Aborigines. Lizenz: gemeinfrei.",
+     "es": "Dibujo de 1888 de Carl Lumholtz de una masacre cometida por la «policía nativa» de Queensland en Skull Hole, Mistake Creek, cerca de Winton. Lumholtz lo dibujó después de que, varios años antes, le enseñaran muchos cráneos de personas abatidas a tiros (página del archivo). Una representación posterior de un hecho concreto, no del comienzo de las guerras fronterizas en 1788; la imagen muestra violencia contra aborígenes. Licencia: dominio público.",
+     "fr": "Dessin de 1888 de Carl Lumholtz d’un massacre commis par la « police indigène » du Queensland à Skull Hole, Mistake Creek, près de Winton. Lumholtz le dessina après qu’on lui eut montré, plusieurs années auparavant, de nombreux crânes de personnes abattues (page du fichier). Une représentation postérieure d’un épisode isolé, non du début des guerres frontalières en 1788 ; l’image montre de la violence contre des Aborigènes. Licence : domaine public."
+    },
+    "credit": "Carl Lumholtz (1851–1922) / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-australiska-granskrigen"
+   },
    "wikidata": "Q2889339",
    "sources": [
     "wp-australian-frontier-wars",
