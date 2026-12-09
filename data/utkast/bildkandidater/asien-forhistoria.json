@@ -3,15 +3,53 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 59,
-    "kandidater": 56,
-    "troliga": 56,
+    "handelser": 104,
+    "kandidater": 78,
+    "troliga": 78,
     "flaggade": 0,
     "avvisade": 0,
-    "smala": 5,
+    "smala": 8,
     "ej_hamtade": 0
   },
   "handelser": [
+    {
+      "id": "meteoritkratern-elgygytgyn",
+      "titel": "Meteoritkratern El'gygytgyn i Sibirien",
+      "plats": "Kratern El'gygytgyn i Tjukotka, nordöstra Sibirien, Ryssland; punkten är kraterns koordinater enligt Wikipedia, och proven med träkol togs 20–40 km söder om kratern",
+      "start": -3618050,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Lake El'gygytgyn Russia lansat 7 image.gif",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Lake_El%27gygytgyn_Russia_lansat_7_image.gif",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA",
+          "datum": "Unknown date",
+          "datum_original": "Unknown date",
+          "datum_fil": "2010-06-02 19:21:31",
+          "kredit": "http://www.meteorites.ru/images/ruscraters/full/ruscraters19.gif",
+          "beskrivning": "Landsat 7 image of Lake El'gygytgyn (Russian Эльгыгытгын) is an impact crater lake located in the Chukotka Autonomous Okrug in north-east Siberia, about 150km southeast of Chaunskaya Bay.",
+          "bredd": 1508,
+          "hojd": 1429,
+          "mime": "image/gif",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Lake_El%27gygytgyn_Russia_lansat_7_image.gif/960px-Lake_El%27gygytgyn_Russia_lansat_7_image.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Elgygytgyn",
+            "Landsat images of Russia"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The El'gygytgyn meteorite crater in Siberia"
+    },
     {
       "id": "misliya",
       "titel": "Misliya: ett möjligt tidigt fynd av Homo sapiens utanför Afrika",
@@ -530,6 +568,19 @@
       "soktext": "Homo floresiensis on Flores"
     },
     {
+      "id": "aso-4-utbrottet",
+      "titel": "Aso-4, det väldiga utbrottet på Kyushu",
+      "plats": "Asokalderan på Kyushu, Japan; punkten är berget Asos koordinater enligt Wikipedia",
+      "start": -89050,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Aso-4, the huge eruption on Kyushu"
+    },
+    {
       "id": "al-wusta",
       "titel": "Ett tidigt fynd av Homo sapiens i Arabien",
       "plats": "Al Wusta, Saudiarabien",
@@ -844,6 +895,19 @@
       "soktext": "An archaic human on Borneo"
     },
     {
+      "id": "meteoritkratern-vid-yilan",
+      "titel": "Meteoritkratern vid Yilan i nordöstra Kina",
+      "plats": "Yilankratern nordväst om Yilan i provinsen Heilongjiang, nordöstra Kina; punkten är kraterns koordinater enligt Wikipedia",
+      "start": -51050,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The meteorite crater near Yilan in north-eastern China"
+    },
+    {
       "id": "utbrottet-som-skapade-maninjausjon",
       "titel": "Utbrottet som skapade Maninjausjön",
       "plats": "Maninjausjön, Västsumatra, Indonesien",
@@ -868,6 +932,19 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Cave paintings that tell a story on Sulawesi"
+    },
+    {
+      "id": "berglarkan-i-permafrosten",
+      "titel": "En berglärka i permafrosten",
+      "plats": "Floden Tirechtjach, 30 km öster om byn Belaja Gora, Jakutien, Ryssland",
+      "start": -46802,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "A horned lark in the permafrost Tirekhtyakh River"
     },
     {
       "id": "pil-och-bage-i-fa-hien-lena",
@@ -907,6 +984,32 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Fishing at Jerimalai cave"
+    },
+    {
+      "id": "mammutungen-yuka",
+      "titel": "Mammutungen Yuka",
+      "plats": "Kusten Ojogos Jar vid Dmitrij Laptevs sund, Jakutien, Ryssland",
+      "start": -37050,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Yuka, the young mammoth"
+    },
+    {
+      "id": "obsidian-fran-kozushima",
+      "titel": "Obsidian från ön Kōzushima",
+      "plats": "Ön Kōzushima i Izuöarna söder om Honshu, Japan; punkten är öns koordinater enligt Wikipedia, inte fyndplatserna på Honshu",
+      "start": -36050,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Obsidian from the island of Kōzushima"
     },
     {
       "id": "sabeltandade-kattungen-i-jakutien",
@@ -1036,6 +1139,119 @@
       "soktext": "An amputation that healed at Liang Tebo"
     },
     {
+      "id": "airakalderan-bildas",
+      "titel": "Airakalderan bildas",
+      "plats": "Airakalderan i Kagoshimabukten, Kyushu, Japan; punkten är kalderans ungefärliga mitt i bukten",
+      "start": -28198,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Ito Ignimbrite Aira Caldera Kyushu Japan.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ito_Ignimbrite_Aira_Caldera_Kyushu_Japan.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "ChaseKiwi",
+          "datum": "2022-09-17",
+          "datum_original": "2022-09-17",
+          "datum_fil": "2022-09-17 19:01:59",
+          "kredit": "Own work",
+          "beskrivning": "Approximate distribution of Ito Ignimbrite in yellow from the Ito eruption that formed the Aira Caldera, Kyushu, Japan",
+          "bredd": 1630,
+          "hojd": 1446,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Ito_Ignimbrite_Aira_Caldera_Kyushu_Japan.jpg/960px-Ito_Ignimbrite_Aira_Caldera_Kyushu_Japan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ignimbrite formations in Japan",
+            "NASA MODIS images of islands",
+            "Pleistocene eruption products in Japan",
+            "Satellite pictures of Japan",
+            "Satellite pictures of volcanoes in Japan"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Sakura-jima from space.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sakura-jima_from_space.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA/JPL-Caltech",
+          "datum": "1999-04-15",
+          "datum_original": "1999-04-15",
+          "datum_fil": "2007-07-17 14:53:04",
+          "kredit": "en:File:Sakura-jima from space.jpg",
+          "beskrivning": "Sakurajima volcano and Aira Caldera from space. Original Caption Released with Image: The active volcano Sakura-Jima on the island of Kyushu, Japan is shown in the center of this radar image. The volcano occupies the peninsula in the center of Kagoshima Bay, which was formed by the explosion and collapse of an ancient predecessor of today's volcano. The volcano has been in near continuous eruption since 1955. Its explosions of ash and gas are closely monitored by local authorities due to the proximity of the city of Kagoshima across a narrow strait from the volcano's center, shown below and to the left of the central peninsula in this image. City residents have grown accustomed to clearing ash deposits from sidewalks, cars and buildings following Sakura-jima's eruptions. The volcano is one of 15 identified by scientists as potentially hazardous to local populations, as part of the international \"Decade Volcano\" program. The image was acquired by the Spaceborne Imaging Radar-C/X-Band Synthetic Aperture Radar (SIR-C/X-SAR) onboard the space shuttle Endeavour on October 9, 1994. SIR-C/X-SAR, a joint mission of the German, Italian and the United States space agencies, is part of NASA's Mission to Planet Earth. The image is centered at 31.6 degrees North latitude and 130.6 degrees East longitude. North is toward the upper left. The area shown measures 37.5 kilometers by 46.5 kilometers (23.3 miles by 28.8 miles). The colors in the image are assigned to different frequencies and polarizations of the radar as follows: red is L-band vertically transmitted, vertically received; green is the average of L-band vertically transmitted, vertically received and C-band vertically transmitted, vertically received; blue is C-band vertically transmitted, vertically received.",
+          "bredd": 3000,
+          "hojd": 3716,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Sakura-jima_from_space.jpg/960px-Sakura-jima_from_space.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Aira Caldera",
+            "Breaches in caldera rims",
+            "Radar images of Japan",
+            "Radar images of volcanoes",
+            "SIR-C/X-SAR",
+            "Satellite pictures of Sakurajima",
+            "Somma volcanoes",
+            "Volcanic eruptions in 1999",
+            "Volcanic eruptions of Sakurajima",
+            "Volcano monitoring",
+            "Volcano monitoring in Japan",
+            "Volcanoes in Japan in 1999"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Aira Caldera forms"
+    },
+    {
+      "id": "baxian-grottorna",
+      "titel": "Baxian-grottorna: människor på Taiwan",
+      "plats": "Baxian-grottorna, Changbin, Taitung",
+      "start": -27999,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q4866817",
+      "kandidater": [
+        {
+          "fil": "File:Bashian Caves 01.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Bashian_Caves_01.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Bernard Gagnon",
+          "datum": "2011-06-09",
+          "datum_original": "2011-06-09",
+          "datum_fil": "2011-12-12 22:36:19",
+          "kredit": "Own work",
+          "beskrivning": "Bashian Caves , Hualien County, Taiwan",
+          "bredd": 2985,
+          "hojd": 2145,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Bashian_Caves_01.jpg/960px-Bashian_Caves_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Bashian Caves",
+            "Trees in Taitung",
+            "Vulva-shaped objects"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
       "id": "baturs-kalderor",
       "titel": "Vulkanen Batur rasar samman i två steg",
       "plats": "Vulkanen Batur, Bangli, Bali, Indonesien",
@@ -1047,6 +1263,45 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Mount Batur collapses in two stages Mount Batur"
+    },
+    {
+      "id": "hampa-och-lin-vid-shizitan",
+      "titel": "Hampa och lin på stenverktyg i Shizitan",
+      "plats": "Shizitan, lokalen SZT29, i Jixian, Shanxi, Kina; punkten är lokalens koordinater enligt studien",
+      "start": -26050,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Hemp and flax on stone tools at Shizitan Shizitan"
+    },
+    {
+      "id": "ohalo-ii-odlingsforsok",
+      "titel": "Odlingsförsök vid Ohalo II",
+      "plats": "Ohalo II vid Gennesarets sjös sydvästra strand, Israel",
+      "start": -21050,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Trial cultivation at Ohalo II"
+    },
+    {
+      "id": "skog-i-altaj-vid-istidens-slut",
+      "titel": "Skog i Altaj när istiden släppte",
+      "plats": "Kebezen vid Turatjakbäcken, Republiken Altaj, Ryssland",
+      "start": -18150,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Forest in the Altai as the Ice Age eased"
     },
     {
       "id": "xianrendong-keramik",
@@ -1097,6 +1352,68 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "The sea drowns Sundaland"
+    },
+    {
+      "id": "lerkarlen-i-odai-yamamoto",
+      "titel": "Lerkärlen i Ōdai Yamamoto",
+      "plats": "Ōdai Yamamoto I i Sotogahama, Aomori prefektur, norra Japan",
+      "start": -14499,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Odai Yamamoto I potsherds.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Odai_Yamamoto_I_potsherds.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Mccunicano",
+          "datum": "2020-09-27 14:39:14",
+          "datum_original": "2020-09-27 14:39:14",
+          "datum_fil": "2020-10-02 00:12:59",
+          "kredit": "Own work",
+          "beskrivning": "Potsherds from the Odai Yamamoto I site dating at from 14,000 to 16,500 years old",
+          "bredd": 3130,
+          "hojd": 1365,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Odai_Yamamoto_I_potsherds.jpg/960px-Odai_Yamamoto_I_potsherds.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Jōmon pottery",
+            "Odai Yamamoto I site"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:太平山本I 土器破片.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:%E5%A4%AA%E5%B9%B3%E5%B1%B1%E6%9C%ACI_%E5%9C%9F%E5%99%A8%E7%A0%B4%E7%89%87.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "らんで at Japanese Wikipedia",
+          "datum": "2003-10",
+          "datum_original": "2003-10",
+          "datum_fil": "2019-05-04 12:58:57",
+          "kredit": "own work by the original uploader ( Original text: 自ら撮影 )",
+          "beskrivning": "Earthenware from Ōdaiyama Ichi, Sotogahama, Aomori, Japan",
+          "bredd": 640,
+          "hojd": 480,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/0/0e/%E5%A4%AA%E5%B9%B3%E5%B1%B1%E6%9C%ACI_%E5%9C%9F%E5%99%A8%E7%A0%B4%E7%89%87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Jōmon pottery",
+            "Odai Yamamoto I site"
+          ],
+          "smal": true
+        }
+      ],
+      "soktext": "The pottery of Ōdai Yamamoto"
     },
     {
       "id": "sutlej-lamnar-sin-gamla-dal",
@@ -1278,6 +1595,45 @@
       ]
     },
     {
+      "id": "igelkottsfisk-vid-ilinsundet",
+      "titel": "Igelkottsfisk på boplatserna vid Ilinsundet",
+      "plats": "Ilinsundet, Filippinerna: grottan Bilat på Mindoro och klippskydden Bubog på ön Ilin; punkten är ön Ilins koordinater enligt Wikidata, inte Bilat",
+      "start": -11840,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Porcupinefish at the camps on the Ilin Strait The Ilin Strait"
+    },
+    {
+      "id": "osipovkakulturen-vid-gasya",
+      "titel": "Osipovkakulturen vid Gasya",
+      "plats": "Boplatsen Gasya vid Amur, där Malysjevskajakanalen mynnar, Chabarovsk kraj, Ryssland; punkten är byn Sikatji-Aljan i närheten",
+      "start": -10999,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Osipovka culture at Gasya"
+    },
+    {
+      "id": "sjigiridolen",
+      "titel": "Sjigiridolen snidas",
+      "plats": "Sjigirmossen vid Kirovgrad på Mellersta Urals östsluttning, Sverdlovsk oblast, Ryssland",
+      "start": -10150,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Shigir Idol is carved"
+    },
+    {
       "id": "persiska-viken-fylls",
       "titel": "Havet fyller Persiska viken efter istiden",
       "plats": "Persiska viken; punkten är vikens mitt",
@@ -1289,6 +1645,125 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "The sea fills the Persian Gulf after the Ice Age"
+    },
+    {
+      "id": "rokta-mumier-i-sydostasien",
+      "titel": "Rökta mumier i Sydostasien",
+      "plats": "Södra Kina och Sydostasien; punkten är Zengpiyangrottan i Guilin, Guangxi, som studien tar upp men inte analyserade",
+      "start": -10050,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Smoke-dried mummies in Southeast Asia"
+    },
+    {
+      "id": "schamanens-grav-i-hilazon-tachtit",
+      "titel": "En schamans grav i Hilazon Tachtit",
+      "plats": "Grottan Hilazon Tachtit i Galileen, Israel; punkten är grannplatsen Hayonimgrottan, inte Hilazon Tachtit",
+      "start": -10050,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:HILAZON 1.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:HILAZON_1.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "נפתלי הילגר",
+          "datum": "2006-07-11 10:48:43",
+          "datum_original": "2006-07-11 10:48:43",
+          "datum_fil": "2020-02-12 17:32:18",
+          "kredit": "התמונות מהפרויקט שלי ויש לי את הזכויות עליהם",
+          "beskrivning": "HILAZON excavation site July 2006",
+          "bredd": 514,
+          "hojd": 768,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/2/26/HILAZON_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Bottom \"Hilazon\" cave"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:HILAZON (334).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:HILAZON_(334).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "נפתלי הילגר",
+          "datum": "2006-07-11 17:58:23",
+          "datum_original": "2006-07-11 17:58:23",
+          "datum_fil": "2020-02-12 17:32:18",
+          "kredit": "התמונות מהפרויקט שלי ויש לי את הזכויות עליהם",
+          "beskrivning": "HILAZON excavation site July 2006",
+          "bredd": 3872,
+          "hojd": 2592,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/HILAZON_%28334%29.jpg/960px-HILAZON_%28334%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Bottom \"Hilazon\" cave"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:HILAZON 16.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:HILAZON_16.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "נפתלי הילגר",
+          "datum": "2006-07-11 14:24:42",
+          "datum_original": "2006-07-11 14:24:42",
+          "datum_fil": "2020-02-12 17:32:18",
+          "kredit": "התמונות מהפרויקט שלי ויש לי את הזכויות עליהם",
+          "beskrivning": "HILAZON excavation site July 2006",
+          "bredd": 1024,
+          "hojd": 685,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/HILAZON_16.jpg/960px-HILAZON_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Bottom \"Hilazon\" cave"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Israel North relief location map 2.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Israel_North_relief_location_map_2.png",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0 de",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+          "upphovsperson": "NordNordWest",
+          "datum": "2018-01-22",
+          "datum_original": "2018-01-22",
+          "datum_fil": "2018-01-22 09:07:33",
+          "kredit": "Own work , using OpenStreetMap File:Golan 1994.jpg by CIA SRTM30 v.2 data",
+          "beskrivning": "Location map of the north of Israel",
+          "bredd": 1015,
+          "hojd": 1059,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Israel_North_relief_location_map_2.png/960px-Israel_North_relief_location_map_2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Relief location maps of Israel"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "A shaman’s grave at Hilazon Tachtit"
     },
     {
       "id": "vaxtresterna-i-spirit-cave",
@@ -1430,6 +1905,32 @@
       "soktext": "The sea breaks through at the Bering Strait"
     },
     {
+      "id": "perakmannen",
+      "titel": "Perakmannen och omsorgen om honom",
+      "plats": "Grottan Gua Gunung Runtuh i Lenggongdalen, Perak, Malaysia; punkten är Lenggongdalen, inte grottan",
+      "start": -9050,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Perak Man and the care he received"
+    },
+    {
+      "id": "bestrykningar-i-nahal-hemar",
+      "titel": "Kollagen och växtämnen i Nahal Hemar",
+      "plats": "Grottan Nahal Hemar i Judeiska öknen nära Döda havet, Israel",
+      "start": -8919,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Collagen and plant coatings at Nahal Hemar"
+    },
+    {
       "id": "nevali-cori-kultbyggnad",
       "titel": "Kultbyggnaden i Nevalı Çori",
       "plats": "Nevalı Çori vid Eufrat, Şanlıurfaprovinsen, Turkiet (i dag under vatten)",
@@ -1557,6 +2058,19 @@
         }
       ],
       "soktext": "The cult building at Nevalı Çori"
+    },
+    {
+      "id": "tama-getter-i-ganj-dareh",
+      "titel": "Skötta getter i Ganj Dareh",
+      "plats": "Ganj Dareh i provinsen Kermanshah i Zagrosbergen, Iran",
+      "start": -8250,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Managed goats at Ganj Dareh"
     },
     {
       "id": "jerikos-torn",
@@ -1717,6 +2231,32 @@
       "soktext": "The eruption that gave Ulleungdo its caldera Ulleungdo island"
     },
     {
+      "id": "tsunamin-vid-dor",
+      "titel": "En jättetsunami vid Karmelkusten",
+      "plats": "Kustslätten vid Dor på Karmelkusten, Israel; punkten är Tel Dor, och borrkärnorna togs på kustslätten intill",
+      "start": -7892,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "A mega-tsunami on the Carmel coast"
+    },
+    {
+      "id": "sjon-i-rub-al-khali",
+      "titel": "En stor sjö i Rub al-Khali",
+      "plats": "Rub al-Khali, Saudiarabien; punkten är den koordinat studien anger vid sänkan nära Umm Athelah",
+      "start": -7817,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "A large lake in the Rub' al Khali Rub' al Khali"
+    },
+    {
       "id": "hundarna-pa-zjochovon",
       "titel": "Hundarna på Zjochovön",
       "plats": "Zjochovön i Östsibiriska havet, Jakutien, Ryssland",
@@ -1805,6 +2345,19 @@
       "soktext": "Red lacquer at Kakinoshima Kakinoshima in Hakodate"
     },
     {
+      "id": "likbalet-i-beisamoun",
+      "titel": "Likbålet i Beisamoun",
+      "plats": "Beisamoun vid den forna Hulasjön i övre Jordandalen, norra Israel; punkten är den tidigare byn Baysamun enligt Wikipedia",
+      "start": -7030,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The funeral pyre at Beisamoun"
+    },
+    {
       "id": "jiahu-jast-dryck",
       "titel": "En blandad dryck i Jiahus krukor",
       "plats": "Jiahu norr om Wuyang, Henan, Kina",
@@ -1829,6 +2382,19 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Rice at Lahuradewa: cultivated or gathered? Lahuradewa"
+    },
+    {
+      "id": "utbrottet-i-hasan-dagi",
+      "titel": "Utbrott i Hasan Dağı",
+      "plats": "Vulkanen Hasan Dağı i centrala Anatolien, Turkiet",
+      "start": -6959,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "An eruption of Hasan Dağı"
     },
     {
       "id": "utbrotten-i-ksudach",
@@ -1871,6 +2437,19 @@
       "soktext": "The eruptions of Ksudach"
     },
     {
+      "id": "stenhusen-pa-ghagha",
+      "titel": "Stenhus på ön Ghagha",
+      "plats": "Ön Ghagha i Al Dhafra, västra Abu Dhabi, Förenade Arabemiraten; punkten är fyndplatsen GHG0088 på ön",
+      "start": -6599,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Stone houses on Ghagha Island"
+    },
+    {
       "id": "kurilsjons-kaldera-bildas",
       "titel": "Utbrottet som skapade Kurilsjön",
       "plats": "Kurilsjön på södra Kamtjatka, Ryssland",
@@ -1884,6 +2463,214 @@
       "soktext": "The eruption that created Kurile Lake"
     },
     {
+      "id": "kylan-for-8200-ar-sedan-pa-bigeum",
+      "titel": "Kylan för 8 200 år sedan når Korea",
+      "plats": "Ön Bigeum utanför Koreahalvöns sydvästspets, Sydkorea; punkten är borrplatsen på en invallad risåker",
+      "start": -6350,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The cold spell of 8,200 years ago reaches Korea"
+    },
+    {
+      "id": "en-sjo-i-gobioknen",
+      "titel": "En sjö i Gobiöknen",
+      "plats": "Den uttorkade sjön Luulityn Toirom vid Arts Bogd, Gobiöknen, Mongoliet; punkten är ungefärlig",
+      "start": -6180,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Gobi Lakes Valley Desert Steppe Ecoregion - Relief Map Angle.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map_Angle.png",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Z3lvs",
+          "datum": "2025-08-02",
+          "datum_original": "2025-08-02",
+          "datum_fil": "2026-10-25 21:17:49",
+          "kredit": "Own work",
+          "beskrivning": "This map depicts the boundaries of the Gobi Lakes Valley Desert Steppe Ecoregion (cyan outline). Terrain and relief shading are from the Copernicus DEM GLO-90 (ESA / Copernicus, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA). Colour scale and water are from maps-for-free.com (CC-0). Boundary data is from Ecoregions 2017 Resolve Shapefile (CC-BY 4.0).",
+          "bredd": 3500,
+          "hojd": 2050,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map_Angle.png/960px-Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map_Angle.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Gobi Lakes Valley Desert Steppe Ecoregion",
+            "Topographic maps of ecoregions"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Gobi Lakes Valley Desert Steppe Ecoregion - Relief Map.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map.png",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Z3lvs",
+          "datum": "2026-10-11",
+          "datum_original": "2026-10-11",
+          "datum_fil": "2026-10-25 21:17:14",
+          "kredit": "Own work",
+          "beskrivning": "This map depicts the boundaries of the Gobi Lakes Valley Desert Steppe Ecoregion (cyan outline). Terrain and relief shading are from the Copernicus DEM GLO-90 (ESA / Copernicus, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA). Colour scale and water are from maps-for-free.com (CC-0). Boundary data is from Ecoregions 2017 Resolve Shapefile (CC-BY 4.0).",
+          "bredd": 2800,
+          "hojd": 1858,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map.png/960px-Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Gobi Lakes Valley Desert Steppe Ecoregion",
+            "Topographic maps of ecoregions"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Gobi Lakes Valley Desert Steppe Ecoregion - Relief Map Zoom.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map_Zoom.png",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Z3lvs",
+          "datum": "2026-10-11",
+          "datum_original": "2026-10-11",
+          "datum_fil": "2026-10-25 21:17:32",
+          "kredit": "Own work",
+          "beskrivning": "This close-up map depicts the boundaries of the Gobi Lakes Valley Desert Steppe Ecoregion (cyan outline). Terrain and relief shading are from the Copernicus DEM GLO-90 (ESA / Copernicus, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA). Colour scale and water are from maps-for-free.com (CC-0). Boundary data is from Ecoregions 2017 Resolve Shapefile (CC-BY 4.0).",
+          "bredd": 2800,
+          "hojd": 1632,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map_Zoom.png/960px-Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map_Zoom.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Gobi Lakes Valley Desert Steppe Ecoregion",
+            "Topographic maps of ecoregions"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Gobi Lakes Valley Desert Steppe Ecoregion - Relief Map Angle Zoom.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map_Angle_Zoom.png",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Z3lvs",
+          "datum": "2026-10-25",
+          "datum_original": "2026-10-25",
+          "datum_fil": "2026-10-25 21:16:58",
+          "kredit": "Own work",
+          "beskrivning": "This close-up angled perspective view depicts the boundaries of the Gobi Lakes Valley Desert Steppe Ecoregion (cyan outline) draped over the terrain. Terrain and relief shading are from the Copernicus DEM GLO-90 (ESA / Copernicus, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA). Colour scale and water are from maps-for-free.com (CC-0). Boundary data is from Ecoregions 2017 Resolve Shapefile (CC-BY 4.0).",
+          "bredd": 3500,
+          "hojd": 2050,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map_Angle_Zoom.png/960px-Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map_Angle_Zoom.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Gobi Lakes Valley Desert Steppe Ecoregion",
+            "Topographic maps of ecoregions"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Envisat radar image of the Gobi Desert.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Envisat_radar_image_of_the_Gobi_Desert.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0 igo",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
+          "upphovsperson": "Envisat satellite",
+          "datum": "6 August 2009",
+          "datum_original": "6 August 2009",
+          "datum_fil": "2017-02-25 11:23:58",
+          "kredit": "https://www.esa.int/spaceinimages/Images/2010/07/Envisat_radar_image_of_the_Gobi_Desert",
+          "beskrivning": "This Envisat radar image features the terrain of the Gobi Desert, which stretches across vast areas of the Mongolian People's Republic and the Inner Mongolian Autonomous Region of China. The Gobi, which is about 1600 km in extent from east to west and about 1000 km from north to south, has a total area of 1 300 000 sq km, making it the largest desert in Asia and the fourth largest in the world. Despite the connotations associated with deserts being sandy, the Gobi Desert is covered with bare rock. It is formed by a series of small basins within a larger basin rimmed by upland. The basin floors are unusually flat and level, and are formed of a desert pavement of small gravel atop granite or metamorphic rock. The Gobi, which is Mongolian for 'waterless place', receives no more than 200 to 250 mm of rain along the northern and eastern edges, but only its southeastern portion is completely waterless. Numerous small lakes that are kept filled by groundwater are visible in the image. Archaeological evidence shows the lakes have existed for a very long time, with Stone Age dwellers living along their borders. Numerous important fossils have been found in the Gobi Desert, including the first dinosaur eggs. Envisat’s Advanced Synthetic Aperture Radar acquired this image on 6 August 2009.",
+          "bredd": 5011,
+          "hojd": 4708,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Envisat_radar_image_of_the_Gobi_Desert.jpg/960px-Envisat_radar_image_of_the_Gobi_Desert.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Badain Jaran Desert",
+            "Envisat Advanced Synthetic Aperture Radar images",
+            "Gobi Desert",
+            "Granite in Asia",
+            "Granite in China",
+            "Granite in Mongolia",
+            "Metamorphic rocks in Asia",
+            "Metamorphic rocks in China",
+            "Metamorphic rocks in Mongolia",
+            "Satellite pictures of the Gobi desert",
+            "Space in Images entries from July 2010"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "A lake in the Gobi Desert"
+    },
+    {
+      "id": "akerbruk-i-jeitun",
+      "titel": "Åkerbruk i Jeitun",
+      "plats": "Jeitun vid foten av Kopet Dag, södra Turkmenistan",
+      "start": -5999,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Farming at Jeitun"
+    },
+    {
+      "id": "valnotter-vid-surungur",
+      "titel": "Valnötter vid Surungur",
+      "plats": "Klipputrymmet Surungur i södra Ferganadalen, Kirgizistan",
+      "start": -5799,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Walnuts at Surungur"
+    },
+    {
+      "id": "betelnotter-pa-sulawesi",
+      "titel": "Betelnötter i munnen på Sulawesi",
+      "plats": "Grottan Leang Cappalombo 1 i Bontocani, södra Sulawesi, Indonesien",
+      "start": -5650,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Betel nuts in the mouth on Sulawesi"
+    },
+    {
+      "id": "kuahuqiao-oversvammas",
+      "titel": "Ostadigt vatten vid Kuahuqiao",
+      "plats": "Kuahuqiao i Xiaoshan, Hangzhou, Zhejiang, Kina",
+      "start": -5650,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Unstable water at Kuahuqiao Kuahuqiao in Xiaoshan"
+    },
+    {
       "id": "vassbatar-vid-h3-i-kuwait",
       "titel": "Vassbåtar på havet vid Kuwaitbukten",
       "plats": "Platsen H3 på Jazirat Dubaji, Subiya, norr om Kuwaitbukten, Kuwait",
@@ -1895,6 +2682,19 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Reed boats at sea by Kuwait Bay"
+    },
+    {
+      "id": "tsunamier-i-aceh",
+      "titel": "Tsunamier i Aceh långt före 2004",
+      "plats": "Nordvästra kusten av Aceh, Sumatra, Indonesien; grottan ligger nära byn Lhong cirka 35 km söder om Banda Aceh, som är punkten",
+      "start": -5450,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Tsunamis in Aceh long before 2004"
     },
     {
       "id": "eridu-grundas",
@@ -1997,6 +2797,19 @@
       ]
     },
     {
+      "id": "kopparsylen-i-tel-tsaf",
+      "titel": "Kopparsylen i Tel Tsaf",
+      "plats": "Tel Tsaf i Jordandalen sydost om Beit She'an, Israel",
+      "start": -5099,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The copper awl of Tel Tsaf"
+    },
+    {
       "id": "seongsan-ilchulbong-bildas",
       "titel": "Tuffkonen Seongsan Ilchulbong bildas",
       "plats": "Seongsan Ilchulbong på Jeju, Sydkorea",
@@ -2058,6 +2871,58 @@
       ]
     },
     {
+      "id": "talassemi-vid-con-co-ngua",
+      "titel": "Talassemi bland jägare och samlare vid Con Co Ngua",
+      "plats": "Con Co Ngua i provinsen Thanh Hóa, Vietnam; punkten är provinsens koordinater enligt Wikipedia",
+      "start": -4750,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Thalassemia among foragers at Con Co Ngua"
+    },
+    {
+      "id": "murarna-kring-chengtoushan",
+      "titel": "Vallgrav och mur kring Chengtoushan",
+      "plats": "Chengtoushan nära Dongtingsjön, Hunan, Kina",
+      "start": -4350,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "A moat and wall around Chengtoushan"
+    },
+    {
+      "id": "savannen-vid-lonar",
+      "titel": "Savannen breder ut sig i Indien",
+      "plats": "Kratersjön Lonar, Maharashtra, Indien",
+      "start": -4250,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Savanna spreads in India Lonar crater lake"
+    },
+    {
+      "id": "tell-brak-vaxer-till-stad",
+      "titel": "Tell Brak växer till en tidig stad",
+      "plats": "Tell Brak i övre Khaburområdet, nordöstra Syrien",
+      "start": -4199,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Tell Brak grows into an early city"
+    },
+    {
       "id": "vinkallaren-i-areni-1",
       "titel": "Vinframställning i grottan Areni-1",
       "plats": "Grottan Areni-1 vid byn Areni, Vajots Dzor, Armenien",
@@ -2082,6 +2947,35 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "The Stone Age settlement at Amsa-dong"
+    },
+    {
+      "id": "dapenkeng-kulturen",
+      "titel": "Dapenkeng-kulturen, en tidig neolitisk kultur",
+      "plats": "Bali, Nya Taipei (typlokalen)",
+      "start": -3999,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q9884947",
+      "kandidater": [],
+      "soktext": "The Dapenkeng culture: an early Neolithic culture Bali",
+      "anmarkningar": [
+        "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+      ]
+    },
+    {
+      "id": "sannai-maruyama",
+      "titel": "Sannai-Maruyama, en stor Jōmonby",
+      "plats": "Sannai-Maruyama i Aomori, Japan",
+      "start": -3899,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Sannai-Maruyama, a large Jōmon village Sannai-Maruyama in Aomori"
     },
     {
       "id": "sarazm-och-handeln",
@@ -2113,6 +3007,19 @@
       ]
     },
     {
+      "id": "hirs-i-krounovka",
+      "titel": "Hirsodling i Krounovka",
+      "plats": "Boplatsen Krounovka 1 i Krounovkaflodens dal, Primorje kraj, Ryssland; punkten är byn Krounovka, inte boplatsen",
+      "start": -3619,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Millet farming at Krounovka"
+    },
+    {
       "id": "pesten-vid-angara",
       "titel": "Pest bland jägarna vid Bajkalsjön",
       "plats": "Floden Angara nordväst om Bajkalsjön, Ryssland; punkten är Angaras utlopp ur Bajkalsjön, inte gravfälten",
@@ -2126,6 +3033,221 @@
       "soktext": "Plague among the hunters near Lake Baikal"
     },
     {
+      "id": "valfangst-vid-ulsan",
+      "titel": "Valfångst vid Ulsan",
+      "plats": "Hällristningarna vid Bangudae i Daegok-ri nära Ulsan, Sydkorea; valbenen kommer från en skalhög i Ulsan, inte från punkten",
+      "start": -3550,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Whale Vertebrae with Imbedded Harpoon Mark.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Whale_Vertebrae_with_Imbedded_Harpoon_Mark.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 3.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/3.0",
+          "upphovsperson": "오모군",
+          "datum": "2018-08-25 12:49:58",
+          "datum_original": "2018-08-25 12:49:58",
+          "datum_fil": "2018-08-27 20:35:03",
+          "kredit": "Own work",
+          "beskrivning": "Whale vertebrae with imbedded harpoon mark.",
+          "bredd": 2272,
+          "hojd": 1704,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Whale_Vertebrae_with_Imbedded_Harpoon_Mark.jpg/960px-Whale_Vertebrae_with_Imbedded_Harpoon_Mark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Cetacea vertebrae",
+            "Ulsan Museum",
+            "Whaling"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Bangudae Petroglyphs from Ulsan (5329613206).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Bangudae_Petroglyphs_from_Ulsan_(5329613206).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "InSapphoWeTrust from Los Angeles, California, USA",
+          "datum": "2008-11-18 10:24",
+          "datum_original": "2008-11-18 10:24",
+          "datum_fil": "2013-01-27 17:27:37",
+          "kredit": "Bangudae Petroglyphs from Ulsan 반구대 암각화 盤龜臺 岩刻畵",
+          "beskrivning": "Ulsan, just south of Gyeongju, today may be a major metropolis, home to the world's largest automobile assembly plant (Hyundai Motor Company), the world's largest drydock (Hyundai Heavy Industries), and the world's largest oil refinery (SK Energy), but as recently as the mid-20th Century, it was just a very small, sleepy fishing town. But it did have a very long history of human habitation, as evidenced by this petroglyph (this is a replica at the National Museum Gyeongju Branch). No dates are stated in the captions, but the petroglyph is from the Bronze Age. On the left, three turtles swim in formation, denoting fertility and mystery. In the middle right, a shaman performs a ceremony for abundant hunting and whaling; there is a whale below him. The shaman has a tail and a very large penis.",
+          "bredd": 800,
+          "hojd": 600,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/2/29/Bangudae_Petroglyphs_from_Ulsan_%285329613206%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Bangudae Petroglyphs replica in the Gyeongju National Museum",
+            "Ulsan"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "Whaling at Ulsan"
+    },
+    {
+      "id": "shahr-e-sukhteh-vaxer-fram",
+      "titel": "Shahr-e Sukhteh, den brända staden",
+      "plats": "Shahr-e Sukhteh vid Helmandfloden, Sistan och Baluchistan, sydöstra Iran",
+      "start": -3549,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Shahr-e Sukhteh ibex goblet.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Shahr-e_Sukhteh_ibex_goblet.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "uncredited",
+          "datum": "2008-03-03",
+          "datum_original": "2008-03-03",
+          "datum_fil": "2023-05-21 08:55:03",
+          "kredit": "https://theheritagetrust.files.wordpress.com/2012/07/burnt_city_boz_details.jpg",
+          "beskrivning": "Painted ibexes and foliage on the circumference of a goblet found at Shahr-e Sukhteh, dated to circa 3,200 BCE, now at the National Museum of Iran",
+          "bredd": 540,
+          "hojd": 137,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Shahr-e_Sukhteh_ibex_goblet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Archaeology",
+            "Crafts",
+            "Goats in art",
+            "Pottery",
+            "Shahr-e Sukhteh"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:کاخ سوخته شهر سوحته.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:%DA%A9%D8%A7%D8%AE_%D8%B3%D9%88%D8%AE%D8%AA%D9%87_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AD%D8%AA%D9%87.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Saeedrahdari (سعید راهداری)",
+          "datum": "Taken on 5 August 2017",
+          "datum_original": "Taken on 5 August 2017",
+          "datum_fil": "2017-08-05 16:57:41",
+          "kredit": "Own work",
+          "beskrivning": "The burnt palace, the burnt city",
+          "bredd": 1280,
+          "hojd": 530,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/%DA%A9%D8%A7%D8%AE_%D8%B3%D9%88%D8%AE%D8%AA%D9%87_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AD%D8%AA%D9%87.jpg/960px-%DA%A9%D8%A7%D8%AE_%D8%B3%D9%88%D8%AE%D8%AA%D9%87_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AD%D8%AA%D9%87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Shahr-e Sukhteh"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:ورودی شهر سوخته.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:%D9%88%D8%B1%D9%88%D8%AF%DB%8C_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AE%D8%AA%D9%87.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Saeedrahdari (سعید راهداری)",
+          "datum": "Taken on 5 August 2017",
+          "datum_original": "Taken on 5 August 2017",
+          "datum_fil": "2017-08-05 16:57:38",
+          "kredit": "Own work",
+          "beskrivning": "The entrance to the burnt city",
+          "bredd": 1280,
+          "hojd": 710,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/%D9%88%D8%B1%D9%88%D8%AF%DB%8C_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AE%D8%AA%D9%87.jpg/960px-%D9%88%D8%B1%D9%88%D8%AF%DB%8C_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AE%D8%AA%D9%87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Shahr-e Sukhteh",
+            "Tourist signs in Sistan and Baluchestan Province"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:توضیحات شهر سوخته.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:%D8%AA%D9%88%D8%B6%DB%8C%D8%AD%D8%A7%D8%AA_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AE%D8%AA%D9%87.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Saeedrahdari (سعید راهداری)",
+          "datum": "Taken on 5 August 2017",
+          "datum_original": "Taken on 5 August 2017",
+          "datum_fil": "2017-08-05 16:57:39",
+          "kredit": "Own work",
+          "beskrivning": "Explanations about the UNESCO registration of the burnt city",
+          "bredd": 960,
+          "hojd": 1280,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/9/95/%D8%AA%D9%88%D8%B6%DB%8C%D8%AD%D8%A7%D8%AA_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AE%D8%AA%D9%87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "English inscriptions in Iran",
+            "Multilingual signs in Iran",
+            "Shahr-e Sukhteh",
+            "Tourist signs in Sistan and Baluchestan Province",
+            "Trilingual English-French-Persian signs",
+            "World Heritage Site signs in Iran"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:محوطه شهر سوخته.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%AD%D9%88%D8%B7%D9%87_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AE%D8%AA%D9%87.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Rasool abbasi17",
+          "datum": "2014-01-24 11:55:44",
+          "datum_original": "2014-01-24 11:55:44",
+          "datum_fil": "2014-08-02 17:00:11",
+          "kredit": "Own work",
+          "beskrivning": "Burnt City area",
+          "bredd": 2000,
+          "hojd": 1171,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/%D9%85%D8%AD%D9%88%D8%B7%D9%87_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AE%D8%AA%D9%87.JPG/960px-%D9%85%D8%AD%D9%88%D8%B7%D9%87_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AE%D8%AA%D9%87.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Shahr-e Sukhteh"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "Shahr-e Sukhteh, the Burnt City"
+    },
+    {
+      "id": "hirs-nar-koreahalvon",
+      "titel": "Hirs når Koreahalvön",
+      "plats": "Centrala västra Koreahalvön, Sydkorea; punkten är ungefärlig och ingen fyndplats",
+      "start": -3499,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Millet reaches the Korean Peninsula West-central Korean Peninsula"
+    },
+    {
       "id": "niuheliang-gudinnans-tempel",
       "titel": "Gudinnans tempel i Niuheliang",
       "plats": "Niuheliang mellan Chaoyang och Jianping, Liaoning, Kina",
@@ -2137,6 +3259,19 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "The Goddess Temple at Niuheliang"
+    },
+    {
+      "id": "tempel-och-palats-i-arslantepe",
+      "titel": "Tempel och palats i Arslantepe",
+      "plats": "Arslantepe vid Malatya, östra Turkiet",
+      "start": -3349,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Temples and palace at Arslantepe Arslantepe near Malatya"
     },
     {
       "id": "kot-diji",
@@ -2163,6 +3298,19 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Liangzhu and the dams of the Yangtze Delta Liangzhu in Yuhang"
+    },
+    {
+      "id": "bonorna-i-sakenomiba",
+      "titel": "Bönavtryck på lerkärl i Sakenomiba",
+      "plats": "Sakenomiba i Hokuto, Yamanashi, Japan; punkten är stadens centrum",
+      "start": -3230,
+      "varldsdel": "Asien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Bean impressions on pottery at Sakenomiba Sakenomiba in Hokuto"
     },
     {
       "id": "bhirrana",

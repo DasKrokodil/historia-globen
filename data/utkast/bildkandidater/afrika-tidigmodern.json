@@ -3,12 +3,12 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 15,
-    "kandidater": 14,
-    "troliga": 14,
-    "flaggade": 0,
+    "handelser": 30,
+    "kandidater": 28,
+    "troliga": 27,
+    "flaggade": 1,
     "avvisade": 0,
-    "smala": 7,
+    "smala": 8,
     "ej_hamtade": 0
   },
   "handelser": [
@@ -381,6 +381,161 @@
       ]
     },
     {
+      "id": "oromofolkens-vandringar",
+      "titel": "Oromofolkens stora vandringar",
+      "plats": "Etiopiens högland och östra låglandet (markören i Shewa-trakten, nära dagens Addis Abeba)",
+      "start": 1550,
+      "varldsdel": "Afrika",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The great Oromo migrations"
+    },
+    {
+      "id": "malawisjon-kallare-1570-1820",
+      "titel": "Kallare tid vid Malawisjön",
+      "plats": "Malawisjön, östra Afrika",
+      "start": 1570,
+      "varldsdel": "Afrika",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "A colder time at Lake Malawi Lake Malawi"
+    },
+    {
+      "id": "fasil-ghebbi-i-gondar",
+      "titel": "Fasil Ghebbi, kejsarstaden i Gondar",
+      "plats": "Gondar, Etiopien",
+      "start": 1600,
+      "varldsdel": "Afrika",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:The Ruins at Gondar, Ethiopia (2414835557).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_Ruins_at_Gondar,_Ethiopia_(2414835557).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "A. Davey from Where I Live Now: Pacific Northwest",
+          "datum": "2007-10-28 12:55",
+          "datum_original": "2007-10-28 12:55",
+          "datum_fil": "2012-10-05 17:34:41",
+          "kredit": "The Ruins at Gondar, Ethiopia Uploaded by Elitre",
+          "beskrivning": "The Ethiopian city of Gondar, north of Lake Tana, is a former imperial capital. Founded by King Fasilides in about 1635, Gondar was Ethiopia's capital until 1855. During periods of instability, Gondar was repeatedly sacked, leaving most of the imperial buildings in a state of romantic ruin.",
+          "bredd": 2675,
+          "hojd": 1959,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/The_Ruins_at_Gondar%2C_Ethiopia_%282414835557%29.jpg/960px-The_Ruins_at_Gondar%2C_Ethiopia_%282414835557%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Fasil Ghebbi"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:The Ruins at Gondar, Ethiopia (2414817781).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_Ruins_at_Gondar,_Ethiopia_(2414817781).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "A. Davey from Where I Live Now: Pacific Northwest",
+          "datum": "2007-10-28 11:44",
+          "datum_original": "2007-10-28 11:44",
+          "datum_fil": "2012-10-05 17:34:18",
+          "kredit": "The Ruins at Gondar, Ethiopia Uploaded by Elitre",
+          "beskrivning": "The Ethiopian city of Gondar, north of Lake Tana, is a former imperial capital. Founded by King Fasilides in about 1635, Gondar was Ethiopia's capital until 1855. During periods of instability, Gondar was repeatedly sacked, leaving most of the imperial buildings in a state of romantic ruin.",
+          "bredd": 1726,
+          "hojd": 2624,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/The_Ruins_at_Gondar%2C_Ethiopia_%282414817781%29.jpg/960px-The_Ruins_at_Gondar%2C_Ethiopia_%282414817781%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Fasil Ghebbi"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:The Ruins at Gondar, Ethiopia (2414829741).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_Ruins_at_Gondar,_Ethiopia_(2414829741).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "A. Davey from Where I Live Now: Pacific Northwest",
+          "datum": "2007-10-28 12:23",
+          "datum_original": "2007-10-28 12:23",
+          "datum_fil": "2012-10-05 17:34:27",
+          "kredit": "The Ruins at Gondar, Ethiopia Uploaded by Elitre",
+          "beskrivning": "The Ethiopian city of Gondar, north of Lake Tana, is a former imperial capital. Founded by King Fasilides in about 1635, Gondar was Ethiopia's capital until 1855. During periods of instability, Gondar was repeatedly sacked, leaving most of the imperial buildings in a state of romantic ruin.",
+          "bredd": 2882,
+          "hojd": 1916,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/The_Ruins_at_Gondar%2C_Ethiopia_%282414829741%29.jpg/960px-The_Ruins_at_Gondar%2C_Ethiopia_%282414829741%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Fasil Ghebbi"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:The Ruins at Gondar, Ethiopia (2415657130).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_Ruins_at_Gondar,_Ethiopia_(2415657130).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "A. Davey from Where I Live Now: Pacific Northwest",
+          "datum": "2007-10-28 12:35",
+          "datum_original": "2007-10-28 12:35",
+          "datum_fil": "2012-10-05 17:34:31",
+          "kredit": "The Ruins at Gondar, Ethiopia Uploaded by Elitre",
+          "beskrivning": "Almost Granada. The Ethiopian city of Gondar, north of Lake Tana, is a former imperial capital. Founded by King Fasilides in about 1635, Gondar was Ethiopia's capital until 1855. During periods of instability, Gondar was repeatedly sacked, leaving most of the imperial buildings in a state of romantic ruin.",
+          "bredd": 3008,
+          "hojd": 2000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/The_Ruins_at_Gondar%2C_Ethiopia_%282415657130%29.jpg/960px-The_Ruins_at_Gondar%2C_Ethiopia_%282415657130%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Fasil Ghebbi"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:The Ruins at Gondar, Ethiopia (2414828605).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_Ruins_at_Gondar,_Ethiopia_(2414828605).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "A. Davey from Where I Live Now: Pacific Northwest",
+          "datum": "2007-10-28 12:09",
+          "datum_original": "2007-10-28 12:09",
+          "datum_fil": "2012-10-05 17:34:28",
+          "kredit": "The Ruins at Gondar, Ethiopia Uploaded by Elitre",
+          "beskrivning": "The Ethiopian city of Gondar, north of Lake Tana, is a former imperial capital. Founded by King Fasilides in about 1635, Gondar was Ethiopia's capital until 1855. During periods of instability, Gondar was repeatedly sacked, leaving most of the imperial buildings in a state of romantic ruin.",
+          "bredd": 2502,
+          "hojd": 1810,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/The_Ruins_at_Gondar%2C_Ethiopia_%282414828605%29.jpg/960px-The_Ruins_at_Gondar%2C_Ethiopia_%282414828605%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Fasil Ghebbi"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "Fasil Ghebbi, the imperial city of Gondar Gondar"
+    },
+    {
       "id": "oyoriket",
       "titel": "Oyoriket blir en stormakt",
       "plats": "Oyo-Ile (Gamla Oyo), rikets huvudstad, i dagens Nigeria",
@@ -414,6 +569,170 @@
       ]
     },
     {
+      "id": "pedro-paez-vid-blaa-nilens-kalla-1618",
+      "titel": "Pedro Páez når Blå Nilens källa",
+      "plats": "Källan till Blå Nilen, Etiopien",
+      "start": 1618,
+      "varldsdel": "Afrika",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Pedro Páez reaches the source of the Blue Nile"
+    },
+    {
+      "id": "kompaniets-tradgard-1652",
+      "titel": "Kompaniets trädgård anläggs i Kapstaden",
+      "plats": "Kompaniets trädgård, Kapstaden, Sydafrika",
+      "start": 1652,
+      "varldsdel": "Afrika",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:The company's garden (4609772237).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_company%27s_garden_(4609772237).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "Jorge Láscar from Australia",
+          "datum": "2007-11-24 17:04",
+          "datum_original": "2007-11-24 17:04",
+          "datum_fil": "2014-04-02 07:51:25",
+          "kredit": "The company's garden",
+          "beskrivning": "The Company's Garden was laid out by Cape Town's founding father Jan van Riebeeck on order of the Dutch-East India Trading Company to secure the provisioning of the colonists with vegetables. Today the Company's Garden is a large public park and botanical garden. Particularly in summer, when the heat is trapped in the streets of the city, a stroll through the lush gardens is really refreshing [southafrica-travel.net]",
+          "bredd": 2592,
+          "hojd": 1944,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/The_company%27s_garden_%284609772237%29.jpg/960px-The_company%27s_garden_%284609772237%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Japanese Lantern Monument"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:The Pacific tourist - Adams and Bishop's illustrated trans-continental guide of travel, from the Atlantic to the Pacific Ocean - containing full descriptions of railroad routes across the continent, (14574819277).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_Pacific_tourist_-_Adams_and_Bishop%27s_illustrated_trans-continental_guide_of_travel,_from_the_Atlantic_to_the_Pacific_Ocean_-_containing_full_descriptions_of_railroad_routes_across_the_continent,_(14574819277).jpg",
+          "kalla": "commons-sok",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1881",
+          "datum_original": "1881",
+          "datum_fil": "2017-01-16 00:04:04",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14574819277/ Source book page: https://archive.org/stream/pacifictouristad1881shea/pacifictouristad1881shea#page/n279/mode/1up",
+          "beskrivning": "Identifier : pacifictouristad1881shea ( find matches ) Title : The Pacific tourist : Adams & Bishop's illustrated trans-continental guide of travel, from the Atlantic to the Pacific Ocean : containing full descriptions of railroad routes across the continent, all pleasure resorts and places of most noted scenery in the Far West, also of all cities, towns, villages, U.S. forts, springs, lakes, mountains, routes of summer travel, best localities for hunting, fishing, sporting, and enjoyment, with all needful information for the pleasure traveler, miner, settler, or business man : a complete traveler's guide of the Union and Central Pacific Railroads, and all points of business or pleasure travel to California, Colorado, Nebraska, Wyoming, Utah, Nevada, Montana, the mines and mining of the Territories, the lands of the Pacific Coast, the wonders of the Rocky Mountains, the scenery of the Sierra Nevadas, the Colorado Mountains, the big trees, the geysers, the Yosemite, and the Yellowstone Year : 1881 ( 1880s ) Authors : Shearer, Frederick E Williams, Henry T Subjects : Union Pacific Railroad Company Central Pacific Railroad Company Publisher : New York : Adams & Bishop Contributing Library : Harold B. Lee Library Digitizing Sponsor : Brigham Young University View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: Theroute leads through beautiful villages, some ofwhich have been selected for the residence, most,if not all the year, of wealthy gentlemen of SanFrancisco. San Jose will be reached in seasonfor a walk or ride about the city. The AuzeraisHouse is a first-class hotel, and carriages can beobtained there at reasonable rates. The Court-Ilouse and State Normal School are the chiefpublic buildings. General Naglees grounds, whichare open to visitors, except on Sunday, are wellworth a visit. If time allows, one may, by taking a privatecarriage, go to the New Almaden QuicksilverMines, enjoy a fine ride, gaze upon a wide-spread-ing view upon the summit of the hill, in whichthe mines are situated, see the whole under-ground process of mining, provided the superin-tendent will grant a permit to enter them, whichis not likely, and return to San Jose the sameday, or if not able to afford time for this, can goover to Santa Clara by horse-car, through theshady Alameda, three miles long, laid out and Text Appearing After Image: lilhil/^ijilM TWM FMGlFm WQWEmW. 277 planted in 1799, by the Padres of the mi:;sion,^•isit the two colleges there, one Methodist, theother Roman Catholic, and return in season forthe morning train to GUroy, Watsonville, etc.,and r.^aoh Monterey the same night; or, if timeAvill not allow of doing this, he may spend alittle more time at San Jose and Santa Clara,ride out to Ahim Rock Springs, through theShaded Avenue, the prettiest drive in the State,and, taking the afternoon train, reach San Fran-cisco at 5:35 p. m. Whoever goes to Monterey and Santa Cruzwill want to stay there two nights and a tlay, atleast, and there are so many charming rides andresorts near these watering-places of the PacificCoast, that many days can be spent there veryagreeably. The trijD back to the city may bemade by steamboat, and is a pleasant variety forthose who are not afraid of a short exposure toocean waves and tossing. But every one must go to Monterey, theold capital, but now the Long Branch and CapeM Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2960,
+          "hojd": 2010,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/The_Pacific_tourist_-_Adams_and_Bishop%27s_illustrated_trans-continental_guide_of_travel%2C_from_the_Atlantic_to_the_Pacific_Ocean_-_containing_full_descriptions_of_railroad_routes_across_the_continent%2C_%2814574819277%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "California in the 1880s",
+            "The Pacific tourist (1881)",
+            "Woodward's Gardens"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        },
+        {
+          "fil": "File:Society in The Tribune of Coshocton, Ohio on October 14, 1924.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Society_in_The_Tribune_of_Coshocton,_Ohio_on_October_14,_1924.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "October 14, 1924",
+          "datum_original": "October 14, 1924",
+          "datum_fil": "2025-01-19 06:01:03",
+          "kredit": "The Tribune of Coshocton, Ohio on October 14, 1924",
+          "beskrivning": "Society in The Tribune of Coshocton, Ohio on October 14, 1924",
+          "bredd": 819,
+          "hojd": 1743,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Society_in_The_Tribune_of_Coshocton%2C_Ohio_on_October_14%2C_1924.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Coshocton Tribune",
+            "James Couthren Borland",
+            "Lizzie Alberta Miller"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Royal Wootton Bassett War Memorial, Wiltshire.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Royal_Wootton_Bassett_War_Memorial,_Wiltshire.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Memorialman",
+          "datum": "2017-06-24 16:17:33",
+          "datum_original": "2017-06-24 16:17:33",
+          "datum_fil": "2021-08-18 15:25:56",
+          "kredit": "Own work",
+          "beskrivning": "War memorial with the names of the fallen",
+          "bredd": 3202,
+          "hojd": 5418,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Royal_Wootton_Bassett_War_Memorial%2C_Wiltshire.jpg/960px-Royal_Wootton_Bassett_War_Memorial%2C_Wiltshire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Buildings in Wiltshire photographed in 2017",
+            "Royal Wootton Bassett War Memorial"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Company’s Garden is laid out in Cape Town Company’s Garden"
+    },
+    {
+      "id": "castle-of-good-hope-byggstart",
+      "titel": "Kastellet vid Godahoppsudden börjar byggas",
+      "plats": "Kapstaden, Sydafrika",
+      "start": 1666,
+      "varldsdel": "Afrika",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Construction of the Castle of Good Hope begins Cape Town"
+    },
+    {
+      "id": "halley-pa-sankt-helena",
+      "titel": "Halley kartlägger södra himlen från Sankt Helena",
+      "plats": "Sankt Helena, Sydatlanten",
+      "start": 1676,
+      "varldsdel": "Afrika",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Halley charts the southern sky from Saint Helena Saint Helena"
+    },
+    {
+      "id": "barn-rider-pa-vagorna-vid-elmina",
+      "titel": "Barn lär sig simma bland vågorna vid Elmina",
+      "plats": "Elmina, Ghana",
+      "start": 1679,
+      "varldsdel": "Afrika",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Children learn to swim among the waves at Elmina Elmina"
+    },
+    {
       "id": "fogo-utbrottet-1680",
       "titel": "Vulkanen Fogo får ett stort utbrott",
       "plats": "Pico do Fogo på ön Fogo, Kap Verde",
@@ -441,6 +760,19 @@
         "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
       ],
       "kandidater": []
+    },
+    {
+      "id": "torkan-i-vastra-sahel-1700-talet",
+      "titel": "Torrt 1700-tal i västra Sahel",
+      "plats": "Walata, Mauretanien (västra Sahel)",
+      "start": 1700,
+      "varldsdel": "Afrika",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "A dry 18th century in the western Sahel Oualata"
     },
     {
       "id": "asanteriket-grundas",
@@ -476,6 +808,32 @@
           "smal": true
         }
       ]
+    },
+    {
+      "id": "kimpa-vita-avrattas-1706",
+      "titel": "Kimpa Vita avrättas",
+      "plats": "Kongoriket",
+      "start": 1706,
+      "varldsdel": "Afrika",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Kimpa Vita is executed Kingdom of Kongo"
+    },
+    {
+      "id": "smittkoppor-i-kapstaden-1713",
+      "titel": "Smittkoppor når Kapstaden",
+      "plats": "Kapstaden, Sydafrika",
+      "start": 1713,
+      "varldsdel": "Afrika",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Smallpox reaches Cape Town Cape Town"
     },
     {
       "id": "dahomey-erovrar-ouidah",
@@ -514,6 +872,160 @@
       ]
     },
     {
+      "id": "lacaille-kartlagger-sodra-himlen-vid-kap",
+      "titel": "Lacaille kartlägger södra stjärnhimlen vid Kap",
+      "plats": "Taffelbukten, Kapstaden, Sydafrika",
+      "start": 1751,
+      "varldsdel": "Afrika",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Lacaille charts the southern sky at the Cape Table Bay"
+    },
+    {
+      "id": "zemene-mesafint",
+      "titel": "Furstarnas tid, Zemene Mesafint",
+      "plats": "Gondar och de etiopiska furstendömena",
+      "start": 1769,
+      "varldsdel": "Afrika",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Ethiopian warriors during the Zemene Mesafint.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ethiopian_warriors_during_the_Zemene_Mesafint.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Artus Bertrand",
+          "datum": "1839-09-03",
+          "datum_original": "1839-09-03",
+          "datum_fil": "2024-03-02 18:18:09",
+          "kredit": "Voyage en Abyssinie",
+          "beskrivning": "Ethiopian warriors during the Zemene Mesafint",
+          "bredd": 2974,
+          "hojd": 2160,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Ethiopian_warriors_during_the_Zemene_Mesafint.jpg/960px-Ethiopian_warriors_during_the_Zemene_Mesafint.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [],
+          "smal": false
+        },
+        {
+          "fil": "File:Early nineteenth century warriors Colour.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Early_nineteenth_century_warriors_Colour.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": null,
+          "datum": "2005-10-06 07:34:13",
+          "datum_original": null,
+          "datum_fil": "2005-10-06 07:34:13",
+          "kredit": null,
+          "beskrivning": null,
+          "bredd": 1845,
+          "hojd": 1175,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Early_nineteenth_century_warriors_Colour.jpg/960px-Early_nineteenth_century_warriors_Colour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "19th-century military people",
+            "Africans in 19th-century art",
+            "Cavalry in the 1840s",
+            "Ethiopia in the 1840s",
+            "Horses in art of Ethiopia",
+            "Indigenous African cavalry",
+            "Voyage en Abyssinie (Lefebvre)"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Emp Tewodros supervising crossing of the Blue Nile mod Pur.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Emp_Tewodros_supervising_crossing_of_the_Blue_Nile_mod_Pur.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": null,
+          "datum": "2022-06-14 19:00:43",
+          "datum_original": null,
+          "datum_fil": "2022-06-14 19:00:43",
+          "kredit": null,
+          "beskrivning": null,
+          "bredd": 1390,
+          "hojd": 2060,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Emp_Tewodros_supervising_crossing_of_the_Blue_Nile_mod_Pur.jpg/960px-Emp_Tewodros_supervising_crossing_of_the_Blue_Nile_mod_Pur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1869 in Africa",
+            "Africans in 19th-century art",
+            "Blue Nile Falls",
+            "Cataracts of the Nile in art",
+            "Hormuzd Rassam",
+            "Tewodros II of Ethiopia"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Ethiopian warriors (c. 1770).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ethiopian_warriors_(c._1770).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "James Bruce",
+          "datum": "2017-06-09 03:45:16",
+          "datum_original": "2017-06-09 03:45:16",
+          "datum_fil": "2017-06-09 01:57:29",
+          "kredit": "\"Zu den Quellen des Blauen Nils. Die Erforschung Äthiopiens 1768-1773\" (\"To the sources of the Blue Nile.The exploration of Ethiopia 1768-1773\")",
+          "beskrivning": "Ethiopian warriors as according to James Bruce, who travelled along the Blue Nile from 1768-1773. Image obtained from \"Zu den Quellen des Blauen Nils\", which is a shortened and German version of Bruce' original.",
+          "bredd": 600,
+          "hojd": 571,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Ethiopian_warriors_%28c._1770%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Ethiopia",
+            "Military history in art",
+            "Warriors of Africa"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Abyssinia1891map excerpt2.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Abyssinia1891map_excerpt2.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": null,
+          "datum": "2005-10-29 06:05:24",
+          "datum_original": null,
+          "datum_fil": "2005-10-29 06:05:24",
+          "kredit": null,
+          "beskrivning": null,
+          "bredd": 1248,
+          "hojd": 1314,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Abyssinia1891map_excerpt2.jpg/960px-Abyssinia1891map_excerpt2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1890s maps of Ethiopia",
+            "Details of old maps of Africa"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Era of the Princes, Zemene Mesafint"
+    },
+    {
       "id": "andrianampoinimerina-enar-imerina",
       "titel": "Andrianampoinimerina enar Imerina",
       "plats": "Ambohimanga på Madagaskars högland",
@@ -546,6 +1058,32 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "smittkoppor-pa-ile-de-france-1792",
+      "titel": "Smittkoppor och strid om variolation på Mauritius",
+      "plats": "Île de France (Mauritius)",
+      "start": 1792,
+      "varldsdel": "Afrika",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Smallpox and a dispute over inoculation on Mauritius"
+    },
+    {
+      "id": "brottning-i-koojar-1795",
+      "titel": "Mandinkabrottning i Koojar",
+      "plats": "Koojar, gränsstad i kungadömet Wuli (punkten står i Wuli-distriktet i Gambia; Koojars exakta läge är okänt)",
+      "start": 1795,
+      "varldsdel": "Afrika",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Mandinka wrestling in Koojar Koojar"
     }
   ]
 }

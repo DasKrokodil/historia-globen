@@ -3,15 +3,189 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 82,
-    "kandidater": 157,
-    "troliga": 150,
+    "handelser": 88,
+    "kandidater": 170,
+    "troliga": 163,
     "flaggade": 7,
     "avvisade": 0,
-    "smala": 30,
+    "smala": 34,
     "ej_hamtade": 0
   },
   "handelser": [
+    {
+      "id": "indusskriften",
+      "titel": "Indusskriften",
+      "plats": "Harappa, Pakistan (skriften fanns i hela Indusdalen)",
+      "start": -2799,
+      "varldsdel": "Asien",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q601388",
+      "kandidater": [
+        {
+          "fil": "File:Indus seal impression.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Indus_seal_impression.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "PHGCOM IndusValleySeals.JPG",
+          "datum": "2008-11-21 10:55",
+          "datum_original": "2008-11-21 10:55",
+          "datum_fil": "2008-11-21 10:56:40",
+          "kredit": "IndusValleySeals.JPG",
+          "beskrivning": "Impression of an Indus Valley seal, showing an \"Indus script\" string of five characters (British Museum, 2005 photograph)",
+          "bredd": 276,
+          "hojd": 130,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Indus_seal_impression.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Indus civilization seal impressions",
+            "Indus script tablets"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Indus script.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Indus_script.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "ALFGRN",
+          "datum": "2006-01-01 01:01:46",
+          "datum_original": "2006-01-01 01:01:46",
+          "datum_fil": "2018-11-08 07:11:47",
+          "kredit": "Flickr [1]",
+          "beskrivning": "Indus script",
+          "bredd": 985,
+          "hojd": 624,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Indus_script.jpg/960px-Indus_script.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Elephants in jewellery",
+            "Indus script tablets"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Indus script recovered from Khirsara, Indus Valley Civilization.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Indus_script_recovered_from_Khirsara,_Indus_Valley_Civilization.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Anil K. Pokharia, Rajesh Agnihotri , Shalini Sharma, Sunil Bajpai, Jitendra Nath, R. N. Kumaran, Bipin Chandra Negi",
+          "datum": "2019-05-11",
+          "datum_original": "2019-05-11",
+          "datum_fil": "2019-05-11 07:36:47",
+          "kredit": "Altered cropping pattern and cultural continuation with declined prosperity following abrupt and extreme arid event at ~4,200 yrs BP: Evidence from an Indus archaeological site Khirsara, Gujarat, western India \"From PLOS ONE, an open-access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited. \"© 2017 Pokharia et al. This is an open-access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited.\"",
+          "beskrivning": "Indus script recovered from Khirsara, Indus Valley Civilization",
+          "bredd": 2565,
+          "hojd": 833,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Indus_script_recovered_from_Khirsara%2C_Indus_Valley_Civilization.jpg/960px-Indus_script_recovered_from_Khirsara%2C_Indus_Valley_Civilization.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Indus script tablets",
+            "Khirasara"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
+      "id": "brottare-i-brons-fran-khafajah",
+      "titel": "Brottare i brons från Khafajah",
+      "plats": "Khafajah i provinsen Diyala, Irak",
+      "start": -2599,
+      "varldsdel": "Asien",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Copper-bronze cast, a statuette of 2 wrestlers balancing jars on their heads. From Khafajah, Iraq. Early Dynastic period, 2600-2370 BCE. The Iraq Museum, Baghdad.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Copper-bronze_cast,_a_statuette_of_2_wrestlers_balancing_jars_on_their_heads._From_Khafajah,_Iraq._Early_Dynastic_period,_2600-2370_BCE._The_Iraq_Museum,_Baghdad.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Osama Shukir Muhammed Amin FRCP(Glasg)",
+          "datum": "2019-03-14 10:47:15",
+          "datum_original": "2019-03-14 10:47:15",
+          "datum_fil": "2022-09-21 20:05:52",
+          "kredit": "Own work",
+          "beskrivning": "Copper/bronze cast, a statuette of 2 wrestlers balancing jars on their heads. From the Nintu Temple at Khafajah, Iraq. Early Dynastic period, 2600-2370 BCE. Iraq Museum, Baghdad. Height 10.2 cm. IM41085, Kh. VIII 117.",
+          "bredd": 2474,
+          "hojd": 2327,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Copper-bronze_cast%2C_a_statuette_of_2_wrestlers_balancing_jars_on_their_heads._From_Khafajah%2C_Iraq._Early_Dynastic_period%2C_2600-2370_BCE._The_Iraq_Museum%2C_Baghdad.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Khafajah",
+            "National Museum of Iraq",
+            "Sculptures of wrestling"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Copper-bronze cast, a statuette of 2 wrestlers balancing jars on their heads. From Khafajah, Iraq. Early Dynastic period, 2600-2370 BCE. Iraq Museum.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Copper-bronze_cast,_a_statuette_of_2_wrestlers_balancing_jars_on_their_heads._From_Khafajah,_Iraq._Early_Dynastic_period,_2600-2370_BCE._Iraq_Museum.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Osama Shukir Muhammed Amin FRCP(Glasg)",
+          "datum": "2019-03-14 10:47:11",
+          "datum_original": "2019-03-14 10:47:11",
+          "datum_fil": "2022-09-21 20:05:52",
+          "kredit": "Own work",
+          "beskrivning": "Copper/bronze cast, a statuette of 2 wrestlers balancing jars on their heads. From the Nintu Temple at Khafajah, Iraq. Early Dynastic period, 2600-2370 BCE. Iraq Museum, Baghdad. Height 10.2 cm. IM41085, Kh. VIII 117.",
+          "bredd": 2884,
+          "hojd": 2899,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Copper-bronze_cast%2C_a_statuette_of_2_wrestlers_balancing_jars_on_their_heads._From_Khafajah%2C_Iraq._Early_Dynastic_period%2C_2600-2370_BCE._Iraq_Museum.jpg/960px-Copper-bronze_cast%2C_a_statuette_of_2_wrestlers_balancing_jars_on_their_heads._From_Khafajah%2C_Iraq._Early_Dynastic_period%2C_2600-2370_BCE._Iraq_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Khafajah",
+            "National Museum of Iraq",
+            "Sculptures of wrestling"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Copper-bronze cast, a statuette of 2 wrestlers balancing jars on their heads. From Khafajah, Iraq. Early Dynastic period, 2600-2370 BCE. Iraq Museum, Baghdad.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Copper-bronze_cast,_a_statuette_of_2_wrestlers_balancing_jars_on_their_heads._From_Khafajah,_Iraq._Early_Dynastic_period,_2600-2370_BCE._Iraq_Museum,_Baghdad.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Osama Shukir Muhammed Amin FRCP(Glasg)",
+          "datum": "2019-03-14 10:46:53",
+          "datum_original": "2019-03-14 10:46:53",
+          "datum_fil": "2022-09-21 20:05:52",
+          "kredit": "Own work",
+          "beskrivning": "Copper/bronze cast, a statuette of 2 wrestlers balancing jars on their heads. From the Nintu Temple at Khafajah, Iraq. Early Dynastic period, 2600-2370 BCE. Iraq Museum, Baghdad. Height 10.2 cm. IM41085, Kh. VIII 117.",
+          "bredd": 2648,
+          "hojd": 2643,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Copper-bronze_cast%2C_a_statuette_of_2_wrestlers_balancing_jars_on_their_heads._From_Khafajah%2C_Iraq._Early_Dynastic_period%2C_2600-2370_BCE._Iraq_Museum%2C_Baghdad.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Khafajah",
+            "National Museum of Iraq",
+            "Sculptures of wrestling"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "Bronze wrestlers from Khafajah"
+    },
     {
       "id": "spetalska-i-balathal",
       "titel": "Spetälska i Balathal",
@@ -285,6 +459,19 @@
       "soktext": "The mummies of the Tarim Basin"
     },
     {
+      "id": "shulgis-fard-mellan-nippur-och-ur",
+      "titel": "Kung Shulgis färd mellan Nippur och Ur",
+      "plats": "Nippur, Irak (färden gick mellan Nippur och Ur)",
+      "start": -2087,
+      "varldsdel": "Asien",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "King Shulgi’s journey between Nippur and Ur Nippur"
+    },
+    {
       "id": "bronsgjutare-i-ban-chiang",
       "titel": "Bronsgjutare i Ban Chiang",
       "plats": "Ban Chiang, Udon Thani, Thailand",
@@ -296,6 +483,71 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Bronze casters at Ban Chiang Ban Chiang"
+    },
+    {
+      "id": "proto-sinaitisk-skrift",
+      "titel": "Proto-sinaitisk skrift",
+      "plats": "Serabit el-Khadim, Sinai, och Wadi el-Hol, Mellanegypten (markören på Sinai)",
+      "start": -1849,
+      "varldsdel": "Asien",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Proto-Sinaitic inscription number 351 (cropped).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Proto-Sinaitic_inscription_number_351_(cropped).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "AH Gardiner",
+          "datum": "1916-01-31",
+          "datum_original": "1916-01-31",
+          "datum_fil": "2024-02-04 12:08:14",
+          "kredit": "https://www.jstor.org/stable/3853586 The Egyptian Origin of the Semitic Alphabet AH Gardiner - The Journal of Egyptian Archaeology, 1916 - JSTOR",
+          "beskrivning": "Drawings of the first known Proto-Sinaitic inscriptions, as published in \"The Egyptian Origin of the Semitic Alphabet\", by Alan H Gardiner.",
+          "bredd": 552,
+          "hojd": 804,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/1/19/Proto-Sinaitic_inscription_number_351_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Illustrations of ancient Egyptian art in 1916",
+            "Proto-Canaanite inscriptions",
+            "Proto-Sinaitic script",
+            "Serabit el-Khadim proto-Sinaitic inscriptions",
+            "Votive offerings"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Serabit el-Khadim, Egypt (ASTER).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Serabit_el-Khadim,_Egypt_(ASTER).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team",
+          "datum": "Taken on 7 November 2015",
+          "datum_original": "Taken on 7 November 2015",
+          "datum_fil": "2023-07-02 05:08:56",
+          "kredit": "This image or video was catalogued by Jet Propulsion Laboratory of the United States National Aeronautics and Space Administration (NASA) under Photo ID: serabit .",
+          "beskrivning": "The earliest trace of alphabetic writing was found at Serabit el-Khadim in the Sinai Peninsula, Egypt at a temple to the Goddess Hathor. Since 2800 BCE, turquoise was mined here, mainly by the ancient Egyptians. Four thousand year old inscriptions are in the Proto-Sinaitic script, the ancestor to the Greek alphabet, and our modern alphabets. (Smithsonian magazine, January-February 2021) The image was acquired November 7, 2015, covers an area of 23.3 by 28.2 km, and is located at 29 degrees north, 33.4 degrees east.",
+          "bredd": 1240,
+          "hojd": 1076,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Serabit_el-Khadim%2C_Egypt_%28ASTER%29.jpg/960px-Serabit_el-Khadim%2C_Egypt_%28ASTER%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Photos of Africa by ASTER",
+            "Serabit el-Khadim"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "Proto-Sinaitic script Serabit el-Khadim"
     },
     {
       "id": "den-syriska-elefanten",
@@ -3898,6 +4150,67 @@
       "soktext": "Gan Ying seeks the way to Rome"
     },
     {
+      "id": "shuowen-jiezi",
+      "titel": "Shuowen Jiezi, den första ordboken över kinesiska tecken",
+      "plats": "Kina (källan anger ingen plats; markören står i landets mitt)",
+      "start": 100,
+      "varldsdel": "Asien",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Shuowen-Shuo.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Shuowen-Shuo.png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Xu Shen (1st century), Xu Xuan (10th century)",
+          "datum": "2014-02-04 10:11:32",
+          "datum_original": "2014-02-04 10:11:32",
+          "datum_fil": "2014-02-04 10:34:06",
+          "kredit": "Shuowen Jiezi chapters 2–3 , page 95, scan of Siku Quanshu at the Internet Archive",
+          "beskrivning": "Page from chapter 3 of the Shuowen Jiezi , an ancient Chinese character dictionary, including a definition and analysis of the character 說 shuō . Original text: 說釋也。从言。兑聲。\" shuō means 'explain', from 言, 兑 duì sound.\" (Norman 1988:69) The Old Chinese pronunciations of 說 and 兑 are reconstructed as * l̥jot and * l̥ots respectively (Baxter 1992:789, 755). The Song dynasty scholar Xu Xuan deleted the 聲 marker, as the sounds no longer matched in his time, and added fanqie pronunciations (Boltz 1993:436). These are pairs of characters followed by 切 qiè 'cut'. Baxter, William H. (1992), A Handbook of Old Chinese Phonology , Berlin: Mouton de Gruyter, ISBN 978-3-11-012324-1 . Boltz, William G. (1993), \" Shuo wen chieh tzu \", in Loewe, Michael (ed.), Early Chinese Texts: A Bibliographical Guide , Berkeley: Society for the Study of Early China, pp. 429–442, ISBN 978-1-55729-043-4 . Norman, Jerry (1988), Chinese , Cambridge: Cambridge University Press, ISBN 978-0-521-29653-3 .",
+          "bredd": 1749,
+          "hojd": 2553,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Shuowen-Shuo.png/960px-Shuowen-Shuo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Shuowen Jiezi",
+            "Small seal script"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Xu shen.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Xu_shen.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": null,
+          "datum": "2004-12-30 16:24:05",
+          "datum_original": null,
+          "datum_fil": "2004-12-30 16:24:05",
+          "kredit": null,
+          "beskrivning": null,
+          "bredd": 316,
+          "hojd": 450,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Xu_shen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Xu Shen"
+          ],
+          "smal": true
+        }
+      ],
+      "soktext": "Shuowen Jiezi, the first dictionary of Chinese characters"
+    },
+    {
       "id": "muzirispapyrusen",
       "titel": "Muzirispapyrusen",
       "plats": "Muziris, en hamn i dagens Kerala, Indien; punkten är Pattanam, en av de föreslagna platserna",
@@ -4963,6 +5276,89 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Daisen Kofun, the largest burial mound in Japan"
+    },
+    {
+      "id": "sigiriya-kassapas-huvudstad",
+      "titel": "Kung Kassapa I bygger sin huvudstad på Sigiriya",
+      "plats": "Sigiriya, Matale, Sri Lanka",
+      "start": 477,
+      "varldsdel": "Asien",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q272153",
+      "kandidater": [
+        {
+          "fil": "File:Beauty of Sigiriya by Binuka.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Beauty_of_Sigiriya_by_Binuka.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Binuka poojan",
+          "datum": "07/01/2020",
+          "datum_original": "07/01/2020",
+          "datum_fil": "2020-05-23 11:40:19",
+          "kredit": "Own work",
+          "beskrivning": "The Beautiful Sigiriya.picture from drone cam.",
+          "bredd": 700,
+          "hojd": 466,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Beauty_of_Sigiriya_by_Binuka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Aerial photographs of Sigiriya",
+            "Sigiriya rock"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Sigiriya lion gate 04.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sigiriya_lion_gate_04.JPG",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Cherubino",
+          "datum": "2013-05-04 11:08:46",
+          "datum_original": "2013-05-04 11:08:46",
+          "datum_fil": "2013-12-10 11:48:35",
+          "kredit": "Own work",
+          "beskrivning": "Sigiriya lion gate",
+          "bredd": 2592,
+          "hojd": 1944,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Sigiriya_lion_gate_04.JPG/960px-Sigiriya_lion_gate_04.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Sigiriya lion gate"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Lions Paw, Sigirya.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Lions_Paw,_Sigirya.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Venkasub",
+          "datum": "2011-08-28",
+          "datum_original": "2011-08-28",
+          "datum_fil": "2011-10-20 12:02:25",
+          "kredit": "Own work",
+          "beskrivning": "Lions Paw, Sigirya, Srilanka",
+          "bredd": 4000,
+          "hojd": 3000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Lions_Paw%2C_Sigirya.jpg/960px-Lions_Paw%2C_Sigirya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Sigiriya lion gate"
+          ],
+          "smal": false
+        }
+      ]
     },
     {
       "id": "torka-i-sasanidernas-persien",
