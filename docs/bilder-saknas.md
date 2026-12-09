@@ -1096,3 +1096,19 @@ Commons svarade ofta 429 (Retry-After 600 s) från sessionen. Händelser där de
 | `ned-maddrell-dor` | 2026-12-03: Söktes inte klart (429). En bild av en enskild person kräver fri licens och att fotot inte tagits utan medgivande. |
 | `tevfik-esenc-dor` | 2026-12-03: Söktes inte klart (429). En bild av en enskild person kräver fri licens och att fotot inte tagits utan medgivande. |
 | `marie-smith-jones-dor` | 2026-12-03: Enda träffen var ett flygfoto över Cordova, Alaska; fel motiv. Foton av henne söktes inte klart (429) och kräver fri licens och medgivande. |
+
+## Oceanien, förhistoria till 1806, omgång 1 av 2 (#3083, 2026-12-09)
+
+Sju av fjorton händelser fick en bild (`gabarnmung`, `kuk-jordbruk`, `lapitakulturen-i-bismarckarkipelagen`, `wairau-bar`, `kaharoautbrottet`, `australiska-granskrigen`, `muskotkrigen`). Kandidatfilerna hämtades hemifrån (`tools/hamta_lokalt.py`) och licensen kontrollerades i varje filsidas wikitext (`action=raw`) 2026-12-09. De sju nedan fick ingen bild, eftersom de två främsta kandidaterna inte visar händelsen eller inte går att använda:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `madjedbebe` | Kandidaterna är en karta över människans spridning efter Y-DNA-haplogrupper och ett foto av ett lokalhistoriskt museum vid Murray River i Sydaustralien. Ingen av dem visar Madjedbebe. |
+| `torressundet-bildas` | Kandidaterna är en modern satellitbild av Australiens östkust och Stora barriärrevet och en satellitbild av Nya Zeeland. Ingen visar Torressundet eller att det översvämmades. |
+| `melanesisk-invandring-till-fiji` | Kandidaterna är ett morgondimfoto och en sida ur ett malakologiskt tidskriftsnummer från 1988. Ingen visar händelsen. |
+| `kuwae-utbrottet` | Kandidaten är en modern karta över Shepherdöarna (Vanuatu). Kartor används inte, och den visar inte utbrottet. |
+| `mendana-nar-salomonoarna` | Kandidaten är en modern karta över Santa Isabel. Kartor används inte, och den visar inte Mendañas ankomst. |
+| `torres-seglar-genom-torressundet` | Kandidaten är ett rymdfoto av Torressundet (NASA, public domain) men bara 444 × 446 px och med oklar upphovsuppgift på filsidan ("transferred from en.wikipedia"). Fotot skulle förstoras kraftigt och visar inte färden 1606, så det valdes bort. |
+| `spansk-chamorriska-krigen` | Kandidaten är en gravyr av kvinnor som sköter trädgårdar utanför regeringsbyggnaden på Guam. Titeln visar vardagsliv i trädgårdarna vid regeringsbyggnaden, inte kriget 1670. |
+
+Någon egen sökning på Commons efter andra bilder gjordes inte (Wikimedia svarade 429 på de första anropen); de sju kan prövas i en senare körning.

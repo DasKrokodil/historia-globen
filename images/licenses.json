@@ -741,6 +741,21 @@
       }
     },
     {
+      "eventId": "australiska-granskrigen",
+      "eventTitle": "De australiska gränskrigen",
+      "file": "images/events/australiska-granskrigen.webp",
+      "kind": "historisk",
+      "credit": "Carl Lumholtz (1851–1922) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-australiska-granskrigen",
+        "title": "Massacre at Skull Hole, Mistake Creek, Australia – Carl Sofus Lumholtz (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Massacre_at_Skull_Hole,_Mistake_Creek,_Australia.png",
+        "license": "Public domain",
+        "checked": "2026-12-09"
+      }
+    },
+    {
       "eventId": "aztekiska-trippelalliansen",
       "eventTitle": "Trippelalliansen bildas i Mexikodalen",
       "file": "images/events/aztekiska-trippelalliansen.webp",
@@ -3180,6 +3195,21 @@
       }
     },
     {
+      "eventId": "gabarnmung",
+      "eventTitle": "Australiens äldsta daterade klippmålning",
+      "file": "images/events/gabarnmung.webp",
+      "kind": "historisk",
+      "credit": "Jean-Jacques Delannoy / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-gabarnmung",
+        "title": "Gabarnmang Cave - 1 – Jean-Jacques Delannoy (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gabarnmang_Cave_-_1.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-09"
+      }
+    },
+    {
       "eventId": "gagarin-vostok-1",
       "eventTitle": "Jurij Gagarin blir första människan i rymden",
       "file": "images/events/gagarin-vostok-1.webp",
@@ -4866,6 +4896,21 @@
       }
     },
     {
+      "eventId": "kaharoautbrottet",
+      "eventTitle": "Kaharoautbrottet vid Tarawera",
+      "file": "images/events/kaharoautbrottet.webp",
+      "kind": "historisk",
+      "credit": "Richard Waitt, U.S. Geological Survey / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-kaharoautbrottet",
+        "title": "Okataina – Richard Waitt, U.S. Geological Survey (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Okataina.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-09"
+      }
+    },
+    {
       "eventId": "kairo-grundas",
       "eventTitle": "Fatimiderna grundar Kairo",
       "file": "images/events/kairo-grundas.webp",
@@ -5583,6 +5628,21 @@
       }
     },
     {
+      "eventId": "kuk-jordbruk",
+      "eventTitle": "Jordbruk i Nya Guineas högland",
+      "file": "images/events/kuk-jordbruk.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-kuk-jordbruk",
+        "title": "Kuk New Guinea 2002 – NASA: JPL (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Kuk_New_Guinea_2002.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-09"
+      }
+    },
+    {
       "eventId": "kulturrevolutionen",
       "eventTitle": "Kulturrevolutionen i Kina",
       "file": "images/events/kulturrevolutionen.webp",
@@ -5895,6 +5955,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Decorated_piece_of_Lapita_pottery_from_the_Bourewa_site_in_Fiji.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "lapitakulturen-i-bismarckarkipelagen",
+      "eventTitle": "Lapitakulturen dyker upp i Bismarckarkipelagen",
+      "file": "images/events/lapitakulturen-i-bismarckarkipelagen.webp",
+      "kind": "historisk",
+      "credit": "Torbenbrinker / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-lapitakulturen-i-bismarckarkipelagen",
+        "title": "PortVilaLapita – Torbenbrinker (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:PortVilaLapita.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-09"
       }
     },
     {
@@ -6996,6 +7071,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Burrup_Rock_Art.jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "muskotkrigen",
+      "eventTitle": "Muskötkrigen",
+      "file": "images/events/muskotkrigen.webp",
+      "kind": "historisk",
+      "credit": "Joseph Jenner Merrett (1816–1854), National Library of Australia / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-muskotkrigen",
+        "title": "MaoriWardanceKahuroa – Joseph Jenner Merrett (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:MaoriWardanceKahuroa.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-09"
       }
     },
     {
@@ -12189,6 +12279,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Archaeological_site_of_Akrotiri_-_Santorini_-_July_12th_2012_-_98.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-06"
+      }
+    },
+    {
+      "eventId": "wairau-bar",
+      "eventTitle": "Tidig polynesisk boplats vid Wairau Bar",
+      "file": "images/events/wairau-bar.webp",
+      "kind": "historisk",
+      "credit": "Paora / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-wairau-bar",
+        "title": "Wairau Bar PA01 – Paora (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Wairau_Bar_PA01.jpg",
+        "license": "CC0",
+        "checked": "2026-12-09"
       }
     },
     {
