@@ -203,7 +203,7 @@
       "kind": "grund",
       "group": "perspective",
       "name": { "sv": "Terräng (modern relief)", "en": "Terrain (modern relief)", "de": "Gelände (moderne Reliefschummerung)", "es": "Terreno (relieve moderno)", "fr": "Relief (moderne)" },
-      "note": { "sv": "dagens relief under platsens karta; just nu Öland, Polen och Egypten", "en": "today’s relief beneath the place map; for now Öland, Poland and Egypt", "de": "heutiges Relief unter der Karte des Ortes; vorerst Öland, Polen und Ägypten", "es": "relieve actual bajo el mapa del lugar; por ahora Öland, Polonia y Egipto", "fr": "relief actuel sous la carte du lieu ; pour l’instant Öland, la Pologne et l’Égypte" },
+      "note": { "sv": "dagens relief under platsens karta; just nu Öland, Polen, Egypten, Cypern, Island, Kenya och Taiwan", "en": "today’s relief beneath the place map; for now Öland, Poland, Egypt, Cyprus, Iceland, Kenya and Taiwan", "de": "heutiges Relief unter der Karte des Ortes; vorerst Öland, Polen, Ägypten, Zypern, Island, Kenia und Taiwan", "es": "relieve actual bajo el mapa del lugar; por ahora Öland, Polonia, Egipto, Chipre, Islandia, Kenia y Taiwán", "fr": "relief actuel sous la carte du lieu ; pour l’instant Öland, la Pologne, l’Égypte, Chypre, l’Islande, le Kenya et Taïwan" },
       "label": { "sv": "Terräng i dag: skuggad relief ur modern höjddata, inte landskapet vid årets tid", "en": "Terrain today: shaded relief from modern elevation data, not the landscape of the year shown", "de": "Gelände heute: Schummerung aus modernen Höhendaten, nicht die Landschaft des gezeigten Jahres", "es": "Terreno actual: relieve sombreado a partir de datos de elevación modernos, no el paisaje del año mostrado", "fr": "Relief actuel : ombrage issu de données d’altitude modernes, et non le paysage de l’année affichée" },
       "slices": [
         {
@@ -240,6 +240,57 @@
           "small": { "file": "images/karta/terrang-egypten-small.webp", "width": 800, "height": 674 },
           "from": -99999,
           "bounds": [18.615, 16.56, 42.955, 37.08],
+          "sources": ["natural-earth-relief"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-island",
+          "format": "raster",
+          "file": "images/karta/terrang-island.webp",
+          "width": 1600,
+          "height": 567,
+          "small": { "file": "images/karta/terrang-island-small.webp", "width": 800, "height": 284 },
+          "from": -99999,
+          "bounds": [-29.925, 61.102, -8.105, 68.838],
+          "sources": ["natural-earth-relief"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-kenya",
+          "format": "raster",
+          "file": "images/karta/terrang-kenya.webp",
+          "width": 1427,
+          "height": 1600,
+          "small": { "file": "images/karta/terrang-kenya-small.webp", "width": 714, "height": 800 },
+          "from": -99999,
+          "bounds": [28.81, -9.78, 46.97, 10.58],
+          "sources": ["natural-earth-relief"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-taiwan",
+          "format": "raster",
+          "file": "images/karta/terrang-taiwan.webp",
+          "width": 1315,
+          "height": 1210,
+          "small": { "file": "images/karta/terrang-taiwan-small.webp", "width": 800, "height": 736 },
+          "from": -99999,
+          "bounds": [116.457, 20.24, 123.763, 26.96],
+          "sources": ["natural-earth-relief"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-cypern",
+          "format": "raster",
+          "file": "images/karta/terrang-cypern.webp",
+          "width": 810,
+          "height": 527,
+          "from": -99999,
+          "bounds": [31.175, 33.65, 35.675, 36.58],
           "sources": ["natural-earth-relief"],
           "review": "source-checked",
           "license": "Public domain, bearbetad"

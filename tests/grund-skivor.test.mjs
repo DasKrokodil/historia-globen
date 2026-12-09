@@ -38,10 +38,10 @@ test('bara rader med kind grund, label och regionala rasterskivor som inte är u
   assert.deepEqual(groundRows(doc([{ id: 'x', kind: 'grund', label, slices: [slice({ review: 'draft' })] }])), [], 'utkast visas inte');
   assert.deepEqual(groundRows(doc([{ id: 'x', kind: 'grund', label, slices: [slice({ bounds: [15, 55, 12, 57] })] }])), [], 'ogiltig ruta hoppas över');
   assert.deepEqual(groundRows(null), []);
-  // Den riktiga filen har en kartbotten, terrängpiloten (#2703): tre skivor för Öland, Polen och Egypten
+  // Den riktiga filen har en kartbotten, terrängpiloten (#2703): skivor för Öland, Polen, Egypten, Cypern, Island, Kenya och Taiwan
   const real = groundRows(read('data/bildlager.json'));
   assert.deepEqual(real.map(r => r.id), ['terrang']);
-  assert.deepEqual(real[0].slices.map(x => x.id), ['terrang-oland', 'terrang-polen', 'terrang-egypten']);
+  assert.deepEqual(real[0].slices.map(x => x.id), ['terrang-oland', 'terrang-polen', 'terrang-egypten', 'terrang-island', 'terrang-kenya', 'terrang-taiwan', 'terrang-cypern']);
   for (const x of real[0].slices) {
     const ratio = (x.bounds[2] - x.bounds[0]) / (x.bounds[3] - x.bounds[1]);
     assert.ok(Math.abs(x.width / x.height / ratio - 1) < 0.005, `${x.id}: bildens form följer bounds (lika många bildpunkter per grad i båda led)`);

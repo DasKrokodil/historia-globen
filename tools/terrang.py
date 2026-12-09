@@ -51,7 +51,7 @@ SRC_W, SRC_H = 21600, 10800
 # Marginal runt platsens ruta, andel av längsta sidan (ortnamn.frame), per plats. Rutor får ligga inom varandra (Ölands ruta inom Polens; Ölands marginal är 0,45 så att dess norrkant ligger söder om Polens,
 # beslutet 2026-12-07, punkt 5): groundSliceFor väljer mest täckning och sedan minsta ruta. Delvis överlappande rutor tillåts inte av
 # scripts/validate-site.py.
-PLATSER = {'oland': 0.45, 'polen': 0.5, 'egypten': 0.5}
+PLATSER = {'oland': 0.45, 'polen': 0.5, 'egypten': 0.5, 'island': 0.5, 'kenya': 0.5, 'taiwan': 0.5, 'cypern': 0.5}
 LONG_SIDE = 1600               # högst så många bildpunkter på längsta sidan (källan har bara 60 per grad)
 MAX_UPSCALE = 3                # högst så många gånger källans upplösning: mer ger bara en suddigare bild
 SMALL_SIDE = 800               # längsta sidan på bilden för smal skärm
