@@ -232,6 +232,30 @@ def main():
         check(g('rev-parse', '--verify', 'inkommande/vapen', cwd=bare) == g('rev-parse', gren, cwd=klon), 'grenen är pushad')
         check(subprocess.run(['git', 'rev-parse', '--verify', 'main'], cwd=str(bare), stdout=subprocess.PIPE, stderr=subprocess.PIPE).returncode != 0,
               'main ska aldrig pushas')
+        # saknad git-identitet: begripligt fel, ingen kvarlämnad gren, indexet rent, du är kvar på din gren
+        import os
+        klon2 = tmp / 'klon2'
+        subprocess.run(['git', 'init', '-q', '-b', 'main', str(klon2)], check=True)
+        g('remote', 'add', 'origin', str(bare), cwd=klon2)
+        env = dict(os.environ)
+        try:
+            for k, v in (('GIT_CONFIG_GLOBAL', os.devnull), ('GIT_CONFIG_SYSTEM', os.devnull), ('GIT_CONFIG_NOSYSTEM', '1')):
+                os.environ[k] = v
+            for k in ('GIT_AUTHOR_NAME', 'GIT_AUTHOR_EMAIL', 'GIT_COMMITTER_NAME', 'GIT_COMMITTER_EMAIL', 'EMAIL'):
+                os.environ.pop(k, None)
+            m2 = klon2 / 'inkommande' / 'x'
+            m2.mkdir(parents=True)
+            (m2 / 'a.svg').write_bytes(SVG)
+            try:
+                hl.push(m2, 'x', logg=lambda *_: None)
+                check(False, 'push utan git-identitet ska ge fel')
+            except RuntimeError as e:
+                check('user.email' in str(e) and 'user.name' in str(e), f'felet ska säga vilka kommandon som behövs: {e}')
+            check(g('branch', '--list', 'inkommande/*', cwd=klon2) == '', 'ingen gren ska lämnas kvar')
+            check(g('status', '--porcelain', '--untracked-files=no', cwd=klon2) == '', 'indexet ska vara rent')
+        finally:
+            os.environ.clear()
+            os.environ.update(env)
         # utan git-kopia: begriplig felkod
         try:
             hl.push(tmp / 'inte-git', 'x', logg=lambda *_: None)
