@@ -17,6 +17,10 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
   --urls FIL     en rad per fil, "adress<TAB>filnamn" (filnamn är valfritt): för andra källor än Commons
   --bildbacklogg alla bilder i data/utkast/bildbatch/ (både *-ej-hamtade.txt och godkända rader i *-lista.txt) vars händelse
                  ännu saknar images/events/<id>.webp: allt som väntar på en nedladdning, utan att du letar upp listorna
+  --bildkandidater  kandidaterna i data/utkast/bildkandidater/ för händelser som saknar bild: de två främsta per händelse
+                 (licens "trolig" före "flagga", aldrig "avvisad"). Begränsa med --region Afrika|Amerika|Asien|Europa|Oceanien och
+                 --per-handelse N. Filer som redan hämtats till en annan mapp under inkommande/ hoppas över. Underlag för
+                 agenten, som får se bilderna och bedöma licens och motiv; ingenting godkänns av nedladdningen
 
 Vad som hämtas för en Commons-fil:
   standard       en bild i 960 px bredd (samma storlek som bildverktyget ber om, vanligen 100–300 kB); misslyckas den hämtas
@@ -26,6 +30,7 @@ Vad som hämtas för en Commons-fil:
 Exempel (från projektets rot):
     python3 tools/hamta_lokalt.py --namn afrika-1 --lista data/utkast/bildbatch/2104-2105-ej-hamtade.txt
     python3 tools/hamta_lokalt.py --namn bilder --bildbacklogg --push
+    python3 tools/hamta_lokalt.py --namn kandidater-afrika --bildkandidater --region Afrika --push
     python3 tools/hamta_lokalt.py --namn vapen --original --lista vapen.txt --push
 
 Mappen blir inkommande/<namn>/ med filerna och index.json. Kör du samma kommando igen hoppar verktyget över det som redan
@@ -207,6 +212,43 @@ def bildbacklogg(rot=None):
                 continue
             sedda.add(p['ref'])
             poster.append(p)
+    return poster
+
+
+def redan_hamtade(foralder):
+    """Referenser som redan finns som 'ok' i något index.json direkt under foralder (inkommande/<namn>/)."""
+    ref = set()
+    for f in Path(foralder).glob('*/index.json'):
+        try:
+            d = json.loads(f.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        ref.update(x['ref'] for x in d.get('filer', []) if x.get('status') == 'ok' and (f.parent / x.get('fil', '')).is_file())
+    return ref
+
+
+def bildkandidater(rot=None, region=None, per_handelse=2, hoppa_over=()):
+    """Poster ur data/utkast/bildkandidater/*.json för händelser som saknar images/events/<id>.webp.
+    Högst per_handelse kandidater per händelse: licens 'trolig' före 'flagga' (aldrig 'avvisad'), bredare bilder före smala,
+    i filens ordning i övrigt. Samma fil till flera händelser hämtas en gång."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    poster, sedda = [], set(hoppa_over)
+    klara_id = set()
+    for fil in sorted((rot / 'data' / 'utkast' / 'bildkandidater').glob('*.json')):
+        d = json.loads(fil.read_text(encoding='utf-8'))
+        for h in d.get('handelser', []):
+            if h['id'] in klara_id or (rot / 'images' / 'events' / f'{h["id"]}.webp').exists():
+                continue
+            if region and h.get('varldsdel', '').lower() != region.lower():
+                continue
+            ok = [c for c in h.get('kandidater', []) if c.get('licensstatus') in ('trolig', 'flagga')]
+            ok.sort(key=lambda c: (c['licensstatus'] != 'trolig', bool(c.get('smal'))))
+            valda = [c for c in ok if c['fil'] not in sedda][:per_handelse]
+            for c in valda:
+                sedda.add(c['fil'])
+                poster.append({'ref': c['fil'], 'id': h['id'], 'passa': False, 'filnamn': None})
+            if valda:
+                klara_id.add(h['id'])
     return poster
 
 
@@ -395,6 +437,9 @@ def main(argv=None):
     ap.add_argument('--fil', action='append', default=[], metavar='File:Namn.ext', help='en Commons-fil (upprepas)')
     ap.add_argument('--urls', action='append', default=[], metavar='FIL', help='adress<TAB>filnamn per rad, för andra källor än Commons')
     ap.add_argument('--bildbacklogg', action='store_true', help='alla bilder i data/utkast/bildbatch/ som ännu saknar images/events/<id>.webp')
+    ap.add_argument('--bildkandidater', action='store_true', help='kandidaterna i data/utkast/bildkandidater/ för händelser som saknar bild')
+    ap.add_argument('--region', help='med --bildkandidater: bara en världsdel (Afrika, Amerika, Asien, Europa, Oceanien)')
+    ap.add_argument('--per-handelse', type=int, default=2, help='med --bildkandidater: högst så många kandidater per händelse (standard 2)')
     ap.add_argument('--original', action='store_true', help='originalfilen i stället för en 960 px bred bild (SVG, vapen, flaggor)')
     ap.add_argument('--bredd', type=int, default=MINIATYR_BREDD, help=f'bredd i bildpunkter på bilden som hämtas (standard {MINIATYR_BREDD})')
     ap.add_argument('--ut', default='inkommande', help='föräldermapp (standard inkommande)')
@@ -414,8 +459,10 @@ def main(argv=None):
         poster.append({'ref': r, 'id': None, 'passa': False, 'filnamn': None})
     if a.bildbacklogg:
         poster += bildbacklogg()
+    if a.bildkandidater:
+        poster += bildkandidater(region=a.region, per_handelse=a.per_handelse, hoppa_over=redan_hamtade(a.ut))
     if not poster:
-        ap.error('ange vad som ska hämtas: --lista, --fil, --urls eller --bildbacklogg (eller så finns inget kvar att hämta)')
+        ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --bildbacklogg eller --bildkandidater (eller så finns inget kvar att hämta)')
     sedda, unika = set(), []
     for p in poster:
         if p['ref'] not in sedda:
