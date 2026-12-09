@@ -1351,11 +1351,7 @@
   },
   {
    "id": "alexanders-rike",
-   "name": {
-    "sv": "Makedoniska riket",
-    "en": "Macedonian Empire",
-    "es": "Imperio macedonio"
-   },
+   "name": {"sv": "Makedoniska riket", "en": "Macedonian Empire", "es": "Imperio macedonio", "de": "Makedonisches Reich"},
    "color": "#3f7fb5",
    "from": -674,
    "to": -291,
@@ -1363,11 +1359,7 @@
    "polities": [
     {
      "id": "makedoniska-riket",
-     "name": {
-      "sv": "Makedoniska riket",
-      "en": "Macedonian Empire",
-      "es": "Imperio macedonio"
-     },
+     "name": {"sv": "Makedoniska riket", "en": "Macedonian Empire", "es": "Imperio macedonio", "de": "Makedonisches Reich"},
      "sources": [
       "cliopatria"
      ],
@@ -1375,178 +1367,70 @@
     }
    ],
    "facts": {
-    "summary": {
-     "sv": "Makedonien var ett forntida kungadöme i nordöstra delen av den grekiska halvön. Under Filip II blev det den ledande makten i Grekland, och hans son Alexander den store erövrade Persiska riket ända till floden Indus.",
-     "en": "Macedonia was an ancient kingdom in the north-eastern part of the Greek peninsula. Under Philip II it became the leading power in Greece, and his son Alexander the Great conquered the Persian Empire all the way to the river Indus.",
-     "es": "Macedonia fue un antiguo reino en la parte nororiental de la península griega. Bajo Filipo II se convirtió en la potencia dominante de Grecia, y su hijo Alejandro Magno conquistó el Imperio persa hasta el río Indo."
-    },
+    "summary": {"sv": "Makedonien var ett forntida kungadöme i nordöstra delen av den grekiska halvön. Under Filip II blev det den ledande makten i Grekland, och hans son Alexander den store erövrade Persiska riket ända till floden Indus.", "en": "Macedonia was an ancient kingdom in the north-eastern part of the Greek peninsula. Under Philip II it became the leading power in Greece, and his son Alexander the Great conquered the Persian Empire all the way to the river Indus.", "es": "Macedonia fue un antiguo reino en la parte nororiental de la península griega. Bajo Filipo II se convirtió en la potencia dominante de Grecia, y su hijo Alejandro Magno conquistó el Imperio persa hasta el río Indo.", "de": "Makedonien war ein antikes Königreich im Nordosten der griechischen Halbinsel. Unter Philipp II. wurde es zur führenden Macht in Griechenland, und sein Sohn Alexander der Große eroberte das Perserreich bis zum Indus."},
     "items": [
      {
-      "label": {
-       "sv": "När och var det uppstod",
-       "en": "When and where it arose",
-       "es": "Cuándo y dónde surgió"
-      },
-      "text": {
-       "sv": "Troligen under 600-talet f.Kr., enligt sagan grundat av Karanos eller Perdikkas I. Före 300-talet f.Kr. var det ett litet kungadöme, och en tid var det underställt Persiska riket, först som vasall och sedan som en del av riket fram till 479 f.Kr.",
-       "en": "Probably in the 7th century BC, according to legend founded by Caranus or Perdiccas I. Before the 4th century BC it was a small kingdom, and for a time it was subject to the Persian Empire, first as a vassal and then as part of the empire until 479 BC.",
-       "es": "Probablemente en el siglo VII a. C.; según la leyenda, lo fundó Carano o Pérdicas I. Antes del siglo IV a. C. era un pequeño reino, y durante un tiempo estuvo sometido al Imperio persa, primero como vasallo y luego como parte del imperio hasta el 479 a. C."
-      }
+      "label": {"sv": "När och var det uppstod", "en": "When and where it arose", "es": "Cuándo y dónde surgió", "de": "Wann und wo es entstand"},
+      "text": {"sv": "Troligen under 600-talet f.Kr., enligt sagan grundat av Karanos eller Perdikkas I. Före 300-talet f.Kr. var det ett litet kungadöme, och en tid var det underställt Persiska riket, först som vasall och sedan som en del av riket fram till 479 f.Kr.", "en": "Probably in the 7th century BC, according to legend founded by Caranus or Perdiccas I. Before the 4th century BC it was a small kingdom, and for a time it was subject to the Persian Empire, first as a vassal and then as part of the empire until 479 BC.", "es": "Probablemente en el siglo VII a. C.; según la leyenda, lo fundó Carano o Pérdicas I. Antes del siglo IV a. C. era un pequeño reino, y durante un tiempo estuvo sometido al Imperio persa, primero como vasallo y luego como parte del imperio hasta el 479 a. C.", "de": "Wahrscheinlich im 7. Jahrhundert v. Chr., der Sage nach von Karanos oder Perdikkas I. gegründet. Vor dem 4. Jahrhundert v. Chr. war es ein kleines Königreich und zeitweise dem Perserreich unterstellt, zunächst als Vasall und dann bis 479 v. Chr. als Teil des Reiches."}
      },
      {
-      "label": {
-       "sv": "Hur det slutade",
-       "en": "How it ended",
-       "es": "Cómo terminó"
-      },
-      "text": {
-       "sv": "Alexanders rike delades efter hans död 323 f.Kr., men Makedonien fanns kvar som kungadöme. Rom avskaffade monarkin efter tredje makedoniska kriget 168 f.Kr. Ett kort återupplivande 150–148 f.Kr. slutade med att Makedonien blev romersk provins.",
-       "en": "Alexander’s empire was divided after his death in 323 BC, but Macedonia remained as a kingdom. Rome abolished the monarchy after the Third Macedonian War in 168 BC. A brief revival in 150–148 BC ended with Macedonia becoming a Roman province.",
-       "es": "El imperio de Alejandro se dividió tras su muerte en el 323 a. C., pero Macedonia siguió existiendo como reino. Roma abolió la monarquía tras la Tercera Guerra Macedónica, en el 168 a. C. Un breve resurgimiento en 150-148 a. C. terminó con la conversión de Macedonia en provincia romana."
-      }
+      "label": {"sv": "Hur det slutade", "en": "How it ended", "es": "Cómo terminó", "de": "Wie es endete"},
+      "text": {"sv": "Alexanders rike delades efter hans död 323 f.Kr., men Makedonien fanns kvar som kungadöme. Rom avskaffade monarkin efter tredje makedoniska kriget 168 f.Kr. Ett kort återupplivande 150–148 f.Kr. slutade med att Makedonien blev romersk provins.", "en": "Alexander’s empire was divided after his death in 323 BC, but Macedonia remained as a kingdom. Rome abolished the monarchy after the Third Macedonian War in 168 BC. A brief revival in 150–148 BC ended with Macedonia becoming a Roman province.", "es": "El imperio de Alejandro se dividió tras su muerte en el 323 a. C., pero Macedonia siguió existiendo como reino. Roma abolió la monarquía tras la Tercera Guerra Macedónica, en el 168 a. C. Un breve resurgimiento en 150-148 a. C. terminó con la conversión de Macedonia en provincia romana.", "de": "Alexanders Reich wurde nach seinem Tod 323 v. Chr. aufgeteilt, doch Makedonien bestand als Königreich weiter. Rom schaffte die Monarchie nach dem Dritten Makedonischen Krieg 168 v. Chr. ab. Eine kurze Wiederherstellung 150–148 v. Chr. endete damit, dass Makedonien römische Provinz wurde."}
      },
      {
-      "label": {
-       "sv": "Huvudstäder",
-       "en": "Capitals",
-       "es": "Capitales"
-      },
-      "text": {
-       "sv": "Aigai fram till 399 f.Kr., därefter Pella.",
-       "en": "Aigai until 399 BC, then Pella.",
-       "es": "Aigai hasta el 399 a. C. y, después, Pela."
-      }
+      "label": {"sv": "Huvudstäder", "en": "Capitals", "es": "Capitales", "de": "Hauptstädte"},
+      "text": {"sv": "Aigai fram till 399 f.Kr., därefter Pella.", "en": "Aigai until 399 BC, then Pella.", "es": "Aigai hasta el 399 a. C. y, después, Pela.", "de": "Aigai bis 399 v. Chr., danach Pella."}
      },
      {
-      "label": {
-       "sv": "Kända härskare",
-       "en": "Famous rulers",
-       "es": "Gobernantes célebres"
-      },
-      "text": {
-       "sv": "Filip II (359–336 f.Kr.), Alexander den store (336–323 f.Kr.), Kassandros (305–297 f.Kr.), Filip V (221–179 f.Kr.) och den siste kungen, Perseus (179–168 f.Kr.).",
-       "en": "Philip II (359–336 BC), Alexander the Great (336–323 BC), Cassander (305–297 BC), Philip V (221–179 BC) and the last king, Perseus (179–168 BC).",
-       "es": "Filipo II (359-336 a. C.), Alejandro Magno (336-323 a. C.), Casandro (305-297 a. C.), Filipo V (221-179 a. C.) y el último rey, Perseo (179-168 a. C.)."
-      }
+      "label": {"sv": "Kända härskare", "en": "Famous rulers", "es": "Gobernantes célebres", "de": "Bekannte Herrscher"},
+      "text": {"sv": "Filip II (359–336 f.Kr.), Alexander den store (336–323 f.Kr.), Kassandros (305–297 f.Kr.), Filip V (221–179 f.Kr.) och den siste kungen, Perseus (179–168 f.Kr.).", "en": "Philip II (359–336 BC), Alexander the Great (336–323 BC), Cassander (305–297 BC), Philip V (221–179 BC) and the last king, Perseus (179–168 BC).", "es": "Filipo II (359-336 a. C.), Alejandro Magno (336-323 a. C.), Casandro (305-297 a. C.), Filipo V (221-179 a. C.) y el último rey, Perseo (179-168 a. C.).", "de": "Philipp II. (359–336 v. Chr.), Alexander der Große (336–323 v. Chr.), Kassander (305–297 v. Chr.), Philipp V. (221–179 v. Chr.) und der letzte König, Perseus (179–168 v. Chr.)."}
      },
      {
-      "label": {
-       "sv": "Största utbredning",
-       "en": "Greatest extent",
-       "es": "Mayor extensión"
-      },
-      "text": {
-       "sv": "Cirka 5,2 miljoner km² år 323 f.Kr., när Alexander dog, enligt Wikipedias faktaruta.",
-       "en": "About 5.2 million km² in 323 BC, when Alexander died, according to Wikipedia’s fact box.",
-       "es": "Aproximadamente 5,2 millones de km² en el 323 a. C., cuando murió Alejandro, según el recuadro de datos de Wikipedia."
-      }
+      "label": {"sv": "Största utbredning", "en": "Greatest extent", "es": "Mayor extensión", "de": "Größte Ausdehnung"},
+      "text": {"sv": "Cirka 5,2 miljoner km² år 323 f.Kr., när Alexander dog, enligt Wikipedias faktaruta.", "en": "About 5.2 million km² in 323 BC, when Alexander died, according to Wikipedia’s fact box.", "es": "Aproximadamente 5,2 millones de km² en el 323 a. C., cuando murió Alejandro, según el recuadro de datos de Wikipedia.", "de": "Etwa 5,2 Millionen km² im Jahr 323 v. Chr., als Alexander starb, laut der Infobox von Wikipedia."}
      },
      {
-      "label": {
-       "sv": "Språk och religion",
-       "en": "Language and religion",
-       "es": "Idioma y religión"
-      },
-      "text": {
-       "sv": "Fornmakedoniska, attisk grekiska och koine-grekiska. Grekisk polyteism och hellenistisk religion. Alexanders lärare Aristoteles fick stort inflytande på västerländsk filosofi.",
-       "en": "Ancient Macedonian, Attic Greek and Koine Greek. Greek polytheism and Hellenistic religion. Alexander’s teacher Aristotle gained great influence on Western philosophy.",
-       "es": "Macedonio antiguo, griego ático y griego koiné. Politeísmo griego y religión helenística. Aristóteles, maestro de Alejandro, ejerció una gran influencia en la filosofía occidental."
-      }
+      "label": {"sv": "Språk och religion", "en": "Language and religion", "es": "Idioma y religión", "de": "Sprache und Religion"},
+      "text": {"sv": "Fornmakedoniska, attisk grekiska och koine-grekiska. Grekisk polyteism och hellenistisk religion. Alexanders lärare Aristoteles fick stort inflytande på västerländsk filosofi.", "en": "Ancient Macedonian, Attic Greek and Koine Greek. Greek polytheism and Hellenistic religion. Alexander’s teacher Aristotle gained great influence on Western philosophy.", "es": "Macedonio antiguo, griego ático y griego koiné. Politeísmo griego y religión helenística. Aristóteles, maestro de Alejandro, ejerció una gran influencia en la filosofía occidental.", "de": "Altmakedonisch, attisches Griechisch und Koine-Griechisch. Griechischer Polytheismus und hellenistische Religion. Alexanders Lehrer Aristoteles hatte großen Einfluss auf die abendländische Philosophie."}
      },
      {
-      "label": {
-       "sv": "Symbolen på kartan",
-       "en": "The symbol on the map",
-       "es": "El símbolo en el mapa"
-      },
-      "text": {
-       "sv": "Verginasolen, en sol med sexton strålar. Den finns på den gyllene kistan i en kunglig grav från 300-talet f.Kr. i Aigai (Vergina), som tillhörde antingen Filip II, Alexanders far, eller Filip III. Forskarna är oense om den var den makedoniska kungaättens eget tecken eller bara ett vanligt grekiskt prydnadsmotiv.",
-       "en": "The Vergina Sun, a sun with sixteen rays. It is found on the golden chest in a royal tomb from the 4th century BC at Aigai (Vergina), which belonged to either Philip II, Alexander’s father, or Philip III. Scholars disagree about whether it was the Macedonian royal house’s own emblem or only a common Greek decorative motif.",
-       "es": "El Sol de Vergina, un sol de dieciséis rayos. Se encuentra en el cofre de oro de una tumba real del siglo IV a. C. en Aigai (Vergina), que perteneció a Filipo II, el padre de Alejandro, o a Filipo III. Los investigadores discrepan sobre si fue el emblema propio de la casa real macedonia o solo un motivo decorativo griego corriente."
-      }
+      "label": {"sv": "Symbolen på kartan", "en": "The symbol on the map", "es": "El símbolo en el mapa", "de": "Das Symbol auf der Karte"},
+      "text": {"sv": "Verginasolen, en sol med sexton strålar. Den finns på den gyllene kistan i en kunglig grav från 300-talet f.Kr. i Aigai (Vergina), som tillhörde antingen Filip II, Alexanders far, eller Filip III. Forskarna är oense om den var den makedoniska kungaättens eget tecken eller bara ett vanligt grekiskt prydnadsmotiv.", "en": "The Vergina Sun, a sun with sixteen rays. It is found on the golden chest in a royal tomb from the 4th century BC at Aigai (Vergina), which belonged to either Philip II, Alexander’s father, or Philip III. Scholars disagree about whether it was the Macedonian royal house’s own emblem or only a common Greek decorative motif.", "es": "El Sol de Vergina, un sol de dieciséis rayos. Se encuentra en el cofre de oro de una tumba real del siglo IV a. C. en Aigai (Vergina), que perteneció a Filipo II, el padre de Alejandro, o a Filipo III. Los investigadores discrepan sobre si fue el emblema propio de la casa real macedonia o solo un motivo decorativo griego corriente.", "de": "Der Stern von Vergina, eine Sonne mit sechzehn Strahlen. Er befindet sich auf der goldenen Truhe in einem Königsgrab aus dem 4. Jahrhundert v. Chr. in Aigai (Vergina), das entweder Philipp II., Alexanders Vater, oder Philipp III. gehörte. Die Forschung ist sich uneinig, ob er ein eigenes Zeichen des makedonischen Königshauses oder nur ein verbreitetes griechisches Schmuckmotiv war."}
      }
     ],
     "milestones": [
      {
       "year": -358,
-      "label": {
-       "sv": "359 f.Kr.",
-       "en": "359 BC",
-       "es": "359 a. C."
-      },
-      "title": {
-       "sv": "Filip II blir kung",
-       "en": "Philip II becomes king",
-       "es": "Filipo II se convierte en rey"
-      },
-      "text": {
-       "sv": "Filip II blir kung. Med en ombildad armé, där falangerna bär långa pikar, lägger han under sig det grekiska fastlandet, Paionien och det thrakiska odrysiska riket genom krig och diplomati.",
-       "en": "Philip II becomes king. With a reformed army, in which the phalanxes carry long pikes, he brings the Greek mainland, Paeonia and the Thracian Odrysian kingdom under his rule through war and diplomacy.",
-       "es": "Filipo II se convierte en rey. Con un ejército reformado, en el que las falanges llevan largas picas, somete a la Grecia continental, Peonia y el reino tracio de los odrisios mediante la guerra y la diplomacia."
-      },
+      "label": {"sv": "359 f.Kr.", "en": "359 BC", "es": "359 a. C.", "de": "359 v. Chr."},
+      "title": {"sv": "Filip II blir kung", "en": "Philip II becomes king", "es": "Filipo II se convierte en rey", "de": "Philipp II. wird König"},
+      "text": {"sv": "Filip II blir kung. Med en ombildad armé, där falangerna bär långa pikar, lägger han under sig det grekiska fastlandet, Paionien och det thrakiska odrysiska riket genom krig och diplomati.", "en": "Philip II becomes king. With a reformed army, in which the phalanxes carry long pikes, he brings the Greek mainland, Paeonia and the Thracian Odrysian kingdom under his rule through war and diplomacy.", "es": "Filipo II se convierte en rey. Con un ejército reformado, en el que las falanges llevan largas picas, somete a la Grecia continental, Peonia y el reino tracio de los odrisios mediante la guerra y la diplomacia.", "de": "Philipp II. wird König. Mit einem neu aufgestellten Heer, dessen Phalangen lange Spieße tragen, unterwirft er durch Krieg und Diplomatie das griechische Festland, Paionien und das thrakische Odrysenreich."},
       "sources": [
        "wp-macedonia-ancient"
       ]
      },
      {
       "year": -337,
-      "label": {
-       "sv": "338 f.Kr.",
-       "en": "338 BC",
-       "es": "338 a. C."
-      },
-      "title": {
-       "sv": "Slaget vid Chaironeia",
-       "en": "The Battle of Chaeronea",
-       "es": "La batalla de Queronea"
-      },
-      "text": {
-       "sv": "Filip II besegrar Aten och Thebe vid Chaironeia. Han grundar sedan Korintiska förbundet av grekiska stater, som Makedonien leder.",
-       "en": "Philip II defeats Athens and Thebes at Chaeronea. He then founds the League of Corinth of Greek states, which Macedonia leads.",
-       "es": "Filipo II derrota a Atenas y Tebas en Queronea. A continuación funda la Liga de Corinto, formada por Estados griegos y dirigida por Macedonia."
-      },
+      "label": {"sv": "338 f.Kr.", "en": "338 BC", "es": "338 a. C.", "de": "338 v. Chr."},
+      "title": {"sv": "Slaget vid Chaironeia", "en": "The Battle of Chaeronea", "es": "La batalla de Queronea", "de": "Die Schlacht bei Chaironeia"},
+      "text": {"sv": "Filip II besegrar Aten och Thebe vid Chaironeia. Han grundar sedan Korintiska förbundet av grekiska stater, som Makedonien leder.", "en": "Philip II defeats Athens and Thebes at Chaeronea. He then founds the League of Corinth of Greek states, which Macedonia leads.", "es": "Filipo II derrota a Atenas y Tebas en Queronea. A continuación funda la Liga de Corinto, formada por Estados griegos y dirigida por Macedonia.", "de": "Philipp II. besiegt Athen und Theben bei Chaironeia. Danach gründet er den von Makedonien geführten Korinthischen Bund griechischer Staaten."},
       "sources": [
        "wp-macedonia-ancient"
       ]
      },
      {
       "year": -335,
-      "label": {
-       "sv": "336 f.Kr.",
-       "en": "336 BC",
-       "es": "336 a. C."
-      },
-      "title": {
-       "sv": "Alexander blir kung",
-       "en": "Alexander becomes king",
-       "es": "Alejandro se convierte en rey"
-      },
-      "text": {
-       "sv": "Filip II mördas, och armén utropar hans son Alexander till kung. Alexander slår ned grekernas uppror, förstör Thebe 335 f.Kr. och väljs till ledare för det planerade anfallet mot Persiska riket.",
-       "en": "Philip II is murdered, and the army proclaims his son Alexander king. Alexander puts down the Greeks’ revolt, destroys Thebes in 335 BC and is chosen leader of the planned attack on the Persian Empire.",
-       "es": "Filipo II es asesinado, y el ejército proclama rey a su hijo Alejandro. Alejandro sofoca la revuelta de los griegos, destruye Tebas en el 335 a. C. y es elegido jefe del ataque previsto contra el Imperio persa."
-      },
+      "label": {"sv": "336 f.Kr.", "en": "336 BC", "es": "336 a. C.", "de": "336 v. Chr."},
+      "title": {"sv": "Alexander blir kung", "en": "Alexander becomes king", "es": "Alejandro se convierte en rey", "de": "Alexander wird König"},
+      "text": {"sv": "Filip II mördas, och armén utropar hans son Alexander till kung. Alexander slår ned grekernas uppror, förstör Thebe 335 f.Kr. och väljs till ledare för det planerade anfallet mot Persiska riket.", "en": "Philip II is murdered, and the army proclaims his son Alexander king. Alexander puts down the Greeks’ revolt, destroys Thebes in 335 BC and is chosen leader of the planned attack on the Persian Empire.", "es": "Filipo II es asesinado, y el ejército proclama rey a su hijo Alejandro. Alejandro sofoca la revuelta de los griegos, destruye Tebas en el 335 a. C. y es elegido jefe del ataque previsto contra el Imperio persa.", "de": "Philipp II. wird ermordet, und das Heer ruft seinen Sohn Alexander zum König aus. Alexander schlägt den Aufstand der Griechen nieder, zerstört Theben 335 v. Chr. und wird zum Anführer des geplanten Angriffs auf das Perserreich gewählt."},
       "sources": [
        "wp-macedonia-ancient"
       ]
      },
      {
       "year": -333,
-      "label": {
-       "sv": "334–330 f.Kr.",
-       "en": "334–330 BC",
-       "es": "334-330 a. C."
-      },
-      "title": {
-       "sv": "Persiska riket erövras",
-       "en": "The Persian Empire is conquered",
-       "es": "Se conquista el Imperio persa"
-      },
-      "text": {
-       "sv": "Alexander besegrar perserna vid Granikos 334, Issos 333 och Gaugamela 331 f.Kr. År 330 f.Kr. dödas Darius III av sin satrap Bessos, och Alexander tar över Persiska riket.",
-       "en": "Alexander defeats the Persians at the Granicus in 334, Issus in 333 and Gaugamela in 331 BC. In 330 BC Darius III is killed by his satrap Bessus, and Alexander takes over the Persian Empire.",
-       "es": "Alejandro derrota a los persas en el Gránico en el 334, en Isos en el 333 y en Gaugamela en el 331 a. C. En el 330 a. C. Darío III es asesinado por su sátrapa Beso, y Alejandro se hace con el Imperio persa."
-      },
+      "label": {"sv": "334–330 f.Kr.", "en": "334–330 BC", "es": "334-330 a. C.", "de": "334–330 v. Chr."},
+      "title": {"sv": "Persiska riket erövras", "en": "The Persian Empire is conquered", "es": "Se conquista el Imperio persa", "de": "Das Perserreich wird erobert"},
+      "text": {"sv": "Alexander besegrar perserna vid Granikos 334, Issos 333 och Gaugamela 331 f.Kr. År 330 f.Kr. dödas Darius III av sin satrap Bessos, och Alexander tar över Persiska riket.", "en": "Alexander defeats the Persians at the Granicus in 334, Issus in 333 and Gaugamela in 331 BC. In 330 BC Darius III is killed by his satrap Bessus, and Alexander takes over the Persian Empire.", "es": "Alejandro derrota a los persas en el Gránico en el 334, en Isos en el 333 y en Gaugamela en el 331 a. C. En el 330 a. C. Darío III es asesinado por su sátrapa Beso, y Alejandro se hace con el Imperio persa.", "de": "Alexander besiegt die Perser am Granikos 334, bei Issos 333 und bei Gaugamela 331 v. Chr. Im Jahr 330 v. Chr. wird Dareios III. von seinem Satrapen Bessos getötet, und Alexander übernimmt das Perserreich."},
       "sources": [
        "wp-macedonia-ancient",
        "wp-achaemenid-empire",
@@ -1562,42 +1446,18 @@
      },
      {
       "year": -325,
-      "label": {
-       "sv": "326 f.Kr.",
-       "en": "326 BC",
-       "es": "326 a. C."
-      },
-      "title": {
-       "sv": "Slaget vid Hydaspes",
-       "en": "The Battle of the Hydaspes",
-       "es": "La batalla del Hidaspes"
-      },
-      "text": {
-       "sv": "Alexander besegrar kung Poros vid floden Hydaspes i dagens Punjab. Riket sträcker sig nu från Grekland och Egypten över Mesopotamien och Persien till Centralasien och dagens Pakistan.",
-       "en": "Alexander defeats King Porus at the river Hydaspes in present-day Punjab. The empire now stretches from Greece and Egypt across Mesopotamia and Persia to Central Asia and present-day Pakistan.",
-       "es": "Alejandro derrota al rey Poro junto al río Hidaspes, en el actual Punyab. El imperio se extiende ahora desde Grecia y Egipto, pasando por Mesopotamia y Persia, hasta Asia central y el actual Pakistán."
-      },
+      "label": {"sv": "326 f.Kr.", "en": "326 BC", "es": "326 a. C.", "de": "326 v. Chr."},
+      "title": {"sv": "Slaget vid Hydaspes", "en": "The Battle of the Hydaspes", "es": "La batalla del Hidaspes", "de": "Die Schlacht am Hydaspes"},
+      "text": {"sv": "Alexander besegrar kung Poros vid floden Hydaspes i dagens Punjab. Riket sträcker sig nu från Grekland och Egypten över Mesopotamien och Persien till Centralasien och dagens Pakistan.", "en": "Alexander defeats King Porus at the river Hydaspes in present-day Punjab. The empire now stretches from Greece and Egypt across Mesopotamia and Persia to Central Asia and present-day Pakistan.", "es": "Alejandro derrota al rey Poro junto al río Hidaspes, en el actual Punyab. El imperio se extiende ahora desde Grecia y Egipto, pasando por Mesopotamia y Persia, hasta Asia central y el actual Pakistán.", "de": "Alexander besiegt König Poros am Fluss Hydaspes im heutigen Punjab. Das Reich erstreckt sich nun von Griechenland und Ägypten über Mesopotamien und Persien bis nach Zentralasien und ins heutige Pakistan."},
       "sources": [
        "wp-macedonia-ancient"
       ]
      },
      {
       "year": -322,
-      "label": {
-       "sv": "323 f.Kr.",
-       "en": "323 BC",
-       "es": "323 a. C."
-      },
-      "title": {
-       "sv": "Alexander dör",
-       "en": "Alexander dies",
-       "es": "Muere Alejandro"
-      },
-      "text": {
-       "sv": "Alexander dör i Babylon utan någon utsedd arvinge. Under krigen mellan hans generaler, diadokerna, delas riket upp.",
-       "en": "Alexander dies in Babylon without a designated heir. During the wars between his generals, the Diadochi, the empire is divided up.",
-       "es": "Alejandro muere en Babilonia sin un heredero designado. Durante las guerras entre sus generales, los diádocos, el imperio se reparte."
-      },
+      "label": {"sv": "323 f.Kr.", "en": "323 BC", "es": "323 a. C.", "de": "323 v. Chr."},
+      "title": {"sv": "Alexander dör", "en": "Alexander dies", "es": "Muere Alejandro", "de": "Alexander stirbt"},
+      "text": {"sv": "Alexander dör i Babylon utan någon utsedd arvinge. Under krigen mellan hans generaler, diadokerna, delas riket upp.", "en": "Alexander dies in Babylon without a designated heir. During the wars between his generals, the Diadochi, the empire is divided up.", "es": "Alejandro muere en Babilonia sin un heredero designado. Durante las guerras entre sus generales, los diádocos, el imperio se reparte.", "de": "Alexander stirbt in Babylon, ohne einen Erben bestimmt zu haben. In den Kriegen zwischen seinen Generälen, den Diadochen, wird das Reich aufgeteilt."},
       "sources": [
        "wp-macedonia-ancient",
        "wp-wars-diadochi"
@@ -1612,57 +1472,25 @@
      },
      {
       "year": -305,
-      "label": {
-       "sv": "306–301 f.Kr.",
-       "en": "306–301 BC",
-       "es": "306-301 a. C."
-      },
-      "title": {
-       "sv": "Riket delas",
-       "en": "The empire is divided",
-       "es": "El imperio se divide"
-      },
-      "text": {
-       "sv": "Alexanders son Alexander IV har dödats 311 eller 310 f.Kr. Åren 306–305 f.Kr. utropar sig generalerna till kungar i sina områden. Vid Ipsos 301 f.Kr. stupar Antigonos, som försökt bygga upp ett stort rike, och segrarna delar hans land mellan sig. Därmed är Alexanders rike slutgiltigt uppdelat.",
-       "en": "Alexander’s son Alexander IV has been killed in 311 or 310 BC. In 306–305 BC the generals proclaim themselves kings in their territories. At Ipsus in 301 BC Antigonus, who had tried to build up a large empire, falls, and the victors divide his land between them. With that Alexander’s empire is finally divided up.",
-       "es": "El hijo de Alejandro, Alejandro IV, ha sido asesinado en el 311 o 310 a. C. En 306-305 a. C. los generales se proclaman reyes en sus territorios. En Ipsos, en el 301 a. C., cae Antígono, que había intentado construir un gran imperio, y los vencedores se reparten sus tierras. Con ello el imperio de Alejandro queda dividido definitivamente."
-      },
+      "label": {"sv": "306–301 f.Kr.", "en": "306–301 BC", "es": "306-301 a. C.", "de": "306–301 v. Chr."},
+      "title": {"sv": "Riket delas", "en": "The empire is divided", "es": "El imperio se divide", "de": "Das Reich wird aufgeteilt"},
+      "text": {"sv": "Alexanders son Alexander IV har dödats 311 eller 310 f.Kr. Åren 306–305 f.Kr. utropar sig generalerna till kungar i sina områden. Vid Ipsos 301 f.Kr. stupar Antigonos, som försökt bygga upp ett stort rike, och segrarna delar hans land mellan sig. Därmed är Alexanders rike slutgiltigt uppdelat.", "en": "Alexander’s son Alexander IV has been killed in 311 or 310 BC. In 306–305 BC the generals proclaim themselves kings in their territories. At Ipsus in 301 BC Antigonus, who had tried to build up a large empire, falls, and the victors divide his land between them. With that Alexander’s empire is finally divided up.", "es": "El hijo de Alejandro, Alejandro IV, ha sido asesinado en el 311 o 310 a. C. En 306-305 a. C. los generales se proclaman reyes en sus territorios. En Ipsos, en el 301 a. C., cae Antígono, que había intentado construir un gran imperio, y los vencedores se reparten sus tierras. Con ello el imperio de Alejandro queda dividido definitivamente.", "de": "Alexanders Sohn Alexander IV. ist 311 oder 310 v. Chr. getötet worden. In den Jahren 306–305 v. Chr. rufen sich die Generäle in ihren Gebieten zu Königen aus. Bei Ipsos fällt 301 v. Chr. Antigonos, der versucht hatte, ein großes Reich aufzubauen, und die Sieger teilen sein Land unter sich auf. Damit ist Alexanders Reich endgültig aufgeteilt."},
       "sources": [
        "wp-macedonia-ancient",
        "wp-battle-ipsus",
        "wp-wars-diadochi"
       ],
-      "mapNote": {
-       "sv": "Kartan visar minskningen i två steg, från 307 och från 301 f.Kr., då riket är nere i cirka 0,15 miljoner km².",
-       "en": "The map shows the decrease in two steps, from 307 and from 301 BC, when the empire is down to about 0.15 million km².",
-       "es": "El mapa muestra la disminución en dos etapas, a partir del 307 y del 301 a. C., cuando el imperio queda reducido a unos 0,15 millones de km²."
-      }
+      "mapNote": {"sv": "Kartan visar minskningen i två steg, från 307 och från 301 f.Kr., då riket är nere i cirka 0,15 miljoner km².", "en": "The map shows the decrease in two steps, from 307 and from 301 BC, when the empire is down to about 0.15 million km².", "es": "El mapa muestra la disminución en dos etapas, a partir del 307 y del 301 a. C., cuando el imperio queda reducido a unos 0,15 millones de km².", "de": "Die Karte zeigt die Verkleinerung in zwei Schritten, ab 307 und ab 301 v. Chr., als das Reich nur noch etwa 0,15 Millionen km² umfasst."}
      },
      {
       "year": -167,
-      "label": {
-       "sv": "168 f.Kr.",
-       "en": "168 BC",
-       "es": "168 a. C."
-      },
-      "title": {
-       "sv": "Rom avskaffar monarkin",
-       "en": "Rome abolishes the monarchy",
-       "es": "Roma abole la monarquía"
-      },
-      "text": {
-       "sv": "Rom besegrar kung Perseus vid Pydna i tredje makedoniska kriget. Monarkin avskaffas, och Makedonien delas i fyra republiker under Rom.",
-       "en": "Rome defeats King Perseus at Pydna in the Third Macedonian War. The monarchy is abolished, and Macedonia is divided into four republics under Rome.",
-       "es": "Roma derrota al rey Perseo en Pidna, en la Tercera Guerra Macedónica. Se abole la monarquía, y Macedonia se divide en cuatro repúblicas bajo Roma."
-      },
+      "label": {"sv": "168 f.Kr.", "en": "168 BC", "es": "168 a. C.", "de": "168 v. Chr."},
+      "title": {"sv": "Rom avskaffar monarkin", "en": "Rome abolishes the monarchy", "es": "Roma abole la monarquía", "de": "Rom schafft die Monarchie ab"},
+      "text": {"sv": "Rom besegrar kung Perseus vid Pydna i tredje makedoniska kriget. Monarkin avskaffas, och Makedonien delas i fyra republiker under Rom.", "en": "Rome defeats King Perseus at Pydna in the Third Macedonian War. The monarchy is abolished, and Macedonia is divided into four republics under Rome.", "es": "Roma derrota al rey Perseo en Pidna, en la Tercera Guerra Macedónica. Se abole la monarquía, y Macedonia se divide en cuatro repúblicas bajo Roma.", "de": "Rom besiegt König Perseus bei Pydna im Dritten Makedonischen Krieg. Die Monarchie wird abgeschafft, und Makedonien wird in vier Republiken unter römischer Herrschaft aufgeteilt."},
       "sources": [
        "wp-macedonia-ancient"
       ],
-      "mapNote": {
-       "sv": "Kartdatan för riket slutar 292 f.Kr.",
-       "en": "The map data for the empire ends in 292 BC.",
-       "es": "Los datos cartográficos del imperio terminan en el 292 a. C."
-      }
+      "mapNote": {"sv": "Kartdatan för riket slutar 292 f.Kr.", "en": "The map data for the empire ends in 292 BC.", "es": "Los datos cartográficos del imperio terminan en el 292 a. C.", "de": "Die Kartendaten für das Reich enden 292 v. Chr."}
      }
     ],
     "mapNote": {
@@ -1683,11 +1511,7 @@
    "symbol": "vergina-sun",
    "capitals": [
     {
-     "name": {
-      "sv": "Aigai",
-      "en": "Aigai",
-      "es": "Aigai"
-     },
+     "name": {"sv": "Aigai", "en": "Aigai", "es": "Aigai", "de": "Aigai"},
      "wikidata": "Q16963755",
      "at": [
       22.323,
@@ -1701,11 +1525,7 @@
      "review": "two-sources"
     },
     {
-     "name": {
-      "sv": "Pella",
-      "en": "Pella",
-      "es": "Pela"
-     },
+     "name": {"sv": "Pella", "en": "Pella", "es": "Pela", "de": "Pella"},
      "wikidata": "Q213679",
      "at": [
       22.519,
@@ -1722,11 +1542,7 @@
   },
   {
    "id": "hanriket",
-   "name": {
-    "sv": "Hanriket",
-    "en": "Han dynasty",
-    "es": "Dinastía Han"
-   },
+   "name": {"sv": "Hanriket", "en": "Han dynasty", "es": "Dinastía Han", "de": "Han-Dynastie"},
    "color": "#d0703a",
    "from": -201,
    "to": 237,
@@ -1734,11 +1550,7 @@
    "polities": [
     {
      "id": "hanriket",
-     "name": {
-      "sv": "Hanriket",
-      "en": "Han Dynasty",
-      "es": "Dinastía Han"
-     },
+     "name": {"sv": "Hanriket", "en": "Han Dynasty", "es": "Dinastía Han", "de": "Han-Dynastie"},
      "sources": [
       "cliopatria"
      ],
@@ -1746,294 +1558,118 @@
     }
    ],
    "facts": {
-    "summary": {
-     "sv": "Handynastin var en kejsardynasti i Kina, grundad av Liu Bang. Den räknas som en guldålder i Kinas historia, och majoritetsfolket i dagens Kina kallar sig fortfarande han.",
-     "en": "The Han dynasty was an imperial dynasty in China, founded by Liu Bang. It is regarded as a golden age in Chinese history, and the majority people of present-day China still call themselves Han.",
-     "es": "La dinastía Han fue una dinastía imperial de China, fundada por Liu Bang. Se considera una edad de oro en la historia de China, y la mayoría de los habitantes de la China actual aún se llaman a sí mismos han."
-    },
+    "summary": {"sv": "Handynastin var en kejsardynasti i Kina, grundad av Liu Bang. Den räknas som en guldålder i Kinas historia, och majoritetsfolket i dagens Kina kallar sig fortfarande han.", "en": "The Han dynasty was an imperial dynasty in China, founded by Liu Bang. It is regarded as a golden age in Chinese history, and the majority people of present-day China still call themselves Han.", "es": "La dinastía Han fue una dinastía imperial de China, fundada por Liu Bang. Se considera una edad de oro en la historia de China, y la mayoría de los habitantes de la China actual aún se llaman a sí mismos han.", "de": "Die Han-Dynastie war eine von Liu Bang gegründete Kaiserdynastie in China. Sie gilt als goldenes Zeitalter der chinesischen Geschichte, und das Mehrheitsvolk im heutigen China bezeichnet sich noch immer als Han."},
     "items": [
      {
-      "label": {
-       "sv": "När och var det uppstod",
-       "en": "When and where it arose",
-       "es": "Cuándo y dónde surgió"
-      },
-      "text": {
-       "sv": "Liu Bang utropades till kejsare 202 f.Kr., efter slaget vid Gaixia. Dynastin följde på den kortlivade Qindynastin. Den delas i Västra Han (202 f.Kr.–9 e.Kr.) och Östra Han (25–220), med Xindynastin (9–23), som regenten Wang Mang grundade, emellan.",
-       "en": "Liu Bang was proclaimed emperor in 202 BC, after the Battle of Gaixia. The dynasty followed the short-lived Qin dynasty. It is divided into the Western Han (202 BC–9 AD) and the Eastern Han (25–220), with the Xin dynasty (9–23), which the regent Wang Mang founded, in between.",
-       "es": "Liu Bang fue proclamado emperador en el 202 a. C., tras la batalla de Gaixia. La dinastía sucedió a la efímera dinastía Qin. Se divide en los Han occidentales (202 a. C.-9 d. C.) y los Han orientales (25-220), con la dinastía Xin (9-23), fundada por el regente Wang Mang, entre ambos."
-      }
+      "label": {"sv": "När och var det uppstod", "en": "When and where it arose", "es": "Cuándo y dónde surgió", "de": "Wann und wo es entstand"},
+      "text": {"sv": "Liu Bang utropades till kejsare 202 f.Kr., efter slaget vid Gaixia. Dynastin följde på den kortlivade Qindynastin. Den delas i Västra Han (202 f.Kr.–9 e.Kr.) och Östra Han (25–220), med Xindynastin (9–23), som regenten Wang Mang grundade, emellan.", "en": "Liu Bang was proclaimed emperor in 202 BC, after the Battle of Gaixia. The dynasty followed the short-lived Qin dynasty. It is divided into the Western Han (202 BC–9 AD) and the Eastern Han (25–220), with the Xin dynasty (9–23), which the regent Wang Mang founded, in between.", "es": "Liu Bang fue proclamado emperador en el 202 a. C., tras la batalla de Gaixia. La dinastía sucedió a la efímera dinastía Qin. Se divide en los Han occidentales (202 a. C.-9 d. C.) y los Han orientales (25-220), con la dinastía Xin (9-23), fundada por el regente Wang Mang, entre ambos.", "de": "Liu Bang wurde nach der Schlacht bei Gaixia 202 v. Chr. zum Kaiser ausgerufen. Die Dynastie folgte auf die kurzlebige Qin-Dynastie. Sie wird in die Westliche Han (202 v. Chr.–9 n. Chr.) und die Östliche Han (25–220) unterteilt, mit der vom Regenten Wang Mang gegründeten Xin-Dynastie (9–23) dazwischen."}
      },
      {
-      "label": {
-       "sv": "Hur det slutade",
-       "en": "How it ended",
-       "es": "Cómo terminó"
-      },
-      "text": {
-       "sv": "Efter år 92 fick hovets eunucker allt mer makt, och stora daoistiska rörelser startade uppror, bland annat de gula turbanernas uppror. Riket delades mellan krigsherrar, och dynastin tog slut 220, när Cao Pi av Wei tog tronen från kejsar Xian. Därefter följde De tre rikenas tid.",
-       "en": "After the year 92 the court eunuchs gained ever more power, and large Daoist movements started revolts, among them the Yellow Turban Rebellion. The empire was divided among warlords, and the dynasty ended in 220, when Cao Pi of Wei took the throne from Emperor Xian. The Three Kingdoms period then followed.",
-       "es": "Después del año 92, los eunucos de la corte ganaron cada vez más poder, y grandes movimientos taoístas iniciaron revueltas, entre ellas la rebelión de los Turbantes Amarillos. El imperio se dividió entre señores de la guerra, y la dinastía terminó en el 220, cuando Cao Pi, de Wei, arrebató el trono al emperador Xian. Después vino el período de los Tres Reinos."
-      }
+      "label": {"sv": "Hur det slutade", "en": "How it ended", "es": "Cómo terminó", "de": "Wie es endete"},
+      "text": {"sv": "Efter år 92 fick hovets eunucker allt mer makt, och stora daoistiska rörelser startade uppror, bland annat de gula turbanernas uppror. Riket delades mellan krigsherrar, och dynastin tog slut 220, när Cao Pi av Wei tog tronen från kejsar Xian. Därefter följde De tre rikenas tid.", "en": "After the year 92 the court eunuchs gained ever more power, and large Daoist movements started revolts, among them the Yellow Turban Rebellion. The empire was divided among warlords, and the dynasty ended in 220, when Cao Pi of Wei took the throne from Emperor Xian. The Three Kingdoms period then followed.", "es": "Después del año 92, los eunucos de la corte ganaron cada vez más poder, y grandes movimientos taoístas iniciaron revueltas, entre ellas la rebelión de los Turbantes Amarillos. El imperio se dividió entre señores de la guerra, y la dinastía terminó en el 220, cuando Cao Pi, de Wei, arrebató el trono al emperador Xian. Después vino el período de los Tres Reinos.", "de": "Nach dem Jahr 92 gewannen die Eunuchen am Hof immer mehr Macht, und große daoistische Bewegungen begannen Aufstände, darunter den Aufstand der Gelben Turbane. Das Reich wurde unter Kriegsherren aufgeteilt, und die Dynastie endete 220, als Cao Pi von Wei Kaiser Xian den Thron nahm. Danach folgte die Zeit der Drei Reiche."}
      },
      {
-      "label": {
-       "sv": "Huvudstäder",
-       "en": "Capitals",
-       "es": "Capitales"
-      },
-      "text": {
-       "sv": "Chang'an (206 f.Kr.–9 e.Kr. och 190–195), Luoyang (23–190 och 196) och Xuchang (196–220).",
-       "en": "Chang'an (206 BC–9 AD and 190–195), Luoyang (23–190 and 196) and Xuchang (196–220).",
-       "es": "Chang'an (206 a. C.-9 d. C. y 190-195), Luoyang (23-190 y 196) y Xuchang (196-220)."
-      }
+      "label": {"sv": "Huvudstäder", "en": "Capitals", "es": "Capitales", "de": "Hauptstädte"},
+      "text": {"sv": "Chang'an (206 f.Kr.–9 e.Kr. och 190–195), Luoyang (23–190 och 196) och Xuchang (196–220).", "en": "Chang'an (206 BC–9 AD and 190–195), Luoyang (23–190 and 196) and Xuchang (196–220).", "es": "Chang'an (206 a. C.-9 d. C. y 190-195), Luoyang (23-190 y 196) y Xuchang (196-220).", "de": "Chang'an (206 v. Chr.–9 n. Chr. und 190–195), Luoyang (23–190 und 196) und Xuchang (196–220)."}
      },
      {
-      "label": {
-       "sv": "Kända härskare",
-       "en": "Famous rulers",
-       "es": "Gobernantes célebres"
-      },
-      "text": {
-       "sv": "Kejsar Gaozu, det vill säga Liu Bang (202–195 f.Kr.), kejsar Wu (141–87 f.Kr.), kejsar Xuan (74–48 f.Kr.), kejsar Guangwu (25–57) och den siste, kejsar Xian (189–220).",
-       "en": "Emperor Gaozu, that is Liu Bang (202–195 BC), Emperor Wu (141–87 BC), Emperor Xuan (74–48 BC), Emperor Guangwu (25–57) and the last, Emperor Xian (189–220).",
-       "es": "El emperador Gaozu, es decir, Liu Bang (202-195 a. C.), el emperador Wu (141-87 a. C.), el emperador Xuan (74-48 a. C.), el emperador Guangwu (25-57) y el último, el emperador Xian (189-220)."
-      }
+      "label": {"sv": "Kända härskare", "en": "Famous rulers", "es": "Gobernantes célebres", "de": "Bekannte Herrscher"},
+      "text": {"sv": "Kejsar Gaozu, det vill säga Liu Bang (202–195 f.Kr.), kejsar Wu (141–87 f.Kr.), kejsar Xuan (74–48 f.Kr.), kejsar Guangwu (25–57) och den siste, kejsar Xian (189–220).", "en": "Emperor Gaozu, that is Liu Bang (202–195 BC), Emperor Wu (141–87 BC), Emperor Xuan (74–48 BC), Emperor Guangwu (25–57) and the last, Emperor Xian (189–220).", "es": "El emperador Gaozu, es decir, Liu Bang (202-195 a. C.), el emperador Wu (141-87 a. C.), el emperador Xuan (74-48 a. C.), el emperador Guangwu (25-57) y el último, el emperador Xian (189-220).", "de": "Kaiser Gaozu, also Liu Bang (202–195 v. Chr.), Kaiser Wu (141–87 v. Chr.), Kaiser Xuan (74–48 v. Chr.), Kaiser Guangwu (25–57) und der letzte, Kaiser Xian (189–220)."}
      },
      {
-      "label": {
-       "sv": "Största utbredning",
-       "en": "Greatest extent",
-       "es": "Mayor extensión"
-      },
-      "text": {
-       "sv": "Uppskattningsvis cirka 6 miljoner km² omkring 50 f.Kr. (Västra Han) och cirka 6,5 miljoner km² omkring år 100 (Östra Han), enligt Wikipedias faktaruta. Folkräkningen år 2 e.Kr. gav cirka 57,7 miljoner invånare.",
-       "en": "An estimated 6 million km² around 50 BC (Western Han) and about 6.5 million km² around the year 100 (Eastern Han), according to Wikipedia’s fact box. The census in 2 AD gave about 57.7 million inhabitants.",
-       "es": "Se estima en unos 6 millones de km² hacia el 50 a. C. (Han occidentales) y en unos 6,5 millones de km² hacia el año 100 (Han orientales), según el recuadro de datos de Wikipedia. El censo del año 2 d. C. arrojó unos 57,7 millones de habitantes."
-      }
+      "label": {"sv": "Största utbredning", "en": "Greatest extent", "es": "Mayor extensión", "de": "Größte Ausdehnung"},
+      "text": {"sv": "Uppskattningsvis cirka 6 miljoner km² omkring 50 f.Kr. (Västra Han) och cirka 6,5 miljoner km² omkring år 100 (Östra Han), enligt Wikipedias faktaruta. Folkräkningen år 2 e.Kr. gav cirka 57,7 miljoner invånare.", "en": "An estimated 6 million km² around 50 BC (Western Han) and about 6.5 million km² around the year 100 (Eastern Han), according to Wikipedia’s fact box. The census in 2 AD gave about 57.7 million inhabitants.", "es": "Se estima en unos 6 millones de km² hacia el 50 a. C. (Han occidentales) y en unos 6,5 millones de km² hacia el año 100 (Han orientales), según el recuadro de datos de Wikipedia. El censo del año 2 d. C. arrojó unos 57,7 millones de habitantes.", "de": "Geschätzt etwa 6 Millionen km² um 50 v. Chr. (Westliche Han) und etwa 6,5 Millionen km² um das Jahr 100 (Östliche Han), laut der Infobox von Wikipedia. Die Volkszählung im Jahr 2 n. Chr. ergab etwa 57,7 Millionen Einwohner."}
      },
      {
-      "label": {
-       "sv": "Fler fakta",
-       "en": "More facts",
-       "es": "Más datos"
-      },
-      "text": {
-       "sv": "Språk: fornkinesiska. Från kejsar Wu stödde hovet officiellt konfucianismen i utbildning och politik. Under Han uppfanns papperstillverkning och seismometrar. Fälttågen mot xiongnu gav Han kontroll över Hexikorridoren och Tarimbäckenet, vilket hjälpte Sidenvägen att växa fram.",
-       "en": "Language: Old Chinese. From Emperor Wu the court officially supported Confucianism in education and politics. Under the Han, papermaking and seismometers were invented. The campaigns against the Xiongnu gave the Han control of the Hexi Corridor and the Tarim Basin, which helped the Silk Road to emerge.",
-       "es": "Idioma: chino antiguo. Desde el emperador Wu, la corte apoyó oficialmente el confucianismo en la educación y la política. Bajo los Han se inventaron la fabricación de papel y los sismómetros. Las campañas contra los xiongnu dieron a los Han el control del corredor de Hexi y de la cuenca del Tarim, lo que ayudó al surgimiento de la Ruta de la Seda."
-      }
+      "label": {"sv": "Fler fakta", "en": "More facts", "es": "Más datos", "de": "Weitere Fakten"},
+      "text": {"sv": "Språk: fornkinesiska. Från kejsar Wu stödde hovet officiellt konfucianismen i utbildning och politik. Under Han uppfanns papperstillverkning och seismometrar. Fälttågen mot xiongnu gav Han kontroll över Hexikorridoren och Tarimbäckenet, vilket hjälpte Sidenvägen att växa fram.", "en": "Language: Old Chinese. From Emperor Wu the court officially supported Confucianism in education and politics. Under the Han, papermaking and seismometers were invented. The campaigns against the Xiongnu gave the Han control of the Hexi Corridor and the Tarim Basin, which helped the Silk Road to emerge.", "es": "Idioma: chino antiguo. Desde el emperador Wu, la corte apoyó oficialmente el confucianismo en la educación y la política. Bajo los Han se inventaron la fabricación de papel y los sismómetros. Las campañas contra los xiongnu dieron a los Han el control del corredor de Hexi y de la cuenca del Tarim, lo que ayudó al surgimiento de la Ruta de la Seda.", "de": "Sprache: Altchinesisch. Seit Kaiser Wu unterstützte der Hof offiziell den Konfuzianismus in Bildung und Politik. Unter den Han wurden die Papierherstellung und Seismometer erfunden. Die Feldzüge gegen die Xiongnu brachten den Han die Kontrolle über den Hexi-Korridor und das Tarimbecken, was zur Entstehung der Seidenstraße beitrug."}
      }
     ],
     "milestones": [
      {
       "year": -201,
-      "label": {
-       "sv": "202 f.Kr.",
-       "en": "202 BC",
-       "es": "202 a. C."
-      },
-      "title": {
-       "sv": "Handynastin grundas",
-       "en": "The Han dynasty is founded",
-       "es": "Se funda la dinastía Han"
-      },
-      "text": {
-       "sv": "Liu Bang utropas till kejsare. Handynastin börjar.",
-       "en": "Liu Bang is proclaimed emperor. The Han dynasty begins.",
-       "es": "Liu Bang es proclamado emperador. Comienza la dinastía Han."
-      },
+      "label": {"sv": "202 f.Kr.", "en": "202 BC", "es": "202 a. C.", "de": "202 v. Chr."},
+      "title": {"sv": "Handynastin grundas", "en": "The Han dynasty is founded", "es": "Se funda la dinastía Han", "de": "Die Han-Dynastie wird gegründet"},
+      "text": {"sv": "Liu Bang utropas till kejsare. Handynastin börjar.", "en": "Liu Bang is proclaimed emperor. The Han dynasty begins.", "es": "Liu Bang es proclamado emperador. Comienza la dinastía Han.", "de": "Liu Bang wird zum Kaiser ausgerufen. Die Han-Dynastie beginnt."},
       "sources": [
        "wp-han-dynasty"
       ]
      },
      {
       "year": -132,
-      "label": {
-       "sv": "133 f.Kr.",
-       "en": "133 BC",
-       "es": "133 a. C."
-      },
-      "title": {
-       "sv": "Krig mot xiongnu",
-       "en": "War against the Xiongnu",
-       "es": "Guerra contra los xiongnu"
-      },
-      "text": {
-       "sv": "Kejsar Wu börjar en rad fälttåg mot xiongnu.",
-       "en": "Emperor Wu begins a series of campaigns against the Xiongnu.",
-       "es": "El emperador Wu inicia una serie de campañas contra los xiongnu."
-      },
+      "label": {"sv": "133 f.Kr.", "en": "133 BC", "es": "133 a. C.", "de": "133 v. Chr."},
+      "title": {"sv": "Krig mot xiongnu", "en": "War against the Xiongnu", "es": "Guerra contra los xiongnu", "de": "Krieg gegen die Xiongnu"},
+      "text": {"sv": "Kejsar Wu börjar en rad fälttåg mot xiongnu.", "en": "Emperor Wu begins a series of campaigns against the Xiongnu.", "es": "El emperador Wu inicia una serie de campañas contra los xiongnu.", "de": "Kaiser Wu beginnt eine Reihe von Feldzügen gegen die Xiongnu."},
       "sources": [
        "wp-han-dynasty"
       ]
      },
      {
       "year": -120,
-      "label": {
-       "sv": "121 f.Kr.",
-       "en": "121 BC",
-       "es": "121 a. C."
-      },
-      "title": {
-       "sv": "Hexikorridoren",
-       "en": "The Hexi Corridor",
-       "es": "El corredor de Hexi"
-      },
-      "text": {
-       "sv": "Han driver ut xiongnu från ett stort område från Hexikorridoren till Lop Nur. År 111 f.Kr. inrättas fyra nya gränsprefekturer där, som befolkas med soldatbosättare.",
-       "en": "The Han drive the Xiongnu out of a large area from the Hexi Corridor to Lop Nur. In 111 BC four new border prefectures are established there, settled with soldier-colonists.",
-       "es": "Los Han expulsan a los xiongnu de una gran zona que va desde el corredor de Hexi hasta Lop Nur. En el 111 a. C. se establecen allí cuatro nuevas prefecturas fronterizas, pobladas con colonos militares."
-      },
+      "label": {"sv": "121 f.Kr.", "en": "121 BC", "es": "121 a. C.", "de": "121 v. Chr."},
+      "title": {"sv": "Hexikorridoren", "en": "The Hexi Corridor", "es": "El corredor de Hexi", "de": "Der Hexi-Korridor"},
+      "text": {"sv": "Han driver ut xiongnu från ett stort område från Hexikorridoren till Lop Nur. År 111 f.Kr. inrättas fyra nya gränsprefekturer där, som befolkas med soldatbosättare.", "en": "The Han drive the Xiongnu out of a large area from the Hexi Corridor to Lop Nur. In 111 BC four new border prefectures are established there, settled with soldier-colonists.", "es": "Los Han expulsan a los xiongnu de una gran zona que va desde el corredor de Hexi hasta Lop Nur. En el 111 a. C. se establecen allí cuatro nuevas prefecturas fronterizas, pobladas con colonos militares.", "de": "Die Han vertreiben die Xiongnu aus einem großen Gebiet vom Hexi-Korridor bis Lop Nur. Im Jahr 111 v. Chr. werden dort vier neue Grenzpräfekturen eingerichtet, die mit Soldaten als Siedlern besiedelt werden."},
       "sources": [
        "wp-han-dynasty",
        "wp-han-xiongnu-wars"
       ],
-      "mapNote": {
-       "sv": "Kartan visar tillväxten först från 110 f.Kr.",
-       "en": "The map shows the growth only from 110 BC.",
-       "es": "El mapa muestra el crecimiento solo a partir del 110 a. C."
-      }
+      "mapNote": {"sv": "Kartan visar tillväxten först från 110 f.Kr.", "en": "The map shows the growth only from 110 BC.", "es": "El mapa muestra el crecimiento solo a partir del 110 a. C.", "de": "Die Karte zeigt das Wachstum erst ab 110 v. Chr."}
      },
      {
       "year": -107,
-      "label": {
-       "sv": "108 f.Kr.",
-       "en": "108 BC",
-       "es": "108 a. C."
-      },
-      "title": {
-       "sv": "Erövringar i söder och i Korea",
-       "en": "Conquests in the south and in Korea",
-       "es": "Conquistas en el sur y en Corea"
-      },
-      "text": {
-       "sv": "Han erövrar Gojoseon på Koreahalvön, efter att ha tagit Nanyue (111 f.Kr.) och Dian (109 f.Kr.) i söder.",
-       "en": "The Han conquer Gojoseon on the Korean Peninsula, after having taken Nanyue (111 BC) and Dian (109 BC) in the south.",
-       "es": "Los Han conquistan Gojoseon, en la península de Corea, tras haber tomado Nanyue (111 a. C.) y Dian (109 a. C.) en el sur."
-      },
+      "label": {"sv": "108 f.Kr.", "en": "108 BC", "es": "108 a. C.", "de": "108 v. Chr."},
+      "title": {"sv": "Erövringar i söder och i Korea", "en": "Conquests in the south and in Korea", "es": "Conquistas en el sur y en Corea", "de": "Eroberungen im Süden und in Korea"},
+      "text": {"sv": "Han erövrar Gojoseon på Koreahalvön, efter att ha tagit Nanyue (111 f.Kr.) och Dian (109 f.Kr.) i söder.", "en": "The Han conquer Gojoseon on the Korean Peninsula, after having taken Nanyue (111 BC) and Dian (109 BC) in the south.", "es": "Los Han conquistan Gojoseon, en la península de Corea, tras haber tomado Nanyue (111 a. C.) y Dian (109 a. C.) en el sur.", "de": "Die Han erobern Gojoseon auf der Koreanischen Halbinsel, nachdem sie im Süden Nanyue (111 v. Chr.) und Dian (109 v. Chr.) eingenommen haben."},
       "sources": [
        "wp-han-dynasty"
       ]
      },
      {
       "year": -59,
-      "label": {
-       "sv": "60 eller 59 f.Kr.",
-       "en": "60 or 59 BC",
-       "es": "60 o 59 a. C."
-      },
-      "title": {
-       "sv": "Västra regionerna",
-       "en": "The Western Regions",
-       "es": "Las Regiones Occidentales"
-      },
-      "text": {
-       "sv": "Efter strider med xiongnu om oasstäderna i Tarimbäckenen från cirka 115 f.Kr. inrättar Han ett protektorat över Västra regionerna. Det är första gången en kinesisk regering styr området direkt.",
-       "en": "After fighting with the Xiongnu over the oasis cities of the Tarim Basin from about 115 BC, the Han set up a protectorate over the Western Regions. It is the first time a Chinese government rules the area directly.",
-       "es": "Tras los combates con los xiongnu por las ciudades oasis de la cuenca del Tarim desde aproximadamente el 115 a. C., los Han establecen un protectorado sobre las Regiones Occidentales. Es la primera vez que un gobierno chino gobierna directamente la zona."
-      },
+      "label": {"sv": "60 eller 59 f.Kr.", "en": "60 or 59 BC", "es": "60 o 59 a. C.", "de": "60 oder 59 v. Chr."},
+      "title": {"sv": "Västra regionerna", "en": "The Western Regions", "es": "Las Regiones Occidentales", "de": "Die Westlichen Regionen"},
+      "text": {"sv": "Efter strider med xiongnu om oasstäderna i Tarimbäckenen från cirka 115 f.Kr. inrättar Han ett protektorat över Västra regionerna. Det är första gången en kinesisk regering styr området direkt.", "en": "After fighting with the Xiongnu over the oasis cities of the Tarim Basin from about 115 BC, the Han set up a protectorate over the Western Regions. It is the first time a Chinese government rules the area directly.", "es": "Tras los combates con los xiongnu por las ciudades oasis de la cuenca del Tarim desde aproximadamente el 115 a. C., los Han establecen un protectorado sobre las Regiones Occidentales. Es la primera vez que un gobierno chino gobierna directamente la zona.", "de": "Nach Kämpfen mit den Xiongnu um die Oasenstädte im Tarimbecken ab etwa 115 v. Chr. richten die Han ein Protektorat über die Westlichen Regionen ein. Zum ersten Mal regiert eine chinesische Regierung das Gebiet unmittelbar."},
       "sources": [
        "wp-han-dynasty",
        "wp-western-regions"
       ],
-      "mapNote": {
-       "sv": "Kartan visar tillväxten i perioden från 50 f.Kr.",
-       "en": "The map shows the growth in the period from 50 BC.",
-       "es": "El mapa muestra el crecimiento en el período a partir del 50 a. C."
-      }
+      "mapNote": {"sv": "Kartan visar tillväxten i perioden från 50 f.Kr.", "en": "The map shows the growth in the period from 50 BC.", "es": "El mapa muestra el crecimiento en el período a partir del 50 a. C.", "de": "Die Karte zeigt das Wachstum im Zeitraum ab 50 v. Chr."}
      },
      {
       "year": 9,
-      "label": {
-       "sv": "9–23",
-       "en": "9–23",
-       "es": "9-23"
-      },
-      "title": {
-       "sv": "Wang Mang tar makten",
-       "en": "Wang Mang takes power",
-       "es": "Wang Mang toma el poder"
-      },
-      "text": {
-       "sv": "Regenten Wang Mang tar makten och grundar Xindynastin. Han återupprättas 25 som Östra Han.",
-       "en": "The regent Wang Mang takes power and founds the Xin dynasty. The Han are restored in 25 as the Eastern Han.",
-       "es": "El regente Wang Mang toma el poder y funda la dinastía Xin. Los Han son restaurados en el 25 como Han orientales."
-      },
+      "label": {"sv": "9–23", "en": "9–23", "es": "9-23", "de": "9–23"},
+      "title": {"sv": "Wang Mang tar makten", "en": "Wang Mang takes power", "es": "Wang Mang toma el poder", "de": "Wang Mang übernimmt die Macht"},
+      "text": {"sv": "Regenten Wang Mang tar makten och grundar Xindynastin. Han återupprättas 25 som Östra Han.", "en": "The regent Wang Mang takes power and founds the Xin dynasty. The Han are restored in 25 as the Eastern Han.", "es": "El regente Wang Mang toma el poder y funda la dinastía Xin. Los Han son restaurados en el 25 como Han orientales.", "de": "Der Regent Wang Mang übernimmt die Macht und gründet die Xin-Dynastie. Die Han werden 25 als Östliche Han wiederhergestellt."},
       "sources": [
        "wp-han-dynasty"
       ],
-      "mapNote": {
-       "sv": "Kartan visar nästan ingen yta för Hanriket 6–13 och ingen alls 14–29. Östra Han syns från år 30.",
-       "en": "The map shows almost no area for the Han Empire in 6–13 and none at all in 14–29. The Eastern Han is visible from the year 30.",
-       "es": "El mapa muestra casi ninguna superficie para el Imperio Han en 6-13 y ninguna en absoluto en 14-29. Los Han orientales aparecen a partir del año 30."
-      }
+      "mapNote": {"sv": "Kartan visar nästan ingen yta för Hanriket 6–13 och ingen alls 14–29. Östra Han syns från år 30.", "en": "The map shows almost no area for the Han Empire in 6–13 and none at all in 14–29. The Eastern Han is visible from the year 30.", "es": "El mapa muestra casi ninguna superficie para el Imperio Han en 6-13 y ninguna en absoluto en 14-29. Los Han orientales aparecen a partir del año 30.", "de": "Die Karte zeigt für das Han-Reich 6–13 fast keine Fläche und 14–29 überhaupt keine. Die Östlichen Han sind ab dem Jahr 30 sichtbar."}
      },
      {
       "year": 89,
-      "label": {
-       "sv": "89–91",
-       "en": "89–91",
-       "es": "89-91"
-      },
-      "title": {
-       "sv": "Seger över norra xiongnu",
-       "en": "Victory over the Northern Xiongnu",
-       "es": "Victoria sobre los xiongnu del norte"
-      },
-      "text": {
-       "sv": "Han besegrar norra xiongnu vid Ikh Bayan år 89, och 91 flyr de till Ilidalen. Samma år inrättas ämbetet som protektor över Västra regionerna igen, med Ban Chao på posten.",
-       "en": "The Han defeat the Northern Xiongnu at Ikh Bayan in 89, and in 91 they flee to the Ili Valley. The same year the office of Protector of the Western Regions is established again, with Ban Chao in the post.",
-       "es": "Los Han derrotan a los xiongnu del norte en Ikh Bayan en el 89, y en el 91 estos huyen al valle del Ili. Ese mismo año se vuelve a establecer el cargo de protector de las Regiones Occidentales, con Ban Chao en el puesto."
-      },
+      "label": {"sv": "89–91", "en": "89–91", "es": "89-91", "de": "89–91"},
+      "title": {"sv": "Seger över norra xiongnu", "en": "Victory over the Northern Xiongnu", "es": "Victoria sobre los xiongnu del norte", "de": "Sieg über die nördlichen Xiongnu"},
+      "text": {"sv": "Han besegrar norra xiongnu vid Ikh Bayan år 89, och 91 flyr de till Ilidalen. Samma år inrättas ämbetet som protektor över Västra regionerna igen, med Ban Chao på posten.", "en": "The Han defeat the Northern Xiongnu at Ikh Bayan in 89, and in 91 they flee to the Ili Valley. The same year the office of Protector of the Western Regions is established again, with Ban Chao in the post.", "es": "Los Han derrotan a los xiongnu del norte en Ikh Bayan en el 89, y en el 91 estos huyen al valle del Ili. Ese mismo año se vuelve a establecer el cargo de protector de las Regiones Occidentales, con Ban Chao en el puesto.", "de": "Die Han besiegen die nördlichen Xiongnu 89 bei Ikh Bayan, und 91 fliehen diese ins Ili-Tal. Im selben Jahr wird das Amt des Protektors der Westlichen Regionen wieder eingerichtet und mit Ban Chao besetzt."},
       "sources": [
        "wp-han-dynasty"
       ]
      },
      {
       "year": 184,
-      "label": {
-       "sv": "184",
-       "en": "184",
-       "es": "184"
-      },
-      "title": {
-       "sv": "Gula turbanernas uppror",
-       "en": "The Yellow Turban Rebellion",
-       "es": "La rebelión de los Turbantes Amarillos"
-      },
-      "text": {
-       "sv": "Ett stort uppror slås ned inom ett år, men generalerna som kämpade mot det behåller sina arméer och bygger upp egen makt när kejsarmakten faller sönder.",
-       "en": "A large uprising is put down within a year, but the generals who fought against it keep their armies and build up power of their own as imperial authority falls apart.",
-       "es": "Una gran sublevación es sofocada en menos de un año, pero los generales que combatieron contra ella conservan sus ejércitos y construyen un poder propio a medida que el poder imperial se desintegra."
-      },
+      "label": {"sv": "184", "en": "184", "es": "184", "de": "184"},
+      "title": {"sv": "Gula turbanernas uppror", "en": "The Yellow Turban Rebellion", "es": "La rebelión de los Turbantes Amarillos", "de": "Der Aufstand der Gelben Turbane"},
+      "text": {"sv": "Ett stort uppror slås ned inom ett år, men generalerna som kämpade mot det behåller sina arméer och bygger upp egen makt när kejsarmakten faller sönder.", "en": "A large uprising is put down within a year, but the generals who fought against it keep their armies and build up power of their own as imperial authority falls apart.", "es": "Una gran sublevación es sofocada en menos de un año, pero los generales que combatieron contra ella conservan sus ejércitos y construyen un poder propio a medida que el poder imperial se desintegra.", "de": "Ein großer Aufstand wird innerhalb eines Jahres niedergeschlagen, doch die Generäle, die ihn bekämpft haben, behalten ihre Heere und bauen eigene Macht auf, während die kaiserliche Herrschaft zerfällt."},
       "sources": [
        "wp-han-dynasty",
        "wp-yellow-turban"
       ],
-      "mapNote": {
-       "sv": "Kartan visar minskningen först från 197 och kraftigare från 207.",
-       "en": "The map shows the decrease only from 197 and more sharply from 207.",
-       "es": "El mapa muestra la disminución solo a partir del 197 y más acusada desde el 207."
-      }
+      "mapNote": {"sv": "Kartan visar minskningen först från 197 och kraftigare från 207.", "en": "The map shows the decrease only from 197 and more sharply from 207.", "es": "El mapa muestra la disminución solo a partir del 197 y más acusada desde el 207.", "de": "Die Karte zeigt die Verkleinerung erst ab 197 und deutlicher ab 207."}
      },
      {
       "year": 208,
-      "label": {
-       "sv": "208",
-       "en": "208",
-       "es": "208"
-      },
-      "title": {
-       "sv": "Slaget vid Röda klipporna",
-       "en": "The Battle of Red Cliffs",
-       "es": "La batalla de los Acantilados Rojos"
-      },
-      "text": {
-       "sv": "Krigsherren Cao Cao förlorar sjöslaget vid Röda klipporna och kan inte ta landet söder om Yangtze. Kina delas i tre maktsfärer: Cao Cao i norr, Sun Quan i söder och Liu Bei i väster.",
-       "en": "The warlord Cao Cao loses the naval battle at Red Cliffs and cannot take the land south of the Yangtze. China is divided into three spheres of power: Cao Cao in the north, Sun Quan in the south and Liu Bei in the west.",
-       "es": "El señor de la guerra Cao Cao pierde la batalla naval de los Acantilados Rojos y no puede tomar las tierras al sur del Yangtsé. China se divide en tres esferas de poder: Cao Cao en el norte, Sun Quan en el sur y Liu Bei en el oeste."
-      },
+      "label": {"sv": "208", "en": "208", "es": "208", "de": "208"},
+      "title": {"sv": "Slaget vid Röda klipporna", "en": "The Battle of Red Cliffs", "es": "La batalla de los Acantilados Rojos", "de": "Die Schlacht am Roten Felsen"},
+      "text": {"sv": "Krigsherren Cao Cao förlorar sjöslaget vid Röda klipporna och kan inte ta landet söder om Yangtze. Kina delas i tre maktsfärer: Cao Cao i norr, Sun Quan i söder och Liu Bei i väster.", "en": "The warlord Cao Cao loses the naval battle at Red Cliffs and cannot take the land south of the Yangtze. China is divided into three spheres of power: Cao Cao in the north, Sun Quan in the south and Liu Bei in the west.", "es": "El señor de la guerra Cao Cao pierde la batalla naval de los Acantilados Rojos y no puede tomar las tierras al sur del Yangtsé. China se divide en tres esferas de poder: Cao Cao en el norte, Sun Quan en el sur y Liu Bei en el oeste.", "de": "Der Kriegsherr Cao Cao verliert die Seeschlacht am Roten Felsen und kann das Land südlich des Jangtse nicht erobern. China wird in drei Machtsphären aufgeteilt: Cao Cao im Norden, Sun Quan im Süden und Liu Bei im Westen."},
       "sources": [
        "wp-han-dynasty",
        "wp-red-cliffs"
@@ -2041,31 +1677,15 @@
      },
      {
       "year": 220,
-      "label": {
-       "sv": "220",
-       "en": "220",
-       "es": "220"
-      },
-      "title": {
-       "sv": "Handynastin tar slut",
-       "en": "The Han dynasty ends",
-       "es": "Termina la dinastía Han"
-      },
-      "text": {
-       "sv": "Cao Pi tar tronen från kejsar Xian, och Handynastin tar slut. De tre kungarikenas tid börjar.",
-       "en": "Cao Pi takes the throne from Emperor Xian, and the Han dynasty ends. The Three Kingdoms period begins.",
-       "es": "Cao Pi arrebata el trono al emperador Xian, y la dinastía Han termina. Comienza el período de los Tres Reinos."
-      },
+      "label": {"sv": "220", "en": "220", "es": "220", "de": "220"},
+      "title": {"sv": "Handynastin tar slut", "en": "The Han dynasty ends", "es": "Termina la dinastía Han", "de": "Die Han-Dynastie endet"},
+      "text": {"sv": "Cao Pi tar tronen från kejsar Xian, och Handynastin tar slut. De tre kungarikenas tid börjar.", "en": "Cao Pi takes the throne from Emperor Xian, and the Han dynasty ends. The Three Kingdoms period begins.", "es": "Cao Pi arrebata el trono al emperador Xian, y la dinastía Han termina. Comienza el período de los Tres Reinos.", "de": "Cao Pi nimmt Kaiser Xian den Thron, und die Han-Dynastie endet. Die Zeit der Drei Reiche beginnt."},
       "sources": [
        "wp-han-dynasty"
       ]
      }
     ],
-    "mapNote": {
-     "sv": "Källan anger 202 f.Kr.–220 e.Kr. Wikidata anger grundandet till 206 f.Kr., året då Liu Bang blev kung av Han enligt Wikipedia.",
-     "en": "The source gives 202 BC–220 AD. Wikidata gives the founding as 206 BC, the year Liu Bang became King of Han according to Wikipedia.",
-     "es": "La fuente indica 202 a. C.-220 d. C. Wikidata sitúa la fundación en el 206 a. C., el año en que Liu Bang se convirtió en rey de Han según Wikipedia."
-    },
+    "mapNote": {"sv": "Källan anger 202 f.Kr.–220 e.Kr. Wikidata anger grundandet till 206 f.Kr., året då Liu Bang blev kung av Han enligt Wikipedia.", "en": "The source gives 202 BC–220 AD. Wikidata gives the founding as 206 BC, the year Liu Bang became King of Han according to Wikipedia.", "es": "La fuente indica 202 a. C.-220 d. C. Wikidata sitúa la fundación en el 206 a. C., el año en que Liu Bang se convirtió en rey de Han según Wikipedia.", "de": "Die Quelle nennt 202 v. Chr.–220 n. Chr. Wikidata datiert die Gründung auf 206 v. Chr., das Jahr, in dem Liu Bang laut Wikipedia König von Han wurde."},
     "sources": [
      "wp-han-dynasty",
      "wikidata"
@@ -2074,11 +1694,7 @@
    },
    "capitals": [
     {
-     "name": {
-      "sv": "Chang'an",
-      "en": "Chang'an",
-      "es": "Chang'an"
-     },
+     "name": {"sv": "Chang'an", "en": "Chang'an", "es": "Chang'an", "de": "Chang'an"},
      "wikidata": "Q6501000",
      "at": [
       108.858,
@@ -2091,18 +1707,10 @@
       "wikidata"
      ],
      "review": "source-checked",
-     "note": {
-      "sv": "Källorna skiljer sig något om när Chang'an blev huvudstad: Wikipedia anger 206 f.Kr., Wikidata 202 f.Kr. Åren 9–23 styrde Xindynastin, och då hade Hanriket ingen huvudstad.",
-      "en": "The sources differ somewhat on when Chang'an became the capital: Wikipedia gives 206 BC, Wikidata 202 BC. In 9–23 the Xin dynasty ruled, and then the Han Empire had no capital.",
-      "es": "Las fuentes difieren algo sobre cuándo Chang'an se convirtió en capital: Wikipedia indica el 206 a. C. y Wikidata el 202 a. C. En 9-23 gobernó la dinastía Xin, y entonces el Imperio Han no tuvo capital."
-     }
+     "note": {"sv": "Källorna skiljer sig något om när Chang'an blev huvudstad: Wikipedia anger 206 f.Kr., Wikidata 202 f.Kr. Åren 9–23 styrde Xindynastin, och då hade Hanriket ingen huvudstad.", "en": "The sources differ somewhat on when Chang'an became the capital: Wikipedia gives 206 BC, Wikidata 202 BC. In 9–23 the Xin dynasty ruled, and then the Han Empire had no capital.", "es": "Las fuentes difieren algo sobre cuándo Chang'an se convirtió en capital: Wikipedia indica el 206 a. C. y Wikidata el 202 a. C. En 9-23 gobernó la dinastía Xin, y entonces el Imperio Han no tuvo capital.", "de": "Die Quellen unterscheiden sich etwas darin, wann Chang'an Hauptstadt wurde: Wikipedia nennt 206 v. Chr., Wikidata 202 v. Chr. In den Jahren 9–23 herrschte die Xin-Dynastie, und das Han-Reich hatte damals keine Hauptstadt."}
     },
     {
-     "name": {
-      "sv": "Luoyang",
-      "en": "Luoyang",
-      "es": "Luoyang"
-     },
+     "name": {"sv": "Luoyang", "en": "Luoyang", "es": "Luoyang", "de": "Luoyang"},
      "wikidata": "Q187136",
      "at": [
       112.424,
@@ -2115,18 +1723,10 @@
       "wikidata"
      ],
      "review": "source-checked",
-     "note": {
-      "sv": "Källorna skiljer sig något: Wikipedia anger 23 som början, Wikidata 25.",
-      "en": "The sources differ somewhat: Wikipedia gives 23 as the beginning, Wikidata 25.",
-      "es": "Las fuentes difieren algo: Wikipedia indica el 23 como comienzo y Wikidata el 25."
-     }
+     "note": {"sv": "Källorna skiljer sig något: Wikipedia anger 23 som början, Wikidata 25.", "en": "The sources differ somewhat: Wikipedia gives 23 as the beginning, Wikidata 25.", "es": "Las fuentes difieren algo: Wikipedia indica el 23 como comienzo y Wikidata el 25.", "de": "Die Quellen unterscheiden sich etwas: Wikipedia nennt 23 als Beginn, Wikidata 25."}
     },
     {
-     "name": {
-      "sv": "Chang'an",
-      "en": "Chang'an",
-      "es": "Chang'an"
-     },
+     "name": {"sv": "Chang'an", "en": "Chang'an", "es": "Chang'an", "de": "Chang'an"},
      "wikidata": "Q6501000",
      "at": [
       108.858,
@@ -2141,11 +1741,7 @@
      "review": "two-sources"
     },
     {
-     "name": {
-      "sv": "Luoyang",
-      "en": "Luoyang",
-      "es": "Luoyang"
-     },
+     "name": {"sv": "Luoyang", "en": "Luoyang", "es": "Luoyang", "de": "Luoyang"},
      "wikidata": "Q187136",
      "at": [
       112.424,
@@ -2160,11 +1756,7 @@
      "review": "two-sources"
     },
     {
-     "name": {
-      "sv": "Xuchang",
-      "en": "Xuchang",
-      "es": "Xuchang"
-     },
+     "name": {"sv": "Xuchang", "en": "Xuchang", "es": "Xuchang", "de": "Xuchang"},
      "wikidata": "Q404529",
      "at": [
       113.82,
