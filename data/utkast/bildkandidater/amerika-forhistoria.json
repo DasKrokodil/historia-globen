@@ -3,12 +3,12 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 21,
-    "kandidater": 25,
-    "troliga": 25,
+    "handelser": 46,
+    "kandidater": 42,
+    "troliga": 42,
     "flaggade": 0,
     "avvisade": 0,
-    "smala": 3,
+    "smala": 8,
     "ej_hamtade": 0
   },
   "handelser": [
@@ -305,6 +305,216 @@
       ]
     },
     {
+      "id": "champlainhavet",
+      "titel": "Champlainhavet",
+      "plats": "S:t Lawrence- och Ottawadalarna, Kanada och nordöstra USA",
+      "start": -11049,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q1061490",
+      "kandidater": [
+        {
+          "fil": "File:Champlain Sea 1.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Champlain_Sea_1.png",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Orbitale",
+          "datum": "2012-01-11",
+          "datum_original": "2012-01-11",
+          "datum_fil": "2024-02-21 05:07:00",
+          "kredit": "https://commons.wikimedia.org/wiki/File:Champlain_Sea.png",
+          "beskrivning": "Champlain Sea",
+          "bredd": 852,
+          "hojd": 735,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Champlain_Sea_1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Champlain Sea",
+            "Maps of Canada",
+            "Maps of the history of coastlines in America"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Plate 15 Glacial Lakes Algonquin and Iroquois, Lake Erie, and Champlain Sea.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Plate_15_Glacial_Lakes_Algonquin_and_Iroquois,_Lake_Erie,_and_Champlain_Sea.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "H P. Cushing, Frank Leverett and Frank R. Van Horn",
+          "datum": "1931-12-30",
+          "datum_original": "1931-12-30",
+          "datum_fil": "2020-05-05 19:30:37",
+          "kredit": "Geology and Mineral Resources of the Cleveland District, Ohio, Bulletin 818; H P. Cushing, Frank Leverett and Frank R. Van Horn; Geological Survey George Otis Smith, Director; United States Government Printing Office; Washington: 1931",
+          "beskrivning": "Plate 15 Glacial Lakes Algonquin and Iroquois, Lake Erie, and Champlain Sea",
+          "bredd": 1467,
+          "hojd": 1160,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Plate_15_Glacial_Lakes_Algonquin_and_Iroquois%2C_Lake_Erie%2C_and_Champlain_Sea.jpg/960px-Plate_15_Glacial_Lakes_Algonquin_and_Iroquois%2C_Lake_Erie%2C_and_Champlain_Sea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Champlain Sea",
+            "Geology and Mineral Resources of the Cleveland District, Ohio",
+            "Lake Algonquin",
+            "Lake Erie",
+            "Lake Iroquois",
+            "Maps of the history of coastlines in America"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:USS Lake Champlain (CVS-39) at sea in 1960.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:USS_Lake_Champlain_(CVS-39)_at_sea_in_1960.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "USN",
+          "datum": "1960-07-01",
+          "datum_original": "1960-07-01",
+          "datum_fil": "2016-11-26 11:52:15",
+          "kredit": "Official US Navy photo NH 97437 ; U.S. Navy National Museum of Naval Aviation photo No. 1996.488.100.019",
+          "beskrivning": "The U.S. Navy aircraft carrier USS Lake Champlain (CVS-39) at sea in July 1960 with various aircraft of Carrier Anti-Submarine Air Group 54 (CVSG-54) on deck. Visible are four Douglas AD-5W Skyraider AEW-aircraft of VAW-12 Det. 34 \"Bats\", several Sikorsky HSS Seabat helicopters of HS-5 \"Nightdippers\" and numerous Grumman S2F Tracker anti-submarine aircraft of VS-22 \"Checkmates\" and VS-32 \"Norsemen\".",
+          "bredd": 5664,
+          "hojd": 4248,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/USS_Lake_Champlain_%28CVS-39%29_at_sea_in_1960.jpg/960px-USS_Lake_Champlain_%28CVS-39%29_at_sea_in_1960.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "USS Lake Champlain (CV-39)"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:AIDAvita at Pier 24 Le Champlain at Pier 25 Voyager of the Seas at Pier 27 in Port of Tallinn 5 May 2022.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:AIDAvita_at_Pier_24_Le_Champlain_at_Pier_25_Voyager_of_the_Seas_at_Pier_27_in_Port_of_Tallinn_5_May_2022.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Pjotr Mahhonin",
+          "datum": "2022-05-05 09:49:27",
+          "datum_original": "2022-05-05 09:49:27",
+          "datum_fil": "2026-04-19 08:30:55",
+          "kredit": "Own work",
+          "beskrivning": "AIDAvita at pier 24, Le Champlain at pier 25 and Voyager of the Seas at pier 27 in Port of Tallinn 5 May 2022",
+          "bredd": 2592,
+          "hojd": 1944,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/AIDAvita_at_Pier_24_Le_Champlain_at_Pier_25_Voyager_of_the_Seas_at_Pier_27_in_Port_of_Tallinn_5_May_2022.jpg/960px-AIDAvita_at_Pier_24_Le_Champlain_at_Pier_25_Voyager_of_the_Seas_at_Pier_27_in_Port_of_Tallinn_5_May_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "AIDAvita (ship, 2002) in Tallinn",
+            "Le Champlain (ship, 2018) in Tallinn",
+            "Voyager of the Seas (ship, 1999) in Tallinn"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:AIDAvita at Pier 24 Le Champlain at Pier 25 and Voyager of the Seas at Pier 27 Port of Tallinn 5 May 2022.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:AIDAvita_at_Pier_24_Le_Champlain_at_Pier_25_and_Voyager_of_the_Seas_at_Pier_27_Port_of_Tallinn_5_May_2022.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Pjotr Mahhonin",
+          "datum": "2022-05-05 09:49:40",
+          "datum_original": "2022-05-05 09:49:40",
+          "datum_fil": "2026-04-19 08:30:55",
+          "kredit": "Own work",
+          "beskrivning": "AIDAvita at pier 24, Le Champlain at pier 25 and Voyager of the Seas at pier 27 in Port of Tallinn 5 May 2022",
+          "bredd": 2592,
+          "hojd": 1944,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/AIDAvita_at_Pier_24_Le_Champlain_at_Pier_25_and_Voyager_of_the_Seas_at_Pier_27_Port_of_Tallinn_5_May_2022.jpg/960px-AIDAvita_at_Pier_24_Le_Champlain_at_Pier_25_and_Voyager_of_the_Seas_at_Pier_27_Port_of_Tallinn_5_May_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "AIDAvita (ship, 2002) in Tallinn",
+            "Le Champlain (ship, 2018) in Tallinn",
+            "Voyager of the Seas (ship, 1999) in Tallinn"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Champlain Sea",
+      "anmarkningar": [
+        "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+      ]
+    },
+    {
+      "id": "bergkristall-vid-valiente",
+      "titel": "Bergkristall hämtas vid Valiente i Chile",
+      "plats": "Valiente, cirka 6 km norr om Tilama i norra centrala Chile, 714 m ö.h.; punkten är koordinaterna i studien",
+      "start": -10680,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Quartz crystal is collected at Valiente in Chile Valiente"
+    },
+    {
+      "id": "grottan-pedra-pintada",
+      "titel": "Målningarna i Caverna da Pedra Pintada",
+      "plats": "Caverna da Pedra Pintada nära Monte Alegre, Pará, Brasilien; markören står i delstatsparken Monte Alegre",
+      "start": -9250,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The paintings of Caverna da Pedra Pintada"
+    },
+    {
+      "id": "okenkulturen-i-danger-cave",
+      "titel": "Ökenkulturen i Danger Cave",
+      "plats": "Danger Cave, Bonnevillebäckenet, Utah, USA",
+      "start": -8999,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q5215997",
+      "kandidater": [
+        {
+          "fil": "File:Danger Cave UT - NHL.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Danger_Cave_UT_-_NHL.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "F. Weiss, National Park Service",
+          "datum": "1976-07",
+          "datum_original": "1976-07",
+          "datum_fil": "2007-10-03 03:37:52",
+          "kredit": "NPS Focus, National Register of Historic Places",
+          "beskrivning": "View of the opening of Danger Cave , a U.S. National Historic Landmark near Wendover , Utah , United States , featuring artifacts covering a span of approximately 10,000 years. Image was included as part of the cave's nomination to the National Register of Historic Places .",
+          "bredd": 2016,
+          "hojd": 1440,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Danger_Cave_UT_-_NHL.jpg/960px-Danger_Cave_UT_-_NHL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Caves of Utah",
+            "July 1976 in Utah",
+            "Landforms of Tooele County, Utah",
+            "National Historic Landmarks in Utah",
+            "National Register of Historic Places in Tooele County, Utah",
+            "State monuments in Utah"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
       "id": "pumpan-tams-i-guila-naquitz",
       "titel": "Pumpan tämjs i Guilá Naquitz",
       "plats": "Guilá Naquitz-grottan nordväst om Mitla, Oaxaca, Mexiko",
@@ -351,6 +561,121 @@
             "Museu de Arqueologia e Etnologia da Universidade de São Paulo"
           ],
           "smal": false
+        }
+      ]
+    },
+    {
+      "id": "nevado-de-tolucas-utbrott",
+      "titel": "Nevado de Toluca får ett stort utbrott",
+      "plats": "Nevado de Toluca, Mexiko",
+      "start": -8549,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Major eruption of Nevado de Toluca Nevado de Toluca"
+    },
+    {
+      "id": "fiberarbeten-i-guitarrerogrottan",
+      "titel": "Snören och behållare i Guitarrerogrottan",
+      "plats": "Guitarrerogrottan, Callejón de Huaylas, Peru",
+      "start": -8499,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q1554172",
+      "kandidater": [
+        {
+          "fil": "File:Cueva del Guitarrero.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Cueva_del_Guitarrero.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Ondando",
+          "datum": "2012-12-02 12:53:54",
+          "datum_original": "2012-12-02 12:53:54",
+          "datum_fil": "2012-12-02 23:00:56",
+          "kredit": "Own work",
+          "beskrivning": "Cueva del guitarrero vista desde Yungay.",
+          "bredd": 960,
+          "hojd": 663,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/1/19/Cueva_del_Guitarrero.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Cueva de Guitarrero"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
+      "id": "shuka-kaa-i-on-your-knees-cave",
+      "titel": "Shuká Káa i On Your Knees Cave",
+      "plats": "On Your Knees Cave på norra Prince of Wales Island, sydöstra Alaska, USA",
+      "start": -8350,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Shuká Káa in On Your Knees Cave"
+    },
+    {
+      "id": "bisonjakten-vid-olsen-chubbuck",
+      "titel": "Bisonjakten vid Olsen–Chubbuck",
+      "plats": "Sydost om Kit Carson, Colorado, USA",
+      "start": -7999,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q16931233",
+      "kandidater": [],
+      "soktext": "The bison hunt at Olsen–Chubbuck",
+      "anmarkningar": [
+        "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+      ]
+    },
+    {
+      "id": "las-vegas-kulturen",
+      "titel": "Las Vegas-kulturen i Ecuador",
+      "plats": "Santa Elenahalvön, Ecuador",
+      "start": -7999,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q2476344",
+      "kandidater": [
+        {
+          "fil": "File:AMANTES DE SUMPA (cropped).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:AMANTES_DE_SUMPA_(cropped).jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Marcos Rivadeneira Silva",
+          "datum": "2021-01-30",
+          "datum_original": "2021-01-30",
+          "datum_fil": "2022-03-04 17:37:47",
+          "kredit": "Own work",
+          "beskrivning": "Amantes de Sumpa, fotografía tomada de Museo de los Amantes de Sumpa in situ.",
+          "bredd": 536,
+          "hojd": 402,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/3/30/AMANTES_DE_SUMPA_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Museo Amantes de Sumpa",
+            "Pre-Columbian human remains"
+          ],
+          "smal": true
         }
       ]
     },
@@ -459,6 +784,19 @@
       "soktext": "Obsidian from Oregon beneath Lake Huron"
     },
     {
+      "id": "chagas-hos-achamannen",
+      "titel": "Chagas sjukdom hos Achamannen",
+      "plats": "Achadalen vid Arica, norra Chile",
+      "start": -7019,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Chagas disease in the Acha Man"
+    },
+    {
       "id": "majsen-tams-i-balsasdalen",
       "titel": "Majsen tämjs i Mexiko",
       "plats": "Xihuatoxtla nära Iguala, Balsasdalen, Mexiko",
@@ -470,6 +808,44 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Maize is domesticated in Mexico Xihuatoxtla near Iguala"
+    },
+    {
+      "id": "mannen-fran-kennewick",
+      "titel": "Mannen från Kennewick",
+      "plats": "Columbia Park vid Columbiafloden, Kennewick, Washington, USA",
+      "start": -6739,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Man seated on caboose of the North Bank Railroad train at the Kennewick train station, September 1908 (WASTATE 1468).jpeg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Man_seated_on_caboose_of_the_North_Bank_Railroad_train_at_the_Kennewick_train_station,_September_1908_(WASTATE_1468).jpeg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "September 1908 date QS:P571,+1908-09-00T00:00:00Z/10",
+          "datum_original": "September 1908 date QS:P571,+1908-09-00T00:00:00Z/10",
+          "datum_fil": "2019-03-02 05:47:10",
+          "kredit": "Washington State Localities Photographs",
+          "beskrivning": "From an album entitled: Seattle Chamber of Commerce Business Men's Excursion to the Inland Empire, September 22-27, 1908 Printed on album page: North Bank R.R. Scene. Hotel at Kennewick with Excursionists. Train at Depot at Kennewick PH Coll 20.4a Subjects (LCTGM): Railroad cabooses--Washington (State)--Kennewick; Railroad stations--Washington (State)--Kennewick; Signs (Notices)--Washington (State)--Kennewick",
+          "bredd": 298,
+          "hojd": 600,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Man_seated_on_caboose_of_the_North_Bank_Railroad_train_at_the_Kennewick_train_station%2C_September_1908_%28WASTATE_1468%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "People of Kennewick, Washington",
+            "Trains in Washington (state)"
+          ],
+          "smal": true
+        }
+      ],
+      "soktext": "The man from Kennewick"
     },
     {
       "id": "kopparkulturen-vid-stora-sjoarna",
@@ -514,6 +890,19 @@
       "soktext": "The Old Copper Complex by the Great Lakes"
     },
     {
+      "id": "boplatsen-pa-anangula",
+      "titel": "Boplatsen på Anangula i Aleuterna",
+      "plats": "Anangula utanför Umnak, Aleuterna, Alaska",
+      "start": -6399,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The settlement on Anangula in the Aleutians"
+    },
+    {
       "id": "agassizsjon-toms",
       "titel": "Agassizsjön töms och klimatet kyls",
       "plats": "Agassizsjön i dagens Manitoba, Ontario, Minnesota och North Dakota, Nordamerika",
@@ -541,6 +930,160 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "The Windover burials and the care of a sick boy Windover near Titusville"
+    },
+    {
+      "id": "hudsonvulkanens-stora-utbrott",
+      "titel": "Hudsonvulkanens stora utbrott",
+      "plats": "Hudsonvulkanen, södra Chile",
+      "start": -5799,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The great eruption of Hudson Volcano Hudson Volcano"
+    },
+    {
+      "id": "laxfisket-vid-namu",
+      "titel": "Laxfisket vid Namu",
+      "plats": "Namu vid Inside Passage, British Columbias kust, Kanada",
+      "start": -5799,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Salmon fishing at Namu"
+    },
+    {
+      "id": "gravhogen-vid-lanse-amour",
+      "titel": "Gravhögen vid L’Anse Amour",
+      "plats": "L’Anse Amour, Labrador, Kanada",
+      "start": -5749,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q1880587",
+      "kandidater": [
+        {
+          "fil": "File:20050608-143617 Labrador-AnseAmour TombeauIndien.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:20050608-143617_Labrador-AnseAmour_TombeauIndien.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Emdx",
+          "datum": "2005-06-08",
+          "datum_original": "2005-06-08",
+          "datum_fil": "2010-01-18 21:25:44",
+          "kredit": "Own work",
+          "beskrivning": "The L’Anse-Amour, Labrador, plaque marking the 7,500 years-old burial mound site.",
+          "bredd": 1089,
+          "hojd": 1226,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/20050608-143617_Labrador-AnseAmour_TombeauIndien.jpg/960px-20050608-143617_Labrador-AnseAmour_TombeauIndien.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Bordeaux plaques in Canada",
+            "Historic Sites and Monuments Board of Canada plaques in Newfoundland and Labrador",
+            "L'Anse Amour National Historic Site"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:LAnseAmourNHSC.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:LAnseAmourNHSC.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Magicpiano",
+          "datum": "2013-07-11 10:17:18",
+          "datum_original": "2013-07-11 10:17:18",
+          "datum_fil": "2018-05-21 23:16:03",
+          "kredit": "Own work",
+          "beskrivning": "L'Anse Amour National Historic Site of Canada , Labrador.",
+          "bredd": 1024,
+          "hojd": 680,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/LAnseAmourNHSC.jpg/960px-LAnseAmourNHSC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "L'Anse Amour National Historic Site"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:L'Anse Amour gravemound finds.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:L%27Anse_Amour_gravemound_finds.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Ycleymans",
+          "datum": "2023-06-11",
+          "datum_original": "2023-06-11",
+          "datum_fil": "2023-07-15 09:11:39",
+          "kredit": "Own work",
+          "beskrivning": "Objects found in the Maritime Archaic gravemound at L'Anse Amour, Labrador on display in The Rooms Provincial Museum, St. John's.",
+          "bredd": 750,
+          "hojd": 445,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/8/86/L%27Anse_Amour_gravemound_finds.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "L'Anse Amour National Historic Site",
+            "The Rooms"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Tumulus Anse Amour Labrador.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Tumulus_Anse_Amour_Labrador.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Pierre Gingras",
+          "datum": "2012-07-09 14:23:43",
+          "datum_original": "2012-07-09 14:23:43",
+          "datum_fil": "2020-10-20 14:25:44",
+          "kredit": "Own work",
+          "beskrivning": null,
+          "bredd": 5184,
+          "hojd": 3456,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Tumulus_Anse_Amour_Labrador.jpg/960px-Tumulus_Anse_Amour_Labrador.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "L'Anse Amour National Historic Site"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The burial mound at L’Anse Amour L’Anse Amour",
+      "anmarkningar": [
+        "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+      ]
+    },
+    {
+      "id": "halsan-i-paloma",
+      "titel": "Bättre hälsa i byn Paloma",
+      "plats": "Paloma nära Chilca, söder om Lima, Peru",
+      "start": -5699,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q113298313",
+      "kandidater": [],
+      "soktext": "Better health in the village of Paloma Paloma near Chilca",
+      "anmarkningar": [
+        "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+      ]
     },
     {
       "id": "mount-mazama-crater-lake",
@@ -682,6 +1225,48 @@
       "soktext": "Mount Mazama erupts and Crater Lake forms"
     },
     {
+      "id": "odlade-vaxter-i-coxcatlangrottan",
+      "titel": "Odlade växter i Coxcatlángrottan",
+      "plats": "Coxcatlángrottan i Tehuacándalen, Puebla, Mexiko",
+      "start": -5699,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Cultivated plants in Coxcatlan Cave"
+    },
+    {
+      "id": "gravarna-vid-indian-knoll",
+      "titel": "Gravarna i snäckhögen vid Indian Knoll",
+      "plats": "Indian Knoll vid Green River, Ohio County, Kentucky, USA",
+      "start": -5499,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The graves in the shell mound at Indian Knoll"
+    },
+    {
+      "id": "fiskare-vid-banwari-trace",
+      "titel": "Fiskare och jägare vid Banwari Trace",
+      "plats": "Banwari Trace, sydvästra Trinidad",
+      "start": -5249,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q945199",
+      "kandidater": [],
+      "soktext": "Fishers and hunters at Banwari Trace Banwari Trace",
+      "anmarkningar": [
+        "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+      ]
+    },
+    {
       "id": "chinchorromumier",
       "titel": "Chinchorromumierna",
       "plats": "Arica och Camaronesdalen, norra Chile",
@@ -819,6 +1404,106 @@
       ]
     },
     {
+      "id": "keramiken-i-san-jacinto",
+      "titel": "Keramiken i San Jacinto",
+      "plats": "San Jacinto i departementet Bolívar, norra Colombia",
+      "start": -4999,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Handicrafts San Jacinto.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Handicrafts_San_Jacinto.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "User: (WT-shared) J Martinez R at wts wikivoyage",
+          "datum": "11 August 2009 (original upload date)",
+          "datum_original": "11 August 2009 (original upload date)",
+          "datum_fil": "2013-01-03 19:41:45",
+          "kredit": "own work by the original uploader",
+          "beskrivning": "Handicrafts, Plaza de San Jacinto, in San Angel, Mexico City, 2009.",
+          "bredd": 640,
+          "hojd": 480,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Handicrafts_San_Jacinto.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Pottery in Mexico",
+            "San Ángel"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:General guide to the exhibition halls of the American Museum of Natural History (1945) (14800389013).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:General_guide_to_the_exhibition_halls_of_the_American_Museum_of_Natural_History_(1945)_(14800389013).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1945",
+          "datum_original": "1945",
+          "datum_fil": "2015-09-24 23:21:52",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14800389013/ Source book page: https://archive.org/stream/generalguide45amer/generalguide45amer#page/n150/mode/1up",
+          "beskrivning": "Identifier : generalguide45amer ( find matches ) Title : General guide to the exhibition halls of the American Museum of Natural History Year : 1911 ( 1910s ) [ This date is incorrect ] Authors : American Museum of Natural History Sherwood, George Herbert, 1876-1937 Lucas, Frederic A. (Frederic Augustus), 1852-1929 Miner, Roy Waldo, 1875-1955 Subjects : American Museum of Natural History Natural history museums Publisher : New York, N.Y. : American Museum of Natural History Contributing Library : American Museum of Natural History Library Digitizing Sponsor : IMLS / LSTA / METRO View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: FICURE OF \\ SI \\ III) \\VO\\1 W: a splendid example of clay modeling from western Mexi-co, illustrating the remarkable ability of these ancient sculptors in depicting torn, and expression LAUGHING CLAY HEAD.An example showing conscioushumor. Clav heads of this typeare said to be parts of completefigures. Thev come from cen-tral Vera Cruz. Nearly all thefigures are laughing or smilingin a verv contagious manner ■ 4 Text Appearing After Image: MAYA VASEWITH FIGUREPAINTING. FromSan Jacinto, Salva-dor. Not only doesit illustrate greatskill in depictingattitudes, but seemsto indicate a re-markable sense ofhumor in the artists 49 J INDIANS OF SOUTH AMERICA (Index Flan, p. /-, Second Floor, Hall X) This hall contains Indian exhibits from allrhc South American countries except Para-guay and Uraguay. The largest portion ofthese illustrate the prehistory of the peoplesof Peru and Bolivia and are arranged in thefront of the hall. Unlike the ancient peoples of Mexico andCentral America, the Peruvians had no writ-ten language. They were tillers of the soiland raised potatoes, oca, quinua, beans, coca,and cotton. They domesticated the llama,which was used as a beast of burden. Theyexcelled in the manufacture and decorationof pottery vessels, in metal work, and in tex-tile fabrics. Their gold and silver objects, such asbeads, cups, pins, plates, and car ornaments,show a high degree of skill in the beating,soldering, and casting of metal Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 1874,
+          "hojd": 2497,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/General_guide_to_the_exhibition_halls_of_the_American_Museum_of_Natural_History_%281945%29_%2814800389013%29.jpg/960px-General_guide_to_the_exhibition_halls_of_the_American_Museum_of_Natural_History_%281945%29_%2814800389013%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "General guide to the exhibition halls of the American Museum of Natural History (1945)"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:General guide to the exhibition halls of the American Museum of Natural History (1939) (14595123949).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:General_guide_to_the_exhibition_halls_of_the_American_Museum_of_Natural_History_(1939)_(14595123949).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1939",
+          "datum_original": "1939",
+          "datum_fil": "2015-09-24 22:56:25",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14595123949/ Source book page: https://archive.org/stream/generalguide39amer/generalguide39amer#page/n139/mode/1up",
+          "beskrivning": "Identifier : generalguide39amer ( find matches ) Title : General guide to the exhibition halls of the American Museum of Natural History Year : 1911 ( 1910s ) [ This date is incorrect ] Authors : American Museum of Natural History Sherwood, George Herbert, 1876-1937 Lucas, Frederic A. (Frederic Augustus), 1852-1929 Miner, Roy Waldo, 1875-1955 Subjects : American Museum of Natural History Natural history museums Publisher : New York, N.Y. : American Museum of Natural History Contributing Library : American Museum of Natural History Library Digitizing Sponsor : IMLS / LSTA / METRO View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: FIGURE OF A SEATED AZTEC WOMAN. A splendid example of clay modeling from westernMexico illustrating the remarkable ability of the sculptors of these ancient peoples in depicting form and expression LAUGHING CLAY HEAD. An example showing con-scious humor. Clay heads ofthis type arc said to be partsof complete figures. Theycome from central Vera Cruz.Nearly all the figures arelaughing or smiling in a ver\\contagious manner Text Appearing After Image: \\ MAYA VASEWITH FIGUREPAINTING. FromSan Jacinto, Salva-dor. Not only doesit illustrate greatskill in depictingattitudes, but seemsto indicate a re-markable sense ofminor in theartists Indians of South America (Index Plan, p. 17, Floor II, Hall 8) This hall contains exhibits from theIndians of South America. With the ex-ception of Paraguay and Uruguay all ofthe South American countries are repre-sented in the collections. The largest por-tion of these illustrate the prehistory ofthe peoples of Peru and Bolivia and arearranged in the front of the hall. Unlike the ancient peoples of Mexicoand Central America, the Peruvians hadno written language. They were tillers ofthe soil and raised maize, potatoes, oca,quinua, beans, coca, and cotton. Theydomesticated the llama, which was usedas beast of burden. They excelled in themanufacture and decoration of pottery vessels, in metal work, and in textilefabrics. In the cases directly in front of the en-trance, the gold and silver objects, suchas b Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 1800,
+          "hojd": 2593,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/General_guide_to_the_exhibition_halls_of_the_American_Museum_of_Natural_History_%281939%29_%2814595123949%29.jpg/960px-General_guide_to_the_exhibition_halls_of_the_American_Museum_of_Natural_History_%281939%29_%2814595123949%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "General guide to the exhibition halls of the American Museum of Natural History (1939)"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The pottery of San Jacinto"
+    },
+    {
+      "id": "snackhogarna-pa-horrs-island",
+      "titel": "Snäckhögarna på Horr’s Island",
+      "plats": "Horr’s Island vid Marco Island, Florida, USA",
+      "start": -4779,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q3140711",
+      "kandidater": [],
+      "soktext": "The shell mounds of Horr’s Island",
+      "anmarkningar": [
+        "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+      ]
+    },
+    {
       "id": "indigo-i-huaca-prieta",
       "titel": "Indigoblå bomull i Huaca Prieta",
       "plats": "Huaca Prieta i Chicamadalen, La Libertad, Peru",
@@ -830,6 +1515,19 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Indigo-blue cotton at Huaca Prieta"
+    },
+    {
+      "id": "sista-mammutarna-pa-saint-paul",
+      "titel": "De sista mammutarna på Saint Paul Island",
+      "plats": "Saint Paul Island bland Pribiloföarna i Berings hav, Alaska, USA",
+      "start": -3649,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "two-sources",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The last mammoths on Saint Paul Island"
     },
     {
       "id": "sechin-bajo",
@@ -865,6 +1563,60 @@
           ],
           "smal": false
         }
+      ]
+    },
+    {
+      "id": "valdiviakulturen",
+      "titel": "Valdiviakulturen i Ecuador",
+      "plats": "Real Alto i Chanduydalen, Ecuador",
+      "start": -3599,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q1755426",
+      "kandidater": [
+        {
+          "fil": "File:Figurilla de Valdivia.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Figurilla_de_Valdivia.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Ministerio de Cultura y Patrimonio del Ecuador",
+          "datum": "2014-07-15 19:16:48",
+          "datum_original": "2014-07-15 19:16:48",
+          "datum_fil": "2014-07-16 00:25:07",
+          "kredit": "www.culturaypatrimonio.gob.ec",
+          "beskrivning": "Figurilla femenina de Valdivia (3.900 a.cC)",
+          "bredd": 362,
+          "hojd": 720,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/0/02/Figurilla_de_Valdivia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Sculptures in the Museo Nacional del Ecuador",
+            "Sculptures of females",
+            "Valdivian figurines"
+          ],
+          "smal": true
+        }
+      ]
+    },
+    {
+      "id": "huaricanga",
+      "titel": "Huaricanga, den äldsta staden i Norte Chico",
+      "plats": "Huaricanga i Fortalezadalen, Perus norra centralkust",
+      "start": -3499,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q5926178",
+      "kandidater": [],
+      "soktext": "Huaricanga, the oldest city of Norte Chico",
+      "anmarkningar": [
+        "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
       ]
     },
     {
@@ -930,6 +1682,19 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "bevattningskanalerna-i-nanchoc",
+      "titel": "Bevattningskanaler i Nanchocdalen",
+      "plats": "Nanchocdalen vid Zañafloden, norra Peru",
+      "start": -3399,
+      "varldsdel": "Amerika",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Irrigation canals in the Nanchoc Valley"
     }
   ]
 }

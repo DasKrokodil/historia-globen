@@ -3,7 +3,7 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 56,
+    "handelser": 57,
     "kandidater": 69,
     "troliga": 64,
     "flaggade": 5,
@@ -2256,6 +2256,19 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "The El Molle culture in northern Chile"
+    },
+    {
+      "id": "mayafolkets-saltverk-i-punta-ycacos",
+      "titel": "Mayafolkets saltverk i Payne’s Creek",
+      "plats": "Payne’s Creek nationalpark, Belize (ungefärlig punkt)",
+      "start": 300,
+      "varldsdel": "Amerika",
+      "period": "antiken",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Maya saltworks of Payne’s Creek"
     },
     {
       "id": "nya-grodor-hos-hohokam",

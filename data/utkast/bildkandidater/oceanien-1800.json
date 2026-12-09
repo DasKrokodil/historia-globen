@@ -3,12 +3,12 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 19,
-    "kandidater": 31,
-    "troliga": 27,
+    "handelser": 28,
+    "kandidater": 49,
+    "troliga": 45,
     "flaggade": 4,
     "avvisade": 0,
-    "smala": 5,
+    "smala": 7,
     "ej_hamtade": 0
   },
   "handelser": [
@@ -725,6 +725,66 @@
       ]
     },
     {
+      "id": "sydneyobservatoriet-1858",
+      "titel": "Sydneyobservatoriet tas i bruk",
+      "plats": "Observatory Hill, Sydney, Australien",
+      "start": 1858,
+      "varldsdel": "Oceanien",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q7660067",
+      "kandidater": [
+        {
+          "fil": "File:SydneyObservatory1 gobeirne.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:SydneyObservatory1_gobeirne.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY 2.5",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.5",
+          "upphovsperson": "Photograph by Greg O'Beirne",
+          "datum": "2006-01-29 11:47",
+          "datum_original": "2006-01-29 11:47",
+          "datum_fil": "2006-02-02 22:41:03",
+          "kredit": "Own work",
+          "beskrivning": "Sydney Observatory, Sydney, Australia.",
+          "bredd": 3072,
+          "hojd": 2304,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/SydneyObservatory1_gobeirne.jpg/960px-SydneyObservatory1_gobeirne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "January 2006 in Sydney",
+            "Sydney Observatory"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Sydney Observatory at night.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sydney_Observatory_at_night.JPG",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Hohohob",
+          "datum": "2008-01-16",
+          "datum_original": "2008-01-16",
+          "datum_fil": "2008-01-20 06:34:32",
+          "kredit": "Own work",
+          "beskrivning": "Sydney Observatory at Night.",
+          "bredd": 2816,
+          "hojd": 2112,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Sydney_Observatory_at_night.JPG/960px-Sydney_Observatory_at_night.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Sydney Observatory"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
       "id": "krigsutbrottet-i-waitara",
       "titel": "Kriget i Taranaki bryter ut vid Waitara",
       "plats": "Waitara, Taranaki, Nya Zeeland",
@@ -738,6 +798,45 @@
       "soktext": "The Taranaki War Breaks Out at Waitara Waitara",
       "anmarkningar": [
         "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+      ]
+    },
+    {
+      "id": "tebbutts-komet-1861",
+      "titel": "John Tebbutt upptäcker den stora kometen 1861",
+      "plats": "Windsor, New South Wales, Australien",
+      "start": 1861,
+      "varldsdel": "Oceanien",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q1022589",
+      "kandidater": [
+        {
+          "fil": "File:Great Comet 1861 (128495343).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Great_Comet_1861_(128495343).jpg",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Edmund Weiss",
+          "datum": "1888",
+          "datum_original": "1888",
+          "datum_fil": "2026-07-19 21:40:03",
+          "kredit": "National Library of Poland",
+          "beskrivning": "Great Comet of 1861, also known as C/1861 J1 or comet Tebbutt; drawing by E. Weiss",
+          "bredd": 2807,
+          "hojd": 1937,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Great_Comet_1861_%28128495343%29.jpg/960px-Great_Comet_1861_%28128495343%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Bilder-Atlas der Sternenwelt. Eine Astronomie für jedermann (1888)",
+            "Comets in art",
+            "Edmund Weiss",
+            "Great Comet of 1861"
+          ],
+          "smal": false
+        }
       ]
     },
     {
@@ -802,6 +901,310 @@
         }
       ],
       "soktext": "New Zealand Settlements Act: Māori land is confiscated Waikato"
+    },
+    {
+      "id": "leprakolonin-pa-molokai-1866",
+      "titel": "Leprakolonin på Molokai",
+      "plats": "Kalawao, Molokai, Hawaii",
+      "start": 1866,
+      "varldsdel": "Oceanien",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Kalaupapa villagers (pre-leprosy settlement).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Kalaupapa_villagers_(pre-leprosy_settlement).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Eduard Arning",
+          "datum": "circa 1884 date QS:P,+1884-00-00T00:00:00Z/9,P1480,Q5727902 http://www.aifoeng.it/archives/leprosy/2009_FatherDamien_Anwei_HenryLaw.pdf",
+          "datum_original": "circa 1884 date QS:P,+1884-00-00T00:00:00Z/9,P1480,Q5727902 http://www.aifoeng.it/archives/leprosy/2009_FatherDamien_Anwei_HenryLaw.pdf",
+          "datum_fil": "2011-07-24 19:25:49",
+          "kredit": "http://www.cr.nps.gov/history/online_books/kona/fig4.jpg",
+          "beskrivning": "Villagers at Kalaupapa (original inhabitants from pre-leprosy settlement).",
+          "bredd": 600,
+          "hojd": 410,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Kalaupapa_villagers_%28pre-leprosy_settlement%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Eduard Arning",
+            "Hawaii in the 1880s",
+            "Historical images of Molokaʻi",
+            "Historical photographs of Hawaii",
+            "Kalaupapa, Hawaii",
+            "Kalaupapa Leprosy Settlement and National Historical Park",
+            "Kalawao County, Hawaii",
+            "Native Hawaiians",
+            "People of Molokaʻi"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Starr-141025-2553-aerial view-Kalaupapa Peninsula with Kalawao-north coast-Molokai (24880252769).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Starr-141025-2553-aerial_view-Kalaupapa_Peninsula_with_Kalawao-north_coast-Molokai_(24880252769).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 3.0 us",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+          "upphovsperson": "Forest and Kim Starr",
+          "datum": "2014-10-25 15:38",
+          "datum_original": "2014-10-25 15:38",
+          "datum_fil": "2018-08-24 00:59:26",
+          "kredit": "starr-141025-2553-Casuarina_equisetifolia-aerial_view_Kalaupapar-North_Coast-Molokai",
+          "beskrivning": "Aerial view of Kalaupapa Peninsula (foreground right) with Kalawao (near center of image) at north coast, Molokai, Hawaii. October 25, 2014 #141025-2553 Image Use Policy",
+          "bredd": 4608,
+          "hojd": 3456,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Starr-141025-2553-aerial_view-Kalaupapa_Peninsula_with_Kalawao-north_coast-Molokai_%2824880252769%29.jpg/960px-Starr-141025-2553-aerial_view-Kalaupapa_Peninsula_with_Kalawao-north_coast-Molokai_%2824880252769%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Aerial photographs of Molokaʻi",
+            "Coasts of Molokaʻi",
+            "Kalaupapa Leprosy Settlement and National Historical Park",
+            "Kalawao, Hawaii"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Sea cliffs on the Kalawao side of the peninsula.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sea_cliffs_on_the_Kalawao_side_of_the_peninsula.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Kcurrytampa",
+          "datum": "Taken on 24 August 2023",
+          "datum_original": "Taken on 24 August 2023",
+          "datum_fil": "2023-10-12 00:09:57",
+          "kredit": "Own work",
+          "beskrivning": "Sea cliffs on the Kalawao side of the peninsula. This photograph was taken looking east. Okala islet is on the left. The rest of Molokai, known as \"topside\" to those in Kalaupapa, lies above the cliffs to the right.",
+          "bredd": 2936,
+          "hojd": 1427,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Sea_cliffs_on_the_Kalawao_side_of_the_peninsula.jpg/960px-Sea_cliffs_on_the_Kalawao_side_of_the_peninsula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "August 2023 in Hawaii",
+            "Coasts of Molokaʻi",
+            "Kalaupapa Leprosy Settlement and National Historical Park",
+            "Okala (islet)",
+            "Sea cliffs of Molokaʻi"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Fatherdamiengrave.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Fatherdamiengrave.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "1889-04",
+          "datum_original": "1889-04",
+          "datum_fil": "2012-02-12 18:35:00",
+          "kredit": "http://www.hawaiiweb.com/molokai/html/sites/kalaupapa_national_historical_park.html",
+          "beskrivning": "Father Damien 's grave on the day he was buried in April 1889.",
+          "bredd": 320,
+          "hojd": 247,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Fatherdamiengrave.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "1889 in Hawaii",
+            "Historical images of Molokaʻi",
+            "Historical photographs of Hawaii",
+            "Kalaupapa Leprosy Settlement and National Historical Park",
+            "Saint Philomena Church (Kalawao, Hawaii)"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Kalaupapa penninsula.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Kalaupapa_penninsula.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "Djzanni at English Wikipedia",
+          "datum": "Taken on 31 July 2006",
+          "datum_original": "Taken on 31 July 2006",
+          "datum_fil": "2010-04-06 22:27:25",
+          "kredit": "Transferred from en.wikipedia to Commons by Pauk using CommonsHelper .",
+          "beskrivning": "Kalaupapa Peninsula on the Hawaian island of Moloka'i",
+          "bredd": 2592,
+          "hojd": 1944,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Kalaupapa_penninsula.jpg/960px-Kalaupapa_penninsula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "July 2006 in Hawaii",
+            "Kalaupapa, Hawaii",
+            "Kalaupapa Leprosy Settlement and National Historical Park",
+            "Kalawao County, Hawaii"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The leprosy settlement on Molokaʻi Kalawao"
+    },
+    {
+      "id": "aboriginskt-cricketlag-i-england-1868",
+      "titel": "Ett aboriginskt cricketlag på turné i England",
+      "plats": "Lake Wallace vid Edenhope, Victoria, Australien, där laget tränade (turnén gick i England)",
+      "start": 1868,
+      "varldsdel": "Oceanien",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Australian Aboriginal cricket team in England 1868.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Australian_Aboriginal_cricket_team_in_England_1868.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "1868",
+          "datum_original": "1868",
+          "datum_fil": "2019-08-28 03:50:53",
+          "kredit": "My Great Grandfather's photo as he is in the photo Charles Lawrence",
+          "beskrivning": "1868 First Australian X1 cricket team touring England",
+          "bredd": 1753,
+          "hojd": 1240,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Australian_Aboriginal_cricket_team_in_England_1868.jpg/960px-Australian_Aboriginal_cricket_team_in_England_1868.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1868 in cricket",
+            "Aboriginal Australian cricket team",
+            "Cricketers from Australia",
+            "Johnny Mullagh",
+            "Johnny Mullagh Interpretive Centre"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Aboriginal cricket team at MCG in 1867.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Aboriginal_cricket_team_at_MCG_in_1867.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "1866",
+          "datum_original": "1866",
+          "datum_fil": "2022-01-16 01:52:46",
+          "kredit": "State Library of New South Wales, MPG/113",
+          "beskrivning": "Aboriginal cricketers alongside the Melbourne Cricket Ground Pavilion. This team played the \"Boxing Day match\" between the Melbourne Cricket Club at the MCG. Fltr (standing): King Cole, Tarpot, Tom Wills, Johnny Mullagh, Dick-a-Dick; (seated): Jellico, Peter, Red Cap, Harry Rose, Bullocky, Cuzens. Some of these players were members of the squad which toured England in 1868, December 1866-67, unknown, from vintage albumen print, State Library of New South Wales, MPG/113",
+          "bredd": 2445,
+          "hojd": 2000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Aboriginal_cricket_team_at_MCG_in_1867.jpg/960px-Aboriginal_cricket_team_at_MCG_in_1867.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1866 in cricket",
+            "Aboriginal Australian cricket team",
+            "Aboriginal Australian individuals",
+            "Cricket matches at the Melbourne Cricket Ground",
+            "Dick-a-Dick",
+            "Tom Wills"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Cricket Captains` Walk in Cootamundra.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Cricket_Captains%60_Walk_in_Cootamundra.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Debra Widdicombe",
+          "datum": "2019-04-28 14:51:42",
+          "datum_original": "2019-04-28 14:51:42",
+          "datum_fil": "2019-09-20 02:30:46",
+          "kredit": "Own work",
+          "beskrivning": "Cricket Captains` Walk in Cootamundra, NSW, Australia: The Cricket Captains` Walk features bronze sculptures of Australian Test Cricket Captains, along with Unaarrimim (Johhny Mullagh) the leading aboriginal player in the first Australian cricket team to tour England in 1868. Cootamundra has strong connections with two Australian test cricket captains, being the birthplace of Sir Donald Bradman and a former home of Bill Murdoch. Their careers led to a special interest in cricket among the people of Cootamundra, which still prevails, with Cootamundra boasting 9 Cricket Ovals with 3 turf wickets. With the endorsement of the Australian Cricket Board, the Cootamundra Shire Council established The Captains` Walk. A life-sized statue of Sir Donald Bradman in typical cover drive stance was prepared and cast by the Sculptor and unveiled as part of Sir Donald`s 92nd Birthday Celebrations in August 2000. Each bust has a plaque which details the cricket record of the captain. Location Address: Wallendoon Street, Jubilee Park, Cootamundra, 2590",
+          "bredd": 4608,
+          "hojd": 2240,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Cricket_Captains%60_Walk_in_Cootamundra.jpg/960px-Cricket_Captains%60_Walk_in_Cootamundra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Cricket Captains' Walk"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Kim Hughes' bust in the Cricket Captains` Walk in Cootamundra.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Kim_Hughes%27_bust_in_the_Cricket_Captains%60_Walk_in_Cootamundra.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Debra Widdicombe",
+          "datum": "2019-04-28 14:55:56",
+          "datum_original": "2019-04-28 14:55:56",
+          "datum_fil": "2019-09-20 02:30:45",
+          "kredit": "Own work",
+          "beskrivning": "Cricket Captains` Walk in Cootamundra, NSW, Australia: The Cricket Captains` Walk features bronze sculptures of Australian Test Cricket Captains, along with Unaarrimim (Johhny Mullagh) the leading aboriginal player in the first Australian cricket team to tour England in 1868. Cootamundra has strong connections with two Australian test cricket captains, being the birthplace of Sir Donald Bradman and a former home of Bill Murdoch. Their careers led to a special interest in cricket among the people of Cootamundra, which still prevails, with Cootamundra boasting 9 Cricket Ovals with 3 turf wickets. With the endorsement of the Australian Cricket Board, the Cootamundra Shire Council established The Captains` Walk. A life-sized statue of Sir Donald Bradman in typical cover drive stance was prepared and cast by the Sculptor and unveiled as part of Sir Donald`s 92nd Birthday Celebrations in August 2000. Each bust has a plaque which details the cricket record of the captain. Location Address: Wallendoon Street, Jubilee Park, Cootamundra, 2590",
+          "bredd": 2240,
+          "hojd": 4608,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Kim_Hughes%27_bust_in_the_Cricket_Captains%60_Walk_in_Cootamundra.jpg/960px-Kim_Hughes%27_bust_in_the_Cricket_Captains%60_Walk_in_Cootamundra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Cricket Captains' Walk",
+            "Kim Hughes"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Michael Clarke's bust in the Cricket Captains` Walk in Cootamundra.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Michael_Clarke%27s_bust_in_the_Cricket_Captains%60_Walk_in_Cootamundra.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Debra Widdicombe",
+          "datum": "2019-04-28 14:57:55",
+          "datum_original": "2019-04-28 14:57:55",
+          "datum_fil": "2019-09-20 02:30:49",
+          "kredit": "Own work",
+          "beskrivning": "Cricket Captains` Walk in Cootamundra, NSW, Australia: The Cricket Captains` Walk features bronze sculptures of Australian Test Cricket Captains, along with Unaarrimim (Johhny Mullagh) the leading aboriginal player in the first Australian cricket team to tour England in 1868. Cootamundra has strong connections with two Australian test cricket captains, being the birthplace of Sir Donald Bradman and a former home of Bill Murdoch. Their careers led to a special interest in cricket among the people of Cootamundra, which still prevails, with Cootamundra boasting 9 Cricket Ovals with 3 turf wickets. With the endorsement of the Australian Cricket Board, the Cootamundra Shire Council established The Captains` Walk. A life-sized statue of Sir Donald Bradman in typical cover drive stance was prepared and cast by the Sculptor and unveiled as part of Sir Donald`s 92nd Birthday Celebrations in August 2000. Each bust has a plaque which details the cricket record of the captain. Location Address: Wallendoon Street, Jubilee Park, Cootamundra, 2590",
+          "bredd": 2240,
+          "hojd": 4608,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Michael_Clarke%27s_bust_in_the_Cricket_Captains%60_Walk_in_Cootamundra.jpg/960px-Michael_Clarke%27s_bust_in_the_Cricket_Captains%60_Walk_in_Cootamundra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Cricket Captains' Walk",
+            "Michael Clarke"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "An Aboriginal cricket team tours England"
+    },
+    {
+      "id": "sista-fangfartyget-nar-australien-1868",
+      "titel": "Det sista fångfartyget når Australien",
+      "plats": "Fremantle, Western Australia",
+      "start": 1868,
+      "varldsdel": "Oceanien",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "two-sources",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The last convict ship reaches Australia Fremantle"
     },
     {
       "id": "te-kooti-far-skydd",
@@ -878,6 +1281,19 @@
       ]
     },
     {
+      "id": "wirihana-forsta-maoriska-rugbyspelaren-1872",
+      "titel": "Wirihana, den första kända maoriska rugbyspelaren",
+      "plats": "Aramoho, Whanganui, Nya Zeeland",
+      "start": 1872,
+      "varldsdel": "Oceanien",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "two-sources",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Wirihana, the first recorded Māori rugby player Aramoho"
+    },
+    {
       "id": "fiji-blir-brittisk-koloni",
       "titel": "Fiji blir brittisk koloni",
       "plats": "Levuka (Fiji)",
@@ -892,6 +1308,19 @@
       "anmarkningar": [
         "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
       ]
+    },
+    {
+      "id": "masslingen-pa-fiji-1875",
+      "titel": "Mässlingsepidemin på Fiji",
+      "plats": "Fiji",
+      "start": 1875,
+      "varldsdel": "Oceanien",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The measles epidemic in Fiji Fiji"
     },
     {
       "id": "forsta-testmatchen-i-cricket",
@@ -1082,6 +1511,148 @@
           "smal": true
         }
       ]
+    },
+    {
+      "id": "federationstorkan-i-australien-1895",
+      "titel": "Federationstorkan i Australien",
+      "plats": "New South Wales, Australien",
+      "start": 1895,
+      "varldsdel": "Oceanien",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Federation Drought in Australia New South Wales"
+    },
+    {
+      "id": "hawaiis-annektering-1898",
+      "titel": "USA annekterar Hawaii",
+      "plats": "Honolulu, Hawaii, USA",
+      "start": 1898,
+      "varldsdel": "Oceanien",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:An act to provide a Government for the territory of Hawaii (27543871774).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:An_act_to_provide_a_Government_for_the_territory_of_Hawaii_(27543871774).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "Archives New Zealand from New Zealand",
+          "datum": "2016-07-07 16:38",
+          "datum_original": "2016-07-07 16:38",
+          "datum_fil": "2016-09-08 20:33:44",
+          "kredit": "An act to provide a Government for the territory of Hawaii",
+          "beskrivning": "On the 7th of July 1898 the United States Congress approved the “Joint Resolution to provide for annexing the Hawaiian Islands to the United States”. The Joint Resolution formally passed on 12 July, and Hawaii officially annexed by the United States of America. Although a large portion of the native population opposed the move Hawaii was appropriated into the United States, eventually becoming its 50th State. The image above is from a copy of the document, “An Act To provide a government for the Territory of Hawaii”. It outlines terms of citizenship and government for Hawaii, designating Honolulu as its capital. The Act was received by Government House on 22 August 1900 from the Secretary of State, London. From: Secretary of State, London Date: 27 June 1900 Subject: Forwarding copy of United States Act entitled \"An act to provide a Government for the territory of Hawaii (R24861485) Archives reference: ACGO 8333 IA1 Box 803 / [35] 1900/2745 www.archway.archives.govt.nz/ViewFullItem.do?code=24861485 Caption information from The U.S. National Archives: www.archives.gov/education/lessons/hawaii-petition/ For further enquiries please email Research.Archives@dia.govt.nz For updates on our On This Day series and news from Archives New Zealand, follow us on Twitter www.twitter.com/ArchivesNZ Material from Archives New Zealand",
+          "bredd": 1792,
+          "hojd": 2789,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/An_act_to_provide_a_Government_for_the_territory_of_Hawaii_%2827543871774%29.jpg/960px-An_act_to_provide_a_Government_for_the_territory_of_Hawaii_%2827543871774%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Applications (documents) of the United States"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Cafeteria, President William McKinley High School, King Street, Ala Moana, Honolulu, HI.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Cafeteria,_President_William_McKinley_High_School,_King_Street,_Ala_Moana,_Honolulu,_HI.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "w_lemay",
+          "datum": "2022-05-07 16:54:22",
+          "datum_original": "2022-05-07 16:54:22",
+          "datum_fil": "2023-03-07 03:17:43",
+          "kredit": "https://www.flickr.com/photos/59081381@N03/52264248634/",
+          "beskrivning": "Built in 1924-1928 in the Spanish Colonial Revival style, the original section of this complex of buildings housing President William McKinley High School was designed by Louis E. Davis of the firm Davis and Fishbourne, and houses the oldest public high school in Hawaii, established in 1865 as the Fort Street English Day School, later moving to the former palace of Princess Ruth Keelikolani in 1869, and being renamed Honolulu High School in 1895, before moving to the building later known as the Linekona School in 1907 and being renamed after President William McKinley. After outgrowing the old Linekona School building, the High School was moved to a larger site, where the present complex of buildings opened in 1924. In 1928, the final portion of the original complex was completed, the Marion McCarrell Scott Auditorium and Administration Building, completing the original five buildings of the main quadrangle, all designed by Louis E. Davis, and including a Home Economics Building, Arts Building, Commercial Building, and Beckwith Hall. The school at the time also included recreational facilities, including several sports fields and a swimming pool, which was partially excavated by students attending the school at the time. The original sections of the school feature stucco-clad walls, red tile hipped and gabled roofs, decorative terra cotta trim, arched and rectangular multi-lite casement windows with transoms, decorative exposed rafter ends, breezeways between buildings with arches, corinthian columns and pilasters, arched entranceways trimmed with terra cotta, and freestanding terra cotta corinthian columns supporting owl statues flanking the side entrances to the buildings that face King Street. The Auditorium building features an octagonal multi-tier cupola with decorative arched vents, arched corbeling just below the roofline, a lanai at the front entrance with three arches and two columns clad in terra cotta, extensive terra cotta trim, decorative arched trim panels with multi-colored terra cotta trim pieces at the gable ends on the front and rear of the ends of the wings flanking the front entrance, and large windows in groups of three on the rear wing that houses the auditorium. In front of the Auditorium is a statue of former US President William McKinley, whom has been the namesake of the school since 1907, but has recently become increasingly scrutinized and controversial due to increased awareness of the actions of the McKinley Administration that ignored the petition of Queen Liliuokalani and annexed the islands as a territory of the United States after 5 years of interim government following the 1893 coup by white American businessmen that seized control of the national government of Hawaii, violating the sovereignty of the Kingdom of Hawaii. The statue may soon be removed from the campus, as an effort is underway by community activists to remove McKinley’s name and statue from the school, though this has yet to be taken up by local authorities. The campus was expanded in 1939 with the addition of the Art Deco-style Senior Core Building, designed by Vladimir Ossipoff, and financed with assistance from the New Deal-era Works Progress Administration (WPA). The building features stucco cladding, a hipped red tile roof, decorative exposed rafter ends, steel pivot and single-hung windows, open-air lanais on the exterior faces of the building oriented to the south and east, decorative terra cotta geometric screens with decorative terra cotta panels below, decorative cast stone friezes over the entrances to the building featuring motifs from traditional Hawaiian lore designed by Margarite Blasingame, balconies at the western ends of the building’s two classroom wings, exterior staircases, and terra cotta spandrel panels with terra cotta decorative elements depicting various fruits that can be grown in Hawaii. The school was listed on the National Register of Historic Places in 1980. The campus was expanded in the mid-20th Century with the addition of classroom buildings, a vocational building, cafeteria, and gymnasium, all built in the Modern style, with the cafeteria being especially notable for its folded cross-gable roof and large curtain walls on the exterior, the Multi-Purpose Classroom Building G for its butterfly roof, and the two-story Classroom Building F for its angled slender concrete columns at the exterior lanais, angled metal railings, and “floating” exterior concrete staircase. The 1920s buildings on the campus were rehabilitated by the State of Hawaii under the direction of architect Leon Noe, with the rehabilitation of the Marion McCarrell Scott Auditorium being completed in 1998, and being carried out under the direction of Peter Hsi. In 2019, the Senior Core Building, built in 1939, was rehabilitated under the direction of MASON Architects, Inc. in two phases to allow classes to continue uninterrupted in the building during work, which saw the building’s original windows restored, the exterior terra cotta and trim repaired, and landscaping rehabilitated. The project won an award from the Historic Hawaii Foundation. Today, McKinley High School continues to provide high-quality education to the students of Honolulu, housed on a beautiful campus of historic buildings arranged around a beautiful landscaped quadrangle off King Street near the heart of Honolulu.",
+          "bredd": 2954,
+          "hojd": 3939,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Cafeteria%2C_President_William_McKinley_High_School%2C_King_Street%2C_Ala_Moana%2C_Honolulu%2C_HI.jpg/960px-Cafeteria%2C_President_William_McKinley_High_School%2C_King_Street%2C_Ala_Moana%2C_Honolulu%2C_HI.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "President William McKinley High School"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Cafeteria, President William McKinley High School, King Street, Ala Moana, Honolulu, HI - 52264463525.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Cafeteria,_President_William_McKinley_High_School,_King_Street,_Ala_Moana,_Honolulu,_HI_-_52264463525.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "w_lemay",
+          "datum": "2022-05-07 16:53:08",
+          "datum_original": "2022-05-07 16:53:08",
+          "datum_fil": "2023-03-07 03:18:00",
+          "kredit": "https://www.flickr.com/photos/59081381@N03/52264463525/",
+          "beskrivning": "Built in 1924-1928 in the Spanish Colonial Revival style, the original section of this complex of buildings housing President William McKinley High School was designed by Louis E. Davis of the firm Davis and Fishbourne, and houses the oldest public high school in Hawaii, established in 1865 as the Fort Street English Day School, later moving to the former palace of Princess Ruth Keelikolani in 1869, and being renamed Honolulu High School in 1895, before moving to the building later known as the Linekona School in 1907 and being renamed after President William McKinley. After outgrowing the old Linekona School building, the High School was moved to a larger site, where the present complex of buildings opened in 1924. In 1928, the final portion of the original complex was completed, the Marion McCarrell Scott Auditorium and Administration Building, completing the original five buildings of the main quadrangle, all designed by Louis E. Davis, and including a Home Economics Building, Arts Building, Commercial Building, and Beckwith Hall. The school at the time also included recreational facilities, including several sports fields and a swimming pool, which was partially excavated by students attending the school at the time. The original sections of the school feature stucco-clad walls, red tile hipped and gabled roofs, decorative terra cotta trim, arched and rectangular multi-lite casement windows with transoms, decorative exposed rafter ends, breezeways between buildings with arches, corinthian columns and pilasters, arched entranceways trimmed with terra cotta, and freestanding terra cotta corinthian columns supporting owl statues flanking the side entrances to the buildings that face King Street. The Auditorium building features an octagonal multi-tier cupola with decorative arched vents, arched corbeling just below the roofline, a lanai at the front entrance with three arches and two columns clad in terra cotta, extensive terra cotta trim, decorative arched trim panels with multi-colored terra cotta trim pieces at the gable ends on the front and rear of the ends of the wings flanking the front entrance, and large windows in groups of three on the rear wing that houses the auditorium. In front of the Auditorium is a statue of former US President William McKinley, whom has been the namesake of the school since 1907, but has recently become increasingly scrutinized and controversial due to increased awareness of the actions of the McKinley Administration that ignored the petition of Queen Liliuokalani and annexed the islands as a territory of the United States after 5 years of interim government following the 1893 coup by white American businessmen that seized control of the national government of Hawaii, violating the sovereignty of the Kingdom of Hawaii. The statue may soon be removed from the campus, as an effort is underway by community activists to remove McKinley’s name and statue from the school, though this has yet to be taken up by local authorities. The campus was expanded in 1939 with the addition of the Art Deco-style Senior Core Building, designed by Vladimir Ossipoff, and financed with assistance from the New Deal-era Works Progress Administration (WPA). The building features stucco cladding, a hipped red tile roof, decorative exposed rafter ends, steel pivot and single-hung windows, open-air lanais on the exterior faces of the building oriented to the south and east, decorative terra cotta geometric screens with decorative terra cotta panels below, decorative cast stone friezes over the entrances to the building featuring motifs from traditional Hawaiian lore designed by Margarite Blasingame, balconies at the western ends of the building’s two classroom wings, exterior staircases, and terra cotta spandrel panels with terra cotta decorative elements depicting various fruits that can be grown in Hawaii. The school was listed on the National Register of Historic Places in 1980. The campus was expanded in the mid-20th Century with the addition of classroom buildings, a vocational building, cafeteria, and gymnasium, all built in the Modern style, with the cafeteria being especially notable for its folded cross-gable roof and large curtain walls on the exterior, the Multi-Purpose Classroom Building G for its butterfly roof, and the two-story Classroom Building F for its angled slender concrete columns at the exterior lanais, angled metal railings, and “floating” exterior concrete staircase. The 1920s buildings on the campus were rehabilitated by the State of Hawaii under the direction of architect Leon Noe, with the rehabilitation of the Marion McCarrell Scott Auditorium being completed in 1998, and being carried out under the direction of Peter Hsi. In 2019, the Senior Core Building, built in 1939, was rehabilitated under the direction of MASON Architects, Inc. in two phases to allow classes to continue uninterrupted in the building during work, which saw the building’s original windows restored, the exterior terra cotta and trim repaired, and landscaping rehabilitated. The project won an award from the Historic Hawaii Foundation. Today, McKinley High School continues to provide high-quality education to the students of Honolulu, housed on a beautiful campus of historic buildings arranged around a beautiful landscaped quadrangle off King Street near the heart of Honolulu.",
+          "bredd": 3868,
+          "hojd": 2901,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Cafeteria%2C_President_William_McKinley_High_School%2C_King_Street%2C_Ala_Moana%2C_Honolulu%2C_HI_-_52264463525.jpg/960px-Cafeteria%2C_President_William_McKinley_High_School%2C_King_Street%2C_Ala_Moana%2C_Honolulu%2C_HI_-_52264463525.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "President William McKinley High School"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Cafeteria, President William McKinley High School, King Street, Ala Moana, Honolulu, HI - 52264249044.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Cafeteria,_President_William_McKinley_High_School,_King_Street,_Ala_Moana,_Honolulu,_HI_-_52264249044.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "w_lemay",
+          "datum": "2022-05-07 16:53:43",
+          "datum_original": "2022-05-07 16:53:43",
+          "datum_fil": "2023-03-07 03:17:47",
+          "kredit": "https://www.flickr.com/photos/59081381@N03/52264249044/",
+          "beskrivning": "Built in 1924-1928 in the Spanish Colonial Revival style, the original section of this complex of buildings housing President William McKinley High School was designed by Louis E. Davis of the firm Davis and Fishbourne, and houses the oldest public high school in Hawaii, established in 1865 as the Fort Street English Day School, later moving to the former palace of Princess Ruth Keelikolani in 1869, and being renamed Honolulu High School in 1895, before moving to the building later known as the Linekona School in 1907 and being renamed after President William McKinley. After outgrowing the old Linekona School building, the High School was moved to a larger site, where the present complex of buildings opened in 1924. In 1928, the final portion of the original complex was completed, the Marion McCarrell Scott Auditorium and Administration Building, completing the original five buildings of the main quadrangle, all designed by Louis E. Davis, and including a Home Economics Building, Arts Building, Commercial Building, and Beckwith Hall. The school at the time also included recreational facilities, including several sports fields and a swimming pool, which was partially excavated by students attending the school at the time. The original sections of the school feature stucco-clad walls, red tile hipped and gabled roofs, decorative terra cotta trim, arched and rectangular multi-lite casement windows with transoms, decorative exposed rafter ends, breezeways between buildings with arches, corinthian columns and pilasters, arched entranceways trimmed with terra cotta, and freestanding terra cotta corinthian columns supporting owl statues flanking the side entrances to the buildings that face King Street. The Auditorium building features an octagonal multi-tier cupola with decorative arched vents, arched corbeling just below the roofline, a lanai at the front entrance with three arches and two columns clad in terra cotta, extensive terra cotta trim, decorative arched trim panels with multi-colored terra cotta trim pieces at the gable ends on the front and rear of the ends of the wings flanking the front entrance, and large windows in groups of three on the rear wing that houses the auditorium. In front of the Auditorium is a statue of former US President William McKinley, whom has been the namesake of the school since 1907, but has recently become increasingly scrutinized and controversial due to increased awareness of the actions of the McKinley Administration that ignored the petition of Queen Liliuokalani and annexed the islands as a territory of the United States after 5 years of interim government following the 1893 coup by white American businessmen that seized control of the national government of Hawaii, violating the sovereignty of the Kingdom of Hawaii. The statue may soon be removed from the campus, as an effort is underway by community activists to remove McKinley’s name and statue from the school, though this has yet to be taken up by local authorities. The campus was expanded in 1939 with the addition of the Art Deco-style Senior Core Building, designed by Vladimir Ossipoff, and financed with assistance from the New Deal-era Works Progress Administration (WPA). The building features stucco cladding, a hipped red tile roof, decorative exposed rafter ends, steel pivot and single-hung windows, open-air lanais on the exterior faces of the building oriented to the south and east, decorative terra cotta geometric screens with decorative terra cotta panels below, decorative cast stone friezes over the entrances to the building featuring motifs from traditional Hawaiian lore designed by Margarite Blasingame, balconies at the western ends of the building’s two classroom wings, exterior staircases, and terra cotta spandrel panels with terra cotta decorative elements depicting various fruits that can be grown in Hawaii. The school was listed on the National Register of Historic Places in 1980. The campus was expanded in the mid-20th Century with the addition of classroom buildings, a vocational building, cafeteria, and gymnasium, all built in the Modern style, with the cafeteria being especially notable for its folded cross-gable roof and large curtain walls on the exterior, the Multi-Purpose Classroom Building G for its butterfly roof, and the two-story Classroom Building F for its angled slender concrete columns at the exterior lanais, angled metal railings, and “floating” exterior concrete staircase. The 1920s buildings on the campus were rehabilitated by the State of Hawaii under the direction of architect Leon Noe, with the rehabilitation of the Marion McCarrell Scott Auditorium being completed in 1998, and being carried out under the direction of Peter Hsi. In 2019, the Senior Core Building, built in 1939, was rehabilitated under the direction of MASON Architects, Inc. in two phases to allow classes to continue uninterrupted in the building during work, which saw the building’s original windows restored, the exterior terra cotta and trim repaired, and landscaping rehabilitated. The project won an award from the Historic Hawaii Foundation. Today, McKinley High School continues to provide high-quality education to the students of Honolulu, housed on a beautiful campus of historic buildings arranged around a beautiful landscaped quadrangle off King Street near the heart of Honolulu.",
+          "bredd": 2814,
+          "hojd": 3752,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Cafeteria%2C_President_William_McKinley_High_School%2C_King_Street%2C_Ala_Moana%2C_Honolulu%2C_HI_-_52264249044.jpg/960px-Cafeteria%2C_President_William_McKinley_High_School%2C_King_Street%2C_Ala_Moana%2C_Honolulu%2C_HI_-_52264249044.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "President William McKinley High School"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Cafeteria, President William McKinley High School, King Street, Ala Moana, Honolulu, HI - 52263012427.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Cafeteria,_President_William_McKinley_High_School,_King_Street,_Ala_Moana,_Honolulu,_HI_-_52263012427.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "w_lemay",
+          "datum": "2022-05-07 16:53:04",
+          "datum_original": "2022-05-07 16:53:04",
+          "datum_fil": "2023-03-07 03:18:13",
+          "kredit": "https://www.flickr.com/photos/59081381@N03/52263012427/",
+          "beskrivning": "Built in 1924-1928 in the Spanish Colonial Revival style, the original section of this complex of buildings housing President William McKinley High School was designed by Louis E. Davis of the firm Davis and Fishbourne, and houses the oldest public high school in Hawaii, established in 1865 as the Fort Street English Day School, later moving to the former palace of Princess Ruth Keelikolani in 1869, and being renamed Honolulu High School in 1895, before moving to the building later known as the Linekona School in 1907 and being renamed after President William McKinley. After outgrowing the old Linekona School building, the High School was moved to a larger site, where the present complex of buildings opened in 1924. In 1928, the final portion of the original complex was completed, the Marion McCarrell Scott Auditorium and Administration Building, completing the original five buildings of the main quadrangle, all designed by Louis E. Davis, and including a Home Economics Building, Arts Building, Commercial Building, and Beckwith Hall. The school at the time also included recreational facilities, including several sports fields and a swimming pool, which was partially excavated by students attending the school at the time. The original sections of the school feature stucco-clad walls, red tile hipped and gabled roofs, decorative terra cotta trim, arched and rectangular multi-lite casement windows with transoms, decorative exposed rafter ends, breezeways between buildings with arches, corinthian columns and pilasters, arched entranceways trimmed with terra cotta, and freestanding terra cotta corinthian columns supporting owl statues flanking the side entrances to the buildings that face King Street. The Auditorium building features an octagonal multi-tier cupola with decorative arched vents, arched corbeling just below the roofline, a lanai at the front entrance with three arches and two columns clad in terra cotta, extensive terra cotta trim, decorative arched trim panels with multi-colored terra cotta trim pieces at the gable ends on the front and rear of the ends of the wings flanking the front entrance, and large windows in groups of three on the rear wing that houses the auditorium. In front of the Auditorium is a statue of former US President William McKinley, whom has been the namesake of the school since 1907, but has recently become increasingly scrutinized and controversial due to increased awareness of the actions of the McKinley Administration that ignored the petition of Queen Liliuokalani and annexed the islands as a territory of the United States after 5 years of interim government following the 1893 coup by white American businessmen that seized control of the national government of Hawaii, violating the sovereignty of the Kingdom of Hawaii. The statue may soon be removed from the campus, as an effort is underway by community activists to remove McKinley’s name and statue from the school, though this has yet to be taken up by local authorities. The campus was expanded in 1939 with the addition of the Art Deco-style Senior Core Building, designed by Vladimir Ossipoff, and financed with assistance from the New Deal-era Works Progress Administration (WPA). The building features stucco cladding, a hipped red tile roof, decorative exposed rafter ends, steel pivot and single-hung windows, open-air lanais on the exterior faces of the building oriented to the south and east, decorative terra cotta geometric screens with decorative terra cotta panels below, decorative cast stone friezes over the entrances to the building featuring motifs from traditional Hawaiian lore designed by Margarite Blasingame, balconies at the western ends of the building’s two classroom wings, exterior staircases, and terra cotta spandrel panels with terra cotta decorative elements depicting various fruits that can be grown in Hawaii. The school was listed on the National Register of Historic Places in 1980. The campus was expanded in the mid-20th Century with the addition of classroom buildings, a vocational building, cafeteria, and gymnasium, all built in the Modern style, with the cafeteria being especially notable for its folded cross-gable roof and large curtain walls on the exterior, the Multi-Purpose Classroom Building G for its butterfly roof, and the two-story Classroom Building F for its angled slender concrete columns at the exterior lanais, angled metal railings, and “floating” exterior concrete staircase. The 1920s buildings on the campus were rehabilitated by the State of Hawaii under the direction of architect Leon Noe, with the rehabilitation of the Marion McCarrell Scott Auditorium being completed in 1998, and being carried out under the direction of Peter Hsi. In 2019, the Senior Core Building, built in 1939, was rehabilitated under the direction of MASON Architects, Inc. in two phases to allow classes to continue uninterrupted in the building during work, which saw the building’s original windows restored, the exterior terra cotta and trim repaired, and landscaping rehabilitated. The project won an award from the Historic Hawaii Foundation. Today, McKinley High School continues to provide high-quality education to the students of Honolulu, housed on a beautiful campus of historic buildings arranged around a beautiful landscaped quadrangle off King Street near the heart of Honolulu.",
+          "bredd": 2800,
+          "hojd": 3733,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Cafeteria%2C_President_William_McKinley_High_School%2C_King_Street%2C_Ala_Moana%2C_Honolulu%2C_HI_-_52263012427.jpg/960px-Cafeteria%2C_President_William_McKinley_High_School%2C_King_Street%2C_Ala_Moana%2C_Honolulu%2C_HI_-_52263012427.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "President William McKinley High School"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The United States annexes Hawaii Honolulu"
     }
   ]
 }

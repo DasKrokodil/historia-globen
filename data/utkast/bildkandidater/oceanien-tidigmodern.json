@@ -3,10 +3,10 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 16,
-    "kandidater": 21,
-    "troliga": 21,
-    "flaggade": 0,
+    "handelser": 27,
+    "kandidater": 28,
+    "troliga": 26,
+    "flaggade": 2,
     "avvisade": 0,
     "smala": 7,
     "ej_hamtade": 0
@@ -424,6 +424,32 @@
       ]
     },
     {
+      "id": "mueller-glaciaren-istidens-max",
+      "titel": "Muellerglaciären växer som mest",
+      "plats": "Muellerglaciären, Aoraki/Mount Cook, Nya Zeeland",
+      "start": 1725,
+      "varldsdel": "Oceanien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Mueller Glacier reaches its greatest extent Mueller Glacier"
+    },
+    {
+      "id": "makassanernas-tripangfiske-vid-australiens-kust",
+      "titel": "Makassarhandlare börjar besöka Australiens nordkust",
+      "plats": "Kimberley och Arnhem Land, norra Australien",
+      "start": 1750,
+      "varldsdel": "Oceanien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Makassarese traders begin visiting northern Australia"
+    },
+    {
       "id": "cook-gar-i-land-turanganui",
       "titel": "Cook går i land vid Tūranganui-a-Kiwa",
       "plats": "Tūranganui-a-Kiwa (Poverty Bay), i dag Gisborne, Nya Zeeland",
@@ -435,6 +461,274 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Cook lands at Tūranganui-a-Kiwa Tūranganui-a-Kiwa (Poverty Bay)"
+    },
+    {
+      "id": "merkuriuspassagen-i-mercury-bay-1769",
+      "titel": "Merkurius passage framför solen observeras i Mercury Bay",
+      "plats": "Cooks Beach vid Mercury Bay (Te Whanganui-a-Hei) på Nya Zeelands Nordö; markören står vid minnesröset",
+      "start": 1769,
+      "varldsdel": "Oceanien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:The story of Captain Cook's three voyages round the world (1870) (14578077777).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_story_of_Captain_Cook%27s_three_voyages_round_the_world_(1870)_(14578077777).jpg",
+          "kalla": "commons-sok",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1870",
+          "datum_original": "1870",
+          "datum_fil": "2016-08-11 02:01:32",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14578077777/ Source book page: https://archive.org/stream/storyofcaptainco00jone/storyofcaptainco00jone#page/n69/mode/1up",
+          "beskrivning": "Identifier : storyofcaptainco00jone ( find matches ) Title : The story of Captain Cook's three voyages round the world Year : 1870 ( 1870s ) Authors : Jones, M Subjects : Cook, James, 1728-1779 Voyages around the world Publisher : London : Cassell, Petter & Galpin Contributing Library : Scott - York University Libraries Digitizing Sponsor : Ontario Council of University Libraries and Member Libraries View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: e timber-work. A wonderful supply of excellent oysters was found atthe mouth of a river emptying itself into the bay whereCook now anchored; and which he named Mercury Bay,because he had there observed a transit of the planet Mer-cury over the sun. Great quantities of these being brought onboard, the crew gave themselves up heartily to oyster-eating.Nor did fear of want on the morrow stay their enjoymentof this fresh food, so appetising to men condemned tobatten daily on salt meats; so abundant were they, thatthe ship might almost have been loaded with them at asingle tide. The river well deserved the name bestowedupon it by Cook—that of Oyster River. On Sunday, the 12th November, a walk into the interiorbrought the voyagers to another exceedingly strong pah,which, being in good condition, showed more clearly thestrength of such defences. Two of its sides were protectedby the sea, the other two by stout palisades, ten feet high,with earthworks and ditches arranged, like those of the Text Appearing After Image: NEW ZEALAND : ITS PEOPLE. 4 \\ former pah, with all the skill of a military engineer. AtCooks request, two of the natives went through a shamfight, to show their mode of attack and defence, whichincluded a vast amount of furious dancing, in addition tothe more serious spear and patoo-patoo part of the business.What extremes ! Our immoveable battalions, solid blocksof men, with their very eyes all looking one way, and theirhair brushed to the same angle, opposed to a troop ofcapering, prancing New Zealanders, flinging their armsand legs about, like so many toy harlequins whose stringswere vigorously jerked by untiring hands. A large quantity of celery was found here, and the boat,being laden with it, pulled off cheerily to the ship; forplenty of fresh vegetable food is the best protection againstone of the most distressing maladies in the world—thatcalled sea-scurvy, often brought on in those days by thecontinued use of salt provisions. The art of preservingmeats and vegetables withou Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2688,
+          "hojd": 1716,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/The_story_of_Captain_Cook%27s_three_voyages_round_the_world_%281870%29_%2814578077777%29.jpg/960px-The_story_of_Captain_Cook%27s_three_voyages_round_the_world_%281870%29_%2814578077777%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Internet Archive document storyofcaptainco00jone",
+            "The story of Captain Cook's three voyages round the world (1870)"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        },
+        {
+          "fil": "File:New Zealand in evolution, industrial, economic and political; (1909) (14594931157).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:New_Zealand_in_evolution,_industrial,_economic_and_political;_(1909)_(14594931157).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1909",
+          "datum_original": "1909",
+          "datum_fil": "2015-11-10 07:00:56",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14594931157/ Source book page: https://archive.org/stream/newzealandinevol00scho/newzealandinevol00scho#page/n50/mode/1up",
+          "beskrivning": "Identifier : newzealandinevol00scho ( find matches ) Title : New Zealand in evolution, industrial, economic and political; Year : 1909 ( 1900s ) Authors : Scholefield, G. H. (Guy Hardy), 1877-1963 Reeves, William Pember, 1857-1932 Subjects : New Zealand -- Economic conditions New Zealand -- Politics and government New Zealand -- History Publisher : London, Leipsic : T. F. Unwin Contributing Library : University of California Libraries Digitizing Sponsor : MSN View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: ame for which the British race has been mostuniversally revered throughout the Pacific is that ofCaptain James Cook, whose three voyages of discoveryput the coping-stone to the story of British maritimeenterprise. The high personal qualities, the humanityand integrity of the man himself, were no less remarkablethan the unfailing courage and the consistent thorough-ness of his work. On October 7, 1769, Cook firstsighted New Zealand. Nicholas Young, the ships boyafter whom Young Nicks Head was named, was thefirst white man to see New Zealand from the eastward.Cook, too, more practised than Tasman in intercoursewith native races, could not avoid a conflict with thebarbarous inhabitants. The safety of his own men hadperforce to override his reluctance to shed blood on hisfirst meeting with the Maori, and on three successivedays the Englishmen fired on small parties of the natives,each time with some casualties. For the last conflict hehad not the same justification, and Cook always looked Text Appearing After Image: THE FIGHT FOR SOVEREIGNTY 17 back on the incident with keen regret. Observing twocanoes crossing the bay (which he named Poverty Bayon account of his faikire to obtain supplies), he deter-mined to intercept them and win the goodwill of thenatives by means of presents. The Maori did not stopwhen called upon, and replied to a musket-shot whichwas iircd over them by seizing their weapons and fiercelyattacking one of the boats. In the combat several ofthem were killed, but some who jumped overboard werecaptured and well treated. In his subsequent intercoursewith the natives Cook was fortunate enough to avoidfurther conflict. He observed a transit of Mercury at theBay so called (in the Coromandel Peninsula), and there,on November 15, 1769, he took possession of the NorthIsland of New Zealand for King George III. Just a month later Cook missed by the merest chancemeeting one of the most famous of the French navi-gators, M. de Surville. The St. Jeati Baptiste first sightedNew Zealand on Dece Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2192,
+          "hojd": 1478,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/New_Zealand_in_evolution%2C_industrial%2C_economic_and_political%3B_%281909%29_%2814594931157%29.jpg/960px-New_Zealand_in_evolution%2C_industrial%2C_economic_and_political%3B_%281909%29_%2814594931157%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Hooker River",
+            "New Zealand in evolution, industrial, economic and political (1909)"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The transit of Mercury is observed at Mercury Bay"
+    },
+    {
+      "id": "tupaia-gar-ombord-pa-endeavour-1769",
+      "titel": "Tupaia går ombord på Endeavour",
+      "plats": "Ra'iatea, Sällskapsöarna",
+      "start": 1769,
+      "varldsdel": "Oceanien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Tupaia boards the Endeavour Ra'iatea"
+    },
+    {
+      "id": "tupaias-karta-over-stilla-havet",
+      "titel": "Tupaia ritar en karta över Stilla havets öar",
+      "plats": "Rurutu i Australöarna (i dag Franska Polynesien), som Endeavour lämnade den 15 augusti 1769",
+      "start": 1769,
+      "varldsdel": "Oceanien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Tupaia draws a chart of the Pacific islands"
+    },
+    {
+      "id": "vagridning-pa-tahiti-1769",
+      "titel": "Tahitier rider på vågorna",
+      "plats": "Tahiti, Franska Polynesien",
+      "start": 1769,
+      "varldsdel": "Oceanien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Tahitians ride the waves Tahiti"
+    },
+    {
+      "id": "naturforskning-vid-endeavour-river-1770",
+      "titel": "Naturforskarna på Endeavour vid Endeavour River",
+      "plats": "Endeavour Rivers mynning vid nuvarande Cooktown i Queensland (Australien)",
+      "start": 1770,
+      "varldsdel": "Oceanien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:The Canadian field-naturalist (1973) (20526775501).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_Canadian_field-naturalist_(1973)_(20526775501).jpg",
+          "kalla": "commons-sok",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1973",
+          "datum_original": "1973",
+          "datum_fil": "2015-09-26 20:15:19",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/20526775501/ Source book page: https://archive.org/stream/canadianfieldnat1973otta/#page/n238/mode/1up",
+          "beskrivning": "Title : The Canadian field-naturalist Identifier : canadianfieldnat1973otta ( find matches ) Year : 1973 ( 1970s ) Authors : Ottawa Field-Naturalists' Club Subjects : Publisher : Ottawa, Ottawa Field-Naturalists' Club Contributing Library : Harvard University, Museum of Comparative Zoology, Ernst Mayr Library Digitizing Sponsor : Harvard University, Museum of Comparative Zoology, Ernst Mayr Library View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: 1973 Sheard and Blood: National Parks in Canada 215 Text Appearing After Image: Figure 1. The tranquility of many park vistas is due not so much to their solitude as to the fact that they appear to the visitor as stable and permanent in contrast to his usual urban environment. Bow River Valley, Banff National Park. J. W. Sheard, photographer. capable of maintaining itself indefinitely. What better facility could there be than the national parks, with a captive audience surrounded by a steady-state enivronment, to bring to public attention some of the limitations of a tech- nological society? Nor should it be surprising to find that the principles which govern plant and animal communities can also be applied to human society although man's egocentricity has not allowed him to look to natural systems for guidance in his endeavours. Margalef (1963) has observed that energy usually flows from simple to more diverse communities. The de- population of rual areas might therefore be seen as predation by urban centers which have a greater diversity of job opportunities and econ- omy biit which become progressively less man- ageable with their growth. If we wish to main- tain rural communities as a part of our culture then we must build diversity into them and re- verse the trend toward centralization, accepting some loss of economic efficiency to ensure their survival. It is hoped that some of the thoughts in the previous paragraphs will suggest the direction in which educational processes might be guided to create a situation in which an environmental ethic can evolve. In view of the educational objective of the parks as stated in the National Parks Act it is disturbing to note the NHPB statement that \"it is not properly a part of its function to undertake the writing of textbooks\" (NHPB 1971). This may not be the best way of fulfilling its educational responsibilities but some type of relatively novel publications will certainly be necessary as part of the educational program that is required. The United States National Parks Service is already leading the Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2280,
+          "hojd": 1428,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/The_Canadian_field-naturalist_%281973%29_%2820526775501%29.jpg/960px-The_Canadian_field-naturalist_%281973%29_%2820526775501%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Internet Archive document canadianfieldnat1973otta",
+            "The Canadian field-naturalist (1973)"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        },
+        {
+          "fil": "File:Carte géographique de l'Asie Mineure rédigée à l'échelle de 1- 1 000 000, par A. de Bolotoff, général à l'Etat-Major de (IA dr carte-gographique-de-lasie-mineure-rdige-lchelle-de-1-1-000-000-p-15009002).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Carte_g%C3%A9ographique_de_l%27Asie_Mineure_r%C3%A9dig%C3%A9e_%C3%A0_l%27%C3%A9chelle_de_1-_1_000_000,_par_A._de_Bolotoff,_g%C3%A9n%C3%A9ral_%C3%A0_l%27Etat-Major_de_(IA_dr_carte-gographique-de-lasie-mineure-rdige-lchelle-de-1-1-000-000-p-15009002).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Bolotov, Aleksei Pavlovich [Алексей Павлович БОЛОТОВ] (1803 - 1853) Chikhachyov, Pyotr Alexandrovich [Пётр Алексаìндрович ЧИХАЧЁВ] (1808 - 1890).",
+          "datum": "2026-08-02 04:09:15",
+          "datum_original": null,
+          "datum_fil": "2026-08-02 04:09:15",
+          "kredit": "Internet Archive identifier: dr_carte-gographique-de-lasie-mineure-rdige--lchelle-de-1-1-000-000-p-15009002 https://archive.org/download/dr_carte-gographique-de-lasie-mineure-rdige--lchelle-de-1-1-000-000-p-15009002/15009002.jpg",
+          "beskrivning": "Zoomable full resolution image available at davidrumsey.com . This image 15009.002 is a part of image group 15009.000 . \"Very rare and important – one of the earliest credible attempts to scientifically map Anatolia, drafted by the leading Russian geodesist General Aleksei Pavlovich Bolotov from material supplied by his esteemed countryman, the geologist, naturalist and adventurer Pyotr Alexandrovich Chikhachyov, published in Paris on the eve of the Crimean War. This important and very high-quality work represents one of the first serious attempts to scientifically map Anatolia, a land that while long one of the epicentres of both Western and Islamic civilization, had proven difficult to survey due to its extremely rugged topography and the political instability of its countryside. It is the result of the collaboration of two of Russia’s leading intellectuals, General Aleksei Pavlovich Bolotov, a foremost geodesist and military cartographer, who drafted the map, and the polymath geologist, naturalist and adventurer Pyotr Alexandrovich Chikhachyov, who supplied the source materials. The map shows all of Anatolia, from a line roughly west of Marash and Sivas, and expresses the peninsula’s’ extreme topography with amazing accuracy and detail. A close look at the map reveals that the hachures employed to express mountain ranges and peaks are executed with unusual care and fineness, a signature trait of Bolotov’s cartographic style, whereby he ensured that hachuring precisely corresponded to the scale and the true contours of the land (traditionally hachures were often exaggerated or abstracted for visual effect). Every city, town and village of note is labelled, as are the post roads connecting them, while the traditional names of regions are written across the landscape. The elevations of major towns and peaks are noted in metres, while rivers and lakes are carefully charted, with undefined features marked by dashed lines, commensurate with the ethic of empiricism. Basepoints where astronomical observations for surveying are marked by crossed circles. Every effort was made to provide the toponomy in Turkish (transliterated into the Latin alphabet), with the lengthy and intriguing glossary ‘Signification des mots turcs’, translating dozens of geographic terms into French. The map represents a major milestone in the scientific mapping of Anatolia, being dramatically more accurate and detailed that its predecessors. It was issued a year before Heinrich Kiepert’s better-known Karte von Klein-Asien (Berlin: Dietrich Reimer, 1854), which is often thought to be the first broadly accurate map of Anatolia. While Kiepert’s effort (which used Bolotov-Chikhachyov map as one of its many sources) is overall more accurate, in reality, the two maps are complementary, as the Bolotov-Chikhachyov map has a better projection for some areas. As such, only by considering the two maps together can one form a complete impression of the genesis of the modern scientific mapping of Turkey. Chikhachyov served as a Russian diplomat in Constantinople from 1845 to 1847, and then for the next sixteen years led a series of scientific expeditions across Anatolia. By 1852, he and his associates made serval groundbreaking scientific surveys of parts of Anatolia, while Chikhachyov had apparently acquired some very fine Ottoman manuscript maps of other areas. As Chikhachyov was not a cartographer (one of the few skills he did not possess!), he sent these high-quality source materials to his friend, General Bolotov, who drafted the present map in his signature fashion. The map was published in Paris in 1853, on the eve of the Crimean War, whereby an alliance of Britain, France and the Ottoman Empire opposed Russia. The choice to have the map issued in Paris was due to Chikhachyov’s stellar connections with the scientific community there (which amazingly remained unaffected by the war) and the fact that French-produced map backed by a major publisher such as Lemercier et Cie. would have better international dissemination than a Russian production. A Note on Rarity The present map was separately issued, and while Chikhachyov intended for it to be widely disseminated, it was seemingly made in only a small print run. Perhaps the Crimean War and the appearance of the Kiepert map discouraged a second run of the press. The map is very rare, as while we can trace 11 institutional examples, held by the Bibliothèque nationale de France; British Library; Harvard University; Staatsbibliothek zu Berlin; Bayerische Staatsbibliothek; Niedersächsische Staats- und Universitätsbibliothek Göttingen; Royal Library of Belgium (KBR); The London Library; Muséum national d'histoire naturelle (Paris); University of Glasgow; and the Biblioteca del Ministerio de Defensa (Madrid), we cannot locate any sales records for a complete example of the map going back at least 25 years (an incomplete offering, with only the western sheet, appeared at auction in 2019). Despite the map’s rarity, it still proved highly influential, as it was cited by major geographers for many years as a seminal work on the geography of Turkey. The Creators: Bolotov and Chikhachyov – Leading Russian Intellectuals Aleksei Pavlovich Bolotov [Алексей Павлович Болотов] (1803 - 1853) was for twenty years Russia’s preeminent geodesist and a cartographer of uncommon ability. A native of Oryol province, he came from a prominent noble-intellectual family; his grandfather was Andrey Timofeyevich Bolotov (1738 – 1833), Russia’s foremost agronomist. Aleksei received a stellar military education, as an engineer, and joined the army, serving in The Russo-Turkish War of 1828–1829, whereupon he gained great familiarity with the geography of the Ottoman Empire. Bolotov’s astounding virtuosity as a cartographer and geographer was soon noticed by the Czar’s court. In 1832, he was appointed a full professor at the Imperial Military Academy, an extraordinary honour for a 29-year-old. In that post, which he held for 20 years, he was charged with creating the syllabus for surveying, cartography and geography for the elite of the Russian Army. He constantly strived to improve the quality of military mapmaking in Russia, adopting the newest and best ideas and techniques from foreign countries, such that Russian cartography soon achieved world-leading standards. The present map is just one of his many groundbreaking scientific endeavours, often done in cooperation with leading Europeans minds. Bolotov attained the rank of Major General, and in 1852 became the head of the Department of the General Staff of the Military Scientific Committee. Sadly, he died suddenly in 1853, at the age of 49, while visiting Marseille, just as the present map was being published. However, he left an enduring legacy, as for decades thereafter dozens of Russia’s best mapmakers owed their skills to him, revolutionizing the geographic knowledge of Russia and neighboring countries. Pyotr Alexandrovich Chikhachyov (Пётр Алексаìндрович Чихачёв) (1808 - 1890), also spelled in a bewildering number of ways in Western languages (Tchihatchef, Chikhachev or Tchihatchev), was one of the great adventurers, naturalists and geologists of the 19th century. He hailed from a wealthy military family that resided at the Czar’s court (Chikhachyov was born in the Gatchina Palace and was largely raised at the Tsarskoye Selo palace complex). Educated by the court’s lyceum professors, as a teenager he was sent to the West to learn the natural sciences from the best teachers, eventually settling in Paris for a time. While Chikhachyov did not attend university, he was a man of extraordinary intellect, such that he was able to master many complex scientific subjects and was treated as an equal by Europe’s most esteemed professors and intellectuals. He also had access to his family’s considerable wealth, in addition to Czarist patronage, which allowed him to travel, buy equipment and specimens, and organize expeditions as he saw fit. He was also able to attract a retinue of the best minds to either accompany him on his travels, or to help prepare his findings for publication. Chikhachyov’s first scientific mission was to southern Italy, in 1841-2, whereupon he made valuable research into Monte Gargano and other wonders of the Neapolitan Kingdom. From 1842-5, Chikhachyov led a grand expedition to the Altai Mountains in Central Asia, whereupon he made many discoveries of flora, fauna and geography, as well as being the first to identify the Kuznetsk Basin, the world’s largest coal deposit. He also made many novel observations on the region’s nomadic and settled tribes, which were little known to Europeans. The result was his work, Voyage scientifique dans l'Altai oriental et les parties adjacentes de la frontiere de Chine (with atlas) (1845), a great classic of the study of Central Asia. Next, Chikhachyov dedicated then following 20 years to the exploration and study of Turkey. From 1845 to 1857, he served as the the attaché of the Russian Embassy in Constantinople, whereupon he learned to speak and write Ottoman Turkish. While Russia was long the Ottoman Empire’s foremost enemy, Chikhachyov’s brilliance and charm ensured that he was able to forge relationships with Ottoman officials and intellectuals that managed to weather Russo-Turkish conflicts. From 1847 to 1863, Chikhachyov led a series of expeditions across Anatolia that made many important discoveries regarding geography, geology climatology, zoology, botany and paleontology. The present map is one of the key products of Chikhachyov’s expeditions. In line with his habit of recruiting the best possible people to help him publish and disseminate his discoveries, he asked his friend General Bolotov to draft the present map from the sources that Chikhachyov and his associations acquired in Turkey. Chikhachyov travels in Anatolia resulted in his colossal work, Asie Mineure; description physique, statistique et archeologique, 4 volumes with 3 atlases (Paris, 1853-69), still one of the greatest scientific monuments of the study of Western Asia. Even in his twilight years, Chikhachyov continued to travel widely, exploring and writing on Spain, Algeria and Tunisia. He remained ‘in the saddle’, so to speak, until his death at the age of 91 in 1890, leaving a legacy from 50 years of adventurers that hardly anyone could possible equal. In his will he left the French Academy of Sciences 100,000 Francs (then an enormous sum) to establish the Prix Tchihatcheff, a prestigious award that was given annually to one of the world’s great explorers.\" (Alexander Johnson, 2022) Bibliothèque nationale de France, département Cartes et plans, GE C-10625; British Library: Cartographic Items 1259.c.; Harvard University: MAP-LC G7430 1853; OCLC: 843954561, 872118497 556426281, 494447389, 1040521264, 9087235125; The Journal of the Royal Geographic Society of London, Volume 23 (1853), p. xlvi; Heinrich KIEPERT, Memoir über die Construktion der Karte von Kleinasien und Türkisch Armenien (Berlin, 1854), pp. 175-8; Mittheilungen aus Justus Perthes' Geographischer Anstalt, Band 6 (Gotha), p. 314. Subjects:",
+          "bredd": 25584,
+          "hojd": 17999,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Carte_g%C3%A9ographique_de_l%27Asie_Mineure_r%C3%A9dig%C3%A9e_%C3%A0_l%27%C3%A9chelle_de_1-_1_000_000%2C_par_A._de_Bolotoff%2C_g%C3%A9n%C3%A9ral_%C3%A0_l%27Etat-Major_de_%28IA_dr_carte-gographique-de-lasie-mineure-rdige-lchelle-de-1-1-000-000-p-15009002%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "David Rumsey Historical Map Collection"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:(Covers to) Carte géographique de l'Asie Mineure rédigée à l'échelle de 1- 1 000 000, par A. de Bolotoff (IA dr covers-to-carte-gographique-de-lasie-mineure-rdige-lchelle-de-1-15009001).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:(Covers_to)_Carte_g%C3%A9ographique_de_l%27Asie_Mineure_r%C3%A9dig%C3%A9e_%C3%A0_l%27%C3%A9chelle_de_1-_1_000_000,_par_A._de_Bolotoff_(IA_dr_covers-to-carte-gographique-de-lasie-mineure-rdige-lchelle-de-1-15009001).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Bolotov, Aleksei Pavlovich [Алексей Павлович БОЛОТОВ] (1803 - 1853) Chikhachyov, Pyotr Alexandrovich [Пётр Алексаìндрович ЧИХАЧЁВ] (1808 - 1890).",
+          "datum": "2026-07-06 20:24:18",
+          "datum_original": null,
+          "datum_fil": "2026-07-06 20:24:18",
+          "kredit": "Internet Archive identifier: dr_covers-to-carte-gographique-de-lasie-mineure-rdige--lchelle-de-1-15009001 https://archive.org/download/dr_covers-to-carte-gographique-de-lasie-mineure-rdige--lchelle-de-1-15009001/15009001.jpg",
+          "beskrivning": "Zoomable full resolution image available at davidrumsey.com . This image 15009.001 is a part of image group 15009.000 . \"Very rare and important – one of the earliest credible attempts to scientifically map Anatolia, drafted by the leading Russian geodesist General Aleksei Pavlovich Bolotov from material supplied by his esteemed countryman, the geologist, naturalist and adventurer Pyotr Alexandrovich Chikhachyov, published in Paris on the eve of the Crimean War. This important and very high-quality work represents one of the first serious attempts to scientifically map Anatolia, a land that while long one of the epicentres of both Western and Islamic civilization, had proven difficult to survey due to its extremely rugged topography and the political instability of its countryside. It is the result of the collaboration of two of Russia’s leading intellectuals, General Aleksei Pavlovich Bolotov, a foremost geodesist and military cartographer, who drafted the map, and the polymath geologist, naturalist and adventurer Pyotr Alexandrovich Chikhachyov, who supplied the source materials. The map shows all of Anatolia, from a line roughly west of Marash and Sivas, and expresses the peninsula’s’ extreme topography with amazing accuracy and detail. A close look at the map reveals that the hachures employed to express mountain ranges and peaks are executed with unusual care and fineness, a signature trait of Bolotov’s cartographic style, whereby he ensured that hachuring precisely corresponded to the scale and the true contours of the land (traditionally hachures were often exaggerated or abstracted for visual effect). Every city, town and village of note is labelled, as are the post roads connecting them, while the traditional names of regions are written across the landscape. The elevations of major towns and peaks are noted in metres, while rivers and lakes are carefully charted, with undefined features marked by dashed lines, commensurate with the ethic of empiricism. Basepoints where astronomical observations for surveying are marked by crossed circles. Every effort was made to provide the toponomy in Turkish (transliterated into the Latin alphabet), with the lengthy and intriguing glossary ‘Signification des mots turcs’, translating dozens of geographic terms into French. The map represents a major milestone in the scientific mapping of Anatolia, being dramatically more accurate and detailed that its predecessors. It was issued a year before Heinrich Kiepert’s better-known Karte von Klein-Asien (Berlin: Dietrich Reimer, 1854), which is often thought to be the first broadly accurate map of Anatolia. While Kiepert’s effort (which used Bolotov-Chikhachyov map as one of its many sources) is overall more accurate, in reality, the two maps are complementary, as the Bolotov-Chikhachyov map has a better projection for some areas. As such, only by considering the two maps together can one form a complete impression of the genesis of the modern scientific mapping of Turkey. Chikhachyov served as a Russian diplomat in Constantinople from 1845 to 1847, and then for the next sixteen years led a series of scientific expeditions across Anatolia. By 1852, he and his associates made serval groundbreaking scientific surveys of parts of Anatolia, while Chikhachyov had apparently acquired some very fine Ottoman manuscript maps of other areas. As Chikhachyov was not a cartographer (one of the few skills he did not possess!), he sent these high-quality source materials to his friend, General Bolotov, who drafted the present map in his signature fashion. The map was published in Paris in 1853, on the eve of the Crimean War, whereby an alliance of Britain, France and the Ottoman Empire opposed Russia. The choice to have the map issued in Paris was due to Chikhachyov’s stellar connections with the scientific community there (which amazingly remained unaffected by the war) and the fact that French-produced map backed by a major publisher such as Lemercier et Cie. would have better international dissemination than a Russian production. A Note on Rarity The present map was separately issued, and while Chikhachyov intended for it to be widely disseminated, it was seemingly made in only a small print run. Perhaps the Crimean War and the appearance of the Kiepert map discouraged a second run of the press. The map is very rare, as while we can trace 11 institutional examples, held by the Bibliothèque nationale de France; British Library; Harvard University; Staatsbibliothek zu Berlin; Bayerische Staatsbibliothek; Niedersächsische Staats- und Universitätsbibliothek Göttingen; Royal Library of Belgium (KBR); The London Library; Muséum national d'histoire naturelle (Paris); University of Glasgow; and the Biblioteca del Ministerio de Defensa (Madrid), we cannot locate any sales records for a complete example of the map going back at least 25 years (an incomplete offering, with only the western sheet, appeared at auction in 2019). Despite the map’s rarity, it still proved highly influential, as it was cited by major geographers for many years as a seminal work on the geography of Turkey. The Creators: Bolotov and Chikhachyov – Leading Russian Intellectuals Aleksei Pavlovich Bolotov [Алексей Павлович Болотов] (1803 - 1853) was for twenty years Russia’s preeminent geodesist and a cartographer of uncommon ability. A native of Oryol province, he came from a prominent noble-intellectual family; his grandfather was Andrey Timofeyevich Bolotov (1738 – 1833), Russia’s foremost agronomist. Aleksei received a stellar military education, as an engineer, and joined the army, serving in The Russo-Turkish War of 1828–1829, whereupon he gained great familiarity with the geography of the Ottoman Empire. Bolotov’s astounding virtuosity as a cartographer and geographer was soon noticed by the Czar’s court. In 1832, he was appointed a full professor at the Imperial Military Academy, an extraordinary honour for a 29-year-old. In that post, which he held for 20 years, he was charged with creating the syllabus for surveying, cartography and geography for the elite of the Russian Army. He constantly strived to improve the quality of military mapmaking in Russia, adopting the newest and best ideas and techniques from foreign countries, such that Russian cartography soon achieved world-leading standards. The present map is just one of his many groundbreaking scientific endeavours, often done in cooperation with leading Europeans minds. Bolotov attained the rank of Major General, and in 1852 became the head of the Department of the General Staff of the Military Scientific Committee. Sadly, he died suddenly in 1853, at the age of 49, while visiting Marseille, just as the present map was being published. However, he left an enduring legacy, as for decades thereafter dozens of Russia’s best mapmakers owed their skills to him, revolutionizing the geographic knowledge of Russia and neighboring countries. Pyotr Alexandrovich Chikhachyov (Пётр Алексаìндрович Чихачёв) (1808 - 1890), also spelled in a bewildering number of ways in Western languages (Tchihatchef, Chikhachev or Tchihatchev), was one of the great adventurers, naturalists and geologists of the 19th century. He hailed from a wealthy military family that resided at the Czar’s court (Chikhachyov was born in the Gatchina Palace and was largely raised at the Tsarskoye Selo palace complex). Educated by the court’s lyceum professors, as a teenager he was sent to the West to learn the natural sciences from the best teachers, eventually settling in Paris for a time. While Chikhachyov did not attend university, he was a man of extraordinary intellect, such that he was able to master many complex scientific subjects and was treated as an equal by Europe’s most esteemed professors and intellectuals. He also had access to his family’s considerable wealth, in addition to Czarist patronage, which allowed him to travel, buy equipment and specimens, and organize expeditions as he saw fit. He was also able to attract a retinue of the best minds to either accompany him on his travels, or to help prepare his findings for publication. Chikhachyov’s first scientific mission was to southern Italy, in 1841-2, whereupon he made valuable research into Monte Gargano and other wonders of the Neapolitan Kingdom. From 1842-5, Chikhachyov led a grand expedition to the Altai Mountains in Central Asia, whereupon he made many discoveries of flora, fauna and geography, as well as being the first to identify the Kuznetsk Basin, the world’s largest coal deposit. He also made many novel observations on the region’s nomadic and settled tribes, which were little known to Europeans. The result was his work, Voyage scientifique dans l'Altai oriental et les parties adjacentes de la frontiere de Chine (with atlas) (1845), a great classic of the study of Central Asia. Next, Chikhachyov dedicated then following 20 years to the exploration and study of Turkey. From 1845 to 1857, he served as the the attaché of the Russian Embassy in Constantinople, whereupon he learned to speak and write Ottoman Turkish. While Russia was long the Ottoman Empire’s foremost enemy, Chikhachyov’s brilliance and charm ensured that he was able to forge relationships with Ottoman officials and intellectuals that managed to weather Russo-Turkish conflicts. From 1847 to 1863, Chikhachyov led a series of expeditions across Anatolia that made many important discoveries regarding geography, geology climatology, zoology, botany and paleontology. The present map is one of the key products of Chikhachyov’s expeditions. In line with his habit of recruiting the best possible people to help him publish and disseminate his discoveries, he asked his friend General Bolotov to draft the present map from the sources that Chikhachyov and his associations acquired in Turkey. Chikhachyov travels in Anatolia resulted in his colossal work, Asie Mineure; description physique, statistique et archeologique, 4 volumes with 3 atlases (Paris, 1853-69), still one of the greatest scientific monuments of the study of Western Asia. Even in his twilight years, Chikhachyov continued to travel widely, exploring and writing on Spain, Algeria and Tunisia. He remained ‘in the saddle’, so to speak, until his death at the age of 91 in 1890, leaving a legacy from 50 years of adventurers that hardly anyone could possible equal. In his will he left the French Academy of Sciences 100,000 Francs (then an enormous sum) to establish the Prix Tchihatcheff, a prestigious award that was given annually to one of the world’s great explorers.\" (Alexander Johnson, 2022) Bibliothèque nationale de France, département Cartes et plans, GE C-10625; British Library: Cartographic Items 1259.c.; Harvard University: MAP-LC G7430 1853; OCLC: 843954561, 872118497 556426281, 494447389, 1040521264, 9087235125; The Journal of the Royal Geographic Society of London, Volume 23 (1853), p. xlvi; Heinrich KIEPERT, Memoir über die Construktion der Karte von Kleinasien und Türkisch Armenien (Berlin, 1854), pp. 175-8; Mittheilungen aus Justus Perthes' Geographischer Anstalt, Band 6 (Gotha), p. 314. Subjects:",
+          "bredd": 6504,
+          "hojd": 9072,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/%28Covers_to%29_Carte_g%C3%A9ographique_de_l%27Asie_Mineure_r%C3%A9dig%C3%A9e_%C3%A0_l%27%C3%A9chelle_de_1-_1_000_000%2C_par_A._de_Bolotoff_%28IA_dr_covers-to-carte-gographique-de-lasie-mineure-rdige-lchelle-de-1-15009001%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "David Rumsey Historical Map Collection"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Endeavour’s naturalists at the Endeavour River"
+    },
+    {
+      "id": "observatoriet-i-dusky-sound-1773",
+      "titel": "William Wales observatorium i Dusky Sound",
+      "plats": "Tamatea/Dusky Sound i Fiordland på Nya Zeelands Sydö; observatoriet låg på Astronomer's Point i Pickersgill Harbour",
+      "start": 1773,
+      "varldsdel": "Oceanien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:'View in Pickersgill Harbour, Dusky Bay, New Zealand' RMG L8610.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:%27View_in_Pickersgill_Harbour,_Dusky_Bay,_New_Zealand%27_RMG_L8610.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "William Hodges",
+          "datum": "between 1773 and 1776 date QS:P571,+1773-00-00T00:00:00Z/8,P1319,+1773-00-00T00:00:00Z/9,P1326,+1776-00-00T00:00:00Z/9",
+          "datum_original": "between 1773 and 1776 date QS:P571,+1773-00-00T00:00:00Z/8,P1319,+1773-00-00T00:00:00Z/9,P1326,+1776-00-00T00:00:00Z/9",
+          "datum_fil": "2017-09-22 09:04:15",
+          "kredit": "http://collections.rmg.co.uk/collections/objects/13846",
+          "beskrivning": "'View in Pickersgill Harbour, Dusky Bay, New Zealand' Hodges' paintings of the Pacific are vivid records of British exploration. He was appointed by the Admiralty to record the places discovered on Cook's second voyage, undertaken in the 'Resolution' and 'Adventure', 1772-75. This was primarily in the form of drawings, with some oil sketches, many later converted to engravings in the official voyage account. He also completed large oil paintings for exhibition in London on his return, which exercised lasting influence on European ideas of the Pacific. The National Maritime Museum holds 26 oils relating to the voyage of which 24 were either painted for or acquired by the Admiralty. Cook's main purpose on this expedition was to locate, if possible, the much talked-of but unknown Southern Continent and further expand knowledge of the central Pacific islands, in which Hodges' records of coastal profiles were in part important for navigational reasons. This painting depicts the 'Resolution' moored alongside the shore in Pickersgill Harbour, Dusky Bay, New Zealand, where Cook’s two ships arrived on 11 April 1773. The harbour was named after Richard Pickersgill, the 'Resolution's' third lieutenant, who observed its safety and convenience as an anchorage, made possible through the deep water close in to the shore. The area is shown thickly wooded with dense, cool temperate rain forest and Hodges has carefully delineated the botanical features of the exotic vegetation, ferns, creepers and giant forest trees. As Cook noted in his account, nature conveniently provided a large tree growing horizontally over the water that was transformed into a gangplank. Hodges has chosen this natural gangway as the subject of his painting as seen from the ship, as it reached the ship's gunwale. A heavy tackle from one of 'Resolution's' yardarms is shown both securing the ship to the tree and perhaps also supporting the flimsy bridge. Hodges has also created an unusual compositional device, using a section of the ship's hull in silhouette. This implies his vantage point as being either from the port quarter-gallery window of the cabin, looking forward, or given the low angle even from a boat under the stern. The sunlight shining through the trees highlights the clearing that the 'Resolution's' astronomer, William Wales, and his assistants created in the forest to pitch their special observatory tent and provide a clear sky view for astronomical observation. The tent can be glimpsed in the clearing with some clothes hanging out to dry, taking advantage of the good weather. One of the sailors is depicted as he returns aboard from a smoking fire in the background on the left. He has possibly used the fire to cook a large blue fish, which he is holding his hand as he crosses the gangway. The image concentrates on the profound beauty of Dusky Bay, where Hodges spent a considerable amount of time painting and drawing. He has observed the sense of loneliness, mystery and grandeur that pervaded the place, in this romantic evocation of an aesthetic response to nature. Dusky Bay proved a recurrent subject for Hodges, featuring also in BHC2371, BHC1907 and BHC1908. This was probably due to the sense of paradise that it evoked, as the first landfall made by Cook’s ships in New Zealand after an arduous sweep of the Antarctic Ice. X-rays of this painting made in 2004 revealed that Hodges had attempted to capture the extreme Antarctic scenery, with two icebergs clearly visible in a previous composition beneath ‘Pickersgill Harbour’. The unusually shaped iceberg to the left matches a drawing by voyage naturalist George Forster, and description by voyage Astronomer William Wales as like ‘an old square castle, one end of which had fallen into Ruins, and it had a Hole quite through it whose roof so exactly resembled the Gothic arch of an old Postern Gateway that I believe it would have puzzled an Architect to have built it truer’. Icebergs', painted reconstruction from x-ray of BHC2370 by Pieter van der Merwe. BHC2370",
+          "bredd": 1280,
+          "hojd": 1069,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/%27View_in_Pickersgill_Harbour%2C_Dusky_Bay%2C_New_Zealand%27_RMG_L8610.jpg/960px-%27View_in_Pickersgill_Harbour%2C_Dusky_Bay%2C_New_Zealand%27_RMG_L8610.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "HMS Adventure (ship, 1771)",
+            "HMS Resolution (ship, 1770, Whitby)",
+            "Oil paintings in the Royal Museums Greenwich",
+            "Paintings by William Hodges",
+            "Tamatea / Dusky Sound"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:'View in Pickersgill Harbour, Dusky Bay, New Zealand' RMG F3422.tiff",
+          "filsida": "https://commons.wikimedia.org/wiki/File:%27View_in_Pickersgill_Harbour,_Dusky_Bay,_New_Zealand%27_RMG_F3422.tiff",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "William Hodges",
+          "datum": "between 1773 and 1776 date QS:P571,+1773-00-00T00:00:00Z/8,P1319,+1773-00-00T00:00:00Z/9,P1326,+1776-00-00T00:00:00Z/9",
+          "datum_original": "between 1773 and 1776 date QS:P571,+1773-00-00T00:00:00Z/8,P1319,+1773-00-00T00:00:00Z/9,P1326,+1776-00-00T00:00:00Z/9",
+          "datum_fil": "2017-09-22 09:15:21",
+          "kredit": "http://collections.rmg.co.uk/collections/objects/13846",
+          "beskrivning": "'View in Pickersgill Harbour, Dusky Bay, New Zealand' Hodges' paintings of the Pacific are vivid records of British exploration. He was appointed by the Admiralty to record the places discovered on Cook's second voyage, undertaken in the 'Resolution' and 'Adventure', 1772-75. This was primarily in the form of drawings, with some oil sketches, many later converted to engravings in the official voyage account. He also completed large oil paintings for exhibition in London on his return, which exercised lasting influence on European ideas of the Pacific. The National Maritime Museum holds 26 oils relating to the voyage of which 24 were either painted for or acquired by the Admiralty. Cook's main purpose on this expedition was to locate, if possible, the much talked-of but unknown Southern Continent and further expand knowledge of the central Pacific islands, in which Hodges' records of coastal profiles were in part important for navigational reasons. This painting depicts the 'Resolution' moored alongside the shore in Pickersgill Harbour, Dusky Bay, New Zealand, where Cook’s two ships arrived on 11 April 1773. The harbour was named after Richard Pickersgill, the 'Resolution's' third lieutenant, who observed its safety and convenience as an anchorage, made possible through the deep water close in to the shore. The area is shown thickly wooded with dense, cool temperate rain forest and Hodges has carefully delineated the botanical features of the exotic vegetation, ferns, creepers and giant forest trees. As Cook noted in his account, nature conveniently provided a large tree growing horizontally over the water that was transformed into a gangplank. Hodges has chosen this natural gangway as the subject of his painting as seen from the ship, as it reached the ship's gunwale. A heavy tackle from one of 'Resolution's' yardarms is shown both securing the ship to the tree and perhaps also supporting the flimsy bridge. Hodges has also created an unusual compositional device, using a section of the ship's hull in silhouette. This implies his vantage point as being either from the port quarter-gallery window of the cabin, looking forward, or given the low angle even from a boat under the stern. The sunlight shining through the trees highlights the clearing that the 'Resolution's' astronomer, William Wales, and his assistants created in the forest to pitch their special observatory tent and provide a clear sky view for astronomical observation. The tent can be glimpsed in the clearing with some clothes hanging out to dry, taking advantage of the good weather. One of the sailors is depicted as he returns aboard from a smoking fire in the background on the left. He has possibly used the fire to cook a large blue fish, which he is holding his hand as he crosses the gangway. The image concentrates on the profound beauty of Dusky Bay, where Hodges spent a considerable amount of time painting and drawing. He has observed the sense of loneliness, mystery and grandeur that pervaded the place, in this romantic evocation of an aesthetic response to nature. Dusky Bay proved a recurrent subject for Hodges, featuring also in BHC2371, BHC1907 and BHC1908. This was probably due to the sense of paradise that it evoked, as the first landfall made by Cook’s ships in New Zealand after an arduous sweep of the Antarctic Ice. X-rays of this painting made in 2004 revealed that Hodges had attempted to capture the extreme Antarctic scenery, with two icebergs clearly visible in a previous composition beneath ‘Pickersgill Harbour’. The unusually shaped iceberg to the left matches a drawing by voyage naturalist George Forster, and description by voyage Astronomer William Wales as like ‘an old square castle, one end of which had fallen into Ruins, and it had a Hole quite through it whose roof so exactly resembled the Gothic arch of an old Postern Gateway that I believe it would have puzzled an Architect to have built it truer’. X-ray of BHC2370 showing icebergs painted on canvas prior to Hodge's painting \"Pickersgill Harbour\"",
+          "bredd": 3480,
+          "hojd": 3000,
+          "mime": "image/tiff",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/%27View_in_Pickersgill_Harbour%2C_Dusky_Bay%2C_New_Zealand%27_RMG_F3422.tiff/lossy-page1-960px-%27View_in_Pickersgill_Harbour%2C_Dusky_Bay%2C_New_Zealand%27_RMG_F3422.tiff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "HMS Adventure (ship, 1771)",
+            "HMS Resolution (ship, 1770, Whitby)",
+            "Oil paintings in the Royal Museums Greenwich",
+            "Paintings by William Hodges",
+            "Tamatea / Dusky Sound"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "William Wales’s observatory at Dusky Sound"
+    },
+    {
+      "id": "kalaniopuus-fjadermantel-till-cook",
+      "titel": "Kalaniʻōpuʻu ger Cook sin fjädermantel",
+      "plats": "Kealakekuabukten, Hawaiʻi",
+      "start": 1779,
+      "varldsdel": "Oceanien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "two-sources",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Kalaniʻōpuʻu gives Cook his feather cloak Kealakekua Bay"
     },
     {
       "id": "hawaiis-enande",
@@ -769,6 +1063,32 @@
         }
       ],
       "soktext": "Keōua is killed at Puʻukoholā"
+    },
+    {
+      "id": "observatoriet-i-recherche-bay-1792",
+      "titel": "Franska forskare mäter jordmagnetismen i Recherche Bay",
+      "plats": "Recherche Bay i sydöstra Tasmanien (Australien); observatoriet låg på udden som i dag heter Bennett's Point",
+      "start": 1792,
+      "varldsdel": "Oceanien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "French scientists measure the Earth’s magnetism at Recherche Bay"
+    },
+    {
+      "id": "duff-nar-tahiti-1797",
+      "titel": "Missionsskeppet Duff når Tahiti",
+      "plats": "Matavai Bay, Tahiti, Franska Polynesien",
+      "start": 1797,
+      "varldsdel": "Oceanien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The mission ship Duff reaches Tahiti Matavai Bay"
     }
   ]
 }
