@@ -77,6 +77,7 @@ jobs:
         run: |
           python3 -m pip install pillow
           python3 -I tests/bild-hamta-test.py
+          python3 -I tests/hamta-lokalt-test.py
       - name: Kontrollera att religionslagret räknar rubriker som Official och State and majority som officiell religion (#1609)
         run: python3 -I tests/religioner-test.py
       - name: Översätt samtidigt - inga nya oöversatta texter och inga inaktuella översättningar (#675)

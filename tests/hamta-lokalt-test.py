@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Prov för tools/hamta_lokalt.py och --lokal-mapp i tools/bild_hamta.py. Inget nätverk används: transporten är falsk
+och sömnen är falsk, så 429, Retry-After, omförsök och stopp går att prova utan väntetid. git-delen provas i en tillfällig kopia."""
+import importlib.util
+import io
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def ladda(namn, fil):
+    spec = importlib.util.spec_from_file_location(namn, ROOT / 'tools' / fil)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+hl = ladda('hamta_lokalt', 'hamta_lokalt.py')
+
+JPEG = b'\xff\xd8\xff\xe0' + b'0' * 200
+PNG = b'\x89PNG\r\n\x1a\n' + b'0' * 100
+SVG = b'<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"></svg>\n'
+HTML = b'<!DOCTYPE html><html><body>Too many requests</body></html>'
+
+
+def check(cond, msg):
+    if not cond:
+        print('FEL:', msg)
+        sys.exit(1)
+
+
+class Falsk:
+    """Transport: svar per adress (lista som förbrukas, den sista upprepas) eller en funktion."""
+
+    def __init__(self, svar):
+        self.svar, self.anrop = svar, []
+
+    def __call__(self, url, headers, timeout, max_bytes):
+        self.anrop.append((url, headers))
+        s = self.svar.get(url)
+        if s is None:
+            return 404, {}, b''
+        if isinstance(s, list):
+            x = s.pop(0) if len(s) > 1 else s[0]
+        else:
+            x = s
+        if isinstance(x, Exception):
+            raise x
+        return x
+
+
+def hamtare(svar, **kw):
+    sov = []
+    t = Falsk(svar)
+    return hl.Hamtare(transport=t, sleep=sov.append, logg=lambda *_: None, **kw), t, sov
+
+
+def post(ref, id=None, passa=False, filnamn=None):
+    return {'ref': ref, 'id': id, 'passa': passa, 'filnamn': filnamn}
+
+
+def main():
+    # --- referenser och filnamn
+    check(hl.commons_titel('File:Skåne_vapen.svg') == 'File:Skåne vapen.svg', 'understreck blir mellanslag')
+    check(hl.commons_titel('https://commons.wikimedia.org/wiki/File:Sk%C3%A5ne_vapen.svg#x') == 'File:Skåne vapen.svg', 'filsidans adress')
+    check(hl.commons_titel('https://example.org/x.jpg') is None, 'annan adress är inte Commons')
+    check(hl.filepath_url('File:Skåne vapen.svg') == 'https://commons.wikimedia.org/wiki/Special:FilePath/Sk%C3%A5ne_vapen.svg', 'FilePath-adress')
+    check(hl.filepath_url('File:A b.jpg', 960).endswith('/A_b.jpg?width=960'), 'bredd i adressen')
+    check('/' not in hl.sakert_filnamn('a/b\\c:d*e?') and hl.sakert_filnamn('Bohuslän vapen') == 'Bohuslän_vapen', 'säkert filnamn')
+    # --- filtyp efter innehållet, inte efter vad servern säger
+    check([hl.filtyp(x) for x in (JPEG, PNG, SVG, HTML, b'', b'GIF89a..', b'%PDF-1.4')] == ['jpg', 'png', 'svg', None, None, 'gif', 'pdf'], 'filtyp')
+    check(hl.filtyp(b'\xef\xbb\xbf<svg xmlns="x"></svg>') == 'svg', 'SVG med BOM')
+
+    with tempfile.TemporaryDirectory() as tmp:
+        mapp = Path(tmp) / 'inkommande' / 'prov'
+        u960 = hl.filepath_url('File:Exempel a.jpg', 960)
+        uorig = hl.filepath_url('File:Exempel a.jpg')
+        h, t, sov = hamtare({u960: [(200, {}, PNG)], hl.filepath_url('File:Vapen b.svg'): (200, {}, SVG),
+                             'https://example.org/data/x.png': (200, {}, PNG)})
+        poster = [post('File:Exempel a.jpg', 'handelse-a', passa=True), post('File:Vapen b.svg', None),
+                  post('https://example.org/data/x.png', None, filnamn='eget namn.png')]
+        # Vapen b kräver original: kör två omgångar med olika inställningar
+        idx = hl.kor(poster[:1] + poster[2:], mapp, h, original=False, bredd=960, paus=0, sleep=sov.append, logg=lambda *_: None)
+        f = {x['ref']: x for x in idx['filer']}
+        check(all(x['status'] == 'ok' for x in idx['filer']), f'allt ska bli klart: {idx}')
+        check(f['File:Exempel a.jpg']['fil'] == 'handelse-a__Exempel_a.png' and f['File:Exempel a.jpg']['hamtad_som'] == '960 px',
+              'filnamnet följer id och riktig filtyp (PNG även om namnet säger jpg)')
+        check(f['File:Exempel a.jpg'].get('passa') is True, 'passa-in följer med i registret')
+        check((mapp / 'eget_namn.png').exists(), 'URL-lista: eget filnamn')
+        check(json.loads((mapp / 'index.json').read_text(encoding='utf-8'))['schema'] == hl.SCHEMA, 'index.json skrivs')
+        check(f['File:Exempel a.jpg']['sha256'] and f['File:Exempel a.jpg']['bytes'] == len(PNG), 'sha256 och storlek')
+        check('github.com/DasKrokodil/historia-globen' in hl.USER_AGENT and '@' not in hl.USER_AGENT, 'User-Agent utan personuppgifter')
+        check(all(hh['User-Agent'] == hl.USER_AGENT for _, hh in t.anrop), 'User-Agent skickas')
+        # ny körning: redan hämtade hoppas över, inga nya anrop
+        antal = len(t.anrop)
+        hl.kor(poster[:1] + poster[2:], mapp, h, paus=0, sleep=sov.append, logg=lambda *_: None)
+        check(len(t.anrop) == antal, 'redan hämtade filer ska hoppas över')
+        # SVG: originalet hämtas och behåller SVG
+        idx = hl.kor([poster[1]], mapp, h, original=True, bredd=0, paus=0, sleep=sov.append, logg=lambda *_: None)
+        check(any(x['fil'] == 'Vapen_b.svg' for x in idx['filer'] if x.get('status') == 'ok'), 'SVG sparas som .svg')
+
+    # --- 429 med Retry-After: väntar och lyckas; Retry-After över taket ger "ej hämtad"
+    with tempfile.TemporaryDirectory() as tmp:
+        u = hl.filepath_url('File:A.jpg', 960)
+        h, t, sov = hamtare({u: [(429, {'retry-after': '7'}, b''), (200, {}, JPEG)]})
+        idx = hl.kor([post('File:A.jpg', 'a')], Path(tmp) / 'm', h, paus=0, sleep=sov.append, logg=lambda *_: None)
+        check(idx['filer'][0]['status'] == 'ok' and sov == [7], f'Retry-After ska respekteras: {idx} {sov}')
+        h, t, sov = hamtare({hl.filepath_url('File:B.jpg', 960): (429, {'retry-after': '9999'}, b''),
+                             hl.filepath_url('File:B.jpg'): (429, {'retry-after': '9999'}, b'')})
+        idx = hl.kor([post('File:B.jpg', 'b')], Path(tmp) / 'm2', h, paus=0, sleep=sov.append, logg=lambda *_: None)
+        check(idx['filer'][0]['status'] == 'ej hämtad' and not sov, 'för lång Retry-After väntas inte ut')
+
+    # --- 960 px nekas, originalet hämtas som reserv
+    with tempfile.TemporaryDirectory() as tmp:
+        h, t, sov = hamtare({hl.filepath_url('File:C.jpg', 960): (404, {}, b''), hl.filepath_url('File:C.jpg'): (200, {}, JPEG)})
+        idx = hl.kor([post('File:C.jpg', 'c')], Path(tmp) / 'm', h, paus=0, sleep=sov.append, logg=lambda *_: None)
+        check(idx['filer'][0]['status'] == 'ok' and idx['filer'][0]['hamtad_som'] == 'original', 'originalet som reserv')
+
+    # --- ett HTML-svar (felsida) sparas aldrig som bild
+    with tempfile.TemporaryDirectory() as tmp:
+        h, t, sov = hamtare({hl.filepath_url('File:D.jpg', 960): (200, {}, HTML), hl.filepath_url('File:D.jpg'): (200, {}, HTML)})
+        idx = hl.kor([post('File:D.jpg', 'd')], Path(tmp) / 'm', h, paus=0, sleep=sov.append, logg=lambda *_: None)
+        check(idx['filer'][0]['status'] == 'ej hämtad' and not list((Path(tmp) / 'm').glob('*.jpg')) and not list((Path(tmp) / 'm').glob('d__*')),
+              'felsida ska inte sparas som bild')
+
+    # --- stopp: tre nekade anrop i rad avbryter, resten markeras, och en ny körning fortsätter
+    with tempfile.TemporaryDirectory() as tmp:
+        svar = {}
+        for n in 'EFGH':
+            svar[hl.filepath_url(f'File:{n}.jpg', 960)] = (429, {'retry-after': '1'}, b'')
+            svar[hl.filepath_url(f'File:{n}.jpg')] = (429, {'retry-after': '1'}, b'')
+        h, t, sov = hamtare(svar)
+        poster = [post(f'File:{n}.jpg', n.lower()) for n in 'EFGH']
+        mapp = Path(tmp) / 'm'
+        idx = hl.kor(poster, mapp, h, paus=0, sleep=sov.append, logg=lambda *_: None)
+        check(idx['stoppad'] and all(x['status'] == 'ej hämtad' for x in idx['filer']), 'stopp efter flera 429 i rad')
+        check(len(t.anrop) < 4 * 2 * 3, f'ska sluta fråga efter stoppet, gjorde {len(t.anrop)} anrop')
+        ej = hl.skriv_ej_hamtade(mapp, poster, idx)
+        check(ej and ej.read_text(encoding='utf-8').count('\n') == 5, 'ej-hamtade.txt har kommentar + 4 rader')
+        # ej-hamtade.txt går att läsa som --lista
+        check([p['ref'] for p in hl.las_lista(ej)] == [f'File:{n}.jpg' for n in 'EFGH'], 'ej-hamtade.txt är en giltig --lista')
+        # nu fungerar nätet: samma kommando fortsätter
+        h2, t2, sov2 = hamtare({hl.filepath_url(f'File:{n}.jpg', 960): (200, {}, JPEG) for n in 'EFGH'})
+        idx = hl.kor(poster, mapp, h2, paus=0, sleep=sov2.append, logg=lambda *_: None)
+        check(all(x['status'] == 'ok' for x in idx['filer']) and not idx['stoppad'], 'en ny körning tar de som saknas')
+        check(hl.skriv_ej_hamtade(mapp, poster, idx) is None and not (mapp / 'ej-hamtade.txt').exists(), 'gammal ej-hamtade.txt tas bort')
+
+    # --- okända referenser och LoC
+    with tempfile.TemporaryDirectory() as tmp:
+        h, t, sov = hamtare({})
+        idx = hl.kor([post('skräp'), post('https://www.loc.gov/item/2004668148/')], Path(tmp) / 'm', h, paus=0, sleep=sov.append, logg=lambda *_: None)
+        check([x['status'] for x in idx['filer']] == ['ej hämtad', 'ej hämtad'] and not t.anrop, 'okänd referens och LoC ger "ej hämtad" utan anrop')
+
+    # --- listor
+    with tempfile.TemporaryDirectory() as tmp:
+        lf = Path(tmp) / 'l.txt'
+        lf.write_text('# kommentar\nFile:X.jpg\tid-x\nFile:Y.jpg\tid-y\tpassa-in\n\nFile:Z.jpg\n', encoding='utf-8')
+        ps = hl.las_lista(lf)
+        check([(p['ref'], p['id'], p['passa']) for p in ps] == [('File:X.jpg', 'id-x', False), ('File:Y.jpg', 'id-y', True), ('File:Z.jpg', None, False)], 'las_lista')
+
+    # --- bildbacklogg: ej-hamtade och godkända lista-rader, men inte händelser som redan har en bild
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'data' / 'utkast' / 'bildbatch').mkdir(parents=True)
+        (rot / 'images' / 'events').mkdir(parents=True)
+        (rot / 'images' / 'events' / 'klar.webp').write_bytes(b'x')
+        (rot / 'data' / 'utkast' / 'bildbatch' / 'a-ej-hamtade.txt').write_text('File:A.jpg\tsaknas\nFile:K.jpg\tklar\n', encoding='utf-8')
+        (rot / 'data' / 'utkast' / 'bildbatch' / 'b-lista.txt').write_text('# bortkommenterad\n# File:N.jpg\tnej\nFile:A.jpg\tsaknas\nFile:B.jpg\tsaknas-ocksa\tpassa-in\n', encoding='utf-8')
+        bb = hl.bildbacklogg(rot)
+        check([(p['ref'], p['id'], p['passa']) for p in bb] == [('File:A.jpg', 'saknas', False), ('File:B.jpg', 'saknas-ocksa', True)],
+              f'bildbacklogg: {bb}')
+
+    # --- git: egen gren, bara mappen, tillbaka till ursprunglig gren, aldrig main
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        def g(*a, cwd):
+            return subprocess.run(['git'] + list(a), cwd=str(cwd), check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True).stdout.strip()
+        bare, klon = tmp / 'origin.git', tmp / 'klon'
+        subprocess.run(['git', 'init', '-q', '--bare', str(bare)], check=True)
+        subprocess.run(['git', 'init', '-q', '-b', 'main', str(klon)], check=True)
+        g('config', 'user.email', 'prov@example.org', cwd=klon)
+        g('config', 'user.name', 'Prov', cwd=klon)
+        g('remote', 'add', 'origin', str(bare), cwd=klon)
+        (klon / 'README').write_text('x', encoding='utf-8')
+        g('add', 'README', cwd=klon)
+        g('commit', '-qm', 'start', cwd=klon)
+        (klon / 'annat.txt').write_text('stage:ad men inte vår', encoding='utf-8')
+        g('add', 'annat.txt', cwd=klon)
+        m = klon / 'inkommande' / 'vapen'
+        m.mkdir(parents=True)
+        (m / 'a.svg').write_bytes(SVG)
+        (m / 'index.json').write_text('{}', encoding='utf-8')
+        gren = hl.push(m, 'vapen', logg=lambda *_: None)
+        check(gren == 'inkommande/vapen', f'grennamn {gren}')
+        check(g('rev-parse', '--abbrev-ref', 'HEAD', cwd=klon) == 'main', 'ska hamna på ursprunglig gren igen')
+        check('inkommande/vapen/a.svg' in g('ls-tree', '-r', '--name-only', gren, cwd=klon), 'filen ligger på grenen')
+        check('annat.txt' not in g('ls-tree', '-r', '--name-only', gren, cwd=klon), 'bara mappen committas, inget annat som råkar vara stage:at')
+        check(g('rev-parse', '--verify', 'inkommande/vapen', cwd=bare) == g('rev-parse', gren, cwd=klon), 'grenen är pushad')
+        check(subprocess.run(['git', 'rev-parse', '--verify', 'main'], cwd=str(bare), stdout=subprocess.PIPE, stderr=subprocess.PIPE).returncode != 0,
+              'main ska aldrig pushas')
+        # utan git-kopia: begriplig felkod
+        try:
+            hl.push(tmp / 'inte-git', 'x', logg=lambda *_: None)
+            check(False, 'push utanför en git-kopia ska ge fel')
+        except RuntimeError as e:
+            check('git-kopia' in str(e) or 'repot' in str(e), 'felmeddelande')
+
+    # --- bild_hamta.py --lokal-mapp läser index.json
+    bh = ladda('bild_hamta', 'bild_hamta.py')
+    with tempfile.TemporaryDirectory() as tmp:
+        mapp = Path(tmp)
+        (mapp / 'a.jpg').write_bytes(JPEG)
+        (mapp / 'index.json').write_text(json.dumps({'schema': hl.SCHEMA, 'filer': [
+            {'ref': 'File:A.jpg', 'status': 'ok', 'fil': 'a.jpg'}, {'ref': 'File:B.jpg', 'status': 'ej hämtad'},
+            {'ref': 'File:C.jpg', 'status': 'ok', 'fil': 'saknas.jpg'}]}), encoding='utf-8')
+        lok = bh.las_lokal_mapp(mapp)
+        check(list(lok) == ['File:A.jpg'] and lok['File:A.jpg'].read_bytes() == JPEG, 'las_lokal_mapp tar bara filer som finns och är ok')
+    print('hamta-lokalt-test: ok')
+
+
+if __name__ == '__main__':
+    main()
