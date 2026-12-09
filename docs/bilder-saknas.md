@@ -1112,3 +1112,35 @@ Sju av fjorton händelser fick en bild (`gabarnmung`, `kuk-jordbruk`, `lapitakul
 | `spansk-chamorriska-krigen` | Kandidaten är en gravyr av kvinnor som sköter trädgårdar utanför regeringsbyggnaden på Guam. Titeln visar vardagsliv i trädgårdarna vid regeringsbyggnaden, inte kriget 1670. |
 
 Någon egen sökning på Commons efter andra bilder gjordes inte (Wikimedia svarade 429 på de första anropen); de sju kan prövas i en senare körning.
+
+## Oceanien 1830–1988, omgång 2 av 2 (#3084, 2026-12-09)
+
+Två av tretton händelser fick en bild (`kingitanga-forsta-maorikungen` och `black-friday-skogsbranderna-1939`). Kandidatfilerna hämtades hemifrån (`tools/hamta_lokalt.py`) och licensen kontrollerades i varje filsidas wikitext (`action=raw`) 2026-12-09. De elva nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `svarta-linjen` | Kandidaterna är en karta över Tasmaniens stambana från 1880 och ett foto från 1938 av guvernörer ombord på RMS Ormonde vid ett Australia Day-lunch. Ingen visar operationen 1830. |
+| `pinjarramassakern` | Kandidaten är ett nutida foto (2020, CC BY-SA 4.0) av minnesplatsen med en minnessten. Nutida minnesstenar används inte, och fotot visar inte händelsen 1834. |
+| `forsta-testmatchen-i-cricket` | Kandidaterna är ett foto från Boxing Day-testet 2015 och kabeltelegram från det andra testet i Bodyline-serien 1932. Ingen visar testmatchen 1877. |
+| `nya-zeeland-blir-dominion` | Kandidaterna är en värnpliktsaffisch från första världskriget och ett porträtt av Robin Hyde. Ingen visar att Nya Zeeland blev dominion 1907. |
+| `coniston-massakern` | Kandidaten är ett foto från 1938–1948 av Frederick Brooks grav nära Coniston (CC BY-SA 4.0). Det är en minnesvård över den vite dingojägare vars död föregick straffexpeditionerna (händelsens text), inte en bild av massakern, och den lyfter fram bara den ena sidan; den valdes bort. |
+| `caledon-bay-krisen` | Kandidaten är en modern topografisk karta över Arnhemland (2009). Kartan visar inte krisen. |
+| `emukriget` | **Ej hämtad.** Enda kandidaten är ett collage som en användare gjorde 2021 av sex Commons-filer (bland annat en kulspruta, en död emu och ett bo med ägg); collaget är en egen sammanställning med flera upphov och bildformatet passar inte kortet. De enskilda fotona namnges på collagets filsida men har inte öppnats. Se kommandot nedan. |
+| `fiji-blir-sjalvstandigt` | Kandidaten är ett nutida foto (2019, CC BY-SA 4.0) av Queens Road i Nadi. Det visar platsen i dag, inte självständigheten 1970. |
+| `papua-nya-guinea-blir-sjalvstandigt` | Kandidaterna är två moderna provinskartor. Kartor används inte här, och ingen av dem visar självständigheten 1975. |
+| `maori-officiellt-sprak` | Kandidaterna är ett foto vars titel gäller ett yttrande över lagförslaget om nyzeeländskt teckenspråk och ett foto av vulkanen Whakaari. Ingen visar lagen om maori 1987. |
+| `bougainvillekonflikten` | Kandidaten är en karta över Bougainvilles distrikt (SVG). Kartan visar inte konflikten. |
+
+**Karta:** `black-friday-skogsbranderna-1939` fick en karta ändå, eftersom den är den enda bilden som visar just bränderna 1939 och dess egen titel säger det. Upphovsperson och datum är oklara på filsidan (se källpostens `note`); tas inte kartan med av granskaren, är det bara `images/events/black-friday-skogsbranderna-1939.webp`, `image`-fältet och källposten som tas bort.
+
+**Ej hämtad (`emukriget`), kommando för DasKrokodil:** hämta de två enskilda fotona som collaget bygger på (Wikimedia svarar ofta 429 från molnet), kör hemifrån i projektmappen:
+
+```bash
+printf 'File:Lewis Gun during Emu War.jpg\temukriget\nFile:Ray Owen during Emu War.jpg\temukriget\n' > emukriget.txt
+```
+
+```bash
+python3 tools/hamta_lokalt.py --namn emukriget --lista emukriget.txt --push
+```
+
+Skriv sedan till Claude Code: "Grenen `inkommande/emukriget` finns". Licensen på varje fil kontrolleras då på filsidan.
