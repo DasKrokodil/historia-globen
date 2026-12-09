@@ -1,0 +1,94 @@
+# Hämta filer hemifrån och lägg upp dem (för DasKrokodil)
+
+Molnsessionerna delar en utgående adress som Wikimedia ofta stoppar (felet "429, för många förfrågningar"), särskilt när originalfiler hämtas (SVG-vapen, flaggor, stora bilder). Från din egen dator går samma hämtning snabbt. Skriptet `tools/hamta_lokalt.py` gör det du gjorde för landskapsvapnen, men säkrare:
+
+- hämtar filerna från en lista (eller ett filnamn) och sparar varje fil **som en egen fil** med ett läsbart namn (inte alla efter varandra i en enda fil),
+- kontrollerar att varje fil är en riktig bild eller SVG och inte ett felmeddelande,
+- väntar när Wikimedia säger åt det, och fortsätter där det slutade om du kör samma kommando igen,
+- kan lägga filerna på en egen gren och pusha den (`--push`), så att du slipper ladda upp för hand.
+
+Skriptet **kontrollerar inte licensen** och väljer ingenting. Det gör en agent efteråt, med filsidan som underlag, som för landskapsvapnen.
+
+## Det du behöver (en gång)
+
+- Python 3.7 eller nyare. Testa: `python3 --version` (på Windows: `py -3 --version`).
+- Git och en kopia av repot på din dator, så att du kan köra kommandona från projektmappen. Kör `git pull` först, så att du har skriptet.
+
+Står det "python3 hittades inte" på Windows: byt `python3` mot `py -3` i alla kommandon nedan.
+
+## Så gör du
+
+1. Öppna en terminal i projektmappen (mappen som heter `historia-globen`) och hämta senaste versionen:
+
+```bash
+cd ~/historia-globen
+```
+
+```bash
+git switch main && git pull
+```
+
+2. Kör ett av kommandona nedan, ett i taget. `--namn` är bara ett namn på omgången; filerna hamnar i `inkommande/<namn>/`. Lägg till `--push` sist om du vill att skriptet också lägger upp dem (se "Ladda upp" nedan).
+
+**Alla bilder som väntar på nedladdning i backloggen** (de som finns i `data/utkast/bildbatch/` men saknar bildfil, i dag 7 stycken):
+
+```bash
+python3 tools/hamta_lokalt.py --namn bilder --bildbacklogg
+```
+
+**En färdig lista** (till exempel en agents lista över vapen eller flaggor, en rad per fil: `File:Namn.svg`, ev. tabb och id). SVG-filer ska alltid hämtas som original:
+
+```bash
+python3 tools/hamta_lokalt.py --namn vapen --original --lista vapen.txt
+```
+
+**En enstaka Commons-fil** (upprepa `--fil` för flera):
+
+```bash
+python3 tools/hamta_lokalt.py --namn prov --original --fil "File:Gotland vapen.svg"
+```
+
+**Andra källor än Commons** (till exempel en datafil): skriv en fil med en rad per fil, `adress`, tabb, `filnamn`, och kör:
+
+```bash
+python3 tools/hamta_lokalt.py --namn data --urls min-lista.txt
+```
+
+3. Skriptet skriver en rad per fil och till sist en sammanfattning. Filerna ligger i `inkommande/<namn>/` tillsammans med `index.json` (ett register över vad som hämtats). Det som inte gick står i `ej-hamtade.txt` i samma mapp.
+
+**Säger skriptet att Wikimedia ber oss vänta:** vänta cirka tio minuter och kör exakt samma kommando igen. Det som redan är hämtat hoppas över.
+
+## Ladda upp
+
+**Det enklaste:** lägg `--push` sist i kommandot. Skriptet skapar en egen gren som heter `inkommande/<namn>`, committar bara mappen `inkommande/<namn>/`, pushar grenen och sätter dig tillbaka på din gren. Det rör aldrig `main`. Exempel:
+
+```bash
+python3 tools/hamta_lokalt.py --namn bilder --bildbacklogg --push
+```
+
+Skriv sedan till Claude Code: "Grenen `inkommande/bilder` finns". Då läggs filerna in och kontrolleras (licens, bildtext, källpost).
+
+**Om `--push` inte fungerar** (till exempel inloggningen): filerna ligger kvar i mappen. Ladda då upp dem på GitHub:
+
+1. Gå till `https://github.com/DasKrokodil/historia-globen`.
+2. Tryck **Add file**, sedan **Upload files**. Välj **inte** "Create new file": då klistras text in som en enda fil, och det var vad som hände med `img/flags/inkommande`.
+3. Dra in **filerna** (markera dem i mappen `inkommande/<namn>/` och dra, inklusive `index.json`). GitHub tar högst 100 filer åt gången: dela upp i flera omgångar med olika `--namn`.
+4. Välj längst ned **Create a new branch for this commit** och skriv ett grennamn, till exempel `inkommande-bilder`. Pusha aldrig direkt till `main`.
+
+## Vad agenten gör efteråt
+
+- **Bilder:** `python3 tools/bild_hamta.py --lista <lista> --lokal-mapp inkommande/<namn>`. Metadata och licens hämtas som vanligt (det går bra från molnet), men själva bildfilen läses från din mapp i stället för från Wikimedia. Allt som inte är public domain, CC0, CC BY eller CC BY-SA avvisas som förut, och licens, bildtext och källpost kontrolleras av en agent.
+- **Vapen och flaggor:** filnamnet matchas mot filsidan och licensen läses per fil, som i [beslutet 2026-12-09](beslut/2026-12-09-landskapsvapen-omgang-2-2553.md).
+- **Mappen `inkommande/<namn>/` följer inte med till `main`:** agenten tar bort den i sin pull request, så att råfilerna inte ligger kvar i projektet.
+
+## Om något går fel
+
+| Du ser | Gör så här |
+|---|---|
+| `python3: command not found` | Windows: `py -3` i stället. Mac: installera Python från python.org. |
+| `HTTP 429` och "Wikimedia bad oss vänta" | Vänta tio minuter, kör samma kommando igen. |
+| `svaret är ingen bild- eller SVG-fil` | Filen finns inte eller är blockerad; den hoppas över och står i `ej-hamtade.txt`. |
+| `HTTP 404` | Filnamnet är felstavat eller filen är raderad på Commons. |
+| `Kunde inte pusha automatiskt` | Använd uppladdningen på GitHub ovan. Filerna ligger kvar. |
+
+Skriptet gör inget annat än att hämta och spara filer i `inkommande/` (och, med `--push`, committa den mappen på en egen gren). Det skickar ingen information om dig: användaragenten har bara projektets publika adress.
