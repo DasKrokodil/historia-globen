@@ -3,12 +3,12 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 26,
-    "kandidater": 46,
-    "troliga": 44,
+    "handelser": 51,
+    "kandidater": 61,
+    "troliga": 59,
     "flaggade": 2,
     "avvisade": 0,
-    "smala": 11,
+    "smala": 12,
     "ej_hamtade": 0
   },
   "handelser": [
@@ -137,6 +137,19 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Francis Xavier arrives in Japan Kagoshima"
+    },
+    {
+      "id": "wan-quan-douzhen-xinfa-1549",
+      "titel": "Wan Quan skriver om variolation",
+      "plats": "Huanggang, Hubei, Kina (Wan Quans födelseort)",
+      "start": 1549,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Wan Quan writes about inoculation Huanggang"
     },
     {
       "id": "andra-slaget-vid-panipat",
@@ -319,6 +332,162 @@
       "anmarkningar": [
         "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
       ]
+    },
+    {
+      "id": "paradesi-synagogan-i-kochi",
+      "titel": "Paradesi-synagogan byggs i Kochi",
+      "plats": "Mattancherry i Kochi, Kerala, Indien",
+      "start": 1568,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Paradesi Synagogue, Kochi, Kerala, 2026-09-07 (2).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Paradesi_Synagogue,_Kochi,_Kerala,_2026-09-07_(2).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Galib Tufan",
+          "datum": "2026-09-07 07:18:18",
+          "datum_original": "2026-09-07 07:18:18",
+          "datum_fil": "2026-09-24 14:26:50",
+          "kredit": "Own work",
+          "beskrivning": "Paradesi Synagogue (also known as the Mattancherry Synagogue) in Jew Town, Kochi, Kerala, India. Built in 1568 by Samuel Castiel, David Belila, and Joseph Levi for the Paradesi Jewish community, it is the oldest active synagogue in the Commonwealth of Nations. The complex stands on land granted by the Raja of Kochi, Rama Varma, and shares a wall with the adjacent Mattancherry Palace temple.",
+          "bredd": 3667,
+          "hojd": 5533,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Paradesi_Synagogue%2C_Kochi%2C_Kerala%2C_2026-09-07_%282%29.jpg/960px-Paradesi_Synagogue%2C_Kochi%2C_Kerala%2C_2026-09-07_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Clock tower of the Paradesi Synagogue",
+            "Cultural heritage monuments in Kerala",
+            "Exteriors of synagogues",
+            "Kochi 'Jew Town'"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Paradesi Synagogue, Kochi, Kerala, 2026-09-07.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Paradesi_Synagogue,_Kochi,_Kerala,_2026-09-07.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Galib Tufan",
+          "datum": "2026-09-07 07:18:18",
+          "datum_original": "2026-09-07 07:18:18",
+          "datum_fil": "2026-09-29 05:23:09",
+          "kredit": "Own work",
+          "beskrivning": "Paradesi Synagogue (also known as the Mattancherry Synagogue) in Jew Town, Kochi, Kerala, India. Built in 1568 by Samuel Castiel, David Belila, and Joseph Levi for the Paradesi Jewish community, it is the oldest active synagogue in the Commonwealth of Nations. The complex stands on land granted by the Raja of Kochi, Rama Varma, and shares a wall with the adjacent Mattancherry Palace temple.",
+          "bredd": 4000,
+          "hojd": 5671,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Paradesi_Synagogue%2C_Kochi%2C_Kerala%2C_2026-09-07.jpg/960px-Paradesi_Synagogue%2C_Kochi%2C_Kerala%2C_2026-09-07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Clock tower of the Paradesi Synagogue",
+            "Cultural heritage monuments in Kerala",
+            "Exteriors of synagogues",
+            "Kochi 'Jew Town'"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Paradesi Synagogue, Kochi, Kerala, 2026-09-07 (6).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Paradesi_Synagogue,_Kochi,_Kerala,_2026-09-07_(6).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Galib Tufan",
+          "datum": "2026-09-07 07:17:15",
+          "datum_original": "2026-09-07 07:17:15",
+          "datum_fil": "2026-09-24 14:26:49",
+          "kredit": "Own work",
+          "beskrivning": "Paradesi Synagogue (also known as the Mattancherry Synagogue) in Jew Town, Kochi, Kerala, India. Built in 1568 by Samuel Castiel, David Belila, and Joseph Levi for the Paradesi Jewish community, it is the oldest active synagogue in the Commonwealth of Nations. The complex stands on land granted by the Raja of Kochi, Rama Varma, and shares a wall with the adjacent Mattancherry Palace temple.",
+          "bredd": 6000,
+          "hojd": 4000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Paradesi_Synagogue%2C_Kochi%2C_Kerala%2C_2026-09-07_%286%29.jpg/960px-Paradesi_Synagogue%2C_Kochi%2C_Kerala%2C_2026-09-07_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Clock tower of the Paradesi Synagogue",
+            "Cultural heritage monuments in Kerala",
+            "Exteriors of synagogues",
+            "Kochi 'Jew Town'"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Paradesi Synagogue, Kochi, Kerala, 2026-09-07 (3).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Paradesi_Synagogue,_Kochi,_Kerala,_2026-09-07_(3).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Galib Tufan",
+          "datum": "2026-09-07 07:16:58",
+          "datum_original": "2026-09-07 07:16:58",
+          "datum_fil": "2026-10-10 07:48:22",
+          "kredit": "Own work",
+          "beskrivning": "Paradesi Synagogue (also known as the Mattancherry Synagogue) in Jew Town, Kochi, Kerala, India. Built in 1568 by Samuel Castiel, David Belila, and Joseph Levi for the Paradesi Jewish community, it is the oldest active synagogue in the Commonwealth of Nations. The complex stands on land granted by the Raja of Kochi, Rama Varma, and shares a wall with the adjacent Mattancherry Palace temple.",
+          "bredd": 4000,
+          "hojd": 5611,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Paradesi_Synagogue%2C_Kochi%2C_Kerala%2C_2026-09-07_%283%29.jpg/960px-Paradesi_Synagogue%2C_Kochi%2C_Kerala%2C_2026-09-07_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Clock tower of the Paradesi Synagogue",
+            "Cultural heritage monuments in Kerala",
+            "Exteriors of synagogues"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Wooden sign board at the entrance of Paradesi Synagogue, Kochi.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Wooden_sign_board_at_the_entrance_of_Paradesi_Synagogue,_Kochi.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Galib Tufan",
+          "datum": "2026-09-07 07:19:09",
+          "datum_original": "2026-09-07 07:19:09",
+          "datum_fil": "2026-09-30 13:07:49",
+          "kredit": "Own work",
+          "beskrivning": "English: Wooden sign board and visiting hours display at the historic Paradesi Synagogue in Mattancherry, Kochi, Kerala, India. Built in 1568, it is the oldest active synagogue in the Commonwealth of Nations.",
+          "bredd": 4000,
+          "hojd": 6000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Wooden_sign_board_at_the_entrance_of_Paradesi_Synagogue%2C_Kochi.jpg/960px-Wooden_sign_board_at_the_entrance_of_Paradesi_Synagogue%2C_Kochi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Kochi 'Jew Town'",
+            "Paradesi Synagogue",
+            "Signs in Kerala",
+            "Signs in Kochi, Kerala"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Paradesi Synagogue is built in Kochi Mattancherry"
+    },
+    {
+      "id": "sumoturnering-hos-oda-nobunaga-1578",
+      "titel": "Oda Nobunagas stora sumoturnering",
+      "plats": "Troligen Azuchi, Ōmi, Japan",
+      "start": 1578,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Oda Nobunaga’s great sumo tournament Probably Azuchi"
     },
     {
       "id": "slaget-vid-komaki-nagakute",
@@ -653,6 +822,44 @@
       ]
     },
     {
+      "id": "bencao-gangmu-trycks-1596",
+      "titel": "Bencao gangmu trycks i Nanjing",
+      "plats": "Nanjing, Kina",
+      "start": 1596,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:First edition of Bencao Gangmu; Chinese, 1590 Wellcome L0039328.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:First_edition_of_Bencao_Gangmu;_Chinese,_1590_Wellcome_L0039328.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": null,
+          "datum": "2014-07-12 18:06:06",
+          "datum_original": null,
+          "datum_fil": "2014-07-12 18:06:06",
+          "kredit": "https://wellcomeimages.org/indexplus/obf_images/33/e1/f120b925164c35a8b897322aee0f.jpg (hi-res image) Gallery: https://wellcomeimages.org/indexplus/image/L0039328.html Wellcome Collection gallery (2018-03-29): https://wellcomecollection.org/works/x6pjksz3 CC-BY-4.0",
+          "beskrivning": "First page of the first edition ofBencao Gangmu(Systematic Materia Medica), woodblock print; held in held in the Rare Books collection of theLibrary of Zhongguo zhongyi yanjiu yuan(China Academy of Traditional Chinese Medicine.Li Shizhen completed his monumental pharmaceutical encyclopedia, Bencao gangmu, in 1578 at the age of 60. The first edition - known as the Jinling edition - was engraved by Hu Chenglong at Jinling (present-day Nanjing) in 1590. This is the first half-folio ofjuan(volume/fascicle) 1.Juan1 is devoted to a historical survey of the literature on materia medica. It includes an annotated bibliography and sections on key concepts of Chinese medicine and pharmacology. The bibliography begins with an introduction to the two ancient classicsShen Nong bencao jing(The Divine Farmer' s Canon of Materia Medica) andMingyi bielu(Additional Records of Famous Physicians) and concludes withBencao gangmuitself. Woodcut",
+          "bredd": 2083,
+          "hojd": 3125,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/First_edition_of_Bencao_Gangmu%3B_Chinese%2C_1590_Wellcome_L0039328.jpg/960px-First_edition_of_Bencao_Gangmu%3B_Chinese%2C_1590_Wellcome_L0039328.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Wellcome Rare Books Collection",
+            "Woodcut illustrations in the Wellcome Collection"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Bencao gangmu is printed in Nanjing Nanjing"
+    },
+    {
       "id": "sjoslaget-vid-myeongnyang",
       "titel": "Sjöslaget vid Myeongnyang",
       "plats": "Myeongnyangsundet vid ön Jindo, Korea",
@@ -805,6 +1012,100 @@
       "soktext": "The Adi Granth is placed in the Golden Temple"
     },
     {
+      "id": "donguibogam-1613",
+      "titel": "Dongui bogam, Koreas medicinska klassiker, utges",
+      "plats": "Korea (Joseon)",
+      "start": 1613,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Dongui bogam, a classic of Korean medicine, is published Korea (Joseon)"
+    },
+    {
+      "id": "fort-zeelandia-byggs",
+      "titel": "Holländarna bygger Fort Zeelandia",
+      "plats": "Fort Zeelandia, Anping, Tainan",
+      "start": 1624,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q20706255",
+      "kandidater": [
+        {
+          "fil": "File:Tainan Taiwan Fort-Zeelandia-01.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Tainan_Taiwan_Fort-Zeelandia-01.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "CEphoto, Uwe Aranas",
+          "datum": "2015-12-29",
+          "datum_original": "2015-12-29",
+          "datum_fil": "2016-01-14 19:22:01",
+          "kredit": "Own work",
+          "beskrivning": "An Ping, Tainan, Taiwan: Former Dutch fortification \"Fort Zeelandia\" .",
+          "bredd": 5193,
+          "hojd": 3462,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Tainan_Taiwan_Fort-Zeelandia-01.jpg/960px-Tainan_Taiwan_Fort-Zeelandia-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2015 photographs of Tainan",
+            "Brick stairs in Taiwan",
+            "Fort Zeelandia Observation Tower",
+            "Trees in Tainan"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
+      "id": "spanska-formosa",
+      "titel": "Spanska Formosa i norra Taiwan",
+      "plats": "Keelung (San Salvador)",
+      "start": 1626,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q74049",
+      "kandidater": [],
+      "soktext": "Spanish Formosa in northern Taiwan Keelung (San Salvador)",
+      "anmarkningar": [
+        "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+      ]
+    },
+    {
+      "id": "torkan-i-shaanxi-1627",
+      "titel": "Torkan i Shaanxi 1627",
+      "plats": "Shaanxi, norra Kina",
+      "start": 1627,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The drought in Shaanxi, 1627 Shaanxi"
+    },
+    {
+      "id": "kvinnor-forbjuds-i-kabuki-1629",
+      "titel": "Kvinnor förbjuds att spela kabuki",
+      "plats": "Kyoto, Japan",
+      "start": 1629,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Women are banned from performing kabuki Kyoto"
+    },
+    {
       "id": "sakoku-japan-stanger",
       "titel": "Japan stänger sig (sakoku)",
       "plats": "Japan (Dejima, Nagasaki)",
@@ -840,6 +1141,87 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "brottare-vid-hovet-i-vientiane-1641",
+      "titel": "Uppvisning av brottare och fäktare vid hovet i Vientiane",
+      "plats": "Vientiane, Laos",
+      "start": 1641,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "An exhibition of wrestlers and fencers at the court in Vientiane Vientiane"
+    },
+    {
+      "id": "qingdynastin-i-peking",
+      "titel": "Qingdynastin tar över i Peking",
+      "plats": "Peking, Kina (markören står vid staden där Qing först styrde från 1644)",
+      "start": 1644,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Qing dynasty takes over in Beijing Beijing"
+    },
+    {
+      "id": "belagringen-av-fort-zeelandia",
+      "titel": "Koxinga belägrar Fort Zeelandia",
+      "plats": "Fort Zeelandia, Anping, Tainan",
+      "start": 1661,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Koxinga besieges Fort Zeelandia Fort Zeelandia"
+    },
+    {
+      "id": "tungningriket",
+      "titel": "Tungningriket styr sydvästra Taiwan",
+      "plats": "Tungningriket (kring dagens Tainan)",
+      "start": 1662,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q152855",
+      "kandidater": [],
+      "soktext": "The Kingdom of Tungning rules south-western Taiwan",
+      "anmarkningar": [
+        "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+      ]
+    },
+    {
+      "id": "boxning-och-oxkapplopning-i-siam-1687",
+      "titel": "Boxning med snörda händer i Siam",
+      "plats": "Kungadömet Siam (punkten står i Ayutthaya, huvudstaden)",
+      "start": 1687,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Boxing with corded hands in Siam"
+    },
+    {
+      "id": "basho-oku-no-hosomichi-1689",
+      "titel": "Bashōs resa som blir Oku no Hosomichi",
+      "plats": "Matsushima och Okus inland, norra Japan",
+      "start": 1689,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Bashō’s journey that becomes Oku no Hosomichi"
     },
     {
       "id": "khalsa-grundas",
@@ -984,6 +1366,251 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Mount Fuji's latest eruption Mount Fuji"
+    },
+    {
+      "id": "kangxi-ordboken-1716",
+      "titel": "Kangxi-ordboken ges ut",
+      "plats": "Kina (Qingdynastin)",
+      "start": 1716,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Kangxi Dictionary WDL291.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Kangxi_Dictionary_WDL291.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Chen, Tingjing, 1639-1712",
+          "datum": "1716 date QS:P571,+1716-00-00T00:00:00Z/9",
+          "datum_original": "1716 date QS:P571,+1716-00-00T00:00:00Z/9",
+          "datum_fil": "2014-03-01 22:09:02",
+          "kredit": "http://www.wdl.org/media/291/service/thumbnail/6000x6000/1/1.jpg Gallery: http://www.wdl.org/en/item/291/",
+          "beskrivning": "This book was compiled by Zhang Yushu, Chen Tingjing, and other famous philologists and linguists from all over China in response to an edict from Emperor Shengzu in the 49th year of the Kangxi era. The work was completed in the 55th year of the Kangxi era. Through diplomats, missionaries, and the 1904 Saint Louis World Exposition, the Library of Congress acquired editions of the Kangxi Dictionary published in 1716, 1780, 1827, and 1878. Qing dynasty, 1644-1911",
+          "bredd": 1719,
+          "hojd": 1024,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Kangxi_Dictionary_WDL291.jpg/960px-Kangxi_Dictionary_WDL291.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Kangxi Dictionary"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Kangxi Dictionary is published China (Qing dynasty)"
+    },
+    {
+      "id": "cricket-vid-cambay-1721",
+      "titel": "Det första belagda cricketspelet i Indien",
+      "plats": "Vid Chimnah, cirka 30 engelska mil från Cambay (Khambhat), Gujarat, Indien",
+      "start": 1721,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The first recorded cricket in India At Chimnah"
+    },
+    {
+      "id": "forsta-kamtjatkaexpeditionen-1725",
+      "titel": "Första Kamtjatkaexpeditionen under Vitus Bering",
+      "plats": "Kamtjatka, Ryssland",
+      "start": 1725,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:This Chart was Compiled on the Siberian Expedition under the Command of Navy Captain Bering from Tobolsk to the Chukotkan Corner WDL2572.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:This_Chart_was_Compiled_on_the_Siberian_Expedition_under_the_Command_of_Navy_Captain_Bering_from_Tobolsk_to_the_Chukotkan_Corner_WDL2572.png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Bering, Vitus Jonassen (1681-1741)",
+          "datum": "between 1725 and 1730 date QS:P571,+1750-00-00T00:00:00Z/7,P1319,+1725-00-00T00:00:00Z/9,P1326,+1730-00-00T00:00:00Z/9",
+          "datum_original": "between 1725 and 1730 date QS:P571,+1750-00-00T00:00:00Z/7,P1319,+1725-00-00T00:00:00Z/9,P1326,+1730-00-00T00:00:00Z/9",
+          "datum_fil": "2014-03-11 05:45:52",
+          "kredit": "http://dl.wdl.org/2572.png Gallery: http://www.wdl.org/en/item/2572/",
+          "beskrivning": "Vitus Jonassen Bering (1681–1741) was born in Denmark but spent most of his adult life in the Russian navy. In 1725, Tsar Peter I (Peter the Great) instructed Bering to undertake an expedition to find the point at which Siberia connected to America. In what became known as the First Kamchatka Expedition (1725–30), Bering traveled overland from St. Petersburg via Tobolsk to the Kamchatka Peninsula, where he had a ship, the Saint Gabriel , constructed. In 1728 he sailed north along the coast of the Kamchatka Peninsula. In August of that year he passed between the two continents through the strait that would later bear his name, but he never spotted the Alaskan coast and was unable to determine whether Asia and North America were connected or separated by water. Upon his return to St. Petersburg, Bering presented to Empress Anna (reigned 1730–40) the maps prepared during the expedition. Unlike other maps of the expedition, this hand-drawn map contains ethnographic drawings, some of the first images of the inhabitants of Siberia. Peoples represented on the map include the Yakuts, Koriaks, Chukchi, Evenks (formerly known as the Tungus or Tunguz), Kamchadal (or Itelmen), and the Ainu people of the Kuril Islands. The Second Kamchatka Expedition of 1733–43, also led by Bering, finally resulted in the European discovery of Alaska and confirmation that Siberia and Alaska were indeed separated by water. Discovery and exploration; Indigenous peoples",
+          "bredd": 2338,
+          "hojd": 1024,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/This_Chart_was_Compiled_on_the_Siberian_Expedition_under_the_Command_of_Navy_Captain_Bering_from_Tobolsk_to_the_Chukotkan_Corner_WDL2572.png/960px-This_Chart_was_Compiled_on_the_Siberian_Expedition_under_the_Command_of_Navy_Captain_Bering_from_Tobolsk_to_the_Chukotkan_Corner_WDL2572.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "18th-century maps of Siberia",
+            "Bering expeditions",
+            "Church Slavonic-language maps",
+            "Fur clothing of Itelmen people",
+            "Indigenous people of Siberia in art",
+            "Skoropis"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:1st Kamchatka Expedition Bergh.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:1st_Kamchatka_Expedition_Bergh.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Васи́лий Никола́евич Берх (1781—1834)",
+          "datum": "19 th century date QS:P,+1850-00-00T00:00:00Z/7",
+          "datum_original": "19 th century date QS:P,+1850-00-00T00:00:00Z/7",
+          "datum_fil": "2013-07-07 09:44:04",
+          "kredit": "[1]",
+          "beskrivning": "The path of the w:First Kamchatka Expedition , by Vasily Berkh (Berg) (1781–1834).",
+          "bredd": 980,
+          "hojd": 592,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/1st_Kamchatka_Expedition_Bergh.jpg/960px-1st_Kamchatka_Expedition_Bergh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "19th-century maps of the Russian Empire",
+            "Bering expeditions",
+            "History of Kamchatka Krai"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Pjotr Tschaplin - Karte der Kamtschatka-Expedition.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Pjotr_Tschaplin_-_Karte_der_Kamtschatka-Expedition.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": null,
+          "datum": "2006-10-08 23:39:50",
+          "datum_original": null,
+          "datum_fil": "2006-10-08 23:39:50",
+          "kredit": null,
+          "beskrivning": null,
+          "bredd": 3000,
+          "hojd": 1313,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Pjotr_Tschaplin_-_Karte_der_Kamtschatka-Expedition.jpg/960px-Pjotr_Tschaplin_-_Karte_der_Kamtschatka-Expedition.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "18th-century maps of the Russian Empire",
+            "Bering expeditions",
+            "Church Slavonic-language maps",
+            "Georg Thomas von Asch",
+            "Indigenous people of Siberia in art",
+            "Skoropis"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:1911 Britannica-Bering Island, Sea and Strait.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:1911_Britannica-Bering_Island,_Sea_and_Strait.png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Encyclopædia Britannica, 1911",
+          "datum": "2015-01-13",
+          "datum_original": "2015-01-13",
+          "datum_fil": "2015-01-13 20:40:02",
+          "kredit": "Encyclopædia Britannica Eleventh Edition, Vol. 3, Page 775",
+          "beskrivning": "Map of the Bering Island , Sea and Strait . Illustration from 1911 Encyclopædia Britannica, article Bering Island, Sea and Strait",
+          "bredd": 529,
+          "hojd": 384,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/0/08/1911_Britannica-Bering_Island%2C_Sea_and_Strait.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Historical images of Bering Island",
+            "Maps from Encyclopædia Britannica",
+            "Old maps of the Bering Sea"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:L'Amerique Suivant Le R P Charlevoix Jte Mr De La Condamine et Plusieurs autres Nouvle Observations (MAPS 120).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:L%27Amerique_Suivant_Le_R_P_Charlevoix_Jte_Mr_De_La_Condamine_et_Plusieurs_autres_Nouvle_Observations_(MAPS_120).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Georges Louis Le Rouge",
+          "datum": "1746",
+          "datum_original": "1746",
+          "datum_fil": "2022-06-26 15:42:40",
+          "kredit": "World and Regional Maps Collection",
+          "beskrivning": "Copper engraving handcolored with watercolor. Paper contains watermarks.< Full color. Relief shown pictorially. Printed in the upper left corner in cartouche: \"L'Amerique Suivant Le R. P. Charlevoix Jte. Mr. De La Condamine. et Plusieurs autres Nouvle. Observations A Paris. Par le Sr. Le Rouge Ing. Geographe du Roy. rue des Grs. Augustins 1746.\" Printed in lower left corner is a table describing how the Americas have been divided up among owning European nations including France, Spain, Portugal, England and Denmark. The key shows which countries are in North America and South America. Also includes notes about which religions (Catholic, Protestant, Worship of the Sun, and the Cult of Idols) dominate in which regions. Printed in lower right corner is a numbered list of particular changes in this map: \"Changements de Cette Carte. 1o. Dans la Baye d'Hudson la baye Repulsée la Riviere de Vager et l'Isle decouverte par les Anglois en 1742. 2o. les Cinq Lacs au Nord du Lac Superieur le Fleuve de l'Ouest & par le R. P. Charlevoix 3o. la Riviere des Amazones par Mr. de la Condamine avec la Comunication a l'Orinoque par Rio 4o. les Cotes et les Isles sont prises sur les Cartes Marines que Mr. de Maurepas a fait faire.\" Printed in upper left corner in Northern Pacific Ocean are the tracks of Alexei Tchirkow's expedition from Kamchatka to the coast of Alaska in 1741. Depicts entire Western Hemisphere including North America, South America, Greenland, and the West Indies. Also includes part of western Africa, part of western Europe and some islands in the South Pacific including the Solomon Islands. North America has been divided into Canada, California, New Mexico, Florida, Carolina, and New England. South America has been divided into Terre Ferme, Mission Portugaises, Bresil, Paraguay, Terre Magellanique, Chili, and Peru. Shows the mythical Sea of the West, a River of the West running into it and the mythical kingdom of Quivira in the northwest coast of North America. Of note, the outline of Alaska is misshapen and much of the northwest portion of North America has been left blank or is distorted. Includes notes throughout on various discoveries of islands or places. The title cartouche is an decorated with flora, bows and arrows, a pitchfork and a parasol at the top. Prime Meridian: Ferro. Scale: ca. 1:19,000,000-40,000,000. George-Louis Le Rouge (fl. 1741-79) was a French cartographer and publisher. He also served as the \"Ingenieur Géographe du Roi\" in France. His 1778 atlas, \"Atlas Américain Septentrional\" was \"one of the best French collections of North American maps\" at the time of publication. His other works include \"Atlas General\" (1741-62), \"Recueil des Cartes Nouvelles (1742), \"Guerre en Europe (1743), \"Atlas Portatif\" (1748), and Recueil des Plans de l'Amerique Septentrional (1755) (Tooley, 389; Portinaro and Knirsch, 316). Pierre Francois-Xavier de Charlevoix was a Jesuit missionary who was commissioned by France in 1720 to explore the area west of the Great Lakes in Canada. During his expedition he saw Niagara and Detroit. He also followed the Mississippi River south. He believed the Missouri River headed west and subscribed to the belief in the mythical Sea of the West. His memoirs of his travels are highly descriptive and though he wrote them in 1723, they were not published until 1744 (Howgego, 217). Charles Marie de la Condamine was a French geographer and mathematician. In 1735, he was sent on an expedition to Peru to work determining distances between degrees of latitude. On his return, he explored parts of Brazil along the Amazon (Howgego, 583-4). Alaska was first discovered and mapped by Russian explorers in the eighteenth century. Peter the Great sent out his Danish captain, Vitus Bering in 1728. Bering left from Kamchatka Peninsula and heading east but had little luck in finding land in America. In 1732, Mikhail Gvozdev saw the eastern coast of the Diomede Islands in what is now modern-day Bering Strait, prompting more exploration. In spring of 1741, the Second Kamchatka Expedition began in which Bering was able to explore the Aleutian Islands. During this expedition, Bering and his fellow commander, Aleksei Chirikov (or Tschirikov), attempted to explored the northwest coast of Alaska. Chirikov had little luck, however, landing at Baker Island and coasting north towards Baranof Island. After an exploration boat from his voyage did not return, he decided to return to Kamchatka. Bering's voyage went worse. He was able to explore a little further south and land at Kayak Island during which time the major naturalist and scientist, Georg Steller, hurriedly conducted research on the island. On his return to Kamchatka, Bering wrecked on what is now modern-day Bering Island and died during the crew's stay on the island. After nearly a year, the remaining crew was able to build a ship from the wreckage of the first ship and sail back to Kamchatka, arriving in September of 1742 (Hayes, 102-5). This map is indicative of Tchirikow's exploration in 1741 and 1742 as well as expeditions by Charlevoix and La Condamine. Source(s): Hayes, Derek. \"America Discovered: A Historical Atlas of North American Exploration. Vancouver: Douglas and McIntyre, 2004. Portinaro, Pierluigi and Franco Knirsch. \"The Cartography of North America 1500-1800.\" New York: Facts on File, Inc., 1987. Tooley, Ronald Vere. \"Tooley's Dictionary of Mapmakers.\" Hertfordshire: Map Collector Publications Limited, 1979. Subjects (LCSH): America -- Discovery and exploration -- Maps -- Early works to 1800 ; Western Hemisphere -- Maps -- Early works to 1800 ; America--Maps--Early works to 1800.; Chirikov, Aleksei Il'ich, 1703-1748 -- Discovery and exploration. Categories: Exploration and Discovery; Mythical Places; Quivira; Cartographic Curiosa",
+          "bredd": 7106,
+          "hojd": 5551,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/L%27Amerique_Suivant_Le_R_P_Charlevoix_Jte_Mr_De_La_Condamine_et_Plusieurs_autres_Nouvle_Observations_%28MAPS_120%29.jpg/960px-L%27Amerique_Suivant_Le_R_P_Charlevoix_Jte_Mr_De_La_Condamine_et_Plusieurs_autres_Nouvle_Observations_%28MAPS_120%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1740s maps of the Americas",
+            "18th-century maps of the Pacific Ocean",
+            "Maps by Georges Louis Le Rouge"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The First Kamchatka Expedition under Vitus Bering Kamchatka"
+    },
+    {
+      "id": "gujin-tushu-jicheng-1725",
+      "titel": "Gujin tushu jicheng, en jättelik encyklopedi, blir klar",
+      "plats": "Kina (Qingdynastin)",
+      "start": 1725,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Gujin Tushu Jicheng - Xiaoxue sample.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Gujin_Tushu_Jicheng_-_Xiaoxue_sample.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Chen Menglei et al.",
+          "datum": "between 1700 and 1725 date QS:P,+1750-00-00T00:00:00Z/7,P1319,+1700-00-00T00:00:00Z/9,P1326,+1725-00-00T00:00:00Z/9",
+          "datum_original": "between 1700 and 1725 date QS:P,+1750-00-00T00:00:00Z/7,P1319,+1700-00-00T00:00:00Z/9,P1326,+1725-00-00T00:00:00Z/9",
+          "datum_fil": "2025-03-11 05:56:50",
+          "kredit": "Scan downloaded from http://pan.baidu.com",
+          "beskrivning": "The Gujin Tushu Jicheng (simplified Chinese: 古今图书集成; traditional Chinese: 古今圖書集成 ; pinyin: Gǔjīn Túshū Jíchéng; Wade–Giles: Ku-chin t'u-shu chi-ch'eng; literally: \"Complete Collection of Illustrations and Writings from the Earliest to Current Times\"), also known as the Imperial Encyclopaedia, is a vast encyclopaedic work written in China during the reigns of the Qing Dynasty emperors Kangxi and Yongzheng. It was begun in 1700 and completed in 1725. The work was headed initially by scholar Chen Menglei (陳夢雷), and later by Jiang Tingxi.",
+          "bredd": 3293,
+          "hojd": 1764,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Gujin_Tushu_Jicheng_-_Xiaoxue_sample.jpg/960px-Gujin_Tushu_Jicheng_-_Xiaoxue_sample.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Gujin Tushu Jicheng"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Gujin tushu jicheng, a vast encyclopaedia, is completed China (Qing dynasty)"
+    },
+    {
+      "id": "stellers-sjokor-1741-1768",
+      "titel": "Stellers sjökor upptäcks och är utdöda 1768",
+      "plats": "Beringön, Kommendörsöarna, Beringhavet",
+      "start": 1741,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Steller’s sea cows are found and extinct by 1768 Bering Island"
     },
     {
       "id": "afghansk-marathiska-kriget",
@@ -1326,6 +1953,19 @@
       ]
     },
     {
+      "id": "venuspassagen-1761-i-tobolsk",
+      "titel": "Venuspassagen 1761 observeras i Tobolsk",
+      "plats": "Tobolsk, Sibirien",
+      "start": 1761,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The 1761 transit of Venus is observed in Tobolsk Tobolsk"
+    },
+    {
       "id": "svalten-i-bengalen-1770",
       "titel": "Svälten i Bengalen 1770",
       "plats": "Bengalen och Bihar, i dag Indien och Bangladesh (markören i Murshidabad)",
@@ -1364,6 +2004,46 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "kaitai-shinsho-1774",
+      "titel": "Kaitai shinsho, Japans första översatta anatomibok",
+      "plats": "Japan",
+      "start": 1774,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Japanese Manuscript MS 32 Wellcome L0027031.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Japanese_Manuscript_MS_32_Wellcome_L0027031.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": null,
+          "datum": "2014-10-09 20:23:05",
+          "datum_original": null,
+          "datum_fil": "2014-10-09 20:23:05",
+          "kredit": "https://wellcomeimages.org/indexplus/obf_images/57/a8/89b5c4e922647413f79b50d892f3.jpg Gallery: https://wellcomeimages.org/indexplus/image/L0027031.html Wellcome Collection gallery (2018-03-30): https://wellcomecollection.org/works/suk25bhq CC-BY-4.0",
+          "beskrivning": "Kaitai Shinso, first edition 1774 The first translation into Japanese of the western medical book, Anatomische Tabellen composed by Johann Adam Kulmus (1699-1745) of Breslau. Anatomical engraving of male and female. Asian Collection Keywords: Anatomy; Johann Adam Kulmus",
+          "bredd": 3348,
+          "hojd": 5164,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Japanese_Manuscript_MS_32_Wellcome_L0027031.jpg/960px-Japanese_Manuscript_MS_32_Wellcome_L0027031.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Anatomy of the human abdomen",
+            "Japanese manuscripts, Wellcome Collection",
+            "Johann Adam Kulmus",
+            "Kaitai Shinsho"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "Kaitai shinsho, Japan’s first translated anatomy book Japan"
     },
     {
       "id": "tenmei-svalten",
@@ -1502,6 +2182,45 @@
         }
       ],
       "soktext": "The Great Tenmei famine"
+    },
+    {
+      "id": "doji-bara-svalten-1791",
+      "titel": "El Niño och Doji bara-svälten",
+      "plats": "Bijapur, Deccan, Indien",
+      "start": 1789,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "El Niño and the Doji bara famine Bijapur"
+    },
+    {
+      "id": "variolation-i-chikuzen-1789",
+      "titel": "Ogata Shunsaku variolerar barn i Chikuzen",
+      "plats": "Chikuzen (i dagens Fukuoka prefektur), Japan",
+      "start": 1789,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Ogata Shunsaku inoculates children in Chikuzen"
+    },
+    {
+      "id": "dream-of-the-red-chamber-1791",
+      "titel": "Dream of the Red Chamber trycks första gången",
+      "plats": "Kina (Qingdynastin)",
+      "start": 1791,
+      "varldsdel": "Asien",
+      "period": "tidigmodern",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Dream of the Red Chamber is first printed China (Qing dynasty)"
     }
   ]
 }

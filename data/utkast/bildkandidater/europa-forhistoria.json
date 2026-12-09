@@ -3,15 +3,502 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 48,
-    "kandidater": 62,
-    "troliga": 62,
-    "flaggade": 0,
+    "handelser": 106,
+    "kandidater": 137,
+    "troliga": 135,
+    "flaggade": 2,
     "avvisade": 0,
-    "smala": 10,
+    "smala": 21,
     "ej_hamtade": 0
   },
   "handelser": [
+    {
+      "id": "fotsparen-vid-happisburgh",
+      "titel": "Fotspåren vid Happisburgh",
+      "plats": "Happisburgh, Norfolk, England",
+      "start": -947999,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Photographs of Area A at Happisburgh (2).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Photographs_of_Area_A_at_Happisburgh_(2).png",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Nick Ashton, Simon G. Lewis, Isabelle De Groote, Sarah M. Duffy, Martin Bates, Richard Bates, Peter Hoare, Mark Lewis, Simon A. Parfitt, Sylvia Peglar, Craig Williams, Chris Stringer",
+          "datum": "2014-02-07 23:22:27",
+          "datum_original": "2014-02-07 23:22:27",
+          "datum_fil": "2014-02-07 23:46:06",
+          "kredit": "Nick Ashton, Simon G. Lewis, Isabelle De Groote, Sarah M. Duffy, Martin Bates, Richard Bates, Peter Hoare, Mark Lewis, Simon A. Parfitt, Sylvia Peglar, Craig Williams, Chris Stringer (2014) Hominin Footprints from Early Pleistocene Deposits at Happisburgh, UK. PLoS ONE 9(2): e88329. doi:10.1371/journal.pone.0088329",
+          "beskrivning": "Figure 4. Photographs of Area A at Happisburgh. a. View of footprint surface looking north. b. View of footprint surface looking south, also showing underlying horizontally bedded laminated silts. Photos: Simon Parfitt. doi:10.1371/journal.pone.0088329.g004",
+          "bredd": 1383,
+          "hojd": 1909,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Photographs_of_Area_A_at_Happisburgh_%282%29.png/960px-Photographs_of_Area_A_at_Happisburgh_%282%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Happisburgh footprints",
+            "Media from PLOS ONE",
+            "Outcrops in England",
+            "Pleistocene siltstone formations in the United Kingdom"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Happisburgh Area A showing the recorded surface area with footprints highlighted.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Happisburgh_Area_A_showing_the_recorded_surface_area_with_footprints_highlighted.png",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Nick Ashton, Simon G. Lewis, Isabelle De Groote, Sarah M. Duffy, Martin Bates, Richard Bates, Peter Hoare, Mark Lewis, Simon A. Parfitt, Sylvia Peglar, Craig Williams, Chris Stringer",
+          "datum": "2014-02-07 23:19:25",
+          "datum_original": "2014-02-07 23:19:25",
+          "datum_fil": "2014-02-07 23:46:03",
+          "kredit": "Nick Ashton, Simon G. Lewis, Isabelle De Groote, Sarah M. Duffy, Martin Bates, Richard Bates, Peter Hoare, Mark Lewis, Simon A. Parfitt, Sylvia Peglar, Craig Williams, Chris Stringer (2014) Hominin Footprints from Early Pleistocene Deposits at Happisburgh, UK. PLoS ONE 9(2): e88329. doi:10.1371/journal.pone.0088329",
+          "beskrivning": "Figure 10. Area A showing the recorded surface area with footprints highlighted. doi:10.1371/journal.pone.0088329.g010",
+          "bredd": 1724,
+          "hojd": 968,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Happisburgh_Area_A_showing_the_recorded_surface_area_with_footprints_highlighted.png/960px-Happisburgh_Area_A_showing_the_recorded_surface_area_with_footprints_highlighted.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Happisburgh footprints",
+            "Media from PLOS ONE"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Area A at Happisburgh - footprint 8.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Area_A_at_Happisburgh_-_footprint_8.png",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Nick Ashton, Simon G. Lewis, Isabelle De Groote, Sarah M. Duffy, Martin Bates, Richard Bates, Peter Hoare, Mark Lewis, Simon A. Parfitt, Sylvia Peglar, Craig Williams, Chris Stringer",
+          "datum": "2014-02-13 08:57:07",
+          "datum_original": "2014-02-13 08:57:07",
+          "datum_fil": "2014-02-13 08:07:41",
+          "kredit": "Detail from Nick Ashton, Simon G. Lewis, Isabelle De Groote, Sarah M. Duffy, Martin Bates, Richard Bates, Peter Hoare, Mark Lewis, Simon A. Parfitt, Sylvia Peglar, Craig Williams, Chris Stringer (2014) Hominin Footprints from Early Pleistocene Deposits at Happisburgh, UK. PLoS ONE 9(2): e88329. doi:10.1371/journal.pone.0088329",
+          "beskrivning": "Vertical image of Area A at Happisburgh (detail): enlarged photo of footprint 8 showing toe impressions.",
+          "bredd": 318,
+          "hojd": 318,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/7/76/Area_A_at_Happisburgh_-_footprint_8.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Happisburgh footprints",
+            "Media from PLOS ONE"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Photographs of Area A at Happisburgh (2) cropped.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Photographs_of_Area_A_at_Happisburgh_(2)_cropped.png",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Nick Ashton, Simon G. Lewis, Isabelle De Groote, Sarah M. Duffy, Martin Bates, Richard Bates, Peter Hoare, Mark Lewis, Simon A. Parfitt, Sylvia Peglar, Craig Williams, Chris Stringer",
+          "datum": "2014-02-07 23:22:27",
+          "datum_original": "2014-02-07 23:22:27",
+          "datum_fil": "2023-02-06 11:45:04",
+          "kredit": "Nick Ashton, Simon G. Lewis, Isabelle De Groote, Sarah M. Duffy, Martin Bates, Richard Bates, Peter Hoare, Mark Lewis, Simon A. Parfitt, Sylvia Peglar, Craig Williams, Chris Stringer (2014) Hominin Footprints from Early Pleistocene Deposits at Happisburgh, UK. PLoS ONE 9(2): e88329. doi:10.1371/journal.pone.0088329",
+          "beskrivning": "Figure 4. Photographs of Area A at Happisburgh. View of footprint surface looking north. Photos: Simon Parfitt. doi:10.1371/journal.pone.0088329.g004",
+          "bredd": 1330,
+          "hojd": 914,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Photographs_of_Area_A_at_Happisburgh_%282%29_cropped.png/960px-Photographs_of_Area_A_at_Happisburgh_%282%29_cropped.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Happisburgh footprints",
+            "Media from PLOS ONE",
+            "Outcrops in England",
+            "Pleistocene siltstone formations in the United Kingdom"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Vertical image of Area A at Happisburgh (2).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Vertical_image_of_Area_A_at_Happisburgh_(2).png",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Nick Ashton, Simon G. Lewis, Isabelle De Groote, Sarah M. Duffy, Martin Bates, Richard Bates, Peter Hoare, Mark Lewis, Simon A. Parfitt, Sylvia Peglar, Craig Williams, Chris Stringer",
+          "datum": "2014-02-07 23:23:36",
+          "datum_original": "2014-02-07 23:23:36",
+          "datum_fil": "2014-02-07 23:46:11",
+          "kredit": "Nick Ashton, Simon G. Lewis, Isabelle De Groote, Sarah M. Duffy, Martin Bates, Richard Bates, Peter Hoare, Mark Lewis, Simon A. Parfitt, Sylvia Peglar, Craig Williams, Chris Stringer (2014) Hominin Footprints from Early Pleistocene Deposits at Happisburgh, UK. PLoS ONE 9(2): e88329. doi:10.1371/journal.pone.0088329",
+          "beskrivning": "Figure 8. Vertical image of Area A at Happisburgh. a. Model of footprint surface generated from photogrammetric survey showing the 12 prints used in the metrical analyses of footprint size; b. Plot of length and width measurements of 12 prints showing possible individuals. Means and standard deviations for foot length and age for modern populations are also shown. doi:10.1371/journal.pone.0088329.g008",
+          "bredd": 2067,
+          "hojd": 2506,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Vertical_image_of_Area_A_at_Happisburgh_%282%29.png/960px-Vertical_image_of_Area_A_at_Happisburgh_%282%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Happisburgh footprints",
+            "Media from PLOS ONE"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Happisburgh footprints Happisburgh"
+    },
+    {
+      "id": "underkaken-fran-mauer",
+      "titel": "Underkäken från Mauer",
+      "plats": "Sandgropen i Mauer nära Heidelberg, Tyskland",
+      "start": -606999,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q475670",
+      "kandidater": [
+        {
+          "fil": "File:Unterkiefer von Mauer (Replika).JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Unterkiefer_von_Mauer_(Replika).JPG",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Gerbil",
+          "datum": "2008-07-27",
+          "datum_original": "2008-07-27",
+          "datum_fil": "2008-07-27 20:47:08",
+          "kredit": "Own work",
+          "beskrivning": "Mandible (lower jaw) of the type specimen of Homo heidelbergenis from Mauer near Heidelberg, Germany (replika, Museum Mauer)",
+          "bredd": 1756,
+          "hojd": 1697,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Unterkiefer_von_Mauer_%28Replika%29.JPG/960px-Unterkiefer_von_Mauer_%28Replika%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Mauer 1"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
+      "id": "tautavelmanniskan",
+      "titel": "Tautavelmänniskan i Aragogrottan",
+      "plats": "Caune de l’Arago vid Tautavel, Pyrénées-Orientales, Frankrike",
+      "start": -547999,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Caune de l'Arago 012.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Caune_de_l%27Arago_012.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Gerbil",
+          "datum": "2008-09",
+          "datum_original": "2008-09",
+          "datum_fil": "2008-09-20 10:51:47",
+          "kredit": "Own work",
+          "beskrivning": "Arago-cave, near Tautavel (Perpignan-region), France: archaeological context of finds as displayed in the Musée de Préhistoire, Tautavel",
+          "bredd": 2816,
+          "hojd": 2112,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Caune_de_l%27Arago_012.JPG/960px-Caune_de_l%27Arago_012.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Caune de l'Arago",
+            "Collection of prehistory of the Musée de Préhistoire de Tautavel",
+            "Tautavel Man"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Caune de l'Arago 013.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Caune_de_l%27Arago_013.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Gerbil",
+          "datum": "2008-09",
+          "datum_original": "2008-09",
+          "datum_fil": "2008-09-20 10:56:15",
+          "kredit": "Own work",
+          "beskrivning": "Arago-cave, near Tautavel (Perpignan-region), France: archaeological context of finds as displayed in the Musée de Préhistoire, Tautavel",
+          "bredd": 2816,
+          "hojd": 2112,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Caune_de_l%27Arago_013.JPG/960px-Caune_de_l%27Arago_013.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Caune de l'Arago",
+            "Collection of prehistory of the Musée de Préhistoire de Tautavel",
+            "Tautavel Man"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Homo erectus tautavelensis.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Homo_erectus_tautavelensis.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.5",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.5",
+          "upphovsperson": "No machine-readable author provided. Luna04~commonswiki assumed (based on copyright claims).",
+          "datum": "2004-10",
+          "datum_original": "2004-10",
+          "datum_fil": "2017-11-03 12:17:51",
+          "kredit": "No machine-readable source provided. Own work assumed (based on copyright claims).",
+          "beskrivning": "Tautavel Man ( Homo heilderbergensis / Preneandertal ) from 450 kya Arago Cave, France",
+          "bredd": 1000,
+          "hojd": 1020,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Homo_erectus_tautavelensis.jpg/960px-Homo_erectus_tautavelensis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Caune de l'Arago",
+            "Collection of prehistory of the Musée de Préhistoire de Tautavel",
+            "Tautavel Man"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "Tautavel Man in the Arago Cave"
+    },
+    {
+      "id": "spjuten-fran-schoningen",
+      "titel": "Spjuten från Schöningen",
+      "plats": "Brunkolsbrottet i Schöningen, Niedersachsen, Tyskland",
+      "start": -334999,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q320796",
+      "kandidater": [
+        {
+          "fil": "File:Schöningen Speer VII im Sediment 1997 © P. Pfarr NLD.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sch%C3%B6ningen_Speer_VII_im_Sediment_1997_%C2%A9_P._Pfarr_NLD.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0 de",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+          "upphovsperson": "P. Pfarr NLD",
+          "datum": "2007-10-15",
+          "datum_original": "2007-10-15",
+          "datum_fil": "2012-04-12 12:13:45",
+          "kredit": "Niedersächsisches Landesamt für Denkmalpflege",
+          "beskrivning": "Schöninger Speer VII in Fundlage",
+          "bredd": 1509,
+          "hojd": 2160,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Sch%C3%B6ningen_Speer_VII_im_Sediment_1997_%C2%A9_P._Pfarr_NLD.jpg/960px-Sch%C3%B6ningen_Speer_VII_im_Sediment_1997_%C2%A9_P._Pfarr_NLD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Schöninger Speere",
+            "Wooden spears"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Schöningen Klemmschaft I © C. S. Fuchs NLD.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sch%C3%B6ningen_Klemmschaft_I_%C2%A9_C._S._Fuchs_NLD.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0 de",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+          "upphovsperson": "C.S. Fuchs NLD",
+          "datum": "2007-10-16",
+          "datum_original": "2007-10-16",
+          "datum_fil": "2012-04-12 12:13:40",
+          "kredit": "Niedersächsisches Landesamt für Denkmalpflege",
+          "beskrivning": "Klemmschaft I aus Schöningen",
+          "bredd": 645,
+          "hojd": 2571,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/9/90/Sch%C3%B6ningen_Klemmschaft_I_%C2%A9_C._S._Fuchs_NLD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Archäologische Ausgrabungsstätten im Tagebau Schöningen"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Schöniger Speer Berlin Ausstellung Bewegte Zeiten.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sch%C3%B6niger_Speer_Berlin_Ausstellung_Bewegte_Zeiten.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": null,
+          "datum": "2018-09",
+          "datum_original": "2018-09",
+          "datum_fil": "2018-11-08 23:16:21",
+          "kredit": null,
+          "beskrivning": "Schöniger Speer in der Ausstellung \"Bewegte Zeiten. Archäologie in Deutschland\" in Berlin",
+          "bredd": 688,
+          "hojd": 1401,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Sch%C3%B6niger_Speer_Berlin_Ausstellung_Bewegte_Zeiten.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Bewegte Zeiten. Archäologie in Deutschland",
+            "Schöninger Speere"
+          ],
+          "smal": true
+        }
+      ]
+    },
+    {
+      "id": "samu-i-vertesszolos",
+      "titel": "Samu i Vértesszőlős",
+      "plats": "Vértesszőlős i Komárom-Esztergom, Ungern",
+      "start": -312999,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q1255478",
+      "kandidater": [
+        {
+          "fil": "File:Samu Wara.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Samu_Wara.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "paddynapper",
+          "datum": "2011-07-02 16:15",
+          "datum_original": "2011-07-02 16:15",
+          "datum_fil": "2012-10-24 15:35:18",
+          "kredit": "SAMU WARA Uploaded by Kafuffle",
+          "beskrivning": "Samu wara",
+          "bredd": 1564,
+          "hojd": 1928,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Samu_Wara.jpg/960px-Samu_Wara.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Samu Wara"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:As-Samu (997009453087605171.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:As-Samu_(997009453087605171.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Boris Carmi",
+          "datum": "1967 date QS:P571,+1967-00-00T00:00:00Z/9",
+          "datum_original": "1967 date QS:P571,+1967-00-00T00:00:00Z/9",
+          "datum_fil": "2021-12-27 18:32:05",
+          "kredit": "This image is available from National Library of Israel under the digital ID: 997009453087605171",
+          "beskrivning": "As-Samu' (West Bank)",
+          "bredd": 1576,
+          "hojd": 1596,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/As-Samu_%28997009453087605171.jpg/960px-As-Samu_%28997009453087605171.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "As-Samu",
+            "Meitar Collection",
+            "Meitar Collection (review needed)"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:As-Samu (997009452812005171.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:As-Samu_(997009452812005171.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Boris Carmi",
+          "datum": "1967 date QS:P571,+1967-00-00T00:00:00Z/9",
+          "datum_original": "1967 date QS:P571,+1967-00-00T00:00:00Z/9",
+          "datum_fil": "2021-12-27 18:30:31",
+          "kredit": "This image is available from National Library of Israel under the digital ID: 997009452812005171",
+          "beskrivning": "As-Samu' (West Bank)",
+          "bredd": 1625,
+          "hojd": 1547,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/As-Samu_%28997009452812005171.jpg/960px-As-Samu_%28997009452812005171.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "As-Samu",
+            "Meitar Collection",
+            "Meitar Collection (review needed)"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:As-Samu (997009453088205171.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:As-Samu_(997009453088205171.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Boris Carmi",
+          "datum": "1967 date QS:P571,+1967-00-00T00:00:00Z/9",
+          "datum_original": "1967 date QS:P571,+1967-00-00T00:00:00Z/9",
+          "datum_fil": "2021-12-27 18:33:41",
+          "kredit": "This image is available from National Library of Israel under the digital ID: 997009453088205171",
+          "beskrivning": "As-Samu' (West Bank)",
+          "bredd": 1615,
+          "hojd": 1635,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/As-Samu_%28997009453088205171.jpg/960px-As-Samu_%28997009453088205171.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "As-Samu",
+            "Meitar Collection",
+            "Meitar Collection (review needed)"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:As-Samu (997009453087505171.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:As-Samu_(997009453087505171.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Boris Carmi",
+          "datum": "1967 date QS:P571,+1967-00-00T00:00:00Z/9",
+          "datum_original": "1967 date QS:P571,+1967-00-00T00:00:00Z/9",
+          "datum_fil": "2021-12-27 18:31:50",
+          "kredit": "This image is available from National Library of Israel under the digital ID: 997009453087505171",
+          "beskrivning": "As-Samu' (West Bank)",
+          "bredd": 1566,
+          "hojd": 1596,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/As-Samu_%28997009453087505171.jpg/960px-As-Samu_%28997009453087505171.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "As-Samu",
+            "Meitar Collection",
+            "Meitar Collection (review needed)"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "Samu of Vértesszőlős Vértesszőlős",
+      "anmarkningar": [
+        "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+      ]
+    },
     {
       "id": "apidima",
       "titel": "Apidima: ett möjligt tidigt fynd av Homo sapiens i Europa",
@@ -24,6 +511,19 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Apidima: a possible early find of Homo sapiens in Europe"
+    },
+    {
+      "id": "grottbjornarna-i-prokosjevgrottan",
+      "titel": "Grottbjörnarna i Prokosjevgrottan",
+      "plats": "Prokosjevgrottan i Tjusovajas flodområde, Mellersta Ural, Ryssland",
+      "start": -52190,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The cave bears of Prokoshev Cave"
     },
     {
       "id": "ranis-zlaty-kun",
@@ -112,6 +612,19 @@
       "soktext": "The great eruption of Campi Flegrei Fuorigrotta in Naples"
     },
     {
+      "id": "askan-fran-campi-flegrei-nar-don",
+      "titel": "Askan från Campi Flegrei når Don",
+      "plats": "Kostjonki–Borsjtjovo på Dons västra strand, cirka 25 km söder om Voronezj, Ryssland; punkten är Wikipedias koordinater för fyndplatsområdet. Själva utbrottet skedde i Campi Flegrei vid Neapel, Italien",
+      "start": -37440,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Ash from Campi Flegrei reaches the Don"
+    },
+    {
       "id": "chauvetgrottan",
       "titel": "Målningarna i Chauvetgrottan",
       "plats": "Chauvetgrottan, Ardèche, Frankrike",
@@ -147,6 +660,204 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "kylan-i-kapovagrottan",
+      "titel": "Kylan i Kapovagrottan",
+      "plats": "Kapovagrottan (Sjulgan-Tasj) vid floden Belaja, Basjkortostan, Ryssland",
+      "start": -34450,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The cold in Kapova Cave"
+    },
+    {
+      "id": "neandertalbarnet-i-engis",
+      "titel": "Neandertalbarnet från Engis",
+      "plats": "Schmerlinggrottorna vid Engis, Belgien",
+      "start": -34160,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q1342416",
+      "kandidater": [
+        {
+          "fil": "File:Schmerling Planche I.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Schmerling_Planche_I.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "illisible",
+          "datum": "1833",
+          "datum_original": "1833",
+          "datum_fil": "2011-01-12 16:19:14",
+          "kredit": "Philippe-Charles Schmerling, Les recherches sur les ossements fossiles découverts dans les cavernes de la Province de Liège, Liège, P.J. Collardin, 1833-1834.",
+          "beskrivning": "Planche I illustrant Philippe-Charles Schmerling, Les recherches sur les ossements fossiles découverts dans les cavernes de la Province de Liège, Liège, P.J. Collardin, 1833-1834. Selon la légende : 1 - Crâne fossile humain, vu de profil = Engis I 2 - le même, vu de face 3 - Dent incisive supérieure humaine 4 - Frangment de la mâchoire supérieure humaine 5 - Les os maxillaires d'un individu jeune = celui de Engis 2, première trace trouvée d’un Néandertalien 6 - Fragment de la mâchoire inférieure humaine",
+          "bredd": 807,
+          "hojd": 530,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/0/06/Schmerling_Planche_I.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Engis 2"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
+      "id": "venus-fran-willendorf",
+      "titel": "Venus från Willendorf",
+      "plats": "Willendorf i Wachau, Niederösterreich, Österrike",
+      "start": -27999,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q131397",
+      "kandidater": [
+        {
+          "fil": "File:Venus von Willendorf 01.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Venus_von_Willendorf_01.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY 2.5",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.5",
+          "upphovsperson": "User:MatthiasKabel",
+          "datum": "2007-01-01",
+          "datum_original": "2007-01-01",
+          "datum_fil": "2007-01-04 21:20:07",
+          "kredit": "Own work",
+          "beskrivning": "Venus von Willendorf",
+          "bredd": 1428,
+          "hojd": 2684,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Venus_von_Willendorf_01.jpg/960px-Venus_von_Willendorf_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Archaeology of Central Europe",
+            "Sculptures on white background",
+            "Venus of Willendorf"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
+      "id": "venus-fran-dolni-vestonice",
+      "titel": "Venus från Dolní Věstonice",
+      "plats": "Dolní Věstonice söder om Brno, Mähren, Tjeckien",
+      "start": -26999,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "two-sources",
+      "wikidata": "Q552113",
+      "kandidater": [
+        {
+          "fil": "File:Vestonicka venuse edit.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Vestonicka_venuse_edit.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 2.5",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.5",
+          "upphovsperson": "che (Please credit as \"Petr Novák, Wikipedia\" in case you use this outside Wikimedia projects.) guidance: Danny B.",
+          "datum": "2007-09-02",
+          "datum_original": "2007-09-02",
+          "datum_fil": "2007-09-04 13:18:37",
+          "kredit": "che",
+          "beskrivning": "Věstonická Venus at the Mammoth Hunters exhibition in the National Museum in Prague",
+          "bredd": 1020,
+          "hojd": 1992,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Vestonicka_venuse_edit.jpg/960px-Vestonicka_venuse_edit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Věstonická venuše"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
+      "id": "venus-fran-moravany",
+      "titel": "Venus från Moravany",
+      "plats": "Moravany nad Váhom, Slovakien",
+      "start": -22799,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q938497",
+      "kandidater": [
+        {
+          "fil": "File:Moravianska venusa.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Moravianska_venusa.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "Attribution",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": null,
+          "upphovsperson": "Martin Hlauka (Pescan) 27 June 2005 00:18 (UTC)",
+          "datum": "2005-06-24",
+          "datum_original": "2005-06-24",
+          "datum_fil": "2008-09-19 10:45:07",
+          "kredit": "Own work",
+          "beskrivning": "Moravianska venuša. 22 800 rokov stará soška, nájdená pri obci Moravany nad Váhom.",
+          "bredd": 300,
+          "hojd": 400,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Moravianska_venusa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "23rd-century BC art",
+            "Venus of Moravany nad Váhom"
+          ],
+          "smal": true,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: Attribution"
+        }
+      ]
+    },
+    {
+      "id": "djurristningarna-i-coadalen",
+      "titel": "Djur ristades i Côadalen",
+      "plats": "Vale do Côa",
+      "start": -21999,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Look closer (28034103212).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Look_closer_(28034103212).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "Pedro from Maia (Porto), Portugal",
+          "datum": "2016-04-23 16:58",
+          "datum_original": "2016-04-23 16:58",
+          "datum_fil": "2016-07-09 00:58:37",
+          "kredit": "Look closer",
+          "beskrivning": "Prehistoric Rock-Art Site of the Côa Valley - Penascosa - Bull The Prehistoric Rock-Art Sites of the Côa Valley are open-air Paleolithic archaeological sites located in a region of northeastern Portugal, along the Portuguese-Spanish border. In the late 1980s, the engravings were discovered in Vila Nova de Foz Côa in the course of construction of a dam in the valley. The site is situated in the valley of the Côa River, and includes thousands of engraved rock drawings of horses, bovines and other animal, human and abstract figures, dated from 22,000 to 10,000 years BCE. The sites were reviewed by archeologists and other specialists of UNESCO and other agencies. Public support grew for preservation of the archeological artifacts and rock paintings both within Portugal and internationally, and in 1995 elections led to a change in government. The new prime minister cancelled the dam project. Since 1995, a team of archaeologists have been studying and cataloging this pre-historical complex. The Archaeological Park of the Côa Valley (Portuguese: Parque Arqueológico do Vale do Côa) was created to receive visitors and interpret the findings, and the Côa Museum was constructed here following a major design competition. Source: Wikipedia",
+          "bredd": 2448,
+          "hojd": 3696,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Look_closer_%2828034103212%29.jpg/960px-Look_closer_%2828034103212%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Núcleo de arte rupestre da Penascosa"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "Animal engravings in the Côa Valley Vale do Côa"
     },
     {
       "id": "lascaux",
@@ -285,6 +996,19 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Treatment of tooth decay at Villabruna"
+    },
+    {
+      "id": "renarna-i-sodra-sverige",
+      "titel": "Renarna lämnar södra Sverige",
+      "plats": "Södra och västra Sverige; punkten är Häckeberga i Skåne, en av fyndplatserna",
+      "start": -12065,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Reindeer leave southern Sweden"
     },
     {
       "id": "laacher-see-utbrottet",
@@ -466,6 +1190,19 @@
       ]
     },
     {
+      "id": "akrotiri-aetokremnos",
+      "titel": "Spår av de första människorna på Cypern",
+      "plats": "Akrotiri-Aetokremnos, Akrotirihalvön, Cypern",
+      "start": -9999,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Traces of the first people on Cyprus Akrotiri-Aetokremnos"
+    },
+    {
       "id": "baltiska-issjon-tappas-ut",
       "titel": "Baltiska issjön töms vid Billingen",
       "plats": "Billingen mellan Skövde och Skara, Västergötland, Sverige; punkten är berget, inte själva genombrottet",
@@ -477,6 +1214,131 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "The Baltic Ice Lake drains at Billingen"
+    },
+    {
+      "id": "difteri-i-sidelkino",
+      "titel": "Spår av difteri hos en jägare i Sidelkino",
+      "plats": "Sidelkino, Ryssland; punkten är koordinaterna i studiens tabell",
+      "start": -9386,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Traces of diphtheria in a hunter at Sidelkino Sidelkino"
+    },
+    {
+      "id": "pulli-boplatsen",
+      "titel": "Boplatsen i Pulli",
+      "plats": "Pulli vid Pärnu älv, Pärnumaa, Estland",
+      "start": -9299,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Pulli kiviaja asulakoht.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Pulli_kiviaja_asulakoht.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Oskar.susi",
+          "datum": "2010-10-02 12:26:47",
+          "datum_original": "2010-10-02 12:26:47",
+          "datum_fil": "2012-09-07 17:42:18",
+          "kredit": "Own work",
+          "beskrivning": "Kiviaja asulakoht. Asukoht: Pärnu maakond, Sauga vald, Pulli küla",
+          "bredd": 2409,
+          "hojd": 1013,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Pulli_kiviaja_asulakoht.jpg/960px-Pulli_kiviaja_asulakoht.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Pulli (Pärnu County)",
+            "Settlement sites in Estonia"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Vaade Pulli asula kohal asuvale külale 2021. aasta suvel.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Vaade_Pulli_asula_kohal_asuvale_k%C3%BClale_2021._aasta_suvel.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Sillerkiil",
+          "datum": "2021-06-29",
+          "datum_original": "2021-06-29",
+          "datum_fil": "2021-06-29 13:50:52",
+          "kredit": "Own work",
+          "beskrivning": "Vaade Pulli asula kohal asuvale külale 2021. aasta suvel",
+          "bredd": 4000,
+          "hojd": 2250,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Vaade_Pulli_asula_kohal_asuvale_k%C3%BClale_2021._aasta_suvel.jpg/960px-Vaade_Pulli_asula_kohal_asuvale_k%C3%BClale_2021._aasta_suvel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Aerial photographs of Pärnu County",
+            "Pulli (Pärnu County)",
+            "Pärnu River"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Parnumaa Pulli kyla.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Parnumaa_Pulli_kyla.png",
+          "kalla": "commons-sok",
+          "licens": "Estonian Land Board Maps",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": null,
+          "upphovsperson": "Urmas Derivative work: Marko027 ( etwiki )",
+          "datum": "2007-06-15",
+          "datum_original": "2007-06-15",
+          "datum_fil": "2010-08-30 12:21:11",
+          "kredit": "Pärnumaa vallad.svg",
+          "beskrivning": "Location of Pulli settlement in Pärnu County.",
+          "bredd": 360,
+          "hojd": 364,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Parnumaa_Pulli_kyla.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Locator maps of Estonia",
+            "Maps of Pärnu County",
+            "Tori Parish"
+          ],
+          "smal": true,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: Estonian Land Board Maps"
+        },
+        {
+          "fil": "File:Parnu in Estonia.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Parnu_in_Estonia.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "No machine-readable author provided. Senzeichi assumed (based on copyright claims).",
+          "datum": "2005-08-02",
+          "datum_original": "2005-08-02",
+          "datum_fil": "2007-05-18 02:13:21",
+          "kredit": "No machine-readable source provided. Own work assumed (based on copyright claims).",
+          "beskrivning": "Pärnu in Estonia",
+          "bredd": 640,
+          "hojd": 480,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/2/28/Parnu_in_Estonia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Locator maps of towns in Estonia"
+          ],
+          "smal": true
+        }
+      ],
+      "soktext": "The Pulli settlement"
     },
     {
       "id": "natet-fran-antrea",
@@ -568,6 +1430,149 @@
         }
       ],
       "soktext": "The Antrea net"
+    },
+    {
+      "id": "cheddarmannen",
+      "titel": "Cheddarmannen",
+      "plats": "Gough’s Cave, Cheddar Gorge, Somerset, England",
+      "start": -8299,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Cheddar man skull.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Cheddar_man_skull.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Photo by user:geni",
+          "datum": "2023-08-15",
+          "datum_original": "2023-08-15",
+          "datum_fil": "2023-08-15 11:35:40",
+          "kredit": "This image has been extracted from another file",
+          "beskrivning": "Cheddar man skull",
+          "bredd": 1407,
+          "hojd": 1855,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Cheddar_man_skull.jpg/960px-Cheddar_man_skull.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Cheddar Man"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Cheddar man 2024.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Cheddar_man_2024.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Geni",
+          "datum": "Oct 2024",
+          "datum_original": "Oct 2024",
+          "datum_fil": "2025-01-15 23:20:33",
+          "kredit": "Photo by user:geni",
+          "beskrivning": "Photo of the skeleton of cheddar man photographed from the side",
+          "bredd": 6232,
+          "hojd": 1169,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Cheddar_man_2024.JPG/960px-Cheddar_man_2024.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Cheddar Man"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Cheddar Man scull.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Cheddar_Man_scull.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "C. G. Seligman and F. G. Parsons",
+          "datum": "1903",
+          "datum_original": "1903",
+          "datum_fil": "2015-03-12 23:14:58",
+          "kredit": "https://www.jstor.org/stable/2843352",
+          "beskrivning": "Cheddar Man skull. The Cheddar Man: A Skeleton of Late Palaeolithic Date. C. G. Seligman and F. G. Parsons The Journal of the Royal Anthropological Institute of Great Britain and Ireland Vol. 44, (Jul. - Dec., 1914), pp. 241-263 Figure 2",
+          "bredd": 662,
+          "hojd": 939,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/5/52/Cheddar_Man_scull.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Cheddar Man"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Cheddar Man upper body.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Cheddar_Man_upper_body.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Geni",
+          "datum": "2018-07",
+          "datum_original": "2018-07",
+          "datum_fil": "2018-07-10 01:15:09",
+          "kredit": "Photo by user:geni",
+          "beskrivning": "Photo of the upper body of the cheddar man",
+          "bredd": 4323,
+          "hojd": 6468,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Cheddar_Man_upper_body.JPG/960px-Cheddar_Man_upper_body.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Cheddar Man"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Em - Cheddar Man - 1.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Em_-_Cheddar_Man_-_1.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Emőke Dénes",
+          "datum": "2018-08-30 15:34:23",
+          "datum_original": "2018-08-30 15:34:23",
+          "datum_fil": "2019-05-02 07:55:05",
+          "kredit": "kindly granted by the author",
+          "beskrivning": "The Cheddar Man at the Natural History Museum in London, England. At about 10,000 years old, this is the oldest nearly complete human skeleton ever found in Britain. He was about 166 centimetres tall. The hole in his forehad was the site of an infection, which may have killed him.",
+          "bredd": 4590,
+          "hojd": 3060,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Em_-_Cheddar_Man_-_1.jpg/960px-Em_-_Cheddar_Man_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Cheddar Man",
+            "Fossil Hominidae bones in the Natural History Museum, London"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "Cheddar Man Gough’s Cave"
+    },
+    {
+      "id": "saimavikaren-stangs-inne",
+      "titel": "Saimavikaren blir instängd i Saimen",
+      "plats": "Saimen, Finland; punkten är sjöns koordinater enligt Wikipedia",
+      "start": -8050,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Saimaa ringed seal is trapped in Lake Saimaa Lake Saimaa"
     },
     {
       "id": "pessekanoten",
@@ -698,6 +1703,45 @@
       ]
     },
     {
+      "id": "gropraden-vid-warren-field",
+      "titel": "Gropraden vid Warren Field",
+      "plats": "Warren Field vid Crathes, Aberdeenshire, Skottland",
+      "start": -7999,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The pit alignment at Warren Field"
+    },
+    {
+      "id": "tuggat-beck-pa-huseby-klev",
+      "titel": "Tandlossningsbakterier i tuggat beck på Huseby klev",
+      "plats": "Boplatsen Huseby klev i Morlanda socken på Orust, Bohuslän, Sverige; punkten är ön Orust enligt Wikipedia, inte boplatsen",
+      "start": -7940,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Gum-disease bacteria in chewed pitch at Huseby Klev"
+    },
+    {
+      "id": "kofelsskredet",
+      "titel": "Köfelsskredet i Ötztal",
+      "plats": "Köfels i Ötztal, kommunen Umhausen, Tyrolen, Österrike; punkten är kommunen Umhausens koordinater enligt Wikipedia, inte byn Köfels",
+      "start": -7577,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Köfels rockslide in the Ötztal"
+    },
+    {
       "id": "sesklo",
       "titel": "Bondebyn Sesklo i Thessalien",
       "plats": "Sesklo nära Volos, Magnesia, Thessalien, Grekland",
@@ -709,6 +1753,70 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "The farming village of Sesklo in Thessaly Sesklo near Volos"
+    },
+    {
+      "id": "gravfaltet-i-zvejnieki",
+      "titel": "Gravfältet i Zvejnieki",
+      "plats": "Zvejnieki vid sjön Burtnieks, norra Lettland",
+      "start": -7499,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Southwest Sweden hunter-gatherer Burial XXII (5000 BCE, reconstruction, Trelleborg Museum).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Southwest_Sweden_hunter-gatherer_Burial_XXII_(5000_BCE,_reconstruction,_Trelleborg_Museum).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Ylwa Moritz",
+          "datum": "2023-08-14",
+          "datum_original": "2023-08-14",
+          "datum_fil": "2023-08-14 16:15:31",
+          "kredit": "This image has been extracted from another file",
+          "beskrivning": "Southwest Sweden hunter-gatherer Burial XXII (5000 BCE, reconstruction, Trelleborg Museum)",
+          "bredd": 973,
+          "hojd": 1129,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Southwest_Sweden_hunter-gatherer_Burial_XXII_%285000_BCE%2C_reconstruction%2C_Trelleborg_Museum%29.jpg/960px-Southwest_Sweden_hunter-gatherer_Burial_XXII_%285000_BCE%2C_reconstruction%2C_Trelleborg_Museum%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Scandinavian Hunter-Gatherer",
+            "Trelleborgs museum"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Zvejnieki burial ground"
+    },
+    {
+      "id": "vulkanutbrotten-i-garrotxa",
+      "titel": "Vulkanutbrott och skogsbränder i Garrotxa",
+      "plats": "Pla de les Preses i Vall d’en Bas, Garrotxa, Katalonien, Spanien; punkten är borrkärnans läge enligt studien",
+      "start": -7450,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Volcanic eruptions and wildfires in La Garrotxa"
+    },
+    {
+      "id": "flimsskredet",
+      "titel": "Flimsskredet, Alpernas största bergskred",
+      "plats": "Flims i Graubünden, östra Schweiz; punkten är orten Flims, där skredets glidyta försvinner under rasmassorna",
+      "start": -7050,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Flims rockslide, the largest in the Alps Flims in Graubünden"
     },
     {
       "id": "akermyrapaddeln",
@@ -784,6 +1892,125 @@
       ]
     },
     {
+      "id": "bagarna-fran-holmegards-mosse",
+      "titel": "Bågarna från Holmegårds mosse",
+      "plats": "Holmegårds mosse vid Næstved, Själland, Danmark",
+      "start": -6999,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Holmegaard1.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Holmegaard1.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "MartinFields",
+          "datum": "2011-03-19 07:29:11",
+          "datum_original": "2011-03-19 07:29:11",
+          "datum_fil": "2013-05-19 21:27:14",
+          "kredit": "Own work",
+          "beskrivning": "An example of a Holmegaard type bow.",
+          "bredd": 2570,
+          "hojd": 771,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Holmegaard1.JPG/960px-Holmegaard1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Holmegaard bows"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Holmegaardbuerne (1).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Holmegaardbuerne_(1).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Toxophilus",
+          "datum": "2020-09-15 13:33:19",
+          "datum_original": "2020-09-15 13:33:19",
+          "datum_fil": "2021-05-09 18:52:11",
+          "kredit": "Own work",
+          "beskrivning": "Udstillet på Holmegaard Værk",
+          "bredd": 3024,
+          "hojd": 4032,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Holmegaardbuerne_%281%29.jpg/960px-Holmegaardbuerne_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Holmegaard bows"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Holmegaard2.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Holmegaard2.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "MartinFields",
+          "datum": "2011-03-19 07:30:50",
+          "datum_original": "2011-03-19 07:30:50",
+          "datum_fil": "2013-05-19 21:27:14",
+          "kredit": "Own work",
+          "beskrivning": "A closeup of the handle of a Holmegaard type bow.",
+          "bredd": 2576,
+          "hojd": 1920,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Holmegaard2.JPG/960px-Holmegaard2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Holmegaard bows"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Holmegaardbuerne (2).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Holmegaardbuerne_(2).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Toxophilus",
+          "datum": "2020-09-15 13:33:58",
+          "datum_original": "2020-09-15 13:33:58",
+          "datum_fil": "2021-05-09 18:52:11",
+          "kredit": "Own work",
+          "beskrivning": "Udstillet på Holmegaard Værk",
+          "bredd": 3024,
+          "hojd": 4032,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Holmegaardbuerne_%282%29.jpg/960px-Holmegaardbuerne_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Holmegaard bows"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The bows from Holmegård Bog"
+    },
+    {
+      "id": "khirokitia",
+      "titel": "Stenåldersbyn Choirokoitia",
+      "plats": "Choirokoitia (Khirokitia), Larnacadistriktet, Cypern",
+      "start": -6999,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Neolithic village of Choirokoitia Choirokoitia (Khirokitia)"
+    },
+    {
       "id": "ladoga-blir-en-egen-sjo",
       "titel": "Ladoga skiljs från Ancylussjön",
       "plats": "Ladoga, Ryssland",
@@ -795,6 +2022,19 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Lake Ladoga is cut off from the Ancylus Lake Lake Ladoga"
+    },
+    {
+      "id": "gravoarna-i-birzulis",
+      "titel": "Gravöarna i sjön Biržulis",
+      "plats": "Sjön Biržulis i Telšiai distrikt, Litauen; punkten är sjöns koordinater enligt Wikipedia",
+      "start": -6799,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The burial islands of Lake Biržulis"
     },
     {
       "id": "elsjankakulturens-lerkarl",
@@ -810,6 +2050,32 @@
       "soktext": "Pottery of the Elshanka culture Middle Volga"
     },
     {
+      "id": "boplatsen-vid-carcea",
+      "titel": "En boplats vid Cârcea",
+      "plats": "Cârcea",
+      "start": -6499,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "A settlement at Cârcea Cârcea"
+    },
+    {
+      "id": "stenspan-vid-crvena-stijena",
+      "titel": "Stenspån vid Crvena Stijena",
+      "plats": "Crvena Stijena",
+      "start": -6499,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Stone blades at Crvena Stijena Crvena Stijena"
+    },
+    {
       "id": "skidfragment-vid-sindorsjon",
       "titel": "Skidliknande föremål vid Sindorsjön",
       "plats": "Sindorsjön i Republiken Komi, Ryssland; punkten är sjön, inte själva fyndplatsen Vis I",
@@ -821,6 +2087,19 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Ski-like objects at Lake Sindor"
+    },
+    {
+      "id": "sjofisk-pa-oleni-ostrov",
+      "titel": "Sjöfisk som föda på Oleni Ostrov",
+      "plats": "Gravfältet på Južnyj Olenij Ostrov i Onegasjön, Karelen, Ryssland",
+      "start": -6249,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Lake fish as food on Oleniy Ostrov"
     },
     {
       "id": "storeggaskredet",
@@ -860,6 +2139,57 @@
       "soktext": "The Storegga Slide and its tsunami"
     },
     {
+      "id": "trapetshusen-i-lepenski-vir",
+      "titel": "Trapetsformade hus i Lepenski Vir",
+      "plats": "Lepenski Vir vid Donau i Järnporten, östra Serbien",
+      "start": -6169,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Trapezoidal houses at Lepenski Vir"
+    },
+    {
+      "id": "loschbourmannen",
+      "titel": "Loschbourmannen",
+      "plats": "Klippskyddet Loschbour i Müllerthal, Waldbillig, Luxemburg",
+      "start": -5999,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q18812761",
+      "kandidater": [
+        {
+          "fil": "File:Loschbur-Mann IMG 4779.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Loschbur-Mann_IMG_4779.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "(iz). Ingozwank at de.wikipedia",
+          "datum": "2007",
+          "datum_original": "2007",
+          "datum_fil": "2011-09-04 01:16:08",
+          "kredit": "Own work ((iz))",
+          "beskrivning": "Der Loschburmann in Echternach Der Loschburmann (rund 8.000 Jahre alt): Die Fundstelle Loschbour, Gemeinde Heffingen, befindet sich im Müllerthal, ca. 20 km nordöstlich von Luxemburg in Richtung Junglinster und weiter an der Strasse in Richtung Grundhof an der Sauer. Der Fundplatz befindet sich unter einem Felsüberhang, einem sogenannten Abri. Namensgebend war der kleine Bach „der Loschbour\", der in nächster Nähe in die schwarze Ernz fließt. Eine Mühle, \"die Reuländer Mühle\" liegt ca. 1,5 km stromaufwärts und wie der Abri, auf der linken Seite der schwarzen Emz und der Straße.",
+          "bredd": 2209,
+          "hojd": 1578,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Loschbur-Mann_IMG_4779.jpg/960px-Loschbur-Mann_IMG_4779.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Archaeological objects of Loschbour",
+            "Human skeletons",
+            "Paleontology collection of the Musée national d'histoire naturelle Luxembourg"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
       "id": "bar-och-fisk-i-zamostje",
       "titel": "Bär kokade med fisk i Zamostje",
       "plats": "Zamostje 2 vid floden Dubna, Moskva oblast, Ryssland",
@@ -874,6 +2204,32 @@
       "anmarkningar": [
         "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
       ]
+    },
+    {
+      "id": "mjolk-i-lerkarl-vid-pokrovnik",
+      "titel": "Spår av mjölk i kärl vid Pokrovnik",
+      "plats": "Vid Pokrovnik, Kroatien",
+      "start": -5699,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Traces of milk in pottery at Pokrovnik Near Pokrovnik"
+    },
+    {
+      "id": "kanoterna-i-la-marmotta",
+      "titel": "Kanoterna i La Marmotta",
+      "plats": "La Marmotta under Braccianosjön vid Anguillara Sabazia, Lazio, Italien; punkten är Anguillara Sabazia",
+      "start": -5619,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The canoes of La Marmotta"
     },
     {
       "id": "tybrind-vig",
@@ -1137,6 +2493,32 @@
       "soktext": "The red ochre grave at Manjärv Manjärv"
     },
     {
+      "id": "lerkarlet-vid-lucyn-barok",
+      "titel": "Matrester i ett lerkärl vid Lučyn Barok",
+      "plats": "Lučyn Barok Siamionaŭski",
+      "start": -5099,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Food remains in a pot at Lučyn Barok Lučyn Barok Siamionaŭski"
+    },
+    {
+      "id": "gronlandssalen-i-ostersjon",
+      "titel": "De äldsta kända benen av grönlandssäl i Östersjön",
+      "plats": "Östersjön; punkten är havets mitt",
+      "start": -5050,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The earliest known harp seal bones in the Baltic"
+    },
+    {
       "id": "koppargruvan-i-rudna-glava",
       "titel": "Koppargruvan i Rudna Glava",
       "plats": "Rudna Glava vid floden Šaška, Majdanpek, östra Serbien; punkten är trakten",
@@ -1148,6 +2530,43 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "The copper mine at Rudna Glava"
+    },
+    {
+      "id": "palbyggnader-runt-alperna",
+      "titel": "Pålbyggnader runt Alperna",
+      "plats": "Meilen–Rorenhaab vid Zürichsjön, Schweiz (en av platserna)",
+      "start": -4999,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q4580",
+      "kandidater": [
+        {
+          "fil": "File:Pfahlbauten Unteruhldingen 2005 05.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Pfahlbauten_Unteruhldingen_2005_05.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Gerhard Schauber",
+          "datum": "2005-05",
+          "datum_original": "2005-05",
+          "datum_fil": "2005-05-16 21:18:50",
+          "kredit": "Photographed in May 2005 by Gerhard Schauber",
+          "beskrivning": "Bronze Age Village Reconstruction",
+          "bredd": 909,
+          "hojd": 608,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Pfahlbauten_Unteruhldingen_2005_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Bodensee-Rundweg",
+            "Pfahlbaumuseum Unteruhldingen"
+          ],
+          "smal": false
+        }
+      ]
     },
     {
       "id": "gravfaltet-i-naltjik",
@@ -1204,6 +2623,58 @@
       "soktext": "Hepatitis B among the hunter-gatherers of Sakhtysh"
     },
     {
+      "id": "skallarna-i-dehesillagrottan",
+      "titel": "Två skallar och ett ungdjur i Dehesillagrottan",
+      "plats": "Dehesillagrottan mellan Jerez de la Frontera och Algar, Cádiz, Spanien; punkten är Algar",
+      "start": -4799,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Two skulls and a young animal in Dehesilla Cave"
+    },
+    {
+      "id": "bivax-pa-tanden-vid-loka",
+      "titel": "Bivax på en tand vid Loka",
+      "plats": "Nära Loka, Slovenien",
+      "start": -4705,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Beeswax on a tooth near Loka Near Loka"
+    },
+    {
+      "id": "saltstaden-solnitsata",
+      "titel": "Saltstaden Solnitsata",
+      "plats": "Solnitsata vid Provadia, nordöstra Bulgarien",
+      "start": -4699,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The salt town of Solnitsata Solnitsata near Provadia"
+    },
+    {
+      "id": "boplatsen-carbuna-negrub",
+      "titel": "En boplats på stäppen vid Cărbuna",
+      "plats": "Cărbuna-Negrub",
+      "start": -4679,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "A settlement on the steppe near Cărbuna Cărbuna-Negrub"
+    },
+    {
       "id": "varna-gravfaltet",
       "titel": "Guldet i Varnagravfältet",
       "plats": "Varna, Bulgarien",
@@ -1238,6 +2709,188 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "bosattningen-vid-vinca-belo-brdo-overges",
+      "titel": "De sista husen i Vinča-Belo Brdo",
+      "plats": "Vinča-Belo Brdo, Serbien",
+      "start": -4549,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The last houses at Vinča-Belo Brdo Vinča-Belo Brdo"
+    },
+    {
+      "id": "kopparn-fran-balkan-i-chvalynsk",
+      "titel": "Koppar från Balkan når Volga",
+      "plats": "Gravfältet vid Chvalynsk på Volgas västra strand, 16 km söder om staden Chvalynsk, Ryssland; punkten är studiens koordinater för gravfältet, som i dag ligger vid en reservoar",
+      "start": -4499,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Balkan copper reaches the Volga"
+    },
+    {
+      "id": "palboplatsen-vid-ploca-micov-grad",
+      "titel": "En boplats på pålar vid Ohridsjön",
+      "plats": "Ploča Mičov Grad",
+      "start": -4499,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "A settlement on piles at Lake Ohrid Ploča Mičov Grad"
+    },
+    {
+      "id": "stenraderna-i-carnac",
+      "titel": "Stenraderna i Carnac",
+      "plats": "Carnac i Morbihan, Bretagne, Frankrike",
+      "start": -4499,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Alignement Menec Carnac.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Alignement_Menec_Carnac.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Myrabella",
+          "datum": "2010-04-29",
+          "datum_original": "2010-04-29",
+          "datum_fil": "2010-05-26 06:44:10",
+          "kredit": "Own work",
+          "beskrivning": "Stones in the Ménec alignment in Carnac (Morbihan, Brittany, France)",
+          "bredd": 3936,
+          "hojd": 2615,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Alignement_Menec_Carnac.jpg/960px-Alignement_Menec_Carnac.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Alignement du Ménec"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Carnac 56 Alignement du Ménec 2013.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Carnac_56_Alignement_du_M%C3%A9nec_2013.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "JLPC",
+          "datum": "2013-12-25 17:22:22",
+          "datum_original": "2013-12-25 17:22:22",
+          "datum_fil": "2014-01-27 16:00:05",
+          "kredit": "Own work",
+          "beskrivning": "Stones in the Ménec alignment, Carnac, Morbihan, France.",
+          "bredd": 9207,
+          "hojd": 2640,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Carnac_56_Alignement_du_M%C3%A9nec_2013.JPG/960px-Carnac_56_Alignement_du_M%C3%A9nec_2013.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Alignement du Ménec",
+            "Panoramics in Carnac"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Carnac Alignement de Menec 3.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Carnac_Alignement_de_Menec_3.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Zairon",
+          "datum": "2021-07-09 10:50:00",
+          "datum_original": "2021-07-09 10:50:00",
+          "datum_fil": "2022-08-12 13:34:38",
+          "kredit": "Own work",
+          "beskrivning": "Stone Row of Menec, Carnac, Department of Morbihan, Region of Brittany, France",
+          "bredd": 4500,
+          "hojd": 2793,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Carnac_Alignement_de_Menec_3.jpg/960px-Carnac_Alignement_de_Menec_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Alignement du Ménec"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Carnac Alignement de Menec 4.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Carnac_Alignement_de_Menec_4.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Zairon",
+          "datum": "2021-07-09 10:55:12",
+          "datum_original": "2021-07-09 10:55:12",
+          "datum_fil": "2022-08-12 13:34:41",
+          "kredit": "Own work",
+          "beskrivning": "Stone Row of Menec, Carnac, Department of Morbihan, Region of Brittany, France",
+          "bredd": 4542,
+          "hojd": 3191,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Carnac_Alignement_de_Menec_4.jpg/960px-Carnac_Alignement_de_Menec_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Alignement du Ménec"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Carnac Alignement de Menec 2.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Carnac_Alignement_de_Menec_2.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Zairon",
+          "datum": "2021-07-09 10:49:11",
+          "datum_original": "2021-07-09 10:49:11",
+          "datum_fil": "2022-08-12 13:34:38",
+          "kredit": "Own work",
+          "beskrivning": "Stone Row of Menec, Carnac, Department of Morbihan, Region of Brittany, France",
+          "bredd": 4524,
+          "hojd": 2581,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Carnac_Alignement_de_Menec_2.jpg/960px-Carnac_Alignement_de_Menec_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Alignement du Ménec"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The stone rows of Carnac Carnac in Morbihan"
+    },
+    {
+      "id": "trapalarna-vid-lin",
+      "titel": "En boplats vid Ohridsjön",
+      "plats": "Buqezë",
+      "start": -4499,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "A settlement by Lake Ohrid Buqezë"
     },
     {
       "id": "flintgruvorna-i-spiennes",
@@ -1444,6 +3097,114 @@
       "soktext": "Lake Saimaa breaks through the Salpausselkä"
     },
     {
+      "id": "ceidefalten",
+      "titel": "Stenmurarna vid Céide",
+      "plats": "Céidefälten på norra kusten av County Mayo, Irland",
+      "start": -3999,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Céide fields.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:C%C3%A9ide_fields.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "Bob Embleton",
+          "datum": "2006-08-27",
+          "datum_original": "2006-08-27",
+          "datum_fil": "2007-05-10 09:43:28",
+          "kredit": "G0540 : Ceide Fields - Geograph Project",
+          "beskrivning": "After being left undisturbed for thousands of years, the stone walls of Neolithic fields and farm enclosures have been discovered. A house enclosure is shown in the picture with the visitors' centre on the left and Downpatrick Head in the far distance.",
+          "bredd": 640,
+          "hojd": 401,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/8/81/C%C3%A9ide_fields.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Céide Fields"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Céide Fields 05.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:C%C3%A9ide_Fields_05.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Gunther Tschuch",
+          "datum": "2024-06-15 11:50:26",
+          "datum_original": "2024-06-15 11:50:26",
+          "datum_fil": "2024-07-19 09:36:29",
+          "kredit": "Own work",
+          "beskrivning": "Céide Fields, Mayo Co. (Glenamoy Bog Complex SAC), Ireland",
+          "bredd": 4080,
+          "hojd": 3072,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/C%C3%A9ide_Fields_05.jpg/960px-C%C3%A9ide_Fields_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Céide Fields",
+            "Protected areas of Ireland",
+            "Stone walls in Ireland"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Ceide Fields Visitor Centre - geograph.org.uk - 486599.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ceide_Fields_Visitor_Centre_-_geograph.org.uk_-_486599.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "Liz McCabe",
+          "datum": "2007-06-15",
+          "datum_original": "2007-06-15",
+          "datum_fil": "2011-02-05 01:11:06",
+          "kredit": "geograph.org.uk",
+          "beskrivning": "Ceide Fields Visitor Centre: an exhibit showing how stone age villagers built the stone walls that lie hidden beneath the bog",
+          "bredd": 640,
+          "hojd": 487,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Ceide_Fields_Visitor_Centre_-_geograph.org.uk_-_486599.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Céide Fields"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Ceide Fields Visitor Centre - geograph.org.uk - 486592.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ceide_Fields_Visitor_Centre_-_geograph.org.uk_-_486592.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "Liz McCabe",
+          "datum": "2007-06-15",
+          "datum_original": "2007-06-15",
+          "datum_fil": "2011-02-05 01:11:05",
+          "kredit": "geograph.org.uk",
+          "beskrivning": "Ceide Fields Visitor Centre. Innovative design for the Visitor Centre, containing archaeological and geological information on the site, which is the largest stone age field system known. The stone walls have been covered by blanket bog for over 4000 years",
+          "bredd": 640,
+          "hojd": 421,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/b/be/Ceide_Fields_Visitor_Centre_-_geograph.org.uk_-_486592.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Céide Fields"
+          ],
+          "smal": true
+        }
+      ],
+      "soktext": "The stone walls of the Céide Fields"
+    },
+    {
       "id": "hallmalningarna-i-astuvansalmi",
       "titel": "Hällmålningarna i Astuvansalmi",
       "plats": "Astuvansalmi vid sjön Yövesi i Saimen, Ristiina, Sankt Michel, Finland",
@@ -1633,6 +3394,65 @@
       "soktext": "The mega-sites of the Trypillia culture Talianky near Talne"
     },
     {
+      "id": "flintgruvorna-i-krzemionki",
+      "titel": "Flintgruvorna i Krzemionki",
+      "plats": "Krzemionki nordost om Ostrowiec Świętokrzyski, Polen",
+      "start": -3899,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q1434086",
+      "kandidater": [
+        {
+          "fil": "File:Krzemionki 20150519 6519.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Krzemionki_20150519_6519.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Jakub Hałun",
+          "datum": "2015-05-19 10:53:02",
+          "datum_original": "2015-05-19 10:53:02",
+          "datum_fil": "2015-06-21 09:41:47",
+          "kredit": "Own work",
+          "beskrivning": "Archaeological Reserve Krzemionki",
+          "bredd": 4928,
+          "hojd": 3264,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Krzemionki_20150519_6519.jpg/960px-Krzemionki_20150519_6519.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Krzemionki"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Rysunek węglem krzemionki.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Rysunek_w%C4%99glem_krzemionki.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Slawianin",
+          "datum": "2017-10-16",
+          "datum_original": "2017-10-16",
+          "datum_fil": "2018-09-15 09:46:34",
+          "kredit": "Own work",
+          "beskrivning": "powiat ostrowiecki, Krzemionki",
+          "bredd": 867,
+          "hojd": 650,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/5/57/Rysunek_w%C4%99glem_krzemionki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Neolithic Flint Mines in Krzemionki"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
       "id": "lillberget",
       "titel": "Boplatsen Lillberget vid Överkalix",
       "plats": "Lillberget vid Överkalix, Norrbotten, Sverige",
@@ -1644,6 +3464,19 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "The Lillberget settlement near Överkalix Lillberget near Överkalix"
+    },
+    {
+      "id": "spetalska-vid-abony",
+      "titel": "Möjlig spetälska i kopparålderns Ungern",
+      "plats": "Abony-Turjányos dűlő vid Abony, centrala Ungern; punkten är staden Abony",
+      "start": -3779,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Possible leprosy in Copper Age Hungary"
     },
     {
       "id": "majkopkurganen",
@@ -1660,6 +3493,158 @@
       "anmarkningar": [
         "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
       ]
+    },
+    {
+      "id": "pest-vid-vasiljevskij-kordon",
+      "titel": "Tidig pest i västra Ryssland",
+      "plats": "Gravplatsen Vasiljevskij kordon 17 i västra Ryssland; punkten är koordinaterna i studiens tabell",
+      "start": -3633,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Roman empire 395.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Roman_empire_395.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Shepherd, William R.",
+          "datum": "1923",
+          "datum_original": "1923",
+          "datum_fil": "2022-11-29 21:07:43",
+          "kredit": "The original description page was here . All following user names refer to de.wikipedia.",
+          "beskrivning": "Das römische Reich zum Zeitpunkt des Todes Theodosius' I. 395 n. Chr.",
+          "bredd": 2316,
+          "hojd": 1861,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Roman_empire_395.jpg/960px-Roman_empire_395.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Maps of Austria in the 4th century",
+            "Maps of Belgium in the 4th century",
+            "Maps of England in the 4th century",
+            "Maps of France in the 4th century",
+            "Maps of Italy in the 4th century",
+            "Maps of Portugal in the 4th century",
+            "Maps of Spain in the 4th century",
+            "Maps of Switzerland in the 4th century",
+            "Maps of praetorian prefectures",
+            "Maps of the Balkans in the 4th century",
+            "Maps of the Bulgaria in the 4th century",
+            "Maps of the Byzantine Empire in 395",
+            "Maps of the Croatia in the 4th century",
+            "Maps of the Greece in the 4th century",
+            "Maps of the Iberian Peninsula in the 4th century",
+            "Maps of the Roman Empire in 395",
+            "Maps of the Romania in the 4th century",
+            "Maps of the Turkey in the 4th century",
+            "Maps of the Western Roman Empire in 395",
+            "Maps showing 4th-century history",
+            "Maps showing history by William R. Shepherd",
+            "Theodosius I"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Fires and smoke in British Columbia (MODIS 2015-07-27).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Fires_and_smoke_in_British_Columbia_(MODIS_2015-07-27).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC",
+          "datum": "Taken on 5 July 2015",
+          "datum_original": "Taken on 5 July 2015",
+          "datum_fil": "2024-02-15 10:02:47",
+          "kredit": "This image or video was catalogued by Goddard Space Flight Center of the United States National Aeronautics and Space Administration (NASA) under Photo ID: 2015-07-27 .",
+          "beskrivning": "A difficult fire season in western Canada brought its impacts to coastal city streets in early July 2015. A thick pall of smoke settled over Vancouver and adjacent areas of British Columbia, leading some residents to wear face masks and health officials to warn residents and World Cup tourists against outdoor activities. The Moderate Resolution Imaging Spectroradiometer (MODIS) on NASA's Terra satellite acquired this true-color image in the late morning on July 5. Note how the tan and gray smoke almost completely obscures the Strait of Georgia and southern Vancouver Island. In the images, the principal source of the smoke appears to be fires burning 100 to 150 kilometers north of the city of Vancouver and roughly 50 to 70 kilometers north and west of Pemberton and the ski resort area of Whistler. The Elaho Valley fire was sparked by lightning in mid-June 2015, and stayed relatively small and contained until it started growing vigorously on July 4. By the morning of July 7, the fire and its scar covered about 20,000 hectares (50,000 acres), and the blaze was uncontrolled on all fronts. Fire managers reported crown fires�blazes high in the forest canopy that can leap across areas quickly when fanned by winds. Thick smoke and gusty winds prevented airborne firefighting flights on July 6, according to news reports. To the northeast of the Elaho fire, the Boulder Creek Wildfire Complex also exploded, growing tenfold in a day. Firefighters estimated that the blaze spanned at least 5,500 hectares (13,500 acres); it was not contained on any front at that time.. To the east (not in the image), the Cougar Creek fire has claimed 5,000 hectares (12,000 acres). Western Canada and Alaska have been plagued by an intense fire season that started earlier than normal (usually late July). Below-average winter snowfall and extreme spring and early summer temperatures have left a vast region dry, hot, and primed for fire. As of July 7, 2015, at least 182 reported wildfires were burning in British Columbia; 23 of them were sparked on July 6 alone.",
+          "bredd": 2200,
+          "hojd": 2800,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Fires_and_smoke_in_British_Columbia_%28MODIS_2015-07-27%29.jpg/960px-Fires_and_smoke_in_British_Columbia_%28MODIS_2015-07-27%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Photos by the Terra (satellite) MODIS",
+            "Satellite pictures of 2015 wildfires",
+            "Satellite pictures of British Columbia"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Hawker Hurricane Mk. IIC - DPLA - 89d4a57c7bab92f452f19ca23d906797 (page 2).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Hawker_Hurricane_Mk._IIC_-_DPLA_-_89d4a57c7bab92f452f19ca23d906797_(page_2).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Hawker Aircraft Ltd",
+          "datum": "1944",
+          "datum_original": "1944",
+          "datum_fil": "2025-07-09 21:16:05",
+          "kredit": "File URL Catalog record",
+          "beskrivning": "Hawker Hurricane Mk. IIC single seat, low wing monoplane ground attack fighter; enclosed cockpit; steel tube fuselage with aircraft spruce forms and fabric, aluminum cowling, stressed skin aluminum wings and horizontal stablizer, fabric covered aluminum rudder and control surfaces; grey green camouflage top surface paint scheme with dove grey underside; red and blue national roundel on upper wing surface and red, white, and blue roundel lower wing surface; red, white, blue, and yellow roundel fuselage sides; red, white and blue tail flash; Rolls-Royce Merlin XX, liquid cooled V-12, 1,280 horsepower engine; Armament, 4: 20mm Hispano cannons. Hawker Chief Designer Sydney Camm's Hurricane ranks with the most important aircraft designs in military aviation history. Designed in the late 1930s, when monoplanes were considered unstable and too radical to be successful, the Hurricane was the first British monoplane fighter and the first British fighter to exceed 483 kilometers (300 miles) per hour in level flight. Hurricane pilots fought the Luftwaffe and helped win the Battle of Britain in the summer of 1940. This Mark IIC was built at the Langley factory, near what is now Heathrow Airport, early in 1944. It served as a training aircraft during the World War II in the Royal Air Force's 41 OTU. Hawker Chief Designer Sydney Camm's Hurricane fighter ranks with the most important aircraft designs in military aviation history. Hurricanes proved vital to win the Battle of Britain during the summer of 1940, when the Nazi Blitzkrieg seemed unstoppable. These airplanes also performed other roles flying on nearly every front until the end of the war. The Hurricane was the first British monoplane fighter aircraft, and the first British fighter to exceed 483 kph (300 mph) in level flight. That it was designed and built at all was a major undertaking that literally flew in the face of conventional aeronautical wisdom in the mid-1930s. At that time, the biplane was omnipresent and monoplanes were considered unstable and too radical to be successful fighter aircraft. In 1925, Camm was appointed Chief Designer of the H. G. Hawker Engineering Company, the forerunner of Hawker Aircraft Ltd. During that same year, Camm designed a monoplane fighter and although it was not built, he realized that biplane fighters could not be designed to go faster than monoplanes. Two wings simply generated more drag than a single wing. It was time for a radical advance in fighter technology. In 1933, under Camm's direction, the Hawker design team began work on a new monoplane fighter and informal design proposals were made to the Air Ministry in August 1935. Camm and his team proposed a single-wing adaptation of the highly successful Hawker Fury biplane. They selected a liquid-cooled, 660 horsepower Rolls-Royce Goshawk engine to power the new aircraft. It was called the Fury Monoplane. Soon a new powerplant, forerunner of the legendary Rolls-Royce Merlin, was proposed for this airplane. Camm revised the design, based on this new engine, and introduced a wide track, hand-operated, retractable landing gear, a retracting tail wheel, and an enclosed cockpit. These features reduced drag even further and made the aircraft faster. More modifications and refinements followed and on September 4, 1934, Camm submitted a new, revised design known as the Interceptor Monoplane. A mock-up was begun later that year. Official approval for a prototype was given in February 1935 and the military serial number K5083 was assigned to this revolutionary airplane. The Interceptor Monoplane was a blend of the old and new. It was a monoplane with retractable landing gear but the internal airframe structure reverted to the formula Hawker had proven on all his biplanes: tubular metal cross braced sections covered with fabric. While the prototype was under construction, another new specification was issued, causing a design change from a four-machine gun armament system to a scheme that used eight, license-built, American .303 caliber, Browning weapons. A Rolls Royce Merlin, twelve-cylinder, 990 horsepower engine driving a two-blade, fixed-pitch wooden propeller, supplied power. Despite early engine difficulties, the new aircraft proved to have excellent potential. It flew for the first time on November 6, 1935. Flight trials began immediately but engine troubles continued to plague the aircraft and the Merlin engine was continuously upgraded to increase performance and reliability. Camm had started out with the Merlin C series engine, then tried the F series, known as the Merlin I, and then the Merlin II. The Merlin III, developing 1,030 horsepower, became the most satisfactory engine variant and it powered most of the early production aircraft. As prototype evaluation continued, Hawker received an unprecedented contract order for 600 aircraft on June 3, 1936. This was one of the largest production orders ever placed for a single military aircraft design during peacetime. On the 27th, the name Hurricane was officially adopted. Hawker was expecting production orders so the company had already began to tool their production lines to build the airplane. They made 40 within three months and a short time later, the Royal Air Force (RAF) accepted their first Hurricane. In December 1937, ten weeks after the first flight of a production Hurricane I on October 12, 1937, the first RAF squadron to convert to the new fighter, No. 111 at Northolt, traded in their Gloster Gauntlets biplanes for the new monoplanes. Hawker never paused in flight-testing improvements to the fighter and in 1939, the company began using the variable-pitch, three-bladed propeller. This technology significantly increased the Hurricane's climb performance and service ceiling. This relentless pace of production, the introduction to service, and continued flight-testing was driven initially by the threat of war posed by Nazi Germany. When Hitler invaded Poland in 1939, the Hurricane joined the fight. Hurricane pilots drew first blood for the RAF during air battles fought over France. Flying a Hurricane, Pilot Officer P. W. O. Mould of No. 1 Squadron, RAF, destroyed a Dornier Do17 (German twin-engine bomber) on October 30, 1939. Soon several Hurricane squadrons were heavily engaged with German aircraft but the Luftwaffe (German air force) outnumbered the smaller force of British fighters and inflicted heavy casualties. The Hurricane's most important role in World War II came a few months later during the Battle of Britain, fought between July and October 1940. On the eve of this great battle for England's survival as a free country, the British could muster only 26 Hurricane I squadrons. In addition to Hurricanes, there were 19 Supermarine Spitfire squadrons and 10 other fighter squadrons equipped with Defiants and Blenheims. Once the battle began, these latter two aircraft quickly proved utterly inferior to the Messerschmitt Bf 109. All together, RAF Fighter Command had about 720 serviceable Hurricanes, Spitfires, and other combat airplanes. Against them stood a force of about 2,000 Luftwaffe aircraft, flush with sweeping victories over every air force in Europe that had opposed them. For Hitler's Luftwaffe, the primary goal of the great contest about to unfold was to engage and destroy all RAF fighter aircraft in the air or on the ground. Once this was accomplished, Hitler could launch Operation Sealion, the amphibious invasion of Great Britain, unopposed by the RAF. The Luftwaffe would then revert to its earlier role as the air component of Blitzkrieg, or Lightning War. German fighters, in conjunction with level bombers such as the Heinkel 111, and the Junkers Ju 87 dive bomber, would work in direct support of the German Army's tank and infantry forces by attacking British troops, tanks, and fortifications. The battle for air superiority over England saw RAF Fighter Command devise a strategy for singling out the German bombers. They assigned Hurricane squadrons to concentrate on the bombers while the faster Spitfires engaged the escorting fighters. This tactic was determined by the differences in performance between the Spitfire and the Hurricane. The primary German fighter airplane, the Messerschmitt Bf109, outclassed the Hawker fighter in speed and armament; the difference was small enough that many times the outcome depended upon individual pilot skills. The Hurricane did enjoy several advantages over the Bf 109. It could out-turn the German fighter at all operational altitudes, it could sustain more damage and return to base, and when battle damage was so severe that a crash-landing became unavoidable, the Hurricane usually fell on friendly territory. The Hurricane's sturdy tubular construction allowed many machines to survive combat and return quickly to the fight. The Battle of Britain ended in early November when Göring ordered the Luftwaffe to switch to bombing cities, ports, and factories at night. The sea borne invasion was called off and Hitler turned his attention east to plan the invasion of Russia. It had been a near thing for Britain. The RAF nearly ran out of pilots and serviceable aircraft. Mechanics patched together every Hurricane and Spitfire that could stagger back into the air but losses were terrific. Between July 10 and October 31, the Germans lost 1,733 aircraft to the RAF. The Royal Air Force lost 915 airplanes and 415 pilots. Hurricane production figures reveal the airplane's critical importance to the RAF. Every week of the battle, Hurricane losses exceeded that of any other fighter type, yet the Air Ministry consistently ordered more Hurricanes built than any other type of fighters (Spitfires, Blenheims, and Defiants). As the Battle of Britain ended, Hawker continued to modify and improve the Hurricane. At the same time, several Hurricane squadrons learned night fighter tactics and many Hurricanes were modified to fly and fight in darkness and bad weather. Others were fitted with tropical filters and sent overseas to the Mediterranean. Hawker also sold Hurricanes to Yugoslavia, Belgium, Iran, Rumania, Turkey, and Poland. Early in 1941, the Royal Yugoslavian Air Force replaced the Merlin engine with a Daimler Benz DB601A. After flight trials, Yugoslavian test pilot claimed the German engine was superior to the Merlin. Hurricanes also fought in Malta and the western desert of North Africa. The Hurricane even went to sea aboard CAM (Catapult Aircraft Merchantmen) ships. These hastily modified sea-borne interceptors were nicknamed 'Hurricats.' The Hawker design staff wanted to increase engine power without interrupting production, so they selected a new, more powerful version of the Merlin. The new Merlin XX engine was only slightly larger than earlier versions, yet it generated 1,280 horsepower and a maximum speed in the Hurricane of 550 kph (342 mph). This new version was called the Hurricane II and a prototype first flew on June 11, 1940. Armament was increased from eight guns (Mark IIA) to twelve guns (Mark IIB). The biggest weapons modification came with the Mark IIC Hurricane. A specification dating back to 1935 had called for a fighter armed with four 20mm cannons. After initial test results proved successful, Hawker began building the Mark IIC in 1941 equipped with a very potent battery of four 20 mm Oerlikon cannons, and more than 4,700 examples of this Hurricane were built. Several other variants of the Hurricane appeared including the Mark IID with two 40mm cannons mounted under the wings. Most of the Mark IID's were shipped to the Middle East, North Africa and Burma, and one squadron flew them in northern Europe. The Mark IV Hurricane showed little difference from the Mark II series, but it had improved armor and universal wing mounts for various ground attack roles. Several other versions of the Hurricane were created including Sea Hurricanes designed for convoy escort and equipped with arresting hooks. From 1936 until production ended in September 1944, Hawker, Gloster, Canadian Car and Foundry, and Fairey built 14,233 Hurricanes. One of the last Hurricanes built was purchased by the Hawker Company and named \"The Last of the Many.\" It is maintained in flying condition to this day. The National Air and Space Museum owns a Hawker Hurricane Mk. IIC bearing RAF serial number LF686. Hawker built this fighter at the Langley factory, near Slough, Buckinghamshire, just six miles from what is now called Heathrow airport, early in 1944. It was part of the last RAF Hurricane order for about 1,300 aircraft. On March 14, 1944, the RAF moved LF686 to No. 5 Maintenance Unit at RAF Kemble airfield for installation of operational equipment. The fighter was delivered to No. 41 Operational Training Unit at RAF Hawarden airfield in Cheshire on April 15, 1944. It served in this OTU until the RAF reclassified the aircraft a maintenance training airframe, number 5270M, on June 27, 1945, and transferred it to RAF Maintenance Command at Chilbolton, Hampshire, where it was used to train mechanics. At some point the original engine was probably removed. In July 1948, the RAF issued the Hurricane to No. 7 School for Recruit Training, RAF Bridgenorth. Another Merlin XX was installed and the fighter was placed outdoors, opposite the guardroom. Sometime later, the entire airplane was painted silver. In 1963, Bridgenorth closed its doors and LF686 moved to RAF Colherne for overhaul and storage. During the late 1960s, the Smithsonian arranged to trade a stock Hawker Typhoon to the Royal Air Force Museum at Hendon in exchange for Hawker Hurricane LF686. An RAF transport hauled the fighter to the U. S. in 1969. Specialists at the Garber Facility began restoring the airplane in 1989 and finished the project eleven years later. The fighter is on display at the Steven F. Udvar-Hazy Center.",
+          "bredd": 2000,
+          "hojd": 1500,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Hawker_Hurricane_Mk._IIC_-_DPLA_-_89d4a57c7bab92f452f19ca23d906797_%28page_2%29.jpg/960px-Hawker_Hurricane_Mk._IIC_-_DPLA_-_89d4a57c7bab92f452f19ca23d906797_%28page_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Hawker Hurricane at Steven F. Udvar-Hazy Center"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Hawker Hurricane Mk. IIC - DPLA - 89d4a57c7bab92f452f19ca23d906797 (page 4).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Hawker_Hurricane_Mk._IIC_-_DPLA_-_89d4a57c7bab92f452f19ca23d906797_(page_4).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Hawker Aircraft Ltd",
+          "datum": "1944",
+          "datum_original": "1944",
+          "datum_fil": "2025-07-09 21:16:27",
+          "kredit": "File URL Catalog record",
+          "beskrivning": "Hawker Hurricane Mk. IIC single seat, low wing monoplane ground attack fighter; enclosed cockpit; steel tube fuselage with aircraft spruce forms and fabric, aluminum cowling, stressed skin aluminum wings and horizontal stablizer, fabric covered aluminum rudder and control surfaces; grey green camouflage top surface paint scheme with dove grey underside; red and blue national roundel on upper wing surface and red, white, and blue roundel lower wing surface; red, white, blue, and yellow roundel fuselage sides; red, white and blue tail flash; Rolls-Royce Merlin XX, liquid cooled V-12, 1,280 horsepower engine; Armament, 4: 20mm Hispano cannons. Hawker Chief Designer Sydney Camm's Hurricane ranks with the most important aircraft designs in military aviation history. Designed in the late 1930s, when monoplanes were considered unstable and too radical to be successful, the Hurricane was the first British monoplane fighter and the first British fighter to exceed 483 kilometers (300 miles) per hour in level flight. Hurricane pilots fought the Luftwaffe and helped win the Battle of Britain in the summer of 1940. This Mark IIC was built at the Langley factory, near what is now Heathrow Airport, early in 1944. It served as a training aircraft during the World War II in the Royal Air Force's 41 OTU. Hawker Chief Designer Sydney Camm's Hurricane fighter ranks with the most important aircraft designs in military aviation history. Hurricanes proved vital to win the Battle of Britain during the summer of 1940, when the Nazi Blitzkrieg seemed unstoppable. These airplanes also performed other roles flying on nearly every front until the end of the war. The Hurricane was the first British monoplane fighter aircraft, and the first British fighter to exceed 483 kph (300 mph) in level flight. That it was designed and built at all was a major undertaking that literally flew in the face of conventional aeronautical wisdom in the mid-1930s. At that time, the biplane was omnipresent and monoplanes were considered unstable and too radical to be successful fighter aircraft. In 1925, Camm was appointed Chief Designer of the H. G. Hawker Engineering Company, the forerunner of Hawker Aircraft Ltd. During that same year, Camm designed a monoplane fighter and although it was not built, he realized that biplane fighters could not be designed to go faster than monoplanes. Two wings simply generated more drag than a single wing. It was time for a radical advance in fighter technology. In 1933, under Camm's direction, the Hawker design team began work on a new monoplane fighter and informal design proposals were made to the Air Ministry in August 1935. Camm and his team proposed a single-wing adaptation of the highly successful Hawker Fury biplane. They selected a liquid-cooled, 660 horsepower Rolls-Royce Goshawk engine to power the new aircraft. It was called the Fury Monoplane. Soon a new powerplant, forerunner of the legendary Rolls-Royce Merlin, was proposed for this airplane. Camm revised the design, based on this new engine, and introduced a wide track, hand-operated, retractable landing gear, a retracting tail wheel, and an enclosed cockpit. These features reduced drag even further and made the aircraft faster. More modifications and refinements followed and on September 4, 1934, Camm submitted a new, revised design known as the Interceptor Monoplane. A mock-up was begun later that year. Official approval for a prototype was given in February 1935 and the military serial number K5083 was assigned to this revolutionary airplane. The Interceptor Monoplane was a blend of the old and new. It was a monoplane with retractable landing gear but the internal airframe structure reverted to the formula Hawker had proven on all his biplanes: tubular metal cross braced sections covered with fabric. While the prototype was under construction, another new specification was issued, causing a design change from a four-machine gun armament system to a scheme that used eight, license-built, American .303 caliber, Browning weapons. A Rolls Royce Merlin, twelve-cylinder, 990 horsepower engine driving a two-blade, fixed-pitch wooden propeller, supplied power. Despite early engine difficulties, the new aircraft proved to have excellent potential. It flew for the first time on November 6, 1935. Flight trials began immediately but engine troubles continued to plague the aircraft and the Merlin engine was continuously upgraded to increase performance and reliability. Camm had started out with the Merlin C series engine, then tried the F series, known as the Merlin I, and then the Merlin II. The Merlin III, developing 1,030 horsepower, became the most satisfactory engine variant and it powered most of the early production aircraft. As prototype evaluation continued, Hawker received an unprecedented contract order for 600 aircraft on June 3, 1936. This was one of the largest production orders ever placed for a single military aircraft design during peacetime. On the 27th, the name Hurricane was officially adopted. Hawker was expecting production orders so the company had already began to tool their production lines to build the airplane. They made 40 within three months and a short time later, the Royal Air Force (RAF) accepted their first Hurricane. In December 1937, ten weeks after the first flight of a production Hurricane I on October 12, 1937, the first RAF squadron to convert to the new fighter, No. 111 at Northolt, traded in their Gloster Gauntlets biplanes for the new monoplanes. Hawker never paused in flight-testing improvements to the fighter and in 1939, the company began using the variable-pitch, three-bladed propeller. This technology significantly increased the Hurricane's climb performance and service ceiling. This relentless pace of production, the introduction to service, and continued flight-testing was driven initially by the threat of war posed by Nazi Germany. When Hitler invaded Poland in 1939, the Hurricane joined the fight. Hurricane pilots drew first blood for the RAF during air battles fought over France. Flying a Hurricane, Pilot Officer P. W. O. Mould of No. 1 Squadron, RAF, destroyed a Dornier Do17 (German twin-engine bomber) on October 30, 1939. Soon several Hurricane squadrons were heavily engaged with German aircraft but the Luftwaffe (German air force) outnumbered the smaller force of British fighters and inflicted heavy casualties. The Hurricane's most important role in World War II came a few months later during the Battle of Britain, fought between July and October 1940. On the eve of this great battle for England's survival as a free country, the British could muster only 26 Hurricane I squadrons. In addition to Hurricanes, there were 19 Supermarine Spitfire squadrons and 10 other fighter squadrons equipped with Defiants and Blenheims. Once the battle began, these latter two aircraft quickly proved utterly inferior to the Messerschmitt Bf 109. All together, RAF Fighter Command had about 720 serviceable Hurricanes, Spitfires, and other combat airplanes. Against them stood a force of about 2,000 Luftwaffe aircraft, flush with sweeping victories over every air force in Europe that had opposed them. For Hitler's Luftwaffe, the primary goal of the great contest about to unfold was to engage and destroy all RAF fighter aircraft in the air or on the ground. Once this was accomplished, Hitler could launch Operation Sealion, the amphibious invasion of Great Britain, unopposed by the RAF. The Luftwaffe would then revert to its earlier role as the air component of Blitzkrieg, or Lightning War. German fighters, in conjunction with level bombers such as the Heinkel 111, and the Junkers Ju 87 dive bomber, would work in direct support of the German Army's tank and infantry forces by attacking British troops, tanks, and fortifications. The battle for air superiority over England saw RAF Fighter Command devise a strategy for singling out the German bombers. They assigned Hurricane squadrons to concentrate on the bombers while the faster Spitfires engaged the escorting fighters. This tactic was determined by the differences in performance between the Spitfire and the Hurricane. The primary German fighter airplane, the Messerschmitt Bf109, outclassed the Hawker fighter in speed and armament; the difference was small enough that many times the outcome depended upon individual pilot skills. The Hurricane did enjoy several advantages over the Bf 109. It could out-turn the German fighter at all operational altitudes, it could sustain more damage and return to base, and when battle damage was so severe that a crash-landing became unavoidable, the Hurricane usually fell on friendly territory. The Hurricane's sturdy tubular construction allowed many machines to survive combat and return quickly to the fight. The Battle of Britain ended in early November when Göring ordered the Luftwaffe to switch to bombing cities, ports, and factories at night. The sea borne invasion was called off and Hitler turned his attention east to plan the invasion of Russia. It had been a near thing for Britain. The RAF nearly ran out of pilots and serviceable aircraft. Mechanics patched together every Hurricane and Spitfire that could stagger back into the air but losses were terrific. Between July 10 and October 31, the Germans lost 1,733 aircraft to the RAF. The Royal Air Force lost 915 airplanes and 415 pilots. Hurricane production figures reveal the airplane's critical importance to the RAF. Every week of the battle, Hurricane losses exceeded that of any other fighter type, yet the Air Ministry consistently ordered more Hurricanes built than any other type of fighters (Spitfires, Blenheims, and Defiants). As the Battle of Britain ended, Hawker continued to modify and improve the Hurricane. At the same time, several Hurricane squadrons learned night fighter tactics and many Hurricanes were modified to fly and fight in darkness and bad weather. Others were fitted with tropical filters and sent overseas to the Mediterranean. Hawker also sold Hurricanes to Yugoslavia, Belgium, Iran, Rumania, Turkey, and Poland. Early in 1941, the Royal Yugoslavian Air Force replaced the Merlin engine with a Daimler Benz DB601A. After flight trials, Yugoslavian test pilot claimed the German engine was superior to the Merlin. Hurricanes also fought in Malta and the western desert of North Africa. The Hurricane even went to sea aboard CAM (Catapult Aircraft Merchantmen) ships. These hastily modified sea-borne interceptors were nicknamed 'Hurricats.' The Hawker design staff wanted to increase engine power without interrupting production, so they selected a new, more powerful version of the Merlin. The new Merlin XX engine was only slightly larger than earlier versions, yet it generated 1,280 horsepower and a maximum speed in the Hurricane of 550 kph (342 mph). This new version was called the Hurricane II and a prototype first flew on June 11, 1940. Armament was increased from eight guns (Mark IIA) to twelve guns (Mark IIB). The biggest weapons modification came with the Mark IIC Hurricane. A specification dating back to 1935 had called for a fighter armed with four 20mm cannons. After initial test results proved successful, Hawker began building the Mark IIC in 1941 equipped with a very potent battery of four 20 mm Oerlikon cannons, and more than 4,700 examples of this Hurricane were built. Several other variants of the Hurricane appeared including the Mark IID with two 40mm cannons mounted under the wings. Most of the Mark IID's were shipped to the Middle East, North Africa and Burma, and one squadron flew them in northern Europe. The Mark IV Hurricane showed little difference from the Mark II series, but it had improved armor and universal wing mounts for various ground attack roles. Several other versions of the Hurricane were created including Sea Hurricanes designed for convoy escort and equipped with arresting hooks. From 1936 until production ended in September 1944, Hawker, Gloster, Canadian Car and Foundry, and Fairey built 14,233 Hurricanes. One of the last Hurricanes built was purchased by the Hawker Company and named \"The Last of the Many.\" It is maintained in flying condition to this day. The National Air and Space Museum owns a Hawker Hurricane Mk. IIC bearing RAF serial number LF686. Hawker built this fighter at the Langley factory, near Slough, Buckinghamshire, just six miles from what is now called Heathrow airport, early in 1944. It was part of the last RAF Hurricane order for about 1,300 aircraft. On March 14, 1944, the RAF moved LF686 to No. 5 Maintenance Unit at RAF Kemble airfield for installation of operational equipment. The fighter was delivered to No. 41 Operational Training Unit at RAF Hawarden airfield in Cheshire on April 15, 1944. It served in this OTU until the RAF reclassified the aircraft a maintenance training airframe, number 5270M, on June 27, 1945, and transferred it to RAF Maintenance Command at Chilbolton, Hampshire, where it was used to train mechanics. At some point the original engine was probably removed. In July 1948, the RAF issued the Hurricane to No. 7 School for Recruit Training, RAF Bridgenorth. Another Merlin XX was installed and the fighter was placed outdoors, opposite the guardroom. Sometime later, the entire airplane was painted silver. In 1963, Bridgenorth closed its doors and LF686 moved to RAF Colherne for overhaul and storage. During the late 1960s, the Smithsonian arranged to trade a stock Hawker Typhoon to the Royal Air Force Museum at Hendon in exchange for Hawker Hurricane LF686. An RAF transport hauled the fighter to the U. S. in 1969. Specialists at the Garber Facility began restoring the airplane in 1989 and finished the project eleven years later. The fighter is on display at the Steven F. Udvar-Hazy Center.",
+          "bredd": 780,
+          "hojd": 472,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Hawker_Hurricane_Mk._IIC_-_DPLA_-_89d4a57c7bab92f452f19ca23d906797_%28page_4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Hawker Hurricane Mark IIC"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Hawker Hurricane Mk. IIC - DPLA - 89d4a57c7bab92f452f19ca23d906797 (page 1).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Hawker_Hurricane_Mk._IIC_-_DPLA_-_89d4a57c7bab92f452f19ca23d906797_(page_1).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Hawker Aircraft Ltd",
+          "datum": "1944",
+          "datum_original": "1944",
+          "datum_fil": "2025-07-09 21:16:01",
+          "kredit": "File URL Catalog record",
+          "beskrivning": "Hawker Hurricane Mk. IIC single seat, low wing monoplane ground attack fighter; enclosed cockpit; steel tube fuselage with aircraft spruce forms and fabric, aluminum cowling, stressed skin aluminum wings and horizontal stablizer, fabric covered aluminum rudder and control surfaces; grey green camouflage top surface paint scheme with dove grey underside; red and blue national roundel on upper wing surface and red, white, and blue roundel lower wing surface; red, white, blue, and yellow roundel fuselage sides; red, white and blue tail flash; Rolls-Royce Merlin XX, liquid cooled V-12, 1,280 horsepower engine; Armament, 4: 20mm Hispano cannons. Hawker Chief Designer Sydney Camm's Hurricane ranks with the most important aircraft designs in military aviation history. Designed in the late 1930s, when monoplanes were considered unstable and too radical to be successful, the Hurricane was the first British monoplane fighter and the first British fighter to exceed 483 kilometers (300 miles) per hour in level flight. Hurricane pilots fought the Luftwaffe and helped win the Battle of Britain in the summer of 1940. This Mark IIC was built at the Langley factory, near what is now Heathrow Airport, early in 1944. It served as a training aircraft during the World War II in the Royal Air Force's 41 OTU. Hawker Chief Designer Sydney Camm's Hurricane fighter ranks with the most important aircraft designs in military aviation history. Hurricanes proved vital to win the Battle of Britain during the summer of 1940, when the Nazi Blitzkrieg seemed unstoppable. These airplanes also performed other roles flying on nearly every front until the end of the war. The Hurricane was the first British monoplane fighter aircraft, and the first British fighter to exceed 483 kph (300 mph) in level flight. That it was designed and built at all was a major undertaking that literally flew in the face of conventional aeronautical wisdom in the mid-1930s. At that time, the biplane was omnipresent and monoplanes were considered unstable and too radical to be successful fighter aircraft. In 1925, Camm was appointed Chief Designer of the H. G. Hawker Engineering Company, the forerunner of Hawker Aircraft Ltd. During that same year, Camm designed a monoplane fighter and although it was not built, he realized that biplane fighters could not be designed to go faster than monoplanes. Two wings simply generated more drag than a single wing. It was time for a radical advance in fighter technology. In 1933, under Camm's direction, the Hawker design team began work on a new monoplane fighter and informal design proposals were made to the Air Ministry in August 1935. Camm and his team proposed a single-wing adaptation of the highly successful Hawker Fury biplane. They selected a liquid-cooled, 660 horsepower Rolls-Royce Goshawk engine to power the new aircraft. It was called the Fury Monoplane. Soon a new powerplant, forerunner of the legendary Rolls-Royce Merlin, was proposed for this airplane. Camm revised the design, based on this new engine, and introduced a wide track, hand-operated, retractable landing gear, a retracting tail wheel, and an enclosed cockpit. These features reduced drag even further and made the aircraft faster. More modifications and refinements followed and on September 4, 1934, Camm submitted a new, revised design known as the Interceptor Monoplane. A mock-up was begun later that year. Official approval for a prototype was given in February 1935 and the military serial number K5083 was assigned to this revolutionary airplane. The Interceptor Monoplane was a blend of the old and new. It was a monoplane with retractable landing gear but the internal airframe structure reverted to the formula Hawker had proven on all his biplanes: tubular metal cross braced sections covered with fabric. While the prototype was under construction, another new specification was issued, causing a design change from a four-machine gun armament system to a scheme that used eight, license-built, American .303 caliber, Browning weapons. A Rolls Royce Merlin, twelve-cylinder, 990 horsepower engine driving a two-blade, fixed-pitch wooden propeller, supplied power. Despite early engine difficulties, the new aircraft proved to have excellent potential. It flew for the first time on November 6, 1935. Flight trials began immediately but engine troubles continued to plague the aircraft and the Merlin engine was continuously upgraded to increase performance and reliability. Camm had started out with the Merlin C series engine, then tried the F series, known as the Merlin I, and then the Merlin II. The Merlin III, developing 1,030 horsepower, became the most satisfactory engine variant and it powered most of the early production aircraft. As prototype evaluation continued, Hawker received an unprecedented contract order for 600 aircraft on June 3, 1936. This was one of the largest production orders ever placed for a single military aircraft design during peacetime. On the 27th, the name Hurricane was officially adopted. Hawker was expecting production orders so the company had already began to tool their production lines to build the airplane. They made 40 within three months and a short time later, the Royal Air Force (RAF) accepted their first Hurricane. In December 1937, ten weeks after the first flight of a production Hurricane I on October 12, 1937, the first RAF squadron to convert to the new fighter, No. 111 at Northolt, traded in their Gloster Gauntlets biplanes for the new monoplanes. Hawker never paused in flight-testing improvements to the fighter and in 1939, the company began using the variable-pitch, three-bladed propeller. This technology significantly increased the Hurricane's climb performance and service ceiling. This relentless pace of production, the introduction to service, and continued flight-testing was driven initially by the threat of war posed by Nazi Germany. When Hitler invaded Poland in 1939, the Hurricane joined the fight. Hurricane pilots drew first blood for the RAF during air battles fought over France. Flying a Hurricane, Pilot Officer P. W. O. Mould of No. 1 Squadron, RAF, destroyed a Dornier Do17 (German twin-engine bomber) on October 30, 1939. Soon several Hurricane squadrons were heavily engaged with German aircraft but the Luftwaffe (German air force) outnumbered the smaller force of British fighters and inflicted heavy casualties. The Hurricane's most important role in World War II came a few months later during the Battle of Britain, fought between July and October 1940. On the eve of this great battle for England's survival as a free country, the British could muster only 26 Hurricane I squadrons. In addition to Hurricanes, there were 19 Supermarine Spitfire squadrons and 10 other fighter squadrons equipped with Defiants and Blenheims. Once the battle began, these latter two aircraft quickly proved utterly inferior to the Messerschmitt Bf 109. All together, RAF Fighter Command had about 720 serviceable Hurricanes, Spitfires, and other combat airplanes. Against them stood a force of about 2,000 Luftwaffe aircraft, flush with sweeping victories over every air force in Europe that had opposed them. For Hitler's Luftwaffe, the primary goal of the great contest about to unfold was to engage and destroy all RAF fighter aircraft in the air or on the ground. Once this was accomplished, Hitler could launch Operation Sealion, the amphibious invasion of Great Britain, unopposed by the RAF. The Luftwaffe would then revert to its earlier role as the air component of Blitzkrieg, or Lightning War. German fighters, in conjunction with level bombers such as the Heinkel 111, and the Junkers Ju 87 dive bomber, would work in direct support of the German Army's tank and infantry forces by attacking British troops, tanks, and fortifications. The battle for air superiority over England saw RAF Fighter Command devise a strategy for singling out the German bombers. They assigned Hurricane squadrons to concentrate on the bombers while the faster Spitfires engaged the escorting fighters. This tactic was determined by the differences in performance between the Spitfire and the Hurricane. The primary German fighter airplane, the Messerschmitt Bf109, outclassed the Hawker fighter in speed and armament; the difference was small enough that many times the outcome depended upon individual pilot skills. The Hurricane did enjoy several advantages over the Bf 109. It could out-turn the German fighter at all operational altitudes, it could sustain more damage and return to base, and when battle damage was so severe that a crash-landing became unavoidable, the Hurricane usually fell on friendly territory. The Hurricane's sturdy tubular construction allowed many machines to survive combat and return quickly to the fight. The Battle of Britain ended in early November when Göring ordered the Luftwaffe to switch to bombing cities, ports, and factories at night. The sea borne invasion was called off and Hitler turned his attention east to plan the invasion of Russia. It had been a near thing for Britain. The RAF nearly ran out of pilots and serviceable aircraft. Mechanics patched together every Hurricane and Spitfire that could stagger back into the air but losses were terrific. Between July 10 and October 31, the Germans lost 1,733 aircraft to the RAF. The Royal Air Force lost 915 airplanes and 415 pilots. Hurricane production figures reveal the airplane's critical importance to the RAF. Every week of the battle, Hurricane losses exceeded that of any other fighter type, yet the Air Ministry consistently ordered more Hurricanes built than any other type of fighters (Spitfires, Blenheims, and Defiants). As the Battle of Britain ended, Hawker continued to modify and improve the Hurricane. At the same time, several Hurricane squadrons learned night fighter tactics and many Hurricanes were modified to fly and fight in darkness and bad weather. Others were fitted with tropical filters and sent overseas to the Mediterranean. Hawker also sold Hurricanes to Yugoslavia, Belgium, Iran, Rumania, Turkey, and Poland. Early in 1941, the Royal Yugoslavian Air Force replaced the Merlin engine with a Daimler Benz DB601A. After flight trials, Yugoslavian test pilot claimed the German engine was superior to the Merlin. Hurricanes also fought in Malta and the western desert of North Africa. The Hurricane even went to sea aboard CAM (Catapult Aircraft Merchantmen) ships. These hastily modified sea-borne interceptors were nicknamed 'Hurricats.' The Hawker design staff wanted to increase engine power without interrupting production, so they selected a new, more powerful version of the Merlin. The new Merlin XX engine was only slightly larger than earlier versions, yet it generated 1,280 horsepower and a maximum speed in the Hurricane of 550 kph (342 mph). This new version was called the Hurricane II and a prototype first flew on June 11, 1940. Armament was increased from eight guns (Mark IIA) to twelve guns (Mark IIB). The biggest weapons modification came with the Mark IIC Hurricane. A specification dating back to 1935 had called for a fighter armed with four 20mm cannons. After initial test results proved successful, Hawker began building the Mark IIC in 1941 equipped with a very potent battery of four 20 mm Oerlikon cannons, and more than 4,700 examples of this Hurricane were built. Several other variants of the Hurricane appeared including the Mark IID with two 40mm cannons mounted under the wings. Most of the Mark IID's were shipped to the Middle East, North Africa and Burma, and one squadron flew them in northern Europe. The Mark IV Hurricane showed little difference from the Mark II series, but it had improved armor and universal wing mounts for various ground attack roles. Several other versions of the Hurricane were created including Sea Hurricanes designed for convoy escort and equipped with arresting hooks. From 1936 until production ended in September 1944, Hawker, Gloster, Canadian Car and Foundry, and Fairey built 14,233 Hurricanes. One of the last Hurricanes built was purchased by the Hawker Company and named \"The Last of the Many.\" It is maintained in flying condition to this day. The National Air and Space Museum owns a Hawker Hurricane Mk. IIC bearing RAF serial number LF686. Hawker built this fighter at the Langley factory, near Slough, Buckinghamshire, just six miles from what is now called Heathrow airport, early in 1944. It was part of the last RAF Hurricane order for about 1,300 aircraft. On March 14, 1944, the RAF moved LF686 to No. 5 Maintenance Unit at RAF Kemble airfield for installation of operational equipment. The fighter was delivered to No. 41 Operational Training Unit at RAF Hawarden airfield in Cheshire on April 15, 1944. It served in this OTU until the RAF reclassified the aircraft a maintenance training airframe, number 5270M, on June 27, 1945, and transferred it to RAF Maintenance Command at Chilbolton, Hampshire, where it was used to train mechanics. At some point the original engine was probably removed. In July 1948, the RAF issued the Hurricane to No. 7 School for Recruit Training, RAF Bridgenorth. Another Merlin XX was installed and the fighter was placed outdoors, opposite the guardroom. Sometime later, the entire airplane was painted silver. In 1963, Bridgenorth closed its doors and LF686 moved to RAF Colherne for overhaul and storage. During the late 1960s, the Smithsonian arranged to trade a stock Hawker Typhoon to the Royal Air Force Museum at Hendon in exchange for Hawker Hurricane LF686. An RAF transport hauled the fighter to the U. S. in 1969. Specialists at the Garber Facility began restoring the airplane in 1989 and finished the project eleven years later. The fighter is on display at the Steven F. Udvar-Hazy Center.",
+          "bredd": 2000,
+          "hojd": 1527,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Hawker_Hurricane_Mk._IIC_-_DPLA_-_89d4a57c7bab92f452f19ca23d906797_%28page_1%29.jpg/960px-Hawker_Hurricane_Mk._IIC_-_DPLA_-_89d4a57c7bab92f452f19ca23d906797_%28page_1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Hawker Hurricane at Steven F. Udvar-Hazy Center"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "Early plague in western Russia"
     },
     {
       "id": "ggantija",
@@ -1876,6 +3861,157 @@
       "soktext": "The wagon wheels of Novokorsunskaya"
     },
     {
+      "id": "hunebedden-i-drenthe",
+      "titel": "Stengravarna i Drenthe",
+      "plats": "Hunebed D27 vid Borger, Drenthe, Nederländerna",
+      "start": -3469,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Het hunebed te Tynaarlo in Drenthe Het hunebed te Tinaarloo, tusschen Vries en Zuidlaren, in Drenthe (titel op object), RP-P-OB-52.415.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Het_hunebed_te_Tynaarlo_in_Drenthe_Het_hunebed_te_Tinaarloo,_tusschen_Vries_en_Zuidlaren,_in_Drenthe_(titel_op_object),_RP-P-OB-52.415.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Rijksmuseum",
+          "datum": "between 1820 and 1822 date QS:P,+1820-00-00T00:00:00Z/8,P1319,+1820-00-00T00:00:00Z/9,P1326,+1822-00-00T00:00:00Z/9",
+          "datum_original": "between 1820 and 1822 date QS:P,+1820-00-00T00:00:00Z/8,P1319,+1820-00-00T00:00:00Z/9,P1326,+1822-00-00T00:00:00Z/9",
+          "datum_fil": "2019-11-12 07:42:21",
+          "kredit": "https://hdl.handle.net/10934/RM0001.COLLECT.309490",
+          "beskrivning": "Identificatie Titel(s): Het hunebed te Tynaarlo in Drenthe. Het hunebed te Tinaarloo, tusschen Vries en Zuidlaren, in Drenthe (titel op object) Objecttype: prent Objectnummer: RP-P-OB-52.415 Catalogusreferentie: FMH 46-B Opschriften / Merken: verzamelaarsmerk, verso, gestempeld: Lugt 2228 Omschrijving: Het hunebed te Tynaarlo in Drenthe, daaronder een schaal in voeten en duimen. Vervaardiging Vervaardiger: prentmaker: Carl Cristiaan Fuchs (vermeld op object) Datering: 1820 - 1822 Fysieke kenmerken: ets Materiaal: papier Techniek: etsen Afmetingen: papier: h 202 mm × b 327 mm Toelichting Illustratie voor: N. Westendorp, Verhandeling, ter beantwoording der vrage: welke volkeren hebben de zoogenoemde hunebedden gesticht? : In welke tijden kan men onderstellen, dat zij deze oorden hebben bewoond?, J. Oomkens (II), Groningen 1822, pl. 1. Onderwerp Wat: megalithic chambered tomb, dolmenprehistorie Waar: Tynaarlo Verwerving en rechten Verwerving: onbekend Copyright: Publiek domein",
+          "bredd": 6666,
+          "hojd": 4116,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Het_hunebed_te_Tynaarlo_in_Drenthe_Het_hunebed_te_Tinaarloo%2C_tusschen_Vries_en_Zuidlaren%2C_in_Drenthe_%28titel_op_object%29%2C_RP-P-OB-52.415.jpg/960px-Het_hunebed_te_Tynaarlo_in_Drenthe_Het_hunebed_te_Tinaarloo%2C_tusschen_Vries_en_Zuidlaren%2C_in_Drenthe_%28titel_op_object%29%2C_RP-P-OB-52.415.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Carl Cristiaan Fuchs",
+            "Dolmens in the Netherlands in art",
+            "Drenthe in art",
+            "Etchings of tombs in the Rijksmuseum Amsterdam",
+            "Hunebed D06 in Tynaarlo"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Gezicht op hunebedden in Drenthe, RP-P-2019-1840.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Gezicht_op_hunebedden_in_Drenthe,_RP-P-2019-1840.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Rijksmuseum",
+          "datum": "1711",
+          "datum_original": "1711",
+          "datum_fil": "2024-08-02 22:42:12",
+          "kredit": "http://hdl.handle.net/10934/RM0001.COLLECT.729818",
+          "beskrivning": "Identificatie Titel(s): Gezicht op hunebedden in Drenthe De Huinebedden, of Groote Steenhoopen; in Drenth en Westfalen (titel op object) Kastelen, buitenplaatsen en huizen in Nederland (serietitel) Objecttype: prent boekillustratie Objectnummer: RP-P-2019-1840 Vervaardiging Vervaardiger: prentmaker: Jacobus Schijnvoet (vermeld op object), naar tekening van: Roelant Roghman (mogelijk), uitgever: Pieter de Coup (mogelijk) Plaats vervaardiging: Amsterdam Datering: 1711 Materiaal en Techniek Materiaal: papier Techniek: etsen Afmetingen: plaatrand: hoogte 137 mm × breedte 178 mm Toelichting: Prent voor het eerst gebruikt in: Smids, Ludolph. Schatkamer der Nederlandsse oudheden; of Woordenboek, behelsende Nederlands steden. Amsterdam: Pieter de Coup, 1711, tussen p. 324 en 325. Verscheen daarna mogelijk in heruitgaven van dit werk in 1737 en 1774. In 1721 verscheen er een uitgave met alleen de prenten: Nederlandsche oudheden, bestaande in zestig verbeeldingen (...) gelegen in Holland, 't Sticht van Utrecht en Gelderland enz. Amsterdam: Hendrik Bosch, 1721. Onderwerp Wat: megalithic chambered tomb, dolmen Waar: Drenthe Verwerving en rechten: Verwerving: onbekend 2019 Copyright: Publiek domein",
+          "bredd": 3874,
+          "hojd": 3226,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Gezicht_op_hunebedden_in_Drenthe%2C_RP-P-2019-1840.jpg/960px-Gezicht_op_hunebedden_in_Drenthe%2C_RP-P-2019-1840.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "18th-century etchings in the Rijksmuseum Amsterdam",
+            "Dolmens in the Netherlands in art",
+            "Drenthe in art",
+            "Etchings of landscapes in the Rijksmuseum Amsterdam",
+            "Jacobus Schijnvoet",
+            "Works after Roelant Roghman"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Binnenzijde hunebed in Borger Drenthe.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Binnenzijde_hunebed_in_Borger_Drenthe.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Peter van der Sluijs",
+          "datum": "2016-07-22",
+          "datum_original": "2016-07-22",
+          "datum_fil": "2016-07-22 12:16:27",
+          "kredit": "Own work",
+          "beskrivning": "Inside a hunebed Borger Drenthe",
+          "bredd": 5184,
+          "hojd": 3456,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Binnenzijde_hunebed_in_Borger_Drenthe.JPG/960px-Binnenzijde_hunebed_in_Borger_Drenthe.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Hunebedcentrum Borger",
+            "Models of megalithic tombs"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Hunebed te Tynaarlo in Drenthe Hunebed te Tinaarlo. Drenthe (titel op object) Album van den Nederlandschen spectator No 3 (serietitel), RP-P-OB-29.527.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Hunebed_te_Tynaarlo_in_Drenthe_Hunebed_te_Tinaarlo._Drenthe_(titel_op_object)_Album_van_den_Nederlandschen_spectator_No_3_(serietitel),_RP-P-OB-29.527.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Rijksmuseum",
+          "datum": "1870",
+          "datum_original": "1870",
+          "datum_fil": "2019-12-18 07:25:37",
+          "kredit": "http://hdl.handle.net/10934/RM0001.COLLECT.166508",
+          "beskrivning": "Identificatie Titel(s): Hunebed te Tynaarlo in Drenthe. Hunebed te Tinaarlo. Drenthe (titel op object). Album van den Nederlandschen spectator No 3 (serietitel) Objecttype: prent Objectnummer: RP-P-OB-29.527 Catalogusreferentie: FMH 46-A Opschriften / Merken: verzamelaarsmerk, verso, gestempeld: Lugt 2228 Omschrijving: Een herder zit op de stenen van het hunebed, schapen grazen eromheen. Vervaardiging Vervaardiger: prentmaker: Willem Roelofs (I) (vermeld op object), drukker: weduwe Elias Spanier & Zn (vermeld op object) Plaats vervaardiging: Den Haag Datering: 1870 Fysieke kenmerken: lithografie in zwart met toonblok in beige Materiaal: papier Techniek: lithografie (techniek) Afmetingen: blad: h 221 mm × b 294 mm Toelichting Prent uit: S.n. De Nederlandsche Spectator. Arnhem: S.n., 1870. Onderwerp Wat: megalithic chambered tomb, dolmen Waar: Tynaarlo Verwerving en rechten Verwerving: onbekend 2017 Copyright: Publiek domein",
+          "bredd": 5388,
+          "hojd": 4176,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Hunebed_te_Tynaarlo_in_Drenthe_Hunebed_te_Tinaarlo._Drenthe_%28titel_op_object%29_Album_van_den_Nederlandschen_spectator_No_3_%28serietitel%29%2C_RP-P-OB-29.527.jpg/960px-Hunebed_te_Tynaarlo_in_Drenthe_Hunebed_te_Tinaarlo._Drenthe_%28titel_op_object%29_Album_van_den_Nederlandschen_spectator_No_3_%28serietitel%29%2C_RP-P-OB-29.527.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Dolmens in the Netherlands in art",
+            "Drenthe in art",
+            "Hunebed D06 in Tynaarlo",
+            "Lithographs of sheep in the Rijksmuseum Amsterdam",
+            "Lithographs of shepherds in the Rijksmuseum Amsterdam",
+            "Prints by Elias Spanier in the Rijksmuseum Amsterdam",
+            "Prints by Willem Roelofs in the Rijksmuseum Amsterdam",
+            "Prints from De Nederlandsche Spectator in the Rijksmuseum Amsterdam"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Hunebed bij het dorp Midlaren, RP-P-1904-2422.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Hunebed_bij_het_dorp_Midlaren,_RP-P-1904-2422.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Rijksmuseum",
+          "datum": "1771",
+          "datum_original": "1771",
+          "datum_fil": "2024-07-26 07:01:04",
+          "kredit": "http://hdl.handle.net/10934/RM0001.COLLECT.174260",
+          "beskrivning": "Identificatie Titel(s): Hunebed bij het dorp Midlaren Hunnebed by Midlaren (titel op object) IX Gezichten in en bij het landschap Drenthe (serietitel op object) Objecttype: prent titelprent Objectnummer: RP-P-1904-2422 Catalogusreferentie: Wurzbach 2, Collectie Rijksmuseum-2(2), Opmerking: twee staten in de collectie van het Rijksmuseum Opschriften / Merken: verzamelaarsmerk, verso, gestempeld: Lugt 2228 Omschrijving: Hunebed bij het dorp Midlaren in Drenthe. Links zit een tekenaar. Vervaardiging Vervaardiger: prentmaker: Hendrik Schwegman (vermeld op object), naar tekening van: Egbert van Drielst (vermeld op object), uitgever: Cornelis Sebille Roos (uitgever) (vermeld op object) Plaats vervaardiging: prentmaker: Haarlem naar tekening van: Midlaren uitgever: Amsterdam Datering: 1771 - 1816 Materiaal en Techniek Fysieke kenmerken: ets Materiaal: papier Techniek: etsen Afmetingen: plaatrand: hoogte 278 mm × breedte 397 mm Onderwerp Wat: megalithic chambered tomb, dolmen Waar: Midlaren Verwerving en rechten: Verwerving: aankoop 15-jul-1904 Copyright: Publiek domein",
+          "bredd": 7194,
+          "hojd": 5120,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Hunebed_bij_het_dorp_Midlaren%2C_RP-P-1904-2422.jpg/960px-Hunebed_bij_het_dorp_Midlaren%2C_RP-P-1904-2422.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Cornelis Sebille Roos",
+            "Dolmens in the Netherlands in art",
+            "Drenthe in art",
+            "Hunebedden in Midlaren",
+            "Prints by Hendrik Schwegman in the Rijksmuseum Amsterdam",
+            "Works after Egbert van Drielst"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The megalithic tombs of Drenthe"
+    },
+    {
       "id": "kon-som-opererades-i-champ-durand",
       "titel": "En ko med ett hål i skallen i Champ-Durand",
       "plats": "Den befästa boplatsen Champ-Durand i Vendée, Frankrike",
@@ -1910,6 +4046,138 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "tarxientemplen",
+      "titel": "Templen i Tarxien",
+      "plats": "Tarxien, Malta",
+      "start": -3399,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Templos de Tarxien, isla de Malta, Malta, 2021-08-25, DD 43.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Templos_de_Tarxien,_isla_de_Malta,_Malta,_2021-08-25,_DD_43.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Diego Delso",
+          "datum": "2021-08-25 10:33:31",
+          "datum_original": "2021-08-25 10:33:31",
+          "datum_fil": "2022-09-03 17:44:08",
+          "kredit": "Own work",
+          "beskrivning": "This media is about Maltese cultural property with inventory number 00046 .",
+          "bredd": 8688,
+          "hojd": 5792,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Templos_de_Tarxien%2C_isla_de_Malta%2C_Malta%2C_2021-08-25%2C_DD_43.jpg/960px-Templos_de_Tarxien%2C_isla_de_Malta%2C_Malta%2C_2021-08-25%2C_DD_43.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Buildings in Malta photographed in 2021",
+            "Tarxien Temples"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Templos de Tarxien, isla de Malta, Malta, 2021-08-25, DD 48.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Templos_de_Tarxien,_isla_de_Malta,_Malta,_2021-08-25,_DD_48.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Diego Delso",
+          "datum": "2021-08-25 10:36:20",
+          "datum_original": "2021-08-25 10:36:20",
+          "datum_fil": "2021-09-29 19:46:41",
+          "kredit": "Own work",
+          "beskrivning": "This media is about Maltese cultural property with inventory number 00046 .",
+          "bredd": 4649,
+          "hojd": 6611,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Templos_de_Tarxien%2C_isla_de_Malta%2C_Malta%2C_2021-08-25%2C_DD_48.jpg/960px-Templos_de_Tarxien%2C_isla_de_Malta%2C_Malta%2C_2021-08-25%2C_DD_48.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Tarxien Temples"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Templos de Tarxien, isla de Malta, Malta, 2021-08-25, DD 45.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Templos_de_Tarxien,_isla_de_Malta,_Malta,_2021-08-25,_DD_45.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Diego Delso",
+          "datum": "2021-08-25 10:34:52",
+          "datum_original": "2021-08-25 10:34:52",
+          "datum_fil": "2022-09-03 17:44:13",
+          "kredit": "Own work",
+          "beskrivning": "This media is about Maltese cultural property with inventory number 00046 .",
+          "bredd": 7185,
+          "hojd": 4866,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Templos_de_Tarxien%2C_isla_de_Malta%2C_Malta%2C_2021-08-25%2C_DD_45.jpg/960px-Templos_de_Tarxien%2C_isla_de_Malta%2C_Malta%2C_2021-08-25%2C_DD_45.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Buildings in Malta photographed in 2021",
+            "Tarxien Temples"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Templos de Tarxien, isla de Malta, Malta, 2021-08-25, DD 29.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Templos_de_Tarxien,_isla_de_Malta,_Malta,_2021-08-25,_DD_29.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Diego Delso",
+          "datum": "2021-08-25 10:28:50",
+          "datum_original": "2021-08-25 10:28:50",
+          "datum_fil": "2021-09-29 19:46:40",
+          "kredit": "Own work",
+          "beskrivning": "This media is about Maltese cultural property with inventory number 00046 .",
+          "bredd": 8066,
+          "hojd": 3002,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Templos_de_Tarxien%2C_isla_de_Malta%2C_Malta%2C_2021-08-25%2C_DD_29.jpg/960px-Templos_de_Tarxien%2C_isla_de_Malta%2C_Malta%2C_2021-08-25%2C_DD_29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Tarxien Temples"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Templos de Tarxien, isla de Malta, Malta, 2021-08-25, DD 31.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Templos_de_Tarxien,_isla_de_Malta,_Malta,_2021-08-25,_DD_31.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Diego Delso",
+          "datum": "2021-08-25 10:30:19",
+          "datum_original": "2021-08-25 10:30:19",
+          "datum_fil": "2022-09-03 17:43:54",
+          "kredit": "Own work",
+          "beskrivning": "This media is about Maltese cultural property with inventory number 00046 .",
+          "bredd": 8664,
+          "hojd": 3512,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Templos_de_Tarxien%2C_isla_de_Malta%2C_Malta%2C_2021-08-25%2C_DD_31.jpg/960px-Templos_de_Tarxien%2C_isla_de_Malta%2C_Malta%2C_2021-08-25%2C_DD_31.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Buildings in Malta photographed in 2021",
+            "Tarxien Temples"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Tarxien temples Tarxien"
     },
     {
       "id": "otzi",
@@ -1949,6 +4217,309 @@
       ]
     },
     {
+      "id": "hjulet-fran-ljubljanska-barje",
+      "titel": "Hjulet från Ljubljanska barje",
+      "plats": "Ljubljanska barje söder om Ljubljana, Slovenien; fyndplatsen Stare gmajne har inga koordinater i källorna, så punkten är byn Podpeč i kommunen Brezovica",
+      "start": -3339,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Ljubljana Marshes Wheel with axle (oldest wooden wheel yet discovered).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ljubljana_Marshes_Wheel_with_axle_(oldest_wooden_wheel_yet_discovered).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Petar Milošević",
+          "datum": "2020-02-08 14:14:48",
+          "datum_original": "2020-02-08 14:14:48",
+          "datum_fil": "2020-03-21 15:40:48",
+          "kredit": "Own work",
+          "beskrivning": "Ljubljana Marshes Wheel with axle (oldest wooden wheel yet discovered)",
+          "bredd": 4504,
+          "hojd": 3448,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Ljubljana_Marshes_Wheel_with_axle_%28oldest_wooden_wheel_yet_discovered%29.jpg/960px-Ljubljana_Marshes_Wheel_with_axle_%28oldest_wooden_wheel_yet_discovered%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Baden culture",
+            "Cartwheels",
+            "Copper Age artefacts of Europe",
+            "Ljubljana Marshes Wheel"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Wheel 1a.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Wheel_1a.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Petar Milošević",
+          "datum": "2022-09-06 15:17:24",
+          "datum_original": "2022-09-06 15:17:24",
+          "datum_fil": "2022-09-06 13:30:20",
+          "kredit": "Edited version of: File:Ljubljana Marshes Wheel with axle (oldest wooden wheel yet discovered).jpg",
+          "beskrivning": "Ljubljana Marshes Wheel with axle (oldest wooden wheel yet discovered)",
+          "bredd": 4504,
+          "hojd": 3448,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Wheel_1a.jpg/960px-Wheel_1a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ljubljana Marshes Wheel"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Stadtmuseum Ljubljana Slowenien.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Stadtmuseum_Ljubljana_Slowenien.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Thilo Parg",
+          "datum": "2013-05-25",
+          "datum_original": "2013-05-25",
+          "datum_fil": "2013-06-13 17:20:38",
+          "kredit": "Own work",
+          "beskrivning": "Das Stadtmuseum von Ljubljana, Slowenien.",
+          "bredd": 3000,
+          "hojd": 1993,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Stadtmuseum_Ljubljana_Slowenien.jpg/960px-Stadtmuseum_Ljubljana_Slowenien.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2013 in Slovenia",
+            "BMW Art Cars",
+            "Ljubljana Marshes Wheel",
+            "Portals in Ljubljana",
+            "Turjak Palace"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Ljubljana2 077.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ljubljana2_077.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.5",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.5",
+          "upphovsperson": "Panhard",
+          "datum": "2011-04-13 11:41:06",
+          "datum_original": "2011-04-13 11:41:06",
+          "datum_fil": "2011-06-30 00:25:50",
+          "kredit": "Own work",
+          "beskrivning": "Ljubljana replica wheel",
+          "bredd": 2736,
+          "hojd": 3648,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Ljubljana2_077.JPG/960px-Ljubljana2_077.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ljubljana Marshes Wheel",
+            "Replicas of archaeological artefacts",
+            "Slovene History (exhibition)"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Slovenia 2026 181 Ljubljana.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Slovenia_2026_181_Ljubljana.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Scotch Mist",
+          "datum": "2026-05-21 10:47:53",
+          "datum_original": "2026-05-21 10:47:53",
+          "datum_fil": "2026-11-08 11:42:08",
+          "kredit": "Own work",
+          "beskrivning": "Slovenia , officially the Republic of Slovenia, is a country in Central Europe. It borders Italy to its west, Austria to its north, Hungary to its northeast, and Croatia to its south and southeast; its southwestern boundary consists of a coastline extending less than 50 km on the Adriatic Sea. The country is mostly mountainous and forested, covering over 20,000 square km. Its population is approximately 2.1 million people and the official language is Slovene . Slovenia has an historic and rich culture and the country’s national poet, France Prešeren , was at the forefront of Slovenia’s cultural re-awakening in the nineteenth century, encouraged in his later literary works through his interactions with Polish political exiles Emil Korytko and Bogusław Horodyński ( pl ) , as well as his legal mentor and friend in Ljubljana, Blaž Crobath ( sl ) . Ljubljana is Slovenia’s capital and largest city, and is geographically situated near the centre of the country. It is located along a trade route between the northern Adriatic Sea and the Danube region. The city's symbol is the Ljubljana Dragon - it is depicted on the top of the tower of Ljubljana Castle in the Ljubljana coat of arms. The Scotch Mist Gallery contains many photographs of historic buildings, monuments and memorials of Poland and beyond.",
+          "bredd": 1000,
+          "hojd": 705,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Slovenia_2026_181_Ljubljana.jpg/960px-Slovenia_2026_181_Ljubljana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ljubljana Castle",
+            "Ljubljana Marshes Wheel",
+            "May 2026 in Slovenia"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Ljubljana Marshes Wheel"
+    },
+    {
+      "id": "hypogeet-i-hal-saflieni",
+      "titel": "Hypogeet i Ħal Saflieni",
+      "plats": "Paola, Malta",
+      "start": -3299,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Saflieni Paola.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Saflieni_Paola.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Continentaleurope",
+          "datum": "2017-03-25 14:58:12",
+          "datum_original": "2017-03-25 14:58:12",
+          "datum_fil": "2017-03-27 19:25:18",
+          "kredit": "Own work",
+          "beskrivning": "Saflieni Paola",
+          "bredd": 2592,
+          "hojd": 1936,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Saflieni_Paola.jpg/960px-Saflieni_Paola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Hypogeum of Ħal-Saflieni",
+            "World Heritage Site signs in Malta"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Hal Saflieni Museum.jpeg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Hal_Saflieni_Museum.jpeg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Continentaleurope",
+          "datum": "2016",
+          "datum_original": "2016",
+          "datum_fil": "2016-04-24 14:57:18",
+          "kredit": "Own work",
+          "beskrivning": "Hal Saflieni Museum, Hypogeum, Paola",
+          "bredd": 2592,
+          "hojd": 1936,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Hal_Saflieni_Museum.jpeg/960px-Hal_Saflieni_Museum.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2016 photographs of Malta",
+            "Hypogeum of Ħal-Saflieni"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:ETH-BIB-Ipogeo Hal Saflieni, Sala principale-Dia 247-14032.tif",
+          "filsida": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Ipogeo_Hal_Saflieni,_Sala_principale-Dia_247-14032.tif",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Leo Wehrli",
+          "datum": "1943 date QS:P571,+1943-00-00T00:00:00Z/9",
+          "datum_original": "1943 date QS:P571,+1943-00-00T00:00:00Z/9",
+          "datum_fil": "2018-04-26 10:43:50",
+          "kredit": "This image is from the collection of the ETH-Bibliothek and has been published on Wikimedia Commons as part of a cooperation with Wikimedia CH . Corrections and additional information are welcome.",
+          "beskrivning": "Reproduktion nach: Ugolini Fig. 15",
+          "bredd": 3720,
+          "hojd": 2692,
+          "mime": "image/tiff",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/ETH-BIB-Ipogeo_Hal_Saflieni%2C_Sala_principale-Dia_247-14032.tif/lossy-page1-960px-ETH-BIB-Ipogeo_Hal_Saflieni%2C_Sala_principale-Dia_247-14032.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "ETH-BIB Leo Wehrli - Reproductions",
+            "Hypogeum of Ħal-Saflieni"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:ETH-BIB-Ipogeo, Hal Saflieni \"La Dormiente\" Untersite (Bettgestell?) vgl. 14030!-Dia 247-14048.tif",
+          "filsida": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Ipogeo,_Hal_Saflieni_%22La_Dormiente%22_Untersite_(Bettgestell%3F)_vgl._14030!-Dia_247-14048.tif",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Leo Wehrli",
+          "datum": "1943 date QS:P571,+1943-00-00T00:00:00Z/9",
+          "datum_original": "1943 date QS:P571,+1943-00-00T00:00:00Z/9",
+          "datum_fil": "2018-04-26 10:48:15",
+          "kredit": "This image is from the collection of the ETH-Bibliothek and has been published on Wikimedia Commons as part of a cooperation with Wikimedia CH . Corrections and additional information are welcome.",
+          "beskrivning": "Reproduktion nach: Ugolini Fig. 75",
+          "bredd": 3848,
+          "hojd": 2696,
+          "mime": "image/tiff",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/ETH-BIB-Ipogeo%2C_Hal_Saflieni_%22La_Dormiente%22_Untersite_%28Bettgestell%3F%29_vgl._14030%21-Dia_247-14048.tif/lossy-page1-960px-ETH-BIB-Ipogeo%2C_Hal_Saflieni_%22La_Dormiente%22_Untersite_%28Bettgestell%3F%29_vgl._14030%21-Dia_247-14048.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "ETH-BIB Leo Wehrli - Reproductions",
+            "Hypogeum of Ħal-Saflieni"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:ETH-BIB-Ipogeo Hal Salflieni, Orakel mit roten Deckenspiralen-Dia 247-14039.tif",
+          "filsida": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Ipogeo_Hal_Salflieni,_Orakel_mit_roten_Deckenspiralen-Dia_247-14039.tif",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Leo Wehrli",
+          "datum": "1943 date QS:P571,+1943-00-00T00:00:00Z/9",
+          "datum_original": "1943 date QS:P571,+1943-00-00T00:00:00Z/9",
+          "datum_fil": "2018-04-26 10:45:09",
+          "kredit": "This image is from the collection of the ETH-Bibliothek and has been published on Wikimedia Commons as part of a cooperation with Wikimedia CH . Corrections and additional information are welcome.",
+          "beskrivning": "Reproduktion nach: Ugolini Fig. 73",
+          "bredd": 3130,
+          "hojd": 3096,
+          "mime": "image/tiff",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/ETH-BIB-Ipogeo_Hal_Salflieni%2C_Orakel_mit_roten_Deckenspiralen-Dia_247-14039.tif/lossy-page1-960px-ETH-BIB-Ipogeo_Hal_Salflieni%2C_Orakel_mit_roten_Deckenspiralen-Dia_247-14039.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "ETH-BIB Leo Wehrli - Reproductions",
+            "Hypogeum of Ħal-Saflieni"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Ħal Saflieni Hypogeum Paola"
+    },
+    {
+      "id": "oronoperationen-i-el-pendon",
+      "titel": "En öronoperation i El Pendón",
+      "plats": "Dösen El Pendón vid Reinoso, Burgos, norra Spanien; punkten är byn Reinoso, och dösen ligger strax öster om den",
+      "start": -3249,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "An ear operation at El Pendón"
+    },
+    {
+      "id": "skidan-fran-kalvtrask",
+      "titel": "Skidan från Kalvträsk",
+      "plats": "Nära Kalvträsk, Västerbotten",
+      "start": -3199,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q4352615",
+      "kandidater": [],
+      "soktext": "The Kalvträsk ski Near Kalvträsk",
+      "anmarkningar": [
+        "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+      ]
+    },
+    {
       "id": "skara-brae",
       "titel": "Stenbyn Skara Brae",
       "plats": "Skara Brae vid Bay of Skaill, Orkney, Skottland",
@@ -1979,6 +4550,42 @@
           "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/3/31/Orkney_Skara_Brae.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
           "kategorier": [
             "Skara Brae"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
+      "id": "alvastra-palbyggnad",
+      "titel": "Pålbyggnaden i Alvastra",
+      "plats": "Alvastra vid Omberg, Östergötland",
+      "start": -3099,
+      "varldsdel": "Europa",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q744107",
+      "kandidater": [
+        {
+          "fil": "File:Alvastra palbyggnad.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Alvastra_palbyggnad.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY 2.5",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.5",
+          "upphovsperson": "Håkan Svensson (Xauxa)",
+          "datum": "2006-07-10",
+          "datum_original": "2006-07-10",
+          "datum_fil": "2006-09-10 19:31:29",
+          "kredit": "Own work",
+          "beskrivning": "Alvastra pålbyggnad",
+          "bredd": 2560,
+          "hojd": 1920,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Alvastra_palbyggnad.jpg/960px-Alvastra_palbyggnad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Alvastra pile dwelling"
           ],
           "smal": false
         }

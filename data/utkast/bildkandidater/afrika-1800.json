@@ -3,12 +3,12 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 23,
-    "kandidater": 27,
-    "troliga": 26,
-    "flaggade": 1,
+    "handelser": 39,
+    "kandidater": 48,
+    "troliga": 45,
+    "flaggade": 3,
     "avvisade": 0,
-    "smala": 5,
+    "smala": 11,
     "ej_hamtade": 0
   },
   "handelser": [
@@ -48,6 +48,19 @@
       ]
     },
     {
+      "id": "muhammad-ali-blir-wali-i-egypten-1805",
+      "titel": "Muhammad Ali blir wali av Egypten",
+      "plats": "Egypten (källan anger ingen stad)",
+      "start": 1805,
+      "varldsdel": "Afrika",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Muhammad Ali becomes wali of Egypt"
+    },
+    {
       "id": "shaka-bygger-zuluriket",
       "titel": "Shaka bygger upp Zuluriket",
       "plats": "Zululand, i dagens KwaZulu-Natal, Sydafrika",
@@ -81,6 +94,45 @@
       ]
     },
     {
+      "id": "kapobservatoriet-grundas-1820",
+      "titel": "Kapobservatoriet grundas",
+      "plats": "Kapstaden, Sydafrika",
+      "start": 1820,
+      "varldsdel": "Afrika",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Royal Observatory at the Cape of Good Hope is founded Cape Town"
+    },
+    {
+      "id": "brottning-vid-sheikens-port-i-kukawa-1823",
+      "titel": "Brottning vid sheikens port i Kukawa",
+      "plats": "Kukawa (Kuka), Borno, Nigeria",
+      "start": 1823,
+      "varldsdel": "Afrika",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Wrestling at the sheikh’s gate in Kukawa Kukawa (Kuka)"
+    },
+    {
+      "id": "hausaboxare-i-kano-1824",
+      "titel": "Hausaboxare möts i Kano",
+      "plats": "Kano, Nigeria",
+      "start": 1824,
+      "varldsdel": "Afrika",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Hausa boxers fight in Kano Kano"
+    },
+    {
       "id": "slaget-vid-dodowa",
       "titel": "Slaget vid Dodowa (Katamanso)",
       "plats": "Katamanso vid Dodowa, nära Accra, Ghana",
@@ -95,6 +147,202 @@
         "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
       ],
       "kandidater": []
+    },
+    {
+      "id": "fourah-bay-college-grundas",
+      "titel": "Fourah Bay College grundas",
+      "plats": "Freetown, Sierra Leone",
+      "start": 1827,
+      "varldsdel": "Afrika",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Political Rally in Kabala, Sierra Leone (West Africa), April, 1968.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Political_Rally_in_Kabala,_Sierra_Leone_(West_Africa),_April,_1968.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "John Atherton",
+          "datum": "1968-04-26",
+          "datum_original": "1968-04-26",
+          "datum_fil": "2017-01-23 01:49:20",
+          "kredit": "Political Rally in Kabala, Sierra Leone (West Africa), April, 1968.",
+          "beskrivning": "This is a high-definition scan of a previously posted slide Red is the colour of the A.P.C. (All Peoples Congress). They were celebrating the return of civilian rule under Siaka Stevens after a period of military rule headed by Andrew Juxon-Smith. I took this photo from my neighbour's porch. Here is part of a letter that I wrote that day which gives a bit of the flavour of the time: .............. As you have doubtless heard, there has been a little excitement in Sierra Leone recently. I arrived in Freetown the day before the excitement began to have my car fixed (something went wrong with the starter) and was down there for a week although I had planned to stay only three days. I was at the F. B. C. [Fourah Bay College] guest flats when some friends came in the first evening and said that some soldiers had come into the Tropicana (a new nightclub in Freetown) and yelled \"down with Juxon-Smith\" and \"Juxon-Smith is no more.\" The Tropicana was closed and everyone sent home. There was considerable noise that night and a couple of nights afterward because of sirens and gunshots. Every once in a while I heard a bullet ricocheting nearby, but I think these were just stray bullets from town. Most of the noise was due to soldiers firing into the air in celebration, but right after I left Brewo Motors a couple of days later, a house nearby was filled full of lead [i.e. obviously damaged by gunfire]. During the first day, they announced on the radio that the military junta had been overthrown by the warrant officers and other ranks of the army and that Juxon-Smith and most of the other officers had been thrown in jail. The new movement was called the A.C.R.M. (Anti-corruption Revolutionary Movement) .... [T]he leader of the new movement was warrant officer Patrick Conteh. They also announced on the radio that policemen and soldiers had no place in the government and that a return to civilian rule would be made in the shortest possible time. Then they had Col. Bangura come in from Guinée to head the N. I. C. (National Interim Council), whose major aim was to hand over government to civilian control as soon as possible. There have been a few interesting things occurring: the first day at F. B.C., some soldiers with guns came up and told us that it would be a good idea if we stayed up on the campus.... The soldiers also got Harry Sawyerr out of the bathtub and got him to come down and tell all the students that everything is going well and to stay calm. Two days after the takeover, some V. S. O. people were going back up-country and got all their tires shot off at a roadblock that they failed to slow down in time for. When I went back up-country, I was stopped at the Port Loko junction by one soldier standing in the road waving a rifle and another on the side pointing at one of my tires. I gave them a ride to Lunsar: one thing for sure, they certainly are very polite and friendly (although their method of securing transportation is a little unnerving). I had little idea that people in Sierra Leone other than in the Western Region and a couple of the largest towns would have any interest in politics; was I ever wrong: I have seen celebrations in my life, but never have I seen one that compares the one staged in Kabala last night (it is still going strong) on the occasion of the swearing in of Siaka Stevens as prime minister. They have many chants eulogizing S. S. and the A.P.C., but the one I like best goes, \"A.P.C., no de lie, no de tif\" [Krio for \"the A.P.C. doesn't lie or steal\"] There are soldiers aplenty filtering back into the country now. They are part of a five THOUSAND man army that was with S. S. in Guinea ready to come and take over if J.-S. or somebody didn't hand over the government to civilian rule soon. People here are a little more serious about their government than many thought. ................ A detailed look at this period in Sierra Leone's history can be found in CIVIL-MILITARY RELATIONS IN SIERRA LEONE by Thomas S. Cox (Harvard University Press, 1976).",
+          "bredd": 4160,
+          "hojd": 2859,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Political_Rally_in_Kabala%2C_Sierra_Leone_%28West_Africa%29%2C_April%2C_1968.jpg/960px-Political_Rally_in_Kabala%2C_Sierra_Leone_%28West_Africa%29%2C_April%2C_1968.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1968 in Sierra Leone",
+            "Kabala (Sierra Leone)",
+            "Political parties in Sierra Leone",
+            "Politics of Sierra Leone"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:The call of the dark continent - a study in missionary progress, opportunity and urgency (1911) (14783133705).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_call_of_the_dark_continent_-_a_study_in_missionary_progress,_opportunity_and_urgency_(1911)_(14783133705).jpg",
+          "kalla": "commons-sok",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1911",
+          "datum_original": "1911",
+          "datum_fil": "2016-04-16 10:05:33",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14783133705/ Source book page: https://archive.org/stream/darkcallofcontin00walkrich/darkcallofcontin00walkrich#page/n324/mode/1up",
+          "beskrivning": "Identifier : darkcallofcontin00walkrich ( find matches ) Title : The call of the dark continent : a study in missionary progress, opportunity and urgency Year : 1911 ( 1910s ) Authors : Walker, F. Deaville (Frank Deaville), b. 1878 Subjects : Missions -- Africa Methodist Church -- Missions Publisher : London : Wesleyan Methodist Missionary Society Contributing Library : University of California Libraries Digitizing Sponsor : MSN View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: ordinary evangelistic work trainedcatechists are necessary ; and there is theever-increasing importance of preparing awell-educated African ministry. In order to meet these needs we have inSouth Africa two well-equipped TrainingInstitutions. At Nengubo in MaShonaland,and at the Kilnerton Institution nearPretoria, teachers and evangelists areprepared for Christs service. The latterinstitution has (in connection with theNormal Department) a Practising Schoolwith about 100 boys and girls, so as toenable the normal students to get practicalexperience in the art of teaching. Thereis urgent need of a similar institution inWest Africa, where we are at presentcompelled to rely largely on untrainedteachers. For some years our Richmond College,Freetown, did splendid work under theprincipalship of the Rev. W. T. Balmer,B.A., B.D. But the urgent needs forsimilar work on the Gold Coast led theCommittee to transfer Mr. Balmer toCape Coast, where he founded theMfantsipim school for boys, which it is Text Appearing After Image: Methods of Work in Africa 263 hoped will develop, at no distant date,into a well-equipped training institution.Unfortunately, under the strain of thegreat work thrust upon him, Mr. Balmershealth gave way, and he has been com-pelled to return to England ; the school,however, continues its work. In theabsence of a Wesleyan institution, manyof our leading men are studying in theC.M.S. Fourah Bay College (affiliated tothe Durham University). At the presenttime, of twenty-four young men studyingfor the B.A. degree, six are Wesleyans. Our Kilnerton Institution has an im- industrialportant Industrial Department in whichMissionsyoung men are trained in carpentry andother trades, so as to be in a position toearn a satisfactory livelihood ; and girls areinstructed in such subjects as will be usefulto them in future life. Africa, more than any mission field,seems to call for industrial missions. Wehave noted the effect of such work in theefforts of Barnabas Shaw. At one time itbecame almost a pr Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2496,
+          "hojd": 1716,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/The_call_of_the_dark_continent_-_a_study_in_missionary_progress%2C_opportunity_and_urgency_%281911%29_%2814783133705%29.jpg/960px-The_call_of_the_dark_continent_-_a_study_in_missionary_progress%2C_opportunity_and_urgency_%281911%29_%2814783133705%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Schools in Pretoria",
+            "The call of the dark continent - a study in missionary progress, opportunity and urgency (1911)"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        },
+        {
+          "fil": "File:The call of the dark continent - a study in missionary progress, opportunity and urgency (1911) (14580412579).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_call_of_the_dark_continent_-_a_study_in_missionary_progress,_opportunity_and_urgency_(1911)_(14580412579).jpg",
+          "kalla": "commons-sok",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1911",
+          "datum_original": "1911",
+          "datum_fil": "2016-04-16 10:05:40",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14580412579/ Source book page: https://archive.org/stream/callofdarkcontin00walk/callofdarkcontin00walk#page/n323/mode/1up",
+          "beskrivning": "Identifier : callofdarkcontin00walk ( find matches ) Title : The call of the dark continent : a study in missionary progress, opportunity and urgency Year : 1911 ( 1910s ) Authors : Walker, F. Deaville Wesleyan Methodist Missionary Society Subjects : Missions Methodist Church Publisher : London : Wesleyan Methodist Missionary Society Contributing Library : Robarts - University of Toronto Digitizing Sponsor : University of Toronto View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: ordinary evangelistic work trainedcatechists are necessary; and there is theever-increasing importance of preparing awell-educated African ministry. In order to meet these needs we have inSouth Africa two well-equipped TrainingInstitutions. At Nengubo in MaShonaland,and at the Kilnerton Institution nearPretoria, teachers and evangelists areprepared for Christs service. The latterinstitution has (in connection with theNormal Department) a Practising Schoolwith about 100 boys and girls, so as toenable the normal students to get practicalexperience in the art of teaching. Thereis urgent need of a similar institution inWest Africa, where we are at presentcompelled to rely largely on untrainedteachers. For some years our Pichmond College,Freetown, did splendid work under theprincipalship of the Pev. W. T. Balmer,B.A., B.D. But the urgent needs forsimilar work on the Gold Coast led theCommittee to transfer Mr. Balmer toCape Coast, where he founded theMfantsipim school for boys, which it is Text Appearing After Image: Methods of Work in Africa 263 hoped will develop, at no distant date,into a well-equipped training institution.Unfortunately, under the strain of thegreat work thrust upon him, Mr. Balmershealth gave way, and he has been com-pelled to return to England; the school,however, continues its work. In theabsence of a Wesleyan institution, manyof our leading men are studying in theC.M.S. Fourah Bay College (affiliated tothe Durham University). At the presenttime, of twenty-four young men studyingfor the B.A. degree, six are Wesleyans. Our Kilnerton Institution has an ini- industrialportant Industrial Department m which ^i»ssonsyoung men are trained in carpentry andother trades, so as to be in a position toearn a satisfactory livelihood ; and girls areinstructed in such subjects as will be usefulto them in future life. Africa, more than any mission field,seems to call for industrial missions. Wehave noted the effect of such work in theefforts of Barnabas Shaw. At one time itbecame almost a p Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 1984,
+          "hojd": 1370,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/The_call_of_the_dark_continent_-_a_study_in_missionary_progress%2C_opportunity_and_urgency_%281911%29_%2814580412579%29.jpg/960px-The_call_of_the_dark_continent_-_a_study_in_missionary_progress%2C_opportunity_and_urgency_%281911%29_%2814580412579%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Mission schools",
+            "Schools in Pretoria",
+            "The call of the dark continent - a study in missionary progress, opportunity and urgency (1911)",
+            "Vocational education"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        },
+        {
+          "fil": "File:THE STATUE OF REVD ISRAEL OLUDOTUN RANSOME.KUTI AND MRS FUNMILAYO KUTI ABEOKUTA.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:THE_STATUE_OF_REVD_ISRAEL_OLUDOTUN_RANSOME.KUTI_AND_MRS_FUNMILAYO_KUTI_ABEOKUTA.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Smilesnmore Digital Photography",
+          "datum": "2023-10-11 12:31:24",
+          "datum_original": "2023-10-11 12:31:24",
+          "datum_fil": "2023-10-15 07:53:06",
+          "kredit": "Own work",
+          "beskrivning": "Eminent Nigerian churchman, educationist and administrator, he was the founding president of the Nigeria Union of Teachers (NUT), Africa’s largest professional group. He was born on 30 April 1891, to an Egba family in Abeokuta. His father was Reverend Canon J. J. Ransome-Kuti well known for his outstanding administrative competence as well as his talents as a singer, which earned him the nickname “the Singing Minister.” Israel Oludotun was born at the Anglican parish of Gbagura, Abeokuta, where his father was serving as a teacher/catechist. After attending the Suren Village School there he went to the Lagos Grammar School, but returned to his hometown to complete his secondary education at the newly opened Abeokuta Grammar School. He was the first pupil to be enrolled at the school in 1908. In 1913 Ransome-Kuti matriculated at Fourah Bay College, Freetown and returned to his country in 1916 with a B.A. degree. He began work in Lagos, as a teacher at his former grammar school from 1916 until 1918 when he left Ije-Ode. For thirteen years he was principal of Ijebu-Ode Grammar School, which had been established in 1912 and provided the only secondary education for all of Ijebu province. One of Ransome-Kuti’s innovations at this pioneering institution was to form the first Boy Scout troupe there which became known in the province as the first Ijebu-Ode Troupe. Ransome-Kuti’s great intellect and sensitivity towards people soon won him the admiration and respect of the Ijebus. He became their spokesman, pleading their cause with the British colonial residents in the province. His great achievement in Ijebu was to break down the myth that his own Yoruba group, the Egbas, could not work among the Ijebus. Through his example, and the utmost concern for all, he was able to draw the two groups together. His departure from Ijebu was marked with a widespread expression of loss. Of his successor at the Ijebu-Ode Grammar School, the people used to say: “This new Kuti is not as the old.” On leaving Ijebu-Ode in 1932, Reverend Ransome-Kuti returned to Abeokuta where for the next 22 years he served as principal of the Abeokuta Grammar School. During that period he visited Britain in 1939 and again between 1943 and 1945; he spent the latter years as a member of the Elliott Commission reviewing higher education in West Africa. During his posting at Ijebu-Ode Ransome-Kuti founded an association of local teachers known as the Association of Headmasters of Ijebu Schools. This was in May 1926 a year after a similar association had been formed in Lagos by another renowned Anglican clergyman, Reverend J. O. Lucas, who inaugurated the Lagos Union of Teachers in May 1925. These two bodies became the base from which the idea of national organization that could embrace teachers from all parts of Nigeria grew and culminated in the formation of the NUT on 8 July 1931. At its founding that year, in Lagos, Ransome-Kuti was elected its first national president. At successive elections he was re-elected and he held that post until his retirement in 1954 at the age of 63. A man of strong, forceful and charismatic personality, he guided the union in its early campaign for improved working conditions for teachers and against colonial education policy in general. Ransome-Kuti and his colleagues in the NUT executive, notably A. A. Ikoku, E. E. Esua and the Reverend (later Bishop) S. I. Kale, succeeded in winning recognition from the British colonial authorities as well as benefits for their members, which by October 1948 were said to number 20,000. With the improved conditions the union grew rapidly and by the 1960s had become the largest professional organization in Africa, with a membership that exceeded a quarter of all the teachers in the continent. Today education is still the largest single employer in Nigeria, directly touching more Nigerians than any other service. The thousands of teachers who joined the NUT annually soon found not only respectability but also strength in their union. It was the foresight and dedication of Reverend Ransome-Kuti that led to that dignity and unit",
+          "bredd": 4160,
+          "hojd": 5824,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/THE_STATUE_OF_REVD_ISRAEL_OLUDOTUN_RANSOME.KUTI_AND_MRS_FUNMILAYO_KUTI_ABEOKUTA.jpg/960px-THE_STATUE_OF_REVD_ISRAEL_OLUDOTUN_RANSOME.KUTI_AND_MRS_FUNMILAYO_KUTI_ABEOKUTA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Unidentified cultural heritage monuments in Nigeria"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "Fourah Bay College is founded Freetown"
+    },
+    {
+      "id": "lakarskolan-i-abu-zaabal-1827",
+      "titel": "En läkarskola öppnar i Abu Zaabal",
+      "plats": "Abu Zaabal, Egypten",
+      "start": 1827,
+      "varldsdel": "Afrika",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "A medical school opens at Abu Zaabal Abu Zaabal"
+    },
+    {
+      "id": "herschel-kartlagger-sodra-himlen-1834",
+      "titel": "John Herschel kartlägger södra stjärnhimlen",
+      "plats": "Feldhausen i Claremont, Kapstaden, Sydafrika",
+      "start": 1834,
+      "varldsdel": "Afrika",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q14278",
+      "kandidater": [
+        {
+          "fil": "File:John Herschel by Jula Margaret Cameron, Abril 1867.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:John_Herschel_by_Jula_Margaret_Cameron,_Abril_1867.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Julia Margaret Cameron",
+          "datum": "1867-04",
+          "datum_original": "1867-04",
+          "datum_fil": "2011-09-21 07:50:22",
+          "kredit": "Metropolitan Museum of Art",
+          "beskrivning": "Sir John Herschel",
+          "bredd": 3727,
+          "hojd": 4793,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/John_Herschel_by_Jula_Margaret_Cameron%2C_Abril_1867.jpg/960px-John_Herschel_by_Jula_Margaret_Cameron%2C_Abril_1867.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1867 portrait photographs of men",
+            "Portrait photographs in the Metropolitan Museum of Art",
+            "Portraits of John Herschel by Julia Margaret Cameron"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Herschel sitzend.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Herschel_sitzend.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "unknown; originally uploaded to de by Benutzer:Stern",
+          "datum": "23 May 2003 (original upload date)",
+          "datum_original": "23 May 2003 (original upload date)",
+          "datum_fil": "2011-09-19 09:16:52",
+          "kredit": "Duyckinick, Evert A. Portrait Gallery of Eminent Men and Women in Europe and America. New York: Johnson, Wilson & Company, 1873.",
+          "beskrivning": "Sir John Frederick William Herschel , 1st Baronet KH (March 7, 1792–May 11, 1871) was an English mathematician, astronomer, chemist, and experimental photographer/inventor",
+          "bredd": 826,
+          "hojd": 1122,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/5/51/Herschel_sitzend.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "1 person sitting",
+            "Clothed people sitting",
+            "John Herschel",
+            "Male people sitting",
+            "People sitting",
+            "People sitting on furniture",
+            "Portrait Gallery of Eminent Men and Women in Europe and America (Duyckinick, Evert A.)",
+            "Quills in portrait paintings"
+          ],
+          "smal": false
+        }
+      ]
     },
     {
       "id": "said-bin-sultan-flyttar-till-zanzibar",
@@ -130,6 +378,19 @@
       ]
     },
     {
+      "id": "cricketklubben-i-port-elizabeth-1843",
+      "titel": "Sydafrikas första kända cricketklubb",
+      "plats": "St George's Park, Gqeberha (Port Elizabeth), Sydafrika",
+      "start": 1843,
+      "varldsdel": "Afrika",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "South Africa’s first known cricket club St George’s Park"
+    },
+    {
       "id": "liberia-blir-sjalvstandigt",
       "titel": "Liberia förklarar sig självständigt",
       "plats": "Liberia (Monrovia på kartan)",
@@ -144,6 +405,19 @@
         "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
       ],
       "kandidater": []
+    },
+    {
+      "id": "bilharz-hittar-blodmasken-1851",
+      "titel": "Bilharz hittar parasiten bakom snäckfeber",
+      "plats": "Kasr el-Aini, Kairo, Egypten",
+      "start": 1851,
+      "varldsdel": "Afrika",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Bilharz finds the parasite behind bilharzia Kasr el-Aini"
     },
     {
       "id": "livingstone-vid-victoriafallen",
@@ -232,6 +506,19 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "venuspassagen-1874-i-afrika",
+      "titel": "Venuspassagen 1874 observeras från Afrika",
+      "plats": "Mauritius (en av flera observationsplatser i Afrika, bland andra Rodrigues, Réunion, Kairo och Thebe)",
+      "start": 1874,
+      "varldsdel": "Afrika",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The 1874 transit of Venus is observed from Africa"
     },
     {
       "id": "kvaggan-dor-ut",
@@ -568,6 +855,19 @@
       ]
     },
     {
+      "id": "laveran-malariaparasiten-1880",
+      "titel": "Laveran upptäcker malariaparasiten",
+      "plats": "Constantine, Algeriet",
+      "start": 1880,
+      "varldsdel": "Afrika",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Laveran discovers the malaria parasite Constantine"
+    },
+    {
       "id": "muhammad-ahmad-utropar-sig-till-mahdi",
       "titel": "Muhammad Ahmad utropar sig till Mahdi",
       "plats": "Sudan; hans anhängare samlades på ön Aba i Vita Nilen",
@@ -605,6 +905,148 @@
       ]
     },
     {
+      "id": "gill-fotograferar-kometen-1882",
+      "titel": "Gill fotograferar den stora kometen och stjärnhimlen",
+      "plats": "Kapobservatoriet, Kapstaden, Sydafrika",
+      "start": 1882,
+      "varldsdel": "Afrika",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Gill photographs the Great Comet and the stars behind it Royal Observatory"
+    },
+    {
+      "id": "kasubi-palatset-byggs",
+      "titel": "Muteesa I bygger palatset på Kasubi-kullen",
+      "plats": "Kasubi, Kampala, Uganda",
+      "start": 1882,
+      "varldsdel": "Afrika",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Muteesa tree aka Kyambogo historical tree 01.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Muteesa_tree_aka_Kyambogo_historical_tree_01.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "B722N",
+          "datum": "2024-12-06 12:30:10",
+          "datum_original": "2024-12-06 12:30:10",
+          "datum_fil": "2024-12-07 12:03:17",
+          "kredit": "Own work",
+          "beskrivning": "The tree is known as Muteesa tree and it is located in Kyambogo University in Uganda. The Baganda call this tree Muwafu of the conarium tree species. It is under this tree that Ssekabaka Muteesa I of Buganda sat with Henry Morton Stanley in 1875 who was representing Queen Victoria Alexandrina of England and signed a letter to invite the missionaries The tree is believed to be 165 years old and it was located in the first palace of Kabaka Muteesa at Banda hill before he relocated it to Kasubi",
+          "bredd": 4032,
+          "hojd": 3024,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Muteesa_tree_aka_Kyambogo_historical_tree_01.jpg/960px-Muteesa_tree_aka_Kyambogo_historical_tree_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Muteesa tree"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Muteesa tree aka Kyambogo historical tree 02.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Muteesa_tree_aka_Kyambogo_historical_tree_02.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "B722N",
+          "datum": "2024-12-06 12:30:06",
+          "datum_original": "2024-12-06 12:30:06",
+          "datum_fil": "2024-12-07 12:03:22",
+          "kredit": "Own work",
+          "beskrivning": "The tree is known as Muteesa tree and it is located in Kyambogo University in Uganda. The Baganda call this tree Muwafu of the conarium tree species. It is under this tree that Ssekabaka Muteesa I of Buganda sat with Henry Morton Stanley in 1875 who was representing Queen Victoria Alexandrina of England and signed a letter to invite the missionaries The tree is believed to be 165 years old and it was located in the first palace of Kabaka Muteesa at Banda hill before he relocated it to Kasubi",
+          "bredd": 4032,
+          "hojd": 3024,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Muteesa_tree_aka_Kyambogo_historical_tree_02.jpg/960px-Muteesa_tree_aka_Kyambogo_historical_tree_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Muteesa tree"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Muteesa tree aka Kyambogo historical tree 09.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Muteesa_tree_aka_Kyambogo_historical_tree_09.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "B722N",
+          "datum": "2024-12-06 12:25:22",
+          "datum_original": "2024-12-06 12:25:22",
+          "datum_fil": "2024-12-07 12:03:32",
+          "kredit": "Own work",
+          "beskrivning": "The tree is known as Muteesa tree and it is located in Kyambogo University in Uganda. The Baganda call this tree Muwafu of the conarium tree species. It is under this tree that Ssekabaka Muteesa I of Buganda sat with Henry Morton Stanley in 1875 who was representing Queen Victoria Alexandrina of England and signed a letter to invite the missionaries The tree is believed to be 165 years old and it was located in the first palace of Kabaka Muteesa at Banda hill before he relocated it to Kasubi",
+          "bredd": 4032,
+          "hojd": 3024,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Muteesa_tree_aka_Kyambogo_historical_tree_09.jpg/960px-Muteesa_tree_aka_Kyambogo_historical_tree_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Muteesa tree"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Muteesa tree aka Kyambogo historical tree 04.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Muteesa_tree_aka_Kyambogo_historical_tree_04.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "B722N",
+          "datum": "2024-12-06 12:28:13",
+          "datum_original": "2024-12-06 12:28:13",
+          "datum_fil": "2024-12-07 12:03:22",
+          "kredit": "Own work",
+          "beskrivning": "The tree is known as Muteesa tree and it is located in Kyambogo University in Uganda. The Baganda call this tree Muwafu of the conarium tree species. It is under this tree that Ssekabaka Muteesa I of Buganda sat with Henry Morton Stanley in 1875 who was representing Queen Victoria Alexandrina of England and signed a letter to invite the missionaries The tree is believed to be 165 years old and it was located in the first palace of Kabaka Muteesa at Banda hill before he relocated it to Kasubi",
+          "bredd": 4032,
+          "hojd": 3024,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Muteesa_tree_aka_Kyambogo_historical_tree_04.jpg/960px-Muteesa_tree_aka_Kyambogo_historical_tree_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Muteesa tree"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Muteesa tree aka Kyambogo historical tree 03.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Muteesa_tree_aka_Kyambogo_historical_tree_03.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "B722N",
+          "datum": "2024-12-06 12:29:39",
+          "datum_original": "2024-12-06 12:29:39",
+          "datum_fil": "2024-12-07 12:03:17",
+          "kredit": "Own work",
+          "beskrivning": "The tree is known as Muteesa tree and it is located in Kyambogo University in Uganda. The Baganda call this tree Muwafu of the conarium tree species. It is under this tree that Ssekabaka Muteesa I of Buganda sat with Henry Morton Stanley in 1875 who was representing Queen Victoria Alexandrina of England and signed a letter to invite the missionaries The tree is believed to be 165 years old and it was located in the first palace of Kabaka Muteesa at Banda hill before he relocated it to Kasubi",
+          "bredd": 4032,
+          "hojd": 3024,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Muteesa_tree_aka_Kyambogo_historical_tree_03.jpg/960px-Muteesa_tree_aka_Kyambogo_historical_tree_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Muteesa tree"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "Muteesa I builds the palace on Kasubi Hill Kasubi"
+    },
+    {
       "id": "kongofristaten",
       "titel": "Kongofristaten, Leopold II:s privata koloni",
       "plats": "Kongofristaten, i dag Demokratiska republiken Kongo (huvudstaden Boma)",
@@ -639,6 +1081,276 @@
           "smal": true
         }
       ]
+    },
+    {
+      "id": "addis-abeba-grundas",
+      "titel": "Addis Abeba grundas",
+      "plats": "Addis Abeba, dalen söder om berget Entoto",
+      "start": 1886,
+      "varldsdel": "Afrika",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Yeka (Addis Ababa Map).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Yeka_(Addis_Ababa_Map).png",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "Dэя-Бøяg",
+          "datum": "2014-01-17",
+          "datum_original": "2014-01-17",
+          "datum_fil": "2014-01-17 03:48:24",
+          "kredit": "Own work. The map was derived following Google Maps, the datas about the districts have been found on the Addis Ababa official website (see the section \"Sub Cities\"). The little Ethiopian map showing Addis Ababa position derives from the File:Addis Ababa in Ethiopia (special marker).svg by TUBS .",
+          "beskrivning": "Map of the district (subcity) of Yeka (shown in red) within the city of Addis Ababa (yellow).",
+          "bredd": 640,
+          "hojd": 600,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/3/33/Yeka_%28Addis_Ababa_Map%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Maps of Addis Ababa",
+            "Yeka, Addis Ababa"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Lideta (Addis Ababa Map).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Lideta_(Addis_Ababa_Map).png",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "Dэя-Бøяg",
+          "datum": "2014-01-17",
+          "datum_original": "2014-01-17",
+          "datum_fil": "2014-01-17 03:46:52",
+          "kredit": "Own work. The map was derived following Google Maps, the datas about the districts have been found on the Addis Ababa official website (see the section \"Sub Cities\"). The little Ethiopian map showing Addis Ababa position derives from the File:Addis Ababa in Ethiopia (special marker).svg by TUBS .",
+          "beskrivning": "Map of the district (subcity) of Lideta (shown in red) within the city of Addis Ababa (yellow).",
+          "bredd": 640,
+          "hojd": 600,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/5/56/Lideta_%28Addis_Ababa_Map%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Lideta, Addis Ababa",
+            "Maps of Addis Ababa"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Addis Ababa (district map).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Addis_Ababa_(district_map).png",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "Dэя-Бøяg",
+          "datum": "2014-01-17",
+          "datum_original": "2014-01-17",
+          "datum_fil": "2014-01-17 03:15:59",
+          "kredit": "Own work. The map was derived following Google Maps, the datas about the districts have been found on the Addis Ababa official website (see the section \"Sub Cities\"). The little Ethiopian map showing Addis Ababa position derives from the File:Addis Ababa in Ethiopia (special marker).svg by TUBS .",
+          "beskrivning": "Map of the 10 districts (subcities) of Addis Ababa . 1: Addis Ketema - 2: Akaky Kaliti - 3: Arada - 4: Bole - 5: Gullele - 6: Kirkos - 7: Kolfe Keranio - 8: Lideta - 9: Nifas Silk-Lafto - 10: Yeka .",
+          "bredd": 640,
+          "hojd": 600,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Addis_Ababa_%28district_map%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Districts of Addis Ababa",
+            "Maps of Addis Ababa"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Bole (Addis Ababa Map).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Bole_(Addis_Ababa_Map).png",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "Dэя-Бøяg",
+          "datum": "2014-01-17",
+          "datum_original": "2014-01-17",
+          "datum_fil": "2014-01-17 03:41:00",
+          "kredit": "Own work. The map was derived following Google Maps, the datas about the districts have been found on the Addis Ababa official website (see the section \"Sub Cities\"). The little Ethiopian map showing Addis Ababa position derives from the File:Addis Ababa in Ethiopia (special marker).svg by TUBS .",
+          "beskrivning": "Map of the district (subcity) of Bole (shown in red) within the city of Addis Ababa (yellow).",
+          "bredd": 640,
+          "hojd": 600,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Bole_%28Addis_Ababa_Map%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Bole, Addis Ababa",
+            "Maps of Addis Ababa"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Arada (Addis Ababa Map).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Arada_(Addis_Ababa_Map).png",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "Dэя-Бøяg",
+          "datum": "2014-01-17",
+          "datum_original": "2014-01-17",
+          "datum_fil": "2014-01-17 03:40:16",
+          "kredit": "Own work. The map was derived following Google Maps, the datas about the districts have been found on the Addis Ababa official website (see the section \"Sub Cities\"). The little Ethiopian map showing Addis Ababa position derives from the File:Addis Ababa in Ethiopia (special marker).svg by TUBS .",
+          "beskrivning": "Map of the district (subcity) of Arada (shown in red) within the city of Addis Ababa (yellow).",
+          "bredd": 640,
+          "hojd": 600,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/1/10/Arada_%28Addis_Ababa_Map%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Arada, Addis Ababa",
+            "Maps of Addis Ababa"
+          ],
+          "smal": true
+        }
+      ],
+      "soktext": "Addis Ababa is founded Addis Ababa"
+    },
+    {
+      "id": "johannesburg-och-guldrushen-1886",
+      "titel": "Guldrushen vid Witwatersrand och Johannesburg",
+      "plats": "Johannesburg, Sydafrika",
+      "start": 1886,
+      "varldsdel": "Afrika",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Witwatersrand gold.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Witwatersrand_gold.png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Taylor, C.D., Schulz, K.J., Doebrich, J.L., Orris, G.J., Denning, P.D., and Kirschbaum, M.J.",
+          "datum": "2009-01-01",
+          "datum_original": "2009-01-01",
+          "datum_fil": "2018-02-26 13:52:48",
+          "kredit": "Geology and nonfuel mineral deposits of Africa and the Middle East, USGS Open-File Report 2005-1294-E",
+          "beskrivning": "Witwatersrand gold",
+          "bredd": 736,
+          "hojd": 579,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Witwatersrand_gold.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Geological maps of South Africa",
+            "Gold maps",
+            "Gold mining",
+            "Maps of the Witwatersrand",
+            "Witwatersrand Basin"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:George Harrison Park 04.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:George_Harrison_Park_04.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Steamhunter",
+          "datum": "2012-09-14 19:59:08",
+          "datum_original": "2012-09-14 19:59:08",
+          "datum_fil": "2012-09-14 18:03:30",
+          "kredit": "Own work",
+          "beskrivning": "Street Entrance to George Harrison Park",
+          "bredd": 2048,
+          "hojd": 1500,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/George_Harrison_Park_04.jpg/960px-George_Harrison_Park_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "George Harrison Park",
+            "Visitor attractions in South Africa"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:George Harrison Park 01.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:George_Harrison_Park_01.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Steamhunter",
+          "datum": "2012-09-14 19:55:45",
+          "datum_original": "2012-09-14 19:55:45",
+          "datum_fil": "2012-09-14 18:03:26",
+          "kredit": "Own work",
+          "beskrivning": "Information plaque at the street entrance to George Harrison Park",
+          "bredd": 2048,
+          "hojd": 1536,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/George_Harrison_Park_01.jpg/960px-George_Harrison_Park_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "George Harrison Park",
+            "Visitor attractions in South Africa"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:George Harrison Park 02.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:George_Harrison_Park_02.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Steamhunter",
+          "datum": "2012-09-14 19:57:07",
+          "datum_original": "2012-09-14 19:57:07",
+          "datum_fil": "2012-09-14 18:03:25",
+          "kredit": "Own work",
+          "beskrivning": "Old mine workings at George Harrison Park",
+          "bredd": 2048,
+          "hojd": 1536,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/George_Harrison_Park_02.jpg/960px-George_Harrison_Park_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "George Harrison Park"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:George Harrison Park 05.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:George_Harrison_Park_05.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Steamhunter",
+          "datum": "2012-09-14 20:00:16",
+          "datum_original": "2012-09-14 20:00:16",
+          "datum_fil": "2012-09-14 18:03:30",
+          "kredit": "Own work",
+          "beskrivning": "Information plaque",
+          "bredd": 1670,
+          "hojd": 1202,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/George_Harrison_Park_05.jpg/960px-George_Harrison_Park_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "George Harrison Park",
+            "Visitor attractions in South Africa"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Witwatersrand gold rush and Johannesburg Johannesburg"
     },
     {
       "id": "boskapspesten-i-afrika",
@@ -935,6 +1647,19 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "hungersnoden-i-centrala-kenya-1898",
+      "titel": "Torkan och hungersnöden i centrala Kenya",
+      "plats": "Machakos, centrala Kenya",
+      "start": 1898,
+      "varldsdel": "Afrika",
+      "period": "1800",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The drought and famine in central Kenya Machakos"
     }
   ]
 }

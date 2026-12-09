@@ -3,9 +3,9 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 9,
-    "kandidater": 12,
-    "troliga": 8,
+    "handelser": 19,
+    "kandidater": 17,
+    "troliga": 13,
     "flaggade": 4,
     "avvisade": 0,
     "smala": 2,
@@ -77,6 +77,19 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "sahelanthropus-hittas-i-tchad",
+      "titel": "Skallen Toumaï hittas i Tchad",
+      "plats": "Norra Tchad",
+      "start": 2001,
+      "varldsdel": "Afrika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Toumaï skull is found in Chad Northern Chad"
     },
     {
       "id": "afrikanska-unionen-bildas",
@@ -284,6 +297,129 @@
       ]
     },
     {
+      "id": "egyptiska-revolutionen-2011",
+      "titel": "Folkresningen mot Mubarak",
+      "plats": "Tahrirtorget, Kairo, Egypten",
+      "start": 2011,
+      "varldsdel": "Afrika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Friends Relaxing in a Tahrir Square Tent. (6672859589).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Friends_Relaxing_in_a_Tahrir_Square_Tent._(6672859589).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "Alisdare Hickson from Woolwich, United Kingdom",
+          "datum": "2011-07-17 09:59",
+          "datum_original": "2011-07-17 09:59",
+          "datum_fil": "2021-05-20 04:59:19",
+          "kredit": "Friends Relaxing in a Tahrir Square Tent.",
+          "beskrivning": "17 July 2011. A small group of friends sharing one tent - part of a mini tent city in Tahrir Square in the summer of 2011. Although I don't know the political views of these particular individuals, most of the protesters I talked to were united in their belief that, despite the toppling of Mubarak, real change had yet to be achieved. They continued to press for the prosecution of former regime officials and also of those responsible for the killings of protesters during the uprising. Government figures showed that at least 846 people had been killed and six thousand injured during the 18 days that led to the fall of Mubarak but since then only one police officer had been convicted and he wasn't even in court to receive the sentence. On the other hand civilian protesters were being dragged in front of military courts. Human Rights Organizations estimate that in just ten months from 28 January to 10 September 2011, as many as 11,879 people were tried in such courts - more than in the entire period of Mubarak's thirty year dictatorship. Less than a week after this photograph was taken many of the protesters in Tahrir Square marched on the defence ministry to protest against the Supreme Council of the Armed Forces (SCAF) , to demand justice for the martyrs and a fair minimum wage for all Egyptians. In the Cairo district of Abbaseyya their route was blocked by the military and they found thesmelves attacked by men on the roof tops armed with sticks, stones and molotov cocktails. Women and children who tried to retreat back towards Tahrir Square couldn't because the road behind them had been closed by Ministry of Interior security forces. Later some witnesses claimed they had seen soldiers on the roof tops who had taken off their uniforms and others that baltigaya ( thugs paid for by the Ministry of Interior ) had been brought in by bus from the nearby district of Wayli.",
+          "bredd": 4320,
+          "hojd": 2880,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Friends_Relaxing_in_a_Tahrir_Square_Tent._%286672859589%29.jpg/960px-Friends_Relaxing_in_a_Tahrir_Square_Tent._%286672859589%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "People of Egypt in 2011"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Every day in prison was an opportunity - Free Alaa Abd El-Fattah.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Every_day_in_prison_was_an_opportunity_-_Free_Alaa_Abd_El-Fattah.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "Alisdare Hickson",
+          "datum": "2022-10-26 12:56:53",
+          "datum_original": "2022-10-26 12:56:53",
+          "datum_fil": "2024-03-13 02:47:18",
+          "kredit": "https://www.flickr.com/photos/alisdare/52460782626/",
+          "beskrivning": "Alaa Abd El-Fattah has endured much of the last twelve years in some of the worst prison conditions anywhere for his brave work in promoting democracy in Egypt. He was last arrested in September 2019 while attending Cairo's Dokki Police Station and in December last year was sentenced to five years imprisonment for \"spreading false news undermining state security.\" More precisely, he had shared social media posts explaining the hell-hole reality of Egyptian prison conditions. PROTEST OUTSIDE THE FOREIGN OFFICE Alaa's two sisters, Mona and Sana'a Seif, are currently staging a protest in London's King Charles Street outside the British Foreign Office in the hope that the Egyptian government can be pressured to release him, as media attention begins to focus on the upcoming COP27 conference at Sharm El Sheikh on Egypt's Red Sea coast. TORA PRISON - \"A DAY HERE, IS LIKE A YEAR IN BELMARSH\" In April, Alaa began his hunger strike in a cell in one of the most secure sections of Cairo's sprawling and notorious Tora Prison - a maze of grim high concrete walls and watch towers, which strike fear into even the thousands of commuters who have to pass daily. In 2012, one young Londoner confined to one of the least uncomfortable and most survivable wings of Tora prison, contrasted it with his own previous experience at Britain's high security Belmarsh. I can never forget his exact words. \"A day here, is like a year at Belmarsh!\" A little over 12 months later, he died of TB - the prison authorities had refused to listen to the pleas of his aunt, who fell on her knees during a rare visit, begging that he be admitted to the prison hospital. ALAA'S HUNGER STRIKE CONTINUES AT WADI EL NATRUN PRISON More than 200 days have passed since Alaa started his hunger strike. He has now been moved to the Wadi El Natrun prison complex in the desert north of Cairo, dubbed by inmates as the \"Valley of Hell.\" He may not survive much longer. However, as he holds British-Egyptian nationality, one would hope that the British government would be doing everything they could to secure his immediate release and it would be reasonable to suppose that the Foreign Office could get an immediate pledge in this regard, especially given that the British companies, including the likes of British Petroleum and BP, are the biggest investors in Egypt. NO CONSULAR ACCESS However, the British government have failed even to get him any consular access - think about that. That's an outrage. Even a convicted mass murderer, if British, would be entitled to consular access while in prison. That meeting would obviously not take place in his cell - but in a designated room in the prison or the highly supervised prison visiting area. British men and women convicted of drug smuggling and other crimes in Egypt have received consular visits, so why not Alaa? The answer is because Alaa's crime is that he dared to tell the truth about Egypt, and the injustice both inside and outside its many prison walls. Nobody knows exactly how many political prisoners Egypt now has, but the number is estimated to be at least 60,000. ALAA WAS ONE OF THE LEADERS OF THE MOST INSPIRATIONAL DEMOCRATIC REVOLT THE WORLD HAS EVER SEEN Alaa Abd El-Fattah was one of the leaders of arguably the most inspirational democratic revolt the world has seen in the last hundred years. Although the first phase of the 2011 uprising in Egypt lasted just 18 days, and although it followed the toppling of the dictator Ben Ali in Tunisia - the streets and bridges around Tahrir Square became a deadly stage watched by the world, where protesters from every walk of life were pitted against Egypt's feared state security forces. Against all the odds, and at the cost of many lives, Egyptians refused to leave the square, sleeping in front of the tanks and fending off attacks from government militia. The Egyptian people's initial success in toppling the dictator Mubarak led to further revolts not just across the Middle East (most notably in Libya, Bahrain, Yemen and Syria) - the highly organised Tahrir-Square sit-in provided the inspiration for strikes and workplace sit-ins against austerity across the United States and Europe and to the Occupy Movement of the same year. The people of Egypt showed that it does not matter how brutal, feared and authoritarian a government is, it can be toppled if people act collectively. THE MILITARY BACKLASH It's true that Egypt's flirtation with the path to greater freedom seemed to be only temporary - the Egyptian authorities deployed the usual divide and rule tactics - encouraging the less committed protesters to return home - and then rushed to elections without allowing time for genuinely democratic opposition parties to develop. Mohamed Morsi of the Muslim Brotherhood won the presidential election in 2012 - the Brotherhood (contrary to the perception many people have here in the West) had genuinely progressive elements within it, but the chance for any transformative radical programme was prevented partly by the corruption and self-interest of some of the main political actors and partly by opposition to its democratic mandate from the deep state (the military, the Interior Ministry, State Security, the police etc.) The army, seeing its chance, seized power in 2013, superficially in the name of the people, but in reality, to advance the interests of the generals. The new president, Abdel Fattah El-Sissi, moved quickly to crush all opposition, and ordering his security forces to attack Muslim Brotherhood supporters who had gathered in eastern Cairo at Rabaa al-Adaweya Square, killing at least 800 people - the bloodiest massacre of civilians in Egypt's modern history. DON'T ALLOW EGYPT TO USE COP27 TO GREENWASH ITS REGIME - AND PLEASE SIGN THE PETITION TO SAVE ALAA Now COP27 is scheduled to take place in Sharm El-Sheikh and Sisi has been given a golden opportunity to greenwash his murderous regime, which has also seen ever increasing levels inequality and corruption. While British representatives at COP27 will be given accommodation in the most luxurious five star hotels in Sharm El-Sheikh and fall asleep listening to the sound of the waves, another British citizen, Alaa Abdel El-Fatah is near death, on a painful hunger strike in the darkest of places - his dimly lit cell. The only thing he might hear at night is the desperate cry from some prisoner in another cell appealing for medical help which most likely never comes. If we care for freedom, real democracy and justice, we can't allow the British Foreign Office to forget Alaa - especially if it's simply not to upset the highly profitable relationship British multinationals have with one of the world's most authoritarian and corrupt regimes - a relationship which only benefits the wealthiest of Egyptians. If you live in London, please show your support at the protest at King Charles Street - and wherever you live please sign the petition - www.change.org/p/help-free-my-brother-before-it-s-too-lat...",
+          "bredd": 7392,
+          "hojd": 4928,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Every_day_in_prison_was_an_opportunity_-_Free_Alaa_Abd_El-Fattah.jpg/960px-Every_day_in_prison_was_an_opportunity_-_Free_Alaa_Abd_El-Fattah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Amnesty International",
+            "Human rights in Egypt"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Alaa is disappearing -1.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Alaa_is_disappearing_-1.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "Alisdare Hickson",
+          "datum": "2022-11-03 13:37:41",
+          "datum_original": "2022-11-03 13:37:41",
+          "datum_fil": "2024-03-13 02:47:15",
+          "kredit": "https://www.flickr.com/photos/alisdare/52475477989/",
+          "beskrivning": "Sanaa and Mona Seif, sister of Alaa Abd El-Fattah, an imprisoned Egyptian-British democracy activist on hunger strike, talk to the press outside Britain's Foreign Office. Alaa is over 200 days into his 100 calorie a day hunger strike in prison in Egypt. A candle-light vigil is planned for this Sunday 6 November at 4 pm opposite 10 Downing Street. Update Tuesday 8 Nov 2022- For the latest on Alaa's situation listen to his sister's Sanaa Seif's speech to journalists today at COP27 - \"They are very happy for him to die. The only thing they care about is that it doesn't happen while the world is watching.\" www.youtube.com/watch?v=BqXibJ7PUTY Alaa Abd El-Fattah has endured much of the last twelve years in some of the worst prison conditions anywhere in the world, on account of his brave work in promoting democracy in Egypt. He was last arrested in September 2019 while attending Cairo's Dokki Police Station and in December last year was sentenced to five years imprisonment for \"spreading false news undermining state security.\" More precisely, he had shared social media posts explaining the hell-hole reality of Egyptian prison conditions. PROTEST OUTSIDE THE FOREIGN OFFICE When this photo was taken Alaa's two sisters, Mona and Sana'a Seif, were staging a protest in London's King Charles Street outside the British Foreign Office in the hope that the Egyptian government can be pressured to release him, as media attention began to focus on the upcoming COP27 conference at Sharm El Sheikh on Egypt's Red Sea coast. TORA PRISON - \"A DAY HERE, IS LIKE A YEAR IN BELMARSH\" In April, Alaa began his hunger strike in a cell in one of the most secure sections of Cairo's sprawling and notorious Tora Prison - a maze of grim high concrete walls and watch towers, which strike fear into even the thousands of commuters who have to pass daily. In 2012, one young Londoner confined to one of the least uncomfortable and most survivable wings of Tora prison, contrasted it with his own previous experience at Britain's high security Belmarsh. I can never forget his exact words. \"A day here, is like a year at Belmarsh!\" A little over 12 months later, he died of TB - the prison authorities had refused to listen to the pleas of his aunt, who fell on her knees during a rare visit, begging that he be admitted to the prison hospital. ALAA'S HUNGER STRIKE CONTINUES AT WADI EL NATRUN PRISON More than 200 days have passed since Alaa started his hunger strike. He has now been moved to the Wadi El Natrun prison complex in the desert north of Cairo, dubbed by inmates as the \"Valley of Hell.\" He may not survive much longer. However, as he holds British-Egyptian nationality, one would hope that the British government would be doing everything they could to secure his immediate release and it would be reasonable to suppose that the Foreign Office could get an immediate pledge in this regard, especially given that the British companies, including the likes of British Petroleum and BP, are the biggest investors in Egypt. NO CONSULAR ACCESS However, the British government have failed even to get him any consular access - think about that. That's an outrage. Even a convicted mass murderer, if British, would be entitled to consular access while in prison. That meeting would obviously not take place in his cell - but in a designated room in the prison or the highly supervised prison visiting area. British men and women convicted of drug smuggling and other crimes in Egypt have received consular visits, so why not Alaa? The answer is because Alaa's crime is that he dared to tell the truth about Egypt, and the injustice both inside and outside its many prison walls. Nobody knows exactly how many political prisoners Egypt now has, but the number is estimated to be at least 60,000. ALAA WAS ONE OF THE LEADERS OF THE MOST INSPIRATIONAL DEMOCRATIC REVOLT THE WORLD HAS EVER SEEN Alaa Abd El-Fattah was one of the leaders of arguably the most inspirational democratic revolt the world has seen in the last hundred years. Although the first phase of the 2011 uprising in Egypt lasted just 18 days, and although it followed the toppling of the dictator Ben Ali in Tunisia - the streets and bridges around Tahrir Square became a deadly stage watched by the world, where protesters from every walk of life were pitted against Egypt's feared state security forces. Against all the odds, and at the cost of many lives, Egyptians refused to leave the square, sleeping in front of the tanks and fending off attacks from government militia. The Egyptian people's initial success in toppling the dictator Mubarak led to further revolts not just across the Middle East (most notably in Libya, Bahrain, Yemen and Syria) - the highly organised Tahrir-Square sit-in provided the inspiration for strikes and workplace sit-ins against austerity across the United States and Europe and to the Occupy Movement of the same year. The people of Egypt showed that it does not matter how brutal, feared and authoritarian a government is, it can be toppled if people act collectively. THE MILITARY BACKLASH It's true that Egypt's flirtation with the path to greater freedom seemed to be only temporary - the Egyptian authorities deployed the usual divide and rule tactics - encouraging the less committed protesters to return home - and then rushed to elections without allowing time for genuinely democratic opposition parties to develop. Mohamed Morsi of the Muslim Brotherhood won the presidential election in 2012 - the Brotherhood (contrary to the perception many people have here in the West) had genuinely progressive elements within it, but the chance for any transformative radical programme was prevented partly by the corruption and self-interest of some of the main political actors and partly by opposition to its democratic mandate from the deep state (the military, the Interior Ministry, State Security, the police etc.) The army, seeing its chance, seized power in 2013, superficially in the name of the people, but in reality, to advance the interests of the generals. The new president, Abdel Fattah El-Sissi, moved quickly to crush all opposition, and ordering his security forces to attack Muslim Brotherhood supporters who had gathered in eastern Cairo at Rabaa al-Adaweya Square, killing at least 800 people - the bloodiest massacre of civilians in Egypt's modern history. DON'T ALLOW EGYPT TO USE COP27 TO GREENWASH ITS REGIME - AND PLEASE SIGN THE PETITION TO SAVE ALAA Now COP27 is scheduled to take place in Sharm El-Sheikh and Sisi has been given a golden opportunity to greenwash his murderous regime, which has also seen ever increasing levels inequality and corruption. While British representatives at COP27 will be given accommodation in the most luxurious five star hotels in Sharm El-Sheikh and fall asleep listening to the sound of the waves, another British citizen, Alaa Abdel El-Fatah is near death, on a painful hunger strike in the darkest of places - his dimly lit cell. The only thing he might hear at night is the desperate cry from some prisoner in another cell appealing for medical help which most likely never comes. If we care for freedom, real democracy and justice, we can't allow the British Foreign Office to forget Alaa - especially if it's simply not to upset the highly profitable relationship British multinationals have with one of the world's most authoritarian and corrupt regimes - a relationship which only benefits the wealthiest of Egyptians. If you live in London, please show your support at the protest at King Charles Street - and wherever you live please sign the petition - www.change.org/p/help-free-my-brother-before-it-s-too-lat...",
+          "bredd": 5257,
+          "hojd": 3728,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Alaa_is_disappearing_-1.jpg/960px-Alaa_is_disappearing_-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Demonstrations and protests in London in 2022",
+            "Human rights in Egypt",
+            "November 2022 in London"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Bring Alaa Back From COP27 -3.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Bring_Alaa_Back_From_COP27_-3.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "Alisdare Hickson",
+          "datum": "2022-11-06 17:25:50",
+          "datum_original": "2022-11-06 17:25:50",
+          "datum_fil": "2023-07-03 09:42:03",
+          "kredit": "https://www.flickr.com/photos/alisdare/52483596522/",
+          "beskrivning": "On Sunday 6 November, activists gathered outside Downing Street for a candle-lit vigil as British-Egyptian democracy dissident, Alaa Abd El-Fattah, escalated his hunger strike in an Egyptian prison, refusing to take water. في يوم الأحد 6 نوفمبر ، تجمع نشطاء خارج داونينج ستريت في وقفة احتجاجية أضاءتها الشموع ، حيث صعد المنشق البريطاني-المصري عن الديمقراطية ، علاء عبد الفتاح ، إضرابه عن الطعام في أحد السجون المصرية ، رافضًا شرب الماء Alaa's sister, Mona Seif, who had been camped outside the Foreign Office for over a week in a solidarity protest, is in a white jumper holding the Amnesty International placard showing a photograph of Alaa with his son. His other sister, Sanaa Seif, was flying out to Sharm El Sheikh in a brave and risky effort to save Alaa. Even prior to his refusal of water from Saturday 6 November, Alaa was already over 200 days into his 100 calorie a day hunger strike in prison in Egypt. For the latest on Alaa's situation listen to his sister's Sanaa Seif's speech to journalists on Tuesday 8 November - at COP27 - \"They are very happy for him to die. The only thing they care about is that it doesn't happen while the world is watching.\" www.youtube.com/watch?v=BqXibJ7PUTY Alaa Abd El-Fattah has endured much of the last twelve years in some of the worst prison conditions anywhere in the world, on account of his brave work in promoting democracy in Egypt. He was last arrested in September 2019 while attending Cairo's Dokki Police Station and in December last year was sentenced to five years imprisonment for \"spreading false news undermining state security.\" More precisely, he had shared social media posts explaining the hell-hole reality of Egyptian prison conditions. TORA PRISON - \"A DAY HERE, IS LIKE A YEAR IN BELMARSH\" In April, Alaa began his hunger strike in a cell in one of the most secure sections of Cairo's sprawling and notorious Tora Prison - a maze of grim high concrete walls and watch towers, which strike fear into even the thousands of commuters who have to pass daily. In 2012, one young Londoner confined to one of the least uncomfortable and most survivable wings of Tora prison, contrasted it with his own previous experience at Britain's high security Belmarsh. I can never forget his exact words. \"A day here, is like a year at Belmarsh!\" A little over 12 months later, he died of TB - the prison authorities had refused to listen to the pleas of his aunt, who fell on her knees during a rare visit, begging that he be admitted to the prison hospital. ALAA'S HUNGER STRIKE CONTINUES AT WADI EL NATRUN PRISON More than 200 days have passed since Alaa started his hunger strike. He has now been moved to the Wadi El Natrun prison complex in the desert north of Cairo, dubbed by inmates as the \"Valley of Hell.\" He may not survive much longer. However, as he holds British-Egyptian nationality, one would hope that the British government would be doing everything they could to secure his immediate release and it would be reasonable to suppose that the Foreign Office could get an immediate pledge in this regard, especially given that the British companies, including the likes of British Petroleum and BP, are the biggest investors in Egypt. NO CONSULAR ACCESS However, the British government have failed even to get him any consular access - think about that. That's an outrage. Even a convicted mass murderer, if British, would be entitled to consular access while in prison. That meeting would obviously not take place in his cell - but in a designated room in the prison or the highly supervised prison visiting area. British men and women convicted of drug smuggling and other crimes in Egypt have received consular visits, so why not Alaa? The answer is because Alaa's crime is that he dared to tell the truth about Egypt, and the injustice both inside and outside its many prison walls. Nobody knows exactly how many political prisoners Egypt now has, but the number is estimated to be at least 60,000. ALAA WAS ONE OF THE LEADERS OF THE MOST INSPIRATIONAL DEMOCRATIC REVOLT THE WORLD HAS EVER SEEN Alaa Abd El-Fattah was one of the leaders of arguably the most inspirational democratic revolt the world has seen in the last hundred years. Although the first phase of the 2011 uprising in Egypt lasted just 18 days, and although it followed the toppling of the dictator Ben Ali in Tunisia - the streets and bridges around Tahrir Square became a deadly stage watched by the world, where protesters from every walk of life were pitted against Egypt's feared state security forces. Against all the odds, and at the cost of many lives, Egyptians refused to leave the square, sleeping in front of the tanks and fending off attacks from government militia. The Egyptian people's initial success in toppling the dictator Mubarak led to further revolts not just across the Middle East (most notably in Libya, Bahrain, Yemen and Syria) - the highly organised Tahrir-Square sit-in provided the inspiration for strikes and workplace sit-ins against austerity across the United States and Europe and to the Occupy Movement of the same year. The people of Egypt showed that it does not matter how brutal, feared and authoritarian a government is, it can be toppled if people act collectively. THE MILITARY BACKLASH It's true that Egypt's flirtation with the path to greater freedom seemed to be only temporary - the Egyptian authorities deployed the usual divide and rule tactics - encouraging the less committed protesters to return home - and then rushed to elections without allowing time for genuinely democratic opposition parties to develop. Mohamed Morsi of the Muslim Brotherhood won the presidential election in 2012 - the Brotherhood (contrary to the perception many people have here in the West) had genuinely progressive elements within it, but the chance for any transformative radical programme was prevented partly by the corruption and self-interest of some of the main political actors and partly by opposition to its democratic mandate from the deep state (the military, the Interior Ministry, State Security, the police etc.) The army, seeing its chance, seized power in 2013, superficially in the name of the people, but in reality, to advance the interests of the generals. The new president, Abdel Fattah El-Sissi, moved quickly to crush all opposition, and ordering his security forces to attack Muslim Brotherhood supporters who had gathered in eastern Cairo at Rabaa al-Adaweya Square, killing at least 800 people - the bloodiest massacre of civilians in Egypt's modern history. DON'T ALLOW EGYPT TO USE COP27 TO GREENWASH ITS REGIME - AND PLEASE SIGN THE PETITION TO SAVE ALAA Now COP27 is scheduled to take place in Sharm El-Sheikh and Sisi has been given a golden opportunity to greenwash his murderous regime, which has also seen ever increasing levels inequality and corruption. While British representatives at COP27 will be given accommodation in the most luxurious five star hotels in Sharm El-Sheikh and fall asleep listening to the sound of the waves, another British citizen, Alaa Abdel El-Fatah is near death, on a painful hunger strike in the darkest of places - his dimly lit cell. The only thing he might hear at night is the desperate cry from some prisoner in another cell appealing for medical help which most likely never comes. If we care for freedom, real democracy and justice, we can't allow the British Foreign Office to forget Alaa - especially if it's simply not to upset the highly profitable relationship British multinationals have with one of the world's most authoritarian and corrupt regimes - a relationship which only benefits the wealthiest of Egyptians. Please show your support by signing the petition. Let's not fail Alaa. Thank you. www.change.org/p/help-free-my-brother-before-it-s-too-lat...",
+          "bredd": 9219,
+          "hojd": 4653,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Bring_Alaa_Back_From_COP27_-3.jpg/960px-Bring_Alaa_Back_From_COP27_-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Amnesty International",
+            "Human rights in Egypt"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The uprising against Mubarak Tahrir Square"
+    },
+    {
+      "id": "konsolandskapet-varldsarv-2011",
+      "titel": "Konsolandskapet blir världsarv",
+      "plats": "Konso, i södra Etiopien (markören vid Karat)",
+      "start": 2011,
+      "varldsdel": "Afrika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "two-sources",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Konso Cultural Landscape becomes a World Heritage Site"
+    },
+    {
       "id": "sydsudan-blir-sjalvstandigt",
       "titel": "Sydsudan blir självständigt",
       "plats": "Sydsudan (huvudstaden Juba)",
@@ -378,6 +514,109 @@
       ]
     },
     {
+      "id": "homo-naledi-grottan",
+      "titel": "Fossil av Homo naledi grävs fram",
+      "plats": "Rising Star-grottan, Sydafrika",
+      "start": 2013,
+      "varldsdel": "Afrika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Fossils of Homo naledi are excavated Rising Star Cave"
+    },
+    {
+      "id": "merers-dagbok-hittas-2013",
+      "titel": "Merers dagbok hittas vid Röda havet",
+      "plats": "Wadi al-Jarf vid Röda havet, Egypten",
+      "start": 2013,
+      "varldsdel": "Afrika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:William de Brailes - The Crossing of the Red Sea (Exodus 14 -26-30) - Walters W10611V - Full Page.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:William_de_Brailes_-_The_Crossing_of_the_Red_Sea_(Exodus_14_-26-30)_-_Walters_W10611V_-_Full_Page.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "William de Brailes",
+          "datum": "circa 1250 date QS:P571,+1250-00-00T00:00:00Z/9,P1480,Q5727902 ( Middle Ages era QS:P2348,Q12554 )",
+          "datum_original": "circa 1250 date QS:P571,+1250-00-00T00:00:00Z/9,P1480,Q5727902 ( Middle Ages era QS:P2348,Q12554 )",
+          "datum_fil": "2012-03-26 13:15:53",
+          "kredit": "Walters Art Museum : Home page Info about artwork",
+          "beskrivning": "This page from Walters manuscripts W.106 depicts a scene from Exodus, in which the Israelites escape their bondage in Egypt. After God sent many plagues, the Pharaoh at last agreed to let the Israelites leave, but then changed his mind and pursued them. The Israelites crossed over the Red Sea, after God had made all the sea dry land. In this image, Moses used Gods power to allow the waters to return, drowning Pharaoh's army.",
+          "bredd": 1142,
+          "hojd": 1509,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/William_de_Brailes_-_The_Crossing_of_the_Red_Sea_%28Exodus_14_-26-30%29_-_Walters_W10611V_-_Full_Page.jpg/960px-William_de_Brailes_-_The_Crossing_of_the_Red_Sea_%28Exodus_14_-26-30%29_-_Walters_W10611V_-_Full_Page.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Crossing of Red Sea in miniatures",
+            "Walters MS W106 - Bible Pictures by William de Brailes"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Diary of Merer is found by the Red Sea"
+    },
+    {
+      "id": "meskel-unesco-2013",
+      "titel": "Meskel-festen förs in på Unescos lista",
+      "plats": "Meskel-torget i Addis Abeba",
+      "start": 2013,
+      "varldsdel": "Afrika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Meskel festival is added to UNESCO’s list"
+    },
+    {
+      "id": "okavangodeltat-blir-varldsarv-2014",
+      "titel": "Okavangodeltat blir världsarv",
+      "plats": "Okavangodeltat, Botswana",
+      "start": 2014,
+      "varldsdel": "Afrika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Okavango Delta becomes a World Heritage Site The Okavango Delta"
+    },
+    {
+      "id": "torkan-i-vastra-kapprovinsen-2015",
+      "titel": "Torkan och vattenkrisen i Kapstaden",
+      "plats": "Västra Kapprovinsen, Sydafrika",
+      "start": 2015,
+      "varldsdel": "Afrika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The drought and water crisis in Cape Town Western Cape"
+    },
+    {
+      "id": "gadasystemet-unesco-2016",
+      "titel": "Gadasystemet förs in på Unescos lista",
+      "plats": "Boranazonen i södra Etiopien (markören i Yabelo)",
+      "start": 2016,
+      "varldsdel": "Afrika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Gada system is added to UNESCO’s list"
+    },
+    {
       "id": "afrikanska-frihandelsomradet",
       "titel": "Afrikanska frihandelsområdet AfCFTA grundas",
       "plats": "Kigali, Rwanda",
@@ -412,6 +651,19 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "meerkat-invigs-2018",
+      "titel": "Radioteleskopet MeerKAT invigs",
+      "plats": "MeerKAT-teleskopet, Karoo, Norra Kapprovinsen, Sydafrika",
+      "start": 2018,
+      "varldsdel": "Afrika",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The MeerKAT radio telescope is inaugurated The MeerKAT telescope"
     }
   ]
 }

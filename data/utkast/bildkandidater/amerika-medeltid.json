@@ -3,9 +3,9 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 30,
-    "kandidater": 36,
-    "troliga": 32,
+    "handelser": 41,
+    "kandidater": 41,
+    "troliga": 37,
     "flaggade": 4,
     "avvisade": 0,
     "smala": 7,
@@ -24,6 +24,126 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Caracol Defeats Tikal Tikal in Petén"
+    },
+    {
+      "id": "bollplanerna-i-el-tajin",
+      "titel": "El Tajín, staden med flest bollplaner",
+      "plats": "El Tajín, Veracruz, Mexiko",
+      "start": 600,
+      "varldsdel": "Amerika",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:El Tajin, Pyramid of the Niches (20064136414).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:El_Tajin,_Pyramid_of_the_Niches_(20064136414).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "Arian Zwegers from Brussels, Belgium",
+          "datum": "2015-04-16 10:06",
+          "datum_original": "2015-04-16 10:06",
+          "datum_fil": "2017-08-25 10:35:32",
+          "kredit": "El Tajin, Pyramid of the Niches",
+          "beskrivning": "El Tajin, Pyramid of the Niches (south-west side) El Tajin is a pre-Columbian archeological site in southern Mexico and is one of the largest and most important cities of the Classic era of Mesoamerica. A part of the Classic Veracruz culture, El Tajin flourished from 600 to 1200 C.E. and during this time numerous temples, palaces, ballcourts, and pyramids were built. El Tajin was named a World Heritage site in 1992, thanks to its cultural importance and its architecture. This architecture includes the use of decorative niches and cement in forms unknown in the rest of Mesoamerica. Its best-known monument is the Pyramid of the Niches, but other important monuments include the Arroyo Group, the North and South Ballcourts and the palaces of Tajin Chico. In total there have been 20 ballcourts discovered at this site, (the last 3 being discovered in March 2013). The Pyramid of the Niches is also known as Pyramid of Papantla, Pyramid of the Seven Stories and the Temple of the Niches. It has become the focus of the El Tajin site because of its unusual design and good state of preservation. It was prominent in ancient times as well. A large quantity of sculpture was recovered from this pyramid. The building is mostly constructed of carefully cut and crafted flagstones, the largest of which is estimated to be about eight metric tons in weight. The stones, especially around the niches are fitted together as to need a minimum amount of lime and earth mortar. The structure originally was covered in stucco which served as the base for paint. The pyramid has seven stories. Each of these consists of a sloping base wall called a talud and a vertical wall called a tablero, which was fairly common in Mesoamerica. What is unusual about this construction and others in the city are the addition of decorative niches with the top capped by what Jose Garcia Payon called a \"flying cornice,\" a triangular overhang. The stones are arranged in controlled lines and delicate proportions. Originally the structure was painted a dark red with the niches in black intended to deepen the shadows of the recessed niches. Niches are also found underneath the stairway along the east face, which indicates that the stairway was a later addition. The niches on the original structure, not counting those on the later stairway, total 365, the solar year. At the top of the pyramid there were tablets framed by grotesque serpent-dragons. The ritual function of the building is not primarily calendaric. The deep niches imitate caves, which long have been considered to be passageways to the underworld, where many of the gods reside. The most important part of the structure was the temple that was on top of this pyramid; however, this was completely destroyed and little is known about what it might have looked like. Sculpture from the temple is largely fragmentary. The larger tablets have depictions of the rain god, or a ruler dressed as the deity, involved in several ritual or mythological scenes. This seems to have been the most important god of the culture as other depictions are found in other places at the site. His appearance here underlies the significance of this pyramid. (source: en.wikipedia.org/wiki/El_Taj%C3%ADn )",
+          "bredd": 5184,
+          "hojd": 3456,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/El_Tajin%2C_Pyramid_of_the_Niches_%2820064136414%29.jpg/960px-El_Tajin%2C_Pyramid_of_the_Niches_%2820064136414%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Pyramid of the Niches, Tajín"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:El Tajin, Pyramid of the Niches (20498729900).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:El_Tajin,_Pyramid_of_the_Niches_(20498729900).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "Arian Zwegers from Brussels, Belgium",
+          "datum": "2015-04-16 11:20",
+          "datum_original": "2015-04-16 11:20",
+          "datum_fil": "2018-04-14 16:01:33",
+          "kredit": "El Tajin, Pyramid of the Niches",
+          "beskrivning": "El Tajin, Pyramid of the Niches (east side) El Tajin is a pre-Columbian archeological site in southern Mexico and is one of the largest and most important cities of the Classic era of Mesoamerica. A part of the Classic Veracruz culture, El Tajin flourished from 600 to 1200 C.E. and during this time numerous temples, palaces, ballcourts, and pyramids were built. El Tajin was named a World Heritage site in 1992, thanks to its cultural importance and its architecture. This architecture includes the use of decorative niches and cement in forms unknown in the rest of Mesoamerica. Its best-known monument is the Pyramid of the Niches, but other important monuments include the Arroyo Group, the North and South Ballcourts and the palaces of Tajin Chico. In total there have been 20 ballcourts discovered at this site, (the last 3 being discovered in March 2013). The Pyramid of the Niches is also known as Pyramid of Papantla, Pyramid of the Seven Stories and the Temple of the Niches. It has become the focus of the El Tajin site because of its unusual design and good state of preservation. It was prominent in ancient times as well. A large quantity of sculpture was recovered from this pyramid. The building is mostly constructed of carefully cut and crafted flagstones, the largest of which is estimated to be about eight metric tons in weight. The stones, especially around the niches are fitted together as to need a minimum amount of lime and earth mortar. The structure originally was covered in stucco which served as the base for paint. The pyramid has seven stories. Each of these consists of a sloping base wall called a talud and a vertical wall called a tablero, which was fairly common in Mesoamerica. What is unusual about this construction and others in the city are the addition of decorative niches with the top capped by what Jose Garcia Payon called a \"flying cornice,\" a triangular overhang. The stones are arranged in controlled lines and delicate proportions. Originally the structure was painted a dark red with the niches in black intended to deepen the shadows of the recessed niches. Niches are also found underneath the stairway along the east face, which indicates that the stairway was a later addition. The niches on the original structure, not counting those on the later stairway, total 365, the solar year. At the top of the pyramid there were tablets framed by grotesque serpent-dragons. The ritual function of the building is not primarily calendaric. The deep niches imitate caves, which long have been considered to be passageways to the underworld, where many of the gods reside. The most important part of the structure was the temple that was on top of this pyramid; however, this was completely destroyed and little is known about what it might have looked like. Sculpture from the temple is largely fragmentary. The larger tablets have depictions of the rain god, or a ruler dressed as the deity, involved in several ritual or mythological scenes. This seems to have been the most important god of the culture as other depictions are found in other places at the site. His appearance here underlies the significance of this pyramid. The stairway to the temple is adorned on the sides with frets, which are called xicalcoliuhqui . It is thought to symbolize lightning and while it is common in Mesoamerica, it is a very prominent motif here. These frets were probably painted blue as they were on other buildings, where remains of paint have been found. At the top of the stairway were probably two large three-dimensional stelae. One has survived mostly intact and is now in the site museum. Off the stairs and leading east from the pyramid are large round stone with holes in the middle, in which were probably placed banners. The interior of the pyramid is rocks and earth. This fill is strained between the sloping walls which become the taluds of each level of the pyramid. (source: en.wikipedia.org/wiki/El_Taj%C3%ADn )",
+          "bredd": 4988,
+          "hojd": 3308,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/El_Tajin%2C_Pyramid_of_the_Niches_%2820498729900%29.jpg/960px-El_Tajin%2C_Pyramid_of_the_Niches_%2820498729900%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Pyramid of the Niches, Tajín"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:El Tajin, Pyramid of the Niches (20686703945).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:El_Tajin,_Pyramid_of_the_Niches_(20686703945).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "Arian Zwegers from Brussels, Belgium",
+          "datum": "2015-04-16 10:08",
+          "datum_original": "2015-04-16 10:08",
+          "datum_fil": "2017-08-25 10:35:25",
+          "kredit": "El Tajin, Pyramid of the Niches",
+          "beskrivning": "El Tajin, Pyramid of the Niches (west side) El Tajin is a pre-Columbian archeological site in southern Mexico and is one of the largest and most important cities of the Classic era of Mesoamerica. A part of the Classic Veracruz culture, El Tajin flourished from 600 to 1200 C.E. and during this time numerous temples, palaces, ballcourts, and pyramids were built. El Tajin was named a World Heritage site in 1992, thanks to its cultural importance and its architecture. This architecture includes the use of decorative niches and cement in forms unknown in the rest of Mesoamerica. Its best-known monument is the Pyramid of the Niches, but other important monuments include the Arroyo Group, the North and South Ballcourts and the palaces of Tajin Chico. In total there have been 20 ballcourts discovered at this site, (the last 3 being discovered in March 2013). The Pyramid of the Niches is also known as Pyramid of Papantla, Pyramid of the Seven Stories and the Temple of the Niches. It has become the focus of the El Tajin site because of its unusual design and good state of preservation. It was prominent in ancient times as well. A large quantity of sculpture was recovered from this pyramid. The building is mostly constructed of carefully cut and crafted flagstones, the largest of which is estimated to be about eight metric tons in weight. The stones, especially around the niches are fitted together as to need a minimum amount of lime and earth mortar. The structure originally was covered in stucco which served as the base for paint. The pyramid has seven stories. Each of these consists of a sloping base wall called a talud and a vertical wall called a tablero, which was fairly common in Mesoamerica. What is unusual about this construction and others in the city are the addition of decorative niches with the top capped by what Jose Garcia Payon called a \"flying cornice,\" a triangular overhang. The stones are arranged in controlled lines and delicate proportions. Originally the structure was painted a dark red with the niches in black intended to deepen the shadows of the recessed niches. Niches are also found underneath the stairway along the east face, which indicates that the stairway was a later addition. The niches on the original structure, not counting those on the later stairway, total 365, the solar year. At the top of the pyramid there were tablets framed by grotesque serpent-dragons. The ritual function of the building is not primarily calendaric. The deep niches imitate caves, which long have been considered to be passageways to the underworld, where many of the gods reside. The most important part of the structure was the temple that was on top of this pyramid; however, this was completely destroyed and little is known about what it might have looked like. Sculpture from the temple is largely fragmentary. The larger tablets have depictions of the rain god, or a ruler dressed as the deity, involved in several ritual or mythological scenes. This seems to have been the most important god of the culture as other depictions are found in other places at the site. His appearance here underlies the significance of this pyramid. (source: en.wikipedia.org/wiki/El_Taj%C3%ADn )",
+          "bredd": 5184,
+          "hojd": 3456,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/El_Tajin%2C_Pyramid_of_the_Niches_%2820686703945%29.jpg/960px-El_Tajin%2C_Pyramid_of_the_Niches_%2820686703945%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "April 2015",
+            "Pyramid of the Niches, Tajín"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "El Tajín, the city with the most ballcourts El Tajín"
+    },
+    {
+      "id": "joya-de-ceren-begravs",
+      "titel": "Mayabyn Joya de Cerén begravs under aska",
+      "plats": "Joya de Cerén, Zapotitándalen, El Salvador",
+      "start": 600,
+      "varldsdel": "Amerika",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q27985",
+      "kandidater": [
+        {
+          "fil": "File:ES Joya Ceren 05 2012 Estructura 9 Area 2 Tamazcal wide angle 1479.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:ES_Joya_Ceren_05_2012_Estructura_9_Area_2_Tamazcal_wide_angle_1479.JPG",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Mariordo (Mario Roberto Duran Ortiz)",
+          "datum": "2012-05-16",
+          "datum_original": "2012-05-16",
+          "datum_fil": "2012-05-18 04:54:07",
+          "kredit": "Own work",
+          "beskrivning": "Panoramic view of the Tamazcal (Structure 9) excavated at Area 2. Remains of maya village of Joya de Cerén buried by volcano eruption around A.D. 600 (El Salvador).",
+          "bredd": 2100,
+          "hojd": 1398,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/ES_Joya_Ceren_05_2012_Estructura_9_Area_2_Tamazcal_wide_angle_1479.JPG/960px-ES_Joya_Ceren_05_2012_Estructura_9_Area_2_Tamazcal_wide_angle_1479.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Joya de Cerén"
+          ],
+          "smal": false
+        }
+      ]
     },
     {
       "id": "wari-riket",
@@ -78,6 +198,19 @@
       ]
     },
     {
+      "id": "bollplaner-i-tibes",
+      "titel": "Bollspel på Tibes, Puerto Rico",
+      "plats": "Tibes, Ponce, Puerto Rico",
+      "start": 700,
+      "varldsdel": "Amerika",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Ballgame at Tibes, Puerto Rico Tibes"
+    },
+    {
       "id": "quirigua-besegrar-copan",
       "titel": "Quiriguá tar Copáns kung till fånga",
       "plats": "Quiriguá i Motaguadalen (i dag Guatemala)",
@@ -114,6 +247,32 @@
       ]
     },
     {
+      "id": "torka-pa-yucatan-800",
+      "titel": "Torka på Yucatán när mayastäderna överges",
+      "plats": "Chichancanabsjön, Quintana Roo, Mexiko",
+      "start": 800,
+      "varldsdel": "Amerika",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Drought in Yucatán as the Maya cities are abandoned Lake Chichancanab"
+    },
+    {
+      "id": "mount-churchill-utbrottet",
+      "titel": "Mount Churchill täcker Yukon med aska",
+      "plats": "Mount Churchill, Saint Eliasbergen, Alaska",
+      "start": 852,
+      "varldsdel": "Amerika",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Mount Churchill covers the Yukon in ash Mount Churchill"
+    },
+    {
       "id": "chaco-canyon",
       "titel": "De stora husen i Chaco Canyon",
       "plats": "Chaco Canyon i New Mexico (i dag USA)",
@@ -148,6 +307,19 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "spiro-ceremonicentrum",
+      "titel": "Ceremonicentret i Spiro",
+      "plats": "Spiro Mounds vid Arkansasfloden, Oklahoma, USA",
+      "start": 900,
+      "varldsdel": "Amerika",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The ceremonial centre at Spiro"
     },
     {
       "id": "tula-toltekernas-huvudstad",
@@ -215,6 +387,19 @@
       "soktext": "Norse settlers make their home in Greenland"
     },
     {
+      "id": "tuberkulos-hos-chiribaya",
+      "titel": "Tuberkulos från sälar hos chiribayafolket",
+      "plats": "Ilo vid Osmoreflodens mynning, Moquegua, Peru",
+      "start": 1028,
+      "varldsdel": "Amerika",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Tuberculosis from seals among the Chiribaya"
+    },
+    {
       "id": "atta-hjort-jaguarklo",
       "titel": "Mixtekhärskaren Åtta Hjort Jaguarklo",
       "plats": "Tilantongo i Mixteca Alta, Oaxaca (i dag Mexiko)",
@@ -250,6 +435,56 @@
           "smal": true
         }
       ]
+    },
+    {
+      "id": "sunset-crater-bildas",
+      "titel": "Askkäglan Sunset Crater bildas",
+      "plats": "Sunset Crater, norra Arizona, USA",
+      "start": 1085,
+      "varldsdel": "Amerika",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q8554430",
+      "kandidater": [
+        {
+          "fil": "File:Sunset Crater10.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sunset_Crater10.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "National Park Service",
+          "datum": "Unknown date",
+          "datum_original": "Unknown date",
+          "datum_fil": "2014-06-19 04:06:18",
+          "kredit": "http://photo.itc.nps.gov/storage/images/sucr/sucr-Full.00003.html [ dead link ]",
+          "beskrivning": "Sunset Crater Volcano, Arizona, USA.",
+          "bredd": 2936,
+          "hojd": 1972,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Sunset_Crater10.jpg/960px-Sunset_Crater10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Aerial photographs of Sunset Crater",
+            "Volcanic craters"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
+      "id": "bollplanen-i-wupatki",
+      "titel": "Bollplanen i Wupatki byggs",
+      "plats": "Wupatki, Arizona, USA",
+      "start": 1100,
+      "varldsdel": "Amerika",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The ballcourt at Wupatki is built Wupatki"
     },
     {
       "id": "ormhogen-i-ohio",
@@ -375,6 +610,19 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "chinamper-i-mexikodalen",
+      "titel": "Chinamper, odlade fält i sjöarna i Mexikodalen",
+      "plats": "Mixquic vid den forna Chalcosjön, Mexico City",
+      "start": 1150,
+      "varldsdel": "Amerika",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Chinampas, farmed fields in the lakes of the Valley of Mexico"
     },
     {
       "id": "moundville-hovdingadome",
@@ -789,6 +1037,19 @@
         }
       ],
       "soktext": "Cold summers and growing ice on Baffin Island"
+    },
+    {
+      "id": "quilotoa-utbrottet",
+      "titel": "Vulkanen Quilotoa vaknar",
+      "plats": "Quilotoa, Cotopaxi, Ecuador",
+      "start": 1280,
+      "varldsdel": "Amerika",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Quilotoa volcano awakens Quilotoa"
     },
     {
       "id": "codex-zouche-nuttall",

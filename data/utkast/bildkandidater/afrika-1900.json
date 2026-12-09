@@ -3,15 +3,51 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 45,
-    "kandidater": 54,
-    "troliga": 54,
-    "flaggade": 0,
+    "handelser": 66,
+    "kandidater": 71,
+    "troliga": 69,
+    "flaggade": 2,
     "avvisade": 0,
-    "smala": 12,
+    "smala": 13,
     "ej_hamtade": 0
   },
   "handelser": [
+    {
+      "id": "egyptiska-museet-i-kairo-oppnar-1902",
+      "titel": "Egyptiska museet i Kairo öppnar",
+      "plats": "Tahrirtorget, Kairo, Egypten",
+      "start": 1902,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q201219",
+      "kandidater": [
+        {
+          "fil": "File:1897 bis 1902 wurde das Ägyptische Museum in Kairo gebaut. 04.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:1897_bis_1902_wurde_das_%C3%84gyptische_Museum_in_Kairo_gebaut._04.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Holger Uwe Schmitt",
+          "datum": "12.-24.2025",
+          "datum_original": "12.-24.2025",
+          "datum_fil": "2026-01-16 14:04:50",
+          "kredit": "Own work",
+          "beskrivning": "Main facade of Egyptian Museum, Cairo.",
+          "bredd": 5345,
+          "hojd": 3009,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/1897_bis_1902_wurde_das_%C3%84gyptische_Museum_in_Kairo_gebaut._04.jpg/960px-1897_bis_1902_wurde_das_%C3%84gyptische_Museum_in_Kairo_gebaut._04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Main facade of Egyptian Museum, Cairo"
+          ],
+          "smal": false
+        }
+      ]
+    },
     {
       "id": "herero-och-nama-folkmordet",
       "titel": "Folkmordet på herero och nama",
@@ -81,6 +117,153 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "sydafrikanska-unionen-bildas",
+      "titel": "Sydafrikanska unionen bildas",
+      "plats": "Sydafrika",
+      "start": 1910,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Flag-map of South Africa (1912–1928).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Flag-map_of_South_Africa_(1912%E2%80%931928).png",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "DrRandomFactor",
+          "datum": "2012-09-06 20:58:24",
+          "datum_original": "2012-09-06 20:58:24",
+          "datum_fil": "2012-09-07 00:53:45",
+          "kredit": "Own work",
+          "beskrivning": "Flag Map of the Union of South Africa from 1912-1928.",
+          "bredd": 2010,
+          "hojd": 1645,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag-map_of_South_Africa_%281912%E2%80%931928%29.png/960px-Flag-map_of_South_Africa_%281912%E2%80%931928%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Historical flag maps of South Africa"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Flag-map of South Africa (1910–1912).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Flag-map_of_South_Africa_(1910%E2%80%931912).png",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "DrRandomFactor",
+          "datum": "2012-09-06 20:58:24",
+          "datum_original": "2012-09-06 20:58:24",
+          "datum_fil": "2012-09-07 00:53:45",
+          "kredit": "Own work",
+          "beskrivning": "Flag Map of the Union of South Africa from 1910-1912. Was still commonly seen afterwards.",
+          "bredd": 2010,
+          "hojd": 1645,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Flag-map_of_South_Africa_%281910%E2%80%931912%29.png/960px-Flag-map_of_South_Africa_%281910%E2%80%931912%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Historical flag maps of South Africa"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:South Africa vs South America rugby test.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:South_Africa_vs_South_America_rugby_test.png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "20 October 1984",
+          "datum_original": "20 October 1984",
+          "datum_fil": "2026-05-02 10:56:11",
+          "kredit": "Scanned from a program",
+          "beskrivning": "Team listing for the rugby match between South Africa and \"South America\" on 20 October 1984 in Pretoria",
+          "bredd": 1176,
+          "hojd": 682,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/South_Africa_vs_South_America_rugby_test.png/960px-South_Africa_vs_South_America_rugby_test.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1984 in rugby union",
+            "Matches of South Africa national rugby union team",
+            "Matches of Sudamérica XV",
+            "Sports programmes (ephemera)"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Journal of the Department of Agriculture, Union of South Africa (1920) (14580795270).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Journal_of_the_Department_of_Agriculture,_Union_of_South_Africa_(1920)_(14580795270).jpg",
+          "kalla": "commons-sok",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "South Africa. Dept. of Agriculture",
+          "datum": "1920",
+          "datum_original": "1920",
+          "datum_fil": "2015-10-03 13:50:59",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14580795270/ Source book page: https://archive.org/stream/journalofdepartm01sout/journalofdepartm01sout#page/n908/mode/1up",
+          "beskrivning": "Identifier : journalofdepartm01sout ( find matches ) Title : Journal of the Department of Agriculture, Union of South Africa Year : 1920 ( 1920s ) Authors : South Africa. Dept. of Agriculture Subjects : Agriculture Agriculture -- South Africa Publisher : Pretoria, Govt. Print. and Stationery Off. Contributing Library : The LuEsther T Mertz Library, the New York Botanical Garden Digitizing Sponsor : The LuEsther T Mertz Library, the New York Botanical Garden View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: hexclusively, but finds the local product every bit as effective, and,especially now that Gum Tragacanth is such a prohibitive price,infinitely cheaper. The gum is applied in a solution of water mixedwith various dyes : the strength of the solution varies with the natureof the surface under treatment. As there is a large demand for gumsof this nature a sample of the local gum was submitted to the ImperialInstitute for valuation on the London market, and the followingreport has been received : — Descriptioii of Sample.—The sample weighed 2 lb., and con-sisted of small irregularly shaped tears, many of which were elongatedand stalactitic in form. The tears were pale yellow to pale yellowish-brown, and had an average weight of about 2 grammes. The samplewas in fairly clean condition, and contained only a small amount ofadherent bark. Results of Examination.—The gum was analysed, with the fol-lowing results: — Per cent. Moisture 11.2 Ash 2.6 Acid value 7.1 A South African Gum. 835 Text Appearing After Image: Plate I. Combretum Erythrophyllum, Burch. (FLOWERINO BRANCH.) K. A. LANSDELL, Division of Botany,Pretoria. 836 Journal of the Department of Agriculture. Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 1704,
+          "hojd": 3170,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Journal_of_the_Department_of_Agriculture%2C_Union_of_South_Africa_%281920%29_%2814580795270%29.jpg/960px-Journal_of_the_Department_of_Agriculture%2C_Union_of_South_Africa_%281920%29_%2814580795270%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Journal of the Department of Agriculture, Union of South Africa"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        },
+        {
+          "fil": "File:Journal of the Department of Agriculture, Union of South Africa (1920) (14580874558).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Journal_of_the_Department_of_Agriculture,_Union_of_South_Africa_(1920)_(14580874558).jpg",
+          "kalla": "commons-sok",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "South Africa. Dept. of Agriculture",
+          "datum": "1920",
+          "datum_original": "1920",
+          "datum_fil": "2018-12-30 12:07:51",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14580874558/ Source book page: https://archive.org/stream/journalofdepartm01sout/journalofdepartm01sout#page/n936/mode/1up",
+          "beskrivning": "Identifier : journalofdepartm01sout ( find matches ) Title : Journal of the Department of Agriculture, Union of South Africa Year : 1920 ( 1920s ) Authors : South Africa. Dept. of Agriculture Subjects : Agriculture Agriculture -- South Africa Publisher : Pretoria, Govt. Print. and Stationery Off. Contributing Library : The LuEsther T Mertz Library, the New York Botanical Garden Digitizing Sponsor : The LuEsther T Mertz Library, the New York Botanical Garden View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: ated iron, wouldalso make for coolness. With the same end in view, the windows areset high up in the walls. Should it be necessary to shade any windowthis may be done by louvered shutters outside or blue blinds inside. The floors are of granolithic and slope towards the gutter, whichdischarges through the wall in the corner of the boiler-room, eitherinto the drainage system from the byre, into a french drain, or on tothe veld outside. In the latter case the drainage should be led awayin an open channel of concrete or hard bri-^ks plastered with cementmortar. As shown in the elevations, the gutter is merely a shallowdepression in the floor. In laying the floor, 6 inches of hard-core,i.e. stones about the size of a quarter brick, is put down and wellrammed. On the top of this a 3-inch layer of 1 : 2:4 concrete isdeposited, and this is covered by the granolithic, consisting of (1) alayer about f inch thick, consisting of one part cement to one part Plan of a Small Farm Dairy. 863 ii *J b Text Appearing After Image: I I- I 864 Journal of the Department of Agriculture. clean sand to tliiee parts granite chips capable of passing a f-inchsquare mesh. (2) An iipper layer I inch thick, consisting of one partcement to two parts granite chips capable of passing a j-inch mesh. If it is desired to finish the granolithic red the requisitequantity of red oxide of iron should be added to the materials for thefinishing layer ((2) above). The granolithic is turned 4 inches up thewalls to form a slrirting, with the corners rounded. A sliding door is installed between washroom and milkroom, andalso between washroom and boiler-room. The outer doors are hung Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2896,
+          "hojd": 1582,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Journal_of_the_Department_of_Agriculture%2C_Union_of_South_Africa_%281920%29_%2814580874558%29.jpg/960px-Journal_of_the_Department_of_Agriculture%2C_Union_of_South_Africa_%281920%29_%2814580874558%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Journal of the Department of Agriculture, Union of South Africa"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        }
+      ],
+      "soktext": "The Union of South Africa is formed South Africa"
+    },
+    {
+      "id": "shembe-grundar-nazaretkyrkan-1913",
+      "titel": "Isaiah Shembe grundar Nazaretkyrkan",
+      "plats": "Inanda (eThekwini), Natal (i dag KwaZulu-Natal), Sydafrika",
+      "start": 1913,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Isaiah Shembe founds the Nazareth Baptist Church Inanda (eThekwini)"
     },
     {
       "id": "kimbangu-predikar-1921",
@@ -523,6 +706,32 @@
       ]
     },
     {
+      "id": "guldnoshorningen-fran-mapungubwe-hittas",
+      "titel": "Guldnoshörningen från Mapungubwe hittas",
+      "plats": "Mapungubwe-kullen vid Limpopo och Shashe, Sydafrika",
+      "start": 1932,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Golden Rhinoceros of Mapungubwe is found"
+    },
+    {
+      "id": "studio-misr-invigs-1935",
+      "titel": "Filmstudion Studio Misr invigs",
+      "plats": "Giza, Egypten",
+      "start": 1935,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The film studio Studio Misr opens Giza"
+    },
+    {
       "id": "spanska-inbordeskriget",
       "titel": "Spanska inbördeskriget",
       "plats": "Spanien och Spanska Marocko (markören i Tetouan, huvudstad i Spanska Marocko; upproret började i Spanska Marocko)",
@@ -566,6 +775,69 @@
       ]
     },
     {
+      "id": "levande-kvastfening-hittas-1938",
+      "titel": "En levande kvastfening hittas i Sydafrika",
+      "plats": "Vid Chalumnaflodens (Tyolomnqa) mynning, Sydafrika",
+      "start": 1938,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Latimer's Landing at East London.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Latimer%27s_Landing_at_East_London.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "Gregorydavid at English Wikipedia",
+          "datum": "20 December 2006 (original upload date)",
+          "datum_original": "20 December 2006 (original upload date)",
+          "datum_fil": "2012-04-03 14:34:36",
+          "kredit": "Transferred from en.wikipedia to Commons by Naudefj using CommonsHelper .",
+          "beskrivning": "Author: Gregorydavid 10:23, 20 December 2006 (UTC)",
+          "bredd": 1280,
+          "hojd": 960,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Latimer%27s_Landing_at_East_London.jpg/960px-Latimer%27s_Landing_at_East_London.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1938 in South Africa",
+            "Cultural heritage monuments in East London, Eastern Cape",
+            "Marjorie Courtenay-Latimer"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Smithsonian Institution Archives - SIA2009-2196.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Smithsonian_Institution_Archives_-_SIA2009-2196.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Smithsonian Institution Archives",
+          "datum": "1957",
+          "datum_original": "1957",
+          "datum_fil": "2012-10-08 14:34:06",
+          "kredit": "Smithsonian Institution Archives",
+          "beskrivning": "A a coelacanth, Latimeria chalumnae Smitha, or living fossil fish on display in the Untied States National Museum. The fish is situated on supports and explanatory text can be seen behind the specimen On August 20, 1957, a coelacanth, Latimeria chalumnae Smitha, living fossil fish, is put on exhibit in the foyer of United States National Museum, now known as the National Museum of Natural History. This male fish was caught off the Comoro Islands, near the Island of Madagascar. It was believed that the coelacanth was extinct until 1938 when the first live one was caught off South Africa. Before that time the fish was only known from ancient fossil remains Full description",
+          "bredd": 956,
+          "hojd": 768,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Smithsonian_Institution_Archives_-_SIA2009-2196.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Latimeria chalumnae models",
+            "Smithsonian Institution Archives"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "A living coelacanth is found in South Africa"
+    },
+    {
       "id": "slaget-vid-mersa-matruh",
       "titel": "Slaget vid Mersa Matruh",
       "plats": "Mersa Matruh, västra Egypten",
@@ -601,6 +873,19 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "slaveriet-forbjuds-i-etiopien-1942",
+      "titel": "Slaveriet avskaffas i Etiopien",
+      "plats": "Hela Etiopien (markören i Addis Abeba)",
+      "start": 1942,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "two-sources",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Slavery is abolished in Ethiopia"
     },
     {
       "id": "universitetet-i-alexandria-1942",
@@ -831,6 +1116,32 @@
       ]
     },
     {
+      "id": "nag-hammadi-biblioteket-hittas-1945",
+      "titel": "Nag Hammadi-biblioteket hittas",
+      "plats": "Nära Nag Hammadi, Övre Egypten (punkten är staden)",
+      "start": 1945,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Nag Hammadi library is found Near Nag Hammadi"
+    },
+    {
+      "id": "egyptiska-revolutionen-1952",
+      "titel": "Fria officerarna avsätter kung Farouk",
+      "plats": "Egypten (källan anger ingen stad)",
+      "start": 1952,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Free Officers depose King Farouk"
+    },
+    {
       "id": "algeriska-frihetskriget",
       "titel": "Algeriska frihetskriget",
       "plats": "Franska Algeriet (började med samordnade anfall över hela landet)",
@@ -997,6 +1308,19 @@
       ]
     },
     {
+      "id": "forsta-afrikanska-mastarskapet-i-fotboll",
+      "titel": "Första afrikanska mästerskapet i fotboll",
+      "plats": "Khartoum, Sudan",
+      "start": 1957,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The first African Cup of Nations Khartoum"
+    },
+    {
       "id": "majkrisen-1958",
       "titel": "Kuppen i Alger fäller fjärde republiken",
       "plats": "Alger, Franska Algeriet, och Paris",
@@ -1011,6 +1335,45 @@
       "anmarkningar": [
         "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
       ]
+    },
+    {
+      "id": "zinjanthropus-hittas-i-olduvai-1959",
+      "titel": "Mary Leakey hittar Zinjanthropus i Olduvai",
+      "plats": "Olduvairavinen, Tanzania",
+      "start": 1959,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Museum zinjanthropus.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Museum_zinjanthropus.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Kufundisha",
+          "datum": "2018-07-17 15:29:45",
+          "datum_original": "2018-07-17 15:29:45",
+          "datum_fil": "2020-01-22 16:45:17",
+          "kredit": "Own work",
+          "beskrivning": "A display at the Olduvai Gorge Museum contains a cast of the Zinjanthropus boisei fossil skull discovered by Mary Leakey at the gorge in 1959. Detailed information about this find is shown on the plaque in both Swahili and English.",
+          "bredd": 3024,
+          "hojd": 4032,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Museum_zinjanthropus.jpg/960px-Museum_zinjanthropus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Olduvai Gorge",
+            "Olduvai Gorge Museum",
+            "Paranthropus boisei"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "Mary Leakey finds Zinjanthropus at Olduvai Olduvai Gorge"
     },
     {
       "id": "afrikas-ar-1960",
@@ -1112,6 +1475,148 @@
       ]
     },
     {
+      "id": "sharpevillemassakern",
+      "titel": "Sharpevillemassakern",
+      "plats": "Sharpeville, Sydafrika",
+      "start": 1960,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Sharpeville massacre.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sharpeville_massacre.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "1960-03-22",
+          "datum_original": "1960-03-22",
+          "datum_fil": "2026-03-01 21:47:01",
+          "kredit": "https://newsroom.ap.org/editorial-photos-videos/detail?itemid=3920c6c98f90421caf4d2ed8b97f73f5&mediatype=photo",
+          "beskrivning": "Bodies of dead and some wounded persons are left following the South African police's massacre of people in Sharpeville.",
+          "bredd": 1300,
+          "hojd": 948,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Sharpeville_massacre.jpg/960px-Sharpeville_massacre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Sharpeville massacre"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Sharpeville Massacre Graves, Phelindaba Cemetery, Sharpeville, Vereeniging, South Africa.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sharpeville_Massacre_Graves,_Phelindaba_Cemetery,_Sharpeville,_Vereeniging,_South_Africa.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Andrew Hall",
+          "datum": "2017-02-08 11:45:08",
+          "datum_original": "2017-02-08 11:45:08",
+          "datum_fil": "2017-02-11 14:43:44",
+          "kredit": "Own work",
+          "beskrivning": "The row of graves of the 69 people killed by police during an anti-pass protest at the Sharpeville Police Station on 21 March 1960.",
+          "bredd": 2726,
+          "hojd": 4181,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Sharpeville_Massacre_Graves%2C_Phelindaba_Cemetery%2C_Sharpeville%2C_Vereeniging%2C_South_Africa.jpg/960px-Sharpeville_Massacre_Graves%2C_Phelindaba_Cemetery%2C_Sharpeville%2C_Vereeniging%2C_South_Africa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1960 deaths",
+            "Apartheid memorials",
+            "Graves in South Africa",
+            "Pan Africanist Congress of Azania",
+            "Sharpeville massacre",
+            "South African Heritage Resources",
+            "Vereeniging"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Murder at Sharpeville 21 March 1960.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Murder_at_Sharpeville_21_March_1960.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Godfrey Rubens (painter and photographer) .mw-parser-output .messagebox{margin:4px 0;width:auto;border-collapse:collapse;border:2px solid var(--border-color-progressive,#6485d1);background-color:var(--background-color-neutral-subtle,#fbfcff);color:var(--color-base,#202122);box-sizing:border-box;border-inline-start-width:8px}.mw-parser-output .messagebox.mbox-small{font-size:88%;line-height:1.25em}.mw-parser-output .mbox-warning,.mw-parser-output .mbox-speedy{border:2px solid var(--border-color-error,#b22222);background:var(--background-color-error-subtle,#ffdbdb);border-inline-start-width:8px}.mw-parser-output .mbox-serious,.mw-parser-output .mbox-delete,.mw-parser-output .mbox-stop{border:2px solid var(--border-color-error,#b22222);border-inline-start-width:8px}.mw-parser-output .mbox-issue,.mw-parser-output .mbox-content{border:2px solid #f28500;background:var(--background-color-warning-subtle,#ffe);border-inline-start-width:8px}.mw-parser-output .mbox-query,.mw-parser-output .mbox-style{border:2px solid #f4c430;background:var(--background-color-warning-subtle,#ffe);border-inline-start-width:8px}.mw-parser-output .mbox-shit{border:2px solid #960;border-inline-start-width:8px}.mw-parser-output .mbox-license{border:2px solid #88a;border-inline-start-width:initial}.mw-parser-output .mbox-legal{border:2px solid var(--border-color-notice,#666);background:var(--background-color-base,#fff);border-inline-start-width:8px}.mw-parser-output .mbox-honor{border:2px solid #ca3;background:var(--background-color-warning-subtle,#fcf4db);border-inline-start-width:8px}.mw-parser-output .mbox-growth{border:2px solid #8d4;background:var(--background-color-success-subtle,#d5fdf4);border-inline-start-width:8px}.mw-parser-output .mbox-move{border:2px solid #93c;border-inline-start-width:8px}.mw-parser-output .mbox-protection,.mw-parser-output .mbox-message{border:2px solid var(--border-color-base,#aaa);border-inline-start-width:8px}.mw-parser-output .messagebox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .messagebox .mbox-image{border:none;padding-top:2px;padding-bottom:2px;padding-inline-start:0.9em;padding-inline-end:0;text-align:center}.mw-parser-output .messagebox .mbox-imageright{border:none;padding-top:2px;padding-bottom:2px;padding-inline-start:0;padding-inline-end:0.9em;text-align:center}.mw-parser-output .messagebox .mbox-empty-cell{border:none;padding:0;width:1px}.mw-parser-output .messagebox .mbox-invalid-type{text-align:center}@media(min-width:720px){.mw-parser-output .messagebox{margin:4px 10%}.mw-parser-output .messagebox.mbox-small{clear:right;float:right;margin:4px 0 4px 1em;width:238px}}body.skin--responsive .mw-parser-output table.messagebox img{max-width:none!important} This work is free and may be used by anyone for any purpose. If you wish to use this content , you do not need to request permission as long as you follow any licensing requirements mentioned on this page. The Wikimedia Foundation has received an e-mail confirming that the copyright holder has approved publication under the terms mentioned on this page. This correspondence has been reviewed by a Volunteer Response Team (VRT) member and stored in our permission archive . The correspondence is available to trusted volunteers as ticket #2009032410048598 . If you have questions about the archived correspondence, please use the VRT noticeboard . Ticket link: https://ticket.wikimedia.org/otrs/index.pl?Action=AgentTicketZoom&TicketNumber=2009032410048598 Find other files from the same ticket:",
+          "datum": "2012-03-03 15:19:12",
+          "datum_original": null,
+          "datum_fil": "2012-03-03 15:19:12",
+          "kredit": "Wikipedia:Contact us/Photo submission",
+          "beskrivning": "Painting of the Sharpeville massacre , which took place 21 March 1960, Sharpeville, Transvaal province, South Africa, currently located in the South African Consulate in London",
+          "bredd": 2018,
+          "hojd": 1600,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Murder_at_Sharpeville_21_March_1960.jpg/960px-Murder_at_Sharpeville_21_March_1960.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Apartheid",
+            "Figurative paintings",
+            "History paintings",
+            "Sharpeville massacre"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Sharpeville massacre memorial, London.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sharpeville_massacre_memorial,_London.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "Matt Brown",
+          "datum": "2018-02-23 13:04:34",
+          "datum_original": "2018-02-23 13:04:34",
+          "datum_fil": "2022-08-20 09:33:08",
+          "kredit": "https://www.flickr.com/photos/londonmatt/40449285412/",
+          "beskrivning": "Sharpeville massacre memorial",
+          "bredd": 2109,
+          "hojd": 2813,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Sharpeville_massacre_memorial%2C_London.jpg/960px-Sharpeville_massacre_memorial%2C_London.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Monuments and memorials in the London Borough of Lambeth",
+            "Sharpeville massacre",
+            "Windrush Square, Brixton"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:SAHRA National Heritage Site Marker, Sharpeville Massacre Graves.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:SAHRA_National_Heritage_Site_Marker,_Sharpeville_Massacre_Graves.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Andrew Hall",
+          "datum": "2017-02-08 11:41:16",
+          "datum_original": "2017-02-08 11:41:16",
+          "datum_fil": "2017-02-11 14:43:42",
+          "kredit": "Own work",
+          "beskrivning": "The marker/badge used to show the protected status of the graves of those who died in the Sharpeville massacre on 21 March 1960. The graves are in Phelindaba Cemetery in Sharpeville.",
+          "bredd": 2288,
+          "hojd": 2265,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/SAHRA_National_Heritage_Site_Marker%2C_Sharpeville_Massacre_Graves.jpg/960px-SAHRA_National_Heritage_Site_Marker%2C_Sharpeville_Massacre_Graves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Apartheid",
+            "Sharpeville massacre",
+            "South African Heritage Resources"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Sharpeville massacre Sharpeville"
+    },
+    {
       "id": "generalskuppen-1961",
       "titel": "Generalernas kupp i Alger misslyckas",
       "plats": "Alger, Franska Algeriet",
@@ -1155,6 +1660,69 @@
       ]
     },
     {
+      "id": "oau-grundas-1963",
+      "titel": "Afrikanska enhetsorganisationen bildas i Addis Abeba",
+      "plats": "Addis Abeba",
+      "start": 1963,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "two-sources",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Organisation of African Unity is founded in Addis Ababa Addis Ababa"
+    },
+    {
+      "id": "rivoniarattegangen",
+      "titel": "Rivoniarättegången mot Mandela",
+      "plats": "Pretoria, Sydafrika",
+      "start": 1963,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Palace of Justice, Church Square, pretoria.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Palace_of_Justice,_Church_Square,_pretoria.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Cvanrooyen",
+          "datum": "2011-04-27 11:57:39",
+          "datum_original": "2011-04-27 11:57:39",
+          "datum_fil": "2012-09-13 09:00:28",
+          "kredit": "Own work",
+          "beskrivning": "Southern facade of the Palace of Justice, Church Square, Pretoria. Its foundation stone was laid by Paul Kruger in 1897. It is currently the headquarters of the Gauteng Division of the High Court of South Africa . The Rivonia trial where Nelson Mandela , amongst others, was sentenced to life imprisonment was heard here in 1963/4.",
+          "bredd": 2048,
+          "hojd": 1536,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Palace_of_Justice%2C_Church_Square%2C_pretoria.JPG/960px-Palace_of_Justice%2C_Church_Square%2C_pretoria.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Palace of Justice, Pretoria"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Rivonia Trial of Mandela Pretoria"
+    },
+    {
+      "id": "stora-mosken-i-touba-invigs-1963",
+      "titel": "Stora moskén i Touba invigs",
+      "plats": "Touba, Senegal",
+      "start": 1963,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Great Mosque of Touba is inaugurated Touba"
+    },
+    {
       "id": "asterix-frankrikes-forsta-satellit",
       "titel": "Astérix, Frankrikes första satellit",
       "plats": "Hammaguir, Algeriet",
@@ -1186,6 +1754,19 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "varldsfestivalen-for-svart-konst-dakar-1966",
+      "titel": "Världsfestivalen för svart konst i Dakar",
+      "plats": "Dakar, Senegal",
+      "start": 1966,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The World Festival of Black Arts in Dakar Dakar"
     },
     {
       "id": "biafra-utropas",
@@ -1612,6 +2193,19 @@
       ]
     },
     {
+      "id": "forsta-filmfestivalen-i-ouagadougou-1969",
+      "titel": "Den första filmfestivalen i Ouagadougou, senare FESPACO",
+      "plats": "Ouagadougou, Burkina Faso",
+      "start": 1969,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The first film festival in Ouagadougou, later FESPACO Ouagadougou"
+    },
+    {
       "id": "operation-tail-wind",
       "titel": "Biafra faller",
       "plats": "Owerri och flygfältet i Uli, Biafra",
@@ -1732,6 +2326,44 @@
       ]
     },
     {
+      "id": "derg-avsatter-haile-selassie-1974",
+      "titel": "Derg avsätter kejsar Haile Selassie",
+      "plats": "Hela Etiopien (markören i Addis Abeba)",
+      "start": 1974,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "two-sources",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Sir Mohinder Dhillon with Head of KBC English Service Billie Odidi at Broadcasting House Nairobi 2016.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sir_Mohinder_Dhillon_with_Head_of_KBC_English_Service_Billie_Odidi_at_Broadcasting_House_Nairobi_2016.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Sir Mohinder Dhillon",
+          "datum": "2016-11-16 11:29:42",
+          "datum_original": "2016-11-16 11:29:42",
+          "datum_fil": "2016-12-07 09:34:21",
+          "kredit": "Own work",
+          "beskrivning": "Sir Mohinder Dhillon with Head of KBC English Service Billie Odidi at Broadcasting House Nairobi 2016",
+          "bredd": 4608,
+          "hojd": 3072,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Sir_Mohinder_Dhillon_with_Head_of_KBC_English_Service_Billie_Odidi_at_Broadcasting_House_Nairobi_2016.jpg/960px-Sir_Mohinder_Dhillon_with_Head_of_KBC_English_Service_Billie_Odidi_at_Broadcasting_House_Nairobi_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Film directors from Kenya",
+            "Mohinder Dhillon"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Derg deposes Emperor Haile Selassie"
+    },
+    {
       "id": "angolas-inbordeskrig",
       "titel": "Angolas inbördeskrig",
       "plats": "Angola; kriget började i och kring huvudstaden Luanda",
@@ -1778,6 +2410,42 @@
       "wikidata": null,
       "soktext": "Ebola is discovered in Yambuku Yambuku",
       "kandidater": []
+    },
+    {
+      "id": "fotsparen-i-laetoli-hittas",
+      "titel": "Fotspåren i Laetoli hittas",
+      "plats": "Laetoli i Enduleni, Ngorongoro-distriktet, Tanzania",
+      "start": 1976,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q672146",
+      "kandidater": [
+        {
+          "fil": "File:Laetoli.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Laetoli.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "Guston Sondin-Klausner",
+          "datum": "Late February, 2006",
+          "datum_original": "Late February, 2006",
+          "datum_fil": "2006-06-02 09:50:09",
+          "kredit": "en:Image:Laetoli.jpg",
+          "beskrivning": "The fossil-site of Laetoli in northern Tanzania.",
+          "bredd": 288,
+          "hojd": 191,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Laetoli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Laetoli footprints"
+          ],
+          "smal": true
+        }
+      ]
     },
     {
       "id": "sowetoupproret",
@@ -1885,6 +2553,32 @@
           "smal": true
         }
       ]
+    },
+    {
+      "id": "operation-solomon-1991",
+      "titel": "Operation Solomon flyger etiopiska judar till Israel",
+      "plats": "Addis Abeba",
+      "start": 1991,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Operation Solomon flies Ethiopian Jews to Israel Addis Ababa"
+    },
+    {
+      "id": "sanningskommissionen-i-sydafrika-1996",
+      "titel": "Sanningskommissionen i Sydafrika börjar sitt arbete",
+      "plats": "Kapstaden, Sydafrika",
+      "start": 1996,
+      "varldsdel": "Afrika",
+      "period": "1900",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "South Africa’s Truth and Reconciliation Commission begins its work Cape Town"
     },
     {
       "id": "andra-kongokriget",

@@ -3,9 +3,9 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 8,
-    "kandidater": 7,
-    "troliga": 7,
+    "handelser": 15,
+    "kandidater": 9,
+    "troliga": 9,
     "flaggade": 0,
     "avvisade": 0,
     "smala": 1,
@@ -43,6 +43,69 @@
           "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/2000_Summer_Olympics_opening_ceremony_1.JPEG/960px-2000_Summer_Olympics_opening_ceremony_1.JPEG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "kategorier": [
             "2000 Summer Olympics opening ceremony"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
+      "id": "lord-howe-insekten-aterfinns-2001",
+      "titel": "En vandrande pinne som ansågs utdöd hittas igen",
+      "plats": "Ball’s Pyramid vid Lord Howe Island, Australien",
+      "start": 2001,
+      "varldsdel": "Oceanien",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "A stick insect thought extinct is found again"
+    },
+    {
+      "id": "ursakten-2008",
+      "titel": "Australiens regering ber de stulna generationerna om ursäkt",
+      "plats": "Representanthuset, Parliament House, Canberra",
+      "start": 2008,
+      "varldsdel": "Oceanien",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "two-sources",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Australian government apologises to the Stolen Generations House of Representatives"
+    },
+    {
+      "id": "varldsungdomsdagen-i-sydney-2008",
+      "titel": "Världsungdomsdagen i Sydney",
+      "plats": "Randwicks galoppbana, Sydney, Australien",
+      "start": 2008,
+      "varldsdel": "Oceanien",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q509650",
+      "kandidater": [
+        {
+          "fil": "File:WYD-2008.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:WYD-2008.JPG",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Socrates2008",
+          "datum": "2008-07-17",
+          "datum_original": "2008-07-17",
+          "datum_fil": "2008-07-17 08:35:18",
+          "kredit": "Own work",
+          "beskrivning": "World Youth Day Celebration at Barangaroo, Sydney, Australia",
+          "bredd": 3008,
+          "hojd": 2000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/WYD-2008.JPG/960px-WYD-2008.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "July 2008 in Barangaroo, New South Wales",
+            "World Youth Day 2008"
           ],
           "smal": false
         }
@@ -139,6 +202,56 @@
       ]
     },
     {
+      "id": "enhetliga-tobaksforpackningar-i-australien-2012",
+      "titel": "Australien inför enhetliga tobaksförpackningar",
+      "plats": "Australien",
+      "start": 2012,
+      "varldsdel": "Oceanien",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Australia introduces plain tobacco packaging Australia"
+    },
+    {
+      "id": "bramble-cay-melomys-dor-ut-2016",
+      "titel": "Gnagaren Bramble Cay melomys har dött ut",
+      "plats": "Bramble Cay, Torressundet, Queensland, Australien",
+      "start": 2016,
+      "varldsdel": "Oceanien",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Locked out - Extinction Declaration left behind barred doors - Commonwealth offices in Melbourne - IMG 4448 (47441043301).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Locked_out_-_Extinction_Declaration_left_behind_barred_doors_-_Commonwealth_offices_in_Melbourne_-_IMG_4448_(47441043301).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "Takver from Australia",
+          "datum": "2019-03-22 13:43",
+          "datum_original": "2019-03-22 13:43",
+          "datum_fil": "2019-04-16 07:54:49",
+          "kredit": "Locked out - Extinction Declaration left behind barred doors - Commonwealth offices in Melbourne - IMG_4448",
+          "beskrivning": "March 22, 2019 was Extinction Rebellion Declaration Day in Melbourne with people gathering in Treasury Gardens before marching on the Victorian State Government offices, then the Commonwealth Government offices in Treasury Place. We had the solemnity of the Climate Guardian angels to amplify our message that we are in a climate crisis needing climate emergency action. Declaration: OUR DEMANDS WE CALL ON THE AUSTRALIAN GOVERNMENT TO DECLARE A CLIMATE EMERGENCY AND INITIATE A TRANSITION TO ZERO EMISSIONS AND BEYOND AT A SCALE AND SPEED NEVER BEFORE SEEN IN PEACETIME § We demand that the Australian government and the media tell the truth about the climate emergency and honestly inform the public that we are facing a threat to human civilisation that imperils the life of most people on Earth. Our leaders have promoted the falsehood that climate change is not a serious or imminent threat to our survival. We are in a climate emergency and the population deserves to be informed. ¬¬¬¬¬¬ § The earth is already too hot. It is reckless beyond imagining to continue making our planet hotter. We demand that all levels of government work to rapidly reduce greenhouse gases to zero by 2025. We must also commence the massive task of removing excess greenhouse gases already in the atmosphere until we restore a safe climate. Urgent action is not only required but achievable. We must move to an emergency footing to address this threat to our survival. § Our democracy has been corrupted by vested interests and our political representatives have failed to protect us. We demand that the emergency transition be directed by a Citizens’ Assembly as we move towards a democracy fit for purpose. We need a national Citizens’ Assembly to initiate, direct and oversee the implementation of those solutions that governments are clearly unwilling or unable to achieve without such assistance. We hold the following to be true: This is our darkest hour. Humanity finds itself in a crisis unprecedented in its history. Unless this crisis is immediately addressed, it will result in the destruction of all that we love and hold dear: this land, its peoples, its ecosystems, and the very future of the human race. The science is clear: we are in the sixth mass extinction event and we will face catastrophe if we do not act now. Biodiversity is being annihilated around the world. Our seas are poisoned, acidic and rising. Flooding and desertification will render vast tracts of land uninhabitable and lead to mass migration. The insect population of the planet is plummeting, threatening the very basis of our global ecosystem. The breakdown of our climate has begun. There will be more bushfires, unpredictable and destructive storms, increasing drought, and famine as food supplies and fresh water become scarce and unreliable. But this is not just a matter of adjusting to new difficulties. We are fast approaching the point of no return. Unless we act now everything around us will begin to die with terrifying swiftness and our species too may perish. Already millions of lives have been lost. Soon it will be billions if we do not act. Across Australia we are already seeing the onset of disaster. This summer we have been ravaged by fire and flood, our arable land killed by drought, and our rivers choked by rotting fish as we continue to mismanage our ecosystems. In an age where we are losing species to extinction at a rate far greater than normal, we have had our first mammalian extinction directly due to the climate emergency. The Bramble Cay Melomys has been sent to extinction by the unnatural flooding of its island home in northern Queensland. Our culture of endless expansion and consumption killed this little life, but it is not too late to save ourselves. The ecological crises destroying this land of ours can no longer be ignored or denied by anyone who claims to have reason, conscience, or morality. In accordance with these values, with truth and with the weight of scientific evidence, we declare it is our duty to act on behalf of the security and well-being of our children, our communities, and the existence of life on earth. Australia’s economy is founded upon the values of industrialisation and commercialisation of the natural world. It has dispossessed and impoverished the Indigenous people of this land and tragically degraded country that was cared for over tens of thousands of years. No longer will this nation be one of destruction and genocide. We need to hear the ancient wisdom of the world’s indigenous people, and treat our home with deep love and respect. The land is our mother. We cannot live without her and all the other species with which we share her. We, in alignment with our consciences and our reasoning, declare ourselves in rebellion against our government and those corporations that threaten our future until such time as our demands are met. Some of our political representatives openly deny that we are in a climate emergency. Many advocate change that is too gradual, ineffective or insufficient to the global crisis we are facing. We believe this is done in order to protect the profits of their political donors. But we are not content to die because our leaders lack the wisdom and courage to do what needs to be done to ensure a safe climate future. The wilful complicity displayed by our government has shattered meaningful democracy and cast aside the common interest in favour of short-term gain and private profits. Like a termite colony undermining the structure of a house, consumer capitalism and the politicians it has bought will destroy the foundations of life on this planet. When politics has become corrupted by the powerful few it is our right as citizens to restore meaningful democracy. It is our right to protect the security of the land and its peoples where our governments have failed. It is our sacred duty as people who believe in life and love to rebel. As much as we are powered by a knowledge of the imminence of complete desolation, we are strengthened by hope and the knowledge of what is possible. In Tasmania, after Lake Pedder was lost, protestors left behind the idea of politely asking power to change its mind, and used direct action to save the Franklin River from being dammed. Thousands of people from all over the world joined the Franklin River Blockade, and thousands were arrested. Prisons overflowed, but the campaign ended with the river being saved. The hand of power was forced, and all because of the far greater power of the people deploying direct action. The same happened to the Terania forest in New South Wales in the 1970s. This will happen again in the Galilee Basin when the Adani mining licence is cancelled and all fossil fuel extraction is banned once and for all time. Do not think that we haven’t tried everything else possible. This is our last resort. We hereby declare the bonds of the social contract, which the government has rendered invalid by their complete failure to protect us, to be null and void. We call upon every principled and peaceful citizen to rise with us. To be freed from oppression by the powerful few we will cast aside social divisions based upon race, ethnicity, class, sexuality, religion, and gender, and come together and fight for our lives. We will not allow corporate profiteers to dictate government decisions that place us and future generations in deadly peril. This rebellion is for everyone, and it is international. We are a global movement. We stand with every other land rising with us, all over the world. Our near neighbours on Pacific Islands are already losing the land under their feet. We stand with and acknowledge the traditional owners of the land. Indigenous Australians have already faced the consequences of ecological and cultural destruction and the Traditional Owners’ objections to mining on their lands have been repeatedly ignored or overridden. We say no more. We say enough! We will no longer stand idly by and witness the destruction of our only home by the greedy few. We are many. We will act. We will rise. We demand justice. We will protect ourselves. We will prevail. With love and rage ExtinctionRebellion",
+          "bredd": 2304,
+          "hojd": 3456,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Locked_out_-_Extinction_Declaration_left_behind_barred_doors_-_Commonwealth_offices_in_Melbourne_-_IMG_4448_%2847441043301%29.jpg/960px-Locked_out_-_Extinction_Declaration_left_behind_barred_doors_-_Commonwealth_offices_in_Melbourne_-_IMG_4448_%2847441043301%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Extinction Rebellion in Melbourne, 22 March 2019"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Bramble Cay melomys has died out Bramble Cay"
+    },
+    {
       "id": "massblekning-stora-barriarrevet-2016",
       "titel": "Massblekning av koraller på Stora barriärrevet",
       "plats": "Stora barriärrevet utanför Queenslands kust (Australien)",
@@ -177,6 +290,32 @@
           "smal": true
         }
       ]
+    },
+    {
+      "id": "uluru-uttalandet-fran-hjartat-2017",
+      "titel": "Uluru-uttalandet från hjärtat",
+      "plats": "Mutitjulu vid Uluru, Northern Territory",
+      "start": 2017,
+      "varldsdel": "Oceanien",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Uluru Statement from the Heart Mutitjulu at Uluru"
+    },
+    {
+      "id": "zealandia-beskrivs-som-kontinent-2017",
+      "titel": "Zealandia beskrivs som en kontinent",
+      "plats": "GNS Science, Lower Hutt, Nya Zeeland",
+      "start": 2017,
+      "varldsdel": "Oceanien",
+      "period": "2000",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Zealandia is described as a continent GNS Science"
     },
     {
       "id": "attentaten-mot-moskeerna-i-christchurch",

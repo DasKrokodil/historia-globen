@@ -3,15 +3,28 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 20,
-    "kandidater": 17,
-    "troliga": 17,
+    "handelser": 32,
+    "kandidater": 19,
+    "troliga": 19,
     "flaggade": 0,
     "avvisade": 0,
-    "smala": 6,
+    "smala": 7,
     "ej_hamtade": 0
   },
   "handelser": [
+    {
+      "id": "barns-halsa-under-lattetiden",
+      "titel": "Barnens hälsa på Guam under lattetiden",
+      "plats": "Guam, Marianerna",
+      "start": 800,
+      "varldsdel": "Oceanien",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Children’s health on Guam in the Latte Period Guam"
+    },
     {
       "id": "polynesier-pa-henderson",
       "titel": "Polynesier bor på Henderson och Pitcairn",
@@ -105,6 +118,32 @@
       "anmarkningar": [
         "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
       ]
+    },
+    {
+      "id": "sotpotatis-pa-mangaia",
+      "titel": "Sötpotatis odlas på Mangaia",
+      "plats": "Mangaia, Cooköarna",
+      "start": 988,
+      "varldsdel": "Oceanien",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Sweet potato is grown on Mangaia Mangaia"
+    },
+    {
+      "id": "grodor-pa-rapa-nui",
+      "titel": "Grödorna hos de första på Rapa Nui",
+      "plats": "Anakena på Rapa Nui (påskön)",
+      "start": 1000,
+      "varldsdel": "Oceanien",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The crops of the first settlers on Rapa Nui"
     },
     {
       "id": "taputapuatea-marae",
@@ -225,6 +264,19 @@
       ]
     },
     {
+      "id": "stenmurar-i-falefadalen",
+      "titel": "Stenmurar kring odlingsmarken i Falefadalen",
+      "plats": "Falefadalen på Upolu, Samoa (punkten är byn Falefa vid dalens norra kant)",
+      "start": 1050,
+      "varldsdel": "Oceanien",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Stone walls around the farmland of the Falefa Valley"
+    },
+    {
       "id": "polynesier-nar-rapa-nui",
       "titel": "Polynesier når Rapa Nui (påskön)",
       "plats": "Rapa Nui, påskön (i dag Chile)",
@@ -304,6 +356,32 @@
       ]
     },
     {
+      "id": "varm-period-i-australiens-alper",
+      "titel": "Varmare och mindre snö i Australiens alper",
+      "plats": "Yarrangobillygrottorna, Kosciuszko nationalpark, New South Wales, Australien",
+      "start": 1100,
+      "varldsdel": "Oceanien",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Warmer weather and less snow in the Australian Alps Yarrangobilly Caves"
+    },
+    {
+      "id": "lavlandsskogen-pa-nuku-hiva",
+      "titel": "Låglandsskogen på Nuku Hiva när polynesierna kom",
+      "plats": "Hoʻoumi på Nuku Hiva, Marquesasöarna (i dag Franska Polynesien)",
+      "start": 1129,
+      "varldsdel": "Oceanien",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The lowland forest of Nuku Hiva when the Polynesians arrived"
+    },
+    {
       "id": "polynesier-nar-marquesas",
       "titel": "Polynesier når Marquesasöarna",
       "plats": "Marquesasöarna (i dag Franska Polynesien)",
@@ -341,6 +419,19 @@
           "smal": false
         }
       ]
+    },
+    {
+      "id": "samoier-driver-ut-tui-tonga",
+      "titel": "Samoierna driver ut Tuʻi Tonga (muntlig tradition)",
+      "plats": "Upolu, Samoa, från Aleipata till Mulifanua (punkten ligger i Aleipata, där Tuʻi Tonga befann sig när striden började enligt traditionen)",
+      "start": 1200,
+      "varldsdel": "Oceanien",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Samoans drive out the Tuʻi Tonga (oral tradition) Upolu"
     },
     {
       "id": "polynesier-pa-aucklandoarna",
@@ -564,6 +655,56 @@
       ]
     },
     {
+      "id": "alekoko-fiskdammen",
+      "titel": "Fiskdammen ʻAlekoko byggs på Kauaʻi",
+      "plats": "ʻAlekoko (Menehune Fishpond) vid Hulēʻiafloden, Kauaʻi, Hawaii",
+      "start": 1305,
+      "varldsdel": "Oceanien",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The ʻAlekoko fishpond is built on Kauaʻi"
+    },
+    {
+      "id": "anaweka-kanoten",
+      "titel": "Havsgående kanot med östpolynesisk byggteknik i Aotearoa",
+      "plats": "Anawekaflodens mynning, Sydöns nordvästkust, Aotearoa (Nya Zeeland)",
+      "start": 1313,
+      "varldsdel": "Oceanien",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q138314158",
+      "kandidater": [
+        {
+          "fil": "File:Anaweka waka 00 (cropped).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Anaweka_waka_00_(cropped).jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Angulidayaaluta",
+          "datum": "2025-11-17 15:46:08",
+          "datum_original": "2025-11-17 15:46:08",
+          "datum_fil": "2026-02-17 22:57:38",
+          "kredit": "Own work",
+          "beskrivning": "Anaweka waka in storage at Fonterra Tākaka",
+          "bredd": 1495,
+          "hojd": 1373,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Anaweka_waka_00_%28cropped%29.jpg/960px-Anaweka_waka_00_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Anaweka waka",
+            "Fonterra Tākaka"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
       "id": "kaharoautbrottet",
       "titel": "Kaharoautbrottet vid Tarawera",
       "plats": "Mount Tarawera nära Rotorua, Nordön (i dag Nya Zeeland)",
@@ -618,6 +759,19 @@
       ]
     },
     {
+      "id": "niutao-slar-tillbaka-krigare-fran-tonga",
+      "titel": "Niutao slår tillbaka krigare från Tonga (muntlig tradition)",
+      "plats": "Niutao, Tuvalu (punkten är ön; slaget stod på revet vid Tāga A Kaupapa)",
+      "start": 1400,
+      "varldsdel": "Oceanien",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Niutao repels warriors from Tonga (oral tradition) Niutao"
+    },
+    {
       "id": "rangitoto-bildas",
       "titel": "Vulkanön Rangitoto bildas",
       "plats": "Rangitoto i Haurakiviken vid Auckland (i dag Nya Zeeland)",
@@ -650,6 +804,55 @@
             "Remote views of Rangitoto Island"
           ],
           "smal": false
+        }
+      ]
+    },
+    {
+      "id": "duvfangstkullar-pa-uoleva",
+      "titel": "Hövdingar bygger kullar för duvfångst i Tonga",
+      "plats": "Uoleva, Ha’apai, Tonga",
+      "start": 1401,
+      "varldsdel": "Oceanien",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Chiefs build pigeon-snaring mounds in Tonga Uoleva"
+    },
+    {
+      "id": "rongorongo",
+      "titel": "Rongorongo på Påskön",
+      "plats": "Påskön (Rapa Nui)",
+      "start": 1450,
+      "varldsdel": "Oceanien",
+      "period": "medeltid",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q209764",
+      "kandidater": [
+        {
+          "fil": "File:Rongorongo Staff 8-11.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Rongorongo_Staff_8-11.png",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Anonymous Unknown author",
+          "datum": "ancient",
+          "datum_original": "ancient",
+          "datum_fil": "2011-08-02 18:29:05",
+          "kredit": "Bettocchi (2008) Antigua escritura rongorongo de la Isla de Pascua: Los prestigiosos objetos del Museo Nacional de Historia Natural de Santiago de Chile",
+          "beskrivning": "A mid section of the Santiago staff (rongorongo text I ), lines 8–11. The right-side-up full line is 10, and the up-side-down full line is 9.",
+          "bredd": 556,
+          "hojd": 319,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Rongorongo_Staff_8-11.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Rongorongo text I – Santiago staff"
+          ],
+          "smal": true
         }
       ]
     },

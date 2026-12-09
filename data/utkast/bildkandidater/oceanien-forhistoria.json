@@ -3,12 +3,12 @@
   "status": "förslag",
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
-    "handelser": 18,
-    "kandidater": 23,
-    "troliga": 22,
-    "flaggade": 1,
+    "handelser": 33,
+    "kandidater": 27,
+    "troliga": 25,
+    "flaggade": 2,
     "avvisade": 0,
-    "smala": 4,
+    "smala": 5,
     "ej_hamtade": 0
   },
   "handelser": [
@@ -350,6 +350,19 @@
       "soktext": "The Budj Bim volcano erupts"
     },
     {
+      "id": "slipad-yxa-i-gabarnmung",
+      "titel": "Stenyxa med slipad egg i Gabarnmung",
+      "plats": "Gabarnmung i sydvästra Arnhemland, Australien",
+      "start": -33450,
+      "varldsdel": "Oceanien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Stone axe with a ground edge at Gabarnmung"
+    },
+    {
       "id": "kilugrottan",
       "titel": "Sjöfarare når Buka över öppet hav",
       "plats": "Kilugrottan på ön Buka, Bougainville, Papua Nya Guinea",
@@ -604,6 +617,19 @@
       "soktext": "The cuscus arrives in New Ireland"
     },
     {
+      "id": "klippmalning-vid-lawleyfloden",
+      "titel": "Klippmålning i Kimberley minst 16 000 år gammal",
+      "plats": "Ett grottsystem under en klipphöjd vid en biflod till Lawleyfloden i nordvästra Kimberley, Western Australia; punkten är Lawleyfloden enligt Wikidata, inte grottan",
+      "start": -15050,
+      "varldsdel": "Oceanien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Rock painting in the Kimberley at least 16,000 years old"
+    },
+    {
       "id": "bass-sund-bildas",
       "titel": "Tasmanien blir en ö",
       "plats": "Bass sund mellan Victoria och Tasmanien, Australien",
@@ -655,6 +681,19 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "Small ritual fires in Cloggs Cave"
+    },
+    {
+      "id": "bumerangen-i-wyrie-swamp",
+      "titel": "Australiens äldsta bevarade bumerang",
+      "plats": "Wyrie Swamp nära Millicent, South Australia",
+      "start": -9999,
+      "varldsdel": "Oceanien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Australia’s oldest surviving boomerang"
     },
     {
       "id": "torressundet-bildas",
@@ -803,6 +842,159 @@
       "soktext": "The sea separates New Guinea from Australia"
     },
     {
+      "id": "kanguruon-skiljs-fran-fastlandet",
+      "titel": "Känguruön skiljs från fastlandet",
+      "plats": "Känguruön, South Australia",
+      "start": -7999,
+      "varldsdel": "Oceanien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Kangaroo Island is cut off from the mainland Kangaroo Island"
+    },
+    {
+      "id": "tiwioarna-bildas",
+      "titel": "Tiwiöarna bildas",
+      "plats": "Tiwiöarna, Northern Territory, Australien",
+      "start": -7699,
+      "varldsdel": "Oceanien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": "Q1323908",
+      "kandidater": [
+        {
+          "fil": "File:Folklore and Science Meet at Tiwi.jpeg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Folklore_and_Science_Meet_at_Tiwi.jpeg",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA Earth Observatory images by Joshua Stevens, using Landsat data from the U.S. Geological Survey. Story by Kasha Patel.",
+          "datum": "2019-08-10",
+          "datum_original": "2019-08-10",
+          "datum_fil": "2021-03-10 07:48:05",
+          "kredit": "https://earthobservatory.nasa.gov/images/146028/folklore-and-science-meet-at-tiwi",
+          "beskrivning": "According to ancient folklore, the creation of the main Tiwi Islands—Bathurst and Melville—can be traced to an old blind woman named Mudungkala. As the world was taking form during the Palaneri (or “dreaming” phase), Mudungkala rose from the Earth in the southeast of Melville Island. Crawling on her knees, she carried her three infants and slowly traveled north. As she made her journey, fresh water bubbled up in her wake, creating tides and the Clarence and Dundas Straits that separate the islands from mainland Australia today. As she continued around the landmass, she decided it was too large and formed the Apsley Strait to divide the island into two. She then covered the bare islands with vegetation and animals so her children could have food once she left. Once the islands were complete, she vanished, leaving no clues about where she went. The images on this page show various scenes of the Tiwi Islands, which are part of Australia’s Northern Territory and located about 60 kilometers (40 miles) north of Darwin. Both images were acquired on August 10, 2019, by the Operational Land Imager on the Landsat 8 satellite. The Tiwi folklore may not be far off from how the islands developed. Researchers interpret the narrative as a story of the landmass settling and then experiencing subsequent flooding—an ancient account of sea level rise. The Tiwi Islands were once connected to continental Australia, but rapid sea level rise separated the islands from the mainland and each other. Researchers have calculated that the flooding around the Tiwi Islands occurred between 8,200 and 9,650 years ago. Because the islands were isolated from mainland Australia, the Tiwi people developed a distinct culture over thousands of years. Tiwi (which means “one people”) speak one language, although there may be three to four different variations of the language. About 90 percent of the 3,000 island inhabitants are Aborigines. The most populous town is Milikapti, home to around 450 people. Climate change might bring more sea level changes in the future. Climate projections predict a further increase in air temperature, tropical cyclones, storm surge height, and sea surface temperature around this part of Australia. And researchers have predicted that the region could experience sea level rise up to 1.1 meters (3.6 feet) by 2100.",
+          "bredd": 6365,
+          "hojd": 6551,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Folklore_and_Science_Meet_at_Tiwi.jpeg/960px-Folklore_and_Science_Meet_at_Tiwi.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Satellite pictures by Landsat 8",
+            "Satellite pictures of islands of Australia",
+            "Satellite pictures of the Northern Territory",
+            "Tiwi Islands"
+          ],
+          "smal": false
+        }
+      ]
+    },
+    {
+      "id": "maliwawafigurerna",
+      "titel": "Maliwawafigurerna i Arnhemland",
+      "plats": "Nordvästra Arnhemland, från Awunbarna (Mount Borradaile) till Wellington Range, Northern Territory, Australien",
+      "start": -7449,
+      "varldsdel": "Oceanien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The Maliwawa Figures in Arnhem Land North-western Arnhem Land"
+    },
+    {
+      "id": "rotomakalderans-utbrott",
+      "titel": "Rotomākalderan får utbrott",
+      "plats": "Rotomākalderan vid sjön Rotomā, Nordön, Nya Zeeland",
+      "start": -7411,
+      "varldsdel": "Oceanien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Paeroa-Ngapouri-Rotomahana Faults.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Paeroa-Ngapouri-Rotomahana_Faults.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "ChaseKiwi",
+          "datum": "2022-08-14",
+          "datum_original": "2022-08-14",
+          "datum_fil": "2023-03-27 16:23:47",
+          "kredit": "Own work with background from File:Satellite image of New Zealand in December 2002.jpg",
+          "beskrivning": "Geological Relationships of the presently active Okataina Volcanic Center in the Taupo Volcanic Zone, New Zealand. The Paeroa Fault and its splay Ngapouri-Rotomahana Fault to its south are shown. Identified are the approximate outlines of the Rotorua, Okataina Volcanic Center (Ōkataina Caldera which contains with in it the Rotoiti Caldera, the now believed non existent Haroharo Caldera, the Matahina Caldera, the Utu Caldera, and the postulated Kawerau Caldera), Kapenga Caldera, Reporoa Caldera and the recently characterised Omanawa Caldera. The volcanic features of the Okareka Embayment, Rotoma Embayment (Caldera) and Puhipuhi Embayment (Basin) within the Okataina Volcanic Center are identified. Lake Taupo is identified for orientation.",
+          "bredd": 762,
+          "hojd": 957,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/d/da/Paeroa-Ngapouri-Rotomahana_Faults.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Calderas in New Zealand",
+            "Calderas of the Taupo Volcanic Zone",
+            "Faults in New Zealand",
+            "Geological maps of New Zealand",
+            "Maps of the Taupo Volcanic Zone",
+            "Okataina Volcanic Centre",
+            "Photos of New Zealand by the Terra (satellite) MODIS",
+            "Puhipuhi-Whangarei Volcanic Field",
+            "Reporoa Caldera",
+            "Rotorua Caldera",
+            "Volcanism of the Taupo Volcanic Zone",
+            "Volcanoes in New Zealand (annotated)",
+            "Volcanological maps of New Zealand",
+            "Ōkataina Caldera"
+          ],
+          "smal": true
+        }
+      ],
+      "soktext": "Eruptions at the Rotomā Caldera"
+    },
+    {
+      "id": "stora-barriarrevet-borjar-vaxa",
+      "titel": "Dagens Stora barriärrev börjar växa",
+      "plats": "Stora barriärrevet utanför Queensland, Australien",
+      "start": -7049,
+      "varldsdel": "Oceanien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Bulletin of the Geological Society of America (1923) (14595149158).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Bulletin_of_the_Geological_Society_of_America_(1923)_(14595149158).jpg",
+          "kalla": "commons-sok",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Geological Society of America",
+          "datum": "1923",
+          "datum_original": "1923",
+          "datum_fil": "2015-09-08 15:08:22",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14595149158/ Source book page: https://archive.org/stream/bulletinofgeolo341923geol/bulletinofgeolo341923geol#page/n285/mode/1up",
+          "beskrivning": "Identifier : bulletinofgeolo341923geol ( find matches ) Title : Bulletin of the Geological Society of America Year : 1890 ( 1890s ) Authors : Geological Society of America Subjects : Geology Publisher : (New York : The Society) Contributing Library : Smithsonian Institution Libraries Digitizing Sponsor : Biodiversity Heritage Library View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: aking have existed, elevated reef-caps ap-pear as terraces on the convex outer side of the arc and barrier reefsindicating subsidence on the opposite or concave side. In a later stage of arc formation alternating vertical movements ofgreat amplitude develop along the medial portion of the convex side ofthe arc, so that here also barrier reefs develop. These central zones offthe front of an arc in a late stage of its development are regions of specialunrest of the sea-floor and in this respect surpass anything whicli is else-where known. Here are the special loci of seaquakes which have beensuch a menace to the navigator, while at the same time the arcs are thevigias or sign-board warning of the danger. The erection of an evolving anticline does not appear to take place ata uniform rate throughout, but there first arise a series of domes inarcuate arrangement which only later unite to form a uniform crestline XVII—Bull. Geol. Soc. Am., Vol. 34, 1922 248 \\V. II. HOBBS THE ASIATIC ARCS Text Appearing After Image: i-< /■ authors views and conclusions 249 for the arc. In this respect the writers view differs materially from thatof Brouwer, who sees in the straits which separate the islands of an arcthe evidence of late tensional movements which he supposes to resultfrom a forward migration of the arc by a push from behind.-^ The evi-dence that the arcs of today rise first at special points appears to be con-firmed by those older arcs which skirt the eastern flanks of the RockyMountains.^ j^o sooner does an anticline rise to form an arc than an elongated androughly parallel trench—fore-trench—^begins to develop along its front,and the crucial test to determine whether the arcuate arrangement of agroup of islands may not be fortuitous, and hence without tectonic sig-nificance, is exactly the presence or absence of such a fore-trench. Hencethe great importance of carrying out an elaborate series of soundings inthe neighborhood of all growing mountain ranges of the oceanic areas.There is in Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2452,
+          "hojd": 3270,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Bulletin_of_the_Geological_Society_of_America_%281923%29_%2814595149158%29.jpg/960px-Bulletin_of_the_Geological_Society_of_America_%281923%29_%2814595149158%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Bulletin of the Geological Society of America (1923)"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        }
+      ],
+      "soktext": "Today’s Great Barrier Reef begins to grow"
+    },
+    {
       "id": "kuk-jordbruk",
       "titel": "Jordbruk i Nya Guineas högland",
       "plats": "Kuk i Wahgidalen nära Mount Hagen, Papua Nya Guinea",
@@ -843,6 +1035,89 @@
       ]
     },
     {
+      "id": "stenverktyg-under-havet-vid-murujuga",
+      "titel": "Stenverktyg som havet dränkte vid Murujuga",
+      "plats": "Murujuga (Dampierarkipelagen), Pilbara, nordvästra Australien",
+      "start": -6549,
+      "varldsdel": "Oceanien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Stone tools drowned by the sea at Murujuga Murujuga (Dampier Archipelago)"
+    },
+    {
+      "id": "artros-vid-roonka",
+      "titel": "Lite artros vid Roonka",
+      "plats": "Roonka Flat vid Murrayfloden nära Blanchetown, South Australia",
+      "start": -6050,
+      "varldsdel": "Oceanien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Little osteoarthritis at Roonka"
+    },
+    {
+      "id": "gravfaltet-vid-roonka",
+      "titel": "Gravfältet vid Roonka",
+      "plats": "Roonka Flat vid Murrayfloden nära Blanchetown, South Australia",
+      "start": -6049,
+      "varldsdel": "Oceanien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The burial ground at Roonka"
+    },
+    {
+      "id": "tuhuas-utbrott",
+      "titel": "Utbrottet på Tūhua",
+      "plats": "Tūhua (Mayor Island), Bay of Plenty, Nya Zeeland",
+      "start": -5649,
+      "varldsdel": "Oceanien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Shoreline at Crater Bay, Mayor Island PB154625.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Shoreline_at_Crater_Bay,_Mayor_Island_PB154625.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Peter Southwood",
+          "datum": "2012-11-15 22:36:53",
+          "datum_original": "2012-11-15 22:36:53",
+          "datum_fil": "2013-02-04 14:38:04",
+          "kredit": "Own work",
+          "beskrivning": "Cliffside at Crater Bay, Mayor Island,",
+          "bredd": 3648,
+          "hojd": 2736,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Shoreline_at_Crater_Bay%2C_Mayor_Island_PB154625.JPG/960px-Shoreline_at_Crater_Bay%2C_Mayor_Island_PB154625.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Columnar igneous rocks in New Zealand",
+            "Eruption products of Mayor Island",
+            "Mayor Island / Tūhua",
+            "Outcrops in New Zealand",
+            "Sailing in New Zealand",
+            "Shoreline of New Zealand",
+            "Taratimi Bay",
+            "Underwater diving in New Zealand"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The eruption on Tūhua Tūhua (Mayor Island)"
+    },
+    {
       "id": "aitapeskallen-och-tsunamin",
       "titel": "Aitapeskallen och en tsunami på Nya Guineas nordkust",
       "plats": "Paniri Creek inåt land från Sissanolagunen, Sandaunprovinsen, Papua Nya Guinea",
@@ -854,6 +1129,19 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "The Aitape Skull and a tsunami on New Guinea’s north coast"
+    },
+    {
+      "id": "wadjemup-blir-en-o",
+      "titel": "Wadjemup (Rottnest) blir en ö",
+      "plats": "Wadjemup (Rottnest Island) utanför Perth, Western Australia",
+      "start": -5049,
+      "varldsdel": "Oceanien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Wadjemup (Rottnest) becomes an island"
     },
     {
       "id": "budj-bim-alfallor",
@@ -883,6 +1171,32 @@
       "wikidata": null,
       "kandidater": [],
       "soktext": "The Mount Gambier volcano erupts Mount Gambier (Berrin)"
+    },
+    {
+      "id": "meteoriten-vid-boxhole",
+      "titel": "Meteoriten som slog ned vid Boxhole",
+      "plats": "Boxholekratern, cirka 180 km nordost om Alice Springs, Northern Territory, Australien",
+      "start": -3449,
+      "varldsdel": "Oceanien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "The meteorite that struck at Boxhole Boxhole crater"
+    },
+    {
+      "id": "obsidian-nar-waim",
+      "titel": "Obsidian från Nya Britannien når Waim",
+      "plats": "Waim i Jimidalen, Papua Nya Guineas högland; markören står ungefär 54 km norr om Kuk",
+      "start": -3099,
+      "varldsdel": "Oceanien",
+      "period": "forhistoria",
+      "hamtad": "2026-12-09",
+      "review": "source-checked",
+      "wikidata": null,
+      "kandidater": [],
+      "soktext": "Obsidian from New Britain reaches Waim"
     }
   ]
 }
