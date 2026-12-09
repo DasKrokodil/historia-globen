@@ -7090,7 +7090,7 @@ async function run(browser, vp) {
   });
 
   // #2702: kartbotten i platsens karta (kind "grund" med bounds i data/bildlager.json, del av #1420). Den riktiga filen har sedan #2703 raden "terrang"
-  // (Öland, Polen, Egypten), men inte för Skåne, så testet lägger till en rad i svaret på data/bildlager.json och en enfärgad testbild (genererad här, inte i repot).
+  // (Öland, Polen, Egypten, Cypern, Island, Kenya, Taiwan), men inte för Skåne, så testet lägger till en rad i svaret på data/bildlager.json och en enfärgad testbild (genererad här, inte i repot).
   // Raden är avslagen från början; påslagen i Lager ritas bilden i Skånes ruta under platsens linje, märkningen står i platsens ruta
   // med källa och licens, och när platsens karta stängs släpps bilden (data-ground-held 0) och märkningen försvinner (#1421, #1521).
   await check('kartbotten i platsens karta: en regional skiva ritas i Skåne med märkning och släpps när vyn stängs (#2702)', async () => {
