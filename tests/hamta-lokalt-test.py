@@ -273,7 +273,71 @@ def main():
             {'ref': 'File:C.jpg', 'status': 'ok', 'fil': 'saknas.jpg'}]}), encoding='utf-8')
         lok = bh.las_lokal_mapp(mapp)
         check(list(lok) == ['File:A.jpg'] and lok['File:A.jpg'].read_bytes() == JPEG, 'las_lokal_mapp tar bara filer som finns och är ok')
+    huvudstader()
     print('hamta-lokalt-test: ok')
+
+
+def huvudstader():
+    """--huvudstader (#3181) och tools/huvudstader_lokalt.py, utan nätverk: en liten kopia av riken och källor."""
+    hs = ladda('huvudstader_lokalt', 'huvudstader_lokalt.py')
+    check(hl.jsontyp(b'{"parse": {}}') == 'json' and hl.jsontyp(b'{"error": {"code": "missingtitle"}}') is None
+          and hl.jsontyp(HTML) is None and hl.jsontyp(b'[1]') is None, 'jsontyp: objekt utan fel från tjänsten')
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'data' / 'empires').mkdir(parents=True)
+        (rot / 'data' / 'empires' / 'index.json').write_text(json.dumps({'groups': [
+            {'id': 'pontus', 'name': {'sv': 'Pontus'}, 'from': -280, 'to': 62, 'facts': {'sources': ['wp-pontus', 'wd-pontus', 'wd-stad']}},
+            {'id': 'qataban', 'name': {'sv': 'Qataban'}, 'from': -349, 'to': 183, 'facts': {'sources': ['wd-qataban']}}]}), encoding='utf-8')
+        (rot / 'data' / 'sources.json').write_text(json.dumps({'sources': [
+            {'id': 'wp-pontus', 'url': 'https://en.wikipedia.org/wiki/Kingdom_of_Pontus'},
+            {'id': 'wd-pontus', 'url': 'https://www.wikidata.org/wiki/Q7380487'},
+            {'id': 'wd-stad', 'url': 'https://www.wikidata.org/wiki/Q170532'},
+            {'id': 'wd-qataban', 'url': 'https://www.wikidata.org/wiki/Q748595'}]}), encoding='utf-8')
+        idfil = rot / 'omgang.txt'
+        idfil.write_text('# kommentar\npontus\nqataban  # reserv\npontus\n', encoding='utf-8')
+        check(hl.las_rikesid([str(idfil)]) == ['pontus', 'qataban'] and hl.las_rikesid(['qataban,pontus']) == ['qataban', 'pontus'],
+              'las_rikesid: fil eller kommaseparerat, kommentarer och dubbletter bort')
+        riken = hl.rike_kallor(['pontus', 'qataban'], rot)
+        check(riken[0]['qid'] == 'Q7380487' and riken[0]['wikipedia'] == ['Kingdom of Pontus'], 'rike_kallor: första wd-källan och Wikipedia-titeln')
+        check(riken[1]['qid'] == 'Q748595' and riken[1]['wikipedia'] == [], 'rike_kallor: rike utan Wikipedia-källa')
+        try:
+            hl.rike_kallor(['finns-inte'], rot)
+            check(False, 'okänt rike ska ge fel')
+        except ValueError:
+            pass
+        poster = hl.huvudstad_poster(riken)
+        check(len(poster) == 2 and poster[0]['filnamn'] == hl.SPARQL_FIL and 'wd%3AQ7380487' in poster[0]['ref']
+              and all(p['typ'] == 'json' for p in poster), 'en SPARQL-fråga och en artikel')
+        sparql = {'results': {'bindings': [
+            {'rike': {'value': 'http://www.wikidata.org/entity/Q7380487'}, 'artikel': {'value': 'https://en.wikipedia.org/wiki/Kingdom_of_Pontus'},
+             'stad': {'value': 'http://www.wikidata.org/entity/Q170532'}, 'rang': {'value': 'http://wikiba.se/ontology#NormalRank'},
+             'start': {'value': '-0290-01-01T00:00:00Z'}, 'slut': {'value': '-0182-01-01T00:00:00Z'},
+             'koord': {'value': 'Point(35.8333 40.65)'}, 'sv': {'value': 'Amasya'}, 'en': {'value': 'Amasya'}},
+            {'rike': {'value': 'http://www.wikidata.org/entity/Q748595'}, 'artikel': {'value': 'https://en.wikipedia.org/wiki/Qataban'},
+             'stad': {'value': 'http://www.wikidata.org/entity/Q1533048'}, 'rang': {'value': 'http://wikiba.se/ontology#NormalRank'},
+             'koord': {'value': 'Point(45.816 15.002)'}, 'en': {'value': 'Timna'}}]}}
+        wikitext = '{{Infobox country\n| capital = [[Amasya|Amaseia]]<ref>x</ref>, [[Sinope]]\n| year_start = 281 BC\n| year_end = 62 AD\n}}\nText.'
+        svar = {poster[0]['ref']: (200, {}, json.dumps(sparql).encode()),
+                poster[1]['ref']: [(429, {'retry-after': '1'}, b''), (200, {}, json.dumps({'parse': {'title': 'Kingdom of Pontus', 'wikitext': {'*': wikitext}}}).encode())],
+                hl.wikipedia_url('Qataban'): (200, {}, b'{"error": {"code": "missingtitle"}}')}
+        h, t, sov = hamtare(svar)
+        mapp = rot / 'inkommande' / 'prov'
+        index = hl.kor(poster, mapp, h, paus=0, sleep=lambda _: None, logg=lambda *_: None)
+        check([f['status'] for f in index['filer']] == ['ok', 'ok'] and sov == [1], 'kor: JSON sparas, 429 väntas ut')
+        nya = hl.artiklar_fran_sparql(mapp, riken)
+        check([p['filnamn'] for p in nya] == ['wikipedia__Qataban'] and riken[1]['wikipedia'] == ['Qataban'], 'Wikidatas artikel läggs till')
+        index = hl.kor(poster + nya, mapp, h, paus=0, sleep=lambda _: None, logg=lambda *_: None)
+        check(index['filer'][-1]['status'] == 'ej hämtad' and 'JSON' in index['filer'][-1]['skal'], 'fel från Wikipedias API sparas inte')
+        hl.skriv_manifest(mapp, riken, idag='2026-12-10')
+        ut = hs.sammanstall(mapp)
+        p0 = ut[0]['wikidata']['huvudstader'][0]
+        check(p0['stad'] == 'Q170532' and p0['from'] == -289 and p0['to'] == -181 and p0['at'] == [[35.833, 40.65]] and p0['rang'] == 'normal',
+              f'sammanstall: år +1 före vår tideräkning, [lon, lat], rang ({p0})')
+        fr = ut[0]['wikipedia'][0]['faktaruta']
+        check(fr == {'capital': '[[Amasya|Amaseia]], [[Sinope]]', 'year_start': '281 BC', 'year_end': '62 AD'}, f'faktarutan utan ref ({fr})')
+        check(ut[1]['wikipedia'] == [{'titel': 'Qataban', 'saknas': True}] and 'inte hämtad' in hs.text(ut), 'ej hämtad artikel syns')
+    check(hs.wikidata_ar('+0427-01-01T00:00:00Z') == 427 and hs.wikidata_ar('-0001-01-01T00:00:00Z') == 0 and hs.wikidata_ar(None) is None,
+          'wikidata_ar')
 
 
 if __name__ == '__main__':

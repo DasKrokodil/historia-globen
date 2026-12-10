@@ -17,6 +17,12 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
   --urls FIL     en rad per fil, "adress<TAB>filnamn" (filnamn är valfritt): för andra källor än Commons
   --bildbacklogg alla bilder i data/utkast/bildbatch/ (både *-ej-hamtade.txt och godkända rader i *-lista.txt) vars händelse
                  ännu saknar images/events/<id>.webp: allt som väntar på en nedladdning, utan att du letar upp listorna
+  --huvudstader ID,ID eller FIL
+                 källorna för rikenas huvudstäder (#3181, del av #3074): rikenas id i data/empires/index.json, kommaseparerade
+                 eller en fil med ett id per rad (# är kommentar). Hämtar Wikidatas huvudstad (P36) med årtal och städernas
+                 koordinater och namn på fem språk (en fråga till Wikidatas SPARQL-tjänst) och Wikipedia-artikelns inledning
+                 med faktarutan för varje rike. Sparas oförändrat som JSON; agenten sammanställer med tools/huvudstader_lokalt.py
+                 och skriver datan själv. Verktyget väljer ingen huvudstad
   --bildkandidater  kandidaterna i data/utkast/bildkandidater/ för händelser som saknar bild: de två främsta per händelse
                  (licens "trolig" före "flagga", aldrig "avvisad"). Begränsa med --region Afrika|Amerika|Asien|Europa|Oceanien och
                  --per-handelse N. Filer som redan hämtats till en annan mapp under inkommande/ hoppas över. Underlag för
@@ -32,6 +38,7 @@ Exempel (från projektets rot):
     python3 tools/hamta_lokalt.py --namn bilder --bildbacklogg --push
     python3 tools/hamta_lokalt.py --namn kandidater-afrika --bildkandidater --region Afrika --push
     python3 tools/hamta_lokalt.py --namn vapen --original --lista vapen.txt --push
+    python3 tools/hamta_lokalt.py --namn huvudstader-3 --huvudstader data/utkast/huvudstader/omgang-3.txt --push
 
 Mappen blir inkommande/<namn>/ med filerna och index.json. Kör du samma kommando igen hoppar verktyget över det som redan
 är hämtat och fortsätter där det slutade (bra när Wikimedia säger åt oss att vänta). --push lägger mappen på en egen gren
@@ -111,6 +118,15 @@ def filtyp(data):
     if (huvud.startswith(b'<?xml') or huvud.startswith(b'<svg') or huvud.startswith(b'<!--')) and b'<svg' in data[:20000].lower():
         return 'svg'
     return None
+
+
+def jsontyp(data):
+    """'json' om svaret är ett JSON-objekt utan fel från tjänsten (Wikipedias API svarar 200 med {"error": …}), annars None."""
+    try:
+        d = json.loads(data.decode('utf-8'))
+    except (UnicodeDecodeError, ValueError):
+        return None
+    return 'json' if isinstance(d, dict) and 'error' not in d else None
 
 
 # ---------------------------------------------------------------- nätet
@@ -252,6 +268,125 @@ def bildkandidater(rot=None, region=None, per_handelse=2, hoppa_over=()):
     return poster
 
 
+# ---------------------------------------------------------------- huvudstäder (#3181)
+WIKIDATA_SPARQL = 'https://query.wikidata.org/sparql'
+WIKIPEDIA_API = 'https://en.wikipedia.org/w/api.php'
+SPRAK = ('sv', 'en', 'de', 'es', 'fr')
+SPARQL_FIL = 'wikidata-huvudstader'
+MANIFEST = 'huvudstader.json'
+
+
+def las_rikesid(varden):
+    """Rikenas id ur --huvudstader: kommaseparerade id eller filer med ett id per rad (# är kommentar). Ordningen behålls."""
+    ids = []
+    for v in varden:
+        rader = Path(v).read_text(encoding='utf-8').splitlines() if Path(v).is_file() else v.split(',')
+        for r in rader:
+            r = r.split('#', 1)[0].strip()
+            if r and r not in ids:
+                ids.append(r)
+    return ids
+
+
+def rike_kallor(ids, rot=None):
+    """[{id, namn, from, to, qid, wikipedia: [titlar]}] ur data/empires/index.json och data/sources.json.
+    qid är den första wd-källan i rikets faktaruta (facts.sources), titlarna de engelska Wikipedia-källorna. Kastar ValueError
+    för ett id som inte finns."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    grupper = {g['id']: g for g in json.loads((rot / 'data' / 'empires' / 'index.json').read_text(encoding='utf-8'))['groups']}
+    kallor = {k['id']: k for k in json.loads((rot / 'data' / 'sources.json').read_text(encoding='utf-8'))['sources']}
+    ut = []
+    for i in ids:
+        g = grupper.get(i)
+        if g is None:
+            raise ValueError(f'riket {i} finns inte i data/empires/index.json')
+        qid, titlar = None, []
+        for k in (g.get('facts') or {}).get('sources', []):
+            url = kallor.get(k, {}).get('url', '')
+            m = re.match(r'https://www\.wikidata\.org/wiki/(Q\d+)$', url)
+            if m and k.startswith('wd-') and qid is None:
+                qid = m.group(1)
+            m = re.match(r'https://en\.wikipedia\.org/wiki/([^#?]+)$', url)
+            if m:
+                t = urllib.parse.unquote(m.group(1)).replace('_', ' ')
+                if t not in titlar:
+                    titlar.append(t)
+        ut.append({'id': i, 'namn': (g.get('name') or {}).get('sv'), 'from': g.get('from'), 'to': g.get('to'), 'qid': qid,
+                   'wikipedia': titlar})
+    return ut
+
+
+def sparql_fraga(qids):
+    """En fråga: rikets huvudstäder (P36) med rang, start- och slutår, städernas koordinater och namn, rikets engelska artikel."""
+    varden = ' '.join(f'wd:{q}' for q in qids)
+    namn = ' '.join(f'OPTIONAL {{ ?stad rdfs:label ?{l} FILTER(LANG(?{l}) = "{l}") }}' for l in SPRAK)
+    return (f'SELECT ?rike ?stad ?rang ?start ?slut ?koord ?artikel {" ".join("?" + l for l in SPRAK)} WHERE {{ '
+            f'VALUES ?rike {{ {varden} }} '
+            f'OPTIONAL {{ ?artikel schema:about ?rike; schema:isPartOf <https://en.wikipedia.org/> }} '
+            f'OPTIONAL {{ ?rike p:P36 ?st. ?st ps:P36 ?stad; wikibase:rank ?rang. '
+            f'OPTIONAL {{ ?st pq:P580 ?start }} OPTIONAL {{ ?st pq:P582 ?slut }} '
+            f'OPTIONAL {{ ?stad wdt:P625 ?koord }} {namn} }} }}')
+
+
+def sparql_url(qids):
+    return WIKIDATA_SPARQL + '?format=json&query=' + urllib.parse.quote(sparql_fraga(qids))
+
+
+def wikipedia_url(titel):
+    """Artikelns inledning (avsnitt 0, där faktarutan står) som wikitext, med omdirigeringar."""
+    return (WIKIPEDIA_API + '?action=parse&format=json&prop=wikitext&redirects=1&section=0&page='
+            + urllib.parse.quote(titel.replace(' ', '_'), safe=''))
+
+
+def wikipedia_filnamn(titel):
+    return 'wikipedia__' + sakert_filnamn(titel.replace('.', '_'))
+
+
+def huvudstad_poster(riken):
+    """Poster för kor(): en SPARQL-fråga för alla riken och en Wikipedia-inledning per artikel i rikenas källor."""
+    qids = [r['qid'] for r in riken if r['qid']]
+    poster = [{'ref': sparql_url(qids), 'id': None, 'passa': False, 'filnamn': SPARQL_FIL, 'typ': 'json'}] if qids else []
+    sedda = set()
+    for r in riken:
+        for t in r['wikipedia']:
+            if t not in sedda:
+                sedda.add(t)
+                poster.append({'ref': wikipedia_url(t), 'id': r['id'], 'passa': False, 'filnamn': wikipedia_filnamn(t), 'typ': 'json'})
+    return poster
+
+
+def artiklar_fran_sparql(mapp, riken):
+    """Wikidatas engelska artikel för varje rike (ur det hämtade SPARQL-svaret), om den inte redan finns bland rikets källor.
+    Lägger titeln i rikets lista och returnerar nya poster."""
+    f = Path(mapp) / (SPARQL_FIL + '.json')
+    if not f.exists():
+        return []
+    rader = json.loads(f.read_text(encoding='utf-8')).get('results', {}).get('bindings', [])
+    per_qid = {}
+    for b in rader:
+        url = b.get('artikel', {}).get('value', '')
+        if url.startswith('https://en.wikipedia.org/wiki/'):
+            per_qid[b['rike']['value'].rsplit('/', 1)[-1]] = urllib.parse.unquote(url.rsplit('/wiki/', 1)[1]).replace('_', ' ')
+    alla = {t for r in riken for t in r['wikipedia']}
+    nya = []
+    for r in riken:
+        t = per_qid.get(r['qid'])
+        if t and t not in r['wikipedia']:
+            r['wikipedia'].append(t)
+            if t not in alla:
+                alla.add(t)
+                nya.append({'ref': wikipedia_url(t), 'id': r['id'], 'passa': False, 'filnamn': wikipedia_filnamn(t), 'typ': 'json'})
+    return nya
+
+
+def skriv_manifest(mapp, riken, idag=None):
+    """huvudstader.json: vilka riken omgången gäller, med Wikidata-id och artiklar, för tools/huvudstader_lokalt.py."""
+    d = {'schema': 'historia-globen/huvudstader-inkommande@1', 'datum': idag or date.today().isoformat(),
+         'sparql': SPARQL_FIL + '.json',
+         'riken': [dict(r, wikipediaFiler=[wikipedia_filnamn(t) + '.json' for t in r['wikipedia']]) for r in riken]}
+    (Path(mapp) / MANIFEST).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+
+
 def adresser(post, original, bredd):
     """[(etikett, url)] att prova i ordning, eller kastar EjHamtad om referensen inte går att tolka."""
     titel = commons_titel(post['ref'])
@@ -323,7 +458,7 @@ def kor(poster, mapp, hamtare, original=False, bredd=MINIATYR_BREDD, paus=PAUS, 
         if not forsta:
             sleep(paus)
         forsta = False
-        logg(f'[{i}/{len(poster)}] {ref}')
+        logg(f'[{i}/{len(poster)}] {p["filnamn"] if p.get("typ") == "json" else ref}')  # en SPARQL-adress är lång
         post = {'ref': ref, 'id': p['id'], 'status': None}
         try:
             titel, kandidater = adresser(p, original, bredd)
@@ -335,9 +470,10 @@ def kor(poster, mapp, hamtare, original=False, bredd=MINIATYR_BREDD, paus=PAUS, 
                     fel.append(f'{etikett}: {e}')
                     logg(f'    {etikett}: {e}')
                     continue
-                typ = filtyp(data)
+                typ = jsontyp(data) if p.get('typ') == 'json' else filtyp(data)
                 if typ is None:
-                    fel.append(f'{etikett}: svaret är ingen bild- eller SVG-fil (börjar med {data[:40]!r})')
+                    vad = 'inget giltigt JSON-svar' if p.get('typ') == 'json' else 'ingen bild- eller SVG-fil'
+                    fel.append(f'{etikett}: svaret är {vad} (börjar med {data[:40]!r})')
                     logg(f'    {etikett}: {fel[-1].split(": ", 1)[1]}')
                     continue
                 fil = malnamn(p, titel, typ)
@@ -461,6 +597,8 @@ def main(argv=None):
     ap.add_argument('--bildkandidater', action='store_true', help='kandidaterna i data/utkast/bildkandidater/ för händelser som saknar bild')
     ap.add_argument('--region', help='med --bildkandidater: bara en världsdel (Afrika, Amerika, Asien, Europa, Oceanien)')
     ap.add_argument('--per-handelse', type=int, default=2, help='med --bildkandidater: högst så många kandidater per händelse (standard 2)')
+    ap.add_argument('--huvudstader', action='append', default=[], metavar='ID,ID|FIL',
+                    help='källorna för rikenas huvudstäder: rikenas id (kommaseparerade) eller en fil med ett id per rad (#3181)')
     ap.add_argument('--original', action='store_true', help='originalfilen i stället för en 960 px bred bild (SVG, vapen, flaggor)')
     ap.add_argument('--bredd', type=int, default=MINIATYR_BREDD, help=f'bredd i bildpunkter på bilden som hämtas (standard {MINIATYR_BREDD})')
     ap.add_argument('--ut', default='inkommande', help='föräldermapp (standard inkommande)')
@@ -482,8 +620,18 @@ def main(argv=None):
         poster += bildbacklogg()
     if a.bildkandidater:
         poster += bildkandidater(region=a.region, per_handelse=a.per_handelse, hoppa_over=redan_hamtade(a.ut))
+    riken = []
+    if a.huvudstader:
+        try:
+            riken = rike_kallor(las_rikesid(a.huvudstader))
+        except ValueError as e:
+            ap.error(str(e))
+        for r in riken:
+            if not r['qid']:
+                print(f'Obs: {r["id"]} har ingen Wikidata-källa (wd-…) i faktarutan; bara Wikipedia hämtas för det riket.')
+        poster += huvudstad_poster(riken)
     if not poster:
-        ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --bildbacklogg eller --bildkandidater (eller så finns inget kvar att hämta)')
+        ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --huvudstader, --bildbacklogg eller --bildkandidater (eller så finns inget kvar att hämta)')
     sedda, unika = set(), []
     for p in poster:
         if p['ref'] not in sedda:
@@ -500,6 +648,14 @@ def main(argv=None):
     hamtare = Hamtare(max_vanta=a.max_vanta, max_mb=a.max_mb)
     try:
         index = kor(unika, mapp, hamtare, original=a.original, bredd=0 if a.original else a.bredd, paus=a.paus)
+        if riken:
+            # Andra varvet: Wikidatas engelska artikel för riken vars källor saknar den (kräver SPARQL-svaret från första varvet)
+            nya = [p for p in artiklar_fran_sparql(mapp, riken) if p['ref'] not in sedda]
+            if nya and not index.get('stoppad'):
+                print(f'Hämtar {len(nya)} artiklar till som Wikidata länkar till.')
+                unika += nya
+                index = kor(unika, mapp, hamtare, paus=a.paus)
+            skriv_manifest(mapp, riken)
     except KeyboardInterrupt:
         print('\nAvbrutet. Det som redan är hämtat finns kvar; kör samma kommando igen för att fortsätta.')
         return 130

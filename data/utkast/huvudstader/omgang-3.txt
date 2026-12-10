@@ -1,0 +1,29 @@
+# Huvudstäder omgång 3 (#3179, del av #3074): rikenas id i data/empires/index.json, äldst först.
+# Hämtas hemifrån med: python3 tools/hamta_lokalt.py --namn huvudstader-3 --huvudstader data/utkast/huvudstader/omgang-3.txt --push
+sjolandsdynastin
+femtonde-dynastin
+sextonde-dynastin
+sjuttonde-dynastin
+tjugoandra-dynastin
+tjugotredje-dynastin
+tjugosjatte-dynastin
+trettionde-dynastin
+staten-teng
+staten-wey
+matsya
+panchala
+surasena
+qataban
+kungariket-bithynien
+minyue
+nandariket
+lysimachos-rike
+atropatene
+kolchis
+# reserver
+anuradhapurska-kungariket
+pontus
+kungariket-pergamon
+antigoniderna
+illyriska-kungariket
+kungariket-kappadokien
