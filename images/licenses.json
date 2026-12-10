@@ -207,6 +207,21 @@
       "source": null
     },
     {
+      "eventId": "al-mustansiriya-grundas",
+      "eventTitle": "Madrasan al-Mustansiriya grundas i Bagdad",
+      "file": "images/events/al-mustansiriya-grundas.webp",
+      "kind": "historisk",
+      "credit": "Christian Peacemaker Teams / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-al-mustansiriya-grundas",
+        "title": "Mustansiriya University CPT – CPT photo (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mustansiriya_University_CPT.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "al-qarawiyyin-grundas",
       "eventTitle": "Al-Qarawiyyin grundas i Fès",
       "file": "images/events/al-qarawiyyin-grundas.webp",
@@ -861,6 +876,21 @@
       }
     },
     {
+      "eventId": "az-zaytuna-larosate",
+      "eventTitle": "Az-Zaytunamoskén i Tunis blir ett lärdomscentrum",
+      "file": "images/events/az-zaytuna-larosate.webp",
+      "kind": "historisk",
+      "credit": "Rais67 / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-az-zaytuna-larosate",
+        "title": "Tunis Faculté Zaitouna – Rais67 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tunis_Facult%C3%A9_Zaitouna.JPG",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "aztekiska-trippelalliansen",
       "eventTitle": "Trippelalliansen bildas i Mexikodalen",
       "file": "images/events/aztekiska-trippelalliansen.webp",
@@ -1395,6 +1425,36 @@
       }
     },
     {
+      "eventId": "biblioteket-i-alexandria",
+      "eventTitle": "Biblioteket i Alexandria byggs",
+      "file": "images/events/biblioteket-i-alexandria.webp",
+      "kind": "historisk",
+      "credit": "O. Von Corven / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-biblioteket-i-alexandria",
+        "title": "Ancientlibraryalex – O. Von Corven (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ancientlibraryalex.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "biblioteket-i-pergamon",
+      "eventTitle": "Biblioteket i Pergamon byggs",
+      "file": "images/events/biblioteket-i-pergamon.webp",
+      "kind": "historisk",
+      "credit": "Wladyslaw Sojka / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-biblioteket-i-pergamon",
+        "title": "Modell Pergamonmuseum Athenaheiligtum – Wladyslaw Sojka (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Modell_Pergamonmuseum_Athenaheiligtum.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "blabocken-utrotas",
       "eventTitle": "Blåbocken utrotas",
       "file": "images/events/blabocken-utrotas.webp",
@@ -1839,6 +1899,21 @@
       }
     },
     {
+      "eventId": "calcuttauniversitetet-grundas",
+      "eventTitle": "Calcuttauniversitetet grundas",
+      "file": "images/events/calcuttauniversitetet-grundas.webp",
+      "kind": "historisk",
+      "credit": "Biswarup Ganguly / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-calcuttauniversitetet-grundas",
+        "title": "University of Calcutta 7382 – Biswarup Ganguly (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:University_of_Calcutta_7382.JPG",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "callaos-fall-1826",
       "eventTitle": "Callao faller",
       "file": "images/events/callaos-fall-1826.webp",
@@ -1851,6 +1926,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Fortaleza_del_Real_Felipe_03.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "canterbury-college-1873",
+      "eventTitle": "Canterbury College grundas i Christchurch",
+      "file": "images/events/canterbury-college-1873.webp",
+      "kind": "historisk",
+      "credit": "Greg O’Beirne / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-canterbury-college-1873",
+        "title": "UC CentralLibrary01 gobeirne – Photograph by Greg O'Beirne (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:UC_CentralLibrary01_gobeirne.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -3675,6 +3765,21 @@
       }
     },
     {
+      "eventId": "gladzors-universitet",
+      "eventTitle": "Universitetet i Gladzor",
+      "file": "images/events/gladzors-universitet.webp",
+      "kind": "historisk",
+      "credit": "Okänd (armenisk handskrift, 1299) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-gladzors-universitet",
+        "title": "EsayiTeaching (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:EsayiTeaching.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "glagolitiska-alfabetet",
       "eventTitle": "Kyrillos, Methodios och det glagolitiska alfabetet",
       "file": "images/events/glagolitiska-alfabetet.webp",
@@ -4713,6 +4818,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Indonesia_declaration_of_independence_17_August_1945.jpg",
         "license": "Public domain",
         "checked": "2026-11-01"
+      }
+    },
+    {
+      "eventId": "institut-degypte-grundas",
+      "eventTitle": "Institut d’Égypte grundas i Kairo",
+      "file": "images/events/institut-degypte-grundas.webp",
+      "kind": "historisk",
+      "credit": "Roland Unger / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-institut-degypte-grundas",
+        "title": "CairoInstitutDEgypte – Roland Unger (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:CairoInstitutDEgypte.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -11013,6 +11133,21 @@
       }
     },
     {
+      "eventId": "sankore-moskens-larosate",
+      "eventTitle": "Sankorémoskén grundas i Timbuktu",
+      "file": "images/events/sankore-moskens-larosate.webp",
+      "kind": "historisk",
+      "credit": "Baz Lecocq / Wikimedia Commons",
+      "license": "CC BY 2.5 NL",
+      "source": {
+        "id": "commons-bild-sankore-moskens-larosate",
+        "title": "Sankore Moske Timboektoe – Baz Lecocq at nl.wikipedia (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sankore_Moske_Timboektoe.JPG",
+        "license": "CC BY 2.5 NL",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "sarazm-och-handeln",
       "eventTitle": "Sarazm och förbindelserna i Centralasien",
       "file": "images/events/sarazm-och-handeln.webp",
@@ -12942,6 +13077,21 @@
       }
     },
     {
+      "eventId": "south-african-college-1829",
+      "eventTitle": "South African College grundas i Kapstaden",
+      "file": "images/events/south-african-college-1829.webp",
+      "kind": "historisk",
+      "credit": "Adrian Frith / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-south-african-college-1829",
+        "title": "UCT Upper Campus landscape view – Adrian Frith (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:UCT_Upper_Campus_landscape_view.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "sovjetunionens-upplosning",
       "eventTitle": "Sovjetunionen upplöses",
       "file": "images/events/sovjetunionens-upplosning.webp",
@@ -13818,6 +13968,21 @@
       }
     },
     {
+      "eventId": "tianyi-ge-byggs",
+      "eventTitle": "Biblioteket Tianyi Ge byggs i Ningbo",
+      "file": "images/events/tianyi-ge-byggs.webp",
+      "kind": "historisk",
+      "credit": "Zhangzhugang / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-tianyi-ge-byggs",
+        "title": "Ningbo Tianyige 2013.07.28 09-23-22 – Zhangzhugang (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ningbo_Tianyige_2013.07.28_09-23-22.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "tikal-vaxer-fram",
       "eventTitle": "Tikal växer fram som mayastad",
       "file": "images/events/tikal-vaxer-fram.webp",
@@ -14295,6 +14460,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Alexandria_University,_The_Main_Building.JPG",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "universitetet-i-padua-grundas",
+      "eventTitle": "Universitetet i Padua grundas",
+      "file": "images/events/universitetet-i-padua-grundas.webp",
+      "kind": "historisk",
+      "credit": "Didier Descouens / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-universitetet-i-padua-grundas",
+        "title": "Palazzo Bo (Padua) – Didier Descouens (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Palazzo_Bo_(Padua).jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-10"
       }
     },
     {
