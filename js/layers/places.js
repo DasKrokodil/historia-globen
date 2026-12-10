@@ -27,6 +27,7 @@ export function entry() {
       layer.place = s.focus?.type === 'place' ? s.focus.place : null;
       layer.hints = !s.focus && !!s.labels?.placeHints;
       layer.px = s.labels?.placePx ?? 1; // bildpunkter per skärmpixel
+      layer.year = s.year; // huvudstaden som gällde året (#3182, steg 2)
       return layer.place;
     },
     // Ritas också i regionvyns skarpa karta (#1641): måtten är skärmpixlar, så linjen blir rätt vid regionzoom
@@ -193,6 +194,8 @@ export class PlacesLayer {
     const unit = this.unit(W, view);
     for (const c of place.capitals) {
       if (!isVisibleReview(c.review) || !Array.isArray(c.at)) continue;
+      // Steg 2 (#3182): en huvudstad med årtal (from, to) ritas bara de åren; dagens utan from står alltid, som konturen
+      if (this.year != null && ((c.from != null && this.year < c.from) || (c.to != null && this.year > c.to))) continue;
       const [lon, lat] = c.at, x = (lon + 180) / 360 * W, y = (90 - lat) / 180 * H, r = 4.2 * unit;
       ctx.save();
       ctx.translate(x, y);

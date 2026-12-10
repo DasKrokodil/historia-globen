@@ -428,8 +428,14 @@ function capitalNowHtml(list) {
  * Sydafrikas tre huvudstäder) står öppet under. Huvudstaden är dagens, som konturen, och står därför oberoende av året.
  */
 function placeCapitalHtml(list) {
-  const notes = list.map(c => c.note).filter(n => n && t(n));
-  return `<dl class="religion-facts capital-now place-capital"><dt>${esc(ui(list.length > 1 ? 'place.capitals' : 'place.capital'))}</dt><dd>${list.map(c => `<span${langAttr(c.name)}>${esc(t(c.name))}</span>`).join(', ')}</dd></dl>
+  // Steg 2 av #3182: en post med to är en tidigare huvudstad och får en egen rad "Huvudstad 1914–1991" (samma text som rikenas, #3076),
+  // efter dagens, i tidsordning. Dagens huvudstad (utan to) står först, oberoende av året.
+  const today = list.filter(c => c.to == null), former = list.filter(c => c.to != null).sort((a, b) => (a.from ?? a.to) - (b.from ?? b.to));
+  const notes = [...today, ...former].map(c => c.note).filter(n => n && t(n));
+  const name = c => `<span${langAttr(c.name)}>${esc(t(c.name))}</span>`;
+  const todayRow = today.length ? `<dt>${esc(ui(today.length > 1 ? 'place.capitals' : 'place.capital'))}</dt><dd>${today.map(name).join(', ')}</dd>` : '';
+  const formerRows = former.map(c => `<dt>${esc(ui('facts.capitalNow', { span: formatEventTime({ start: c.from ?? c.to, end: c.to, edtf: '' }) }))}</dt><dd>${name(c)}</dd>`).join('');
+  return `<dl class="religion-facts capital-now place-capital">${todayRow}${formerRows}</dl>
     ${notes.map(n => `<p class="lineage-note"${langAttr(n)}>${esc(t(n))}</p>`).join('')}`;
 }
 
