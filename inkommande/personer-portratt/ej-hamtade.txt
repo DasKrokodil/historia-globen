@@ -1,0 +1,2 @@
+# Ej hämtade av tools/hamta_lokalt.py 2026-12-10; kör igen med --lista
+File:Retrato de un erudito (¿Arquímedes?), por Domenico Fetti.jpg	person-arkimedes
