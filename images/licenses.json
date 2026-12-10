@@ -2631,6 +2631,21 @@
       }
     },
     {
+      "eventId": "egyptiska-museet-i-kairo-oppnar-1902",
+      "eventTitle": "Egyptiska museet i Kairo öppnar",
+      "file": "images/events/egyptiska-museet-i-kairo-oppnar-1902.webp",
+      "kind": "historisk",
+      "credit": "Holger Uwe Schmitt / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-egyptiska-museet-i-kairo-oppnar-1902",
+        "title": "1897 bis 1902 wurde das Ägyptische Museum in Kairo gebaut. 04 – Holger Uwe Schmitt (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:1897_bis_1902_wurde_das_%C3%84gyptische_Museum_in_Kairo_gebaut._04.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "eiffeltornet",
       "eventTitle": "Eiffeltornet står klart",
       "file": "images/events/eiffeltornet.webp",
@@ -5586,6 +5601,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Manifest_der_kommunistischen_Partei_%28Marx%29_001.jpg",
         "license": "Public domain",
         "checked": "2026-11-13"
+      }
+    },
+    {
+      "eventId": "kompaniets-tradgard-1652",
+      "eventTitle": "Kompaniets trädgård anläggs i Kapstaden",
+      "file": "images/events/kompaniets-tradgard-1652.webp",
+      "kind": "historisk",
+      "credit": "Jorge Láscar / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-kompaniets-tradgard-1652",
+        "title": "The company's garden (4609772237) – Jorge Láscar (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_company%27s_garden_(4609772237).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -10473,6 +10503,21 @@
       }
     },
     {
+      "eventId": "rivoniarattegangen",
+      "eventTitle": "Rivoniarättegången mot Mandela",
+      "file": "images/events/rivoniarattegangen.webp",
+      "kind": "historisk",
+      "credit": "Cvanrooyen / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-rivoniarattegangen",
+        "title": "Palace of Justice, Church Square, pretoria – Cvanrooyen (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Palace_of_Justice,_Church_Square,_pretoria.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "rodriguessolitaren-dor-ut",
       "eventTitle": "Rodriguessolitären dör ut",
       "file": "images/events/rodriguessolitaren-dor-ut.webp",
@@ -14607,6 +14652,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Emiliano_Zapata4.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "zemene-mesafint",
+      "eventTitle": "Furstarnas tid, Zemene Mesafint",
+      "file": "images/events/zemene-mesafint.webp",
+      "kind": "historisk",
+      "credit": "Artus Bertrand, ur Voyage en Abyssinie / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-zemene-mesafint",
+        "title": "Ethiopian warriors during the Zemene Mesafint – Artus Bertrand (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ethiopian_warriors_during_the_Zemene_Mesafint.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
       }
     },
     {
