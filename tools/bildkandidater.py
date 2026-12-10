@@ -370,6 +370,20 @@ def commons_info(klient, titlar, kalla_per_titel):
     return kand, fel
 
 
+def p373_kategori(svar):
+    """{Q-id: Commons-kategori (P373)} ur ett wbgetentities-svar; första påståendet som inte är borttaget."""
+    ut = {}
+    for qid, ent in (svar.get('entities') or {}).items():
+        if not isinstance(ent, dict) or 'missing' in ent:
+            continue
+        for c in (ent.get('claims') or {}).get('P373') or []:
+            v = (c.get('mainsnak') or {}).get('datavalue', {}).get('value')
+            if v and c.get('rank', 'normal') != 'deprecated':
+                ut[qid] = v
+                break
+    return ut
+
+
 def sok_text(e):
     """Söksträng: engelsk (annars svensk) titel och platsens första led, men bara om platsen är ett
     kort namn (en lång platsbeskrivning ger noll träffar på Commons)."""
@@ -382,13 +396,49 @@ def sok_text(e):
     return re.sub(r'\s+', ' ', f'{t} {p}'.replace('"', ' ')).strip()
 
 
-def commons_sok(klient, e):
+def commons_sok(klient, e, text=None, kalla='commons-sok'):
+    """Sökning på Commons (namnrymd File, bara bilder). text är söksträngen (standard sok_text), kalla märker kandidaterna."""
     svar = klient.hamta(COMMONS_API, {
-        'action': 'query', 'generator': 'search', 'gsrsearch': sok_text(e) + ' filetype:bitmap',
+        'action': 'query', 'generator': 'search', 'gsrsearch': (text or sok_text(e)) + ' filetype:bitmap',
         'gsrnamespace': 6, 'gsrlimit': MAX_SOK, 'prop': 'imageinfo|categories',
         'iiprop': 'url|extmetadata|size|mime', 'iiurlwidth': THUMB, 'clshow': '!hidden', 'cllimit': 'max'})
-    ut = [(s.get('index', 99), kandidat_ur_sida(s, 'commons-sok')) for s in sidor(svar)]
+    ut = [(s.get('index', 99), kandidat_ur_sida(s, kalla)) for s in sidor(svar)]
     return [k for _, k in sorted(ut, key=lambda x: x[0]) if k][:MAX_SOK]
+
+
+def commons_kategori(klient, kategori):
+    """Bilderna i Wikidata-postens Commons-kategori (P373), högst MAX_SOK, utan underkategorier."""
+    svar = klient.hamta(COMMONS_API, {
+        'action': 'query', 'generator': 'categorymembers', 'gcmtitle': 'Category:' + kategori, 'gcmtype': 'file',
+        'gcmlimit': MAX_SOK, 'prop': 'imageinfo|categories',
+        'iiprop': 'url|extmetadata|size|mime', 'iiurlwidth': THUMB, 'clshow': '!hidden', 'cllimit': 'max'})
+    return [k for k in (kandidat_ur_sida(s, 'commons-kategori') for s in sidor(svar)) if k][:MAX_SOK]
+
+
+def kort_text(e):
+    """Kortare söksträng när den vanliga gav noll träffar: bara titeln utan platsen, och utan parentes."""
+    t = (e.get('title') or {})
+    return re.sub(r'\s+', ' ', re.sub(r'\([^)]*\)', ' ', t.get('en') or t.get('sv') or '').replace('"', ' ')).strip()
+
+
+def fler_satt(klient, e, kategori=None):
+    """Andra försöket för en händelse utan kandidater (#3081): (1) filer på Commons som enligt sina strukturerade data avbildar
+    händelsen (P180 = händelsens Wikidata-id), (2) Wikidata-postens Commons-kategori (P373), (3) en sökning på bara titeln. Det
+    första sättet som ger något används; [(kandidater, beskrivning)] eller []."""
+    if e.get('wikidata'):
+        k = commons_sok(klient, e, f'haswbstatement:P180={e["wikidata"]}', 'commons-avbildar')
+        if k:
+            return k, f'Commons-filer som avbildar {e["wikidata"]} (P180)'
+    if kategori:
+        k = commons_kategori(klient, kategori)
+        if k:
+            return k, f'Commons-kategorin {kategori} (Wikidata P373)'
+    kort = kort_text(e)
+    if kort and kort != sok_text(e):
+        k = commons_sok(klient, e, kort, 'commons-sok-titel')
+        if k:
+            return k, f'sökning på bara titeln: {kort}'
+    return [], ''
 
 
 # ---------------------------------------------------------------- körning
@@ -411,13 +461,14 @@ def kor(handelser, klient, idag=None, log=None):
     def ej(eid, kod):
         poster[eid]['ej_hamtad'] = {'felkod': kod, 'datum': idag}
 
-    p18 = {}
+    p18, p373 = {}, {}
     for grupp in i_batchar(med_id):
         try:
             svar = klient.hamta(WIKIDATA_API, {
                 'action': 'wbgetentities', 'ids': '|'.join(e['wikidata'] for e in grupp),
                 'props': 'claims', 'languages': 'en'})
             p18.update(p18_filer(svar))
+            p373.update(p373_kategori(svar))
         except Hamtningsfel as ex:
             log(f'Wikidata-batch misslyckades ({ex}); {len(grupp)} händelser märks ej_hamtad')
             for e in grupp:
@@ -449,6 +500,19 @@ def kor(handelser, klient, idag=None, log=None):
         except Hamtningsfel as ex:
             log(f'  sökning för {e["id"]} gav inget svar ({ex}); ej_hamtad, går vidare')
             ej(e['id'], ex.kod)
+    # Andra försöket (fler_satt) för de händelser som fortfarande saknar kandidater
+    for e in handelser:
+        post = poster[e['id']]
+        if post['kandidater'] or 'ej_hamtad' in post:
+            continue
+        try:
+            k, hur = fler_satt(klient, e, p373.get(e.get('wikidata')))
+        except Hamtningsfel as ex:
+            log(f'  andra försöket för {e["id"]} gav inget svar ({ex}); går vidare')
+            continue
+        if k:
+            post['kandidater'].extend(k)
+            post.setdefault('anmarkningar', []).append(f'Kandidaterna kommer ur ett andra försök: {hur}')
     return poster
 
 
