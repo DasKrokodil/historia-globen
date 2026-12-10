@@ -1,0 +1,281 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Confucius, fresco from a Western Han tomb of Dongping County, Shandong province, China.jpg",
+   "id": "person-konfucius",
+   "status": "ok",
+   "fil": "person-konfucius__Confucius,_fresco_from_a_Western_Han_tomb_of_Dongping_County,_Shandong_province,_China.jpg",
+   "bytes": 46305,
+   "sha256": "11993d552e6f43335ce55be40354f9bf3b57df0292fbb5da368c760d38e20860",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Confucius%2C_fresco_from_a_Western_Han_tomb_of_Dongping_County%2C_Shandong_province%2C_China.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Aristotle Altemps Inv8575.jpg",
+   "id": "person-aristoteles",
+   "status": "ok",
+   "fil": "person-aristoteles__Aristotle_Altemps_Inv8575.jpg",
+   "bytes": 245154,
+   "sha256": "bc3504d872fdbdcbc7a9aca21c0ce1e451f1049f5a1424b21c1559f1f36e01d3",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Aristotle_Altemps_Inv8575.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Kleopatra-VII.-Altes-Museum-Berlin1.jpg",
+   "id": "person-kleopatra-vii",
+   "status": "ok",
+   "fil": "person-kleopatra-vii__Kleopatra-VII.-Altes-Museum-Berlin1.jpg",
+   "bytes": 198967,
+   "sha256": "21e5324d8b3bde7f18ea4c26419cc82140e8cabfb17feeff3e53aeb147bc2f80",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kleopatra-VII.-Altes-Museum-Berlin1.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Murasaki-Shikibu-composing-Genji-Monogatari.png",
+   "id": "person-murasaki-shikibu",
+   "status": "ok",
+   "fil": "person-murasaki-shikibu__Murasaki-Shikibu-composing-Genji-Monogatari.png",
+   "bytes": 1043268,
+   "sha256": "2e96697c4358f193e1d92af469ad39bbd72a7c42d66f3365e155d8ae4909e7dd",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Murasaki-Shikibu-composing-Genji-Monogatari.png?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:YuanEmperorAlbumGenghisPortrait.jpg",
+   "id": "person-djingis-khan",
+   "status": "ok",
+   "fil": "person-djingis-khan__YuanEmperorAlbumGenghisPortrait.jpg",
+   "bytes": 331709,
+   "sha256": "8e1d6a82a3bf931673b52a35ae27abe0f45c701e0db02535b2d477f25480ffab",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/YuanEmperorAlbumGenghisPortrait.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Bust of Ibn Battuta at Ibn Battuta museum.jpg",
+   "id": "person-ibn-battuta",
+   "status": "ok",
+   "fil": "person-ibn-battuta__Bust_of_Ibn_Battuta_at_Ibn_Battuta_museum.jpg",
+   "bytes": 179741,
+   "sha256": "ab40aee906c4c6a0ceb8fe9a0c7956b7a1dafbdc610c8f55ec87400f1d5969bf",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bust_of_Ibn_Battuta_at_Ibn_Battuta_museum.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Ridolfo del Ghirlandaio - Ritratto di Cristoforo Colombo (1520).jpg",
+   "id": "person-christofer-columbus",
+   "status": "ok",
+   "fil": "person-christofer-columbus__Ridolfo_del_Ghirlandaio_-_Ritratto_di_Cristoforo_Colombo_(1520).jpg",
+   "bytes": 359855,
+   "sha256": "3b1e5acde290a1fc1ab636f7b4eec3c057582274ee1ec20bbc9c6340a3f1cd61",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ridolfo_del_Ghirlandaio_-_Ritratto_di_Cristoforo_Colombo_%281520%29.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Francesco Melzi - Portrait of Leonardo.png",
+   "id": "person-leonardo-da-vinci",
+   "status": "ok",
+   "fil": "person-leonardo-da-vinci__Francesco_Melzi_-_Portrait_of_Leonardo.png",
+   "bytes": 2410787,
+   "sha256": "e1c035770a578d1906d274617622371776371ba471eba13726c439a3aac03a77",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Francesco_Melzi_-_Portrait_of_Leonardo.png?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Retrato de Hernando de Magallanes.jpg",
+   "id": "person-ferdinand-magellan",
+   "status": "ok",
+   "fil": "person-ferdinand-magellan__Retrato_de_Hernando_de_Magallanes.jpg",
+   "bytes": 275677,
+   "sha256": "7bbb6048606256bb23ca91ab4a78d6d205d0502478cf7e96d64a1f5ab02a5c44",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Retrato_de_Hernando_de_Magallanes.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Shakespeare.jpg",
+   "id": "person-william-shakespeare",
+   "status": "ok",
+   "fil": "person-william-shakespeare__Shakespeare.jpg",
+   "bytes": 331148,
+   "sha256": "3cf37d4acf1892c0cd6d2f45a6747ce7f1f2dc97ae57fb3440cb19df36be09ad",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shakespeare.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:GodfreyKneller-IsaacNewton-1689.jpg",
+   "id": "person-isaac-newton",
+   "status": "ok",
+   "fil": "person-isaac-newton__GodfreyKneller-IsaacNewton-1689.jpg",
+   "bytes": 379120,
+   "sha256": "d58d3f285e4aaf4ad67e069194a33558b1f83a26f517f83e11bdeb69e0f7eaac",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/GodfreyKneller-IsaacNewton-1689.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Wolfgang-amadeus-mozart 1.jpg",
+   "id": "person-wolfgang-amadeus-mozart",
+   "status": "ok",
+   "fil": "person-wolfgang-amadeus-mozart__Wolfgang-amadeus-mozart_1.jpg",
+   "bytes": 189723,
+   "sha256": "c153d7ffa118c05ae705e50796528b3335879fb307325aee4765b5850be40674",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wolfgang-amadeus-mozart_1.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Jacques-Louis David - The Emperor Napoleon in His Study at the Tuileries - Google Art Project.jpg",
+   "id": "person-napoleon-i",
+   "status": "ok",
+   "fil": "person-napoleon-i__Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+   "bytes": 310200,
+   "sha256": "07fa9a8dcc7f84841cd3bea9a1d71e7fe0ec03158549ae0b5aaa33b3229a120f",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Charles Darwin portrait.jpg",
+   "id": "person-charles-darwin",
+   "status": "ok",
+   "fil": "person-charles-darwin__Charles_Darwin_portrait.jpg",
+   "bytes": 80155,
+   "sha256": "63f513109badb5cfcf6a713cdbc0e03df8e05d31da87912cd5273bd81039b71a",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Charles_Darwin_portrait.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Abraham Lincoln O-77 matte collodion print.jpg",
+   "id": "person-abraham-lincoln",
+   "status": "ok",
+   "fil": "person-abraham-lincoln__Abraham_Lincoln_O-77_matte_collodion_print.jpg",
+   "bytes": 283122,
+   "sha256": "6f0d47f184f2a4ffb2e654d83c74205b320038c26f27b31cb28e18613421ea59",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Abraham_Lincoln_O-77_matte_collodion_print.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Marie Curie (1900) (cropped).jpg",
+   "id": "person-marie-curie",
+   "status": "ok",
+   "fil": "person-marie-curie__Marie_Curie_(1900)_(cropped).jpg",
+   "bytes": 98408,
+   "sha256": "ba462d57abe6da78c7b37b45e79c69494f3ccb25e2ea87b1e71730ad9a17cc23",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Marie_Curie_%281900%29_%28cropped%29.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Mahatma-Gandhi, studio, 1931.jpg",
+   "id": "person-mahatma-gandhi",
+   "status": "ok",
+   "fil": "person-mahatma-gandhi__Mahatma-Gandhi,_studio,_1931.jpg",
+   "bytes": 300129,
+   "sha256": "20d7f6eac7cd8877eb916dce4cb3e6513bd7c181388f87f1cca114a43a08aaa8",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mahatma-Gandhi%2C_studio%2C_1931.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Frida Kahlo, by Guillermo Kahlo (cropped).jpg",
+   "id": "person-frida-kahlo",
+   "status": "ok",
+   "fil": "person-frida-kahlo__Frida_Kahlo,_by_Guillermo_Kahlo_(cropped).jpg",
+   "bytes": 251580,
+   "sha256": "b6259d37bc5fa594895c309cfe94b2ba5358ee9f950075eb825b45cd2192a75e",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Frida_Kahlo%2C_by_Guillermo_Kahlo_%28cropped%29.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Nelson Mandela 1994.jpg",
+   "id": "person-nelson-mandela",
+   "status": "ok",
+   "fil": "person-nelson-mandela__Nelson_Mandela_1994.jpg",
+   "bytes": 213512,
+   "sha256": "aa8d0590364eafc615fa26d6bccb894abefd4c5b587911af57900ad8100e0ec3",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nelson_Mandela_1994.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Elvis Presley Publicity Photo for The Trouble with Girls 1968.jpg",
+   "id": "person-elvis-presley",
+   "status": "ok",
+   "fil": "person-elvis-presley__Elvis_Presley_Publicity_Photo_for_The_Trouble_with_Girls_1968.jpg",
+   "bytes": 160133,
+   "sha256": "0bf0332203807603412cd0ed8d69c18ccdc4a08dcd31f2aa456c7a37b7e4fff9",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Elvis_Presley_Publicity_Photo_for_The_Trouble_with_Girls_1968.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Confucio saludo.JPG",
+   "id": "person-konfucius",
+   "status": "ok",
+   "fil": "person-konfucius__Confucio_saludo.jpg",
+   "bytes": 85721,
+   "sha256": "8100df06561611b6a92921936f3dfec5df9ddbb05158ac0863078bfc7f84ea55",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Confucio_saludo.JPG?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Ferdinand Magellan.jpg",
+   "id": "person-ferdinand-magellan",
+   "status": "ok",
+   "fil": "person-ferdinand-magellan__Ferdinand_Magellan.jpg",
+   "bytes": 307482,
+   "sha256": "a7a3dfcab25947a310007b4cf018546f744ca6cd7c4a6165532a9065d330ad46",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ferdinand_Magellan.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Sir Isaac Newton by Sir Godfrey Kneller, Bt.jpg",
+   "id": "person-isaac-newton",
+   "status": "ok",
+   "fil": "person-isaac-newton__Sir_Isaac_Newton_by_Sir_Godfrey_Kneller,_Bt.jpg",
+   "bytes": 187479,
+   "sha256": "c6f09d997f4867df128be8089ac46f3c8898d3d2c9c51d76a88e81ec9edde727",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sir_Isaac_Newton_by_Sir_Godfrey_Kneller%2C_Bt.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Charles Darwin 1880.jpg",
+   "id": "person-charles-darwin",
+   "status": "ok",
+   "fil": "person-charles-darwin__Charles_Darwin_1880.jpg",
+   "bytes": 330876,
+   "sha256": "ed96c75b48736618ee2f892ef41efd6941959304f64cfe8ad4e4ff2aa6514e27",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Charles_Darwin_1880.jpg?width=960",
+   "datum": "2026-12-10"
+  },
+  {
+   "ref": "File:Elvis Presley 1973 RCA Records and Tapes publicity 2 - cropped.png",
+   "id": "person-elvis-presley",
+   "status": "ok",
+   "fil": "person-elvis-presley__Elvis_Presley_1973_RCA_Records_and_Tapes_publicity_2_-_cropped.png",
+   "bytes": 401470,
+   "sha256": "c7a71be38db7d223559e6781e9b378dbb116a6623dd0c70bf5a909a83067b9a2",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Elvis_Presley_1973_RCA_Records_and_Tapes_publicity_2_-_cropped.png?width=960",
+   "datum": "2026-12-10"
+  }
+ ],
+ "stoppad": null
+}
