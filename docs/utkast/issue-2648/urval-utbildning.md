@@ -1,6 +1,6 @@
 # Utbildning och vetande: förslag på urval och källplan (#2648, del av #482)
 
-**Status:** FÖRSLAG till DasKrokodil. Inget är skrivet i `data/`, och filen läses inte av appen. Gjord av Claude Code 2026-12-10.
+**Status:** GODKÄNT 2026-12-10 enligt rekommendationerna i frågeavsnittet (beslut: [2026-12-10-teman-urval-godkanda](../../beslut/2026-12-10-teman-urval-godkanda.md)). Ursprungligen FÖRSLAG till DasKrokodil. Inget är skrivet i `data/`, och filen läses inte av appen. Gjord av Claude Code 2026-12-10.
 
 ## Kort sammanfattning
 
