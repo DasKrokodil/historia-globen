@@ -267,6 +267,7 @@
         "commons-bild-person-platon",
         "commons-bild-sexdagarskriget-i-kisangani",
         "commons-bild-sydney-harbour-bridge-invigs",
+        "commons-bild-sydneyobservatoriet-1858",
         "commons-bild-trakiska-graven-i-kazanlak",
         "holguin-ploca-micov-grad"
       ]
@@ -310,6 +311,12 @@
       ]
     },
     {
+      "license": "CC BY 3.0 US",
+      "sourceIds": [
+        "commons-bild-leprakolonin-pa-molokai-1866"
+      ]
+    },
+    {
       "license": "CC BY 3.0 eller GFDL",
       "sourceIds": [
         "commons-vapen-norge"
@@ -334,6 +341,7 @@
         "cintas-pena-2023-valencina",
         "cliopatria",
         "cochrane-2024-falefa",
+        "commons-bild-anaweka-kanoten",
         "commons-bild-borobudur-byggs",
         "commons-bild-den-grona-sahara",
         "commons-bild-dhar-tichitt",
@@ -898,9 +906,11 @@
         "commons-bild-thulefolket-nar-gronland",
         "commons-bild-tikals-nederlag-562",
         "commons-bild-torressundsoarna-befolkas",
+        "commons-bild-tuhuas-utbrott",
         "commons-bild-tula-toltekernas-huvudstad",
         "commons-bild-universitetet-i-alexandria-1942",
         "commons-bild-uret-i-salisbury",
+        "commons-bild-varldsungdomsdagen-i-sydney-2008",
         "commons-bild-vasa-sjunker",
         "commons-bild-vulkanutbrottet-pa-thera",
         "commons-bild-xianrendong-keramik",
@@ -6811,6 +6821,7 @@
         "bourne-northmen-columbus-1906",
         "britannica-1911-cattaro",
         "clapperton-1828-narrative-band-2",
+        "commons-bild-aboriginskt-cricketlag-i-england-1868",
         "commons-bild-afghansk-marathiska-kriget",
         "commons-bild-agricolas-abc-bok",
         "commons-bild-akkos-fall-1291",
@@ -7271,6 +7282,7 @@
         "commons-bild-tasman-nar-tasmanien",
         "commons-bild-tasman-och-maori-i-mohua",
         "commons-bild-tata-institutet-grundas-1945",
+        "commons-bild-tebbutts-komet-1861",
         "commons-bild-telegraflinjen-genom-australien",
         "commons-bild-templo-mayor-forsta-templet",
         "commons-bild-tenochtitlans-fall",
@@ -7281,6 +7293,7 @@
         "commons-bild-timbuktu-blir-fast-bosattning",
         "commons-bild-titanic-sjunker",
         "commons-bild-tiwanaku",
+        "commons-bild-tiwioarna-bildas",
         "commons-bild-tlaxcala-forbund-1519",
         "commons-bild-tobautbrottet",
         "commons-bild-toussaint-louverture-kapitulerar",
