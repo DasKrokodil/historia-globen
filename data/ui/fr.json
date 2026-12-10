@@ -214,6 +214,7 @@
   "help.m5": "Groupe : le chiffre est le nombre d’événements, et les couleurs de l’anneau indiquent les catégories. En survolant le groupe avec la souris, ou en y allant avec Tab, vous voyez ce qu’il contient, par exemple « 3 événements de guerre, 2 empires et civilisations ».",
   "help.m6": "Religions (dans Calques) : le symbole dans une zone et à côté de la couleur indique la religion, par exemple une croix pour le christianisme. Une médaille portant le symbole se trouve là où la religion est apparue. Elle apparaît l’année où la religion est née et reste tant que le calque des religions est activé. Cliquez dessus pour lire sur la religion. Pointez une religion dans les listes ou dans la légende pour la mettre en évidence sur la carte.",
   "help.m7": "États et aires : une médaille au milieu d’une zone montre son symbole, par exemple l’aigle pour Rome. Pointez-la pour voir le nom et cliquez pour lire la fiche. En zoomant, le nom s’affiche sous le symbole.",
+  "help.m8": "Personnages (thème Personnages) : une médaille ovale, un camée, représente une personne. Elle montre la vie de la naissance à la mort, et la couleur intérieure indique la catégorie.",
   "help.support": "Historia-globen est gratuit. Si vous souhaitez contribuer à son fonctionnement et à son développement, vous pouvez faire un don volontaire.",
   "help.kofiLabel": "Soutenir Historia-globen sur Ko-fi (s’ouvre dans un nouvel onglet)",
   "help.kofi": "Soutenir Historia-globen",

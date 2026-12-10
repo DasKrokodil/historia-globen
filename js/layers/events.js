@@ -58,7 +58,8 @@ export function hasTag(e, tag) {
 /** Hur markören ska se ut: tidsläge (now, past, future), betydelse och osäkerhet. */
 export function markerInfo(e, when = 'now') {
   const unsure = /[~?]/.test(e.edtf ?? '') || e.note?.kind === 'disagreement';
-  return { when, major: !!(e.top || e.major), unsure };
+  // Personer (#3149, beslut 2026-12-10): en oval kamé i stället för den runda medaljen, så att formen och inte bara färgen säger att det är en person
+  return { when, major: !!(e.top || e.major), unsure, person: e.kind === 'person' };
 }
 
 /** Samma betydelse som medaljen, i ord (för aria-label och title). */
@@ -66,6 +67,7 @@ export function describeMarker(info) {
   const parts = [{ now: 'pågår vid året du står på', past: 'har redan hänt', future: 'kommer senare' }[info.when]];
   if (info.major) parts.push('viktig händelse');
   if (info.unsure) parts.push('osäker uppgift');
+  if (info.person) parts.push('person');
   return parts.join(', ');
 }
 
@@ -83,8 +85,10 @@ export function medalSize({ big, activity }, want) {
 }
 
 const medalCache = new Map();
-export function medalTexture(icon, color, { when, major, unsure }, full) {
-  const key = [icon, color, full ? when : '', major, full && unsure, full].join('|');
+/** Kamén (#3149): ovalens bredd som andel av höjden. */
+export const KAME_BREDD = 0.74;
+export function medalTexture(icon, color, { when, major, unsure, person = false }, full) {
+  const key = [icon, color, full ? when : '', major, full && unsure, full, person].join('|');
   if (medalCache.has(key)) return medalCache.get(key);
   const c = document.createElement('canvas'); c.width = c.height = 128;
   const g = c.getContext('2d');
@@ -108,18 +112,21 @@ export function medalTexture(icon, color, { when, major, unsure }, full) {
       g.beginPath(); g.arc(64, 64, AR, a0, a1); g.stroke();
       g.setLineDash([]);
     }
+    // Ring: rund medalj, eller för en person en stående oval kamé (#3149), lika hög men smalare
+    const shape = r => (person ? g.ellipse(64, 64, r * KAME_BREDD, r, 0, 0, Math.PI * 2) : g.arc(64, 64, r, 0, Math.PI * 2));
     g.fillStyle = GROUND;
-    g.beginPath(); g.arc(64, 64, ring, 0, Math.PI * 2); g.fill();
+    g.beginPath(); shape(ring); g.fill();
     g.lineWidth = ringW; g.strokeStyle = BRASS;
-    g.beginPath(); g.arc(64, 64, ring, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); shape(ring); g.stroke();
     g.lineWidth = full ? 2.5 : 3.5; g.strokeStyle = color;
-    g.beginPath(); g.arc(64, 64, inner, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); shape(inner); g.stroke();
     if (!icon) {
       g.fillStyle = color;
       g.beginPath(); g.arc(64, 64, full ? 13 : 17, 0, Math.PI * 2); g.fill();
     } else {
       const gl = glyph(icon);
-      if (gl.ready) g.drawImage(gl.img, 64 - glyphSize / 2, 64 - glyphSize / 2, glyphSize, glyphSize);
+      const gs = person ? glyphSize * KAME_BREDD : glyphSize; // symbolen ryms i den smalare kamén
+      if (gl.ready) g.drawImage(gl.img, 64 - gs / 2, 64 - gs / 2, gs, gs);
     }
     if (major) {
       const d = full ? 44 : 46, r = full ? 11 : 15;

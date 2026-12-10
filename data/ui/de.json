@@ -214,6 +214,7 @@
   "help.m5": "Gruppe: Die Zahl ist die Anzahl der Ereignisse, und die Farben des Rings zeigen die Kategorien. Mit dem Mauszeiger über der Gruppe oder wenn Sie sie mit Tab ansteuern, sehen Sie, was sie enthält, zum Beispiel „3 Kriegsereignisse, 2 Reiche und Zivilisationen“.",
   "help.m6": "Religionen (unter Ebenen): Das Symbol in einem Gebiet und neben der Farbe zeigt die Religion, zum Beispiel ein Kreuz für das Christentum. Eine Medaille mit dem Symbol steht dort, wo die Religion entstand. Sie erscheint im Jahr der Entstehung und bleibt, solange die Religionsebene eingeschaltet ist. Klicken Sie darauf, um über die Religion zu lesen. Zeigen Sie auf eine Religion in den Listen oder in der Legende, um sie auf der Karte hervorzuheben.",
   "help.m7": "Staaten und Gebiete: Eine Medaille in der Mitte eines Staates oder Gebiets zeigt sein Symbol, zum Beispiel den Adler für Rom. Zeigen Sie darauf, um den Namen zu sehen, und klicken Sie, um mehr darüber zu lesen. Beim Hineinzoomen steht der Name unter dem Symbol.",
+  "help.m8": "Personen (Thema Personen): Eine ovale Medaille, eine Kamee, steht für eine Person. Sie zeigt das Leben von der Geburt bis zum Tod, die innere Farbe zeigt die Kategorie.",
   "help.support": "Historia-globen ist kostenlos. Wenn Sie zu Betrieb und Weiterentwicklung beitragen möchten, können Sie freiwillig etwas spenden.",
   "help.kofiLabel": "Historia-globen auf Ko-fi unterstützen (öffnet in einem neuen Tab)",
   "help.kofi": "Historia-globen unterstützen",
