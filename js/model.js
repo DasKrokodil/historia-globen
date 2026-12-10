@@ -79,6 +79,8 @@ export const OVERVIEW_TAG = 'oversikt';
 export const eventTags = e => [...(Array.isArray(e?.tags) ? e.tags : []), ...(e?.significance === 1 ? [OVERVIEW_TAG] : [])];
 
 export const isVisibleReview = r => settings.showDrafts || r === 'source-checked' || r === 'two-sources';
+/** Personer (#161, #2644, beslut 2026-12-01 punkt 8 och 10): kind "person" syns bara i temat Personer (och när de väljs eller söks fram), inte bland vanliga händelser. */
+export const isPerson = e => e?.kind === 'person';
 
 // ---------- Världsdelar ----------
 // Grov indelning efter koordinater, för att gruppera listan "Samtidigt i världen" (#120).

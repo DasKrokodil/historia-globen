@@ -1,7 +1,7 @@
 // Lagertyp "punkt" (beslut 2): händelser som punkter på globen.
 // Varje lager har samma gränssnitt: update(state) och drawOverlay(ctx, W, H).
 import { THREE, latLonToVec3, R } from '../globe.js';
-import { CAT, formatYear, isLongRunning, isVisibleReview, t, eventTags, OVERVIEW_TAG } from '../model.js';
+import { CAT, formatYear, isLongRunning, isVisibleReview, isPerson, t, eventTags, OVERVIEW_TAG } from '../model.js';
 import { Z } from './registry.js';
 import { ui } from '../i18n.js';
 import { selectEventsForRange, markersToHide, DEFAULT_RANGE_MARKER_LIMIT } from '../date-events.js';
@@ -388,7 +388,7 @@ export class EventsLayer {
   marks({ filters, on, tag = null, theme = null }) {
     if (!on.events) return [];
     return this.events
-      .filter(e => isVisibleReview(e.review) && (theme ? theme.has(e.id) : filters.has(e.category) && hasTag(e, tag) && (!e.partOf || e.top)))
+      .filter(e => isVisibleReview(e.review) && (theme ? theme.has(e.id) : !isPerson(e) && filters.has(e.category) && hasTag(e, tag) && (!e.partOf || e.top)))
       .map(e => ({ type: 'event', at: e.start, until: e.end, color: CAT[e.category]?.color ?? '#fff',
         label: `${t(e.title)} · ${e.start === e.end ? formatYear(e.start) : `${formatYear(e.start)}–${formatYear(e.end)}`}` }));
   }
@@ -418,7 +418,8 @@ export class EventsLayer {
       // syns krigets alla händelser. Valda händelser syns alltid.
       const onMap = !e.partOf || e.top || e.partOf === focusId || e.id === selectedId;
       // Ett tema (#398) väljer själv sina händelser: kategorierna, taggen och krigens urval gäller inte
-      const okFilter = theme ? theme.has(e.id) && isVisibleReview(e.review) : onMap && filters.has(e.category) && hasTag(e, tag) && isVisibleReview(e.review);
+      // Personer (#2644) syns bara i ett tema som väljer dem, eller när de är valda eller markerade
+      const okFilter = theme ? theme.has(e.id) && isVisibleReview(e.review) : onMap && !isPerson(e) && filters.has(e.category) && hasTag(e, tag) && isVisibleReview(e.review);
       // Händelserna i Samtidigt-kortet syns alltid, så att kortets bågar har markörer i båda ändar,
       // också när lagret Händelser är avslaget eller kategorin filtrerad bort. De räknas inte i listan.
       const [s0, s1] = span(e);
