@@ -1110,6 +1110,21 @@
       }
     },
     {
+      "eventId": "behring-kitasato-antitoxin-1890",
+      "eventTitle": "Behring och Kitasato tar fram antitoxiner mot difteri och stelkramp",
+      "file": "images/events/behring-kitasato-antitoxin-1890.webp",
+      "kind": "historisk",
+      "credit": "L. Lamarra, Neapel / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-behring-kitasato-antitoxin-1890",
+        "title": "Emil Behring 1896 Neapel – L. Lamarra, Neapel (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Emil_Behring_1896_Neapel.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "belagringen-av-akko-1189",
       "eventTitle": "Belägringen av Akko",
       "file": "images/events/belagringen-av-akko-1189.webp",
@@ -3975,6 +3990,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Haʻamonga.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-07"
+      }
+    },
+    {
+      "eventId": "haffkines-pestvaccin-1897",
+      "eventTitle": "Haffkine prövar ett vaccin mot pest",
+      "file": "images/events/haffkines-pestvaccin-1897.webp",
+      "kind": "historisk",
+      "credit": "Wellcome Collection / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-haffkines-pestvaccin-1897",
+        "title": "Waldemar Haffkine 2 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Waldemar_Haffkine_2.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -13270,6 +13300,21 @@
         "id": "commons-bild-sunset-crater-bildas",
         "title": "Sunset Crater10 – National Park Service (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Sunset_Crater10.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "sushruta-samhita",
+      "eventTitle": "Sushruta samhita, en indisk lärobok i medicin och kirurgi",
+      "file": "images/events/sushruta-samhita.webp",
+      "kind": "historisk",
+      "credit": "Okänd (palmbladshandskrift från Nepal, LACMA) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-sushruta-samhita",
+        "title": "The Susruta-Samhita or Sahottara-Tantra (A Treatise on Ayurvedic Medicine) LACMA M.87.271a-g (1 of 8) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Susruta-Samhita_or_Sahottara-Tantra_(A_Treatise_on_Ayurvedic_Medicine)_LACMA_M.87.271a-g_(1_of_8).jpg",
         "license": "Public domain",
         "checked": "2026-12-10"
       }
