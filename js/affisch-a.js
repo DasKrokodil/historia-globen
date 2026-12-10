@@ -2,7 +2,7 @@
 // Prototyp på en egen sida (affisch-a.html): nuvarande affisch (js/ui/poster.js) är oförändrad. Adressen är
 // affisch-a.html?year=1000&lang=sv&size=a4. Texten är riktig HTML med länkar, så att den går att markera, läsa upp
 // och spara som taggad PDF. Urval, korttexter och källnummer kommer ur js/poster-a.js.
-import { loadAll, loadEventDetails, loadSources, formatYear, formatEventTime, t } from './model.js';
+import { loadAll, loadEventDetails, loadSources, formatYear, formatEventTime, t, isPerson } from './model.js';
 import { LANG, LANGUAGES, ui, textLang } from './i18n.js';
 import {
   selectPosterA, shortText, uncertaintyNote, hasSpan, numberSources, markerPositions, placeText, regionName,
@@ -221,7 +221,7 @@ export async function start() {
   root.replaceChildren(toolbar(params));
   try {
     const [data, curated, versionDoc] = await Promise.all([loadAll(), fetchJSON('data/affisch-a.json'), fetchJSON('data/version.json')]);
-    const sheet = selectPosterA({ year: params.year, events: data.events, curated: curated ?? {} });
+    const sheet = selectPosterA({ year: params.year, events: data.events.filter(e => !isPerson(e)), curated: curated ?? {} }); // personer bara i temat (#2644)
     await Promise.all([loadEventDetails(sheet.cards.map(c => c.event)), loadSources()]);
     const page = buildSheet({
       year: params.year, sheet, srcById: data.srcById, landPath: data.land?.path ?? null,

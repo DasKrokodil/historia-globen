@@ -151,6 +151,47 @@
       ],
       "sources": [],
       "review": "source-checked"
+    },
+    {
+      "id": "personer",
+      "name": {
+        "sv": "Personer",
+        "en": "People",
+        "de": "Personen",
+        "es": "Personas",
+        "fr": "Personnages"
+      },
+      "intro": {
+        "sv": "Ett första urval av personer ur världshistorien, från Konfucius till Elvis Presley. Varje person syns med sitt liv, från födelse till död, på platsen där livsverket gjordes eller där personen föddes. Personerna visas bara i det här temat. Några årtal är osäkra.",
+        "en": "A first selection of people from world history, from Confucius to Elvis Presley. Each person is shown with their life, from birth to death, at the place where their life’s work was done or where they were born. The people are shown only in this theme. Some dates are uncertain.",
+        "de": "Eine erste Auswahl von Personen der Weltgeschichte, von Konfuzius bis Elvis Presley. Jede Person erscheint mit ihrem Leben von der Geburt bis zum Tod, an dem Ort, an dem ihr Lebenswerk entstand oder an dem sie geboren wurde. Die Personen werden nur in diesem Thema gezeigt. Einige Jahreszahlen sind unsicher.",
+        "es": "Una primera selección de personas de la historia universal, de Confucio a Elvis Presley. Cada persona aparece con su vida, del nacimiento a la muerte, en el lugar donde realizó la obra de su vida o donde nació. Las personas solo se muestran en este tema. Algunas fechas son inciertas.",
+        "fr": "Une première sélection de personnages de l’histoire mondiale, de Confucius à Elvis Presley. Chaque personne apparaît avec sa vie, de la naissance à la mort, à l’endroit où elle a accompli l’œuvre de sa vie ou là où elle est née. Les personnages ne sont montrés que dans ce thème. Certaines dates sont incertaines."
+      },
+      "events": [
+        "person-konfucius",
+        "person-aristoteles",
+        "person-kleopatra-vii",
+        "person-murasaki-shikibu",
+        "person-djingis-khan",
+        "person-ibn-battuta",
+        "person-christofer-columbus",
+        "person-leonardo-da-vinci",
+        "person-ferdinand-magellan",
+        "person-william-shakespeare",
+        "person-isaac-newton",
+        "person-wolfgang-amadeus-mozart",
+        "person-napoleon-i",
+        "person-abraham-lincoln",
+        "person-charles-darwin",
+        "person-marie-curie",
+        "person-mahatma-gandhi",
+        "person-frida-kahlo",
+        "person-nelson-mandela",
+        "person-elvis-presley"
+      ],
+      "sources": [],
+      "review": "source-checked"
     }
   ]
 }
