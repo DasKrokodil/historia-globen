@@ -200,6 +200,12 @@ export class FunFacts {
     return true;
   }
 
+  /**
+   * Startvyn (#2559): vyn Visste du? visar bara kortet och dess egna händelser, och utan öppet kort vore kartan tom. Kortet öppnas
+   * därför på samma villkor som vid Spela: inte sparat, och inte när besökaren själv har öppnat eller fällt ihop kortet (`chosen`).
+   */
+  openForStart() { return this.openForPlay(); }
+
   /** Fäll ihop kortet till en flik, eller öppna det igen. Valet sparas. */
   setMinimized(on) {
     this.minimized = on; this.autoClosed = false; this.chosen = true;

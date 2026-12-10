@@ -296,6 +296,9 @@ async function newTestContext(browser, opts) {
   // besökare som har öppnat det (hg-ff-min = 0, ett eget val som sparas). Ett eget val som redan finns rörs inte. Kontrollerna som prövar
   // startläget tar bort valet på sin egen sida (fp.addInitScript med removeItem), och körs då som en ny besökare.
   await c.addInitScript(() => { try { if (localStorage.getItem('hg-ff-min') == null) localStorage.setItem('hg-ff-min', '0'); } catch { /* utan lagring */ } });
+  // Ett tryck på en vy i Lager sparas som besökarens val (hg-vy, #2559). Kontrollerna väljer ofta Standard på en sida; en ny sida i
+  // samma kontext ska ändå börja som ett nytt besök. Kontrollen för startvyn släpper fram ett sparat val med flaggan i sessionStorage.
+  await c.addInitScript(() => { try { if (!sessionStorage.getItem('prov2559')) localStorage.removeItem('hg-vy'); } catch { /* utan lagring */ } });
   return c;
 }
 
@@ -2585,6 +2588,115 @@ async function run(browser, vp) {
       return `kortet startar litet, steg, tangentbord, drag och adresshopp öppnar det inte, Spela öppnar det (utan att spara) och pausen vid kort ${target.year} fungerar, stängt kort står stängt, ihopfällt kort ger ingen paus, öppet kort förblir öppet`;
     } finally {
       if (await fp.getAttribute('#btn-play', 'aria-label').catch(() => '') === 'Pausa') await fp.click('#btn-play').catch(() => {});
+      await fp.close();
+    }
+  });
+
+  // #2559 (beslut 2026-11-30, docs/beslut/2026-12-10-startvy-visste-du-2559.md): ett helt nytt besök (ingen adress, inget sparat vyval)
+  // börjar i vyn Visste du? på startåret i data/vyer.json: bara kortet och dess egna händelser, inga riken, religioner, resor, krigsområden
+  // eller fristående händelsemarkörer. Kortet är öppet utan att det sparas, och en kort rad vid kortet leder vidare (Visa riken, Fler lager).
+  // Ett tryck på en vy i Lager sparas och kommer tillbaka; en delad länk utan lager får som förut Översikts lager. Texterna på fem språk.
+  await check('startvyn: ett nytt besök börjar i Visste du? utan riken, med vägen vidare till fler lager (#2559)', async () => {
+    const mobile = vp.width <= 760;
+    const fp = await context.newPage();
+    const fpAw = abortWatch(fp);
+    const errs = [];
+    fp.on('pageerror', e => { if (!fpAw.defer(e.message)) errs.push(e.message); });
+    // Ett nytt besök: inget eget val för kortet (kontextens startskript låtsas annars att kortet har öppnats). Flaggan prov2559 i
+    // sessionStorage släpper fram vyvalet som kontrollen själv sparar (kontextens startskript tar annars bort det).
+    await fp.addInitScript(() => { try { localStorage.removeItem('hg-ff-min'); } catch { /* utan lagring */ } });
+    const doc = await (await fetch(`${BASE}data/vyer.json`)).json();
+    const startId = doc.defaultView, startView = doc.views.find(v => v.id === startId);
+    const controlled = ['events', 'areas', 'religions', 'routes', 'wars', 'borders', 'funfacts'];
+    const state = () => fp.evaluate(ids => {
+      const ff = document.getElementById('funfact'), line = document.getElementById('ff-start');
+      return {
+        year: Number(document.getElementById('year-big').textContent.replace(/\s/g, '')),
+        pressed: [...document.querySelectorAll('#layer-menu .view-chip[aria-pressed="true"]')].map(b => b.dataset.view),
+        on: ids.filter(id => document.querySelector(`#layer-menu input[data-layer="${id}"]`)?.checked),
+        card: !ff.hidden && ff.getClientRects().length > 0 && !ff.classList.contains('ff-s-closed'), factId: ff.dataset.funfactId,
+        line: !line.hidden && line.getClientRects().length > 0, lineText: line.querySelector('span').textContent.trim(),
+        buttons: [...line.querySelectorAll('button')].map(b => b.textContent.trim()),
+        chip: document.querySelector(`#layer-menu .view-chip[data-view="${document.getElementById('layer-menu').dataset.view}"] .view-chip-name`)?.textContent ?? '',
+        saved: localStorage.getItem('hg-vy'), ffMin: localStorage.getItem('hg-ff-min'),
+        wide: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) > innerWidth,
+      };
+    }, controlled);
+    let n = 0;
+    const load = async (search = '', hash = '') => {
+      await fpAw.goto(`${BASE}?ny=2559-${n++}${search}${hash}`);
+      await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (await fp.isVisible('#intro')) await fp.click('#intro-close');
+    };
+    const ready = () => fp.waitForFunction(() => !!document.getElementById('funfact').dataset.funfactId, null, { timeout: T.step });
+    try {
+      if (THREE_LOCAL) {
+        await fp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await fp.route(u => isFont(u.href), r => r.abort());
+      }
+      if (!startView || JSON.stringify(startView.layers) !== '["funfacts"]') throw new Error(`startvyn ${startId} ska bara ha lagret funfacts: ${JSON.stringify(startView?.layers)}`);
+      // 1. Nytt besök på svenska
+      await load();
+      await ready();
+      const s0 = await state();
+      if (s0.year !== doc.startYear) throw new Error(`året är ${s0.year}, väntade startåret ${doc.startYear} ur data/vyer.json`);
+      if (s0.pressed.join() !== startId) throw new Error(`vald vy i Lager: ${s0.pressed.join() || 'ingen'}, väntade ${startId}`);
+      if (s0.on.join() !== 'funfacts') throw new Error(`lager på vid start: ${s0.on.join(', ')}; bara Visste du? ska vara på`);
+      if (!s0.card) throw new Error(`kortet är inte öppet vid start (${mobile ? 'mobil' : 'dator'})`);
+      const fact = await fp.evaluate(async ([id, y]) => (await (await fetch('data/funfacts.json')).json()).funfacts.find(f => f.id === id && f.show[0] <= y && f.show[1] >= y), [s0.factId, s0.year]);
+      if (!fact) throw new Error(`kortet ${s0.factId} gäller inte året ${s0.year}`);
+      // Kortets egna händelser syns på globen, inga andra (lagret Händelser är av)
+      const marked = await fp.evaluate(() => [...document.querySelectorAll('#ff-events .ff-chip')].map(b => b.dataset.id));
+      if (!marked.length || marked.join() !== fact.events.join()) throw new Error(`kortets händelser ${marked.join()} stämmer inte med ${fact.events.join()}`);
+      if (s0.ffMin !== null || s0.saved !== null) throw new Error(`startläget sparades som ett val: hg-ff-min=${s0.ffMin}, hg-vy=${s0.saved}`);
+      if (!s0.line || s0.lineText !== 'Jämför händelser som pågick samtidigt.' || s0.buttons.join('|') !== 'Visa riken|Fler lager') throw new Error(`raden vid kortet: ${s0.line ? `"${s0.lineText}" ${s0.buttons.join('|')}` : 'syns inte'}`);
+      if (s0.wide) throw new Error('horisontell scroll vid start');
+      // 2. Visa riken slår på riken (lagret areas); raden hör till startvyn och försvinner. Inget vyval sparas
+      await fp.locator('#ff-start-empires').scrollIntoViewIfNeeded();
+      await fp.click('#ff-start-empires');
+      await fp.waitForFunction(() => document.querySelector('#layer-menu input[data-layer="areas"]')?.checked, null, { timeout: T.step });
+      const s1 = await state();
+      if (s1.line) throw new Error('raden vid kortet syns kvar när startvyn har lämnats');
+      if (s1.saved !== null) throw new Error(`Visa riken sparade ett vyval: ${s1.saved}`);
+      // 3. Ett nytt besök börjar om i startvyn; Fler lager öppnar Lager
+      await load();
+      await ready();
+      if ((await state()).on.join() !== 'funfacts') throw new Error('ett nytt besök efter Visa riken började inte i startvyn');
+      await fp.locator('#ff-start-layers').scrollIntoViewIfNeeded();
+      await fp.click('#ff-start-layers');
+      await fp.waitForSelector('#layer-menu', { state: 'visible', timeout: T.step });
+      // 4. Ett tryck på en vy i Lager sparas, och nästa besök börjar i den
+      await fp.click('#layer-menu .view-chip[data-view="makt"]');
+      if (await fp.evaluate(() => localStorage.getItem('hg-vy')) !== 'makt') throw new Error('vyvalet sparades inte');
+      await fp.evaluate(() => sessionStorage.setItem('prov2559', '1'));
+      await load();
+      const s2 = await state();
+      if (s2.pressed.join() !== 'makt') throw new Error(`återbesöket började i ${s2.pressed.join() || 'Anpassad'}, inte i den sparade vyn Makt`);
+      if (s2.line) throw new Error('raden vid kortet syns i en annan vy än startvyn');
+      // 5. En delad länk utan lager går före det sparade valet och får Översikts lager, som förut
+      await load('', '#y=1500');
+      const s3 = await state();
+      const link = doc.views.find(v => v.id === doc.linkView).layers;
+      if (s3.on.slice().sort().join() !== link.slice().sort().join()) throw new Error(`en länk utan lager fick ${s3.on.join(', ')}, väntade ${link.join(', ')} (linkView)`);
+      if (s3.year !== 1500) throw new Error(`länkens år blev ${s3.year}`);
+      // 6. Texterna på de andra fyra språken (ny besökare)
+      await fp.evaluate(() => { sessionStorage.removeItem('prov2559'); localStorage.removeItem('hg-vy'); });
+      for (const lang of ['en', 'de', 'es', 'fr']) {
+        const ui = await (await fetch(`${BASE}data/ui/${lang}.json`)).json();
+        await load(`&lang=${lang}`);
+        await ready();
+        const s = await state();
+        const want = [ui['ff.start'], ui['ff.startEmpires'], ui['ff.startLayers']];
+        if (!want.every(Boolean)) throw new Error(`${lang}: texterna för raden saknas i data/ui/${lang}.json`);
+        if (!s.line || s.lineText !== want[0] || s.buttons.join('|') !== want.slice(1).join('|')) throw new Error(`${lang}: raden säger "${s.lineText}" ${s.buttons.join('|')}`);
+        if (s.chip !== startView.name[lang]) throw new Error(`${lang}: vyn heter "${s.chip}" i Lager, väntade "${startView.name[lang]}"`);
+        if (s.wide) throw new Error(`${lang}: horisontell scroll`);
+      }
+      errs.push(...fpAw.settle());
+      if (errs.length) throw new Error(`sidfel: ${errs[0]}`);
+      return `år ${s0.year}, bara Visste du? (${marked.length} händelser), kortet öppet utan att sparas, Visa riken och Fler lager fungerar, sparat val och länk utan lager som förut, fem språk`;
+    } finally {
+      await fp.evaluate(() => { try { sessionStorage.removeItem('prov2559'); localStorage.removeItem('hg-vy'); } catch { /* */ } }).catch(() => {});
       await fp.close();
     }
   });
@@ -10798,13 +10910,17 @@ async function run(browser, vp) {
       await visible('#layer-menu');
       if (await page.locator('#layer-custom').isHidden()) await page.click('#layer-customize');
       await visible('#layer-custom');
+      await page.evaluate(() => localStorage.setItem('hg-vy', 'standard')); // ett sparat vyval som återställningen ska ta bort (#2559)
       await page.getByRole('button', { name: 'Återställ startvyn' }).click();
-      // Återställ går till startvyn (Översikt), inte till förvalet Standard (#1579)
-      await page.waitForFunction(() => document.querySelector('#layer-menu [data-view="oversikt"]')?.getAttribute('aria-pressed') === 'true', null, { timeout: T.step });
+      // Återställ går till startvyn (defaultView i data/vyer.json, Visste du? sedan #2559), inte till förvalet Standard (#1579)
+      const startId = await page.evaluate(() => fetch('data/vyer.json').then(response => response.json()).then(doc => doc.defaultView));
+      if (startId === 'standard') throw new Error('startvyn är Standard; kontrollen kan då inte skilja dem åt');
+      await page.waitForFunction(id => document.querySelector(`#layer-menu [data-view="${id}"]`)?.getAttribute('aria-pressed') === 'true', startId, { timeout: T.step });
       if ((await page.locator('.layer-action-status').textContent()).trim() !== 'Startvyn är återställd.') {
         throw new Error('statusraden bekräftar inte återställningen');
       }
-      const expected = await page.evaluate(() => fetch('data/vyer.json').then(response => response.json()).then(doc => doc.views.find(view => view.id === 'oversikt').layers));
+      if (await page.evaluate(() => localStorage.getItem('hg-vy')) !== null) throw new Error('Återställ startvyn tog inte bort det sparade vyvalet (#2559)');
+      const expected = await page.evaluate(id => fetch('data/vyer.json').then(response => response.json()).then(doc => doc.views.find(view => view.id === id).layers), startId);
       const standardStates = await page.locator('#layer-custom input[data-layer]').evaluateAll(inputs =>
         Object.fromEntries(inputs.filter(input => input.closest('[data-group]')?.dataset.group !== 'settings').map(input => [input.dataset.layer, input.checked])));
       if (expected.some(id => standardStates[id] !== true) || Object.entries(standardStates).some(([id, on]) => on !== expected.includes(id))) {
@@ -10941,16 +11057,19 @@ async function run(browser, vp) {
     await visible('#layer-menu');
     const chip = page.locator('#layer-menu .view-chip[data-view="oversikt"]');
     if (await chip.count() !== 1) throw new Error('vyn Översikt saknas i Lager');
-    // Första besöket provas på en egen sida: den delade sidan har redan bytt vy i kontrollerna före.
+    // En äldre länk utan lager provas på en egen sida: den delade sidan har redan bytt vy i kontrollerna före. Sedan #2559 börjar ett
+    // nytt besök i vyn Visste du? (kontrollen "startvyn (#2559)"), men en länk utan lager (l) får som förut Översikts lager (linkView).
     const first = await context.newPage();
     try {
-      await first.goto(BASE);
+      if (THREE_LOCAL) {
+        await first.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await first.route(u => isFont(u.href), r => r.abort());
+      }
+      await first.goto(`${BASE}?ny=868#y=1325`);
       await first.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      await first.waitForFunction(() => document.querySelector('#layer-menu .view-chip[data-view="oversikt"]')?.getAttribute('aria-pressed') === 'true', null, { timeout: T.step });
-      await first.waitForFunction(() => /([?&#])g=oversikt(?:&|$)/.test(location.hash), null, { timeout: T.step });
-      // Startvyn är lugn (#1574): Riken och Samtidigt är på, men inte Resor och Krigsområden
+      // Översikts lager är lugna (#1574): Riken och Samtidigt är på, men inte Resor och Krigsområden
       const on = await first.evaluate(() => ['areas', 'funfacts', 'routes', 'wars'].filter(l => document.querySelector(`[data-layer="${l}"]`)?.checked));
-      if (on.join() !== 'areas,funfacts') throw new Error(`Översikt som startvy ska ha Riken och Samtidigt på men inte Resor och Krigsområden, men ${on.join(', ') || 'inga'} är på`);
+      if (on.join() !== 'areas,funfacts') throw new Error(`en länk utan lager ska ha Översikts lager, Riken och Samtidigt på men inte Resor och Krigsområden, men ${on.join(', ') || 'inga'} är på`);
     } finally { await first.close(); }
     await chip.click();
     await page.waitForFunction(() => document.querySelector('#layer-menu [data-view="oversikt"]')?.getAttribute('aria-pressed') === 'true', null, { timeout: T.step });
@@ -14198,7 +14317,7 @@ async function run(browser, vp) {
         doc.lesson.lock.layers = overviewLayers;
         await r.fulfill({ response: res, json: doc });
       });
-      // En bar länk till lektionen: första besöket börjar i Översikt, och lektionen slår inte av något lager
+      // En bar länk till lektionen: länken börjar som förut i Översikt (linkView, #2559), och lektionen slår inte av något lager
       await lp.goto(`${BASE}?ny=1139#t=andra-varldskriget&m=lektion`);
       await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await lp.waitForSelector('#lesson-band', { state: 'visible', timeout: T.step });

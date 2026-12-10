@@ -40,6 +40,9 @@ export async function loadViews() {
       groups: doc.groups.map(g => ({ ...g, name: t(g.name) })),
       views: doc.views.map(v => ({ ...v, name: t(v.name), description: v.description ? t(v.description) : '' })),
       defaultView: doc.defaultView,
+      // Startvyn (#2559): lagren för en delad länk utan lager, och året för ett nytt besök
+      linkView: doc.linkView ?? doc.defaultView,
+      startYear: Number.isInteger(doc.startYear) ? doc.startYear : null,
     };
   } catch (err) {
     console.warn('Lagrens grupper och vyer kunde inte laddas', err);
@@ -59,6 +62,8 @@ export class LayerMenu {
     Object.assign(this, { button, menu, settings });
     this.onChange = () => {};
     this.onTag = () => {};
+    this.onChoose = () => {}; // besökaren valde en vy (id), eller återställde startvyn (null) (#2559)
+    this.onViewChange = () => {}; // vyn som stämmer med valen bytte (id, eller null för Anpassad)
     this.on = {};
     this.tag = null; // taggen som vyn visar (#555), eller null
     for (const input of menu.querySelectorAll('input[data-layer]')) {
@@ -181,7 +186,7 @@ export class LayerMenu {
       }
       btn.setAttribute('aria-label', v.name);
       btn.setAttribute('aria-pressed', 'false');
-      btn.addEventListener('click', () => this.applyView(v.id));
+      btn.addEventListener('click', () => { this.applyView(v.id); this.onChoose(v.id); });
       row.append(btn);
       return btn;
     });
@@ -298,7 +303,7 @@ export class LayerMenu {
     restore.className = 'layer-action';
     restore.textContent = labels.restore;
     restore.setAttribute('aria-label', labels.restoreLabel);
-    restore.addEventListener('click', () => this.applyView(this.views.defaultView ?? 'standard', true)); // startvyn, inte förvalet Standard (#1579)
+    restore.addEventListener('click', () => { this.applyView(this.views.defaultView ?? 'standard', true); this.onChoose(null); }); // startvyn, inte förvalet Standard (#1579)
     this.actionStatus = document.createElement('p');
     this.actionStatus.className = 'layer-action-status';
     this.actionStatus.setAttribute('role', 'status');
@@ -353,6 +358,7 @@ export class LayerMenu {
     for (const btn of this.viewBtns) btn.setAttribute('aria-pressed', String(btn.dataset.view === cur));
     this.customChip.hidden = cur !== null;
     this.menu.dataset.view = cur ?? 'custom';
+    if (cur !== this.lastView) { this.lastView = cur; this.onViewChange(cur); }
     // Raden under vyvalet (#555, #1379): tomt läge om ingen händelse har taggen, annars en förklaring av urvalet
     // (vyn Framsteg visar bara det källan själv kallar framsteg) med antalet räknat ur datan. Samma text sätts inte om,
     // så att statusraden inte läses upp igen när valen ändras utan att vyn byts.
