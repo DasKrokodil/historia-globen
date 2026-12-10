@@ -287,6 +287,46 @@
       ],
       "sources": [],
       "review": "source-checked"
+    },
+    {
+      "id": "byggnadsverk",
+      "name": {
+        "sv": "Byggnadsverk",
+        "en": "Buildings and monuments",
+        "de": "Bauwerke",
+        "es": "Grandes construcciones",
+        "fr": "Grands édifices"
+      },
+      "intro": {
+        "sv": "Ett handplockat urval, inte en heltäckande lista, av byggnadsverk bland globens händelser: från Stonehenge och Cheopspyramiden till Kölnerdomen, Taj Mahal och Eiffeltornet. Följ dem i tidsordning och se vad som byggdes samtidigt på olika håll i världen. Många årtal är osäkra, och för några skiljer sig källorna åt. Oceanien saknas än så länge i urvalet.",
+        "en": "A hand-picked selection, not a complete list, of buildings and monuments among the events on the globe: from Stonehenge and the Great Pyramid to Cologne Cathedral, the Taj Mahal and the Eiffel Tower. Follow them in time order and see what was being built at the same time in different parts of the world. Many dates are uncertain, and for some the sources differ. Oceania is not yet part of the selection.",
+        "de": "Eine handverlesene Auswahl (keine vollständige Liste) von Bauwerken unter den Ereignissen des Globus: von Stonehenge und der Cheops-Pyramide bis zum Kölner Dom, zum Taj Mahal und zum Eiffelturm. Verfolgen Sie sie zeitlich und sehen Sie, was gleichzeitig in verschiedenen Teilen der Welt gebaut wurde. Viele Jahreszahlen sind unsicher, und bei einigen weichen die Quellen voneinander ab. Ozeanien fehlt in der Auswahl bisher.",
+        "es": "Una selección escogida a mano, no una lista exhaustiva, de grandes construcciones entre los acontecimientos del globo: desde Stonehenge y la Gran Pirámide hasta la catedral de Colonia, el Taj Mahal y la torre Eiffel. Sígalas en orden cronológico y vea qué se construía al mismo tiempo en distintas partes del mundo. Muchas fechas son inciertas y, en algunos casos, las fuentes difieren. Oceanía aún no forma parte de la selección.",
+        "fr": "Une sélection choisie à la main, et non une liste exhaustive, de grands édifices parmi les événements du globe : de Stonehenge et de la Grande Pyramide à la cathédrale de Cologne, au Taj Mahal et à la tour Eiffel. Suivez-les dans l’ordre chronologique et voyez ce qui se construisait au même moment dans différentes parties du monde. Beaucoup de dates sont incertaines, et pour certaines les sources divergent. L’Océanie ne fait pas encore partie de la sélection."
+      },
+      "events": [
+        "stonehenge",
+        "cheopspyramiden",
+        "kungapyramiderna-i-nuri",
+        "persepolis-byggs",
+        "akropolis-perikles",
+        "fyren-pa-faros",
+        "colosseum-byggs",
+        "hadrianus-mur",
+        "teotihuacan-solpyramiden",
+        "amfiteatern-i-el-jem",
+        "towern-grundas",
+        "lalibelas-klippkyrkor",
+        "kolnerdomen-byggs",
+        "machu-picchu",
+        "fort-jesus-byggs",
+        "taj-mahal",
+        "slottet-i-versailles-byggs",
+        "frihetsgudinnan-invigs",
+        "eiffeltornet"
+      ],
+      "sources": [],
+      "review": "source-checked"
     }
   ]
 }

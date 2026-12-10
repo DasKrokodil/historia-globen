@@ -153,6 +153,21 @@
       }
     },
     {
+      "eventId": "akropolis-perikles",
+      "eventTitle": "Akropolis byggnader uppförs under Perikles",
+      "file": "images/events/akropolis-perikles.webp",
+      "kind": "historisk",
+      "credit": "A.Savin / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-akropolis-perikles",
+        "title": "Attica 06-13 Athens 50 View from Philopappos - Acropolis Hill – A.Savin (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "aksum-blir-kristet",
       "eventTitle": "Kung Ezana gör Aksum kristet",
       "file": "images/events/aksum-blir-kristet.webp",
@@ -339,6 +354,21 @@
         "url": "https://www.loc.gov/item/2018667050/",
         "license": "No known restrictions on publication",
         "checked": "2026-11-20"
+      }
+    },
+    {
+      "eventId": "amfiteatern-i-el-jem",
+      "eventTitle": "Amfiteatern i El Jem byggs",
+      "file": "images/events/amfiteatern-i-el-jem.webp",
+      "kind": "historisk",
+      "credit": "Diego Delso / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-amfiteatern-i-el-jem",
+        "title": "Anfiteatro, El Jem, Túnez, 2016-09-04, DD 55-66 HDR PAN – Diego Delso (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Anfiteatro,_El_Jem,_T%C3%BAnez,_2016-09-04,_DD_55-66_HDR_PAN.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -2073,6 +2103,21 @@
       }
     },
     {
+      "eventId": "colosseum-byggs",
+      "eventTitle": "Colosseum byggs i Rom",
+      "file": "images/events/colosseum-byggs.webp",
+      "kind": "historisk",
+      "credit": "FeaturedPics / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-colosseum-byggs",
+        "title": "Colosseo 2020 – FeaturedPics (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "columbus",
       "eventTitle": "Columbus når Amerika",
       "file": "images/events/columbus.webp",
@@ -3387,6 +3432,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Emancipation_Proclamation.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "frihetsgudinnan-invigs",
+      "eventTitle": "Frihetsgudinnan invigs",
+      "file": "images/events/frihetsgudinnan-invigs.webp",
+      "kind": "historisk",
+      "credit": "Christian David / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-frihetsgudinnan-invigs",
+        "title": "Statue of Liberty and a sightseeing boat, Liberty Island, New York – Christian David (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Statue_of_Liberty_and_a_sightseeing_boat,_Liberty_Island,_New_York.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -5676,6 +5736,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:H.G.F._Holm_-_Teltleiren_paa_Glaciet_Anno_1853.png",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "kolnerdomen-byggs",
+      "eventTitle": "Kölnerdomen byggs",
+      "file": "images/events/kolnerdomen-byggs.webp",
+      "kind": "historisk",
+      "credit": "Thomas Wolf , www.foto-tw.de / Wikimedia Commons",
+      "license": "CC BY-SA 3.0 DE",
+      "source": {
+        "id": "commons-bild-kolnerdomen-byggs",
+        "title": "Kölner Dom von Osten – Thomas Wolf , www.foto-tw.de (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6lner_Dom_von_Osten.jpg",
+        "license": "CC BY-SA 3.0 DE",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -8316,6 +8391,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Professor_Alexander_Fleming_at_work_in_his_laboratory_at_St_Mary%27s_Hospital%2C_London%2C_during_the_Second_World_War._D17801_%28cropped%29.jpg",
         "license": "Public domain",
         "checked": "2026-11-05"
+      }
+    },
+    {
+      "eventId": "persepolis-byggs",
+      "eventTitle": "Bygget av Persepolis börjar",
+      "file": "images/events/persepolis-byggs.webp",
+      "kind": "historisk",
+      "credit": "Alborzagros / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-persepolis-byggs",
+        "title": "Gate of All Nations, Persepolis – Alborzagros (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gate_of_All_Nations,_Persepolis.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -12768,6 +12858,21 @@
       }
     },
     {
+      "eventId": "slottet-i-versailles-byggs",
+      "eventTitle": "Bygget av slottet i Versailles börjar",
+      "file": "images/events/slottet-i-versailles-byggs.webp",
+      "kind": "historisk",
+      "credit": "ToucanWings / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-slottet-i-versailles-byggs",
+        "title": "Vue aérienne du domaine de Versailles par ToucanWings - Creative Commons By Sa 3.0 - 083 – ToucanWings (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Vue_a%C3%A9rienne_du_domaine_de_Versailles_par_ToucanWings_-_Creative_Commons_By_Sa_3.0_-_083.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "smittkoppor-sydney-1789",
       "eventTitle": "Smittkoppor drabbar eora-folket vid Sydney",
       "file": "images/events/smittkoppor-sydney-1789.webp",
@@ -13890,6 +13995,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Toussaint_Louverture_-_Girardin.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "towern-grundas",
+      "eventTitle": "Towern i London grundas",
+      "file": "images/events/towern-grundas.webp",
+      "kind": "historisk",
+      "credit": "Bob Collowan / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-towern-grundas",
+        "title": "Tower of London viewed from the River Thames – Bob Collowan (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tower_of_London_viewed_from_the_River_Thames.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-10"
       }
     },
     {
