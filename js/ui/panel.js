@@ -413,6 +413,16 @@ function capitalPointHtml(cp) {
 }
 
 /**
+ * Rikets huvudstäder (#3076, capitals i empires/index.json): "Huvudstad 1603–1868" och stadens namn, en rad per stad i
+ * tidsordning. Källornas oenighet (note) står öppet under. capitalPoint (stat utan känd gräns) har en egen rad och används inte här.
+ */
+function capitalNowHtml(list) {
+  const notes = [...new Set(list.map(c => c.note).filter(Boolean))];
+  return `<dl class="religion-facts capital-now">${list.map(c => `<dt>${esc(ui('facts.capitalNow', { span: c.span }))}</dt><dd>${esc(c.name)}</dd>`).join('')}</dl>
+    ${notes.map(n => `<p class="lineage-note">${esc(n)}</p>`).join('')}`;
+}
+
+/**
  * Märkningen av taggar i faktarutan (#555), till exempel "Framsteg". En liten ruta som fälls ut med förklaringen,
  * med Tab och Enter; texterna står i data/vyer.json (tags). Taggar utan texter visas inte.
  */
@@ -851,6 +861,7 @@ export class Panel {
   _loading(e) {
     this.selectedId = e.id;
     this.detail.className = `detail detail-card frame-${styleFor(e, this.styles).frame}`;
+    delete this.detail.dataset?.facts; // inget rikeskort längre: dess huvudstad syns inte (#3076)
     this.detail.innerHTML = `<button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
       <h3${langAttr(e.title)}>${esc(t(e.title))}</h3><div class="meta">${esc(formatEventTime(e))} · ${esc(t(e.place))}</div>${loadingHtml()}`;
     this.setDetailOpen(true);
@@ -869,6 +880,7 @@ export class Panel {
     this.selectedId = war.id;
     // Samma ram efter tidsålder som faktarutan (#129)
     this.detail.className = `detail detail-card frame-${styleFor(war, this.styles).frame}`;
+    delete this.detail.dataset?.facts; // inget rikeskort längre: dess huvudstad syns inte (#3076)
     const srcs = (s.sources ?? []).map(id => this.srcById[id]).filter(Boolean);
     const body = mode === 'intro' ? `
       ${paras(t(s.intro))}
@@ -938,6 +950,7 @@ export class Panel {
     // Ingen tidsålderns ram (#1713, punkt 4): plats- och temakortet är en ruta för läsning, i samma neutrala mörka kort som rikes-, religions-
     // och krigskorten. Ramen efter första händelsens epok gav olika kort för Skåne (grotta, 3,46:1) och Grönland (papyrus) och ockra text under AA.
     this.detail.className = `detail detail-card detail-selection${aboutLabel ? ' detail-place' : ''}${countryCard ? ' detail-country' : ''}`;
+    delete this.detail.dataset?.facts; // inget rikeskort längre: dess huvudstad syns inte (#3076)
     // detail-selection: main.js läser upp etiketten (Plats, Tema), också när inget Fokus pågår (#1163). detail-place: platskortet, som är
     // en egen yta i stängregistret (kort, #1865)
     const shown = (emblems ?? []).filter(em => flagUrl(em));
@@ -1099,7 +1112,7 @@ export class Panel {
    * föregångare och vad det blev. Efterträdare som finns som riken är knappar som börjar följa det riket.
    */
   showFacts(opts) {
-    const { kind, kindWord = null, name, color, symbol = '', symbolKind = null, facts: f, origin = null, place = origin, milestonesTitle = ui('facts.milestones'), mapNote = '', curveId = '', wars = [], lineage = null, capitalPoint = null, empireMap = false, empireId = null, year = null, places = [], factsKey = '', focusCard = false } = opts;
+    const { kind, kindWord = null, name, color, symbol = '', symbolKind = null, facts: f, origin = null, place = origin, milestonesTitle = ui('facts.milestones'), mapNote = '', curveId = '', wars = [], lineage = null, capitalPoint = null, capitalNow = [], empireMap = false, empireId = null, year = null, places = [], factsKey = '', focusCard = false } = opts;
     const fall = empireId ? this.empireTourFor?.(empireId) : null; // rikets fall som tur (#499)
     // Rikets krig (#76): krig som anger riket i empires, i tidsordning; bara de som syns enligt granskningsstatusen
     const shownWars = wars.filter(w => isVisibleReview(w.review));
@@ -1113,7 +1126,7 @@ export class Panel {
     // kind: 'empire', 'vanished' (försvunnet land), 'area' (område som inte är en stat, #1300), 'capitalPoint' (stat utan känd
     // gräns, #2930) eller 'religion'; namnet som visas står i facts.kind.<kind>, för ett område följt av typordet (kindWord)
     const subj = kind === 'empire' ? 'Riket' : kind === 'vanished' ? 'Landet' : kind === 'area' ? 'Området' : kind === 'capitalPoint' ? 'Staten' : 'Religionen';
-    const srcs = [...new Set([...(f.sources ?? []), ...(f.milestones ?? []).flatMap(m => m.sources ?? []), ...(lineage?.sources ?? []), ...(capitalPoint?.sources ?? [])])]
+    const srcs = [...new Set([...(f.sources ?? []), ...(f.milestones ?? []).flatMap(m => m.sources ?? []), ...(lineage?.sources ?? []), ...(capitalPoint?.sources ?? []), ...capitalNow.flatMap(c => c.sources)])]
       .map(id => this.srcById[id]).filter(Boolean);
     // Riken har ofta mer fördjupning än ryms i det mobila arket. Sammanfattningen
     // står därför alltid först, medan utveckling och kartans underlag öppnas vid behov (#359).
@@ -1121,10 +1134,10 @@ export class Panel {
     // Dagens länder (#1955): länder vars kort nämner riket, med årtalen ur landskortet; knappen följer landet, utom i lektionsläget
     const placesHtml = places.length ? `<div class="war-list empire-places" id="empire-places"><h4 tabindex="-1">${esc(ui('facts.places'))}</h4><ul>${places.map(p =>
       `<li>${this.onFollowPlace && !this.followLocked?.() ? `<button type="button" class="link-btn" data-follow-place="${esc(p.id)}" aria-label="${esc(ui('facts.followPlaceLabel', { name: p.name }))}">▶ ${esc(p.name)}</button>` : esc(p.name)} <span class="meta">${esc(p.years)}</span></li>`).join('')}</ul><p class="meta empire-places-note">${esc(ui('facts.placesNote'))}</p></div>` : '';
-    const overview = `${lineage ? lineageHtml(lineage) : ''}${capitalPoint ? capitalPointHtml(capitalPoint) : ''}
+    const overview = `${lineage ? lineageHtml(lineage) : ''}${capitalPoint ? capitalPointHtml(capitalPoint) : ''}${capitalNow.length ? capitalNowHtml(capitalNow) : ''}
       <dl class="religion-facts">${(f.items ?? []).map(it => `<dt>${esc(t(it.label))}</dt><dd>${esc(t(it.text))}</dd>`).join('')}</dl>${placesHtml}`;
     // Ett land med bara gräns och en not (kartan före fakta, #644) har inget att visa under Kortfattat
-    const hasOverview = !!(lineage || capitalPoint || f.items?.length || places.length);
+    const hasOverview = !!(lineage || capitalPoint || capitalNow.length || f.items?.length || places.length);
     const development = `${curveId ? `<figure class="area-curve" data-curve="${esc(curveId)}" hidden></figure>` : ''}
       ${f.milestones?.length ? `<div class="war-list"><h4>${esc(milestonesTitle)}</h4><ol>${f.milestones.map(m =>
         `<li><button type="button" class="link-btn" data-year="${Number(m.year)}">${esc(t(m.label) || formatYear(m.year))}</button> ${m.title ? `<b>${esc(t(m.title))}.</b> ` : ''}${esc(t(m.text))}${m.mapNote ? ` <span class="ms-map">${esc(ui('facts.aboutMapInline'))} ${esc(t(m.mapNote))}</span>` : ''}</li>`).join('')}</ol></div>` : ''}
@@ -1162,7 +1175,7 @@ export class Panel {
       ${isEmpire && places.length ? `<p class="places-jump"><button type="button" class="link-btn" data-jump-places aria-controls="empire-places">${esc(ui('facts.placesJump', { n: places.length }))} <span aria-hidden="true">↓</span></button></p>` : ''}
       ${body}`;
     this.setDetailOpen(true);
-    if (factsKey) this.detail.dataset.facts = factsKey;
+    if (factsKey) this.detail.dataset.facts = factsKey; else delete this.detail.dataset.facts;
     this.detail.scrollTop = 0; // efter hidden, annars behåller kortet förra läget
     this.detail.querySelector('[data-close]').addEventListener('click', () => this.onSelect(null));
     // Pilot (#2770, ur #2158): raden högst upp hoppar till Dagens länder, som annars ligger flera skärmhöjder ner. Avsnittet fälls ut om det är hopfällt.
@@ -1249,6 +1262,7 @@ export class Panel {
     const aboutOpen = same && !!this.detail.querySelector('details.detail-about[open]');
     this.detail.dataset.eventId = e.id;
     this.detail.className = `detail detail-card frame-${st.frame}`;
+    delete this.detail.dataset?.facts; // inget rikeskort längre: dess huvudstad syns inte (#3076)
     this.detail.dataset.style = st.variant?.id ?? st.style.id;
     // Rubrik och datumrad först, sedan bilden (#605), så att man ser vad händelsen heter utan att rulla.
     // Platsen står en gång, i datumraden; mobilens knapp "Visa på globen" har platsen i sitt namn (#607).

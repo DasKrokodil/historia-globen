@@ -656,6 +656,7 @@
   "facts.capitalPoint.noBorder": "No known border. The point shows the capital according to the sources, not how large the state was.",
   "facts.capitalPoint.span": "Years according to the sources",
   "facts.capitalPoint.capital": "Capital",
+  "facts.capitalNow": "Capital {span}",
   "review.subject.Staten": "State",
   "review.subject.Årtal och huvudstad": "Years and capital",
   "review.subjectHelp.Staten": "The status applies to the state’s fact box. The years and the capital have their own status, shown next to them.",
