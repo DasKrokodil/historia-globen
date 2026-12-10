@@ -81,6 +81,7 @@ export function entry({ globe, data, labelsEl, refreshSoon, showEmpireFacts }) {
       layer.labelAlpha = s.labels.alpha;
       layer.showNames = s.labels.empireNames;
       layer.modernFlags = s.labels.modernFlags ?? true;
+      layer.factsGroup = s.factsGroup ?? null; // rikets faktaruta är öppen (#3076): dess huvudstad visas
       ensure(s.areaYear); // i ett tidsintervall slutåret (#756)
       // Övergången (#78) är mjuk när tiden spelas upp eller flyttas lite, annars visas nya läget direkt
       const out = layer.update({ year: s.areaYear, smooth: s.playing || Math.abs(s.areaYear - lastYear) <= MAX_JUMP_YEARS });
@@ -399,7 +400,7 @@ export class AreasLayer {
   }
 
   /** Huvudstäder (#474): capitals i varje grupp i empires/index.json, med årsspann (from/to, annars gruppens).
-   *  De visas bara när man följer ett rike i Fokus (onlyGroup), så att kartan inte blir plottrig. */
+   *  De visas bara för riket man följer i Fokus (onlyGroup) eller vars faktaruta är öppen (factsGroup, #3076), så att kartan inte blir plottrig. */
   setCapitals(groups) {
     this.capitals = new Map(groups.filter(g => g.capitals?.length).map(g => [g.id, g]));
   }
@@ -439,8 +440,10 @@ export class AreasLayer {
     this.influence = influenceAt(this.active, year); // lydriken och vasaller (#75)
     // Huvudstaden det här året (#474): bara för riket man följer, och bara när en del av riket syns på kartan
     // (en huvudstad som hör till en viss del, polity, bara när den delen syns)
-    const g = this.onlyGroup && this.capitals?.get(this.onlyGroup);
-    const shown = new Set(this.active.map(({ polity }) => polity.id));
+    // (#3076): också för riket vars faktaruta är öppen (factsGroup), när riket syns på kartan
+    const capGroup = this.onlyGroup ?? this.factsGroup ?? null;
+    const g = capGroup && this.capitals?.get(capGroup);
+    const shown = new Set(this.active.filter(({ polity }) => polity.group === capGroup).map(({ polity }) => polity.id));
     this.activeCapitals = g && shown.size ? g.capitals.filter(c => isVisibleReview(c.review)
       && year >= (c.from ?? g.from) && year <= (c.to ?? g.to) && (!c.polity || shown.has(c.polity))) : [];
     this._rev++; // namnens platser räknas om (#358)

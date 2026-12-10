@@ -420,6 +420,7 @@
   "facts.capitalPoint.noBorder": "Ingen känd gräns. Punkten visar huvudstaden enligt källorna, inte hur stor staten var.",
   "facts.capitalPoint.span": "Årtal enligt källorna",
   "facts.capitalPoint.capital": "Huvudstad",
+  "facts.capitalNow": "Huvudstad {span}",
   "review.subjectHelp.Staten": "Statusen gäller statens faktaruta. Årtal och huvudstad har en egen status, som står vid dem.",
   "focus.capitalPoint": "punkt på huvudstaden",
   "legend.capitalPoint": "Stater utan känd gräns",

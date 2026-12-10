@@ -658,7 +658,7 @@ Rikets nyckelår är också rikets berättelse (#171): när man följer riket i 
   "sources": ["wp-flag-of-france"], "review": "source-checked" }]
 ```
 
-`capitals` (valfritt, #474) i en grupp är rikets huvudstäder med årsspann. De visas som en liten fyrkant i pergament med stadens namn när man följer riket i Fokus, för de år de gällde:
+`capitals` (valfritt, #474) i en grupp är rikets huvudstäder med årsspann. De visas som en liten fyrkant i pergament med stadens namn när man följer riket i Fokus eller har rikets faktaruta öppen (#3076), för de år de gällde, och faktarutan listar dem under Kortfattat som "Huvudstad 1453–1922: Konstantinopel", en rad per stad i tidsordning med källornas not under. En stat utan känd gräns (`capitalPoint`) visar sin huvudstad i sin egen ram och använder inte den raden:
 
 ```json
 "capitals": [{ "name": { "sv": "Bursa", "en": "Bursa" }, "wikidata": "Q40738", "at": [29.081, 40.191], "from": 1335, "to": 1365,

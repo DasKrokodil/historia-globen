@@ -656,6 +656,7 @@
   "facts.capitalPoint.noBorder": "Aucune frontière connue. Le point indique la capitale selon les sources, pas la taille de l’État.",
   "facts.capitalPoint.span": "Dates selon les sources",
   "facts.capitalPoint.capital": "Capitale",
+  "facts.capitalNow": "Capitale {span}",
   "review.subject.Staten": "État",
   "review.subject.Årtal och huvudstad": "Dates et capitale",
   "review.subjectHelp.Staten": "Le statut porte sur la fiche de l’État. Les dates et la capitale ont leur propre statut, indiqué à côté.",

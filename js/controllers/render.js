@@ -187,6 +187,9 @@ export function createRender(app) {
     ff.setAnnouncements(!range);
     ff.update(wholeYear, panel.filters, focus?.eventIds ?? null);
     state.highlight = ff.highlightIds();
+    // Rikets faktaruta är öppen (#3076): huvudstaden visas för det riket som i Fokus (factsGroup, läses av rikeslagret)
+    const factsKey = !panel.detail.hidden && panel.detail.dataset.facts;
+    state.factsGroup = factsKey ? factsKey.split(':')[0] : null;
     const eventsOn = layers.on.events;
     // Alla lager väljer vad som syns (beslut 2), i registrets ordning
     visible = registry.update(state).events;

@@ -46,6 +46,7 @@ export function createState() {
     // Det som är valt eller markerat
     selectedId: null, // händelsen i faktarutan
     highlight: new Set(), // händelserna i det öppna Samtidigt-kortet
+    factsGroup: null, // riket vars faktaruta är öppen: dess huvudstad syns (#3076), sätts vid varje omritning
 
     // Namn och symboler på lagerbilden (#154, #271, #301): storlek och om namnen syns, efter zoom och vy
     labels: { scale: 1, alpha: 1, religionNames: false, empireNames: true },
