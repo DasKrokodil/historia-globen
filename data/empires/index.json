@@ -940,12 +940,7 @@
   },
   {
    "id": "persiska-riket",
-   "name": {
-    "sv": "Persiska riket (akemeniderna)",
-    "en": "Achaemenid Empire",
-    "de": "Perserreich (Achämeniden)",
-    "es": "Imperio persa (aqueménidas)"
-   },
+   "name": {"sv": "Persiska riket (akemeniderna)", "en": "Achaemenid Empire", "de": "Perserreich (Achämeniden)", "es": "Imperio persa (aqueménidas)", "fr": "Empire perse (Achéménides)"},
    "color": "#c08a2e",
    "from": -549,
    "to": -326,
@@ -953,12 +948,7 @@
    "polities": [
     {
      "id": "akemenidiska-riket",
-     "name": {
-      "sv": "Persiska riket",
-      "en": "Achaemenid Empire",
-      "de": "Perserreich",
-      "es": "Imperio persa"
-     },
+     "name": {"sv": "Persiska riket", "en": "Achaemenid Empire", "de": "Perserreich", "es": "Imperio persa", "fr": "Empire perse"},
      "sources": [
       "cliopatria"
      ],
@@ -966,338 +956,113 @@
     }
    ],
    "facts": {
-    "summary": {
-     "sv": "Det akemenidiska riket var ett forntida iranskt rike som grundades av Kyros den store. Det var sin tids största rike och sträckte sig från Balkan och Kyrenaika i väster till Indusdalen i öster.",
-     "en": "The Achaemenid Empire was an ancient Iranian empire founded by Cyrus the Great. It was the largest empire of its time and stretched from the Balkans and Cyrenaica in the west to the Indus Valley in the east.",
-     "de": "Das Achämenidenreich war ein antikes iranisches Reich, das von Kyros dem Großen gegründet wurde. Es war das größte Reich seiner Zeit und erstreckte sich vom Balkan und der Kyrenaika im Westen bis zum Industal im Osten.",
-     "es": "El Imperio aqueménida fue un antiguo imperio iranio fundado por Ciro el Grande. Fue el mayor imperio de su época y se extendía desde los Balcanes y la Cirenaica, en el oeste, hasta el valle del Indo, en el este."
-    },
+    "summary": {"sv": "Det akemenidiska riket var ett forntida iranskt rike som grundades av Kyros den store. Det var sin tids största rike och sträckte sig från Balkan och Kyrenaika i väster till Indusdalen i öster.", "en": "The Achaemenid Empire was an ancient Iranian empire founded by Cyrus the Great. It was the largest empire of its time and stretched from the Balkans and Cyrenaica in the west to the Indus Valley in the east.", "de": "Das Achämenidenreich war ein antikes iranisches Reich, das von Kyros dem Großen gegründet wurde. Es war das größte Reich seiner Zeit und erstreckte sich vom Balkan und der Kyrenaika im Westen bis zum Industal im Osten.", "es": "El Imperio aqueménida fue un antiguo imperio iranio fundado por Ciro el Grande. Fue el mayor imperio de su época y se extendía desde los Balcanes y la Cirenaica, en el oeste, hasta el valle del Indo, en el este.", "fr": "L’Empire achéménide était un empire iranien de l’Antiquité fondé par Cyrus le Grand. C’était le plus grand empire de son époque ; il s’étendait des Balkans et de la Cyrénaïque à l’ouest à la vallée de l’Indus à l’est."},
     "items": [
      {
-      "label": {
-       "sv": "När och var det uppstod",
-       "en": "When and where it arose",
-       "de": "Wann und wo es entstand",
-       "es": "Cuándo y dónde surgió"
-      },
-      "text": {
-       "sv": "År 550 f.Kr., med utgångspunkt i Persis i sydvästra delen av Iranska platån. Kyros den store besegrade Medien, Lydien och Nybabyloniska riket.",
-       "en": "In 550 BC, starting from Persis in the south-west of the Iranian Plateau. Cyrus the Great defeated Media, Lydia and the Neo-Babylonian Empire.",
-       "de": "Im Jahr 550 v. Chr., ausgehend von der Persis im Südwesten des Iranischen Hochlands. Kyros der Große besiegte Medien, Lydien und das Neubabylonische Reich.",
-       "es": "En el 550 a. C., a partir de Persis, en el suroeste de la meseta iraní. Ciro el Grande derrotó a Media, Lidia y el Imperio neobabilónico."
-      }
+      "label": {"sv": "När och var det uppstod", "en": "When and where it arose", "de": "Wann und wo es entstand", "es": "Cuándo y dónde surgió", "fr": "Quand et où il est apparu"},
+      "text": {"sv": "År 550 f.Kr., med utgångspunkt i Persis i sydvästra delen av Iranska platån. Kyros den store besegrade Medien, Lydien och Nybabyloniska riket.", "en": "In 550 BC, starting from Persis in the south-west of the Iranian Plateau. Cyrus the Great defeated Media, Lydia and the Neo-Babylonian Empire.", "de": "Im Jahr 550 v. Chr., ausgehend von der Persis im Südwesten des Iranischen Hochlands. Kyros der Große besiegte Medien, Lydien und das Neubabylonische Reich.", "es": "En el 550 a. C., a partir de Persis, en el suroeste de la meseta iraní. Ciro el Grande derrotó a Media, Lidia y el Imperio neobabilónico.", "fr": "En 550 av. J.-C., à partir de la Perside, dans le sud-ouest du plateau iranien. Cyrus le Grand vainquit la Médie, la Lydie et l’Empire néo-babylonien."}
      },
      {
-      "label": {
-       "sv": "Hur det slutade",
-       "en": "How it ended",
-       "de": "Wie es endete",
-       "es": "Cómo terminó"
-      },
-      "text": {
-       "sv": "Alexander den store erövrade hela riket i ett fälttåg som började 336 f.Kr. och var klart 330 f.Kr. Efter Alexanders död 323 f.Kr. hamnade det mesta av det gamla riket under Seleukidriket och Ptolemaiska riket.",
-       "en": "Alexander the Great conquered the whole empire in a campaign that began in 336 BC and was complete in 330 BC. After Alexander’s death in 323 BC most of the old empire came under the Seleucid Empire and the Ptolemaic Kingdom.",
-       "de": "Alexander der Große eroberte das ganze Reich in einem Feldzug, der 336 v. Chr. begann und 330 v. Chr. abgeschlossen war. Nach Alexanders Tod 323 v. Chr. kam der größte Teil des alten Reiches unter das Seleukidenreich und das Ptolemäerreich.",
-       "es": "Alejandro Magno conquistó todo el imperio en una campaña que comenzó en el 336 a. C. y concluyó en el 330 a. C. Tras la muerte de Alejandro en el 323 a. C., la mayor parte del antiguo imperio pasó al Imperio seléucida y al Reino ptolemaico."
-      }
+      "label": {"sv": "Hur det slutade", "en": "How it ended", "de": "Wie es endete", "es": "Cómo terminó", "fr": "Comment il a pris fin"},
+      "text": {"sv": "Alexander den store erövrade hela riket i ett fälttåg som började 336 f.Kr. och var klart 330 f.Kr. Efter Alexanders död 323 f.Kr. hamnade det mesta av det gamla riket under Seleukidriket och Ptolemaiska riket.", "en": "Alexander the Great conquered the whole empire in a campaign that began in 336 BC and was complete in 330 BC. After Alexander’s death in 323 BC most of the old empire came under the Seleucid Empire and the Ptolemaic Kingdom.", "de": "Alexander der Große eroberte das ganze Reich in einem Feldzug, der 336 v. Chr. begann und 330 v. Chr. abgeschlossen war. Nach Alexanders Tod 323 v. Chr. kam der größte Teil des alten Reiches unter das Seleukidenreich und das Ptolemäerreich.", "es": "Alejandro Magno conquistó todo el imperio en una campaña que comenzó en el 336 a. C. y concluyó en el 330 a. C. Tras la muerte de Alejandro en el 323 a. C., la mayor parte del antiguo imperio pasó al Imperio seléucida y al Reino ptolemaico.", "fr": "Alexandre le Grand conquit tout l’empire au cours d’une campagne qui commença en 336 av. J.-C. et s’acheva en 330 av. J.-C. Après la mort d’Alexandre en 323 av. J.-C., la plus grande partie de l’ancien empire passa sous le contrôle de l’Empire séleucide et du royaume lagide."}
      },
      {
-      "label": {
-       "sv": "Huvudstäder",
-       "en": "Capitals",
-       "de": "Hauptstädte",
-       "es": "Capitales"
-      },
-      "text": {
-       "sv": "Flera: Babylon, Pasargadae (under Kyros den store) och Susa (under Dareios den store). Ekbatana och Persepolis var ceremoniella huvudstäder.",
-       "en": "Several: Babylon, Pasargadae (under Cyrus the Great) and Susa (under Darius the Great). Ecbatana and Persepolis were ceremonial capitals.",
-       "de": "Mehrere: Babylon, Pasargadai (unter Kyros dem Großen) und Susa (unter Dareios dem Großen). Ekbatana und Persepolis waren zeremonielle Hauptstädte.",
-       "es": "Varias: Babilonia, Pasargadas (bajo Ciro el Grande) y Susa (bajo Darío el Grande). Ecbatana y Persépolis eran capitales ceremoniales."
-      }
+      "label": {"sv": "Huvudstäder", "en": "Capitals", "de": "Hauptstädte", "es": "Capitales", "fr": "Capitales"},
+      "text": {"sv": "Flera: Babylon, Pasargadae (under Kyros den store) och Susa (under Dareios den store). Ekbatana och Persepolis var ceremoniella huvudstäder.", "en": "Several: Babylon, Pasargadae (under Cyrus the Great) and Susa (under Darius the Great). Ecbatana and Persepolis were ceremonial capitals.", "de": "Mehrere: Babylon, Pasargadai (unter Kyros dem Großen) und Susa (unter Dareios dem Großen). Ekbatana und Persepolis waren zeremonielle Hauptstädte.", "es": "Varias: Babilonia, Pasargadas (bajo Ciro el Grande) y Susa (bajo Darío el Grande). Ecbatana y Persépolis eran capitales ceremoniales.", "fr": "Plusieurs : Babylone, Pasargades (sous Cyrus le Grand) et Suse (sous Darius le Grand). Ecbatane et Persépolis étaient des capitales cérémonielles."}
      },
      {
-      "label": {
-       "sv": "Kända härskare",
-       "en": "Famous rulers",
-       "de": "Bekannte Herrscher",
-       "es": "Gobernantes célebres"
-      },
-      "text": {
-       "sv": "Kyros den store (559–530 f.Kr.), Kambyses II (530–522 f.Kr.), Dareios den store (522–486 f.Kr.), Xerxes I (486–465 f.Kr.) och den siste, Dareios III (336–330 f.Kr.).",
-       "en": "Cyrus the Great (559–530 BC), Cambyses II (530–522 BC), Darius the Great (522–486 BC), Xerxes I (486–465 BC) and the last, Darius III (336–330 BC).",
-       "de": "Kyros der Große (559–530 v. Chr.), Kambyses II. (530–522 v. Chr.), Dareios der Große (522–486 v. Chr.), Xerxes I. (486–465 v. Chr.) und der letzte, Dareios III. (336–330 v. Chr.).",
-       "es": "Ciro el Grande (559-530 a. C.), Cambises II (530-522 a. C.), Darío el Grande (522-486 a. C.), Jerjes I (486-465 a. C.) y el último, Darío III (336-330 a. C.)."
-      }
+      "label": {"sv": "Kända härskare", "en": "Famous rulers", "de": "Bekannte Herrscher", "es": "Gobernantes célebres", "fr": "Souverains connus"},
+      "text": {"sv": "Kyros den store (559–530 f.Kr.), Kambyses II (530–522 f.Kr.), Dareios den store (522–486 f.Kr.), Xerxes I (486–465 f.Kr.) och den siste, Dareios III (336–330 f.Kr.).", "en": "Cyrus the Great (559–530 BC), Cambyses II (530–522 BC), Darius the Great (522–486 BC), Xerxes I (486–465 BC) and the last, Darius III (336–330 BC).", "de": "Kyros der Große (559–530 v. Chr.), Kambyses II. (530–522 v. Chr.), Dareios der Große (522–486 v. Chr.), Xerxes I. (486–465 v. Chr.) und der letzte, Dareios III. (336–330 v. Chr.).", "es": "Ciro el Grande (559-530 a. C.), Cambises II (530-522 a. C.), Darío el Grande (522-486 a. C.), Jerjes I (486-465 a. C.) y el último, Darío III (336-330 a. C.).", "fr": "Cyrus le Grand (559–530 av. J.-C.), Cambyse II (530–522 av. J.-C.), Darius le Grand (522–486 av. J.-C.), Xerxès Ier (486–465 av. J.-C.) et le dernier, Darius III (336–330 av. J.-C.)."}
      },
      {
-      "label": {
-       "sv": "Största utbredning",
-       "en": "Greatest extent",
-       "de": "Größte Ausdehnung",
-       "es": "Mayor extensión"
-      },
-      "text": {
-       "sv": "Cirka 5,5 miljoner km² omkring 500 f.Kr., enligt Wikipedias faktaruta.",
-       "en": "About 5.5 million km² around 500 BC, according to Wikipedia’s fact box.",
-       "de": "Etwa 5,5 Millionen km² um 500 v. Chr., nach der Infobox der Wikipedia.",
-       "es": "Aproximadamente 5,5 millones de km² hacia el 500 a. C., según el recuadro de datos de Wikipedia."
-      }
+      "label": {"sv": "Största utbredning", "en": "Greatest extent", "de": "Größte Ausdehnung", "es": "Mayor extensión", "fr": "Extension maximale"},
+      "text": {"sv": "Cirka 5,5 miljoner km² omkring 500 f.Kr., enligt Wikipedias faktaruta.", "en": "About 5.5 million km² around 500 BC, according to Wikipedia’s fact box.", "de": "Etwa 5,5 Millionen km² um 500 v. Chr., nach der Infobox der Wikipedia.", "es": "Aproximadamente 5,5 millones de km² hacia el 500 a. C., según el recuadro de datos de Wikipedia.", "fr": "Environ 5,5 millions de km² vers 500 av. J.-C., selon l’infobox de Wikipédia."}
      },
      {
-      "label": {
-       "sv": "Språk och religion",
-       "en": "Language and religion",
-       "de": "Sprache und Religion",
-       "es": "Idioma y religión"
-      },
-      "text": {
-       "sv": "Fornpersiska var dynastins språk och arameiska det officiella språket i förvaltningen. Zoroastrism var statsreligion, men många andra religioner fanns i riket. Riket är känt för sin förvaltning, Kungsvägen, ett ordnat postväsende och religiös tolerans, särskilt under Kyros.",
-       "en": "Old Persian was the language of the dynasty and Aramaic the official language of the administration. Zoroastrianism was the state religion, but many other religions existed in the empire. The empire is known for its administration, the Royal Road, an organised postal system and religious tolerance, especially under Cyrus.",
-       "de": "Altpersisch war die Sprache der Dynastie und Aramäisch die Amtssprache der Verwaltung. Der Zoroastrismus war Staatsreligion, doch im Reich gab es viele andere Religionen. Das Reich ist bekannt für seine Verwaltung, die Königsstraße, ein geordnetes Postwesen und religiöse Toleranz, besonders unter Kyros.",
-       "es": "El persa antiguo era la lengua de la dinastía y el arameo, la lengua oficial de la administración. El zoroastrismo era la religión del Estado, pero en el imperio existían muchas otras religiones. El imperio es conocido por su administración, el Camino Real, un servicio postal organizado y la tolerancia religiosa, especialmente bajo Ciro."
-      }
+      "label": {"sv": "Språk och religion", "en": "Language and religion", "de": "Sprache und Religion", "es": "Idioma y religión", "fr": "Langue et religion"},
+      "text": {"sv": "Fornpersiska var dynastins språk och arameiska det officiella språket i förvaltningen. Zoroastrism var statsreligion, men många andra religioner fanns i riket. Riket är känt för sin förvaltning, Kungsvägen, ett ordnat postväsende och religiös tolerans, särskilt under Kyros.", "en": "Old Persian was the language of the dynasty and Aramaic the official language of the administration. Zoroastrianism was the state religion, but many other religions existed in the empire. The empire is known for its administration, the Royal Road, an organised postal system and religious tolerance, especially under Cyrus.", "de": "Altpersisch war die Sprache der Dynastie und Aramäisch die Amtssprache der Verwaltung. Der Zoroastrismus war Staatsreligion, doch im Reich gab es viele andere Religionen. Das Reich ist bekannt für seine Verwaltung, die Königsstraße, ein geordnetes Postwesen und religiöse Toleranz, besonders unter Kyros.", "es": "El persa antiguo era la lengua de la dinastía y el arameo, la lengua oficial de la administración. El zoroastrismo era la religión del Estado, pero en el imperio existían muchas otras religiones. El imperio es conocido por su administración, el Camino Real, un servicio postal organizado y la tolerancia religiosa, especialmente bajo Ciro.", "fr": "Le vieux perse était la langue de la dynastie et l’araméen la langue officielle de l’administration. Le zoroastrisme était la religion d’État, mais de nombreuses autres religions existaient dans l’empire. L’empire est connu pour son administration, la route royale, un système postal organisé et sa tolérance religieuse, particulièrement sous Cyrus."}
      },
      {
-      "label": {
-       "sv": "Symbolen på kartan",
-       "en": "The symbol on the map",
-       "de": "Das Symbol auf der Karte",
-       "es": "El símbolo en el mapa"
-      },
-      "text": {
-       "sv": "Akemenidernas kungliga fältstandar. Xenofon beskriver standaret som Artaxerxes II förde vid Kunaxa som en gyllene örn med utbredda vingar på ett långt spjutskaft, och samma standar sägs ha använts av Kyros den store. Hur det såg ut i detalj vet man inte; teckningen är en förenkling av beskrivningen.",
-       "en": "The royal field standard of the Achaemenids. Xenophon describes the standard that Artaxerxes II carried at Cunaxa as a golden eagle with outspread wings on a long spear shaft, and the same standard is said to have been used by Cyrus the Great. What it looked like in detail is not known; the drawing is a simplification of the description.",
-       "de": "Das königliche Feldzeichen der Achämeniden. Xenophon beschreibt das Feldzeichen, das Artaxerxes II. bei Kunaxa führte, als goldenen Adler mit ausgebreiteten Flügeln auf einem langen Speerschaft, und dasselbe Feldzeichen soll Kyros der Große verwendet haben. Wie es im Einzelnen aussah, weiß man nicht; die Zeichnung ist eine Vereinfachung der Beschreibung.",
-       "es": "El estandarte real de campaña de los aqueménidas. Jenofonte describe el estandarte que Artajerjes II llevó en Cunaxa como un águila de oro con las alas extendidas sobre una larga asta de lanza, y se dice que el mismo estandarte lo usó Ciro el Grande. No se sabe cómo era en detalle; el dibujo es una simplificación de la descripción."
-      }
+      "label": {"sv": "Symbolen på kartan", "en": "The symbol on the map", "de": "Das Symbol auf der Karte", "es": "El símbolo en el mapa", "fr": "Le symbole sur la carte"},
+      "text": {"sv": "Akemenidernas kungliga fältstandar. Xenofon beskriver standaret som Artaxerxes II förde vid Kunaxa som en gyllene örn med utbredda vingar på ett långt spjutskaft, och samma standar sägs ha använts av Kyros den store. Hur det såg ut i detalj vet man inte; teckningen är en förenkling av beskrivningen.", "en": "The royal field standard of the Achaemenids. Xenophon describes the standard that Artaxerxes II carried at Cunaxa as a golden eagle with outspread wings on a long spear shaft, and the same standard is said to have been used by Cyrus the Great. What it looked like in detail is not known; the drawing is a simplification of the description.", "de": "Das königliche Feldzeichen der Achämeniden. Xenophon beschreibt das Feldzeichen, das Artaxerxes II. bei Kunaxa führte, als goldenen Adler mit ausgebreiteten Flügeln auf einem langen Speerschaft, und dasselbe Feldzeichen soll Kyros der Große verwendet haben. Wie es im Einzelnen aussah, weiß man nicht; die Zeichnung ist eine Vereinfachung der Beschreibung.", "es": "El estandarte real de campaña de los aqueménidas. Jenofonte describe el estandarte que Artajerjes II llevó en Cunaxa como un águila de oro con las alas extendidas sobre una larga asta de lanza, y se dice que el mismo estandarte lo usó Ciro el Grande. No se sabe cómo era en detalle; el dibujo es una simplificación de la descripción.", "fr": "L’étendard royal de campagne des Achéménides. Xénophon décrit l’étendard qu’Artaxerxès II portait à Counaxa comme un aigle d’or aux ailes déployées sur une longue hampe de lance, et le même étendard aurait été utilisé par Cyrus le Grand. On ignore à quoi il ressemblait en détail ; le dessin simplifie la description."}
      }
     ],
     "milestones": [
      {
       "year": -549,
-      "label": {
-       "sv": "550 f.Kr.",
-       "en": "550 BC",
-       "de": "550 v. Chr.",
-       "es": "550 a. C."
-      },
-      "title": {
-       "sv": "Kyros grundar riket",
-       "en": "Cyrus founds the empire",
-       "de": "Kyros gründet das Reich",
-       "es": "Ciro funda el imperio"
-      },
-      "text": {
-       "sv": "Kyros den store av akemenidernas ätt grundar riket, med bas på iranska platån. År 547 f.Kr. erövrar han Lydien i Anatolien.",
-       "en": "Cyrus the Great of the Achaemenid dynasty founds the empire, with a base on the Iranian plateau. In 547 BC he conquers Lydia in Anatolia.",
-       "de": "Kyros der Große aus dem Geschlecht der Achämeniden gründet das Reich, mit seiner Basis auf dem Iranischen Hochland. 547 v. Chr. erobert er Lydien in Anatolien.",
-       "es": "Ciro el Grande, de la dinastía aqueménida, funda el imperio, con base en la meseta iraní. En el 547 a. C. conquista Lidia, en Anatolia."
-      },
+      "label": {"sv": "550 f.Kr.", "en": "550 BC", "de": "550 v. Chr.", "es": "550 a. C.", "fr": "550 av. J.-C."},
+      "title": {"sv": "Kyros grundar riket", "en": "Cyrus founds the empire", "de": "Kyros gründet das Reich", "es": "Ciro funda el imperio", "fr": "Cyrus fonde l’empire"},
+      "text": {"sv": "Kyros den store av akemenidernas ätt grundar riket, med bas på iranska platån. År 547 f.Kr. erövrar han Lydien i Anatolien.", "en": "Cyrus the Great of the Achaemenid dynasty founds the empire, with a base on the Iranian plateau. In 547 BC he conquers Lydia in Anatolia.", "de": "Kyros der Große aus dem Geschlecht der Achämeniden gründet das Reich, mit seiner Basis auf dem Iranischen Hochland. 547 v. Chr. erobert er Lydien in Anatolien.", "es": "Ciro el Grande, de la dinastía aqueménida, funda el imperio, con base en la meseta iraní. En el 547 a. C. conquista Lidia, en Anatolia.", "fr": "Cyrus le Grand, de la dynastie des Achéménides, fonde l’empire à partir du plateau iranien. En 547 av. J.-C., il conquiert la Lydie en Anatolie."},
       "sources": [
        "wp-achaemenid-empire"
       ],
-      "mapNote": {
-       "sv": "Kartan börjar 550 f.Kr. och visar riket redan då med cirka 3,3 miljoner km².",
-       "en": "The map begins in 550 BC and shows the empire already then with about 3.3 million km².",
-       "de": "Die Karte beginnt 550 v. Chr. und zeigt das Reich schon dann mit etwa 3,3 Millionen km².",
-       "es": "El mapa comienza en el 550 a. C. y muestra el imperio ya entonces con unos 3,3 millones de km²."
-      }
+      "mapNote": {"sv": "Kartan börjar 550 f.Kr. och visar riket redan då med cirka 3,3 miljoner km².", "en": "The map begins in 550 BC and shows the empire already then with about 3.3 million km².", "de": "Die Karte beginnt 550 v. Chr. und zeigt das Reich schon dann mit etwa 3,3 Millionen km².", "es": "El mapa comienza en el 550 a. C. y muestra el imperio ya entonces con unos 3,3 millones de km².", "fr": "La carte commence en 550 av. J.-C. et montre déjà l’empire avec environ 3,3 millions de km²."}
      },
      {
       "year": -538,
-      "label": {
-       "sv": "539 f.Kr.",
-       "en": "539 BC",
-       "de": "539 v. Chr.",
-       "es": "539 a. C."
-      },
-      "title": {
-       "sv": "Babylonien erövras",
-       "en": "Babylonia is conquered",
-       "de": "Babylonien wird erobert",
-       "es": "Se conquista Babilonia"
-      },
-      "text": {
-       "sv": "Kyros erövrar Babylonien.",
-       "en": "Cyrus conquers Babylonia.",
-       "de": "Kyros erobert Babylonien.",
-       "es": "Ciro conquista Babilonia."
-      },
+      "label": {"sv": "539 f.Kr.", "en": "539 BC", "de": "539 v. Chr.", "es": "539 a. C.", "fr": "539 av. J.-C."},
+      "title": {"sv": "Babylonien erövras", "en": "Babylonia is conquered", "de": "Babylonien wird erobert", "es": "Se conquista Babilonia", "fr": "La Babylonie est conquise"},
+      "text": {"sv": "Kyros erövrar Babylonien.", "en": "Cyrus conquers Babylonia.", "de": "Kyros erobert Babylonien.", "es": "Ciro conquista Babilonia.", "fr": "Cyrus conquiert la Babylonie."},
       "sources": [
        "wp-achaemenid-empire"
       ],
-      "mapNote": {
-       "sv": "Kartan visar tillväxten från 540 f.Kr.",
-       "en": "The map shows the growth from 540 BC.",
-       "de": "Die Karte zeigt das Wachstum ab 540 v. Chr.",
-       "es": "El mapa muestra el crecimiento a partir del 540 a. C."
-      }
+      "mapNote": {"sv": "Kartan visar tillväxten från 540 f.Kr.", "en": "The map shows the growth from 540 BC.", "de": "Die Karte zeigt das Wachstum ab 540 v. Chr.", "es": "El mapa muestra el crecimiento a partir del 540 a. C.", "fr": "La carte montre l’expansion à partir de 540 av. J.-C."}
      },
      {
       "year": -524,
-      "label": {
-       "sv": "525 f.Kr.",
-       "en": "525 BC",
-       "de": "525 v. Chr.",
-       "es": "525 a. C."
-      },
-      "title": {
-       "sv": "Egypten erövras",
-       "en": "Egypt is conquered",
-       "de": "Ägypten wird erobert",
-       "es": "Se conquista Egipto"
-      },
-      "text": {
-       "sv": "Kambyses II, Kyros son, besegrar farao Psammetikos III vid Pelusion och erövrar Egypten. Libyerna och grekerna i Kyrene underkastar sig utan strid.",
-       "en": "Cambyses II, Cyrus’s son, defeats Pharaoh Psamtik III at Pelusium and conquers Egypt. The Libyans and the Greeks in Cyrene submit without a fight.",
-       "de": "Kambyses II., der Sohn des Kyros, besiegt Pharao Psammetich III. bei Pelusion und erobert Ägypten. Die Libyer und die Griechen in Kyrene unterwerfen sich kampflos.",
-       "es": "Cambises II, hijo de Ciro, derrota al faraón Psamético III en Pelusio y conquista Egipto. Los libios y los griegos de Cirene se someten sin combatir."
-      },
+      "label": {"sv": "525 f.Kr.", "en": "525 BC", "de": "525 v. Chr.", "es": "525 a. C.", "fr": "525 av. J.-C."},
+      "title": {"sv": "Egypten erövras", "en": "Egypt is conquered", "de": "Ägypten wird erobert", "es": "Se conquista Egipto", "fr": "L’Égypte est conquise"},
+      "text": {"sv": "Kambyses II, Kyros son, besegrar farao Psammetikos III vid Pelusion och erövrar Egypten. Libyerna och grekerna i Kyrene underkastar sig utan strid.", "en": "Cambyses II, Cyrus’s son, defeats Pharaoh Psamtik III at Pelusium and conquers Egypt. The Libyans and the Greeks in Cyrene submit without a fight.", "de": "Kambyses II., der Sohn des Kyros, besiegt Pharao Psammetich III. bei Pelusion und erobert Ägypten. Die Libyer und die Griechen in Kyrene unterwerfen sich kampflos.", "es": "Cambises II, hijo de Ciro, derrota al faraón Psamético III en Pelusio y conquista Egipto. Los libios y los griegos de Cirene se someten sin combatir.", "fr": "Cambyse II, fils de Cyrus, vainc le pharaon Psammétique III à Péluse et conquiert l’Égypte. Les Libyens et les Grecs de Cyrène se soumettent sans combattre."},
       "sources": [
        "wp-achaemenid-empire"
       ],
-      "mapNote": {
-       "sv": "Kartan visar tillväxten i en period som börjar 530 f.Kr.",
-       "en": "The map shows the growth in a period beginning in 530 BC.",
-       "de": "Die Karte zeigt das Wachstum in einem Zeitraum, der 530 v. Chr. beginnt.",
-       "es": "El mapa muestra el crecimiento en un período que comienza en el 530 a. C."
-      }
+      "mapNote": {"sv": "Kartan visar tillväxten i en period som börjar 530 f.Kr.", "en": "The map shows the growth in a period beginning in 530 BC.", "de": "Die Karte zeigt das Wachstum in einem Zeitraum, der 530 v. Chr. beginnt.", "es": "El mapa muestra el crecimiento en un período que comienza en el 530 a. C.", "fr": "La carte montre l’expansion au cours d’une période qui commence en 530 av. J.-C."}
      },
      {
       "year": -521,
-      "label": {
-       "sv": "522 eller 521 f.Kr.",
-       "en": "522 or 521 BC",
-       "de": "522 oder 521 v. Chr.",
-       "es": "522 o 521 a. C."
-      },
-      "title": {
-       "sv": "Darius I: riket som störst",
-       "en": "Darius I: the empire at its largest",
-       "de": "Dareios I.: das Reich am größten",
-       "es": "Darío I: el imperio en su máxima extensión"
-      },
-      "text": {
-       "sv": "Darius I tar makten efter strider om tronen. Under honom når riket sin största utbredning, cirka 5,5 miljoner km², från Balkan och Kyrenaika i väster till Indusdalen i öster. Från 513 f.Kr. lägger perserna under sig Thrakien, och Makedonien blir lydrike.",
-       "en": "Darius I takes power after fighting over the throne. Under him the empire reaches its greatest extent, about 5.5 million km², from the Balkans and Cyrenaica in the west to the Indus Valley in the east. From 513 BC the Persians bring Thrace under their rule, and Macedonia becomes a vassal state.",
-       "de": "Dareios I. kommt nach Kämpfen um den Thron an die Macht. Unter ihm erreicht das Reich seine größte Ausdehnung, etwa 5,5 Millionen km², vom Balkan und der Kyrenaika im Westen bis zum Industal im Osten. Ab 513 v. Chr. unterwerfen die Perser Thrakien, und Makedonien wird Vasallenstaat.",
-       "es": "Darío I toma el poder tras las luchas por el trono. Bajo su mando el imperio alcanza su mayor extensión, unos 5,5 millones de km², desde los Balcanes y la Cirenaica, en el oeste, hasta el valle del Indo, en el este. A partir del 513 a. C. los persas someten Tracia, y Macedonia se convierte en un Estado vasallo."
-      },
+      "label": {"sv": "522 eller 521 f.Kr.", "en": "522 or 521 BC", "de": "522 oder 521 v. Chr.", "es": "522 o 521 a. C.", "fr": "522 ou 521 av. J.-C."},
+      "title": {"sv": "Darius I: riket som störst", "en": "Darius I: the empire at its largest", "de": "Dareios I.: das Reich am größten", "es": "Darío I: el imperio en su máxima extensión", "fr": "Darius Ier : l’empire à son extension maximale"},
+      "text": {"sv": "Darius I tar makten efter strider om tronen. Under honom når riket sin största utbredning, cirka 5,5 miljoner km², från Balkan och Kyrenaika i väster till Indusdalen i öster. Från 513 f.Kr. lägger perserna under sig Thrakien, och Makedonien blir lydrike.", "en": "Darius I takes power after fighting over the throne. Under him the empire reaches its greatest extent, about 5.5 million km², from the Balkans and Cyrenaica in the west to the Indus Valley in the east. From 513 BC the Persians bring Thrace under their rule, and Macedonia becomes a vassal state.", "de": "Dareios I. kommt nach Kämpfen um den Thron an die Macht. Unter ihm erreicht das Reich seine größte Ausdehnung, etwa 5,5 Millionen km², vom Balkan und der Kyrenaika im Westen bis zum Industal im Osten. Ab 513 v. Chr. unterwerfen die Perser Thrakien, und Makedonien wird Vasallenstaat.", "es": "Darío I toma el poder tras las luchas por el trono. Bajo su mando el imperio alcanza su mayor extensión, unos 5,5 millones de km², desde los Balcanes y la Cirenaica, en el oeste, hasta el valle del Indo, en el este. A partir del 513 a. C. los persas someten Tracia, y Macedonia se convierte en un Estado vasallo.", "fr": "Darius Ier prend le pouvoir après des luttes pour le trône. Sous son règne, l’empire atteint son extension maximale, environ 5,5 millions de km², des Balkans et de la Cyrénaïque à l’ouest à la vallée de l’Indus à l’est. À partir de 513 av. J.-C., les Perses soumettent la Thrace, et la Macédoine devient un État vassal."},
       "sources": [
        "wp-achaemenid-empire"
       ],
-      "mapNote": {
-       "sv": "Kartan visar riket som störst, cirka 5,6 miljoner km², från 500 f.Kr.",
-       "en": "The map shows the empire at its largest, about 5.6 million km², from 500 BC.",
-       "de": "Die Karte zeigt das Reich ab 500 v. Chr. in seiner größten Ausdehnung, etwa 5,6 Millionen km².",
-       "es": "El mapa muestra el imperio en su máxima extensión, unos 5,6 millones de km², a partir del 500 a. C."
-      }
+      "mapNote": {"sv": "Kartan visar riket som störst, cirka 5,6 miljoner km², från 500 f.Kr.", "en": "The map shows the empire at its largest, about 5.6 million km², from 500 BC.", "de": "Die Karte zeigt das Reich ab 500 v. Chr. in seiner größten Ausdehnung, etwa 5,6 Millionen km².", "es": "El mapa muestra el imperio en su máxima extensión, unos 5,6 millones de km², a partir del 500 a. C.", "fr": "La carte montre l’empire à son extension maximale, environ 5,6 millions de km², à partir de 500 av. J.-C."}
      },
      {
       "year": -491,
-      "label": {
-       "sv": "492–479 f.Kr.",
-       "en": "492–479 BC",
-       "de": "492–479 v. Chr.",
-       "es": "492-479 a. C."
-      },
-      "title": {
-       "sv": "Krigen mot grekerna",
-       "en": "The wars against the Greeks",
-       "de": "Die Kriege gegen die Griechen",
-       "es": "Las guerras contra los griegos"
-      },
-      "text": {
-       "sv": "Perserna försöker erövra det grekiska fastlandet. De besegras vid Marathon 490 f.Kr. och efter Salamis och Plataiai 480–479 f.Kr. Efter förlusterna drar sig perserna ur Europa, och Makedonien och de joniska städerna blir självständiga igen.",
-       "en": "The Persians try to conquer the Greek mainland. They are defeated at Marathon in 490 BC and after Salamis and Plataea in 480–479 BC. After the losses the Persians withdraw from Europe, and Macedonia and the Ionian cities become independent again.",
-       "de": "Die Perser versuchen, das griechische Festland zu erobern. Sie werden 490 v. Chr. bei Marathon und nach Salamis und Plataiai 480–479 v. Chr. besiegt. Nach den Niederlagen ziehen sich die Perser aus Europa zurück, und Makedonien und die ionischen Städte werden wieder unabhängig.",
-       "es": "Los persas intentan conquistar la Grecia continental. Son derrotados en Maratón en el 490 a. C. y tras Salamina y Platea en 480-479 a. C. Después de las derrotas, los persas se retiran de Europa, y Macedonia y las ciudades jonias vuelven a ser independientes."
-      },
+      "label": {"sv": "492–479 f.Kr.", "en": "492–479 BC", "de": "492–479 v. Chr.", "es": "492-479 a. C.", "fr": "492–479 av. J.-C."},
+      "title": {"sv": "Krigen mot grekerna", "en": "The wars against the Greeks", "de": "Die Kriege gegen die Griechen", "es": "Las guerras contra los griegos", "fr": "Les guerres contre les Grecs"},
+      "text": {"sv": "Perserna försöker erövra det grekiska fastlandet. De besegras vid Marathon 490 f.Kr. och efter Salamis och Plataiai 480–479 f.Kr. Efter förlusterna drar sig perserna ur Europa, och Makedonien och de joniska städerna blir självständiga igen.", "en": "The Persians try to conquer the Greek mainland. They are defeated at Marathon in 490 BC and after Salamis and Plataea in 480–479 BC. After the losses the Persians withdraw from Europe, and Macedonia and the Ionian cities become independent again.", "de": "Die Perser versuchen, das griechische Festland zu erobern. Sie werden 490 v. Chr. bei Marathon und nach Salamis und Plataiai 480–479 v. Chr. besiegt. Nach den Niederlagen ziehen sich die Perser aus Europa zurück, und Makedonien und die ionischen Städte werden wieder unabhängig.", "es": "Los persas intentan conquistar la Grecia continental. Son derrotados en Maratón en el 490 a. C. y tras Salamina y Platea en 480-479 a. C. Después de las derrotas, los persas se retiran de Europa, y Macedonia y las ciudades jonias vuelven a ser independientes.", "fr": "Les Perses tentent de conquérir la Grèce continentale. Ils sont vaincus à Marathon en 490 av. J.-C. et après Salamine et Platées en 480–479 av. J.-C. Après ces défaites, les Perses se retirent d’Europe, et la Macédoine et les cités ioniennes redeviennent indépendantes."},
       "sources": [
        "wp-achaemenid-empire",
        "wp-greco-persian-wars"
       ],
-      "mapNote": {
-       "sv": "Kartan visar ingen minskning efter krigen: ytan är densamma 500–405 f.Kr.",
-       "en": "The map shows no decrease after the wars: the area is the same in 500–405 BC.",
-       "de": "Die Karte zeigt nach den Kriegen keine Abnahme: Die Fläche ist 500–405 v. Chr. dieselbe.",
-       "es": "El mapa no muestra ninguna disminución tras las guerras: la superficie es la misma entre el 500 y el 405 a. C."
-      }
+      "mapNote": {"sv": "Kartan visar ingen minskning efter krigen: ytan är densamma 500–405 f.Kr.", "en": "The map shows no decrease after the wars: the area is the same in 500–405 BC.", "de": "Die Karte zeigt nach den Kriegen keine Abnahme: Die Fläche ist 500–405 v. Chr. dieselbe.", "es": "El mapa no muestra ninguna disminución tras las guerras: la superficie es la misma entre el 500 y el 405 a. C.", "fr": "La carte ne montre aucune réduction après les guerres : la superficie reste la même de 500 à 405 av. J.-C."}
      },
      {
       "year": -403,
-      "label": {
-       "sv": "404 f.Kr.",
-       "en": "404 BC",
-       "de": "404 v. Chr.",
-       "es": "404 a. C."
-      },
-      "title": {
-       "sv": "Egypten gör sig fritt",
-       "en": "Egypt breaks free",
-       "de": "Ägypten macht sich frei",
-       "es": "Egipto se libera"
-      },
-      "text": {
-       "sv": "När Darius II dör tar den egyptiske upprorsledaren Amyrtaios tillfället att kasta av sig det persiska styret. Ett försök att återta Egypten 373 f.Kr. misslyckas.",
-       "en": "When Darius II dies, the Egyptian rebel leader Amyrtaeus takes the opportunity to throw off Persian rule. An attempt to retake Egypt in 373 BC fails.",
-       "de": "Als Dareios II. stirbt, nutzt der ägyptische Aufstandsführer Amyrtaios die Gelegenheit, die persische Herrschaft abzuschütteln. Ein Versuch, Ägypten 373 v. Chr. zurückzuerobern, scheitert.",
-       "es": "Cuando muere Darío II, el líder rebelde egipcio Amirteo aprovecha la ocasión para sacudirse el dominio persa. Un intento de reconquistar Egipto en el 373 a. C. fracasa."
-      },
+      "label": {"sv": "404 f.Kr.", "en": "404 BC", "de": "404 v. Chr.", "es": "404 a. C.", "fr": "404 av. J.-C."},
+      "title": {"sv": "Egypten gör sig fritt", "en": "Egypt breaks free", "de": "Ägypten macht sich frei", "es": "Egipto se libera", "fr": "L’Égypte se libère"},
+      "text": {"sv": "När Darius II dör tar den egyptiske upprorsledaren Amyrtaios tillfället att kasta av sig det persiska styret. Ett försök att återta Egypten 373 f.Kr. misslyckas.", "en": "When Darius II dies, the Egyptian rebel leader Amyrtaeus takes the opportunity to throw off Persian rule. An attempt to retake Egypt in 373 BC fails.", "de": "Als Dareios II. stirbt, nutzt der ägyptische Aufstandsführer Amyrtaios die Gelegenheit, die persische Herrschaft abzuschütteln. Ein Versuch, Ägypten 373 v. Chr. zurückzuerobern, scheitert.", "es": "Cuando muere Darío II, el líder rebelde egipcio Amirteo aprovecha la ocasión para sacudirse el dominio persa. Un intento de reconquistar Egipto en el 373 a. C. fracasa.", "fr": "À la mort de Darius II, le chef rebelle égyptien Amyrtée profite de l’occasion pour se libérer de la domination perse. Une tentative de reconquête de l’Égypte en 373 av. J.-C. échoue."},
       "sources": [
        "wp-achaemenid-empire"
       ]
      },
      {
       "year": -342,
-      "label": {
-       "sv": "343 f.Kr.",
-       "en": "343 BC",
-       "de": "343 v. Chr.",
-       "es": "343 a. C."
-      },
-      "title": {
-       "sv": "Egypten återerövras",
-       "en": "Egypt is reconquered",
-       "de": "Ägypten wird zurückerobert",
-       "es": "Egipto es reconquistado"
-      },
-      "text": {
-       "sv": "Artaxerxes III erövrar Egypten igen, efter att farao Nektanebo II har besegrats och flytt söderut.",
-       "en": "Artaxerxes III conquers Egypt again, after Pharaoh Nectanebo II has been defeated and fled south.",
-       "de": "Artaxerxes III. erobert Ägypten zurück, nachdem Pharao Nektanebos II. besiegt worden und nach Süden geflohen ist.",
-       "es": "Artajerjes III vuelve a conquistar Egipto, tras ser derrotado el faraón Nectanebo II, que huyó hacia el sur."
-      },
+      "label": {"sv": "343 f.Kr.", "en": "343 BC", "de": "343 v. Chr.", "es": "343 a. C.", "fr": "343 av. J.-C."},
+      "title": {"sv": "Egypten återerövras", "en": "Egypt is reconquered", "de": "Ägypten wird zurückerobert", "es": "Egipto es reconquistado", "fr": "L’Égypte est reconquise"},
+      "text": {"sv": "Artaxerxes III erövrar Egypten igen, efter att farao Nektanebo II har besegrats och flytt söderut.", "en": "Artaxerxes III conquers Egypt again, after Pharaoh Nectanebo II has been defeated and fled south.", "de": "Artaxerxes III. erobert Ägypten zurück, nachdem Pharao Nektanebos II. besiegt worden und nach Süden geflohen ist.", "es": "Artajerjes III vuelve a conquistar Egipto, tras ser derrotado el faraón Nectanebo II, que huyó hacia el sur.", "fr": "Artaxerxès III conquiert de nouveau l’Égypte, après la défaite du pharaon Nectanébo II et sa fuite vers le sud."},
       "sources": [
        "wp-achaemenid-empire"
       ],
-      "mapNote": {
-       "sv": "Kartan visar återerövringen först från 337 f.Kr.",
-       "en": "The map shows the reconquest only from 337 BC.",
-       "de": "Die Karte zeigt die Rückeroberung erst ab 337 v. Chr.",
-       "es": "El mapa muestra la reconquista solo a partir del 337 a. C."
-      }
+      "mapNote": {"sv": "Kartan visar återerövringen först från 337 f.Kr.", "en": "The map shows the reconquest only from 337 BC.", "de": "Die Karte zeigt die Rückeroberung erst ab 337 v. Chr.", "es": "El mapa muestra la reconquista solo a partir del 337 a. C.", "fr": "La carte ne montre la reconquête qu’à partir de 337 av. J.-C."}
      },
      {
       "year": -333,
-      "label": {
-       "sv": "334–331 f.Kr.",
-       "en": "334–331 BC",
-       "de": "334–331 v. Chr.",
-       "es": "334-331 a. C."
-      },
-      "title": {
-       "sv": "Alexander anfaller",
-       "en": "Alexander attacks",
-       "de": "Alexander greift an",
-       "es": "Alejandro ataca"
-      },
-      "text": {
-       "sv": "Alexander den store går över till Asien och besegrar perserna vid Granikos 334, Issos 333 och Gaugamela 331 f.Kr. Från de två senare slagen flyr kung Darius III.",
-       "en": "Alexander the Great crosses into Asia and defeats the Persians at the Granicus in 334, Issus in 333 and Gaugamela in 331 BC. King Darius III flees from the two latter battles.",
-       "de": "Alexander der Große setzt nach Asien über und besiegt die Perser am Granikos 334, bei Issos 333 und bei Gaugamela 331 v. Chr. Aus den beiden letzten Schlachten flieht König Dareios III.",
-       "es": "Alejandro Magno pasa a Asia y derrota a los persas en el Gránico en el 334, en Isos en el 333 y en Gaugamela en el 331 a. C. De estas dos últimas batallas huye el rey Darío III."
-      },
+      "label": {"sv": "334–331 f.Kr.", "en": "334–331 BC", "de": "334–331 v. Chr.", "es": "334-331 a. C.", "fr": "334–331 av. J.-C."},
+      "title": {"sv": "Alexander anfaller", "en": "Alexander attacks", "de": "Alexander greift an", "es": "Alejandro ataca", "fr": "Alexandre attaque"},
+      "text": {"sv": "Alexander den store går över till Asien och besegrar perserna vid Granikos 334, Issos 333 och Gaugamela 331 f.Kr. Från de två senare slagen flyr kung Darius III.", "en": "Alexander the Great crosses into Asia and defeats the Persians at the Granicus in 334, Issus in 333 and Gaugamela in 331 BC. King Darius III flees from the two latter battles.", "de": "Alexander der Große setzt nach Asien über und besiegt die Perser am Granikos 334, bei Issos 333 und bei Gaugamela 331 v. Chr. Aus den beiden letzten Schlachten flieht König Dareios III.", "es": "Alejandro Magno pasa a Asia y derrota a los persas en el Gránico en el 334, en Isos en el 333 y en Gaugamela en el 331 a. C. De estas dos últimas batallas huye el rey Darío III.", "fr": "Alexandre le Grand passe en Asie et vainc les Perses au Granique en 334, à Issos en 333 et à Gaugamèles en 331 av. J.-C. Le roi Darius III s’enfuit lors des deux dernières batailles."},
       "sources": [
        "wp-achaemenid-empire",
        "wp-macedonia-ancient"
@@ -1305,42 +1070,17 @@
      },
      {
       "year": -329,
-      "label": {
-       "sv": "330 f.Kr.",
-       "en": "330 BC",
-       "de": "330 v. Chr.",
-       "es": "330 a. C."
-      },
-      "title": {
-       "sv": "Riket faller",
-       "en": "The empire falls",
-       "de": "Das Reich fällt",
-       "es": "El imperio cae"
-      },
-      "text": {
-       "sv": "Persepolis bränns, och Darius III dödas av sin egen satrap Bessos. Alexander har erövrat hela riket och lägger det under Makedoniska riket.",
-       "en": "Persepolis is burned, and Darius III is killed by his own satrap Bessus. Alexander has conquered the whole empire and places it under the Macedonian Empire.",
-       "de": "Persepolis wird niedergebrannt, und Dareios III. wird von seinem eigenen Satrapen Bessos getötet. Alexander hat das ganze Reich erobert und unterstellt es dem Makedonischen Reich.",
-       "es": "Persépolis es incendiada, y Darío III es asesinado por su propio sátrapa Beso. Alejandro ha conquistado todo el imperio y lo incorpora al Imperio macedonio."
-      },
+      "label": {"sv": "330 f.Kr.", "en": "330 BC", "de": "330 v. Chr.", "es": "330 a. C.", "fr": "330 av. J.-C."},
+      "title": {"sv": "Riket faller", "en": "The empire falls", "de": "Das Reich fällt", "es": "El imperio cae", "fr": "La chute de l’empire"},
+      "text": {"sv": "Persepolis bränns, och Darius III dödas av sin egen satrap Bessos. Alexander har erövrat hela riket och lägger det under Makedoniska riket.", "en": "Persepolis is burned, and Darius III is killed by his own satrap Bessus. Alexander has conquered the whole empire and places it under the Macedonian Empire.", "de": "Persepolis wird niedergebrannt, und Dareios III. wird von seinem eigenen Satrapen Bessos getötet. Alexander hat das ganze Reich erobert und unterstellt es dem Makedonischen Reich.", "es": "Persépolis es incendiada, y Darío III es asesinado por su propio sátrapa Beso. Alejandro ha conquistado todo el imperio y lo incorpora al Imperio macedonio.", "fr": "Persépolis est incendiée, et Darius III est tué par son propre satrape Bessos. Alexandre a conquis tout l’empire et le place sous l’autorité du royaume de Macédoine."},
       "sources": [
        "wp-achaemenid-empire",
        "wp-macedonia-ancient"
       ],
-      "mapNote": {
-       "sv": "Kartan visar riket, med minskande yta, till och med 327 f.Kr.",
-       "en": "The map shows the empire, with a decreasing area, up to and including 327 BC.",
-       "de": "Die Karte zeigt das Reich mit abnehmender Fläche bis einschließlich 327 v. Chr.",
-       "es": "El mapa muestra el imperio, con una superficie decreciente, hasta el 327 a. C. inclusive."
-      }
+      "mapNote": {"sv": "Kartan visar riket, med minskande yta, till och med 327 f.Kr.", "en": "The map shows the empire, with a decreasing area, up to and including 327 BC.", "de": "Die Karte zeigt das Reich mit abnehmender Fläche bis einschließlich 327 v. Chr.", "es": "El mapa muestra el imperio, con una superficie decreciente, hasta el 327 a. C. inclusive.", "fr": "La carte montre l’empire, dont la superficie diminue, jusqu’en 327 av. J.-C. inclus."}
      }
     ],
-    "mapNote": {
-     "sv": "Källan anger 550–330 f.Kr.",
-     "en": "The source gives 550–330 BC.",
-     "de": "Die Quelle nennt 550–330 v. Chr.",
-     "es": "La fuente indica 550-330 a. C."
-    },
+    "mapNote": {"sv": "Källan anger 550–330 f.Kr.", "en": "The source gives 550–330 BC.", "de": "Die Quelle nennt 550–330 v. Chr.", "es": "La fuente indica 550-330 a. C.", "fr": "La source indique 550–330 av. J.-C."},
     "sources": [
      "wp-achaemenid-empire",
      "wp-flag-of-iran"
@@ -1351,7 +1091,7 @@
   },
   {
    "id": "alexanders-rike",
-   "name": {"sv": "Makedoniska riket", "en": "Macedonian Empire", "es": "Imperio macedonio", "de": "Makedonisches Reich"},
+   "name": {"sv": "Makedoniska riket", "en": "Macedonian Empire", "es": "Imperio macedonio", "de": "Makedonisches Reich", "fr": "Royaume de Macédoine"},
    "color": "#3f7fb5",
    "from": -674,
    "to": -291,
@@ -1359,7 +1099,7 @@
    "polities": [
     {
      "id": "makedoniska-riket",
-     "name": {"sv": "Makedoniska riket", "en": "Macedonian Empire", "es": "Imperio macedonio", "de": "Makedonisches Reich"},
+     "name": {"sv": "Makedoniska riket", "en": "Macedonian Empire", "es": "Imperio macedonio", "de": "Makedonisches Reich", "fr": "Royaume de Macédoine"},
      "sources": [
       "cliopatria"
      ],
@@ -1367,70 +1107,70 @@
     }
    ],
    "facts": {
-    "summary": {"sv": "Makedonien var ett forntida kungadöme i nordöstra delen av den grekiska halvön. Under Filip II blev det den ledande makten i Grekland, och hans son Alexander den store erövrade Persiska riket ända till floden Indus.", "en": "Macedonia was an ancient kingdom in the north-eastern part of the Greek peninsula. Under Philip II it became the leading power in Greece, and his son Alexander the Great conquered the Persian Empire all the way to the river Indus.", "es": "Macedonia fue un antiguo reino en la parte nororiental de la península griega. Bajo Filipo II se convirtió en la potencia dominante de Grecia, y su hijo Alejandro Magno conquistó el Imperio persa hasta el río Indo.", "de": "Makedonien war ein antikes Königreich im Nordosten der griechischen Halbinsel. Unter Philipp II. wurde es zur führenden Macht in Griechenland, und sein Sohn Alexander der Große eroberte das Perserreich bis zum Indus."},
+    "summary": {"sv": "Makedonien var ett forntida kungadöme i nordöstra delen av den grekiska halvön. Under Filip II blev det den ledande makten i Grekland, och hans son Alexander den store erövrade Persiska riket ända till floden Indus.", "en": "Macedonia was an ancient kingdom in the north-eastern part of the Greek peninsula. Under Philip II it became the leading power in Greece, and his son Alexander the Great conquered the Persian Empire all the way to the river Indus.", "es": "Macedonia fue un antiguo reino en la parte nororiental de la península griega. Bajo Filipo II se convirtió en la potencia dominante de Grecia, y su hijo Alejandro Magno conquistó el Imperio persa hasta el río Indo.", "de": "Makedonien war ein antikes Königreich im Nordosten der griechischen Halbinsel. Unter Philipp II. wurde es zur führenden Macht in Griechenland, und sein Sohn Alexander der Große eroberte das Perserreich bis zum Indus.", "fr": "La Macédoine était un royaume de l’Antiquité situé dans le nord-est de la péninsule grecque. Sous Philippe II, elle devint la puissance dominante en Grèce, et son fils Alexandre le Grand conquit l’Empire perse jusqu’au fleuve Indus."},
     "items": [
      {
-      "label": {"sv": "När och var det uppstod", "en": "When and where it arose", "es": "Cuándo y dónde surgió", "de": "Wann und wo es entstand"},
-      "text": {"sv": "Troligen under 600-talet f.Kr., enligt sagan grundat av Karanos eller Perdikkas I. Före 300-talet f.Kr. var det ett litet kungadöme, och en tid var det underställt Persiska riket, först som vasall och sedan som en del av riket fram till 479 f.Kr.", "en": "Probably in the 7th century BC, according to legend founded by Caranus or Perdiccas I. Before the 4th century BC it was a small kingdom, and for a time it was subject to the Persian Empire, first as a vassal and then as part of the empire until 479 BC.", "es": "Probablemente en el siglo VII a. C.; según la leyenda, lo fundó Carano o Pérdicas I. Antes del siglo IV a. C. era un pequeño reino, y durante un tiempo estuvo sometido al Imperio persa, primero como vasallo y luego como parte del imperio hasta el 479 a. C.", "de": "Wahrscheinlich im 7. Jahrhundert v. Chr., der Sage nach von Karanos oder Perdikkas I. gegründet. Vor dem 4. Jahrhundert v. Chr. war es ein kleines Königreich und zeitweise dem Perserreich unterstellt, zunächst als Vasall und dann bis 479 v. Chr. als Teil des Reiches."}
+      "label": {"sv": "När och var det uppstod", "en": "When and where it arose", "es": "Cuándo y dónde surgió", "de": "Wann und wo es entstand", "fr": "Quand et où il est apparu"},
+      "text": {"sv": "Troligen under 600-talet f.Kr., enligt sagan grundat av Karanos eller Perdikkas I. Före 300-talet f.Kr. var det ett litet kungadöme, och en tid var det underställt Persiska riket, först som vasall och sedan som en del av riket fram till 479 f.Kr.", "en": "Probably in the 7th century BC, according to legend founded by Caranus or Perdiccas I. Before the 4th century BC it was a small kingdom, and for a time it was subject to the Persian Empire, first as a vassal and then as part of the empire until 479 BC.", "es": "Probablemente en el siglo VII a. C.; según la leyenda, lo fundó Carano o Pérdicas I. Antes del siglo IV a. C. era un pequeño reino, y durante un tiempo estuvo sometido al Imperio persa, primero como vasallo y luego como parte del imperio hasta el 479 a. C.", "de": "Wahrscheinlich im 7. Jahrhundert v. Chr., der Sage nach von Karanos oder Perdikkas I. gegründet. Vor dem 4. Jahrhundert v. Chr. war es ein kleines Königreich und zeitweise dem Perserreich unterstellt, zunächst als Vasall und dann bis 479 v. Chr. als Teil des Reiches.", "fr": "Probablement au VIIe siècle av. J.-C., fondé selon la légende par Caranos ou Perdiccas Ier. Avant le IVe siècle av. J.-C., c’était un petit royaume, et il fut pendant un temps soumis à l’Empire perse, d’abord comme vassal, puis comme partie de l’empire jusqu’en 479 av. J.-C."}
      },
      {
-      "label": {"sv": "Hur det slutade", "en": "How it ended", "es": "Cómo terminó", "de": "Wie es endete"},
-      "text": {"sv": "Alexanders rike delades efter hans död 323 f.Kr., men Makedonien fanns kvar som kungadöme. Rom avskaffade monarkin efter tredje makedoniska kriget 168 f.Kr. Ett kort återupplivande 150–148 f.Kr. slutade med att Makedonien blev romersk provins.", "en": "Alexander’s empire was divided after his death in 323 BC, but Macedonia remained as a kingdom. Rome abolished the monarchy after the Third Macedonian War in 168 BC. A brief revival in 150–148 BC ended with Macedonia becoming a Roman province.", "es": "El imperio de Alejandro se dividió tras su muerte en el 323 a. C., pero Macedonia siguió existiendo como reino. Roma abolió la monarquía tras la Tercera Guerra Macedónica, en el 168 a. C. Un breve resurgimiento en 150-148 a. C. terminó con la conversión de Macedonia en provincia romana.", "de": "Alexanders Reich wurde nach seinem Tod 323 v. Chr. aufgeteilt, doch Makedonien bestand als Königreich weiter. Rom schaffte die Monarchie nach dem Dritten Makedonischen Krieg 168 v. Chr. ab. Eine kurze Wiederherstellung 150–148 v. Chr. endete damit, dass Makedonien römische Provinz wurde."}
+      "label": {"sv": "Hur det slutade", "en": "How it ended", "es": "Cómo terminó", "de": "Wie es endete", "fr": "Comment il a pris fin"},
+      "text": {"sv": "Alexanders rike delades efter hans död 323 f.Kr., men Makedonien fanns kvar som kungadöme. Rom avskaffade monarkin efter tredje makedoniska kriget 168 f.Kr. Ett kort återupplivande 150–148 f.Kr. slutade med att Makedonien blev romersk provins.", "en": "Alexander’s empire was divided after his death in 323 BC, but Macedonia remained as a kingdom. Rome abolished the monarchy after the Third Macedonian War in 168 BC. A brief revival in 150–148 BC ended with Macedonia becoming a Roman province.", "es": "El imperio de Alejandro se dividió tras su muerte en el 323 a. C., pero Macedonia siguió existiendo como reino. Roma abolió la monarquía tras la Tercera Guerra Macedónica, en el 168 a. C. Un breve resurgimiento en 150-148 a. C. terminó con la conversión de Macedonia en provincia romana.", "de": "Alexanders Reich wurde nach seinem Tod 323 v. Chr. aufgeteilt, doch Makedonien bestand als Königreich weiter. Rom schaffte die Monarchie nach dem Dritten Makedonischen Krieg 168 v. Chr. ab. Eine kurze Wiederherstellung 150–148 v. Chr. endete damit, dass Makedonien römische Provinz wurde.", "fr": "L’empire d’Alexandre fut partagé après sa mort en 323 av. J.-C., mais la Macédoine subsista en tant que royaume. Rome abolit la monarchie après la troisième guerre de Macédoine en 168 av. J.-C. Un bref rétablissement en 150–148 av. J.-C. se termina par la transformation de la Macédoine en province romaine."}
      },
      {
-      "label": {"sv": "Huvudstäder", "en": "Capitals", "es": "Capitales", "de": "Hauptstädte"},
-      "text": {"sv": "Aigai fram till 399 f.Kr., därefter Pella.", "en": "Aigai until 399 BC, then Pella.", "es": "Aigai hasta el 399 a. C. y, después, Pela.", "de": "Aigai bis 399 v. Chr., danach Pella."}
+      "label": {"sv": "Huvudstäder", "en": "Capitals", "es": "Capitales", "de": "Hauptstädte", "fr": "Capitales"},
+      "text": {"sv": "Aigai fram till 399 f.Kr., därefter Pella.", "en": "Aigai until 399 BC, then Pella.", "es": "Aigai hasta el 399 a. C. y, después, Pela.", "de": "Aigai bis 399 v. Chr., danach Pella.", "fr": "Aigai jusqu’en 399 av. J.-C., puis Pella."}
      },
      {
-      "label": {"sv": "Kända härskare", "en": "Famous rulers", "es": "Gobernantes célebres", "de": "Bekannte Herrscher"},
-      "text": {"sv": "Filip II (359–336 f.Kr.), Alexander den store (336–323 f.Kr.), Kassandros (305–297 f.Kr.), Filip V (221–179 f.Kr.) och den siste kungen, Perseus (179–168 f.Kr.).", "en": "Philip II (359–336 BC), Alexander the Great (336–323 BC), Cassander (305–297 BC), Philip V (221–179 BC) and the last king, Perseus (179–168 BC).", "es": "Filipo II (359-336 a. C.), Alejandro Magno (336-323 a. C.), Casandro (305-297 a. C.), Filipo V (221-179 a. C.) y el último rey, Perseo (179-168 a. C.).", "de": "Philipp II. (359–336 v. Chr.), Alexander der Große (336–323 v. Chr.), Kassander (305–297 v. Chr.), Philipp V. (221–179 v. Chr.) und der letzte König, Perseus (179–168 v. Chr.)."}
+      "label": {"sv": "Kända härskare", "en": "Famous rulers", "es": "Gobernantes célebres", "de": "Bekannte Herrscher", "fr": "Souverains connus"},
+      "text": {"sv": "Filip II (359–336 f.Kr.), Alexander den store (336–323 f.Kr.), Kassandros (305–297 f.Kr.), Filip V (221–179 f.Kr.) och den siste kungen, Perseus (179–168 f.Kr.).", "en": "Philip II (359–336 BC), Alexander the Great (336–323 BC), Cassander (305–297 BC), Philip V (221–179 BC) and the last king, Perseus (179–168 BC).", "es": "Filipo II (359-336 a. C.), Alejandro Magno (336-323 a. C.), Casandro (305-297 a. C.), Filipo V (221-179 a. C.) y el último rey, Perseo (179-168 a. C.).", "de": "Philipp II. (359–336 v. Chr.), Alexander der Große (336–323 v. Chr.), Kassander (305–297 v. Chr.), Philipp V. (221–179 v. Chr.) und der letzte König, Perseus (179–168 v. Chr.).", "fr": "Philippe II (359–336 av. J.-C.), Alexandre le Grand (336–323 av. J.-C.), Cassandre (305–297 av. J.-C.), Philippe V (221–179 av. J.-C.) et le dernier roi, Persée (179–168 av. J.-C.)."}
      },
      {
-      "label": {"sv": "Största utbredning", "en": "Greatest extent", "es": "Mayor extensión", "de": "Größte Ausdehnung"},
-      "text": {"sv": "Cirka 5,2 miljoner km² år 323 f.Kr., när Alexander dog, enligt Wikipedias faktaruta.", "en": "About 5.2 million km² in 323 BC, when Alexander died, according to Wikipedia’s fact box.", "es": "Aproximadamente 5,2 millones de km² en el 323 a. C., cuando murió Alejandro, según el recuadro de datos de Wikipedia.", "de": "Etwa 5,2 Millionen km² im Jahr 323 v. Chr., als Alexander starb, laut der Infobox von Wikipedia."}
+      "label": {"sv": "Största utbredning", "en": "Greatest extent", "es": "Mayor extensión", "de": "Größte Ausdehnung", "fr": "Extension maximale"},
+      "text": {"sv": "Cirka 5,2 miljoner km² år 323 f.Kr., när Alexander dog, enligt Wikipedias faktaruta.", "en": "About 5.2 million km² in 323 BC, when Alexander died, according to Wikipedia’s fact box.", "es": "Aproximadamente 5,2 millones de km² en el 323 a. C., cuando murió Alejandro, según el recuadro de datos de Wikipedia.", "de": "Etwa 5,2 Millionen km² im Jahr 323 v. Chr., als Alexander starb, laut der Infobox von Wikipedia.", "fr": "Environ 5,2 millions de km² en 323 av. J.-C., à la mort d’Alexandre, selon l’infobox de Wikipédia."}
      },
      {
-      "label": {"sv": "Språk och religion", "en": "Language and religion", "es": "Idioma y religión", "de": "Sprache und Religion"},
-      "text": {"sv": "Fornmakedoniska, attisk grekiska och koine-grekiska. Grekisk polyteism och hellenistisk religion. Alexanders lärare Aristoteles fick stort inflytande på västerländsk filosofi.", "en": "Ancient Macedonian, Attic Greek and Koine Greek. Greek polytheism and Hellenistic religion. Alexander’s teacher Aristotle gained great influence on Western philosophy.", "es": "Macedonio antiguo, griego ático y griego koiné. Politeísmo griego y religión helenística. Aristóteles, maestro de Alejandro, ejerció una gran influencia en la filosofía occidental.", "de": "Altmakedonisch, attisches Griechisch und Koine-Griechisch. Griechischer Polytheismus und hellenistische Religion. Alexanders Lehrer Aristoteles hatte großen Einfluss auf die abendländische Philosophie."}
+      "label": {"sv": "Språk och religion", "en": "Language and religion", "es": "Idioma y religión", "de": "Sprache und Religion", "fr": "Langue et religion"},
+      "text": {"sv": "Fornmakedoniska, attisk grekiska och koine-grekiska. Grekisk polyteism och hellenistisk religion. Alexanders lärare Aristoteles fick stort inflytande på västerländsk filosofi.", "en": "Ancient Macedonian, Attic Greek and Koine Greek. Greek polytheism and Hellenistic religion. Alexander’s teacher Aristotle gained great influence on Western philosophy.", "es": "Macedonio antiguo, griego ático y griego koiné. Politeísmo griego y religión helenística. Aristóteles, maestro de Alejandro, ejerció una gran influencia en la filosofía occidental.", "de": "Altmakedonisch, attisches Griechisch und Koine-Griechisch. Griechischer Polytheismus und hellenistische Religion. Alexanders Lehrer Aristoteles hatte großen Einfluss auf die abendländische Philosophie.", "fr": "Macédonien ancien, grec attique et koinè. Polythéisme grec et religion hellénistique. Aristote, le précepteur d’Alexandre, eut une grande influence sur la philosophie occidentale."}
      },
      {
-      "label": {"sv": "Symbolen på kartan", "en": "The symbol on the map", "es": "El símbolo en el mapa", "de": "Das Symbol auf der Karte"},
-      "text": {"sv": "Verginasolen, en sol med sexton strålar. Den finns på den gyllene kistan i en kunglig grav från 300-talet f.Kr. i Aigai (Vergina), som tillhörde antingen Filip II, Alexanders far, eller Filip III. Forskarna är oense om den var den makedoniska kungaättens eget tecken eller bara ett vanligt grekiskt prydnadsmotiv.", "en": "The Vergina Sun, a sun with sixteen rays. It is found on the golden chest in a royal tomb from the 4th century BC at Aigai (Vergina), which belonged to either Philip II, Alexander’s father, or Philip III. Scholars disagree about whether it was the Macedonian royal house’s own emblem or only a common Greek decorative motif.", "es": "El Sol de Vergina, un sol de dieciséis rayos. Se encuentra en el cofre de oro de una tumba real del siglo IV a. C. en Aigai (Vergina), que perteneció a Filipo II, el padre de Alejandro, o a Filipo III. Los investigadores discrepan sobre si fue el emblema propio de la casa real macedonia o solo un motivo decorativo griego corriente.", "de": "Der Stern von Vergina, eine Sonne mit sechzehn Strahlen. Er befindet sich auf der goldenen Truhe in einem Königsgrab aus dem 4. Jahrhundert v. Chr. in Aigai (Vergina), das entweder Philipp II., Alexanders Vater, oder Philipp III. gehörte. Die Forschung ist sich uneinig, ob er ein eigenes Zeichen des makedonischen Königshauses oder nur ein verbreitetes griechisches Schmuckmotiv war."}
+      "label": {"sv": "Symbolen på kartan", "en": "The symbol on the map", "es": "El símbolo en el mapa", "de": "Das Symbol auf der Karte", "fr": "Le symbole sur la carte"},
+      "text": {"sv": "Verginasolen, en sol med sexton strålar. Den finns på den gyllene kistan i en kunglig grav från 300-talet f.Kr. i Aigai (Vergina), som tillhörde antingen Filip II, Alexanders far, eller Filip III. Forskarna är oense om den var den makedoniska kungaättens eget tecken eller bara ett vanligt grekiskt prydnadsmotiv.", "en": "The Vergina Sun, a sun with sixteen rays. It is found on the golden chest in a royal tomb from the 4th century BC at Aigai (Vergina), which belonged to either Philip II, Alexander’s father, or Philip III. Scholars disagree about whether it was the Macedonian royal house’s own emblem or only a common Greek decorative motif.", "es": "El Sol de Vergina, un sol de dieciséis rayos. Se encuentra en el cofre de oro de una tumba real del siglo IV a. C. en Aigai (Vergina), que perteneció a Filipo II, el padre de Alejandro, o a Filipo III. Los investigadores discrepan sobre si fue el emblema propio de la casa real macedonia o solo un motivo decorativo griego corriente.", "de": "Der Stern von Vergina, eine Sonne mit sechzehn Strahlen. Er befindet sich auf der goldenen Truhe in einem Königsgrab aus dem 4. Jahrhundert v. Chr. in Aigai (Vergina), das entweder Philipp II., Alexanders Vater, oder Philipp III. gehörte. Die Forschung ist sich uneinig, ob er ein eigenes Zeichen des makedonischen Königshauses oder nur ein verbreitetes griechisches Schmuckmotiv war.", "fr": "Le soleil de Vergina, un soleil à seize rayons. Il figure sur le coffre en or d’une tombe royale du IVe siècle av. J.-C. à Aigai (Vergina), qui appartenait soit à Philippe II, le père d’Alexandre, soit à Philippe III. Les chercheurs ne s’accordent pas sur le fait qu’il s’agissait de l’emblème propre à la maison royale macédonienne ou simplement d’un motif décoratif grec courant."}
      }
     ],
     "milestones": [
      {
       "year": -358,
-      "label": {"sv": "359 f.Kr.", "en": "359 BC", "es": "359 a. C.", "de": "359 v. Chr."},
-      "title": {"sv": "Filip II blir kung", "en": "Philip II becomes king", "es": "Filipo II se convierte en rey", "de": "Philipp II. wird König"},
-      "text": {"sv": "Filip II blir kung. Med en ombildad armé, där falangerna bär långa pikar, lägger han under sig det grekiska fastlandet, Paionien och det thrakiska odrysiska riket genom krig och diplomati.", "en": "Philip II becomes king. With a reformed army, in which the phalanxes carry long pikes, he brings the Greek mainland, Paeonia and the Thracian Odrysian kingdom under his rule through war and diplomacy.", "es": "Filipo II se convierte en rey. Con un ejército reformado, en el que las falanges llevan largas picas, somete a la Grecia continental, Peonia y el reino tracio de los odrisios mediante la guerra y la diplomacia.", "de": "Philipp II. wird König. Mit einem neu aufgestellten Heer, dessen Phalangen lange Spieße tragen, unterwirft er durch Krieg und Diplomatie das griechische Festland, Paionien und das thrakische Odrysenreich."},
+      "label": {"sv": "359 f.Kr.", "en": "359 BC", "es": "359 a. C.", "de": "359 v. Chr.", "fr": "359 av. J.-C."},
+      "title": {"sv": "Filip II blir kung", "en": "Philip II becomes king", "es": "Filipo II se convierte en rey", "de": "Philipp II. wird König", "fr": "Philippe II devient roi"},
+      "text": {"sv": "Filip II blir kung. Med en ombildad armé, där falangerna bär långa pikar, lägger han under sig det grekiska fastlandet, Paionien och det thrakiska odrysiska riket genom krig och diplomati.", "en": "Philip II becomes king. With a reformed army, in which the phalanxes carry long pikes, he brings the Greek mainland, Paeonia and the Thracian Odrysian kingdom under his rule through war and diplomacy.", "es": "Filipo II se convierte en rey. Con un ejército reformado, en el que las falanges llevan largas picas, somete a la Grecia continental, Peonia y el reino tracio de los odrisios mediante la guerra y la diplomacia.", "de": "Philipp II. wird König. Mit einem neu aufgestellten Heer, dessen Phalangen lange Spieße tragen, unterwirft er durch Krieg und Diplomatie das griechische Festland, Paionien und das thrakische Odrysenreich.", "fr": "Philippe II devient roi. Avec une armée réorganisée, dont les phalanges portent de longues piques, il soumet par la guerre et la diplomatie la Grèce continentale, la Péonie et le royaume thrace des Odryses."},
       "sources": [
        "wp-macedonia-ancient"
       ]
      },
      {
       "year": -337,
-      "label": {"sv": "338 f.Kr.", "en": "338 BC", "es": "338 a. C.", "de": "338 v. Chr."},
-      "title": {"sv": "Slaget vid Chaironeia", "en": "The Battle of Chaeronea", "es": "La batalla de Queronea", "de": "Die Schlacht bei Chaironeia"},
-      "text": {"sv": "Filip II besegrar Aten och Thebe vid Chaironeia. Han grundar sedan Korintiska förbundet av grekiska stater, som Makedonien leder.", "en": "Philip II defeats Athens and Thebes at Chaeronea. He then founds the League of Corinth of Greek states, which Macedonia leads.", "es": "Filipo II derrota a Atenas y Tebas en Queronea. A continuación funda la Liga de Corinto, formada por Estados griegos y dirigida por Macedonia.", "de": "Philipp II. besiegt Athen und Theben bei Chaironeia. Danach gründet er den von Makedonien geführten Korinthischen Bund griechischer Staaten."},
+      "label": {"sv": "338 f.Kr.", "en": "338 BC", "es": "338 a. C.", "de": "338 v. Chr.", "fr": "338 av. J.-C."},
+      "title": {"sv": "Slaget vid Chaironeia", "en": "The Battle of Chaeronea", "es": "La batalla de Queronea", "de": "Die Schlacht bei Chaironeia", "fr": "La bataille de Chéronée"},
+      "text": {"sv": "Filip II besegrar Aten och Thebe vid Chaironeia. Han grundar sedan Korintiska förbundet av grekiska stater, som Makedonien leder.", "en": "Philip II defeats Athens and Thebes at Chaeronea. He then founds the League of Corinth of Greek states, which Macedonia leads.", "es": "Filipo II derrota a Atenas y Tebas en Queronea. A continuación funda la Liga de Corinto, formada por Estados griegos y dirigida por Macedonia.", "de": "Philipp II. besiegt Athen und Theben bei Chaironeia. Danach gründet er den von Makedonien geführten Korinthischen Bund griechischer Staaten.", "fr": "Philippe II vainc Athènes et Thèbes à Chéronée. Il fonde ensuite la ligue de Corinthe, qui réunit des États grecs et que dirige la Macédoine."},
       "sources": [
        "wp-macedonia-ancient"
       ]
      },
      {
       "year": -335,
-      "label": {"sv": "336 f.Kr.", "en": "336 BC", "es": "336 a. C.", "de": "336 v. Chr."},
-      "title": {"sv": "Alexander blir kung", "en": "Alexander becomes king", "es": "Alejandro se convierte en rey", "de": "Alexander wird König"},
-      "text": {"sv": "Filip II mördas, och armén utropar hans son Alexander till kung. Alexander slår ned grekernas uppror, förstör Thebe 335 f.Kr. och väljs till ledare för det planerade anfallet mot Persiska riket.", "en": "Philip II is murdered, and the army proclaims his son Alexander king. Alexander puts down the Greeks’ revolt, destroys Thebes in 335 BC and is chosen leader of the planned attack on the Persian Empire.", "es": "Filipo II es asesinado, y el ejército proclama rey a su hijo Alejandro. Alejandro sofoca la revuelta de los griegos, destruye Tebas en el 335 a. C. y es elegido jefe del ataque previsto contra el Imperio persa.", "de": "Philipp II. wird ermordet, und das Heer ruft seinen Sohn Alexander zum König aus. Alexander schlägt den Aufstand der Griechen nieder, zerstört Theben 335 v. Chr. und wird zum Anführer des geplanten Angriffs auf das Perserreich gewählt."},
+      "label": {"sv": "336 f.Kr.", "en": "336 BC", "es": "336 a. C.", "de": "336 v. Chr.", "fr": "336 av. J.-C."},
+      "title": {"sv": "Alexander blir kung", "en": "Alexander becomes king", "es": "Alejandro se convierte en rey", "de": "Alexander wird König", "fr": "Alexandre devient roi"},
+      "text": {"sv": "Filip II mördas, och armén utropar hans son Alexander till kung. Alexander slår ned grekernas uppror, förstör Thebe 335 f.Kr. och väljs till ledare för det planerade anfallet mot Persiska riket.", "en": "Philip II is murdered, and the army proclaims his son Alexander king. Alexander puts down the Greeks’ revolt, destroys Thebes in 335 BC and is chosen leader of the planned attack on the Persian Empire.", "es": "Filipo II es asesinado, y el ejército proclama rey a su hijo Alejandro. Alejandro sofoca la revuelta de los griegos, destruye Tebas en el 335 a. C. y es elegido jefe del ataque previsto contra el Imperio persa.", "de": "Philipp II. wird ermordet, und das Heer ruft seinen Sohn Alexander zum König aus. Alexander schlägt den Aufstand der Griechen nieder, zerstört Theben 335 v. Chr. und wird zum Anführer des geplanten Angriffs auf das Perserreich gewählt.", "fr": "Philippe II est assassiné, et l’armée proclame roi son fils Alexandre. Alexandre réprime la révolte des Grecs, détruit Thèbes en 335 av. J.-C. et est choisi pour diriger l’attaque prévue contre l’Empire perse."},
       "sources": [
        "wp-macedonia-ancient"
       ]
      },
      {
       "year": -333,
-      "label": {"sv": "334–330 f.Kr.", "en": "334–330 BC", "es": "334-330 a. C.", "de": "334–330 v. Chr."},
-      "title": {"sv": "Persiska riket erövras", "en": "The Persian Empire is conquered", "es": "Se conquista el Imperio persa", "de": "Das Perserreich wird erobert"},
-      "text": {"sv": "Alexander besegrar perserna vid Granikos 334, Issos 333 och Gaugamela 331 f.Kr. År 330 f.Kr. dödas Darius III av sin satrap Bessos, och Alexander tar över Persiska riket.", "en": "Alexander defeats the Persians at the Granicus in 334, Issus in 333 and Gaugamela in 331 BC. In 330 BC Darius III is killed by his satrap Bessus, and Alexander takes over the Persian Empire.", "es": "Alejandro derrota a los persas en el Gránico en el 334, en Isos en el 333 y en Gaugamela en el 331 a. C. En el 330 a. C. Darío III es asesinado por su sátrapa Beso, y Alejandro se hace con el Imperio persa.", "de": "Alexander besiegt die Perser am Granikos 334, bei Issos 333 und bei Gaugamela 331 v. Chr. Im Jahr 330 v. Chr. wird Dareios III. von seinem Satrapen Bessos getötet, und Alexander übernimmt das Perserreich."},
+      "label": {"sv": "334–330 f.Kr.", "en": "334–330 BC", "es": "334-330 a. C.", "de": "334–330 v. Chr.", "fr": "334–330 av. J.-C."},
+      "title": {"sv": "Persiska riket erövras", "en": "The Persian Empire is conquered", "es": "Se conquista el Imperio persa", "de": "Das Perserreich wird erobert", "fr": "L’Empire perse est conquis"},
+      "text": {"sv": "Alexander besegrar perserna vid Granikos 334, Issos 333 och Gaugamela 331 f.Kr. År 330 f.Kr. dödas Darius III av sin satrap Bessos, och Alexander tar över Persiska riket.", "en": "Alexander defeats the Persians at the Granicus in 334, Issus in 333 and Gaugamela in 331 BC. In 330 BC Darius III is killed by his satrap Bessus, and Alexander takes over the Persian Empire.", "es": "Alejandro derrota a los persas en el Gránico en el 334, en Isos en el 333 y en Gaugamela en el 331 a. C. En el 330 a. C. Darío III es asesinado por su sátrapa Beso, y Alejandro se hace con el Imperio persa.", "de": "Alexander besiegt die Perser am Granikos 334, bei Issos 333 und bei Gaugamela 331 v. Chr. Im Jahr 330 v. Chr. wird Dareios III. von seinem Satrapen Bessos getötet, und Alexander übernimmt das Perserreich.", "fr": "Alexandre vainc les Perses au Granique en 334, à Issos en 333 et à Gaugamèles en 331 av. J.-C. En 330 av. J.-C., Darius III est tué par son satrape Bessos, et Alexandre prend le contrôle de l’Empire perse."},
       "sources": [
        "wp-macedonia-ancient",
        "wp-achaemenid-empire",
@@ -1446,18 +1186,18 @@
      },
      {
       "year": -325,
-      "label": {"sv": "326 f.Kr.", "en": "326 BC", "es": "326 a. C.", "de": "326 v. Chr."},
-      "title": {"sv": "Slaget vid Hydaspes", "en": "The Battle of the Hydaspes", "es": "La batalla del Hidaspes", "de": "Die Schlacht am Hydaspes"},
-      "text": {"sv": "Alexander besegrar kung Poros vid floden Hydaspes i dagens Punjab. Riket sträcker sig nu från Grekland och Egypten över Mesopotamien och Persien till Centralasien och dagens Pakistan.", "en": "Alexander defeats King Porus at the river Hydaspes in present-day Punjab. The empire now stretches from Greece and Egypt across Mesopotamia and Persia to Central Asia and present-day Pakistan.", "es": "Alejandro derrota al rey Poro junto al río Hidaspes, en el actual Punyab. El imperio se extiende ahora desde Grecia y Egipto, pasando por Mesopotamia y Persia, hasta Asia central y el actual Pakistán.", "de": "Alexander besiegt König Poros am Fluss Hydaspes im heutigen Punjab. Das Reich erstreckt sich nun von Griechenland und Ägypten über Mesopotamien und Persien bis nach Zentralasien und ins heutige Pakistan."},
+      "label": {"sv": "326 f.Kr.", "en": "326 BC", "es": "326 a. C.", "de": "326 v. Chr.", "fr": "326 av. J.-C."},
+      "title": {"sv": "Slaget vid Hydaspes", "en": "The Battle of the Hydaspes", "es": "La batalla del Hidaspes", "de": "Die Schlacht am Hydaspes", "fr": "La bataille de l’Hydaspe"},
+      "text": {"sv": "Alexander besegrar kung Poros vid floden Hydaspes i dagens Punjab. Riket sträcker sig nu från Grekland och Egypten över Mesopotamien och Persien till Centralasien och dagens Pakistan.", "en": "Alexander defeats King Porus at the river Hydaspes in present-day Punjab. The empire now stretches from Greece and Egypt across Mesopotamia and Persia to Central Asia and present-day Pakistan.", "es": "Alejandro derrota al rey Poro junto al río Hidaspes, en el actual Punyab. El imperio se extiende ahora desde Grecia y Egipto, pasando por Mesopotamia y Persia, hasta Asia central y el actual Pakistán.", "de": "Alexander besiegt König Poros am Fluss Hydaspes im heutigen Punjab. Das Reich erstreckt sich nun von Griechenland und Ägypten über Mesopotamien und Persien bis nach Zentralasien und ins heutige Pakistan.", "fr": "Alexandre vainc le roi Poros sur les rives de l’Hydaspe, dans le Pendjab actuel. L’empire s’étend désormais de la Grèce et de l’Égypte, à travers la Mésopotamie et la Perse, jusqu’à l’Asie centrale et au Pakistan actuel."},
       "sources": [
        "wp-macedonia-ancient"
       ]
      },
      {
       "year": -322,
-      "label": {"sv": "323 f.Kr.", "en": "323 BC", "es": "323 a. C.", "de": "323 v. Chr."},
-      "title": {"sv": "Alexander dör", "en": "Alexander dies", "es": "Muere Alejandro", "de": "Alexander stirbt"},
-      "text": {"sv": "Alexander dör i Babylon utan någon utsedd arvinge. Under krigen mellan hans generaler, diadokerna, delas riket upp.", "en": "Alexander dies in Babylon without a designated heir. During the wars between his generals, the Diadochi, the empire is divided up.", "es": "Alejandro muere en Babilonia sin un heredero designado. Durante las guerras entre sus generales, los diádocos, el imperio se reparte.", "de": "Alexander stirbt in Babylon, ohne einen Erben bestimmt zu haben. In den Kriegen zwischen seinen Generälen, den Diadochen, wird das Reich aufgeteilt."},
+      "label": {"sv": "323 f.Kr.", "en": "323 BC", "es": "323 a. C.", "de": "323 v. Chr.", "fr": "323 av. J.-C."},
+      "title": {"sv": "Alexander dör", "en": "Alexander dies", "es": "Muere Alejandro", "de": "Alexander stirbt", "fr": "Alexandre meurt"},
+      "text": {"sv": "Alexander dör i Babylon utan någon utsedd arvinge. Under krigen mellan hans generaler, diadokerna, delas riket upp.", "en": "Alexander dies in Babylon without a designated heir. During the wars between his generals, the Diadochi, the empire is divided up.", "es": "Alejandro muere en Babilonia sin un heredero designado. Durante las guerras entre sus generales, los diádocos, el imperio se reparte.", "de": "Alexander stirbt in Babylon, ohne einen Erben bestimmt zu haben. In den Kriegen zwischen seinen Generälen, den Diadochen, wird das Reich aufgeteilt.", "fr": "Alexandre meurt à Babylone sans héritier désigné. L’empire est partagé au cours des guerres entre ses généraux, les diadoques."},
       "sources": [
        "wp-macedonia-ancient",
        "wp-wars-diadochi"
@@ -1472,25 +1212,25 @@
      },
      {
       "year": -305,
-      "label": {"sv": "306–301 f.Kr.", "en": "306–301 BC", "es": "306-301 a. C.", "de": "306–301 v. Chr."},
-      "title": {"sv": "Riket delas", "en": "The empire is divided", "es": "El imperio se divide", "de": "Das Reich wird aufgeteilt"},
-      "text": {"sv": "Alexanders son Alexander IV har dödats 311 eller 310 f.Kr. Åren 306–305 f.Kr. utropar sig generalerna till kungar i sina områden. Vid Ipsos 301 f.Kr. stupar Antigonos, som försökt bygga upp ett stort rike, och segrarna delar hans land mellan sig. Därmed är Alexanders rike slutgiltigt uppdelat.", "en": "Alexander’s son Alexander IV has been killed in 311 or 310 BC. In 306–305 BC the generals proclaim themselves kings in their territories. At Ipsus in 301 BC Antigonus, who had tried to build up a large empire, falls, and the victors divide his land between them. With that Alexander’s empire is finally divided up.", "es": "El hijo de Alejandro, Alejandro IV, ha sido asesinado en el 311 o 310 a. C. En 306-305 a. C. los generales se proclaman reyes en sus territorios. En Ipsos, en el 301 a. C., cae Antígono, que había intentado construir un gran imperio, y los vencedores se reparten sus tierras. Con ello el imperio de Alejandro queda dividido definitivamente.", "de": "Alexanders Sohn Alexander IV. ist 311 oder 310 v. Chr. getötet worden. In den Jahren 306–305 v. Chr. rufen sich die Generäle in ihren Gebieten zu Königen aus. Bei Ipsos fällt 301 v. Chr. Antigonos, der versucht hatte, ein großes Reich aufzubauen, und die Sieger teilen sein Land unter sich auf. Damit ist Alexanders Reich endgültig aufgeteilt."},
+      "label": {"sv": "306–301 f.Kr.", "en": "306–301 BC", "es": "306-301 a. C.", "de": "306–301 v. Chr.", "fr": "306–301 av. J.-C."},
+      "title": {"sv": "Riket delas", "en": "The empire is divided", "es": "El imperio se divide", "de": "Das Reich wird aufgeteilt", "fr": "L’empire est partagé"},
+      "text": {"sv": "Alexanders son Alexander IV har dödats 311 eller 310 f.Kr. Åren 306–305 f.Kr. utropar sig generalerna till kungar i sina områden. Vid Ipsos 301 f.Kr. stupar Antigonos, som försökt bygga upp ett stort rike, och segrarna delar hans land mellan sig. Därmed är Alexanders rike slutgiltigt uppdelat.", "en": "Alexander’s son Alexander IV has been killed in 311 or 310 BC. In 306–305 BC the generals proclaim themselves kings in their territories. At Ipsus in 301 BC Antigonus, who had tried to build up a large empire, falls, and the victors divide his land between them. With that Alexander’s empire is finally divided up.", "es": "El hijo de Alejandro, Alejandro IV, ha sido asesinado en el 311 o 310 a. C. En 306-305 a. C. los generales se proclaman reyes en sus territorios. En Ipsos, en el 301 a. C., cae Antígono, que había intentado construir un gran imperio, y los vencedores se reparten sus tierras. Con ello el imperio de Alejandro queda dividido definitivamente.", "de": "Alexanders Sohn Alexander IV. ist 311 oder 310 v. Chr. getötet worden. In den Jahren 306–305 v. Chr. rufen sich die Generäle in ihren Gebieten zu Königen aus. Bei Ipsos fällt 301 v. Chr. Antigonos, der versucht hatte, ein großes Reich aufzubauen, und die Sieger teilen sein Land unter sich auf. Damit ist Alexanders Reich endgültig aufgeteilt.", "fr": "Alexandre IV, le fils d’Alexandre, a été tué en 311 ou 310 av. J.-C. En 306–305 av. J.-C., les généraux se proclament rois dans leurs territoires. À Ipsos en 301 av. J.-C., Antigone, qui avait tenté de bâtir un vaste empire, meurt au combat, et les vainqueurs se partagent ses terres. L’empire d’Alexandre est ainsi définitivement partagé."},
       "sources": [
        "wp-macedonia-ancient",
        "wp-battle-ipsus",
        "wp-wars-diadochi"
       ],
-      "mapNote": {"sv": "Kartan visar minskningen i två steg, från 307 och från 301 f.Kr., då riket är nere i cirka 0,15 miljoner km².", "en": "The map shows the decrease in two steps, from 307 and from 301 BC, when the empire is down to about 0.15 million km².", "es": "El mapa muestra la disminución en dos etapas, a partir del 307 y del 301 a. C., cuando el imperio queda reducido a unos 0,15 millones de km².", "de": "Die Karte zeigt die Verkleinerung in zwei Schritten, ab 307 und ab 301 v. Chr., als das Reich nur noch etwa 0,15 Millionen km² umfasst."}
+      "mapNote": {"sv": "Kartan visar minskningen i två steg, från 307 och från 301 f.Kr., då riket är nere i cirka 0,15 miljoner km².", "en": "The map shows the decrease in two steps, from 307 and from 301 BC, when the empire is down to about 0.15 million km².", "es": "El mapa muestra la disminución en dos etapas, a partir del 307 y del 301 a. C., cuando el imperio queda reducido a unos 0,15 millones de km².", "de": "Die Karte zeigt die Verkleinerung in zwei Schritten, ab 307 und ab 301 v. Chr., als das Reich nur noch etwa 0,15 Millionen km² umfasst.", "fr": "La carte montre la réduction en deux étapes, à partir de 307 puis de 301 av. J.-C., lorsque l’empire est réduit à environ 0,15 million de km²."}
      },
      {
       "year": -167,
-      "label": {"sv": "168 f.Kr.", "en": "168 BC", "es": "168 a. C.", "de": "168 v. Chr."},
-      "title": {"sv": "Rom avskaffar monarkin", "en": "Rome abolishes the monarchy", "es": "Roma abole la monarquía", "de": "Rom schafft die Monarchie ab"},
-      "text": {"sv": "Rom besegrar kung Perseus vid Pydna i tredje makedoniska kriget. Monarkin avskaffas, och Makedonien delas i fyra republiker under Rom.", "en": "Rome defeats King Perseus at Pydna in the Third Macedonian War. The monarchy is abolished, and Macedonia is divided into four republics under Rome.", "es": "Roma derrota al rey Perseo en Pidna, en la Tercera Guerra Macedónica. Se abole la monarquía, y Macedonia se divide en cuatro repúblicas bajo Roma.", "de": "Rom besiegt König Perseus bei Pydna im Dritten Makedonischen Krieg. Die Monarchie wird abgeschafft, und Makedonien wird in vier Republiken unter römischer Herrschaft aufgeteilt."},
+      "label": {"sv": "168 f.Kr.", "en": "168 BC", "es": "168 a. C.", "de": "168 v. Chr.", "fr": "168 av. J.-C."},
+      "title": {"sv": "Rom avskaffar monarkin", "en": "Rome abolishes the monarchy", "es": "Roma abole la monarquía", "de": "Rom schafft die Monarchie ab", "fr": "Rome abolit la monarchie"},
+      "text": {"sv": "Rom besegrar kung Perseus vid Pydna i tredje makedoniska kriget. Monarkin avskaffas, och Makedonien delas i fyra republiker under Rom.", "en": "Rome defeats King Perseus at Pydna in the Third Macedonian War. The monarchy is abolished, and Macedonia is divided into four republics under Rome.", "es": "Roma derrota al rey Perseo en Pidna, en la Tercera Guerra Macedónica. Se abole la monarquía, y Macedonia se divide en cuatro repúblicas bajo Roma.", "de": "Rom besiegt König Perseus bei Pydna im Dritten Makedonischen Krieg. Die Monarchie wird abgeschafft, und Makedonien wird in vier Republiken unter römischer Herrschaft aufgeteilt.", "fr": "Rome vainc le roi Persée à Pydna lors de la troisième guerre de Macédoine. La monarchie est abolie, et la Macédoine est partagée en quatre républiques sous l’autorité de Rome."},
       "sources": [
        "wp-macedonia-ancient"
       ],
-      "mapNote": {"sv": "Kartdatan för riket slutar 292 f.Kr.", "en": "The map data for the empire ends in 292 BC.", "es": "Los datos cartográficos del imperio terminan en el 292 a. C.", "de": "Die Kartendaten für das Reich enden 292 v. Chr."}
+      "mapNote": {"sv": "Kartdatan för riket slutar 292 f.Kr.", "en": "The map data for the empire ends in 292 BC.", "es": "Los datos cartográficos del imperio terminan en el 292 a. C.", "de": "Die Kartendaten für das Reich enden 292 v. Chr.", "fr": "Les données cartographiques du royaume s’arrêtent en 292 av. J.-C."}
      }
     ],
     "mapNote": {
@@ -1511,7 +1251,7 @@
    "symbol": "vergina-sun",
    "capitals": [
     {
-     "name": {"sv": "Aigai", "en": "Aigai", "es": "Aigai", "de": "Aigai"},
+     "name": {"sv": "Aigai", "en": "Aigai", "es": "Aigai", "de": "Aigai", "fr": "Aigai"},
      "wikidata": "Q16963755",
      "at": [
       22.323,
@@ -1525,7 +1265,7 @@
      "review": "two-sources"
     },
     {
-     "name": {"sv": "Pella", "en": "Pella", "es": "Pela", "de": "Pella"},
+     "name": {"sv": "Pella", "en": "Pella", "es": "Pela", "de": "Pella", "fr": "Pella"},
      "wikidata": "Q213679",
      "at": [
       22.519,

@@ -214,6 +214,7 @@
   "help.m5": "Grupo: la cifra es el número de acontecimientos, y los colores del anillo indican las categorías. Con el puntero del ratón sobre el grupo, o al llegar a él con Tab, ve lo que contiene, por ejemplo «3 acontecimientos bélicos, 2 imperios y civilizaciones».",
   "help.m6": "Religiones (en Capas): el símbolo en una zona y junto al color indica la religión, por ejemplo una cruz para el cristianismo. Una medalla con el símbolo está donde surgió la religión. Aparece el año en que surgió y permanece mientras la capa de religiones esté activada. Haga clic en ella para leer sobre la religión. Señale una religión en las listas o en la leyenda para resaltarla en el mapa.",
   "help.m7": "Estados y áreas: una medalla en el centro de un Estado o de un imperio muestra su símbolo, por ejemplo el águila de Roma. Señálela para ver el nombre y haga clic para leer sobre él. Al acercar el zoom, el nombre aparece bajo el símbolo.",
+  "help.m8": "Personas (tema Personas): una medalla ovalada, un camafeo, representa a una persona. Muestra la vida desde el nacimiento hasta la muerte, y el color interior indica la categoría.",
   "help.support": "Historia-globen es gratuito. Si desea contribuir a su funcionamiento y desarrollo, puede hacer una donación voluntaria.",
   "help.kofiLabel": "Apoyar a Historia-globen en Ko-fi (se abre en una pestaña nueva)",
   "help.kofi": "Apoyar a Historia-globen",
