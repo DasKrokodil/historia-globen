@@ -1,0 +1,1669 @@
+{
+  "head" : {
+    "vars" : [ "rike", "stad", "rang", "start", "slut", "koord", "artikel", "sv", "en", "de", "es", "fr" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q365"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Cologne"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Colonia"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Köln"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cologne"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Köln"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q273025"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(6.957777777 50.942222222)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Gallic_Empire"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3692"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Riyad"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Riad"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Riad"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Riyadh"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Riyadh"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q146862"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(46.715 24.638333333)"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1819-01-01T00:00:00Z"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Second_Saudi_state"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14182"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Banjarmasin"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Banjarmasin"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Banjarmasin"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Banjarmasin"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Banjarmasin"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1660566"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.592253736 -3.314429472)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sultanate_of_Banjar"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3915"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Antananarivo"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Antananarivo"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Antananarivo"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Antananarivo"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Antananarivo"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1071439"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(47.525 -18.91)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Imerina"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30002"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Chengdu"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chengdu"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Chengdu"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chengdu"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Chengdu"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1069905"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(104.063333333 30.66)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Cheng-Han"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36081"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Quy Nhơn"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Quy Nhơn"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Quy Nhơn"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quy Nhon"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Qui Nhon"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1034173"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(109.231372222 13.769580555)"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1773-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1789-01-01T00:00:00Z"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/T%C3%A2y_S%C6%A1n_dynasty"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36167"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Huế"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Huế"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Huế"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Huế"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Hué"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1034173"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(107.576388888 16.456111111)"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1789-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1802-01-01T00:00:00Z"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/T%C3%A2y_S%C6%A1n_dynasty"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36167"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Huế"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Huế"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Huế"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Huế"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Hué"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6500483"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(107.576388888 16.456111111)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Nguy%E1%BB%85n_dynasty"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42666"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Shaoxing"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Shaoxing"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Shaoxing"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Shaoxing"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Shaoxing"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1137403"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.583333333 30.0)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Yue_(state)"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58570"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Handan"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Handan"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Handan"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Handan"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Handan"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q197430"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.48937 36.61161)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Zhao_(state)"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q150996"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Akkad"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Agadé"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Akkad"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Akkad"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Akkad"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4461035"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/.well-known/genid/614ceb6440131172c79d3b13d6eaa851"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Akkadian_Empire"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q72778"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Taiyuan"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Taiyuan"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Taiyuan"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Taiyuan"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Taiyuan"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q912043"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(112.54245 37.87326)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jin_(Chinese_state)"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q73156"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Linfen"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Linfen"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Linfen"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Linfen"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Linfen"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1574107"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(111.50865 36.08121)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Han-Zhao"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q156090"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Maimbung"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Maimbung"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Maimbung"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Maimbung"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q422065"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(121.033333333 5.933333333)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sultanate_of_Sulu"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q156093"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Taxila"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Taxila"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Taxila"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Taxila"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1255614"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(72.815207 33.745685)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Indo-Parthian_kingdom"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Taxila"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q156093"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Taxila"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Taxila"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Taxila"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Taxila"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1255614"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(72.7875 33.745833333)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Indo-Parthian_kingdom"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Taxila"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q242587"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Abéché"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Abéché"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Abéché"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Abéché"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Abéché"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1132786"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(20.834722222 13.833055555)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Wadai_Sultanate"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q277505"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Dariya"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Diriyah"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Diriyya"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Diriyah"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Diriyah"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q146871"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(46.575555555 24.733333333)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/First_Saudi_state"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q863683"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Rajgir"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Rajgir"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Rajgir"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rajgir"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Rājgīr"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q972165"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(85.42 25.03)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Shaishunaga_dynasty"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q311204"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "El Fasher"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "El Fasher"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Al-Faschir"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Al-Fashir"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Al-Fashir"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1474791"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(25.349583333 13.626983333)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sultanate_of_Darfur"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1026347"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Samosate"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Samósata"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Samosata"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samosata"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Samosata"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q332137"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(38.481316666 37.57955)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Commagene"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1026347"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Samosate"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Samósata"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Samosata"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samosata"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Samosata"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q332137"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(38.471342 37.564519)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Commagene"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1274372"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Ye"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Ye"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ye"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Ye"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2314907"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.4002 36.2748)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Later_Zhao"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2586542"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Nokalakevi"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Nokalakevi"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nokalakevi"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q136884"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(42.19388889 42.35722222)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Lazica"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1291235"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Seuthopolis"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Seutópolis"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Seuthopolis"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q870517"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(25.305556 42.618056)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Odrysian_kingdom"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Seuthopolis"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Seuthopolis"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3092999"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Xian de Wu"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Wu County"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q912068"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.61862 31.31271)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Wu_(state)"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2358819"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Martapura"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Martapura"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1660566"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.85 -3.416666666)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sultanate_of_Banjar"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Martapura"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Martapura"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4257150"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Pemakuan"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Pemakuan"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pemakuan"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1660566"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.690359024 -3.309957377)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sultanate_of_Banjar"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Pemakuan"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6501000"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Chang'an"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chang'an"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Chang’an"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chang'an"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1149230"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(108.858333333 34.308333333)"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Chang'an"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Western_Yan"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6501000"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Chang'an"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chang'an"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Chang’an"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chang'an"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1471995"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(108.858333333 34.308333333)"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Chang'an"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Former_Qin"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4262427"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Kuin Utara"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Kuin Utara"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Kuin Utara"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "North Kuin"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1660566"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.572382 -3.293067)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sultanate_of_Banjar"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15927358"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Handan, Zhao"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q197430"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.435679 36.572743)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Zhao_(state)"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6192085"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ji"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472004"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.382425 39.894262)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Former_Yan"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Ji"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42716631"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Scodra"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16084290"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(19.527653 42.074283)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Illyrian_kingdom"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42716631"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Scodra"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16084290"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(19.488733 42.04246)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Illyrian_kingdom"
+      }
+    }, {
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q142913"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Muhammad_Ali_dynasty"
+      }
+    }, {
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q187979"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Early_Dynastic_Period_of_Egypt"
+      }
+    }, {
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q600524"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sokoto_Caliphate"
+      }
+    }, {
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q737629"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Twenty-second_Dynasty_of_Egypt"
+      }
+    }, {
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q784974"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kanva_dynasty"
+      }
+    }, {
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q943392"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Former_Liang"
+      }
+    }, {
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2006864"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Northern_Yan"
+      }
+    }, {
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2011891"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Third_Saudi_state"
+      }
+    }, {
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2637089"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Nawabs_of_Bengal"
+      }
+    }, {
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3503555"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Palembang_Sultanate"
+      }
+    }, {
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7440601"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/First_Sealand_dynasty"
+      }
+    }, {
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12459974"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Haryanka_dynasty"
+      }
+    }, {
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19569014"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Talpur_dynasty"
+      }
+    } ]
+  }
+}
