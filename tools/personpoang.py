@@ -16,7 +16,7 @@ Uppslagsverken är inte öppnade: identifieraren i Wikidata är ett screeningmå
 
 Levande personer (saknad P570) sorteras bort (beslutet 2026-12-01 punkt 1 och 9). Fält (politik, vetenskap, konst, religion,
 idéer, upptäckt och resor) sätts ur yrkenas engelska etiketter (P106), hämtade vid varje körning; populärmusik och film
-räknas inte som konst (beslutet 2026-12-09 punkt 2). Kulturkretsen är en GROV ruta ur koordinaterna (verksamhetsort, annars
+räknas som konst (DasKrokodil 2026-12-10). Kulturkretsen är en GROV ruta ur koordinaterna (verksamhetsort, annars
 födelseort) och är en bedömning, inte Wikidata: den ska granskas i urvalet (steg B) innan någon räknar på den.
 
 År: Wikidatas JSON saknar år 0; år före vår tideräkning får 1 tillagt, så resultatet är astronomiskt (0 = 1 f.Kr.).
@@ -91,10 +91,11 @@ FALT = {
                            'travel writer', 'cartographer', 'colonizer', 'mountaineer', 'discoverer', 'voyager'},
 }
 FALT_ORDNING = list(FALT)
-# Populärmusik och film räknas inte som konst (beslutet 2026-12-09 punkt 2): de här yrkena ger inget fält på egen hand.
-UTAN_FALT = {'singer', 'actor', 'film actor', 'film director', 'television actor', 'singer-songwriter', 'songwriter',
-             'rock musician', 'model', 'entertainer', 'stage actor', 'film producer', 'screenwriter', 'voice actor',
-             'television presenter', 'comedian', 'musician', 'dancer', 'businessperson', 'entrepreneur', 'athlete'}
+# Populärmusik och film räknas som konst (DasKrokodil 2026-12-10, ändrat mot beslutet 2026-12-09 punkt 2).
+FALT['konst'] |= {'singer', 'actor', 'film actor', 'film director', 'television actor', 'singer-songwriter', 'songwriter',
+                  'rock musician', 'stage actor', 'film producer', 'screenwriter', 'voice actor', 'musician', 'dancer'}
+# Yrken utan fält på egen hand (ingen av de sex fälten).
+UTAN_FALT = {'model', 'entertainer', 'television presenter', 'comedian', 'businessperson', 'entrepreneur', 'athlete'}
 
 # Grova rutor (lon_min, lon_max, lat_min, lat_max) i den ordning de prövas. En bedömning, inte ett historiskt facit.
 # Ett fjärde värde (efter_ar) betyder: gäller bara födda efter det året, annars prövas nästa ruta.

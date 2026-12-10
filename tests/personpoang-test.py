@@ -52,7 +52,7 @@ PARTER = {
     'Q11': post(80, p.KVINNA, ['Q903'], 1867, 1934, fam=['P1415'], fodort='Q51'),
     'Q12': post(300, p.MAN, ['Q901'], 1950),  # levande: ingen P570
     'Q13': post(40, p.MAN, ['Q904'], 1500, dodtyp='somevalue', dod=None),  # dödsår okänt men död
-    'Q14': post(60, p.MAN, ['Q905'], 1940, 1980),  # populärmusik: inget fält
+    'Q14': post(60, p.MAN, ['Q905'], 1940, 1980),  # populärmusik: konst
     'Q15': post(70, p.MAN, ['Q906'], 1451, 1506),
     'Q99': {'id': 'Q99', 'missing': ''},
 }
@@ -100,7 +100,8 @@ kolla(p.ar_ur_tid(None) is None, 'saknat tidsvärde ger None')
 # 2. Fält och populärmusik
 kolla(p.falt_av(['philosopher', 'mathematician', 'physicist'])[0][:2] == ['idéer', 'vetenskap'] or
       p.falt_av(['philosopher', 'mathematician', 'physicist'])[0][0] == 'vetenskap', 'två vetenskapsyrken slår ett idéyrke')
-kolla(p.falt_av(['singer', 'film actor']) == ([], None), 'populärmusik och film ger inget fält')
+kolla(p.falt_av(['singer', 'film actor']) == (['konst'], 'konst'), 'populärmusik och film räknas som konst (2026-12-10)')
+kolla(p.falt_av(['businessperson', 'athlete']) == ([], None), 'affärsman och idrottare ger inget fält')
 kolla(p.falt_av(['explorer'])[1] == 'upptäckt och resor', 'upptäcktsresande är ett eget fält')
 
 # 3. Kulturkrets: ruta och födelseårsvillkor
@@ -125,7 +126,7 @@ with tempfile.TemporaryDirectory() as tmp:
     kolla(per['Q10']['kon'] == 'man' and per['Q11']['kon'] == 'kvinna', 'kön ur P21')
     kolla(per['Q10']['falt'] and per['Q10']['platsKalla'] == 'ort' and per['Q10']['fodelseort'][0]['lon'] == 23.7,
           'födelseortens koordinater ska läsas ur platsposten')
-    kolla(per['Q14']['falt'] == [] and per['Q14']['primartFalt'] is None, 'Q14 (sångare) ska inte få något fält')
+    kolla(per['Q14']['falt'] == ['konst'] and per['Q14']['primartFalt'] == 'konst', 'Q14 (sångare) ska nu få konst')
     kolla(per['Q15']['primartFalt'] == 'upptäckt och resor', 'Q15 ska få upptäckt och resor')
     kolla(per['Q13']['platsKalla'] == 'kandidatlistan', 'utan ort används kandidatlistans koordinat')
     kolla([x['poang'] for x in personer] == sorted((x['poang'] for x in personer), reverse=True), 'sorterat efter poäng')

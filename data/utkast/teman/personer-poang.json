@@ -3905,8 +3905,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1926,
     "precision": 11
@@ -6670,8 +6672,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1901,
     "precision": 11
@@ -12852,8 +12856,10 @@
     "universalis"
    ],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1960,
     "precision": 11
@@ -17757,8 +17763,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1929,
     "precision": 11
@@ -18212,8 +18220,10 @@
     "treccani"
    ],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1951,
     "precision": 11
@@ -19079,8 +19089,10 @@
    "uppslagsverk": 0,
    "familjer": [],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1954,
     "precision": 11
@@ -19330,8 +19342,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1922,
     "precision": 11
@@ -20508,8 +20522,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1915,
     "precision": 11
@@ -22848,8 +22864,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1963,
     "precision": 11
@@ -24230,8 +24248,10 @@
    "uppslagsverk": 0,
    "familjer": [],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1929,
     "precision": 11
@@ -25837,8 +25857,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1907,
     "precision": 11
@@ -28986,8 +29008,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1915,
     "precision": 11
@@ -30256,8 +30280,10 @@
     "universalis"
    ],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1920,
     "precision": 11
@@ -32155,8 +32181,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1929,
     "precision": 11
@@ -32911,8 +32939,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1905,
     "precision": 11
@@ -36532,8 +36562,10 @@
     "treccani"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1939,
     "precision": 11
@@ -37345,8 +37377,10 @@
     "universalis"
    ],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1978,
     "precision": 11
@@ -38403,8 +38437,10 @@
     "universalis"
    ],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1945,
     "precision": 11
@@ -38846,8 +38882,10 @@
     "britannica"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1971,
     "precision": 11
@@ -38984,8 +39022,10 @@
     "universalis"
    ],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1935,
     "precision": 11
@@ -40905,8 +40945,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1908,
     "precision": 11
@@ -41189,8 +41231,10 @@
     "universalis"
    ],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1931,
     "precision": 11
@@ -41272,8 +41316,10 @@
     "universalis"
    ],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1933,
     "precision": 11
@@ -41360,8 +41406,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1913,
     "precision": 11
@@ -42553,8 +42601,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1918,
     "precision": 11
@@ -45177,8 +45227,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1898,
     "precision": 11,
@@ -47726,8 +47778,10 @@
     "universalis"
    ],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1899,
     "precision": 11
@@ -49573,8 +49627,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1905,
     "precision": 11,
@@ -52307,8 +52363,10 @@
     "universalis"
    ],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1979,
     "precision": 11
@@ -57037,8 +57095,10 @@
     "snl-nbl"
    ],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1948,
     "precision": 11
@@ -57502,8 +57562,10 @@
     "universalis"
    ],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1932,
     "precision": 11
@@ -57890,8 +57952,10 @@
     "universalis"
    ],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1932,
     "precision": 11
@@ -58727,8 +58791,10 @@
     "treccani"
    ],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1929,
     "precision": 11
@@ -60494,8 +60560,10 @@
     "universalis"
    ],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1924,
     "precision": 11
@@ -62750,8 +62818,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1893,
     "precision": 11
@@ -64078,8 +64148,10 @@
     "universalis"
    ],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1936,
     "precision": 11
@@ -64552,8 +64624,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1923,
     "precision": 11
@@ -66292,8 +66366,10 @@
     "treccani"
    ],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1935,
     "precision": 11
@@ -67009,8 +67085,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1934,
     "precision": 11
@@ -68714,8 +68792,10 @@
     "universalis"
    ],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1925,
     "precision": 11
@@ -70784,8 +70864,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1922,
     "precision": 11
@@ -73265,8 +73347,10 @@
     "treccani"
    ],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1973,
     "precision": 11
@@ -73983,8 +74067,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1876,
     "precision": 11
@@ -74190,8 +74276,10 @@
     "lithuanian"
    ],
    "kon": "man",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1890,
     "precision": 11
@@ -74237,8 +74325,10 @@
     "universalis"
    ],
    "kon": "kvinna",
-   "falt": [],
-   "primartFalt": null,
+   "falt": [
+    "konst"
+   ],
+   "primartFalt": "konst",
    "fodelse": {
     "ar": 1938,
     "precision": 11
