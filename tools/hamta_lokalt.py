@@ -25,6 +25,13 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
                  och skriver datan själv. Verktyget väljer ingen huvudstad. Ordet kvar i stället för id tar alla riken som ännu
                  saknar huvudstad (inte stater utan känd gräns eller områden som inte är stater); Wikidata frågas då i bitar
                  om 40 riken
+  --teman [FIL …]
+                 de godkända temaurvalen (beslut 2026-12-10): byggnadsverk #2646, utbildning #2648, teknik och medicin #2663,
+                 politik #2649, kulturpaketet #2651, krigare #2655 och personerna #2643. Utan filer tas alla sju. Ur varje
+                 urvalsfil läses Wikidata-id (tredje kolumnen på numrerade tabellrader) och engelska Wikipedia-länkar.
+                 Hämtar Wikidata (bitar om 40 poster: årtal med precision, koordinater, bild, namn på fem språk, artikel),
+                 Wikipedia-inledningen med faktarutan och högst två P18-bilder per post i 960 px. teman.json säger vilken
+                 fil som hör till vilken post. Verktyget väljer inget och skriver ingen data; agenten jämför och skriver
   --bildkandidater  kandidaterna i data/utkast/bildkandidater/ för händelser som saknar bild: de två främsta per händelse
                  (licens "trolig" före "flagga", aldrig "avvisad"). Begränsa med --region Afrika|Amerika|Asien|Europa|Oceanien och
                  --per-handelse N. Filer som redan hämtats till en annan mapp under inkommande/ hoppas över. Underlag för
@@ -42,6 +49,7 @@ Exempel (från projektets rot):
     python3 tools/hamta_lokalt.py --namn vapen --original --lista vapen.txt --push
     python3 tools/hamta_lokalt.py --namn huvudstader-3 --huvudstader data/utkast/huvudstader/omgang-3.txt --push
     python3 tools/hamta_lokalt.py --namn huvudstader-kvar --huvudstader kvar --push
+    python3 tools/hamta_lokalt.py --namn teman-1 --teman --push
 
 Mappen blir inkommande/<namn>/ med filerna och index.json. Kör du samma kommando igen hoppar verktyget över det som redan
 är hämtat och fortsätter där det slutade (bra när Wikimedia säger åt oss att vänta). --push lägger mappen på en egen gren
@@ -410,6 +418,170 @@ def skriv_manifest(mapp, riken, idag=None):
     (Path(mapp) / MANIFEST).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
 
+# ---------------------------------------------------------------- teman (#2643, #2646, #2648, #2649, #2651, #2655, #2663)
+TEMAN = (  # de godkända urvalen (beslut 2026-12-10): (issue, fil)
+    (2646, 'docs/utkast/issue-2646/urval-byggnadsverk.md'),
+    (2648, 'docs/utkast/issue-2648/urval-utbildning.md'),
+    (2663, 'docs/utkast/issue-2663/urval-teknik-medicin.md'),
+    (2649, 'docs/utkast/issue-2649/urval-politik.md'),
+    (2651, 'docs/utkast/issue-2651/kulturpaketet.md'),
+    (2655, 'docs/utkast/issue-2655/urval-krigare.md'),
+    (2643, 'docs/utkast/issue-2643/personurval.md'),
+)
+TEMA_SPARQL_FIL = 'wikidata-teman'
+TEMA_MANIFEST = 'teman.json'
+TEMA_EGENSKAPER = ('P18', 'P625', 'P571', 'P576', 'P580', 'P582', 'P585', 'P569', 'P570', 'P1619')
+TEMA_BILDER = 2          # högst så många P18-bilder per post (bästa rang först)
+ENWIKI = 'https://en.wikipedia.org/wiki/'
+
+
+def las_urval(fil):
+    """Ur en urvalsfil: Wikidata-id i tredje kolumnen på numrerade tabellrader (| 1 | namn | Q123 | …) och alla engelska
+    Wikipedia-länkar i tabellrader. Reserver och strukna poster står i löptext eller på rader utan nummer och tas inte med."""
+    qids, titlar = [], []
+    for rad in Path(fil).read_text(encoding='utf-8').splitlines():
+        if not rad.startswith('|'):
+            continue
+        celler = [c.strip() for c in rad.strip().strip('|').split('|')]
+        if len(celler) > 2 and re.fullmatch(r'\d+', celler[0]):
+            qids += [q for q in re.findall(r'\bQ\d+\b', celler[2]) if q not in qids]
+        for t in re.findall(r'https://en\.wikipedia\.org/wiki/([^\s)|>\]#]+)', rad):
+            t = urllib.parse.unquote(t).replace('_', ' ')
+            if t not in titlar:
+                titlar.append(t)
+    return qids, titlar
+
+
+def las_teman(filer=None, rot=None):
+    """[{'issue', 'fil', 'qids', 'titlar'}] för de givna urvalsfilerna, eller alla godkända (TEMAN) om inga ges."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    par = [(None, f) for f in filer] if filer else [(i, rot / f) for i, f in TEMAN]
+    teman = []
+    for issue, f in par:
+        f = Path(f)
+        if not f.exists():
+            raise ValueError(f'hittar inte urvalsfilen {f}')
+        if issue is None:
+            m = re.search(r'issue-(\d+)', str(f))
+            issue = int(m.group(1)) if m else None
+        qids, titlar = las_urval(f)
+        teman.append({'issue': issue, 'fil': f.relative_to(rot).as_posix() if f.is_absolute() and rot in f.parents else str(f),
+                      'qids': qids, 'titlar': titlar})
+    return teman
+
+
+def tema_bitar(teman):
+    """[(filnamn, poster)] där en post är 'Q123' eller en Wikipedia-titel, i bitar om SPARQL_BIT."""
+    alla = []
+    for t in teman:
+        alla += [p for p in t['qids'] + t['titlar'] if p not in alla]
+    bitar = [alla[i:i + SPARQL_BIT] for i in range(0, len(alla), SPARQL_BIT)]
+    return [(f'{TEMA_SPARQL_FIL}-{n}', b) for n, b in enumerate(bitar, 1)]
+
+
+def tema_sparql_fraga(poster):
+    """En fråga i långt format (en rad per värde, så att frågan inte växer i kors): för varje post dess Wikidata-id, valda
+    egenskaper med rang och tidsprecision, namn på fem språk och den engelska artikeln. Titlar slås upp via artikeln."""
+    qids = [p for p in poster if re.fullmatch(r'Q\d+', p)]
+    titlar = [p for p in poster if p not in qids]
+    val = []
+    if qids:
+        val.append(f'{{ VALUES ?q {{ {" ".join("wd:" + q for q in qids)} }} BIND(?q AS ?post) }}')
+    if titlar:
+        urls = ' '.join(f'<{ENWIKI}{urllib.parse.quote(t.replace(" ", "_"), safe="")}>' for t in titlar)
+        val.append(f'{{ VALUES ?post {{ {urls} }} ?post schema:about ?q }}')
+    egenskaper = ' '.join('wd:' + p for p in TEMA_EGENSKAPER)
+    sprak = ', '.join(f'"{l}"' for l in SPRAK)
+    return ('SELECT ?post ?q ?egenskap ?varde ?rang ?precision WHERE { '
+            + ' UNION '.join(val) + ' '
+            f'{{ VALUES ?prop {{ {egenskaper} }} ?prop wikibase:claim ?pp; wikibase:statementProperty ?ps; '
+            f'wikibase:statementValue ?psv. ?q ?pp ?st. ?st ?ps ?varde; wikibase:rank ?rang. '
+            f'OPTIONAL {{ ?st ?psv ?vn. ?vn wikibase:timePrecision ?precision }} BIND(STRAFTER(STR(?prop), "entity/") AS ?egenskap) }} '
+            f'UNION {{ ?q rdfs:label ?varde. FILTER(LANG(?varde) IN ({sprak})) BIND(CONCAT("namn:", LANG(?varde)) AS ?egenskap) }} '
+            f'UNION {{ ?varde schema:about ?q; schema:isPartOf <https://en.wikipedia.org/>. BIND("enwiki" AS ?egenskap) }} }}')
+
+
+def tema_sparql_url(poster):
+    return WIKIDATA_SPARQL + '?format=json&query=' + urllib.parse.quote(tema_sparql_fraga(poster))
+
+
+def tema_poster(teman):
+    """Första varvet: SPARQL-frågorna och Wikipedia-inledningen för varje titel i urvalen."""
+    poster = [{'ref': tema_sparql_url(b), 'id': None, 'passa': False, 'filnamn': f, 'typ': 'json'} for f, b in tema_bitar(teman)]
+    sedda = set()
+    for t in teman:
+        for titel in t['titlar']:
+            if titel not in sedda:
+                sedda.add(titel)
+                poster.append({'ref': wikipedia_url(titel), 'id': None, 'passa': False, 'filnamn': wikipedia_filnamn(titel), 'typ': 'json'})
+    return poster
+
+
+def tema_svar(mapp, teman):
+    """{qid: {'poster': [urvalspost …], 'enwiki': titel, 'bilder': [File:…], 'rader': n}} ur de hämtade SPARQL-svaren."""
+    rang_ordning = {'PreferredRank': 0, 'NormalRank': 1, 'DeprecatedRank': 2}
+    per_qid = {}
+    for namn, _ in tema_bitar(teman):
+        f = Path(mapp) / (namn + '.json')
+        if not f.exists():
+            continue
+        for b in json.loads(f.read_text(encoding='utf-8')).get('results', {}).get('bindings', []):
+            qid = b['q']['value'].rsplit('/', 1)[-1]
+            post = b['post']['value']
+            post = qid if post.endswith('/' + qid) else urllib.parse.unquote(post.split('/wiki/', 1)[-1]).replace('_', ' ')
+            d = per_qid.setdefault(qid, {'poster': [], 'enwiki': None, 'bilder': []})
+            if post not in d['poster']:
+                d['poster'].append(post)
+            eg, v = b['egenskap']['value'], b['varde']['value']
+            if eg == 'enwiki' and v.startswith(ENWIKI):
+                d['enwiki'] = urllib.parse.unquote(v[len(ENWIKI):]).replace('_', ' ')
+            elif eg == 'P18':
+                rang = rang_ordning.get(b.get('rang', {}).get('value', '').rsplit('#', 1)[-1], 1)
+                namn = 'File:' + urllib.parse.unquote(v.rsplit('/', 1)[-1]).replace('_', ' ')
+                if rang < 2 and namn not in [n for _, n in d['bilder']]:
+                    d['bilder'].append((rang, namn))
+    for d in per_qid.values():
+        d['bilder'] = [n for _, n in sorted(d['bilder'], key=lambda x: x[0])][:TEMA_BILDER]
+    return per_qid
+
+
+def tema_andra_varvet(mapp, teman):
+    """Andra varvet: Wikipedia-inledningen för varje Wikidata-post vars artikel inte redan hämtas, och postens P18-bilder."""
+    titlar = {t for tema in teman for t in tema['titlar']}
+    nya = []
+    for qid, d in tema_svar(mapp, teman).items():
+        if d['enwiki'] and d['enwiki'] not in titlar:
+            titlar.add(d['enwiki'])
+            nya.append({'ref': wikipedia_url(d['enwiki']), 'id': qid, 'passa': False, 'filnamn': wikipedia_filnamn(d['enwiki']), 'typ': 'json'})
+        for b in d['bilder']:
+            nya.append({'ref': b, 'id': qid, 'passa': False, 'filnamn': None})
+    return nya
+
+
+def skriv_tema_manifest(mapp, teman, index=None, idag=None):
+    """teman.json: vilka urval omgången gäller och, per post, Wikidata-id, artikelfil och bildfiler (de som hämtades)."""
+    svar = tema_svar(mapp, teman)
+    hamtade = {f['ref']: f.get('fil') for f in (index or {}).get('filer', []) if f.get('status') == 'ok'}
+    per_post = {}
+    for qid, d in svar.items():
+        for p in d['poster']:
+            per_post[p] = {'qid': qid, 'enwiki': d['enwiki'],
+                           'wikipediaFil': wikipedia_filnamn(d['enwiki']) + '.json' if d['enwiki'] else None,
+                           'bilder': [{'commons': b, 'fil': hamtade.get(b)} for b in d['bilder']]}
+    ut = []
+    for t in teman:
+        poster = []
+        for p in t['qids'] + t['titlar']:
+            e = per_post.get(p, {'qid': None, 'enwiki': None, 'wikipediaFil': None, 'bilder': []})
+            if p in t['titlar']:
+                e = dict(e, enwiki=e['enwiki'] or p, wikipediaFil=wikipedia_filnamn(p) + '.json')
+            poster.append(dict({'post': p}, **e))
+        ut.append({'issue': t['issue'], 'fil': t['fil'], 'poster': poster})
+    d = {'schema': 'historia-globen/teman-inkommande@1', 'datum': idag or date.today().isoformat(),
+         'sparqlFiler': [f + '.json' for f, _ in tema_bitar(teman)], 'teman': ut}
+    (Path(mapp) / TEMA_MANIFEST).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+
+
 def adresser(post, original, bredd):
     """[(etikett, url)] att prova i ordning, eller kastar EjHamtad om referensen inte går att tolka."""
     titel = commons_titel(post['ref'])
@@ -622,6 +794,8 @@ def main(argv=None):
     ap.add_argument('--per-handelse', type=int, default=2, help='med --bildkandidater: högst så många kandidater per händelse (standard 2)')
     ap.add_argument('--huvudstader', action='append', default=[], metavar='ID,ID|FIL|kvar',
                     help='källorna för rikenas huvudstäder: rikenas id (kommaseparerade) eller en fil med ett id per rad, eller kvar för alla riken som saknar huvudstad (#3181)')
+    ap.add_argument('--teman', nargs='*', metavar='FIL',
+                    help='de godkända temaurvalen (#2643, #2646, #2648, #2649, #2651, #2655, #2663): Wikidata, Wikipedia-inledning och bilder per post; ge urvalsfiler för att bara ta dem')
     ap.add_argument('--original', action='store_true', help='originalfilen i stället för en 960 px bred bild (SVG, vapen, flaggor)')
     ap.add_argument('--bredd', type=int, default=MINIATYR_BREDD, help=f'bredd i bildpunkter på bilden som hämtas (standard {MINIATYR_BREDD})')
     ap.add_argument('--ut', default='inkommande', help='föräldermapp (standard inkommande)')
@@ -653,8 +827,15 @@ def main(argv=None):
             if not r['qid']:
                 print(f'Obs: {r["id"]} har ingen Wikidata-källa (wd-…) i faktarutan; bara Wikipedia hämtas för det riket.')
         poster += huvudstad_poster(riken)
+    teman = []
+    if a.teman is not None:
+        try:
+            teman = las_teman(a.teman)
+        except ValueError as e:
+            ap.error(str(e))
+        poster += tema_poster(teman)
     if not poster:
-        ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --huvudstader, --bildbacklogg eller --bildkandidater (eller så finns inget kvar att hämta)')
+        ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --huvudstader, --teman, --bildbacklogg eller --bildkandidater (eller så finns inget kvar att hämta)')
     sedda, unika = set(), []
     for p in poster:
         if p['ref'] not in sedda:
@@ -679,6 +860,15 @@ def main(argv=None):
                 unika += nya
                 index = kor(unika, mapp, hamtare, paus=a.paus)
             skriv_manifest(mapp, riken)
+        if teman:
+            # Andra varvet: artiklarna och bilderna som Wikidata pekar på (kräver SPARQL-svaren från första varvet)
+            nya = [p for p in tema_andra_varvet(mapp, teman) if p['ref'] not in sedda]
+            if nya and not index.get('stoppad'):
+                print(f'Hämtar {len(nya)} artiklar och bilder till som Wikidata pekar på.')
+                sedda.update(p['ref'] for p in nya)
+                unika += nya
+                index = kor(unika, mapp, hamtare, original=a.original, bredd=0 if a.original else a.bredd, paus=a.paus)
+            skriv_tema_manifest(mapp, teman, index)
     except KeyboardInterrupt:
         print('\nAvbrutet. Det som redan är hämtat finns kvar; kör samma kommando igen för att fortsätta.')
         return 130
