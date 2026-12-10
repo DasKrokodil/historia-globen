@@ -1,0 +1,29 @@
+# Huvudstäder omgång 4 (del av #3074): rikenas id i data/empires/index.json, äldst först.
+# Hämtas hemifrån med: python3 tools/hamta_lokalt.py --namn huvudstader-4 --huvudstader data/utkast/huvudstader/omgang-4.txt --push
+tidiga-cherariket
+tidiga-cholariket
+tidiga-pandyariket
+kungariket-sophene
+mauretania
+nanyue
+vastra-chu
+jin-korea
+numidien
+nabatea
+indoskyterna
+indo-grekiska-riken
+kanva
+kaukasiska-albanien
+kommagene
+kungadomet-iberien
+lazica
+osrhoeniska-riket
+thrakiska-kungariket
+indo-partiska-riket
+# reserver
+wang-mangs-interregnum
+western-satraps
+sodra-xiongnu
+shu-han
+ostra-kushan
+indosasaniderna
