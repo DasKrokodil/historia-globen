@@ -11220,14 +11220,47 @@ async function run(browser, vp) {
       }
       layer.onlyGroup = null;
       layer.update({ year: checks[0].year });
-      return { group: g.id, checks, utanFokus: layer.activeCapitals.length, skymd };
+      const utanFokus = layer.activeCapitals.length;
+      // #3076: rikets faktaruta är öppen (factsGroup) utan Fokus: samma huvudstad syns, och ingen när rutan stängs
+      layer.factsGroup = g.id;
+      layer.update({ year: checks[0].year });
+      const medRuta = layer.activeCapitals.map(x => x.name.sv);
+      layer.factsGroup = null;
+      layer.update({ year: checks[0].year });
+      return { group: g.id, checks, utanFokus, skymd, medRuta, stangd: layer.activeCapitals.length };
     });
     if (r.missing) throw new Error('inget rike med två daterade huvudstäder i data/genererat/riken.json');
     const bad = r.checks.find(c => !c.ok);
     if (bad) throw new Error(`${r.group} ${bad.year}: väntade ${bad.want}, fick ${bad.names.join(', ') || 'ingen'}`);
     if (r.utanFokus) throw new Error('huvudstäder visas fast inget rike följs');
+    if (!r.medRuta.includes(r.checks[0].want)) throw new Error(`rikets faktaruta är öppen men ${r.checks[0].want} syns inte (fick ${r.medRuta.join(', ') || 'ingen'}, #3076)`);
+    if (r.stangd) throw new Error('huvudstaden står kvar när faktarutan är stängd (#3076)');
     if (r.skymd) throw new Error(`${r.skymd}: namnet ligger under en händelsemarkör på staden (#616)`);
-    return `${r.group}: ${r.checks.map(c => `${c.year} ${c.want}`).join(', ')}; inga utan Fokus; namnet viker för en markör`;
+    return `${r.group}: ${r.checks.map(c => `${c.year} ${c.want}`).join(', ')}; inga utan Fokus; med öppen faktaruta ${r.medRuta.join(', ')}; namnet viker för en markör`;
+  });
+
+  // #3076: rikets faktaruta listar huvudstäderna med åren ("Huvudstad 1453–1922" och stadens namn), en rad per stad i tidsordning,
+  // jämfört med data/genererat/riken.json
+  await check('rikets faktaruta listar huvudstäderna med åren (#3076)', async () => {
+    try {
+      const want = await page.evaluate(async () => {
+        const { groups } = await fetch('data/genererat/riken.json').then(res => res.json());
+        return (groups.find(g => g.id === 'osmanska-riket')?.capitals ?? []).filter(c => c.review !== 'draft').map(c => c.name.sv);
+      });
+      if (want.length < 2) throw new Error('Osmanska riket har färre än två huvudstäder i datan');
+      await page.evaluate(() => { location.hash = '#y=1600&f=empire:osmanska-riket'; });
+      await page.waitForSelector('#detail .capital-now', { state: 'attached', timeout: T.step });
+      const rows = await page.evaluate(() => [...document.querySelectorAll('#detail .capital-now dt')].map(dt => ({ dt: dt.textContent.trim(), dd: dt.nextElementSibling?.textContent.trim() })));
+      if (rows.map(r => r.dd).join('|') !== want.join('|')) throw new Error(`raderna ${JSON.stringify(rows)}, väntade ${want.join(', ')}`);
+      const bad = rows.find(r => !/^Huvudstad \S/.test(r.dt));
+      if (bad) throw new Error(`raden saknar "Huvudstad" och åren: ${JSON.stringify(bad)}`);
+      return rows.map(r => `${r.dt}: ${r.dd}`).join('; ');
+    } finally {
+      await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); }).catch(() => {});
+      await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step }).catch(() => {});
+      await page.evaluate(() => { location.hash = '#y=1325'; }).catch(() => {});
+      await page.waitForFunction(() => !/[&#]f=/.test(location.hash), null, { timeout: T.step }).catch(() => {});
+    }
   });
 
   // #2178 (fynd 7): Escape stänger Lager-menyn (en lyssnare på dokumentet i js/ui/layers.js, utan krav på fokus på knappen). I WebKit låg menyn

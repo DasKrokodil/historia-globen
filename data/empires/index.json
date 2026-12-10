@@ -46690,7 +46690,12 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Luoyang", "en": "Luoyang", "de": "Luoyang", "es": "Luoyang", "fr": "Luoyang"}, "wikidata": "Q187136", "at": [112.424, 34.659], "to": 311, "sources": ["wp-jin-dynasty-266-420", "wd-jin-dynasty", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Chang'an", "en": "Chang'an", "de": "Chang'an", "es": "Chang'an", "fr": "Chang'an"}, "wikidata": "Q6501000", "at": [108.858, 34.308], "from": 312, "to": 316, "sources": ["wp-jin-dynasty-266-420", "wd-jin-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Luoyang (266–311), Chang’an (312–316) och Jiankang (317–420); Wikidata anger bara Luoyang.", "en": "Wikipedia gives Luoyang (266–311), Chang’an (312–316) and Jiankang (317–420); Wikidata gives only Luoyang.", "de": "Wikipedia nennt Luoyang (266–311), Chang’an (312–316) und Jiankang (317–420); Wikidata nennt nur Luoyang.", "es": "Wikipedia indica Luoyang (266–311), Chang’an (312–316) y Jiankang (317–420); Wikidata indica solo Luoyang.", "fr": "Wikipédia indique Luoyang (266–311), Chang’an (312–316) et Jiankang (317–420) ; Wikidata n’indique que Luoyang."}},
+    {"name": {"sv": "Jiankang", "en": "Jiankang", "de": "Jiankang", "es": "Jiankang", "fr": "Jiankang"}, "wikidata": "Q1330294", "at": [118.796, 32.058], "from": 317, "to": 420, "sources": ["wp-jin-dynasty-266-420", "wd-jin-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Luoyang (266–311), Chang’an (312–316) och Jiankang (317–420); Wikidata anger bara Luoyang.", "en": "Wikipedia gives Luoyang (266–311), Chang’an (312–316) and Jiankang (317–420); Wikidata gives only Luoyang.", "de": "Wikipedia nennt Luoyang (266–311), Chang’an (312–316) und Jiankang (317–420); Wikidata nennt nur Luoyang.", "es": "Wikipedia indica Luoyang (266–311), Chang’an (312–316) y Jiankang (317–420); Wikidata indica solo Luoyang.", "fr": "Wikipédia indique Luoyang (266–311), Chang’an (312–316) et Jiankang (317–420) ; Wikidata n’indique que Luoyang."}}
+   ]
   },
   {
    "id": "kushan",
@@ -46915,7 +46920,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Ying", "en": "Ying", "de": "Ying", "es": "Ying", "fr": "Ying"}, "wikidata": "Q1504476", "at": [112.173, 30.423], "from": -679, "to": -277, "sources": ["wp-chu-state", "wd-chu-state", "wikidata"], "review": "source-checked", "note": {"sv": "Källorna skiljer sig: Wikipedia anger Ying som huvudstad från cirka 680 f.Kr., Wikidata från 700 f.Kr. Wikipedia nämner också Danyang (före cirka 680 f.Kr.), Chen (278–241 f.Kr.), Shouchun (241–224 f.Kr.) och Pengcheng; de visas inte, eftersom Wikidata inte ger någon säker plats för dem.", "en": "The sources differ: Wikipedia gives Ying as the capital from about 680 BC, Wikidata from 700 BC. Wikipedia also names Danyang (before about 680 BC), Chen (278–241 BC), Shouchun (241–224 BC) and Pengcheng; they are not shown, as Wikidata gives no reliable location for them.", "de": "Die Quellen weichen voneinander ab: Wikipedia nennt Ying als Hauptstadt ab etwa 680 v. Chr., Wikidata ab 700 v. Chr. Wikipedia nennt außerdem Danyang (vor etwa 680 v. Chr.), Chen (278–241 v. Chr.), Shouchun (241–224 v. Chr.) und Pengcheng; sie werden nicht gezeigt, da Wikidata keine gesicherte Lage für sie angibt.", "es": "Las fuentes difieren: Wikipedia indica Ying como capital desde aproximadamente 680 a. C., Wikidata desde 700 a. C. Wikipedia menciona también Danyang (antes de aproximadamente 680 a. C.), Chen (278–241 a. C.), Shouchun (241–224 a. C.) y Pengcheng; no se muestran, porque Wikidata no da una ubicación segura para ellas.", "fr": "Les sources divergent : Wikipédia indique Ying comme capitale à partir d’environ 680 av. J.-C., Wikidata à partir de 700 av. J.-C. Wikipédia cite aussi Danyang (avant environ 680 av. J.-C.), Chen (278–241 av. J.-C.), Shouchun (241–224 av. J.-C.) et Pengcheng ; elles ne sont pas affichées, car Wikidata ne donne pas d’emplacement sûr pour elles."}}
+   ]
   },
   {
    "id": "western-satraps",
@@ -47005,7 +47013,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Fenghao", "en": "Fenghao", "de": "Fenghao", "es": "Fenghao", "fr": "Fenghao"}, "wikidata": "Q275515", "at": [108.72, 34.21], "to": -770, "sources": ["wp-zhou-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Fenghao (tvillingstaden Haojing och Fengjing) som huvudstad 1046–771 f.Kr.; Wikidata anger ingen huvudstad för dynastin. Efter 771 f.Kr. flyttade huvudstaden österut till Wangcheng, vars läge och förhållande till Chengzhou är omstritt; den visas därför inte.", "en": "Wikipedia gives Fenghao (the twin city of Haojing and Fengjing) as the capital in 1046–771 BC; Wikidata gives no capital for the dynasty. After 771 BC the capital moved east to Wangcheng, whose location and relation to Chengzhou are disputed, so it is not shown.", "de": "Wikipedia nennt Fenghao (die Doppelstadt aus Haojing und Fengjing) als Hauptstadt 1046–771 v. Chr.; Wikidata nennt keine Hauptstadt der Dynastie. Nach 771 v. Chr. wurde die Hauptstadt nach Osten nach Wangcheng verlegt, dessen Lage und Verhältnis zu Chengzhou umstritten sind; sie wird daher nicht gezeigt.", "es": "Wikipedia indica Fenghao (la ciudad doble de Haojing y Fengjing) como capital en 1046–771 a. C.; Wikidata no indica ninguna capital para la dinastía. Después de 771 a. C. la capital se trasladó al este, a Wangcheng, cuya ubicación y relación con Chengzhou son discutidas, por lo que no se muestra.", "fr": "Wikipédia indique Fenghao (la ville double de Haojing et Fengjing) comme capitale de 1046 à 771 av. J.-C. ; Wikidata n’indique aucune capitale pour la dynastie. Après 771 av. J.-C., la capitale fut déplacée vers l’est, à Wangcheng, dont l’emplacement et le rapport avec Chengzhou sont discutés ; elle n’est donc pas affichée."}}
+   ]
   },
   {
    "id": "kungariket-armenien",
@@ -47141,7 +47152,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Jiankang", "en": "Jiankang", "de": "Jiankang", "es": "Jiankang", "fr": "Jiankang"}, "wikidata": "Q1330294", "at": [118.796, 32.058], "sources": ["wp-liu-song-dynasty", "wd-liu-song-dynasty", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "sunga",
@@ -47276,7 +47290,11 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Xuchang", "en": "Xuchang", "de": "Xuchang", "es": "Xuchang", "fr": "Xuchang"}, "wikidata": "Q404529", "at": [113.82, 34.024], "to": 226, "sources": ["wp-cao-wei", "wikidata"], "review": "source-checked", "note": {"sv": "Xuchang (220–226) kommer bara från Wikipedia; Wikidata anger Luoyang som enda huvudstad.", "en": "Xuchang (220–226) comes only from Wikipedia; Wikidata gives Luoyang as the only capital.", "de": "Xuchang (220–226) stammt nur aus Wikipedia; Wikidata nennt Luoyang als einzige Hauptstadt.", "es": "Xuchang (220–226) procede solo de Wikipedia; Wikidata indica Luoyang como única capital.", "fr": "Xuchang (220–226) provient uniquement de Wikipédia ; Wikidata indique Luoyang comme seule capitale."}},
+    {"name": {"sv": "Luoyang", "en": "Luoyang", "de": "Luoyang", "es": "Luoyang", "fr": "Luoyang"}, "wikidata": "Q187136", "at": [112.424, 34.659], "from": 226, "sources": ["wp-cao-wei", "wd-cao-wei", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "grekisk-baktriska-riket",
@@ -47411,7 +47429,13 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Wuchang", "en": "Wuchang", "de": "Wuchang", "es": "Wuchang", "fr": "Wuchang"}, "wikidata": "Q71305", "at": [114.884, 30.397], "to": 229, "sources": ["wp-eastern-wu", "wd-eastern-wu", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Jianye", "en": "Jianye", "de": "Jianye", "es": "Jianye", "fr": "Jianye"}, "wikidata": "Q1330294", "at": [118.796, 32.058], "from": 229, "to": 265, "sources": ["wp-eastern-wu", "wd-eastern-wu", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger att huvudstaden låg i Wuchang 222–229 och 265–266 och i Jianye 229–265 och 266–280. Wikidata saknar återflytten 265–266 och anger för Jianye dagens Nanjing, samma plats; punkten här är Jiankangs (Jianyes senare namn).", "en": "Wikipedia states that the capital was at Wuchang in 222–229 and 265–266 and at Jianye in 229–265 and 266–280. Wikidata lacks the move back in 265–266 and gives present-day Nanjing for Jianye, the same place; the point here is that of Jiankang (Jianye’s later name).", "de": "Wikipedia gibt an, dass die Hauptstadt 222–229 und 265–266 in Wuchang und 229–265 und 266–280 in Jianye lag. Wikidata fehlt die Rückverlegung 265–266 und nennt für Jianye das heutige Nanjing, denselben Ort; der Punkt hier ist der von Jiankang (Jianyes späterer Name).", "es": "Wikipedia indica que la capital estuvo en Wuchang en 222–229 y 265–266 y en Jianye en 229–265 y 266–280. A Wikidata le falta el regreso de 265–266 e indica para Jianye la actual Nankín, el mismo lugar; el punto aquí es el de Jiankang (nombre posterior de Jianye).", "fr": "Wikipédia indique que la capitale se trouvait à Wuchang en 222–229 et 265–266 et à Jianye en 229–265 et 266–280. Il manque à Wikidata le retour de 265–266, et Wikidata indique pour Jianye l’actuelle Nankin, le même lieu ; le point est ici celui de Jiankang (nom ultérieur de Jianye)."}},
+    {"name": {"sv": "Wuchang", "en": "Wuchang", "de": "Wuchang", "es": "Wuchang", "fr": "Wuchang"}, "wikidata": "Q71305", "at": [114.884, 30.397], "from": 265, "to": 266, "sources": ["wp-eastern-wu", "wd-eastern-wu", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger att huvudstaden låg i Wuchang 222–229 och 265–266 och i Jianye 229–265 och 266–280. Wikidata saknar återflytten 265–266 och anger för Jianye dagens Nanjing, samma plats; punkten här är Jiankangs (Jianyes senare namn).", "en": "Wikipedia states that the capital was at Wuchang in 222–229 and 265–266 and at Jianye in 229–265 and 266–280. Wikidata lacks the move back in 265–266 and gives present-day Nanjing for Jianye, the same place; the point here is that of Jiankang (Jianye’s later name).", "de": "Wikipedia gibt an, dass die Hauptstadt 222–229 und 265–266 in Wuchang und 229–265 und 266–280 in Jianye lag. Wikidata fehlt die Rückverlegung 265–266 und nennt für Jianye das heutige Nanjing, denselben Ort; der Punkt hier ist der von Jiankang (Jianyes späterer Name).", "es": "Wikipedia indica que la capital estuvo en Wuchang en 222–229 y 265–266 y en Jianye en 229–265 y 266–280. A Wikidata le falta el regreso de 265–266 e indica para Jianye la actual Nankín, el mismo lugar; el punto aquí es el de Jiankang (nombre posterior de Jianye).", "fr": "Wikipédia indique que la capitale se trouvait à Wuchang en 222–229 et 265–266 et à Jianye en 229–265 et 266–280. Il manque à Wikidata le retour de 265–266, et Wikidata indique pour Jianye l’actuelle Nankin, le même lieu ; le point est ici celui de Jiankang (nom ultérieur de Jianye)."}},
+    {"name": {"sv": "Jianye", "en": "Jianye", "de": "Jianye", "es": "Jianye", "fr": "Jianye"}, "wikidata": "Q1330294", "at": [118.796, 32.058], "from": 266, "sources": ["wp-eastern-wu", "wd-eastern-wu", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger att huvudstaden låg i Wuchang 222–229 och 265–266 och i Jianye 229–265 och 266–280. Wikidata saknar återflytten 265–266 och anger för Jianye dagens Nanjing, samma plats; punkten här är Jiankangs (Jianyes senare namn).", "en": "Wikipedia states that the capital was at Wuchang in 222–229 and 265–266 and at Jianye in 229–265 and 266–280. Wikidata lacks the move back in 265–266 and gives present-day Nanjing for Jianye, the same place; the point here is that of Jiankang (Jianye’s later name).", "de": "Wikipedia gibt an, dass die Hauptstadt 222–229 und 265–266 in Wuchang und 229–265 und 266–280 in Jianye lag. Wikidata fehlt die Rückverlegung 265–266 und nennt für Jianye das heutige Nanjing, denselben Ort; der Punkt hier ist der von Jiankang (Jianyes späterer Name).", "es": "Wikipedia indica que la capital estuvo en Wuchang en 222–229 y 265–266 y en Jianye en 229–265 y 266–280. A Wikidata le falta el regreso de 265–266 e indica para Jianye la actual Nankín, el mismo lugar; el punto aquí es el de Jiankang (nombre posterior de Jianye).", "fr": "Wikipédia indique que la capitale se trouvait à Wuchang en 222–229 et 265–266 et à Jianye en 229–265 et 266–280. Il manque à Wikidata le retour de 265–266, et Wikidata indique pour Jianye l’actuelle Nankin, le même lieu ; le point est ici celui de Jiankang (nom ultérieur de Jianye)."}}
+   ]
   },
   {
    "id": "mauretania",
@@ -47681,7 +47705,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Sardes", "en": "Sardis", "de": "Sardes", "es": "Sardes", "fr": "Sardes"}, "wikidata": "Q232615", "at": [28.04, 38.488], "sources": ["wp-lydia", "wd-lydia", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "khwarezmiderna",
@@ -48251,7 +48278,12 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Jolbon", "en": "Jolbon", "de": "Jolbon", "es": "Jolbon", "fr": "Jolbon"}, "wikidata": "Q715385", "at": [125.412, 41.327], "to": 3, "sources": ["wp-goguryeo", "wd-goguryeo", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Gungnae", "en": "Gungnae", "de": "Gungnae", "es": "Gungnae", "fr": "Gungnae"}, "wikidata": "Q711386", "at": [126.179, 41.121], "from": 3, "to": 427, "sources": ["wp-goguryeo", "wd-goguryeo", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Pyongyang", "en": "Pyongyang", "de": "Pjöngjang", "es": "Pionyang", "fr": "Pyongyang"}, "wikidata": "Q18808", "at": [125.748, 39.017], "from": 427, "to": 668, "sources": ["wp-goguryeo", "wd-goguryeo", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "kungariket-lavo",
@@ -50243,7 +50275,10 @@
      "wd-babylonia"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Babylon", "en": "Babylon", "de": "Babylon", "es": "Babilonia", "fr": "Babylone"}, "wikidata": "Q5684", "at": [44.421, 32.543], "sources": ["wp-babylonia", "wd-babylonia", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "frygien",
@@ -51717,7 +51752,10 @@
      "wd-median-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Ekbatana", "en": "Ecbatana", "de": "Ekbatana", "es": "Ecbatana", "fr": "Ecbatane"}, "wikidata": "Q696193", "at": [48.516, 34.807], "sources": ["wp-median-kingdom", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger huvudstaden; Wikidata anger ingen huvudstad för riket. Koordinaterna är Ekbatanas enligt Wikidata.", "en": "Only Wikipedia gives the capital; Wikidata gives no capital for the kingdom. The coordinates are those of Ecbatana according to Wikidata.", "de": "Nur Wikipedia nennt die Hauptstadt; Wikidata nennt keine Hauptstadt des Reiches. Die Koordinaten sind die von Ekbatana nach Wikidata.", "es": "Solo Wikipedia indica la capital; Wikidata no indica ninguna capital para el reino. Las coordenadas son las de Ecbatana según Wikidata.", "fr": "Seule Wikipédia indique la capitale ; Wikidata n’indique aucune capitale pour le royaume. Les coordonnées sont celles d’Ecbatane selon Wikidata."}}
+   ]
   },
   {
    "id": "skythien",
@@ -52337,7 +52375,10 @@
      "wd-bosporan-kingdom"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Pantikapaion", "en": "Panticapaeum", "de": "Pantikapaion", "es": "Panticapeo", "fr": "Panticapée"}, "wikidata": "Q906661", "at": [36.469, 45.351], "sources": ["wp-bosporan-kingdom", "wd-bosporan-kingdom", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "centralamerikanska-federationen",
@@ -53585,7 +53626,10 @@
      "wp-tushpa"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Tushpa", "en": "Tushpa", "de": "Tušpa", "es": "Tushpa", "fr": "Tushpa"}, "wikidata": "Q766324", "at": [43.343, 38.5], "sources": ["wp-urartu", "wikidata", "wp-tushpa"], "review": "source-checked", "note": {"sv": "Wikipedia anger Tushpa som huvudstad efter 832 f.Kr. och nämner Sugunia och Arzashkun som tidigare huvudstäder; Wikidata anger både Tushpa och Arzashkun utan årtal.", "en": "Wikipedia gives Tushpa as the capital after 832 BC and names Sugunia and Arzashkun as earlier capitals; Wikidata gives both Tushpa and Arzashkun without years.", "de": "Wikipedia nennt Tušpa als Hauptstadt nach 832 v. Chr. und Sugunia und Arzaškun als frühere Hauptstädte; Wikidata nennt Tušpa und Arzaškun ohne Jahreszahlen.", "es": "Wikipedia indica Tushpa como capital después de 832 a. C. y menciona Sugunia y Arzashkun como capitales anteriores; Wikidata indica Tushpa y Arzashkun sin años.", "fr": "Wikipédia indique Tushpa comme capitale après 832 av. J.-C. et cite Sugunia et Arzashkun comme capitales antérieures ; Wikidata indique Tushpa et Arzashkun sans dates."}}
+   ]
   },
   {
    "id": "kungadomet-iberien",
@@ -57127,7 +57171,10 @@
      "wd-qi-state"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Linzi", "en": "Linzi", "de": "Linzi", "es": "Linzi", "fr": "Linzi"}, "wikidata": "Q865988", "at": [118.338, 36.89], "sources": ["wp-qi-state", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "staten-yue",
@@ -57215,7 +57262,10 @@
      "wd-wei-state"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Daliang", "en": "Daliang", "de": "Daliang", "es": "Daliang", "fr": "Daliang"}, "wikidata": "Q16510368", "at": [114.35, 34.8], "from": -360, "sources": ["wp-wei-state", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Daliang som huvudstad från 361 f.Kr. och Anyi före det; Anyi visas inte, eftersom källorna inte ger någon plats för staden. Wikidata anger Daliang utan årtal.", "en": "Wikipedia gives Daliang as the capital from 361 BC and Anyi before that; Anyi is not shown, as the sources give no location for the city. Wikidata gives Daliang without years.", "de": "Wikipedia nennt Daliang als Hauptstadt ab 361 v. Chr. und davor Anyi; Anyi wird nicht gezeigt, da die Quellen keine Lage für die Stadt angeben. Wikidata nennt Daliang ohne Jahreszahlen.", "es": "Wikipedia indica Daliang como capital desde 361 a. C. y Anyi antes de esa fecha; Anyi no se muestra, porque las fuentes no dan ninguna ubicación para la ciudad. Wikidata indica Daliang sin años.", "fr": "Wikipédia indique Daliang comme capitale à partir de 361 av. J.-C. et Anyi auparavant ; Anyi n’est pas affichée, car les sources ne donnent aucun emplacement pour la ville. Wikidata indique Daliang sans dates."}}
+   ]
   },
   {
    "id": "staten-zhao",
