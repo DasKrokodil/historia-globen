@@ -220,5 +220,8 @@
 "saint-kitts-och-nevis":{"flags":{"0":{"label":{"de":"Flagge von St. Kitts und Nevis"}}}},
 "tonga":{"flags":{"0":{"label":{"de":"Flagge Tongas"}}}},
 "tuvalu":{"flags":{"0":{"label":{"de":"Flagge Tuvalus"}},"1":{"label":{"de":"Flagge Tuvalus"}}}},
-"avanti":{"capitals":{"0":{"note":{"de":"Wikipedia nennt Ujjayini (das heutige Ujjain) als Hauptstadt des nördlichen Avanti und Mahishmati als Zentrum des südlichen Teils; Wikidata nennt Ujjain."}}}}
+"enade-silla":{"capitals":{"0":{"note":{"de":"Wikipedia nennt die Hauptstadt Seorabeol und verweist auf die Geschichte von Gyeongju in der Silla-Zeit; Wikidata nennt die Stadt Gyeongju."}}}},
+"min-tio-rikena":{"capitals":{"0":{"note":{"de":"Wikipedia nennt Changle (im heutigen Fuzhou); Wikidata nennt Fuzhou, das dort auch den Namen Changle trägt."}}}},
+"avanti":{"capitals":{"0":{"note":{"de":"Wikipedia nennt Ujjayini (das heutige Ujjain) als Hauptstadt des nördlichen Avanti und Mahishmati als Zentrum des südlichen Teils; Wikidata nennt Ujjain."}}}},
+"silla":{"capitals":{"0":{"note":{"de":"Wikipedia nennt die Hauptstadt Seorabeol und verweist auf die Geschichte von Gyeongju in der Silla-Zeit; Wikidata nennt die Stadt Gyeongju."}}}}
 }}

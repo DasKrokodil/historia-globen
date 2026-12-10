@@ -10716,7 +10716,10 @@
      "wd-chimor"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Chan Chan", "en": "Chan Chan", "de": "Chan Chan", "es": "Chan Chan", "fr": "Chan Chan"}, "wikidata": "Q277540", "at": [-79.075, -8.111], "sources": ["wp-chimor", "wd-chimor", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "purepecha",
@@ -47892,7 +47895,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Þingvellir", "en": "Þingvellir", "de": "Þingvellir", "es": "Þingvellir", "fr": "Þingvellir"}, "wikidata": "Q107370", "at": [-21.125, 64.258], "sources": ["wp-icelandic-commonwealth", "wd-icelandic-commonwealth", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "four-oirats",
@@ -48237,7 +48243,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Lamphun", "en": "Lamphun", "de": "Lamphun", "es": "Muang Lamphun", "fr": "Lamphun"}, "wikidata": "Q1211214", "at": [99.012, 18.587], "sources": ["wp-haripunjaya", "wd-haripunjaya", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "koguryo",
@@ -51123,7 +51132,10 @@
      "wd-kingdom-of-leon"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "León", "en": "León", "de": "León", "es": "León", "fr": "León"}, "wikidata": "Q15699", "at": [-5.567, 42.599], "sources": ["wp-kingdom-of-leon", "wd-kingdom-of-leon", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "kyrkostaten",
@@ -52250,7 +52262,10 @@
      "wd-principality-of-smolensk"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Smolensk", "en": "Smolensk", "de": "Smolensk", "es": "Smolensk", "fr": "Smolensk"}, "wikidata": "Q2337", "at": [32.045, 54.783], "sources": ["wp-principality-of-smolensk", "wd-principality-of-smolensk", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "republiken-venedig",
@@ -59947,7 +59962,10 @@
      "wd-saffarid-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Zaranj", "en": "Zaranj", "de": "Sarandsch", "es": "Zaranj", "fr": "Zarandj"}, "wikidata": "Q475802", "at": [61.86, 30.96], "sources": ["wp-saffarid-dynasty", "wd-saffarid-dynasty", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "bahmanisultanatet",
@@ -60938,7 +60956,10 @@
      "wp-chen-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Jiankang", "en": "Jiankang", "de": "Jiankang", "es": "Jiankang", "fr": "Jiankang"}, "wikidata": "Q1330294", "at": [118.796, 32.058], "sources": ["wp-chen-dynasty", "wd-chen-dynasty", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "kungariket-ganzhou",
@@ -61165,7 +61186,10 @@
      "wp-sv-khotan"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Khotan", "en": "Hotan", "de": "Hotan", "es": "Jotán", "fr": "Hotan"}, "wikidata": "Q235389", "at": [79.933, 37.101], "sources": ["wp-kingdom-of-khotan", "wd-kingdom-of-khotan", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "enade-silla",
@@ -61212,7 +61236,10 @@
      "wp-kaesong"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Gyeongju", "en": "Gyeongju", "de": "Gyeongju", "es": "Gyeongju", "fr": "Gyeongju"}, "wikidata": "Q42097", "at": [129.217, 35.85], "sources": ["wp-unified-silla", "wd-later-silla", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger huvudstaden som Seorabeol och länkar till Gyeongjus historia under Sillatiden; Wikidata anger staden Gyeongju.", "en": "Wikipedia gives the capital as Seorabeol and links to the history of Gyeongju in the Silla period; Wikidata gives the city of Gyeongju.", "de": "Wikipedia nennt die Hauptstadt Seorabeol und verweist auf die Geschichte von Gyeongju in der Silla-Zeit; Wikidata nennt die Stadt Gyeongju.", "es": "Wikipedia da como capital Seorabeol y enlaza con la historia de Gyeongju en el periodo Silla; Wikidata indica la ciudad de Gyeongju.", "fr": "Wikipédia donne Seorabeol comme capitale et renvoie à l’histoire de Gyeongju à l’époque de Silla ; Wikidata indique la ville de Gyeongju."}}
+   ]
   },
   {
    "id": "pandyas",
@@ -61897,7 +61924,10 @@
      "wp-southern-tang"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kaifeng", "en": "Kaifeng", "de": "Kaifeng", "es": "Kaifeng", "fr": "Kaifeng"}, "wikidata": "Q208471", "at": [114.345, 34.795], "sources": ["wp-later-zhou", "wd-later-zhou", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "tidigare-shu",
@@ -61942,7 +61972,10 @@
      "wp-former-shu"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Chengdu", "en": "Chengdu", "de": "Chengdu", "es": "Chengdu", "fr": "Chengdu"}, "wikidata": "Q30002", "at": [104.063, 30.66], "sources": ["wp-former-shu", "wd-former-shu", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "senare-shu",
@@ -61987,7 +62020,10 @@
      "wp-later-shu"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Chengdu", "en": "Chengdu", "de": "Chengdu", "es": "Chengdu", "fr": "Chengdu"}, "wikidata": "Q30002", "at": [104.063, 30.66], "sources": ["wp-later-shu", "wd-later-shu", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "jingnan",
@@ -62033,7 +62069,10 @@
      "wp-jingzhou"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Jiangling", "en": "Jiangling County", "de": "Jiangling", "es": "Jiangling County", "fr": "xian de Jiangling"}, "wikidata": "Q1363632", "at": [112.411, 30.034], "sources": ["wp-jingnan", "wd-jingnan", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "norra-han",
@@ -62079,7 +62118,10 @@
      "wp-taiyuan"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Taiyuan", "en": "Taiyuan", "de": "Taiyuan", "es": "Taiyuan", "fr": "Taiyuan"}, "wikidata": "Q72778", "at": [112.542, 37.873], "sources": ["wp-northern-han", "wd-northern-han", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "chu-tio-rikena",
@@ -62125,7 +62167,10 @@
      "wp-southern-tang"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Changsha", "en": "Changsha", "de": "Changsha", "es": "Changsha", "fr": "Changsha"}, "wikidata": "Q174091", "at": [112.971, 28.199], "sources": ["wp-ma-chu", "wd-ma-chu", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "sodra-han",
@@ -62172,7 +62217,10 @@
      "wp-tinh-hai-quan"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Guangzhou", "en": "Guangzhou", "de": "Guangzhou", "es": "Cantón", "fr": "Canton"}, "wikidata": "Q16572", "at": [113.26, 23.13], "sources": ["wp-southern-han", "wd-southern-han", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "sodra-tang",
@@ -62358,7 +62406,10 @@
      "wp-southern-tang"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Fuzhou", "en": "Fuzhou", "de": "Fuzhou", "es": "Fuzhou", "fr": "Fuzhou"}, "wikidata": "Q68481", "at": [119.292, 26.077], "sources": ["wp-min-ten-kingdoms", "wd-min-kingdom", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Changle (i dagens Fuzhou); Wikidata anger Fuzhou, som där också har namnet Changle.", "en": "Wikipedia gives Changle (in present-day Fuzhou); Wikidata gives Fuzhou, which also has the name Changle there.", "de": "Wikipedia nennt Changle (im heutigen Fuzhou); Wikidata nennt Fuzhou, das dort auch den Namen Changle trägt.", "es": "Wikipedia indica Changle (en el actual Fuzhou); Wikidata indica Fuzhou, que allí también lleva el nombre de Changle.", "fr": "Wikipédia indique Changle (dans l’actuelle Fuzhou) ; Wikidata indique Fuzhou, qui y porte aussi le nom de Changle."}}
+   ]
   },
   {
    "id": "sarbadarerna",
@@ -63246,7 +63297,10 @@
      "wp-silla"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Gyeongju", "en": "Gyeongju", "de": "Gyeongju", "es": "Gyeongju", "fr": "Gyeongju"}, "wikidata": "Q42097", "at": [129.217, 35.85], "sources": ["wp-silla", "wd-silla", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger huvudstaden som Seorabeol och länkar till Gyeongjus historia under Sillatiden; Wikidata anger staden Gyeongju.", "en": "Wikipedia gives the capital as Seorabeol and links to the history of Gyeongju in the Silla period; Wikidata gives the city of Gyeongju.", "de": "Wikipedia nennt die Hauptstadt Seorabeol und verweist auf die Geschichte von Gyeongju in der Silla-Zeit; Wikidata nennt die Stadt Gyeongju.", "es": "Wikipedia da como capital Seorabeol y enlaza con la historia de Gyeongju en el periodo Silla; Wikidata indica la ciudad de Gyeongju.", "fr": "Wikipédia donne Seorabeol comme capitale et renvoie à l’histoire de Gyeongju à l’époque de Silla ; Wikidata indique la ville de Gyeongju."}}
+   ]
   },
   {
    "id": "kungariket-mataram",
@@ -63749,7 +63803,10 @@
      "wp-kingdom-of-vaspurakan"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Van", "en": "Van", "de": "Van", "es": "Van", "fr": "Van"}, "wikidata": "Q83061", "at": [43.417, 38.502], "sources": ["wp-kingdom-of-vaspurakan", "wd-kingdom-of-vaspurakan", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "taifan-toledo",
@@ -63795,7 +63852,10 @@
      "wd-toledo"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Toledo", "en": "Toledo", "de": "Toledo", "es": "Toledo", "fr": "Tolède"}, "wikidata": "Q5836", "at": [-4.033, 39.867], "sources": ["wp-taifa-of-toledo", "wd-taifa-of-toledo", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "kungariket-kediri",

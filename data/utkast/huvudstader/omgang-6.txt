@@ -1,0 +1,31 @@
+# Huvudstäder omgång 6 (del av #3074): rikenas id i data/empires/index.json, äldst först.
+# Källorna finns redan på grenen inkommande/huvudstader-kvar (hämtad 2026-12-10 med --huvudstader kvar); ingen ny hämtning behövs.
+# Läs in: git fetch origin inkommande/huvudstader-kvar && git checkout FETCH_HEAD -- inkommande/huvudstader-kvar
+# Sammanställ: python3 tools/huvudstader_lokalt.py inkommande/huvudstader-kvar
+hertigdomet-sandomierz
+nordsjovaldet
+takrur
+kakatiya-dynastin
+singhasari
+kungariket-neapel
+lan-na
+purepecha
+ashikaga-shogunatet
+kartiderna
+sammadynastin
+sayyiderna
+kazankhanatet
+nogajhorden
+lodhidynastin
+sultanatet-bidar
+sultanatet-berar
+buchara
+dzungarkhanatet
+danska-guldkusten
+# reserver
+sultanatet-jambi
+ashantiriket
+khanatet-kokand
+forsta-saudiska-riket
+thonburi
+kungariket-madagaskar
