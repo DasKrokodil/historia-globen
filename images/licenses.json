@@ -8004,6 +8004,1641 @@
       }
     },
     {
+      "eventId": "person-abraham-lincoln",
+      "eventTitle": "Abraham Lincoln",
+      "file": "images/events/person-abraham-lincoln.webp",
+      "kind": "historisk",
+      "credit": "Alexander Gardner / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-abraham-lincoln",
+        "title": "Abraham Lincoln O-77 matte collodion print – Alexander Gardner (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-adolf-hitler",
+      "eventTitle": "Adolf Hitler",
+      "file": "images/events/person-adolf-hitler.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf; Bundesarchiv / Wikimedia Commons",
+      "license": "CC BY-SA 3.0 DE",
+      "source": {
+        "id": "commons-bild-person-adolf-hitler",
+        "title": "Adolf Hitler cropped restored 3x4 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Adolf_Hitler_cropped_restored_3x4.jpg",
+        "license": "CC BY-SA 3.0 DE",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-agatha-christie",
+      "eventTitle": "Agatha Christie",
+      "file": "images/events/person-agatha-christie.webp",
+      "kind": "historisk",
+      "credit": "Joop van Bilsen (Anefo) / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-person-agatha-christie",
+        "title": "Agatha Christie in Nederland (detectiveschrijfster), bij aankomst op Schiphol me, Bestanddeelnr 916-8898 (cropped) – Joop van Bilsen for Anefo (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Agatha_Christie_in_Nederland_(detectiveschrijfster),_bij_aankomst_op_Schiphol_me,_Bestanddeelnr_916-8898_(cropped).jpg",
+        "license": "CC0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-akira-kurosawa",
+      "eventTitle": "Akira Kurosawa",
+      "file": "images/events/person-akira-kurosawa.webp",
+      "kind": "historisk",
+      "credit": "Eiga no tomo / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-akira-kurosawa",
+        "title": "Akirakurosawa-onthesetof7samurai-1953-page88 – 映画の友 (Eiga no tomo) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Akirakurosawa-onthesetof7samurai-1953-page88.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-al-khwarizmi",
+      "eventTitle": "al-Khwarizmi",
+      "file": "images/events/person-al-khwarizmi.webp",
+      "kind": "historisk",
+      "credit": "Zarateman / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-person-al-khwarizmi",
+        "title": "Madrid - Ciudad Universitaria, Monumento a Muhammad al-Juarismi (cropped) – Zarateman (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Madrid_-_Ciudad_Universitaria,_Monumento_a_Muhammad_al-Juarismi_(cropped).jpg",
+        "license": "CC0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-albert-einstein",
+      "eventTitle": "Albert Einstein",
+      "file": "images/events/person-albert-einstein.webp",
+      "kind": "historisk",
+      "credit": "Oren Jack Turner / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-albert-einstein",
+        "title": "Albert Einstein Head cleaned – Oren Jack Turner (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head_cleaned.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-aleksandr-pusjkin",
+      "eventTitle": "Aleksandr Pusjkin",
+      "file": "images/events/person-aleksandr-pusjkin.webp",
+      "kind": "historisk",
+      "credit": "Orest Kiprensky / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-aleksandr-pusjkin",
+        "title": "Kiprensky Pushkin – Orest Kiprensky (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Kiprensky_Pushkin.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-alexander-den-store",
+      "eventTitle": "Alexander den store",
+      "file": "images/events/person-alexander-den-store.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-alexander-den-store",
+        "title": "Alexander the Great mosaic (cropped) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Alexander_the_Great_mosaic_(cropped).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-aristoteles",
+      "eventTitle": "Aristoteles",
+      "file": "images/events/person-aristoteles.webp",
+      "kind": "historisk",
+      "credit": "Efter Lysippos / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-aristoteles",
+        "title": "Aristotle Altemps Inv8575 – After Lysippos (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-arkimedes",
+      "eventTitle": "Arkimedes",
+      "file": "images/events/person-arkimedes.webp",
+      "kind": "historisk",
+      "credit": "Domenico Fetti / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-arkimedes",
+        "title": "Retrato de un erudito (¿Arquímedes?), por Domenico Fetti – Domenico Fetti (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Retrato_de_un_erudito_(%C2%BFArqu%C3%ADmedes%3F),_por_Domenico_Fetti.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-ashoka",
+      "eventTitle": "Ashoka",
+      "file": "images/events/person-ashoka.webp",
+      "kind": "historisk",
+      "credit": "Photo Dharma / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-person-ashoka",
+        "title": "Ashoka's visit to the Ramagrama stupa Sanchi Stupa 1 Southern gateway – Photo Dharma from Sadao, Thailand (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ashoka%27s_visit_to_the_Ramagrama_stupa_Sanchi_Stupa_1_Southern_gateway.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-augustus",
+      "eventTitle": "Augustus",
+      "file": "images/events/person-augustus.webp",
+      "kind": "historisk",
+      "credit": "Joel Bellviure / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-person-augustus",
+        "title": "Augustus of Prima Porta (inv. 2290) – Joel Bellviure (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Augustus_of_Prima_Porta_(inv._2290).jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-avicenna",
+      "eventTitle": "Avicenna (Ibn Sina)",
+      "file": "images/events/person-avicenna.webp",
+      "kind": "historisk",
+      "credit": "Adam Jones / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-avicenna",
+        "title": "Avicenna Portrait on Silver Vase - Museum at BuAli Sina (Avicenna) Mausoleum - Hamadan - Western Iran (7423560860) – Adam Jones from Kelowna, BC, Canada (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Avicenna_Portrait_on_Silver_Vase_-_Museum_at_BuAli_Sina_(Avicenna)_Mausoleum_-_Hamadan_-_Western_Iran_(7423560860).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-basho",
+      "eventTitle": "Matsuo Basho",
+      "file": "images/events/person-basho.webp",
+      "kind": "historisk",
+      "credit": "Yosa Buson / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-basho",
+        "title": "Basho by Buson (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Basho_by_Buson.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-charles-darwin",
+      "eventTitle": "Charles Darwin",
+      "file": "images/events/person-charles-darwin.webp",
+      "kind": "historisk",
+      "credit": "Elliott & Fry / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-charles-darwin",
+        "title": "Charles Darwin 1880 – Elliott & Fry (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_1880.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-charles-dickens",
+      "eventTitle": "Charles Dickens",
+      "file": "images/events/person-charles-dickens.webp",
+      "kind": "historisk",
+      "credit": "Jeremiah Gurney / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-charles-dickens",
+        "title": "Dickens Gurney head – Jeremiah Gurney (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Dickens_Gurney_head.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-charlie-chaplin",
+      "eventTitle": "Charlie Chaplin",
+      "file": "images/events/person-charlie-chaplin.webp",
+      "kind": "historisk",
+      "credit": "Strauss-Peyton Studio / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-charlie-chaplin",
+        "title": "Charlie Chaplin portrait Getty 1739411952 – Strauss-Peyton Studio (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Charlie_Chaplin_portrait_Getty_1739411952.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-che-guevara",
+      "eventTitle": "Che Guevara",
+      "file": "images/events/person-che-guevara.webp",
+      "kind": "historisk",
+      "credit": "Alberto Korda (restaurerad av Adam Cuerden) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-che-guevara",
+        "title": "Che Guevara - Guerrillero Heroico by Alberto Korda – Alberto Korda, restored by Adam Cuerden (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Che_Guevara_-_Guerrillero_Heroico_by_Alberto_Korda.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-christofer-columbus",
+      "eventTitle": "Christofer Columbus",
+      "file": "images/events/person-christofer-columbus.webp",
+      "kind": "historisk",
+      "credit": "Ridolfo del Ghirlandaio / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-christofer-columbus",
+        "title": "Ridolfo del Ghirlandaio - Ritratto di Cristoforo Colombo (1520) – Ridolfo del Ghirlandaio (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ridolfo_del_Ghirlandaio_-_Ritratto_di_Cristoforo_Colombo_(1520).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-cixi",
+      "eventTitle": "Änkekejsarinnan Cixi",
+      "file": "images/events/person-cixi.webp",
+      "kind": "historisk",
+      "credit": "John Yu Shuinling / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-cixi",
+        "title": "The Ci-Xi Imperial Dowager Empress (9.2) – John Yu Shuinling (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Ci-Xi_Imperial_Dowager_Empress_(9.2).PNG",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-corazon-aquino",
+      "eventTitle": "Corazon Aquino",
+      "file": "images/events/person-corazon-aquino.webp",
+      "kind": "historisk",
+      "credit": "Gerald B. Johnson / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-corazon-aquino",
+        "title": "Corazon Aquino 1986 – Airman Gerald B. Johnson (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Corazon_Aquino_1986.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-dante-alighieri",
+      "eventTitle": "Dante Alighieri",
+      "file": "images/events/person-dante-alighieri.webp",
+      "kind": "historisk",
+      "credit": "Sandro Botticelli / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-dante-alighieri",
+        "title": "Portrait de Dante – Sandro Botticelli (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Portrait_de_Dante.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-djingis-khan",
+      "eventTitle": "Djingis khan",
+      "file": "images/events/person-djingis-khan.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-djingis-khan",
+        "title": "YuanEmperorAlbumGenghisPortrait (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumGenghisPortrait.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-elisabet-i-av-england",
+      "eventTitle": "Elisabet I av England",
+      "file": "images/events/person-elisabet-i-av-england.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-elisabet-i-av-england",
+        "title": "Darnley stage 3 – Unidentified painter (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Darnley_stage_3.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-elizabeth-ii",
+      "eventTitle": "Elizabeth II",
+      "file": "images/events/person-elizabeth-ii.webp",
+      "kind": "historisk",
+      "credit": "Donald McKague / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-elizabeth-ii",
+        "title": "Queen Elizabeth II official portrait for 1959 tour (retouched) (cropped) (3-to-4 aspect ratio) – Donald McKague (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Queen_Elizabeth_II_official_portrait_for_1959_tour_(retouched)_(cropped)_(3-to-4_aspect_ratio).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-elvis-presley",
+      "eventTitle": "Elvis Presley",
+      "file": "images/events/person-elvis-presley.webp",
+      "kind": "historisk",
+      "credit": "MGM / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-elvis-presley",
+        "title": "Elvis Presley Publicity Photo for The Trouble with Girls 1968 – MGM (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Elvis_Presley_Publicity_Photo_for_The_Trouble_with_Girls_1968.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-ernest-rutherford",
+      "eventTitle": "Ernest Rutherford",
+      "file": "images/events/person-ernest-rutherford.webp",
+      "kind": "historisk",
+      "credit": "George Grantham Bain Collection, Library of Congress / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-ernest-rutherford",
+        "title": "Ernest Rutherford LOC – George Grantham Bain Collection (Library of Congress) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ernest_Rutherford_LOC.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-ferdinand-magellan",
+      "eventTitle": "Ferdinand Magellan",
+      "file": "images/events/person-ferdinand-magellan.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-ferdinand-magellan",
+        "title": "Ferdinand Magellan (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ferdinand_Magellan.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-ferdinand-marcos",
+      "eventTitle": "Ferdinand Marcos",
+      "file": "images/events/person-ferdinand-marcos.webp",
+      "kind": "historisk",
+      "credit": "Dino Bartomucci (beskuren av Bluemask) / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-person-ferdinand-marcos",
+        "title": "Ferdinand Marcos (cropped) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ferdinand_Marcos_(cropped).jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-fjodor-dostojevskij",
+      "eventTitle": "Fjodor Dostojevskij",
+      "file": "images/events/person-fjodor-dostojevskij.webp",
+      "kind": "historisk",
+      "credit": "Vasily Perov / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-fjodor-dostojevskij",
+        "title": "Vasily Perov - Портрет Ф.М.Достоевского - Google Art Project – Vasily Perov (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Vasily_Perov_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%A4.%D0%9C.%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_-_Google_Art_Project.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-franklin-d-roosevelt",
+      "eventTitle": "Franklin D. Roosevelt",
+      "file": "images/events/person-franklin-d-roosevelt.webp",
+      "kind": "historisk",
+      "credit": "Leon Perskie / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-person-franklin-d-roosevelt",
+        "title": "FDR 1944 Color Portrait – Leon Perskie (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:FDR_1944_Color_Portrait.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-frida-kahlo",
+      "eventTitle": "Frida Kahlo",
+      "file": "images/events/person-frida-kahlo.webp",
+      "kind": "historisk",
+      "credit": "Guillermo Kahlo / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-frida-kahlo",
+        "title": "Frida Kahlo, by Guillermo Kahlo (cropped) – Guillermo Kahlo (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Frida_Kahlo,_by_Guillermo_Kahlo_(cropped).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-friedrich-nietzsche",
+      "eventTitle": "Friedrich Nietzsche",
+      "file": "images/events/person-friedrich-nietzsche.webp",
+      "kind": "historisk",
+      "credit": "Friedrich Hermann Hartmann / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-friedrich-nietzsche",
+        "title": "Nietzsche187a – Friedrich Hermann Hartmann (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Nietzsche187a.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-gabriel-garcia-marquez",
+      "eventTitle": "Gabriel García Márquez",
+      "file": "images/events/person-gabriel-garcia-marquez.webp",
+      "kind": "historisk",
+      "credit": "Gorup de Besanez / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-person-gabriel-garcia-marquez",
+        "title": "Gabriel García Márquez 02 – Gorup de Besanez (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gabriel_Garc%C3%ADa_M%C3%A1rquez_02.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-galileo-galilei",
+      "eventTitle": "Galileo Galilei",
+      "file": "images/events/person-galileo-galilei.webp",
+      "kind": "historisk",
+      "credit": "Ottavio Leoni / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-galileo-galilei",
+        "title": "Galileo by leoni – Ottavio Leoni (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Galileo_by_leoni.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-gautama-buddha",
+      "eventTitle": "Buddha (Siddhartha Gautama)",
+      "file": "images/events/person-gautama-buddha.webp",
+      "kind": "historisk",
+      "credit": "Phra Maha Thewaprapat / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-person-gautama-buddha",
+        "title": "Buddha in Sarnath Museum (Dhammajak Mutra) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Buddha_in_Sarnath_Museum_(Dhammajak_Mutra).jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-george-washington",
+      "eventTitle": "George Washington",
+      "file": "images/events/person-george-washington.webp",
+      "kind": "historisk",
+      "credit": "Gilbert Stuart / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-george-washington",
+        "title": "Gilbert Stuart Williamstown Portrait of George Washington – Gilbert Stuart (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-hc-andersen",
+      "eventTitle": "H.C. Andersen",
+      "file": "images/events/person-hc-andersen.webp",
+      "kind": "historisk",
+      "credit": "Thora Hallager / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-hc-andersen",
+        "title": "Hans Christian Andersen by Thora Hallager 1869 – Thora Hallager (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Hans_Christian_Andersen_by_Thora_Hallager_1869.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-ho-chi-minh",
+      "eventTitle": "Ho Chi Minh",
+      "file": "images/events/person-ho-chi-minh.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-ho-chi-minh",
+        "title": "Ho Chi Minh 1946 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_1946.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-ibn-battuta",
+      "eventTitle": "Ibn Battuta",
+      "file": "images/events/person-ibn-battuta.webp",
+      "kind": "historisk",
+      "credit": "Ideophagous / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-person-ibn-battuta",
+        "title": "Bust of Ibn Battuta at Ibn Battuta museum – Ideophagous (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bust_of_Ibn_Battuta_at_Ibn_Battuta_museum.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-ibn-khaldun",
+      "eventTitle": "Ibn Khaldun",
+      "file": "images/events/person-ibn-khaldun.webp",
+      "kind": "historisk",
+      "credit": "Reda Kerbush / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-person-ibn-khaldun",
+        "title": "Bust of Ibn Khaldun (Casbah of Bejaia, Algeria) – Reda Kerbush (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bust_of_Ibn_Khaldun_(Casbah_of_Bejaia,_Algeria).jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-immanuel-kant",
+      "eventTitle": "Immanuel Kant",
+      "file": "images/events/person-immanuel-kant.webp",
+      "kind": "historisk",
+      "credit": "Becker / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-immanuel-kant",
+        "title": "Immanuel Kant - Gemaelde 2 – Becker (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Immanuel_Kant_-_Gemaelde_2.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-isaac-newton",
+      "eventTitle": "Isaac Newton",
+      "file": "images/events/person-isaac-newton.webp",
+      "kind": "historisk",
+      "credit": "Godfrey Kneller / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-isaac-newton",
+        "title": "GodfreyKneller-IsaacNewton-1689 – Godfrey Kneller (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:GodfreyKneller-IsaacNewton-1689.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-james-cook",
+      "eventTitle": "James Cook",
+      "file": "images/events/person-james-cook.webp",
+      "kind": "historisk",
+      "credit": "Nathaniel Dance-Holland / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-james-cook",
+        "title": "Captainjamescookportrait – Nathaniel Dance-Holland (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Captainjamescookportrait.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-jane-austen",
+      "eventTitle": "Jane Austen",
+      "file": "images/events/person-jane-austen.webp",
+      "kind": "historisk",
+      "credit": "Cassandra Austen / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-jane-austen",
+        "title": "CassandraAusten-JaneAusten(c.1810) hires – Cassandra Austen (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:CassandraAusten-JaneAusten(c.1810)_hires.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-jawaharlal-nehru",
+      "eventTitle": "Jawaharlal Nehru",
+      "file": "images/events/person-jawaharlal-nehru.webp",
+      "kind": "historisk",
+      "credit": "Keystone View Company / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-jawaharlal-nehru",
+        "title": "Jawaharlal Nehru, circa 1925 – Keystone View Company/FPG (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Jawaharlal_Nehru,_circa_1925.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-jeanne-darc",
+      "eventTitle": "Jeanne d’Arc",
+      "file": "images/events/person-jeanne-darc.webp",
+      "kind": "historisk",
+      "credit": "Albert Lynch / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-jeanne-darc",
+        "title": "Albert Lynch - Jeanne d'Arc – Albert Lynch (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Albert_Lynch_-_Jeanne_d%27Arc.png",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-jesus",
+      "eventTitle": "Jesus",
+      "file": "images/events/person-jesus.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-jesus",
+        "title": "Spas vsederzhitel sinay (cropped1) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Spas_vsederzhitel_sinay_(cropped1).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-johann-sebastian-bach",
+      "eventTitle": "Johann Sebastian Bach",
+      "file": "images/events/person-johann-sebastian-bach.webp",
+      "kind": "historisk",
+      "credit": "Elias Gottlob Haussmann / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-johann-sebastian-bach",
+        "title": "Johann Sebastian Bach – Elias Gottlob Haussmann (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach.png",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-johann-wolfgang-von-goethe",
+      "eventTitle": "Johann Wolfgang von Goethe",
+      "file": "images/events/person-johann-wolfgang-von-goethe.webp",
+      "kind": "historisk",
+      "credit": "Joseph Karl Stieler / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-johann-wolfgang-von-goethe",
+        "title": "Goethe (Stieler 1828) – Joseph Karl Stieler (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Goethe_(Stieler_1828).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-john-f-kennedy",
+      "eventTitle": "John F. Kennedy",
+      "file": "images/events/person-john-f-kennedy.webp",
+      "kind": "historisk",
+      "credit": "Cecil W. Stoughton / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-john-f-kennedy",
+        "title": "John F. Kennedy, White House color photo portrait – Cecil W. Stoughton (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:John_F._Kennedy,_White_House_color_photo_portrait.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-josef-stalin",
+      "eventTitle": "Josef Stalin",
+      "file": "images/events/person-josef-stalin.webp",
+      "kind": "historisk",
+      "credit": "Ivan Shagin / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-josef-stalin",
+        "title": "Joseph Stalin official portrait – Ivan Shagin (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Joseph_Stalin_official_portrait.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-julius-caesar",
+      "eventTitle": "Julius Caesar",
+      "file": "images/events/person-julius-caesar.webp",
+      "kind": "historisk",
+      "credit": "Ángel M. Felicísimo / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-julius-caesar",
+        "title": "Retrato de Julio César (26724093101) (cropped) – Ángel M. Felicísimo from Mérida, España (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Retrato_de_Julio_C%C3%A9sar_(26724093101)_(cropped).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-karl-marx",
+      "eventTitle": "Karl Marx",
+      "file": "images/events/person-karl-marx.webp",
+      "kind": "historisk",
+      "credit": "John Jabez Edwin Mayall (restaurerad av Wilfredor) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-karl-marx",
+        "title": "Karl Marx 001 restored – John Jabez Edwin Mayall (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Karl_Marx_001_restored.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-kleopatra-vii",
+      "eventTitle": "Kleopatra VII",
+      "file": "images/events/person-kleopatra-vii.webp",
+      "kind": "historisk",
+      "credit": "Louis le Grand (foto) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-kleopatra-vii",
+        "title": "Kleopatra-VII.-Altes-Museum-Berlin1 – Louis le Grand (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Kleopatra-VII.-Altes-Museum-Berlin1.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-kofi-annan",
+      "eventTitle": "Kofi Annan",
+      "file": "images/events/person-kofi-annan.webp",
+      "kind": "historisk",
+      "credit": "USA:s FN-beskickning i Genève / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-kofi-annan",
+        "title": "Kofi Annan 2012 (cropped) – US Mission in Geneva (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Kofi_Annan_2012_(cropped).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-konfucius",
+      "eventTitle": "Konfucius",
+      "file": "images/events/person-konfucius.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-konfucius",
+        "title": "Confucius, fresco from a Western Han tomb of Dongping County, Shandong province, China – Anonymous Chinese painter of the Western Han period (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Confucius,_fresco_from_a_Western_Han_tomb_of_Dongping_County,_Shandong_province,_China.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-kwame-nkrumah",
+      "eventTitle": "Kwame Nkrumah",
+      "file": "images/events/person-kwame-nkrumah.webp",
+      "kind": "historisk",
+      "credit": "Sovjetunionens post / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-kwame-nkrumah",
+        "title": "Kwame Nkrumah on a Soviet stamp (80th anniversary of his birth) 1989 CPA 6101 – USSR Post (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Kwame_Nkrumah_on_a_Soviet_stamp_(80th_anniversary_of_his_birth)_1989_CPA_6101.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-lao-zi",
+      "eventTitle": "Lao Zi",
+      "file": "images/events/person-lao-zi.webp",
+      "kind": "historisk",
+      "credit": "Zhang Lu / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-lao-zi",
+        "title": "Zhang Lu-Laozi Riding an Ox (cropped) – Zhang Lu (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Zhang_Lu-Laozi_Riding_an_Ox_(cropped).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-leonardo-da-vinci",
+      "eventTitle": "Leonardo da Vinci",
+      "file": "images/events/person-leonardo-da-vinci.webp",
+      "kind": "historisk",
+      "credit": "Francesco Melzi (tillskriven) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-leonardo-da-vinci",
+        "title": "Francesco Melzi - Portrait of Leonardo – Attributed to Francesco Melzi (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Francesco_Melzi_-_Portrait_of_Leonardo.png",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-lev-tolstoj",
+      "eventTitle": "Lev Tolstoj",
+      "file": "images/events/person-lev-tolstoj.webp",
+      "kind": "historisk",
+      "credit": "Sergei Prokudin-Gorskii / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-lev-tolstoj",
+        "title": "L.N.Tolstoy Prokudin-Gorsky – Sergei Prokudin-Gorskii (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:L.N.Tolstoy_Prokudin-Gorsky.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-ludwig-van-beethoven",
+      "eventTitle": "Ludwig van Beethoven",
+      "file": "images/events/person-ludwig-van-beethoven.webp",
+      "kind": "historisk",
+      "credit": "Joseph Karl Stieler / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-ludwig-van-beethoven",
+        "title": "Beethoven – Joseph Karl Stieler (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Beethoven.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-mahatma-gandhi",
+      "eventTitle": "Mahatma Gandhi",
+      "file": "images/events/person-mahatma-gandhi.webp",
+      "kind": "historisk",
+      "credit": "Elliott & Fry / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-mahatma-gandhi",
+        "title": "Mahatma-Gandhi, studio, 1931 – Elliott & Fry (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mahatma-Gandhi,_studio,_1931.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-mao-zedong",
+      "eventTitle": "Mao Zedong",
+      "file": "images/events/person-mao-zedong.webp",
+      "kind": "historisk",
+      "credit": "Chen Zhengqing / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-mao-zedong",
+        "title": "Mao Tse Tung – Chen Zhengqing (1917–1966) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mao_Tse_Tung.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-marco-polo",
+      "eventTitle": "Marco Polo",
+      "file": "images/events/person-marco-polo.webp",
+      "kind": "historisk",
+      "credit": "Salviati / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-marco-polo",
+        "title": "Marco Polo Mosaic from Palazzo Tursi – Salviati (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Marco_Polo_Mosaic_from_Palazzo_Tursi.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-marie-curie",
+      "eventTitle": "Marie Curie",
+      "file": "images/events/person-marie-curie.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-marie-curie",
+        "title": "Marie Curie (1900) (cropped) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Marie_Curie_(1900)_(cropped).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-marilyn-monroe",
+      "eventTitle": "Marilyn Monroe",
+      "file": "images/events/person-marilyn-monroe.webp",
+      "kind": "historisk",
+      "credit": "Sam Shaw / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-marilyn-monroe",
+        "title": "Marilyn Monroe in How to Marry a Millionaire – Sam Shaw (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Marilyn_Monroe_in_How_to_Marry_a_Millionaire.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-mark-twain",
+      "eventTitle": "Mark Twain",
+      "file": "images/events/person-mark-twain.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf; Library of Congress / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-mark-twain",
+        "title": "MarkTwain.LOC (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:MarkTwain.LOC.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-marlene-dietrich",
+      "eventTitle": "Marlene Dietrich",
+      "file": "images/events/person-marlene-dietrich.webp",
+      "kind": "historisk",
+      "credit": "Ross-Verlag / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-marlene-dietrich",
+        "title": "Marlene Dietrich Ross-Verlag 0875(crop) – für die Datei Arths-at (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Marlene_Dietrich_Ross-Verlag_0875(crop).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-martin-luther",
+      "eventTitle": "Martin Luther",
+      "file": "images/events/person-martin-luther.webp",
+      "kind": "historisk",
+      "credit": "Lucas Cranach d.ä. / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-martin-luther",
+        "title": "Lucas Cranach d.Ä. - Martin Luther, 1528 (Veste Coburg) – Lucas Cranach the Elder (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.%C3%84._-_Martin_Luther,_1528_(Veste_Coburg).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-martin-luther-king",
+      "eventTitle": "Martin Luther King jr.",
+      "file": "images/events/person-martin-luther-king.webp",
+      "kind": "historisk",
+      "credit": "Associated Press / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-martin-luther-king",
+        "title": "The Rev. Dr. Martin Luther King Jr. Color Portrait (high quality) – Associated Press (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Rev._Dr._Martin_Luther_King_Jr._Color_Portrait_(high_quality).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-michael-jackson",
+      "eventTitle": "Michael Jackson",
+      "file": "images/events/person-michael-jackson.webp",
+      "kind": "historisk",
+      "credit": "Matthew Rolston (Epic Records) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-michael-jackson",
+        "title": "Michael Jackson 1983 (3x4 cropped) (contrast) – Matthew Rolston; Distributed by Epic Records (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Michael_Jackson_1983_(3x4_cropped)_(contrast).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-michelangelo",
+      "eventTitle": "Michelangelo",
+      "file": "images/events/person-michelangelo.webp",
+      "kind": "historisk",
+      "credit": "Daniele da Volterra (tillskriven) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-michelangelo",
+        "title": "Michelangelo Daniele da Volterra (dettaglio) – Attributed to Daniele da Volterra (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Michelangelo_Daniele_da_Volterra_(dettaglio).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-miguel-de-cervantes",
+      "eventTitle": "Miguel de Cervantes",
+      "file": "images/events/person-miguel-de-cervantes.webp",
+      "kind": "historisk",
+      "credit": "Juan de Jáuregui (tillskriven) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-miguel-de-cervantes",
+        "title": "Cervantes Jáuregui – Attributed to Juan de Jáuregui (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Cervantes_J%C3%A1uregui.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-moder-teresa",
+      "eventTitle": "Moder Teresa",
+      "file": "images/events/person-moder-teresa.webp",
+      "kind": "historisk",
+      "credit": "Túrelio / Wikimedia Commons",
+      "license": "CC BY-SA 2.0 DE",
+      "source": {
+        "id": "commons-bild-person-moder-teresa",
+        "title": "MotherTeresa 090 – Túrelio (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:MotherTeresa_090.jpg",
+        "license": "CC BY-SA 2.0 DE",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-murasaki-shikibu",
+      "eventTitle": "Murasaki Shikibu",
+      "file": "images/events/person-murasaki-shikibu.webp",
+      "kind": "historisk",
+      "credit": "Tosa Mitsuoki / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-murasaki-shikibu",
+        "title": "Murasaki-Shikibu-composing-Genji-Monogatari – Tosa Mitsuoki (1617 - 1691) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Murasaki-Shikibu-composing-Genji-Monogatari.png",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-mustafa-kemal-ataturk",
+      "eventTitle": "Mustafa Kemal Atatürk",
+      "file": "images/events/person-mustafa-kemal-ataturk.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-mustafa-kemal-ataturk",
+        "title": "Atatürk Kemal (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Atat%C3%BCrk_Kemal.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-nadine-gordimer",
+      "eventTitle": "Nadine Gordimer",
+      "file": "images/events/person-nadine-gordimer.webp",
+      "kind": "historisk",
+      "credit": "Bengt Oberger / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-person-nadine-gordimer",
+        "title": "Nadine Gordimer 01 – Boberger . Photo: Bengt Oberger (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Nadine_Gordimer_01.JPG",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-naguib-mahfouz",
+      "eventTitle": "Naguib Mahfouz",
+      "file": "images/events/person-naguib-mahfouz.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-naguib-mahfouz",
+        "title": "Naguib Mahfouz HR (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Naguib_Mahfouz_HR.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-napoleon-i",
+      "eventTitle": "Napoleon I",
+      "file": "images/events/person-napoleon-i.webp",
+      "kind": "historisk",
+      "credit": "Jacques-Louis David / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-napoleon-i",
+        "title": "Jacques-Louis David - The Emperor Napoleon in His Study at the Tuileries - Google Art Project – Jacques-Louis David (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-nelson-mandela",
+      "eventTitle": "Nelson Mandela",
+      "file": "images/events/person-nelson-mandela.webp",
+      "kind": "historisk",
+      "credit": "Kingkongphoto & www.celebrity-photos.com / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-person-nelson-mandela",
+        "title": "Nelson Mandela 1994 – Kingkongphoto & www.celebrity-photos.com from Laurel (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Nelson_Mandela_1994.jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-omar-khayyam",
+      "eventTitle": "Omar Khayyam",
+      "file": "images/events/person-omar-khayyam.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär; uppladdad av Atilin / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-person-omar-khayyam",
+        "title": "Omar Khayyam2 – The original uploader was Atilin at French Wikipedia . (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Omar_Khayyam2.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-pablo-picasso",
+      "eventTitle": "Pablo Picasso",
+      "file": "images/events/person-pablo-picasso.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-pablo-picasso",
+        "title": "Portrait de Picasso, 1908 (background retouched) – Anonymous Unknown author (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Portrait_de_Picasso,_1908_(background_retouched).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-platon",
+      "eventTitle": "Platon",
+      "file": "images/events/person-platon.webp",
+      "kind": "historisk",
+      "credit": "Marie-Lan Nguyen (foto) / Wikimedia Commons",
+      "license": "CC BY 2.5",
+      "source": {
+        "id": "commons-bild-person-platon",
+        "title": "Plato Silanion Musei Capitolini MC1377 – Marie-Lan Nguyen (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Plato_Silanion_Musei_Capitolini_MC1377.jpg",
+        "license": "CC BY 2.5",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-qin-shi-huangdi",
+      "eventTitle": "Qin Shi Huangdi",
+      "file": "images/events/person-qin-shi-huangdi.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-qin-shi-huangdi",
+        "title": "Qinshihuang (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Qinshihuang.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-rabindranath-tagore",
+      "eventTitle": "Rabindranath Tagore",
+      "file": "images/events/person-rabindranath-tagore.webp",
+      "kind": "historisk",
+      "credit": "Generalstabens litografiska anstalt / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-rabindranath-tagore",
+        "title": "Rabindranath Tagore in 1909 – Generalstabens litografiska anstalt (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Rabindranath_Tagore_in_1909.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-rene-descartes",
+      "eventTitle": "René Descartes",
+      "file": "images/events/person-rene-descartes.webp",
+      "kind": "historisk",
+      "credit": "Efter Frans Hals / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-rene-descartes",
+        "title": "Frans Hals - Portret van René Descartes – After Frans Hals (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portret_van_Ren%C3%A9_Descartes.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-roald-amundsen",
+      "eventTitle": "Roald Amundsen",
+      "file": "images/events/person-roald-amundsen.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-roald-amundsen",
+        "title": "Amundsen in fur skins – Anonymous Unknown author (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Amundsen_in_fur_skins.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-robert-mugabe",
+      "eventTitle": "Robert Mugabe",
+      "file": "images/events/person-robert-mugabe.webp",
+      "kind": "historisk",
+      "credit": "Joseph Nyadzayo, Zimbabwes regering / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-robert-mugabe",
+        "title": "Robert Mugabe Official Portrait – Government of Zimbabwe, taken by Joseph Nyadzayo as Presidential Photographer (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Robert_Mugabe_Official_Portrait.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-ronald-reagan",
+      "eventTitle": "Ronald Reagan",
+      "file": "images/events/person-ronald-reagan.webp",
+      "kind": "historisk",
+      "credit": "Michael Evans / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-ronald-reagan",
+        "title": "Ronald Reagan 1981 presidential portrait – Michael Evans (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ronald_Reagan_1981_presidential_portrait.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-rosa-luxemburg",
+      "eventTitle": "Rosa Luxemburg",
+      "file": "images/events/person-rosa-luxemburg.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-rosa-luxemburg",
+        "title": "Rosa Luxemburg (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Rosa_Luxemburg.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-saddam-hussein",
+      "eventTitle": "Saddam Hussein",
+      "file": "images/events/person-saddam-hussein.webp",
+      "kind": "historisk",
+      "credit": "Irakiska nyhetsbyrån INA / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-saddam-hussein",
+        "title": "Saddam Hussein in 1998 – Iraqi News Agency (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Saddam_Hussein_in_1998.png",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-sarah-bernhardt",
+      "eventTitle": "Sarah Bernhardt",
+      "file": "images/events/person-sarah-bernhardt.webp",
+      "kind": "historisk",
+      "credit": "Napoleon Sarony / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-sarah-bernhardt",
+        "title": "SarahBernhardt1880 – Napoleon Sarony (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:SarahBernhardt1880.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-sigmund-freud",
+      "eventTitle": "Sigmund Freud",
+      "file": "images/events/person-sigmund-freud.webp",
+      "kind": "historisk",
+      "credit": "Max Halberstadt / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-sigmund-freud",
+        "title": "Sigmund Freud, by Max Halberstadt (cropped) – Max Halberstadt (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sigmund_Freud,_by_Max_Halberstadt_(cropped).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-sokrates",
+      "eventTitle": "Sokrates",
+      "file": "images/events/person-sokrates.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-sokrates",
+        "title": "Socrates Louvre – Copy of Lysippos (?) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Socrates_Louvre.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-suleyman-i",
+      "eventTitle": "Süleyman I",
+      "file": "images/events/person-suleyman-i.webp",
+      "kind": "historisk",
+      "credit": "Tizians krets / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-suleyman-i",
+        "title": "EmperorSuleiman – Circle of Titian (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:EmperorSuleiman.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-thomas-edison",
+      "eventTitle": "Thomas Edison",
+      "file": "images/events/person-thomas-edison.webp",
+      "kind": "historisk",
+      "credit": "Louis Bachrach, Bachrach Studios / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-thomas-edison",
+        "title": "Thomas Edison2-crop – Louis Bachrach, Bachrach Studios , restored by Michel Vuijlsteke (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Thomas_Edison2-crop.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-timur-lenk",
+      "eventTitle": "Timur Lenk",
+      "file": "images/events/person-timur-lenk.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-timur-lenk",
+        "title": "Timur seated (earliest known portrait), Timurid genealogy, 1405-1409, Samarkand (TSMK, H2152) – 1405-1409 artist (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Timur_seated_(earliest_known_portrait),_Timurid_genealogy,_1405-1409,_Samarkand_(TSMK,_H2152).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-tutankhamon",
+      "eventTitle": "Tutankhamon",
+      "file": "images/events/person-tutankhamon.webp",
+      "kind": "historisk",
+      "credit": "MykReeve / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-person-tutankhamon",
+        "title": "Tutanchamun Maske – en:User:MykReeve (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tutanchamun_Maske.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-vasco-da-gama",
+      "eventTitle": "Vasco da Gama",
+      "file": "images/events/person-vasco-da-gama.webp",
+      "kind": "historisk",
+      "credit": "Gregório Lopes / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-vasco-da-gama",
+        "title": "Gregório Lopes - Vasco da Gama (ca 1524) – Gregório Lopes (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Greg%C3%B3rio_Lopes_-_Vasco_da_Gama_(ca_1524).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-vergilius",
+      "eventTitle": "Vergilius",
+      "file": "images/events/person-vergilius.webp",
+      "kind": "historisk",
+      "credit": "Armando Mancini / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-vergilius",
+        "title": "Parco della Grotta di Posillipo5 (crop) – Armando Mancini (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Parco_della_Grotta_di_Posillipo5_(crop).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-victor-hugo",
+      "eventTitle": "Victor Hugo",
+      "file": "images/events/person-victor-hugo.webp",
+      "kind": "historisk",
+      "credit": "Étienne Carjat / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-victor-hugo",
+        "title": "Victor Hugo by Étienne Carjat 1876 - full – Étienne Carjat (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Victor_Hugo_by_%C3%89tienne_Carjat_1876_-_full.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-vincent-van-gogh",
+      "eventTitle": "Vincent van Gogh",
+      "file": "images/events/person-vincent-van-gogh.webp",
+      "kind": "historisk",
+      "credit": "Vincent van Gogh / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-person-vincent-van-gogh",
+        "title": "Self-portrait - Vincent van Gogh – Vincent van Gogh (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Self-portrait_-_Vincent_van_Gogh.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-vladimir-lenin",
+      "eventTitle": "Vladimir Lenin",
+      "file": "images/events/person-vladimir-lenin.webp",
+      "kind": "historisk",
+      "credit": "Pavel Zhukov / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-vladimir-lenin",
+        "title": "Vladímir Lenin (fotografía coloreada) – Pavel Zhukov (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Vlad%C3%ADmir_Lenin_(fotograf%C3%ADa_coloreada).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-voltaire",
+      "eventTitle": "Voltaire",
+      "file": "images/events/person-voltaire.webp",
+      "kind": "historisk",
+      "credit": "Nicolas de Largillière / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-person-voltaire",
+        "title": "Nicolas de Largillière - Portrait de Voltaire (1694-1778) en 1718 - P208 - musée Carnavalet - 5 (cropped) – Nicolas de Largillière (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Nicolas_de_Largilli%C3%A8re_-_Portrait_de_Voltaire_(1694-1778)_en_1718_-_P208_-_mus%C3%A9e_Carnavalet_-_5_(cropped).jpg",
+        "license": "CC0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-walt-disney",
+      "eventTitle": "Walt Disney",
+      "file": "images/events/person-walt-disney.webp",
+      "kind": "historisk",
+      "credit": "Boy Scouts of America / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-walt-disney",
+        "title": "Walt Disney 1946 – Boy Scouts of America (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Walt_Disney_1946.JPG",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-william-shakespeare",
+      "eventTitle": "William Shakespeare",
+      "file": "images/events/person-william-shakespeare.webp",
+      "kind": "historisk",
+      "credit": "John Taylor (tillskriven) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-william-shakespeare",
+        "title": "Shakespeare – Attributed to John Taylor (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Shakespeare.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-winston-churchill",
+      "eventTitle": "Winston Churchill",
+      "file": "images/events/person-winston-churchill.webp",
+      "kind": "historisk",
+      "credit": "Yousuf Karsh / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-winston-churchill",
+        "title": "Sir Winston Churchill - 19086236948 (restored) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sir_Winston_Churchill_-_19086236948_(restored).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-wolfgang-amadeus-mozart",
+      "eventTitle": "Wolfgang Amadeus Mozart",
+      "file": "images/events/person-wolfgang-amadeus-mozart.webp",
+      "kind": "historisk",
+      "credit": "Barbara Krafft / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-wolfgang-amadeus-mozart",
+        "title": "Wolfgang-amadeus-mozart 1 – Barbara Krafft (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Wolfgang-amadeus-mozart_1.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "piilani-enar-maui",
       "eventTitle": "Piʻilani enar Maui",
       "file": "images/events/piilani-enar-maui.webp",
