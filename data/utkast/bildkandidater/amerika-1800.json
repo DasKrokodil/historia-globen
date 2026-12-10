@@ -4,8 +4,8 @@
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
     "handelser": 52,
-    "kandidater": 96,
-    "troliga": 93,
+    "kandidater": 97,
+    "troliga": 94,
     "flaggade": 3,
     "avvisade": 0,
     "smala": 20,
@@ -295,7 +295,7 @@
       "start": 1812,
       "varldsdel": "Amerika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q3646645",
       "kandidater": [
@@ -442,7 +442,7 @@
       "start": 1816,
       "varldsdel": "Amerika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [],
@@ -573,7 +573,7 @@
       "start": 1821,
       "varldsdel": "Amerika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [
@@ -1309,7 +1309,7 @@
       "start": 1834,
       "varldsdel": "Amerika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -1322,7 +1322,7 @@
       "start": 1840,
       "varldsdel": "Amerika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -1478,7 +1478,7 @@
       "start": 1857,
       "varldsdel": "Amerika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -1827,11 +1827,42 @@
       "start": 1863,
       "varldsdel": "Amerika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "Racing begins at Saratoga Saratoga Springs"
+      "kandidater": [
+        {
+          "fil": "File:Saratogaracetrack.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Saratogaracetrack.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Toni Frissell",
+          "datum": "1963 date QS:P571,+1963-00-00T00:00:00Z/9",
+          "datum_original": "1963 date QS:P571,+1963-00-00T00:00:00Z/9",
+          "datum_fil": "2007-04-20 18:00:07",
+          "kredit": "This image is available from the United States Library of Congress 's Prints and Photographs division under the digital ID cph.3g04326 . This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing .",
+          "beskrivning": null,
+          "bredd": 1201,
+          "hojd": 665,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Saratogaracetrack.jpg/960px-Saratogaracetrack.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1963 in the United States",
+            "Barns in New York (state)",
+            "Black and white photographs of New York (state) in the 1960s",
+            "Photographs by Toni Frissell",
+            "Saratoga Race Course"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "Racing begins at Saratoga Saratoga Springs",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: Racing begins at Saratoga"
+      ]
     },
     {
       "id": "marques-de-olinda-1864",
@@ -1853,7 +1884,7 @@
       "start": 1865,
       "varldsdel": "Amerika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [],
@@ -1996,7 +2027,7 @@
       "start": 1867,
       "varldsdel": "Amerika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -2211,7 +2242,7 @@
       "start": 1869,
       "varldsdel": "Amerika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -2400,7 +2431,7 @@
       "start": 1871,
       "varldsdel": "Amerika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q67665",
       "kandidater": [
@@ -2464,7 +2495,7 @@
       "start": 1871,
       "varldsdel": "Amerika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q70520",
       "kandidater": [
@@ -2539,7 +2570,7 @@
       "start": 1877,
       "varldsdel": "Amerika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -2552,7 +2583,7 @@
       "start": 1877,
       "varldsdel": "Amerika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q177268",
       "kandidater": [
@@ -2588,7 +2619,7 @@
       "start": 1879,
       "varldsdel": "Amerika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -2779,7 +2810,7 @@
       "start": 1887,
       "varldsdel": "Amerika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -2954,7 +2985,7 @@
       "start": 1889,
       "varldsdel": "Amerika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q691404",
       "kandidater": [
@@ -2991,7 +3022,7 @@
       "start": 1892,
       "varldsdel": "Amerika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -3120,7 +3151,7 @@
       "start": 1897,
       "varldsdel": "Amerika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [

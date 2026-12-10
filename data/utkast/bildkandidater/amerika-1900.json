@@ -4,9 +4,9 @@
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
     "handelser": 65,
-    "kandidater": 110,
-    "troliga": 105,
-    "flaggade": 5,
+    "kandidater": 116,
+    "troliga": 109,
+    "flaggade": 7,
     "avvisade": 0,
     "smala": 29,
     "ej_hamtade": 0
@@ -577,7 +577,7 @@
       "start": 1920,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -628,7 +628,7 @@
       "start": 1922,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [
@@ -679,7 +679,7 @@
       "start": 1924,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -756,7 +756,7 @@
       "start": 1930,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -1070,7 +1070,7 @@
       "start": 1935,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -1376,11 +1376,113 @@
       "start": 1939,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "The refugee ship St. Louis Havana"
+      "kandidater": [
+        {
+          "fil": "File:StLouisPorthole.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:StLouisPorthole.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": null,
+          "datum": "2016-11-19 22:34:21",
+          "datum_original": null,
+          "datum_fil": "2016-11-19 22:34:21",
+          "kredit": null,
+          "beskrivning": null,
+          "bredd": 1091,
+          "hojd": 1600,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/StLouisPorthole.jpg/960px-StLouisPorthole.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Black and white photographs of people at windows",
+            "Haifa in the 1950s",
+            "Portholes",
+            "Sight",
+            "St. Louis (ship, 1929)"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:St. Nicholas (serial) (1873) (14782916642).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:St._Nicholas_(serial)_(1873)_(14782916642).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1873",
+          "datum_original": "1873",
+          "datum_fil": "2015-10-05 15:54:10",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14782916642/ Source book page: https://archive.org/stream/stnicholasserial371dodg/stnicholasserial371dodg#page/n334/mode/1up",
+          "beskrivning": "Identifier : stnicholasserial371dodg ( find matches ) Title : St. Nicholas (serial) Year : 1873 ( 1870s ) Authors : Dodge, Mary Mapes, 1830-1905 Subjects : Children's literature Publisher : (New York : Scribner & Co.) Contributing Library : Information and Library Science Library, University of North Carolina at Chapel Hill Digitizing Sponsor : University of North Carolina at Chapel Hill View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: and shetrembled at the thought of it. For, though she lgio.) THE REFUGEE 225 knew little or nothing of the world, her womansinstinct warned her of the Frenchmans love forherself. She knew, too, that the Vicomtehad not been blind to the tender glances that shecould not keep from Roland Hood; and she hadseen his face change swiftly as he thought of it.And then she shivered and drew closer to the fire.In the breast of a weaker and a better manthe mortification and bitterness of it all hadswelled and throbbed, and his sorrow would have Michael hoped that he would stay on at NetherHall until he was able to join his ship. Then fol-lowed what were the happiest days of all, dur-ing which those little secret springs, which hadbeen working underground, so silently and yet sosurely, burst into the open light of day. How Sir Michael proposed was a great mys-tery to all the gossips of Dedham. But thosewho best knew the Squire recognized that, under avery boisterous and violent manner, there beat a Text Appearing After Image: THE VICOMTE WOULD GO DOWN BY HIMSELF TO THE MILL-POND, AND BROOD F> HOURS ON THE BRIDGE. melted in his eyes. But not so with Louis desOrmeaux. He knew nothing of the power of sym-pathy; he was not even able to be sorry for him-self. If it had been within him to be so for anyman, he might have pitied Roland Hood, lyingback in his pillows, with his white face and thebandages stitched about his head. But he wasrocked by a passion of bitter jealousy that neverleft him. Through sleepy Dedham Street therestepped a man, with the grandest air in the worldand finest clothes upon his back, who was eatingout his heart. He would go down by himself tothe mill-pond, and brood for hours on the bridge.At last, before the New Year was far advanced,Roland Hood was able again to get about. Sir heart of gold; and they guessed that the lady hadnot been blind to his greater worth. For, thoughshe still retained much of the charm of heryouth, she had gained all that gentle power ofunderstanding which can Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2034,
+          "hojd": 1382,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/St._Nicholas_%28serial%29_%281873%29_%2814782916642%29.jpg/960px-St._Nicholas_%28serial%29_%281873%29_%2814782916642%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Arthur E. Becher",
+            "St. Nicholas, 1910"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        },
+        {
+          "fil": "File:Thomas Butler Gunn Diaries- Volume 21, page 155 (newspaper clipping continued), January 7, 1863 - DPLA - 1183c91cf5008c2cac48b48f8f0bb10f.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Thomas_Butler_Gunn_Diaries-_Volume_21,_page_155_(newspaper_clipping_continued),_January_7,_1863_-_DPLA_-_1183c91cf5008c2cac48b48f8f0bb10f.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Gunn, Thomas Butler, 1826-1903",
+          "datum": "2024-12-16 18:30:51",
+          "datum_original": null,
+          "datum_fil": "2024-12-16 18:30:51",
+          "kredit": "This file was contributed to Wikimedia Commons by Missouri Historical Society as part of a cooperation project. The donation was facilitated by the Digital Public Library of America , via its partner Heartland Hub . Record in source catalog DPLA identifier: 1183c91cf5008c2cac48b48f8f0bb10f Missouri Historical Society identifier: DX02409910",
+          "beskrivning": "Newspaper clipping by Gunn for the New York Tribune regarding the naval disaster faced by the Union fleet at Galveston, Texas. Transcription: 141 The Disaster at Galveston. [newspaper clipping continued] held merely by the naval arm. Two regiments had been ordered thither, the 42d Massachusetts, Col. Barrill, the 23d Connecticut, Col. ———, with one battery, the 2d Vermont, under command of Capt. Holcomb; also a fraction of the 1st Texas cavalry, the expected nucleus of a regiment. Of these troops only the 42d Massachusetts embarked for Texas on or before the 25th of December, the 23d Connecticut remaining at Ship Island, where it still is. The first-mentioned regiment went in three transports, under the respective charges of its Colonel, Lieutenant-Colonel, and Major. The vessels being slow, only three companies of this regiment, under Col. Burrill, had arrived, landing on a wharf near the upper part of Galveston. There they took possession of one of the churches as a look-out and waited the arrival of their comrades. They were, in all, about 300 men, not enough to establish pickets. They relied entirely on the vicinity of the gunboats for their safety and protection. The Saxon, which had brought them, still lay in the harbor, outside the bar in shoal water, with Commodore Renshaw's flag-ship Westfield, the gunboats Clifton and Owasco, in addition to the Harriet Lane, keeping watch and ward over the silent city—each was the condition of Galveston up to the 30th of December. I append a brief list of the armament of the vessels in order to complete this part of the subject: Flag-ship Westfield, Commodore Renshaw—2 9-inch guns, 4 68-pounders, 2 rifled guns. The Harriet Lane, Capt. Wainwright—3 9-inch guns, 1 30-pound rifled gun, 4 20-pounders. The Clifton, Capt. Law—2 9-inch guns, 4 32-pounders, 1 pivot rifled gun. The Owasco, Capt. Wilson—1 11-inch gun, 1 30-pound rifled gun, 4 24-pound howitzers. VOYAGE OF THE MARY A. BOARDMAN. The Mary A. Boardman, the Honduras, and the Cumbria were expected. The first (a propeller, built for Chinese water) was laden with stores and forage; the second carried the Vermont battery before spoken of; and the Cumbria (captured off Charleston) contained a number of Texas refugees, Embryo United States cavalry men, with 1,000 stand of arms for the use of their loyal countrymen. These vessels were to have left New-Orleans on or About Dec. 27. None of them, however, got off Until two days later, when, as already related, the Mary A. Boardman steamed southward for Galveston, and with her the Honduras, leaving the slower Cumbria to bring up the rear, full forty-eight hours subsequent. The Mary A. Boardman parted with her companion at the Delta of the Mississippi, on the bar of the South-West Pass, and henceforward held on her way alone. At 4 o'clock on the afternoon of Dec. 31 she arrived off Galveston. Here an ominous sight awaited her in the ruined light-house on Bolivar Point—a long sandy reach stretching toward the town from the east. The upper portion of the tower, of whitewashed brick, had been destroyed, the light extinguished, the house below burned, as afterward appeared, on the night of Sunday, the 28th, by the Rebels, in anticipation of the arrival of Union troops. The signal of the Mary A. Boardman being answered by the flag-ship Westfield, that vessel came out to meet her, and Com. Renshaw sent an officer and pilot on board, when the Mary's crew learned for the first time that Magruder was in command at Virginia Point, with heavy reenforcements, threatening active hostilities. IN GALVESTON HARBOR. The Mary A. Boardman crossed the first bar of the harbor in company with the Westfield, just at sunset; the day dying magnificently, the declining sun lighting up the windows of the city with dazzling. . . .",
+          "bredd": 3023,
+          "hojd": 4586,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Thomas_Butler_Gunn_Diaries-_Volume_21%2C_page_155_%28newspaper_clipping_continued%29%2C_January_7%2C_1863_-_DPLA_-_1183c91cf5008c2cac48b48f8f0bb10f.jpg/960px-Thomas_Butler_Gunn_Diaries-_Volume_21%2C_page_155_%28newspaper_clipping_continued%29%2C_January_7%2C_1863_-_DPLA_-_1183c91cf5008c2cac48b48f8f0bb10f.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Thomas Butler Gunn Diaries, Volume 21"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Thomas Butler Gunn Diaries- Volume 21, page 99, December 6-7, 1862 - DPLA - 44cc83e92eaa4790197bd23523bcd45f.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Thomas_Butler_Gunn_Diaries-_Volume_21,_page_99,_December_6-7,_1862_-_DPLA_-_44cc83e92eaa4790197bd23523bcd45f.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Gunn, Thomas Butler, 1826-1903",
+          "datum": "2025-01-13 14:00:05",
+          "datum_original": null,
+          "datum_fil": "2025-01-13 14:00:05",
+          "kredit": "This file was contributed to Wikimedia Commons by Missouri Historical Society as part of a cooperation project. The donation was facilitated by the Digital Public Library of America , via its partner Heartland Hub . Record in source catalog DPLA identifier: 44cc83e92eaa4790197bd23523bcd45f Missouri Historical Society identifier: DX02379469",
+          "beskrivning": "Describes his journey south on the North Star with the Banks expedition. Transcription: 90 Voyaging Southwards. [J.R.] Hamilton of the Times, also, presently, A. C. Hills, and others intermittently. Cigars on deck; loafing &c. In the gulf-stream, on the coast of North Carolina. Most of the correspondents aboard had expected Virginia, I had dreaded that it might be so. The \"glee-club of the 41st Mass. singing \"Marching Along.\" A vessel in sight. Talk of the Alabama, and of our destination. This is generally supposed to be first Ship Island, then Texas. Hamilton and his party have no doubts about it; but I al observe that they are rather cold-shouldered by [Nathaniel P.] Banks and his courtiers. Cold weather still but growing warmer. Dined at 4. Expectation of an eclipse of the moon after midnight; talk about it. Gen. Hamilton has large faith that Texas may be revolutionized and converted into free states. He supposes that in the event of the defeat of the Mexicans by the troops of the French Emperor, that the U. S. troops may be largely reinforced by refugees from the former. 7. Sunday. A grand display of light on the water; in the horizon a sea of pale gold, almost like moonlight, the near ocean having latent light in its very shades; gushes of deep sea-green checquering the broad track of foam in our wake. A very cold",
+          "bredd": 3059,
+          "hojd": 4577,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Thomas_Butler_Gunn_Diaries-_Volume_21%2C_page_99%2C_December_6-7%2C_1862_-_DPLA_-_44cc83e92eaa4790197bd23523bcd45f.jpg/960px-Thomas_Butler_Gunn_Diaries-_Volume_21%2C_page_99%2C_December_6-7%2C_1862_-_DPLA_-_44cc83e92eaa4790197bd23523bcd45f.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Thomas Butler Gunn Diaries, Volume 21"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The refugee ship St. Louis Havana",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: The refugee ship St. Louis"
+      ]
     },
     {
       "id": "malariamyggan-utrotas-i-brasilien-1940",
@@ -1594,11 +1696,40 @@
       "start": 1948,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "Congress adopts the Marshall Plan Washington"
+      "kandidater": [
+        {
+          "fil": "File:Building and repairing railways - Forming one of the series of the volumes comprised in the Revised and enlarged edition of The science of railways, (1906) (14574503019).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Building_and_repairing_railways_-_Forming_one_of_the_series_of_the_volumes_comprised_in_the_Revised_and_enlarged_edition_of_The_science_of_railways,_(1906)_(14574503019).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Kirkman, Marshall M. (Marshall Monroe), 1842-1921",
+          "datum": "1906",
+          "datum_original": "1906",
+          "datum_fil": "2015-10-16 16:01:29",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14574503019/ Source book page: https://archive.org/stream/buildingrepairin01kirk/buildingrepairin01kirk#page/n308/mode/1up",
+          "beskrivning": "Identifier : buildingrepairin01kirk ( find matches ) Title : Building and repairing railways ... : Forming one of the series of the volumes comprised in the Revised and enlarged edition of The science of railways, Year : 1906 ( 1900s ) Authors : Kirkman, Marshall M. (Marshall Monroe), 1842-1921 Subjects : Railroads Publisher : New York and Chicago : The World railway publishing co. Contributing Library : The Library of Congress Digitizing Sponsor : The Library of Congress View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: yet onaccount of competition it must be considered.For this reason it is not the greatest economyto erect buildings of a character to last for a longperiod. It is also difficult to design a buildingfor the present, and provide for extensions to bebuilt when business increases; the increased busi-ness often takes place along unexpected lines andis of a character which could not be anticipated.The growth of the country and the expansion ofbusiness, while increasing the receipts of a rail-road, also greatly increase the expenditure madeto provide facilities to handle the business. Thesereasons tend to make careful railway managersuse buildings which the public are protestingagainst and which they are not satisfied with.For the larger buildings such as terminal depots,general offices, depots both passenger and freightat large cities or manufacturing centers, hotelsand even offices and shops at division head-quarters, it is impossible to lay down any general STANDARDS OF CONSTRUCTION, 301 Text Appearing After Image: C4 o oo o oo M > I—I ►:;w EH EhO O 302 BUILDIXG AND HEPAIItTNG RAILWAYS. plan to be adopted, as the conditions are so dif-ferent. Fig. 187 is a plan of a frame depot suitable fora new line in a sparsely settled country. Livingrooms are provided for the agent and his family;a passing track but no house track is providedfor. Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 3408,
+          "hojd": 2264,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Building_and_repairing_railways_-_Forming_one_of_the_series_of_the_volumes_comprised_in_the_Revised_and_enlarged_edition_of_The_science_of_railways%2C_%281906%29_%2814574503019%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Building and repairing railways (1906)",
+            "Railway depots"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        }
+      ],
+      "soktext": "Congress adopts the Marshall Plan Washington",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: Congress adopts the Marshall Plan"
+      ]
     },
     {
       "id": "natos-grundande-1949",
@@ -1607,7 +1738,7 @@
       "start": 1949,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -1704,8 +1835,8 @@
           "smal": false
         },
         {
-          "fil": "File:North Atlantic Treaty - DPLA - 2bb23f2936372ce9f2c3189856e8b49d (page 10).tiff",
-          "filsida": "https://commons.wikimedia.org/wiki/File:North_Atlantic_Treaty_-_DPLA_-_2bb23f2936372ce9f2c3189856e8b49d_(page_10).tiff",
+          "fil": "File:North Atlantic Treaty - DPLA - 2bb23f2936372ce9f2c3189856e8b49d (page 12).tiff",
+          "filsida": "https://commons.wikimedia.org/wiki/File:North_Atlantic_Treaty_-_DPLA_-_2bb23f2936372ce9f2c3189856e8b49d_(page_12).tiff",
           "kalla": "commons-sok",
           "licens": "Public domain",
           "licensklass": "public-domain",
@@ -1714,13 +1845,13 @@
           "upphovsperson": "Department of State. Office of the Legal Adviser. Office of the Assistant Legal Adviser for Treaty Affairs. 1954",
           "datum": "4 April 1949",
           "datum_original": "4 April 1949",
-          "datum_fil": "2026-06-26 18:05:11",
+          "datum_fil": "2026-06-26 18:08:43",
           "kredit": "File URL Catalog record",
           "beskrivning": "The North Atlantic Treaty was signed at Washington, DC on April 4, 1949 and entered into force on August 24, 1949. The treaty, in English and French texts, formed the legal basis of and is implemented by the North Atlantic Treaty Organization (NATO).",
-          "bredd": 10280,
-          "hojd": 6836,
+          "bredd": 5256,
+          "hojd": 6863,
           "mime": "image/tiff",
-          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/North_Atlantic_Treaty_-_DPLA_-_2bb23f2936372ce9f2c3189856e8b49d_%28page_10%29.tiff/lossy-page1-960px-North_Atlantic_Treaty_-_DPLA_-_2bb23f2936372ce9f2c3189856e8b49d_%28page_10%29.tiff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/North_Atlantic_Treaty_-_DPLA_-_2bb23f2936372ce9f2c3189856e8b49d_%28page_12%29.tiff/lossy-page1-960px-North_Atlantic_Treaty_-_DPLA_-_2bb23f2936372ce9f2c3189856e8b49d_%28page_12%29.tiff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "kategorier": [],
           "smal": false
         }
@@ -1734,7 +1865,7 @@
       "start": 1951,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -1950,7 +2081,7 @@
       "start": 1953,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -1963,7 +2094,7 @@
       "start": 1954,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -2331,7 +2462,7 @@
       "start": 1965,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -2502,7 +2633,7 @@
       "start": 1968,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -2646,11 +2777,36 @@
       "start": 1969,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "The first message over the ARPANET Los Angeles (UCLA)"
+      "kandidater": [
+        {
+          "fil": "File:IT Timeline.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:IT_Timeline.png",
+          "kalla": "commons-sok-titel",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Viadzi",
+          "datum": "2025-12-14",
+          "datum_original": "2025-12-14",
+          "datum_fil": "2025-12-14 18:30:05",
+          "kredit": "Own work",
+          "beskrivning": "\"Timeline of the Digital Era\" is a symbolic graphic composition that encodes major milestones in the history of computing and the Internet using the Wingdings typeface, rendered over a background of binary code. Each row represents a historical date written in plain digits and transformed into Wingdings symbols. This typographic encryption highlights the multilayered nature of the digital world, where simple numerical facts acquire new forms through abstraction, encoding, and reinterpretation.",
+          "bredd": 3308,
+          "hojd": 4678,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/IT_Timeline.png/960px-IT_Timeline.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [],
+          "smal": false
+        }
+      ],
+      "soktext": "The first message over the ARPANET Los Angeles (UCLA)",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: The first message over the ARPANET"
+      ]
     },
     {
       "id": "ockupationen-av-alcatraz-1969",
@@ -2659,7 +2815,7 @@
       "start": 1969,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -2821,7 +2977,7 @@
       "start": 1970,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -2834,7 +2990,7 @@
       "start": 1971,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -3068,7 +3224,7 @@
       "start": 1975,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [],
@@ -3168,7 +3324,7 @@
       "start": 1983,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -3181,7 +3337,7 @@
       "start": 1985,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -3318,7 +3474,7 @@
       "start": 1987,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -3437,7 +3593,7 @@
       "start": 1987,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -3512,7 +3668,7 @@
       "start": 1994,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -3576,7 +3732,7 @@
       "start": 1995,
       "varldsdel": "Amerika",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [

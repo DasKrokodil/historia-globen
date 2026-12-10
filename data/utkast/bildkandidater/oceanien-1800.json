@@ -4,8 +4,8 @@
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
     "handelser": 28,
-    "kandidater": 49,
-    "troliga": 45,
+    "kandidater": 50,
+    "troliga": 46,
     "flaggade": 4,
     "avvisade": 0,
     "smala": 7,
@@ -1200,11 +1200,41 @@
       "start": 1868,
       "varldsdel": "Oceanien",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "The last convict ship reaches Australia Fremantle"
+      "kandidater": [
+        {
+          "fil": "File:Sydney Ferry KUMMULLA in Mosman Bay ca. 1905.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sydney_Ferry_KUMMULLA_in_Mosman_Bay_ca._1905.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "1905",
+          "datum_original": "1905",
+          "datum_fil": "2020-03-23 09:26:20",
+          "kredit": "https://collection.maas.museum/object/324016",
+          "beskrivning": "Sydney Ferry KUMMULLA in Mosman Bay ca. 1905 Museum of Applied Arts & Sciences. Glass plate negative depicting Mosman Bay . Museum of Applied Arts & Sciences, Australia. Retrieved on 23 March 2020 . This image from a glass plate negative produced around 1905 shows Mosman Bay, Sydney, with the ferry 'Kummulla' (1902-1935) heading toward Mosman Bay Wharf. The homes of the well to do are spreading around the foreshores of the bay and the number of boatsheds is increasing. The footbridge has become an official public structure instead of a rickety framework of branches and planks and Mosman is going ahead. Electric trams now meet the ferry service and the ornate ferry wharf building, newly built, will last until well into the 1960s. In the left foreground the convict built part of the 1830s whaling station now has a second storey which appears also to offer rooms to rent. Two well-dressed men are half way across the footbridge and no doubt the ferry will not leave until they have taken up their usual seats. Near the right side of the footbridge is a small dark-coloured boatshed. This became the home of the Third Mosman Bay Sea Scouts from the 1920s until the early 1950s when it was replaced by the present building. Graeme Andrews OAM, Museum of Applied Arts and Sciences volunteer under the supervision of Margaret Simpson, Curator, February 2016",
+          "bredd": 3000,
+          "hojd": 2294,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Sydney_Ferry_KUMMULLA_in_Mosman_Bay_ca._1905.jpg/960px-Sydney_Ferry_KUMMULLA_in_Mosman_Bay_ca._1905.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1905 in Cremorne, New South Wales",
+            "February 1905 in Australia",
+            "Kummulla (ship, 1903)",
+            "Mosman Bay (New South Wales)"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The last convict ship reaches Australia Fremantle",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: The last convict ship reaches Australia"
+      ]
     },
     {
       "id": "te-kooti-far-skydd",
@@ -1287,7 +1317,7 @@
       "start": 1872,
       "varldsdel": "Oceanien",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [],
@@ -1316,7 +1346,7 @@
       "start": 1875,
       "varldsdel": "Oceanien",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -1519,7 +1549,7 @@
       "start": 1895,
       "varldsdel": "Oceanien",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],

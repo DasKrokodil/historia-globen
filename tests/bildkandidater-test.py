@@ -123,6 +123,32 @@ def test_sokning_utan_id_och_utan_p18():
     assert bk.sok_text(handelse('x', place={'sv': 'Där floderna A och B möts i dag'})) == 'Title x'
 
 
+def test_andra_forsoket():
+    """#3081: ger den vanliga sökningen noll träffar provas avbildar (P180), Commons-kategorin (P373) och bara titeln, i den ordningen."""
+    class Tom(Last):
+        def __init__(self, svarar):
+            super().__init__()
+            self.svarar = svarar
+
+        def __call__(self, url):
+            self.urls.append(url)
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+            if q['action'][0] == 'wbgetentities':
+                return {'entities': {'Q2': {'claims': {'P373': [{'rank': 'normal', 'mainsnak': {'datavalue': {'value': 'Battle B'}}}]}}}}
+            gen = q.get('generator', [''])[0]
+            text = q.get('gsrsearch', [''])[0]
+            nyckel = 'avbildar' if 'haswbstatement' in text else 'kategori' if gen == 'categorymembers' else 'titel' if gen == 'search' and 'Place' not in text else 'vanlig'
+            return fix('commons-search.json') if nyckel == self.svarar else {'query': {'pages': {}}}
+
+    for svarar, kalla in (('avbildar', 'commons-avbildar'), ('kategori', 'commons-kategori'), ('titel', 'commons-sok-titel')):
+        po = bk.kor([handelse('b', wikidata='Q2')], klient(Tom(svarar)), idag='2026-01-01')
+        assert po['b']['kandidater'] and all(c['kalla'] == kalla for c in po['b']['kandidater']), (svarar, po['b'])
+        assert any('andra försök' in a for a in po['b']['anmarkningar'])
+    po = bk.kor([handelse('b', wikidata='Q2')], klient(Tom('ingen')), idag='2026-01-01')
+    assert po['b']['kandidater'] == [] and 'ej_hamtad' not in po['b']
+    assert bk.kort_text(handelse('x', title={'en': 'Battle of X (1066)'})) == 'Battle of X'
+
+
 def test_batch_om_50():
     ls = Last()
     k = klient(ls)
