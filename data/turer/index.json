@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/turer@1",
-  "tours": ["hur-vet-vi-det-har", "det-har-har-du-hort", "historiebruk-1911-1938", "vad-vet-vi-egentligen", "andra-varldskriget", "forintelsen", "forsta-varldskriget", "vastroms-fall", "hanrikets-fall", "songhairikets-fall", "tre-platser-1325", "vikingatiden-och-varlden"],
+  "tours": ["hur-vet-vi-det-har", "det-har-har-du-hort", "historiebruk-1911-1938", "vad-vet-vi-egentligen", "andra-varldskriget", "forintelsen", "forsta-varldskriget", "vastroms-fall", "hanrikets-fall", "songhairikets-fall", "inkariket-fall", "tre-platser-1325", "vikingatiden-och-varlden"],
   "labels": {
     "button": { "sv": "Turer", "en": "Tours", "fr": "Visites", "de": "Touren", "es": "Recorridos" },
     "menuTitle": { "sv": "Guidade turer", "en": "Guided tours", "fr": "Visites guidées", "de": "Geführte Touren", "es": "Recorridos guiados" },

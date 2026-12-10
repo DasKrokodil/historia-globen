@@ -399,8 +399,8 @@
     { "id": "wp-smallpox-mexico", "title": "History of smallpox in Mexico – Wikipedia", "url": "https://en.wikipedia.org/wiki/History_of_smallpox_in_Mexico", "license": "CC BY-SA 4.0", "checked": "2026-10-30" },
     { "id": "wp-fall-tenochtitlan", "title": "Fall of Tenochtitlan – Wikipedia", "url": "https://en.wikipedia.org/wiki/Fall_of_Tenochtitlan", "license": "CC BY-SA 4.0", "checked": "2026-10-30" },
     { "id": "eid-acuna-soto-2002", "title": "Acuna-Soto m.fl. 2002: Megadrought and Megadeath in 16th Century Mexico (Emerging Infectious Diseases 8(4), via PMC)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2730237/", "license": "Public domain (Emerging Infectious Diseases, CDC)", "checked": "2026-10-30" },
-    { "id": "wp-conquest-inca", "title": "Spanish conquest of the Inca Empire – Wikipedia", "url": "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Inca_Empire", "license": "CC BY-SA 4.0", "checked": "2026-10-30" },
-    { "id": "wp-inca-civil-war", "title": "Inca Civil War – Wikipedia", "url": "https://en.wikipedia.org/wiki/Inca_Civil_War", "license": "CC BY-SA 4.0", "checked": "2026-10-30" },
+    { "id": "wp-conquest-inca", "title": "Spanish conquest of the Inca Empire – Wikipedia", "url": "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Inca_Empire", "license": "CC BY-SA 4.0", "checked": "2026-12-10" },
+    { "id": "wp-inca-civil-war", "title": "Inca Civil War – Wikipedia", "url": "https://en.wikipedia.org/wiki/Inca_Civil_War", "license": "CC BY-SA 4.0", "checked": "2026-12-10" },
     { "id": "wp-cajamarca-1532", "title": "Battle of Cajamarca – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Cajamarca", "license": "CC BY-SA 4.0", "checked": "2026-10-30" },
     { "id": "wp-atahualpa", "title": "Atahualpa – Wikipedia", "url": "https://en.wikipedia.org/wiki/Atahualpa", "license": "CC BY-SA 4.0", "checked": "2026-10-30" },
     { "id": "wp-siege-cusco", "title": "Siege of Cusco – Wikipedia", "url": "https://en.wikipedia.org/wiki/Siege_of_Cusco", "license": "CC BY-SA 4.0", "checked": "2026-10-30" },
@@ -5379,7 +5379,7 @@
     {"id": "wp-francisco-de-avila", "title": "Francisco de Ávila – Wikipedia", "url": "https://en.wikipedia.org/wiki/Francisco_de_%C3%81vila", "license": "CC BY-SA 4.0", "checked": "2026-11-28"},
     {"id": "wp-huarochiri-province", "title": "Huarochirí Province – Wikipedia", "url": "https://en.wikipedia.org/wiki/Huarochir%C3%AD_Province", "license": "CC BY-SA 4.0", "checked": "2026-11-28"},
     {"id": "dedenbach-huarochiri-traditions", "title": "Dedenbach-Salazar Sáenz, S.: Indigenous Andean Voices at the Interface between the Oral and the Written: The Peruvian Quechua Traditions from Colonial Huarochirí (ca. 1608), University of Stirling (STORRE)", "url": "https://storre.stir.ac.uk/retrieve/39a72e69-4f7f-4586-b2d0-06c256b2272a/Dedenbach%20-%20Andean%20Voices%20Huarochiri.pdf", "license": "Bara länkad källa (forskningsartikel, licens inte läst)", "checked": "2026-11-28"},
-    {"id": "wp-guaman-poma", "title": "Felipe Guaman Poma de Ayala – Wikipedia", "url": "https://en.wikipedia.org/wiki/Felipe_Guaman_Poma_de_Ayala", "license": "CC BY-SA 4.0", "checked": "2026-11-28"},
+    {"id": "wp-guaman-poma", "title": "Felipe Guaman Poma de Ayala – Wikipedia", "url": "https://en.wikipedia.org/wiki/Felipe_Guaman_Poma_de_Ayala", "license": "CC BY-SA 4.0", "checked": "2026-12-10"},
     {"id": "kb-guaman-poma", "title": "Guaman Poma, El primer Nueva corónica y buen gobierno (GKS 2232 4°), Det Kongelige Bibliotek, Köpenhamn", "url": "https://poma.kb.dk/permalink/2006/poma/info/en/frontpage.htm", "license": "Bara länkad källa (Det Kongelige Bibliotek, licens inte läst)", "checked": "2026-11-28"},
     {"id": "wp-huamanga-province", "title": "Huamanga Province – Wikipedia", "url": "https://en.wikipedia.org/wiki/Huamanga_Province", "license": "CC BY-SA 4.0", "checked": "2026-11-28"},
     {"id": "wp-rebellion-tupac-amaru-ii", "title": "Rebellion of Túpac Amaru II – Wikipedia", "url": "https://en.wikipedia.org/wiki/Rebellion_of_T%C3%BApac_Amaru_II", "license": "CC BY-SA 4.0", "checked": "2026-12-06"},
@@ -7731,6 +7731,9 @@
     {"id": "wp-jin-dynasty-266-420", "title": "Jin dynasty (266–420) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Jin_dynasty_(266%E2%80%93420)", "license": "CC BY-SA 4.0", "checked": "2026-12-10"},
     {"id": "nasa-apollo11-sp4029", "title": "NASA, Apollo by the Numbers: Apollo 11, Mission Summary", "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm", "license": "Public domain", "checked": "2026-12-08"},
     {"id": "nasa-apollo11-goss-377", "title": "NASA: Apollo 11 Technical Air-to-Ground Voice Transcription, GOSS NET 1, band 70/24, s. 377", "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11transcript_tec.html", "license": "Public domain", "checked": "2026-12-08"},
-    {"id": "nasa-apollo11-presskonferens", "title": "NASA: Apollo 11 30th Anniversary Press Conference, frågan till Neil Armstrong om ordet ”a”", "url": "https://www.nasa.gov/wp-content/uploads/static/history/ap11ann/pressconf.htm", "license": "Public domain", "checked": "2026-12-08"}
+    {"id": "nasa-apollo11-presskonferens", "title": "NASA: Apollo 11 30th Anniversary Press Conference, frågan till Neil Armstrong om ordet ”a”", "url": "https://www.nasa.gov/wp-content/uploads/static/history/ap11ann/pressconf.htm", "license": "Public domain", "checked": "2026-12-08"},
+    {"id": "wp-huayna-capac", "title": "Huayna Capac – Wikipedia", "url": "https://en.wikipedia.org/wiki/Huayna_Capac", "license": "CC BY-SA 4.0", "checked": "2026-12-10"},
+    {"id": "wp-titu-cusi", "title": "Titu Cusi – Wikipedia (Titu Cusi Yupanqui leder hit)", "url": "https://en.wikipedia.org/wiki/Titu_Cusi", "license": "CC BY-SA 4.0", "checked": "2026-12-10"},
+    {"id": "wp-garcilaso", "title": "Inca Garcilaso de la Vega – Wikipedia", "url": "https://en.wikipedia.org/wiki/Inca_Garcilaso_de_la_Vega", "license": "CC BY-SA 4.0", "checked": "2026-12-10"}
   ]
 }
