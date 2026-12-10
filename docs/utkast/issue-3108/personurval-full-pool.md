@@ -11,7 +11,7 @@ Uppdaterar förslaget om 100 personer i [personurval.md](../issue-2643/personurv
 - Upp till 150 personer är tillåtet; fler namn som "man måste känna till" kan läggas till på samma sätt (till exempel James Cook, Roald Amundsen, Jurij Gagarin, som ligger nära 200–220 poäng).
 
 ## Hur listan togs fram
-1. **A:** avlidna med minst ett fält och minst 260 poäng. Fältet är automatiskt ur yrkenas etiketter (P106).
+1. **A:** avlidna med minst ett fält och minst 260 poäng. Att personen har ett fält avgörs ur yrkenas etiketter (P106); vilket fält det är har bedömts för hand (se tabellen).
 2. **D:** namngivna av DasKrokodil.
 3. **B:** de som har högst poäng i sin kulturkrets bland dem under tröskeln (3, 2 eller 1 per krets enligt beslutet 2026-12-09). Skriptets koordinatrutor är för grova, så kretsen är bedömd efter kultur och inte bara födelseort (Camus, Orwell, Tolkien och Freddie Mercury är därför inte med som krets-företrädare). Det är min bedömning och finns radvis i tabellen.
 4. **K:** kvinnor med 208–259 poäng, plus högst poängsatta kvinna i de kretsar som saknade en.
@@ -25,22 +25,22 @@ Ur: Desmond Tutu, Fidel Castro, Sukarno, Hammurabi (alla ersatta av högre poän
 2. Skriptets filer i `personer-poang.json` för 45 personer som tidigare saknade fält är uppdaterade för hand ur Wikidata (populärmusik och film räknas nu); resten av filen får samma regel nästa gång arbetsflödet körs.
 
 ## Tabell: de 112 personerna
-Årsräkningen är astronomisk (0 = 1 f.Kr., −383 = 384 f.Kr.). Fältet är automatiskt och en bedömning. Poängen är språkversioner (sitelinks) plus antal uppslagsverksfamiljer med identifierare i Wikidata.
+Årsräkningen är astronomisk (0 = 1 f.Kr., −383 = 384 f.Kr.). Fältet är **bedömt**: för personer från förslaget om 370 samma fält som där, för nya min bedömning. Skriptets automatiska fält (ur yrkesetiketterna) blev fel för flera och har rättats, se Begränsningar. Poängen är språkversioner (sitelinks) plus antal uppslagsverksfamiljer med identifierare i Wikidata.
 
 ### A. Global tröskel (minst 260 poäng), 63 personer
 
-| Nr | Namn (Wikidata) | Q-id | Född–död (astr. år, ~ osäkert) | Kön | Fält (automatiskt) | Poäng (språkv./uppslagsverk) | Väg in | Mot förslaget om 370 |
+| Nr | Namn (Wikidata) | Q-id | Född–död (astr. år, ~ osäkert) | Kön | Fält (bedömt) | Poäng (språkv./uppslagsverk) | Väg in | Mot förslaget om 370 |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Jesus | Q302 | -6–30 | man | religion | 366 (348/18) | A | förslaget nr 1 |
 | 2 | William Shakespeare | Q692 | 1564–1616 | man | konst | 349 (336/13) | A | förslaget nr 2 |
 | 3 | Adolf Hitler | Q352 | 1889–1945 | man | politik | 347 (329/18) | A | förslaget nr 3 |
-| 4 | Aristoteles | Q868 | -383–-321 | man | vetenskap | 344 (320/24) | A | förslaget nr 4 |
+| 4 | Aristoteles | Q868 | -383–-321 | man | idéer | 344 (320/24) | A | förslaget nr 4 |
 | 5 | Michael Jackson | Q2831 | 1958–2009 | man | konst | 342 (325/17) | A | ny |
 | 6 | Albert Einstein | Q937 | 1879–1955 | man | vetenskap | 342 (323/19) | A | förslaget nr 5 |
 | 7 | Karl Marx | Q9061 | 1818–1883 | man | idéer | 333 (314/19) | A | förslaget nr 6 |
-| 8 | Konfucius | Q4604 | -551–-478 | man | konst | 332 (316/16) | A | förslaget nr 7 |
-| 9 | Leonardo da Vinci | Q762 | 1452–1519 | man | vetenskap | 327 (309/18) | A | förslaget nr 8 |
-| 10 | Platon | Q859 | -426–-346 | man | konst | 326 (304/22) | A | förslaget nr 9 |
+| 8 | Konfucius | Q4604 | -551–-478 | man | idéer | 332 (316/16) | A | förslaget nr 7 |
+| 9 | Leonardo da Vinci | Q762 | 1452–1519 | man | konst | 327 (309/18) | A | förslaget nr 8 |
+| 10 | Platon | Q859 | -426–-346 | man | idéer | 326 (304/22) | A | förslaget nr 9 |
 | 11 | Isaac Newton | Q935 | 1642–1727 | man | vetenskap | 321 (305/16) | A | förslaget nr 10 |
 | 12 | Ronald Reagan | Q9960 | 1911–2004 | man | politik | 320 (306/14) | A | förslaget nr 11 |
 | 13 | Vladimir Lenin | Q1394 | 1870–1924 | man | politik | 314 (297/17) | A | förslaget nr 12 |
@@ -66,18 +66,18 @@ Ur: Desmond Tutu, Fidel Castro, Sukarno, Hammurabi (alla ersatta av högre poän
 | 33 | Winston Churchill | Q8016 | 1874–1965 | man | politik | 281 (266/15) | A | förslaget nr 32 |
 | 34 | Vincent van Gogh | Q5582 | 1853–1890 | man | konst | 280 (268/12) | A | förslaget nr 33 |
 | 35 | Charlie Chaplin | Q882 | 1889–1977 | man | konst | 280 (265/15) | A | förslaget nr 34 |
-| 36 | René Descartes | Q9191 | 1596–1650 | man | vetenskap | 280 (257/23) | A | förslaget nr 35 |
+| 36 | René Descartes | Q9191 | 1596–1650 | man | idéer | 280 (257/23) | A | förslaget nr 35 |
 | 37 | Victor Hugo | Q535 | 1802–1885 | man | konst | 279 (269/10) | A | förslaget nr 36 |
-| 38 | Voltaire | Q9068 | 1694–1778 | man | konst | 278 (259/19) | A | förslaget nr 37 |
+| 38 | Voltaire | Q9068 | 1694–1778 | man | idéer | 278 (259/19) | A | förslaget nr 37 |
 | 39 | Pablo Picasso | Q5593 | 1881–1973 | man | konst | 277 (266/11) | A | förslaget nr 38 |
 | 40 | Michelangelo | Q5592 | 1475–1564 | man | konst | 275 (260/15) | A | förslaget nr 39 |
-| 41 | Immanuel Kant | Q9312 | 1724–1804 | man | vetenskap | 275 (257/18) | A | förslaget nr 40 |
-| 42 | Friedrich Nietzsche | Q9358 | 1844–1900 | man | konst | 275 (257/18) | A | förslaget nr 41 |
+| 41 | Immanuel Kant | Q9312 | 1724–1804 | man | idéer | 275 (257/18) | A | förslaget nr 40 |
+| 42 | Friedrich Nietzsche | Q9358 | 1844–1900 | man | idéer | 275 (257/18) | A | förslaget nr 41 |
 | 43 | Johann Sebastian Bach | Q1339 | 1685–1750 | man | konst | 273 (259/14) | A | förslaget nr 42 |
 | 44 | Sigmund Freud | Q9215 | 1856–1939 | man | vetenskap | 272 (254/18) | A | förslaget nr 43 |
 | 45 | Fjodor Dostojevskij | Q991 | 1821–1881 | man | konst | 271 (258/13) | A | förslaget nr 44 |
 | 46 | Elizabeth II av Storbritannien | Q9682 | 1926–2022 | kvinna | politik | 270 (256/14) | A | förslaget nr 45 |
-| 47 | Martin Luther King | Q8027 | 1929–1968 | man | religion | 269 (254/15) | A | förslaget nr 46 |
+| 47 | Martin Luther King | Q8027 | 1929–1968 | man | idéer | 269 (254/15) | A | förslaget nr 46 |
 | 48 | Mustafa Kemal Atatürk | Q5152 | 1881–1938 | man | politik | 268 (253/15) | A | förslaget nr 48 |
 | 49 | Thomas Edison | Q8743 | 1847–1931 | man | vetenskap | 268 (257/11) | A | förslaget nr 47 |
 | 50 | Vergilius | Q1398 | -69–-18 | man | konst | 266 (248/18) | A | förslaget nr 52 |
@@ -97,31 +97,31 @@ Ur: Desmond Tutu, Fidel Castro, Sukarno, Hammurabi (alla ersatta av högre poän
 
 ### D. Utsedda av DasKrokodil 2026-12-10, 5 personer
 
-| Nr | Namn (Wikidata) | Q-id | Född–död (astr. år, ~ osäkert) | Kön | Fält (automatiskt) | Poäng (språkv./uppslagsverk) | Väg in | Mot förslaget om 370 |
+| Nr | Namn (Wikidata) | Q-id | Född–död (astr. år, ~ osäkert) | Kön | Fält (bedömt) | Poäng (språkv./uppslagsverk) | Väg in | Mot förslaget om 370 |
 |---|---|---|---|---|---|---|---|---|
 | 64 | Marco Polo | Q6101 | 1254–1324 | man | upptäckt och resor | 228 (215/13) | D | ny |
 | 65 | Ferdinand Magellan | Q1496 | 1480–1521 | man | upptäckt och resor | 210 (197/13) | D | ny |
 | 66 | Vasco da Gama | Q7328 | 1469–1524 | man | upptäckt och resor | 196 (185/11) | D | ny |
-| 67 | Elvis Presley | Q303 | 1935–1977 | man | politik | 230 (216/14) | D | ny |
+| 67 | Elvis Presley | Q303 | 1935–1977 | man | konst | 230 (216/14) | D | ny |
 | 68 | Walt Disney | Q8704 | 1901–1966 | man | konst | 231 (219/12) | D | ny |
 
 ### B. Kompletterande väg in (poäng under tröskeln), 29 personer
 
-| Nr | Namn (Wikidata) | Q-id | Född–död (astr. år, ~ osäkert) | Kön | Fält (automatiskt) | Poäng (språkv./uppslagsverk) | Väg in | Mot förslaget om 370 |
+| Nr | Namn (Wikidata) | Q-id | Född–död (astr. år, ~ osäkert) | Kön | Fält (bedömt) | Poäng (språkv./uppslagsverk) | Väg in | Mot förslaget om 370 |
 |---|---|---|---|---|---|---|---|---|
 | 69 | Avicenna | Q8011 | 980–1037 | man | vetenskap | 217 (195/22) | B: Iransk kulturkrets, nr 1 av 3 | förslaget nr 69 |
-| 70 | Omar Khayyam | Q35900 | 1048–1131 | man | vetenskap | 183 (169/14) | B: Iransk kulturkrets, nr 2 av 3 | förslaget nr 70 |
+| 70 | Omar Khayyam | Q35900 | 1048–1131 | man | konst | 183 (169/14) | B: Iransk kulturkrets, nr 2 av 3 | förslaget nr 70 |
 | 71 | Muhammad ibn Musa al-Khwarizmi | Q9038 | 780–850 | man | vetenskap | 180 (168/12) | B: Iransk kulturkrets, nr 3 av 3 | förslaget nr 71 |
 | 72 | Djingis khan | Q720 | 1162–1227 | man | politik | 227 (212/15) | B: Stäpp och Centralasien, nr 1 av 2 | förslaget nr 72 |
-| 73 | Timur Lenk | Q8462 | 1336–1405 | man | (krigare, erövrare) | 178 (163/15) | B: Stäpp och Centralasien, nr 2 av 2 | förslaget nr 73 |
+| 73 | Timur Lenk | Q8462 | 1336–1405 | man | politik | 178 (163/15) | B: Stäpp och Centralasien, nr 2 av 2 | förslaget nr 73 |
 | 74 | Kofi Annan | Q1254 | 1938–2018 | man | politik | 189 (178/11) | B: Afrika söder om Sahara, nr 1 av 3 | ny |
 | 75 | Kwame Nkrumah | Q8620 | 1909–1972 | man | politik | 175 (161/14) | B: Afrika söder om Sahara, nr 2 av 3 | förslaget nr 63 |
-| 76 | Robert Mugabe | Q10707 | 1924–2019 | man | idéer | 149 (139/10) | B: Afrika söder om Sahara, nr 3 av 3 | ny |
+| 76 | Robert Mugabe | Q10707 | 1924–2019 | man | politik | 149 (139/10) | B: Afrika söder om Sahara, nr 3 av 3 | ny |
 | 77 | Naguib Mahfouz | Q7176 | 1911–2006 | man | konst | 183 (174/9) | B: Arabisk-islamisk värld, nr 1 av 3 | förslaget nr 66 |
 | 78 | Ibn Khaldun | Q9294 | 1332–1406 | man | idéer | 182 (169/13) | B: Arabisk-islamisk värld, nr 2 av 3 | förslaget nr 67 |
-| 79 | Ibn Battuta | Q7331 | 1304–1368 | man | vetenskap | 182 (168/14) | B: Arabisk-islamisk värld, nr 3 av 3 | förslaget nr 68 |
+| 79 | Ibn Battuta | Q7331 | 1304–1368 | man | upptäckt och resor | 182 (168/14) | B: Arabisk-islamisk värld, nr 3 av 3 | förslaget nr 68 |
 | 80 | Mao Zedong | Q5816 | 1893–1976 | man | politik | 250 (236/14) | B: Kina, nr 1 av 3 | förslaget nr 79 |
-| 81 | Lao Zi | Q9333 | -603–-499~ | man | konst | 231 (218/13) | B: Kina, nr 2 av 3 | förslaget nr 80 |
+| 81 | Lao Zi | Q9333 | -603–-499~ | man | idéer | 231 (218/13) | B: Kina, nr 2 av 3 | förslaget nr 80 |
 | 82 | Qin Shi Huangdi | Q7192 | -258–-209 | man | politik | 211 (200/11) | B: Kina, nr 3 av 3 | förslaget nr 81 |
 | 83 | Franciskus | Q450675 | 1936–2025 | man | religion | 252 (240/12) | B: Latinamerika, nr 1 av 3 | ny |
 | 84 | Che Guevara | Q5809 | 1928–1967 | man | politik | 241 (227/14) | B: Latinamerika, nr 2 av 3 | förslaget nr 86 |
@@ -141,28 +141,28 @@ Ur: Desmond Tutu, Fidel Castro, Sukarno, Hammurabi (alla ersatta av högre poän
 
 ### K. Kontrollrunden, 15 personer (stryks rad för rad)
 
-| Nr | Namn (Wikidata) | Q-id | Född–död (astr. år, ~ osäkert) | Kön | Fält (automatiskt) | Poäng (språkv./uppslagsverk) | Väg in | Mot förslaget om 370 |
+| Nr | Namn (Wikidata) | Q-id | Född–död (astr. år, ~ osäkert) | Kön | Fält (bedömt) | Poäng (språkv./uppslagsverk) | Väg in | Mot förslaget om 370 |
 |---|---|---|---|---|---|---|---|---|
 | 98 | Margaret Thatcher | Q7416 | 1925–2013 | kvinna | politik | 222 (211/11) | K | förslaget nr 90 |
 | 99 | Jane Austen | Q36322 | 1775–1817 | kvinna | konst | 218 (206/12) | K | förslaget nr 91 |
 | 100 | Frida Kahlo | Q5588 | 1907–1954 | kvinna | konst | 214 (201/13) | K | förslaget nr 92 |
-| 101 | Moder Teresa | Q30547 | 1910–1997 | kvinna | konst | 214 (201/13) | K | förslaget nr 93 |
-| 102 | Jeanne d’Arc | Q7226 | 1412–1431 | kvinna | politik | 214 (199/15) | K | förslaget nr 94 |
+| 101 | Moder Teresa | Q30547 | 1910–1997 | kvinna | religion | 214 (201/13) | K | förslaget nr 93 |
+| 102 | Jeanne d’Arc | Q7226 | 1412–1431 | kvinna | religion | 214 (199/15) | K | förslaget nr 94 |
 | 103 | Agatha Christie | Q35064 | 1890–1976 | kvinna | konst | 212 (200/12) | K | förslaget nr 95 |
-| 104 | Rosa Luxemburg | Q7231 | 1871–1919 | kvinna | idéer | 209 (195/14) | K | förslaget nr 96 |
+| 104 | Rosa Luxemburg | Q7231 | 1871–1919 | kvinna | politik | 209 (195/14) | K | förslaget nr 96 |
 | 105 | Elisabet I av England | Q7207 | 1533–1603 | kvinna | politik | 209 (194/15) | K | förslaget nr 97 |
 | 106 | Sarah Bernhardt | Q4605 | 1844–1923 | kvinna | konst | 211 (195/16) | K | ny |
 | 107 | Marlene Dietrich | Q4612 | 1901–1992 | kvinna | konst | 219 (204/15) | K | ny |
-| 108 | Aisha | Q4730963 | 614–678 | kvinna | konst | 120 (108/12) | K | förslaget nr 98 |
+| 108 | Aisha | Q4730963 | 614–678 | kvinna | religion | 120 (108/12) | K | förslaget nr 98 |
 | 109 | Änkekejsarinnan Cixi | Q47842 | 1835–1908 | kvinna | politik | 113 (102/11) | K | förslaget nr 99 |
 | 110 | Murasaki Shikibu | Q81731 | 978–1014 | kvinna | konst | 173 (163/10) | K | förslaget nr 100 |
 | 111 | Nadine Gordimer | Q47619 | 1923–2014 | kvinna | konst | 141 (129/12) | K | förslaget nr 64 |
 | 112 | Corazon Aquino | Q1480 | 1933–2009 | kvinna | politik | 121 (112/9) | K | ny |
 
 ## Fördelning (information, styr inte urvalet)
-Världsdel: Europa 56, Asien 29, Amerika 17, Afrika 10. Kön: 92 män, 20 kvinnor. Fält (primärt): konst 41, politik 38, vetenskap 17, religion 6, idéer 5, upptäckt och resor 4.
+Världsdel: Europa 56, Asien 29, Amerika 17, Afrika 10. Kön: 92 män, 20 kvinnor. Fält (bedömt): politik 39, konst 37, idéer 12, vetenskap 11, religion 8, upptäckt och resor 5.
 
 ## Begränsningar
 - Uppslagsverken är inte öppnade; alla poäng är screeningmått. Ingen person är `source-checked`.
-- Fält och kulturkrets är bedömningar. Wikidatas osäkra och flera födelse- och dödsår står i `personer-poang.json`; #2644 löser dem mot källa.
+- **Det automatiska fältet i `personer-poang.json` duger inte som facit.** Det räknar yrkesetiketter och blev fel för 19 av 112: Aristoteles (vetenskap → idéer); Konfucius (konst → idéer); Leonardo da Vinci (vetenskap → konst); Platon (konst → idéer); René Descartes (vetenskap → idéer); Voltaire (konst → idéer); Immanuel Kant (vetenskap → idéer); Friedrich Nietzsche (konst → idéer); Martin Luther King (religion → idéer); Elvis Presley (politik → konst); Omar Khayyam (vetenskap → konst); Timur Lenk ((krigare, erövrare) → politik); Robert Mugabe (idéer → politik); Ibn Battuta (vetenskap → upptäckt och resor); Lao Zi (konst → idéer); Moder Teresa (konst → religion); Jeanne d’Arc (politik → religion); Rosa Luxemburg (idéer → politik); Aisha (konst → religion). Fältet sätts därför per person i #2644 ur källan. Fält och kulturkrets är bedömningar. Wikidatas osäkra och flera födelse- och dödsår står i `personer-poang.json`; #2644 löser dem mot källa.
 - Poängkörningen gjordes 2026-12-10 mot Wikidata; posterna kan ändras.
