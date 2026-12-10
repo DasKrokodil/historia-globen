@@ -1175,14 +1175,12 @@ Sju filer ur de äldre listorna hämtades hemifrån (gren `inkommande/gamla-ej-h
 
 ## Afrika förhistoria till 1600, nya kandidater (#3110, 2026-12-10)
 
-Tio av nitton händelser fick en bild (`ardi-aramis`, `nyos-maarutbrottet`, `bonderna-i-merimde`, `badarikulturen`, `hallristningarna-i-twyfelfontein`, `a-gruppen-i-nedre-nubien`, `djinguereber-moskeen-i-timbuktu`, `sultan-hassan-moskeen-i-kairo`, `elmina-slott-byggs`, `fasil-ghebbi-i-gondar`). Kandidatfilerna hämtades hemifrån (gren `inkommande/nya-afrika-1`) och licensen kontrollerades i varje filsidas wikitext (`action=raw`) 2026-12-10. De nio nedan fick ingen bild:
+Tio av nitton händelser fick en bild (`ardi-aramis`, `nyos-maarutbrottet`, `bonderna-i-merimde`, `badarikulturen`, `hallristningarna-i-twyfelfontein`, `a-gruppen-i-nedre-nubien`, `djinguereber-moskeen-i-timbuktu`, `sultan-hassan-moskeen-i-kairo`, `elmina-slott-byggs`, `fasil-ghebbi-i-gondar`). Kandidatfilerna hämtades hemifrån (gren `inkommande/nya-afrika-1`) och licensen kontrollerades i varje filsidas wikitext (`action=raw`) 2026-12-10. Två till (`tenoumerkratern` och `kratersjon-i-trou-au-natron`) fick senare en ESA-satellitbild under CC BY-SA 3.0 IGO, efter DasKrokodils ok 2026-12-10. De sju nedan fick ingen bild:
 
 | Händelse (id) | Varför ingen bild |
 |---|---|
 | `lucy-hadar` | Båda kandidaterna är levande rekonstruktioner av Lucy (Neanderthal-Museum), den ena med en flicka. Rekonstruktioner av människoarter används inte som standard (beslut 2026-11-14). Fotot av avgjutningen av fyndet fanns inte i mappen. |
 | `stenverktyg-afar` | Kandidaterna är en sida ur en amerikansk fröhandelskatalog från 1901 och en indisk stenpelare med inskrift. Fel motiv. |
-| `tenoumerkratern` | Kandidaten är en satellitbild från ESA (Copernicus Sentinel-2) med licensmallen `Attribution-Copernicus`, som inte står på listan över tillåtna licenser. |
-| `kratersjon-i-trou-au-natron` | Samma slags ESA-satellitbild (`Attribution-Copernicus`) av vulkanmassivet Tarso Toussidé; filsidan nämner inte kratersjön. Licensen står inte på listan. |
 | `capsiska-kulturen` | Båda kandidaterna är moderna kartor. |
 | `girafferna-i-dabous` | Ristningen syns, men två personer poserar ovanpå hällen. Bilder med personer som poserar används inte. |
 | `tenereanska-boskapsherdar` | Kandidaten är en hällmålning av nötkreatur i Tassili (Algeriet) utan datering eller koppling till den tenereanska kulturen på filsidan. Osäkert motiv. |
