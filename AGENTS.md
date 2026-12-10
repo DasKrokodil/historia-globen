@@ -53,7 +53,7 @@ Gäller Claude Code, Codex och Copilot.
 
 ## Stora eller stoppade nedladdningar (beslut 2026-12-09, [docs/beslut/2026-12-09-hamta-hemifran-som-arbetssatt.md](docs/beslut/2026-12-09-hamta-hemifran-som-arbetssatt.md))
 
-Många filer, originalfiler, SVG eller 429 från Wikimedia: försök inte om i molnet. Förbered en lista, be den som äger issuet köra `python3 tools/hamta_lokalt.py … --push` hemma (kommandot som kodblock, ett per block; guide: [docs/hamta-lokalt.md](docs/hamta-lokalt.md)), läs in grenen `inkommande/<namn>` med `tools/bild_hamta.py --lokal-mapp inkommande/<namn>`, kontrollera licens och motiv själv och ta bort mappen i din pull request.
+Många filer, originalfiler, SVG eller 429 från Wikimedia: försök inte om i molnet. Förbered en lista, be den som äger issuet köra `python3 tools/hamta_lokalt.py … --push` hemma (kommandot som kodblock, ett per block; guide: [docs/hamta-lokalt.md](docs/hamta-lokalt.md)), läs in grenen `inkommande/<namn>` med `tools/bild_hamta.py --lokal-mapp inkommande/<namn>`, kontrollera licens och motiv själv och ta bort mappen i din pull request. Ska mycket data eller många bilder hämtas, skriv ett skript som själv hittar allt som återstår (helst ett läge i `tools/hamta_lokalt.py`, med prov), så att ett kommando räcker i stället för omgångar ([beslut 2026-12-10](docs/beslut/2026-12-10-skript-for-stora-hamtningar.md)).
 
 ## Testa innan pull request (full text: [docs/referens/testa.md](docs/referens/testa.md))
 

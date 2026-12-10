@@ -11,7 +11,7 @@ Arbetsflödet för issues, etiketter, pull requests, agenter och releaser. Flytt
 
 ## Stora eller stoppade nedladdningar (beslut 2026-12-09)
 
-Standard för många filer, originalfiler, SVG eller 429 från Wikimedia i molnet: agenten förbereder en lista och ger DasKrokodil kommandot (`python3 tools/hamta_lokalt.py … --push`, ett kodblock per kommando), läser sedan in grenen `inkommande/<namn>` med `bild_hamta.py --lokal-mapp` och kontrollerar licens och motiv själv. Mappen tas bort i agentens pull request. Ingen väntan på `Retry-After` och inga upprepade försök i molnet. Full text: [docs/beslut/2026-12-09-hamta-hemifran-som-arbetssatt.md](../beslut/2026-12-09-hamta-hemifran-som-arbetssatt.md); guide: [docs/hamta-lokalt.md](../hamta-lokalt.md).
+Standard för många filer, originalfiler, SVG eller 429 från Wikimedia i molnet: agenten förbereder en lista och ger DasKrokodil kommandot (`python3 tools/hamta_lokalt.py … --push`, ett kodblock per kommando), läser sedan in grenen `inkommande/<namn>` med `bild_hamta.py --lokal-mapp` och kontrollerar licens och motiv själv. Mappen tas bort i agentens pull request. Ingen väntan på `Retry-After` och inga upprepade försök i molnet. Full text: [docs/beslut/2026-12-09-hamta-hemifran-som-arbetssatt.md](../beslut/2026-12-09-hamta-hemifran-som-arbetssatt.md); guide: [docs/hamta-lokalt.md](../hamta-lokalt.md). Sedan 2026-12-10 gäller det all stor hämtning, också data: agenten skriver ett skript (helst ett läge i `tools/hamta_lokalt.py`, med prov) som själv hittar allt som återstår, kör det i molnet när källan svarar där och ger annars DasKrokodil ett enda kommando ([beslut 2026-12-10](../beslut/2026-12-10-skript-for-stora-hamtningar.md)).
 
 ## Arbetssätt
 
