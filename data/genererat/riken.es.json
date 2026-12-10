@@ -225,5 +225,8 @@
 "saint-kitts-och-nevis":{"flags":{"0":{"label":{"es":"Bandera de San Cristóbal y Nieves"}}}},
 "tonga":{"flags":{"0":{"label":{"es":"Bandera de Tonga"}}}},
 "tuvalu":{"flags":{"0":{"label":{"es":"Bandera de Tuvalu"}},"1":{"label":{"es":"Bandera de Tuvalu"}}}},
-"avanti":{"capitals":{"0":{"note":{"es":"Wikipedia indica Ujjayini (la actual Ujjain) como capital del norte de Avanti y Mahishmati como centro de la parte sur; Wikidata indica Ujjain."}}}}
+"enade-silla":{"capitals":{"0":{"note":{"es":"Wikipedia da como capital Seorabeol y enlaza con la historia de Gyeongju en el periodo Silla; Wikidata indica la ciudad de Gyeongju."}}}},
+"min-tio-rikena":{"capitals":{"0":{"note":{"es":"Wikipedia indica Changle (en el actual Fuzhou); Wikidata indica Fuzhou, que allí también lleva el nombre de Changle."}}}},
+"avanti":{"capitals":{"0":{"note":{"es":"Wikipedia indica Ujjayini (la actual Ujjain) como capital del norte de Avanti y Mahishmati como centro de la parte sur; Wikidata indica Ujjain."}}}},
+"silla":{"capitals":{"0":{"note":{"es":"Wikipedia da como capital Seorabeol y enlaza con la historia de Gyeongju en el periodo Silla; Wikidata indica la ciudad de Gyeongju."}}}}
 }}
