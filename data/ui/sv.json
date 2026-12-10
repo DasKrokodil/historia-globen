@@ -927,6 +927,7 @@
   "help.m5": "Klunga: siffran är antalet händelser, och ringens färger visar kategorierna. Med muspekaren över klungan, eller när du går till den med Tab, ser du vad den innehåller, till exempel ”3 krigshändelser, 2 riken och civilisationer”.",
   "help.m6": "Religioner (i Lager): symbolen i ett område och bredvid färgen visar religionen, till exempel ett kors för kristendomen. En medalj med symbolen står där religionen uppstod. Den dyker upp det år religionen uppstod och står kvar så länge religionslagret är på. Klicka på den för att läsa om religionen. Peka på en religion i listorna eller i teckenförklaringen för att lyfta fram den på kartan.",
   "help.m7": "Stater och områden: en medalj mitt i en stat eller ett område visar symbolen, till exempel örnen för Rom. Peka på den för att se namnet och klicka för att läsa mer. Zoomar man in står namnet under symbolen.",
+  "help.m8": "Personer (temat Personer): en oval medalj, en kamé, står för en person. Den visar livet från födelse till död, och den inre färgen visar kategorin.",
   "help.teacherBtn": "Öppna För lärare",
   "help.teacher": "Undervisar du? Öppna För lärare",
   "help.feedback": "Saknar du något eller har du hittat ett fel? Lämna förslag",
