@@ -12436,9 +12436,53 @@
       174.777,
       -41.292
      ],
+     "from": 1865,
      "sources": [
       "wikidata-huvudstad-lander",
-      "natural-earth-huvudstader"
+      "natural-earth-huvudstader",
+      "wp-list-of-former-national-capitals"
+     ],
+     "review": "two-sources"
+    },
+    {
+     "name": {
+      "sv": "Ōkiato (Russell)",
+      "en": "Ōkiato (Russell)",
+      "de": "Ōkiato (Russell)",
+      "es": "Okiato (Russell)",
+      "fr": "Okiato (Russell)"
+     },
+     "wikidata": "Q7081990",
+     "at": [
+      174.122,
+      -35.304
+     ],
+     "from": 1840,
+     "to": 1841,
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "wp-list-of-former-national-capitals"
+     ],
+     "review": "two-sources"
+    },
+    {
+     "name": {
+      "sv": "Auckland",
+      "en": "Auckland",
+      "de": "Auckland",
+      "es": "Auckland",
+      "fr": "Auckland"
+     },
+     "wikidata": "Q37100",
+     "at": [
+      174.765,
+      -36.849
+     ],
+     "from": 1841,
+     "to": 1865,
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "wp-list-of-former-national-capitals"
      ],
      "review": "two-sources"
     }
@@ -66573,9 +66617,32 @@
       24.932,
       60.164
      ],
+     "from": 1812,
      "sources": [
       "wikidata-huvudstad-lander",
-      "natural-earth-huvudstader"
+      "natural-earth-huvudstader",
+      "wp-list-of-former-national-capitals"
+     ],
+     "review": "two-sources"
+    },
+    {
+     "name": {
+      "sv": "Åbo",
+      "en": "Turku",
+      "de": "Turku",
+      "es": "Turku",
+      "fr": "Turku"
+     },
+     "wikidata": "Q38511",
+     "at": [
+      22.267,
+      60.452
+     ],
+     "from": 1809,
+     "to": 1812,
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "wp-list-of-former-national-capitals"
      ],
      "review": "two-sources"
     }
@@ -74421,11 +74488,48 @@
       25.317,
       54.683
      ],
+     "from": 1939,
+     "note": {
+      "sv": "Wikidata anger Vilnius från 1939, Wikipedia från 1940.",
+      "en": "Wikidata gives Vilnius from 1939, Wikipedia from 1940.",
+      "de": "Wikidata nennt Vilnius ab 1939, Wikipedia ab 1940.",
+      "es": "Wikidata indica Vilna desde 1939 y Wikipedia desde 1940.",
+      "fr": "Wikidata indique Vilnius à partir de 1939, Wikipédia à partir de 1940."
+     },
      "sources": [
       "wikidata-huvudstad-lander",
-      "natural-earth-huvudstader"
+      "natural-earth-huvudstader",
+      "wp-list-of-former-national-capitals"
      ],
-     "review": "two-sources"
+     "review": "source-checked"
+    },
+    {
+     "name": {
+      "sv": "Kaunas",
+      "en": "Kaunas",
+      "de": "Kaunas",
+      "es": "Kaunas",
+      "fr": "Kaunas"
+     },
+     "wikidata": "Q4115712",
+     "at": [
+      23.933,
+      54.9
+     ],
+     "from": 1920,
+     "to": 1939,
+     "note": {
+      "sv": "Tillfällig huvudstad enligt Wikipedia. Källorna skiljer sig om åren, Wikidata anger 1920–1939 och Wikipedia 1922–1940.",
+      "en": "Temporary capital according to Wikipedia. The sources differ on the years, Wikidata gives 1920–1939 and Wikipedia 1922–1940.",
+      "de": "Laut Wikipedia vorläufige Hauptstadt. Die Quellen nennen unterschiedliche Jahre, Wikidata 1920–1939 und Wikipedia 1922–1940.",
+      "es": "Capital provisional según Wikipedia. Las fuentes difieren en los años, Wikidata indica 1920–1939 y Wikipedia 1922–1940.",
+      "fr": "Capitale provisoire selon Wikipédia. Les sources divergent sur les années, Wikidata indique 1920–1939 et Wikipédia 1922–1940."
+     },
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "wp-list-of-former-national-capitals"
+     ],
+     "review": "source-checked"
     }
    ],
    "sources": [
@@ -100220,11 +100324,69 @@
       13.4,
       52.524
      ],
+     "from": 1990,
      "sources": [
       "wikidata-huvudstad-lander",
-      "natural-earth-huvudstader"
+      "natural-earth-huvudstader",
+      "wp-list-of-former-national-capitals"
      ],
      "review": "two-sources"
+    },
+    {
+     "name": {
+      "sv": "Berlin",
+      "en": "Berlin",
+      "de": "Berlin",
+      "es": "Berlín",
+      "fr": "Berlin"
+     },
+     "wikidata": "Q64",
+     "at": [
+      13.383,
+      52.517
+     ],
+     "from": 1871,
+     "to": 1945,
+     "note": {
+      "sv": "Huvudstad i Kejsardömet Tyskland, Weimarrepubliken och Nazityskland enligt Wikipedia. Wikidata anger Berlin från 1867.",
+      "en": "Capital of the German Empire, the Weimar Republic and Nazi Germany according to Wikipedia. Wikidata gives Berlin from 1867.",
+      "de": "Laut Wikipedia Hauptstadt des Deutschen Kaiserreichs, der Weimarer Republik und des nationalsozialistischen Deutschlands. Wikidata nennt Berlin ab 1867.",
+      "es": "Capital del Imperio alemán, la República de Weimar y la Alemania nazi según Wikipedia. Wikidata indica Berlín desde 1867.",
+      "fr": "Capitale de l’Empire allemand, de la république de Weimar et de l’Allemagne nazie selon Wikipédia. Wikidata indique Berlin à partir de 1867."
+     },
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "wp-list-of-former-national-capitals"
+     ],
+     "review": "source-checked"
+    },
+    {
+     "name": {
+      "sv": "Bonn",
+      "en": "Bonn",
+      "de": "Bonn",
+      "es": "Bonn",
+      "fr": "Bonn"
+     },
+     "wikidata": "Q586",
+     "at": [
+      7.102,
+      50.735
+     ],
+     "from": 1949,
+     "to": 1990,
+     "note": {
+      "sv": "Västtysklands huvudstad. Östtysklands huvudstad var Östberlin, enligt Wikipedia.",
+      "en": "Capital of West Germany. East Germany’s capital was East Berlin, according to Wikipedia.",
+      "de": "Hauptstadt der Bundesrepublik (Westdeutschland). Hauptstadt der DDR war laut Wikipedia Ost-Berlin.",
+      "es": "Capital de Alemania Occidental. La capital de Alemania Oriental era Berlín Este, según Wikipedia.",
+      "fr": "Capitale de l’Allemagne de l’Ouest. Celle de l’Allemagne de l’Est était Berlin-Est, selon Wikipédia."
+     },
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "wp-list-of-former-national-capitals"
+     ],
+     "review": "source-checked"
     }
    ],
    "sources": [
@@ -157649,11 +157811,41 @@
       149.129,
       -35.283
      ],
+     "from": 1927,
      "sources": [
       "wikidata-huvudstad-lander",
-      "natural-earth-huvudstader"
+      "natural-earth-huvudstader",
+      "wp-list-of-former-national-capitals"
      ],
      "review": "two-sources"
+    },
+    {
+     "name": {
+      "sv": "Melbourne",
+      "en": "Melbourne",
+      "de": "Melbourne",
+      "es": "Melbourne",
+      "fr": "Melbourne"
+     },
+     "wikidata": "Q3141",
+     "at": [
+      144.963,
+      -37.814
+     ],
+     "from": 1901,
+     "to": 1927,
+     "note": {
+      "sv": "Regeringens säte i praktiken men inte huvudstad enligt lag, enligt Wikipedia.",
+      "en": "De facto seat of government but not the capital by law, according to Wikipedia.",
+      "de": "Laut Wikipedia faktischer Regierungssitz, aber nicht gesetzliche Hauptstadt.",
+      "es": "Sede del gobierno de facto, pero no capital por ley, según Wikipedia.",
+      "fr": "Siège du gouvernement de fait, mais pas capitale en droit, selon Wikipédia."
+     },
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "wp-list-of-former-national-capitals"
+     ],
+     "review": "source-checked"
     }
    ],
    "sources": [
@@ -168266,9 +168458,60 @@
       12.481,
       41.898
      ],
+     "from": 1871,
+     "note": {
+      "sv": "Wikipedia anger Rom som huvudstad från 1871 (kungariket), Wikidata från 1946 (republiken).",
+      "en": "Wikipedia gives Rome as the capital from 1871 (the kingdom), Wikidata from 1946 (the republic).",
+      "de": "Wikipedia nennt Rom ab 1871 als Hauptstadt (Königreich), Wikidata ab 1946 (Republik).",
+      "es": "Wikipedia indica Roma como capital desde 1871 (el reino) y Wikidata desde 1946 (la república).",
+      "fr": "Wikipédia indique Rome comme capitale à partir de 1871 (le royaume), Wikidata à partir de 1946 (la république)."
+     },
      "sources": [
       "wikidata-huvudstad-lander",
-      "natural-earth-huvudstader"
+      "natural-earth-huvudstader",
+      "wp-list-of-former-national-capitals"
+     ],
+     "review": "source-checked"
+    },
+    {
+     "name": {
+      "sv": "Turin",
+      "en": "Turin",
+      "de": "Turin",
+      "es": "Turín",
+      "fr": "Turin"
+     },
+     "wikidata": "Q495",
+     "at": [
+      7.676,
+      45.079
+     ],
+     "from": 1861,
+     "to": 1865,
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "wp-list-of-former-national-capitals"
+     ],
+     "review": "two-sources"
+    },
+    {
+     "name": {
+      "sv": "Florens",
+      "en": "Florence",
+      "de": "Florenz",
+      "es": "Florencia",
+      "fr": "Florence"
+     },
+     "wikidata": "Q2044",
+     "at": [
+      11.254,
+      43.771
+     ],
+     "from": 1865,
+     "to": 1871,
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "wp-list-of-former-national-capitals"
      ],
      "review": "two-sources"
     }
@@ -174476,11 +174719,76 @@
       23.731,
       37.985
      ],
+     "from": 1834,
+     "note": {
+      "sv": "Wikidata anger Aten från 1834, Wikipedia från 1836.",
+      "en": "Wikidata gives Athens from 1834, Wikipedia from 1836.",
+      "de": "Wikidata nennt Athen ab 1834, Wikipedia ab 1836.",
+      "es": "Wikidata indica Atenas desde 1834 y Wikipedia desde 1836.",
+      "fr": "Wikidata indique Athènes à partir de 1834, Wikipédia à partir de 1836."
+     },
      "sources": [
       "wikidata-huvudstad-lander",
-      "natural-earth-huvudstader"
+      "natural-earth-huvudstader",
+      "wp-list-of-former-national-capitals"
      ],
-     "review": "two-sources"
+     "review": "source-checked"
+    },
+    {
+     "name": {
+      "sv": "Aegina",
+      "en": "Aegina",
+      "de": "Aigina",
+      "es": "Egina",
+      "fr": "Égine"
+     },
+     "wikidata": "Q3720429",
+     "at": [
+      23.427,
+      37.747
+     ],
+     "from": 1826,
+     "to": 1828,
+     "note": {
+      "sv": "Källorna skiljer sig om åren, Wikidata anger 1826–1828 och Wikipedia 1827–1829.",
+      "en": "The sources differ on the years, Wikidata gives 1826–1828 and Wikipedia 1827–1829.",
+      "de": "Die Quellen nennen unterschiedliche Jahre, Wikidata 1826–1828 und Wikipedia 1827–1829.",
+      "es": "Las fuentes difieren en los años, Wikidata indica 1826–1828 y Wikipedia 1827–1829.",
+      "fr": "Les sources divergent sur les années, Wikidata indique 1826–1828 et Wikipédia 1827–1829."
+     },
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "wp-list-of-former-national-capitals"
+     ],
+     "review": "source-checked"
+    },
+    {
+     "name": {
+      "sv": "Nafplion",
+      "en": "Nafplio",
+      "de": "Nafplio",
+      "es": "Nauplia",
+      "fr": "Nauplie"
+     },
+     "wikidata": "Q202337",
+     "at": [
+      22.8,
+      37.566
+     ],
+     "from": 1828,
+     "to": 1833,
+     "note": {
+      "sv": "Källorna skiljer sig om åren, Wikidata anger 1828–1833 och Wikipedia 1821–1836.",
+      "en": "The sources differ on the years, Wikidata gives 1828–1833 and Wikipedia 1821–1836.",
+      "de": "Die Quellen nennen unterschiedliche Jahre, Wikidata 1828–1833 und Wikipedia 1821–1836.",
+      "es": "Las fuentes difieren en los años, Wikidata indica 1828–1833 y Wikipedia 1821–1836.",
+      "fr": "Les sources divergent sur les années, Wikidata indique 1828–1833 et Wikipédia 1821–1836."
+     },
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "wp-list-of-former-national-capitals"
+     ],
+     "review": "source-checked"
     }
    ],
    "sources": [
@@ -179401,11 +179709,83 @@
       139.749,
       35.687
      ],
+     "from": 1868,
      "sources": [
       "wikidata-huvudstad-lander",
-      "natural-earth-huvudstader"
+      "natural-earth-huvudstader",
+      "wp-list-of-former-national-capitals"
      ],
      "review": "two-sources"
+    },
+    {
+     "name": {
+      "sv": "Heijō-kyō (Nara)",
+      "en": "Heijō-kyō (Nara)",
+      "de": "Heijō-kyō (Nara)",
+      "es": "Heijō-kyō (Nara)",
+      "fr": "Heijō-kyō (Nara)"
+     },
+     "wikidata": "Q862509",
+     "at": [
+      135.795,
+      34.691
+     ],
+     "from": 710,
+     "to": 784,
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "wp-list-of-former-national-capitals"
+     ],
+     "review": "two-sources"
+    },
+    {
+     "name": {
+      "sv": "Nagaoka-kyō",
+      "en": "Nagaoka-kyō",
+      "de": "Nagaoka-kyō",
+      "es": "Nagaoka-kyō",
+      "fr": "Nagaoka-kyō"
+     },
+     "wikidata": "Q1052803",
+     "at": [
+      135.703,
+      34.943
+     ],
+     "from": 784,
+     "to": 794,
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "wp-list-of-former-national-capitals"
+     ],
+     "review": "two-sources"
+    },
+    {
+     "name": {
+      "sv": "Heian-kyō (Kyoto)",
+      "en": "Heian-kyō (Kyoto)",
+      "de": "Heian-kyō (Kyoto)",
+      "es": "Heian-kyō (Kioto)",
+      "fr": "Heian-kyō (Kyoto)"
+     },
+     "wikidata": "Q751907",
+     "at": [
+      135.767,
+      35.0
+     ],
+     "from": 794,
+     "to": 1868,
+     "note": {
+      "sv": "Wikidata anger Heian-kyō till 1869, Wikipedia till 1868.",
+      "en": "Wikidata gives Heian-kyō until 1869, Wikipedia until 1868.",
+      "de": "Wikidata nennt Heian-kyō bis 1869, Wikipedia bis 1868.",
+      "es": "Wikidata indica Heian-kyō hasta 1869 y Wikipedia hasta 1868.",
+      "fr": "Wikidata indique Heian-kyō jusqu’en 1869, Wikipédia jusqu’en 1868."
+     },
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "wp-list-of-former-national-capitals"
+     ],
+     "review": "source-checked"
     }
    ],
    "sources": [
@@ -232390,11 +232770,52 @@
       -77.011,
       38.901
      ],
+     "from": 1800,
      "sources": [
       "wikidata-huvudstad-lander",
       "natural-earth-huvudstader"
      ],
      "review": "two-sources"
+    },
+    {
+     "name": {
+      "sv": "New York",
+      "en": "New York City",
+      "de": "New York City",
+      "es": "Nueva York",
+      "fr": "New York"
+     },
+     "wikidata": "Q60",
+     "at": [
+      -74.006,
+      40.713
+     ],
+     "from": 1785,
+     "to": 1790,
+     "sources": [
+      "wikidata-huvudstad-lander"
+     ],
+     "review": "source-checked"
+    },
+    {
+     "name": {
+      "sv": "Philadelphia",
+      "en": "Philadelphia",
+      "de": "Philadelphia",
+      "es": "Filadelfia",
+      "fr": "Philadelphie"
+     },
+     "wikidata": "Q1345",
+     "at": [
+      -75.164,
+      39.953
+     ],
+     "from": 1790,
+     "to": 1800,
+     "sources": [
+      "wikidata-huvudstad-lander"
+     ],
+     "review": "source-checked"
     }
    ],
    "sources": [
@@ -304742,9 +305163,32 @@
       7.49,
       9.055
      ],
+     "from": 1991,
      "sources": [
       "wikidata-huvudstad-lander",
-      "natural-earth-huvudstader"
+      "natural-earth-huvudstader",
+      "wp-list-of-former-national-capitals"
+     ],
+     "review": "two-sources"
+    },
+    {
+     "name": {
+      "sv": "Lagos",
+      "en": "Lagos",
+      "de": "Lagos",
+      "es": "Lagos",
+      "fr": "Lagos"
+     },
+     "wikidata": "Q8673",
+     "at": [
+      3.394,
+      6.456
+     ],
+     "from": 1914,
+     "to": 1991,
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "wp-list-of-former-national-capitals"
      ],
      "review": "two-sources"
     }

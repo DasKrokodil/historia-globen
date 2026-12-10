@@ -113,12 +113,17 @@ test('platsen som ett turssteg öppnar ritas som i Fokus utan att något Fokus p
   // Ett Fokus på en annan plats går före steget
   calls.length = 0;
   layer.enabled = true;
-  update({ focus: { type: 'place', place: place('aotearoa') }, labels: {} });
+  update({ focus: { type: 'place', place: place('aotearoa') }, labels: {}, year: 2000 });
   layer.drawOverlay(ctx, 4096, 2048);
   assert.equal(calls.filter(c => c === 'fill').length, 1);
   assert.equal(layer.place.id, 'aotearoa');
   // Dagens huvudstad (#3182) ritas bara i Fokus, inte i turens steg
   assert.deepEqual(texts, ['Wellington'], 'Fokus på Aotearoa ritar Wellington');
+  // Steg 2 (#3182): år 1850 var Auckland huvudstad (1841–1865), och dagens Wellington (från 1865) ritas inte
+  texts.length = 0;
+  update({ focus: { type: 'place', place: place('aotearoa') }, labels: {}, year: 1850 });
+  layer.drawOverlay(ctx, 4096, 2048);
+  assert.deepEqual(texts, ['Auckland'], 'år 1850 ritas Auckland');
   // När steget slutar (closeStep sätter step till null) ritas ingenting utan Fokus
   calls.length = 0;
   layer.enabled = false; layer.step = null;
