@@ -1440,6 +1440,21 @@
       }
     },
     {
+      "eventId": "bollplanerna-i-el-tajin",
+      "eventTitle": "El Tajín, staden med flest bollplaner",
+      "file": "images/events/bollplanerna-i-el-tajin.webp",
+      "kind": "historisk",
+      "credit": "Arian Zwegers / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-bollplanerna-i-el-tajin",
+        "title": "El Tajin, Pyramid of the Niches (20064136414) – Arian Zwegers (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:El_Tajin,_Pyramid_of_the_Niches_(20064136414).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "bonderna-i-merimde",
       "eventTitle": "Bönderna i Merimde Beni Salama",
       "file": "images/events/bonderna-i-merimde.webp",
@@ -2895,6 +2910,21 @@
       }
     },
     {
+      "eventId": "fiberarbeten-i-guitarrerogrottan",
+      "eventTitle": "Snören och behållare i Guitarrerogrottan",
+      "file": "images/events/fiberarbeten-i-guitarrerogrottan.webp",
+      "kind": "historisk",
+      "credit": "Ondando / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-fiberarbeten-i-guitarrerogrottan",
+        "title": "Cueva del Guitarrero – Ondando (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Cueva_del_Guitarrero.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "fibonaccis-liber-abaci",
       "eventTitle": "Fibonaccis Liber Abaci för de arabiska siffrorna till Europa",
       "file": "images/events/fibonaccis-liber-abaci.webp",
@@ -2937,6 +2967,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Neolithic_Flint_Mines_at_Spiennes_2.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "florentinerkodexen-blir-klar-1569",
+      "eventTitle": "Florentinerkodexen om nahuas värld",
+      "file": "images/events/florentinerkodexen-blir-klar-1569.webp",
+      "kind": "historisk",
+      "credit": "Bernardino de Sahagún, Biblioteca Medicea Laurenziana / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-florentinerkodexen-blir-klar-1569",
+        "title": "General History of the Things of New Spain by Fray Bernardino de Sahagún- The Florentine Codex WDL10096 – Sahagún, Bernardino de, 1499-1590 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:General_History_of_the_Things_of_New_Spain_by_Fray_Bernardino_de_Sahag%C3%BAn-_The_Florentine_Codex_WDL10096.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -3657,6 +3702,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Gonur_ruins.jpg",
         "license": "CC BY 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "gravhogen-vid-lanse-amour",
+      "eventTitle": "Gravhögen vid L’Anse Amour",
+      "file": "images/events/gravhogen-vid-lanse-amour.webp",
+      "kind": "historisk",
+      "credit": "Magicpiano / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-gravhogen-vid-lanse-amour",
+        "title": "LAnseAmourNHSC – Magicpiano (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:LAnseAmourNHSC.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -4986,6 +5046,21 @@
       }
     },
     {
+      "eventId": "jordbavningen-i-port-royal-1692",
+      "eventTitle": "Jordbävningen i Port Royal",
+      "file": "images/events/jordbavningen-i-port-royal-1692.webp",
+      "kind": "historisk",
+      "credit": "Jan Luyken / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-jordbavningen-i-port-royal-1692",
+        "title": "Port Royal earthquake 1692 by Jan Luyken and Pieter van der Aa – Jan Luyken (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Port_Royal_earthquake_1692_by_Jan_Luyken_and_Pieter_van_der_Aa.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "jordbavningen-i-san-juan-1944",
       "eventTitle": "Jordbävningen i San Juan",
       "file": "images/events/jordbavningen-i-san-juan-1944.webp",
@@ -5028,6 +5103,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Jarmo_(Qal%27at_Jarmo),_late_8th_century_BCE_to_late_6th_century_BCE._Sulaymaniyah,_Iraq._March_2021._Aftermaths_of_1948-1955_excavations_conducted_by_the_Oriental_Institute_of_Chicago.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-06"
+      }
+    },
+    {
+      "eventId": "joya-de-ceren-begravs",
+      "eventTitle": "Mayabyn Joya de Cerén begravs under aska",
+      "file": "images/events/joya-de-ceren-begravs.webp",
+      "kind": "historisk",
+      "credit": "Mariordo (Mario Roberto Duran Ortiz) / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-joya-de-ceren-begravs",
+        "title": "ES Joya Ceren 05 2012 Estructura 9 Area 2 Tamazcal wide angle 1479 – Mariordo (Mario Roberto Duran Ortiz) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:ES_Joya_Ceren_05_2012_Estructura_9_Area_2_Tamazcal_wide_angle_1479.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -7764,6 +7854,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Ancient_observatory_Kokino,_Macedonia.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "okenkulturen-i-danger-cave",
+      "eventTitle": "Ökenkulturen i Danger Cave",
+      "file": "images/events/okenkulturen-i-danger-cave.webp",
+      "kind": "historisk",
+      "credit": "F. Weiss, National Park Service / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-okenkulturen-i-danger-cave",
+        "title": "Danger Cave UT - NHL – F. Weiss, National Park Service (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Danger_Cave_UT_-_NHL.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -13031,6 +13136,21 @@
         "title": "Kairo Sultan Hassan Moschee BW 1 – Berthold Werner (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Kairo_Sultan_Hassan_Moschee_BW_1.jpg",
         "license": "CC BY 3.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "sunset-crater-bildas",
+      "eventTitle": "Askkäglan Sunset Crater bildas",
+      "file": "images/events/sunset-crater-bildas.webp",
+      "kind": "historisk",
+      "credit": "National Park Service / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-sunset-crater-bildas",
+        "title": "Sunset Crater10 – National Park Service (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sunset_Crater10.jpg",
+        "license": "Public domain",
         "checked": "2026-12-10"
       }
     },
