@@ -1172,3 +1172,19 @@ Sju filer ur de äldre listorna hämtades hemifrån (gren `inkommande/gamla-ej-h
 | `hawaiis-annektering-1898` | Kandidaterna är ett nutida foto av en skolmatsal i Honolulu och den tryckta lagen om Hawaiiterritoriets regering från 1900. Ingen visar annekteringen 1898. |
 | `bringing-them-home-1997` | Kandidaterna är rökskrift med ordet "Sorry" över Sydney 2008 (inför den nationella ursäkten, inte rapporten 1997) och ett foto ur en rapport från Ontario 1910. Ingen visar rapporten. |
 | `bramble-cay-melomys-dor-ut-2016` | Kandidaten är ett foto från en Extinction Rebellion-aktion i Melbourne 2019. Det visar inte gnagaren eller Bramble Cay. |
+
+## Afrika förhistoria till 1600, nya kandidater (#3110, 2026-12-10)
+
+Tio av nitton händelser fick en bild (`ardi-aramis`, `nyos-maarutbrottet`, `bonderna-i-merimde`, `badarikulturen`, `hallristningarna-i-twyfelfontein`, `a-gruppen-i-nedre-nubien`, `djinguereber-moskeen-i-timbuktu`, `sultan-hassan-moskeen-i-kairo`, `elmina-slott-byggs`, `fasil-ghebbi-i-gondar`). Kandidatfilerna hämtades hemifrån (gren `inkommande/nya-afrika-1`) och licensen kontrollerades i varje filsidas wikitext (`action=raw`) 2026-12-10. De nio nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `lucy-hadar` | Båda kandidaterna är levande rekonstruktioner av Lucy (Neanderthal-Museum), den ena med en flicka. Rekonstruktioner av människoarter används inte som standard (beslut 2026-11-14). Fotot av avgjutningen av fyndet fanns inte i mappen. |
+| `stenverktyg-afar` | Kandidaterna är en sida ur en amerikansk fröhandelskatalog från 1901 och en indisk stenpelare med inskrift. Fel motiv. |
+| `tenoumerkratern` | Kandidaten är en satellitbild från ESA (Copernicus Sentinel-2) med licensmallen `Attribution-Copernicus`, som inte står på listan över tillåtna licenser. |
+| `kratersjon-i-trou-au-natron` | Samma slags ESA-satellitbild (`Attribution-Copernicus`) av vulkanmassivet Tarso Toussidé; filsidan nämner inte kratersjön. Licensen står inte på listan. |
+| `capsiska-kulturen` | Båda kandidaterna är moderna kartor. |
+| `girafferna-i-dabous` | Ristningen syns, men två personer poserar ovanpå hällen. Bilder med personer som poserar används inte. |
+| `tenereanska-boskapsherdar` | Kandidaten är en hällmålning av nötkreatur i Tassili (Algeriet) utan datering eller koppling till den tenereanska kulturen på filsidan. Osäkert motiv. |
+| `koptiska-alfabetet` | Kandidaterna är en nutida färgtabell (2013) med förklaringar på arabiska och en liten utskuren bokstav ur en bok från 1679. Ingen är en samtida koptisk text. |
+| `sockret-pa-madeira` | Kandidaterna är ett nutida foto av bakelser i en butik och omslaget till en tidskrift från 1951. Ingen visar sockerodlingen. |
