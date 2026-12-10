@@ -51668,7 +51668,10 @@
      "wd-lakhmids"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Al-Hirah", "en": "Al-Hirah", "de": "Al-Hira", "es": "Al-Hirah", "fr": "Al-Hira"}, "wikidata": "Q310799", "at": [44.39, 31.98], "sources": ["wp-lakhmid-kingdom", "wd-lakhmids", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "vladimir-suzdal",
@@ -52876,7 +52879,10 @@
      "wp-kushano-sasanian-kingdom"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Balkh", "en": "Balkh", "de": "Balch", "es": "Balj", "fr": "Balkh"}, "wikidata": "Q182159", "at": [66.899, 36.758], "sources": ["wp-kushano-sasanian-kingdom", "wd-indo-sassanids", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "medeltida-vietnam",
@@ -53457,6 +53463,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Cirta", "en": "Cirta", "de": "Cirta", "es": "Cirta", "fr": "Cirta"}, "wikidata": "Q1093156", "at": [6.613, 36.368], "sources": ["wp-numidia", "wd-kingdom-of-numidia", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -53911,7 +53920,10 @@
      "wd-later-qin"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Chang'an", "en": "Chang'an", "de": "Chang’an", "es": "Chang'an", "fr": "Chang'an"}, "wikidata": "Q6501000", "at": [108.858, 34.308], "sources": ["wp-later-qin", "wd-later-qin", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "staten-yan",
@@ -54019,6 +54031,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Petra", "en": "Petra", "de": "Petra", "es": "Petra", "fr": "Pétra"}, "wikidata": "Q5788", "at": [35.442, 30.329], "sources": ["wp-nabataean-kingdom", "wd-nabataean-kingdom", "wd-petra", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -54316,7 +54331,10 @@
      "wd-kadamba-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Banavāsi", "en": "Banavasi", "de": "Banavasi", "es": "Banavasi", "fr": "Banavasi"}, "wikidata": "Q2427885", "at": [75.018, 14.534], "sources": ["wp-kadamba-dynasty", "wd-kadamba-dynasty", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "kalabhradynastin",
@@ -54659,7 +54677,10 @@
      "wd-osroene"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Edessa", "en": "Edessa", "de": "Edessa", "es": "Edesa", "fr": "Édesse"}, "wikidata": "Q1190403", "at": [38.776, 37.176], "sources": ["wp-osroene", "wd-osroene", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "staten-han",
@@ -55081,7 +55102,10 @@
      "wp-pallava-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kanchipuram", "en": "Kanchipuram", "de": "Kanchipuram", "es": "Kanchipuram", "fr": "Kanchipuram"}, "wikidata": "Q212332", "at": [79.708, 12.831], "sources": ["wp-pallava-dynasty", "wd-pallava-dynasty", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "kungariket-bithynien",
@@ -55737,7 +55761,10 @@
      "wp-changan"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Chang'an", "en": "Chang'an", "de": "Chang’an", "es": "Chang'an", "fr": "Chang'an"}, "wikidata": "Q6501000", "at": [108.858, 34.308], "sources": ["wp-xin-dynasty", "wd-xin-dynasty", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "shu-han",
@@ -55783,7 +55810,10 @@
      "wp-chengdu"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Chengdu", "en": "Chengdu", "de": "Chengdu", "es": "Chengdu", "fr": "Chengdu"}, "wikidata": "Q30002", "at": [104.063, 30.66], "sources": ["wp-shu-han", "wd-shu-han", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "tidigare-qin",
@@ -56020,7 +56050,10 @@
      "wd-taxila"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Taxila", "en": "Taxila", "de": "Taxila", "es": "Taxila", "fr": "Taxila"}, "wikidata": "Q156093", "at": [72.815, 33.746], "sources": ["wp-indo-parthian-kingdom", "wd-indo-parthian-kingdom", "wd-taxila", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "tidigare-yan",
@@ -56162,7 +56195,10 @@
      "wp-chengdu"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Chengdu", "en": "Chengdu", "de": "Chengdu", "es": "Chengdu", "fr": "Chengdu"}, "wikidata": "Q30002", "at": [104.063, 30.66], "sources": ["wp-cheng-han", "wd-cheng-han", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "tidigare-liang",
@@ -56444,7 +56480,10 @@
      "wd-nokalakevi"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Nokalakevi", "en": "Nokalakevi", "de": "Nokalakevi", "es": "Nokalakevi", "fr": "Nokalakevi"}, "wikidata": "Q2586542", "at": [42.194, 42.357], "sources": ["wp-lazica", "wd-lazica", "wd-nokalakevi", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Archaeopolis som huvudstad; Wikidata anger samma plats under namnet Nokalakevi (Archaeopolis är ett av platsens namn i Wikidata).", "en": "Wikipedia gives Archaeopolis as the capital; Wikidata gives the same place under the name Nokalakevi (Archaeopolis is one of its names in Wikidata).", "de": "Wikipedia nennt Archaeopolis als Hauptstadt; Wikidata nennt denselben Ort unter dem Namen Nokalakevi (Archaeopolis ist einer seiner Namen in Wikidata).", "es": "Wikipedia indica Archaeopolis como capital; Wikidata indica el mismo lugar con el nombre de Nokalakevi (Archaeopolis es uno de sus nombres en Wikidata).", "fr": "Wikipédia indique Archaeopolis comme capitale ; Wikidata indique le même lieu sous le nom de Nokalakevi (Archaeopolis est l’un de ses noms dans Wikidata)."}}
+   ]
   },
   {
    "id": "qataban",
@@ -56632,7 +56671,10 @@
      "wd-samosata"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Samosata", "en": "Samosata", "de": "Samosata", "es": "Samósata", "fr": "Samosate"}, "wikidata": "Q1026347", "at": [38.481, 37.58], "sources": ["wp-commagene", "wd-commagene", "wd-samosata", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "kolchis",
@@ -60707,7 +60749,10 @@
      "natural-earth-ortnamn"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Chang'an", "en": "Chang'an", "de": "Chang’an", "es": "Chang'an", "fr": "Chang'an"}, "wikidata": "Q6501000", "at": [108.858, 34.308], "sources": ["wp-western-wei", "wd-western-wei", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "ostra-weidynastin",
@@ -60797,7 +60842,10 @@
      "wp-northern-qi"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Ye", "en": "Ye", "de": "Ye", "es": "Ye", "fr": "Ye"}, "wikidata": "Q1274372", "at": [114.4, 36.275], "sources": ["wp-northern-qi", "wd-northern-qi", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "norra-zhoudynastin",
@@ -60842,7 +60890,10 @@
      "wp-northern-zhou"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Chang'an", "en": "Chang'an", "de": "Chang’an", "es": "Chang'an", "fr": "Chang'an"}, "wikidata": "Q6501000", "at": [108.858, 34.308], "sources": ["wp-northern-zhou", "wd-northern-zhou", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "chendynastin",
@@ -61431,7 +61482,10 @@
      "wp-maukharis-of-kannauj"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kannauj", "en": "Kannauj", "de": "Kannauj", "es": "Kannauj", "fr": "Kânnauj"}, "wikidata": "Q614890", "at": [79.922, 27.031], "sources": ["wp-maukharis-of-kannauj", "wd-maukhari", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "ghassaniderna",
@@ -61476,7 +61530,10 @@
      "wp-ghassanids"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Jabiyah", "en": "Jabiyah", "de": "Al-Dschābiya", "es": "Jabiyah", "fr": "Jabiyah"}, "wikidata": "Q3607443", "at": [36.014, 32.998], "sources": ["wp-ghassanids", "wd-ghassanids", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "kartiderna",
@@ -62762,7 +62819,10 @@
      "wp-kingdom-of-the-suebi"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Braga", "en": "Braga", "de": "Braga", "es": "Braga", "fr": "Braga"}, "wikidata": "Q83247", "at": [-8.417, 41.533], "sources": ["wp-kingdom-of-the-suebi", "wd-kingdom-of-the-suebi", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "burgundernas-kungarike",

@@ -1,0 +1,31 @@
+# Huvudstäder omgång 5 (del av #3074): rikenas id i data/empires/index.json, äldst först.
+# Källorna finns redan på grenen inkommande/huvudstader-kvar (hämtad 2026-12-10 med --huvudstader kvar); ingen ny hämtning behövs.
+# Läs in: git fetch origin inkommande/huvudstader-kvar && git checkout FETCH_HEAD -- inkommande/huvudstader-kvar
+# Sammanställ: python3 tools/huvudstader_lokalt.py inkommande/huvudstader-kvar
+odrysiska-riket
+kalabhradynastin
+silla
+vastra-qin
+vastra-yan
+chendynastin
+hariphunchai
+karantanien
+enade-silla
+saffariderna
+kungariket-khotan
+chimor
+kungariket-leon
+tidigare-shu
+chu-tio-rikena
+sodra-han
+min-tio-rikena
+kungariket-vaspurakan
+jingnan
+fristaten-island
+# reserver
+senare-shu
+senare-zhou
+norra-han
+taifan-toledo
+furstendomet-smolensk
+hertigdomet-sandomierz
