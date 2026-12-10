@@ -11382,6 +11382,32 @@ async function run(browser, vp) {
     }
   });
 
+  // #3182: platsens kort visar dagens huvudstad ("Huvudstad i dag" och stadens namn; "Huvudstäder i dag" för Sydafrika med tre), jämfört med data/platser.json
+  await check('platsens kort visar dagens huvudstad (#3182)', async () => {
+    try {
+      const want = await page.evaluate(async () => {
+        const { places } = await fetch('data/platser.json').then(res => res.json());
+        const names = id => (places.find(p => p.id === id)?.capitals ?? []).filter(c => c.review !== 'draft').map(c => c.name.sv).join(', ');
+        return { sverige: names('sverige'), sydafrika: names('sydafrika') };
+      });
+      if (!want.sverige || want.sydafrika.split(', ').length !== 3) throw new Error(`datan saknar huvudstäder: ${JSON.stringify(want)}`);
+      const out = [];
+      for (const [id, dt] of [['sverige', 'Huvudstad i dag'], ['sydafrika', 'Huvudstäder i dag']]) {
+        await page.evaluate(id => { location.hash = `#y=1600&f=place:${id}`; }, id);
+        await page.waitForSelector('#detail .place-capital', { state: 'attached', timeout: T.step });
+        await page.waitForFunction(w => document.querySelector('#detail .place-capital dd')?.textContent.trim() === w, want[id], { timeout: T.step }).catch(() => {});
+        const r = await page.evaluate(() => ({ dt: document.querySelector('#detail .place-capital dt')?.textContent.trim(), dd: document.querySelector('#detail .place-capital dd')?.textContent.trim() }));
+        if (r.dt !== dt || r.dd !== want[id]) throw new Error(`${id}: ${JSON.stringify(r)}, väntade ${dt}: ${want[id]}`);
+        out.push(`${id} ${r.dt}: ${r.dd}`);
+      }
+      return out.join('; ');
+    } finally {
+      await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); }).catch(() => {});
+      await page.evaluate(() => { location.hash = '#y=1325'; }).catch(() => {});
+      await page.waitForFunction(() => !/[&#]f=/.test(location.hash), null, { timeout: T.step }).catch(() => {});
+    }
+  });
+
   // #2178 (fynd 7): Escape stänger Lager-menyn (en lyssnare på dokumentet i js/ui/layers.js, utan krav på fokus på knappen). I WebKit låg menyn
   // kvar i 15 s efter Escape. Kravet är oförändrat; felet säger nu om tangenttrycket nådde sidan och dokumentet, var fokus stod, vad som var
   // öppet, och om samma tryck skickat från sidan stänger menyn (då är det leveransen av tangenttrycket som felar, inte menyn).

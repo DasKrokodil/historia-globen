@@ -395,6 +395,8 @@
   "place.borderNote": "La línea del mapa muestra la frontera actual, no la de aquella época.",
   "place.sample": "Aquí puede ver una selección de acontecimientos dentro de las fronteras actuales, incluso de épocas anteriores a la formación del Estado.",
   "place.history": "La historia del país en breve",
+  "place.capital": "Capital actual",
+  "place.capitals": "Capitales actuales",
   "place.mapContext": "Frontera, costa y nombres de lugares, todos actuales.",
   "place.eventsWithin": ["{count} acontecimiento dentro de la frontera actual", "{count} acontecimientos dentro de la frontera actual"],
   "place.filters": "Se muestran todos los acontecimientos dentro de la frontera, sin importar las categorías que haya elegido.",

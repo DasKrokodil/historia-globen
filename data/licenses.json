@@ -6541,7 +6541,8 @@
         "wd-ziyadid-dynasty",
         "wikidata",
         "wikidata-classical-antiquity",
-        "wikidata-havana"
+        "wikidata-havana",
+        "wikidata-huvudstad-lander"
       ]
     },
     {
@@ -7470,6 +7471,7 @@
         "natural-earth",
         "natural-earth-admin1",
         "natural-earth-countries",
+        "natural-earth-huvudstader",
         "natural-earth-lander",
         "natural-earth-omstridda",
         "natural-earth-ortnamn",

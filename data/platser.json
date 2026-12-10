@@ -9264,6 +9264,27 @@
      "source": "commons-vapen-gronland"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Nuuk",
+      "en": "Nuuk",
+      "de": "Nuuk",
+      "es": "Nuuk",
+      "fr": "Nuuk"
+     },
+     "wikidata": "Q226",
+     "at": [
+      -51.733,
+      64.198
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "lex-gronlands-selvstyre"
@@ -12399,6 +12420,27 @@
      "credit": "Zscout370 m.fl., Wikimedia Commons",
      "license": "Public domain i Nya Zeeland och USA",
      "source": "commons-flagga-nya-zeeland"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Wellington",
+      "en": "Wellington",
+      "de": "Wellington",
+      "es": "Wellington",
+      "fr": "Wellington"
+     },
+     "wikidata": "Q23661",
+     "at": [
+      174.777,
+      -41.292
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -17797,6 +17839,27 @@
      "source": "commons-flagga-sverige"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Stockholm",
+      "en": "Stockholm",
+      "de": "Stockholm",
+      "es": "Estocolmo",
+      "fr": "Stockholm"
+     },
+     "wikidata": "Q1754",
+     "at": [
+      18.066,
+      59.324
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria"
@@ -22625,6 +22688,27 @@
    ],
    "includeEvents": [
     "stormningen-av-dybbol"
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Köpenhamn",
+      "en": "Copenhagen",
+      "de": "Kopenhagen",
+      "es": "Copenhague",
+      "fr": "Copenhague"
+     },
+     "wikidata": "Q1748",
+     "at": [
+      12.562,
+      55.681
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
    ],
    "sources": [
     "natural-earth-countries",
@@ -33922,6 +34006,27 @@
      "credit": "Fredrik Meltzer, Gutten på Hemsen, Wikimedia Commons",
      "license": "Public domain",
      "source": "commons-flagga-norge"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Oslo",
+      "en": "Oslo",
+      "de": "Oslo",
+      "es": "Oslo",
+      "fr": "Oslo"
+     },
+     "wikidata": "Q585",
+     "at": [
+      10.748,
+      59.919
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -66454,6 +66559,27 @@
      "source": "commons-flagga-finland"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Helsingfors",
+      "en": "Helsinki",
+      "de": "Helsinki",
+      "es": "Helsinki",
+      "fr": "Helsinki"
+     },
+     "wikidata": "Q1757",
+     "at": [
+      24.932,
+      60.164
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria"
@@ -68212,6 +68338,27 @@
    ],
    "includeEvents": [
     "slaget-vid-narva-1700"
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Tallinn",
+      "en": "Tallinn",
+      "de": "Tallinn",
+      "es": "Tallin",
+      "fr": "Tallinn"
+     },
+     "wikidata": "Q1770",
+     "at": [
+      24.728,
+      59.434
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
    ],
    "sources": [
     "natural-earth-countries",
@@ -70148,6 +70295,27 @@
      "credit": "Matthías Þórðarson (ursprunglig), Wikimedia Commons",
      "license": "Public domain",
      "source": "commons-flagga-island"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Reykjavík",
+      "en": "Reykjavík",
+      "de": "Reykjavík",
+      "es": "Reikiavik",
+      "fr": "Reykjavik"
+     },
+     "wikidata": "Q1764",
+     "at": [
+      -21.937,
+      64.143
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -72178,6 +72346,27 @@
      "credit": "Ansis Cīrulis (formgivare), SVG av SKopp, Wikimedia Commons",
      "license": "Public domain",
      "source": "commons-flagga-latvia"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Riga",
+      "en": "Riga",
+      "de": "Riga",
+      "es": "Riga",
+      "fr": "Riga"
+     },
+     "wikidata": "Q1773",
+     "at": [
+      24.1,
+      56.95
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -74216,6 +74405,27 @@
      "credit": "Jonas Basanavičius, Tadas Daugirdas och Antanas Žmuidzinavičius (ursprunglig), SVG av SKopp, Wikimedia Commons",
      "license": "Public domain",
      "source": "commons-flagga-lithuania"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Vilnius",
+      "en": "Vilnius",
+      "de": "Vilnius",
+      "es": "Vilna",
+      "fr": "Vilnius"
+     },
+     "wikidata": "Q216",
+     "at": [
+      25.317,
+      54.683
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -79184,6 +79394,27 @@
      "source": "commons-flagga-storbritannien"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "London",
+      "en": "London",
+      "de": "London",
+      "es": "Londres",
+      "fr": "Londres"
+     },
+     "wikidata": "Q84",
+     "at": [
+      -0.119,
+      51.502
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -81187,6 +81418,27 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-irland"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Dublin",
+      "en": "Dublin",
+      "de": "Dublin",
+      "es": "Dublín",
+      "fr": "Dublin"
+     },
+     "wikidata": "Q1761",
+     "at": [
+      -6.257,
+      53.347
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -86939,6 +87191,27 @@
      "source": "commons-flagga-frankrike"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Paris",
+      "en": "Paris",
+      "de": "Paris",
+      "es": "París",
+      "fr": "Paris"
+     },
+     "wikidata": "Q90",
+     "at": [
+      2.353,
+      48.858
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -89608,6 +89881,27 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-belgien"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Bryssel",
+      "en": "Brussels",
+      "de": "Brüssel",
+      "es": "Bruselas",
+      "fr": "Bruxelles"
+     },
+     "wikidata": "Q239",
+     "at": [
+      4.331,
+      50.835
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -92363,6 +92657,34 @@
      "source": "commons-flagga-nederlanderna"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Amsterdam",
+      "en": "Amsterdam",
+      "de": "Amsterdam",
+      "es": "Ámsterdam",
+      "fr": "Amsterdam"
+     },
+     "wikidata": "Q727",
+     "at": [
+      4.915,
+      52.352
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "source-checked",
+     "note": {
+      "sv": "Natural Earth anger också Haag som huvudstad.",
+      "en": "Natural Earth also lists The Hague as a capital.",
+      "de": "Natural Earth nennt auch Den Haag als Hauptstadt.",
+      "es": "Natural Earth también indica La Haya como capital.",
+      "fr": "Natural Earth indique aussi La Haye comme capitale."
+     }
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -93241,6 +93563,27 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-luxemburg"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Luxemburg",
+      "en": "Luxembourg",
+      "de": "Luxemburg",
+      "es": "Luxemburgo",
+      "fr": "Luxembourg"
+     },
+     "wikidata": "Q1842",
+     "at": [
+      6.13,
+      49.612
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -99863,6 +100206,27 @@
      "source": "commons-flagga-tyskland"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Berlin",
+      "en": "Berlin",
+      "de": "Berlin",
+      "es": "Berlín",
+      "fr": "Berlin"
+     },
+     "wikidata": "Q64",
+     "at": [
+      13.4,
+      52.524
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -104125,6 +104489,27 @@
      "source": "commons-flagga-osterrike"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Wien",
+      "en": "Vienna",
+      "de": "Wien",
+      "es": "Viena",
+      "fr": "Vienne"
+     },
+     "wikidata": "Q1741",
+     "at": [
+      16.365,
+      48.202
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -106987,6 +107372,27 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-schweiz"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Bern",
+      "en": "Bern",
+      "de": "Bern",
+      "es": "Berna",
+      "fr": "Berne"
+     },
+     "wikidata": "Q70",
+     "at": [
+      7.467,
+      46.917
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -111227,6 +111633,27 @@
      "source": "commons-flagga-polen"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Warszawa",
+      "en": "Warsaw",
+      "de": "Warschau",
+      "es": "Varsovia",
+      "fr": "Varsovie"
+     },
+     "wikidata": "Q270",
+     "at": [
+      21.005,
+      52.231
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -114314,6 +114741,27 @@
      "source": "commons-flagga-tjeckien"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Prag",
+      "en": "Prague",
+      "de": "Prag",
+      "es": "Praga",
+      "fr": "Prague"
+     },
+     "wikidata": "Q1085",
+     "at": [
+      14.423,
+      50.087
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -116778,6 +117226,27 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-slovakien"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Bratislava",
+      "en": "Bratislava",
+      "de": "Bratislava",
+      "es": "Bratislava",
+      "fr": "Bratislava"
+     },
+     "wikidata": "Q1780",
+     "at": [
+      17.117,
+      48.15
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -119808,6 +120277,27 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-ungern"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Budapest",
+      "en": "Budapest",
+      "de": "Budapest",
+      "es": "Budapest",
+      "fr": "Budapest"
+     },
+     "wikidata": "Q1781",
+     "at": [
+      19.081,
+      47.502
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -149679,6 +150169,27 @@
      "source": "commons-flagga-etiopien"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Addis Abeba",
+      "en": "Addis Ababa",
+      "de": "Addis Abeba",
+      "es": "Adís Abeba",
+      "fr": "Addis-Abeba"
+     },
+     "wikidata": "Q3624",
+     "at": [
+      38.698,
+      9.035
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries"
    ],
@@ -157124,6 +157635,27 @@
      "source": "commons-flagga-australien"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Canberra",
+      "en": "Canberra",
+      "de": "Canberra",
+      "es": "Canberra",
+      "fr": "Canberra"
+     },
+     "wikidata": "Q3114",
+     "at": [
+      149.129,
+      -35.283
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries"
    ],
@@ -162739,6 +163271,27 @@
      "source": "commons-flagga-peru"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Lima",
+      "en": "Lima",
+      "de": "Lima",
+      "es": "Lima",
+      "fr": "Lima"
+     },
+     "wikidata": "Q2868",
+     "at": [
+      -77.052,
+      -12.046
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries"
    ],
@@ -167697,6 +168250,27 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-italien"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Rom",
+      "en": "Rome",
+      "de": "Rom",
+      "es": "Roma",
+      "fr": "Rome"
+     },
+     "wikidata": "Q220",
+     "at": [
+      12.481,
+      41.898
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -173888,6 +174462,27 @@
      "source": "commons-flagga-grekland"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Aten",
+      "en": "Athens",
+      "de": "Athen",
+      "es": "Atenas",
+      "fr": "Athènes"
+     },
+     "wikidata": "Q1524",
+     "at": [
+      23.731,
+      37.985
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -178792,6 +179387,27 @@
      "source": "commons-flagga-japan"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Tokyo",
+      "en": "Tokyo",
+      "de": "Tokio",
+      "es": "Tokio",
+      "fr": "Tokyo"
+     },
+     "wikidata": "Q1490",
+     "at": [
+      139.749,
+      35.687
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries"
    ],
@@ -181203,6 +181819,27 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-bosnien-och-hercegovina"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Sarajevo",
+      "en": "Sarajevo",
+      "de": "Sarajevo",
+      "es": "Sarajevo",
+      "fr": "Sarajevo"
+     },
+     "wikidata": "Q11194",
+     "at": [
+      18.383,
+      43.85
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -185396,6 +186033,27 @@
      "source": "commons-flagga-serbien"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Belgrad",
+      "en": "Belgrade",
+      "de": "Belgrad",
+      "es": "Belgrado",
+      "fr": "Belgrade"
+     },
+     "wikidata": "Q3711",
+     "at": [
+      20.466,
+      44.821
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -189378,6 +190036,27 @@
      "source": "commons-flagga-spanien"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Madrid",
+      "en": "Madrid",
+      "de": "Madrid",
+      "es": "Madrid",
+      "fr": "Madrid"
+     },
+     "wikidata": "Q2807",
+     "at": [
+      -3.685,
+      40.402
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -191766,6 +192445,27 @@
      "credit": "Wikimedia Commons (kopia av filen, upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-egypten"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Kairo",
+      "en": "Cairo",
+      "de": "Kairo",
+      "es": "El Cairo",
+      "fr": "Le Caire"
+     },
+     "wikidata": "Q85",
+     "at": [
+      31.248,
+      30.052
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -197651,6 +198351,27 @@
      "source": "commons-flagga-mexiko"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Mexico City",
+      "en": "Mexico City",
+      "de": "Mexiko-Stadt",
+      "es": "Ciudad de México",
+      "fr": "Mexico"
+     },
+     "wikidata": "Q1489",
+     "at": [
+      -99.133,
+      19.444
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries"
    ],
@@ -199722,6 +200443,27 @@
      "source": "commons-flagga-portugal"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Lissabon",
+      "en": "Lisbon",
+      "de": "Lissabon",
+      "es": "Lisboa",
+      "fr": "Lisbonne"
+     },
+     "wikidata": "Q597",
+     "at": [
+      -9.147,
+      38.725
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -201271,6 +202013,27 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-slovenien"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Ljubljana",
+      "en": "Ljubljana",
+      "de": "Ljubljana",
+      "es": "Liubliana",
+      "fr": "Ljubljana"
+     },
+     "wikidata": "Q437",
+     "at": [
+      14.515,
+      46.055
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -231613,6 +232376,27 @@
      "source": "commons-flagga-usa"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Washington",
+      "en": "Washington",
+      "de": "Washington",
+      "es": "Washington D. C.",
+      "fr": "Washington"
+     },
+     "wikidata": "Q61",
+     "at": [
+      -77.011,
+      38.901
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries"
    ],
@@ -235421,6 +236205,27 @@
      "source": "commons-flagga-kroatien"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Zagreb",
+      "en": "Zagreb",
+      "de": "Zagreb",
+      "es": "Zagreb",
+      "fr": "Zagreb"
+     },
+     "wikidata": "Q1435",
+     "at": [
+      16.0,
+      45.8
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -236838,6 +237643,27 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-montenegro"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Podgorica",
+      "en": "Podgorica",
+      "de": "Podgorica",
+      "es": "Podgorica",
+      "fr": "Podgorica"
+     },
+     "wikidata": "Q23564",
+     "at": [
+      19.266,
+      42.466
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -238368,6 +239194,27 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-nordmakedonien"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Skopje",
+      "en": "Skopje",
+      "de": "Skopje",
+      "es": "Skopie",
+      "fr": "Skopje"
+     },
+     "wikidata": "Q384",
+     "at": [
+      21.433,
+      42.0
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -240255,6 +241102,27 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-albanien"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Tirana",
+      "en": "Tirana",
+      "de": "Tirana",
+      "es": "Tirana",
+      "fr": "Tirana"
+     },
+     "wikidata": "Q19689",
+     "at": [
+      19.819,
+      41.328
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -242700,6 +243568,27 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-bulgarien"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Sofia",
+      "en": "Sofia",
+      "de": "Sofia",
+      "es": "Sofía",
+      "fr": "Sofia"
+     },
+     "wikidata": "Q472",
+     "at": [
+      23.315,
+      42.685
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -266795,6 +267684,27 @@
      "source": "commons-flagga-kina"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Peking",
+      "en": "Beijing",
+      "de": "Peking",
+      "es": "Pekín",
+      "fr": "Pékin"
+     },
+     "wikidata": "Q956",
+     "at": [
+      116.394,
+      39.902
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -280553,6 +281463,27 @@
      "source": "commons-flagga-indien"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "New Delhi",
+      "en": "New Delhi",
+      "de": "Neu-Delhi",
+      "es": "Nueva Delhi",
+      "fr": "New Delhi"
+     },
+     "wikidata": "Q987",
+     "at": [
+      77.2,
+      28.6
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -284238,6 +285169,27 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-rumanien"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Bukarest",
+      "en": "Bucharest",
+      "de": "Bukarest",
+      "es": "Bucarest",
+      "fr": "Bucarest"
+     },
+     "wikidata": "Q19660",
+     "at": [
+      26.098,
+      44.435
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -291640,6 +292592,27 @@
      "source": "commons-flagga-ukraina"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Kiev",
+      "en": "Kyiv",
+      "de": "Kiew",
+      "es": "Kiev",
+      "fr": "Kyiv"
+     },
+     "wikidata": "Q1899",
+     "at": [
+      30.515,
+      50.435
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -295806,6 +296779,27 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-belarus"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Minsk",
+      "en": "Minsk",
+      "de": "Minsk",
+      "es": "Minsk",
+      "fr": "Minsk"
+     },
+     "wikidata": "Q2280",
+     "at": [
+      27.565,
+      53.902
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -300076,6 +301070,86 @@
      "source": "commons-flagga-sydafrika"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Pretoria",
+      "en": "Pretoria",
+      "de": "Pretoria",
+      "es": "Pretoria",
+      "fr": "Pretoria"
+     },
+     "wikidata": "Q3926",
+     "at": [
+      28.227,
+      -25.705
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "source-checked",
+     "note": {
+      "sv": "Pretoria är en av tre huvudstäder, för förvaltningen.",
+      "en": "Pretoria is one of three capitals, for the administration.",
+      "de": "Pretoria ist eine von drei Hauptstädten, für die Verwaltung.",
+      "es": "Pretoria es una de las tres capitales, la administrativa.",
+      "fr": "Pretoria est l’une des trois capitales, pour l’administration."
+     }
+    },
+    {
+     "name": {
+      "sv": "Kapstaden",
+      "en": "Cape Town",
+      "de": "Kapstadt",
+      "es": "Ciudad del Cabo",
+      "fr": "Le Cap"
+     },
+     "wikidata": "Q5465",
+     "at": [
+      18.433,
+      -33.918
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "source-checked",
+     "note": {
+      "sv": "Kapstaden är en av tre huvudstäder, för lagstiftningen.",
+      "en": "Cape Town is one of three capitals, for the legislature.",
+      "de": "Kapstadt ist eine von drei Hauptstädten, für die Gesetzgebung.",
+      "es": "Ciudad del Cabo es una de las tres capitales, la legislativa.",
+      "fr": "Le Cap est l’une des trois capitales, pour le pouvoir législatif."
+     }
+    },
+    {
+     "name": {
+      "sv": "Bloemfontein",
+      "en": "Bloemfontein",
+      "de": "Bloemfontein",
+      "es": "Bloemfontein",
+      "fr": "Bloemfontein"
+     },
+     "wikidata": "Q37701",
+     "at": [
+      26.23,
+      -29.12
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "source-checked",
+     "note": {
+      "sv": "Bloemfontein är en av tre huvudstäder, för rättsväsendet.",
+      "en": "Bloemfontein is one of three capitals, for the judiciary.",
+      "de": "Bloemfontein ist eine von drei Hauptstädten, für die Justiz.",
+      "es": "Bloemfontein es una de las tres capitales, la judicial.",
+      "fr": "Bloemfontein est l’une des trois capitales, pour le pouvoir judiciaire."
+     }
+    }
+   ],
    "sources": [
     "natural-earth-countries"
    ],
@@ -303652,6 +304726,27 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-nigeria"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Abuja",
+      "en": "Abuja",
+      "de": "Abuja",
+      "es": "Abuya",
+      "fr": "Abuja"
+     },
+     "wikidata": "Q3787",
+     "at": [
+      7.49,
+      9.055
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -309071,6 +310166,27 @@
      "source": "commons-flagga-mali"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Bamako",
+      "en": "Bamako",
+      "de": "Bamako",
+      "es": "Bamako",
+      "fr": "Bamako"
+     },
+     "wikidata": "Q3703",
+     "at": [
+      -8.002,
+      12.652
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries"
    ],
@@ -311642,6 +312758,27 @@
      "source": "commons-flagga-kenya"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Nairobi",
+      "en": "Nairobi",
+      "de": "Nairobi",
+      "es": "Nairobi",
+      "fr": "Nairobi"
+     },
+     "wikidata": "Q3870",
+     "at": [
+      36.815,
+      -1.281
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries"
    ],
@@ -312737,6 +313874,27 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-kosovo"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Pristina",
+      "en": "Pristina",
+      "de": "Pristina",
+      "es": "Pristina",
+      "fr": "Pristina"
+     },
+     "wikidata": "Q25270",
+     "at": [
+      21.166,
+      42.667
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -314823,6 +315981,27 @@
      "source": "commons-flagga-moldavien"
     }
    ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Chișinău",
+      "en": "Chișinău",
+      "de": "Chișinău",
+      "es": "Chisináu",
+      "fr": "Chișinău"
+     },
+     "wikidata": "Q21197",
+     "at": [
+      28.858,
+      47.005
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -315100,6 +316279,27 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain",
      "source": "commons-flagga-malta"
+    }
+   ],
+   "capitals": [
+    {
+     "name": {
+      "sv": "Valletta",
+      "en": "Valletta",
+      "de": "Valletta",
+      "es": "La Valeta",
+      "fr": "La Valette"
+     },
+     "wikidata": "Q23800",
+     "at": [
+      14.515,
+      35.9
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
     }
    ],
    "sources": [
@@ -315525,6 +316725,27 @@
     ],
     "review": "source-checked"
    },
+   "capitals": [
+    {
+     "name": {
+      "sv": "Nicosia",
+      "en": "Nicosia",
+      "de": "Nikosia",
+      "es": "Nicosia",
+      "fr": "Nicosie"
+     },
+     "wikidata": "Q3856",
+     "at": [
+      33.367,
+      35.167
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",
@@ -316049,6 +317270,27 @@
     ],
     "review": "source-checked"
    },
+   "capitals": [
+    {
+     "name": {
+      "sv": "Taipei",
+      "en": "Taipei",
+      "de": "Taipeh",
+      "es": "Taipéi",
+      "fr": "Taipei"
+     },
+     "wikidata": "Q1867",
+     "at": [
+      121.568,
+      25.036
+     ],
+     "sources": [
+      "wikidata-huvudstad-lander",
+      "natural-earth-huvudstader"
+     ],
+     "review": "two-sources"
+    }
+   ],
    "sources": [
     "natural-earth-countries",
     "cliopatria",

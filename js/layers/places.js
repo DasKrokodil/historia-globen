@@ -10,7 +10,7 @@
 // (`view.unit`), och där tonas omgivningen utanför platsen ned.
 import { Z } from './registry.js';
 import { traceRing, hasSeam } from './area-style.js';
-import { t } from '../model.js';
+import { t, isVisibleReview } from '../model.js';
 
 /** Grannlandskapens linje i platsens karta (drawSiblings, #2698): mått i skärmpixlar, färger som i drawHints men svagare. */
 export const SIBLING = { core: 1.5, dash: 7, gap: 5, line: 'rgba(246,230,190,0.7)', casing: 'rgba(12,24,44,0.8)' };
@@ -81,6 +81,8 @@ export class PlacesLayer {
     // Platsen som ett turssteg öppnar (#1163) ritas som i Fokus, utan att något Fokus pågår (controllers/places.js sätter step)
     const place = this.enabled && this.place?.boundary?.geometry ? this.place : this.step;
     if (place?.boundary?.geometry) this.drawPlace(ctx, W, H, view, place);
+    // Dagens huvudstad (#3182): bara för platsen man följer i Fokus, inte i en turs steg (där har steget en egen markör)
+    if (this.enabled && this.place?.capitals?.length) this.drawCapitals(ctx, W, H, view, this.place);
     if (this.stepLine) this.drawLine(ctx, W, H, view);
     if (this.stepMark) this.drawMark(ctx, W, H, view);
   }
@@ -181,6 +183,39 @@ export class PlacesLayer {
    * Markören i ett turssteg (#1785, fältet mark): en ring med en punkt i mitten och platsens namn bredvid, i skärmpixlar som konturen
    * (mörk kant under, ljus kärna). Streckad ring när platsen är ungefärlig (approx), som på regionvyns markörer.
    */
+  /**
+   * Dagens huvudstad i platsen man följer (#3182, capitals i data/platser.json): samma lilla fyrkant i pergament med mörk kant som rikenas
+   * huvudstäder (#474, js/layers/areas.js), så att de två läses som samma sak, och stadens namn till höger. Bara poster som får visas.
+   * Måtten är skärmpixlar (unit), och fyrkanten och namnet breddas med 1 / cos(breddgrad) som turens markör (drawMark), så att de ser
+   * normala ut på klotet.
+   */
+  drawCapitals(ctx, W, H, view, place) {
+    const unit = this.unit(W, view);
+    for (const c of place.capitals) {
+      if (!isVisibleReview(c.review) || !Array.isArray(c.at)) continue;
+      const [lon, lat] = c.at, x = (lon + 180) / 360 * W, y = (90 - lat) / 180 * H, r = 4.2 * unit;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(1 / Math.max(0.35, Math.cos(lat * Math.PI / 180)), 1);
+      ctx.translate(-x, -y);
+      ctx.fillStyle = '#f6e7c4';
+      ctx.strokeStyle = 'rgba(16,22,30,0.9)';
+      ctx.lineWidth = 1.8 * unit;
+      ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+      ctx.strokeRect(x - r, y - r, 2 * r, 2 * r);
+      ctx.font = `italic ${15 * unit}px "IM Fell English", Georgia, serif`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 3.4 * unit;
+      ctx.strokeStyle = 'rgba(12,24,44,0.85)';
+      ctx.strokeText(t(c.name), x + r + 5 * unit, y);
+      ctx.fillStyle = 'rgba(250,240,214,1)';
+      ctx.fillText(t(c.name), x + r + 5 * unit, y);
+      ctx.restore();
+    }
+  }
+
   drawMark(ctx, W, H, view = null) {
     const m = this.stepMark, unit = this.unit(W, view);
     const x = (m.lon + 180) / 360 * W, y = (90 - m.lat) / 180 * H, r = 11 * unit;
