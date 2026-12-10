@@ -8454,6 +8454,21 @@
       }
     },
     {
+      "eventId": "person-franciskus",
+      "eventTitle": "Påve Franciskus",
+      "file": "images/events/person-franciskus.webp",
+      "kind": "historisk",
+      "credit": "Jeon Han, Korea.net / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-person-franciskus",
+        "title": "Pope Francis Korea Haemi Castle 19 – Korea.net / Korean Culture and Information Service (Jeon Han) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Pope_Francis_Korea_Haemi_Castle_19.jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "person-franklin-d-roosevelt",
       "eventTitle": "Franklin D. Roosevelt",
       "file": "images/events/person-franklin-d-roosevelt.webp",
@@ -8634,6 +8649,21 @@
       }
     },
     {
+      "eventId": "person-indira-gandhi",
+      "eventTitle": "Indira Gandhi",
+      "file": "images/events/person-indira-gandhi.webp",
+      "kind": "historisk",
+      "credit": "Anefo / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-person-indira-gandhi",
+        "title": "Face detail, Premier Indira Gandhi (Congrespartij), Bestanddeelnr 929-0811 (cropped) – Anefo (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Face_detail,_Premier_Indira_Gandhi_(Congrespartij),_Bestanddeelnr_929-0811_(cropped).jpg",
+        "license": "CC0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "person-isaac-newton",
       "eventTitle": "Isaac Newton",
       "file": "images/events/person-isaac-newton.webp",
@@ -8794,6 +8824,21 @@
         "id": "commons-bild-person-julius-caesar",
         "title": "Retrato de Julio César (26724093101) (cropped) – Ángel M. Felicísimo from Mérida, España (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Retrato_de_Julio_C%C3%A9sar_(26724093101)_(cropped).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-jurij-gagarin",
+      "eventTitle": "Jurij Gagarin",
+      "file": "images/events/person-jurij-gagarin.webp",
+      "kind": "historisk",
+      "credit": "Arto Jousi, Suomen valokuvataiteen museo (restaurerad av Adam Cuerden) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-jurij-gagarin",
+        "title": "Yuri Gagarin (1961) - Restoration (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Yuri_Gagarin_(1961)_-_Restoration.jpg",
         "license": "Public domain",
         "checked": "2026-12-10"
       }
@@ -8975,6 +9020,21 @@
         "title": "Marco Polo Mosaic from Palazzo Tursi – Salviati (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Marco_Polo_Mosaic_from_Palazzo_Tursi.jpg",
         "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-margaret-thatcher",
+      "eventTitle": "Margaret Thatcher",
+      "file": "images/events/person-margaret-thatcher.webp",
+      "kind": "historisk",
+      "credit": "Rob Bogaerts (Anefo) / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-person-margaret-thatcher",
+        "title": "Premier Thatcher, Bestanddeelnr 932-7045 – Rob Bogaerts for Anefo (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Premier_Thatcher,_Bestanddeelnr_932-7045.jpg",
+        "license": "CC0",
         "checked": "2026-12-10"
       }
     },
