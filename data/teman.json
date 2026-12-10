@@ -327,6 +327,47 @@
       ],
       "sources": [],
       "review": "source-checked"
+    },
+    {
+      "id": "utbildning",
+      "name": {
+        "sv": "Utbildning",
+        "en": "Education",
+        "de": "Bildung",
+        "es": "Educación",
+        "fr": "Éducation"
+      },
+      "intro": {
+        "sv": "Ett handplockat urval, inte en heltäckande lista, av bibliotek, akademier och lärosäten bland globens händelser: från biblioteken i Alexandria och Pergamon och Nalanda till Padua, Timbuktu, Quito, Kapstaden och Christchurch. Följ dem i tidsordning och se var man samlade böcker och undervisade samtidigt på olika håll i världen. Många årtal är osäkra, och för flera skiljer sig källorna åt.",
+        "en": "A hand-picked selection, not a complete list, of libraries, academies and places of learning among the events on the globe: from the libraries of Alexandria and Pergamum and Nalanda to Padua, Timbuktu, Quito, Cape Town and Christchurch. Follow them in time order and see where books were collected and teaching took place at the same time in different parts of the world. Many dates are uncertain, and for several the sources differ.",
+        "de": "Eine handverlesene Auswahl (keine vollständige Liste) von Bibliotheken, Akademien und Lehrstätten unter den Ereignissen des Globus: von den Bibliotheken in Alexandria und Pergamon und Nalanda bis Padua, Timbuktu, Quito, Kapstadt und Christchurch. Verfolgen Sie sie zeitlich und sehen Sie, wo gleichzeitig in verschiedenen Teilen der Welt Bücher gesammelt und unterrichtet wurde. Viele Jahreszahlen sind unsicher, und bei mehreren weichen die Quellen voneinander ab.",
+        "es": "Una selección escogida a mano, no una lista exhaustiva, de bibliotecas, academias y centros de enseñanza entre los acontecimientos del globo: desde las bibliotecas de Alejandría y Pérgamo y Nalanda hasta Padua, Tombuctú, Quito, Ciudad del Cabo y Christchurch. Sígalos en orden cronológico y vea dónde se reunían libros y se enseñaba al mismo tiempo en distintas partes del mundo. Muchas fechas son inciertas y, en varios casos, las fuentes difieren.",
+        "fr": "Une sélection choisie à la main, et non une liste exhaustive, de bibliothèques, d’académies et de lieux d’enseignement parmi les événements du globe : des bibliothèques d’Alexandrie et de Pergame et de Nalanda à Padoue, Tombouctou, Quito, Le Cap et Christchurch. Suivez-les dans l’ordre chronologique et voyez où l’on rassemblait des livres et enseignait au même moment dans différentes parties du monde. Beaucoup de dates sont incertaines, et pour plusieurs les sources divergent."
+      },
+      "events": [
+        "biblioteket-i-alexandria",
+        "biblioteket-i-pergamon",
+        "akademin-i-gundishapur",
+        "nalanda",
+        "az-zaytuna-larosate",
+        "visdomens-hus-bagdad",
+        "vikramashila-grundas",
+        "al-qarawiyyin-grundas",
+        "universitetet-i-padua-grundas",
+        "al-mustansiriya-grundas",
+        "gladzors-universitet",
+        "sankore-moskens-larosate",
+        "karlsuniversitetet-grundas",
+        "san-marcos-universitet-1551",
+        "tianyi-ge-byggs",
+        "universitetet-i-quito-1620",
+        "institut-degypte-grundas",
+        "south-african-college-1829",
+        "calcuttauniversitetet-grundas",
+        "canterbury-college-1873"
+      ],
+      "sources": [],
+      "review": "source-checked"
     }
   ]
 }
