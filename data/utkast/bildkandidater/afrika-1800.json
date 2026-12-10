@@ -4,9 +4,9 @@
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
     "handelser": 39,
-    "kandidater": 48,
-    "troliga": 45,
-    "flaggade": 3,
+    "kandidater": 60,
+    "troliga": 49,
+    "flaggade": 11,
     "avvisade": 0,
     "smala": 11,
     "ej_hamtade": 0
@@ -54,7 +54,7 @@
       "start": 1805,
       "varldsdel": "Afrika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -100,11 +100,66 @@
       "start": 1820,
       "varldsdel": "Afrika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "The Royal Observatory at the Cape of Good Hope is founded Cape Town"
+      "kandidater": [
+        {
+          "fil": "File:Social England - a record of the progress of the people in religion, laws, learning, arts, industry, commerce, science, literature and manners, from the earliest times to the present day (1901) (14778996284).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Social_England_-_a_record_of_the_progress_of_the_people_in_religion,_laws,_learning,_arts,_industry,_commerce,_science,_literature_and_manners,_from_the_earliest_times_to_the_present_day_(1901)_(14778996284).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1901",
+          "datum_original": "1901",
+          "datum_fil": "2016-05-15 01:01:06",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14778996284/ Source book page: https://archive.org/stream/traillsocialengl06trai/traillsocialengl06trai#page/n304/mode/1up",
+          "beskrivning": "Identifier : traillsocialengl06trai ( find matches ) Title : Social England : a record of the progress of the people in religion, laws, learning, arts, industry, commerce, science, literature and manners, from the earliest times to the present day Year : 1901 ( 1900s ) Authors : Traill, H. D. (Henry Duff), 1842-1900 Mann, James Saumarez, 1851- Subjects : Publisher : New York : Putnam Contributing Library : University of California Libraries Digitizing Sponsor : Internet Archive View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: tar-parallaxes, in which he took the negative, and, as it hasproved, the right side, strongly stinudated improvement; andBessels saying, that the ne j)lv^ ultra of modern refinementswas reached in his later catalogues, has been justified byDr. Chandlers disengagement from his double-altitudeobservations, not only of a minute periodical variation oflatitude, but of its epicyclical character. Sir George Airys (1801-92) energetic administration atGreenwich lasted forty-six years—from 1835 to 1881. It wasmarked by a great widening in the scope of the inquiriespursued. New departments of activity—magnetic, meteoro-logical, and spectroscopic—were created; the study of theconstitution of the heavenly bodies was associated with thatof their movements; and the step was definitively taken oflifting our national astronomy to a higher plane than that ofmere practical utility. During the first third of the century the southern hemi-sphere was, so to speak, annexed. Observatories were erected Text Appearing After Image: 268 242 THE M-J\\V srnUT AXD THE NEW PATHS. Observa-tionsin theSouthernHemi-sphere. Geodesy. by the Ea.st Indici Company at Bombay, Madras, and St. Helena;and by Sir Thomas Brisbane at Paramatta, New South Wales,where, on June 2nd, 1822, Enckes comet, then invisible inEurope, was detected on its lirst calculated return to the sun.Above all, the equipment at the Cape of Good Hope of a royalobservatory correspondin<jf to the Greenwich establishment, wasaccomplished in 1829, the grandiose idea of universal dominion over the skies being thusrealised as a simple con-sequence of Englandsworld-wide mercantile andcolonising energy. FearonFallows (178!)-i,s:U), theson of a poor weaver atCockermouth, was thefirst Cape astronomer.He died July 25th, 1881,the victun of acctunulatedniisfortvmes and mishaps,and was succeeded byThomas Henderson (1798-1844J, subsequently Astro-nomer Royal for Scotland.During his one yearsexile he worked with in-credible diligence ; andhis discussion at home ofthe co Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 1952,
+          "hojd": 1244,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Social_England_-_a_record_of_the_progress_of_the_people_in_religion%2C_laws%2C_learning%2C_arts%2C_industry%2C_commerce%2C_science%2C_literature_and_manners%2C_from_the_earliest_times_to_the_present_day_%281901%29_%2814778996284%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "James Saumarez Mann",
+            "Social England, a record of the progress of the people",
+            "Social England, a record of the progress of the people, Volume VI"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        },
+        {
+          "fil": "File:Appleton's annual cyclopedia and register of important events- embracing political, military, an ecclesiastical affairs; public documents; biography, statistics, commerce, finance, literature, (14753295426).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Appleton%27s_annual_cyclopedia_and_register_of_important_events-_embracing_political,_military,_an_ecclesiastical_affairs;_public_documents;_biography,_statistics,_commerce,_finance,_literature,_(14753295426).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1875",
+          "datum_original": "1875",
+          "datum_fil": "2015-08-05 06:13:52",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14753295426/ Source book page: https://archive.org/stream/appletonsannualc13newy/appletonsannualc13newy#page/n66/mode/1up",
+          "beskrivning": "Identifier : appletonsannualc13newy ( find matches ) Title : Appleton's annual cyclopedia and register of important events: embracing political, military, an ecclesiastical affairs; public documents; biography, statistics, commerce, finance, literature, science, agriculture, and mechanical industry Year : 1875 ( 1870s ) Authors : Subjects : Encyclopedias and dictionaries Publisher : New York: Appleton Contributing Library : Harold B. Lee Library Digitizing Sponsor : Brigham Young University View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: na tl M MIt II It It II II M. Charlois 42616263643 656667 Oct. 13.1887Feb. 4,1883March 8April 3April 15April 17May 3May 16 9,78 Paulina... Herr Palisa 9,7^ it itu it Oct. 25 980 Oct. 31 Comets.—Six comets were discovered in 1888up to November 1. Comet I was discoveredearly in the morning of February 19, by Mr.Sawerthal as he was returning from the ASTRONOMICAL PROGEESS AND DISCOVERY. 51 photographic observatory of the Royal Ob-servatory at the Cape of Good Hope. He no-ticed with the naked eye a suspicious object,which, on investigation with the opera-glass,proved to be a cornet. The observations ofvarious observers show that the comet waswell denned, the tail being distinctly visible to It has been suggested that there were threetails. In May the appearance of the cometwas said to be similar to that of Enckes comet(Dec. 2, 1871), as drawn by Prof. Hall. Asudden increase in brightness is reported tohave occurred about May 23. The spectrumobtained was faint, but fairly broad, continu- Text Appearing After Image: LICK OBSERVATORY—PIER OF THE GREAT TELESCOPE.Mr. Licks tomb is in the base of the pier. the naked eye, and estimated in April to benearly 5° in length. The nucleus was seenelongated by many ; others report a completeseparation into two portions. The duplicityof the nucleus was confirmed by observationsmade by Barnard, at Lick Observatory. Theseparation of the two portions was estimatedby C. B. Hill to be about equal to 3 of arc.Observers report the tail very bright along thecentral axis, and much fainter on either side. ous, and crossed by three faint bands, cor-responding to the well-known carbon-bandscharacteristic of cometary spectra in general. Comet II is the twenty-fifth reappearanceof the Encke comet, the period of which is 3-3years. It was detected on the evening of July8, by John Tebbutt, at Windsor, New SouthWales. Its position had been predicted byDrs. Backlund and Seraphimoff, and it wasfound almost exactly in the place assigned. 52 ASTRONOMICAL PROGRESS AND DISCOVERY. Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2454,
+          "hojd": 2708,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Appleton%27s_annual_cyclopedia_and_register_of_important_events-_embracing_political%2C_military%2C_an_ecclesiastical_affairs%3B_public_documents%3B_biography%2C_statistics%2C_commerce%2C_finance%2C_literature%2C_%2814753295426%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Appleton's annual cyclopedia (1875)",
+            "Lick Observatory"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        }
+      ],
+      "soktext": "The Royal Observatory at the Cape of Good Hope is founded Cape Town",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: The Royal Observatory at the Cape of Good Hope is founded"
+      ]
     },
     {
       "id": "brottning-vid-sheikens-port-i-kukawa-1823",
@@ -113,7 +168,7 @@
       "start": 1823,
       "varldsdel": "Afrika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -126,7 +181,7 @@
       "start": 1824,
       "varldsdel": "Afrika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -270,7 +325,7 @@
       "start": 1827,
       "varldsdel": "Afrika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -384,11 +439,136 @@
       "start": 1843,
       "varldsdel": "Afrika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "South Africa’s first known cricket club St George’s Park"
+      "kandidater": [
+        {
+          "fil": "File:Natal province - descriptive guide and official hand-book (1911) (14760335665).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Natal_province_-_descriptive_guide_and_official_hand-book_(1911)_(14760335665).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Tatlow, A.H; South African Railways. Publicity Dept",
+          "datum": "1911",
+          "datum_original": "1911",
+          "datum_fil": "2015-10-17 05:43:02",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14760335665/ Source book page: https://archive.org/stream/natalprovincedes00tatl/natalprovincedes00tatl#page/n240/mode/1up",
+          "beskrivning": "Identifier : natalprovincedes00tatl ( find matches ) Title : Natal province : descriptive guide and official hand-book Year : 1911 ( 1910s ) Authors : Tatlow, A.H South African Railways. Publicity Dept Subjects : Railroads Publisher : Durban, Natal : South African Railways Printing Works Contributing Library : Robarts - University of Toronto Digitizing Sponsor : University of Toronto View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: ' Text Appearing After Image: /.—Posf O/Jiee 2.—University College 3.—Stock Exehai P^^) Johannesburg (^^3 218 denominations are to be found. There are several excellent newspapersissued daily in Johannesburg : The Star, Transvaal Leader3, and Rand DailyMail. The Transvaal Critic, the Sunday Times and Sunday News are weeklypublications. The clubs include the following : SPORTING CLUBS Belgravia Lawn Tennis Club Rand Polo Club Berea Lawn Tennis Club Rand Poultry Club S.A.R. Amateur Athletic Association Rand TattersalTs Club Heronmere Golf Club South African Cricket Association Johannesburg Bowling Club South African Lawn Tennis Union Johannesburg District Football Association Transvaal Amateur Swimming Association Johannesburg Golf Club Transvaal Amateur Athletic Association Johannesburg Harriers and Athletic Club Transvaal Automobile Club Johannesburg Pony and Galloway Handicap Turffontein Golf Club Johannesburg Turf Club Wanderers Club (Sporting and Social) Kensington Golf Club SOCIAL CLUBS Athenaeum Club Ge Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2728,
+          "hojd": 3248,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Natal_province_-_descriptive_guide_and_official_hand-book_%281911%29_%2814760335665%29.jpg/960px-Natal_province_-_descriptive_guide_and_official_hand-book_%281911%29_%2814760335665%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "History of Johannesburg",
+            "Natal province - descriptive guide and official hand-book (1911)"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        },
+        {
+          "fil": "File:Natal province - descriptive guide and official hand-book (1911) (14573502838).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Natal_province_-_descriptive_guide_and_official_hand-book_(1911)_(14573502838).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Tatlow, A.H; South African Railways. Publicity Dept",
+          "datum": "1911",
+          "datum_original": "1911",
+          "datum_fil": "2015-10-17 08:26:01",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14573502838/ Source book page: https://archive.org/stream/natalprovincedes00tatl/natalprovincedes00tatl#page/n88/mode/1up",
+          "beskrivning": "Identifier : natalprovincedes00tatl ( find matches ) Title : Natal province : descriptive guide and official hand-book Year : 1911 ( 1910s ) Authors : Tatlow, A.H South African Railways. Publicity Dept Subjects : Railroads Publisher : Durban, Natal : South African Railways Printing Works Contributing Library : Robarts - University of Toronto Digitizing Sponsor : University of Toronto View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: , under whose aegis the athletic clubs of the townconduct frequent contests. Though not so beautiful from a spectacular pointof view as the Albert Park oval, Lords ground is now the popular sportsresort, the comfort of all the public being well catered for by a fine pavilionand grand stands, with a ring of seats round the entire oval. Sport in all its branches is carefully nurtured in the town, and there areleagues formed in connection with cricket and football. The highest interestsof these and other games are encouraged by the arranging of visits from thebest teams in England as well as in Colonial contests. Tennis, golf, bowling,hockey, polo, and lacrosse, are all represented by clubs having their separateorganisations. In the preceding pages Durbans amenities as a town have been described,but the boroughs premier claim to the patronage of visitors, particularly fromthe interior districts, is based upon its seaside attractions—and these attractionsare of a decidedly novel nature. Text Appearing After Image: /. The Oval i ntranoe, Albert Pai I 3. Botanical G4.—Albert Park 5.—Bulwer Park6,—Mitehell Park 70 Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2680,
+          "hojd": 3878,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Natal_province_-_descriptive_guide_and_official_hand-book_%281911%29_%2814573502838%29.jpg/960px-Natal_province_-_descriptive_guide_and_official_hand-book_%281911%29_%2814573502838%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Natal province - descriptive guide and official hand-book (1911)"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        },
+        {
+          "fil": "File:Natal province - descriptive guide and official hand-book (1911) (14573561779).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Natal_province_-_descriptive_guide_and_official_hand-book_(1911)_(14573561779).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Tatlow, A.H; South African Railways. Publicity Dept",
+          "datum": "1911",
+          "datum_original": "1911",
+          "datum_fil": "2015-10-17 07:29:03",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14573561779/ Source book page: https://archive.org/stream/natalprovincedes00tatl/natalprovincedes00tatl#page/n149/mode/1up",
+          "beskrivning": "Identifier : natalprovincedes00tatl ( find matches ) Title : Natal province : descriptive guide and official hand-book Year : 1911 ( 1910s ) Authors : Tatlow, A.H South African Railways. Publicity Dept Subjects : Railroads Publisher : Durban, Natal : South African Railways Printing Works Contributing Library : Robarts - University of Toronto Digitizing Sponsor : University of Toronto View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: Alexandra Park. Pietermaritzburg /.—Queen Victoria Diamond Jubilee Pcivilion 2,—Mayors Garden Party 3.—Bandstand 130 Text Appearing After Image: 7.—Sports in the Park 2.—The City Tennis Courts 3.—Cricket in the Park 4.— The Junior Sports Ground in the Park 13 fill HoTANICAL GARDI The gan lens lie on the wesl side oi t he oil y andtheir kind, they are tastefully laid ou1 and present a kaliflower beds brighl with endl< varieties of colour. Th< ,and are of an a11 rael ive appearance a1 all of 11 Boating on tut. Umsindusi Kivi r Within the last year or so a < attraction has been pn Corporation improving the Umsindusi Riv< The beauties of thibe exaggerated. In summer, when tin: graceful willows are in fol it is hardly possible to find a more delightful way of spending a day than toa boat and proceed leisurely up the river. The willows overhang the vin places form natural arches, under which ones boat glides shaded from theburning sun. A boating club has been formed, and under its auspices re;are held annually. <^Y ■■■■ mt Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2704,
+          "hojd": 3684,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Natal_province_-_descriptive_guide_and_official_hand-book_%281911%29_%2814573561779%29.jpg/960px-Natal_province_-_descriptive_guide_and_official_hand-book_%281911%29_%2814573561779%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Natal province - descriptive guide and official hand-book (1911)"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        },
+        {
+          "fil": "File:Natal province - descriptive guide and official hand-book (1911) (14757864504).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Natal_province_-_descriptive_guide_and_official_hand-book_(1911)_(14757864504).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Tatlow, A.H; South African Railways. Publicity Dept",
+          "datum": "1911",
+          "datum_original": "1911",
+          "datum_fil": "2015-10-17 07:24:56",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14757864504/ Source book page: https://archive.org/stream/natalprovincedes00tatl/natalprovincedes00tatl#page/n148/mode/1up",
+          "beskrivning": "Identifier : natalprovincedes00tatl ( find matches ) Title : Natal province : descriptive guide and official hand-book Year : 1911 ( 1910s ) Authors : Tatlow, A.H South African Railways. Publicity Dept Subjects : Railroads Publisher : Durban, Natal : South African Railways Printing Works Contributing Library : Robarts - University of Toronto Digitizing Sponsor : University of Toronto View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: ncial Council, and Colonial Office buildings, would do credit to anEnglish city, being large and imposing structures faced with freestone. Amongstmany other capacious and attractive buildings may be mentioned GovernmentHouse, Maritzburg College, Railway offices, Museum, Police Barracks, Asylum,Drill Hall, Central Railway Station, Supreme Court, Victoria Club, PoliceStation, Market Hall, Library and Reading Room, Masonic Hall, Theatre, andseveral Banks. One of the primal attractions of the city is the salubrious climate, whichis said to be especially favourable to incipient bronchial ailments. Of the inner places of resort, the following are the principal : The Alexandra Park A beautiful well-timbered ground, comprising some 180 acres, situated onthe right bank of the Umsindusi River, to which access can be gained fromseveral directions. It possesses a large oval, cycling track, pavilion, and band-stand, football and cricket grounds, welcome avenues and arbours, and a fineconservatory. Text Appearing After Image: Alexandra Park. Pietermaritzburg /.—Queen Victoria Diamond Jubilee Pcivilion 2,—Mayors Garden Party 3.—Bandstand 130 Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2736,
+          "hojd": 3406,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Natal_province_-_descriptive_guide_and_official_hand-book_%281911%29_%2814757864504%29.jpg/960px-Natal_province_-_descriptive_guide_and_official_hand-book_%281911%29_%2814757864504%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Natal province - descriptive guide and official hand-book (1911)"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        },
+        {
+          "fil": "File:Natal province - descriptive guide and official hand-book (1911) (14757832814).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Natal_province_-_descriptive_guide_and_official_hand-book_(1911)_(14757832814).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Tatlow, A.H; South African Railways. Publicity Dept",
+          "datum": "1911",
+          "datum_original": "1911",
+          "datum_fil": "2015-10-17 13:02:47",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14757832814/ Source book page: https://archive.org/stream/natalprovincedes00tatl/natalprovincedes00tatl#page/n123/mode/1up",
+          "beskrivning": "Identifier : natalprovincedes00tatl ( find matches ) Title : Natal province : descriptive guide and official hand-book Year : 1911 ( 1910s ) Authors : Tatlow, A.H South African Railways. Publicity Dept Subjects : Railroads Publisher : Durban, Natal : South African Railways Printing Works Contributing Library : Robarts - University of Toronto Digitizing Sponsor : University of Toronto View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: /.—Bellair 2.—Congregational Church, Bellair 3.—Railway Station, Bellair (despatching Fruit MALVERN for natural beauty surpasses Bellair and most of the other suburbanr AklUKl6 558feet. ^ districts. The locality has many charms, offers a wide Distance ■ - io miles. ; prospect, is over 550 feet above sea level, and from a residential point of view has no hindrances in the way of factories in thedistrict. The train service is convenient and the price of season ticketsreasonable. Many of the residents interest themselves in fruit and flowerculture, bee getting, and poultry farming. There is an hotel opposite thestation, and good boarding houses in the district. The Government haveerected a school here, and, under the auspices of the Free churches, 104 Text Appearing After Image: c .0 w ^> CB ••-1 CB ^j- CB 3Is *o ^ ^ o IB Q &j COCD CB to 15 101 I here IS the I I helbert I loine find Orphanagr<ssen1 ed in this happy community ; and in connection wit h sport t here are t (Mi I lis, cricket . and Pool ball clubs, as well as Sons i iiEngland and Ambulance societiiThe population is approximately 700 Europeans and 1,300 colouredpersons. There is a resident doctor,two general stores, and a branchCourt is held fortnightly. Botanicaland kindred students will also findmuch material for their fascinatingresearches in the district. It isalso a favourite resort for picnicparties. Continuing the upwardtrend of our journey we enjoy onthe one side an exquisite view ofboth sea and landscape, and on theother an expanse of broad hills,kloofs, and valleys, until at length,after passing BOWKERS, we sight NORTH DENE a healthy, quiet, fruit -produe-i ng place, r AltitudeDistance 796 feet.13 miles. prettil Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 4048,
+          "hojd": 2794,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Natal_province_-_descriptive_guide_and_official_hand-book_%281911%29_%2814757832814%29.jpg/960px-Natal_province_-_descriptive_guide_and_official_hand-book_%281911%29_%2814757832814%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Natal province - descriptive guide and official hand-book (1911)"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        }
+      ],
+      "soktext": "South Africa’s first known cricket club St George’s Park",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: South Africa’s first known cricket club"
+      ]
     },
     {
       "id": "liberia-blir-sjalvstandigt",
@@ -413,7 +593,7 @@
       "start": 1851,
       "varldsdel": "Afrika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -514,7 +694,7 @@
       "start": 1874,
       "varldsdel": "Afrika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -861,11 +1041,65 @@
       "start": 1880,
       "varldsdel": "Afrika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "Laveran discovers the malaria parasite Constantine"
+      "kandidater": [
+        {
+          "fil": "File:Laveran malaria drawings.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Laveran_malaria_drawings.png",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Charles Alphonse Laveran",
+          "datum": "1880",
+          "datum_original": "1880",
+          "datum_fil": "2008-10-09 17:06:59",
+          "kredit": "Laveran CLA. Note sur un nouveau parasite trouvé dans le sang de plusieurs malades atteints de fièvre palustres. Bull Acad Med 1880; 9: 1235-1236.",
+          "beskrivning": "Drawings of malaria parasites by the discoverer of plasmodia Charles Alphonse Laveran",
+          "bredd": 2417,
+          "hojd": 3016,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Laveran_malaria_drawings.png/960px-Laveran_malaria_drawings.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1880 in medicine",
+            "Charles Louis Alphonse Laveran",
+            "Malaria"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Charles Louis Alphonse Laveran from A practical study of malaria (1909) (14804943583).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Charles_Louis_Alphonse_Laveran_from_A_practical_study_of_malaria_(1909)_(14804943583).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1909",
+          "datum_original": "1909",
+          "datum_fil": "2015-09-20 04:27:55",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14804943583/ Source book page: https://archive.org/stream/practicalstudyo00dead/practicalstudyo00dead#page/n23/mode/1up",
+          "beskrivning": "Identifier : practicalstudyo00dead ( find matches ) Title : A practical study of malaria Year : 1909 ( 1900s ) Authors : Deaderick, William Heiskell, 1876- Subjects : Malaria Publisher : Philadelphia and London, W. B. Saunders company Contributing Library : The Library of Congress Digitizing Sponsor : The Library of Congress View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: f animals which preyed upon the blood,and that the paroxysms depended upon reproductive acts be-tween which apyrexia occurred. Mitchel, 1849, claimed to have found in the sputa of mala-rial subjects fungous spores in great numbers, which he be-lieved to have been inspired with marsh air and to have causedthe disease. Salisbury, 1866, announced the discovery in the urine andsweat of malarial patients of a species of alga, palmella, com-mon on the marshy regions along the Ohio and MississippiRivers, which he alleged to be the causative element. Until the true parasite of malaria was discovered the mostwidely accepted parasitic theory was that proposed in 1879by Klebs and Tommasi-Crudeli. These investigators foundconstantly present in the mud of the Roman marshes a shortbacillus. They were able to cultivate it upon fish gelatine, andwhen injected into rabbits produced a fever similar to malaria.They named it the bacillus malaria. The malarial parasites were undoubtedly seen and described Text Appearing After Image: Fig. i.—Charles Louis Alphonse Laveran, the discoverer of the parasite of malaria. / INTRODUCTION 21 before Laveran discovered them. In 1847 Meckel, who firstdiscovered malarial pigment, described bodies containing pig-ment which correspond to the malarial parasites. Virchow,in 1849, in a description of the pigment, depicted cells nowknown to be parasites, as did also Frerichs in 1866. The pig-ment was observed also by Dlauhy, Heschl, and Planer. Noneof these investigators, however, recognized the significanceof these bodies, and their parasitic nature was not suspecteduntil 1880 by Laveran, to whom all the more honor is due. Charles Louis Alphonse Laveran was born at Paris, June18, 1845. He entered the military service and was assignedto Algeria, where his brilliant discovery was made on Novem-ber 6, 1880, and announced to the Paris Academy of MedicineNovember 23, 1880. He was using a one-sixth inch dry lenswhen examining the blood. He says,1 My first researchesdate from 1878; at tpracticalstudyo00dead Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 1196,
+          "hojd": 1520,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Charles_Louis_Alphonse_Laveran_from_A_practical_study_of_malaria_%281909%29_%2814804943583%29.jpg/960px-Charles_Louis_Alphonse_Laveran_from_A_practical_study_of_malaria_%281909%29_%2814804943583%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "A practical study of malaria (1909)",
+            "Charles Louis Alphonse Laveran"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        }
+      ],
+      "soktext": "Laveran discovers the malaria parasite Constantine",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: Laveran discovers the malaria parasite"
+      ]
     },
     {
       "id": "muhammad-ahmad-utropar-sig-till-mahdi",
@@ -911,7 +1145,7 @@
       "start": 1882,
       "varldsdel": "Afrika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -1655,11 +1889,100 @@
       "start": 1898,
       "varldsdel": "Afrika",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "The drought and famine in central Kenya Machakos"
+      "kandidater": [
+        {
+          "fil": "File:Continuing Drought in Kenya (5239).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Continuing_Drought_in_Kenya_(5239).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA image created by Jesse Allen, Earth Observatory, using data provided by the joint Global Agricultural Monitoring Project between NASA, USDA's Foreign Agricultural Service (FAS), and the University of Maryland. More data and information about this joint project is available at Satellite Information for Agricultural Monitoring.",
+          "datum": "Taken on 15 January 2005",
+          "datum_original": "Taken on 15 January 2005",
+          "datum_fil": "2026-05-29 21:45:33",
+          "kredit": "This image or video was catalogued by Goddard Space Flight Center of the United States National Aeronautics and Space Administration (NASA) under Photo ID: 5239 .",
+          "beskrivning": "Drought has been looming over Kenya for several years, leaving many regions of the country parched and hungry. Now, as the 2004/2005 harvest draws to a close, the cereal deficit has grown to 300,000 metric tons, which means that up to 2.7 million people will need food aid this season--an unusually high number for Kenya. The second maize crop, scheduled to be harvested in March, is predicted to be 20 percent below average because of a lack of rain. The most recent shortages stem from a lack of rainfall during the short rainy season, which normally runs from November to January. Though some parts of Kenya received adequate rain, crop-growing regions in the Eastern, Central, and Coast Provinces received far-below-average rainfall. In Central Province alone, about 400,000 people are facing famine, according to government estimates. The impact of drought on the crops can be seen in this image, which shows the Normalized Difference Vegetation Index (NDVI) anomaly for Kenya as measured by the Moderate Resolution Imaging Spectroradiometer (MODIS) during the first two weeks of January. NDVI is a measure of vegetation density and health. The anomaly image compares current conditions to average conditions in 2001, 2002, 2003, and 2004 during the first two weeks of January. Between January 1 and January 16, 2005, brown clusters in the Coast and Eastern provinces show patterns of dryness where vegetation is less dense than it has been in the past. More pronounced drought areas surround Central Province. Grey pixels indicate regions where data were not available. An arch of green through the center of the country reveals where rainfall was plentiful and vegetation is thriving. NASA image created by Jesse Allen, Earth Observatory, using data provided by the joint Global Agricultural Monitoring Project between NASA, USDA's Foreign Agricultural Service (FAS), and the University of Maryland. More data and information about this joint project is available at Satellite Information for Agricultural Monitoring.",
+          "bredd": 4226,
+          "hojd": 5026,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Continuing_Drought_in_Kenya_%285239%29.jpg/960px-Continuing_Drought_in_Kenya_%285239%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2005 MODIS images",
+            "Drought in Kenya",
+            "NASA Earth Observatory in 2005",
+            "Photos by the Terra (satellite) MODIS"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:A young woman waits to receive UK-funded food aid in Dolow, Somalia, 28 January 2012 (6925380399).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:A_young_woman_waits_to_receive_UK-funded_food_aid_in_Dolow,_Somalia,_28_January_2012_(6925380399).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "DFID - UK Department for International Development",
+          "datum": "2012-01-28 13:52",
+          "datum_original": "2012-01-28 13:52",
+          "datum_fil": "2013-05-22 16:45:36",
+          "kredit": "A young woman waits to receive UK-funded food aid in Dolow, Somalia, 28 January 2012",
+          "beskrivning": "At a camp for people displaced by drought and famine in southern Somalia, a young woman waits in a queue to receive a voucher for food supplies, funded by the UK Government working in partnership with the World Food Programme. The camp was set up in the height of famine in 2011, to cope with tens of thousands of people who were moving from central and southern Somalia to cross the border with neighbouring Ethiopia. In the camp, families get shelter, food and clean water, with a basic hot meal served once a day. The UK is supporting WFP to deliver food to hundreds of thousands of people affected by the drought and famine in Somalia, and has been at the forefront of international efforts to help Somalia recover from decades of conflict and food insecurity. Britain will also provide life-saving medical help, food and sanitation for hundreds of thousands of Somali refugees over the next three years. In Kenya, UK aid will help 150,000 refugees per year over the next three years. In Ethiopia, Britain will reach 100,000 refugees every year up to 2015. In addition to helping those who have fled the country, the UK has also committed to further emergency humanitarian assistance which will help over 1 million people within Somalia over the next year. This includes vital supplies and services such as food, clean water, healthcare and seeds and fertiliser. The new package of support was announced at the London Conference on Somalia, which took place yesterday, 23 February 2012.",
+          "bredd": 1175,
+          "hojd": 1772,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/A_young_woman_waits_to_receive_UK-funded_food_aid_in_Dolow%2C_Somalia%2C_28_January_2012_%286925380399%29.jpg/960px-A_young_woman_waits_to_receive_UK-funded_food_aid_in_Dolow%2C_Somalia%2C_28_January_2012_%286925380399%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2011 Horn of Africa famine",
+            "Displaced persons camps",
+            "Dolow",
+            "United Nations World Food Program"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:PIIGS Mk 4 map.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:PIIGS_Mk_4_map.png",
+          "kalla": "commons-sok-titel",
+          "licens": "CC BY 3.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/3.0",
+          "upphovsperson": "The original uploader was Snow storm in Eastern Asia at English Wikipedia .",
+          "datum": "4 June 2010 (original upload date)",
+          "datum_original": "4 June 2010 (original upload date)",
+          "datum_fil": "2015-10-07 23:23:07",
+          "kredit": "Transferred from en.wikipedia to Commons by Oxyman using CommonsHelper .",
+          "beskrivning": "I modified a copy of the map 'File:Commonwealth games 1998 medal winners.PNG' by Commons user Roke . It replaces my map 'File:PIGS Mk 3 map.png' which became defective would not update, when I uploaded the updated image. I added Antarctica to it.-- Snow storm in Eastern Asia ( talk ) 15:03, 4 June 2010 (UTC) The map's time frame is from 1st January 2007 to 1st July 31 2010. Sorry about the length, I have globalized it. The price of Nickel boomed in the late 1990s, then the price of nickel imploded from around $51,000 /£36,700 per metric ton in the May of 2007 to about $11,550/£8,300 per metric ton in the January of 2009. Prices were only just starting to recover as of January 2010, but most of Australia's nickel mines had gone bankrupt by then. As the price for high grade nickel sulphate ore recovered in 2010, so did the Australian mining industry. By late 2010 both Iceland , the UK , the USA and Latvia are recovering after their major 2008 and 2009 banking failures and closures (Northern Rock, Icesave, Lehman Broths, etc). Belarus had a 20% overnight devaluation of the national currency on 2 January 2009. Germany and Egypt were going down with a heavy budget deficit on May 6th and February the 24th, 2010, respectively. The Czech Republic had a heavy budget deficit by 22-09-2009. The banking situation still remains unbalanced, and major banking breakdowns are now limited thanks to the guaranty of public funds in the USA. The Euro-zone is still to recover, but generally hasn't been affected by such profound banking failures, with the exception of Greece , Spain , Belgium and the UK . Slovakia gave money to their folding central bank on the 8th of December, 2009, and Norway ’s oil output fell in both 2009 and 2010. 40% of Bosnians were jobless in mid 2010. Concerning the European ' PIIGS ' countries shown on the map : Consecutively to the severe crisis in Greece , some speculation was made against other Euro-zone states, using the pejorative name of PIIGS (combination of the initials of Portugal, Italy, Ireland, Greece and Spain) to increase the fear and the feelings of messiness these countries may give to many investors who only have an incomplete knowledge of their economy. If Ireland is most definitely in a difficult situation, Italy has strictly no reason to be compared to Greece , with a deficit of less than a half of the Greek one. Although severely affected in terms of unemployment, Spain has already been through such situations in the past (most of the 80's and 90's) without any risk of bankruptcy , and it is important to remember the actual deficit comes after years of positive balance. Thanks to this, the debt refund (interest included) represent, today, less in percentage in the annual budget for 2010, than it did in any of the last fifteen years. Besides, the failing UK deserved more than any other to be associated with the failed state of Greece . But, apart from the questionable nicknames (may \"GUK\" sound less funny than \"PIIGS\"?), all this shows how much words and rumours can play important roles in a somewhat serious and full of severe consequences subject : world economy. In any case, UK is indeed not far from Greece in terms of public debt, and surely more exposed than some of the so called \"PIIGS\". In conclusion, ridiculous rumours (\"France out of the Euro\", \"Spain bankruptcy\") and scurrilous nicknames (PIIGS) obviously helped speculation against the Euro-zone, by increasing the panic induced by the quite real and serious Greek crisis. It is however important to remember that Greece represents for the European Union hardly much more than Oklahoma for the USA , while in America, much weightier states than Oklahoma , like California , are in very difficult situation too. In fact, this speculation against the Euro allowed a side effect : the purchase of huge amounts of US Dollars in a key moment of the crisis, giving at least some value to China's colossal reserves (almost exclusively in US Dollars ) and allowing the USA to benefit from more time ahead, to carry on going through this crisis, in hope of an eventual true recovery (independent of public stimulus), which is the only viable option for the world's biggest economy to overcome its abyssal financial depression. Since 2008, the \"PIIGS\" strategy is just one of different attempts : One of the most representative of the precedent rumours was in late 2008 and early 2009, about probable doom-like chain reactions in Eastern European countries, regarding local private banking failures (which, eventually, did not happen to be that bad)... Chile‘s economy shrank 4.5% in 2009 and Algeria’s gas exports fell b 3.9% in 2009 due to reduced demand in the EU . Drought has hit some parts of the Magreb and Iberia badly in 2009 and 2010. About 37.3 million (37,3000,000) Americans, or about 12.5% of the population, were living in poverty during 2007 according to timesofoman.com. Other sources put higher poverty rates up for Uzbekistan and Tadjikistan . The IMF gave a 3, 500,000,000 loan to Belarus on January the 3rd, 2009, according to www.thefreelibrary.com. Despite of all this some Arabian economies were doing well. The Oxford Business Group and the International Monetary Fund (I.M.F.) report on the 11th of June, 2009, that Bahrain should see an economic increase of 2.6 % in the fiscal year of 2009 to 2010. Oman’s tourist industry grew, but a dip in oil exports caused a brief recession by May 2009. Saudi Arabia , Quatar and Kuwait were also seeing limited positive economic growth during 2009 and 2010. Surprisingly, The Emirate of Dubai went temporarily bankrupt on the 24th of March, 2009. Abu Dhabi has also saw a heavy slip in real estate sales since 2008 and subsequently prices have also slipped slightly downwards in 2010. Inevitably the crisis has affected all countries in region some ways, but certain countries were vastly affected more than others. In Africa, between May 12th and 26th, both Mauritania , the Sénégal River Area and neighbouring parts of both Senegal and Mali faced both a drought and famine in 2010. Their economies were damaged by this to. The Johannesburg Stock Exchange fell by 31% in 2008. Mining authorities announced on the 10th of December, 2009, that the Dikulushi Mine , which is situated in the Democratic Republic of the Congo ’s Katanga Province , would close due to poor copper prices. In Central America Dollarization damages some states like El Salvador , Armenia had an increase of consumer prices by 20-30% on March 3rd, 2009. Azerbijan had budget surplus of 4.9% on May 13th, 2010. Thailand was planning to cut it’s budget deficit to 4% in 2011. They had a Bt400 billion deficit in January 28, 2010 and a Bt150 billion the fiscal year 0f 2008 (2009 was in keeping with the trend, but not specified). Deloitte say Canadian consumers are increasing their debt-to-disposable-income ratios to more than 130% on February 04, 2009 and Canada‘s budget deficits totalled C$85 billion ($69 billion) over five years as the result of a recession and a C$40 billion two-year stimulus package packed with infrastructure spending, tax cuts and targeted loans by January 27, 2009. Poland's general government deficit widened to 7.1 percent of gross domestic product 2009, but slightly narrower than the government's estimate. By 29 July, 2009, Brazil’s first-half nominal budget deficit index, including federal and local governments and state companies, widened to 43.7 billion Reais ($23 billion), the biggest gap since the modern records began in 2001. By the 18th January, 2010, Angola began to diversify it’s economy and on the 15th of May, 2010, Angolan entrepreneurial activity remained low. Haiti’s earthquake of 2010 had ruined the economy. In Singapore , the economy shrank by 2.1% in 2009, but may grow by 4.5% to 6.5% in 2010. By March, 2010, Vietnam had spent 1% of it’s GDP ($1billion) on subsidising the economy, but 5.32% growth seen likely by Vietnam for the whole of 2009. By the 13th of February, 2009, the Dutch economy shrank 0.9%. On the 6th of March, 2009, Indonesia’s government forecast a maximum 4 per cent growth as the recession devastated East Timor during March, 2009. Cuba entered a severe recession by December, 2008, and New Zealand was in recession by August, 2008. The Finnish central bank forecast, annual Finnish GDP to contract by 7.2% in 2009, remain unchanged in 2010 and grow 1.6% in 2011. Republic of Congo's real GDP rose by 8.30% in 2009. Mongolian bulk trading sales were increased 45.2% compared with the same period of last Year May 15, 2010. Kenyan tea and coffee exports fell by just under 50% in 2008, but recovered in 2009. Nigeria’s economy is sadly being corrupted and in need restructuring reforms. Mauritania’s economy is in need of restructuring reforms and fiscal discipline. Today, high oil revenues and a small population give Libya one of the highest GDPs per person in Africa and have allowed the Libyan state to provide an extensive level of social security, particularly in the fields of housing and education. Many problems still beset Libya's economy however; unemployment is the highest in the region at 21% according to the latest census figures. Pakistan would also receive a yearly loan from Japan worth $500 million from 2006 to 2011 to help develop I.T. usage. The name of the Central Bank of Nigeria has been used in a series of so-called 'Nigerian 419 Scams'. The fraudster sends an e-mail that appears to come from a Central Bank employee to millions of people saying the Bank has found an excess of money, or a debt owing to, a person or persons who have since died, and they wish to export it. The victim submits his own bank account so that the money may be placed therein, only to find that within a week his account is empty. The bank is in no way associated with such scams. Malian , Kirgizian and Burkina Faso organic cotton bucked the down turn in 2010, while Zimbabwe 's hyper inflation reached 25,000% in 2009. Taiwan was in recession as its economy contracted by a record 8.36%. by February 18, 2009. Most pacific islands were in a recession from 2008 to 2010. Economic Growth was expected to rise slightly in resource-rich Papua New Guinea, lifting the overall growth rate in the Pacific to 3.7 per cent from 2.4%. South Korea’s exports Slid 21.2% and the economy only grew by 0.1% between January and March 2009, when compared with the last quarter of 2008. Vietnam 's economy looked very shaky between 2009 and 2010 as a recession bit. The Ivory Coast ’s chocolate /cocoa bean exports were booming in 2010. The Asian Development Bank reports Vanuatu‘s would expand by 0.5 per cent this year after contracting an estimated 1.4 per cent last year.By measuring currency devaluation , equity market decline, and the rise in sovereign bond spreads, a picture of financial devastation emerges. Since these three indicators show financial weakness, taken together, they capture the impact of the crisis. The Carnegie Endowment for International Peace reports in its International Economics Bulletin that Ukraine and Hungary , as well as Argentina and Jamaica , are the countries most deeply affected by the crisis. Other severely affected countries are Ireland , Russia , Mexico , the Baltic states , United States and United Kingdom . By contrast, China , Japan , India , Iran , Peru and Australia are \"among the least affected\". Commodity, food, fuel and metal prices fluctuated heavily at this time with both the lead and Zinc prices rose sharply in early 2007, then collapsed to nearly their original starting price by the end of the next year. [ 1 ] Lead and Zink prices began to rise in early 2007 due to increased word wide demand. Prices were about $1,200 per tonne of lead in the October and then hurtled up to $2,220 per tonne of lead by September. Despite the Bullish market condition, the price had collapsed by the July of 2009 and was only worth about $1,400 per tonne of lead. The lead and Zinc markets became rather Bearish for several months afterwards. Prices were hovering at between $1,770 and $2,175 per tonne of lead [ 2 ] as the markets became more bullish after China 's car scrapage scheme had caused a general upturn in lead, zinc, cadmium and Aluminium prices. [ 3 ] By the June of 2010 prices stood at only $870 per tonne of lead bad back to about $2,200 in the July of 2010 [ 4 ] A Chinese mining company opened a new Tantalum mine in the DRC in early 2010. The blizzards of the winter of 2009-2010 caused heavy damage in Russia , China and Mongolia , which appeared to have posible long term consiquences. [ 5 ] [ 6 ] The Northern Hemisphere Summer heatwave 2010 affected the region's trade stats. New York City saw temperature as high as 35 °C in some areas and it was predicted to reach 38C the next day. A report released by the Wall Street Journal on July 7, saying that June saw retail sails rise over the American Independence Day holiday Father's Day , especially along the East Coast of America. [ 7 ] By July 3, retail sales had risen by 3.9% from the year-ago period and 1% over the previous week, according to the International Council of Shopping Centers , and Goldman Sachs and Johnson Redbook Research also showed a sales gain in the final week of June, citing the hot weather. Consumers hid from the heat in air-conditioned shopping malls and bought more goods than usual summer merchandise like ice cream , air conditioners , fans , swimwear , hats , sun screen , vest tops and pool and beach equipment were all selling like the proverbial hotcakes, whilst unusualy heavy monsoons hit other parts of the nation. The Chinese heat wave made commodities including sugar cane , flowers , tea , fruit , potatoes , rapeseed , medicinal ingredients , tobacco , wheat , rubber and coffee have been severely affected with output reduced by as much as 50%. Authorities began to fear unrest due to soaring food prices and sent more than 10,000 armed police to the affected regions to ensure stability and help with water supplies. One of the European heat waves left and overheating Morocco in early July, for the Iberian Peninsula was attributed to the regional hot air currents that depart from the Sahara desert in Northern Africa at about 1,000 meters in altitude , which facilitated a movement in the hot air towards the Balkans and the Ukraine via the Straits of Gibraltar , Spain and Italy . For the rest of the information and the key, then enlarge the image. -- Snow storm in Eastern Asia ( talk ) 02:38, 15 May 2010 (UTC)",
+          "bredd": 3180,
+          "hojd": 1485,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/PIIGS_Mk_4_map.png/960px-PIIGS_Mk_4_map.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2015 maps of the world",
+            "Disasters",
+            "Economic crises",
+            "Economic maps of the world",
+            "Economy in the 2000s",
+            "Epidemiology of hunger",
+            "Financial speculations",
+            "Macroeconomics",
+            "Next-best-action marketing",
+            "Price maps of the world",
+            "Response-rate ratio"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The drought and famine in central Kenya Machakos",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: The drought and famine in central Kenya"
+      ]
     }
   ]
 }

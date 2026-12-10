@@ -4,11 +4,11 @@
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
     "handelser": 120,
-    "kandidater": 206,
-    "troliga": 190,
-    "flaggade": 16,
+    "kandidater": 229,
+    "troliga": 208,
+    "flaggade": 21,
     "avvisade": 0,
-    "smala": 30,
+    "smala": 38,
     "ej_hamtade": 0
   },
   "handelser": [
@@ -19,7 +19,7 @@
       "start": 1800,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -161,7 +161,7 @@
       "start": 1801,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q596",
       "kandidater": [
@@ -197,7 +197,7 @@
       "start": 1801,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -335,7 +335,7 @@
       "start": 1802,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -348,7 +348,7 @@
       "start": 1805,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -475,7 +475,7 @@
       "start": 1806,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q1589230",
       "kandidater": [
@@ -616,7 +616,7 @@
       "start": 1809,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -654,7 +654,7 @@
       "start": 1809,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [],
@@ -777,7 +777,7 @@
       "start": 1809,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q106897030",
       "kandidater": [
@@ -975,7 +975,7 @@
       "start": 1809,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q2334896",
       "kandidater": [
@@ -1014,7 +1014,7 @@
       "start": 1810,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [],
@@ -1027,7 +1027,7 @@
       "start": 1810,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q1268",
       "kandidater": [
@@ -1097,7 +1097,7 @@
       "start": 1812,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -1335,7 +1335,7 @@
       "start": 1814,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [
@@ -1476,7 +1476,7 @@
       "start": 1814,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [
@@ -1746,7 +1746,7 @@
       "start": 1816,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q670519",
       "kandidater": [
@@ -1782,7 +1782,7 @@
       "start": 1816,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [],
@@ -1795,7 +1795,7 @@
       "start": 1817,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -1929,7 +1929,7 @@
       "start": 1820,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -1955,7 +1955,7 @@
       "start": 1822,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q6917118",
       "kandidater": [
@@ -1991,7 +1991,7 @@
       "start": 1824,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q11989",
       "kandidater": [
@@ -2028,7 +2028,7 @@
       "start": 1829,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [
@@ -2069,7 +2069,7 @@
       "start": 1830,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q223933",
       "kandidater": [
@@ -2145,7 +2145,7 @@
       "start": 1832,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -2175,30 +2175,6 @@
           "smal": false
         },
         {
-          "fil": "File:Ion Creangă National Library, 65 Sciusev St, Chișinău, Republic of Moldova 51709560354.jpg",
-          "filsida": "https://commons.wikimedia.org/wiki/File:Ion_Creang%C4%83_National_Library,_65_Sciusev_St,_Chi%C8%99in%C4%83u,_Republic_of_Moldova_51709560354.jpg",
-          "kalla": "commons-sok",
-          "licens": "CC0",
-          "licensklass": "cc0",
-          "licensstatus": "trolig",
-          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-          "upphovsperson": "Photobank MD",
-          "datum": "2020-03-01",
-          "datum_original": "2020-03-01",
-          "datum_fil": "2025-04-10 21:39:21",
-          "kredit": "https://www.flickr.com/photos/geoapimd/51709560354",
-          "beskrivning": "Ion Creangă National Library, Chișinău, Republic of Moldova",
-          "bredd": 5787,
-          "hojd": 3811,
-          "mime": "image/jpeg",
-          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Ion_Creang%C4%83_National_Library%2C_65_Sciusev_St%2C_Chi%C8%99in%C4%83u%2C_Republic_of_Moldova_51709560354.jpg/960px-Ion_Creang%C4%83_National_Library%2C_65_Sciusev_St%2C_Chi%C8%99in%C4%83u%2C_Republic_of_Moldova_51709560354.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "kategorier": [
-            "Alexei Șciusev Street, Chișinău",
-            "Libraries in Chișinău"
-          ],
-          "smal": false
-        },
-        {
           "fil": "File:Ion Creangă National Library, 65 Sciusev St, Chișinău, Republic of Moldova 51708097567.jpg",
           "filsida": "https://commons.wikimedia.org/wiki/File:Ion_Creang%C4%83_National_Library,_65_Sciusev_St,_Chi%C8%99in%C4%83u,_Republic_of_Moldova_51708097567.jpg",
           "kalla": "commons-sok",
@@ -2216,6 +2192,30 @@
           "hojd": 3726,
           "mime": "image/jpeg",
           "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Ion_Creang%C4%83_National_Library%2C_65_Sciusev_St%2C_Chi%C8%99in%C4%83u%2C_Republic_of_Moldova_51708097567.jpg/960px-Ion_Creang%C4%83_National_Library%2C_65_Sciusev_St%2C_Chi%C8%99in%C4%83u%2C_Republic_of_Moldova_51708097567.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Alexei Șciusev Street, Chișinău",
+            "Libraries in Chișinău"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Ion Creangă National Library, 65 Sciusev St, Chișinău, Republic of Moldova 51709560354.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ion_Creang%C4%83_National_Library,_65_Sciusev_St,_Chi%C8%99in%C4%83u,_Republic_of_Moldova_51709560354.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Photobank MD",
+          "datum": "2020-03-01",
+          "datum_original": "2020-03-01",
+          "datum_fil": "2025-04-10 21:39:21",
+          "kredit": "https://www.flickr.com/photos/geoapimd/51709560354",
+          "beskrivning": "Ion Creangă National Library, Chișinău, Republic of Moldova",
+          "bredd": 5787,
+          "hojd": 3811,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Ion_Creang%C4%83_National_Library%2C_65_Sciusev_St%2C_Chi%C8%99in%C4%83u%2C_Republic_of_Moldova_51709560354.jpg/960px-Ion_Creang%C4%83_National_Library%2C_65_Sciusev_St%2C_Chi%C8%99in%C4%83u%2C_Republic_of_Moldova_51709560354.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "kategorier": [
             "Alexei Șciusev Street, Chișinău",
             "Libraries in Chișinău"
@@ -2246,23 +2246,23 @@
           "smal": false
         },
         {
-          "fil": "File:Photo report - Atelierul Wikipedia în Chișinău - 20150215 - 059.jpg",
-          "filsida": "https://commons.wikimedia.org/wiki/File:Photo_report_-_Atelierul_Wikipedia_%C3%AEn_Chi%C8%99in%C4%83u_-_20150215_-_059.jpg",
+          "fil": "File:Photo report - Atelierul Wikipedia în Chișinău - 20150215 - 094.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Photo_report_-_Atelierul_Wikipedia_%C3%AEn_Chi%C8%99in%C4%83u_-_20150215_-_094.jpg",
           "kalla": "commons-sok",
           "licens": "CC0",
           "licensklass": "cc0",
           "licensstatus": "trolig",
           "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
           "upphovsperson": "Gikü",
-          "datum": "2015-02-15 11:32:23",
-          "datum_original": "2015-02-15 11:32:23",
-          "datum_fil": "2015-02-16 19:24:38",
+          "datum": "2015-02-15 11:43:55",
+          "datum_original": "2015-02-15 11:43:55",
+          "datum_fil": "2015-02-16 19:25:32",
           "kredit": "Own work",
           "beskrivning": "Photo report of the first edit-a-thon in Chișinău , which took place on February 15th, 2015, in the B. P. Hasdeu municipal library , in collaboration with the Agency for Inspection and Restoration of Monuments of Moldova",
           "bredd": 1600,
           "hojd": 1067,
           "mime": "image/jpeg",
-          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Photo_report_-_Atelierul_Wikipedia_%C3%AEn_Chi%C8%99in%C4%83u_-_20150215_-_059.jpg/960px-Photo_report_-_Atelierul_Wikipedia_%C3%AEn_Chi%C8%99in%C4%83u_-_20150215_-_059.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Photo_report_-_Atelierul_Wikipedia_%C3%AEn_Chi%C8%99in%C4%83u_-_20150215_-_094.jpg/960px-Photo_report_-_Atelierul_Wikipedia_%C3%AEn_Chi%C8%99in%C4%83u_-_20150215_-_094.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "kategorier": [
             "Atelierul Wikipedia în Chișinău"
           ],
@@ -2278,7 +2278,7 @@
       "start": 1835,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -2291,7 +2291,7 @@
       "start": 1835,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -2438,7 +2438,7 @@
       "start": 1835,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -2451,7 +2451,7 @@
       "start": 1838,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -2464,7 +2464,7 @@
       "start": 1842,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q588976",
       "kandidater": [
@@ -2501,7 +2501,7 @@
       "start": 1842,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [],
@@ -2514,7 +2514,7 @@
       "start": 1842,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q331630",
       "kandidater": [
@@ -2551,7 +2551,7 @@
       "start": 1843,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -2564,7 +2564,7 @@
       "start": 1843,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -2681,7 +2681,7 @@
       "start": 1845,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -2694,7 +2694,7 @@
       "start": 1845,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q188371",
       "kandidater": [
@@ -2756,7 +2756,7 @@
       "start": 1846,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q332",
       "kandidater": [
@@ -2792,7 +2792,7 @@
       "start": 1848,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q157638",
       "kandidater": [
@@ -2829,7 +2829,7 @@
       "start": 1848,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q473716",
       "kandidater": [
@@ -2915,7 +2915,7 @@
       "start": 1848,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -3053,7 +3053,7 @@
       "start": 1848,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -3187,11 +3187,40 @@
       "start": 1849,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "Sweden’s first steam sawmill Tunadal"
+      "kandidater": [
+        {
+          "fil": "File:Obbolaangsag.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Obbolaangsag.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Ateljé Amedé i Holmsund",
+          "datum": "2012-09-15 08:36:26",
+          "datum_original": "2012-09-15 08:36:26",
+          "datum_fil": "2012-09-15 06:39:11",
+          "kredit": "Obbola Krönika",
+          "beskrivning": "The workers of Obbola steam sawmill in 1904.",
+          "bredd": 502,
+          "hojd": 329,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Obbolaangsag.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Industry buildings in Umeå Municipality",
+            "Obbola",
+            "Sawmills in Västerbotten County"
+          ],
+          "smal": true
+        }
+      ],
+      "soktext": "Sweden’s first steam sawmill Tunadal",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: Sweden’s first steam sawmill"
+      ]
     },
     {
       "id": "grundloven-1849",
@@ -3245,7 +3274,7 @@
       "start": 1849,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q465534",
       "kandidater": [
@@ -3281,7 +3310,7 @@
       "start": 1853,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q10501523",
       "kandidater": [
@@ -3614,7 +3643,7 @@
       "start": 1857,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -3627,11 +3656,66 @@
       "start": 1858,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "Bessemer steel at Edsken Edske blast furnace"
+      "kandidater": [
+        {
+          "fil": "File:Edsken. Das erste Bessemerwerk der Welt (1858).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Edsken._Das_erste_Bessemerwerk_der_Welt_(1858).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Axel Johan Josef Guinchard (1873-1934)",
+          "datum": "1913",
+          "datum_original": "1913",
+          "datum_fil": "2017-12-06 20:03:30",
+          "kredit": "Schweden: historisch-statistisches Handbuch",
+          "beskrivning": "Edsken, Sweden. The first Bessemer steel mill in the world (1858).",
+          "bredd": 1931,
+          "hojd": 1627,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Edsken._Das_erste_Bessemerwerk_der_Welt_%281858%29.jpg/960px-Edsken._Das_erste_Bessemerwerk_der_Welt_%281858%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Bessemer converter",
+            "Buildings in Hofors Municipality",
+            "Industry ruins in Gävleborg County"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Factory and industrial management (1891) (14594788450).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Factory_and_industrial_management_(1891)_(14594788450).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1891",
+          "datum_original": "1891",
+          "datum_fil": "2015-09-09 18:23:54",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14594788450/ Source book page: https://archive.org/stream/factoryindustria35newy/factoryindustria35newy#page/n696/mode/1up",
+          "beskrivning": "Identifier : factoryindustria35newy ( find matches ) Title : Factory and industrial management Year : 1891 ( 1890s ) Authors : Subjects : Engineering Factory management Industrial efficiency Publisher : New York (etc.) McGraw-Hill (etc.) Contributing Library : Engineering - University of Toronto Digitizing Sponsor : University of Toronto View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: BESSEMER FURNACE AT EDSKEN, At the time when the industrial world was startled by the firstannouncements of Mr., afterwards Sir Henry, Bessemers remarkableinvestigations, there was living in England Pontus Kleman, a Swedishmerchant and owner of ironworks at Dormsjo and Garpenberg. Kle-man was an enthusiastic believer in the future of the process, and,aided by drawings furnished by Bessemer and a compatriot engineer,named John Leffler, promptly erected at Dormsjo a furnace for thepurpose of continuing, on a sufficiently large scale, the English inven-tors experiments. The results achieved were far from satisfactory,and of a nature to justify much of the criticism aroused by Bessemersproposals. They failed, however, to convince Consul G. F. Goransson,then member of a firm of wholesale merchants which owned theHogbo iron works and Edsken blast furnace. He purchased in 1857Bessemers patent for Sweden, and for many months continued ex- Text Appearing After Image: PARTS OF THE SANDVIKEN IRON WORKS.Above, the forges and tire rolling mill; below, Bessemer converters. 690 INDUSTRIAL SWEDEN. 691 periments at Edsken with variable and inconclusive results. At length,on July 18, 1858, after certain modifications in the furnace, a blow-ing was made which verified the highest hopes founded on Bessemersmethod—the steel flowed easily, was of close grain, could readily betapped and, in test forging, showed excellent qualities. Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2176,
+          "hojd": 3296,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Factory_and_industrial_management_%281891%29_%2814594788450%29.jpg/960px-Factory_and_industrial_management_%281891%29_%2814594788450%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Engineering Magazine, 1908",
+            "Ironworks in Gävleborg County",
+            "Sandviken"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        }
+      ],
+      "soktext": "Bessemer steel at Edsken Edske blast furnace",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: Bessemer steel at Edsken"
+      ]
     },
     {
       "id": "uppenbarelserna-i-lourdes-1858",
@@ -3640,7 +3724,7 @@
       "start": 1858,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q1184935",
       "kandidater": [
@@ -3676,7 +3760,7 @@
       "start": 1860,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -3716,7 +3800,7 @@
       "start": 1860,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -3767,29 +3851,6 @@
           "smal": false
         },
         {
-          "fil": "File:Statues of Al. Myller and Octav Mayer found next to the rectorate building of Alexandru Ioan Cuza University.jpg",
-          "filsida": "https://commons.wikimedia.org/wiki/File:Statues_of_Al._Myller_and_Octav_Mayer_found_next_to_the_rectorate_building_of_Alexandru_Ioan_Cuza_University.jpg",
-          "kalla": "commons-sok",
-          "licens": "CC BY-SA 4.0",
-          "licensklass": "cc-by-sa",
-          "licensstatus": "trolig",
-          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
-          "upphovsperson": "Mertmetin96",
-          "datum": "2018-07-24 20:13:22",
-          "datum_original": "2018-07-24 20:13:22",
-          "datum_fil": "2018-07-26 14:45:45",
-          "kredit": "Own work",
-          "beskrivning": "Alexandru Ioan Cuza Üniversitesi Rektörlüğünün yanında bulunan Al. Myller ve Octav Mayer' in heykeli",
-          "bredd": 5312,
-          "hojd": 2988,
-          "mime": "image/jpeg",
-          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Statues_of_Al._Myller_and_Octav_Mayer_found_next_to_the_rectorate_building_of_Alexandru_Ioan_Cuza_University.jpg/960px-Statues_of_Al._Myller_and_Octav_Mayer_found_next_to_the_rectorate_building_of_Alexandru_Ioan_Cuza_University.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "kategorier": [
-            "Alexandru Ioan Cuza University of Iași"
-          ],
-          "smal": false
-        },
-        {
           "fil": "File:Statues of Veniamin Costache and Simion Barnutiu found next to the rectorate building of Alexandru Ioan Cuza University.jpg",
           "filsida": "https://commons.wikimedia.org/wiki/File:Statues_of_Veniamin_Costache_and_Simion_Barnutiu_found_next_to_the_rectorate_building_of_Alexandru_Ioan_Cuza_University.jpg",
           "kalla": "commons-sok",
@@ -3807,6 +3868,29 @@
           "hojd": 2988,
           "mime": "image/jpeg",
           "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Statues_of_Veniamin_Costache_and_Simion_Barnutiu_found_next_to_the_rectorate_building_of_Alexandru_Ioan_Cuza_University.jpg/960px-Statues_of_Veniamin_Costache_and_Simion_Barnutiu_found_next_to_the_rectorate_building_of_Alexandru_Ioan_Cuza_University.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Alexandru Ioan Cuza University of Iași"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Statues of Al. Myller and Octav Mayer found next to the rectorate building of Alexandru Ioan Cuza University.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Statues_of_Al._Myller_and_Octav_Mayer_found_next_to_the_rectorate_building_of_Alexandru_Ioan_Cuza_University.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Mertmetin96",
+          "datum": "2018-07-24 20:13:22",
+          "datum_original": "2018-07-24 20:13:22",
+          "datum_fil": "2018-07-26 14:45:45",
+          "kredit": "Own work",
+          "beskrivning": "Alexandru Ioan Cuza Üniversitesi Rektörlüğünün yanında bulunan Al. Myller ve Octav Mayer' in heykeli",
+          "bredd": 5312,
+          "hojd": 2988,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Statues_of_Al._Myller_and_Octav_Mayer_found_next_to_the_rectorate_building_of_Alexandru_Ioan_Cuza_University.jpg/960px-Statues_of_Al._Myller_and_Octav_Mayer_found_next_to_the_rectorate_building_of_Alexandru_Ioan_Cuza_University.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "kategorier": [
             "Alexandru Ioan Cuza University of Iași"
           ],
@@ -3881,7 +3965,7 @@
       "start": 1862,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -3894,7 +3978,7 @@
       "start": 1863,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -3931,7 +4015,7 @@
       "start": 1863,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q5987345",
       "kandidater": [
@@ -3967,7 +4051,7 @@
       "start": 1864,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [],
@@ -4084,7 +4168,7 @@
       "start": 1865,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q5421194",
       "kandidater": [
@@ -4120,7 +4204,7 @@
       "start": 1866,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -4273,7 +4357,7 @@
       "start": 1867,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -4406,7 +4490,7 @@
       "start": 1869,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -4443,7 +4527,7 @@
       "start": 1869,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q190857",
       "kandidater": [
@@ -4480,10 +4564,36 @@
       "start": 1869,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
+        {
+          "fil": "File:Gävle bock 2011 1.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:G%C3%A4vle_bock_2011_1.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Tomiwoj",
+          "datum": "2011-11-26",
+          "datum_original": "2011-11-26",
+          "datum_fil": "2011-12-02 18:58:03",
+          "kredit": "Own work",
+          "beskrivning": "Gävle Goat (\"Gävlebocken\") in Gävle, Sweden, photographed on 26 November 2011, day before its inauguration. It was burned down by vandals on 2 December.",
+          "bredd": 1920,
+          "hojd": 1081,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/G%C3%A4vle_bock_2011_1.jpg/960px-G%C3%A4vle_bock_2011_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2011 in Gävle",
+            "Christmas 2011 in Sweden",
+            "Gävle goat",
+            "November 2011 in Gävleborg County"
+          ],
+          "smal": false
+        },
         {
           "fil": "File:Gävle burned NF goat 2006.jpg",
           "filsida": "https://commons.wikimedia.org/wiki/File:G%C3%A4vle_burned_NF_goat_2006.jpg",
@@ -4528,32 +4638,6 @@
           "hojd": 2233,
           "mime": "image/jpeg",
           "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/G%C3%A4vle_Goat_2011.jpg/960px-G%C3%A4vle_Goat_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "kategorier": [
-            "2011 in Gävle",
-            "Christmas 2011 in Sweden",
-            "Gävle goat",
-            "November 2011 in Gävleborg County"
-          ],
-          "smal": false
-        },
-        {
-          "fil": "File:Gävle bock 2011 1.jpg",
-          "filsida": "https://commons.wikimedia.org/wiki/File:G%C3%A4vle_bock_2011_1.jpg",
-          "kalla": "commons-sok",
-          "licens": "CC BY-SA 3.0",
-          "licensklass": "cc-by-sa",
-          "licensstatus": "trolig",
-          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
-          "upphovsperson": "Tomiwoj",
-          "datum": "2011-11-26",
-          "datum_original": "2011-11-26",
-          "datum_fil": "2011-12-02 18:58:03",
-          "kredit": "Own work",
-          "beskrivning": "Gävle Goat (Gävlebocken), photographed on 26 November 2011, day before its inauguration. It was burned down by vandals on 2 December.",
-          "bredd": 1920,
-          "hojd": 1081,
-          "mime": "image/jpeg",
-          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/G%C3%A4vle_bock_2011_1.jpg/960px-G%C3%A4vle_bock_2011_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "kategorier": [
             "2011 in Gävle",
             "Christmas 2011 in Sweden",
@@ -4631,7 +4715,7 @@
       "start": 1871,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -4811,7 +4895,7 @@
       "start": 1872,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q199367",
       "kandidater": [
@@ -4873,7 +4957,7 @@
       "start": 1873,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [
@@ -4948,30 +5032,6 @@
           "smal": false
         },
         {
-          "fil": "File:Budapest in the Evening.jpg",
-          "filsida": "https://commons.wikimedia.org/wiki/File:Budapest_in_the_Evening.jpg",
-          "kalla": "commons-sok",
-          "licens": "CC BY-SA 4.0",
-          "licensklass": "cc-by-sa",
-          "licensstatus": "trolig",
-          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
-          "upphovsperson": "Mgimelfarb",
-          "datum": "Taken on 8 August 2016, 13:57:09",
-          "datum_original": "Taken on 8 August 2016, 13:57:09",
-          "datum_fil": "2016-08-18 15:50:17",
-          "kredit": "Own work",
-          "beskrivning": "Buda Castle and the surrounding area of Budapest during sunset.",
-          "bredd": 6968,
-          "hojd": 3992,
-          "mime": "image/jpeg",
-          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Budapest_in_the_Evening.jpg/960px-Budapest_in_the_Evening.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "kategorier": [
-            "August 2016 in Budapest",
-            "Views of Buda Castle from Gellért Hill"
-          ],
-          "smal": false
-        },
-        {
           "fil": "File:Music band plays in front of Matthias Church (Budapest, Hungary).jpg",
           "filsida": "https://commons.wikimedia.org/wiki/File:Music_band_plays_in_front_of_Matthias_Church_(Budapest,_Hungary).jpg",
           "kalla": "commons-sok",
@@ -4997,6 +5057,30 @@
             "Views to Matthias Church (Budapest)"
           ],
           "smal": false
+        },
+        {
+          "fil": "File:Budapest in the Evening.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Budapest_in_the_Evening.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Mgimelfarb",
+          "datum": "Taken on 8 August 2016, 13:57:09",
+          "datum_original": "Taken on 8 August 2016, 13:57:09",
+          "datum_fil": "2016-08-18 15:50:17",
+          "kredit": "Own work",
+          "beskrivning": "Buda Castle and the surrounding area of Budapest during sunset.",
+          "bredd": 6968,
+          "hojd": 3992,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Budapest_in_the_Evening.jpg/960px-Budapest_in_the_Evening.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "August 2016 in Budapest",
+            "Views of Buda Castle from Gellért Hill"
+          ],
+          "smal": false
         }
       ],
       "soktext": "Budapest is formed Budapest"
@@ -5008,7 +5092,7 @@
       "start": 1873,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -5051,7 +5135,7 @@
       "start": 1873,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q298912",
       "kandidater": [
@@ -5200,7 +5284,7 @@
       "start": 1874,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -5340,7 +5424,7 @@
       "start": 1875,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [],
@@ -5353,7 +5437,7 @@
       "start": 1876,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q4899773",
       "kandidater": [
@@ -5389,7 +5473,7 @@
       "start": 1877,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -5527,7 +5611,7 @@
       "start": 1877,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q10549247",
       "kandidater": [
@@ -5563,7 +5647,7 @@
       "start": 1878,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -5576,7 +5660,7 @@
       "start": 1878,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -5589,11 +5673,140 @@
       "start": 1879,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "A constitution in Tarnovo Veliko Tarnovo"
+      "kandidater": [
+        {
+          "fil": "File:BASA-173K-6-3116-Tarnovo Constitution.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:BASA-173K-6-3116-Tarnovo_Constitution.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Bulgarian Constituent Assembly",
+          "datum": "16 April 1879 date QS:P571,+1879-04-16T00:00:00Z/11",
+          "datum_original": "16 April 1879 date QS:P571,+1879-04-16T00:00:00Z/11",
+          "datum_fil": "2017-04-29 16:52:00",
+          "kredit": "This file was provided to Wikimedia Commons by the Bulgarian Archives State Agency as part of a cooperation project . The Bulgarian Archives State Agency provides images, which are public domain . For attribution/citation of the source, Bulgarian Archives State Agency, please use the identification numbers of the document's fonds, inventory, archival unit and sheet.",
+          "beskrivning": "Tarnovo Constitution , Bulgaria",
+          "bredd": 680,
+          "hojd": 1073,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/8/8c/BASA-173K-6-3116-Tarnovo_Constitution.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "BASA-CSA-173K-6-3116",
+            "Royal coats of arms of Bulgaria",
+            "Tarnovo Constitution"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:BASA-173K-6-3117-7-Tarnovo Constitution, 1893.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:BASA-173K-6-3117-7-Tarnovo_Constitution,_1893.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Bulgarian National Assembly",
+          "datum": "15 May 1893 date QS:P571,+1893-05-15T00:00:00Z/11",
+          "datum_original": "15 May 1893 date QS:P571,+1893-05-15T00:00:00Z/11",
+          "datum_fil": "2017-04-29 19:07:11",
+          "kredit": "This file was provided to Wikimedia Commons by the Bulgarian Archives State Agency as part of a cooperation project . The Bulgarian Archives State Agency provides images, which are public domain . For attribution/citation of the source, Bulgarian Archives State Agency, please use the identification numbers of the document's fonds, inventory, archival unit and sheet.",
+          "beskrivning": "Tarnovo Constitution , Bulgaria, 1893.",
+          "bredd": 705,
+          "hojd": 1115,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/8/80/BASA-173K-6-3117-7-Tarnovo_Constitution%2C_1893.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "BASA-CSA-173K-6-3117",
+            "Documents in the Bulgarian Archives",
+            "Tarnovo Constitution, 1893"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:BASA-173K-6-3116-2a-Tarnovo Constitution.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:BASA-173K-6-3116-2a-Tarnovo_Constitution.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Bulgarian Constituent Assembly",
+          "datum": "16 April 1879 date QS:P571,+1879-04-16T00:00:00Z/11",
+          "datum_original": "16 April 1879 date QS:P571,+1879-04-16T00:00:00Z/11",
+          "datum_fil": "2017-04-29 17:02:33",
+          "kredit": "This file was provided to Wikimedia Commons by the Bulgarian Archives State Agency as part of a cooperation project . The Bulgarian Archives State Agency provides images, which are public domain . For attribution/citation of the source, Bulgarian Archives State Agency, please use the identification numbers of the document's fonds, inventory, archival unit and sheet.",
+          "beskrivning": "Tarnovo Constitution , Bulgaria",
+          "bredd": 635,
+          "hojd": 1006,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/f/fb/BASA-173K-6-3116-2a-Tarnovo_Constitution.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "BASA-CSA-173K-6-3116",
+            "Documents in the Bulgarian Archives",
+            "Tarnovo Constitution"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:BASA-173K-6-3116-10a-Tarnovo Constitution.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:BASA-173K-6-3116-10a-Tarnovo_Constitution.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Bulgarian Constituent Assembly",
+          "datum": "16 April 1879 date QS:P571,+1879-04-16T00:00:00Z/11",
+          "datum_original": "16 April 1879 date QS:P571,+1879-04-16T00:00:00Z/11",
+          "datum_fil": "2017-04-29 17:05:23",
+          "kredit": "This file was provided to Wikimedia Commons by the Bulgarian Archives State Agency as part of a cooperation project . The Bulgarian Archives State Agency provides images, which are public domain . For attribution/citation of the source, Bulgarian Archives State Agency, please use the identification numbers of the document's fonds, inventory, archival unit and sheet.",
+          "beskrivning": "Tarnovo Constitution , Bulgaria",
+          "bredd": 644,
+          "hojd": 1020,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/5/5b/BASA-173K-6-3116-10a-Tarnovo_Constitution.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "BASA-CSA-173K-6-3116",
+            "Documents in the Bulgarian Archives",
+            "Tarnovo Constitution"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:BASA-173K-6-3116-4-Tarnovo Constitution.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:BASA-173K-6-3116-4-Tarnovo_Constitution.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Bulgarian Constituent Assembly",
+          "datum": "16 April 1879 date QS:P571,+1879-04-16T00:00:00Z/11",
+          "datum_original": "16 April 1879 date QS:P571,+1879-04-16T00:00:00Z/11",
+          "datum_fil": "2017-04-29 17:03:14",
+          "kredit": "This file was provided to Wikimedia Commons by the Bulgarian Archives State Agency as part of a cooperation project . The Bulgarian Archives State Agency provides images, which are public domain . For attribution/citation of the source, Bulgarian Archives State Agency, please use the identification numbers of the document's fonds, inventory, archival unit and sheet.",
+          "beskrivning": "Tarnovo Constitution , Bulgaria",
+          "bredd": 636,
+          "hojd": 1015,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/7/7b/BASA-173K-6-3116-4-Tarnovo_Constitution.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "BASA-CSA-173K-6-3116",
+            "Documents in the Bulgarian Archives",
+            "Tarnovo Constitution"
+          ],
+          "smal": true
+        }
+      ],
+      "soktext": "A constitution in Tarnovo Veliko Tarnovo",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: A constitution in Tarnovo"
+      ]
     },
     {
       "id": "sundsvallsstrejken-1879",
@@ -5602,7 +5815,7 @@
       "start": 1879,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q10683864",
       "kandidater": [
@@ -5666,7 +5879,7 @@
       "start": 1882,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -5807,7 +6020,7 @@
       "start": 1882,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -5820,7 +6033,7 @@
       "start": 1883,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -5858,11 +6071,128 @@
       "start": 1884,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "The Gaelic Athletic Association is founded Hayes’ Hotel"
+      "kandidater": [
+        {
+          "fil": "File:Mullins, Cashel Co.Tipperary (18730458335).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Mullins,_Cashel_Co.Tipperary_(18730458335).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Robert French",
+          "datum": "2008-02-08 10:22:43",
+          "datum_original": "2008-02-08 10:22:43",
+          "datum_fil": "2015-07-13 12:01:19",
+          "kredit": "https://www.flickr.com/photos/nlireland/18730458335/",
+          "beskrivning": "Between breastfeeding a brush and a dog striking a pose this shot has everything! Cashel, Co. Tipperary. Thanks to [/photos/47297387@N03 Carol Maddock] for the following information on Mr William Mullins. William Mullins attended a lot of meetings to do with railways from around 1899, and was at a meeting in Cashel Town Hall to celebrate the efforts of a Rev. Kinane “on the success which attended his efforts to bring to a successful issue his long-cherished idea of procuring a railway for the City of the Kings”. (Irish Examiner, 14 March 1903) He was elected as a member of the Cashel Traders’ Association in October 1906. (Irish Examiner, 15 October 1906) Photographer: Robert French Collection: <a href=\" http://catalogue.nli.ie/Collection/vtls000313414 \" rel=\"nofollow\"> The Lawrence Photograph Collection </a> Date: between 1880-1900 NLI Ref: L_ROY_08545 You can also view this image, and many thousands of others, on the NLI’s catalogue at catalogue.nli.ie",
+          "bredd": 2000,
+          "hojd": 1507,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Mullins%2C_Cashel_Co.Tipperary_%2818730458335%29.jpg/960px-Mullins%2C_Cashel_Co.Tipperary_%2818730458335%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Cashel, County Tipperary",
+            "Ireland in the 1880s",
+            "Ireland in the 1890s",
+            "Photographs by Robert French",
+            "Shops in County Tipperary"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        },
+        {
+          "fil": "File:Posters at Blossom Gate (8950313014).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Posters_at_Blossom_Gate_(8950313014).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "National Library of Ireland on The Commons",
+          "datum": "1909-08-14",
+          "datum_original": "1909-08-14",
+          "datum_fil": "2014-04-25 15:59:59",
+          "kredit": "https://www.flickr.com/photos/nlireland/8950313014/",
+          "beskrivning": "Detail from photo of Blossom Gate , Kilmallock, Co. Limerick. NLI Ref.: L_ROY_10345",
+          "bredd": 2497,
+          "hojd": 1129,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Posters_at_Blossom_Gate_%288950313014%29.jpg/960px-Posters_at_Blossom_Gate_%288950313014%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1909 in Ireland",
+            "1909 posters",
+            "August 1909 in Europe",
+            "History of County Limerick",
+            "Kilmallock",
+            "Posters of Ireland"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        },
+        {
+          "fil": "File:Good Times (9490851253).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Good_Times_(9490851253).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "National Library of Ireland on The Commons",
+          "datum": "1921-09-11 08:48:34",
+          "datum_original": "1921-09-11 08:48:34",
+          "datum_fil": "2014-04-25 14:36:43",
+          "kredit": "https://www.flickr.com/photos/nlireland/9490851253/",
+          "beskrivning": "The Dublin hurling team look on, as a very happy Harry Boland smiles directly at the camera while Michael Collins shakes hands with a gentleman we thought was G.A.A. General Secretary Luke O'Toole. DannyM8 proved otherwise, and now thanks to guliolopez , we know this is Alderman James Nowlan (ex-GAA president and Sinn Féin rep of \"Nowlan Park\" fame). Plus, great pen portrait of Alderman James Nowlan by his great grand nephew, davidnolanartist : \" Hi my name is David Nowlan, Alderman James Nowlan was my Great Grand Uncle. He was born in Monasterevin, as he is listed in the local church as baptised, Cowpasture, Monasterevin, Co. Kildare in 25.5.1862. His father Patrick Nowlan an early member of the IRB and friend of James Stephens, was a cooper from Kilkenny city and who more than likely moved to work at Cassidy's whiskey monasterevin. A member of the Gaelic League, he was a lifelong supporter of the Irish language revival movement and a supporter of Sinn Féin from its foundation in 1905. In 1898 he was elected an alderman of Kilkenny Corporation, and used his time in the position to help promote the GAA, which having been set up 14 years prior was a relatively new organisation at the time. In 1900 he became the first chairman of the Leinster Council of the GAA. He was elected President of the national GAA at the 1901 Congress held in September of that year. He would hold that position for twenty years making him the longest serving president. During his time in office he attempted to steer the organisation on a more republican path. \" This photograph was taken on the day of the 1921 Leinster Hurling Final. Dublin beat Kilkenny, naturally, and the score was Dublin 4-4 : Kilkenny 1-5! Date: Sunday, 11 September 1921 NLI Ref.: BEA44",
+          "bredd": 2000,
+          "hojd": 1508,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Good_Times_%289490851253%29.jpg/960px-Good_Times_%289490851253%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1921 in Dublin",
+            "Dublin county hurling team",
+            "Hurling matches at Croke Park",
+            "Images requiring sorting by time period",
+            "Michael Collins (statesman)",
+            "September 1921 photographs",
+            "Sports in County Kilkenny"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        },
+        {
+          "fil": "File:New York State's prominent and progressive men - an encyclopaedia of contemporaneous biography (1900) (14763301494).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:New_York_State%27s_prominent_and_progressive_men_-_an_encyclopaedia_of_contemporaneous_biography_(1900)_(14763301494).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1900",
+          "datum_original": "1900",
+          "datum_fil": "2015-09-24 12:59:00",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14763301494/ Source book page: https://archive.org/stream/newyorkstatesprov2harr/newyorkstatesprov2harr#page/n230/mode/1up",
+          "beskrivning": "Identifier : newyorkstatesprov2harr ( find matches ) Title : New York State's prominent and progressive men : an encyclopaedia of contemporaneous biography Year : 1900 ( 1900s ) Authors : Harrison, Mitchell Charles, 1870- Subjects : Civic leaders Publisher : (New York) : New York Tribune Contributing Library : Allen County Public Library Genealogy Center Digitizing Sponsor : Allen County Public Library Genealogy Center View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: s partof his business grew to such proportions that he soon found hisentire time occupied with real-estate matters. He thereforedecided, in 1867, to abandon the general practice of law and todevote his attention solely to real estate. The business thusbegun has grown steadily and rapidly through thirty years, in-volving the management of such well-known estates as those ofGeorge L. Schuyler, Mrs. Harriet L. Schuyler, John Pyne March,James M. Pendleton, Nathaniel P. Rogers, Francis R. Rives, A.Newbold Morris, James H. Jones, John Steward, Jr., RoyalPhelps, Royal Phelps Carrol, William H. King of Newport, andothers. While making a specialty of the management of estates, Mr.Doyles business has by no means been confined to that, butincludes the altering and improving of property for his clients,buying and selling real estate, acting as executor for deceasedclients, appraising city property, and giving attention generallyto all details of the real-estate business. Several years ago his 114 Text Appearing After Image: JOHN F. DOYLE 115 two sons, Colonel John F. Doyle, Jr., and Alfred L. Doyle, weretaken into partnership under the firm-name of John F. Doyle &Sons. Mr. Doyle is the president and one of the governors of the NewYork Board of Real Estate Brokers, vice-president of and direc-tor in the Real Estate Exchange, and a trustee of the UnitedStates Savings Bank, where he serves on the funding and financecommittees. Outside of his business, Mr. Doyle is an enthusiastic lover ofoutdoor sports, especially of angling. He has made a record forsalmon- and trout-fishing in the streams and lakes of the Adiron-dacks, in the Canadian lakes, and in the Lower St. Lawrence.In his younger days he was equally devoted to pistol- and rifle-shooting. In the club world he is well known, being a member of theNew York Athletic, the Colonial, the Democratic, the Lawyers,the Underwriters, the Nameoki, and the Sullivan County clubs,the West End Association, the Gaelic Society, the Society ofthe Friendly Sons of St. Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2443,
+          "hojd": 3391,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/New_York_State%27s_prominent_and_progressive_men_-_an_encyclopaedia_of_contemporaneous_biography_%281900%29_%2814763301494%29.jpg/960px-New_York_State%27s_prominent_and_progressive_men_-_an_encyclopaedia_of_contemporaneous_biography_%281900%29_%2814763301494%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1837 births",
+            "Doyle (surname)",
+            "New York State's Prominent and Progressive Men (1900)"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        }
+      ],
+      "soktext": "The Gaelic Athletic Association is founded Hayes’ Hotel",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: The Gaelic Athletic Association is founded"
+      ]
     },
     {
       "id": "gatubelysning-i-timisoara",
@@ -5871,7 +6201,7 @@
       "start": 1884,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -5917,11 +6247,61 @@
       "start": 1885,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "Pasteur vaccinates Joseph Meister against rabies Paris"
+      "kandidater": [
+        {
+          "fil": "File:Joseph Meister.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Joseph_Meister.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "1885-01-01",
+          "datum_original": "1885-01-01",
+          "datum_fil": "2012-07-31 14:57:40",
+          "kredit": "Gerald L. Geison: The Private Science of Louis Pasteur . Princeton University Press, Princeton 1995, following p. 242.",
+          "beskrivning": "Joseph Meister in 1885, allegedly the first person to be vaccinated against rabies",
+          "bredd": 300,
+          "hojd": 490,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/9/96/Joseph_Meister.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Joseph Meister"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Joseph Meister.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Joseph_Meister.png",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "circa 1885 date QS:P,+1885-00-00T00:00:00Z/9,P1480,Q5727902",
+          "datum_original": "circa 1885 date QS:P,+1885-00-00T00:00:00Z/9,P1480,Q5727902",
+          "datum_fil": "2012-03-31 04:34:42",
+          "kredit": "[1]",
+          "beskrivning": "The boy Joseph Meister, first human being vaccinated against rabies in 1885.",
+          "bredd": 500,
+          "hojd": 702,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Joseph_Meister.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Louis Pasteur"
+          ],
+          "smal": true
+        }
+      ],
+      "soktext": "Pasteur vaccinates Joseph Meister against rabies Paris",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: Pasteur vaccinates Joseph Meister against rabies"
+      ]
     },
     {
       "id": "potatisatarna-1885",
@@ -5930,7 +6310,7 @@
       "start": 1885,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q154469",
       "kandidater": [
@@ -5989,7 +6369,7 @@
       "start": 1886,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q326248",
       "kandidater": [
@@ -6025,7 +6405,7 @@
       "start": 1887,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -6160,7 +6540,7 @@
       "start": 1888,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q220922",
       "kandidater": [
@@ -6204,7 +6584,7 @@
       "start": 1888,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q10677138",
       "kandidater": [
@@ -6243,7 +6623,7 @@
       "start": 1888,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q10683860",
       "kandidater": [
@@ -6283,7 +6663,7 @@
       "start": 1888,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -6419,11 +6799,138 @@
       "start": 1888,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "The Zetski dom theatre in Cetinje (1888) Cetinje"
+      "kandidater": [
+        {
+          "fil": "File:AX Cetinje Zetski Dom-20060818.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:AX_Cetinje_Zetski_Dom-20060818.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "CC BY-SA 2.5",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.5",
+          "upphovsperson": "Serguei Trouchelle",
+          "datum": "2006-08-18",
+          "datum_original": "2006-08-18",
+          "datum_fil": "2006-09-26 20:28:52",
+          "kredit": "Self-photographed",
+          "beskrivning": "\"Zetski Dom\" Theatre in Cetinje, Montenegro",
+          "bredd": 900,
+          "hojd": 600,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/2/27/AX_Cetinje_Zetski_Dom-20060818.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Zetski dom"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:2023 Cetinje theatre.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:2023_Cetinje_theatre.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Qasinka",
+          "datum": "2023-08-16 17:36:42",
+          "datum_original": "2023-08-16 17:36:42",
+          "datum_fil": "2023-08-24 21:20:08",
+          "kredit": "Own work",
+          "beskrivning": "Cetinje. Budova královského divadla (tzv. “Zetský dům”).",
+          "bredd": 3813,
+          "hojd": 2860,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/2023_Cetinje_theatre.jpg/960px-2023_Cetinje_theatre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Zetski dom"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Opera za tri groša, Drama SNP i Kraljevsko pozorište Zetski dom, 2014-15, Boris Isaković, foto M. Polzović.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Opera_za_tri_gro%C5%A1a,_Drama_SNP_i_Kraljevsko_pozori%C5%A1te_Zetski_dom,_2014-15,_Boris_Isakovi%C4%87,_foto_M._Polzovi%C4%87.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Miomir Polzović",
+          "datum": "2014-06-15 21:06:03",
+          "datum_original": "2014-06-15 21:06:03",
+          "datum_fil": "2019-07-02 05:42:37",
+          "kredit": "Serbian National Theatre",
+          "beskrivning": "\"The Threepenny Opera\", a \"play with music\" by Bertolt Brecht, with music by Kurt Weill, directed by Tomi Janežič, Drama of the Serbian National Theatre & The Royal Theatre Zetski Dom (Co-Production), Cetinje, 2014/15; Boris Isaković",
+          "bredd": 4256,
+          "hojd": 2530,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Opera_za_tri_gro%C5%A1a%2C_Drama_SNP_i_Kraljevsko_pozori%C5%A1te_Zetski_dom%2C_2014-15%2C_Boris_Isakovi%C4%87%2C_foto_M._Polzovi%C4%87.jpg/960px-Opera_za_tri_gro%C5%A1a%2C_Drama_SNP_i_Kraljevsko_pozori%C5%A1te_Zetski_dom%2C_2014-15%2C_Boris_Isakovi%C4%87%2C_foto_M._Polzovi%C4%87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Actors from Serbia",
+            "Boris Isaković",
+            "National theatres of Serbia",
+            "Serbian National Theatre",
+            "The Threepenny Opera",
+            "Theatre of Serbia"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Opera za tri groša, Drama SNP, 2014-15, Jasna Đuričić, foto M. Polzović.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Opera_za_tri_gro%C5%A1a,_Drama_SNP,_2014-15,_Jasna_%C4%90uri%C4%8Di%C4%87,_foto_M._Polzovi%C4%87.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Miomir Polzović",
+          "datum": "2014-06-15 20:34:01",
+          "datum_original": "2014-06-15 20:34:01",
+          "datum_fil": "2019-07-02 05:42:37",
+          "kredit": "Serbian National Theatre",
+          "beskrivning": "\"The Threepenny Opera\", a \"play with music\" by Bertolt Brecht, with music by Kurt Weill, directed by Tomi Janežič, Drama of the Serbian National Theatre & The Royal Theatre Zetski Dom (Co-Production), Cetinje, 2014/15; Jasna Đuričić",
+          "bredd": 3915,
+          "hojd": 2605,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Opera_za_tri_gro%C5%A1a%2C_Drama_SNP%2C_2014-15%2C_Jasna_%C4%90uri%C4%8Di%C4%87%2C_foto_M._Polzovi%C4%87.jpg/960px-Opera_za_tri_gro%C5%A1a%2C_Drama_SNP%2C_2014-15%2C_Jasna_%C4%90uri%C4%8Di%C4%87%2C_foto_M._Polzovi%C4%87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Actresses from Serbia",
+            "National theatres of Serbia",
+            "Serbian National Theatre",
+            "The Threepenny Opera"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Opera za tri groša, Drama SNP, 2014-15, foto M. Polzović.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Opera_za_tri_gro%C5%A1a,_Drama_SNP,_2014-15,_foto_M._Polzovi%C4%87.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Miomir Polzović",
+          "datum": "2014-06-15 22:23:19",
+          "datum_original": "2014-06-15 22:23:19",
+          "datum_fil": "2019-07-02 05:42:35",
+          "kredit": "Serbian National Theatre",
+          "beskrivning": "\"The Threepenny Opera\", a \"play with music\" by Bertolt Brecht, with music by Kurt Weill, directed by Tomi Janežič, Drama of the Serbian National Theatre & The Royal Theatre Zetski Dom (Co-Production), Cetinje, 2014/15",
+          "bredd": 1280,
+          "hojd": 851,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Opera_za_tri_gro%C5%A1a%2C_Drama_SNP%2C_2014-15%2C_foto_M._Polzovi%C4%87.jpg/960px-Opera_za_tri_gro%C5%A1a%2C_Drama_SNP%2C_2014-15%2C_foto_M._Polzovi%C4%87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "The Threepenny Opera"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The Zetski dom theatre in Cetinje (1888) Cetinje",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: The Zetski dom theatre in Cetinje"
+      ]
     },
     {
       "id": "luxemburg-far-egen-storhertig",
@@ -6432,7 +6939,7 @@
       "start": 1890,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -6445,7 +6952,7 @@
       "start": 1891,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q335918",
       "kandidater": [
@@ -6484,7 +6991,7 @@
       "start": 1894,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -6645,7 +7152,7 @@
       "start": 1896,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q1078111",
       "kandidater": [
@@ -6682,7 +7189,7 @@
       "start": 1897,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q261538",
       "kandidater": [
@@ -6720,11 +7227,110 @@
       "start": 1897,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "The “Congolese village” at Tervuren Tervuren outside Brussels"
+      "kandidater": [
+        {
+          "fil": "File:Congolese 'village de Gyseghem' or 'village civilisé' exhibited at the Exposition Coloniale of Tervuren in 1897 (album Alphonse Gautier).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Congolese_%27village_de_Gyseghem%27_or_%27village_civilis%C3%A9%27_exhibited_at_the_Exposition_Coloniale_of_Tervuren_in_1897_(album_Alphonse_Gautier).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Alphonse Gautier",
+          "datum": "1897",
+          "datum_original": "1897",
+          "datum_fil": "2020-11-16 13:45:06",
+          "kredit": "https://www.npr.org/2018/09/26/649600217/where-human-zoos-once-stood-a-belgian-museum-now-faces-its-colonial-past",
+          "beskrivning": "Congolese 'village de Gyseghem' or 'village civilisé' exhibited at the Exposition Coloniale of Tervuren in 1897 (album Alphonse Gautier). The children are wearing sailor suits. Father Pieter Van Impe, who brought Congolese children over to Gijzegem for schooling (1889-1899), was organizing this village and is shown on the picture.",
+          "bredd": 4276,
+          "hojd": 3079,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Congolese_%27village_de_Gyseghem%27_or_%27village_civilis%C3%A9%27_exhibited_at_the_Exposition_Coloniale_of_Tervuren_in_1897_%28album_Alphonse_Gautier%29.jpg/960px-Congolese_%27village_de_Gyseghem%27_or_%27village_civilis%C3%A9%27_exhibited_at_the_Exposition_Coloniale_of_Tervuren_in_1897_%28album_Alphonse_Gautier%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Children in sailor suits",
+            "Exposition Coloniale de Tervuren (1897)"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Congolese village at 1897 Brussels International Exposition (Alphonse Gautier).png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Congolese_village_at_1897_Brussels_International_Exposition_(Alphonse_Gautier).png",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Alphonse Gautier",
+          "datum": "1897",
+          "datum_original": "1897",
+          "datum_fil": "2020-07-08 14:11:54",
+          "kredit": "https://www.the-low-countries.com/article/pre-publication-leopolds-legacy-belgiums-enduring-imprint-of-empire",
+          "beskrivning": "Congolese village at 1897 Brussels International Exposition in Tervuren (Alphonse Gautier)",
+          "bredd": 900,
+          "hojd": 646,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Congolese_village_at_1897_Brussels_International_Exposition_%28Alphonse_Gautier%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Exposition Coloniale de Tervuren (1897)",
+            "Human zoos"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Group portrait of 267 Congolese exhibited in three villages at the Exposition Coloniale of Tervuren in 1897 (album Alphonse Gautier).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Group_portrait_of_267_Congolese_exhibited_in_three_villages_at_the_Exposition_Coloniale_of_Tervuren_in_1897_(album_Alphonse_Gautier).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Alphonse Gautier",
+          "datum": "1897",
+          "datum_original": "1897",
+          "datum_fil": "2020-11-16 13:32:51",
+          "kredit": "https://www.npr.org/2018/09/26/649600217/where-human-zoos-once-stood-a-belgian-museum-now-faces-its-colonial-past",
+          "beskrivning": "Group portrait of 267 Congolese exhibited in three villages at the Exposition Coloniale of Tervuren in 1897 (album Alphonse Gautier)",
+          "bredd": 2865,
+          "hojd": 1611,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Group_portrait_of_267_Congolese_exhibited_in_three_villages_at_the_Exposition_Coloniale_of_Tervuren_in_1897_%28album_Alphonse_Gautier%29.jpg/960px-Group_portrait_of_267_Congolese_exhibited_in_three_villages_at_the_Exposition_Coloniale_of_Tervuren_in_1897_%28album_Alphonse_Gautier%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Exposition Coloniale de Tervuren (1897)"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Village congolais - Exposition Tervuren 1897 (album Alphonse Gautier).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Village_congolais_-_Exposition_Tervuren_1897_(album_Alphonse_Gautier).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Alphonse Gautier",
+          "datum": "1897",
+          "datum_original": "1897",
+          "datum_fil": "2020-07-08 11:50:18",
+          "kredit": "https://www.theguardian.com/world/2018/apr/16/belgium-comes-to-terms-with-human-zoos-of-its-colonial-past",
+          "beskrivning": "Congolese village exhibited at the Exposition Coloniale of Tervuren in 1897 (album Alphonse Gautier)",
+          "bredd": 1337,
+          "hojd": 802,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Village_congolais_-_Exposition_Tervuren_1897_%28album_Alphonse_Gautier%29.jpg/960px-Village_congolais_-_Exposition_Tervuren_1897_%28album_Alphonse_Gautier%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Exposition Coloniale de Tervuren (1897)",
+            "Human zoos"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The “Congolese village” at Tervuren Tervuren outside Brussels",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: The “Congolese village” at Tervuren"
+      ]
     },
     {
       "id": "kyivs-polytekniska-institut",
@@ -6733,7 +7339,7 @@
       "start": 1898,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -6768,7 +7374,7 @@
       "start": 1898,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -6807,7 +7413,7 @@
       "start": 1899,
       "varldsdel": "Europa",
       "period": "1800",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q726382",
       "kandidater": [

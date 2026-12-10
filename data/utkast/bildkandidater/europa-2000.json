@@ -4,11 +4,11 @@
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
     "handelser": 73,
-    "kandidater": 145,
-    "troliga": 143,
-    "flaggade": 1,
+    "kandidater": 157,
+    "troliga": 154,
+    "flaggade": 2,
     "avvisade": 1,
-    "smala": 23,
+    "smala": 28,
     "ej_hamtade": 0
   },
   "handelser": [
@@ -19,7 +19,7 @@
       "start": 2000,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q849273",
       "kandidater": [
@@ -55,7 +55,7 @@
       "start": 2000,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -68,13 +68,134 @@
       "start": 2000,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q13357",
-      "kandidater": [],
+      "kandidater": [
+        {
+          "fil": "File:Meänkieli kartta.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Me%C3%A4nkieli_kartta.png",
+          "kalla": "commons-avbildar",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Hosumaija",
+          "datum": "2024-10-01",
+          "datum_original": "2024-10-01",
+          "datum_fil": "2024-11-30 09:53:28",
+          "kredit": "Own work , https://språk.isof.se/me%C3%A4nkieli/docs/Gaellivarevarieteten.pdf , https://www.isof.se/namn/ortnamn/lar-dig-mer-om-ortnamn-i-sverige/ortnamn-pa-finska-meankieli-och-samiska/ortnamn-pa-meankieli , Meänkieli - Grammatik, lärobok, historia, texter (Bengt Pohjanen), Kaalasvuoma (Elis Aidanpää, 2008), Kirunas byar (Åke Barck, 2002)",
+          "beskrivning": "Map of where Meänkieli is spoken.",
+          "bredd": 621,
+          "hojd": 618,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Me%C3%A4nkieli_kartta.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Maps of Sweden",
+            "Meänkieli"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:No shoes beyond this point!.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:No_shoes_beyond_this_point!.jpg",
+          "kalla": "commons-avbildar",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Susanne Kronholm",
+          "datum": "2024-12-02",
+          "datum_original": "2024-12-02",
+          "datum_fil": "2026-10-26 11:54:35",
+          "kredit": "https://www.minoritet.se/friabilder",
+          "beskrivning": "A 'No shoes' sign at a kindergarten Norrskenet in Stockholm, with thanks in Lule Sámi and Meänkieli.",
+          "bredd": 5510,
+          "hojd": 3274,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/No_shoes_beyond_this_point%21.jpg/960px-No_shoes_beyond_this_point%21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Bilingual Meänkieli-Sami signs",
+            "Lule Sami-language signs"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Meänkieli varieteettikartta.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Me%C3%A4nkieli_varieteettikartta.png",
+          "kalla": "commons-avbildar",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Hosumaija",
+          "datum": "2024-10-01",
+          "datum_original": "2024-10-01",
+          "datum_fil": "2024-10-01 18:15:54",
+          "kredit": "Own work , https://språk.isof.se/me%C3%A4nkieli/docs/Gaellivarevarieteten.pdf , https://www.isof.se/namn/ortnamn/lar-dig-mer-om-ortnamn-i-sverige/ortnamn-pa-finska-meankieli-och-samiska/ortnamn-pa-meankieli , Meänkieli - Grammatik, lärobok, historia, texter (Bengt Pohjanen), Kaalasvuoma (Elis Aidanpää, 2008), Kirunas byar (Åke Barck, 2002)",
+          "beskrivning": "Rough map of Meänkieli varieties.",
+          "bredd": 622,
+          "hojd": 619,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Me%C3%A4nkieli_varieteettikartta.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Meänkieli"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Meänkieli varieteettikartta 2.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Me%C3%A4nkieli_varieteettikartta_2.png",
+          "kalla": "commons-avbildar",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Hosumaija",
+          "datum": "2025-07-06",
+          "datum_original": "2025-07-06",
+          "datum_fil": "2025-07-06 18:09:41",
+          "kredit": "Own work",
+          "beskrivning": "Rough map of Meänkieli varieties in Sweden and Finland.",
+          "bredd": 618,
+          "hojd": 639,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/1/14/Me%C3%A4nkieli_varieteettikartta_2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Meänkieli",
+            "Torne Valley"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Tornion murre.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Tornion_murre.png",
+          "kalla": "commons-avbildar",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Hosumaija",
+          "datum": "2025-03-20",
+          "datum_original": "2025-03-20",
+          "datum_fil": "2025-03-20 14:00:48",
+          "kredit": "Own work",
+          "beskrivning": "Tornio dialect. Including Lannankieli.",
+          "bredd": 253,
+          "hojd": 327,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/6/69/Tornion_murre.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Dialect maps of the Finnish language",
+            "Meänkieli"
+          ],
+          "smal": true
+        }
+      ],
       "soktext": "Meänkieli becomes a minority language",
       "anmarkningar": [
-        "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+        "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons",
+        "Kandidaterna kommer ur ett andra försök: Commons-filer som avbildar Q13357 (P180)"
       ]
     },
     {
@@ -122,7 +243,7 @@
       "start": 2000,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q396132",
       "kandidater": [
@@ -158,7 +279,7 @@
       "start": 2001,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q636194",
       "kandidater": [
@@ -194,7 +315,7 @@
       "start": 2001,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -337,7 +458,7 @@
       "start": 2002,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -466,11 +587,100 @@
       "start": 2003,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "The European heatwave of summer 2003 Auxerre"
+      "kandidater": [
+        {
+          "fil": "File:Europe geos5 2019178.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Europe_geos5_2019178.png",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA Earth Observatory image by Joshua Stevens, using GEOS-5 data from the Global Modeling and Assimilation Office at NASA GSFC. Story by Kathryn Hansen.",
+          "datum": "2019-06-27",
+          "datum_original": "2019-06-27",
+          "datum_fil": "2019-06-29 13:32:45",
+          "kredit": "https://earthobservatory.nasa.gov/images/145249/heatwave-scorches-europe",
+          "beskrivning": "It’s early summer and Europe is already feeling the heat. Many parts of the continent saw the hottest temperatures so far for 2019, with some cities recording their hottest day on record. The heatwave is apparent on this map, which shows temperatures across Europe on June 27, 2019. The map was derived from the Goddard Earth Observing System (GEOS) model, and represents air temperatures at 2 meters (about 6.5 feet) above the ground. The darkest red areas are where the model shows temperatures surpassing 40°C (100°F). The GEOS model, like all weather and climate models, uses mathematical equations that represent physical processes (like precipitation and cloud processes) to calculate what the atmosphere will do. Actual measurements of physical properties, like temperature, moisture, and winds, are routinely folded into the model to keep the simulation as close to observed reality as possible. On June 27, an awareness report from the Network of European Meteorological Services specified “very dangerous” temperatures—the highest alert level—in parts of Spain, France, Switzerland, and Croatia. The meteorological department in France listed numerous cities where records for the hottest June day were broken, many of which were set during the deadly heatwave in 2003. France’s national record for the hottest temperature (of any time of the year), set in 2003, was broken in the town of Carpentras, which hit 45.9°C (114.6°F) on June 28 at 4:20 p.m. local time. The 2019 heatwave got its start in late June, when warm air masses from the Sahara first hit Spain and then spread to Central Europe. News reports also cite a pair of high-pressure systems responsible for drawing in the warm air and suppressing cloud cover. Corrections: The GEOS model typically fails at the Alpine region, especially due to foen effects. St. Martin in Passeier in South Tyrol hit 39,9 °C that day (but Novara did not hit 40 °C). France’s national record was measured in Gallargues-le-Montueux (Gard), not Carpentras.",
+          "bredd": 720,
+          "hojd": 545,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/2/23/Europe_geos5_2019178.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "2019-06-27",
+            "Air temperature maps",
+            "June 2019 European heat wave",
+            "Maximum air temperature maps of Europe"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Europe geos5 2019178 lrg.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Europe_geos5_2019178_lrg.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA Earth Observatory image by Joshua Stevens, using GEOS-5 data from the Global Modeling and Assimilation Office at NASA GSFC. Story by Kathryn Hansen.",
+          "datum": "2019-06-27",
+          "datum_original": "2019-06-27",
+          "datum_fil": "2019-06-29 13:32:35",
+          "kredit": "https://earthobservatory.nasa.gov/images/145249/heatwave-scorches-europe",
+          "beskrivning": "It’s early summer and Europe is already feeling the heat. Many parts of the continent saw the hottest temperatures so far for 2019, with some cities recording their hottest day on record. The heatwave is apparent on this map, which shows temperatures across Europe on June 27, 2019. The map was derived from the Goddard Earth Observing System (GEOS) model, and represents air temperatures at 2 meters (about 6.5 feet) above the ground. The darkest red areas are where the model shows temperatures surpassing 40°C (100°F). The GEOS model, like all weather and climate models, uses mathematical equations that represent physical processes (like precipitation and cloud processes) to calculate what the atmosphere will do. Actual measurements of physical properties, like temperature, moisture, and winds, are routinely folded into the model to keep the simulation as close to observed reality as possible. On June 27, an awareness report from the Network of European Meteorological Services specified “very dangerous” temperatures—the highest alert level—in parts of Spain, France, Switzerland, and Croatia. The meteorological department in France listed numerous cities where records for the hottest June day were broken, many of which were set during the deadly heatwave in 2003. France’s national record for the hottest temperature (of any time of the year), set in 2003, was broken in the town of Carpentras, which hit 45.9°C (114.6°F) on June 28 at 4:20 p.m. local time. The 2019 heatwave got its start in late June, when warm air masses from the Sahara first hit Spain and then spread to Central Europe. News reports also cite a pair of high-pressure systems responsible for drawing in the warm air and suppressing cloud cover. Corrections: The GEOS model typically fails at the Alpine region, especially due to foen effects. St. Martin in Passeier in South Tyrol hit 39,9 °C that day. France’s national record was measured in Gallargues-le-Montueux (Gard), not Carpentras.",
+          "bredd": 3902,
+          "hojd": 2601,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Europe_geos5_2019178_lrg.jpg/960px-Europe_geos5_2019178_lrg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2019-06-27",
+            "Air temperature maps",
+            "June 2019 European heat wave",
+            "NASA Earth Observatory in 2019"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:PIIGS Mk 4 map.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:PIIGS_Mk_4_map.png",
+          "kalla": "commons-sok-titel",
+          "licens": "CC BY 3.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/3.0",
+          "upphovsperson": "The original uploader was Snow storm in Eastern Asia at English Wikipedia .",
+          "datum": "4 June 2010 (original upload date)",
+          "datum_original": "4 June 2010 (original upload date)",
+          "datum_fil": "2015-10-07 23:23:07",
+          "kredit": "Transferred from en.wikipedia to Commons by Oxyman using CommonsHelper .",
+          "beskrivning": "I modified a copy of the map 'File:Commonwealth games 1998 medal winners.PNG' by Commons user Roke . It replaces my map 'File:PIGS Mk 3 map.png' which became defective would not update, when I uploaded the updated image. I added Antarctica to it.-- Snow storm in Eastern Asia ( talk ) 15:03, 4 June 2010 (UTC) The map's time frame is from 1st January 2007 to 1st July 31 2010. Sorry about the length, I have globalized it. The price of Nickel boomed in the late 1990s, then the price of nickel imploded from around $51,000 /£36,700 per metric ton in the May of 2007 to about $11,550/£8,300 per metric ton in the January of 2009. Prices were only just starting to recover as of January 2010, but most of Australia's nickel mines had gone bankrupt by then. As the price for high grade nickel sulphate ore recovered in 2010, so did the Australian mining industry. By late 2010 both Iceland , the UK , the USA and Latvia are recovering after their major 2008 and 2009 banking failures and closures (Northern Rock, Icesave, Lehman Broths, etc). Belarus had a 20% overnight devaluation of the national currency on 2 January 2009. Germany and Egypt were going down with a heavy budget deficit on May 6th and February the 24th, 2010, respectively. The Czech Republic had a heavy budget deficit by 22-09-2009. The banking situation still remains unbalanced, and major banking breakdowns are now limited thanks to the guaranty of public funds in the USA. The Euro-zone is still to recover, but generally hasn't been affected by such profound banking failures, with the exception of Greece , Spain , Belgium and the UK . Slovakia gave money to their folding central bank on the 8th of December, 2009, and Norway ’s oil output fell in both 2009 and 2010. 40% of Bosnians were jobless in mid 2010. Concerning the European ' PIIGS ' countries shown on the map : Consecutively to the severe crisis in Greece , some speculation was made against other Euro-zone states, using the pejorative name of PIIGS (combination of the initials of Portugal, Italy, Ireland, Greece and Spain) to increase the fear and the feelings of messiness these countries may give to many investors who only have an incomplete knowledge of their economy. If Ireland is most definitely in a difficult situation, Italy has strictly no reason to be compared to Greece , with a deficit of less than a half of the Greek one. Although severely affected in terms of unemployment, Spain has already been through such situations in the past (most of the 80's and 90's) without any risk of bankruptcy , and it is important to remember the actual deficit comes after years of positive balance. Thanks to this, the debt refund (interest included) represent, today, less in percentage in the annual budget for 2010, than it did in any of the last fifteen years. Besides, the failing UK deserved more than any other to be associated with the failed state of Greece . But, apart from the questionable nicknames (may \"GUK\" sound less funny than \"PIIGS\"?), all this shows how much words and rumours can play important roles in a somewhat serious and full of severe consequences subject : world economy. In any case, UK is indeed not far from Greece in terms of public debt, and surely more exposed than some of the so called \"PIIGS\". In conclusion, ridiculous rumours (\"France out of the Euro\", \"Spain bankruptcy\") and scurrilous nicknames (PIIGS) obviously helped speculation against the Euro-zone, by increasing the panic induced by the quite real and serious Greek crisis. It is however important to remember that Greece represents for the European Union hardly much more than Oklahoma for the USA , while in America, much weightier states than Oklahoma , like California , are in very difficult situation too. In fact, this speculation against the Euro allowed a side effect : the purchase of huge amounts of US Dollars in a key moment of the crisis, giving at least some value to China's colossal reserves (almost exclusively in US Dollars ) and allowing the USA to benefit from more time ahead, to carry on going through this crisis, in hope of an eventual true recovery (independent of public stimulus), which is the only viable option for the world's biggest economy to overcome its abyssal financial depression. Since 2008, the \"PIIGS\" strategy is just one of different attempts : One of the most representative of the precedent rumours was in late 2008 and early 2009, about probable doom-like chain reactions in Eastern European countries, regarding local private banking failures (which, eventually, did not happen to be that bad)... Chile‘s economy shrank 4.5% in 2009 and Algeria’s gas exports fell b 3.9% in 2009 due to reduced demand in the EU . Drought has hit some parts of the Magreb and Iberia badly in 2009 and 2010. About 37.3 million (37,3000,000) Americans, or about 12.5% of the population, were living in poverty during 2007 according to timesofoman.com. Other sources put higher poverty rates up for Uzbekistan and Tadjikistan . The IMF gave a 3, 500,000,000 loan to Belarus on January the 3rd, 2009, according to www.thefreelibrary.com. Despite of all this some Arabian economies were doing well. The Oxford Business Group and the International Monetary Fund (I.M.F.) report on the 11th of June, 2009, that Bahrain should see an economic increase of 2.6 % in the fiscal year of 2009 to 2010. Oman’s tourist industry grew, but a dip in oil exports caused a brief recession by May 2009. Saudi Arabia , Quatar and Kuwait were also seeing limited positive economic growth during 2009 and 2010. Surprisingly, The Emirate of Dubai went temporarily bankrupt on the 24th of March, 2009. Abu Dhabi has also saw a heavy slip in real estate sales since 2008 and subsequently prices have also slipped slightly downwards in 2010. Inevitably the crisis has affected all countries in region some ways, but certain countries were vastly affected more than others. In Africa, between May 12th and 26th, both Mauritania , the Sénégal River Area and neighbouring parts of both Senegal and Mali faced both a drought and famine in 2010. Their economies were damaged by this to. The Johannesburg Stock Exchange fell by 31% in 2008. Mining authorities announced on the 10th of December, 2009, that the Dikulushi Mine , which is situated in the Democratic Republic of the Congo ’s Katanga Province , would close due to poor copper prices. In Central America Dollarization damages some states like El Salvador , Armenia had an increase of consumer prices by 20-30% on March 3rd, 2009. Azerbijan had budget surplus of 4.9% on May 13th, 2010. Thailand was planning to cut it’s budget deficit to 4% in 2011. They had a Bt400 billion deficit in January 28, 2010 and a Bt150 billion the fiscal year 0f 2008 (2009 was in keeping with the trend, but not specified). Deloitte say Canadian consumers are increasing their debt-to-disposable-income ratios to more than 130% on February 04, 2009 and Canada‘s budget deficits totalled C$85 billion ($69 billion) over five years as the result of a recession and a C$40 billion two-year stimulus package packed with infrastructure spending, tax cuts and targeted loans by January 27, 2009. Poland's general government deficit widened to 7.1 percent of gross domestic product 2009, but slightly narrower than the government's estimate. By 29 July, 2009, Brazil’s first-half nominal budget deficit index, including federal and local governments and state companies, widened to 43.7 billion Reais ($23 billion), the biggest gap since the modern records began in 2001. By the 18th January, 2010, Angola began to diversify it’s economy and on the 15th of May, 2010, Angolan entrepreneurial activity remained low. Haiti’s earthquake of 2010 had ruined the economy. In Singapore , the economy shrank by 2.1% in 2009, but may grow by 4.5% to 6.5% in 2010. By March, 2010, Vietnam had spent 1% of it’s GDP ($1billion) on subsidising the economy, but 5.32% growth seen likely by Vietnam for the whole of 2009. By the 13th of February, 2009, the Dutch economy shrank 0.9%. On the 6th of March, 2009, Indonesia’s government forecast a maximum 4 per cent growth as the recession devastated East Timor during March, 2009. Cuba entered a severe recession by December, 2008, and New Zealand was in recession by August, 2008. The Finnish central bank forecast, annual Finnish GDP to contract by 7.2% in 2009, remain unchanged in 2010 and grow 1.6% in 2011. Republic of Congo's real GDP rose by 8.30% in 2009. Mongolian bulk trading sales were increased 45.2% compared with the same period of last Year May 15, 2010. Kenyan tea and coffee exports fell by just under 50% in 2008, but recovered in 2009. Nigeria’s economy is sadly being corrupted and in need restructuring reforms. Mauritania’s economy is in need of restructuring reforms and fiscal discipline. Today, high oil revenues and a small population give Libya one of the highest GDPs per person in Africa and have allowed the Libyan state to provide an extensive level of social security, particularly in the fields of housing and education. Many problems still beset Libya's economy however; unemployment is the highest in the region at 21% according to the latest census figures. Pakistan would also receive a yearly loan from Japan worth $500 million from 2006 to 2011 to help develop I.T. usage. The name of the Central Bank of Nigeria has been used in a series of so-called 'Nigerian 419 Scams'. The fraudster sends an e-mail that appears to come from a Central Bank employee to millions of people saying the Bank has found an excess of money, or a debt owing to, a person or persons who have since died, and they wish to export it. The victim submits his own bank account so that the money may be placed therein, only to find that within a week his account is empty. The bank is in no way associated with such scams. Malian , Kirgizian and Burkina Faso organic cotton bucked the down turn in 2010, while Zimbabwe 's hyper inflation reached 25,000% in 2009. Taiwan was in recession as its economy contracted by a record 8.36%. by February 18, 2009. Most pacific islands were in a recession from 2008 to 2010. Economic Growth was expected to rise slightly in resource-rich Papua New Guinea, lifting the overall growth rate in the Pacific to 3.7 per cent from 2.4%. South Korea’s exports Slid 21.2% and the economy only grew by 0.1% between January and March 2009, when compared with the last quarter of 2008. Vietnam 's economy looked very shaky between 2009 and 2010 as a recession bit. The Ivory Coast ’s chocolate /cocoa bean exports were booming in 2010. The Asian Development Bank reports Vanuatu‘s would expand by 0.5 per cent this year after contracting an estimated 1.4 per cent last year.By measuring currency devaluation , equity market decline, and the rise in sovereign bond spreads, a picture of financial devastation emerges. Since these three indicators show financial weakness, taken together, they capture the impact of the crisis. The Carnegie Endowment for International Peace reports in its International Economics Bulletin that Ukraine and Hungary , as well as Argentina and Jamaica , are the countries most deeply affected by the crisis. Other severely affected countries are Ireland , Russia , Mexico , the Baltic states , United States and United Kingdom . By contrast, China , Japan , India , Iran , Peru and Australia are \"among the least affected\". Commodity, food, fuel and metal prices fluctuated heavily at this time with both the lead and Zinc prices rose sharply in early 2007, then collapsed to nearly their original starting price by the end of the next year. [ 1 ] Lead and Zink prices began to rise in early 2007 due to increased word wide demand. Prices were about $1,200 per tonne of lead in the October and then hurtled up to $2,220 per tonne of lead by September. Despite the Bullish market condition, the price had collapsed by the July of 2009 and was only worth about $1,400 per tonne of lead. The lead and Zinc markets became rather Bearish for several months afterwards. Prices were hovering at between $1,770 and $2,175 per tonne of lead [ 2 ] as the markets became more bullish after China 's car scrapage scheme had caused a general upturn in lead, zinc, cadmium and Aluminium prices. [ 3 ] By the June of 2010 prices stood at only $870 per tonne of lead bad back to about $2,200 in the July of 2010 [ 4 ] A Chinese mining company opened a new Tantalum mine in the DRC in early 2010. The blizzards of the winter of 2009-2010 caused heavy damage in Russia , China and Mongolia , which appeared to have posible long term consiquences. [ 5 ] [ 6 ] The Northern Hemisphere Summer heatwave 2010 affected the region's trade stats. New York City saw temperature as high as 35 °C in some areas and it was predicted to reach 38C the next day. A report released by the Wall Street Journal on July 7, saying that June saw retail sails rise over the American Independence Day holiday Father's Day , especially along the East Coast of America. [ 7 ] By July 3, retail sales had risen by 3.9% from the year-ago period and 1% over the previous week, according to the International Council of Shopping Centers , and Goldman Sachs and Johnson Redbook Research also showed a sales gain in the final week of June, citing the hot weather. Consumers hid from the heat in air-conditioned shopping malls and bought more goods than usual summer merchandise like ice cream , air conditioners , fans , swimwear , hats , sun screen , vest tops and pool and beach equipment were all selling like the proverbial hotcakes, whilst unusualy heavy monsoons hit other parts of the nation. The Chinese heat wave made commodities including sugar cane , flowers , tea , fruit , potatoes , rapeseed , medicinal ingredients , tobacco , wheat , rubber and coffee have been severely affected with output reduced by as much as 50%. Authorities began to fear unrest due to soaring food prices and sent more than 10,000 armed police to the affected regions to ensure stability and help with water supplies. One of the European heat waves left and overheating Morocco in early July, for the Iberian Peninsula was attributed to the regional hot air currents that depart from the Sahara desert in Northern Africa at about 1,000 meters in altitude , which facilitated a movement in the hot air towards the Balkans and the Ukraine via the Straits of Gibraltar , Spain and Italy . For the rest of the information and the key, then enlarge the image. -- Snow storm in Eastern Asia ( talk ) 02:38, 15 May 2010 (UTC)",
+          "bredd": 3180,
+          "hojd": 1485,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/PIIGS_Mk_4_map.png/960px-PIIGS_Mk_4_map.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2015 maps of the world",
+            "Disasters",
+            "Economic crises",
+            "Economic maps of the world",
+            "Economy in the 2000s",
+            "Epidemiology of hunger",
+            "Financial speculations",
+            "Macroeconomics",
+            "Next-best-action marketing",
+            "Price maps of the world",
+            "Response-rate ratio"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The European heatwave of summer 2003 Auxerre",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: The European heatwave of summer 2003"
+      ]
     },
     {
       "id": "annanplanen-folkomrostning",
@@ -479,7 +689,7 @@
       "start": 2004,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -492,7 +702,7 @@
       "start": 2004,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -632,7 +842,7 @@
       "start": 2004,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [
@@ -740,7 +950,7 @@
       "start": 2004,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -843,8 +1053,8 @@
           "smal": false
         },
         {
-          "fil": "File:Donald Tusk joined various leaders in Wrocław for recent floods in Central Europe (5).jpg",
-          "filsida": "https://commons.wikimedia.org/wiki/File:Donald_Tusk_joined_various_leaders_in_Wroc%C5%82aw_for_recent_floods_in_Central_Europe_(5).jpg",
+          "fil": "File:Donald Tusk joined various leaders in Wrocław for recent floods in Central Europe (2).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Donald_Tusk_joined_various_leaders_in_Wroc%C5%82aw_for_recent_floods_in_Central_Europe_(2).jpg",
           "kalla": "commons-sok",
           "licens": "CC BY 3.0 pl",
           "licensklass": "cc-by",
@@ -853,13 +1063,13 @@
           "upphovsperson": "Chancellery of the Prime Minister of Poland",
           "datum": "Taken on 19 September 2024",
           "datum_original": "Taken on 19 September 2024",
-          "datum_fil": "2024-09-27 06:48:06",
+          "datum_fil": "2024-09-27 06:48:03",
           "kredit": "https://www.gov.pl/web/primeminister/20-billion-pln-in-eu-funds-earmarked-for-rebuilding-the-country",
           "beskrivning": "The President of the European Commission Ursula von der Leyen, Austrian Chancellor Karl Nehammer and the Prime Ministers of the Czech Republic Petr Fiala and Slovakia Robert Fico came to Wrocław at the invitation of Prime Minister Donald Tusk.",
           "bredd": 1920,
           "hojd": 1280,
           "mime": "image/jpeg",
-          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Donald_Tusk_joined_various_leaders_in_Wroc%C5%82aw_for_recent_floods_in_Central_Europe_%285%29.jpg/960px-Donald_Tusk_joined_various_leaders_in_Wroc%C5%82aw_for_recent_floods_in_Central_Europe_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Donald_Tusk_joined_various_leaders_in_Wroc%C5%82aw_for_recent_floods_in_Central_Europe_%282%29.jpg/960px-Donald_Tusk_joined_various_leaders_in_Wroc%C5%82aw_for_recent_floods_in_Central_Europe_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "kategorier": [
             "2024 in Wrocław",
             "2024 photographs of Lower Silesian Voivodeship",
@@ -881,7 +1091,7 @@
       "start": 2004,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -995,27 +1205,27 @@
           "smal": false
         },
         {
-          "fil": "File:Slovenian - Citizens’ Corner debate on 'poor man’s justice'- The right to legal defence in Europe (21642863842).jpg",
-          "filsida": "https://commons.wikimedia.org/wiki/File:Slovenian_-_Citizens%E2%80%99_Corner_debate_on_%27poor_man%E2%80%99s_justice%27-_The_right_to_legal_defence_in_Europe_(21642863842).jpg",
+          "fil": "File:Slovenian - Citizens’ Corner debate on 'poor man’s justice'- The right to legal defence in Europe (21033210113).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Slovenian_-_Citizens%E2%80%99_Corner_debate_on_%27poor_man%E2%80%99s_justice%27-_The_right_to_legal_defence_in_Europe_(21033210113).jpg",
           "kalla": "commons-sok",
           "licens": "CC BY-SA 2.0",
           "licensklass": "cc-by-sa",
           "licensstatus": "trolig",
           "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
           "upphovsperson": "euranet_plus",
-          "datum": "2015-09-22 12:44",
-          "datum_original": "2015-09-22 12:44",
-          "datum_fil": "2015-09-25 22:46:23",
+          "datum": "2015-09-22 12:47",
+          "datum_original": "2015-09-22 12:47",
+          "datum_fil": "2015-09-25 22:46:18",
           "kredit": "Slovenian - Citizens’ Corner debate on 'poor man’s justice': The right to legal defence in Europe",
           "beskrivning": "The Euranet Plus debate with MEPs and judicial experts asked if EU citizens really enjoy the right to fair justice within EU borders. What are the limits to a right to a fair trial, and justice in general? Is the right to be presumed innocent until proven guilty fully respected in all the 28 Member States? Are the basic rights of suspects and accused persons sufficiently protected in the EU? Panelist also assessed a potential calendar for the proposed EU Directive on fair trial rights. The debate was jointly produced by Euranet Plus and RTV SLO, public service, the Slovenian Euranet Plus member station, and hosted by RTV SLO's journalist Breda Čepe (in Slovenian) and Brian Maguire of the Euranet Plus News Agency in Brussels (in English). Students from the campus radio stations affiliated to Euranet Plus from Poland (Radio Kampus, Warsaw) and Croatia (Radio Student, Zagreb) also joined the debate. Get all the details and watch the video recordings at euranetplus-inside.eu/citizens-corner-debate-on-poor-mans...",
           "bredd": 5551,
           "hojd": 3701,
           "mime": "image/jpeg",
-          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Slovenian_-_Citizens%E2%80%99_Corner_debate_on_%27poor_man%E2%80%99s_justice%27-_The_right_to_legal_defence_in_Europe_%2821642863842%29.jpg/960px-Slovenian_-_Citizens%E2%80%99_Corner_debate_on_%27poor_man%E2%80%99s_justice%27-_The_right_to_legal_defence_in_Europe_%2821642863842%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Slovenian_-_Citizens%E2%80%99_Corner_debate_on_%27poor_man%E2%80%99s_justice%27-_The_right_to_legal_defence_in_Europe_%2821033210113%29.jpg/960px-Slovenian_-_Citizens%E2%80%99_Corner_debate_on_%27poor_man%E2%80%99s_justice%27-_The_right_to_legal_defence_in_Europe_%2821033210113%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "kategorier": [
-            "Beyerdynamic DT 790 series headsets",
+            "Breda Čepe",
             "Citizens’ Corner debate on 'poor man’s justice'",
-            "Srečko Trglec"
+            "Ivo Vajgl"
           ],
           "smal": false
         }
@@ -1029,7 +1239,7 @@
       "start": 2004,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -1163,7 +1373,7 @@
       "start": 2004,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q1230874",
       "kandidater": [
@@ -1200,7 +1410,7 @@
       "start": 2004,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -1330,7 +1540,7 @@
       "start": 2005,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -1367,11 +1577,40 @@
       "start": 2005,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "The first partial face transplant Amiens"
+      "kandidater": [
+        {
+          "fil": "File:The origin and evolution of life, on the theory of action, reaction and interaction of energy (1917) (14743088206).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_origin_and_evolution_of_life,_on_the_theory_of_action,_reaction_and_interaction_of_energy_(1917)_(14743088206).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1917",
+          "datum_original": "1917",
+          "datum_fil": "2015-09-17 12:40:26",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14743088206/ Source book page: https://archive.org/stream/originevolutiono00osbo/originevolutiono00osbo#page/n115/mode/1up",
+          "beskrivning": "Identifier : originevolutiono00osbo ( find matches ) Title : The origin and evolution of life, on the theory of action, reaction and interaction of energy Year : 1917 ( 1910s ) Authors : Osborn, Henry Fairfield, 1857-1935 Subjects : Evolution Life -- Origin Publisher : New York, C. Scribner's Sons Contributing Library : MBLWHOI Library Digitizing Sponsor : MBLWHOI Library View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: head, as well as by a complete change inthe proportions of the face from broad to long and narrow,and an abnormal growth of the long limb-bones, while at thesame time the proportions of the hands are changed from nor-mal to the short and broad condition known as brachydactyly.^In other words, the regulation and balance resulting in thenormal size and proportions of certain parts of the skeletonare dependent upon chemical messengers coming from theseglands. 1 Schafer, Sir Edward A., 1916, pp. 107, 108, no. Gushing, Harvey, 1911, pp.253, 256. 76 THE ORIGIN AND EVOLUTION OF LIFE It has also been discovered that the source of such internalsecretions is not confined to the ductless glands, but that cer-tain duct-glands, such as the ovaries, testes, and pancreas,serve a double function, for they secrete not only throughtheir ducts, but they also produce an internal secretionwhich enters the circulation of the blood. It is, of course, afact known from remote antiquity that removal of the sex Text Appearing After Image: Fig. io. Hantd Form Determined by Heredity (.4) and by Abnormal Internal Secretions (B, C). A. Hereditary brachydaclyly (partial) attributed to congenital causes. After Drinkwater. B. Acquired brachydactyly. This abnormally broad and stumpy hand shows one of the results of abnormally excessive secretions of the pituitary gland. After Gushing. C. Acquired dolichodactyly. This slender hand with tapering fingers shows one of the results of abnormally insufficient secretions of the pituitary gland. After Gushing. glands from a young animal of either sex not only inhibits thedevelopment of all the so-called secondary sexual characters,but favors the development of characters of the opposite sex.During the last and present centuries it has been discoveredthat all these inhibited characters may be restored by success-fully transplanting or grafting into some part of the body theovary or testicle, either from the same or another individual,thus proving that in both sexes the secondary sexual Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 1714,
+          "hojd": 794,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/The_origin_and_evolution_of_life%2C_on_the_theory_of_action%2C_reaction_and_interaction_of_energy_%281917%29_%2814743088206%29.jpg/960px-The_origin_and_evolution_of_life%2C_on_the_theory_of_action%2C_reaction_and_interaction_of_energy_%281917%29_%2814743088206%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Animal limb comparisons",
+            "The origin and evolution of life, on the theory of action, reaction and interaction of energy (1917)"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions"
+        }
+      ],
+      "soktext": "The first partial face transplant Amiens",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: The first partial face transplant"
+      ]
     },
     {
       "id": "internetval-i-estland",
@@ -1380,7 +1619,7 @@
       "start": 2005,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -1393,7 +1632,7 @@
       "start": 2005,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -1453,7 +1692,7 @@
       "start": 2005,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q33690",
       "kandidater": [
@@ -1493,11 +1732,92 @@
       "start": 2005,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "The country becomes a candidate for EU membership North Macedonia"
+      "kandidater": [
+        {
+          "fil": "File:Address of the President to the Parliament of Lithuania. (51998415977).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Address_of_the_President_to_the_Parliament_of_Lithuania._(51998415977).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "President Of Ukraine from Україна",
+          "datum": "2022-04-12 11:28",
+          "datum_original": "2022-04-12 11:28",
+          "datum_fil": "2022-04-12 14:00:36",
+          "kredit": "Address of the President to the Parliament of Lithuania.",
+          "beskrivning": "Dear Mrs. Speaker, Mrs. Viktorija, I remember your visit to Kyiv, one of the first since the beginning of this war. Dear Mr. President, friend Gitanas, you have been to Ukraine many times, you and I have done a lot together. I'm sure we will do even more! Dear Mrs. Prime Minister, Mrs. Ingrida, I am grateful to you for your visit yesterday... Dear Lithuanian people! I am grateful for the opportunity to address you today on behalf of the entire Ukrainian people, who will always remember your sincerity and readiness to support us at the most difficult time for our country. You were among the first to come to the aid of Ukraine. And you remain among those who care most about peace and security of Europe. Russia's full-scale war against Ukraine has posed a strategic question to Europe: are the values that underlie the unification of nations on the European continent after World War II still alive? Or the values have already played their part and can become exhibits in museums for tourists? Just part of Europe's historical heritage somewhere in the halls of ancient palaces, not something that defines real life. Unfortunately, there is no common answer to this question for all Europeans. But the future of Europe depends on this - whether there will be a common answer. In the liberated areas of Ukraine, work continues to record and investigate war crimes committed by the Russian Federation. Almost every day new mass graves are found. Evidence is being gathered. Thousands and thousands of victims. Hundreds of cases of brutal torture. Human corpses are still found in manholes and basements. Tied up, mutilated bodies. There are villages - once quite large, which were left almost without inhabitants. Hundreds of children are orphans. That is, at least hundreds of children, because we do not know the exact number of victims yet. Hundreds of cases of rape have been recorded, including underage girls, very young children... And even a baby! It's just scary to talk about it now. But it's true, it happened. Even this person, this Russian savage Bychkov from Pskov is identified. The paratrooper or special services officer who sent this video to his comrades. Video of what he does to the baby. How he torments the baby! This is the Russian military. \"Defender\" of children. This is a \"special operation\" planned in Moscow. This is the story of the struggle for the \"Russian world\". This is what the Russian army and Russian paratroopers will now be associated with. From Pskov. Rape of a baby… Russian propagandists have apparently already begun to justify this. They will probably say, as always, that this did not happen, or even if it did happen, it was the protection of \"Russian-speakers.\" And propagandists will also be responsible for this crime, as well as for any such crime. Including those who educate such paratroopers. From Pskov. And including those in Europe who still do not remove Russian propaganda from television. And I wonder how do the Minister of Defense of the Russian Federation and other authors of this \"special operation\" evaluate its results now? After such crimes. After such a \"feat\" of the Russian soldier Bychkov? Maybe the Russian Minister of Defense will invite such Pskov paratroopers to his home to protect his children and grandchildren? Or the minister wouldn’t want that? I'm sure he'll be scared. Everywhere in Ukraine where the occupiers came, along the roads, in yards, parks, gardens, there is a burial of people whose bodies could not be taken to cemeteries. And all this is within a period of several weeks of Russian occupation. About a month. In the areas around our capital, in the Chernihiv and Sumy regions, in the north of our state. The whole world remembered the name of the city of Bucha. But this is just one symbol of the crimes of the Russian military. You can take any other city from those where they managed to gain a foothold for a while, any village... The occupiers did the same thing there as in Bucha. And what is in the east of our country, where Russian troops still remain? What is in the south? We cannot even imagine what is in Mariupol and Volnovakha, which were almost destroyed by the Russian army. Obviously, it's even scarier there. Russian officials and state propagandists deny crimes committed by their army. They say it's a staging. They lie in response to even the obvious facts that convince everyone in the world. However, no wonder. They always did it. But they have changed their tactics in areas where the Russian troops still remain. Corpses are no longer left on the streets there. They are taken out and probably burned. There are mass deportations of people from the occupied areas. Hundreds of thousands of people have already been deported. They are placed in special filtration camps . Documents are taken away from them. They are interrogated and humiliated. It is unknown how many are killed. Many deportees are distributed in the regions of Russia and banned from leaving. Obviously, all this is an attempt to get rid of witnesses to Russian war crimes in Ukraine. Is it possible that the Russian military has done and is doing so without orders from the high command? Impossible. Is it possible that the Russian political leadership is not aware of the consequences of such orders? Impossible. But this is happening on our Ukrainian land. Why? The answer is very cynical. They are confident of impunity. They are sure that they will be able to make the world forget it. They are sure Europe will forget this or Europe's claims can simply be brushed aside. They have a simple, ordinary logic. Like, everyone needs to trade. Everyone needs oil. Everyone needs gas. Everyone will want to use Russian territory for the transit of their goods. Everyone will want to use the Russian market, the big market. That's what Moscow thinks. Of course, if everyone in Europe were as principled and respected the values of Europe as you do in Lithuania, and we are proud of you, I am sure that the Russian leadership would not hope that they would go unpunished. Probably, this war would not have begun. They would not have dared to make a decision to start it. But what do we see? The European Union is discussing the sixth - I emphasize: the sixth package of sanctions against Russia for the war unprecedented since World War II, and it is still unknown whether oil will be subject to sanctions. Even after seeing massacres in Bucha and other cities, even knowing about the deportations of people, even watching the deliberate destruction of peaceful cities by Russian missiles and air bombs - some EU countries cannot decide when they will at least significantly limit the purchase of Russian energy. Hundreds of European companies and banks have not only not yet refused to operate in the Russian market, but are also showing outright contempt in response to demands to stop financing Russia's military machine through their taxes and excise taxes. And all this is happening right now - when the blood is still fresh. What does this indicate? If oil is being seriously discussed only for the sixth package of sanctions, then the world does not realize what war Russia was preparing for. If there is still no clear decision on Russian gas, there can be no certainty that Europe has a common will to stop Russian war crimes. To force Russia to seek peace. If there are large European companies and large European banks, which even in the midst of hostilities in Ukraine do not consider it necessary to withdraw from the Russian market, it means that all other companies will take this as a signal: wait, wait a bit and then you can work as usual, even if nothing changes significantly in Russia's behavior. Ladies and Gentlemen! Dear Lithuanian people! I am grateful to you for the leadership. For being the first to abandon Russian energy now. When it is really necessary. I am grateful to you, Gitanas, for the important decision. For being the first to give us real help, to give us weapons. Stingers and more. It was a historic manifestation of leadership. After all, the Lithuanian people, like no other, understand how the occupiers can destroy freedom and at what cost the independence is rebuilt then, which you have done exemplary. This is exactly the kind of leadership the whole continent needs now to truly save and uphold common values that are undoubtedly important for Europe. To prove that the common values of freedom, human rights, respect for state borders and prevention of a war of invasion are in fact alive, not something outdated and worthy of a museum only. When the continent thought primarily of selfish interests, rather than of what should unite everyone, this has always led to terrible times for Europe as a whole. Discord, outbreaks of revanchism, wars - this is definitely not what Europeans need in the 21st century. But this is what Russia is trying to bring back. The Russian state must be responsible for this war. Russian officials and military commanders, all those guilty of war crimes, must be held accountable. All organizers and perpetrators of deportation must be held accountable. Russia must be deprived of any opportunity to terrorize its neighbors. It's not just about us, it's not just about Ukraine! The real Russian plans are obvious to everyone. Ukraine is just the beginning. Next, God forbid, but next is your state, other Baltic states, Moldova, Georgia, Poland, Central Asian states. Threats are already being heard from Moscow against Finland and Sweden. How will Europe be able to stop Russia's further expansion if it is not yet able to stop even what is happening in Ukraine now? Although I know that Lithuania is already doing everything one hundred percent to protect Europe's values, freedom and security for Europeans, it is important that the whole of Europe works one hundred percent. Every effort must be made to ensure that Europe's response to Russian aggression is truly strong and truly consolidated. We cannot wait for the elaboration of the seventh or eighth or ninth, tenth, twentieth package of sanctions against Russia in order to make really powerful decisions. We must do everything necessary now - in the sixth package of sanctions. The European Union can do that. And it must do that. It must include oil there. It must impose sanctions on Russian banks - on all of them, not part. No demonstrations needed. Specific deadlines must finally be set for each EU state in order to really abandon or at least significantly limit the consumption of Russian gas, oil, etc. Only then will the Russian leadership come to the conclusion that real peace must be sought. That war is a catastrophe first of all for them. We have already achieved a lot at the bilateral level. True understanding. True allied relations based not just on interests, but on values and on our common historical path. We will only strengthen our cooperation in the original format of the Lublin Triangle. This will definitely be the basis for a new security configuration in the Baltic-Black Sea region. Ukraine is also grateful to all our friends in the European Union for starting the accelerated procedure for our country to obtain the status of a candidate for EU membership. We are especially grateful to the Republic of Lithuania. Successfully completing the procedure in the near future is also a must to show Russia that the war will not break either you or the whole of Europe. And when peace finally comes - and I am sure it will come very soon if everyone in Europe is truly principled - we will be able to quickly and demonstratively rebuild Ukraine after this war. I invite your society, your companies, your state to join the project of reconstruction of Ukraine. The reconstruction, which will be the most convincing argument for all those who still have doubts about Europe. About its future. About its potential. Life must win the war. Values must win the war. Europe must win the war. And we will win. I am grateful to each of you! I am grateful to the Lithuanian people! Glory to Ukraine!",
+          "bredd": 3000,
+          "hojd": 2000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Address_of_the_President_to_the_Parliament_of_Lithuania._%2851998415977%29.jpg/960px-Address_of_the_President_to_the_Parliament_of_Lithuania._%2851998415977%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Lithuania in the Russo-Ukrainian War",
+            "Official reactions to the 2022 Russian invasion of Ukraine",
+            "People with flags in Kyiv",
+            "Russo-Ukrainian War on 2022-04-12",
+            "Volodymyr Zelenskyy in April 2022",
+            "Volodymyr Zelenskyy raised fists"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:The effectiveness of instruments of influence on Russia determines how long this war will last - address by the President of Ukraine. (52007481475).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_effectiveness_of_instruments_of_influence_on_Russia_determines_how_long_this_war_will_last_-_address_by_the_President_of_Ukraine._(52007481475).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "President Of Ukraine from Україна",
+          "datum": "2022-04-15 22:08",
+          "datum_original": "2022-04-15 22:08",
+          "datum_fil": "2022-04-17 02:27:42",
+          "kredit": "The effectiveness of instruments of influence on Russia determines how long this war will last - address by the President of Ukraine.",
+          "beskrivning": "Ukrainians! Our defenders! I am sure that you periodically see in the media - Ukrainian and Western - reports on how long this war can last. Some say a few weeks. Others - several years. Some say the war will last until the end of this year. And someone advises to prepare for a permanent confrontation with Russia as long as it exists. Of course, I also hear different predictions. I have much more information than some media outlets about the intentions and capabilities of the Russian army. About the potential of the Russian economy. About the emotional state of society in Russia. All this must be taken into account before saying how long the war will last. Therefore, we must take into account the effectiveness of instruments of influence on Russia used by Ukraine and our entire anti-war coalition against Russia's aggression. The success of our military on the battlefield is really significant. Historically significant. But not enough to clean our land from the occupiers yet. We’ll beat them more. Sanctions against Russia are very significant. Economically painful. But still not enough for the Russian military machine to be left without means of subsistence. We promote stronger, more destructive ones. So, in fact, it is these two areas that determine how long this war will last. I always tell all our partners with whom I discuss this issue that the amount of support for Ukraine directly affects the restoration of peace. It literally defines how many more Ukrainians the occupiers will manage to kill. If someone says: year or years, I answer: you can make the war much shorter. The more and the sooner we get all the weapons we have requested, the stronger our position will be and the sooner peace will come. The more and the sooner we get the financial support we have requested, the sooner there will be peace. The sooner the democratic world recognizes that the oil embargo against Russia and the complete blockade of its banking sector are necessary steps towards peace, the sooner the war will end. So the number one task is to speed up the restoration of peace. Our Armed Forces are doing it brilliantly. They are repelling the occupiers' attacks. They are carrying out counterattacks. They have already tormented - in the true sense of the word - Russian conventional aviation so much that they are forced to use strategic long-range aircraft. I am grateful to each of our defenders for this great work. Our diplomats must continue their activity in all possible directions, at all possible levels. Both official and unofficial. The next package of sanctions against Russia must include an abandonment of Russian oil. In general, the democratic world must admit that money for Russian energy resources is in fact money for the destruction of democracy. When these decisions are made, we will all be able to see that peace is approaching. I held a meeting with government officials today. The key topic is the solution of urgent economic issues that arose during martial law. It was noted that four-fifths of all Ukrainian enterprises have already returned to work in a safe area. In particular, this applies to heavy industry enterprises. Transport networks are being rebuilt. Good performance is shown in trade and services. And all this is also the fulfillment of the national task of accelerating the restoration of peace. That is why I am grateful to everyone who keeps jobs, who employs our people, who helps businesses adapt to these difficult conditions and gives Ukraine the necessary economic strength to live. No matter what, in all cities and communities where there are no occupiers and hostilities, it is necessary to restore the economy to the maximum. Energy issues and the end of this heating season were discussed. The season was successful in spite of everything. Despite all the predictions, tariffs have not increased. There were no rolling blackouts. Supplies were not disrupted even in wartime. Preparations have also begun for the next heating season. We discussed the purchase of gas, the purchase of coal. We offer at least for the next 6 months the electricity tariff in the amount of 1 hryvnia 44 kopecks per kilowatt for those who use less than 250 kilowatts. This is 80% of our people. The Minister of Agrarian Policy and Food reported that the sowing campaign has begun and continues in all regions of our country, including Luhansk and Donetsk. We also talked to government officials today about filling in the questionnaire that Ukraine received from President of the European Commission Ursula von der Leyen. This is a necessary stage in the preparation of our country to become a candidate for EU membership. The work is almost complete, and we will soon provide the answers to the representatives of the European Union. I held an important meeting today with all the leaders of the state power bloc. Commander-in-Chief of the Armed Forces of Ukraine, Chief of the General Staff, Head of the Main Intelligence Directorate, Commander of the National Guard, Minister of Internal Affairs, Head of the Security Service of Ukraine. The meeting was also attended by the Head of the President's Office, the Secretary of the National Security and Defense Council and the head of our delegation at the negotiations. The main topic is Mariupol. Details cannot be made public at the moment. But we are doing everything to save our people. The restoration of normal life in those areas and districts where the occupiers were expelled continues. The amount of work is really huge. 918 settlements of different scales, but equally important for us, for Ukraine, have already been de-occupied. We carry out demining. We restore the supply of electricity, water and gas. We restore the work of the police, post office, state and local authorities. Humanitarian headquarters have started working on the territory of 338 liberated settlements. We are resuming the provision of regular and emergency medical care, the work of educational institutions - where it is really possible. In total, on this day, Russian troops have destroyed or damaged 1,018 educational institutions across our country. Restoration of roads and railways has begun. In particular, from tomorrow the railway connection with Chernihiv and Nizhyn will be restored. Trains are already running between the cities of the Sumy region. The teams of Ukravtodor and Ukrzaliznytsia work quite efficiently, and I am grateful to them for this speed. For giving people back a sense of normal life, which the occupiers tried to destroy forever. In the south and east of our country, the situation is still very difficult, far from talking about recovery. In the occupied districts of the Kherson and Zaporizhzhia regions, the Russian military continue to terrorize civilian residents of our country. They are looking for anyone who has ever been associated with the Ukrainian army or government agencies. The occupiers think that this will somehow make it easier for them to control the territory. But they are wrong. They deceive themselves. The problem of the occupiers is not that they are not accepted by some activists, veterans or journalists. Russia's problem is that the entire Ukrainian people does not accept it and will never accept it again. Russia lost Ukraine forever. Actually, it lost the whole world. It will not be accepted anywhere anymore. And the cruelty with which Russian troops are trying to conquer the Azov, Donbas, Kharkiv regions, only takes away even the slightest chance of these territories and these people to have any ties with this state at least sometime in the future. Maybe somewhere in Russia cruelty is respected. But in Ukraine cruelty is despised. And punished. And it is obligatory. Today I signed decrees on awarding our military. 237 servicemen of the Armed Forces of Ukraine were awarded state awards, 34 of them posthumously. The title of Hero of Ukraine was awarded to Colonel Kashchenko Dmytro Valeriyovych, commander of the 58th separate motorized infantry brigade of the Operational Command \"North\" of the Land Forces of the Armed Forces of Ukraine. For the personal example of heroism that inspires comrades in service, for extremely effective combat operations and concrete and very important results for maintaining the positions of our army and expelling the occupiers. And finally. The important words that hope always wins even under seemingly insurmountable circumstances. This Saturday, the Jewish community celebrates Passover. Holiday of liberation. Holiday of life. I sincerely wish all those who celebrate in Ukraine and in the world peace, good and the inevitable defeat of any evil that threatens freedom and life on earth. Chag Pesach Sameach! I am grateful to all our male defenders! I am grateful to all our female defenders! Glory to Ukraine!",
+          "bredd": 3000,
+          "hojd": 2000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/The_effectiveness_of_instruments_of_influence_on_Russia_determines_how_long_this_war_will_last_-_address_by_the_President_of_Ukraine._%2852007481475%29.jpg/960px-The_effectiveness_of_instruments_of_influence_on_Russia_determines_how_long_this_war_will_last_-_address_by_the_President_of_Ukraine._%2852007481475%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Official reactions to the 2022 Russian invasion of Ukraine",
+            "Russo-Ukrainian War on 2022-04-15",
+            "Volodymyr Zelenskyy in April 2022"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Speech by President of Ukraine Volodymyr Zelenskyy in the Riigikogu, Estonian Parliament (52001911406).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Speech_by_President_of_Ukraine_Volodymyr_Zelenskyy_in_the_Riigikogu,_Estonian_Parliament_(52001911406).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "President Of Ukraine from Україна",
+          "datum": "2022-04-13 12:12",
+          "datum_original": "2022-04-13 12:12",
+          "datum_fil": "2022-04-13 15:58:50",
+          "kredit": "Speech by President of Ukraine Volodymyr Zelenskyy in the Riigikogu, Estonian Parliament",
+          "beskrivning": "Dear Mr. Speaker! Dear Mrs. Prime Minister! Members of the Government! Dear deputies of the Riigikogu! The people of Estonia! Thank you for the opportunity to address you today. In circumstances that take us all back to the darkest times of the 20th century. For thirty years, the nations of Europe have enjoyed peace, freedom and shared opportunities for development. Now, Russian revanchism has destroyed all the good that has worked for decades for peace in Europe, for the stability of life of European nations. Only fragments of the global security architecture are left. The same ruins as from Ukrainian cities bombed by Russian missiles and aircraft. All the international institutions that are supposed to support peace - the UN, the OSCE and others - are not able to stop Russia's aggression right now. Although this is what they were created for. Regional alliances, and above all NATO, have faced a difficult reality when no one can be 100% sure whether they will really protect their members in the event of a large-scale Russian attack. The same as the attack on Ukraine. Or in the event of an even worse attack - with the use of weapons of mass destruction. For the first time in many years, the threat of Russia's use of chemical or even nuclear weapons has to be taken seriously. Russian state propagandists, clearly guided by the relevant \"theme lists\", openly discuss Russia's ability to seize all neighboring European countries. They talk about it not just for the sake of emotions, but systematically accustom the Russian audience to the fact that war against neighbors is supposed to be the norm. Russia's attempt to seize all of Ukraine after 8 years of war in Donbas has brought back to European reality what your people had to go through. Mass deportations, filtration camps, a consistent attempt to destroy all those who support the national idea. Today, more than 500,000 Ukrainians have been forcibly displaced. Just imagine how much it is! This is as if the occupiers set, sorry for the example, the goal of deporting all people from Tallinn. The whole city - it was and now there is no one. A third of all your citizens. Deported Ukrainians are deprived of documents. Their phones are being confiscated. They are trying to take these people to remote regions of the Russian Federation. Attempts to return to Ukraine are being hindered in every possible way. Children are separated from their parents and there are attempts of their illegal adoption in Russian families... Tens of thousands of people have already been killed in Ukrainian cities affected by Russian strikes. The Russian army uses all kinds of artillery, all kinds of missiles and air bombs against residential areas and civilian infrastructure. In particular, phosphorus bombs and other munitions prohibited by international law. This is an obvious terror against the civilian population. It is an attempt to break the morale of the people, to subdue Ukrainians for generations or simply to destroy them. Why does the Russian leadership allow themselves all this? What ensures a sense of impunity for Moscow? I'm sure you know the answer to these questions. It is obvious. On the one hand, Russia enjoys its privileges in international structures. In particular, the seat occupied by it as a permanent member of the UN Security Council to block any attempts to actually return peace to Europe or other regions where Russia wages a war. Exactly Russia. On the other hand, the Russian leadership absolutely does not believe that Europe can bring Russia to justice. Moscow simply does not believe that Europe can force Russia into peace. They expect a split among Europeans and that the priority of maintaining trade for Europeans will be higher than the priority of security or even the priority of survival of Russia's neighboring nations. Ladies and Gentlemen! The people of Estonia! This is the time when we can either stop Russia or lose the whole of Eastern Europe for a very long time. Lose any hope for a safe and free life on the continent governed by universally recognized law not by force. And I thank you for understanding that. A crowded rally on February 26 with the participation of tens of thousands of Estonians in the heart of ancient Tallinn on Vabaduse Square in support of Ukraine and in support of freedom in Europe has already become a glorious page of our common history. Estonia was one of the first to provide Ukraine with the necessary assistance, this is true, including defensive aid. I am grateful to you for the sincere support of our migrants. You have been and remain exemplary in your consideration of the issues of Russia's war against Ukraine and the relevant sanctions policy in European and other international structures. I am grateful to you for abandoning Russian energy. The source of dollars and euros paid to Russia for oil and gas, which makes it self-confident and unwilling to seek equal relations with other nations. But we all need to do much more to stop Europe's immersion in the evil that the continent saw in the 1940s! In the same occupation that your country, by the way, went through as well. The black pages of history should not be repeated when deported Ukrainians and Estonians remained for many years in Siberia or the Russian Far East. There are already more than enough Ukrainian and Estonian graves - graves of those who died from communist deportations. That is why I urge you at the level of the European Union to find such instruments of influence on Russia, such instruments of pressure that could stop deportations and return all deported people home. The European Union has the power to ensure this. The European Union must use this power. Until Russia returns forcibly deported Ukrainians, until it returns thousands of abducted children, it must not receive any money from European states or companies. The European Union has no right to sponsor deportations. The European Union has no right to sponsor war. The policy of sanctions against the Russian Federation needs to be taken even more seriously. Why are sanctions necessary? Because this is the only tool to force Russia into peace. I urge you to defend the need for a complete blockade of Russian banks when approving a new, very important package of sanctions against the Russian Federation at the EU level. All banks, not just part of them. I urge you to finally add oil to the sanctions package. An embargo is needed at the level of the entire European Union! I also invite your state and your specialists to join the work of the joint group set up to investigate the war crimes of the Russian army on the territory of independent Ukraine. Technical and expert support is indispensable now as the number of war crimes already reaches tens of thousands. These are executions of civilians, torture, rape, blowing up hospitals, bombing maternity hospitals, burning food warehouses, artillery shelling of shelters in which children are hiding, and they knew about it - I emphasize that once again... There is no crime that Russian soldiers have not committed in the 49 days of this invasion. We will definitely investigate all these war crimes, identify all the culprits and find them. No matter how long it will take. But if we do it together with you, together with other European countries, we will be able to do it much faster. Keep in mind that most of Stalin's torturers didn’t bear responsibility for everything they did. Therefore, it is especially important to bring to justice a new generation of Russian executioners. And this must be done now - for what they have done in Ukraine. So that they do not have to be searched for war crimes against the Baltic nations, against Finland, Poland or any other country. All those who have already gained freedom in the 20th century must preserve it in the 21st century. Ukraine will always be grateful to Estonia for the principled support of our state in European integration. I am grateful to you for realizing that Ukraine's accession to the European Union is not just a question of economics or some abstract policy. It is a question of security and guarantees for the preservation of freedom and democracy in Central and Eastern Europe. Ukraine must receive the status of a candidate for EU membership in the near future. We must think about the post-war reconstruction of our country already now. When Russia loses, and this will inevitably happen, it will be necessary to prove to Russia and all other potential revanchists in the world that the war will not lead to the realization of their plans. We are already cooperating with your country in the field of digitization, we are already demonstrating to other European countries the advantages of modern digital systems, including in public administration. After the war, it will become even more relevant, I'm sure. For restoring the normal functioning of state institutions and local authorities. For the return of companies. For the cyber defense of Ukraine and the whole, I repeat - the whole of Europe. Ladies and Gentlemen! The people of Estonia! The Presidents of the three Baltic states and the President of Poland will arrive in Kyiv in a few hours. I look forward to meeting them, to meeting your President, Mr. Alar Karis. Such visits to the capital of our state are especially important now. They are important not only for us, not only as evidence of European support for our struggle for freedom. But also as evidence that all European defenders of freedom will continue to be united. Without any political or economic \"bows\" to Russia. Europeans must make every effort to restore international law immediately. To immediately force Russia to seek peace. This task can only be done jointly by everyone in Europe. At the level of the whole European Union. Together with other members of our anti-war coalition. If Europe wastes time, Russia will use it to expand the war zone to other countries. I believe that together we will never allow this. Thank you, Estonia! Glory to Ukraine!",
+          "bredd": 3000,
+          "hojd": 2000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Speech_by_President_of_Ukraine_Volodymyr_Zelenskyy_in_the_Riigikogu%2C_Estonian_Parliament_%2852001911406%29.jpg/960px-Speech_by_President_of_Ukraine_Volodymyr_Zelenskyy_in_the_Riigikogu%2C_Estonian_Parliament_%2852001911406%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Russo-Ukrainian War on 2022-04-13",
+            "Volodymyr Zelenskyy in April 2022"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The country becomes a candidate for EU membership North Macedonia",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: The country becomes a candidate for EU membership"
+      ]
     },
     {
       "id": "montenegro-forklarar-sig-sjalvstandigt",
@@ -1506,7 +1826,7 @@
       "start": 2006,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -1654,7 +1974,7 @@
       "start": 2007,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -1734,6 +2054,31 @@
           "smal": false
         },
         {
+          "fil": "File:MEPs call for action on energy prices, enlarge Schengen to Romania and Bulgaria - 52567218123.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:MEPs_call_for_action_on_energy_prices,_enlarge_Schengen_to_Romania_and_Bulgaria_-_52567218123.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "European Parliament",
+          "datum": "2022-12-14 10:27:02",
+          "datum_original": "2022-12-14 10:27:02",
+          "datum_fil": "2022-12-16 12:26:47",
+          "kredit": "https://www.flickr.com/photos/36612355@N08/52567218123/",
+          "beskrivning": "In a debate with Council and Commission on tomorrow’s EU summit, MEPs demanded lower energy prices and allowing Bulgaria and Romania to join the Schengen area. On behalf of the Czech Presidency of the Council, Minister for European Affairs Mikuláš Bek denounced the Russian military’s use of “winter as a weapon” in Ukraine. EU leaders will discuss how to increase collective pressure on Russia to end its war of aggression, he said, and will continue working on a coordinated approach to minimise the social and economic impact of the steep rise in energy prices. Commission President Ursula von der Leyen advocated a determined push forward of the clean transition in Europe. To achieve it, she proposed both increasing public investment and adapting EU rules on how it is spent, including via a sovereignty fund. The EU should also, she said, address the proposed Inflation Reduction Act, though she also stressed that “It is not the time for a trade war.”. President Von der Leyen predicted that “Putin’s war of aggression will fail (...) first, due to the enormous bravery of the Ukrainian people and, second, thanks to the international community’s remarkable unity.” “Let’s stay strong, united,” she concluded. Many MEPs welcomed the use of the rule of law conditionality mechanism and called for an end to the use of unanimity by member states in the Council. They welcomed the Commission President's proposals for the establishment of a sovereign fund to deal with measures taken by third countries. www.europarl.europa.eu/news/en/press-room/20221209IPR6442... This photo is free to use under Creative Commons license CC-BY-4.0 and must be credited: \"CC-BY-4.0: © European Union 2022– Source: EP\". (creativecommons.org/licenses/by/4.0/) No model release form if applicable. For bigger HR files please contact: webcom-flickr(AT)europarl.europa.eu",
+          "bredd": 3000,
+          "hojd": 2000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/MEPs_call_for_action_on_energy_prices%2C_enlarge_Schengen_to_Romania_and_Bulgaria_-_52567218123.jpg/960px-MEPs_call_for_action_on_energy_prices%2C_enlarge_Schengen_to_Romania_and_Bulgaria_-_52567218123.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "December 2022 Alsace photographs",
+            "European Parliament plenary session December 2022",
+            "Philippe Lamberts"
+          ],
+          "smal": false
+        },
+        {
           "fil": "File:MEPs call for action on energy prices, enlarge Schengen to Romania and Bulgaria - 52567138045.jpg",
           "filsida": "https://commons.wikimedia.org/wiki/File:MEPs_call_for_action_on_energy_prices,_enlarge_Schengen_to_Romania_and_Bulgaria_-_52567138045.jpg",
           "kalla": "commons-sok",
@@ -1758,31 +2103,6 @@
             "European Parliament plenary session December 2022"
           ],
           "smal": false
-        },
-        {
-          "fil": "File:MEPs call for action on energy prices, enlarge Schengen to Romania and Bulgaria - 52567218123.jpg",
-          "filsida": "https://commons.wikimedia.org/wiki/File:MEPs_call_for_action_on_energy_prices,_enlarge_Schengen_to_Romania_and_Bulgaria_-_52567218123.jpg",
-          "kalla": "commons-sok",
-          "licens": "CC BY 2.0",
-          "licensklass": "cc-by",
-          "licensstatus": "trolig",
-          "licensadress": "https://creativecommons.org/licenses/by/2.0",
-          "upphovsperson": "European Parliament",
-          "datum": "2022-12-14 10:27:02",
-          "datum_original": "2022-12-14 10:27:02",
-          "datum_fil": "2022-12-16 12:26:47",
-          "kredit": "https://www.flickr.com/photos/36612355@N08/52567218123/",
-          "beskrivning": "In a debate with Council and Commission on tomorrow’s EU summit, MEPs demanded lower energy prices and allowing Bulgaria and Romania to join the Schengen area. On behalf of the Czech Presidency of the Council, Minister for European Affairs Mikuláš Bek denounced the Russian military’s use of “winter as a weapon” in Ukraine. EU leaders will discuss how to increase collective pressure on Russia to end its war of aggression, he said, and will continue working on a coordinated approach to minimise the social and economic impact of the steep rise in energy prices. Commission President Ursula von der Leyen advocated a determined push forward of the clean transition in Europe. To achieve it, she proposed both increasing public investment and adapting EU rules on how it is spent, including via a sovereignty fund. The EU should also, she said, address the proposed Inflation Reduction Act, though she also stressed that “It is not the time for a trade war.”. President Von der Leyen predicted that “Putin’s war of aggression will fail (...) first, due to the enormous bravery of the Ukrainian people and, second, thanks to the international community’s remarkable unity.” “Let’s stay strong, united,” she concluded. Many MEPs welcomed the use of the rule of law conditionality mechanism and called for an end to the use of unanimity by member states in the Council. They welcomed the Commission President's proposals for the establishment of a sovereign fund to deal with measures taken by third countries. www.europarl.europa.eu/news/en/press-room/20221209IPR6442... This photo is free to use under Creative Commons license CC-BY-4.0 and must be credited: \"CC-BY-4.0: © European Union 2022– Source: EP\". (creativecommons.org/licenses/by/4.0/) No model release form if applicable. For bigger HR files please contact: webcom-flickr(AT)europarl.europa.eu",
-          "bredd": 3000,
-          "hojd": 2000,
-          "mime": "image/jpeg",
-          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/MEPs_call_for_action_on_energy_prices%2C_enlarge_Schengen_to_Romania_and_Bulgaria_-_52567218123.jpg/960px-MEPs_call_for_action_on_energy_prices%2C_enlarge_Schengen_to_Romania_and_Bulgaria_-_52567218123.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "kategorier": [
-            "December 2022 Alsace photographs",
-            "European Parliament plenary session December 2022",
-            "Philippe Lamberts"
-          ],
-          "smal": false
         }
       ],
       "soktext": "Bulgaria joins the EU Bulgaria"
@@ -1794,33 +2114,10 @@
       "start": 2007,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
-        {
-          "fil": "File:First Lady of the United States visits Mihail Kogalniceanu Air Base, Romania (7189454).jpg",
-          "filsida": "https://commons.wikimedia.org/wiki/File:First_Lady_of_the_United_States_visits_Mihail_Kogalniceanu_Air_Base,_Romania_(7189454).jpg",
-          "kalla": "commons-sok",
-          "licens": "Public domain",
-          "licensklass": "public-domain",
-          "licensstatus": "trolig",
-          "licensadress": null,
-          "upphovsperson": "U.S. Army 105MPAD by Spc. Thurnapuf Valle",
-          "datum": "Taken on 6 May 2022",
-          "datum_original": "Taken on 6 May 2022",
-          "datum_fil": "2024-12-29 22:42:25",
-          "kredit": "This image was released by the United States Army with the ID 220506-A-IL266-1408 (next) . This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing . العربية ∙ বাংলা ∙ Bahasa Indonesia ∙ Bahaso Jambi ∙ Deutsch ∙ Deutsch (Sie-Form) ∙ English ∙ español ∙ euskara ∙ فارسی ∙ français ∙ italiano ∙ 日本語 ∙ 한국어 ∙ македонски ∙ മലയാളം ∙ Plattdüütsch ∙ Nederlands ∙ polski ∙ پښتو ∙ português ∙ русский ∙ slovenščina ∙ svenska ∙ Türkçe ∙ українська ∙ 简体中文 ∙ 繁體中文 ∙ +/−",
-          "beskrivning": "First Lady of the United States Dr. Jill Biden meets with members of the Delaware National Guard supporting Area Support Group-Black Sea, at Mihail Kogalniceanu Air Base, Romania, on May 6, 2022. Since joining NATO in 2004 and the EU in 2007, Romania has demonstrated strong commitment to both organizations and has proven rescues as an excellent U.S. security partner in southeastern Europe and multiple conflict areas. (U.S. Army Photo by Spc. Thurnapuf Valle, 5th Mobile Public Affairs Detachment)",
-          "bredd": 5953,
-          "hojd": 3621,
-          "mime": "image/jpeg",
-          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/First_Lady_of_the_United_States_visits_Mihail_Kogalniceanu_Air_Base%2C_Romania_%287189454%29.jpg/960px-First_Lady_of_the_United_States_visits_Mihail_Kogalniceanu_Air_Base%2C_Romania_%287189454%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "kategorier": [
-            "Milimedia files, Romania (review needed)"
-          ],
-          "smal": false
-        },
         {
           "fil": "File:First Lady of the United States visits Mihail Kogalniceanu Air Base, Romania (7189511).jpg",
           "filsida": "https://commons.wikimedia.org/wiki/File:First_Lady_of_the_United_States_visits_Mihail_Kogalniceanu_Air_Base,_Romania_(7189511).jpg",
@@ -1839,6 +2136,29 @@
           "hojd": 3569,
           "mime": "image/jpeg",
           "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/First_Lady_of_the_United_States_visits_Mihail_Kogalniceanu_Air_Base%2C_Romania_%287189511%29.jpg/960px-First_Lady_of_the_United_States_visits_Mihail_Kogalniceanu_Air_Base%2C_Romania_%287189511%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Milimedia files, Romania (review needed)"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:First Lady of the United States visits Mihail Kogalniceanu Air Base, Romania (7189454).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:First_Lady_of_the_United_States_visits_Mihail_Kogalniceanu_Air_Base,_Romania_(7189454).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "U.S. Army 105MPAD by Spc. Thurnapuf Valle",
+          "datum": "Taken on 6 May 2022",
+          "datum_original": "Taken on 6 May 2022",
+          "datum_fil": "2024-12-29 22:42:25",
+          "kredit": "This image was released by the United States Army with the ID 220506-A-IL266-1408 (next) . This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing . العربية ∙ বাংলা ∙ Bahasa Indonesia ∙ Bahaso Jambi ∙ Deutsch ∙ Deutsch (Sie-Form) ∙ English ∙ español ∙ euskara ∙ فارسی ∙ français ∙ italiano ∙ 日本語 ∙ 한국어 ∙ македонски ∙ മലയാളം ∙ Plattdüütsch ∙ Nederlands ∙ polski ∙ پښتو ∙ português ∙ русский ∙ slovenščina ∙ svenska ∙ Türkçe ∙ українська ∙ 简体中文 ∙ 繁體中文 ∙ +/−",
+          "beskrivning": "First Lady of the United States Dr. Jill Biden meets with members of the Delaware National Guard supporting Area Support Group-Black Sea, at Mihail Kogalniceanu Air Base, Romania, on May 6, 2022. Since joining NATO in 2004 and the EU in 2007, Romania has demonstrated strong commitment to both organizations and has proven rescues as an excellent U.S. security partner in southeastern Europe and multiple conflict areas. (U.S. Army Photo by Spc. Thurnapuf Valle, 5th Mobile Public Affairs Detachment)",
+          "bredd": 5953,
+          "hojd": 3621,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/First_Lady_of_the_United_States_visits_Mihail_Kogalniceanu_Air_Base%2C_Romania_%287189454%29.jpg/960px-First_Lady_of_the_United_States_visits_Mihail_Kogalniceanu_Air_Base%2C_Romania_%287189454%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "kategorier": [
             "Milimedia files, Romania (review needed)"
           ],
@@ -1924,7 +2244,7 @@
       "start": 2007,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -1937,7 +2257,7 @@
       "start": 2008,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [
@@ -2033,7 +2353,7 @@
       "start": 2008,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -2183,7 +2503,7 @@
       "start": 2008,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -2272,29 +2592,6 @@
           "smal": false
         },
         {
-          "fil": "File:Deklarata e Pavaresise.jpg",
-          "filsida": "https://commons.wikimedia.org/wiki/File:Deklarata_e_Pavaresise.jpg",
-          "kalla": "commons-sok",
-          "licens": "CC BY-SA 3.0",
-          "licensklass": "cc-by-sa",
-          "licensstatus": "trolig",
-          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
-          "upphovsperson": "Ensar.koshi",
-          "datum": "2013-02-24 11:40:07",
-          "datum_original": "2013-02-24 11:40:07",
-          "datum_fil": "2013-02-24 12:37:48",
-          "kredit": "Own work",
-          "beskrivning": "Declaration of Independence of Kosovo",
-          "bredd": 3264,
-          "hojd": 2448,
-          "mime": "image/jpeg",
-          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Deklarata_e_Pavaresise.jpg/960px-Deklarata_e_Pavaresise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "kategorier": [
-            "Kosovo declaration of independence"
-          ],
-          "smal": false
-        },
-        {
           "fil": "File:Kosovo Independence Celebration with Flag.jpg",
           "filsida": "https://commons.wikimedia.org/wiki/File:Kosovo_Independence_Celebration_with_Flag.jpg",
           "kalla": "commons-sok",
@@ -2319,6 +2616,29 @@
             "Relations of Kosovo and Switzerland"
           ],
           "smal": false
+        },
+        {
+          "fil": "File:Deklarata e Pavaresise.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Deklarata_e_Pavaresise.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Ensar.koshi",
+          "datum": "2013-02-24 11:40:07",
+          "datum_original": "2013-02-24 11:40:07",
+          "datum_fil": "2013-02-24 12:37:48",
+          "kredit": "Own work",
+          "beskrivning": "Declaration of Independence of Kosovo",
+          "bredd": 3264,
+          "hojd": 2448,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Deklarata_e_Pavaresise.jpg/960px-Deklarata_e_Pavaresise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Kosovo declaration of independence"
+          ],
+          "smal": false
         }
       ],
       "soktext": "Kosovo’s declaration of independence Kosovo"
@@ -2330,7 +2650,7 @@
       "start": 2008,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [
@@ -2451,7 +2771,7 @@
       "start": 2008,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q201013",
       "kandidater": [
@@ -2487,7 +2807,7 @@
       "start": 2009,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -2500,7 +2820,7 @@
       "start": 2010,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [
@@ -2567,7 +2887,7 @@
       "start": 2012,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q1642003",
       "kandidater": [
@@ -2633,7 +2953,7 @@
       "start": 2012,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -2680,7 +3000,7 @@
       "start": 2012,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -2815,7 +3135,7 @@
       "start": 2012,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q4170280",
       "kandidater": [
@@ -2907,7 +3227,7 @@
       "start": 2013,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -2920,7 +3240,7 @@
       "start": 2013,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -3063,7 +3383,7 @@
       "start": 2013,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -3164,26 +3484,26 @@
           "smal": false
         },
         {
-          "fil": "File:Satul Trebujeni Orhei iarna.jpg",
-          "filsida": "https://commons.wikimedia.org/wiki/File:Satul_Trebujeni_Orhei_iarna.jpg",
+          "fil": "File:Satul Butuceni Orhei (1).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Satul_Butuceni_Orhei_(1).jpg",
           "kalla": "commons-sok",
           "licens": "CC BY-SA 4.0",
           "licensklass": "cc-by-sa",
           "licensstatus": "trolig",
           "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
           "upphovsperson": "Alex Prodan md",
-          "datum": "2012-01-19 10:40:18",
-          "datum_original": "2012-01-19 10:40:18",
-          "datum_fil": "2017-05-21 21:23:45",
+          "datum": "2011-08-27 11:12:28",
+          "datum_original": "2011-08-27 11:12:28",
+          "datum_fil": "2017-05-21 21:23:32",
           "kredit": "Own work",
           "beskrivning": "This is a photo of a natural heritage site in Moldova, id:",
           "bredd": 1440,
-          "hojd": 962,
+          "hojd": 965,
           "mime": "image/jpeg",
-          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Satul_Trebujeni_Orhei_iarna.jpg/960px-Satul_Trebujeni_Orhei_iarna.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Satul_Butuceni_Orhei_%281%29.jpg/960px-Satul_Butuceni_Orhei_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "kategorier": [
-            "Orhei National Park",
-            "Trebujeni, Orhei"
+            "Butuceni, Orhei",
+            "Orhei National Park"
           ],
           "smal": false
         }
@@ -3235,7 +3555,7 @@
       "start": 2014,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -3248,7 +3568,7 @@
       "start": 2015,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -3287,7 +3607,7 @@
       "start": 2016,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -3300,7 +3620,7 @@
       "start": 2016,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -3313,7 +3633,7 @@
       "start": 2016,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -3350,7 +3670,7 @@
       "start": 2017,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -3363,7 +3683,7 @@
       "start": 2017,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -3376,7 +3696,7 @@
       "start": 2018,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -3389,7 +3709,7 @@
       "start": 2019,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -3402,7 +3722,7 @@
       "start": 2020,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": "Q7888194",
       "kandidater": [
@@ -3540,7 +3860,7 @@
       "start": 2020,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -3682,7 +4002,7 @@
       "start": 2020,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -3826,7 +4146,7 @@
       "start": 2020,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -3839,7 +4159,7 @@
       "start": 2022,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -4366,7 +4686,7 @@
       "start": 2022,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -4379,7 +4699,7 @@
       "start": 2022,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -4469,7 +4789,7 @@
       "start": 2023,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -4482,7 +4802,7 @@
       "start": 2023,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -4621,7 +4941,7 @@
       "start": 2024,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -4634,7 +4954,7 @@
       "start": 2024,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -4647,7 +4967,7 @@
       "start": 2024,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -4660,7 +4980,7 @@
       "start": 2025,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -4673,7 +4993,7 @@
       "start": 2026,
       "varldsdel": "Europa",
       "period": "2000",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -4699,62 +5019,6 @@
             "2026 maps of Europe",
             "Maps by Maps.interlude",
             "Maps of the Eurozone"
-          ],
-          "smal": false
-        },
-        {
-          "fil": "File:Dual Price Labels - Leva and Euro 06.jpg",
-          "filsida": "https://commons.wikimedia.org/wiki/File:Dual_Price_Labels_-_Leva_and_Euro_06.jpg",
-          "kalla": "commons-sok",
-          "licens": "CC BY-SA 4.0",
-          "licensklass": "cc-by-sa",
-          "licensstatus": "trolig",
-          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
-          "upphovsperson": "DemieK07",
-          "datum": "2025-08-20 18:55:22",
-          "datum_original": "2025-08-20 18:55:22",
-          "datum_fil": "2025-08-21 01:34:09",
-          "kredit": "Own work",
-          "beskrivning": "Dual Price Labels as seen on an advertisment in T Market.",
-          "bredd": 2848,
-          "hojd": 4272,
-          "mime": "image/jpeg",
-          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Dual_Price_Labels_-_Leva_and_Euro_06.jpg/960px-Dual_Price_Labels_-_Leva_and_Euro_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "kategorier": [
-            "Enlargement of the eurozone",
-            "Money of Bulgaria",
-            "Price tags in Bulgaria",
-            "Price tags in euros",
-            "T Market"
-          ],
-          "smal": false
-        },
-        {
-          "fil": "File:Dual Price Labels - Leva and Euro Poster 02.jpg",
-          "filsida": "https://commons.wikimedia.org/wiki/File:Dual_Price_Labels_-_Leva_and_Euro_Poster_02.jpg",
-          "kalla": "commons-sok",
-          "licens": "CC BY-SA 4.0",
-          "licensklass": "cc-by-sa",
-          "licensstatus": "trolig",
-          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
-          "upphovsperson": "DemieK07",
-          "datum": "2025-08-20 18:54:30",
-          "datum_original": "2025-08-20 18:54:30",
-          "datum_fil": "2025-08-21 01:34:09",
-          "kredit": "Own work",
-          "beskrivning": "Poster in front of T Market, informing customers of the Dual Price Labels used in preparation for Bulgaria's entry into the eurozone..",
-          "bredd": 2848,
-          "hojd": 4272,
-          "mime": "image/jpeg",
-          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Dual_Price_Labels_-_Leva_and_Euro_Poster_02.jpg/960px-Dual_Price_Labels_-_Leva_and_Euro_Poster_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "kategorier": [
-            "Bulgarian-language posters",
-            "Enlargement of the eurozone",
-            "Money of Bulgaria",
-            "Posters of Bulgaria",
-            "Price tags in Bulgaria",
-            "Price tags in euros",
-            "T Market"
           ],
           "smal": false
         },
@@ -4786,6 +5050,33 @@
           "smal": false
         },
         {
+          "fil": "File:Dual Price Labels - Leva and Euro 06.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Dual_Price_Labels_-_Leva_and_Euro_06.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "DemieK07",
+          "datum": "2025-08-20 18:55:22",
+          "datum_original": "2025-08-20 18:55:22",
+          "datum_fil": "2025-08-21 01:34:09",
+          "kredit": "Own work",
+          "beskrivning": "Dual Price Labels as seen on an advertisment in T Market.",
+          "bredd": 2848,
+          "hojd": 4272,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Dual_Price_Labels_-_Leva_and_Euro_06.jpg/960px-Dual_Price_Labels_-_Leva_and_Euro_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Enlargement of the eurozone",
+            "Money of Bulgaria",
+            "Price tags in Bulgaria",
+            "Price tags in euros",
+            "T Market"
+          ],
+          "smal": false
+        },
+        {
           "fil": "File:Adoption of the Euro in Bulgaria - New Year's Shutdown - 01.jpg",
           "filsida": "https://commons.wikimedia.org/wiki/File:Adoption_of_the_Euro_in_Bulgaria_-_New_Year%27s_Shutdown_-_01.jpg",
           "kalla": "commons-sok",
@@ -4809,6 +5100,35 @@
             "Euro sign",
             "Eurozone",
             "Single Euro Payments Area"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Dual Price Labels - Leva and Euro Poster 02.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Dual_Price_Labels_-_Leva_and_Euro_Poster_02.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "DemieK07",
+          "datum": "2025-08-20 18:54:30",
+          "datum_original": "2025-08-20 18:54:30",
+          "datum_fil": "2025-08-21 01:34:09",
+          "kredit": "Own work",
+          "beskrivning": "Poster in front of T Market, informing customers of the Dual Price Labels used in preparation for Bulgaria's entry into the eurozone..",
+          "bredd": 2848,
+          "hojd": 4272,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Dual_Price_Labels_-_Leva_and_Euro_Poster_02.jpg/960px-Dual_Price_Labels_-_Leva_and_Euro_Poster_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Bulgarian-language posters",
+            "Enlargement of the eurozone",
+            "Money of Bulgaria",
+            "Posters of Bulgaria",
+            "Price tags in Bulgaria",
+            "Price tags in euros",
+            "T Market"
           ],
           "smal": false
         }

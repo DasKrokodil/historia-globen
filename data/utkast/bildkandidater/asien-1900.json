@@ -4,11 +4,11 @@
   "anmarkning": "FÖRSLAG, inte beslut. Kandidaterna är hämtade automatiskt och måste kontrolleras manuellt innan någon används: öppna filsidan (`filsida`), läs licensmallen, kontrollera att bilden visar själva händelsen (inte en karta, en nutida minnessten eller något annat) och skriv bildtexten ur det filsidan säger. Licensklassningen är en automatisk gissning ur Commons API (\"trolig\"); filsidans licensmall kontrolleras av tools/bild_hamta.py eller tools/bildbatch.py --licens, och \"flagga\" avgörs av en människa. Appen läser inte den här filen (data/utkast/). Se docs/bilder-riktiga.md.",
   "generated": {
     "handelser": 106,
-    "kandidater": 166,
-    "troliga": 155,
+    "kandidater": 177,
+    "troliga": 166,
     "flaggade": 10,
     "avvisade": 1,
-    "smala": 36,
+    "smala": 40,
     "ej_hamtade": 0
   },
   "handelser": [
@@ -101,7 +101,7 @@
       "start": 1918,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q967831",
       "kandidater": [
@@ -190,7 +190,7 @@
       "start": 1926,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -241,29 +241,6 @@
           "smal": false
         },
         {
-          "fil": "File:Ornate Cao Dai temple (Thánh Thất Cái Bè) for Caodaism faith. Cai Be (61558).jpg",
-          "filsida": "https://commons.wikimedia.org/wiki/File:Ornate_Cao_Dai_temple_(Th%C3%A1nh_Th%E1%BA%A5t_C%C3%A1i_B%C3%A8)_for_Caodaism_faith._Cai_Be_(61558).jpg",
-          "kalla": "commons-sok",
-          "licens": "CC BY 4.0",
-          "licensklass": "cc-by",
-          "licensstatus": "trolig",
-          "licensadress": "https://creativecommons.org/licenses/by/4.0",
-          "upphovsperson": "Andre Hospers",
-          "datum": "27 February 2025 (according to Exif data)",
-          "datum_original": "27 February 2025 (according to Exif data)",
-          "datum_fil": "2025-05-04 18:49:10",
-          "kredit": "Own work",
-          "beskrivning": "Ornate Cao Dai temple (Thánh Thất Cái Bè) for Caodaism faith. Cai Be, Tien Giang Province, southern Vietnam, Asia",
-          "bredd": 2268,
-          "hojd": 4032,
-          "mime": "image/jpeg",
-          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Ornate_Cao_Dai_temple_%28Th%C3%A1nh_Th%E1%BA%A5t_C%C3%A1i_B%C3%A8%29_for_Caodaism_faith._Cai_Be_%2861558%29.jpg/960px-Ornate_Cao_Dai_temple_%28Th%C3%A1nh_Th%E1%BA%A5t_C%C3%A1i_B%C3%A8%29_for_Caodaism_faith._Cai_Be_%2861558%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "kategorier": [
-            "Cao Dai Temple of Cai Be"
-          ],
-          "smal": false
-        },
-        {
           "fil": "File:Ornate Cao Dai temple (Thánh Thất Cái Bè) for Caodaism faith. Cai Be (58902).jpg",
           "filsida": "https://commons.wikimedia.org/wiki/File:Ornate_Cao_Dai_temple_(Th%C3%A1nh_Th%E1%BA%A5t_C%C3%A1i_B%C3%A8)_for_Caodaism_faith._Cai_Be_(58902).jpg",
           "kalla": "commons-sok",
@@ -281,6 +258,29 @@
           "hojd": 2268,
           "mime": "image/jpeg",
           "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Ornate_Cao_Dai_temple_%28Th%C3%A1nh_Th%E1%BA%A5t_C%C3%A1i_B%C3%A8%29_for_Caodaism_faith._Cai_Be_%2858902%29.jpg/960px-Ornate_Cao_Dai_temple_%28Th%C3%A1nh_Th%E1%BA%A5t_C%C3%A1i_B%C3%A8%29_for_Caodaism_faith._Cai_Be_%2858902%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Cao Dai Temple of Cai Be"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Ornate Cao Dai temple (Thánh Thất Cái Bè) for Caodaism faith. Cai Be (61558).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ornate_Cao_Dai_temple_(Th%C3%A1nh_Th%E1%BA%A5t_C%C3%A1i_B%C3%A8)_for_Caodaism_faith._Cai_Be_(61558).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Andre Hospers",
+          "datum": "27 February 2025 (according to Exif data)",
+          "datum_original": "27 February 2025 (according to Exif data)",
+          "datum_fil": "2025-05-04 18:49:10",
+          "kredit": "Own work",
+          "beskrivning": "Ornate Cao Dai temple (Thánh Thất Cái Bè) for Caodaism faith. Cai Be, Tien Giang Province, southern Vietnam, Asia",
+          "bredd": 2268,
+          "hojd": 4032,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Ornate_Cao_Dai_temple_%28Th%C3%A1nh_Th%E1%BA%A5t_C%C3%A1i_B%C3%A8%29_for_Caodaism_faith._Cai_Be_%2861558%29.jpg/960px-Ornate_Cao_Dai_temple_%28Th%C3%A1nh_Th%E1%BA%A5t_C%C3%A1i_B%C3%A8%29_for_Caodaism_faith._Cai_Be_%2861558%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "kategorier": [
             "Cao Dai Temple of Cai Be"
           ],
@@ -332,7 +332,7 @@
       "start": 1929,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -345,11 +345,136 @@
       "start": 1931,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "Alam Ara, India’s first sound film Majestic Cinema"
+      "kandidater": [
+        {
+          "fil": "File:Alam Ara advertisement.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Alam_Ara_advertisement.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Imperial Film Company",
+          "datum": "1931-03",
+          "datum_original": "1931-03",
+          "datum_fil": "2021-01-07 07:33:01",
+          "kredit": "https://garga-archives.com/writings/the-making-of-alamara-interview-with-ardeshir-irani/",
+          "beskrivning": "Iklan dari Alam Ara, c. Maret 1931",
+          "bredd": 1966,
+          "hojd": 2642,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Alam_Ara_advertisement.jpg/960px-Alam_Ara_advertisement.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Alam Ara (1931 film)"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Alam Ara advertisement (2).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Alam_Ara_advertisement_(2).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Imperial Film Company",
+          "datum": "1931-03",
+          "datum_original": "1931-03",
+          "datum_fil": "2021-01-07 07:48:01",
+          "kredit": "https://www.lifo.gr/team/sansimera/36761",
+          "beskrivning": "Sebuah iklan dari Alam Ara, c. Maret 1931. Iklan ini muncul dalam sebuah artikel yang diterbitkan oleh majalah Lifo pada 2014.",
+          "bredd": 708,
+          "hojd": 914,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Alam_Ara_advertisement_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Alam Ara (1931 film)"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Alam Ara poster, 1931.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Alam_Ara_poster,_1931.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "1931",
+          "datum_original": "1931",
+          "datum_fil": "2014-06-09 08:40:14",
+          "kredit": "http://www.hindustantimes.com/Images/2013/4/eb8e6be0-96c7-4981-a175-7fff2fa7834cWallpAutoWallpaper2.JPG",
+          "beskrivning": "Theatrical release poster of the film Alam Ara.",
+          "bredd": 417,
+          "hojd": 552,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Alam_Ara_poster%2C_1931.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Alam Ara (1931 film)",
+            "English-language posters",
+            "Film posters of India"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:Ardeshir Irani recording Alam Ara, 1931.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ardeshir_Irani_recording_Alam_Ara,_1931.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "1931",
+          "datum_original": "1931",
+          "datum_fil": "2021-06-01 05:51:40",
+          "kredit": "https://garga-archives.com/site/assets/files/1096/010-alam_ara_recording.jpg",
+          "beskrivning": "Director, Ardeshir Irani recording, Alam Ara first Indian Talkie, 1931.",
+          "bredd": 1202,
+          "hojd": 1783,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Ardeshir_Irani_recording_Alam_Ara%2C_1931.jpg/960px-Ardeshir_Irani_recording_Alam_Ara%2C_1931.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Alam Ara (1931 film)",
+            "Ardeshir Irani",
+            "Film stills of films of India"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:Zubeida in Alam Ara, 1931.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Zubeida_in_Alam_Ara,_1931.jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "2022-11-26",
+          "datum_original": "2022-11-26",
+          "datum_fil": "2022-11-26 18:10:02",
+          "kredit": "https://m.facebook.com/393069460736800/photos/a.398122140231532/818506674859741/?type=3",
+          "beskrivning": "Zubeida in Alam Ara , 1931",
+          "bredd": 322,
+          "hojd": 295,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Zubeida_in_Alam_Ara%2C_1931.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Alam Ara (1931 film)",
+            "Film stills of films of India",
+            "Zubeida"
+          ],
+          "smal": true
+        }
+      ],
+      "soktext": "Alam Ara, India’s first sound film Majestic Cinema",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: Alam Ara, India’s first sound film"
+      ]
     },
     {
       "id": "yukawas-mesonteori",
@@ -844,7 +969,7 @@
       "start": 1946,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -934,7 +1059,7 @@
       "start": 1947,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q244939",
       "kandidater": [
@@ -972,7 +1097,7 @@
       "start": 1947,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [
@@ -1446,7 +1571,7 @@
       "start": 1949,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -1587,7 +1712,7 @@
       "start": 1950,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -1816,7 +1941,7 @@
       "start": 1950,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -2046,7 +2171,7 @@
       "start": 1951,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -2185,7 +2310,7 @@
       "start": 1951,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -2324,7 +2449,7 @@
       "start": 1953,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -2590,7 +2715,7 @@
       "start": 1954,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -2603,7 +2728,7 @@
       "start": 1955,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -2665,7 +2790,7 @@
       "start": 1956,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [],
@@ -2678,7 +2803,7 @@
       "start": 1958,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q700442",
       "kandidater": [
@@ -2861,7 +2986,7 @@
       "start": 1961,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [
@@ -3068,7 +3193,7 @@
       "start": 1964,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -3212,7 +3337,7 @@
       "start": 1964,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [],
@@ -4158,7 +4283,7 @@
       "start": 1972,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [],
@@ -4262,7 +4387,7 @@
       "start": 1975,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -4402,7 +4527,7 @@
       "start": 1978,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -4415,7 +4540,7 @@
       "start": 1980,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -4428,7 +4553,7 @@
       "start": 1980,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q717461",
       "kandidater": [
@@ -4553,11 +4678,48 @@
       "start": 1980,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "China sets up its first special economic zones Shenzhen"
+      "kandidater": [
+        {
+          "fil": "File:PIIGS Mk 4 map.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:PIIGS_Mk_4_map.png",
+          "kalla": "commons-sok-titel",
+          "licens": "CC BY 3.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/3.0",
+          "upphovsperson": "The original uploader was Snow storm in Eastern Asia at English Wikipedia .",
+          "datum": "4 June 2010 (original upload date)",
+          "datum_original": "4 June 2010 (original upload date)",
+          "datum_fil": "2015-10-07 23:23:07",
+          "kredit": "Transferred from en.wikipedia to Commons by Oxyman using CommonsHelper .",
+          "beskrivning": "I modified a copy of the map 'File:Commonwealth games 1998 medal winners.PNG' by Commons user Roke . It replaces my map 'File:PIGS Mk 3 map.png' which became defective would not update, when I uploaded the updated image. I added Antarctica to it.-- Snow storm in Eastern Asia ( talk ) 15:03, 4 June 2010 (UTC) The map's time frame is from 1st January 2007 to 1st July 31 2010. Sorry about the length, I have globalized it. The price of Nickel boomed in the late 1990s, then the price of nickel imploded from around $51,000 /£36,700 per metric ton in the May of 2007 to about $11,550/£8,300 per metric ton in the January of 2009. Prices were only just starting to recover as of January 2010, but most of Australia's nickel mines had gone bankrupt by then. As the price for high grade nickel sulphate ore recovered in 2010, so did the Australian mining industry. By late 2010 both Iceland , the UK , the USA and Latvia are recovering after their major 2008 and 2009 banking failures and closures (Northern Rock, Icesave, Lehman Broths, etc). Belarus had a 20% overnight devaluation of the national currency on 2 January 2009. Germany and Egypt were going down with a heavy budget deficit on May 6th and February the 24th, 2010, respectively. The Czech Republic had a heavy budget deficit by 22-09-2009. The banking situation still remains unbalanced, and major banking breakdowns are now limited thanks to the guaranty of public funds in the USA. The Euro-zone is still to recover, but generally hasn't been affected by such profound banking failures, with the exception of Greece , Spain , Belgium and the UK . Slovakia gave money to their folding central bank on the 8th of December, 2009, and Norway ’s oil output fell in both 2009 and 2010. 40% of Bosnians were jobless in mid 2010. Concerning the European ' PIIGS ' countries shown on the map : Consecutively to the severe crisis in Greece , some speculation was made against other Euro-zone states, using the pejorative name of PIIGS (combination of the initials of Portugal, Italy, Ireland, Greece and Spain) to increase the fear and the feelings of messiness these countries may give to many investors who only have an incomplete knowledge of their economy. If Ireland is most definitely in a difficult situation, Italy has strictly no reason to be compared to Greece , with a deficit of less than a half of the Greek one. Although severely affected in terms of unemployment, Spain has already been through such situations in the past (most of the 80's and 90's) without any risk of bankruptcy , and it is important to remember the actual deficit comes after years of positive balance. Thanks to this, the debt refund (interest included) represent, today, less in percentage in the annual budget for 2010, than it did in any of the last fifteen years. Besides, the failing UK deserved more than any other to be associated with the failed state of Greece . But, apart from the questionable nicknames (may \"GUK\" sound less funny than \"PIIGS\"?), all this shows how much words and rumours can play important roles in a somewhat serious and full of severe consequences subject : world economy. In any case, UK is indeed not far from Greece in terms of public debt, and surely more exposed than some of the so called \"PIIGS\". In conclusion, ridiculous rumours (\"France out of the Euro\", \"Spain bankruptcy\") and scurrilous nicknames (PIIGS) obviously helped speculation against the Euro-zone, by increasing the panic induced by the quite real and serious Greek crisis. It is however important to remember that Greece represents for the European Union hardly much more than Oklahoma for the USA , while in America, much weightier states than Oklahoma , like California , are in very difficult situation too. In fact, this speculation against the Euro allowed a side effect : the purchase of huge amounts of US Dollars in a key moment of the crisis, giving at least some value to China's colossal reserves (almost exclusively in US Dollars ) and allowing the USA to benefit from more time ahead, to carry on going through this crisis, in hope of an eventual true recovery (independent of public stimulus), which is the only viable option for the world's biggest economy to overcome its abyssal financial depression. Since 2008, the \"PIIGS\" strategy is just one of different attempts : One of the most representative of the precedent rumours was in late 2008 and early 2009, about probable doom-like chain reactions in Eastern European countries, regarding local private banking failures (which, eventually, did not happen to be that bad)... Chile‘s economy shrank 4.5% in 2009 and Algeria’s gas exports fell b 3.9% in 2009 due to reduced demand in the EU . Drought has hit some parts of the Magreb and Iberia badly in 2009 and 2010. About 37.3 million (37,3000,000) Americans, or about 12.5% of the population, were living in poverty during 2007 according to timesofoman.com. Other sources put higher poverty rates up for Uzbekistan and Tadjikistan . The IMF gave a 3, 500,000,000 loan to Belarus on January the 3rd, 2009, according to www.thefreelibrary.com. Despite of all this some Arabian economies were doing well. The Oxford Business Group and the International Monetary Fund (I.M.F.) report on the 11th of June, 2009, that Bahrain should see an economic increase of 2.6 % in the fiscal year of 2009 to 2010. Oman’s tourist industry grew, but a dip in oil exports caused a brief recession by May 2009. Saudi Arabia , Quatar and Kuwait were also seeing limited positive economic growth during 2009 and 2010. Surprisingly, The Emirate of Dubai went temporarily bankrupt on the 24th of March, 2009. Abu Dhabi has also saw a heavy slip in real estate sales since 2008 and subsequently prices have also slipped slightly downwards in 2010. Inevitably the crisis has affected all countries in region some ways, but certain countries were vastly affected more than others. In Africa, between May 12th and 26th, both Mauritania , the Sénégal River Area and neighbouring parts of both Senegal and Mali faced both a drought and famine in 2010. Their economies were damaged by this to. The Johannesburg Stock Exchange fell by 31% in 2008. Mining authorities announced on the 10th of December, 2009, that the Dikulushi Mine , which is situated in the Democratic Republic of the Congo ’s Katanga Province , would close due to poor copper prices. In Central America Dollarization damages some states like El Salvador , Armenia had an increase of consumer prices by 20-30% on March 3rd, 2009. Azerbijan had budget surplus of 4.9% on May 13th, 2010. Thailand was planning to cut it’s budget deficit to 4% in 2011. They had a Bt400 billion deficit in January 28, 2010 and a Bt150 billion the fiscal year 0f 2008 (2009 was in keeping with the trend, but not specified). Deloitte say Canadian consumers are increasing their debt-to-disposable-income ratios to more than 130% on February 04, 2009 and Canada‘s budget deficits totalled C$85 billion ($69 billion) over five years as the result of a recession and a C$40 billion two-year stimulus package packed with infrastructure spending, tax cuts and targeted loans by January 27, 2009. Poland's general government deficit widened to 7.1 percent of gross domestic product 2009, but slightly narrower than the government's estimate. By 29 July, 2009, Brazil’s first-half nominal budget deficit index, including federal and local governments and state companies, widened to 43.7 billion Reais ($23 billion), the biggest gap since the modern records began in 2001. By the 18th January, 2010, Angola began to diversify it’s economy and on the 15th of May, 2010, Angolan entrepreneurial activity remained low. Haiti’s earthquake of 2010 had ruined the economy. In Singapore , the economy shrank by 2.1% in 2009, but may grow by 4.5% to 6.5% in 2010. By March, 2010, Vietnam had spent 1% of it’s GDP ($1billion) on subsidising the economy, but 5.32% growth seen likely by Vietnam for the whole of 2009. By the 13th of February, 2009, the Dutch economy shrank 0.9%. On the 6th of March, 2009, Indonesia’s government forecast a maximum 4 per cent growth as the recession devastated East Timor during March, 2009. Cuba entered a severe recession by December, 2008, and New Zealand was in recession by August, 2008. The Finnish central bank forecast, annual Finnish GDP to contract by 7.2% in 2009, remain unchanged in 2010 and grow 1.6% in 2011. Republic of Congo's real GDP rose by 8.30% in 2009. Mongolian bulk trading sales were increased 45.2% compared with the same period of last Year May 15, 2010. Kenyan tea and coffee exports fell by just under 50% in 2008, but recovered in 2009. Nigeria’s economy is sadly being corrupted and in need restructuring reforms. Mauritania’s economy is in need of restructuring reforms and fiscal discipline. Today, high oil revenues and a small population give Libya one of the highest GDPs per person in Africa and have allowed the Libyan state to provide an extensive level of social security, particularly in the fields of housing and education. Many problems still beset Libya's economy however; unemployment is the highest in the region at 21% according to the latest census figures. Pakistan would also receive a yearly loan from Japan worth $500 million from 2006 to 2011 to help develop I.T. usage. The name of the Central Bank of Nigeria has been used in a series of so-called 'Nigerian 419 Scams'. The fraudster sends an e-mail that appears to come from a Central Bank employee to millions of people saying the Bank has found an excess of money, or a debt owing to, a person or persons who have since died, and they wish to export it. The victim submits his own bank account so that the money may be placed therein, only to find that within a week his account is empty. The bank is in no way associated with such scams. Malian , Kirgizian and Burkina Faso organic cotton bucked the down turn in 2010, while Zimbabwe 's hyper inflation reached 25,000% in 2009. Taiwan was in recession as its economy contracted by a record 8.36%. by February 18, 2009. Most pacific islands were in a recession from 2008 to 2010. Economic Growth was expected to rise slightly in resource-rich Papua New Guinea, lifting the overall growth rate in the Pacific to 3.7 per cent from 2.4%. South Korea’s exports Slid 21.2% and the economy only grew by 0.1% between January and March 2009, when compared with the last quarter of 2008. Vietnam 's economy looked very shaky between 2009 and 2010 as a recession bit. The Ivory Coast ’s chocolate /cocoa bean exports were booming in 2010. The Asian Development Bank reports Vanuatu‘s would expand by 0.5 per cent this year after contracting an estimated 1.4 per cent last year.By measuring currency devaluation , equity market decline, and the rise in sovereign bond spreads, a picture of financial devastation emerges. Since these three indicators show financial weakness, taken together, they capture the impact of the crisis. The Carnegie Endowment for International Peace reports in its International Economics Bulletin that Ukraine and Hungary , as well as Argentina and Jamaica , are the countries most deeply affected by the crisis. Other severely affected countries are Ireland , Russia , Mexico , the Baltic states , United States and United Kingdom . By contrast, China , Japan , India , Iran , Peru and Australia are \"among the least affected\". Commodity, food, fuel and metal prices fluctuated heavily at this time with both the lead and Zinc prices rose sharply in early 2007, then collapsed to nearly their original starting price by the end of the next year. [ 1 ] Lead and Zink prices began to rise in early 2007 due to increased word wide demand. Prices were about $1,200 per tonne of lead in the October and then hurtled up to $2,220 per tonne of lead by September. Despite the Bullish market condition, the price had collapsed by the July of 2009 and was only worth about $1,400 per tonne of lead. The lead and Zinc markets became rather Bearish for several months afterwards. Prices were hovering at between $1,770 and $2,175 per tonne of lead [ 2 ] as the markets became more bullish after China 's car scrapage scheme had caused a general upturn in lead, zinc, cadmium and Aluminium prices. [ 3 ] By the June of 2010 prices stood at only $870 per tonne of lead bad back to about $2,200 in the July of 2010 [ 4 ] A Chinese mining company opened a new Tantalum mine in the DRC in early 2010. The blizzards of the winter of 2009-2010 caused heavy damage in Russia , China and Mongolia , which appeared to have posible long term consiquences. [ 5 ] [ 6 ] The Northern Hemisphere Summer heatwave 2010 affected the region's trade stats. New York City saw temperature as high as 35 °C in some areas and it was predicted to reach 38C the next day. A report released by the Wall Street Journal on July 7, saying that June saw retail sails rise over the American Independence Day holiday Father's Day , especially along the East Coast of America. [ 7 ] By July 3, retail sales had risen by 3.9% from the year-ago period and 1% over the previous week, according to the International Council of Shopping Centers , and Goldman Sachs and Johnson Redbook Research also showed a sales gain in the final week of June, citing the hot weather. Consumers hid from the heat in air-conditioned shopping malls and bought more goods than usual summer merchandise like ice cream , air conditioners , fans , swimwear , hats , sun screen , vest tops and pool and beach equipment were all selling like the proverbial hotcakes, whilst unusualy heavy monsoons hit other parts of the nation. The Chinese heat wave made commodities including sugar cane , flowers , tea , fruit , potatoes , rapeseed , medicinal ingredients , tobacco , wheat , rubber and coffee have been severely affected with output reduced by as much as 50%. Authorities began to fear unrest due to soaring food prices and sent more than 10,000 armed police to the affected regions to ensure stability and help with water supplies. One of the European heat waves left and overheating Morocco in early July, for the Iberian Peninsula was attributed to the regional hot air currents that depart from the Sahara desert in Northern Africa at about 1,000 meters in altitude , which facilitated a movement in the hot air towards the Balkans and the Ukraine via the Straits of Gibraltar , Spain and Italy . For the rest of the information and the key, then enlarge the image. -- Snow storm in Eastern Asia ( talk ) 02:38, 15 May 2010 (UTC)",
+          "bredd": 3180,
+          "hojd": 1485,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/PIIGS_Mk_4_map.png/960px-PIIGS_Mk_4_map.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2015 maps of the world",
+            "Disasters",
+            "Economic crises",
+            "Economic maps of the world",
+            "Economy in the 2000s",
+            "Epidemiology of hunger",
+            "Financial speculations",
+            "Macroeconomics",
+            "Next-best-action marketing",
+            "Price maps of the world",
+            "Response-rate ratio"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "China sets up its first special economic zones Shenzhen",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: China sets up its first special economic zones"
+      ]
     },
     {
       "id": "tankerkriget",
@@ -4641,7 +4803,7 @@
       "start": 1984,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -4820,7 +4982,7 @@
       "start": 1987,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q4501943",
       "kandidater": [
@@ -4899,7 +5061,7 @@
       "start": 1988,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [
@@ -5198,11 +5360,134 @@
       "start": 1991,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
-      "kandidater": [],
-      "soktext": "The first FIFA Women’s World Cup Guangzhou"
+      "kandidater": [
+        {
+          "fil": "File:FIFA World cup hosts.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:FIFA_World_cup_hosts.png",
+          "kalla": "commons-sok-titel",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "Smurrayinchester",
+          "datum": "The original map was published in 2006 and updated over time.",
+          "datum_original": "The original map was published in 2006 and updated over time.",
+          "datum_fil": "2023-10-21 11:43:09",
+          "kredit": "The original map was made by Smurrayinchester.",
+          "beskrivning": "This is a map showing the locations of all w:FIFA World Cup hosts as of 2022. Note that Germany hosted first as West Germany. Also note that South Korea and Japan were co-hosts in 2002. see also Women's World cup hosts.png",
+          "bredd": 1461,
+          "hojd": 643,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/FIFA_World_cup_hosts.png/960px-FIFA_World_cup_hosts.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "FIFA World Cup maps"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:2027 Oceania Qualifiers, First Round 09 (ASA-COK).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:2027_Oceania_Qualifiers,_First_Round_09_(ASA-COK).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Jesper Stinson",
+          "datum": "2025-12-01",
+          "datum_original": "2025-12-01",
+          "datum_fil": "2025-12-13 12:56:38",
+          "kredit": "Eigenes Werk",
+          "beskrivning": "Erste Runde der OFC-Qualifikation zur Fußball-Weltmeisterschaft der Frauen 2027 auf dem CIFA Academy Field: Finale ( Amerikanisch-Samoa gegen Cookinseln 4:0) und Spiel um Platz 3 ( Tonga gegen Tahiti 4:1); Stadion: CIFA Academy Field, auf Rarotonga , gelegen unmittelbar neben dem Headquarter der Cook Islands Football Association",
+          "bredd": 720,
+          "hojd": 960,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/8/87/2027_Oceania_Qualifiers%2C_First_Round_09_%28ASA-COK%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Qualification for the 2027 FIFA Women's World Cup",
+            "Women's association football in the Cook Islands"
+          ],
+          "smal": true
+        },
+        {
+          "fil": "File:2027 Oceania Qualifiers, First Round 13 (TGA-TAH).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:2027_Oceania_Qualifiers,_First_Round_13_(TGA-TAH).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Jesper Stinson",
+          "datum": "2025-12-01",
+          "datum_original": "2025-12-01",
+          "datum_fil": "2025-12-13 12:57:00",
+          "kredit": "Own work",
+          "beskrivning": "Erste Runde der OFC-Qualifikation zur Fußball-Weltmeisterschaft der Frauen 2027 auf dem CIFA Academy Field: Finale ( Amerikanisch-Samoa gegen Cookinseln 4:0) und Spiel um Platz 3 ( Tonga gegen Tahiti 4:1); Stadion: CIFA Academy Field, auf Rarotonga , gelegen unmittelbar neben dem Headquarter der Cook Islands Football Association",
+          "bredd": 1536,
+          "hojd": 2048,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/2027_Oceania_Qualifiers%2C_First_Round_13_%28TGA-TAH%29.jpg/960px-2027_Oceania_Qualifiers%2C_First_Round_13_%28TGA-TAH%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Qualification for the 2027 FIFA Women's World Cup",
+            "Women's association football in the Cook Islands"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:2027 Oceania Qualifiers, First Round 05 (CIFA Complex).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:2027_Oceania_Qualifiers,_First_Round_05_(CIFA_Complex).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Jesper Stinson",
+          "datum": "2025-12-01",
+          "datum_original": "2025-12-01",
+          "datum_fil": "2025-12-13 12:56:31",
+          "kredit": "Eigenes Werk",
+          "beskrivning": "Erste Runde der OFC-Qualifikation zur Fußball-Weltmeisterschaft der Frauen 2027 auf dem CIFA Academy Field: Finale ( Amerikanisch-Samoa gegen Cookinseln 4:0) und Spiel um Platz 3 ( Tonga gegen Tahiti 4:1); Stadion: CIFA Academy Field, auf Rarotonga , gelegen unmittelbar neben dem Headquarter der Cook Islands Football Association",
+          "bredd": 1536,
+          "hojd": 2048,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/2027_Oceania_Qualifiers%2C_First_Round_05_%28CIFA_Complex%29.jpg/960px-2027_Oceania_Qualifiers%2C_First_Round_05_%28CIFA_Complex%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Qualification for the 2027 FIFA Women's World Cup",
+            "Women's association football in the Cook Islands"
+          ],
+          "smal": false
+        },
+        {
+          "fil": "File:2027 Oceania Qualifiers, First Round 04 (CIFA Complex).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:2027_Oceania_Qualifiers,_First_Round_04_(CIFA_Complex).jpg",
+          "kalla": "commons-sok-titel",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Jesper Stinson",
+          "datum": "2025-12-01",
+          "datum_original": "2025-12-01",
+          "datum_fil": "2025-12-13 12:56:31",
+          "kredit": "Eigenes Werk",
+          "beskrivning": "Erste Runde der OFC-Qualifikation zur Fußball-Weltmeisterschaft der Frauen 2027 auf dem CIFA Academy Field: Finale ( Amerikanisch-Samoa gegen Cookinseln 4:0) und Spiel um Platz 3 ( Tonga gegen Tahiti 4:1); Stadion: CIFA Academy Field, auf Rarotonga , gelegen unmittelbar neben dem Headquarter der Cook Islands Football Association",
+          "bredd": 1536,
+          "hojd": 2048,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/2027_Oceania_Qualifiers%2C_First_Round_04_%28CIFA_Complex%29.jpg/960px-2027_Oceania_Qualifiers%2C_First_Round_04_%28CIFA_Complex%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Qualification for the 2027 FIFA Women's World Cup",
+            "Women's association football in the Cook Islands"
+          ],
+          "smal": false
+        }
+      ],
+      "soktext": "The first FIFA Women’s World Cup Guangzhou",
+      "anmarkningar": [
+        "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: The first FIFA Women’s World Cup"
+      ]
     },
     {
       "id": "liberaliseringen-av-indiens-ekonomi",
@@ -5211,7 +5496,7 @@
       "start": 1991,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -5383,7 +5668,7 @@
       "start": 1995,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "two-sources",
       "wikidata": null,
       "kandidater": [
@@ -5521,7 +5806,7 @@
       "start": 1996,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": null,
       "kandidater": [],
@@ -5643,7 +5928,7 @@
       "start": 1999,
       "varldsdel": "Asien",
       "period": "1900",
-      "hamtad": "2026-12-09",
+      "hamtad": "2026-12-10",
       "review": "source-checked",
       "wikidata": "Q714320",
       "kandidater": [
