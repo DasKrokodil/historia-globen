@@ -6,7 +6,7 @@ Uppdaterar förslaget om 100 personer i [personurval.md](../issue-2643/personurv
 - Körningen: 3 000 kandidater, 938 levande bortsorterade, 2 062 avlidna. 63 klarar tröskeln 260 med minst ett fält.
 - **Lista: 112 personer** (A 63, D 5, B 29, K 15). Över 100 är tillåtet (upp till 150; tröskeln höjs inte för att klippa).
 - **A:** alla 60 från förslaget kvarstår, inklusive Charlie Chaplin. Nya: Christofer Columbus (262), Michael Jackson (342) och Marilyn Monroe (261), eftersom populärmusik och film nu räknas som konst.
-- **D, utsedda av DasKrokodil:** Marco Polo (228), Ferdinand Magellan (210), Vasco da Gama (196). De ligger under tröskeln och tas med på ditt beslut, inte på poäng. Elvis Presley (230) och Walt Disney (231) har jag lagt till här eftersom du tog tillbaka undantaget för just dem; de ligger också under tröskeln (se fråga 1).
+- **D, utsedda av DasKrokodil:** Marco Polo (228), Ferdinand Magellan (210), Vasco da Gama (196). De ligger under tröskeln och tas med på ditt beslut, inte på poäng. Elvis Presley (230) och Walt Disney (231) ligger också här: de ligger under tröskeln och är med på ditt beslut 2026-12-10 att de självklart ska vara med.
 - **B och K:** de regionala delarna är oförändrade i princip och har fått mindre plats i dokumentet. Omstridda ledare behålls (Mugabe, Marcos, Saddam Hussein), Franciskus behålls. Akira Kurosawa (191) är tillbaka i B eftersom film räknas, och Hokusai (189) går ur. Marlene Dietrich (219) är ny i K.
 - Upp till 150 personer är tillåtet; fler namn som "man måste känna till" kan läggas till på samma sätt (till exempel James Cook, Roald Amundsen, Jurij Gagarin, som ligger nära 200–220 poäng).
 
@@ -21,9 +21,8 @@ Nya: Columbus, Michael Jackson, Marilyn Monroe, Marco Polo, Magellan, da Gama, E
 Ur: Desmond Tutu, Fidel Castro, Sukarno, Hammurabi (alla ersatta av högre poäng i B, och Nadine Gordimer flyttad från B till K). Hokusai föreslogs tidigare i stället för Kurosawa men är nu inte med.
 
 ## Frågor till DasKrokodil
-1. **Elvis Presley och Walt Disney** är under tröskeln (230 och 231) och ligger i D för att du tog tillbaka undantaget för dem. Stryk raderna om du menade att bara tröskeln ska avgöra.
-2. **Ali Khamenei (174) och Franciskus** har dödsdatum i Wikidata; datumen och posterna öppnas mot källa i #2644.
-3. Skriptets filer i `personer-poang.json` för 45 personer som tidigare saknade fält är uppdaterade för hand ur Wikidata (populärmusik och film räknas nu); resten av filen får samma regel nästa gång arbetsflödet körs.
+1. **Ali Khamenei (174) och Franciskus** har dödsdatum i Wikidata; datumen och posterna öppnas mot källa i #2644.
+2. Skriptets filer i `personer-poang.json` för 45 personer som tidigare saknade fält är uppdaterade för hand ur Wikidata (populärmusik och film räknas nu); resten av filen får samma regel nästa gång arbetsflödet körs.
 
 ## Tabell: de 112 personerna
 Årsräkningen är astronomisk (0 = 1 f.Kr., −383 = 384 f.Kr.). Fältet är automatiskt och en bedömning. Poängen är språkversioner (sitelinks) plus antal uppslagsverksfamiljer med identifierare i Wikidata.

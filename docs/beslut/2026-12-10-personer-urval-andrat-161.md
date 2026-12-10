@@ -5,7 +5,7 @@
 ## Beslut
 DasKrokodil ändrade beslutet [2026-12-09](2026-12-09-personer-urval-godkant-161.md) efter att ha sett urvalet mot hela poolen (pull request #3146):
 
-1. **Populärmusik och film räknas som konst.** Punkt 2 i beslutet 2026-12-09 gäller inte längre. Michael Jackson, Marilyn Monroe, Elvis Presley och Walt Disney får ingå, och Charlie Chaplin stannar kvar.
+1. **Populärmusik och film räknas som konst.** Punkt 2 i beslutet 2026-12-09 gäller inte längre. Michael Jackson, Marilyn Monroe, Elvis Presley och Walt Disney får ingå, och Charlie Chaplin stannar kvar. Elvis Presley och Walt Disney ska med oavsett poäng (de ligger under tröskeln 260 och är utsedda av DasKrokodil).
 2. **Marco Polo, Magellan och da Gama ska med** som exempel på personer som man bara måste känna till, även om de ligger under tröskeln 260.
 3. **Omstridda ledare behålls** (till exempel Mugabe, Marcos, Saddam Hussein): de är intressanta ur ett historiskt perspektiv. Franciskus behålls.
 4. **Världshistorien är i fokus, inte regionerna.** Fördelningen per region redovisas fortfarande som information men styr inte urvalet och ska inte dominera redovisningen.
