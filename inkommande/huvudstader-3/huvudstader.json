@@ -1,0 +1,351 @@
+{
+ "schema": "historia-globen/huvudstader-inkommande@1",
+ "datum": "2026-12-10",
+ "sparql": "wikidata-huvudstader.json",
+ "riken": [
+  {
+   "id": "sjolandsdynastin",
+   "namn": "Sjölandsdynastin",
+   "from": -1699,
+   "to": -1400,
+   "qid": "Q7440601",
+   "wikipedia": [
+    "First Sealand dynasty"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__First_Sealand_dynasty.json"
+   ]
+  },
+  {
+   "id": "femtonde-dynastin",
+   "namn": "Egyptens femtonde dynasti",
+   "from": -1599,
+   "to": -1500,
+   "qid": "Q728479",
+   "wikipedia": [
+    "Fifteenth Dynasty of Egypt"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Fifteenth_Dynasty_of_Egypt.json"
+   ]
+  },
+  {
+   "id": "sextonde-dynastin",
+   "namn": "Egyptens sextonde dynasti",
+   "from": -1599,
+   "to": -1500,
+   "qid": "Q737695",
+   "wikipedia": [
+    "Sixteenth Dynasty of Egypt"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Sixteenth_Dynasty_of_Egypt.json"
+   ]
+  },
+  {
+   "id": "sjuttonde-dynastin",
+   "namn": "Egyptens sjuttonde dynasti",
+   "from": -1599,
+   "to": -1500,
+   "qid": "Q642301",
+   "wikipedia": [
+    "Seventeenth Dynasty of Egypt"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Seventeenth_Dynasty_of_Egypt.json"
+   ]
+  },
+  {
+   "id": "tjugoandra-dynastin",
+   "namn": "Egyptens tjugoandra dynasti",
+   "from": -799,
+   "to": -700,
+   "qid": "Q737629",
+   "wikipedia": [
+    "Twenty-second Dynasty of Egypt"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Twenty-second_Dynasty_of_Egypt.json"
+   ]
+  },
+  {
+   "id": "tjugotredje-dynastin",
+   "namn": "Egyptens tjugotredje dynasti",
+   "from": -799,
+   "to": -700,
+   "qid": "Q748170",
+   "wikipedia": [
+    "Twenty-third Dynasty of Egypt"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Twenty-third_Dynasty_of_Egypt.json"
+   ]
+  },
+  {
+   "id": "tjugosjatte-dynastin",
+   "namn": "Egyptens tjugosjätte dynasti",
+   "from": -614,
+   "to": -500,
+   "qid": "Q662410",
+   "wikipedia": [
+    "Twenty-sixth Dynasty of Egypt"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Twenty-sixth_Dynasty_of_Egypt.json"
+   ]
+  },
+  {
+   "id": "trettionde-dynastin",
+   "namn": "Egyptens trettionde dynasti",
+   "from": -382,
+   "to": -337,
+   "qid": "Q386303",
+   "wikipedia": [
+    "Thirtieth Dynasty of Egypt",
+    "Sebennytos"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Thirtieth_Dynasty_of_Egypt.json",
+    "wikipedia__Sebennytos.json"
+   ]
+  },
+  {
+   "id": "staten-teng",
+   "namn": "Staten Teng",
+   "from": -749,
+   "to": -450,
+   "qid": "Q1356151",
+   "wikipedia": [
+    "Teng (state)"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Teng_(state).json"
+   ]
+  },
+  {
+   "id": "staten-wey",
+   "namn": "Staten Wey",
+   "from": -749,
+   "to": -247,
+   "qid": "Q1147897",
+   "wikipedia": [
+    "Wey (state)"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Wey_(state).json"
+   ]
+  },
+  {
+   "id": "matsya",
+   "namn": "Matsya",
+   "from": -599,
+   "to": -404,
+   "qid": "Q2665398",
+   "wikipedia": [
+    "Matsya (tribe)"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Matsya_(tribe).json"
+   ]
+  },
+  {
+   "id": "panchala",
+   "namn": "Panchala",
+   "from": -599,
+   "to": -404,
+   "qid": "Q558603",
+   "wikipedia": [
+    "Panchala"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Panchala.json"
+   ]
+  },
+  {
+   "id": "surasena",
+   "namn": "Surasena",
+   "from": -599,
+   "to": -404,
+   "qid": "Q1330149",
+   "wikipedia": [
+    "Surasena"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Surasena.json"
+   ]
+  },
+  {
+   "id": "qataban",
+   "namn": "Qataban",
+   "from": -349,
+   "to": 183,
+   "qid": "Q748595",
+   "wikipedia": [
+    "Qataban"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Qataban.json"
+   ]
+  },
+  {
+   "id": "kungariket-bithynien",
+   "namn": "Kungariket Bithynien",
+   "from": -332,
+   "to": -66,
+   "qid": "Q3762571",
+   "wikipedia": [
+    "Kingdom of Bithynia"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Kingdom_of_Bithynia.json"
+   ]
+  },
+  {
+   "id": "minyue",
+   "namn": "Minyue",
+   "from": -332,
+   "to": -110,
+   "qid": "Q1936158",
+   "wikipedia": [
+    "Minyue"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Minyue.json"
+   ]
+  },
+  {
+   "id": "nandariket",
+   "namn": "Nandariket",
+   "from": -332,
+   "to": -318,
+   "qid": "Q949268",
+   "wikipedia": [
+    "Nanda Empire",
+    "Pataliputra"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Nanda_Empire.json",
+    "wikipedia__Pataliputra.json"
+   ]
+  },
+  {
+   "id": "lysimachos-rike",
+   "namn": "Lysimachos rike",
+   "from": -322,
+   "to": -281,
+   "qid": "Q32133",
+   "wikipedia": [
+    "Lysimachus"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Lysimachus.json"
+   ]
+  },
+  {
+   "id": "atropatene",
+   "namn": "Atropatene",
+   "from": -306,
+   "to": -164,
+   "qid": "Q260437",
+   "wikipedia": [
+    "Atropatene"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Atropatene.json"
+   ]
+  },
+  {
+   "id": "kolchis",
+   "namn": "Kolchis",
+   "from": -300,
+   "to": -230,
+   "qid": "Q183150",
+   "wikipedia": [
+    "Colchis"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Colchis.json"
+   ]
+  },
+  {
+   "id": "anuradhapurska-kungariket",
+   "namn": "Anuradhapurska kungariket",
+   "from": -290,
+   "to": 1017,
+   "qid": "Q1965597",
+   "wikipedia": [
+    "Anuradhapura kingdom"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Anuradhapura_kingdom.json"
+   ]
+  },
+  {
+   "id": "pontus",
+   "namn": "Pontus",
+   "from": -280,
+   "to": 62,
+   "qid": "Q7380487",
+   "wikipedia": [
+    "Kingdom of Pontus"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Kingdom_of_Pontus.json"
+   ]
+  },
+  {
+   "id": "kungariket-pergamon",
+   "namn": "Kungariket Pergamon",
+   "from": -278,
+   "to": -128,
+   "qid": "Q2022162",
+   "wikipedia": [
+    "Kingdom of Pergamon"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Kingdom_of_Pergamon.json"
+   ]
+  },
+  {
+   "id": "antigoniderna",
+   "namn": "Antigoniderna",
+   "from": -276,
+   "to": -164,
+   "qid": "Q237325",
+   "wikipedia": [
+    "Antigonid dynasty"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Antigonid_dynasty.json"
+   ]
+  },
+  {
+   "id": "illyriska-kungariket",
+   "namn": "Illyriska kungariket",
+   "from": -255,
+   "to": -225,
+   "qid": "Q16084290",
+   "wikipedia": [
+    "Illyrian kingdom",
+    "Rhizon"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Illyrian_kingdom.json",
+    "wikipedia__Rhizon.json"
+   ]
+  },
+  {
+   "id": "kungariket-kappadokien",
+   "namn": "Kungariket Kappadokien",
+   "from": -238,
+   "to": 22,
+   "qid": "Q29654286",
+   "wikipedia": [
+    "Kingdom of Cappadocia"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Kingdom_of_Cappadocia.json"
+   ]
+  }
+ ]
+}
