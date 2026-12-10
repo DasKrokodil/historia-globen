@@ -1,25 +1,153 @@
-File:Confucius, fresco from a Western Han tomb of Dongping County, Shandong province, China.jpg	person-konfucius
-File:Aristotle Altemps Inv8575.jpg	person-aristoteles
-File:Kleopatra-VII.-Altes-Museum-Berlin1.jpg	person-kleopatra-vii
-File:Murasaki-Shikibu-composing-Genji-Monogatari.png	person-murasaki-shikibu
-File:YuanEmperorAlbumGenghisPortrait.jpg	person-djingis-khan
-File:Bust of Ibn Battuta at Ibn Battuta museum.jpg	person-ibn-battuta
-File:Ridolfo del Ghirlandaio - Ritratto di Cristoforo Colombo (1520).jpg	person-christofer-columbus
-File:Francesco Melzi - Portrait of Leonardo.png	person-leonardo-da-vinci
-File:Retrato de Hernando de Magallanes.jpg	person-ferdinand-magellan
+File:Spas vsederzhitel sinay (cropped1).jpg	person-jesus
+File:Christ Pantocrator, Church of the Holy Sepulchre.png	person-jesus
 File:Shakespeare.jpg	person-william-shakespeare
-File:GodfreyKneller-IsaacNewton-1689.jpg	person-isaac-newton
-File:Wolfgang-amadeus-mozart 1.jpg	person-wolfgang-amadeus-mozart
-File:Jacques-Louis David - The Emperor Napoleon in His Study at the Tuileries - Google Art Project.jpg	person-napoleon-i
-File:Charles Darwin portrait.jpg	person-charles-darwin
-File:Abraham Lincoln O-77 matte collodion print.jpg	person-abraham-lincoln
-File:Marie Curie (1900) (cropped).jpg	person-marie-curie
-File:Mahatma-Gandhi, studio, 1931.jpg	person-mahatma-gandhi
-File:Frida Kahlo, by Guillermo Kahlo (cropped).jpg	person-frida-kahlo
-File:Nelson Mandela 1994.jpg	person-nelson-mandela
-File:Elvis Presley Publicity Photo for The Trouble with Girls 1968.jpg	person-elvis-presley
+File:Adolf Hitler cropped restored 3x4.jpg	person-adolf-hitler
+File:Aristotle Altemps Inv8575.jpg	person-aristoteles
+File:Michael Jackson 1983 (3x4 cropped) (contrast).jpg	person-michael-jackson
+File:Albert Einstein Head cleaned.jpg	person-albert-einstein
+File:Einstein 1921 by F Schmutzer - restoration.jpg	person-albert-einstein
+File:Karl Marx 001 restored.jpg	person-karl-marx
+File:Confucius, fresco from a Western Han tomb of Dongping County, Shandong province, China.jpg	person-konfucius
 File:Confucio saludo.JPG	person-konfucius
-File:Ferdinand Magellan.jpg	person-ferdinand-magellan
+File:Francesco Melzi - Portrait of Leonardo.png	person-leonardo-da-vinci
+File:Plato Silanion Musei Capitolini MC1377.jpg	person-platon
+File:GodfreyKneller-IsaacNewton-1689.jpg	person-isaac-newton
 File:Sir Isaac Newton by Sir Godfrey Kneller, Bt.jpg	person-isaac-newton
+File:Ronald Reagan 1981 presidential portrait.jpg	person-ronald-reagan
+File:Vladímir Lenin (fotografía coloreada).jpg	person-vladimir-lenin
+File:Abraham Lincoln O-77 matte collodion print.jpg	person-abraham-lincoln
+File:Muslim depiction of Muhammad - 17th century Ottoman copy from the "Edinburgh codex".jpg	person-muhammed
+File:Siyer-i Nebi 158b.jpg	person-muhammed
+File:Nelson Mandela 1994.jpg	person-nelson-mandela
+File:Jacques-Louis David - The Emperor Napoleon in His Study at the Tuileries - Google Art Project.jpg	person-napoleon-i
+File:Mahatma-Gandhi, studio, 1931.jpg	person-mahatma-gandhi
+File:Retrato de Julio César (26724093101) (cropped).jpg	person-julius-caesar
+File:L.N.Tolstoy Prokudin-Gorsky.jpg	person-lev-tolstoj
+File:StalinCropped1943.jpg	person-josef-stalin
+File:Joseph Stalin official portrait.jpg	person-josef-stalin
+File:Charles Darwin portrait.jpg	person-charles-darwin
 File:Charles Darwin 1880.jpg	person-charles-darwin
+File:Goethe (Stieler 1828).jpg	person-johann-wolfgang-von-goethe
+File:Socrates Louvre.jpg	person-sokrates
+File:Portrait de Dante.jpg	person-dante-alighieri
+File:Galileo.arp.300pix.jpg	person-galileo-galilei
+File:Galileo by leoni.jpg	person-galileo-galilei
+File:Gilbert Stuart Williamstown Portrait of George Washington.jpg	person-george-washington
+File:Beethoven.jpg	person-ludwig-van-beethoven
+File:Buddha in Sarnath Museum (Dhammajak Mutra).jpg	person-gautama-buddha
+File:80 feet Buddha Statue - panoramio (4).jpg	person-gautama-buddha
+File:Wolfgang-amadeus-mozart 1.jpg	person-wolfgang-amadeus-mozart
+File:Alexander the Great mosaic (cropped).jpg	person-alexander-den-store
+File:Lucas Cranach d.Ä. - Martin Luther, 1528 (Veste Coburg).jpg	person-martin-luther
+File:Sir Winston Churchill - 19086236948 (restored).jpg	person-winston-churchill
+File:Winston Churchill C3519635.jpg	person-winston-churchill
+File:Self-portrait - Vincent van Gogh.jpg	person-vincent-van-gogh
+File:Charlie Chaplin portrait Getty 1739411952.jpg	person-charlie-chaplin
+File:Frans Hals - Portret van René Descartes.jpg	person-rene-descartes
+File:Victor Hugo by Étienne Carjat 1876 - full.jpg	person-victor-hugo
+File:Nicolas de Largillière - Portrait de Voltaire (1694-1778) en 1718 - P208 - musée Carnavalet - 5 (cropped).jpg	person-voltaire
+File:Pablo picasso 1.jpg	person-pablo-picasso
+File:Portrait de Picasso, 1908 (background retouched).jpg	person-pablo-picasso
+File:Michelangelo Daniele da Volterra (dettaglio).jpg	person-michelangelo
+File:Immanuel Kant - Gemaelde 2.jpg	person-immanuel-kant
+File:Nietzsche187a.jpg	person-friedrich-nietzsche
+File:Friedrich Nietzsche - 1864.jpg	person-friedrich-nietzsche
+File:Johann Sebastian Bach.png	person-johann-sebastian-bach
+File:Sigmund Freud, by Max Halberstadt (cropped).jpg	person-sigmund-freud
+File:Vasily Perov - Портрет Ф.М.Достоевского - Google Art Project.jpg	person-fjodor-dostojevskij
+File:Queen Elizabeth II official portrait for 1959 tour (retouched) (cropped) (3-to-4 aspect ratio).jpg	person-elizabeth-ii-av-storbritannien
+File:Queen Elizabeth II in March 2015.jpg	person-elizabeth-ii-av-storbritannien
+File:The Rev. Dr. Martin Luther King Jr. Color Portrait (high quality).jpg	person-martin-luther-king
+File:Martin Luther King Jr with medallion NYWTS.jpg	person-martin-luther-king
+File:Atatürk Kemal.jpg	person-mustafa-kemal-ataturk
+File:Thomas Edison2.jpg	person-thomas-edison
+File:Thomas Edison2-crop.jpg	person-thomas-edison
+File:Parco della Grotta di Posillipo5 (crop).jpg	person-vergilius
+File:Dickens Gurney head.jpg	person-charles-dickens
+File:Bust of Charles Dickens by Giovanni Fontana.jpg	person-charles-dickens
+File:MarkTwain.LOC.jpg	person-mark-twain
+File:Mark Twain by AF Bradley.jpg	person-mark-twain
+File:John F. Kennedy, White House color photo portrait.jpg	person-john-f-kennedy
+File:Augustus of Prima Porta (inv. 2290).jpg	person-augustus
+File:Statue of the Emperor Octavian Augustus as Jupiter (6).png	person-augustus
+File:Cervantes Jáuregui.jpg	person-miguel-de-cervantes
+File:Marie Curie (1900) (cropped).jpg	person-marie-curie
+File:Retrato de un erudito (¿Arquímedes?), por Domenico Fetti.jpg	person-arkimedes
+File:FDR 1944 Color Portrait.jpg	person-franklin-d-roosevelt
+File:Rabindranath Tagore in 1909.jpg	person-rabindranath-tagore
+File:Ridolfo del Ghirlandaio - Ritratto di Cristoforo Colombo (1520).jpg	person-christofer-columbus
+File:Marilyn Monroe in How to Marry a Millionaire.jpg	person-marilyn-monroe
+File:Hans Christian Andersen by Thora Hallager 1869.jpg	person-h-c-andersen
+File:Kiprensky Pushkin.jpg	person-aleksandr-pusjkin
+File:Marco Polo Mosaic from Palazzo Tursi.jpg	person-marco-polo
+File:Retrato de Hernando de Magallanes.jpg	person-ferdinand-magellan
+File:Ferdinand Magellan.jpg	person-ferdinand-magellan
+File:Ignoto portoghese, ritratto di un cavaliere dell'ordine di cristo, 1525-50 ca. 02.jpg	person-vasco-da-gama
+File:Gregório Lopes - Vasco da Gama (ca 1524).jpg	person-vasco-da-gama
+File:Elvis Presley Publicity Photo for The Trouble with Girls 1968.jpg	person-elvis-presley
 File:Elvis Presley 1973 RCA Records and Tapes publicity 2 - cropped.png	person-elvis-presley
+File:Walt Disney 1946.JPG	person-walt-disney
+File:Captainjamescookportrait.jpg	person-james-cook
+File:Amundsen in fur skins.jpg	person-roald-amundsen
+File:Yuri Gagarin portrait.png	person-jurij-gagarin
+File:Pursina.jpg	person-avicenna
+File:Avicenna Portrait on Silver Vase - Museum at BuAli Sina (Avicenna) Mausoleum - Hamadan - Western Iran (7423560860).jpg	person-avicenna
+File:Omar Khayyam2.JPG	person-omar-khayyam
+File:Hakim Omar Khayam - panoramio.jpg	person-omar-khayyam
+File:Madrid - Ciudad Universitaria, Monumento a Muhammad al-Juarismi (cropped).jpg	person-muhammad-ibn-musa-al-khwarizmi
+File:Al-Khwarizmi portrait.jpg	person-muhammad-ibn-musa-al-khwarizmi
+File:YuanEmperorAlbumGenghisPortrait.jpg	person-djingis-khan
+File:Timur seated (earliest known portrait), Timurid genealogy, 1405-1409, Samarkand (TSMK, H2152).jpg	person-timur-lenk
+File:Kofi Annan 2012 (cropped).jpg	person-kofi-annan
+File:Kwame Nkrumah on a Soviet stamp (80th anniversary of his birth) 1989 CPA 6101.jpg	person-kwame-nkrumah
+File:Kwame Nkrumah - The National Archives UK - CO 1069-50-1.jpg	person-kwame-nkrumah
+File:Robert Mugabe Official Portrait.jpg	person-robert-mugabe
+File:Robert Mugabe May 2015 (cropped 3x4).jpg	person-robert-mugabe
+File:Naguib Mahfouz HR.jpg	person-naguib-mahfouz
+File:Bust of Ibn Khaldun (Casbah of Bejaia, Algeria).jpg	person-ibn-khaldun
+File:Bust of Ibn Battuta at Ibn Battuta museum.jpg	person-ibn-battuta
+File:Mao Tse Tung.jpg	person-mao-zedong
+File:Zhang Lu-Laozi Riding an Ox (cropped).jpg	person-lao-zi
+File:Laozi.jpg	person-lao-zi
+File:Qinshihuangdi3.jpg	person-qin-shi-huangdi
+File:Qinshihuang.jpg	person-qin-shi-huangdi
+File:Pope Francis Korea Haemi Castle 19.jpg	person-franciskus
+File:Che Guevara - Guerrillero Heroico by Alberto Korda.jpg	person-che-guevara
+File:Che Guevara - ca. 1945.jpg	person-che-guevara
+File:Gabriel Garcia Marquez.jpg	person-gabriel-garcia-marquez
+File:Gabriel García Márquez 02.jpg	person-gabriel-garcia-marquez
+File:Jawaharlal Nehru, circa 1925.jpg	person-jawaharlal-nehru
+File:Ashoka's visit to the Ramagrama stupa Sanchi Stupa 1 Southern gateway.jpg	person-ashoka
+File:四川省博物院館藏文物 242.jpg	person-ashoka
+File:Indira Gandhi official portrait.png	person-indira-gandhi
+File:Kleopatra-VII.-Altes-Museum-Berlin1.jpg	person-kleopatra-vii
+File:Tutanchamun Maske.jpg	person-tutankhamon
+File:Basho by Buson.jpg	person-basho
+File:Akirakurosawa-onthesetof7samurai-1953-page88.jpg	person-akira-kurosawa
+File:Ho Chi Minh 1946.jpg	person-ho-chi-minh
+File:Ferdinand Marcos (cropped).jpg	person-ferdinand-marcos
+File:Lieutenant Ferdinand E. Marcos.jpg	person-ferdinand-marcos
+File:Suleiman I. Semailname (Millet Library, Ali Emîrî Collection, History, MS no. 1216).jpg	person-suleyman-i
+File:EmperorSuleiman.jpg	person-suleyman-i
+File:Ernest Rutherford LOC.jpg	person-ernest-rutherford
+File:Saddam Hussein at trial, July 2004.JPEG	person-saddam-hussein
+File:Saddam Hussein in 1998.png	person-saddam-hussein
+File:Margaret Thatcher (1983).jpg	person-margaret-thatcher
+File:Margaret Thatcher stock portrait (cropped).jpg	person-margaret-thatcher
+File:CassandraAusten-JaneAusten(c.1810) hires.jpg	person-jane-austen
+File:Frida Kahlo, by Guillermo Kahlo (cropped).jpg	person-frida-kahlo
+File:MotherTeresa 090.jpg	person-moder-teresa
+File:Albert Lynch - Jeanne d'Arc.png	person-jeanne-darc
+File:Agatha Christie in Nederland (detectiveschrijfster), bij aankomst op Schiphol me, Bestanddeelnr 916-8898 (cropped).jpg	person-agatha-christie
+File:Rosa Luxemburg.jpg	person-rosa-luxemburg
+File:Elizabeth1England.jpg	person-elisabet-i-av-england
+File:Darnley stage 3.jpg	person-elisabet-i-av-england
+File:Face detail, Sarah Bernhardt as Doña Sol in Hernani (cropped).png	person-sarah-bernhardt
+File:SarahBernhardt1880.jpg	person-sarah-bernhardt
+File:Marlene Dietrich Ross-Verlag 0875(crop).jpg	person-marlene-dietrich
+File:Morocco (film) 1930. Josef von Sternberg, director. Marlene Dietrich with top hat.jpg	person-marlene-dietrich
+File:New York Public Library, Spencer Collection Turk. MS. 3 Siyar-i Nabî fol. 115r Khawlah bint Hakim asks Muhammad to marry Aisha.jpg	person-aisha
+File:The Ci-Xi Imperial Dowager Empress (9.2).PNG	person-ankekejsarinnan-cixi
+File:Murasaki-Shikibu-composing-Genji-Monogatari.png	person-murasaki-shikibu
+File:Nadine Gordimer 01.JPG	person-nadine-gordimer
+File:Corazon Aquino 1986.jpg	person-corazon-aquino
