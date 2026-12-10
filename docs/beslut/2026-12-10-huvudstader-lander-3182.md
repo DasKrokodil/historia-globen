@@ -18,3 +18,7 @@ Korten sa ingenting om var landet styrs ifrån, fast rikenas faktarutor nu gör 
 - `schemas/platser.schema.json` och `scripts/validate-site.py` känner fältet.
 - Nya texter `place.capital` och `place.capitals` på fem språk.
 - Källor: `wikidata-huvudstad-lander` och `natural-earth-huvudstader` i `data/sources.json`.
+
+## Steg 2 (samma dag)
+
+Flyttarna med årtal, där två källor ger åren: Wikidatas P36 med start- och slutår och Wikipedias *List of former national capitals* (läst i sin helhet). Bara städer inom dagens gräns. Skiljer källorna sig används Wikidatas år och Wikipedias står öppet i noten. Kortet visar dagens huvudstad först och de tidigare i tidsordning; kartan visar den huvudstad som gällde året. Se `docs/datamodell.md`.
