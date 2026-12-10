@@ -3,7 +3,7 @@
 **Datum:** 2026-12-10
 
 ## Beslut
-DasKrokodil slog ihop de tre förslagen (pull requests #3168, #3169 och #3170) och svarade i kommentarerna: "Gör som rekommendationen säger till frågorna i rapporten". För krigarna gjorde han ett undantag för legionärerna (se punkt 3 under krigarna). Det gäller frågeavsnitten i:
+DasKrokodil slog ihop de tre förslagen (pull requests #3168, #3169 och #3170) och svarade i kommentarerna: "Gör som rekommendationen säger till frågorna i rapporten". För krigarna gjorde han ett undantag för legionärerna och utvidgade det sedan i chatten till alla krigartyper i temat (se punkt 3 och 5 under krigarna). Det gäller frågeavsnitten i:
 
 - [urval-politik.md](../utkast/issue-2649/urval-politik.md) (#2649, del av #461):
   1. Batch 1 med de 20 B1-posterna godkänd.
@@ -18,7 +18,8 @@ DasKrokodil slog ihop de tre förslagen (pull requests #3168, #3169 och #3170) o
 - [urval-krigare.md](../utkast/issue-2655/urval-krigare.md) (#2655, del av #436):
   1. De fem nya händelserna (N1–N5) och de sex befintliga läggs i temat.
   2. Marius reformer (N3) tas med, och texten säger att reformen länge sågs som en enda händelse men att forskare i dag tvivlar på det.
-  3. **Undantag från rekommendationen:** rekonstruktionsfoton får användas, också fotot av legionärerna i ett rekonstruktionsspel. Bildtexten ska då säga att det är en rekonstruktion och inte en historisk bild, som bildreglerna redan kräver för rekonstruktioner. Pilumfotot får fortfarande användas.
+  3. **Undantag från rekommendationen:** rekonstruktionsfoton får användas för **alla krigartyper i temat**, inte bara legionärerna (till exempel fotot av legionärer i ett rekonstruktionsspel). Bildtexten ska då säga att det är en rekonstruktion och inte en historisk bild, som bildreglerna redan kräver för rekonstruktioner. Pilumfotot får fortfarande användas. (DasKrokodil, tillägg 2026-12-10.)
+  5. **Ingen allmän regel ännu.** Undantaget i punkt 3 gäller bara temat Krigare och vapen. Om rekonstruktionsfoton blir aktuella i ett annat tema eller sammanhang frågar agenten DasKrokodil först, med rekommendation. Han tar då ställning till om det ska bli en allmän regel för bilder (DasKrokodil, 2026-12-10).
   4. Satsumaupproret blir ett krig (`kind: war`) med Shiroyama som del, i samma pull request som N2.
 
 ## Varför

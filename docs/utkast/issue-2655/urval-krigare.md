@@ -1,6 +1,6 @@
 # Krigare och vapen: förslag på tre första poster från tre världsdelar (#2655, del av #436)
 
-**Status:** GODKÄNT 2026-12-10 enligt rekommendationerna i frågeavsnittet, utom fråga 3: rekonstruktionsfoton får användas om bildtexten säger det (beslut: [2026-12-10-urval-politik-kultur-krigare-godkanda](../../beslut/2026-12-10-urval-politik-kultur-krigare-godkanda.md)). Ursprungligen FÖRSLAG för DasKrokodils godkännande. Inget är skrivet i `data/`, och appen läser inte filen. Gjord av Claude Code 2026-12-10, enligt beslutet [2026-12-01-krigare-som-tema-436](../../beslut/2026-12-01-krigare-som-tema-436.md) (#2654): temat byggs av vanliga, daterade händelser, utan ny datafil, nytt lager eller nya ikoner.
+**Status:** GODKÄNT 2026-12-10 enligt rekommendationerna i frågeavsnittet, utom fråga 3: rekonstruktionsfoton får användas för alla krigartyper i temat om bildtexten säger det; i andra teman frågar agenten först (beslut: [2026-12-10-urval-politik-kultur-krigare-godkanda](../../beslut/2026-12-10-urval-politik-kultur-krigare-godkanda.md)). Ursprungligen FÖRSLAG för DasKrokodils godkännande. Inget är skrivet i `data/`, och appen läser inte filen. Gjord av Claude Code 2026-12-10, enligt beslutet [2026-12-01-krigare-som-tema-436](../../beslut/2026-12-01-krigare-som-tema-436.md) (#2654): temat byggs av vanliga, daterade händelser, utan ny datafil, nytt lager eller nya ikoner.
 
 ## Kortfattat
 
