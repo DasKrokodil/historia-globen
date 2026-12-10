@@ -1,6 +1,6 @@
 # Kulturpaketet: gemensam kandidatlista, kvot och ordning (#2651, del av #477)
 
-**Status:** FÖRSLAG för DasKrokodils godkännande. Inget är skrivet i `data/`, och appen läser inte filen. Gjord av Claude Code 2026-12-10. Paketet omfattar #477 (bildkonst), #104 (litteratur), #102 (musik), #106 (filosofi), #459 (scenkonst och film) och #475 (spel).
+**Status:** GODKÄNT 2026-12-10 enligt rekommendationerna i frågeavsnittet (beslut: [2026-12-10-urval-politik-kultur-krigare-godkanda](../../beslut/2026-12-10-urval-politik-kultur-krigare-godkanda.md)). Ursprungligen FÖRSLAG för DasKrokodils godkännande. Inget är skrivet i `data/`, och appen läser inte filen. Gjord av Claude Code 2026-12-10. Paketet omfattar #477 (bildkonst), #104 (litteratur), #102 (musik), #106 (filosofi), #459 (scenkonst och film) och #475 (spel).
 
 ## Kortfattat
 
