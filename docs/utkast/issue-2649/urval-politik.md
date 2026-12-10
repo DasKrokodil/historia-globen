@@ -1,6 +1,6 @@
 # Politisk historia och rätt: förslag på urval och källplan (#2649, del av #461)
 
-**Status:** FÖRSLAG för DasKrokodils godkännande. Inget är skrivet i `data/`, och ingenting i `data/handelser/` eller `data/events.json` har rörts. Filen läses inte av appen. Gjord av Claude Code 2026-12-10. Underlag: kandidatlistan `data/utkast/teman/politik.json` och rapporten [docs/granskningar/2026-12-01-kandidatlistor-teman.md](../../granskningar/2026-12-01-kandidatlistor-teman.md) (#2584).
+**Status:** GODKÄNT 2026-12-10 enligt rekommendationerna i frågeavsnittet (beslut: [2026-12-10-urval-politik-kultur-krigare-godkanda](../../beslut/2026-12-10-urval-politik-kultur-krigare-godkanda.md)). Ursprungligen FÖRSLAG för DasKrokodils godkännande. Inget är skrivet i `data/`, och ingenting i `data/handelser/` eller `data/events.json` har rörts. Filen läses inte av appen. Gjord av Claude Code 2026-12-10. Underlag: kandidatlistan `data/utkast/teman/politik.json` och rapporten [docs/granskningar/2026-12-01-kandidatlistor-teman.md](../../granskningar/2026-12-01-kandidatlistor-teman.md) (#2584).
 
 ## Kortfattat
 
