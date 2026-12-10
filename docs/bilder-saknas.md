@@ -1188,3 +1188,23 @@ Tio av nitton händelser fick en bild (`ardi-aramis`, `nyos-maarutbrottet`, `bon
 | `tenereanska-boskapsherdar` | Kandidaten är en hällmålning av nötkreatur i Tassili (Algeriet) utan datering eller koppling till den tenereanska kulturen på filsidan. Osäkert motiv. |
 | `koptiska-alfabetet` | Kandidaterna är en nutida färgtabell (2013) med förklaringar på arabiska och en liten utskuren bokstav ur en bok från 1679. Ingen är en samtida koptisk text. |
 | `sockret-pa-madeira` | Kandidaterna är ett nutida foto av bakelser i en butik och omslaget till en tidskrift från 1951. Ingen visar sockerodlingen. |
+
+## Afrika 1652–2013, nya kandidater (#3111, 2026-12-10)
+
+Fyra av arton händelser fick en bild (`kompaniets-tradgard-1652`, `zemene-mesafint`, `egyptiska-museet-i-kairo-oppnar-1902`, `rivoniarattegangen`). `slaget-vid-gingindlovu` hade redan fått sin bild på `main` (#3106). Kandidatfilerna hämtades hemifrån (gren `inkommande/nya-afrika-1`) och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`) 2026-12-10. De tretton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `fourah-bay-college-grundas` | Fel motiv (ett politiskt möte i Kabala 1968 och en staty i Abeokuta). |
+| `herschel-kartlagger-sodra-himlen-1834` | Bara porträtt av Herschel från 1867 där han poserar, inget från kartläggningen. |
+| `kasubi-palatset-byggs` | Fel motiv (ett träd i Kyambogo, inte palatset eller gravarna i Kasubi). |
+| `addis-abeba-grundas` | Moderna stadsdelskartor. |
+| `johannesburg-och-guldrushen-1886` | Nutida minnesskylt i George Harrison Park. |
+| `sydafrikanska-unionen-bildas` | Flaggkartor (moderna kartor) och en rugbyaffisch. |
+| `levande-kvastfening-hittas-1938` | Utställningsfotot från 1957 har licensmallen WikiAfrica/SIA, som inte står på listan över tillåtna licenser, och visar en senare fisk från Komorerna; den andra filen är en nutida minnesskylt. |
+| `zinjanthropus-hittas-i-olduvai-1959` | Museimontern har en ansiktsrekonstruktion ovanför skallen (beslut 2026-11-14: inga rekonstruktioner som standard). |
+| `sharpevillemassakern` | AP-fotot från 1960 har bara mallen PD-1978 (public domain i USA), ursprunget är en nyhetsbyrå och statusen i Sydafrika är oklar; den andra filen är nutida gravar. |
+| `derg-avsatter-haile-selassie-1974` | Fel motiv (ett foto från Nairobi 2016). |
+| `fotsparen-i-laetoli-hittas` | Filen är bara 288 px bred. |
+| `egyptiska-revolutionen-2011` | Personer som poserar i ett tält och en affisch. |
+| `merers-dagbok-hittas-2013` | Fel motiv (en medeltida bild av Röda havets klyvning). |
