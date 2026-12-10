@@ -1,0 +1,2733 @@
+{
+ "schema": "historia-globen/teman-inkommande@1",
+ "datum": "2026-12-10",
+ "sparqlFiler": [
+  "wikidata-teman-1.json",
+  "wikidata-teman-2.json",
+  "wikidata-teman-3.json",
+  "wikidata-teman-4.json",
+  "wikidata-teman-5.json",
+  "wikidata-teman-6.json"
+ ],
+ "teman": [
+  {
+   "issue": 2646,
+   "fil": "docs/utkast/issue-2646/urval-byggnadsverk.md",
+   "poster": [
+    {
+     "post": "Q37200",
+     "qid": "Q37200",
+     "enwiki": "Great Pyramid of Giza",
+     "wikipediaFil": "wikipedia__Great_Pyramid_of_Giza.json",
+     "bilder": [
+      {
+       "commons": "File:Great Pyramid of Giza - Pyramid of Khufu.jpg",
+       "fil": "Q37200__Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q43244",
+     "qid": "Q43244",
+     "enwiki": "Lighthouse of Alexandria",
+     "wikipediaFil": "wikipedia__Lighthouse_of_Alexandria.json",
+     "bilder": [
+      {
+       "commons": "File:Lighthouse - Thiersch.png",
+       "fil": "Q43244__Lighthouse_-_Thiersch.png"
+      }
+     ]
+    },
+    {
+     "post": "Q2914326",
+     "qid": "Q2914326",
+     "enwiki": "Amphitheatre of El Jem",
+     "wikipediaFil": "wikipedia__Amphitheatre_of_El_Jem.json",
+     "bilder": [
+      {
+       "commons": "File:Anfiteatro, El Jem, Túnez, 2016-09-04, DD 55-66 HDR PAN.jpg",
+       "fil": "Q2914326__Anfiteatro,_El_Jem,_Túnez,_2016-09-04,_DD_55-66_HDR_PAN.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q642979",
+     "qid": "Q642979",
+     "enwiki": "Rock-Hewn Churches, Lalibela",
+     "wikipediaFil": "wikipedia__Rock-Hewn_Churches,_Lalibela.json",
+     "bilder": [
+      {
+       "commons": "File:Lalibela, san giorgio, esterno 07.jpg",
+       "fil": "Q642979__Lalibela,_san_giorgio,_esterno_07.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2119839",
+     "qid": "Q2119839",
+     "enwiki": "Nuri",
+     "wikipediaFil": "wikipedia__Nuri.json",
+     "bilder": [
+      {
+       "commons": "File:Pyramids of Nuri.jpg",
+       "fil": "Q2119839__Pyramids_of_Nuri.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q503823",
+     "qid": "Q503823",
+     "enwiki": "Tomb of Askia",
+     "wikipediaFil": "wikipedia__Tomb_of_Askia.json",
+     "bilder": [
+      {
+       "commons": "File:Askia.jpg",
+       "fil": "Q503823__Askia.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q129072",
+     "qid": "Q129072",
+     "enwiki": "Persepolis",
+     "wikipediaFil": "wikipedia__Persepolis.json",
+     "bilder": [
+      {
+       "commons": "File:Gate of All Nations, Persepolis.jpg",
+       "fil": "Q129072__Gate_of_All_Nations,_Persepolis.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q184427",
+     "qid": "Q184427",
+     "enwiki": "Ajanta Caves",
+     "wikipediaFil": "wikipedia__Ajanta_Caves.json",
+     "bilder": [
+      {
+       "commons": "File:Ajanta (63).jpg",
+       "fil": "Q184427__Ajanta_(63).jpg"
+      },
+      {
+       "commons": "File:Ajanta cave no. 9 2010.jpg",
+       "fil": "Q184427__Ajanta_cave_no._9_2010.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q172077",
+     "qid": "Q172077",
+     "enwiki": "Dome of the Rock",
+     "wikipediaFil": "wikipedia__Dome_of_the_Rock.json",
+     "bilder": [
+      {
+       "commons": "File:16-04-04-Felsendom-Tempelberg-Jerusalem-RalfR-WAT 6385.jpg",
+       "fil": "Q172077__16-04-04-Felsendom-Tempelberg-Jerusalem-RalfR-WAT_6385.jpg"
+      },
+      {
+       "commons": "File:خريف..قبة الصخرة.jpg",
+       "fil": "Q172077__خريف..قبة_الصخرة.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q12192963",
+     "qid": "Q12192963",
+     "enwiki": "Al-Aqsa Mosque",
+     "wikipediaFil": "wikipedia__Al-Aqsa_Mosque.json",
+     "bilder": [
+      {
+       "commons": "File:Jerusalem-2013-Temple Mount-Al-Aqsa Mosque (NE exposure).jpg",
+       "fil": "Q12192963__Jerusalem-2013-Temple_Mount-Al-Aqsa_Mosque_(NE_exposure).jpg"
+      },
+      {
+       "commons": "File:المصلى القبلي(الجامع) في المسجد الأقصى.jpg",
+       "fil": "Q12192963__المصلى_القبلي(الجامع)_في_المسجد_الأقصى.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q9141",
+     "qid": "Q9141",
+     "enwiki": "Taj Mahal",
+     "wikipediaFil": "wikipedia__Taj_Mahal.json",
+     "bilder": [
+      {
+       "commons": "File:Taj Mahal, Agra, India edit3.jpg",
+       "fil": "Q9141__Taj_Mahal,_Agra,_India_edit3.jpg"
+      },
+      {
+       "commons": "File:Taj Mahal (Edited).jpeg",
+       "fil": "Q9141__Taj_Mahal_(Edited).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q39671",
+     "qid": "Q39671",
+     "enwiki": "Stonehenge",
+     "wikipediaFil": "wikipedia__Stonehenge.json",
+     "bilder": [
+      {
+       "commons": "File:Stonehenge Total.jpg",
+       "fil": "Q39671__Stonehenge_Total.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q131013",
+     "qid": "Q131013",
+     "enwiki": "Acropolis of Athens",
+     "wikipediaFil": "wikipedia__Acropolis_of_Athens.json",
+     "bilder": [
+      {
+       "commons": "File:Attica 06-13 Athens 50 View from Philopappos - Acropolis Hill.jpg",
+       "fil": "Q131013__Attica_06-13_Athens_50_View_from_Philopappos_-_Acropolis_Hill.jpg"
+      },
+      {
+       "commons": "File:Athens and the Acropolis at night.jpg",
+       "fil": "Q131013__Athens_and_the_Acropolis_at_night.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q10285",
+     "qid": "Q10285",
+     "enwiki": "Colosseum",
+     "wikipediaFil": "wikipedia__Colosseum.json",
+     "bilder": [
+      {
+       "commons": "File:Colosseo 2020.jpg",
+       "fil": "Q10285__Colosseo_2020.jpg"
+      },
+      {
+       "commons": "File:Panoramic photograph of interior of Colosseum.jpg",
+       "fil": "Q10285__Panoramic_photograph_of_interior_of_Colosseum.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q57357",
+     "qid": "Q57357",
+     "enwiki": "Hadrian's Wall",
+     "wikipediaFil": "wikipedia__Hadrian_s_Wall.json",
+     "bilder": [
+      {
+       "commons": "File:Section of Hadrian's Wall 1.jpg",
+       "fil": "Q57357__Section_of_Hadrian_s_Wall_1.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q62378",
+     "qid": "Q62378",
+     "enwiki": "Tower of London",
+     "wikipediaFil": "wikipedia__Tower_of_London.json",
+     "bilder": [
+      {
+       "commons": "File:Tower of London viewed from the River Thames.jpg",
+       "fil": "Q62378__Tower_of_London_viewed_from_the_River_Thames.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q4176",
+     "qid": "Q4176",
+     "enwiki": "Cologne Cathedral",
+     "wikipediaFil": "wikipedia__Cologne_Cathedral.json",
+     "bilder": [
+      {
+       "commons": "File:Kölner Dom von Osten.jpg",
+       "fil": "Q4176__Kölner_Dom_von_Osten.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2946",
+     "qid": "Q2946",
+     "enwiki": "Palace of Versailles",
+     "wikipediaFil": "wikipedia__Palace_of_Versailles.json",
+     "bilder": [
+      {
+       "commons": "File:Vue aérienne du domaine de Versailles par ToucanWings - Creative Commons By Sa 3.0 - 083.jpg",
+       "fil": "Q2946__Vue_aérienne_du_domaine_de_Versailles_par_ToucanWings_-_Creative_Commons_By_Sa_3.0_-_083.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2620036",
+     "qid": "Q2620036",
+     "enwiki": "Nazca lines",
+     "wikipediaFil": "wikipedia__Nazca_lines.json",
+     "bilder": [
+      {
+       "commons": "File:Líneas de Nazca, Nazca, Perú, 2015-07-29, DD 44.JPG",
+       "fil": "Q2620036__Líneas_de_Nazca,_Nazca,_Perú,_2015-07-29,_DD_44.jpg"
+      },
+      {
+       "commons": "File:Líneas de Nazca, Nazca, Perú, 2015-07-29, DD 58.JPG",
+       "fil": "Q2620036__Líneas_de_Nazca,_Nazca,_Perú,_2015-07-29,_DD_58.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q181427",
+     "qid": "Q181427",
+     "enwiki": "Palenque",
+     "wikipediaFil": "wikipedia__Palenque.json",
+     "bilder": [
+      {
+       "commons": "File:055 Palenque Pakal Maji (29).JPG",
+       "fil": "Q181427__055_Palenque_Pakal_Maji_(29).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q29238",
+     "qid": "Q29238",
+     "enwiki": "Pyramid of the Sun",
+     "wikipediaFil": "wikipedia__Pyramid_of_the_Sun.json",
+     "bilder": [
+      {
+       "commons": "File:2020-02-11 Teotihuacan la Avenida de los Muertos y la Pirámide del Sol.jpg",
+       "fil": "Q29238__2020-02-11_Teotihuacan_la_Avenida_de_los_Muertos_y_la_Pirámide_del_Sol.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q172613",
+     "qid": "Q172613",
+     "enwiki": "Teotihuacan",
+     "wikipediaFil": "wikipedia__Teotihuacan.json",
+     "bilder": [
+      {
+       "commons": "File:ZA77 Teotihuacán edo de mex Herberto de la rosa.jpg",
+       "fil": "Q172613__ZA77_Teotihuacán_edo_de_mex_Herberto_de_la_rosa.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q214827",
+     "qid": "Q214827",
+     "enwiki": "Copán",
+     "wikipediaFil": "wikipedia__Copán.json",
+     "bilder": [
+      {
+       "commons": "File:Copán Stela B.jpg",
+       "fil": "Q214827__Copán_Stela_B.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q5859",
+     "qid": "Q5859",
+     "enwiki": "Chichen Itza",
+     "wikipediaFil": "wikipedia__Chichen_Itza.json",
+     "bilder": [
+      {
+       "commons": "File:Chichen Itza 3.jpg",
+       "fil": "Q5859__Chichen_Itza_3.jpg"
+      },
+      {
+       "commons": "File:Чичен-Ица, вид спереди.jpg",
+       "fil": "Q5859__Чичен-Ица,_вид_спереди.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q676203",
+     "qid": "Q676203",
+     "enwiki": "Machu Picchu",
+     "wikipediaFil": "wikipedia__Machu_Picchu.json",
+     "bilder": [
+      {
+       "commons": "File:Machu Picchu, 2023 (012).jpg",
+       "fil": "Q676203__Machu_Picchu,_2023_(012).jpg"
+      },
+      {
+       "commons": "File:00 1589 Machu Picchu - Peru.jpg",
+       "fil": "Q676203__00_1589_Machu_Picchu_-_Peru.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q9202",
+     "qid": "Q9202",
+     "enwiki": "Statue of Liberty",
+     "wikipediaFil": "wikipedia__Statue_of_Liberty.json",
+     "bilder": [
+      {
+       "commons": "File:Statue of Liberty and a sightseeing boat, Liberty Island, New York.jpg",
+       "fil": "Q9202__Statue_of_Liberty_and_a_sightseeing_boat,_Liberty_Island,_New_York.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q330136",
+     "qid": "Q330136",
+     "enwiki": "Melbourne Cricket Ground",
+     "wikipediaFil": "wikipedia__Melbourne_Cricket_Ground.json",
+     "bilder": [
+      {
+       "commons": "File:2017 AFL Grand Final panorama during national anthem.jpg",
+       "fil": "Q330136__2017_AFL_Grand_Final_panorama_during_national_anthem.jpg"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "issue": 2648,
+   "fil": "docs/utkast/issue-2648/urval-utbildning.md",
+   "poster": [
+    {
+     "post": "Q435",
+     "qid": "Q435",
+     "enwiki": "Library of Alexandria",
+     "wikipediaFil": "wikipedia__Library_of_Alexandria.json",
+     "bilder": [
+      {
+       "commons": "File:Ancientlibraryalex.jpg",
+       "fil": "Q435__Ancientlibraryalex.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q856590",
+     "qid": "Q856590",
+     "enwiki": "Library of Pergamum",
+     "wikipediaFil": "wikipedia__Library_of_Pergamum.json",
+     "bilder": [
+      {
+       "commons": "File:Modell Pergamonmuseum Athenaheiligtum.jpg",
+       "fil": "Q856590__Modell_Pergamonmuseum_Athenaheiligtum.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q5727966",
+     "qid": "Q5727966",
+     "enwiki": "Library of Pantainos",
+     "wikipediaFil": "wikipedia__Library_of_Pantainos.json",
+     "bilder": [
+      {
+       "commons": "File:Restes d'edifici a l'Àgora d'Atenes.JPG",
+       "fil": "Q5727966__Restes_d_edifici_a_l_Àgora_d_Atenes.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2704902",
+     "qid": "Q2704902",
+     "enwiki": "Imperial Library of Constantinople",
+     "wikipediaFil": "wikipedia__Imperial_Library_of_Constantinople.json",
+     "bilder": []
+    },
+    {
+     "post": "Q850247",
+     "qid": "Q850247",
+     "enwiki": "University of Constantinople",
+     "wikipediaFil": "wikipedia__University_of_Constantinople.json",
+     "bilder": [
+      {
+       "commons": "File:30-59a.jpg",
+       "fil": "Q850247__30-59a.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q414464",
+     "qid": "Q414464",
+     "enwiki": "Academy of Gondishapur",
+     "wikipediaFil": "wikipedia__Academy_of_Gondishapur.json",
+     "bilder": []
+    },
+    {
+     "post": "Q428136",
+     "qid": "Q428136",
+     "enwiki": "University of Ez-Zitouna",
+     "wikipediaFil": "wikipedia__University_of_Ez-Zitouna.json",
+     "bilder": [
+      {
+       "commons": "File:Tunis Faculté Zaitouna.JPG",
+       "fil": "Q428136__Tunis_Faculté_Zaitouna.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q33018",
+     "qid": "Q33018",
+     "enwiki": "House of Wisdom",
+     "wikipediaFil": "wikipedia__House_of_Wisdom.json",
+     "bilder": [
+      {
+       "commons": "File:Maqamat hariri.jpg",
+       "fil": "Q33018__Maqamat_hariri.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1634624",
+     "qid": "Q1634624",
+     "enwiki": "Vikramashila",
+     "wikipediaFil": "wikipedia__Vikramashila.json",
+     "bilder": [
+      {
+       "commons": "File:Vikramshila-7.jpg",
+       "fil": "Q1634624__Vikramshila-7.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q378014",
+     "qid": "Q378014",
+     "enwiki": "University of al-Qarawiyyin",
+     "wikipediaFil": "wikipedia__University_of_al-Qarawiyyin.json",
+     "bilder": [
+      {
+       "commons": "File:University of Al Qaraouiyine.jpg",
+       "fil": "Q378014__University_of_Al_Qaraouiyine.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1265294",
+     "qid": "Q1265294",
+     "enwiki": "Sankoré Madrasah",
+     "wikipediaFil": "wikipedia__Sankoré_Madrasah.json",
+     "bilder": [
+      {
+       "commons": "File:Sankore Moske Timboektoe.JPG",
+       "fil": "Q1265294__Sankore_Moske_Timboektoe.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q193510",
+     "qid": "Q193510",
+     "enwiki": "University of Padua",
+     "wikipediaFil": "wikipedia__University_of_Padua.json",
+     "bilder": [
+      {
+       "commons": "File:Palazzo Bo (Padua).jpg",
+       "fil": "Q193510__Palazzo_Bo_(Padua).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q310842",
+     "qid": "Q310842",
+     "enwiki": "Al-Mustansiriya University",
+     "wikipediaFil": "wikipedia__Al-Mustansiriya_University.json",
+     "bilder": [
+      {
+       "commons": "File:Mustansiriya University CPT.jpg",
+       "fil": "Q310842__Mustansiriya_University_CPT.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q3108460",
+     "qid": "Q3108460",
+     "enwiki": "University of Gladzor",
+     "wikipediaFil": "wikipedia__University_of_Gladzor.json",
+     "bilder": [
+      {
+       "commons": "File:EsayiTeaching.jpg",
+       "fil": "Q3108460__EsayiTeaching.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q31519",
+     "qid": "Q31519",
+     "enwiki": "Charles University",
+     "wikipediaFil": "wikipedia__Charles_University.json",
+     "bilder": [
+      {
+       "commons": "File:Praha, Univerzita Karlova - Karolinum.jpg",
+       "fil": "Q31519__Praha,_Univerzita_Karlova_-_Karolinum.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2066117",
+     "qid": "Q2066117",
+     "enwiki": "Tianyi Ge",
+     "wikipediaFil": "wikipedia__Tianyi_Ge.json",
+     "bilder": [
+      {
+       "commons": "File:Ningbo Tianyige 2013.07.28 09-23-22.jpg",
+       "fil": "Q2066117__Ningbo_Tianyige_2013.07.28_09-23-22.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1643758",
+     "qid": "Q1643758",
+     "enwiki": "Central University of Ecuador",
+     "wikipediaFil": "wikipedia__Central_University_of_Ecuador.json",
+     "bilder": [
+      {
+       "commons": "File:Universidad Central del Ecuador - Entrada norte (8471769970).jpg",
+       "fil": "Q1643758__Universidad_Central_del_Ecuador_-_Entrada_norte_(8471769970).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q123885",
+     "qid": "Q123885",
+     "enwiki": "Royal Society",
+     "wikipediaFil": "wikipedia__Royal_Society.json",
+     "bilder": [
+      {
+       "commons": "File:Royal Society 20040420.jpg",
+       "fil": "Q123885__Royal_Society_20040420.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1232190",
+     "qid": "Q1232190",
+     "enwiki": "Institut d'Égypte",
+     "wikipediaFil": "wikipedia__Institut_d_Égypte.json",
+     "bilder": [
+      {
+       "commons": "File:CairoInstitutDEgypte.jpg",
+       "fil": "Q1232190__CairoInstitutDEgypte.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q951305",
+     "qid": "Q951305",
+     "enwiki": "University of Cape Town",
+     "wikipediaFil": "wikipedia__University_of_Cape_Town.json",
+     "bilder": [
+      {
+       "commons": "File:UCT Upper Campus landscape view.jpg",
+       "fil": "Q951305__UCT_Upper_Campus_landscape_view.jpg"
+      },
+      {
+       "commons": "File:Sarah Baartman Building at University of Cape Town.jpg",
+       "fil": "Q951305__Sarah_Baartman_Building_at_University_of_Cape_Town.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1145306",
+     "qid": "Q1145306",
+     "enwiki": "University of Calcutta",
+     "wikipediaFil": "wikipedia__University_of_Calcutta.json",
+     "bilder": [
+      {
+       "commons": "File:University of Calcutta 7382.JPG",
+       "fil": "Q1145306__University_of_Calcutta_7382.jpg"
+      },
+      {
+       "commons": "File:University of Calcutta 7383.JPG",
+       "fil": "Q1145306__University_of_Calcutta_7383.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q609093",
+     "qid": "Q609093",
+     "enwiki": "Royal Society of New Zealand",
+     "wikipediaFil": "wikipedia__Royal_Society_of_New_Zealand.json",
+     "bilder": [
+      {
+       "commons": "File:Royal Society Te Apārangi (1).jpg",
+       "fil": "Q609093__Royal_Society_Te_Apārangi_(1).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q432475",
+     "qid": "Q432475",
+     "enwiki": "University of Canterbury",
+     "wikipediaFil": "wikipedia__University_of_Canterbury.json",
+     "bilder": [
+      {
+       "commons": "File:UC CentralLibrary01 gobeirne.jpg",
+       "fil": "Q432475__UC_CentralLibrary01_gobeirne.jpg"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "issue": 2663,
+   "fil": "docs/utkast/issue-2663/urval-teknik-medicin.md",
+   "poster": [
+    {
+     "post": "Q927291",
+     "qid": "Q927291",
+     "enwiki": "Nok culture",
+     "wikipediaFil": "wikipedia__Nok_culture.json",
+     "bilder": [
+      {
+       "commons": "File:Nok Kultur, Nigeria. Fragment eines Gefäßes mit mehreren Figuren im Halbrelief..jpg",
+       "fil": "Q927291__Nok_Kultur,_Nigeria._Fragment_eines_Gefäßes_mit_mehreren_Figuren_im_Halbrelief.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1024641",
+     "qid": "Q1024641",
+     "enwiki": "Igbo-Ukwu",
+     "wikipediaFil": "wikipedia__Igbo-Ukwu.json",
+     "bilder": [
+      {
+       "commons": "File:Bronze ornamental staff head, 9th century, Igbo-Ukwu.JPG",
+       "fil": "Q1024641__Bronze_ornamental_staff_head,_9th_century,_Igbo-Ukwu.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q5780",
+     "qid": "Q5780",
+     "enwiki": "Meroë",
+     "wikipediaFil": "wikipedia__Meroë.json",
+     "bilder": [
+      {
+       "commons": "File:Sudan Meroe Pyramids 2001.JPG",
+       "fil": "Q5780__Sudan_Meroe_Pyramids_2001.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2275454",
+     "qid": "Q2275454",
+     "enwiki": "Aksumite currency",
+     "wikipediaFil": "wikipedia__Aksumite_currency.json",
+     "bilder": []
+    },
+    {
+     "post": "Q1077717",
+     "qid": "Q1077717",
+     "enwiki": "Ishango bone",
+     "wikipediaFil": "wikipedia__Ishango_bone.json",
+     "bilder": [
+      {
+       "commons": "File:Ishango bone (cropped).jpg",
+       "fil": "Q1077717__Ishango_bone_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q228036",
+     "qid": "Q228036",
+     "enwiki": "Caesarean section",
+     "wikipediaFil": "wikipedia__Caesarean_section.json",
+     "bilder": [
+      {
+       "commons": "File:Caesarian.jpg",
+       "fil": "Q228036__Caesarian.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q13519787",
+     "qid": "Q13519787",
+     "enwiki": "Robert William Felkin",
+     "wikipediaFil": "wikipedia__Robert_William_Felkin.json",
+     "bilder": [
+      {
+       "commons": "File:2989 Dr Felkin.jpg",
+       "fil": "Q13519787__2989_Dr_Felkin.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q14956750",
+     "qid": "Q14956750",
+     "enwiki": "Mulago National Specialised Hospital",
+     "wikipediaFil": "wikipedia__Mulago_National_Specialised_Hospital.json",
+     "bilder": [
+      {
+       "commons": "File:Aerial view of old Mulago Hospital in Uganda.jpg",
+       "fil": "Q14956750__Aerial_view_of_old_Mulago_Hospital_in_Uganda.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q248101",
+     "qid": "Q248101",
+     "enwiki": "Benin Bronzes",
+     "wikipediaFil": "wikipedia__Benin_Bronzes.json",
+     "bilder": [
+      {
+       "commons": "File:Benin plaque in the Ethnological Museum, Berlin - 069.JPG",
+       "fil": "Q248101__Benin_plaque_in_the_Ethnological_Museum,_Berlin_-_069.jpg"
+      },
+      {
+       "commons": "File:Ancestral shrine Royal Palace, Benin City, 1891 (cropped).jpg",
+       "fil": "Q248101__Ancestral_shrine_Royal_Palace,_Benin_City,_1891_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q242148",
+     "qid": "Q242148",
+     "enwiki": "Mehrgarh",
+     "wikipediaFil": "wikipedia__Mehrgarh.json",
+     "bilder": [
+      {
+       "commons": "File:Mehrgarh ruins.jpg",
+       "fil": "Q242148__Mehrgarh_ruins.jpg"
+      },
+      {
+       "commons": "File:Mehrgarh pakistan rel96.JPG",
+       "fil": "Q242148__Mehrgarh_pakistan_rel96.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q9443",
+     "qid": "Q9443",
+     "enwiki": "Lothal",
+     "wikipediaFil": "wikipedia__Lothal.json",
+     "bilder": [
+      {
+       "commons": "File:Archeological Remains at the Lower Town of Lothal.jpg",
+       "fil": "Q9443__Archeological_Remains_at_the_Lower_Town_of_Lothal.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2144683",
+     "qid": "Q2144683",
+     "enwiki": "Wootz steel",
+     "wikipediaFil": "wikipedia__Wootz_steel.json",
+     "bilder": [
+      {
+       "commons": "File:Watered pattern on sword blade1.Iran.JPG",
+       "fil": "Q2144683__Watered_pattern_on_sword_blade1.Iran.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1995239",
+     "qid": "Q1995239",
+     "enwiki": "Sushruta Samhita",
+     "wikipediaFil": "wikipedia__Sushruta_Samhita.json",
+     "bilder": [
+      {
+       "commons": "File:The Susruta-Samhita or Sahottara-Tantra (A Treatise on Ayurvedic Medicine) LACMA M.87.271a-g (1 of 8).jpg",
+       "fil": "Q1995239__The_Susruta-Samhita_or_Sahottara-Tantra_(A_Treatise_on_Ayurvedic_Medicine)_LACMA_M.87.271a-g_(1_of_8).jpg"
+      },
+      {
+       "commons": "File:Page of text from the Susrutasamhita Wellcome L0034908.jpg",
+       "fil": "Q1995239__Page_of_text_from_the_Susrutasamhita_Wellcome_L0034908.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q115690",
+     "qid": "Q115690",
+     "enwiki": "Bakhshali manuscript",
+     "wikipediaFil": "wikipedia__Bakhshali_manuscript.json",
+     "bilder": [
+      {
+       "commons": "File:Bakhshali numerals 1.jpg",
+       "fil": "Q115690__Bakhshali_numerals_1.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1765138",
+     "qid": "Q1765138",
+     "enwiki": "Kerala school of astronomy and mathematics",
+     "wikipediaFil": "wikipedia__Kerala_school_of_astronomy_and_mathematics.json",
+     "bilder": []
+    },
+    {
+     "post": "Q6948727",
+     "qid": "Q6948727",
+     "enwiki": "Mysorean rockets",
+     "wikipediaFil": "wikipedia__Mysorean_rockets.json",
+     "bilder": [
+      {
+       "commons": "File:Rocket warfare.jpg",
+       "fil": "Q6948727__Rocket_warfare.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q508634",
+     "qid": "Q508634",
+     "enwiki": "Jantar Mantar, Jaipur",
+     "wikipediaFil": "wikipedia__Jantar_Mantar,_Jaipur.json",
+     "bilder": [
+      {
+       "commons": "File:Jantar Mantar at Jaipur.jpg",
+       "fil": "Q508634__Jantar_Mantar_at_Jaipur.jpg"
+      },
+      {
+       "commons": "File:Astronomical Instrument.jpg",
+       "fil": "Q508634__Astronomical_Instrument.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q102034",
+     "qid": "Q102034",
+     "enwiki": "Ronald Ross",
+     "wikipediaFil": "wikipedia__Ronald_Ross.json",
+     "bilder": [
+      {
+       "commons": "File:Ronald Ross.jpg",
+       "fil": "Q102034__Ronald_Ross.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2142351",
+     "qid": "Q2142351",
+     "enwiki": "Waldemar Haffkine",
+     "wikipediaFil": "wikipedia__Waldemar_Haffkine.json",
+     "bilder": [
+      {
+       "commons": "File:Waldemar Haffkine 2.jpg",
+       "fil": "Q2142351__Waldemar_Haffkine_2.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q7898254",
+     "qid": "Q7898254",
+     "enwiki": "Upendranath Brahmachari",
+     "wikipediaFil": "wikipedia__Upendranath_Brahmachari.json",
+     "bilder": [
+      {
+       "commons": "File:Upendranath Brahmachari.jpg",
+       "fil": "Q7898254__Upendranath_Brahmachari.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q76425",
+     "qid": "Q76425",
+     "enwiki": "Emil von Behring",
+     "wikipediaFil": "wikipedia__Emil_von_Behring.json",
+     "bilder": [
+      {
+       "commons": "File:Emil Behring 1896 Neapel.jpg",
+       "fil": "Q76425__Emil_Behring_1896_Neapel.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q442225",
+     "qid": "Q442225",
+     "enwiki": "Kitasato Shibasaburō",
+     "wikipediaFil": "wikipedia__Kitasato_Shibasaburō.json",
+     "bilder": [
+      {
+       "commons": "File:Shibasaburō Kitasato 1910.jpg",
+       "fil": "Q442225__Shibasaburō_Kitasato_1910.jpg"
+      },
+      {
+       "commons": "File:Kitasato Shibasaburo.jpg",
+       "fil": "Q442225__Kitasato_Shibasaburo.jpg"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "issue": 2649,
+   "fil": "docs/utkast/issue-2649/urval-politik.md",
+   "poster": [
+    {
+     "post": "Corsican Republic",
+     "qid": "Q71234",
+     "enwiki": "Corsican Republic",
+     "wikipediaFil": "wikipedia__Corsican_Republic.json",
+     "bilder": []
+    },
+    {
+     "post": "Women's suffrage in Wyoming",
+     "qid": "Q85816064",
+     "enwiki": "Women's suffrage in Wyoming",
+     "wikipediaFil": "wikipedia__Women_s_suffrage_in_Wyoming.json",
+     "bilder": []
+    },
+    {
+     "post": "Women's suffrage in New Zealand",
+     "qid": "Q3447247",
+     "enwiki": "Women's suffrage in New Zealand",
+     "wikipediaFil": "wikipedia__Women_s_suffrage_in_New_Zealand.json",
+     "bilder": []
+    },
+    {
+     "post": "Matilde Hidalgo",
+     "qid": "Q187187",
+     "enwiki": "Matilde Hidalgo",
+     "wikipediaFil": "wikipedia__Matilde_Hidalgo.json",
+     "bilder": [
+      {
+       "commons": "File:Matilde Hidalgo.jpg",
+       "fil": "Q187187__Matilde_Hidalgo.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Donoughmore Constitution",
+     "qid": "Q389044",
+     "enwiki": "Donoughmore Constitution",
+     "wikipediaFil": "wikipedia__Donoughmore_Constitution.json",
+     "bilder": []
+    },
+    {
+     "post": "Slavery Abolition Act 1833",
+     "qid": "Q487420",
+     "enwiki": "Slavery Abolition Act 1833",
+     "wikipediaFil": "wikipedia__Slavery_Abolition_Act_1833.json",
+     "bilder": [
+      {
+       "commons": "File:Coat of arms of Great Britain (1714–1801).svg",
+       "fil": "Q487420__Coat_of_arms_of_Great_Britain_(1714_1801).png"
+      }
+     ]
+    },
+    {
+     "post": "Slavery in Tunisia",
+     "qid": "Q3057917",
+     "enwiki": "Slavery in Tunisia",
+     "wikipediaFil": "wikipedia__Slavery_in_Tunisia.json",
+     "bilder": [
+      {
+       "commons": "File:Lehnert et Landrock - Marché d'esclave, Tunisie, circa 1910.jpg",
+       "fil": "Q3057917__Lehnert_et_Landrock_-_Marché_d_esclave,_Tunisie,_circa_1910.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Slavery in Mauritania",
+     "qid": "Q1473458",
+     "enwiki": "Slavery in Mauritania",
+     "wikipediaFil": "wikipedia__Slavery_in_Mauritania.json",
+     "bilder": []
+    },
+    {
+     "post": "Seventeen-article constitution",
+     "qid": "Q197248",
+     "enwiki": "Seventeen-article constitution",
+     "wikipediaFil": "wikipedia__Seventeen-article_constitution.json",
+     "bilder": []
+    },
+    {
+     "post": "Constitution of Medina",
+     "qid": "Q158687",
+     "enwiki": "Constitution of Medina",
+     "wikipediaFil": "wikipedia__Constitution_of_Medina.json",
+     "bilder": []
+    },
+    {
+     "post": "Kouroukan Fouga",
+     "qid": "Q2961226",
+     "enwiki": "Kouroukan Fouga",
+     "wikipediaFil": "wikipedia__Kouroukan_Fouga.json",
+     "bilder": [
+      {
+       "commons": "File:ߞߙߎ߬ߞߊ߲߬ߝߎߥߊ߫ ߘߏ߲߬ߘߊ.jpg",
+       "fil": "Q2961226__ߞߙߎ_ߞߊ_ߝߎߥߊ_ߘߏ_ߘߊ.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Treaty of Nerchinsk",
+     "qid": "Q696094",
+     "enwiki": "Treaty of Nerchinsk",
+     "wikipediaFil": "wikipedia__Treaty_of_Nerchinsk.json",
+     "bilder": [
+      {
+       "commons": "File:Treaty of Nerchinsk (1689).jpg",
+       "fil": "Q696094__Treaty_of_Nerchinsk_(1689).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Code of Ur-Nammu",
+     "qid": "Q705693",
+     "enwiki": "Code of Ur-Nammu",
+     "wikipediaFil": "wikipedia__Code_of_Ur-Nammu.json",
+     "bilder": [
+      {
+       "commons": "File:Ur Nammu code Istanbul.jpg",
+       "fil": "Q705693__Ur_Nammu_code_Istanbul.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Twelve Tables",
+     "qid": "Q203686",
+     "enwiki": "Twelve Tables",
+     "wikipediaFil": "wikipedia__Twelve_Tables.json",
+     "bilder": [
+      {
+       "commons": "File:Leipzig Reichsgericht außen Detail 004.jpg",
+       "fil": "Q203686__Leipzig_Reichsgericht_außen_Detail_004.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Tang Code",
+     "qid": "Q1195751",
+     "enwiki": "Tang Code",
+     "wikipediaFil": "wikipedia__Tang_Code.json",
+     "bilder": []
+    },
+    {
+     "post": "Napoleonic Code",
+     "qid": "Q151060",
+     "enwiki": "Napoleonic Code",
+     "wikipediaFil": "wikipedia__Napoleonic_Code.json",
+     "bilder": [
+      {
+       "commons": "File:Speyer, Historical Museum of the Palatinate - Code civil des Français.jpg",
+       "fil": "Q151060__Speyer,_Historical_Museum_of_the_Palatinate_-_Code_civil_des_Français.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Capital punishment in Italy",
+     "qid": "Q2301815",
+     "enwiki": "Capital punishment in Italy",
+     "wikipediaFil": "wikipedia__Capital_punishment_in_Italy.json",
+     "bilder": []
+    },
+    {
+     "post": "International Military Tribunal for the Far East",
+     "qid": "Q133539310",
+     "enwiki": "International Military Tribunal for the Far East",
+     "wikipediaFil": "wikipedia__International_Military_Tribunal_for_the_Far_East.json",
+     "bilder": [
+      {
+       "commons": "File:International Military Tribunal Ichigaya Court.jpg",
+       "fil": "Q133539310__International_Military_Tribunal_Ichigaya_Court.jpg"
+      }
+     ]
+    },
+    {
+     "post": "International Criminal Tribunal for Rwanda",
+     "qid": "Q478358",
+     "enwiki": "International Criminal Tribunal for Rwanda",
+     "wikipediaFil": "wikipedia__International_Criminal_Tribunal_for_Rwanda.json",
+     "bilder": [
+      {
+       "commons": "File:ICTR in Kigali.jpg",
+       "fil": "Q478358__ICTR_in_Kigali.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Rome Statute",
+     "qid": "Q838958",
+     "enwiki": "Rome Statute",
+     "wikipediaFil": "wikipedia__Rome_Statute.json",
+     "bilder": [
+      {
+       "commons": "File:ICC member states.svg",
+       "fil": "Q838958__ICC_member_states.png"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "issue": 2651,
+   "fil": "docs/utkast/issue-2651/kulturpaketet.md",
+   "poster": [
+    {
+     "post": "Lantingji Xu",
+     "qid": "Q1420392",
+     "enwiki": "Lantingji Xu",
+     "wikipediaFil": "wikipedia__Lantingji_Xu.json",
+     "bilder": []
+    },
+    {
+     "post": "Ajanta Caves",
+     "qid": "Q184427",
+     "enwiki": "Ajanta Caves",
+     "wikipediaFil": "wikipedia__Ajanta_Caves.json",
+     "bilder": [
+      {
+       "commons": "File:Ajanta (63).jpg",
+       "fil": "Q184427__Ajanta_(63).jpg"
+      },
+      {
+       "commons": "File:Ajanta cave no. 9 2010.jpg",
+       "fil": "Q184427__Ajanta_cave_no._9_2010.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Bonampak",
+     "qid": "Q605455",
+     "enwiki": "Bonampak",
+     "wikipediaFil": "wikipedia__Bonampak.json",
+     "bilder": [
+      {
+       "commons": "File:Stairs bonampak.jpg",
+       "fil": "Q605455__Stairs_bonampak.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Jingdezhen porcelain",
+     "qid": "Q3406666",
+     "enwiki": "Jingdezhen porcelain",
+     "wikipediaFil": "wikipedia__Jingdezhen_porcelain.json",
+     "bilder": []
+    },
+    {
+     "post": "Bayeux Tapestry",
+     "qid": "Q187483",
+     "enwiki": "Bayeux Tapestry",
+     "wikipediaFil": "wikipedia__Bayeux_Tapestry.json",
+     "bilder": [
+      {
+       "commons": "File:Bayeux Tapestry scene1 EDWARD REX.jpg",
+       "fil": "Q187483__Bayeux_Tapestry_scene1_EDWARD_REX.jpg"
+      },
+      {
+       "commons": "File:Tapisserie de Bayeux, p1.jpg",
+       "fil": "Q187483__Tapisserie_de_Bayeux,_p1.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Benin Bronzes",
+     "qid": "Q248101",
+     "enwiki": "Benin Bronzes",
+     "wikipediaFil": "wikipedia__Benin_Bronzes.json",
+     "bilder": [
+      {
+       "commons": "File:Benin plaque in the Ethnological Museum, Berlin - 069.JPG",
+       "fil": "Q248101__Benin_plaque_in_the_Ethnological_Museum,_Berlin_-_069.jpg"
+      },
+      {
+       "commons": "File:Ancestral shrine Royal Palace, Benin City, 1891 (cropped).jpg",
+       "fil": "Q248101__Ancestral_shrine_Royal_Palace,_Benin_City,_1891_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Zimbabwe Bird",
+     "qid": "Q722475",
+     "enwiki": "Zimbabwe Bird",
+     "wikipediaFil": "wikipedia__Zimbabwe_Bird.json",
+     "bilder": [
+      {
+       "commons": "File:Zimbabwe Bird.svg",
+       "fil": "Q722475__Zimbabwe_Bird.png"
+      }
+     ]
+    },
+    {
+     "post": "The School of Athens",
+     "qid": "Q186953",
+     "enwiki": "The School of Athens",
+     "wikipediaFil": "wikipedia__The_School_of_Athens.json",
+     "bilder": [
+      {
+       "commons": "File:\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",
+       "fil": "Q186953__The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Shahnameh of Shah Tahmasp",
+     "qid": "Q3114572",
+     "enwiki": "Shahnameh of Shah Tahmasp",
+     "wikipediaFil": "wikipedia__Shahnameh_of_Shah_Tahmasp.json",
+     "bilder": [
+      {
+       "commons": "File:Khalili Collection Islamic Art MSS 1030-731a.jpg",
+       "fil": "Q3114572__Khalili_Collection_Islamic_Art_MSS_1030-731a.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Kente cloth",
+     "qid": "Q1428368",
+     "enwiki": "Kente cloth",
+     "wikipediaFil": "wikipedia__Kente_cloth.json",
+     "bilder": [
+      {
+       "commons": "File:Weaved cloths (kente) in northern Ghana 09.jpg",
+       "fil": "Q1428368__Weaved_cloths_(kente)_in_northern_Ghana_09.jpg"
+      },
+      {
+       "commons": "File:Ewe kente 2, Ghana.JPG",
+       "fil": "Q1428368__Ewe_kente_2,_Ghana.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Mexican muralism",
+     "qid": "Q938864",
+     "enwiki": "Mexican muralism",
+     "wikipediaFil": "wikipedia__Mexican_muralism.json",
+     "bilder": [
+      {
+       "commons": "File:Epopeya del pueblo mexicano.jpg",
+       "fil": "Q938864__Epopeya_del_pueblo_mexicano.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Bark painting",
+     "qid": "Q4860878",
+     "enwiki": "Bark painting",
+     "wikipediaFil": "wikipedia__Bark_painting.json",
+     "bilder": []
+    },
+    {
+     "post": "Yirrkala bark petitions",
+     "qid": "Q4260854",
+     "enwiki": "Yirrkala bark petitions",
+     "wikipediaFil": "wikipedia__Yirrkala_bark_petitions.json",
+     "bilder": []
+    }
+   ]
+  },
+  {
+   "issue": 2655,
+   "fil": "docs/utkast/issue-2655/urval-krigare.md",
+   "poster": [
+    {
+     "post": "Samurai",
+     "qid": "Q38142",
+     "enwiki": "Samurai",
+     "wikipediaFil": "wikipedia__Samurai.json",
+     "bilder": [
+      {
+       "commons": "File:Samurai with sword.jpg",
+       "fil": "Q38142__Samurai_with_sword.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Haitō Edict",
+     "qid": "Q547513",
+     "enwiki": "Haitō Edict",
+     "wikipediaFil": "wikipedia__Haitō_Edict.json",
+     "bilder": []
+    },
+    {
+     "post": "Satsuma Rebellion",
+     "qid": "Q714820",
+     "enwiki": "Satsuma Rebellion",
+     "wikipediaFil": "wikipedia__Satsuma_Rebellion.json",
+     "bilder": [
+      {
+       "commons": "File:Satsuma rebeliion.svg",
+       "fil": "Q714820__Satsuma_rebeliion.png"
+      }
+     ]
+    },
+    {
+     "post": "Roman legion",
+     "qid": "Q163323",
+     "enwiki": "Roman legion",
+     "wikipediaFil": "wikipedia__Roman_legion.json",
+     "bilder": [
+      {
+       "commons": "File:Roman legion at attack.jpg",
+       "fil": "Q163323__Roman_legion_at_attack.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Marian reforms",
+     "qid": "Q1128962",
+     "enwiki": "Marian reforms",
+     "wikipediaFil": "wikipedia__Marian_reforms.json",
+     "bilder": []
+    },
+    {
+     "post": "Jaguar warrior",
+     "qid": "Q636453",
+     "enwiki": "Jaguar warrior",
+     "wikipediaFil": "wikipedia__Jaguar_warrior.json",
+     "bilder": [
+      {
+       "commons": "File:Jaguar warrior.jpg",
+       "fil": "Q636453__Jaguar_warrior.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Flower war",
+     "qid": "Q886263",
+     "enwiki": "Flower war",
+     "wikipediaFil": "wikipedia__Flower_war.json",
+     "bilder": [
+      {
+       "commons": "File:Flower War Collage.jpg",
+       "fil": "Q886263__Flower_War_Collage.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Battle of Shiroyama",
+     "qid": "Q1788393",
+     "enwiki": "Battle of Shiroyama",
+     "wikipediaFil": "wikipedia__Battle_of_Shiroyama.json",
+     "bilder": [
+      {
+       "commons": "File:ShiroyamaBattle.jpg",
+       "fil": "Q1788393__ShiroyamaBattle.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Codex Mendoza",
+     "qid": "Q1106099",
+     "enwiki": "Codex Mendoza",
+     "wikipediaFil": "wikipedia__Codex_Mendoza.json",
+     "bilder": [
+      {
+       "commons": "File:CodexMendoza01.jpg",
+       "fil": "Q1106099__CodexMendoza01.jpg"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "issue": 2643,
+   "fil": "docs/utkast/issue-2643/personurval.md",
+   "poster": [
+    {
+     "post": "Q302",
+     "qid": "Q302",
+     "enwiki": "Jesus",
+     "wikipediaFil": "wikipedia__Jesus.json",
+     "bilder": [
+      {
+       "commons": "File:Spas vsederzhitel sinay (cropped1).jpg",
+       "fil": "Q302__Spas_vsederzhitel_sinay_(cropped1).jpg"
+      },
+      {
+       "commons": "File:Cefalù Pantocrator retouched.jpg",
+       "fil": "Q302__Cefalù_Pantocrator_retouched.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q692",
+     "qid": "Q692",
+     "enwiki": "William Shakespeare",
+     "wikipediaFil": "wikipedia__William_Shakespeare.json",
+     "bilder": [
+      {
+       "commons": "File:Shakespeare.jpg",
+       "fil": "Q692__Shakespeare.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q352",
+     "qid": "Q352",
+     "enwiki": "Adolf Hitler",
+     "wikipediaFil": "wikipedia__Adolf_Hitler.json",
+     "bilder": [
+      {
+       "commons": "File:Adolf Hitler cropped restored 3x4.jpg",
+       "fil": "Q352__Adolf_Hitler_cropped_restored_3x4.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q868",
+     "qid": "Q868",
+     "enwiki": "Aristotle",
+     "wikipediaFil": "wikipedia__Aristotle.json",
+     "bilder": [
+      {
+       "commons": "File:Aristotle Altemps Inv8575.jpg",
+       "fil": "Q868__Aristotle_Altemps_Inv8575.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q937",
+     "qid": "Q937",
+     "enwiki": "Albert Einstein",
+     "wikipediaFil": "wikipedia__Albert_Einstein.json",
+     "bilder": [
+      {
+       "commons": "File:Albert Einstein Head cleaned.jpg",
+       "fil": "Q937__Albert_Einstein_Head_cleaned.jpg"
+      },
+      {
+       "commons": "File:Einstein 1921 by F Schmutzer - restoration.jpg",
+       "fil": "Q937__Einstein_1921_by_F_Schmutzer_-_restoration.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q9061",
+     "qid": "Q9061",
+     "enwiki": "Karl Marx",
+     "wikipediaFil": "wikipedia__Karl_Marx.json",
+     "bilder": [
+      {
+       "commons": "File:Karl Marx 001 restored.jpg",
+       "fil": "Q9061__Karl_Marx_001_restored.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q4604",
+     "qid": "Q4604",
+     "enwiki": "Confucius",
+     "wikipediaFil": "wikipedia__Confucius.json",
+     "bilder": [
+      {
+       "commons": "File:Confucius, fresco from a Western Han tomb of Dongping County, Shandong province, China.jpg",
+       "fil": "Q4604__Confucius,_fresco_from_a_Western_Han_tomb_of_Dongping_County,_Shandong_province,_China.jpg"
+      },
+      {
+       "commons": "File:Confucio saludo.JPG",
+       "fil": "Q4604__Confucio_saludo.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q762",
+     "qid": "Q762",
+     "enwiki": "Leonardo da Vinci",
+     "wikipediaFil": "wikipedia__Leonardo_da_Vinci.json",
+     "bilder": [
+      {
+       "commons": "File:Francesco Melzi - Portrait of Leonardo.png",
+       "fil": "Q762__Francesco_Melzi_-_Portrait_of_Leonardo.png"
+      }
+     ]
+    },
+    {
+     "post": "Q859",
+     "qid": "Q859",
+     "enwiki": "Plato",
+     "wikipediaFil": "wikipedia__Plato.json",
+     "bilder": [
+      {
+       "commons": "File:Plato Silanion Musei Capitolini MC1377.jpg",
+       "fil": "Q859__Plato_Silanion_Musei_Capitolini_MC1377.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q935",
+     "qid": "Q935",
+     "enwiki": "Isaac Newton",
+     "wikipediaFil": "wikipedia__Isaac_Newton.json",
+     "bilder": [
+      {
+       "commons": "File:GodfreyKneller-IsaacNewton-1689.jpg",
+       "fil": "Q935__GodfreyKneller-IsaacNewton-1689.jpg"
+      },
+      {
+       "commons": "File:Sir Isaac Newton by Sir Godfrey Kneller, Bt.jpg",
+       "fil": "Q935__Sir_Isaac_Newton_by_Sir_Godfrey_Kneller,_Bt.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q9960",
+     "qid": "Q9960",
+     "enwiki": "Ronald Reagan",
+     "wikipediaFil": "wikipedia__Ronald_Reagan.json",
+     "bilder": [
+      {
+       "commons": "File:Ronald Reagan 1981 presidential portrait.jpg",
+       "fil": "Q9960__Ronald_Reagan_1981_presidential_portrait.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1394",
+     "qid": "Q1394",
+     "enwiki": "Vladimir Lenin",
+     "wikipediaFil": "wikipedia__Vladimir_Lenin.json",
+     "bilder": [
+      {
+       "commons": "File:Vladímir Lenin (fotografía coloreada).jpg",
+       "fil": "Q1394__Vladímir_Lenin_(fotografía_coloreada).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q9458",
+     "qid": "Q9458",
+     "enwiki": "Muhammad",
+     "wikipediaFil": "wikipedia__Muhammad.json",
+     "bilder": [
+      {
+       "commons": "File:Mohammed.jpg",
+       "fil": "Q9458__Mohammed.jpg"
+      },
+      {
+       "commons": "File:Muslim depiction of Muhammad - 17th century Ottoman copy from the \"Edinburgh codex\".jpg",
+       "fil": "Q9458__Muslim_depiction_of_Muhammad_-_17th_century_Ottoman_copy_from_the_Edinburgh_codex.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q91",
+     "qid": "Q91",
+     "enwiki": "Abraham Lincoln",
+     "wikipediaFil": "wikipedia__Abraham_Lincoln.json",
+     "bilder": [
+      {
+       "commons": "File:Abraham Lincoln O-77 matte collodion print.jpg",
+       "fil": "Q91__Abraham_Lincoln_O-77_matte_collodion_print.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q8023",
+     "qid": "Q8023",
+     "enwiki": "Nelson Mandela",
+     "wikipediaFil": "wikipedia__Nelson_Mandela.json",
+     "bilder": [
+      {
+       "commons": "File:Nelson Mandela 1994.jpg",
+       "fil": "Q8023__Nelson_Mandela_1994.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q517",
+     "qid": "Q517",
+     "enwiki": "Napoleon",
+     "wikipediaFil": "wikipedia__Napoleon.json",
+     "bilder": [
+      {
+       "commons": "File:Jacques-Louis David - The Emperor Napoleon in His Study at the Tuileries - Google Art Project.jpg",
+       "fil": "Q517__Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1001",
+     "qid": "Q1001",
+     "enwiki": "Mahatma Gandhi",
+     "wikipediaFil": "wikipedia__Mahatma_Gandhi.json",
+     "bilder": [
+      {
+       "commons": "File:Mahatma-Gandhi, studio, 1931.jpg",
+       "fil": "Q1001__Mahatma-Gandhi,_studio,_1931.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1048",
+     "qid": "Q1048",
+     "enwiki": "Julius Caesar",
+     "wikipediaFil": "wikipedia__Julius_Caesar.json",
+     "bilder": [
+      {
+       "commons": "File:Retrato de Julio César (26724093101) (cropped).jpg",
+       "fil": "Q1048__Retrato_de_Julio_César_(26724093101)_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q855",
+     "qid": "Q855",
+     "enwiki": "Joseph Stalin",
+     "wikipediaFil": "wikipedia__Joseph_Stalin.json",
+     "bilder": [
+      {
+       "commons": "File:StalinCropped1943.jpg",
+       "fil": "Q855__StalinCropped1943.jpg"
+      },
+      {
+       "commons": "File:Joseph Stalin official portrait.jpg",
+       "fil": "Q855__Joseph_Stalin_official_portrait.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q7243",
+     "qid": "Q7243",
+     "enwiki": "Leo Tolstoy",
+     "wikipediaFil": "wikipedia__Leo_Tolstoy.json",
+     "bilder": [
+      {
+       "commons": "File:L.N.Tolstoy Prokudin-Gorsky.jpg",
+       "fil": "Q7243__L.N.Tolstoy_Prokudin-Gorsky.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1035",
+     "qid": "Q1035",
+     "enwiki": "Charles Darwin",
+     "wikipediaFil": "wikipedia__Charles_Darwin.json",
+     "bilder": [
+      {
+       "commons": "File:Charles Darwin portrait.jpg",
+       "fil": "Q1035__Charles_Darwin_portrait.jpg"
+      },
+      {
+       "commons": "File:Charles Darwin by Julia Margaret Cameron, c. 1868.jpg",
+       "fil": "Q1035__Charles_Darwin_by_Julia_Margaret_Cameron,_c._1868.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q5879",
+     "qid": "Q5879",
+     "enwiki": "Johann Wolfgang von Goethe",
+     "wikipediaFil": "wikipedia__Johann_Wolfgang_von_Goethe.json",
+     "bilder": [
+      {
+       "commons": "File:Goethe (Stieler 1828).jpg",
+       "fil": "Q5879__Goethe_(Stieler_1828).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q913",
+     "qid": "Q913",
+     "enwiki": "Socrates",
+     "wikipediaFil": "wikipedia__Socrates.json",
+     "bilder": [
+      {
+       "commons": "File:Socrates Louvre.jpg",
+       "fil": "Q913__Socrates_Louvre.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1067",
+     "qid": "Q1067",
+     "enwiki": "Dante Alighieri",
+     "wikipediaFil": "wikipedia__Dante_Alighieri.json",
+     "bilder": [
+      {
+       "commons": "File:Portrait de Dante.jpg",
+       "fil": "Q1067__Portrait_de_Dante.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q307",
+     "qid": "Q307",
+     "enwiki": "Galileo Galilei",
+     "wikipediaFil": "wikipedia__Galileo_Galilei.json",
+     "bilder": [
+      {
+       "commons": "File:Galileo.arp.300pix.jpg",
+       "fil": "Q307__Galileo.arp.300pix.jpg"
+      },
+      {
+       "commons": "File:Galileo by leoni.jpg",
+       "fil": "Q307__Galileo_by_leoni.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q9441",
+     "qid": "Q9441",
+     "enwiki": "The Buddha",
+     "wikipediaFil": "wikipedia__The_Buddha.json",
+     "bilder": [
+      {
+       "commons": "File:Buddha in Sarnath Museum (Dhammajak Mutra).jpg",
+       "fil": "Q9441__Buddha_in_Sarnath_Museum_(Dhammajak_Mutra).jpg"
+      },
+      {
+       "commons": "File:Buddha Bodhgaya.JPG",
+       "fil": "Q9441__Buddha_Bodhgaya.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q23",
+     "qid": "Q23",
+     "enwiki": "George Washington",
+     "wikipediaFil": "wikipedia__George_Washington.json",
+     "bilder": [
+      {
+       "commons": "File:Gilbert Stuart Williamstown Portrait of George Washington.jpg",
+       "fil": "Q23__Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q255",
+     "qid": "Q255",
+     "enwiki": "Ludwig van Beethoven",
+     "wikipediaFil": "wikipedia__Ludwig_van_Beethoven.json",
+     "bilder": [
+      {
+       "commons": "File:Beethoven.jpg",
+       "fil": "Q255__Beethoven.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q254",
+     "qid": "Q254",
+     "enwiki": "Wolfgang Amadeus Mozart",
+     "wikipediaFil": "wikipedia__Wolfgang_Amadeus_Mozart.json",
+     "bilder": [
+      {
+       "commons": "File:Wolfgang-amadeus-mozart 1.jpg",
+       "fil": "Q254__Wolfgang-amadeus-mozart_1.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q8409",
+     "qid": "Q8409",
+     "enwiki": "Alexander the Great",
+     "wikipediaFil": "wikipedia__Alexander_the_Great.json",
+     "bilder": [
+      {
+       "commons": "File:Alexander the Great mosaic (cropped).jpg",
+       "fil": "Q8409__Alexander_the_Great_mosaic_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q9554",
+     "qid": "Q9554",
+     "enwiki": "Martin Luther",
+     "wikipediaFil": "wikipedia__Martin_Luther.json",
+     "bilder": [
+      {
+       "commons": "File:Lucas Cranach d.Ä. - Martin Luther, 1528 (Veste Coburg).jpg",
+       "fil": "Q9554__Lucas_Cranach_d.Ä._-_Martin_Luther,_1528_(Veste_Coburg).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q8016",
+     "qid": "Q8016",
+     "enwiki": "Winston Churchill",
+     "wikipediaFil": "wikipedia__Winston_Churchill.json",
+     "bilder": [
+      {
+       "commons": "File:Sir Winston Churchill - 19086236948 (restored).jpg",
+       "fil": "Q8016__Sir_Winston_Churchill_-_19086236948_(restored).jpg"
+      },
+      {
+       "commons": "File:Winston Churchill C3519635.jpg",
+       "fil": "Q8016__Winston_Churchill_C3519635.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q5582",
+     "qid": "Q5582",
+     "enwiki": "Vincent van Gogh",
+     "wikipediaFil": "wikipedia__Vincent_van_Gogh.json",
+     "bilder": [
+      {
+       "commons": "File:Self-portrait - Vincent van Gogh.jpg",
+       "fil": "Q5582__Self-portrait_-_Vincent_van_Gogh.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q882",
+     "qid": "Q882",
+     "enwiki": "Charlie Chaplin",
+     "wikipediaFil": "wikipedia__Charlie_Chaplin.json",
+     "bilder": [
+      {
+       "commons": "File:Charlie Chaplin portrait Getty 1739411952.jpg",
+       "fil": "Q882__Charlie_Chaplin_portrait_Getty_1739411952.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q9191",
+     "qid": "Q9191",
+     "enwiki": "René Descartes",
+     "wikipediaFil": "wikipedia__René_Descartes.json",
+     "bilder": [
+      {
+       "commons": "File:Frans Hals - Portret van René Descartes.jpg",
+       "fil": "Q9191__Frans_Hals_-_Portret_van_René_Descartes.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q535",
+     "qid": "Q535",
+     "enwiki": "Victor Hugo",
+     "wikipediaFil": "wikipedia__Victor_Hugo.json",
+     "bilder": [
+      {
+       "commons": "File:Victor Hugo by Étienne Carjat 1876 - full.jpg",
+       "fil": "Q535__Victor_Hugo_by_Étienne_Carjat_1876_-_full.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q9068",
+     "qid": "Q9068",
+     "enwiki": "Voltaire",
+     "wikipediaFil": "wikipedia__Voltaire.json",
+     "bilder": [
+      {
+       "commons": "File:Nicolas de Largillière - Portrait de Voltaire (1694-1778) en 1718 - P208 - musée Carnavalet - 5 (cropped).jpg",
+       "fil": "Q9068__Nicolas_de_Largillière_-_Portrait_de_Voltaire_(1694-1778)_en_1718_-_P208_-_musée_Carnavalet_-_5_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q5593",
+     "qid": "Q5593",
+     "enwiki": "Pablo Picasso",
+     "wikipediaFil": "wikipedia__Pablo_Picasso.json",
+     "bilder": [
+      {
+       "commons": "File:1973 Dokfilm Picasso de Lucien Clergue Condor Films.jpg",
+       "fil": "Q5593__1973_Dokfilm_Picasso_de_Lucien_Clergue_Condor_Films.jpg"
+      },
+      {
+       "commons": "File:Modigliani, Picasso and André Salmon.jpg",
+       "fil": "Q5593__Modigliani,_Picasso_and_André_Salmon.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q5592",
+     "qid": "Q5592",
+     "enwiki": "Michelangelo",
+     "wikipediaFil": "wikipedia__Michelangelo.json",
+     "bilder": [
+      {
+       "commons": "File:Michelangelo Daniele da Volterra (dettaglio).jpg",
+       "fil": "Q5592__Michelangelo_Daniele_da_Volterra_(dettaglio).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q9312",
+     "qid": "Q9312",
+     "enwiki": "Immanuel Kant",
+     "wikipediaFil": "wikipedia__Immanuel_Kant.json",
+     "bilder": [
+      {
+       "commons": "File:Immanuel Kant - Gemaelde 2.jpg",
+       "fil": "Q9312__Immanuel_Kant_-_Gemaelde_2.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q9358",
+     "qid": "Q9358",
+     "enwiki": "Friedrich Nietzsche",
+     "wikipediaFil": "wikipedia__Friedrich_Nietzsche.json",
+     "bilder": [
+      {
+       "commons": "File:Nietzsche187a.jpg",
+       "fil": "Q9358__Nietzsche187a.jpg"
+      },
+      {
+       "commons": "File:Friedrich Nietzsche - 1864.jpg",
+       "fil": "Q9358__Friedrich_Nietzsche_-_1864.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1339",
+     "qid": "Q1339",
+     "enwiki": "Johann Sebastian Bach",
+     "wikipediaFil": "wikipedia__Johann_Sebastian_Bach.json",
+     "bilder": [
+      {
+       "commons": "File:Johann Sebastian Bach.png",
+       "fil": "Q1339__Johann_Sebastian_Bach.png"
+      }
+     ]
+    },
+    {
+     "post": "Q9215",
+     "qid": "Q9215",
+     "enwiki": "Sigmund Freud",
+     "wikipediaFil": "wikipedia__Sigmund_Freud.json",
+     "bilder": [
+      {
+       "commons": "File:Sigmund Freud, by Max Halberstadt (cropped).jpg",
+       "fil": "Q9215__Sigmund_Freud,_by_Max_Halberstadt_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q991",
+     "qid": "Q991",
+     "enwiki": "Fyodor Dostoevsky",
+     "wikipediaFil": "wikipedia__Fyodor_Dostoevsky.json",
+     "bilder": [
+      {
+       "commons": "File:Vasily Perov - Портрет Ф.М.Достоевского - Google Art Project.jpg",
+       "fil": "Q991__Vasily_Perov_-_Портрет_Ф.М.Достоевского_-_Google_Art_Project.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q9682",
+     "qid": "Q9682",
+     "enwiki": "Elizabeth II",
+     "wikipediaFil": "wikipedia__Elizabeth_II.json",
+     "bilder": [
+      {
+       "commons": "File:Queen Elizabeth II official portrait for 1959 tour (retouched) (cropped) (3-to-4 aspect ratio).jpg",
+       "fil": "Q9682__Queen_Elizabeth_II_official_portrait_for_1959_tour_(retouched)_(cropped)_(3-to-4_aspect_ratio).jpg"
+      },
+      {
+       "commons": "File:Queen Elizabeth II in March 2015.jpg",
+       "fil": "Q9682__Queen_Elizabeth_II_in_March_2015.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q8027",
+     "qid": "Q8027",
+     "enwiki": "Martin Luther King Jr.",
+     "wikipediaFil": "wikipedia__Martin_Luther_King_Jr.json",
+     "bilder": [
+      {
+       "commons": "File:The Rev. Dr. Martin Luther King Jr. Color Portrait (high quality).jpg",
+       "fil": "Q8027__The_Rev._Dr._Martin_Luther_King_Jr._Color_Portrait_(high_quality).jpg"
+      },
+      {
+       "commons": "File:Martin Luther King Jr with medallion NYWTS.jpg",
+       "fil": "Q8027__Martin_Luther_King_Jr_with_medallion_NYWTS.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q8743",
+     "qid": "Q8743",
+     "enwiki": "Thomas Edison",
+     "wikipediaFil": "wikipedia__Thomas_Edison.json",
+     "bilder": [
+      {
+       "commons": "File:Thomas Edison2.jpg",
+       "fil": "Q8743__Thomas_Edison2.jpg"
+      },
+      {
+       "commons": "File:Thomas Edison2-crop.jpg",
+       "fil": "Q8743__Thomas_Edison2-crop.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q5152",
+     "qid": "Q5152",
+     "enwiki": "Mustafa Kemal Atatürk",
+     "wikipediaFil": "wikipedia__Mustafa_Kemal_Atatürk.json",
+     "bilder": [
+      {
+       "commons": "File:Atatürk Kemal.jpg",
+       "fil": "Q5152__Atatürk_Kemal.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q7245",
+     "qid": "Q7245",
+     "enwiki": "Mark Twain",
+     "wikipediaFil": "wikipedia__Mark_Twain.json",
+     "bilder": [
+      {
+       "commons": "File:MarkTwain.LOC.jpg",
+       "fil": "Q7245__MarkTwain.LOC.jpg"
+      },
+      {
+       "commons": "File:Mark Twain by AF Bradley.jpg",
+       "fil": "Q7245__Mark_Twain_by_AF_Bradley.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q9696",
+     "qid": "Q9696",
+     "enwiki": "John F. Kennedy",
+     "wikipediaFil": "wikipedia__John_F__Kennedy.json",
+     "bilder": [
+      {
+       "commons": "File:John F. Kennedy, White House color photo portrait.jpg",
+       "fil": "Q9696__John_F._Kennedy,_White_House_color_photo_portrait.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q5686",
+     "qid": "Q5686",
+     "enwiki": "Charles Dickens",
+     "wikipediaFil": "wikipedia__Charles_Dickens.json",
+     "bilder": [
+      {
+       "commons": "File:Dickens Gurney head.jpg",
+       "fil": "Q5686__Dickens_Gurney_head.jpg"
+      },
+      {
+       "commons": "File:Bust of Charles Dickens by Giovanni Fontana.jpg",
+       "fil": "Q5686__Bust_of_Charles_Dickens_by_Giovanni_Fontana.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1398",
+     "qid": "Q1398",
+     "enwiki": "Virgil",
+     "wikipediaFil": "wikipedia__Virgil.json",
+     "bilder": [
+      {
+       "commons": "File:Parco della Grotta di Posillipo5 (crop).jpg",
+       "fil": "Q1398__Parco_della_Grotta_di_Posillipo5_(crop).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q5682",
+     "qid": "Q5682",
+     "enwiki": "Miguel de Cervantes",
+     "wikipediaFil": "wikipedia__Miguel_de_Cervantes.json",
+     "bilder": [
+      {
+       "commons": "File:Cervantes Jáuregui.jpg",
+       "fil": "Q5682__Cervantes_Jáuregui.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1405",
+     "qid": "Q1405",
+     "enwiki": "Augustus",
+     "wikipediaFil": "wikipedia__Augustus.json",
+     "bilder": [
+      {
+       "commons": "File:Augustus of Prima Porta (inv. 2290).jpg",
+       "fil": "Q1405__Augustus_of_Prima_Porta_(inv._2290).jpg"
+      },
+      {
+       "commons": "File:Statue of the Emperor Octavian Augustus as Jupiter (6).png",
+       "fil": "Q1405__Statue_of_the_Emperor_Octavian_Augustus_as_Jupiter_(6).png"
+      }
+     ]
+    },
+    {
+     "post": "Q7186",
+     "qid": "Q7186",
+     "enwiki": "Marie Curie",
+     "wikipediaFil": "wikipedia__Marie_Curie.json",
+     "bilder": [
+      {
+       "commons": "File:Marie Curie (1900) (cropped).jpg",
+       "fil": "Q7186__Marie_Curie_(1900)_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q8739",
+     "qid": "Q8739",
+     "enwiki": "Archimedes",
+     "wikipediaFil": "wikipedia__Archimedes.json",
+     "bilder": [
+      {
+       "commons": "File:Retrato de un erudito (¿Arquímedes?), por Domenico Fetti.jpg",
+       "fil": null
+      }
+     ]
+    },
+    {
+     "post": "Q8007",
+     "qid": "Q8007",
+     "enwiki": "Franklin D. Roosevelt",
+     "wikipediaFil": "wikipedia__Franklin_D__Roosevelt.json",
+     "bilder": [
+      {
+       "commons": "File:FDR 1944 Color Portrait.jpg",
+       "fil": "Q8007__FDR_1944_Color_Portrait.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q7241",
+     "qid": "Q7241",
+     "enwiki": "Rabindranath Tagore",
+     "wikipediaFil": "wikipedia__Rabindranath_Tagore.json",
+     "bilder": [
+      {
+       "commons": "File:Rabindranath Tagore in 1909.jpg",
+       "fil": "Q7241__Rabindranath_Tagore_in_1909.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q5673",
+     "qid": "Q5673",
+     "enwiki": "Hans Christian Andersen",
+     "wikipediaFil": "wikipedia__Hans_Christian_Andersen.json",
+     "bilder": [
+      {
+       "commons": "File:Hans Christian Andersen by Thora Hallager 1869.jpg",
+       "fil": "Q5673__Hans_Christian_Andersen_by_Thora_Hallager_1869.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q7200",
+     "qid": "Q7200",
+     "enwiki": "Alexander Pushkin",
+     "wikipediaFil": "wikipedia__Alexander_Pushkin.json",
+     "bilder": [
+      {
+       "commons": "File:Kiprensky Pushkin.jpg",
+       "fil": "Q7200__Kiprensky_Pushkin.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q635",
+     "qid": "Q635",
+     "enwiki": "Cleopatra",
+     "wikipediaFil": "wikipedia__Cleopatra.json",
+     "bilder": [
+      {
+       "commons": "File:Kleopatra-VII.-Altes-Museum-Berlin1.jpg",
+       "fil": "Q635__Kleopatra-VII.-Altes-Museum-Berlin1.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q12154",
+     "qid": "Q12154",
+     "enwiki": "Tutankhamun",
+     "wikipediaFil": "wikipedia__Tutankhamun.json",
+     "bilder": [
+      {
+       "commons": "File:Tutanchamun Maske.jpg",
+       "fil": "Q12154__Tutanchamun_Maske.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q8620",
+     "qid": "Q8620",
+     "enwiki": "Kwame Nkrumah",
+     "wikipediaFil": "wikipedia__Kwame_Nkrumah.json",
+     "bilder": [
+      {
+       "commons": "File:Kwame Nkrumah - The National Archives UK - CO 1069-50-1.jpg",
+       "fil": "Q8620__Kwame_Nkrumah_-_The_National_Archives_UK_-_CO_1069-50-1.jpg"
+      },
+      {
+       "commons": "File:Kwame Nkrumah on a Soviet stamp (80th anniversary of his birth) 1989 CPA 6101.jpg",
+       "fil": "Q8620__Kwame_Nkrumah_on_a_Soviet_stamp_(80th_anniversary_of_his_birth)_1989_CPA_6101.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q47619",
+     "qid": "Q47619",
+     "enwiki": "Nadine Gordimer",
+     "wikipediaFil": "wikipedia__Nadine_Gordimer.json",
+     "bilder": [
+      {
+       "commons": "File:Nadine Gordimer 01.JPG",
+       "fil": "Q47619__Nadine_Gordimer_01.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q43033",
+     "qid": "Q43033",
+     "enwiki": "Desmond Tutu",
+     "wikipediaFil": "wikipedia__Desmond_Tutu.json",
+     "bilder": [
+      {
+       "commons": "File:Archbishop-Tutu-medium.jpg",
+       "fil": "Q43033__Archbishop-Tutu-medium.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q7176",
+     "qid": "Q7176",
+     "enwiki": "Naguib Mahfouz",
+     "wikipediaFil": "wikipedia__Naguib_Mahfouz.json",
+     "bilder": [
+      {
+       "commons": "File:Naguib Mahfouz HR.jpg",
+       "fil": "Q7176__Naguib_Mahfouz_HR.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q9294",
+     "qid": "Q9294",
+     "enwiki": "Ibn Khaldun",
+     "wikipediaFil": "wikipedia__Ibn_Khaldun.json",
+     "bilder": [
+      {
+       "commons": "File:Bust of Ibn Khaldun (Casbah of Bejaia, Algeria).jpg",
+       "fil": "Q9294__Bust_of_Ibn_Khaldun_(Casbah_of_Bejaia,_Algeria).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q7331",
+     "qid": "Q7331",
+     "enwiki": "Ibn Battuta",
+     "wikipediaFil": "wikipedia__Ibn_Battuta.json",
+     "bilder": [
+      {
+       "commons": "File:Bust of Ibn Battuta at Ibn Battuta museum.jpg",
+       "fil": "Q7331__Bust_of_Ibn_Battuta_at_Ibn_Battuta_museum.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q8011",
+     "qid": "Q8011",
+     "enwiki": "Avicenna",
+     "wikipediaFil": "wikipedia__Avicenna.json",
+     "bilder": [
+      {
+       "commons": "File:Pursina.jpg",
+       "fil": "Q8011__Pursina.jpg"
+      },
+      {
+       "commons": "File:Avicenna Portrait on Silver Vase - Museum at BuAli Sina (Avicenna) Mausoleum - Hamadan - Western Iran (7423560860).jpg",
+       "fil": "Q8011__Avicenna_Portrait_on_Silver_Vase_-_Museum_at_BuAli_Sina_(Avicenna)_Mausoleum_-_Hamadan_-_Western_Iran_(7423560860).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q35900",
+     "qid": "Q35900",
+     "enwiki": "Omar Khayyam",
+     "wikipediaFil": "wikipedia__Omar_Khayyam.json",
+     "bilder": [
+      {
+       "commons": "File:Omar Khayyam2.JPG",
+       "fil": "Q35900__Omar_Khayyam2.jpg"
+      },
+      {
+       "commons": "File:Hakim Omar Khayam - panoramio.jpg",
+       "fil": "Q35900__Hakim_Omar_Khayam_-_panoramio.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q9038",
+     "qid": "Q9038",
+     "enwiki": "Al-Khwarizmi",
+     "wikipediaFil": "wikipedia__Al-Khwarizmi.json",
+     "bilder": [
+      {
+       "commons": "File:Madrid - Ciudad Universitaria, Monumento a Muhammad al-Juarismi (cropped).jpg",
+       "fil": "Q9038__Madrid_-_Ciudad_Universitaria,_Monumento_a_Muhammad_al-Juarismi_(cropped).jpg"
+      },
+      {
+       "commons": "File:Al-Khwarizmi portrait.jpg",
+       "fil": "Q9038__Al-Khwarizmi_portrait.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q720",
+     "qid": "Q720",
+     "enwiki": "Genghis Khan",
+     "wikipediaFil": "wikipedia__Genghis_Khan.json",
+     "bilder": [
+      {
+       "commons": "File:YuanEmperorAlbumGenghisPortrait.jpg",
+       "fil": "Q720__YuanEmperorAlbumGenghisPortrait.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q8462",
+     "qid": "Q8462",
+     "enwiki": "Timur",
+     "wikipediaFil": "wikipedia__Timur.json",
+     "bilder": [
+      {
+       "commons": "File:Timur seated (earliest known portrait), Timurid genealogy, 1405-1409, Samarkand (TSMK, H2152).jpg",
+       "fil": "Q8462__Timur_seated_(earliest_known_portrait),_Timurid_genealogy,_1405-1409,_Samarkand_(TSMK,_H2152).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q8474",
+     "qid": "Q8474",
+     "enwiki": "Suleiman the Magnificent",
+     "wikipediaFil": "wikipedia__Suleiman_the_Magnificent.json",
+     "bilder": [
+      {
+       "commons": "File:Suleiman I. Semailname (Millet Library, Ali Emîrî Collection, History, MS no. 1216).jpg",
+       "fil": "Q8474__Suleiman_I._Semailname_(Millet_Library,_Ali_Emîrî_Collection,_History,_MS_no._1216).jpg"
+      },
+      {
+       "commons": "File:Suleyman (enthroned, receiving Barbarossa in 1533). Süleymanname (1558).jpg",
+       "fil": "Q8474__Suleyman_(enthroned,_receiving_Barbarossa_in_1533)._Süleymanname_(1558).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q36359",
+     "qid": "Q36359",
+     "enwiki": "Hammurabi",
+     "wikipediaFil": "wikipedia__Hammurabi.json",
+     "bilder": [
+      {
+       "commons": "File:F0182 Louvre Code Hammourabi Bas-relief Sb8 rwk.jpg",
+       "fil": "Q36359__F0182_Louvre_Code_Hammourabi_Bas-relief_Sb8_rwk.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1047",
+     "qid": "Q1047",
+     "enwiki": "Jawaharlal Nehru",
+     "wikipediaFil": "wikipedia__Jawaharlal_Nehru.json",
+     "bilder": [
+      {
+       "commons": "File:Jawaharlal Nehru, circa 1925.jpg",
+       "fil": "Q1047__Jawaharlal_Nehru,_circa_1925.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q8589",
+     "qid": "Q8589",
+     "enwiki": "Ashoka",
+     "wikipediaFil": "wikipedia__Ashoka.json",
+     "bilder": [
+      {
+       "commons": "File:Ashoka's visit to the Ramagrama stupa Sanchi Stupa 1 Southern gateway.jpg",
+       "fil": "Q8589__Ashoka_s_visit_to_the_Ramagrama_stupa_Sanchi_Stupa_1_Southern_gateway.jpg"
+      },
+      {
+       "commons": "File:Indian relief from Amaravati, Guntur. Preserved in Guimet Museum.jpg",
+       "fil": "Q8589__Indian_relief_from_Amaravati,_Guntur._Preserved_in_Guimet_Museum.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1149",
+     "qid": "Q1149",
+     "enwiki": "Indira Gandhi",
+     "wikipediaFil": "wikipedia__Indira_Gandhi.json",
+     "bilder": [
+      {
+       "commons": "File:Indira Gandhi official portrait.png",
+       "fil": "Q1149__Indira_Gandhi_official_portrait.png"
+      }
+     ]
+    },
+    {
+     "post": "Q5816",
+     "qid": "Q5816",
+     "enwiki": "Mao Zedong",
+     "wikipediaFil": "wikipedia__Mao_Zedong.json",
+     "bilder": [
+      {
+       "commons": "File:Mao Tse Tung.jpg",
+       "fil": "Q5816__Mao_Tse_Tung.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q9333",
+     "qid": "Q9333",
+     "enwiki": "Laozi",
+     "wikipediaFil": "wikipedia__Laozi.json",
+     "bilder": [
+      {
+       "commons": "File:Zhang Lu-Laozi Riding an Ox (cropped).jpg",
+       "fil": "Q9333__Zhang_Lu-Laozi_Riding_an_Ox_(cropped).jpg"
+      },
+      {
+       "commons": "File:Laozi.jpg",
+       "fil": "Q9333__Laozi.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q7192",
+     "qid": "Q7192",
+     "enwiki": "Qin Shi Huang",
+     "wikipediaFil": "wikipedia__Qin_Shi_Huang.json",
+     "bilder": [
+      {
+       "commons": "File:Qinshihuangdi3.jpg",
+       "fil": "Q7192__Qinshihuangdi3.jpg"
+      },
+      {
+       "commons": "File:Qinshihuang.jpg",
+       "fil": "Q7192__Qinshihuang.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q5676",
+     "qid": "Q5676",
+     "enwiki": "Matsuo Bashō",
+     "wikipediaFil": "wikipedia__Matsuo_Bashō.json",
+     "bilder": [
+      {
+       "commons": "File:Basho by Buson.jpg",
+       "fil": "Q5676__Basho_by_Buson.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q8006",
+     "qid": "Q8006",
+     "enwiki": "Akira Kurosawa",
+     "wikipediaFil": "wikipedia__Akira_Kurosawa.json",
+     "bilder": [
+      {
+       "commons": "File:Akirakurosawa-onthesetof7samurai-1953-page88.jpg",
+       "fil": "Q8006__Akirakurosawa-onthesetof7samurai-1953-page88.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q36014",
+     "qid": "Q36014",
+     "enwiki": "Ho Chi Minh",
+     "wikipediaFil": "wikipedia__Ho_Chi_Minh.json",
+     "bilder": [
+      {
+       "commons": "File:Ho Chi Minh 1946.jpg",
+       "fil": "Q36014__Ho_Chi_Minh_1946.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q76127",
+     "qid": "Q76127",
+     "enwiki": "Sukarno",
+     "wikipediaFil": "wikipedia__Sukarno.json",
+     "bilder": [
+      {
+       "commons": "File:Presiden Sukarno.jpg",
+       "fil": "Q76127__Presiden_Sukarno.jpg"
+      },
+      {
+       "commons": "File:Sukarno HBS.jpg",
+       "fil": "Q76127__Sukarno_HBS.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q5809",
+     "qid": "Q5809",
+     "enwiki": "Che Guevara",
+     "wikipediaFil": "wikipedia__Che_Guevara.json",
+     "bilder": [
+      {
+       "commons": "File:Che Guevara - Guerrillero Heroico by Alberto Korda.jpg",
+       "fil": "Q5809__Che_Guevara_-_Guerrillero_Heroico_by_Alberto_Korda.jpg"
+      },
+      {
+       "commons": "File:Che Guevara - ca. 1945.jpg",
+       "fil": "Q5809__Che_Guevara_-_ca._1945.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q5878",
+     "qid": "Q5878",
+     "enwiki": "Gabriel García Márquez",
+     "wikipediaFil": "wikipedia__Gabriel_García_Márquez.json",
+     "bilder": [
+      {
+       "commons": "File:Gabriel Garcia Marquez.jpg",
+       "fil": "Q5878__Gabriel_Garcia_Marquez.jpg"
+      },
+      {
+       "commons": "File:Gabriel García Márquez 02.jpg",
+       "fil": "Q5878__Gabriel_García_Márquez_02.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q11256",
+     "qid": "Q11256",
+     "enwiki": "Fidel Castro",
+     "wikipediaFil": "wikipedia__Fidel_Castro.json",
+     "bilder": [
+      {
+       "commons": "File:Fidel Castro 1950s.jpg",
+       "fil": "Q11256__Fidel_Castro_1950s.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q9123",
+     "qid": "Q9123",
+     "enwiki": "Ernest Rutherford",
+     "wikipediaFil": "wikipedia__Ernest_Rutherford.json",
+     "bilder": [
+      {
+       "commons": "File:Ernest Rutherford LOC.jpg",
+       "fil": "Q9123__Ernest_Rutherford_LOC.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q7416",
+     "qid": "Q7416",
+     "enwiki": "Margaret Thatcher",
+     "wikipediaFil": "wikipedia__Margaret_Thatcher.json",
+     "bilder": [
+      {
+       "commons": "File:Margaret Thatcher (1983).jpg",
+       "fil": "Q7416__Margaret_Thatcher_(1983).jpg"
+      },
+      {
+       "commons": "File:Margaret Thatcher stock portrait (cropped).jpg",
+       "fil": "Q7416__Margaret_Thatcher_stock_portrait_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q36322",
+     "qid": "Q36322",
+     "enwiki": "Jane Austen",
+     "wikipediaFil": "wikipedia__Jane_Austen.json",
+     "bilder": [
+      {
+       "commons": "File:CassandraAusten-JaneAusten(c.1810) hires.jpg",
+       "fil": "Q36322__CassandraAusten-JaneAusten(c.1810)_hires.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q5588",
+     "qid": "Q5588",
+     "enwiki": "Frida Kahlo",
+     "wikipediaFil": "wikipedia__Frida_Kahlo.json",
+     "bilder": [
+      {
+       "commons": "File:Frida Kahlo, by Guillermo Kahlo (cropped).jpg",
+       "fil": "Q5588__Frida_Kahlo,_by_Guillermo_Kahlo_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q30547",
+     "qid": "Q30547",
+     "enwiki": "Mother Teresa",
+     "wikipediaFil": "wikipedia__Mother_Teresa.json",
+     "bilder": [
+      {
+       "commons": "File:MotherTeresa 090.jpg",
+       "fil": "Q30547__MotherTeresa_090.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q7226",
+     "qid": "Q7226",
+     "enwiki": "Joan of Arc",
+     "wikipediaFil": "wikipedia__Joan_of_Arc.json",
+     "bilder": [
+      {
+       "commons": "File:Albert Lynch - Jeanne d'Arc.png",
+       "fil": "Q7226__Albert_Lynch_-_Jeanne_d_Arc.png"
+      }
+     ]
+    },
+    {
+     "post": "Q35064",
+     "qid": "Q35064",
+     "enwiki": "Agatha Christie",
+     "wikipediaFil": "wikipedia__Agatha_Christie.json",
+     "bilder": [
+      {
+       "commons": "File:Agatha Christie in Nederland (detectiveschrijfster), bij aankomst op Schiphol me, Bestanddeelnr 916-8898 (cropped).jpg",
+       "fil": "Q35064__Agatha_Christie_in_Nederland_(detectiveschrijfster),_bij_aankomst_op_Schiphol_me,_Bestanddeelnr_916-8898_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q7231",
+     "qid": "Q7231",
+     "enwiki": "Rosa Luxemburg",
+     "wikipediaFil": "wikipedia__Rosa_Luxemburg.json",
+     "bilder": [
+      {
+       "commons": "File:Rosa Luxemburg.jpg",
+       "fil": "Q7231__Rosa_Luxemburg.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q7207",
+     "qid": "Q7207",
+     "enwiki": "Elizabeth I",
+     "wikipediaFil": "wikipedia__Elizabeth_I.json",
+     "bilder": [
+      {
+       "commons": "File:Elizabeth1England.jpg",
+       "fil": "Q7207__Elizabeth1England.jpg"
+      },
+      {
+       "commons": "File:Elizabeth I (Armada Portrait).jpg",
+       "fil": "Q7207__Elizabeth_I_(Armada_Portrait).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q4730963",
+     "qid": "Q4730963",
+     "enwiki": "Aisha",
+     "wikipediaFil": "wikipedia__Aisha.json",
+     "bilder": [
+      {
+       "commons": "File:New York Public Library, Spencer Collection Turk. MS. 3 Siyar-i Nabî fol. 115r Khawlah bint Hakim asks Muhammad to marry Aisha.jpg",
+       "fil": "Q4730963__New_York_Public_Library,_Spencer_Collection_Turk._MS._3_Siyar-i_Nabî_fol._115r_Khawlah_bint_Hakim_asks_Muhammad_to_marry.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q47842",
+     "qid": "Q47842",
+     "enwiki": "Empress Dowager Cixi",
+     "wikipediaFil": "wikipedia__Empress_Dowager_Cixi.json",
+     "bilder": [
+      {
+       "commons": "File:The Ci-Xi Imperial Dowager Empress (9.2).PNG",
+       "fil": "Q47842__The_Ci-Xi_Imperial_Dowager_Empress_(9.2).png"
+      }
+     ]
+    },
+    {
+     "post": "Q81731",
+     "qid": "Q81731",
+     "enwiki": "Murasaki Shikibu",
+     "wikipediaFil": "wikipedia__Murasaki_Shikibu.json",
+     "bilder": [
+      {
+       "commons": "File:Murasaki-Shikibu-composing-Genji-Monogatari.png",
+       "fil": "Q81731__Murasaki-Shikibu-composing-Genji-Monogatari.png"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
