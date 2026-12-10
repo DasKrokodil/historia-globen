@@ -4,11 +4,11 @@ Uppdaterar förslaget om 100 personer i [personurval.md](../issue-2643/personurv
 
 ## Kortfattat
 - Körningen: 3 000 kandidater, 938 levande bortsorterade, 2 062 avlidna. 63 klarar tröskeln 260 med minst ett fält.
-- **Lista: 112 personer** (A 63, D 5, B 29, K 15). Över 100 är tillåtet (upp till 150; tröskeln höjs inte för att klippa).
+- **Lista: 115 personer** (A 63, D 8, B 29, K 15). Över 100 är tillåtet (upp till 150; tröskeln höjs inte för att klippa).
 - **A:** alla 60 från förslaget kvarstår, inklusive Charlie Chaplin. Nya: Christofer Columbus (262), Michael Jackson (342) och Marilyn Monroe (261), eftersom populärmusik och film nu räknas som konst.
-- **D, utsedda av DasKrokodil:** Marco Polo (228), Ferdinand Magellan (210), Vasco da Gama (196). De ligger under tröskeln och tas med på ditt beslut, inte på poäng. Elvis Presley (230) och Walt Disney (231) ligger också här: de ligger under tröskeln och är med på ditt beslut 2026-12-10 att de självklart ska vara med.
+- **D, utsedda av DasKrokodil:** Marco Polo (228), Ferdinand Magellan (210), Vasco da Gama (196). De ligger under tröskeln och tas med på ditt beslut, inte på poäng. Elvis Presley (230) och Walt Disney (231) ligger också här, liksom James Cook (201), Roald Amundsen (202) och Jurij Gagarin (220): de ligger under tröskeln och är med på ditt beslut 2026-12-10 att de självklart ska vara med.
 - **B och K:** de regionala delarna är oförändrade i princip och har fått mindre plats i dokumentet. Omstridda ledare behålls (Mugabe, Marcos, Saddam Hussein), Franciskus behålls. Akira Kurosawa (191) är tillbaka i B eftersom film räknas, och Hokusai (189) går ur. Marlene Dietrich (219) är ny i K.
-- Upp till 150 personer är tillåtet; fler namn som "man måste känna till" kan läggas till på samma sätt (till exempel James Cook, Roald Amundsen, Jurij Gagarin, som ligger nära 200–220 poäng).
+- James Cook (201), Roald Amundsen (202) och Jurij Gagarin (220) är tillagda i D på DasKrokodils beslut 2026-12-10. Upp till 150 personer är tillåtet.
 
 ## Hur listan togs fram
 1. **A:** avlidna med minst ett fält och minst 260 poäng. Att personen har ett fält avgörs ur yrkenas etiketter (P106); vilket fält det är har bedömts för hand (se tabellen).
@@ -17,14 +17,14 @@ Uppdaterar förslaget om 100 personer i [personurval.md](../issue-2643/personurv
 4. **K:** kvinnor med 208–259 poäng, plus högst poängsatta kvinna i de kretsar som saknade en.
 
 ## Ändringar mot förslaget om 370
-Nya: Columbus, Michael Jackson, Marilyn Monroe, Marco Polo, Magellan, da Gama, Elvis Presley, Walt Disney (A/D); Kofi Annan, Robert Mugabe, Franciskus, Ferdinand Marcos, Saddam Hussein (B); Sarah Bernhardt, Marlene Dietrich, Corazon Aquino (K).
+Nya: Columbus, Michael Jackson, Marilyn Monroe, Marco Polo, Magellan, da Gama, Elvis Presley, Walt Disney, James Cook, Roald Amundsen, Jurij Gagarin (A/D); Kofi Annan, Robert Mugabe, Franciskus, Ferdinand Marcos, Saddam Hussein (B); Sarah Bernhardt, Marlene Dietrich, Corazon Aquino (K).
 Ur: Desmond Tutu, Fidel Castro, Sukarno, Hammurabi (alla ersatta av högre poäng i B, och Nadine Gordimer flyttad från B till K). Hokusai föreslogs tidigare i stället för Kurosawa men är nu inte med.
 
 ## Frågor till DasKrokodil
 1. **Ali Khamenei (174) och Franciskus** har dödsdatum i Wikidata; datumen och posterna öppnas mot källa i #2644.
 2. Skriptets filer i `personer-poang.json` för 45 personer som tidigare saknade fält är uppdaterade för hand ur Wikidata (populärmusik och film räknas nu); resten av filen får samma regel nästa gång arbetsflödet körs.
 
-## Tabell: de 112 personerna
+## Tabell: de 115 personerna
 Årsräkningen är astronomisk (0 = 1 f.Kr., −383 = 384 f.Kr.). Fältet är **bedömt**: för personer från förslaget om 370 samma fält som där, för nya min bedömning. Skriptets automatiska fält (ur yrkesetiketterna) blev fel för flera och har rättats, se Begränsningar. Poängen är språkversioner (sitelinks) plus antal uppslagsverksfamiljer med identifierare i Wikidata.
 
 ### A. Global tröskel (minst 260 poäng), 63 personer
@@ -95,7 +95,7 @@ Ur: Desmond Tutu, Fidel Castro, Sukarno, Hammurabi (alla ersatta av högre poän
 | 62 | H.C. Andersen | Q5673 | 1805–1875 | man | konst | 260 (246/14) | A | förslaget nr 59 |
 | 63 | Aleksandr Pusjkin | Q7200 | 1799–1837 | man | konst | 260 (245/15) | A | förslaget nr 60 |
 
-### D. Utsedda av DasKrokodil 2026-12-10, 5 personer
+### D. Utsedda av DasKrokodil 2026-12-10, 8 personer
 
 | Nr | Namn (Wikidata) | Q-id | Född–död (astr. år, ~ osäkert) | Kön | Fält (bedömt) | Poäng (språkv./uppslagsverk) | Väg in | Mot förslaget om 370 |
 |---|---|---|---|---|---|---|---|---|
@@ -104,65 +104,68 @@ Ur: Desmond Tutu, Fidel Castro, Sukarno, Hammurabi (alla ersatta av högre poän
 | 66 | Vasco da Gama | Q7328 | 1469–1524 | man | upptäckt och resor | 196 (185/11) | D | ny |
 | 67 | Elvis Presley | Q303 | 1935–1977 | man | konst | 230 (216/14) | D | ny |
 | 68 | Walt Disney | Q8704 | 1901–1966 | man | konst | 231 (219/12) | D | ny |
+| 69 | James Cook | Q7324 | 1728–1779 | man | upptäckt och resor | 201 (186/15) | D | ny |
+| 70 | Roald Amundsen | Q926 | 1872–1928 | man | upptäckt och resor | 202 (191/11) | D | ny |
+| 71 | Jurij Gagarin | Q7327 | 1934–1968 | man | upptäckt och resor | 220 (206/14) | D | ny |
 
 ### B. Kompletterande väg in (poäng under tröskeln), 29 personer
 
 | Nr | Namn (Wikidata) | Q-id | Född–död (astr. år, ~ osäkert) | Kön | Fält (bedömt) | Poäng (språkv./uppslagsverk) | Väg in | Mot förslaget om 370 |
 |---|---|---|---|---|---|---|---|---|
-| 69 | Avicenna | Q8011 | 980–1037 | man | vetenskap | 217 (195/22) | B: Iransk kulturkrets, nr 1 av 3 | förslaget nr 69 |
-| 70 | Omar Khayyam | Q35900 | 1048–1131 | man | konst | 183 (169/14) | B: Iransk kulturkrets, nr 2 av 3 | förslaget nr 70 |
-| 71 | Muhammad ibn Musa al-Khwarizmi | Q9038 | 780–850 | man | vetenskap | 180 (168/12) | B: Iransk kulturkrets, nr 3 av 3 | förslaget nr 71 |
-| 72 | Djingis khan | Q720 | 1162–1227 | man | politik | 227 (212/15) | B: Stäpp och Centralasien, nr 1 av 2 | förslaget nr 72 |
-| 73 | Timur Lenk | Q8462 | 1336–1405 | man | politik | 178 (163/15) | B: Stäpp och Centralasien, nr 2 av 2 | förslaget nr 73 |
-| 74 | Kofi Annan | Q1254 | 1938–2018 | man | politik | 189 (178/11) | B: Afrika söder om Sahara, nr 1 av 3 | ny |
-| 75 | Kwame Nkrumah | Q8620 | 1909–1972 | man | politik | 175 (161/14) | B: Afrika söder om Sahara, nr 2 av 3 | förslaget nr 63 |
-| 76 | Robert Mugabe | Q10707 | 1924–2019 | man | politik | 149 (139/10) | B: Afrika söder om Sahara, nr 3 av 3 | ny |
-| 77 | Naguib Mahfouz | Q7176 | 1911–2006 | man | konst | 183 (174/9) | B: Arabisk-islamisk värld, nr 1 av 3 | förslaget nr 66 |
-| 78 | Ibn Khaldun | Q9294 | 1332–1406 | man | idéer | 182 (169/13) | B: Arabisk-islamisk värld, nr 2 av 3 | förslaget nr 67 |
-| 79 | Ibn Battuta | Q7331 | 1304–1368 | man | upptäckt och resor | 182 (168/14) | B: Arabisk-islamisk värld, nr 3 av 3 | förslaget nr 68 |
-| 80 | Mao Zedong | Q5816 | 1893–1976 | man | politik | 250 (236/14) | B: Kina, nr 1 av 3 | förslaget nr 79 |
-| 81 | Lao Zi | Q9333 | -603–-499~ | man | idéer | 231 (218/13) | B: Kina, nr 2 av 3 | förslaget nr 80 |
-| 82 | Qin Shi Huangdi | Q7192 | -258–-209 | man | politik | 211 (200/11) | B: Kina, nr 3 av 3 | förslaget nr 81 |
-| 83 | Franciskus | Q450675 | 1936–2025 | man | religion | 252 (240/12) | B: Latinamerika, nr 1 av 3 | ny |
-| 84 | Che Guevara | Q5809 | 1928–1967 | man | politik | 241 (227/14) | B: Latinamerika, nr 2 av 3 | förslaget nr 86 |
-| 85 | Gabriel García Márquez | Q5878 | 1927–2014 | man | konst | 222 (210/12) | B: Latinamerika, nr 3 av 3 | förslaget nr 87 |
-| 86 | Jawaharlal Nehru | Q1047 | 1889–1964 | man | politik | 207 (196/11) | B: Sydasien, nr 1 av 3 | förslaget nr 76 |
-| 87 | Ashoka | Q8589 | -303–-231 | man | politik | 192 (180/12) | B: Sydasien, nr 2 av 3 | förslaget nr 77 |
-| 88 | Indira Gandhi | Q1149 | 1917–1984 | kvinna | politik | 188 (175/13) | B: Sydasien, nr 3 av 3 | förslaget nr 78 |
-| 89 | Kleopatra VII av Egypten | Q635 | -68–-29 | kvinna | politik | 188 (175/13) | B: Egypten (faraonisk/ptolemaisk), nr 1 av 2 | förslaget nr 61 |
-| 90 | Tutankhamon | Q12154 | -1342–-1323 | man | politik | 124 (114/10) | B: Egypten (faraonisk/ptolemaisk), nr 2 av 2 | förslaget nr 62 |
-| 91 | Basho | Q5676 | 1644–1694 | man | konst | 215 (203/12) | B: Japan, nr 1 av 2 | förslaget nr 82 |
-| 92 | Akira Kurosawa | Q8006 | 1910–1998 | man | konst | 191 (178/13) | B: Japan, nr 2 av 2 | förslaget nr 83 |
-| 93 | Ho Chi Minh | Q36014 | 1890–1969 | man | politik | 166 (153/13) | B: Sydöstasien, nr 1 av 2 | förslaget nr 84 |
-| 94 | Ferdinand Marcos | Q1463 | 1917–1989 | man | politik | 148 (138/10) | B: Sydöstasien, nr 2 av 2 | ny |
-| 95 | Süleyman I | Q8474 | 1494–1566 | man | politik | 164 (154/10) | B: Osmansk-turkisk, nr 1 av 1 | förslaget nr 74 |
-| 96 | Ernest Rutherford | Q9123 | 1871–1937 | man | vetenskap | 189 (175/14) | B: Oceanien, nr 1 av 1 | förslaget nr 89 |
-| 97 | Saddam Hussein | Q1316 | 1937–2006 | man | politik | 183 (172/11) | B: Mesopotamien, nr 1 av 1 | ny |
+| 72 | Avicenna | Q8011 | 980–1037 | man | vetenskap | 217 (195/22) | B: Iransk kulturkrets, nr 1 av 3 | förslaget nr 69 |
+| 73 | Omar Khayyam | Q35900 | 1048–1131 | man | konst | 183 (169/14) | B: Iransk kulturkrets, nr 2 av 3 | förslaget nr 70 |
+| 74 | Muhammad ibn Musa al-Khwarizmi | Q9038 | 780–850 | man | vetenskap | 180 (168/12) | B: Iransk kulturkrets, nr 3 av 3 | förslaget nr 71 |
+| 75 | Djingis khan | Q720 | 1162–1227 | man | politik | 227 (212/15) | B: Stäpp och Centralasien, nr 1 av 2 | förslaget nr 72 |
+| 76 | Timur Lenk | Q8462 | 1336–1405 | man | politik | 178 (163/15) | B: Stäpp och Centralasien, nr 2 av 2 | förslaget nr 73 |
+| 77 | Kofi Annan | Q1254 | 1938–2018 | man | politik | 189 (178/11) | B: Afrika söder om Sahara, nr 1 av 3 | ny |
+| 78 | Kwame Nkrumah | Q8620 | 1909–1972 | man | politik | 175 (161/14) | B: Afrika söder om Sahara, nr 2 av 3 | förslaget nr 63 |
+| 79 | Robert Mugabe | Q10707 | 1924–2019 | man | politik | 149 (139/10) | B: Afrika söder om Sahara, nr 3 av 3 | ny |
+| 80 | Naguib Mahfouz | Q7176 | 1911–2006 | man | konst | 183 (174/9) | B: Arabisk-islamisk värld, nr 1 av 3 | förslaget nr 66 |
+| 81 | Ibn Khaldun | Q9294 | 1332–1406 | man | idéer | 182 (169/13) | B: Arabisk-islamisk värld, nr 2 av 3 | förslaget nr 67 |
+| 82 | Ibn Battuta | Q7331 | 1304–1368 | man | upptäckt och resor | 182 (168/14) | B: Arabisk-islamisk värld, nr 3 av 3 | förslaget nr 68 |
+| 83 | Mao Zedong | Q5816 | 1893–1976 | man | politik | 250 (236/14) | B: Kina, nr 1 av 3 | förslaget nr 79 |
+| 84 | Lao Zi | Q9333 | -603–-499~ | man | idéer | 231 (218/13) | B: Kina, nr 2 av 3 | förslaget nr 80 |
+| 85 | Qin Shi Huangdi | Q7192 | -258–-209 | man | politik | 211 (200/11) | B: Kina, nr 3 av 3 | förslaget nr 81 |
+| 86 | Franciskus | Q450675 | 1936–2025 | man | religion | 252 (240/12) | B: Latinamerika, nr 1 av 3 | ny |
+| 87 | Che Guevara | Q5809 | 1928–1967 | man | politik | 241 (227/14) | B: Latinamerika, nr 2 av 3 | förslaget nr 86 |
+| 88 | Gabriel García Márquez | Q5878 | 1927–2014 | man | konst | 222 (210/12) | B: Latinamerika, nr 3 av 3 | förslaget nr 87 |
+| 89 | Jawaharlal Nehru | Q1047 | 1889–1964 | man | politik | 207 (196/11) | B: Sydasien, nr 1 av 3 | förslaget nr 76 |
+| 90 | Ashoka | Q8589 | -303–-231 | man | politik | 192 (180/12) | B: Sydasien, nr 2 av 3 | förslaget nr 77 |
+| 91 | Indira Gandhi | Q1149 | 1917–1984 | kvinna | politik | 188 (175/13) | B: Sydasien, nr 3 av 3 | förslaget nr 78 |
+| 92 | Kleopatra VII av Egypten | Q635 | -68–-29 | kvinna | politik | 188 (175/13) | B: Egypten (faraonisk/ptolemaisk), nr 1 av 2 | förslaget nr 61 |
+| 93 | Tutankhamon | Q12154 | -1342–-1323 | man | politik | 124 (114/10) | B: Egypten (faraonisk/ptolemaisk), nr 2 av 2 | förslaget nr 62 |
+| 94 | Basho | Q5676 | 1644–1694 | man | konst | 215 (203/12) | B: Japan, nr 1 av 2 | förslaget nr 82 |
+| 95 | Akira Kurosawa | Q8006 | 1910–1998 | man | konst | 191 (178/13) | B: Japan, nr 2 av 2 | förslaget nr 83 |
+| 96 | Ho Chi Minh | Q36014 | 1890–1969 | man | politik | 166 (153/13) | B: Sydöstasien, nr 1 av 2 | förslaget nr 84 |
+| 97 | Ferdinand Marcos | Q1463 | 1917–1989 | man | politik | 148 (138/10) | B: Sydöstasien, nr 2 av 2 | ny |
+| 98 | Süleyman I | Q8474 | 1494–1566 | man | politik | 164 (154/10) | B: Osmansk-turkisk, nr 1 av 1 | förslaget nr 74 |
+| 99 | Ernest Rutherford | Q9123 | 1871–1937 | man | vetenskap | 189 (175/14) | B: Oceanien, nr 1 av 1 | förslaget nr 89 |
+| 100 | Saddam Hussein | Q1316 | 1937–2006 | man | politik | 183 (172/11) | B: Mesopotamien, nr 1 av 1 | ny |
 
 ### K. Kontrollrunden, 15 personer (stryks rad för rad)
 
 | Nr | Namn (Wikidata) | Q-id | Född–död (astr. år, ~ osäkert) | Kön | Fält (bedömt) | Poäng (språkv./uppslagsverk) | Väg in | Mot förslaget om 370 |
 |---|---|---|---|---|---|---|---|---|
-| 98 | Margaret Thatcher | Q7416 | 1925–2013 | kvinna | politik | 222 (211/11) | K | förslaget nr 90 |
-| 99 | Jane Austen | Q36322 | 1775–1817 | kvinna | konst | 218 (206/12) | K | förslaget nr 91 |
-| 100 | Frida Kahlo | Q5588 | 1907–1954 | kvinna | konst | 214 (201/13) | K | förslaget nr 92 |
-| 101 | Moder Teresa | Q30547 | 1910–1997 | kvinna | religion | 214 (201/13) | K | förslaget nr 93 |
-| 102 | Jeanne d’Arc | Q7226 | 1412–1431 | kvinna | religion | 214 (199/15) | K | förslaget nr 94 |
-| 103 | Agatha Christie | Q35064 | 1890–1976 | kvinna | konst | 212 (200/12) | K | förslaget nr 95 |
-| 104 | Rosa Luxemburg | Q7231 | 1871–1919 | kvinna | politik | 209 (195/14) | K | förslaget nr 96 |
-| 105 | Elisabet I av England | Q7207 | 1533–1603 | kvinna | politik | 209 (194/15) | K | förslaget nr 97 |
-| 106 | Sarah Bernhardt | Q4605 | 1844–1923 | kvinna | konst | 211 (195/16) | K | ny |
-| 107 | Marlene Dietrich | Q4612 | 1901–1992 | kvinna | konst | 219 (204/15) | K | ny |
-| 108 | Aisha | Q4730963 | 614–678 | kvinna | religion | 120 (108/12) | K | förslaget nr 98 |
-| 109 | Änkekejsarinnan Cixi | Q47842 | 1835–1908 | kvinna | politik | 113 (102/11) | K | förslaget nr 99 |
-| 110 | Murasaki Shikibu | Q81731 | 978–1014 | kvinna | konst | 173 (163/10) | K | förslaget nr 100 |
-| 111 | Nadine Gordimer | Q47619 | 1923–2014 | kvinna | konst | 141 (129/12) | K | förslaget nr 64 |
-| 112 | Corazon Aquino | Q1480 | 1933–2009 | kvinna | politik | 121 (112/9) | K | ny |
+| 101 | Margaret Thatcher | Q7416 | 1925–2013 | kvinna | politik | 222 (211/11) | K | förslaget nr 90 |
+| 102 | Jane Austen | Q36322 | 1775–1817 | kvinna | konst | 218 (206/12) | K | förslaget nr 91 |
+| 103 | Frida Kahlo | Q5588 | 1907–1954 | kvinna | konst | 214 (201/13) | K | förslaget nr 92 |
+| 104 | Moder Teresa | Q30547 | 1910–1997 | kvinna | religion | 214 (201/13) | K | förslaget nr 93 |
+| 105 | Jeanne d’Arc | Q7226 | 1412–1431 | kvinna | religion | 214 (199/15) | K | förslaget nr 94 |
+| 106 | Agatha Christie | Q35064 | 1890–1976 | kvinna | konst | 212 (200/12) | K | förslaget nr 95 |
+| 107 | Rosa Luxemburg | Q7231 | 1871–1919 | kvinna | politik | 209 (195/14) | K | förslaget nr 96 |
+| 108 | Elisabet I av England | Q7207 | 1533–1603 | kvinna | politik | 209 (194/15) | K | förslaget nr 97 |
+| 109 | Sarah Bernhardt | Q4605 | 1844–1923 | kvinna | konst | 211 (195/16) | K | ny |
+| 110 | Marlene Dietrich | Q4612 | 1901–1992 | kvinna | konst | 219 (204/15) | K | ny |
+| 111 | Aisha | Q4730963 | 614–678 | kvinna | religion | 120 (108/12) | K | förslaget nr 98 |
+| 112 | Änkekejsarinnan Cixi | Q47842 | 1835–1908 | kvinna | politik | 113 (102/11) | K | förslaget nr 99 |
+| 113 | Murasaki Shikibu | Q81731 | 978–1014 | kvinna | konst | 173 (163/10) | K | förslaget nr 100 |
+| 114 | Nadine Gordimer | Q47619 | 1923–2014 | kvinna | konst | 141 (129/12) | K | förslaget nr 64 |
+| 115 | Corazon Aquino | Q1480 | 1933–2009 | kvinna | politik | 121 (112/9) | K | ny |
 
 ## Fördelning (information, styr inte urvalet)
-Världsdel: Europa 56, Asien 29, Amerika 17, Afrika 10. Kön: 92 män, 20 kvinnor. Fält (bedömt): politik 39, konst 37, idéer 12, vetenskap 11, religion 8, upptäckt och resor 5.
+Världsdel: Europa 59, Asien 29, Amerika 17, Afrika 10. Kön: 95 män, 20 kvinnor. Fält (bedömt): politik 39, konst 37, idéer 12, vetenskap 11, religion 8, upptäckt och resor 8.
 
 ## Begränsningar
 - Uppslagsverken är inte öppnade; alla poäng är screeningmått. Ingen person är `source-checked`.
-- **Det automatiska fältet i `personer-poang.json` duger inte som facit.** Det räknar yrkesetiketter och blev fel för 19 av 112: Aristoteles (vetenskap → idéer); Konfucius (konst → idéer); Leonardo da Vinci (vetenskap → konst); Platon (konst → idéer); René Descartes (vetenskap → idéer); Voltaire (konst → idéer); Immanuel Kant (vetenskap → idéer); Friedrich Nietzsche (konst → idéer); Martin Luther King (religion → idéer); Elvis Presley (politik → konst); Omar Khayyam (vetenskap → konst); Timur Lenk ((krigare, erövrare) → politik); Robert Mugabe (idéer → politik); Ibn Battuta (vetenskap → upptäckt och resor); Lao Zi (konst → idéer); Moder Teresa (konst → religion); Jeanne d’Arc (politik → religion); Rosa Luxemburg (idéer → politik); Aisha (konst → religion). Fältet sätts därför per person i #2644 ur källan. Fält och kulturkrets är bedömningar. Wikidatas osäkra och flera födelse- och dödsår står i `personer-poang.json`; #2644 löser dem mot källa.
+- **Det automatiska fältet i `personer-poang.json` duger inte som facit.** Det räknar yrkesetiketter och blev fel för 19 av de första 112: Aristoteles (vetenskap → idéer); Konfucius (konst → idéer); Leonardo da Vinci (vetenskap → konst); Platon (konst → idéer); René Descartes (vetenskap → idéer); Voltaire (konst → idéer); Immanuel Kant (vetenskap → idéer); Friedrich Nietzsche (konst → idéer); Martin Luther King (religion → idéer); Elvis Presley (politik → konst); Omar Khayyam (vetenskap → konst); Timur Lenk ((krigare, erövrare) → politik); Robert Mugabe (idéer → politik); Ibn Battuta (vetenskap → upptäckt och resor); Lao Zi (konst → idéer); Moder Teresa (konst → religion); Jeanne d’Arc (politik → religion); Rosa Luxemburg (idéer → politik); Aisha (konst → religion). Fältet sätts därför per person i #2644 ur källan. Fält och kulturkrets är bedömningar. Wikidatas osäkra och flera födelse- och dödsår står i `personer-poang.json`; #2644 löser dem mot källa.
 - Poängkörningen gjordes 2026-12-10 mot Wikidata; posterna kan ändras.
