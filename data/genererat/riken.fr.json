@@ -219,5 +219,8 @@
 "saint-kitts-och-nevis":{"flags":{"0":{"label":{"fr":"Drapeau de Saint-Christophe-et-Niévès"}}}},
 "tonga":{"flags":{"0":{"label":{"fr":"Drapeau des Tonga"}}}},
 "tuvalu":{"flags":{"0":{"label":{"fr":"Drapeau des Tuvalu"}},"1":{"label":{"fr":"Drapeau des Tuvalu"}}}},
-"avanti":{"capitals":{"0":{"note":{"fr":"Wikipédia indique Ujjayini (l’actuelle Ujjain) comme capitale du nord de l’Avanti et Mahishmati comme centre de la partie sud ; Wikidata indique Ujjain."}}}}
+"enade-silla":{"capitals":{"0":{"note":{"fr":"Wikipédia donne Seorabeol comme capitale et renvoie à l’histoire de Gyeongju à l’époque de Silla ; Wikidata indique la ville de Gyeongju."}}}},
+"min-tio-rikena":{"capitals":{"0":{"note":{"fr":"Wikipédia indique Changle (dans l’actuelle Fuzhou) ; Wikidata indique Fuzhou, qui y porte aussi le nom de Changle."}}}},
+"avanti":{"capitals":{"0":{"note":{"fr":"Wikipédia indique Ujjayini (l’actuelle Ujjain) comme capitale du nord de l’Avanti et Mahishmati comme centre de la partie sud ; Wikidata indique Ujjain."}}}},
+"silla":{"capitals":{"0":{"note":{"fr":"Wikipédia donne Seorabeol comme capitale et renvoie à l’histoire de Gyeongju à l’époque de Silla ; Wikidata indique la ville de Gyeongju."}}}}
 }}
