@@ -3,6 +3,21 @@
   "scope": "data/events.json events[].image; data/turer/*.json steps[].image",
   "images": [
     {
+      "eventId": "a-gruppen-i-nedre-nubien",
+      "eventTitle": "A-gruppen i Nedre Nubien",
+      "file": "images/events/a-gruppen-i-nedre-nubien.webp",
+      "kind": "historisk",
+      "credit": "Daderot / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-a-gruppen-i-nedre-nubien",
+        "title": "Qustul Incense Burner, Qustal, Nubia, Cemetery L, tomb 24, A-Group, 3200-3000 BC, limestone - Oriental Institute Museum, University of Chicago - DSC08007 – Daderot (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Qustul_Incense_Burner,_Qustal,_Nubia,_Cemetery_L,_tomb_24,_A-Group,_3200-3000_BC,_limestone_-_Oriental_Institute_Museum,_University_of_Chicago_-_DSC08007.JPG",
+        "license": "CC0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "aboriginskt-cricketlag-i-england-1868",
       "eventTitle": "Ett aboriginskt cricketlag på turné i England",
       "file": "images/events/aboriginskt-cricketlag-i-england-1868.webp",
@@ -561,6 +576,21 @@
       }
     },
     {
+      "eventId": "ardi-aramis",
+      "eventTitle": "Ardi, Ardipithecus ramidus, i Aramis",
+      "file": "images/events/ardi-aramis.webp",
+      "kind": "historisk",
+      "credit": "Sailko / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-ardi-aramis",
+        "title": "Resti di ardipithecus ramidus detto ardi, da aramis (afar), 4,4 milioni di anni fa 01 – Sailko (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Resti_di_ardipithecus_ramidus_detto_ardi,_da_aramis_(afar),_4,4_milioni_di_anni_fa_01.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "ariane-1-forsta-uppskjutningen",
       "eventTitle": "Den första Ariane-raketen skjuts upp",
       "file": "images/events/ariane-1-forsta-uppskjutningen.webp",
@@ -843,6 +873,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:British_Museum,_Babylon_Astronomical_Diary,_331-330_BC.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "badarikulturen",
+      "eventTitle": "Badarikulturen i Övre Egypten",
+      "file": "images/events/badarikulturen.webp",
+      "kind": "historisk",
+      "credit": "Bobak Ha'Eri / Wikimedia Commons",
+      "license": "CC BY 2.5",
+      "source": {
+        "id": "commons-bild-badarikulturen",
+        "title": "112307-BritishMuseum-Badari – Bobak Ha'Eri (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:112307-BritishMuseum-Badari.jpg",
+        "license": "CC BY 2.5",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -1392,6 +1437,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Blombos.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "bonderna-i-merimde",
+      "eventTitle": "Bönderna i Merimde Beni Salama",
+      "file": "images/events/bonderna-i-merimde.webp",
+      "kind": "historisk",
+      "credit": "kairoinfo4u / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-bonderna-i-merimde",
+        "title": "Merimde clay head, Predynastic Period, Maadi Era, 4th millennium BCE – kairoinfo4u (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Merimde_clay_head,_Predynastic_Period,_Maadi_Era,_4th_millennium_BCE.jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -2361,6 +2421,21 @@
       }
     },
     {
+      "eventId": "djinguereber-moskeen-i-timbuktu",
+      "eventTitle": "Djinguereber-moskén i Timbuktu",
+      "file": "images/events/djinguereber-moskeen-i-timbuktu.webp",
+      "kind": "historisk",
+      "credit": "Ondřej Havelka / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-djinguereber-moskeen-i-timbuktu",
+        "title": "Djinguereber Mosque – Dr. Ondřej Havelka (cestovatel) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Djinguereber_Mosque.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "dna-strukturen",
       "eventTitle": "DNA-molekylens dubbelspiral",
       "file": "images/events/dna-strukturen.webp",
@@ -2601,6 +2676,21 @@
       }
     },
     {
+      "eventId": "elmina-slott-byggs",
+      "eventTitle": "Elmina slott vid Guldkusten",
+      "file": "images/events/elmina-slott-byggs.webp",
+      "kind": "historisk",
+      "credit": "Okänd gravör, Library of Congress / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-elmina-slott-byggs",
+        "title": "2 views of the Gold Coast of Africa- \"Prospect of the Coast from Elmina to Mowri\", showing slaves being loaded on ship in foreground; \"Prospect of St. Georges Castle at Elmina\" LCCN2007677174 – Miscellaneous Items in High Demand, PPOC, Library of Congress (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:2_views_of_the_Gold_Coast_of_Africa-_%22Prospect_of_the_Coast_from_Elmina_to_Mowri%22,_showing_slaves_being_loaded_on_ship_in_foreground;_%22Prospect_of_St._Georges_Castle_at_Elmina%22_LCCN2007677174.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "emigrationen-fran-sverige",
       "eventTitle": "Emigrationen från Sverige till Amerika",
       "file": "images/events/emigrationen-fran-sverige.webp",
@@ -2727,6 +2817,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Ignition_of_Jupiter-C_with_Explorer_1.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "fasil-ghebbi-i-gondar",
+      "eventTitle": "Fasil Ghebbi, kejsarstaden i Gondar",
+      "file": "images/events/fasil-ghebbi-i-gondar.webp",
+      "kind": "historisk",
+      "credit": "A. Davey / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-fasil-ghebbi-i-gondar",
+        "title": "The Ruins at Gondar, Ethiopia (2414835557) – A. Davey from Where I Live Now: Pacific Northwest (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Ruins_at_Gondar,_Ethiopia_(2414835557).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -3825,6 +3930,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Tanumshede_2005_rock_carvings_7.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "hallristningarna-i-twyfelfontein",
+      "eventTitle": "Hällristningarna i Twyfelfontein",
+      "file": "images/events/hallristningarna-i-twyfelfontein.webp",
+      "kind": "historisk",
+      "credit": "Thomas Schoch / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-hallristningarna-i-twyfelfontein",
+        "title": "Rock Paintig Twyfelfontein Namibia – Thomas Schoch (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Rock_Paintig_Twyfelfontein_Namibia.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -7539,6 +7659,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Rongotai,_Wellington,_1939.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "nyos-maarutbrottet",
+      "eventTitle": "Utbrottet som skapade Nyossjön",
+      "file": "images/events/nyos-maarutbrottet.webp",
+      "kind": "historisk",
+      "credit": "USGS / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-nyos-maarutbrottet",
+        "title": "Tml15-16 Nc – United States Geological Survey (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tml15-16_Nc.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -12777,6 +12912,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:L%27inauguration_du_canal_de_Suez%2C_17_November_1869_Gal18_riou_001f.jpg",
         "license": "Public domain",
         "checked": "2026-11-05"
+      }
+    },
+    {
+      "eventId": "sultan-hassan-moskeen-i-kairo",
+      "eventTitle": "Sultan Hassan-moskén och madrasan i Kairo",
+      "file": "images/events/sultan-hassan-moskeen-i-kairo.webp",
+      "kind": "historisk",
+      "credit": "Berthold Werner / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-sultan-hassan-moskeen-i-kairo",
+        "title": "Kairo Sultan Hassan Moschee BW 1 – Berthold Werner (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Kairo_Sultan_Hassan_Moschee_BW_1.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-10"
       }
     },
     {

@@ -1,0 +1,12 @@
+# Indata till python3 tools/bild_hamta.py --lista (#2183). En rad per händelse: referens, tabb, händelse-id.
+# Ta bort # på de rader som är godkända i granskningslistan; byt fil om en annan kandidat valdes.
+File:Resti di ardipithecus ramidus detto ardi, da aramis (afar), 4,4 milioni di anni fa 01.jpg	ardi-aramis
+File:Tml15-16 Nc.jpg	nyos-maarutbrottet
+File:Merimde clay head, Predynastic Period, Maadi Era, 4th millennium BCE.jpg	bonderna-i-merimde	passa-in
+File:112307-BritishMuseum-Badari.jpg	badarikulturen	passa-in
+File:Rock Paintig Twyfelfontein Namibia.jpg	hallristningarna-i-twyfelfontein
+File:Qustul Incense Burner, Qustal, Nubia, Cemetery L, tomb 24, A-Group, 3200-3000 BC, limestone - Oriental Institute Museum, University of Chicago - DSC08007.JPG	a-gruppen-i-nedre-nubien
+File:Djinguereber Mosque.jpg	djinguereber-moskeen-i-timbuktu	passa-in
+File:Kairo Sultan Hassan Moschee BW 1.jpg	sultan-hassan-moskeen-i-kairo	passa-in
+File:2 views of the Gold Coast of Africa- "Prospect of the Coast from Elmina to Mowri", showing slaves being loaded on ship in foreground; "Prospect of St. Georges Castle at Elmina" LCCN2007677174.jpg	elmina-slott-byggs	passa-in
+File:The Ruins at Gondar, Ethiopia (2414835557).jpg	fasil-ghebbi-i-gondar
