@@ -17885,6 +17885,9 @@ async function run(browser, vp) {
           answered: document.querySelectorAll('#print-sheet .print-answers .print-answer-text').length,
           answersHeading: document.querySelector('#print-sheet .print-answers h1')?.textContent.trim() ?? '',
           exitHeading: document.querySelector('#print-sheet .print-student .print-exit h2')?.textContent.trim() ?? '',
+          // Uppdraget (#3050): en rad på elevbladet och en rad bland fakta på lärarbladet
+          missionStudent: [...document.querySelectorAll('#print-sheet .print-student .print-mission')].map(e => e.textContent.trim()),
+          missionTeacher: [...document.querySelectorAll('#print-sheet .print-teacher dd.print-mission-fact')].map(e => e.textContent.trim()),
         }));
         // Mätningen görs i A4:s tryckbara yta, 210 mm minus marginalerna 2 × 15 mm = 180 mm = 680 px bred och
         // 297 mm minus 2 × 11 mm = 275 mm = 1039 px hög, så att ett blad som är för brett eller för högt larmar innan det
@@ -17929,12 +17932,14 @@ async function run(browser, vp) {
         if (got.sheet === 'none' || got.app !== 'none') throw new Error(`i utskrift: bladen ${got.sheet}, sidan ${got.app}`);
         if (!got.link.endsWith('#t=andra-varldskriget&m=lektion')) throw new Error(`lärarbladets länk är ${got.link}`);
         if (!/Lgr22/.test(got.teacher) || !/Skolverket/.test(got.teacher)) throw new Error('lärarbladet saknar kopplingen till Lgr22 med källa');
+        if (got.missionStudent.length !== 1 || !got.missionStudent[0].includes('Samtidighetsjakten: år 1945')) throw new Error(`elevbladet har inte lektionens uppdrag (#3050): ${JSON.stringify(got.missionStudent)}`);
+        if (got.missionTeacher.length !== 1 || !got.missionTeacher[0].includes('Samtidighetsjakten: år 1945') || !/läxa\/nästa lektion/.test(got.missionTeacher[0])) throw new Error(`lärarbladet har inte uppdraget med läxa/nästa lektion (#3050): ${JSON.stringify(got.missionTeacher)}`);
         printErrors.push(...printPageAw.settle());
         if (printErrors.length) throw new Error(`utskriften gav konsolfel: ${printErrors.join('; ')}`);
       } finally {
         await printPage.close();
       }
-      return 'ingen knapp utan lärarfält; fyra blad (elevblad, Källdetektiven, lärarblad, svar), fem frågor och sex svar, bara bladen i utskrift, länk och Lgr22 med källa';
+      return 'ingen knapp utan lärarfält; fyra blad (elevblad, Källdetektiven, lärarblad, svar), fem frågor och sex svar, bara bladen i utskrift, länk och Lgr22 med källa, uppdraget på elev- och lärarbladet (#3050)';
     });
     // Höjden på bladen (#757, #742): alla fem språken och båda lektionerna, med webbtypsnitten och med reservtypsnittet.
     // Engelska, tyska, spanska och franska är längre än svenska, och utan webbtypsnitten byts typsnittet mot ett bredare
@@ -17975,6 +17980,7 @@ async function run(browser, vp) {
             bodyFont: getComputedStyle(document.querySelector('#print-sheet .print-q')).fontFamily,
             glossary: document.querySelectorAll('#print-sheet .print-student .print-glossary dt').length,
             answers: document.querySelectorAll('#print-sheet .print-answers').length,
+            missions: [document.querySelectorAll('#print-sheet .print-student .print-mission').length, document.querySelectorAll('#print-sheet .print-teacher dd.print-mission-fact').length],
           }));
           return got;
         } finally {
@@ -18006,6 +18012,9 @@ async function run(browser, vp) {
             const answered = ['andra-varldskriget', 'vikingatiden-och-varlden'].includes(tour);
             const sheets = 2 + (['andra-varldskriget', 'songhairikets-fall'].includes(tour) ? 1 : 0) + (answered ? 1 : 0);
             if (got.answers !== (answered ? 1 : 0)) throw new Error(`${tour} ${lang}: ${got.answers} svarsblad`);
+            // Lektionens uppdrag (#3050): de två lektionerna med eget uppdrag har en rad om det på elev- och lärarbladet, och den räknas in i höjden
+            const missions = ['andra-varldskriget', 'vikingatiden-och-varlden'].includes(tour) ? 1 : 0; // lesson i data/uppdrag.json
+            if (got.missions.some(n => n !== missions)) throw new Error(`${tour} ${lang}: uppdragsraderna på elev- och lärarbladet är ${got.missions.join(' och ')}, väntat ${missions}`);
             // Elevbladet för åk 4–6 har ordförklaringar (#1316) och ska ändå rymmas på ett A4
             if (tour === 'vikingatiden-och-varlden' && got.glossary !== 5) throw new Error(`${tour} ${lang}: ${got.glossary} ordförklaringar i stället för 5`);
             if (got.heights.length !== sheets || got.h1 !== sheets) throw new Error(`${tour} ${lang}: ${got.heights.length} blad och ${got.h1} h1 i stället för ${sheets}`);

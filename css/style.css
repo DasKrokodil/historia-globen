@@ -3201,6 +3201,12 @@ details.used-by summary:hover { color: var(--parchment); }
   .print-answer-src { font: 500 8pt/1.2 var(--f-mono); }
   .print-answer-none { font-style: italic; }
   .print-teacher .print-answers-note { font-size: 8.5pt; font-style: italic; }
+  /* Uppdraget efter turen (#3050): på elevbladet en kort rad under sista frågan, i den mindre texten som stegrubrikerna, och på
+     lärarbladet en rad bland fakta i 8,5 pt som hänvisningen till svarsbladet. Elevbladet för vikingatiden var 999 px högt mot
+     gränsen 1007 px, så skrivraderna på elevbladet blir en halv punkt lägre (12 pt) för att raden ska få plats */
+  .print-mission { margin: 1.5pt 0 0; font: 500 8.5pt/1.2 var(--f-mono); }
+  .print-student .print-line { height: 12pt; }
+  .print-teacher .print-facts dd.print-mission-fact { font-size: 8.5pt; line-height: 1.25; }
 }
 
 /* Temats introduktionskort (#398): händelserna som knappar i tidsordning */

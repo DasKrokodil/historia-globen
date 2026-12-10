@@ -16,6 +16,10 @@
 // lärarbladet, med varje fråga, svaret och källorna det bygger på; en fråga utan svar står där med beskedet att källorna inte ger
 // något facit. Svaren står på ett eget blad så att lärarbladet fortfarande ryms på ett A4. I en lektion för åk 4–6 (och F–3) heter
 // exit ticket på elevbladet "Sista frågan", och lesson.glossary skrivs som ordförklaringar under den.
+//
+// Uppdraget (#3050, del av #1710): lektionens uppdrag (data/uppdrag.json, samma urval som slutkortet i js/ui/lesson.js, #1340)
+// står som en rad på elevbladet och som en rad bland fakta på lärarbladet, med beskedet att det inte ryms i lektionens tid.
+// Raderna är opersonliga och passar båda åldrarna; uppgiften med tilltal efter ålder står i uppdraget på globen.
 import { t, loadSources } from '../model.js';
 import { TEACHER_ROLE } from '../url-state.js';
 import { YOUNG_GRADES } from '../tour-format.js';
@@ -85,7 +89,10 @@ function head(tour, kind, id, { summary = true } = {}) {
   return h;
 }
 
-function studentSheet(tour, srcById) {
+/** Raden om uppdraget på elevbladet (#3050), en per uppdrag (oftast ett). */
+const missionLines = missions => missions.map(m => el('p', 'print-mission', ui('print.missionStudent', { title: t(m.title) })));
+
+function studentSheet(tour, srcById, missions) {
   const page = el('section', 'print-page print-student');
   page.setAttribute('aria-labelledby', 'print-student-title');
   page.append(head(tour, ui('print.student'), 'print-student-title'));
@@ -104,7 +111,7 @@ function studentSheet(tour, srcById) {
   page.append(list);
   const exit = el('div', 'print-exit');
   exit.append(el('h2', null, exitLabel(tour)), el('p', 'print-q', t(tour.lesson.exitTicket)), lines(3));
-  page.append(exit);
+  page.append(exit, ...missionLines(missions));
   const words = glossary(tour);
   if (words) page.append(words);
   const sources = sourceBox(questions(tour), srcById);
@@ -161,15 +168,17 @@ function detectiveSheet(tour, cases, srcById) {
   return page;
 }
 
-function teacherSheet(tour, srcById) {
+function teacherSheet(tour, srcById, missions) {
   const { lesson } = tour;
   const page = el('section', 'print-page print-teacher');
   page.setAttribute('aria-labelledby', 'print-teacher-title');
   page.append(head(tour, ui('print.teacher'), 'print-teacher-title'));
   const facts = el('dl', 'print-facts');
-  const fact = (label, value) => { facts.append(el('dt', null, label), el('dd', null, value)); };
+  const fact = (label, value, cls = null) => { facts.append(el('dt', cls, label), el('dd', cls, value)); };
   fact(ui('print.gradesLabel'), gradeText(lesson.grades));
   fact(ui('print.time'), ui('print.minutes', { n: lesson.minutes }));
+  // Uppdraget efter turen (#3050): tidsplanen räknar inte med det, så läraren får veta att det kan bli läxa eller nästa lektion
+  for (const m of missions) fact(ui('print.mission'), ui('print.missionTeacher', { title: t(m.title) }), 'print-mission-fact');
   if (lesson.prerequisites) fact(ui('print.prereq'), t(lesson.prerequisites));
   const link = el('dd', 'print-link', tourLink(tour));
   facts.append(el('dt', null, ui('print.link')), link);
@@ -231,16 +240,17 @@ function answersSheet(tour, srcById) {
  * Ritar elevbladet (och Källdetektiven) och lärarbladet för turen i root (#print-sheet) och öppnar webbläsarens utskrift.
  * Bladen tas bort efter utskriften. Ger false för en tur utan lärarfält och 'sources' när källregistret inte gick att
  * ladda: då skrivs inget ut, eftersom blad med källor utan titel och adress ser färdiga ut men inte går att använda (#879).
- * Ett nytt anrop försöker ladda registret igen.
+ * Ett nytt anrop försöker ladda registret igen. missions är lektionens uppdrag (missionsForLesson, #3050); utan dem står ingen
+ * uppdragsrad på bladen.
  */
-export async function printLesson(tour, root, { print = () => window.print() } = {}) {
+export async function printLesson(tour, root, { print = () => window.print(), missions = [] } = {}) {
   if (!tour?.lesson || !root) return false;
   let srcById;
   try { srcById = await loadSources(); } catch { return 'sources'; }
   const cases = detective(tour);
-  const sheets = [studentSheet(tour, srcById)];
+  const sheets = [studentSheet(tour, srcById, missions)];
   if (cases.length) sheets.push(detectiveSheet(tour, cases, srcById));
-  sheets.push(teacherSheet(tour, srcById));
+  sheets.push(teacherSheet(tour, srcById, missions));
   if (hasAnswers(tour)) sheets.push(answersSheet(tour, srcById));
   root.replaceChildren(...sheets);
   root.hidden = false;

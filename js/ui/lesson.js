@@ -135,7 +135,9 @@ export class LessonMode {
   async print() {
     if (!this.tour || !this.teacher) return;
     if (this.printStatus) this.printStatus.hidden = true;
-    const result = await printLesson(this.tour, this.app.printRoot);
+    // Samma uppdrag som slutkortet visar (#1340), så att bladen och lektionen aldrig säger olika saker (#3050)
+    const missions = this.app.hunt ? missionsForLesson(this.app.hunt.missions, this.tour.id, this.lock?.years) : [];
+    const result = await printLesson(this.tour, this.app.printRoot, { missions });
     if (result === 'sources' && this.printStatus) {
       this.printStatus.textContent = ui('print.sourcesFailed');
       this.printStatus.hidden = false;
