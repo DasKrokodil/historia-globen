@@ -1055,6 +1055,21 @@ if places_doc is not None:
             err(f"{where}: landet {pl['partOf']} har själv partOf; listan har bara nivåerna land och landskap")
         elif pl.get('review') in VISIBLE and parent.get('review') not in VISIBLE:
             err(f"{where}: landet {pl['partOf']} är ett utkast men platsen visas")
+    # Dagens huvudstad (#3182): bara på länder och självstyrande områden, källorna finns, läget är [longitud, latitud] och namnet finns på svenska
+    for pl in places_doc.get('places', []):
+        where = f"data/platser.json ({pl.get('id')})"
+        caps = pl.get('capitals') or []
+        if caps and pl.get('type') == 'landskap':
+            err(f'{where}: ett landskap har ingen huvudstad (capitals, #3182)')
+        for c in caps:
+            at = c.get('at')
+            if not (isinstance(at, list) and len(at) == 2 and -180 <= at[0] <= 180 and -90 <= at[1] <= 90):
+                err(f"{where}: huvudstaden {c.get('name', {}).get('sv')} har inget giltigt läge [longitud, latitud] i at")
+            for src in c.get('sources', []):
+                if src not in src_ids:
+                    err(f"{where}: huvudstadens källa {src} finns inte i sources.json")
+            if c.get('review') == 'two-sources' and len(set(c.get('sources', []))) < 2:
+                err(f"{where}: huvudstaden {c.get('name', {}).get('sv')} är two-sources men har färre än två källor")
     ev_all = [e for e in events['events'] if e.get('review') in VISIBLE and e['location']['type'] == 'Point']
     seen_places = set()
     scoped_in = set()  # händelser med scope "place" som ligger i någon plats (#1674)

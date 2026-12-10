@@ -423,6 +423,17 @@ function capitalNowHtml(list) {
 }
 
 /**
+ * Dagens huvudstad i platsens kort (#3182, capitals i data/platser.json): "Huvudstad i dag" och stadens namn, eller "Huvudstäder i dag"
+ * och namnen när landet har flera (Sydafrika). Samma ruta som rikets huvudstäder (#3076); noten (Natural Earths uppgifter om Haag och
+ * Sydafrikas tre huvudstäder) står öppet under. Huvudstaden är dagens, som konturen, och står därför oberoende av året.
+ */
+function placeCapitalHtml(list) {
+  const notes = list.map(c => c.note).filter(n => n && t(n));
+  return `<dl class="religion-facts capital-now place-capital"><dt>${esc(ui(list.length > 1 ? 'place.capitals' : 'place.capital'))}</dt><dd>${list.map(c => `<span${langAttr(c.name)}>${esc(t(c.name))}</span>`).join(', ')}</dd></dl>
+    ${notes.map(n => `<p class="lineage-note"${langAttr(n)}>${esc(t(n))}</p>`).join('')}`;
+}
+
+/**
  * Märkningen av taggar i faktarutan (#555), till exempel "Framsteg". En liten ruta som fälls ut med förklaringen,
  * med Tab och Enter; texterna står i data/vyer.json (tags). Taggar utan texter visas inte.
  */
@@ -945,7 +956,7 @@ export class Panel {
    * Kortet för ett urval (tema eller plats). empires (#1448, bara platser med periods): { title, note, follow, rows }, där en rad är
    * { years, name, label, run } (run saknas i en tur: raden är då bara text) eller { gap } (en lucka, en läsbar rad).
    */
-  showSelection({ label, name, lead = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, history = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, onGlossary = null, placeId = null }) {
+  showSelection({ label, name, lead = '', state = '', mapNote = '', emblems = [], intro, introNotes = null, history = null, action = null, notes = [], exit, empires = null, summary, events, sources = [], focus = true, banner = '', ariaLabel, aboutLabel = null, countryCard = false, onGlossary = null, placeId = null, capitals = [] }) {
     this.selectedId = null;
     // Ingen tidsålderns ram (#1713, punkt 4): plats- och temakortet är en ruta för läsning, i samma neutrala mörka kort som rikes-, religions-
     // och krigskorten. Ramen efter första händelsens epok gav olika kort för Skåne (grotta, 3,46:1) och Grönland (papyrus) och ockra text under AA.
@@ -955,7 +966,9 @@ export class Panel {
     // en egen yta i stängregistret (kort, #1865)
     const shown = (emblems ?? []).filter(em => flagUrl(em));
     const historyShown = history && history.review !== 'draft' && t(history);
-    const srcs = [...new Set([...(sources ?? []), ...(historyShown ? history.sources ?? [] : []), ...shown.map(em => em.source)])].map(id => this.srcById[id]).filter(Boolean);
+    // Dagens huvudstad (#3182, capitals i data/platser.json): bara poster som får visas; källorna läggs till bland platsens källor
+    const caps = (capitals ?? []).filter(c => isVisibleReview(c.review));
+    const srcs = [...new Set([...(sources ?? []), ...(historyShown ? history.sources ?? [] : []), ...shown.map(em => em.source), ...caps.flatMap(c => c.sources ?? [])])].map(id => this.srcById[id]).filter(Boolean);
     // Platsens kort (aboutLabel, #1790, #1977): flaggan och vapnet är små (cirka 24 px) bredvid namnet. Bilder vars licens kräver
     // namnuppgift (CC BY, CC BY-SA) ligger sedan #2954 först bland krediterna i den hopfällda raden Om kartan och källor, inte före inledningen
     // (en källrad i första synfältet strider mot #1789); övriga krediter (public domain) står efter dem. Licensen läses ur varje emblem i data/platser.json, inte ur koden.
@@ -1016,6 +1029,7 @@ export class Panel {
       ${placeCard ? `<div class="place-head"><h3 tabindex="-1">${esc(t(name))}</h3>${headEmblems}${countryCard ? actionHtml : ''}</div>` : `<h3>${esc(t(name))}</h3>`}
       ${banner ? `<p class="theme-filter-note place-banner">${esc(banner)}</p>` : ''}
       <div class="story">${lead ? `<p class="place-type">${esc(lead)}</p>` : ''}
+      ${placeCard && caps.length ? placeCapitalHtml(caps) : ''}
       ${placeCard ? `<p class="place-state" data-place-state${state ? '' : ' hidden'}>${esc(state)}</p>` : ''}
       ${countryCard ? '' : mapNoteHtml}
       ${emblemHtml}
