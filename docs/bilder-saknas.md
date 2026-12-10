@@ -1154,3 +1154,21 @@ Sju filer ur de äldre listorna hämtades hemifrån (gren `inkommande/gamla-ej-h
 | `ambryms-kaldera` | Kandidaten är en molntäckt satellitbild av Ambrym från 2012 (NASA). Den visar inte kalderan och inte händelsen (kalderan bildades enligt datan omkring år 50). |
 | `pulemelei` | Kandidaten är ett turistfoto med en person i förgrunden och utsikt över havet; själva stenhögen syns inte. |
 | `nya-zeeland-blir-dominion` | Kandidaten är en reklamgrafik ("Archive of the Moment") med ett litet utkast till vapen; inte en samtida avbildning av händelsen. |
+
+## Oceanien 7700 f.Kr.–2016, nya kandidater (#3109, 2026-12-10)
+
+Åtta av nitton händelser fick en bild (`tiwioarna-bildas`, `tuhuas-utbrott`, `anaweka-kanoten`, `sydneyobservatoriet-1858`, `tebbutts-komet-1861`, `leprakolonin-pa-molokai-1866`, `aboriginskt-cricketlag-i-england-1868`, `varldsungdomsdagen-i-sydney-2008`). Kandidatfilerna hämtades hemifrån (gren `inkommande/nya-oceanien-1`) och licensen kontrollerades i varje filsidas wikitext (`action=raw`) 2026-12-10. De elva nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `rotomakalderans-utbrott` | Kandidaten är en modern geologisk karta (2022) över Okataina-vulkanområdet. Kartor används inte, och den visar inte utbrottet. |
+| `stora-barriarrevet-borjar-vaxa` | Kandidaten är en kartsida ur Bulletin of the Geological Society of America (1923) med licensetiketten "No restrictions", som inte är en godkänd licens. |
+| `pulemelei` | Samma kandidat som förut: ett turistfoto med en person i förgrunden; själva stenhögen syns inte. |
+| `rongorongo` | Kandidaten visar Santiagostaven, men filsidans licens är `PD-script` (gäller skrivtecknen), medan fotot är taget ur en bok från 2008 utan uppgift om fotografens licens. Oklar licens för fotot; användes inte. |
+| `merkuriuspassagen-i-mercury-bay-1769` | Kandidaterna är ett foto av Mount Cook ur en bok från 1909 och en gravyr av en pā ur en bok från 1870 med licensetiketten "No restrictions". Ingen visar observationen. |
+| `naturforskning-vid-endeavour-river-1770` | Kandidaterna är en karta över Mindre Asien och dess pärm. Fel motiv. |
+| `observatoriet-i-dusky-sound-1773` | Kandidaterna har titeln "View in Pickersgill Harbour" (William Hodges), men de nedladdade filerna visar ett hav med isberg, den ena som röntgenbild. De visar inte Pickersgill Harbour eller observatoriet; osäkert motiv. |
+| `nya-zeeland-egen-kronkoloni` | Kandidaten är reklamgrafik ("Archive of the Moment") om att Nya Zeeland blev dominion 1907, inte kronkolonin 1841. |
+| `hawaiis-annektering-1898` | Kandidaterna är ett nutida foto av en skolmatsal i Honolulu och den tryckta lagen om Hawaiiterritoriets regering från 1900. Ingen visar annekteringen 1898. |
+| `bringing-them-home-1997` | Kandidaterna är rökskrift med ordet "Sorry" över Sydney 2008 (inför den nationella ursäkten, inte rapporten 1997) och ett foto ur en rapport från Ontario 1910. Ingen visar rapporten. |
+| `bramble-cay-melomys-dor-ut-2016` | Kandidaten är ett foto från en Extinction Rebellion-aktion i Melbourne 2019. Det visar inte gnagaren eller Bramble Cay. |

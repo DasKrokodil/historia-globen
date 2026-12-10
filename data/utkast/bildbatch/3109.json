@@ -1,0 +1,1290 @@
+{
+  "schema": "historia-globen/bildbatch@1",
+  "status": "förslag",
+  "namn": "3109",
+  "datum": "2026-12-10",
+  "urval": "ids=19 licens=strikt",
+  "redan_bild_eller_utkast": [],
+  "handelser": [
+    {
+      "id": "tiwioarna-bildas",
+      "titel": "Tiwiöarna bildas",
+      "start": -7699,
+      "plats": "Tiwiöarna, Northern Territory, Australien",
+      "wikidata": "Q1323908",
+      "kandidater": [
+        {
+          "fil": "File:Folklore and Science Meet at Tiwi.jpeg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Folklore_and_Science_Meet_at_Tiwi.jpeg",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA Earth Observatory images by Joshua Stevens, using Landsat data from the U.S. Geological Survey. Story by Kasha Patel.",
+          "datum": "2019-08-10",
+          "datum_original": "2019-08-10",
+          "datum_fil": "2021-03-10 07:48:05",
+          "kredit": "https://earthobservatory.nasa.gov/images/146028/folklore-and-science-meet-at-tiwi",
+          "beskrivning": "According to ancient folklore, the creation of the main Tiwi Islands—Bathurst and Melville—can be traced to an old blind woman named Mudungkala. As the world was taking form during the Palaneri (or “dreaming” phase), Mudungkala rose from the Earth in the southeast of Melville Island. Crawling on her knees, she carried her three infants and slowly traveled north. As she made her journey, fresh water bubbled up in her wake, creating tides and the Clarence and Dundas Straits that separate the islands from mainland Australia today. As she continued around the landmass, she decided it was too large and formed the Apsley Strait to divide the island into two. She then covered the bare islands with vegetation and animals so her children could have food once she left. Once the islands were complete, she vanished, leaving no clues about where she went. The images on this page show various scenes of the Tiwi Islands, which are part of Australia’s Northern Territory and located about 60 kilometers (40 miles) north of Darwin. Both images were acquired on August 10, 2019, by the Operational Land Imager on the Landsat 8 satellite. The Tiwi folklore may not be far off from how the islands developed. Researchers interpret the narrative as a story of the landmass settling and then experiencing subsequent flooding—an ancient account of sea level rise. The Tiwi Islands were once connected to continental Australia, but rapid sea level rise separated the islands from the mainland and each other. Researchers have calculated that the flooding around the Tiwi Islands occurred between 8,200 and 9,650 years ago. Because the islands were isolated from mainland Australia, the Tiwi people developed a distinct culture over thousands of years. Tiwi (which means “one people”) speak one language, although there may be three to four different variations of the language. About 90 percent of the 3,000 island inhabitants are Aborigines. The most populous town is Milikapti, home to around 450 people. Climate change might bring more sea level changes in the future. Climate projections predict a further increase in air temperature, tropical cyclones, storm surge height, and sea surface temperature around this part of Australia. And researchers have predicted that the region could experience sea level rise up to 1.1 meters (3.6 feet) by 2100.",
+          "bredd": 6365,
+          "hojd": 6551,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Folklore_and_Science_Meet_at_Tiwi.jpeg/960px-Folklore_and_Science_Meet_at_Tiwi.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Satellite pictures by Landsat 8",
+            "Satellite pictures of islands of Australia",
+            "Satellite pictures of the Northern Territory",
+            "Tiwi Islands"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-NASA"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "grotta"
+    },
+    {
+      "id": "rotomakalderans-utbrott",
+      "titel": "Rotomākalderan får utbrott",
+      "start": -7411,
+      "plats": "Rotomākalderan vid sjön Rotomā, Nordön, Nya Zeeland",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Paeroa-Ngapouri-Rotomahana Faults.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Paeroa-Ngapouri-Rotomahana_Faults.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "ChaseKiwi",
+          "datum": "2022-08-14",
+          "datum_original": "2022-08-14",
+          "datum_fil": "2023-03-27 16:23:47",
+          "kredit": "Own work with background from File:Satellite image of New Zealand in December 2002.jpg",
+          "beskrivning": "Geological Relationships of the presently active Okataina Volcanic Center in the Taupo Volcanic Zone, New Zealand. The Paeroa Fault and its splay Ngapouri-Rotomahana Fault to its south are shown. Identified are the approximate outlines of the Rotorua, Okataina Volcanic Center (Ōkataina Caldera which contains with in it the Rotoiti Caldera, the now believed non existent Haroharo Caldera, the Matahina Caldera, the Utu Caldera, and the postulated Kawerau Caldera), Kapenga Caldera, Reporoa Caldera and the recently characterised Omanawa Caldera. The volcanic features of the Okareka Embayment, Rotoma Embayment (Caldera) and Puhipuhi Embayment (Basin) within the Okataina Volcanic Center are identified. Lake Taupo is identified for orientation.",
+          "bredd": 762,
+          "hojd": 957,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/d/da/Paeroa-Ngapouri-Rotomahana_Faults.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Calderas in New Zealand",
+            "Calderas of the Taupo Volcanic Zone",
+            "Faults in New Zealand",
+            "Geological maps of New Zealand",
+            "Maps of the Taupo Volcanic Zone",
+            "Okataina Volcanic Centre",
+            "Photos of New Zealand by the Terra (satellite) MODIS",
+            "Puhipuhi-Whangarei Volcanic Field",
+            "Reporoa Caldera",
+            "Rotorua Caldera",
+            "Volcanism of the Taupo Volcanic Zone",
+            "Volcanoes in New Zealand (annotated)",
+            "Volcanological maps of New Zealand",
+            "Ōkataina Caldera"
+          ],
+          "smal": true,
+          "flaggor": [
+            "karta",
+            "nutida-foto",
+            "smal",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "Public domain",
+            "skal": [
+              "flera licenser: Public domain, CC BY-SA 4.0"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-10): {{PD-WorldWind}}, {{self|cc-by-sa-4.0}}. Commons API (LicenseShortName): \"Public domain\". Flera licenser anges (Public domain och CC BY-SA 4.0); bilden används under Public domain. Kontrollera vilken licens som gäller vilken del (verk respektive foto).",
+            "risker": [],
+            "mallar": [
+              "PD-WorldWind",
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "grotta"
+    },
+    {
+      "id": "stora-barriarrevet-borjar-vaxa",
+      "titel": "Dagens Stora barriärrev börjar växa",
+      "start": -7049,
+      "plats": "Stora barriärrevet utanför Queensland, Australien",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Bulletin of the Geological Society of America (1923) (14595149158).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Bulletin_of_the_Geological_Society_of_America_(1923)_(14595149158).jpg",
+          "kalla": "commons-sok",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Geological Society of America",
+          "datum": "1923",
+          "datum_original": "1923",
+          "datum_fil": "2015-09-08 15:08:22",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14595149158/ Source book page: https://archive.org/stream/bulletinofgeolo341923geol/bulletinofgeolo341923geol#page/n285/mode/1up",
+          "beskrivning": "Identifier : bulletinofgeolo341923geol ( find matches ) Title : Bulletin of the Geological Society of America Year : 1890 ( 1890s ) Authors : Geological Society of America Subjects : Geology Publisher : (New York : The Society) Contributing Library : Smithsonian Institution Libraries Digitizing Sponsor : Biodiversity Heritage Library View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: aking have existed, elevated reef-caps ap-pear as terraces on the convex outer side of the arc and barrier reefsindicating subsidence on the opposite or concave side. In a later stage of arc formation alternating vertical movements ofgreat amplitude develop along the medial portion of the convex side ofthe arc, so that here also barrier reefs develop. These central zones offthe front of an arc in a late stage of its development are regions of specialunrest of the sea-floor and in this respect surpass anything whicli is else-where known. Here are the special loci of seaquakes which have beensuch a menace to the navigator, while at the same time the arcs are thevigias or sign-board warning of the danger. The erection of an evolving anticline does not appear to take place ata uniform rate throughout, but there first arise a series of domes inarcuate arrangement which only later unite to form a uniform crestline XVII—Bull. Geol. Soc. Am., Vol. 34, 1922 248 \\V. II. HOBBS THE ASIATIC ARCS Text Appearing After Image: i-< /■ authors views and conclusions 249 for the arc. In this respect the writers view differs materially from thatof Brouwer, who sees in the straits which separate the islands of an arcthe evidence of late tensional movements which he supposes to resultfrom a forward migration of the arc by a push from behind.-^ The evi-dence that the arcs of today rise first at special points appears to be con-firmed by those older arcs which skirt the eastern flanks of the RockyMountains.^ j^o sooner does an anticline rise to form an arc than an elongated androughly parallel trench—fore-trench—^begins to develop along its front,and the crucial test to determine whether the arcuate arrangement of agroup of islands may not be fortuitous, and hence without tectonic sig-nificance, is exactly the presence or absence of such a fore-trench. Hencethe great importance of carrying out an elaborate series of soundings inthe neighborhood of all growing mountain ranges of the oceanic areas.There is in Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2452,
+          "hojd": 3270,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Bulletin_of_the_Geological_Society_of_America_%281923%29_%2814595149158%29.jpg/960px-Bulletin_of_the_Geological_Society_of_America_%281923%29_%2814595149158%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Bulletin of the Geological Society of America (1923)"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions",
+          "flaggor": [
+            "staende",
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": null,
+            "skal": [
+              "licensen kunde inte avgöras (inga igenkända licensmallar; API: \"No restrictions\")"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "grotta"
+    },
+    {
+      "id": "tuhuas-utbrott",
+      "titel": "Utbrottet på Tūhua",
+      "start": -5649,
+      "plats": "Tūhua (Mayor Island), Bay of Plenty, Nya Zeeland",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Shoreline at Crater Bay, Mayor Island PB154625.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Shoreline_at_Crater_Bay,_Mayor_Island_PB154625.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Peter Southwood",
+          "datum": "2012-11-15 22:36:53",
+          "datum_original": "2012-11-15 22:36:53",
+          "datum_fil": "2013-02-04 14:38:04",
+          "kredit": "Own work",
+          "beskrivning": "Cliffside at Crater Bay, Mayor Island,",
+          "bredd": 3648,
+          "hojd": 2736,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Shoreline_at_Crater_Bay%2C_Mayor_Island_PB154625.JPG/960px-Shoreline_at_Crater_Bay%2C_Mayor_Island_PB154625.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Columnar igneous rocks in New Zealand",
+            "Eruption products of Mayor Island",
+            "Mayor Island / Tūhua",
+            "Outcrops in New Zealand",
+            "Sailing in New Zealand",
+            "Shoreline of New Zealand",
+            "Taratimi Bay",
+            "Underwater diving in New Zealand"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "grotta"
+    },
+    {
+      "id": "pulemelei",
+      "titel": "Stenhögen Pulemelei byggs på Savaiʻi",
+      "start": 1100,
+      "plats": "Letolo på östra Savaiʻi (i dag Samoa)",
+      "wikidata": "Q7259289",
+      "kandidater": [
+        {
+          "fil": "File:View from Pulemelei Mound - Samoa.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:View_from_Pulemelei_Mound_-_Samoa.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "Neil",
+          "datum": "2007-07-29 07:04:20",
+          "datum_original": "2007-07-29 07:04:20",
+          "datum_fil": "2010-02-06 02:48:58",
+          "kredit": "originally posted to Flickr as View from Pulemeli Mound",
+          "beskrivning": "View from Pulemelei Mound, Palauli district, south east side of Savai'i island in Samoa. Pulemelei mound is the biggest historial site in the Polynesian group",
+          "bredd": 3072,
+          "hojd": 2304,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/View_from_Pulemelei_Mound_-_Samoa.jpg/960px-View_from_Pulemelei_Mound_-_Samoa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2007 in Samoa",
+            "Archaeology in Samoa",
+            "History of Samoa",
+            "Savai'i",
+            "Tourism in Samoa",
+            "Views from mounds",
+            "Views of Samoa"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "medeltid"
+    },
+    {
+      "id": "anaweka-kanoten",
+      "titel": "Havsgående kanot med östpolynesisk byggteknik i Aotearoa",
+      "start": 1313,
+      "plats": "Anawekaflodens mynning, Sydöns nordvästkust, Aotearoa (Nya Zeeland)",
+      "wikidata": "Q138314158",
+      "kandidater": [
+        {
+          "fil": "File:Anaweka waka 00 (cropped).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Anaweka_waka_00_(cropped).jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Angulidayaaluta",
+          "datum": "2025-11-17 15:46:08",
+          "datum_original": "2025-11-17 15:46:08",
+          "datum_fil": "2026-02-17 22:57:38",
+          "kredit": "Own work",
+          "beskrivning": "Anaweka waka in storage at Fonterra Tākaka",
+          "bredd": 1495,
+          "hojd": 1373,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Anaweka_waka_00_%28cropped%29.jpg/960px-Anaweka_waka_00_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Anaweka waka",
+            "Fonterra Tākaka"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "medeltid"
+    },
+    {
+      "id": "rongorongo",
+      "titel": "Rongorongo på Påskön",
+      "start": 1450,
+      "plats": "Påskön (Rapa Nui)",
+      "wikidata": "Q209764",
+      "kandidater": [
+        {
+          "fil": "File:Rongorongo Staff 8-11.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Rongorongo_Staff_8-11.png",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Anonymous Unknown author",
+          "datum": "ancient",
+          "datum_original": "ancient",
+          "datum_fil": "2011-08-02 18:29:05",
+          "kredit": "Bettocchi (2008) Antigua escritura rongorongo de la Isla de Pascua: Los prestigiosos objetos del Museo Nacional de Historia Natural de Santiago de Chile",
+          "beskrivning": "A mid section of the Santiago staff (rongorongo text I ), lines 8–11. The right-side-up full line is 10, and the up-side-down full line is 9.",
+          "bredd": 556,
+          "hojd": 319,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Rongorongo_Staff_8-11.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Rongorongo text I – Santiago staff"
+          ],
+          "smal": true,
+          "flaggor": [
+            "smal"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-script"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "medeltid"
+    },
+    {
+      "id": "merkuriuspassagen-i-mercury-bay-1769",
+      "titel": "Merkurius passage framför solen observeras i Mercury Bay",
+      "start": 1769,
+      "plats": "Cooks Beach vid Mercury Bay (Te Whanganui-a-Hei) på Nya Zeelands Nordö; markören står vid minnesröset",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:New Zealand in evolution, industrial, economic and political; (1909) (14594931157).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:New_Zealand_in_evolution,_industrial,_economic_and_political;_(1909)_(14594931157).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1909",
+          "datum_original": "1909",
+          "datum_fil": "2015-11-10 07:00:56",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14594931157/ Source book page: https://archive.org/stream/newzealandinevol00scho/newzealandinevol00scho#page/n50/mode/1up",
+          "beskrivning": "Identifier : newzealandinevol00scho ( find matches ) Title : New Zealand in evolution, industrial, economic and political; Year : 1909 ( 1900s ) Authors : Scholefield, G. H. (Guy Hardy), 1877-1963 Reeves, William Pember, 1857-1932 Subjects : New Zealand -- Economic conditions New Zealand -- Politics and government New Zealand -- History Publisher : London, Leipsic : T. F. Unwin Contributing Library : University of California Libraries Digitizing Sponsor : MSN View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: ame for which the British race has been mostuniversally revered throughout the Pacific is that ofCaptain James Cook, whose three voyages of discoveryput the coping-stone to the story of British maritimeenterprise. The high personal qualities, the humanityand integrity of the man himself, were no less remarkablethan the unfailing courage and the consistent thorough-ness of his work. On October 7, 1769, Cook firstsighted New Zealand. Nicholas Young, the ships boyafter whom Young Nicks Head was named, was thefirst white man to see New Zealand from the eastward.Cook, too, more practised than Tasman in intercoursewith native races, could not avoid a conflict with thebarbarous inhabitants. The safety of his own men hadperforce to override his reluctance to shed blood on hisfirst meeting with the Maori, and on three successivedays the Englishmen fired on small parties of the natives,each time with some casualties. For the last conflict hehad not the same justification, and Cook always looked Text Appearing After Image: THE FIGHT FOR SOVEREIGNTY 17 back on the incident with keen regret. Observing twocanoes crossing the bay (which he named Poverty Bayon account of his faikire to obtain supplies), he deter-mined to intercept them and win the goodwill of thenatives by means of presents. The Maori did not stopwhen called upon, and replied to a musket-shot whichwas iircd over them by seizing their weapons and fiercelyattacking one of the boats. In the combat several ofthem were killed, but some who jumped overboard werecaptured and well treated. In his subsequent intercoursewith the natives Cook was fortunate enough to avoidfurther conflict. He observed a transit of Mercury at theBay so called (in the Coromandel Peninsula), and there,on November 15, 1769, he took possession of the NorthIsland of New Zealand for King George III. Just a month later Cook missed by the merest chancemeeting one of the most famous of the French navi-gators, M. de Surville. The St. Jeati Baptiste first sightedNew Zealand on Dece Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2192,
+          "hojd": 1478,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/New_Zealand_in_evolution%2C_industrial%2C_economic_and_political%3B_%281909%29_%2814594931157%29.jpg/960px-New_Zealand_in_evolution%2C_industrial%2C_economic_and_political%3B_%281909%29_%2814594931157%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Hooker River",
+            "New Zealand in evolution, industrial, economic and political (1909)"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-US-expired"
+            ]
+          }
+        },
+        {
+          "fil": "File:The story of Captain Cook's three voyages round the world (1870) (14578077777).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_story_of_Captain_Cook%27s_three_voyages_round_the_world_(1870)_(14578077777).jpg",
+          "kalla": "commons-sok",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1870",
+          "datum_original": "1870",
+          "datum_fil": "2016-08-11 02:01:32",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14578077777/ Source book page: https://archive.org/stream/storyofcaptainco00jone/storyofcaptainco00jone#page/n69/mode/1up",
+          "beskrivning": "Identifier : storyofcaptainco00jone ( find matches ) Title : The story of Captain Cook's three voyages round the world Year : 1870 ( 1870s ) Authors : Jones, M Subjects : Cook, James, 1728-1779 Voyages around the world Publisher : London : Cassell, Petter & Galpin Contributing Library : Scott - York University Libraries Digitizing Sponsor : Ontario Council of University Libraries and Member Libraries View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: e timber-work. A wonderful supply of excellent oysters was found atthe mouth of a river emptying itself into the bay whereCook now anchored; and which he named Mercury Bay,because he had there observed a transit of the planet Mer-cury over the sun. Great quantities of these being brought onboard, the crew gave themselves up heartily to oyster-eating.Nor did fear of want on the morrow stay their enjoymentof this fresh food, so appetising to men condemned tobatten daily on salt meats; so abundant were they, thatthe ship might almost have been loaded with them at asingle tide. The river well deserved the name bestowedupon it by Cook—that of Oyster River. On Sunday, the 12th November, a walk into the interiorbrought the voyagers to another exceedingly strong pah,which, being in good condition, showed more clearly thestrength of such defences. Two of its sides were protectedby the sea, the other two by stout palisades, ten feet high,with earthworks and ditches arranged, like those of the Text Appearing After Image: NEW ZEALAND : ITS PEOPLE. 4 \\ former pah, with all the skill of a military engineer. AtCooks request, two of the natives went through a shamfight, to show their mode of attack and defence, whichincluded a vast amount of furious dancing, in addition tothe more serious spear and patoo-patoo part of the business.What extremes ! Our immoveable battalions, solid blocksof men, with their very eyes all looking one way, and theirhair brushed to the same angle, opposed to a troop ofcapering, prancing New Zealanders, flinging their armsand legs about, like so many toy harlequins whose stringswere vigorously jerked by untiring hands. A large quantity of celery was found here, and the boat,being laden with it, pulled off cheerily to the ship; forplenty of fresh vegetable food is the best protection againstone of the most distressing maladies in the world—thatcalled sea-scurvy, often brought on in those days by thecontinued use of salt provisions. The art of preservingmeats and vegetables withou Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2688,
+          "hojd": 1716,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/The_story_of_Captain_Cook%27s_three_voyages_round_the_world_%281870%29_%2814578077777%29.jpg/960px-The_story_of_Captain_Cook%27s_three_voyages_round_the_world_%281870%29_%2814578077777%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Internet Archive document storyofcaptainco00jone",
+            "The story of Captain Cook's three voyages round the world (1870)"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions",
+          "flaggor": [
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": null,
+            "skal": [
+              "licensen kunde inte avgöras (inga igenkända licensmallar; API: \"No restrictions\")"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "stilla-havet-gravyr"
+    },
+    {
+      "id": "naturforskning-vid-endeavour-river-1770",
+      "titel": "Naturforskarna på Endeavour vid Endeavour River",
+      "start": 1770,
+      "plats": "Endeavour Rivers mynning vid nuvarande Cooktown i Queensland (Australien)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Carte géographique de l'Asie Mineure rédigée à l'échelle de 1- 1 000 000, par A. de Bolotoff, général à l'Etat-Major de (IA dr carte-gographique-de-lasie-mineure-rdige-lchelle-de-1-1-000-000-p-15009002).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Carte_g%C3%A9ographique_de_l%27Asie_Mineure_r%C3%A9dig%C3%A9e_%C3%A0_l%27%C3%A9chelle_de_1-_1_000_000,_par_A._de_Bolotoff,_g%C3%A9n%C3%A9ral_%C3%A0_l%27Etat-Major_de_(IA_dr_carte-gographique-de-lasie-mineure-rdige-lchelle-de-1-1-000-000-p-15009002).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Bolotov, Aleksei Pavlovich [Алексей Павлович БОЛОТОВ] (1803 - 1853) Chikhachyov, Pyotr Alexandrovich [Пётр Алексаìндрович ЧИХАЧЁВ] (1808 - 1890).",
+          "datum": "2026-08-02 04:09:15",
+          "datum_original": null,
+          "datum_fil": "2026-08-02 04:09:15",
+          "kredit": "Internet Archive identifier: dr_carte-gographique-de-lasie-mineure-rdige--lchelle-de-1-1-000-000-p-15009002 https://archive.org/download/dr_carte-gographique-de-lasie-mineure-rdige--lchelle-de-1-1-000-000-p-15009002/15009002.jpg",
+          "beskrivning": "Zoomable full resolution image available at davidrumsey.com . This image 15009.002 is a part of image group 15009.000 . \"Very rare and important – one of the earliest credible attempts to scientifically map Anatolia, drafted by the leading Russian geodesist General Aleksei Pavlovich Bolotov from material supplied by his esteemed countryman, the geologist, naturalist and adventurer Pyotr Alexandrovich Chikhachyov, published in Paris on the eve of the Crimean War. This important and very high-quality work represents one of the first serious attempts to scientifically map Anatolia, a land that while long one of the epicentres of both Western and Islamic civilization, had proven difficult to survey due to its extremely rugged topography and the political instability of its countryside. It is the result of the collaboration of two of Russia’s leading intellectuals, General Aleksei Pavlovich Bolotov, a foremost geodesist and military cartographer, who drafted the map, and the polymath geologist, naturalist and adventurer Pyotr Alexandrovich Chikhachyov, who supplied the source materials. The map shows all of Anatolia, from a line roughly west of Marash and Sivas, and expresses the peninsula’s’ extreme topography with amazing accuracy and detail. A close look at the map reveals that the hachures employed to express mountain ranges and peaks are executed with unusual care and fineness, a signature trait of Bolotov’s cartographic style, whereby he ensured that hachuring precisely corresponded to the scale and the true contours of the land (traditionally hachures were often exaggerated or abstracted for visual effect). Every city, town and village of note is labelled, as are the post roads connecting them, while the traditional names of regions are written across the landscape. The elevations of major towns and peaks are noted in metres, while rivers and lakes are carefully charted, with undefined features marked by dashed lines, commensurate with the ethic of empiricism. Basepoints where astronomical observations for surveying are marked by crossed circles. Every effort was made to provide the toponomy in Turkish (transliterated into the Latin alphabet), with the lengthy and intriguing glossary ‘Signification des mots turcs’, translating dozens of geographic terms into French. The map represents a major milestone in the scientific mapping of Anatolia, being dramatically more accurate and detailed that its predecessors. It was issued a year before Heinrich Kiepert’s better-known Karte von Klein-Asien (Berlin: Dietrich Reimer, 1854), which is often thought to be the first broadly accurate map of Anatolia. While Kiepert’s effort (which used Bolotov-Chikhachyov map as one of its many sources) is overall more accurate, in reality, the two maps are complementary, as the Bolotov-Chikhachyov map has a better projection for some areas. As such, only by considering the two maps together can one form a complete impression of the genesis of the modern scientific mapping of Turkey. Chikhachyov served as a Russian diplomat in Constantinople from 1845 to 1847, and then for the next sixteen years led a series of scientific expeditions across Anatolia. By 1852, he and his associates made serval groundbreaking scientific surveys of parts of Anatolia, while Chikhachyov had apparently acquired some very fine Ottoman manuscript maps of other areas. As Chikhachyov was not a cartographer (one of the few skills he did not possess!), he sent these high-quality source materials to his friend, General Bolotov, who drafted the present map in his signature fashion. The map was published in Paris in 1853, on the eve of the Crimean War, whereby an alliance of Britain, France and the Ottoman Empire opposed Russia. The choice to have the map issued in Paris was due to Chikhachyov’s stellar connections with the scientific community there (which amazingly remained unaffected by the war) and the fact that French-produced map backed by a major publisher such as Lemercier et Cie. would have better international dissemination than a Russian production. A Note on Rarity The present map was separately issued, and while Chikhachyov intended for it to be widely disseminated, it was seemingly made in only a small print run. Perhaps the Crimean War and the appearance of the Kiepert map discouraged a second run of the press. The map is very rare, as while we can trace 11 institutional examples, held by the Bibliothèque nationale de France; British Library; Harvard University; Staatsbibliothek zu Berlin; Bayerische Staatsbibliothek; Niedersächsische Staats- und Universitätsbibliothek Göttingen; Royal Library of Belgium (KBR); The London Library; Muséum national d'histoire naturelle (Paris); University of Glasgow; and the Biblioteca del Ministerio de Defensa (Madrid), we cannot locate any sales records for a complete example of the map going back at least 25 years (an incomplete offering, with only the western sheet, appeared at auction in 2019). Despite the map’s rarity, it still proved highly influential, as it was cited by major geographers for many years as a seminal work on the geography of Turkey. The Creators: Bolotov and Chikhachyov – Leading Russian Intellectuals Aleksei Pavlovich Bolotov [Алексей Павлович Болотов] (1803 - 1853) was for twenty years Russia’s preeminent geodesist and a cartographer of uncommon ability. A native of Oryol province, he came from a prominent noble-intellectual family; his grandfather was Andrey Timofeyevich Bolotov (1738 – 1833), Russia’s foremost agronomist. Aleksei received a stellar military education, as an engineer, and joined the army, serving in The Russo-Turkish War of 1828–1829, whereupon he gained great familiarity with the geography of the Ottoman Empire. Bolotov’s astounding virtuosity as a cartographer and geographer was soon noticed by the Czar’s court. In 1832, he was appointed a full professor at the Imperial Military Academy, an extraordinary honour for a 29-year-old. In that post, which he held for 20 years, he was charged with creating the syllabus for surveying, cartography and geography for the elite of the Russian Army. He constantly strived to improve the quality of military mapmaking in Russia, adopting the newest and best ideas and techniques from foreign countries, such that Russian cartography soon achieved world-leading standards. The present map is just one of his many groundbreaking scientific endeavours, often done in cooperation with leading Europeans minds. Bolotov attained the rank of Major General, and in 1852 became the head of the Department of the General Staff of the Military Scientific Committee. Sadly, he died suddenly in 1853, at the age of 49, while visiting Marseille, just as the present map was being published. However, he left an enduring legacy, as for decades thereafter dozens of Russia’s best mapmakers owed their skills to him, revolutionizing the geographic knowledge of Russia and neighboring countries. Pyotr Alexandrovich Chikhachyov (Пётр Алексаìндрович Чихачёв) (1808 - 1890), also spelled in a bewildering number of ways in Western languages (Tchihatchef, Chikhachev or Tchihatchev), was one of the great adventurers, naturalists and geologists of the 19th century. He hailed from a wealthy military family that resided at the Czar’s court (Chikhachyov was born in the Gatchina Palace and was largely raised at the Tsarskoye Selo palace complex). Educated by the court’s lyceum professors, as a teenager he was sent to the West to learn the natural sciences from the best teachers, eventually settling in Paris for a time. While Chikhachyov did not attend university, he was a man of extraordinary intellect, such that he was able to master many complex scientific subjects and was treated as an equal by Europe’s most esteemed professors and intellectuals. He also had access to his family’s considerable wealth, in addition to Czarist patronage, which allowed him to travel, buy equipment and specimens, and organize expeditions as he saw fit. He was also able to attract a retinue of the best minds to either accompany him on his travels, or to help prepare his findings for publication. Chikhachyov’s first scientific mission was to southern Italy, in 1841-2, whereupon he made valuable research into Monte Gargano and other wonders of the Neapolitan Kingdom. From 1842-5, Chikhachyov led a grand expedition to the Altai Mountains in Central Asia, whereupon he made many discoveries of flora, fauna and geography, as well as being the first to identify the Kuznetsk Basin, the world’s largest coal deposit. He also made many novel observations on the region’s nomadic and settled tribes, which were little known to Europeans. The result was his work, Voyage scientifique dans l'Altai oriental et les parties adjacentes de la frontiere de Chine (with atlas) (1845), a great classic of the study of Central Asia. Next, Chikhachyov dedicated then following 20 years to the exploration and study of Turkey. From 1845 to 1857, he served as the the attaché of the Russian Embassy in Constantinople, whereupon he learned to speak and write Ottoman Turkish. While Russia was long the Ottoman Empire’s foremost enemy, Chikhachyov’s brilliance and charm ensured that he was able to forge relationships with Ottoman officials and intellectuals that managed to weather Russo-Turkish conflicts. From 1847 to 1863, Chikhachyov led a series of expeditions across Anatolia that made many important discoveries regarding geography, geology climatology, zoology, botany and paleontology. The present map is one of the key products of Chikhachyov’s expeditions. In line with his habit of recruiting the best possible people to help him publish and disseminate his discoveries, he asked his friend General Bolotov to draft the present map from the sources that Chikhachyov and his associations acquired in Turkey. Chikhachyov travels in Anatolia resulted in his colossal work, Asie Mineure; description physique, statistique et archeologique, 4 volumes with 3 atlases (Paris, 1853-69), still one of the greatest scientific monuments of the study of Western Asia. Even in his twilight years, Chikhachyov continued to travel widely, exploring and writing on Spain, Algeria and Tunisia. He remained ‘in the saddle’, so to speak, until his death at the age of 91 in 1890, leaving a legacy from 50 years of adventurers that hardly anyone could possible equal. In his will he left the French Academy of Sciences 100,000 Francs (then an enormous sum) to establish the Prix Tchihatcheff, a prestigious award that was given annually to one of the world’s great explorers.\" (Alexander Johnson, 2022) Bibliothèque nationale de France, département Cartes et plans, GE C-10625; British Library: Cartographic Items 1259.c.; Harvard University: MAP-LC G7430 1853; OCLC: 843954561, 872118497 556426281, 494447389, 1040521264, 9087235125; The Journal of the Royal Geographic Society of London, Volume 23 (1853), p. xlvi; Heinrich KIEPERT, Memoir über die Construktion der Karte von Kleinasien und Türkisch Armenien (Berlin, 1854), pp. 175-8; Mittheilungen aus Justus Perthes' Geographischer Anstalt, Band 6 (Gotha), p. 314. Subjects:",
+          "bredd": 25584,
+          "hojd": 17999,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Carte_g%C3%A9ographique_de_l%27Asie_Mineure_r%C3%A9dig%C3%A9e_%C3%A0_l%27%C3%A9chelle_de_1-_1_000_000%2C_par_A._de_Bolotoff%2C_g%C3%A9n%C3%A9ral_%C3%A0_l%27Etat-Major_de_%28IA_dr_carte-gographique-de-lasie-mineure-rdige-lchelle-de-1-1-000-000-p-15009002%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "David Rumsey Historical Map Collection"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "datum-osakert",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-old-100-expired"
+            ]
+          }
+        },
+        {
+          "fil": "File:(Covers to) Carte géographique de l'Asie Mineure rédigée à l'échelle de 1- 1 000 000, par A. de Bolotoff (IA dr covers-to-carte-gographique-de-lasie-mineure-rdige-lchelle-de-1-15009001).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:(Covers_to)_Carte_g%C3%A9ographique_de_l%27Asie_Mineure_r%C3%A9dig%C3%A9e_%C3%A0_l%27%C3%A9chelle_de_1-_1_000_000,_par_A._de_Bolotoff_(IA_dr_covers-to-carte-gographique-de-lasie-mineure-rdige-lchelle-de-1-15009001).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Bolotov, Aleksei Pavlovich [Алексей Павлович БОЛОТОВ] (1803 - 1853) Chikhachyov, Pyotr Alexandrovich [Пётр Алексаìндрович ЧИХАЧЁВ] (1808 - 1890).",
+          "datum": "2026-07-06 20:24:18",
+          "datum_original": null,
+          "datum_fil": "2026-07-06 20:24:18",
+          "kredit": "Internet Archive identifier: dr_covers-to-carte-gographique-de-lasie-mineure-rdige--lchelle-de-1-15009001 https://archive.org/download/dr_covers-to-carte-gographique-de-lasie-mineure-rdige--lchelle-de-1-15009001/15009001.jpg",
+          "beskrivning": "Zoomable full resolution image available at davidrumsey.com . This image 15009.001 is a part of image group 15009.000 . \"Very rare and important – one of the earliest credible attempts to scientifically map Anatolia, drafted by the leading Russian geodesist General Aleksei Pavlovich Bolotov from material supplied by his esteemed countryman, the geologist, naturalist and adventurer Pyotr Alexandrovich Chikhachyov, published in Paris on the eve of the Crimean War. This important and very high-quality work represents one of the first serious attempts to scientifically map Anatolia, a land that while long one of the epicentres of both Western and Islamic civilization, had proven difficult to survey due to its extremely rugged topography and the political instability of its countryside. It is the result of the collaboration of two of Russia’s leading intellectuals, General Aleksei Pavlovich Bolotov, a foremost geodesist and military cartographer, who drafted the map, and the polymath geologist, naturalist and adventurer Pyotr Alexandrovich Chikhachyov, who supplied the source materials. The map shows all of Anatolia, from a line roughly west of Marash and Sivas, and expresses the peninsula’s’ extreme topography with amazing accuracy and detail. A close look at the map reveals that the hachures employed to express mountain ranges and peaks are executed with unusual care and fineness, a signature trait of Bolotov’s cartographic style, whereby he ensured that hachuring precisely corresponded to the scale and the true contours of the land (traditionally hachures were often exaggerated or abstracted for visual effect). Every city, town and village of note is labelled, as are the post roads connecting them, while the traditional names of regions are written across the landscape. The elevations of major towns and peaks are noted in metres, while rivers and lakes are carefully charted, with undefined features marked by dashed lines, commensurate with the ethic of empiricism. Basepoints where astronomical observations for surveying are marked by crossed circles. Every effort was made to provide the toponomy in Turkish (transliterated into the Latin alphabet), with the lengthy and intriguing glossary ‘Signification des mots turcs’, translating dozens of geographic terms into French. The map represents a major milestone in the scientific mapping of Anatolia, being dramatically more accurate and detailed that its predecessors. It was issued a year before Heinrich Kiepert’s better-known Karte von Klein-Asien (Berlin: Dietrich Reimer, 1854), which is often thought to be the first broadly accurate map of Anatolia. While Kiepert’s effort (which used Bolotov-Chikhachyov map as one of its many sources) is overall more accurate, in reality, the two maps are complementary, as the Bolotov-Chikhachyov map has a better projection for some areas. As such, only by considering the two maps together can one form a complete impression of the genesis of the modern scientific mapping of Turkey. Chikhachyov served as a Russian diplomat in Constantinople from 1845 to 1847, and then for the next sixteen years led a series of scientific expeditions across Anatolia. By 1852, he and his associates made serval groundbreaking scientific surveys of parts of Anatolia, while Chikhachyov had apparently acquired some very fine Ottoman manuscript maps of other areas. As Chikhachyov was not a cartographer (one of the few skills he did not possess!), he sent these high-quality source materials to his friend, General Bolotov, who drafted the present map in his signature fashion. The map was published in Paris in 1853, on the eve of the Crimean War, whereby an alliance of Britain, France and the Ottoman Empire opposed Russia. The choice to have the map issued in Paris was due to Chikhachyov’s stellar connections with the scientific community there (which amazingly remained unaffected by the war) and the fact that French-produced map backed by a major publisher such as Lemercier et Cie. would have better international dissemination than a Russian production. A Note on Rarity The present map was separately issued, and while Chikhachyov intended for it to be widely disseminated, it was seemingly made in only a small print run. Perhaps the Crimean War and the appearance of the Kiepert map discouraged a second run of the press. The map is very rare, as while we can trace 11 institutional examples, held by the Bibliothèque nationale de France; British Library; Harvard University; Staatsbibliothek zu Berlin; Bayerische Staatsbibliothek; Niedersächsische Staats- und Universitätsbibliothek Göttingen; Royal Library of Belgium (KBR); The London Library; Muséum national d'histoire naturelle (Paris); University of Glasgow; and the Biblioteca del Ministerio de Defensa (Madrid), we cannot locate any sales records for a complete example of the map going back at least 25 years (an incomplete offering, with only the western sheet, appeared at auction in 2019). Despite the map’s rarity, it still proved highly influential, as it was cited by major geographers for many years as a seminal work on the geography of Turkey. The Creators: Bolotov and Chikhachyov – Leading Russian Intellectuals Aleksei Pavlovich Bolotov [Алексей Павлович Болотов] (1803 - 1853) was for twenty years Russia’s preeminent geodesist and a cartographer of uncommon ability. A native of Oryol province, he came from a prominent noble-intellectual family; his grandfather was Andrey Timofeyevich Bolotov (1738 – 1833), Russia’s foremost agronomist. Aleksei received a stellar military education, as an engineer, and joined the army, serving in The Russo-Turkish War of 1828–1829, whereupon he gained great familiarity with the geography of the Ottoman Empire. Bolotov’s astounding virtuosity as a cartographer and geographer was soon noticed by the Czar’s court. In 1832, he was appointed a full professor at the Imperial Military Academy, an extraordinary honour for a 29-year-old. In that post, which he held for 20 years, he was charged with creating the syllabus for surveying, cartography and geography for the elite of the Russian Army. He constantly strived to improve the quality of military mapmaking in Russia, adopting the newest and best ideas and techniques from foreign countries, such that Russian cartography soon achieved world-leading standards. The present map is just one of his many groundbreaking scientific endeavours, often done in cooperation with leading Europeans minds. Bolotov attained the rank of Major General, and in 1852 became the head of the Department of the General Staff of the Military Scientific Committee. Sadly, he died suddenly in 1853, at the age of 49, while visiting Marseille, just as the present map was being published. However, he left an enduring legacy, as for decades thereafter dozens of Russia’s best mapmakers owed their skills to him, revolutionizing the geographic knowledge of Russia and neighboring countries. Pyotr Alexandrovich Chikhachyov (Пётр Алексаìндрович Чихачёв) (1808 - 1890), also spelled in a bewildering number of ways in Western languages (Tchihatchef, Chikhachev or Tchihatchev), was one of the great adventurers, naturalists and geologists of the 19th century. He hailed from a wealthy military family that resided at the Czar’s court (Chikhachyov was born in the Gatchina Palace and was largely raised at the Tsarskoye Selo palace complex). Educated by the court’s lyceum professors, as a teenager he was sent to the West to learn the natural sciences from the best teachers, eventually settling in Paris for a time. While Chikhachyov did not attend university, he was a man of extraordinary intellect, such that he was able to master many complex scientific subjects and was treated as an equal by Europe’s most esteemed professors and intellectuals. He also had access to his family’s considerable wealth, in addition to Czarist patronage, which allowed him to travel, buy equipment and specimens, and organize expeditions as he saw fit. He was also able to attract a retinue of the best minds to either accompany him on his travels, or to help prepare his findings for publication. Chikhachyov’s first scientific mission was to southern Italy, in 1841-2, whereupon he made valuable research into Monte Gargano and other wonders of the Neapolitan Kingdom. From 1842-5, Chikhachyov led a grand expedition to the Altai Mountains in Central Asia, whereupon he made many discoveries of flora, fauna and geography, as well as being the first to identify the Kuznetsk Basin, the world’s largest coal deposit. He also made many novel observations on the region’s nomadic and settled tribes, which were little known to Europeans. The result was his work, Voyage scientifique dans l'Altai oriental et les parties adjacentes de la frontiere de Chine (with atlas) (1845), a great classic of the study of Central Asia. Next, Chikhachyov dedicated then following 20 years to the exploration and study of Turkey. From 1845 to 1857, he served as the the attaché of the Russian Embassy in Constantinople, whereupon he learned to speak and write Ottoman Turkish. While Russia was long the Ottoman Empire’s foremost enemy, Chikhachyov’s brilliance and charm ensured that he was able to forge relationships with Ottoman officials and intellectuals that managed to weather Russo-Turkish conflicts. From 1847 to 1863, Chikhachyov led a series of expeditions across Anatolia that made many important discoveries regarding geography, geology climatology, zoology, botany and paleontology. The present map is one of the key products of Chikhachyov’s expeditions. In line with his habit of recruiting the best possible people to help him publish and disseminate his discoveries, he asked his friend General Bolotov to draft the present map from the sources that Chikhachyov and his associations acquired in Turkey. Chikhachyov travels in Anatolia resulted in his colossal work, Asie Mineure; description physique, statistique et archeologique, 4 volumes with 3 atlases (Paris, 1853-69), still one of the greatest scientific monuments of the study of Western Asia. Even in his twilight years, Chikhachyov continued to travel widely, exploring and writing on Spain, Algeria and Tunisia. He remained ‘in the saddle’, so to speak, until his death at the age of 91 in 1890, leaving a legacy from 50 years of adventurers that hardly anyone could possible equal. In his will he left the French Academy of Sciences 100,000 Francs (then an enormous sum) to establish the Prix Tchihatcheff, a prestigious award that was given annually to one of the world’s great explorers.\" (Alexander Johnson, 2022) Bibliothèque nationale de France, département Cartes et plans, GE C-10625; British Library: Cartographic Items 1259.c.; Harvard University: MAP-LC G7430 1853; OCLC: 843954561, 872118497 556426281, 494447389, 1040521264, 9087235125; The Journal of the Royal Geographic Society of London, Volume 23 (1853), p. xlvi; Heinrich KIEPERT, Memoir über die Construktion der Karte von Kleinasien und Türkisch Armenien (Berlin, 1854), pp. 175-8; Mittheilungen aus Justus Perthes' Geographischer Anstalt, Band 6 (Gotha), p. 314. Subjects:",
+          "bredd": 6504,
+          "hojd": 9072,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/%28Covers_to%29_Carte_g%C3%A9ographique_de_l%27Asie_Mineure_r%C3%A9dig%C3%A9e_%C3%A0_l%27%C3%A9chelle_de_1-_1_000_000%2C_par_A._de_Bolotoff_%28IA_dr_covers-to-carte-gographique-de-lasie-mineure-rdige-lchelle-de-1-15009001%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "David Rumsey Historical Map Collection"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "datum-osakert",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-old-100-expired"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "barock"
+    },
+    {
+      "id": "observatoriet-i-dusky-sound-1773",
+      "titel": "William Wales observatorium i Dusky Sound",
+      "start": 1773,
+      "plats": "Tamatea/Dusky Sound i Fiordland på Nya Zeelands Sydö; observatoriet låg på Astronomer's Point i Pickersgill Harbour",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:'View in Pickersgill Harbour, Dusky Bay, New Zealand' RMG L8610.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:%27View_in_Pickersgill_Harbour,_Dusky_Bay,_New_Zealand%27_RMG_L8610.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "William Hodges",
+          "datum": "between 1773 and 1776 date QS:P571,+1773-00-00T00:00:00Z/8,P1319,+1773-00-00T00:00:00Z/9,P1326,+1776-00-00T00:00:00Z/9",
+          "datum_original": "between 1773 and 1776 date QS:P571,+1773-00-00T00:00:00Z/8,P1319,+1773-00-00T00:00:00Z/9,P1326,+1776-00-00T00:00:00Z/9",
+          "datum_fil": "2017-09-22 09:04:15",
+          "kredit": "http://collections.rmg.co.uk/collections/objects/13846",
+          "beskrivning": "'View in Pickersgill Harbour, Dusky Bay, New Zealand' Hodges' paintings of the Pacific are vivid records of British exploration. He was appointed by the Admiralty to record the places discovered on Cook's second voyage, undertaken in the 'Resolution' and 'Adventure', 1772-75. This was primarily in the form of drawings, with some oil sketches, many later converted to engravings in the official voyage account. He also completed large oil paintings for exhibition in London on his return, which exercised lasting influence on European ideas of the Pacific. The National Maritime Museum holds 26 oils relating to the voyage of which 24 were either painted for or acquired by the Admiralty. Cook's main purpose on this expedition was to locate, if possible, the much talked-of but unknown Southern Continent and further expand knowledge of the central Pacific islands, in which Hodges' records of coastal profiles were in part important for navigational reasons. This painting depicts the 'Resolution' moored alongside the shore in Pickersgill Harbour, Dusky Bay, New Zealand, where Cook’s two ships arrived on 11 April 1773. The harbour was named after Richard Pickersgill, the 'Resolution's' third lieutenant, who observed its safety and convenience as an anchorage, made possible through the deep water close in to the shore. The area is shown thickly wooded with dense, cool temperate rain forest and Hodges has carefully delineated the botanical features of the exotic vegetation, ferns, creepers and giant forest trees. As Cook noted in his account, nature conveniently provided a large tree growing horizontally over the water that was transformed into a gangplank. Hodges has chosen this natural gangway as the subject of his painting as seen from the ship, as it reached the ship's gunwale. A heavy tackle from one of 'Resolution's' yardarms is shown both securing the ship to the tree and perhaps also supporting the flimsy bridge. Hodges has also created an unusual compositional device, using a section of the ship's hull in silhouette. This implies his vantage point as being either from the port quarter-gallery window of the cabin, looking forward, or given the low angle even from a boat under the stern. The sunlight shining through the trees highlights the clearing that the 'Resolution's' astronomer, William Wales, and his assistants created in the forest to pitch their special observatory tent and provide a clear sky view for astronomical observation. The tent can be glimpsed in the clearing with some clothes hanging out to dry, taking advantage of the good weather. One of the sailors is depicted as he returns aboard from a smoking fire in the background on the left. He has possibly used the fire to cook a large blue fish, which he is holding his hand as he crosses the gangway. The image concentrates on the profound beauty of Dusky Bay, where Hodges spent a considerable amount of time painting and drawing. He has observed the sense of loneliness, mystery and grandeur that pervaded the place, in this romantic evocation of an aesthetic response to nature. Dusky Bay proved a recurrent subject for Hodges, featuring also in BHC2371, BHC1907 and BHC1908. This was probably due to the sense of paradise that it evoked, as the first landfall made by Cook’s ships in New Zealand after an arduous sweep of the Antarctic Ice. X-rays of this painting made in 2004 revealed that Hodges had attempted to capture the extreme Antarctic scenery, with two icebergs clearly visible in a previous composition beneath ‘Pickersgill Harbour’. The unusually shaped iceberg to the left matches a drawing by voyage naturalist George Forster, and description by voyage Astronomer William Wales as like ‘an old square castle, one end of which had fallen into Ruins, and it had a Hole quite through it whose roof so exactly resembled the Gothic arch of an old Postern Gateway that I believe it would have puzzled an Architect to have built it truer’. Icebergs', painted reconstruction from x-ray of BHC2370 by Pieter van der Merwe. BHC2370",
+          "bredd": 1280,
+          "hojd": 1069,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/%27View_in_Pickersgill_Harbour%2C_Dusky_Bay%2C_New_Zealand%27_RMG_L8610.jpg/960px-%27View_in_Pickersgill_Harbour%2C_Dusky_Bay%2C_New_Zealand%27_RMG_L8610.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "HMS Adventure (ship, 1771)",
+            "HMS Resolution (ship, 1770, Whitby)",
+            "Oil paintings in the Royal Museums Greenwich",
+            "Paintings by William Hodges",
+            "Tamatea / Dusky Sound"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-art-old-100-expired"
+            ]
+          }
+        },
+        {
+          "fil": "File:'View in Pickersgill Harbour, Dusky Bay, New Zealand' RMG F3422.tiff",
+          "filsida": "https://commons.wikimedia.org/wiki/File:%27View_in_Pickersgill_Harbour,_Dusky_Bay,_New_Zealand%27_RMG_F3422.tiff",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "William Hodges",
+          "datum": "between 1773 and 1776 date QS:P571,+1773-00-00T00:00:00Z/8,P1319,+1773-00-00T00:00:00Z/9,P1326,+1776-00-00T00:00:00Z/9",
+          "datum_original": "between 1773 and 1776 date QS:P571,+1773-00-00T00:00:00Z/8,P1319,+1773-00-00T00:00:00Z/9,P1326,+1776-00-00T00:00:00Z/9",
+          "datum_fil": "2017-09-22 09:15:21",
+          "kredit": "http://collections.rmg.co.uk/collections/objects/13846",
+          "beskrivning": "'View in Pickersgill Harbour, Dusky Bay, New Zealand' Hodges' paintings of the Pacific are vivid records of British exploration. He was appointed by the Admiralty to record the places discovered on Cook's second voyage, undertaken in the 'Resolution' and 'Adventure', 1772-75. This was primarily in the form of drawings, with some oil sketches, many later converted to engravings in the official voyage account. He also completed large oil paintings for exhibition in London on his return, which exercised lasting influence on European ideas of the Pacific. The National Maritime Museum holds 26 oils relating to the voyage of which 24 were either painted for or acquired by the Admiralty. Cook's main purpose on this expedition was to locate, if possible, the much talked-of but unknown Southern Continent and further expand knowledge of the central Pacific islands, in which Hodges' records of coastal profiles were in part important for navigational reasons. This painting depicts the 'Resolution' moored alongside the shore in Pickersgill Harbour, Dusky Bay, New Zealand, where Cook’s two ships arrived on 11 April 1773. The harbour was named after Richard Pickersgill, the 'Resolution's' third lieutenant, who observed its safety and convenience as an anchorage, made possible through the deep water close in to the shore. The area is shown thickly wooded with dense, cool temperate rain forest and Hodges has carefully delineated the botanical features of the exotic vegetation, ferns, creepers and giant forest trees. As Cook noted in his account, nature conveniently provided a large tree growing horizontally over the water that was transformed into a gangplank. Hodges has chosen this natural gangway as the subject of his painting as seen from the ship, as it reached the ship's gunwale. A heavy tackle from one of 'Resolution's' yardarms is shown both securing the ship to the tree and perhaps also supporting the flimsy bridge. Hodges has also created an unusual compositional device, using a section of the ship's hull in silhouette. This implies his vantage point as being either from the port quarter-gallery window of the cabin, looking forward, or given the low angle even from a boat under the stern. The sunlight shining through the trees highlights the clearing that the 'Resolution's' astronomer, William Wales, and his assistants created in the forest to pitch their special observatory tent and provide a clear sky view for astronomical observation. The tent can be glimpsed in the clearing with some clothes hanging out to dry, taking advantage of the good weather. One of the sailors is depicted as he returns aboard from a smoking fire in the background on the left. He has possibly used the fire to cook a large blue fish, which he is holding his hand as he crosses the gangway. The image concentrates on the profound beauty of Dusky Bay, where Hodges spent a considerable amount of time painting and drawing. He has observed the sense of loneliness, mystery and grandeur that pervaded the place, in this romantic evocation of an aesthetic response to nature. Dusky Bay proved a recurrent subject for Hodges, featuring also in BHC2371, BHC1907 and BHC1908. This was probably due to the sense of paradise that it evoked, as the first landfall made by Cook’s ships in New Zealand after an arduous sweep of the Antarctic Ice. X-rays of this painting made in 2004 revealed that Hodges had attempted to capture the extreme Antarctic scenery, with two icebergs clearly visible in a previous composition beneath ‘Pickersgill Harbour’. The unusually shaped iceberg to the left matches a drawing by voyage naturalist George Forster, and description by voyage Astronomer William Wales as like ‘an old square castle, one end of which had fallen into Ruins, and it had a Hole quite through it whose roof so exactly resembled the Gothic arch of an old Postern Gateway that I believe it would have puzzled an Architect to have built it truer’. X-ray of BHC2370 showing icebergs painted on canvas prior to Hodge's painting \"Pickersgill Harbour\"",
+          "bredd": 3480,
+          "hojd": 3000,
+          "mime": "image/tiff",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/%27View_in_Pickersgill_Harbour%2C_Dusky_Bay%2C_New_Zealand%27_RMG_F3422.tiff/lossy-page1-960px-%27View_in_Pickersgill_Harbour%2C_Dusky_Bay%2C_New_Zealand%27_RMG_F3422.tiff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "HMS Adventure (ship, 1771)",
+            "HMS Resolution (ship, 1770, Whitby)",
+            "Oil paintings in the Royal Museums Greenwich",
+            "Paintings by William Hodges",
+            "Tamatea / Dusky Sound"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-art-old-100-expired"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "stilla-havet-gravyr"
+    },
+    {
+      "id": "nya-zeeland-egen-kronkoloni",
+      "titel": "Nya Zeeland blir egen kronkoloni",
+      "start": 1841,
+      "plats": "Nya Zeeland",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:New Zealand Becomes a Dominion (15149497056).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:New_Zealand_Becomes_a_Dominion_(15149497056).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "Archives New Zealand from New Zealand",
+          "datum": "2014-09-08 11:00",
+          "datum_original": "2014-09-08 11:00",
+          "datum_fil": "2016-09-08 21:24:31",
+          "kredit": "New Zealand Becomes a Dominion",
+          "beskrivning": "On 26 September 1907 the colony of New Zealand ceased to exist. New Zealand became a dominion within the British Empire. The change was the idea of Prime Minister Sir Joseph Ward. He felt that New Zealand “had well outgrown the ‘colonial stage’, and was as much entitled to a separate designation as the Commonwealth of Australia or the Dominion of Canada”. Ward also had regional imperial ambitions. He hoped the term ‘dominion’ would remind the world that New Zealand was not part of Australia. It would dignify New Zealand, a country he thought was ‘the natural centre for the government of the South Pacific'. However, the shift from colony to dominion was a change of name only. It had no practical effect. New Zealand was no more and no less independent from Britain than it had been before. Dominion status was more about perceptions – and perceptions matter. Other parts of the Empire also became dominions at this time, for they wanted a distinct status that would not confuse them with lesser ‘colonies’. After New Zealand became a dominion the Government ran a competition in 1908 to select a design for a Coat of Arms for the \"Dominion of New Zealand\". Two prizes were offered with £20 for the winner and £15 for the runner up. Entries were created by ordinary New Zealanders and the designs included everything from kiwi, sheep, cows, fern leaves, sheaves of wheat, moa and lions to stars, ships, British soldiers, Māori warriors, Union Jacks, Southern Crosses and crowns. As mentioned in Archives NZ’s 26 August 2014 flickr photo description, three designs from the competition were selected for final judgement in England, with the winner being James McDonald from the Department of Tourism and Health Resorts. The wining design, shown above, was “tidied up” with the Māori carvings at the bottom being replaced with ‘more conventional’ decoration, the Zealandia figure being made ‘more demure’ and the Māori figure ‘less challenging’. The royal warrant for New Zealand’s first coat of arms was issued on 26 August 1911. The lithograph of the final design can be viewed in Archives NZ’s Constitution Room. The competition entries form part of the ‘Constitutional Papers’ record group which is comprised of records relating to significant constitutional developments of New Zealand. See more of the designs listed on Archway: www.archway.archives.govt.nz/ViewEntity.do?code=8341 – click on the ‘records’ tab and view the 30/Coat of Arms Competition entries. Archives Reference: ACGO 8341 IA9/44/30 75 New Zealand Coat of Arms photostream photo www.flickr.com/photos/archivesnz/9595593076/in/photolist-... 'Dominion status', URL: www.nzhistory.net.nz/culture/dominion-day , (Ministry for Culture and Heritage), updated 5-Aug-2014",
+          "bredd": 3493,
+          "hojd": 1153,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/New_Zealand_Becomes_a_Dominion_%2815149497056%29.jpg/960px-New_Zealand_Becomes_a_Dominion_%2815149497056%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Dominion Day (New Zealand)",
+            "National coat of arms of New Zealand (1911-1956)"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-2.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "stilla-havet-gravyr"
+    },
+    {
+      "id": "sydneyobservatoriet-1858",
+      "titel": "Sydneyobservatoriet tas i bruk",
+      "start": 1858,
+      "plats": "Observatory Hill, Sydney, Australien",
+      "wikidata": "Q7660067",
+      "kandidater": [
+        {
+          "fil": "File:SydneyObservatory1 gobeirne.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:SydneyObservatory1_gobeirne.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY 2.5",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.5",
+          "upphovsperson": "Photograph by Greg O'Beirne",
+          "datum": "2006-01-29 11:47",
+          "datum_original": "2006-01-29 11:47",
+          "datum_fil": "2006-02-02 22:41:03",
+          "kredit": "Own work",
+          "beskrivning": "Sydney Observatory, Sydney, Australia.",
+          "bredd": 3072,
+          "hojd": 2304,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/SydneyObservatory1_gobeirne.jpg/960px-SydneyObservatory1_gobeirne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "January 2006 in Sydney",
+            "Sydney Observatory"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY 2.5",
+            "skal": [
+              "flera licenser: CC BY-SA 3.0, CC BY 2.5",
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-10): {{Self|GFDL}}, {{Self|Cc-by-sa-3.0-migrated}}, {{Self|Cc-by-2.5}}. Commons API (LicenseShortName): \"CC BY 2.5\". Flera licenser anges (CC BY-SA 3.0 och CC BY 2.5); bilden används under CC BY 2.5. Kontrollera vilken licens som gäller vilken del (verk respektive foto). Filen är också licensierad under GFDL; bilden används under CC BY 2.5.",
+            "risker": [],
+            "mallar": [
+              "Self|GFDL",
+              "Self|Cc-by-sa-3.0-migrated",
+              "Self|Cc-by-2.5"
+            ]
+          }
+        },
+        {
+          "fil": "File:Sydney Observatory at night.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sydney_Observatory_at_night.JPG",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Hohohob",
+          "datum": "2008-01-16",
+          "datum_original": "2008-01-16",
+          "datum_fil": "2008-01-20 06:34:32",
+          "kredit": "Own work",
+          "beskrivning": "Sydney Observatory at Night.",
+          "bredd": 2816,
+          "hojd": 2112,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Sydney_Observatory_at_night.JPG/960px-Sydney_Observatory_at_night.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Sydney Observatory"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 4.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-10): {{self|GFDL}}, {{self|cc-by-sa-all}}. Commons API (LicenseShortName): \"CC BY-SA 4.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 4.0.",
+            "risker": [],
+            "mallar": [
+              "self|GFDL",
+              "self|cc-by-sa-all"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "tebbutts-komet-1861",
+      "titel": "John Tebbutt upptäcker den stora kometen 1861",
+      "start": 1861,
+      "plats": "Windsor, New South Wales, Australien",
+      "wikidata": "Q1022589",
+      "kandidater": [
+        {
+          "fil": "File:Great Comet 1861 (128495343).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Great_Comet_1861_(128495343).jpg",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Edmund Weiss",
+          "datum": "1888",
+          "datum_original": "1888",
+          "datum_fil": "2026-07-19 21:40:03",
+          "kredit": "National Library of Poland",
+          "beskrivning": "Great Comet of 1861, also known as C/1861 J1 or comet Tebbutt; drawing by E. Weiss",
+          "bredd": 2807,
+          "hojd": 1937,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Great_Comet_1861_%28128495343%29.jpg/960px-Great_Comet_1861_%28128495343%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Bilder-Atlas der Sternenwelt. Eine Astronomie für jedermann (1888)",
+            "Comets in art",
+            "Edmund Weiss",
+            "Great Comet of 1861"
+          ],
+          "smal": false,
+          "flaggor": [],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-old-auto-expired"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "leprakolonin-pa-molokai-1866",
+      "titel": "Leprakolonin på Molokai",
+      "start": 1866,
+      "plats": "Kalawao, Molokai, Hawaii",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Starr-141025-2553-aerial view-Kalaupapa Peninsula with Kalawao-north coast-Molokai (24880252769).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Starr-141025-2553-aerial_view-Kalaupapa_Peninsula_with_Kalawao-north_coast-Molokai_(24880252769).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 3.0 us",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+          "upphovsperson": "Forest and Kim Starr",
+          "datum": "2014-10-25 15:38",
+          "datum_original": "2014-10-25 15:38",
+          "datum_fil": "2018-08-24 00:59:26",
+          "kredit": "starr-141025-2553-Casuarina_equisetifolia-aerial_view_Kalaupapar-North_Coast-Molokai",
+          "beskrivning": "Aerial view of Kalaupapa Peninsula (foreground right) with Kalawao (near center of image) at north coast, Molokai, Hawaii. October 25, 2014 #141025-2553 Image Use Policy",
+          "bredd": 4608,
+          "hojd": 3456,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Starr-141025-2553-aerial_view-Kalaupapa_Peninsula_with_Kalawao-north_coast-Molokai_%2824880252769%29.jpg/960px-Starr-141025-2553-aerial_view-Kalaupapa_Peninsula_with_Kalawao-north_coast-Molokai_%2824880252769%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Aerial photographs of Molokaʻi",
+            "Coasts of Molokaʻi",
+            "Kalaupapa Leprosy Settlement and National Historical Park",
+            "Kalawao, Hawaii"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 3.0 US",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-3.0-us"
+            ]
+          }
+        },
+        {
+          "fil": "File:Sea cliffs on the Kalawao side of the peninsula.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sea_cliffs_on_the_Kalawao_side_of_the_peninsula.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Kcurrytampa",
+          "datum": "Taken on 24 August 2023",
+          "datum_original": "Taken on 24 August 2023",
+          "datum_fil": "2023-10-12 00:09:57",
+          "kredit": "Own work",
+          "beskrivning": "Sea cliffs on the Kalawao side of the peninsula. This photograph was taken looking east. Okala islet is on the left. The rest of Molokai, known as \"topside\" to those in Kalaupapa, lies above the cliffs to the right.",
+          "bredd": 2936,
+          "hojd": 1427,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Sea_cliffs_on_the_Kalawao_side_of_the_peninsula.jpg/960px-Sea_cliffs_on_the_Kalawao_side_of_the_peninsula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "August 2023 in Hawaii",
+            "Coasts of Molokaʻi",
+            "Kalaupapa Leprosy Settlement and National Historical Park",
+            "Okala (islet)",
+            "Sea cliffs of Molokaʻi"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "stilla-havet-gravyr"
+    },
+    {
+      "id": "aboriginskt-cricketlag-i-england-1868",
+      "titel": "Ett aboriginskt cricketlag på turné i England",
+      "start": 1868,
+      "plats": "Lake Wallace vid Edenhope, Victoria, Australien, där laget tränade (turnén gick i England)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Australian Aboriginal cricket team in England 1868.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Australian_Aboriginal_cricket_team_in_England_1868.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "1868",
+          "datum_original": "1868",
+          "datum_fil": "2019-08-28 03:50:53",
+          "kredit": "My Great Grandfather's photo as he is in the photo Charles Lawrence",
+          "beskrivning": "1868 First Australian X1 cricket team touring England",
+          "bredd": 1753,
+          "hojd": 1240,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Australian_Aboriginal_cricket_team_in_England_1868.jpg/960px-Australian_Aboriginal_cricket_team_in_England_1868.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1868 in cricket",
+            "Aboriginal Australian cricket team",
+            "Cricketers from Australia",
+            "Johnny Mullagh",
+            "Johnny Mullagh Interpretive Centre"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-UK-unknown"
+            ]
+          }
+        },
+        {
+          "fil": "File:Aboriginal cricket team at MCG in 1867.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Aboriginal_cricket_team_at_MCG_in_1867.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "1866",
+          "datum_original": "1866",
+          "datum_fil": "2022-01-16 01:52:46",
+          "kredit": "State Library of New South Wales, MPG/113",
+          "beskrivning": "Aboriginal cricketers alongside the Melbourne Cricket Ground Pavilion. This team played the \"Boxing Day match\" between the Melbourne Cricket Club at the MCG. Fltr (standing): King Cole, Tarpot, Tom Wills, Johnny Mullagh, Dick-a-Dick; (seated): Jellico, Peter, Red Cap, Harry Rose, Bullocky, Cuzens. Some of these players were members of the squad which toured England in 1868, December 1866-67, unknown, from vintage albumen print, State Library of New South Wales, MPG/113",
+          "bredd": 2445,
+          "hojd": 2000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Aboriginal_cricket_team_at_MCG_in_1867.jpg/960px-Aboriginal_cricket_team_at_MCG_in_1867.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1866 in cricket",
+            "Aboriginal Australian cricket team",
+            "Aboriginal Australian individuals",
+            "Cricket matches at the Melbourne Cricket Ground",
+            "Dick-a-Dick",
+            "Tom Wills"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Australia"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "hawaiis-annektering-1898",
+      "titel": "USA annekterar Hawaii",
+      "start": 1898,
+      "plats": "Honolulu, Hawaii, USA",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Cafeteria, President William McKinley High School, King Street, Ala Moana, Honolulu, HI - 52264463525.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Cafeteria,_President_William_McKinley_High_School,_King_Street,_Ala_Moana,_Honolulu,_HI_-_52264463525.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "w_lemay",
+          "datum": "2022-05-07 16:53:08",
+          "datum_original": "2022-05-07 16:53:08",
+          "datum_fil": "2023-03-07 03:18:00",
+          "kredit": "https://www.flickr.com/photos/59081381@N03/52264463525/",
+          "beskrivning": "Built in 1924-1928 in the Spanish Colonial Revival style, the original section of this complex of buildings housing President William McKinley High School was designed by Louis E. Davis of the firm Davis and Fishbourne, and houses the oldest public high school in Hawaii, established in 1865 as the Fort Street English Day School, later moving to the former palace of Princess Ruth Keelikolani in 1869, and being renamed Honolulu High School in 1895, before moving to the building later known as the Linekona School in 1907 and being renamed after President William McKinley. After outgrowing the old Linekona School building, the High School was moved to a larger site, where the present complex of buildings opened in 1924. In 1928, the final portion of the original complex was completed, the Marion McCarrell Scott Auditorium and Administration Building, completing the original five buildings of the main quadrangle, all designed by Louis E. Davis, and including a Home Economics Building, Arts Building, Commercial Building, and Beckwith Hall. The school at the time also included recreational facilities, including several sports fields and a swimming pool, which was partially excavated by students attending the school at the time. The original sections of the school feature stucco-clad walls, red tile hipped and gabled roofs, decorative terra cotta trim, arched and rectangular multi-lite casement windows with transoms, decorative exposed rafter ends, breezeways between buildings with arches, corinthian columns and pilasters, arched entranceways trimmed with terra cotta, and freestanding terra cotta corinthian columns supporting owl statues flanking the side entrances to the buildings that face King Street. The Auditorium building features an octagonal multi-tier cupola with decorative arched vents, arched corbeling just below the roofline, a lanai at the front entrance with three arches and two columns clad in terra cotta, extensive terra cotta trim, decorative arched trim panels with multi-colored terra cotta trim pieces at the gable ends on the front and rear of the ends of the wings flanking the front entrance, and large windows in groups of three on the rear wing that houses the auditorium. In front of the Auditorium is a statue of former US President William McKinley, whom has been the namesake of the school since 1907, but has recently become increasingly scrutinized and controversial due to increased awareness of the actions of the McKinley Administration that ignored the petition of Queen Liliuokalani and annexed the islands as a territory of the United States after 5 years of interim government following the 1893 coup by white American businessmen that seized control of the national government of Hawaii, violating the sovereignty of the Kingdom of Hawaii. The statue may soon be removed from the campus, as an effort is underway by community activists to remove McKinley’s name and statue from the school, though this has yet to be taken up by local authorities. The campus was expanded in 1939 with the addition of the Art Deco-style Senior Core Building, designed by Vladimir Ossipoff, and financed with assistance from the New Deal-era Works Progress Administration (WPA). The building features stucco cladding, a hipped red tile roof, decorative exposed rafter ends, steel pivot and single-hung windows, open-air lanais on the exterior faces of the building oriented to the south and east, decorative terra cotta geometric screens with decorative terra cotta panels below, decorative cast stone friezes over the entrances to the building featuring motifs from traditional Hawaiian lore designed by Margarite Blasingame, balconies at the western ends of the building’s two classroom wings, exterior staircases, and terra cotta spandrel panels with terra cotta decorative elements depicting various fruits that can be grown in Hawaii. The school was listed on the National Register of Historic Places in 1980. The campus was expanded in the mid-20th Century with the addition of classroom buildings, a vocational building, cafeteria, and gymnasium, all built in the Modern style, with the cafeteria being especially notable for its folded cross-gable roof and large curtain walls on the exterior, the Multi-Purpose Classroom Building G for its butterfly roof, and the two-story Classroom Building F for its angled slender concrete columns at the exterior lanais, angled metal railings, and “floating” exterior concrete staircase. The 1920s buildings on the campus were rehabilitated by the State of Hawaii under the direction of architect Leon Noe, with the rehabilitation of the Marion McCarrell Scott Auditorium being completed in 1998, and being carried out under the direction of Peter Hsi. In 2019, the Senior Core Building, built in 1939, was rehabilitated under the direction of MASON Architects, Inc. in two phases to allow classes to continue uninterrupted in the building during work, which saw the building’s original windows restored, the exterior terra cotta and trim repaired, and landscaping rehabilitated. The project won an award from the Historic Hawaii Foundation. Today, McKinley High School continues to provide high-quality education to the students of Honolulu, housed on a beautiful campus of historic buildings arranged around a beautiful landscaped quadrangle off King Street near the heart of Honolulu.",
+          "bredd": 3868,
+          "hojd": 2901,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Cafeteria%2C_President_William_McKinley_High_School%2C_King_Street%2C_Ala_Moana%2C_Honolulu%2C_HI_-_52264463525.jpg/960px-Cafeteria%2C_President_William_McKinley_High_School%2C_King_Street%2C_Ala_Moana%2C_Honolulu%2C_HI_-_52264463525.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "President William McKinley High School"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-2.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:An act to provide a Government for the territory of Hawaii (27543871774).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:An_act_to_provide_a_Government_for_the_territory_of_Hawaii_(27543871774).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "Archives New Zealand from New Zealand",
+          "datum": "2016-07-07 16:38",
+          "datum_original": "2016-07-07 16:38",
+          "datum_fil": "2016-09-08 20:33:44",
+          "kredit": "An act to provide a Government for the territory of Hawaii",
+          "beskrivning": "On the 7th of July 1898 the United States Congress approved the “Joint Resolution to provide for annexing the Hawaiian Islands to the United States”. The Joint Resolution formally passed on 12 July, and Hawaii officially annexed by the United States of America. Although a large portion of the native population opposed the move Hawaii was appropriated into the United States, eventually becoming its 50th State. The image above is from a copy of the document, “An Act To provide a government for the Territory of Hawaii”. It outlines terms of citizenship and government for Hawaii, designating Honolulu as its capital. The Act was received by Government House on 22 August 1900 from the Secretary of State, London. From: Secretary of State, London Date: 27 June 1900 Subject: Forwarding copy of United States Act entitled \"An act to provide a Government for the territory of Hawaii (R24861485) Archives reference: ACGO 8333 IA1 Box 803 / [35] 1900/2745 www.archway.archives.govt.nz/ViewFullItem.do?code=24861485 Caption information from The U.S. National Archives: www.archives.gov/education/lessons/hawaii-petition/ For further enquiries please email Research.Archives@dia.govt.nz For updates on our On This Day series and news from Archives New Zealand, follow us on Twitter www.twitter.com/ArchivesNZ Material from Archives New Zealand",
+          "bredd": 1792,
+          "hojd": 2789,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/An_act_to_provide_a_Government_for_the_territory_of_Hawaii_%2827543871774%29.jpg/960px-An_act_to_provide_a_Government_for_the_territory_of_Hawaii_%2827543871774%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Applications (documents) of the United States"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-2.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "stilla-havet-gravyr"
+    },
+    {
+      "id": "bringing-them-home-1997",
+      "titel": "Rapporten Bringing Them Home läggs fram",
+      "start": 1997,
+      "plats": "Parlamentet i Canberra (rapport om hela Australien)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Skywriting of 'Sorry' above the Sydney Harbour Bridge.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Skywriting_of_%27Sorry%27_above_the_Sydney_Harbour_Bridge.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "butupa",
+          "datum": "2011-02-06",
+          "datum_original": "2011-02-06",
+          "datum_fil": "2021-10-12 05:43:28",
+          "kredit": "https://www.flickr.com/photos/25792994@N04/5424377128/",
+          "beskrivning": "www.sorrysong.com.au www.youtube.com/watch?v=xvRFvSt3JAA Sky writing on Survival / Australia Day , 26.1.2008 as we await the National Apology to the \"Stolen Generations\" of Aboriginal and Torres Strait Islander Peoples, presented by Australias Prime Minister on 13.2.2008. Photo by Michael Davies. NATIONAL SORRY DAY is on 26 May, the anniversary of the day that the \" Bringing Them Home Report \" was tabled in Federal Parliament in 1997. NATIONAL APOLOGY DAY is on 13 Feb, the anniversary of Kevin Rudd's speech and a unanimous vote for a motion of apology in the Federal Parliament in 2008. In the words of Brian Doyle- \" I can only bow and pray quietly against such unthinkable pain.....\"",
+          "bredd": 1024,
+          "hojd": 669,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Skywriting_of_%27Sorry%27_above_the_Sydney_Harbour_Bridge.jpg/960px-Skywriting_of_%27Sorry%27_above_the_Sydney_Harbour_Bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Apology signs",
+            "Sorry (text)",
+            "Sydney Harbour Bridge from the northeast",
+            "Sydney Opera House and Sydney Harbour Bridge",
+            "Sydney Opera House from the east"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:REPORT OF THE MINISTER OF EDUCATION, ONTARIO, 1909 (1910) (14750630576).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:REPORT_OF_THE_MINISTER_OF_EDUCATION,_ONTARIO,_1909_(1910)_(14750630576).jpg",
+          "kalla": "commons-sok",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Ontario. Dept. of Education; Ontario. Ministry of Education; ONTARIO. DEPT. OF PUBLIC INSTRUCTION",
+          "datum": "1910",
+          "datum_original": "1910",
+          "datum_fil": "2015-09-26 18:43:26",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14750630576/ Source book page: https://archive.org/stream/reportofminister1909onta/reportofminister1909onta#page/n181/mode/1up",
+          "beskrivning": "Identifier : reportofminister1909onta ( find matches ) Title : REPORT OF THE MINISTER OF EDUCATION, ONTARIO, 1909 Year : 1910 ( 1910s ) Authors : Ontario. Dept. of Education Ontario. Ministry of Education ONTARIO. DEPT. OF PUBLIC INSTRUCTION Subjects : Publisher : Contributing Library : Robarts - University of Toronto Digitizing Sponsor : University of Guelph, University of Windsor, York University and University of Toronto Libraries View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: It seemedto form a connecting link between home and school. I found the girls neat andclean and always anxious to do things right, though in the cases of the totallyblind ones much watchful care had to be given; however, when they could workunaided, it afforded them the greatest pleasure to find they were becoming useful.We had theory once a week, Avhen general talks on cooking were given, and recipeswere written down for future use. In the practical work the pupils were given achance to perform the different household duties in the kitchen, and they managedto keep it in good order all the time, while they learned the correct methodof cooking many substantial and nutritious dishes, suitable for each meal in aday. We had soups, fish, meats, puddings, cakes, cookies, scalloped dishes, omelets,poached eggs on toast, croquettes, biscuits, cocoa and several other dishes: and whenthe food was ready, the class usually set the table properly, sometimes invited one 14G THE REPORT OF THE Xo. 16 Text Appearing After Image: cqd a c3 -2 13 1909 DEPARTMENT OF EDUCATION. 147 guest (a school friend) and had a social period, eating the result of their efforts.This part of the programme afforded an opportunity for a general talk on how toserve things, and to learn what knives, forks, etc., should be used with the differenteatables. Though the work in this department was quite satisfactory, I feel thatmuch more could still be learned by our girls in the way of household duties bygiving them certain tasks daily in the school. This of course would require thesupervision of an officer, but the effect would be to make the pupils more indus-trious and better women. I always have some pupils in my Domestic Scienceclass who are old enough to be expected to know how to perform at least thesimplest household tasks, but who are absolutely ignorant along that line. To mymind, there is no excuse for a parent bringing up a child that way, even thoughthe child is blind. Such neglect, even though intended as an excess of kind Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2832,
+          "hojd": 1794,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/REPORT_OF_THE_MINISTER_OF_EDUCATION%2C_ONTARIO%2C_1909_%281910%29_%2814750630576%29.jpg/960px-REPORT_OF_THE_MINISTER_OF_EDUCATION%2C_ONTARIO%2C_1909_%281910%29_%2814750630576%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Report of the Minister of Education, Province of Ontario, for the year 1909 (1910)"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions",
+          "flaggor": [
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": null,
+            "skal": [
+              "licensen kunde inte avgöras (inga igenkända licensmallar; API: \"No restrictions\")"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "varldsungdomsdagen-i-sydney-2008",
+      "titel": "Världsungdomsdagen i Sydney",
+      "start": 2008,
+      "plats": "Randwicks galoppbana, Sydney, Australien",
+      "wikidata": "Q509650",
+      "kandidater": [
+        {
+          "fil": "File:WYD-2008.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:WYD-2008.JPG",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Socrates2008",
+          "datum": "2008-07-17",
+          "datum_original": "2008-07-17",
+          "datum_fil": "2008-07-17 08:35:18",
+          "kredit": "Own work",
+          "beskrivning": "World Youth Day Celebration at Barangaroo, Sydney, Australia",
+          "bredd": 3008,
+          "hojd": 2000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/WYD-2008.JPG/960px-WYD-2008.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "July 2008 in Barangaroo, New South Wales",
+            "World Youth Day 2008"
+          ],
+          "smal": false,
+          "flaggor": [],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "rymdalder"
+    },
+    {
+      "id": "bramble-cay-melomys-dor-ut-2016",
+      "titel": "Gnagaren Bramble Cay melomys har dött ut",
+      "start": 2016,
+      "plats": "Bramble Cay, Torressundet, Queensland, Australien",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Locked out - Extinction Declaration left behind barred doors - Commonwealth offices in Melbourne - IMG 4448 (47441043301).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Locked_out_-_Extinction_Declaration_left_behind_barred_doors_-_Commonwealth_offices_in_Melbourne_-_IMG_4448_(47441043301).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "Takver from Australia",
+          "datum": "2019-03-22 13:43",
+          "datum_original": "2019-03-22 13:43",
+          "datum_fil": "2019-04-16 07:54:49",
+          "kredit": "Locked out - Extinction Declaration left behind barred doors - Commonwealth offices in Melbourne - IMG_4448",
+          "beskrivning": "March 22, 2019 was Extinction Rebellion Declaration Day in Melbourne with people gathering in Treasury Gardens before marching on the Victorian State Government offices, then the Commonwealth Government offices in Treasury Place. We had the solemnity of the Climate Guardian angels to amplify our message that we are in a climate crisis needing climate emergency action. Declaration: OUR DEMANDS WE CALL ON THE AUSTRALIAN GOVERNMENT TO DECLARE A CLIMATE EMERGENCY AND INITIATE A TRANSITION TO ZERO EMISSIONS AND BEYOND AT A SCALE AND SPEED NEVER BEFORE SEEN IN PEACETIME § We demand that the Australian government and the media tell the truth about the climate emergency and honestly inform the public that we are facing a threat to human civilisation that imperils the life of most people on Earth. Our leaders have promoted the falsehood that climate change is not a serious or imminent threat to our survival. We are in a climate emergency and the population deserves to be informed. ¬¬¬¬¬¬ § The earth is already too hot. It is reckless beyond imagining to continue making our planet hotter. We demand that all levels of government work to rapidly reduce greenhouse gases to zero by 2025. We must also commence the massive task of removing excess greenhouse gases already in the atmosphere until we restore a safe climate. Urgent action is not only required but achievable. We must move to an emergency footing to address this threat to our survival. § Our democracy has been corrupted by vested interests and our political representatives have failed to protect us. We demand that the emergency transition be directed by a Citizens’ Assembly as we move towards a democracy fit for purpose. We need a national Citizens’ Assembly to initiate, direct and oversee the implementation of those solutions that governments are clearly unwilling or unable to achieve without such assistance. We hold the following to be true: This is our darkest hour. Humanity finds itself in a crisis unprecedented in its history. Unless this crisis is immediately addressed, it will result in the destruction of all that we love and hold dear: this land, its peoples, its ecosystems, and the very future of the human race. The science is clear: we are in the sixth mass extinction event and we will face catastrophe if we do not act now. Biodiversity is being annihilated around the world. Our seas are poisoned, acidic and rising. Flooding and desertification will render vast tracts of land uninhabitable and lead to mass migration. The insect population of the planet is plummeting, threatening the very basis of our global ecosystem. The breakdown of our climate has begun. There will be more bushfires, unpredictable and destructive storms, increasing drought, and famine as food supplies and fresh water become scarce and unreliable. But this is not just a matter of adjusting to new difficulties. We are fast approaching the point of no return. Unless we act now everything around us will begin to die with terrifying swiftness and our species too may perish. Already millions of lives have been lost. Soon it will be billions if we do not act. Across Australia we are already seeing the onset of disaster. This summer we have been ravaged by fire and flood, our arable land killed by drought, and our rivers choked by rotting fish as we continue to mismanage our ecosystems. In an age where we are losing species to extinction at a rate far greater than normal, we have had our first mammalian extinction directly due to the climate emergency. The Bramble Cay Melomys has been sent to extinction by the unnatural flooding of its island home in northern Queensland. Our culture of endless expansion and consumption killed this little life, but it is not too late to save ourselves. The ecological crises destroying this land of ours can no longer be ignored or denied by anyone who claims to have reason, conscience, or morality. In accordance with these values, with truth and with the weight of scientific evidence, we declare it is our duty to act on behalf of the security and well-being of our children, our communities, and the existence of life on earth. Australia’s economy is founded upon the values of industrialisation and commercialisation of the natural world. It has dispossessed and impoverished the Indigenous people of this land and tragically degraded country that was cared for over tens of thousands of years. No longer will this nation be one of destruction and genocide. We need to hear the ancient wisdom of the world’s indigenous people, and treat our home with deep love and respect. The land is our mother. We cannot live without her and all the other species with which we share her. We, in alignment with our consciences and our reasoning, declare ourselves in rebellion against our government and those corporations that threaten our future until such time as our demands are met. Some of our political representatives openly deny that we are in a climate emergency. Many advocate change that is too gradual, ineffective or insufficient to the global crisis we are facing. We believe this is done in order to protect the profits of their political donors. But we are not content to die because our leaders lack the wisdom and courage to do what needs to be done to ensure a safe climate future. The wilful complicity displayed by our government has shattered meaningful democracy and cast aside the common interest in favour of short-term gain and private profits. Like a termite colony undermining the structure of a house, consumer capitalism and the politicians it has bought will destroy the foundations of life on this planet. When politics has become corrupted by the powerful few it is our right as citizens to restore meaningful democracy. It is our right to protect the security of the land and its peoples where our governments have failed. It is our sacred duty as people who believe in life and love to rebel. As much as we are powered by a knowledge of the imminence of complete desolation, we are strengthened by hope and the knowledge of what is possible. In Tasmania, after Lake Pedder was lost, protestors left behind the idea of politely asking power to change its mind, and used direct action to save the Franklin River from being dammed. Thousands of people from all over the world joined the Franklin River Blockade, and thousands were arrested. Prisons overflowed, but the campaign ended with the river being saved. The hand of power was forced, and all because of the far greater power of the people deploying direct action. The same happened to the Terania forest in New South Wales in the 1970s. This will happen again in the Galilee Basin when the Adani mining licence is cancelled and all fossil fuel extraction is banned once and for all time. Do not think that we haven’t tried everything else possible. This is our last resort. We hereby declare the bonds of the social contract, which the government has rendered invalid by their complete failure to protect us, to be null and void. We call upon every principled and peaceful citizen to rise with us. To be freed from oppression by the powerful few we will cast aside social divisions based upon race, ethnicity, class, sexuality, religion, and gender, and come together and fight for our lives. We will not allow corporate profiteers to dictate government decisions that place us and future generations in deadly peril. This rebellion is for everyone, and it is international. We are a global movement. We stand with every other land rising with us, all over the world. Our near neighbours on Pacific Islands are already losing the land under their feet. We stand with and acknowledge the traditional owners of the land. Indigenous Australians have already faced the consequences of ecological and cultural destruction and the Traditional Owners’ objections to mining on their lands have been repeatedly ignored or overridden. We say no more. We say enough! We will no longer stand idly by and witness the destruction of our only home by the greedy few. We are many. We will act. We will rise. We demand justice. We will protect ourselves. We will prevail. With love and rage ExtinctionRebellion",
+          "bredd": 2304,
+          "hojd": 3456,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Locked_out_-_Extinction_Declaration_left_behind_barred_doors_-_Commonwealth_offices_in_Melbourne_-_IMG_4448_%2847441043301%29.jpg/960px-Locked_out_-_Extinction_Declaration_left_behind_barred_doors_-_Commonwealth_offices_in_Melbourne_-_IMG_4448_%2847441043301%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Extinction Rebellion in Melbourne, 22 March 2019"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-2.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-09",
+      "stil": "rymdalder"
+    }
+  ],
+  "utan_kandidat": []
+}

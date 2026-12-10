@@ -3,6 +3,21 @@
   "scope": "data/events.json events[].image; data/turer/*.json steps[].image",
   "images": [
     {
+      "eventId": "aboriginskt-cricketlag-i-england-1868",
+      "eventTitle": "Ett aboriginskt cricketlag på turné i England",
+      "file": "images/events/aboriginskt-cricketlag-i-england-1868.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-aboriginskt-cricketlag-i-england-1868",
+        "title": "Australian Aboriginal cricket team in England 1868 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Australian_Aboriginal_cricket_team_in_England_1868.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "adenakulturen",
       "eventTitle": "Adenakulturen bygger gravhögar",
       "file": "images/events/adenakulturen.webp",
@@ -309,6 +324,21 @@
         "url": "https://www.loc.gov/item/2018667050/",
         "license": "No known restrictions on publication",
         "checked": "2026-11-20"
+      }
+    },
+    {
+      "eventId": "anaweka-kanoten",
+      "eventTitle": "Havsgående kanot med östpolynesisk byggteknik i Aotearoa",
+      "file": "images/events/anaweka-kanoten.webp",
+      "kind": "historisk",
+      "credit": "Angulidayaaluta / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-anaweka-kanoten",
+        "title": "Anaweka waka 00 (cropped) – Angulidayaaluta (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Anaweka_waka_00_(cropped).jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -6105,6 +6135,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Apedemak_temple_in_Musawwarat_es-sufra_2018.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "leprakolonin-pa-molokai-1866",
+      "eventTitle": "Leprakolonin på Molokai",
+      "file": "images/events/leprakolonin-pa-molokai-1866.webp",
+      "kind": "historisk",
+      "credit": "Forest and Kim Starr / Wikimedia Commons",
+      "license": "CC BY 3.0 US",
+      "source": {
+        "id": "commons-bild-leprakolonin-pa-molokai-1866",
+        "title": "Starr-141025-2553-aerial view-Kalaupapa Peninsula with Kalawao-north coast-Molokai (24880252769) – Forest and Kim Starr (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Starr-141025-2553-aerial_view-Kalaupapa_Peninsula_with_Kalawao-north_coast-Molokai_(24880252769).jpg",
+        "license": "CC BY 3.0 US",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -12765,6 +12810,21 @@
       }
     },
     {
+      "eventId": "sydneyobservatoriet-1858",
+      "eventTitle": "Sydneyobservatoriet tas i bruk",
+      "file": "images/events/sydneyobservatoriet-1858.webp",
+      "kind": "historisk",
+      "credit": "Greg O'Beirne / Wikimedia Commons",
+      "license": "CC BY 2.5",
+      "source": {
+        "id": "commons-bild-sydneyobservatoriet-1858",
+        "title": "SydneyObservatory1 gobeirne – Photograph by Greg O'Beirne (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:SydneyObservatory1_gobeirne.jpg",
+        "license": "CC BY 2.5",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "sydneyoperan-invigs",
       "eventTitle": "Operahuset i Sydney invigs",
       "file": "images/events/sydneyoperan-invigs.webp",
@@ -13032,6 +13092,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Taung_-_MCN_4141.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "tebbutts-komet-1861",
+      "eventTitle": "John Tebbutt upptäcker den stora kometen 1861",
+      "file": "images/events/tebbutts-komet-1861.webp",
+      "kind": "historisk",
+      "credit": "Edmund Weiss / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-tebbutts-komet-1861",
+        "title": "Great Comet 1861 (128495343) – Edmund Weiss (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Great_Comet_1861_(128495343).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -13308,6 +13383,21 @@
       }
     },
     {
+      "eventId": "tiwioarna-bildas",
+      "eventTitle": "Tiwiöarna bildas",
+      "file": "images/events/tiwioarna-bildas.webp",
+      "kind": "historisk",
+      "credit": "NASA Earth Observatory (Joshua Stevens), Landsat-data från USGS / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-tiwioarna-bildas",
+        "title": "Folklore and Science Meet at Tiwi (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Folklore_and_Science_Meet_at_Tiwi.jpeg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "tjernobylkatastrofen",
       "eventTitle": "Tjernobylkatastrofen",
       "file": "images/events/tjernobylkatastrofen.webp",
@@ -13515,6 +13605,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:US_Navy_050102-N-9593M-040_A_village_near_the_coast_of_Sumatra_lays_in_ruin_after_the_Tsunami_that_struck_South_East_Asia.jpg",
         "license": "Public domain",
         "checked": "2026-11-05"
+      }
+    },
+    {
+      "eventId": "tuhuas-utbrott",
+      "eventTitle": "Utbrottet på Tūhua",
+      "file": "images/events/tuhuas-utbrott.webp",
+      "kind": "historisk",
+      "credit": "Peter Southwood / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-tuhuas-utbrott",
+        "title": "Shoreline at Crater Bay, Mayor Island PB154625 – Peter Southwood (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Shoreline_at_Crater_Bay,_Mayor_Island_PB154625.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-10"
       }
     },
     {
@@ -13809,6 +13914,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Korean_Armistice_Agreement_in_Chinese_(1953).jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "varldsungdomsdagen-i-sydney-2008",
+      "eventTitle": "Världsungdomsdagen i Sydney",
+      "file": "images/events/varldsungdomsdagen-i-sydney-2008.webp",
+      "kind": "historisk",
+      "credit": "Socrates2008 / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-varldsungdomsdagen-i-sydney-2008",
+        "title": "WYD-2008 – Socrates2008 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:WYD-2008.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-10"
       }
     },
     {
