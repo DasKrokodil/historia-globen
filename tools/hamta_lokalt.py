@@ -36,6 +36,18 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
                  (licens "trolig" före "flagga", aldrig "avvisad"). Begränsa med --region Afrika|Amerika|Asien|Europa|Oceanien och
                  --per-handelse N. Filer som redan hämtats till en annan mapp under inkommande/ hoppas över. Underlag för
                  agenten, som får se bilderna och bedöma licens och motiv; ingenting godkänns av nedladdningen
+  --lander kvar|alla|SE,NO
+                 källmaterialet för länderkorten i hela världen (#3205, beslut 2026-12-10): alla självständiga stater ur
+                 Wikidata. kvar tar de länder som saknas i data/platser.json, alla tar alla, eller ange ISO-koder. Hämtar
+                 Wikidata (huvudstäder med tid och koordinat, grundande, flaggor, vapen, regioner på första nivån), inledningen
+                 av landets och historikens artikel på engelska Wikipedia och högst två flaggor och två vapen från Commons.
+                 lander.json säger vilken fil som hör till vilket land. Gränserna tar tools/platser_gransar.py
+  --regioner     med --lander: även inledningen av artikeln för varje region på första nivån (delstat, provins, län)
+  --jordens-historia
+                 underlaget för version 8 (#3206): Paleobiology Database (CC0, licensen står i varje svar) med tidsskalan och,
+                 för dinosaurier, flygödlor, fisködlor, svanödlor, mosasaurier och trilobiter, alla fynd (nutida och forntida
+                 koordinater) och alla släkten. Dessutom Wikidata, Wikipedia och bilder för 19 händelser i jordens historia,
+                 som --teman. jordens-historia.json anger licensen och antalet poster per fil
 
 Vad som hämtas för en Commons-fil:
   standard       en bild i 960 px bredd (samma storlek som bildverktyget ber om, vanligen 100–300 kB); misslyckas den hämtas
@@ -50,6 +62,8 @@ Exempel (från projektets rot):
     python3 tools/hamta_lokalt.py --namn huvudstader-3 --huvudstader data/utkast/huvudstader/omgang-3.txt --push
     python3 tools/hamta_lokalt.py --namn huvudstader-kvar --huvudstader kvar --push
     python3 tools/hamta_lokalt.py --namn teman-1 --teman --push
+    python3 tools/hamta_lokalt.py --namn lander-1 --lander kvar --regioner --push
+    python3 tools/hamta_lokalt.py --namn jordens-historia-1 --jordens-historia --push
 
 Mappen blir inkommande/<namn>/ med filerna och index.json. Kör du samma kommando igen hoppar verktyget över det som redan
 är hämtat och fortsätter där det slutade (bra när Wikimedia säger åt oss att vänta). --push lägger mappen på en egen gren
@@ -582,6 +596,292 @@ def skriv_tema_manifest(mapp, teman, index=None, idag=None):
     (Path(mapp) / TEMA_MANIFEST).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
 
+# ---------------------------------------------------------------- länder och regioner (#3205)
+LANDER_LISTA = 'wikidata-lander-lista'
+LANDER_DETALJER = 'wikidata-lander'
+LANDER_REGIONER = 'wikidata-regioner'
+LANDER_MANIFEST = 'lander.json'
+LANDER_BIT = 40          # länder per detaljfråga
+REGION_BIT = 15          # länder per regionsfråga (ett land kan ha många regioner)
+LANDER_BILDER = 2        # högst så många flaggor och vapen var per land (gällande först)
+ALLA = 'alla'            # --lander alla: alla länder, även de som redan finns
+
+
+def befintliga_landnummer(rot=None):
+    """ISO 3166-1 numeriska koder (int) för länderna som redan finns i data/platser.json (boundary.ne)."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    platser = json.loads((rot / 'data' / 'platser.json').read_text(encoding='utf-8'))['places']
+    ut = set()
+    for p in platser:
+        ne = str((p.get('boundary') or {}).get('ne') or '')
+        if p.get('type') == 'country' and ne.isdigit():
+            ut.add(int(ne))
+    return ut
+
+
+def lander_lista_fraga():
+    """Alla självständiga stater (P31 Q3624078) som inte har upphört, med ISO-koder, artikel, historikartikel och namn."""
+    namn = ' '.join(f'OPTIONAL {{ ?q rdfs:label ?{l} FILTER(LANG(?{l}) = "{l}") }}' for l in SPRAK)
+    return ('SELECT ?q ?num ?iso ?artikel ?historia ' + ' '.join('?' + l for l in SPRAK) + ' WHERE { '
+            '?q wdt:P31 wd:Q3624078; wdt:P299 ?num. FILTER NOT EXISTS { ?q wdt:P576 [] } '
+            'OPTIONAL { ?q wdt:P297 ?iso } '
+            'OPTIONAL { ?artikel schema:about ?q; schema:isPartOf <https://en.wikipedia.org/> } '
+            'OPTIONAL { ?q wdt:P2184 ?h. ?historia schema:about ?h; schema:isPartOf <https://en.wikipedia.org/> } '
+            f'{namn} }}')
+
+
+def lander_detaljer_fraga(qids):
+    """Långt format: huvudstäder (P36) med rang, årtal, koordinat och namn, flaggor (P41), vapen (P94), grundande (P571)
+    och regioner på första nivån (P150)."""
+    varden = ' '.join(f'wd:{q}' for q in qids)
+    sprak = ', '.join(f'"{l}"' for l in SPRAK)
+    def med_tid(prop):
+        return (f'{{ ?q p:{prop} ?st. ?st ps:{prop} ?varde; wikibase:rank ?rang. OPTIONAL {{ ?st pq:P580 ?start }} '
+                f'OPTIONAL {{ ?st pq:P582 ?slut }} BIND("{prop}" AS ?egenskap) }}')
+    return ('SELECT ?q ?egenskap ?varde ?rang ?start ?slut ?extra WHERE { '
+            f'VALUES ?q {{ {varden} }} '
+            f'{{ ?q p:P36 ?st. ?st ps:P36 ?varde; wikibase:rank ?rang. OPTIONAL {{ ?st pq:P580 ?start }} '
+            f'OPTIONAL {{ ?st pq:P582 ?slut }} OPTIONAL {{ ?varde wdt:P625 ?extra }} BIND("P36" AS ?egenskap) }} '
+            f'UNION {med_tid("P41")} UNION {med_tid("P94")} '
+            f'UNION {{ ?q p:P571 ?st. ?st ps:P571 ?varde; wikibase:rank ?rang; psv:P571 ?vn. ?vn wikibase:timePrecision ?extra. '
+            f'BIND("P571" AS ?egenskap) }} '
+            f'UNION {{ ?q wdt:P150 ?varde. BIND("P150" AS ?egenskap) }} '
+            f'UNION {{ ?q p:P36/ps:P36 ?extra. ?extra rdfs:label ?varde. FILTER(LANG(?varde) IN ({sprak})) '
+            f'BIND(CONCAT("huvudstad:", LANG(?varde)) AS ?egenskap) }} }}')
+
+
+def regioner_fraga(qids):
+    """Regionerna på första nivån (P150) för länderna: namn på fem språk, ISO 3166-2, typ, koordinat, grundande, artikel."""
+    varden = ' '.join(f'wd:{q}' for q in qids)
+    sprak = ', '.join(f'"{l}"' for l in SPRAK)
+    return ('SELECT ?land ?q ?egenskap ?varde WHERE { '
+            f'VALUES ?land {{ {varden} }} ?land wdt:P150 ?q. '
+            f'{{ ?q rdfs:label ?varde. FILTER(LANG(?varde) IN ({sprak})) BIND(CONCAT("namn:", LANG(?varde)) AS ?egenskap) }} '
+            'UNION { ?q wdt:P300 ?varde. BIND("P300" AS ?egenskap) } '
+            'UNION { ?q wdt:P31 ?varde. BIND("P31" AS ?egenskap) } '
+            'UNION { ?q wdt:P625 ?varde. BIND("P625" AS ?egenskap) } '
+            'UNION { ?q wdt:P571 ?varde. BIND("P571" AS ?egenskap) } '
+            'UNION { ?varde schema:about ?q; schema:isPartOf <https://en.wikipedia.org/>. BIND("enwiki" AS ?egenskap) } }')
+
+
+def _sparql(fraga):
+    return WIKIDATA_SPARQL + '?format=json&query=' + urllib.parse.quote(fraga)
+
+
+def _bindningar(mapp, namn):
+    f = Path(mapp) / (namn + '.json')
+    if not f.exists():
+        return []
+    return json.loads(f.read_text(encoding='utf-8')).get('results', {}).get('bindings', [])
+
+
+def _qid(b, nyckel='q'):
+    return b[nyckel]['value'].rsplit('/', 1)[-1]
+
+
+def _titel(url):
+    return urllib.parse.unquote(url[len(ENWIKI):]).replace('_', ' ') if url.startswith(ENWIKI) else None
+
+
+def lander_poster():
+    """Första varvet: listan över alla länder."""
+    return [{'ref': _sparql(lander_lista_fraga()), 'id': None, 'passa': False, 'filnamn': LANDER_LISTA, 'typ': 'json'}]
+
+
+def lander_ur_listan(mapp):
+    """[{qid, num, iso, namn{5}, enwiki, historia}] ur första varvets svar, sorterade efter ISO-kod."""
+    per = {}
+    for b in _bindningar(mapp, LANDER_LISTA):
+        q = _qid(b)
+        d = per.setdefault(q, {'qid': q, 'num': None, 'iso': None, 'namn': {}, 'enwiki': None, 'historia': None})
+        num = b.get('num', {}).get('value', '')
+        if num.isdigit() and d['num'] is None:
+            d['num'] = int(num)
+        d['iso'] = d['iso'] or b.get('iso', {}).get('value')
+        d['enwiki'] = d['enwiki'] or _titel(b.get('artikel', {}).get('value', ''))
+        d['historia'] = d['historia'] or _titel(b.get('historia', {}).get('value', ''))
+        for l in SPRAK:
+            if l in b:
+                d['namn'][l] = b[l]['value']
+    return sorted(per.values(), key=lambda d: (d['iso'] or '~', d['qid']))
+
+
+def valj_lander(lander, val, befintliga):
+    """Länderna som omgången gäller: kvar (de som saknas i data/platser.json), alla, eller ISO-koder (SE,NO)."""
+    if val == KVAR:
+        return [d for d in lander if d['num'] not in befintliga]
+    if val == ALLA:
+        return list(lander)
+    koder = {k.strip().upper() for k in val.split(',') if k.strip()}
+    okanda = koder - {d['iso'] for d in lander if d['iso']}
+    if okanda:
+        raise ValueError('okända ISO-koder: ' + ', '.join(sorted(okanda)))
+    return [d for d in lander if d['iso'] in koder]
+
+
+def lander_bitar(valda, bit, namn):
+    qids = [d['qid'] for d in valda]
+    return [(f'{namn}-{n}', qids[i:i + bit]) for n, i in enumerate(range(0, len(qids), bit), 1)]
+
+
+def lander_andra_varvet(valda):
+    """Andra varvet: detaljer och regioner ur Wikidata, inledningen av landets artikel och av historikartikeln."""
+    poster = [{'ref': _sparql(lander_detaljer_fraga(b)), 'id': None, 'passa': False, 'filnamn': f, 'typ': 'json'}
+              for f, b in lander_bitar(valda, LANDER_BIT, LANDER_DETALJER)]
+    poster += [{'ref': _sparql(regioner_fraga(b)), 'id': None, 'passa': False, 'filnamn': f, 'typ': 'json'}
+               for f, b in lander_bitar(valda, REGION_BIT, LANDER_REGIONER)]
+    for d in valda:
+        for t in (d['enwiki'], d['historia']):
+            if t:
+                poster.append({'ref': wikipedia_url(t), 'id': d['qid'], 'passa': False, 'filnamn': wikipedia_filnamn(t), 'typ': 'json'})
+    return poster
+
+
+def lander_svar(mapp, valda):
+    """{qid: {huvudstader, flaggor, vapen, grundat, regioner}} ur andra varvets svar. Flaggor och vapen: gällande (utan slutår)
+    och bästa rang först, högst LANDER_BILDER."""
+    rang_ordning = {'PreferredRank': 0, 'NormalRank': 1, 'DeprecatedRank': 2}
+    per = {d['qid']: {'huvudstader': {}, 'flaggor': [], 'vapen': [], 'grundat': [], 'regioner': {}} for d in valda}
+    for f, _ in lander_bitar(valda, LANDER_BIT, LANDER_DETALJER):
+        for b in _bindningar(mapp, f):
+            q = _qid(b)
+            if q not in per:
+                continue
+            d, eg, v = per[q], b['egenskap']['value'], b['varde']['value']
+            rang = b.get('rang', {}).get('value', '').rsplit('#', 1)[-1]
+            start, slut = b.get('start', {}).get('value'), b.get('slut', {}).get('value')
+            if eg == 'P36':
+                s = d['huvudstader'].setdefault(v.rsplit('/', 1)[-1], {'qid': v.rsplit('/', 1)[-1], 'namn': {}, 'perioder': [], 'koord': None})
+                per_ = {'rang': rang, 'start': start, 'slut': slut}
+                if per_ not in s['perioder']:
+                    s['perioder'].append(per_)
+                s['koord'] = s['koord'] or b.get('extra', {}).get('value')
+            elif eg.startswith('huvudstad:'):
+                s = d['huvudstader'].setdefault(b['extra']['value'].rsplit('/', 1)[-1], {'qid': b['extra']['value'].rsplit('/', 1)[-1], 'namn': {}, 'perioder': [], 'koord': None})
+                s['namn'][eg.split(':', 1)[1]] = v
+            elif eg in ('P41', 'P94'):
+                fil = 'File:' + urllib.parse.unquote(v.rsplit('/', 1)[-1]).replace('_', ' ')
+                lista = d['flaggor' if eg == 'P41' else 'vapen']
+                post = {'commons': fil, 'rang': rang, 'start': start, 'slut': slut}
+                if rang != 'DeprecatedRank' and post not in lista:
+                    lista.append(post)
+            elif eg == 'P571':
+                post = {'tid': v, 'precision': b.get('extra', {}).get('value'), 'rang': rang}
+                if post not in d['grundat']:
+                    d['grundat'].append(post)
+            elif eg == 'P150':
+                d['regioner'].setdefault(v.rsplit('/', 1)[-1], {'qid': v.rsplit('/', 1)[-1]})
+    for f, _ in lander_bitar(valda, REGION_BIT, LANDER_REGIONER):
+        for b in _bindningar(mapp, f):
+            land = _qid(b, 'land')
+            if land not in per:
+                continue
+            r = per[land]['regioner'].setdefault(_qid(b), {'qid': _qid(b)})
+            eg, v = b['egenskap']['value'], b['varde']['value']
+            if eg.startswith('namn:'):
+                r.setdefault('namn', {})[eg.split(':', 1)[1]] = v
+            elif eg == 'enwiki':
+                r['enwiki'] = _titel(v)
+            elif eg in ('P31', 'P571'):
+                r.setdefault(eg, [])
+                v = v.rsplit('/', 1)[-1] if eg == 'P31' else v
+                if v not in r[eg]:
+                    r[eg].append(v)
+            else:
+                r[eg] = r.get(eg) or v
+    for d in per.values():
+        for nyckel in ('flaggor', 'vapen'):
+            d[nyckel] = sorted(d[nyckel], key=lambda x: (x['slut'] is not None, rang_ordning.get(x['rang'], 1)))[:LANDER_BILDER]
+        d['huvudstader'] = list(d['huvudstader'].values())
+        d['regioner'] = sorted(d['regioner'].values(), key=lambda r: (r.get('P300') or '~', r['qid']))
+    return per
+
+
+def lander_tredje_varvet(mapp, valda, regioner=False):
+    """Tredje varvet: flaggorna och vapnen, och med --regioner inledningen av varje regions artikel."""
+    poster = []
+    for q, d in lander_svar(mapp, valda).items():
+        for b in d['flaggor'] + d['vapen']:
+            poster.append({'ref': b['commons'], 'id': q, 'passa': False, 'filnamn': None})
+        if regioner:
+            for r in d['regioner']:
+                if r.get('enwiki'):
+                    poster.append({'ref': wikipedia_url(r['enwiki']), 'id': r['qid'], 'passa': False,
+                                   'filnamn': wikipedia_filnamn(r['enwiki']), 'typ': 'json'})
+    return poster
+
+
+def skriv_lander_manifest(mapp, valda, befintliga, index=None, idag=None):
+    """lander.json: per land Wikidata, artiklar, huvudstäder, flaggor och vapen (med filen som hämtades) och regioner."""
+    svar = lander_svar(mapp, valda)
+    hamtade = {f['ref']: f.get('fil') for f in (index or {}).get('filer', []) if f.get('status') == 'ok'}
+    def fil(titel):
+        return wikipedia_filnamn(titel) + '.json' if titel and hamtade.get(wikipedia_url(titel)) else None
+    ut = []
+    for d in valda:
+        s = svar.get(d['qid'], {})
+        ut.append(dict(d, finnsRedan=d['num'] in befintliga, wikipediaFil=fil(d['enwiki']), historiaFil=fil(d['historia']),
+                       huvudstader=s.get('huvudstader', []), grundat=s.get('grundat', []),
+                       flaggor=[dict(b, fil=hamtade.get(b['commons'])) for b in s.get('flaggor', [])],
+                       vapen=[dict(b, fil=hamtade.get(b['commons'])) for b in s.get('vapen', [])],
+                       regioner=[dict(r, wikipediaFil=fil(r.get('enwiki'))) for r in s.get('regioner', [])]))
+    d = {'schema': 'historia-globen/lander-inkommande@1', 'datum': idag or date.today().isoformat(),
+         'kalla': 'Wikidata (CC0), engelska Wikipedia (CC BY-SA 4.0, bara som underlag) och Wikimedia Commons (licens per fil)',
+         'grans': 'gränserna hämtas inte här: tools/platser_gransar.py tar dem ur Natural Earth (public domain) via boundary.ne',
+         'sparqlFiler': [LANDER_LISTA + '.json'] + [f + '.json' for f, _ in lander_bitar(valda, LANDER_BIT, LANDER_DETALJER)]
+                        + [f + '.json' for f, _ in lander_bitar(valda, REGION_BIT, LANDER_REGIONER)],
+         'lander': ut}
+    (Path(mapp) / LANDER_MANIFEST).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+
+
+# ---------------------------------------------------------------- jordens historia (#3206, version 8)
+PBDB = 'https://paleobiodb.org/data1.2/'
+PBDB_GRUPPER = ('Dinosauria', 'Pterosauria', 'Ichthyosauria', 'Plesiosauria', 'Mosasauridae', 'Trilobita')
+JORD_MANIFEST = 'jordens-historia.json'
+JORD_TITLAR = (  # händelser i jordens historia: bara pekare till artiklar; årtal och fakta läses ur källorna efteråt
+    'Giant-impact hypothesis', 'Great Oxidation Event', 'Snowball Earth', 'Rodinia', 'Ediacaran biota', 'Cambrian explosion',
+    'Great Ordovician Biodiversification Event', 'Late Ordovician mass extinction', 'Late Devonian mass extinction',
+    'Carboniferous rainforest collapse', 'Pangaea', 'Permian–Triassic extinction event', 'Triassic–Jurassic extinction event',
+    'Gondwana', 'Cretaceous–Paleogene extinction event', 'Chicxulub crater', 'Paleocene–Eocene Thermal Maximum',
+    'Quaternary glaciation', 'Last Glacial Maximum')
+
+
+def pbdb_poster():
+    """PBDB (CC0, datainfo ger licensen i varje svar): ICS-tidsskalan och, per grupp, alla fynd med dagens och forntida
+    koordinater (GPlates) och alla släkten med första och sista förekomst."""
+    poster = [{'ref': PBDB + 'intervals/list.json?scale_id=1&datainfo', 'id': None, 'passa': False, 'filnamn': 'pbdb-tidsskala', 'typ': 'json'}]
+    for g in PBDB_GRUPPER:
+        poster.append({'ref': PBDB + f'occs/list.json?base_name={g}&show=coords,paleoloc,class,loc,strat&limit=all&datainfo',
+                       'id': None, 'passa': False, 'filnamn': f'pbdb-fynd-{g.lower()}', 'typ': 'json'})
+        poster.append({'ref': PBDB + f'taxa/list.json?base_name={g}&rank=genus&show=app,common,attr&limit=all&datainfo',
+                       'id': None, 'passa': False, 'filnamn': f'pbdb-slakten-{g.lower()}', 'typ': 'json'})
+    return poster
+
+
+def jord_teman():
+    """Händelserna i jordens historia som ett tema, så att samma två varv som --teman hämtar Wikidata, artiklar och bilder."""
+    return [{'issue': 3206, 'fil': 'tools/hamta_lokalt.py (JORD_TITLAR)', 'qids': [], 'titlar': list(JORD_TITLAR)}]
+
+
+def skriv_jord_manifest(mapp, index=None, idag=None):
+    """jordens-historia.json: vilka PBDB-filer som hämtades och licensen som varje svar anger."""
+    hamtade = {f['ref']: f.get('fil') for f in (index or {}).get('filer', []) if f.get('status') == 'ok'}
+    filer = []
+    for p in pbdb_poster():
+        f = hamtade.get(p['ref'])
+        lic = None
+        if f and (Path(mapp) / f).exists():
+            try:
+                d = json.loads((Path(mapp) / f).read_text(encoding='utf-8'))
+                lic = {'licens': d.get('data_license'), 'url': d.get('license_url'), 'poster': len(d.get('records', []))}
+            except ValueError:
+                pass
+        filer.append({'fil': f, 'adress': p['ref'], **(lic or {})})
+    d = {'schema': 'historia-globen/jordens-historia-inkommande@1', 'datum': idag or date.today().isoformat(),
+         'pbdb': filer, 'handelser': TEMA_MANIFEST + ' (samma format som --teman, issue 3206)'}
+    (Path(mapp) / JORD_MANIFEST).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+
+
 def adresser(post, original, bredd):
     """[(etikett, url)] att prova i ordning, eller kastar EjHamtad om referensen inte går att tolka."""
     titel = commons_titel(post['ref'])
@@ -796,6 +1096,11 @@ def main(argv=None):
                     help='källorna för rikenas huvudstäder: rikenas id (kommaseparerade) eller en fil med ett id per rad, eller kvar för alla riken som saknar huvudstad (#3181)')
     ap.add_argument('--teman', nargs='*', metavar='FIL',
                     help='de godkända temaurvalen (#2643, #2646, #2648, #2649, #2651, #2655, #2663): Wikidata, Wikipedia-inledning och bilder per post; ge urvalsfiler för att bara ta dem')
+    ap.add_argument('--lander', metavar='kvar|alla|SE,NO',
+                    help='landsinformation (#3205): kvar = länderna som saknas i data/platser.json, alla, eller ISO 3166-1-koder; Wikidata, Wikipedia, flaggor och vapen')
+    ap.add_argument('--regioner', action='store_true', help='med --lander: också inledningen av artikeln för varje region på första nivån')
+    ap.add_argument('--jordens-historia', action='store_true',
+                    help='underlag för version 8 (#3206): PBDB:s tidsskala, fynd och släkten (CC0) och artiklar om händelser i jordens historia')
     ap.add_argument('--original', action='store_true', help='originalfilen i stället för en 960 px bred bild (SVG, vapen, flaggor)')
     ap.add_argument('--bredd', type=int, default=MINIATYR_BREDD, help=f'bredd i bildpunkter på bilden som hämtas (standard {MINIATYR_BREDD})')
     ap.add_argument('--ut', default='inkommande', help='föräldermapp (standard inkommande)')
@@ -833,9 +1138,17 @@ def main(argv=None):
             teman = las_teman(a.teman)
         except ValueError as e:
             ap.error(str(e))
+    if a.jordens_historia:
+        poster += pbdb_poster()
+        teman += jord_teman()
+    if teman:
         poster += tema_poster(teman)
+    if a.regioner and not a.lander:
+        ap.error('--regioner hör ihop med --lander')
+    if a.lander:
+        poster += lander_poster()
     if not poster:
-        ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --huvudstader, --teman, --bildbacklogg eller --bildkandidater (eller så finns inget kvar att hämta)')
+        ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --huvudstader, --teman, --lander, --jordens-historia, --bildbacklogg eller --bildkandidater (eller så finns inget kvar att hämta)')
     sedda, unika = set(), []
     for p in poster:
         if p['ref'] not in sedda:
@@ -869,6 +1182,27 @@ def main(argv=None):
                 unika += nya
                 index = kor(unika, mapp, hamtare, original=a.original, bredd=0 if a.original else a.bredd, paus=a.paus)
             skriv_tema_manifest(mapp, teman, index)
+        if a.jordens_historia:
+            skriv_jord_manifest(mapp, index)
+        if a.lander:
+            # Andra och tredje varvet kräver listan över länder från första varvet
+            befintliga = befintliga_landnummer()
+            try:
+                valda = valj_lander(lander_ur_listan(mapp), a.lander.strip().lower() if a.lander.strip().lower() in (KVAR, ALLA) else a.lander, befintliga)
+            except ValueError as e:
+                print(f'\n{e}')
+                return 2
+            print(f'{len(valda)} länder i omgången ({a.lander}).')
+            for varv in (lambda: lander_andra_varvet(valda), lambda: lander_tredje_varvet(mapp, valda, a.regioner)):
+                if index.get('stoppad'):
+                    break
+                nya = [p for p in varv() if p['ref'] not in sedda]
+                if nya:
+                    print(f'Hämtar {len(nya)} filer till om länderna.')
+                    sedda.update(p['ref'] for p in nya)
+                    unika += nya
+                    index = kor(unika, mapp, hamtare, original=a.original, bredd=0 if a.original else a.bredd, paus=a.paus)
+            skriv_lander_manifest(mapp, valda, befintliga, index)
     except KeyboardInterrupt:
         print('\nAvbrutet. Det som redan är hämtat finns kvar; kör samma kommando igen för att fortsätta.')
         return 130

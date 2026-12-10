@@ -275,6 +275,8 @@ def main():
         check(list(lok) == ['File:A.jpg'] and lok['File:A.jpg'].read_bytes() == JPEG, 'las_lokal_mapp tar bara filer som finns och är ok')
     huvudstader()
     teman()
+    lander()
+    jordens_historia()
     print('hamta-lokalt-test: ok')
 
 
@@ -426,6 +428,89 @@ def huvudstader():
               'sammanstall: läser alla SPARQL-svaren (sparqlFiler)')
     check(hs.wikidata_ar('+0427-01-01T00:00:00Z') == 427 and hs.wikidata_ar('-0001-01-01T00:00:00Z') == 0 and hs.wikidata_ar(None) is None,
           'wikidata_ar')
+
+
+def lander():
+    """--lander: listan, urvalet (kvar, alla, ISO-koder), andra varvets svar och manifestet."""
+    befintliga = hl.befintliga_landnummer()
+    check(752 in befintliga and 999 not in befintliga, 'lander: Sverige (752) finns redan i data/platser.json')
+    wd = 'http://www.wikidata.org/entity/'
+    with tempfile.TemporaryDirectory() as tmp:
+        mapp = Path(tmp)
+        rad = lambda q, num, iso, sv, art=None, hist=None: {k: {'value': v} for k, v in {
+            'q': wd + q, 'num': num, 'iso': iso, 'sv': sv, 'artikel': art and hl.ENWIKI + art, 'historia': hist and hl.ENWIKI + hist}.items() if v}
+        (mapp / (hl.LANDER_LISTA + '.json')).write_text(json.dumps({'results': {'bindings': [
+            rad('Q34', '752', 'SE', 'Sverige', 'Sweden', 'History_of_Sweden'),
+            rad('Q114', '999', 'KE', 'Kenya', 'Kenya', 'History_of_Kenya'), rad('Q114', '999', 'KE', 'Kenya')]}}), encoding='utf-8')
+        lander = hl.lander_ur_listan(mapp)
+        check([d['iso'] for d in lander] == ['KE', 'SE'] and lander[1]['historia'] == 'History of Sweden', f'lander: listan utan dubbletter: {lander}')
+        check([d['iso'] for d in hl.valj_lander(lander, hl.KVAR, befintliga)] == ['KE'], 'lander: kvar hoppar över länder som finns')
+        check(len(hl.valj_lander(lander, hl.ALLA, befintliga)) == 2 and [d['iso'] for d in hl.valj_lander(lander, 'se', befintliga)] == ['SE'],
+              'lander: alla och ISO-koder')
+        try:
+            hl.valj_lander(lander, 'SE,XX', befintliga)
+            check(False, 'lander: okänd ISO-kod ska stoppa')
+        except ValueError as e:
+            check('XX' in str(e), 'lander: okänd ISO-kod nämns')
+        valda = hl.valj_lander(lander, 'KE', befintliga)
+        poster = hl.lander_andra_varvet(valda)
+        check(sum(1 for p in poster if 'query.wikidata.org' in p['ref']) == 2 and
+              {p['filnamn'] for p in poster if p['id']} == {hl.wikipedia_filnamn('Kenya'), hl.wikipedia_filnamn('History of Kenya')},
+              'lander: andra varvet ger detaljer, regioner och två artiklar')
+        b = lambda eg, v, **x: dict({'q': {'value': wd + 'Q114'}, 'egenskap': {'value': eg}, 'varde': {'value': v}},
+                                    **{k: {'value': w} for k, w in x.items()})
+        rang = 'http://wikiba.se/ontology#'
+        fil = 'http://commons.wikimedia.org/wiki/Special:FilePath/'
+        (mapp / (hl.LANDER_DETALJER + '-1.json')).write_text(json.dumps({'results': {'bindings': [
+            b('P36', wd + 'Q3870', rang=rang + 'NormalRank', extra='Point(36.8 -1.3)'),
+            b('huvudstad:sv', 'Nairobi', extra=wd + 'Q3870'),
+            b('P41', fil + 'Old%20flag.svg', rang=rang + 'NormalRank', slut='1963-01-01T00:00:00Z'),
+            b('P41', fil + 'Flag%20of%20Kenya.svg', rang=rang + 'NormalRank'),
+            b('P41', fil + 'Fel.svg', rang=rang + 'DeprecatedRank'),
+            b('P41', fil + 'Tredje.svg', rang=rang + 'PreferredRank', slut='1920-01-01T00:00:00Z'),
+            b('P571', '1963-12-12T00:00:00Z', rang=rang + 'NormalRank', extra='11'),
+            b('P150', wd + 'Q1')]}}), encoding='utf-8')
+        (mapp / (hl.LANDER_REGIONER + '-1.json')).write_text(json.dumps({'results': {'bindings': [
+            {'land': {'value': wd + 'Q114'}, 'q': {'value': wd + 'Q1'}, 'egenskap': {'value': e}, 'varde': {'value': v}}
+            for e, v in (('namn:sv', 'Kustprovinsen'), ('P300', 'KE-300'), ('P31', wd + 'Q5'), ('P31', wd + 'Q5'),
+                         ('enwiki', hl.ENWIKI + 'Coast_Province'))]}}), encoding='utf-8')
+        s = hl.lander_svar(mapp, valda)['Q114']
+        check(s['huvudstader'][0]['namn'] == {'sv': 'Nairobi'} and s['huvudstader'][0]['koord'] == 'Point(36.8 -1.3)', f'lander: huvudstad {s}')
+        check([f['commons'] for f in s['flaggor']] == ['File:Flag of Kenya.svg', 'File:Tredje.svg'],
+              f'lander: gällande flagga först, sedan bästa rang, utfasad bort, högst två: {s["flaggor"]}')
+        check(s['grundat'] == [{'tid': '1963-12-12T00:00:00Z', 'precision': '11', 'rang': 'NormalRank'}], 'lander: grundat med precision')
+        check(s['regioner'] == [{'qid': 'Q1', 'namn': {'sv': 'Kustprovinsen'}, 'P300': 'KE-300', 'P31': ['Q5'], 'enwiki': 'Coast Province'}],
+              f'lander: regionen {s["regioner"]}')
+        tredje = hl.lander_tredje_varvet(mapp, valda, regioner=True)
+        check([p['ref'] for p in tredje] == ['File:Flag of Kenya.svg', 'File:Tredje.svg', hl.wikipedia_url('Coast Province')],
+              'lander: tredje varvet tar flaggor och regionartiklar')
+        check(len(hl.lander_tredje_varvet(mapp, valda)) == 2, 'lander: utan --regioner inga regionartiklar')
+        index = {'filer': [{'ref': 'File:Flag of Kenya.svg', 'status': 'ok', 'fil': 'Q114__Flag_of_Kenya.png'},
+                           {'ref': hl.wikipedia_url('Kenya'), 'status': 'ok', 'fil': 'x.json'}]}
+        hl.skriv_lander_manifest(mapp, valda, befintliga, index, idag='2026-12-10')
+        m = json.loads((mapp / hl.LANDER_MANIFEST).read_text(encoding='utf-8'))
+        ke = m['lander'][0]
+        check(m['schema'] == 'historia-globen/lander-inkommande@1' and ke['finnsRedan'] is False and ke['wikipediaFil'] and
+              ke['historiaFil'] is None and ke['flaggor'][0]['fil'] == 'Q114__Flag_of_Kenya.png' and ke['flaggor'][1]['fil'] is None,
+              f'lander: manifestet {ke}')
+
+
+def jordens_historia():
+    """--jordens-historia: PBDB-adresserna, temat med artiklarna och manifestet med licensen ur varje svar."""
+    poster = hl.pbdb_poster()
+    check(len(poster) == 1 + 2 * len(hl.PBDB_GRUPPER) and all(p['ref'].startswith(hl.PBDB) and 'datainfo' in p['ref'] for p in poster),
+          'jord: tidsskalan och två filer per grupp, alla med licensen (datainfo)')
+    check(len({p['filnamn'] for p in poster}) == len(poster), 'jord: unika filnamn')
+    t = hl.jord_teman()
+    check(t[0]['issue'] == 3206 and t[0]['titlar'] == list(hl.JORD_TITLAR) and not t[0]['qids'], 'jord: händelserna som tema')
+    with tempfile.TemporaryDirectory() as tmp:
+        mapp = Path(tmp)
+        (mapp / 'pbdb-tidsskala.json').write_text(json.dumps({'data_license': 'Creative Commons CC0', 'license_url': 'u',
+                                                              'records': [{}, {}]}), encoding='utf-8')
+        hl.skriv_jord_manifest(mapp, {'filer': [{'ref': poster[0]['ref'], 'status': 'ok', 'fil': 'pbdb-tidsskala.json'}]}, idag='2026-12-10')
+        m = json.loads((mapp / hl.JORD_MANIFEST).read_text(encoding='utf-8'))
+        check(m['pbdb'][0]['licens'] == 'Creative Commons CC0' and m['pbdb'][0]['poster'] == 2 and m['pbdb'][1]['fil'] is None,
+              f'jord: manifestet anger licens och antal: {m["pbdb"][:2]}')
 
 
 if __name__ == '__main__':
