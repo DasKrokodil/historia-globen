@@ -2321,7 +2321,7 @@
 "slaget-vid-kinesiska-farmen":{"place":{"fr":"Au nord du Grand Lac Amer, à l’est du canal de Suez"},"title":{"fr":"Bataille de la Ferme chinoise"}},
 "slaget-om-suez-1973":{"place":{"fr":"La ville de Suez, Égypte"},"title":{"fr":"Bataille de Suez et dernier cessez-le-feu"}},
 "sputnik":{"place":{"fr":"Baïkonour, Kazakhstan"},"title":{"fr":"Spoutnik 1, le premier satellite"}},
-"apollo-11":{"place":{"fr":"Centre spatial Kennedy, Floride (lancement)"},"title":{"fr":"Apollo 11 se pose sur la Lune"}},
+"apollo-11":{"place":{"fr":"Centre spatial Kennedy, Floride (lancement)"},"title":{"fr":"Apollo 11 se pose sur la Lune"},"note":{"title":{"fr":"Les sources divergent sur les premiers mots d’Armstrong"}}},
 "koreakriget":{"place":{"fr":"La péninsule coréenne et les mers qui l’entourent (la guerre commença au 38e parallèle)"},"title":{"fr":"Guerre de Corée"}},
 "nordkoreas-anfall-1950":{"place":{"fr":"Le long du 38e parallèle, Corée du Sud"},"title":{"fr":"La Corée du Nord attaque la Corée du Sud"}},
 "slaget-om-pusanperimetern":{"place":{"fr":"Le périmètre de Pusan autour de la ville portuaire de Pusan (Busan), sud-est de la Corée du Sud"},"title":{"fr":"Bataille du périmètre de Pusan"}},
