@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Sammanställer källorna för rikenas huvudstäder som hämtats hemifrån med tools/hamta_lokalt.py --huvudstader (#3181, del av #3074).
+
+Bara standardbiblioteket. Läser mappen inkommande/<namn>/ (huvudstader.json, wikidata-huvudstader.json och wikipedia__*.json)
+och skriver per rike vad källorna säger:
+  - Wikidata: huvudstäderna (P36) med rang, start- och slutår som astronomiska år (Wikidata saknar år 0: år före vår
+    tideräkning får +1), stadens Wikidata-id, koordinater [longitud, latitud] och namn på sv, en, de, es och fr;
+  - Wikipedia: faktarutans rad Capital och raderna för start- och slutår, som de står i artikeln (wikitext).
+
+Verktyget skriver aldrig i data/ och väljer ingen huvudstad. Agenten läser sammanställningen, öppnar vid behov artikeln,
+jämför källorna och skriver capitals själv enligt källpolicyn (oense källor öppet i note, högst source-checked utan andra källa).
+
+  python3 tools/huvudstader_lokalt.py inkommande/huvudstader-3           text per rike
+  python3 tools/huvudstader_lokalt.py inkommande/huvudstader-3 --json    samma uppgifter som JSON
+
+Grenen läses in så här (från projektets rot):
+  git fetch origin inkommande/huvudstader-3
+  git checkout FETCH_HEAD -- inkommande/huvudstader-3
+Mappen tas bort i samma pull request som datan (som för bilder, docs/hamta-lokalt.md).
+"""
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+SPRAK = ('sv', 'en', 'de', 'es', 'fr')
+FALT = ('capital', 'capital_exile', 'seat', 'year_start', 'year_end', 'date_start', 'date_end')
+
+
+def wikidata_ar(varde):
+    """'-0700-01-01T00:00:00Z' → -699 (astronomiskt år); None om värdet saknas eller inte är ett datum."""
+    if not varde:
+        return None
+    m = re.match(r'^([+-]?)(\d+)-', varde)
+    if not m:
+        return None
+    ar = int(m.group(2)) * (-1 if m.group(1) == '-' else 1)
+    return ar + 1 if ar < 0 else ar
+
+
+def punkt(wkt):
+    """'Point(44.42 32.54)' → [44.42, 32.54] avrundat till tre decimaler (longitud, latitud)."""
+    m = re.match(r'^Point\(([-\d.eE]+) ([-\d.eE]+)\)$', wkt or '')
+    return [round(float(m.group(1)), 3), round(float(m.group(2)), 3)] if m else None
+
+
+def wikidata_per_rike(sparql):
+    """{qid: {artikel, huvudstader: [{stad, rang, from, to, at: [[lon, lat], …], name: {språk: namn}}]}} ur SPARQL-svaret.
+    En stad med flera koordinater får alla (Wikidata har ibland två punkter)."""
+    ut = {}
+    for b in sparql.get('results', {}).get('bindings', []):
+        v = lambda k: b.get(k, {}).get('value')
+        qid = v('rike').rsplit('/', 1)[-1]
+        r = ut.setdefault(qid, {'artikel': None, 'huvudstader': []})
+        if v('artikel'):
+            r['artikel'] = v('artikel')
+        if not v('stad'):
+            continue
+        stad = v('stad').rsplit('/', 1)[-1]
+        rang = (v('rang') or '').rsplit('#', 1)[-1].replace('Rank', '').lower() or None
+        nyckel = (stad, rang, wikidata_ar(v('start')), wikidata_ar(v('slut')))
+        h = next((x for x in r['huvudstader'] if (x['stad'], x['rang'], x['from'], x['to']) == nyckel), None)
+        if h is None:
+            h = {'stad': stad, 'rang': rang, 'from': nyckel[2], 'to': nyckel[3], 'at': [], 'name': {}}
+            r['huvudstader'].append(h)
+        p = punkt(v('koord'))
+        if p and p not in h['at']:
+            h['at'].append(p)
+        for l in SPRAK:
+            if v(l) and l not in h['name']:
+                h['name'][l] = v(l)
+    return ut
+
+
+def faktaruta(wikitext):
+    """{fält: värde} för faktarutans huvudstads- och årsrader, som de står (ett värde kan gå över flera rader)."""
+    ut = {}
+    for f in FALT:
+        m = re.search(r'\n\s*\|\s*' + f + r'\s*=(.*?)(?=\n\s*\|\s*[\w ]+?\s*=|\n\s*\}\})', wikitext, re.S | re.I)
+        if m and m.group(1).strip():
+            ut[f] = re.sub(r'<ref[^>]*/>|<ref[^>]*>.*?</ref>', '', m.group(1), flags=re.S).strip()
+    return ut
+
+
+def sammanstall(mapp):
+    """Lista med ett objekt per rike i huvudstader.json: wikidata (som wikidata_per_rike) och wikipedia [{titel, faktaruta}]."""
+    mapp = Path(mapp)
+    man = json.loads((mapp / 'huvudstader.json').read_text(encoding='utf-8'))
+    sp = mapp / man.get('sparql', 'wikidata-huvudstader.json')
+    wd = wikidata_per_rike(json.loads(sp.read_text(encoding='utf-8'))) if sp.exists() else {}
+    ut = []
+    for r in man['riken']:
+        wp = []
+        for t, fil in zip(r['wikipedia'], r.get('wikipediaFiler', [])):
+            f = mapp / fil
+            if not f.exists():
+                wp.append({'titel': t, 'saknas': True})
+                continue
+            d = json.loads(f.read_text(encoding='utf-8')).get('parse', {})
+            wp.append({'titel': d.get('title', t), 'faktaruta': faktaruta('\n' + d.get('wikitext', {}).get('*', ''))})
+        ut.append({'id': r['id'], 'namn': r.get('namn'), 'from': r.get('from'), 'to': r.get('to'), 'qid': r.get('qid'),
+                   'wikidata': wd.get(r.get('qid'), {'artikel': None, 'huvudstader': []}), 'wikipedia': wp})
+    return ut
+
+
+def text(riken):
+    rader = []
+    for r in riken:
+        rader.append(f'== {r["id"]} ({r["namn"]}), {r["from"]}–{r["to"]}, Wikidata {r["qid"] or "saknas"}')
+        hs = r['wikidata']['huvudstader']
+        if not hs:
+            rader.append('  Wikidata: ingen huvudstad (P36)')
+        for h in hs:
+            ar = f'{h["from"] if h["from"] is not None else "…"}–{h["to"] if h["to"] is not None else "…"}'
+            namn = ', '.join(f'{l}: {h["name"][l]}' for l in SPRAK if l in h['name'])
+            rader.append(f'  Wikidata: {h["stad"]} {ar} (rang {h["rang"]}) at {h["at"] or "saknas"} | {namn}')
+        for w in r['wikipedia']:
+            if w.get('saknas'):
+                rader.append(f'  Wikipedia {w["titel"]}: inte hämtad')
+                continue
+            fr = w['faktaruta']
+            rader.append(f'  Wikipedia {w["titel"]}: ' + ('; '.join(f'{k} = {" ".join(v.split())[:300]}' for k, v in fr.items()) or 'ingen huvudstad i faktarutan'))
+    return '\n'.join(rader)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description='Sammanställer källorna för huvudstäder som hämtats med hamta_lokalt.py --huvudstader.')
+    ap.add_argument('mapp', help='inkommande/<namn>')
+    ap.add_argument('--json', action='store_true', help='skriv JSON i stället för text')
+    a = ap.parse_args(argv)
+    if not (Path(a.mapp) / 'huvudstader.json').exists():
+        ap.error(f'{a.mapp}/huvudstader.json saknas: är det en mapp från hamta_lokalt.py --huvudstader?')
+    riken = sammanstall(a.mapp)
+    print(json.dumps(riken, ensure_ascii=False, indent=1) if a.json else text(riken))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

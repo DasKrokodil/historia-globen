@@ -105,6 +105,18 @@ Skriv sedan till Claude Code: "Grenen `inkommande/bilder` finns". Då läggs fil
 - **Vapen och flaggor:** filnamnet matchas mot filsidan och licensen läses per fil, som i [beslutet 2026-12-09](beslut/2026-12-09-landskapsvapen-omgang-2-2553.md).
 - **Mappen `inkommande/<namn>/` följer inte med till `main`:** agenten tar bort den i sin pull request, så att råfilerna inte ligger kvar i projektet.
 
+## Källor för huvudstäder (#3181)
+
+Samma skript hämtar också källorna för rikenas huvudstäder (#3074), som annars stoppas med 429 i molnet. Agenten lägger en lista med rikenas id i `data/utkast/huvudstader/omgang-<N>.txt` (ett id per rad) och ger dig kommandot. Till exempel för omgång 3:
+
+```bash
+python3 tools/hamta_lokalt.py --namn huvudstader-3 --huvudstader data/utkast/huvudstader/omgang-3.txt --push
+```
+
+För varje rike hämtas Wikidatas uppgift om huvudstaden (med årtal, stadens läge och namn på fem språk, i en enda fråga för alla riken) och Wikipedia-artikelns inledning med faktarutan. Det tar ungefär en halv minut för 20 riken, längre om Wikipedia ber skriptet vänta. Svaren sparas oförändrade som JSON i `inkommande/huvudstader-3/` och pushas på grenen `inkommande/huvudstader-3`. Skriv sedan till Claude Code: "Grenen `inkommande/huvudstader-3` finns".
+
+Skriptet väljer ingen huvudstad. Agenten sammanställer källorna med `python3 tools/huvudstader_lokalt.py inkommande/huvudstader-3`, jämför Wikipedia och Wikidata och skriver datan enligt källpolicyn, och tar bort mappen i sin pull request.
+
 ## Om något går fel
 
 | Du ser | Gör så här |
