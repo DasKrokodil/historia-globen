@@ -19,8 +19,8 @@ DasKrokodil slog ihop de tre förslagen (pull requests #3168, #3169 och #3170) o
   1. De fem nya händelserna (N1–N5) och de sex befintliga läggs i temat.
   2. Marius reformer (N3) tas med, och texten säger att reformen länge sågs som en enda händelse men att forskare i dag tvivlar på det.
   3. **Undantag från rekommendationen:** rekonstruktionsfoton får användas för **alla krigartyper i temat**, inte bara legionärerna (till exempel fotot av legionärer i ett rekonstruktionsspel). Bildtexten ska då säga att det är en rekonstruktion och inte en historisk bild, som bildreglerna redan kräver för rekonstruktioner. Pilumfotot får fortfarande användas. (DasKrokodil, tillägg 2026-12-10.)
-  5. **Ingen allmän regel ännu.** Undantaget i punkt 3 gäller bara temat Krigare och vapen. Om rekonstruktionsfoton blir aktuella i ett annat tema eller sammanhang frågar agenten DasKrokodil först, med rekommendation. Han tar då ställning till om det ska bli en allmän regel för bilder (DasKrokodil, 2026-12-10).
   4. Satsumaupproret blir ett krig (`kind: war`) med Shiroyama som del, i samma pull request som N2.
+  5. **Ingen allmän regel ännu.** Undantaget i punkt 3 gäller bara temat Krigare och vapen. Om rekonstruktionsfoton blir aktuella i ett annat tema eller sammanhang frågar agenten DasKrokodil först, med rekommendation. Han tar då ställning till om det ska bli en allmän regel för bilder (DasKrokodil, 2026-12-10).
 
 ## Varför
 Urvalen är underlag för temana i Idébanken (beslut i #2629). Godkännandet gör att batcharna kan byggas. Källpolicyn gäller som förut: öppnad källa per uppgift, högst `source-checked`, och där källorna skiljer sig skrivs det öppet.
