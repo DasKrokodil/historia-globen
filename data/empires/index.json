@@ -47660,7 +47660,11 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Amasya", "en": "Amasya", "de": "Amasya", "es": "Amasya", "fr": "Amasya"}, "wikidata": "Q170532", "at": [35.833, 40.65], "to": -181, "sources": ["wp-kingdom-of-pontus", "wd-kingdom-of-pontus", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia nämner Amaseia (Amasya) och Sinope (Sinop) som huvudstäder utan årtal; åren för bytet kommer bara från Wikidata.", "en": "Wikipedia names Amaseia (Amasya) and Sinope (Sinop) as capitals without years; the years of the change come only from Wikidata.", "de": "Wikipedia nennt Amaseia (Amasya) und Sinope (Sinop) als Hauptstädte ohne Jahreszahlen; die Jahre des Wechsels stammen nur aus Wikidata.", "es": "Wikipedia menciona Amaseia (Amasya) y Sinope (Sinop) como capitales sin años; los años del cambio proceden solo de Wikidata.", "fr": "Wikipédia cite Amaseia (Amasya) et Sinope (Sinop) comme capitales sans dates ; les années du changement proviennent uniquement de Wikidata."}},
+    {"name": {"sv": "Sinop", "en": "Sinope", "de": "Sinop", "es": "Sinope", "fr": "Sinope"}, "wikidata": "Q599416", "at": [35.151, 42.027], "from": -181, "to": -61, "sources": ["wp-kingdom-of-pontus", "wd-kingdom-of-pontus", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia nämner Amaseia (Amasya) och Sinope (Sinop) som huvudstäder utan årtal; åren för bytet kommer bara från Wikidata.", "en": "Wikipedia names Amaseia (Amasya) and Sinope (Sinop) as capitals without years; the years of the change come only from Wikidata.", "de": "Wikipedia nennt Amaseia (Amasya) und Sinope (Sinop) als Hauptstädte ohne Jahreszahlen; die Jahre des Wechsels stammen nur aus Wikidata.", "es": "Wikipedia menciona Amaseia (Amasya) y Sinope (Sinop) como capitales sin años; los años del cambio proceden solo de Wikidata.", "fr": "Wikipédia cite Amaseia (Amasya) et Sinope (Sinop) comme capitales sans dates ; les années du changement proviennent uniquement de Wikidata."}}
+   ]
   },
   {
    "id": "lydien",
@@ -52466,7 +52470,10 @@
      "wd-twenty-sixth-dynasty-of-egypt"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Sais", "en": "Sais", "de": "Sais", "es": "Sais", "fr": "Saïs"}, "wikidata": "Q381038", "at": [30.768, 30.965], "sources": ["wp-twenty-sixth-dynasty-of-egypt", "wd-twenty-sixth-dynasty-of-egypt", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger huvudstaden; Wikidata anger ingen huvudstad för dynastin. Koordinaterna är Sais enligt Wikidata.", "en": "Only Wikipedia gives the capital; Wikidata gives no capital for the dynasty. The coordinates are those of Sais according to Wikidata.", "de": "Nur Wikipedia nennt die Hauptstadt; Wikidata nennt keine Hauptstadt für die Dynastie. Die Koordinaten sind die von Sais nach Wikidata.", "es": "Solo Wikipedia indica la capital; Wikidata no indica ninguna capital para la dinastía. Las coordenadas son las de Sais según Wikidata.", "fr": "Seule Wikipédia indique la capitale ; Wikidata n’indique aucune capitale pour la dynastie. Les coordonnées sont celles de Saïs selon Wikidata."}}
+   ]
   },
   {
    "id": "hertigdomet-akvitanien",
@@ -52776,7 +52783,10 @@
      "wd-anuradhapura-kingdom"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Anuradhapura", "en": "Anuradhapura", "de": "Anuradhapura", "es": "Anuradhapura", "fr": "Anuradhapura"}, "wikidata": "Q5724", "at": [80.411, 8.335], "sources": ["wp-anuradhapura-kingdom", "wd-anuradhapura-kingdom", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "turk-shahi",
@@ -53207,7 +53217,10 @@
      "wd-kingdom-of-cappadocia"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Mazaca", "en": "Mazaca", "de": "Mazaca", "es": "Mazaca", "fr": "Mazaca"}, "wikidata": "Q10439273", "at": [35.487, 38.722], "sources": ["wp-kingdom-of-cappadocia", "wd-kingdom-of-cappadocia", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Mazaca (dagens Kayseri); Wikidata anger samma stad under det senare namnet Caesarea Cappadociae.", "en": "Wikipedia gives Mazaca (present-day Kayseri); Wikidata gives the same city under its later name, Caesarea of Cappadocia.", "de": "Wikipedia nennt Mazaca (das heutige Kayseri); Wikidata nennt dieselbe Stadt unter ihrem späteren Namen Caesarea Cappadociae.", "es": "Wikipedia indica Mazaca (la actual Kayseri); Wikidata indica la misma ciudad con su nombre posterior, Cesarea de Capadocia.", "fr": "Wikipédia indique Mazaca (l’actuelle Kayseri) ; Wikidata indique la même ville sous son nom ultérieur, Césarée de Cappadoce."}}
+   ]
   },
   {
    "id": "kungariket-neapel",
@@ -53534,7 +53547,10 @@
      "wp-atropatene"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Ganzak", "en": "Ganzak", "de": "Ganzak", "es": "Gazaca", "fr": "Gazaca"}, "wikidata": "Q2607082", "at": [46.193, 37.012], "sources": ["wp-atropatene", "wd-atropatene", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Ganzak som huvudstad; Wikidata anger både Ganzak och Ardabil, utan årtal.", "en": "Wikipedia gives Ganzak as the capital; Wikidata gives both Ganzak and Ardabil, without years.", "de": "Wikipedia nennt Ganzak als Hauptstadt; Wikidata nennt Ganzak und Ardabil, ohne Jahreszahlen.", "es": "Wikipedia indica Ganzak como capital; Wikidata indica Gazaca y Ardebil, sin años.", "fr": "Wikipédia indique Ganzak comme capitale ; Wikidata indique Gazaca et Ardabil, sans dates."}}
+   ]
   },
   {
    "id": "mykenska-kulturen",
@@ -54747,7 +54763,12 @@
      "wp-wey-state"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Zhaoge", "en": "Zhaoge", "de": "Zhaoge", "es": "Zhaoge", "fr": "Zhaoge"}, "wikidata": "Q837807", "at": [114.194, 35.602], "to": -660, "sources": ["wp-wey-state", "wd-wey-state", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Zhaoge (till 661 f.Kr.), Chuqiu (659–629 f.Kr.) och Diqiu (629–241 f.Kr.); Wikidata anger bara Zhaoge. För Chuqiu och Diqiu länkar Wikipedia till dagens Xun och Puyang, och punkterna är deras.", "en": "Wikipedia gives Zhaoge (until 661 BC), Chuqiu (659–629 BC) and Diqiu (629–241 BC); Wikidata gives only Zhaoge. For Chuqiu and Diqiu, Wikipedia links to present-day Xun and Puyang, and the points are theirs.", "de": "Wikipedia nennt Zhaoge (bis 661 v. Chr.), Chuqiu (659–629 v. Chr.) und Diqiu (629–241 v. Chr.); Wikidata nennt nur Zhaoge. Für Chuqiu und Diqiu verlinkt Wikipedia auf das heutige Xun und Puyang, und die Punkte sind deren.", "es": "Wikipedia indica Zhaoge (hasta 661 a. C.), Chuqiu (659–629 a. C.) y Diqiu (629–241 a. C.); Wikidata indica solo Zhaoge. Para Chuqiu y Diqiu, Wikipedia enlaza con las actuales Xun y Puyang, y los puntos son los de estas.", "fr": "Wikipédia indique Zhaoge (jusqu’en 661 av. J.-C.), Chuqiu (659–629 av. J.-C.) et Diqiu (629–241 av. J.-C.) ; Wikidata n’indique que Zhaoge. Pour Chuqiu et Diqiu, Wikipédia renvoie aux actuelles Xun et Puyang, dont les points sont repris."}},
+    {"name": {"sv": "Chuqiu", "en": "Chuqiu", "de": "Chuqiu", "es": "Chuqiu", "fr": "Chuqiu"}, "wikidata": "Q1198741", "at": [114.544, 35.672], "from": -658, "to": -628, "sources": ["wp-wey-state", "wd-wey-state", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Zhaoge (till 661 f.Kr.), Chuqiu (659–629 f.Kr.) och Diqiu (629–241 f.Kr.); Wikidata anger bara Zhaoge. För Chuqiu och Diqiu länkar Wikipedia till dagens Xun och Puyang, och punkterna är deras.", "en": "Wikipedia gives Zhaoge (until 661 BC), Chuqiu (659–629 BC) and Diqiu (629–241 BC); Wikidata gives only Zhaoge. For Chuqiu and Diqiu, Wikipedia links to present-day Xun and Puyang, and the points are theirs.", "de": "Wikipedia nennt Zhaoge (bis 661 v. Chr.), Chuqiu (659–629 v. Chr.) und Diqiu (629–241 v. Chr.); Wikidata nennt nur Zhaoge. Für Chuqiu und Diqiu verlinkt Wikipedia auf das heutige Xun und Puyang, und die Punkte sind deren.", "es": "Wikipedia indica Zhaoge (hasta 661 a. C.), Chuqiu (659–629 a. C.) y Diqiu (629–241 a. C.); Wikidata indica solo Zhaoge. Para Chuqiu y Diqiu, Wikipedia enlaza con las actuales Xun y Puyang, y los puntos son los de estas.", "fr": "Wikipédia indique Zhaoge (jusqu’en 661 av. J.-C.), Chuqiu (659–629 av. J.-C.) et Diqiu (629–241 av. J.-C.) ; Wikidata n’indique que Zhaoge. Pour Chuqiu et Diqiu, Wikipédia renvoie aux actuelles Xun et Puyang, dont les points sont repris."}},
+    {"name": {"sv": "Diqiu", "en": "Diqiu", "de": "Diqiu", "es": "Diqiu", "fr": "Diqiu"}, "wikidata": "Q404484", "at": [115.03, 35.764], "from": -628, "sources": ["wp-wey-state", "wd-wey-state", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Zhaoge (till 661 f.Kr.), Chuqiu (659–629 f.Kr.) och Diqiu (629–241 f.Kr.); Wikidata anger bara Zhaoge. För Chuqiu och Diqiu länkar Wikipedia till dagens Xun och Puyang, och punkterna är deras.", "en": "Wikipedia gives Zhaoge (until 661 BC), Chuqiu (659–629 BC) and Diqiu (629–241 BC); Wikidata gives only Zhaoge. For Chuqiu and Diqiu, Wikipedia links to present-day Xun and Puyang, and the points are theirs.", "de": "Wikipedia nennt Zhaoge (bis 661 v. Chr.), Chuqiu (659–629 v. Chr.) und Diqiu (629–241 v. Chr.); Wikidata nennt nur Zhaoge. Für Chuqiu und Diqiu verlinkt Wikipedia auf das heutige Xun und Puyang, und die Punkte sind deren.", "es": "Wikipedia indica Zhaoge (hasta 661 a. C.), Chuqiu (659–629 a. C.) y Diqiu (629–241 a. C.); Wikidata indica solo Zhaoge. Para Chuqiu y Diqiu, Wikipedia enlaza con las actuales Xun y Puyang, y los puntos son los de estas.", "fr": "Wikipédia indique Zhaoge (jusqu’en 661 av. J.-C.), Chuqiu (659–629 av. J.-C.) et Diqiu (629–241 av. J.-C.) ; Wikidata n’indique que Zhaoge. Pour Chuqiu et Diqiu, Wikipédia renvoie aux actuelles Xun et Puyang, dont les points sont repris."}}
+   ]
   },
   {
    "id": "ostra-kushan",
@@ -55105,7 +55126,10 @@
      "wp-kingdom-of-bithynia"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Nikomedia", "en": "Nicomedia", "de": "Nikomedien", "es": "Nicomedia", "fr": "Nicomédie"}, "wikidata": "Q209349", "at": [29.918, 40.763], "from": -263, "sources": ["wp-kingdom-of-bithynia", "wd-kingdom-of-bithynia", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger huvudstaden; Wikidata anger ingen huvudstad för riket. Enligt Wikidata grundades Nikomedia 264 f.Kr., så staden visas från det året; för tiden före anger källorna ingen huvudstad.", "en": "Only Wikipedia gives the capital; Wikidata gives no capital for the kingdom. According to Wikidata, Nicomedia was founded in 264 BC, so the city is shown from that year; for the period before, the sources give no capital.", "de": "Nur Wikipedia nennt die Hauptstadt; Wikidata nennt keine Hauptstadt des Reiches. Nach Wikidata wurde Nikomedien 264 v. Chr. gegründet, daher wird die Stadt ab diesem Jahr gezeigt; für die Zeit davor nennen die Quellen keine Hauptstadt.", "es": "Solo Wikipedia indica la capital; Wikidata no indica ninguna capital para el reino. Según Wikidata, Nicomedia fue fundada en 264 a. C., por lo que la ciudad se muestra desde ese año; para el período anterior, las fuentes no indican ninguna capital.", "fr": "Seule Wikipédia indique la capitale ; Wikidata n’indique aucune capitale pour le royaume. Selon Wikidata, Nicomédie fut fondée en 264 av. J.-C. ; la ville est donc affichée à partir de cette année, et pour la période antérieure les sources n’indiquent aucune capitale."}}
+   ]
   },
   {
    "id": "staten-zheng",
@@ -55520,7 +55544,10 @@
      "wd-tengzhou"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Tengzhou", "en": "Tengzhou", "de": "Tengzhou", "es": "Tengzhou", "fr": "Tengzhou"}, "wikidata": "Q1207076", "at": [117.15, 35.083], "sources": ["wp-teng-state", "wd-teng-state", "wd-tengzhou", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "kosala",
@@ -55613,7 +55640,10 @@
      "wd-mathura"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Mathura", "en": "Mathura", "de": "Mathura", "es": "Mathura", "fr": "Mathura"}, "wikidata": "Q200311", "at": [77.674, 27.492], "sources": ["wp-surasena", "wd-surasena", "wd-mathura", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "panchala",
@@ -55845,7 +55875,10 @@
      "wp-sebennytos"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Sebennytos", "en": "Sebennytos", "de": "Sebennytos", "es": "Sebennitos", "fr": "Sebennytos"}, "wikidata": "Q1243772", "at": [31.243, 30.962], "sources": ["wp-thirtieth-dynasty-of-egypt", "wp-sebennytos", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger huvudstaden; Wikidata anger ingen huvudstad för dynastin. Platsen är dagens Samannud enligt Wikipedia och Wikidata.", "en": "Only Wikipedia gives the capital; Wikidata gives no capital for the dynasty. The site is present-day Samannud according to Wikipedia and Wikidata.", "de": "Nur Wikipedia nennt die Hauptstadt; Wikidata nennt keine Hauptstadt für die Dynastie. Der Ort ist nach Wikipedia und Wikidata das heutige Samannud.", "es": "Solo Wikipedia indica la capital; Wikidata no indica ninguna capital para la dinastía. El lugar es la actual Samannud según Wikipedia y Wikidata.", "fr": "Seule Wikipédia indique la capitale ; Wikidata n’indique aucune capitale pour la dynastie. Le site est l’actuelle Samannoud selon Wikipédia et Wikidata."}}
+   ]
   },
   {
    "id": "nandariket",
@@ -55891,7 +55924,10 @@
      "wp-pataliputra"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Pataliputra", "en": "Pataliputra", "de": "Pataliputra", "es": "Pataliputra", "fr": "Pataliputra"}, "wikidata": "Q389755", "at": [85.144, 25.611], "sources": ["wp-nanda-empire", "wd-nanda-empire", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "kanva",
@@ -56312,7 +56348,10 @@
      "wd-pergamon"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Pergamon", "en": "Pergamon", "de": "Pergamon", "es": "Pérgamo", "fr": "Pergame"}, "wikidata": "Q18986", "at": [27.183, 39.117], "sources": ["wp-kingdom-of-pergamon", "wd-kingdom-of-pergamon", "wd-pergamon", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "haryankadynastin",
@@ -56451,7 +56490,10 @@
      "wd-timna"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Timna", "en": "Timna", "de": "Timna", "es": "Timna", "fr": "Timna"}, "wikidata": "Q1533048", "at": [45.816, 15.002], "sources": ["wp-qataban", "wd-qataban", "wd-timna", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "norra-yan",
@@ -56636,7 +56678,10 @@
      "wd-kutaisi"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Aia (Kutaisi)", "en": "Aea (Kutaisi)", "de": "Aia (Kutaissi)", "es": "Ea (Kutaisi)", "fr": "Aia (Koutaïssi)"}, "wikidata": "Q172415", "at": [42.706, 42.272], "sources": ["wp-colchis", "wd-colchis", "wd-kutaisi", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia kallar huvudstaden Aia och likställer den med dagens Kutaisi; Wikidata anger Kutaisi.", "en": "Wikipedia calls the capital Aea and identifies it with present-day Kutaisi; Wikidata gives Kutaisi.", "de": "Wikipedia nennt die Hauptstadt Aia und setzt sie mit dem heutigen Kutaissi gleich; Wikidata nennt Kutaissi.", "es": "Wikipedia llama a la capital Ea y la identifica con la actual Kutaisi; Wikidata indica Kutaisi.", "fr": "Wikipédia appelle la capitale Aia et l’identifie à l’actuelle Koutaïssi ; Wikidata indique Koutaïssi."}}
+   ]
   },
   {
    "id": "illyriska-kungariket",
@@ -56863,7 +56908,10 @@
      "wd-fifteenth-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Avaris", "en": "Avaris", "de": "Avaris", "es": "Avaris", "fr": "Avaris"}, "wikidata": "Q309282", "at": [31.823, 30.786], "sources": ["wp-fifteenth-dynasty-of-egypt", "wd-fifteenth-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger huvudstaden; Wikidata anger ingen huvudstad för dynastin. Koordinaterna är Avaris enligt Wikidata.", "en": "Only Wikipedia gives the capital; Wikidata gives no capital for the dynasty. The coordinates are those of Avaris according to Wikidata.", "de": "Nur Wikipedia nennt die Hauptstadt; Wikidata nennt keine Hauptstadt für die Dynastie. Die Koordinaten sind die von Avaris nach Wikidata.", "es": "Solo Wikipedia indica la capital; Wikidata no indica ninguna capital para la dinastía. Las coordenadas son las de Avaris según Wikidata.", "fr": "Seule Wikipédia indique la capitale ; Wikidata n’indique aucune capitale pour la dynastie. Les coordonnées sont celles de Avaris selon Wikidata."}}
+   ]
   },
   {
    "id": "sextonde-dynastin",
@@ -56907,7 +56955,10 @@
      "wd-sixteenth-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Thebe", "en": "Thebes", "de": "Theben", "es": "Tebas", "fr": "Thèbes"}, "wikidata": "Q101583", "at": [32.61, 25.721], "sources": ["wp-sixteenth-dynasty-of-egypt", "wd-sixteenth-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger huvudstaden; Wikidata anger ingen huvudstad för dynastin. Koordinaterna är Thebes enligt Wikidata.", "en": "Only Wikipedia gives the capital; Wikidata gives no capital for the dynasty. The coordinates are those of Thebes according to Wikidata.", "de": "Nur Wikipedia nennt die Hauptstadt; Wikidata nennt keine Hauptstadt für die Dynastie. Die Koordinaten sind die von Theben nach Wikidata.", "es": "Solo Wikipedia indica la capital; Wikidata no indica ninguna capital para la dinastía. Las coordenadas son las de Tebas según Wikidata.", "fr": "Seule Wikipédia indique la capitale ; Wikidata n’indique aucune capitale pour la dynastie. Les coordonnées sont celles de Thèbes selon Wikidata."}}
+   ]
   },
   {
    "id": "sjuttonde-dynastin",
@@ -56951,7 +57002,10 @@
      "wd-seventeenth-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Thebe", "en": "Thebes", "de": "Theben", "es": "Tebas", "fr": "Thèbes"}, "wikidata": "Q101583", "at": [32.61, 25.721], "sources": ["wp-seventeenth-dynasty-of-egypt", "wd-seventeenth-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger huvudstaden; Wikidata anger ingen huvudstad för dynastin. Koordinaterna är Thebes enligt Wikidata.", "en": "Only Wikipedia gives the capital; Wikidata gives no capital for the dynasty. The coordinates are those of Thebes according to Wikidata.", "de": "Nur Wikipedia nennt die Hauptstadt; Wikidata nennt keine Hauptstadt für die Dynastie. Die Koordinaten sind die von Theben nach Wikidata.", "es": "Solo Wikipedia indica la capital; Wikidata no indica ninguna capital para la dinastía. Las coordenadas son las de Tebas según Wikidata.", "fr": "Seule Wikipédia indique la capitale ; Wikidata n’indique aucune capitale pour la dynastie. Les coordonnées sont celles de Thèbes selon Wikidata."}}
+   ]
   },
   {
    "id": "sjolandsdynastin",
@@ -62899,7 +62953,10 @@
      "wd-viratnagar"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Viratnagar (Bairat)", "en": "Viratnagar (Bairat)", "de": "Viratnagar (Bairat)", "es": "Viratnagar (Bairat)", "fr": "Viratnagar (Bairat)"}, "wikidata": "Q2544533", "at": [76.18, 27.45], "sources": ["wp-matsya", "wd-matsya", "wd-viratnagar", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "minoiska-kulturen",
