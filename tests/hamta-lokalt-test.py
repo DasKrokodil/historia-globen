@@ -336,6 +336,35 @@ def huvudstader():
         fr = ut[0]['wikipedia'][0]['faktaruta']
         check(fr == {'capital': '[[Amasya|Amaseia]], [[Sinope]]', 'year_start': '281 BC', 'year_end': '62 AD'}, f'faktarutan utan ref ({fr})')
         check(ut[1]['wikipedia'] == [{'titel': 'Qataban', 'saknas': True}] and 'inte hämtad' in hs.text(ut), 'ej hämtad artikel syns')
+    # --huvudstader kvar: alla riken utan huvudstad (inte capitalPoint eller areaKind), och SPARQL delad i bitar om SPARQL_BIT
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'data' / 'empires').mkdir(parents=True)
+        grupper = [{'id': f'r{i}', 'facts': {'sources': [f'wd-r{i}']}} for i in range(hl.SPARQL_BIT + 5)]
+        grupper += [{'id': 'har', 'capitals': [{}]}, {'id': 'punkt', 'capitalPoint': {'capital': {}}}, {'id': 'kultur', 'areaKind': 'culture'}]
+        (rot / 'data' / 'empires' / 'index.json').write_text(json.dumps({'groups': grupper}), encoding='utf-8')
+        (rot / 'data' / 'sources.json').write_text(json.dumps({'sources': [
+            {'id': f'wd-r{i}', 'url': f'https://www.wikidata.org/wiki/Q{100 + i}'} for i in range(hl.SPARQL_BIT + 5)]}), encoding='utf-8')
+        ids = hl.las_rikesid(['kvar'], rot)
+        check(ids == [f'r{i}' for i in range(hl.SPARQL_BIT + 5)], 'kvar: riken med huvudstad, capitalPoint och areaKind hoppas över')
+        riken = hl.rike_kallor(ids, rot)
+        poster = hl.huvudstad_poster(riken)
+        check([p['filnamn'] for p in poster] == [hl.SPARQL_FIL + '-1', hl.SPARQL_FIL + '-2'] and 'wd%3AQ100' in poster[0]['ref']
+              and 'wd%3AQ100 ' not in poster[1]['ref'] and f'wd%3AQ{100 + hl.SPARQL_BIT}' in poster[1]['ref'], 'kvar: två SPARQL-frågor')
+        mapp = rot / 'ink'
+        mapp.mkdir()
+        bind = lambda q, stad: {'rike': {'value': f'http://www.wikidata.org/entity/{q}'}, 'stad': {'value': f'http://www.wikidata.org/entity/{stad}'},
+                                'rang': {'value': 'http://wikiba.se/ontology#NormalRank'}, 'koord': {'value': 'Point(10 20)'}, 'en': {'value': stad},
+                                'artikel': {'value': f'https://en.wikipedia.org/wiki/{q}'}}
+        (mapp / (hl.SPARQL_FIL + '-1.json')).write_text(json.dumps({'results': {'bindings': [bind('Q100', 'Q1')]}}), encoding='utf-8')
+        (mapp / (hl.SPARQL_FIL + '-2.json')).write_text(json.dumps({'results': {'bindings': [bind(f'Q{100 + hl.SPARQL_BIT}', 'Q2')]}}), encoding='utf-8')
+        nya = hl.artiklar_fran_sparql(mapp, riken)
+        check(sorted(p['filnamn'] for p in nya) == sorted([hl.wikipedia_filnamn('Q100'), hl.wikipedia_filnamn(f'Q{100 + hl.SPARQL_BIT}')]),
+              'kvar: artiklar ur båda SPARQL-svaren')
+        hl.skriv_manifest(mapp, riken, idag='2026-12-10')
+        ut = {r['id']: r for r in hs.sammanstall(mapp)}
+        check(ut['r0']['wikidata']['huvudstader'][0]['stad'] == 'Q1' and ut[f'r{hl.SPARQL_BIT}']['wikidata']['huvudstader'][0]['stad'] == 'Q2',
+              'sammanstall: läser alla SPARQL-svaren (sparqlFiler)')
     check(hs.wikidata_ar('+0427-01-01T00:00:00Z') == 427 and hs.wikidata_ar('-0001-01-01T00:00:00Z') == 0 and hs.wikidata_ar(None) is None,
           'wikidata_ar')
 

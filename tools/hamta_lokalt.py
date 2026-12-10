@@ -22,7 +22,9 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
                  eller en fil med ett id per rad (# är kommentar). Hämtar Wikidatas huvudstad (P36) med årtal och städernas
                  koordinater och namn på fem språk (en fråga till Wikidatas SPARQL-tjänst) och Wikipedia-artikelns inledning
                  med faktarutan för varje rike. Sparas oförändrat som JSON; agenten sammanställer med tools/huvudstader_lokalt.py
-                 och skriver datan själv. Verktyget väljer ingen huvudstad
+                 och skriver datan själv. Verktyget väljer ingen huvudstad. Ordet kvar i stället för id tar alla riken som ännu
+                 saknar huvudstad (inte stater utan känd gräns eller områden som inte är stater); Wikidata frågas då i bitar
+                 om 40 riken
   --bildkandidater  kandidaterna i data/utkast/bildkandidater/ för händelser som saknar bild: de två främsta per händelse
                  (licens "trolig" före "flagga", aldrig "avvisad"). Begränsa med --region Afrika|Amerika|Asien|Europa|Oceanien och
                  --per-handelse N. Filer som redan hämtats till en annan mapp under inkommande/ hoppas över. Underlag för
@@ -39,6 +41,7 @@ Exempel (från projektets rot):
     python3 tools/hamta_lokalt.py --namn kandidater-afrika --bildkandidater --region Afrika --push
     python3 tools/hamta_lokalt.py --namn vapen --original --lista vapen.txt --push
     python3 tools/hamta_lokalt.py --namn huvudstader-3 --huvudstader data/utkast/huvudstader/omgang-3.txt --push
+    python3 tools/hamta_lokalt.py --namn huvudstader-kvar --huvudstader kvar --push
 
 Mappen blir inkommande/<namn>/ med filerna och index.json. Kör du samma kommando igen hoppar verktyget över det som redan
 är hämtat och fortsätter där det slutade (bra när Wikimedia säger åt oss att vänta). --push lägger mappen på en egen gren
@@ -274,13 +277,25 @@ WIKIPEDIA_API = 'https://en.wikipedia.org/w/api.php'
 SPRAK = ('sv', 'en', 'de', 'es', 'fr')
 SPARQL_FIL = 'wikidata-huvudstader'
 MANIFEST = 'huvudstader.json'
+SPARQL_BIT = 40          # så många riken per SPARQL-fråga; fler delas i flera frågor (wikidata-huvudstader-1, -2 …), så att ingen fråga blir för lång
+KVAR = 'kvar'            # --huvudstader kvar: alla riken som ännu saknar huvudstad
 
 
-def las_rikesid(varden):
-    """Rikenas id ur --huvudstader: kommaseparerade id eller filer med ett id per rad (# är kommentar). Ordningen behålls."""
+def kvar_rikesid(rot=None):
+    """Alla riken i data/empires/index.json som ännu saknar huvudstad, i filens ordning: grupper utan capitals, utan capitalPoint
+    (stat utan känd gräns, har sin huvudstad där) och utan areaKind (områden som inte är stater får ingen huvudstad)."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    grupper = json.loads((rot / 'data' / 'empires' / 'index.json').read_text(encoding='utf-8'))['groups']
+    return [g['id'] for g in grupper if not g.get('capitals') and not g.get('capitalPoint') and not g.get('areaKind')]
+
+
+def las_rikesid(varden, rot=None):
+    """Rikenas id ur --huvudstader: kommaseparerade id eller filer med ett id per rad (# är kommentar), eller ordet kvar för alla
+    riken som ännu saknar huvudstad (kvar_rikesid). Ordningen behålls."""
     ids = []
     for v in varden:
-        rader = Path(v).read_text(encoding='utf-8').splitlines() if Path(v).is_file() else v.split(',')
+        rader = (kvar_rikesid(rot) if v.strip() == KVAR else
+                 Path(v).read_text(encoding='utf-8').splitlines() if Path(v).is_file() else v.split(','))
         for r in rader:
             r = r.split('#', 1)[0].strip()
             if r and r not in ids:
@@ -342,10 +357,17 @@ def wikipedia_filnamn(titel):
     return 'wikipedia__' + sakert_filnamn(titel.replace('.', '_'))
 
 
-def huvudstad_poster(riken):
-    """Poster för kor(): en SPARQL-fråga för alla riken och en Wikipedia-inledning per artikel i rikenas källor."""
+def sparql_bitar(riken):
+    """[(filnamn, qids)]: rikenas Wikidata-id i bitar om SPARQL_BIT. En enda bit heter wikidata-huvudstader som förut, flera
+    wikidata-huvudstader-1, -2 …."""
     qids = [r['qid'] for r in riken if r['qid']]
-    poster = [{'ref': sparql_url(qids), 'id': None, 'passa': False, 'filnamn': SPARQL_FIL, 'typ': 'json'}] if qids else []
+    bitar = [qids[i:i + SPARQL_BIT] for i in range(0, len(qids), SPARQL_BIT)]
+    return [(SPARQL_FIL if len(bitar) == 1 else f'{SPARQL_FIL}-{n}', b) for n, b in enumerate(bitar, 1)]
+
+
+def huvudstad_poster(riken):
+    """Poster för kor(): SPARQL-frågor för rikena (en per SPARQL_BIT riken) och en Wikipedia-inledning per artikel i rikenas källor."""
+    poster = [{'ref': sparql_url(b), 'id': None, 'passa': False, 'filnamn': f, 'typ': 'json'} for f, b in sparql_bitar(riken)]
     sedda = set()
     for r in riken:
         for t in r['wikipedia']:
@@ -358,10 +380,11 @@ def huvudstad_poster(riken):
 def artiklar_fran_sparql(mapp, riken):
     """Wikidatas engelska artikel för varje rike (ur det hämtade SPARQL-svaret), om den inte redan finns bland rikets källor.
     Lägger titeln i rikets lista och returnerar nya poster."""
-    f = Path(mapp) / (SPARQL_FIL + '.json')
-    if not f.exists():
-        return []
-    rader = json.loads(f.read_text(encoding='utf-8')).get('results', {}).get('bindings', [])
+    rader = []
+    for namn, _ in sparql_bitar(riken):
+        f = Path(mapp) / (namn + '.json')
+        if f.exists():
+            rader += json.loads(f.read_text(encoding='utf-8')).get('results', {}).get('bindings', [])
     per_qid = {}
     for b in rader:
         url = b.get('artikel', {}).get('value', '')
@@ -382,7 +405,7 @@ def artiklar_fran_sparql(mapp, riken):
 def skriv_manifest(mapp, riken, idag=None):
     """huvudstader.json: vilka riken omgången gäller, med Wikidata-id och artiklar, för tools/huvudstader_lokalt.py."""
     d = {'schema': 'historia-globen/huvudstader-inkommande@1', 'datum': idag or date.today().isoformat(),
-         'sparql': SPARQL_FIL + '.json',
+         'sparql': SPARQL_FIL + '.json', 'sparqlFiler': [f + '.json' for f, _ in sparql_bitar(riken)],
          'riken': [dict(r, wikipediaFiler=[wikipedia_filnamn(t) + '.json' for t in r['wikipedia']]) for r in riken]}
     (Path(mapp) / MANIFEST).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
@@ -597,8 +620,8 @@ def main(argv=None):
     ap.add_argument('--bildkandidater', action='store_true', help='kandidaterna i data/utkast/bildkandidater/ för händelser som saknar bild')
     ap.add_argument('--region', help='med --bildkandidater: bara en världsdel (Afrika, Amerika, Asien, Europa, Oceanien)')
     ap.add_argument('--per-handelse', type=int, default=2, help='med --bildkandidater: högst så många kandidater per händelse (standard 2)')
-    ap.add_argument('--huvudstader', action='append', default=[], metavar='ID,ID|FIL',
-                    help='källorna för rikenas huvudstäder: rikenas id (kommaseparerade) eller en fil med ett id per rad (#3181)')
+    ap.add_argument('--huvudstader', action='append', default=[], metavar='ID,ID|FIL|kvar',
+                    help='källorna för rikenas huvudstäder: rikenas id (kommaseparerade) eller en fil med ett id per rad, eller kvar för alla riken som saknar huvudstad (#3181)')
     ap.add_argument('--original', action='store_true', help='originalfilen i stället för en 960 px bred bild (SVG, vapen, flaggor)')
     ap.add_argument('--bredd', type=int, default=MINIATYR_BREDD, help=f'bredd i bildpunkter på bilden som hämtas (standard {MINIATYR_BREDD})')
     ap.add_argument('--ut', default='inkommande', help='föräldermapp (standard inkommande)')

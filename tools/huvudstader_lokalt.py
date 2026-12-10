@@ -87,8 +87,13 @@ def sammanstall(mapp):
     """Lista med ett objekt per rike i huvudstader.json: wikidata (som wikidata_per_rike) och wikipedia [{titel, faktaruta}]."""
     mapp = Path(mapp)
     man = json.loads((mapp / 'huvudstader.json').read_text(encoding='utf-8'))
-    sp = mapp / man.get('sparql', 'wikidata-huvudstader.json')
-    wd = wikidata_per_rike(json.loads(sp.read_text(encoding='utf-8'))) if sp.exists() else {}
+    # Flera SPARQL-svar när omgången har fler riken än en fråga rymmer (sparqlFiler, --huvudstader kvar); äldre mappar har bara sparql
+    rader = []
+    for fil in man.get('sparqlFiler') or [man.get('sparql', 'wikidata-huvudstader.json')]:
+        sp = mapp / fil
+        if sp.exists():
+            rader += json.loads(sp.read_text(encoding='utf-8')).get('results', {}).get('bindings', [])
+    wd = wikidata_per_rike({'results': {'bindings': rader}})
     ut = []
     for r in man['riken']:
         wp = []
