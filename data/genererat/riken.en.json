@@ -214,8 +214,12 @@
 "konungariket-danmark":{"flags":{"0":{"label":{"en":"The kings’ banner: white cross on red"}},"1":{"label":{"en":"The kings’ banner: white cross on red"}},"2":{"label":{"en":"Dannebrog, flag of Denmark"}}}},
 "storfurstendomet-litauen":{"flags":{"0":{"label":{"en":"The horseman (Vytis) on red, banner of the Grand Duchy"}}}},
 "kastilianska-kronan":{"flags":{"0":{"label":{"en":"Arms of Castile and León: castle and lion"}}}},
+"frygien":{"capitals":{"0":{"note":{"en":"Only Wikipedia gives the capital; Wikidata gives no capital for Phrygia. The coordinates are those of Gordion according to Wikidata."}}}},
+"staten-lu":{"capitals":{"0":{"note":{"en":"Wikipedia says the state’s capital was at Qufu, but the infobox also lists Lushan and the city of Yan as capitals, without years. Wikidata gives Qufu."}}}},
+"staten-song":{"capitals":{"0":{"note":{"en":"Wikipedia gives Shangqiu; Wikidata gives Suiyang, an urban district of Shangqiu. The coordinates are those of Shangqiu according to Wikidata."}}}},
 "monaco":{"flags":{"0":{"label":{"en":"Flag of Monaco"}}}},
 "saint-kitts-och-nevis":{"flags":{"0":{"label":{"en":"Flag of Saint Kitts and Nevis"}}}},
 "tonga":{"flags":{"0":{"label":{"en":"Flag of Tonga"}}}},
-"tuvalu":{"flags":{"0":{"label":{"en":"Flag of Tuvalu"}},"1":{"label":{"en":"Flag of Tuvalu"}}}}
+"tuvalu":{"flags":{"0":{"label":{"en":"Flag of Tuvalu"}},"1":{"label":{"en":"Flag of Tuvalu"}}}},
+"avanti":{"capitals":{"0":{"note":{"en":"Wikipedia gives Ujjayini (present-day Ujjain) as the capital of northern Avanti and Mahishmati as the centre of the southern part; Wikidata gives Ujjain."}}}}
 }}

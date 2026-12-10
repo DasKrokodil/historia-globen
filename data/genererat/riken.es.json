@@ -198,8 +198,12 @@
 "konungariket-danmark":{"flags":{"0":{"label":{"es":"Estandarte de los reyes: cruz blanca sobre rojo"}},"1":{"label":{"es":"Estandarte de los reyes: cruz blanca sobre rojo"}},"2":{"label":{"es":"Dannebrog, bandera de Dinamarca"}}}},
 "storfurstendomet-litauen":{"flags":{"0":{"label":{"es":"El jinete (Vytis) sobre rojo, estandarte del Gran Ducado"}}}},
 "kastilianska-kronan":{"flags":{"0":{"label":{"es":"Escudo de Castilla y León: castillo y león"}}}},
+"frygien":{"capitals":{"0":{"note":{"es":"Solo Wikipedia indica la capital; Wikidata no indica ninguna capital para Frigia. Las coordenadas son las de Gordio según Wikidata."}}}},
+"staten-lu":{"capitals":{"0":{"note":{"es":"Wikipedia dice que la capital del Estado estaba en Qufu, pero el cuadro informativo también enumera Lushan y la ciudad de Yan como capitales, sin años. Wikidata indica Qufu."}}}},
+"staten-song":{"capitals":{"0":{"note":{"es":"Wikipedia indica Shangqiu; Wikidata indica Suiyang, un distrito urbano de Shangqiu. Las coordenadas son las de Shangqiu según Wikidata."}}}},
 "monaco":{"flags":{"0":{"label":{"es":"Bandera de Mónaco"}}}},
 "saint-kitts-och-nevis":{"flags":{"0":{"label":{"es":"Bandera de San Cristóbal y Nieves"}}}},
 "tonga":{"flags":{"0":{"label":{"es":"Bandera de Tonga"}}}},
-"tuvalu":{"flags":{"0":{"label":{"es":"Bandera de Tuvalu"}},"1":{"label":{"es":"Bandera de Tuvalu"}}}}
+"tuvalu":{"flags":{"0":{"label":{"es":"Bandera de Tuvalu"}},"1":{"label":{"es":"Bandera de Tuvalu"}}}},
+"avanti":{"capitals":{"0":{"note":{"es":"Wikipedia indica Ujjayini (la actual Ujjain) como capital del norte de Avanti y Mahishmati como centro de la parte sur; Wikidata indica Ujjain."}}}}
 }}

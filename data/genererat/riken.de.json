@@ -193,8 +193,12 @@
 "konungariket-danmark":{"flags":{"0":{"label":{"de":"Banner der Könige: weißes Kreuz auf Rot"}},"1":{"label":{"de":"Banner der Könige: weißes Kreuz auf Rot"}},"2":{"label":{"de":"Dannebrog, Flagge Dänemarks"}}}},
 "storfurstendomet-litauen":{"flags":{"0":{"label":{"de":"Der Reiter (Vytis) auf Rot, Banner des Großfürstentums"}}}},
 "kastilianska-kronan":{"flags":{"0":{"label":{"de":"Wappen von Kastilien und León: Burg und Löwe"}}}},
+"frygien":{"capitals":{"0":{"note":{"de":"Nur Wikipedia nennt die Hauptstadt; Wikidata nennt keine Hauptstadt Phrygiens. Die Koordinaten sind die von Gordion nach Wikidata."}}}},
+"staten-lu":{"capitals":{"0":{"note":{"de":"Wikipedia sagt, die Hauptstadt des Staates habe in Qufu gelegen, doch der Infokasten nennt auch Lushan und die Stadt Yan als Hauptstädte, ohne Jahreszahlen. Wikidata nennt Qufu."}}}},
+"staten-song":{"capitals":{"0":{"note":{"de":"Wikipedia nennt Shangqiu; Wikidata nennt Suiyang, einen Stadtbezirk von Shangqiu. Die Koordinaten sind die von Shangqiu nach Wikidata."}}}},
 "monaco":{"flags":{"0":{"label":{"de":"Flagge Monacos"}}}},
 "saint-kitts-och-nevis":{"flags":{"0":{"label":{"de":"Flagge von St. Kitts und Nevis"}}}},
 "tonga":{"flags":{"0":{"label":{"de":"Flagge Tongas"}}}},
-"tuvalu":{"flags":{"0":{"label":{"de":"Flagge Tuvalus"}},"1":{"label":{"de":"Flagge Tuvalus"}}}}
+"tuvalu":{"flags":{"0":{"label":{"de":"Flagge Tuvalus"}},"1":{"label":{"de":"Flagge Tuvalus"}}}},
+"avanti":{"capitals":{"0":{"note":{"de":"Wikipedia nennt Ujjayini (das heutige Ujjain) als Hauptstadt des nördlichen Avanti und Mahishmati als Zentrum des südlichen Teils; Wikidata nennt Ujjain."}}}}
 }}

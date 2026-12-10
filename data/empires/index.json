@@ -50287,7 +50287,10 @@
      "wd-phrygia"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Gordion", "en": "Gordion", "de": "Gordion", "es": "Gordio", "fr": "Gordion"}, "wikidata": "Q542854", "at": [31.979, 39.65], "sources": ["wp-phrygia", "wd-phrygia", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger huvudstaden; Wikidata anger ingen huvudstad för Frygien. Koordinaterna är Gordions enligt Wikidata.", "en": "Only Wikipedia gives the capital; Wikidata gives no capital for Phrygia. The coordinates are those of Gordion according to Wikidata.", "de": "Nur Wikipedia nennt die Hauptstadt; Wikidata nennt keine Hauptstadt Phrygiens. Die Koordinaten sind die von Gordion nach Wikidata.", "es": "Solo Wikipedia indica la capital; Wikidata no indica ninguna capital para Frigia. Las coordenadas son las de Gordio según Wikidata.", "fr": "Seule Wikipédia indique la capitale ; Wikidata n’indique aucune capitale pour la Phrygie. Les coordonnées sont celles de Gordion selon Wikidata."}}
+   ]
   },
   {
    "id": "vandalriket",
@@ -54001,7 +54004,10 @@
      "wd-qufu"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Qufu", "en": "Qufu", "de": "Qufu", "es": "Qufu", "fr": "Qufu"}, "wikidata": "Q210287", "at": [116.983, 35.6], "sources": ["wp-lu-state", "wd-lu-state", "wd-qufu", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia säger att statens huvudstad låg i Qufu, men faktarutan räknar också upp Lushan och staden Yan som huvudstäder, utan årtal. Wikidata anger Qufu.", "en": "Wikipedia says the state’s capital was at Qufu, but the infobox also lists Lushan and the city of Yan as capitals, without years. Wikidata gives Qufu.", "de": "Wikipedia sagt, die Hauptstadt des Staates habe in Qufu gelegen, doch der Infokasten nennt auch Lushan und die Stadt Yan als Hauptstädte, ohne Jahreszahlen. Wikidata nennt Qufu.", "es": "Wikipedia dice que la capital del Estado estaba en Qufu, pero el cuadro informativo también enumera Lushan y la ciudad de Yan como capitales, sin años. Wikidata indica Qufu.", "fr": "Wikipédia indique que la capitale de l’État se trouvait à Qufu, mais l’infobox cite aussi Lushan et la ville de Yan comme capitales, sans dates. Wikidata indique Qufu."}}
+   ]
   },
   {
    "id": "staten-song",
@@ -54046,7 +54052,10 @@
      "wd-suiyang"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Shangqiu", "en": "Shangqiu", "de": "Shangqiu", "es": "Shangqiu", "fr": "Shangqiu"}, "wikidata": "Q404817", "at": [115.647, 34.426], "sources": ["wp-song-state", "wd-song-state", "wd-suiyang", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Shangqiu; Wikidata anger Suiyang, ett stadsdistrikt i Shangqiu. Koordinaterna är Shangqius enligt Wikidata.", "en": "Wikipedia gives Shangqiu; Wikidata gives Suiyang, an urban district of Shangqiu. The coordinates are those of Shangqiu according to Wikidata.", "de": "Wikipedia nennt Shangqiu; Wikidata nennt Suiyang, einen Stadtbezirk von Shangqiu. Die Koordinaten sind die von Shangqiu nach Wikidata.", "es": "Wikipedia indica Shangqiu; Wikidata indica Suiyang, un distrito urbano de Shangqiu. Las coordenadas son las de Shangqiu según Wikidata.", "fr": "Wikipédia indique Shangqiu ; Wikidata indique Suiyang, un district urbain de Shangqiu. Les coordonnées sont celles de Shangqiu selon Wikidata."}}
+   ]
   },
   {
    "id": "tjugotredje-dynastin",
@@ -54200,6 +54209,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Qarnawu", "en": "Qarnawu", "de": "Qarnawu", "es": "Qarnawu", "fr": "Qarnawu"}, "wikidata": "Q1517913", "at": [44.815, 16.128], "sources": ["wp-main", "wd-qarnawu", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -62788,7 +62800,10 @@
      "wd-ujjain"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Ujjain", "en": "Ujjain", "de": "Ujjain", "es": "Ujjain", "fr": "Ujjain"}, "wikidata": "Q200119", "at": [75.777, 23.183], "sources": ["wp-avanti", "wd-avanti", "wd-ujjain", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Ujjayini (dagens Ujjain) som huvudstad för norra Avanti och Mahishmati som centrum för den södra delen; Wikidata anger Ujjain.", "en": "Wikipedia gives Ujjayini (present-day Ujjain) as the capital of northern Avanti and Mahishmati as the centre of the southern part; Wikidata gives Ujjain.", "de": "Wikipedia nennt Ujjayini (das heutige Ujjain) als Hauptstadt des nördlichen Avanti und Mahishmati als Zentrum des südlichen Teils; Wikidata nennt Ujjain.", "es": "Wikipedia indica Ujjayini (la actual Ujjain) como capital del norte de Avanti y Mahishmati como centro de la parte sur; Wikidata indica Ujjain.", "fr": "Wikipédia indique Ujjayini (l’actuelle Ujjain) comme capitale du nord de l’Avanti et Mahishmati comme centre de la partie sud ; Wikidata indique Ujjain."}}
+   ]
   },
   {
    "id": "matsya",
