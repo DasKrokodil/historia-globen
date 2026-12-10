@@ -5883,6 +5883,21 @@
       }
     },
     {
+      "eventId": "kratersjon-i-trou-au-natron",
+      "eventTitle": "En djup kratersjö i Tibesti",
+      "file": "images/events/kratersjon-i-trou-au-natron.webp",
+      "kind": "historisk",
+      "credit": "ESA, innehåller bearbetade Copernicus Sentinel-data (2019) / Wikimedia Commons",
+      "license": "CC BY-SA 3.0 IGO",
+      "source": {
+        "id": "commons-bild-kratersjon-i-trou-au-natron",
+        "title": "Tarso Toussidé, Chad – ESA (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tarso_Toussidé,_Chad_ESA23395159.jpeg",
+        "license": "CC BY-SA 3.0 IGO",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "eventId": "kristi-kyrka-grundas-1830",
       "eventTitle": "Joseph Smith grundar den första kyrkan i sista dagars heliga-rörelsen",
       "file": "images/events/kristi-kyrka-grundas-1830.webp",
@@ -13545,6 +13560,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Conquista-de-M%C3%A9xico-por-Cort%C3%A9s-Tenochtitlan-Painting.png",
         "license": "Public domain",
         "checked": "2026-10-30"
+      }
+    },
+    {
+      "eventId": "tenoumerkratern",
+      "eventTitle": "Meteoritkratern Tenoumer i Sahara",
+      "file": "images/events/tenoumerkratern.webp",
+      "kind": "historisk",
+      "credit": "ESA, innehåller bearbetade Copernicus Sentinel-data (2022) / Wikimedia Commons",
+      "license": "CC BY-SA 3.0 IGO",
+      "source": {
+        "id": "commons-bild-tenoumerkratern",
+        "title": "Tenoumer Crater, Mauritania – ESA (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tenoumer_Crater,_Mauritania_ESA24333973.jpeg",
+        "license": "CC BY-SA 3.0 IGO",
+        "checked": "2026-12-10"
       }
     },
     {
