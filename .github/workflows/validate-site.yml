@@ -64,6 +64,8 @@ jobs:
         run: python3 -I tests/bildbatch-test.py
       - name: Kontrollera att faktakandidater.py räknar om årtal, håller taket för krig, sorterar bort dubbletter och bara skriver draft utan text under data/utkast/ (#2583)
         run: python3 -I tests/faktakandidater-test.py
+      - name: Kontrollera att personpoang.py räknar poäng, sorterar bort levande, räknar år utan år 0 och väntar ut 429 med falsk transport (#3108)
+        run: python3 -I tests/personpoang-test.py
       - name: Kontrollera att kalla_hamta.py cachar, hämtar i batch, räknar år utan år 0 och jämför utkast mot källa (#2631)
         run: python3 -I tests/kalla-hamta-test.py
       - name: Kontrollera att pipelinegrenar bara ändrar data/utkast/ och att faktautkast är draft utan text (#2183)

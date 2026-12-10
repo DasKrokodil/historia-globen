@@ -1,0 +1,67 @@
+# Poäng för personkandidaterna (#3108, del av #161 och #2643, beslutet 2026-12-09 punkt 8): körs i Actions utan agent.
+# tools/personpoang.py hämtar de 3 000 kandidaternas Wikidata-poster med wbgetentities (50 per anrop) och räknar poäng
+# (språkversioner + uppslagsverksfamiljer), fält och grov kulturkrets. Wikidata kan svara med HTTP 429; verktyget
+# respekterar Retry-After och väntar ut det (högst 4 timmar), så en agent betalar inte för väntetiden.
+# Bara workflow_dispatch. Inga hemligheter. Resultatet (data/utkast/teman/personer-poang.json) hamnar på en ny gren
+# fakta/personpoang-<körnings-id>; ingen pull request och aldrig main. Grinden (tests/utkast-grans-test.py) gäller
+# grenar som heter fakta/*.
+name: Räkna poäng för personkandidaterna
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Grenen som har verktyget (till exempel claude/issue-3108-personpoang eller main)
+        required: true
+        default: main
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: personpoang
+  cancel-in-progress: false
+
+jobs:
+  poang:
+    name: Räkna poängen
+    runs-on: ubuntu-latest
+    timeout-minutes: 250
+    permissions:
+      contents: write
+    env:
+      REF: ${{ inputs.ref }}
+    steps:
+      - name: Kontrollera indata
+        run: |
+          [[ "$REF" =~ ^[A-Za-z0-9._/-]+$ && "$REF" != *..* ]] || { echo "::error::Ogiltigt grennamn"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prov
+        run: python3 -I tests/personpoang-test.py
+      - name: Räkna med tools/personpoang.py
+        run: |
+          set -euo pipefail
+          # Verktyget väntar ut 429 i högst 4 timmar och cachar svaren; en avbruten körning kan köras om.
+          python3 tools/personpoang.py --max-timmar 3.9 2>&1 | tee "$RUNNER_TEMP/kor.log"
+          grep -E '^(skrev|hämtade) ' "$RUNNER_TEMP/kor.log" >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Lägg resultatet på en ny gren
+        run: |
+          set -euo pipefail
+          # Grinden (#2183): bara data/utkast/ får vara ändrat.
+          andra=$(git status --porcelain | grep -v ' data/utkast/' || true)
+          if [ -n "$andra" ]; then echo "::error::Körningen ändrade filer utanför data/utkast/:"; echo "$andra"; exit 1; fi
+          if [ -z "$(git status --porcelain -- data/utkast/teman)" ]; then echo "Inget nytt att lägga på en gren."; exit 0; fi
+          gren="fakta/personpoang-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$gren"
+          git add -f data/utkast/teman/personer-poang.json
+          git commit -m "Poäng för personkandidaterna, räknade i Actions (#3108)"
+          git push origin "$gren"
+          echo "Grenen **$gren** har data/utkast/teman/personer-poang.json." >> "$GITHUB_STEP_SUMMARY"
