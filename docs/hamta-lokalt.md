@@ -125,6 +125,27 @@ Landskortens huvudstäder (#3182) behöver ingen hämtning hemifrån; de kom ur 
 
 Skriptet väljer ingen huvudstad. Agenten sammanställer källorna med `python3 tools/huvudstader_lokalt.py inkommande/huvudstader-3`, jämför Wikipedia och Wikidata och skriver datan enligt källpolicyn, och tar bort mappen i sin pull request.
 
+## Källor och bilder för de godkända temana (beslut 2026-12-10)
+
+Urvalen för byggnadsverk (#2646), utbildning (#2648), teknik och medicin (#2663), politik (#2649), kulturpaketet (#2651), krigare (#2655) och personerna (#2643) är godkända. Ett kommando hämtar underlaget för alla sju:
+
+```bash
+python3 tools/hamta_lokalt.py --namn teman-1 --teman --push
+```
+
+Skriptet läser urvalsfilerna i `docs/utkast/issue-<N>/`. Det tar Wikidata-id på de numrerade tabellraderna och de engelska Wikipedia-länkarna; reserver i löptext och strukna rader tas inte med. I december 2026 blev det 212 poster.
+
+- **Första varvet:** sex frågor till Wikidata (`wikidata-teman-1.json` … `-6.json`) och 42 Wikipedia-artiklar.
+- **Andra varvet:** cirka 170 artiklar till och cirka 240 bilder. Det är högst två bilder per post (Wikidatas bild, P18, i 960 px), och poster som Wikidata länkar till följer med.
+- **Tid:** med tre sekunders paus tar hela hämtningen ungefär en halvtimme. Avbryts den, kör samma kommando igen.
+- **Resultat:** `teman.json` i mappen säger vilken artikel och vilka bilder som hör till vilken post.
+
+Skriv sedan till Claude Code: "Grenen `inkommande/teman-1` finns".
+
+Om du bara vill ta ett av temana, ge urvalsfilen efter `--teman`, till exempel `--teman docs/utkast/issue-2655/urval-krigare.md`.
+
+Skriptet väljer ingenting och skriver ingen data. Agenten öppnar källorna, jämför Wikidata och Wikipedia enligt källpolicyn och kontrollerar varje bilds licens och motiv själv innan något hamnar på globen. Sedan tar agenten bort mappen i sin pull request.
+
 ## Om något går fel
 
 | Du ser | Gör så här |
