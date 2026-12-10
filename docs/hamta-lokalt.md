@@ -146,6 +146,40 @@ Om du bara vill ta ett av temana, ge urvalsfilen efter `--teman`, till exempel `
 
 Skriptet väljer ingenting och skriver ingen data. Agenten öppnar källorna, jämför Wikidata och Wikipedia enligt källpolicyn och kontrollerar varje bilds licens och motiv själv innan något hamnar på globen. Sedan tar agenten bort mappen i sin pull request.
 
+## Källor för länderkort i hela världen (#3205)
+
+Länderkorten ska finnas för alla länder i världen (beslut 2026-12-10). Ett kommando hämtar källmaterialet för alla länder som ännu saknas i `data/platser.json`:
+
+```bash
+python3 tools/hamta_lokalt.py --namn lander-1 --lander kvar --regioner --push
+```
+
+- **Första varvet:** en fråga till Wikidata om alla självständiga stater (cirka 195), med ISO-koder och namn på fem språk. Skriptet jämför med `data/platser.json` och tar bara de länder som saknas.
+- **Andra varvet:** huvudstäder med årtal och koordinat, grundande, flaggor, vapen och regionerna på första nivån (Wikidata, i bitar), och inledningen av landets artikel och av historikartikeln på engelska Wikipedia.
+- **Tredje varvet:** högst två flaggor och två vapen per land från Commons. Med `--regioner` kommer även inledningen av artikeln för varje region (delstat, provins, Bundesland). Det blir några tusen artiklar.
+- **Tid:** med regionerna tar det några timmar. Utan `--regioner` går det på ungefär en halvtimme. Avbryts det, kör samma kommando igen.
+- **Resultat:** `lander.json` i mappen säger vilka filer som hör till vilket land och vilken region.
+
+Gränserna hämtas inte här; dem tar `tools/platser_gransar.py` ur Natural Earth. Vill du bara ta några länder, ge ISO-koder: `--lander KE,PE`. Ordet `alla` tar även länderna som redan finns.
+
+Skriv sedan till Claude Code: "Grenen `inkommande/lander-1` finns".
+
+## Underlag för jordens historia (#3206)
+
+Underlaget för version 8 hämtas med ett kommando:
+
+```bash
+python3 tools/hamta_lokalt.py --namn jordens-historia-1 --jordens-historia --push
+```
+
+- **Paleobiology Database:** tidsskalan och, för dinosaurier, flygödlor, fisködlor, svanödlor, mosasaurier och trilobiter, alla fynd (nutida och forntida koordinater) och alla släkten. Licensen är CC0 och står i varje svar. Det blir ungefär 60 MB, och den största filen (trilobiterna) är cirka 32 MB.
+- **Händelser i jordens historia:** Wikidata, Wikipedia och bilder för 19 händelser (stora utdöenden, nedslag, istider, syresättningen, superkontinenterna), på samma sätt som för temana.
+- **Resultat:** `jordens-historia.json` anger licensen och antalet poster per fil.
+
+Skriptet hämtar allt; urvalet (20–40 välkända arter) görs av agenten efteråt. Inget visas på globen förrän tidsmodellen i #397 är bestämd.
+
+Skriv sedan till Claude Code: "Grenen `inkommande/jordens-historia-1` finns".
+
 ## Om något går fel
 
 | Du ser | Gör så här |
