@@ -115,6 +115,14 @@ python3 tools/hamta_lokalt.py --namn huvudstader-3 --huvudstader data/utkast/huv
 
 För varje rike hämtas Wikidatas uppgift om huvudstaden (med årtal, stadens läge och namn på fem språk, i en enda fråga för alla riken) och Wikipedia-artikelns inledning med faktarutan. Det tar ungefär en halv minut för 20 riken, längre om Wikipedia ber skriptet vänta. Svaren sparas oförändrade som JSON i `inkommande/huvudstader-3/` och pushas på grenen `inkommande/huvudstader-3`. Skriv sedan till Claude Code: "Grenen `inkommande/huvudstader-3` finns".
 
+**Alla riken som återstår på en gång:** skriv `kvar` i stället för listan. Då tas alla riken i `data/empires/index.json` som ännu saknar huvudstad (stater utan känd gräns och områden som inte är stater räknas inte; de har ingen sådan rad). Wikidata frågas i bitar om 40 riken (`wikidata-huvudstader-1.json`, `-2.json` …). I december 2026 var det cirka 590 riken och 430 filer i första varvet, och fler när Wikidata länkar till artiklar som rikets källor saknar. Med tre sekunders paus mellan filerna tar det ungefär en halvtimme. Avbryts det, kör samma kommando igen: det som redan är hämtat hoppas över.
+
+```bash
+python3 tools/hamta_lokalt.py --namn huvudstader-kvar --huvudstader kvar --push
+```
+
+Landskortens huvudstäder (#3182) behöver ingen hämtning hemifrån; de kom ur Wikidata och Natural Earth direkt i molnet.
+
 Skriptet väljer ingen huvudstad. Agenten sammanställer källorna med `python3 tools/huvudstader_lokalt.py inkommande/huvudstader-3`, jämför Wikipedia och Wikidata och skriver datan enligt källpolicyn, och tar bort mappen i sin pull request.
 
 ## Om något går fel
