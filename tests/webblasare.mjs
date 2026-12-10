@@ -11400,6 +11400,12 @@ async function run(browser, vp) {
         if (r.dt !== dt || r.dd !== want[id]) throw new Error(`${id}: ${JSON.stringify(r)}, väntade ${dt}: ${want[id]}`);
         out.push(`${id} ${r.dt}: ${r.dd}`);
       }
+      // Steg 2: Nigeria har Lagos 1914–1991 som tidigare huvudstad, på en egen rad efter dagens
+      await page.evaluate(() => { location.hash = '#y=1950&f=place:nigeria'; });
+      await page.waitForFunction(() => [...document.querySelectorAll('#detail .place-capital dd')].some(dd => dd.textContent.trim() === 'Lagos'), null, { timeout: T.step });
+      const ng = await page.evaluate(() => [...document.querySelectorAll('#detail .place-capital dt')].map(dt => `${dt.textContent.trim()}: ${dt.nextElementSibling?.textContent.trim()}`));
+      if (ng.join('|') !== 'Huvudstad i dag: Abuja|Huvudstad 1914–1991: Lagos') throw new Error(`nigeria: ${ng.join(' | ')}`);
+      out.push(`nigeria ${ng.join(', ')}`);
       return out.join('; ');
     } finally {
       await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); }).catch(() => {});
