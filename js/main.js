@@ -50,7 +50,7 @@ import { createAddress } from './controllers/address.js';
 import { createJumpBack } from './controllers/jump-back.js';
 import { createLinkNotice } from './controllers/link-notice.js';
 import { createPresentation } from './controllers/presentation.js';
-import { startView, WIDE_QUERY } from './start-view.js';
+import { startView, WIDE_QUERY, hasSharedAddress, chooseStartView, readSavedView, saveView } from './start-view.js';
 import { TeacherGuide } from './ui/teacher.js';
 import { createSurfaces, OVERLAY_IDS } from './surfaces.js';
 import { areaAt } from './area-lookup.js';
@@ -223,8 +223,24 @@ async function start() {
       tagCount: tag => data.events.filter(e => hasTag(e, tag) && isVisibleReview(e.review)).length } });
   // En vy med tagg (#555), till exempel Framsteg, visar bara händelser med taggen
   layers.onTag = tag => { store.setTag(tag); panel.tag = tag; app.refresh?.(); };
-  // Första besöket börjar i den vy som datan utser. En delad länk ställs in efteråt och får alltid företräde.
-  if (views?.defaultView) layers.applyView(views.defaultView);
+  // Startvyn (#2559): ett nytt besök börjar i den vy som datan utser (defaultView, Visste du?-korten utan riken), ett sparat
+  // uttryckligt vyval går före den, och en delad adress börjar som förut i linkView. Länkens egna lager, en tur och en lektion
+  // ställs in efteråt (adressen) och får alltid företräde. Bara ett tryck på en vy i Lager sparas; Återställ startvyn tar bort valet.
+  const firstView = chooseStartView({
+    shared: hasSharedAddress({ hash: location.hash, search: location.search }), saved: readSavedView(),
+    defaultView: views?.defaultView ?? null, linkView: views?.linkView ?? null, ids: views?.views?.map(v => v.id) ?? [],
+  });
+  if (firstView) layers.applyView(firstView);
+  // Raden vid kortet syns så länge startvyn är vald, och leder vidare till riken och resten av Lager
+  const startLine = $('ff-start');
+  layers.onViewChange = id => { startLine.hidden = !views?.defaultView || id !== views.defaultView; };
+  layers.onViewChange(layers.currentView());
+  layers.onChoose = id => {
+    saveView(id);
+    if ((id ?? views?.defaultView) === views?.defaultView && ff.openForStart()) app.refresh?.();
+  };
+  $('ff-start-empires').addEventListener('click', () => { layers.set('areas', true); layers.onChange('areas', true); });
+  $('ff-start-layers').addEventListener('click', () => layers.open());
   // Raden "Översikt: ett urval … Visa alla" (#1139) gör samma sak som Standard i Lager: alla händelser, samma lager
   panel.onShowAllEvents = () => layers.applyView('standard');
   panel.onEnableEvents = () => {
@@ -759,7 +775,7 @@ async function start() {
   };
   panel.onReport = report;
   routePop.onReport = report;
-  timeline.init(takeReturnYear() ?? 1325); // året finns kvar efter byte av språk
+  timeline.init(takeReturnYear() ?? views?.startYear ?? timeline.year); // året finns kvar efter byte av språk; startåret står i data/vyer.json (#2559)
   // Språkväljaren i översta raden (#1167). Adressen skapas längre ned; beforeReload anropas först vid byte.
   const langPicker = setupLangPicker({
     toggle: $('btn-lang'), menu: $('lang-menu'), getYear: () => timeline.year,
@@ -944,6 +960,9 @@ async function start() {
   const address = createAddress(app);
   app.address = address;
   await address.start();
+  // Startvyn (#2559) är kortet och dess egna händelser: står sidan i den när adressen är läst (nytt besök, eller en länk eller ett
+  // språkbyte med samma lager), öppnas kortet utan att det sparas som besökarens val. Inte i en tur eller lektion.
+  if (views?.defaultView && layers.currentView() === views.defaultView && !tour.active && ff.openForStart()) app.refresh?.();
   const shareBtn = $('btn-share');
   let shareTimer = 0;
   shareBtn.addEventListener('click', () => address.share(text => {

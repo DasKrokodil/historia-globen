@@ -1,9 +1,11 @@
 {
-  "about": "Grupperna och de förinställda vyerna i Lager (#357, #380). Varje lager anger sin grupp i lagerregistret (fältet group). En vy slår på lagren i layers och slår av de andra lagren i grupper som inte är inställningar. Stämmer valen inte med någon vy visas custom. De enskilda valen ligger bakom customize. En vy med tag (#555) visar bara händelser med den taggen (fältet tags i händelsen); texterna för taggen står i tags.",
+  "about": "Grupperna och de förinställda vyerna i Lager (#357, #380). Varje lager anger sin grupp i lagerregistret (fältet group). En vy slår på lagren i layers och slår av de andra lagren i grupper som inte är inställningar. Stämmer valen inte med någon vy visas custom. De enskilda valen ligger bakom customize. En vy med tag (#555) visar bara händelser med den taggen (fältet tags i händelsen); texterna för taggen står i tags. Startvyn (#2559): ett nytt besök utan delad adress börjar i defaultView (Visste du?-korten med sina egna händelser, inga riken eller religioner) på året startYear; har besökaren själv valt en vy i Lager börjar sidan i den (localStorage hg-vy). En delad eller äldre länk utan lagren (l) börjar i linkView, som förut. Återställ startvyn i Lager går till defaultView.",
   "title": { "sv": "Vad vill du se på kartan?", "en": "What do you want to see on the map?", "de": "Was möchten Sie auf der Karte sehen?", "es": "¿Qué desea ver en el mapa?", "fr": "Que souhaitez-vous voir sur la carte ?" },
   "custom": { "sv": "Anpassad", "en": "Custom", "de": "Angepasst", "es": "Personalizada", "fr": "Personnalisée" },
   "customize": { "sv": "Fler val", "en": "More options", "de": "Weitere Optionen", "es": "Más opciones", "fr": "Plus d’options" },
-  "defaultView": "oversikt",
+  "defaultView": "samtidigt",
+  "linkView": "oversikt",
+  "startYear": 1325,
   "menu": {
     "label": { "sv": "Meny", "en": "Menu", "de": "Menü", "fr": "Menu", "es": "Menú" }
   },
@@ -139,6 +141,7 @@
     { "id": "settings", "name": { "sv": "Mina lager", "en": "My layers", "de": "Meine Ebenen", "es": "Mis capas", "fr": "Mes calques" }, "settings": true }
   ],
   "views": [
+    { "id": "samtidigt", "name": { "sv": "Visste du?", "en": "Did you know?", "de": "Wussten Sie?", "es": "¿Sabía que…?", "fr": "Le saviez-vous ?" }, "description": {"sv": "Bara Visste du?-korten och deras händelser, utan riken.", "en": "Only the Did you know? cards and their events, without empires.", "de": "Nur die Karten „Wussten Sie?“ und ihre Ereignisse, ohne Reiche.", "es": "Solo las tarjetas «¿Sabía que…?» y sus acontecimientos, sin imperios.", "fr": "Seulement les cartes « Le saviez-vous ? » et leurs événements, sans empires."}, "layers": ["funfacts"] },
     { "id": "oversikt", "name": { "sv": "Översikt", "en": "Overview", "de": "Überblick", "es": "Resumen", "fr": "Aperçu" }, "description": {"sv": "Det viktigaste i världen, med riken.", "en": "The most important events worldwide, with empires.", "de": "Das Wichtigste weltweit, mit Reichen.", "es": "Lo más importante del mundo, con imperios.", "fr": "L’essentiel dans le monde, avec les empires."}, "layers": ["events", "funfacts", "areas"], "tag": "oversikt" },
     { "id": "standard", "name": { "sv": "Alla händelser", "en": "All events", "de": "Alle Ereignisse", "es": "Todos los eventos", "fr": "Tous les événements" }, "description": {"sv": "Alla händelser, med riken, resor och krigsområden.", "en": "All events, with empires, journeys and war zones.", "de": "Alle Ereignisse, mit Reichen, Reisen und Kriegsgebieten.", "es": "Todos los acontecimientos, con imperios, viajes y zonas de guerra.", "fr": "Tous les événements, avec empires, voyages et zones de guerre."}, "layers": ["events", "funfacts", "areas", "routes", "wars"] },
     { "id": "bara-kartan", "name": { "sv": "Bara kartan", "en": "Map only", "de": "Nur die Karte", "es": "Solo el mapa", "fr": "Carte seule" }, "description": {"sv": "Bara kartan, utan lager.", "en": "Just the map, no layers.", "de": "Nur die Karte, ohne Ebenen.", "es": "Solo el mapa, sin capas.", "fr": "La carte seule, sans calques."}, "layers": [] },

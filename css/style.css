@@ -947,6 +947,9 @@ body {
 .ff-chip .dot { width: 8px; height: 8px; border-radius: 50%; }
 .ff-thumb { width: 28px; height: 21px; margin: -3px 0 -3px -5px; border-radius: 3px; object-fit: cover; } /* händelsens bild (#129) */
 .ff-foot { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+/* Startvyn (#2559): en kort rad med vägen vidare, bara medan vyn Visste du? är vald */
+.ff-start { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 10px 0 0; padding-top: 8px; border-top: 1px solid rgba(34,25,12,.14); font: 400 13px/1.4 var(--f-body); color: #6b5a3a; }
+.ff-start[hidden], .ff-story .ff-start { display: none; }
 .funfact .review-badge { color: #6b5a3a; }
 .funfact .link-btn { color: #7a5a1f; }
 
@@ -2677,7 +2680,7 @@ details.used-by summary:hover { color: var(--parchment); }
   #funfact.ff-s-full .ff-events { display: flex; }
   /* stängd: bara handtaget och rubrikraden */
   #funfact.ff-s-closed { padding-bottom: 10px; animation: none; }
-  #funfact.ff-s-closed :is(.ff-pics, .ff-text, .ff-events, .ff-foot) { display: none; }
+  #funfact.ff-s-closed :is(.ff-pics, .ff-text, .ff-events, .ff-foot, .ff-start) { display: none; }
   #funfact.ff-s-closed .ff-eyebrow { cursor: pointer; min-height: 22px; }
   /* Den stängda panelen är en rad: "Visste du? 4" (#1867). Rikets berättelse har ingen sådan rad och behåller sin rubrik och sin räknare. */
   #funfact.ff-s-closed:not(.ff-story) :is(.ff-sep, .ff-kind, .ff-pager) { display: none; }
@@ -3725,7 +3728,7 @@ span.theme-event:hover { background: none; outline: none; }
   /* Inte i en tur eller lektion: pausraden och turkortet ovanför mäts mot tidsradens höjd och har ingen plats att ge i låg höjd (#2147, #1694) */
   .app:not(.touring) .controls :is(.step, .play, .speed) { min-height: 44px; box-sizing: border-box; }
   .app:not(.touring) .controls .step { min-width: 44px; }
-  .funfact .ff-foot .link-btn { min-height: 44px; min-width: 44px; justify-content: center; box-sizing: border-box; }
+  .funfact :is(.ff-foot, .ff-start) .link-btn { min-height: 44px; min-width: 44px; justify-content: center; box-sizing: border-box; }
   .funfact .ff-chip { min-height: 44px; box-sizing: border-box; }
 }
 /* Smal pekskärm: stegknapparna är 10 px högre, så tidsraden växer uppåt och korten ovanför följer med (--ff-b räknar med de gamla 34 px). Smalare mellanrum
