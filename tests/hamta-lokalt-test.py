@@ -274,7 +274,66 @@ def main():
         lok = bh.las_lokal_mapp(mapp)
         check(list(lok) == ['File:A.jpg'] and lok['File:A.jpg'].read_bytes() == JPEG, 'las_lokal_mapp tar bara filer som finns och är ok')
     huvudstader()
+    teman()
     print('hamta-lokalt-test: ok')
+
+
+def teman():
+    """--teman: de godkända urvalen läses ur markdown, Wikidata frågas i bitar och andra varvet tar artiklar och bilder."""
+    # de riktiga urvalsfilerna finns och ger poster
+    alla = hl.las_teman()
+    check(len(alla) == len(hl.TEMAN) and all(t['qids'] or t['titlar'] for t in alla), 'teman: alla godkända urval ger poster')
+    check(next(t for t in alla if t['issue'] == 2643)['qids'][:2] == ['Q302', 'Q692'], 'teman: personurvalet i tabellens ordning')
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'docs').mkdir()
+        (rot / 'docs' / 'issue-9001.md').write_text(
+            'Reserv: Fort (Q999) står i löptext och tas inte med.\n'
+            '| # | Namn | Wikidata |\n|---|---|---|\n'
+            '| 1 | Pyramid | Q1 | x |\n'
+            '| 2 | Två id | Q2 / staden Q3 | se [A b](https://en.wikipedia.org/wiki/A_b) |\n'
+            '| Struken | Levande | Q4 | |\n'
+            '| K1 | Tal | [C%27d](https://en.wikipedia.org/wiki/C%27d), [A b](https://en.wikipedia.org/wiki/A_b#x) |\n', encoding='utf-8')
+        teman = hl.las_teman([rot / 'docs' / 'issue-9001.md'], rot)
+        check(teman == [{'issue': 9001, 'fil': 'docs/issue-9001.md', 'qids': ['Q1', 'Q2', 'Q3'], 'titlar': ['A b', "C'd"]}],
+              f'teman: numrerade rader, alla id i tredje kolumnen, titlar utan dubbletter: {teman}')
+        bitar = hl.tema_bitar(teman)
+        check(bitar == [('wikidata-teman-1', ['Q1', 'Q2', 'Q3', 'A b', "C'd"])], 'teman: en bit')
+        fraga = hl.tema_sparql_fraga(bitar[0][1])
+        check('wd:Q1 wd:Q2 wd:Q3' in fraga and '<https://en.wikipedia.org/wiki/C%27d>' in fraga and 'wd:P18' in fraga, 'teman: frågan')
+        stor = [{'issue': 1, 'fil': 'x', 'qids': [f'Q{i}' for i in range(hl.SPARQL_BIT + 1)], 'titlar': []}]
+        check([len(b) for _, b in hl.tema_bitar(stor)] == [hl.SPARQL_BIT, 1], 'teman: bitar om SPARQL_BIT')
+        poster = hl.tema_poster(teman)
+        check([p['filnamn'] for p in poster] == ['wikidata-teman-1', hl.wikipedia_filnamn('A b'), hl.wikipedia_filnamn("C'd")], 'teman: första varvet')
+
+        def b(q, eg, v, post=None, rang='NormalRank'):
+            d = {'q': {'value': 'http://www.wikidata.org/entity/' + q}, 'post': {'value': post or 'http://www.wikidata.org/entity/' + q},
+                 'egenskap': {'value': eg}, 'varde': {'value': v}}
+            if eg == 'P18':
+                d['rang'] = {'value': 'http://wikiba.se/ontology#' + rang}
+            return d
+        fp = 'http://commons.wikimedia.org/wiki/Special:FilePath/'
+        wp = 'https://en.wikipedia.org/wiki/A_b'
+        mapp = rot / 'ut'
+        mapp.mkdir()
+        (mapp / 'wikidata-teman-1.json').write_text(json.dumps({'results': {'bindings': [
+            b('Q1', 'enwiki', 'https://en.wikipedia.org/wiki/Great_Pyramid'), b('Q1', 'P18', fp + 'Py%20a.jpg'),
+            b('Q1', 'P18', fp + 'Py%20b.jpg', rang='PreferredRank'), b('Q1', 'P18', fp + 'Py%20c.jpg'),
+            b('Q1', 'P18', fp + 'Gammal.jpg', rang='DeprecatedRank'), b('Q2', 'P571', '1000-01-01T00:00:00Z'),
+            b('Q9', 'enwiki', wp, post=wp), b('Q9', 'P18', fp + 'Ab.png', post=wp),
+        ]}}), encoding='utf-8')
+        nya = hl.tema_andra_varvet(mapp, teman)
+        check([(p['ref'], p['id']) for p in nya] == [(hl.wikipedia_url('Great Pyramid'), 'Q1'), ('File:Py b.jpg', 'Q1'), ('File:Py a.jpg', 'Q1'),
+                                                    ('File:Ab.png', 'Q9')],
+              f'teman: artikeln och högst {hl.TEMA_BILDER} bilder, föredragen rang först, aldrig avrådd, ingen artikel två gånger: {nya}')
+        hl.skriv_tema_manifest(mapp, teman, {'filer': [{'ref': 'File:Py b.jpg', 'status': 'ok', 'fil': 'Q1__Py_b.jpg'}]}, idag='2026-12-10')
+        m = json.loads((mapp / hl.TEMA_MANIFEST).read_text(encoding='utf-8'))
+        p = {x['post']: x for x in m['teman'][0]['poster']}
+        check(p['Q1']['wikipediaFil'] == hl.wikipedia_filnamn('Great Pyramid') + '.json'
+              and p['Q1']['bilder'][0] == {'commons': 'File:Py b.jpg', 'fil': 'Q1__Py_b.jpg'} and p['Q1']['bilder'][1]['fil'] is None,
+              'manifest: artikel och bildfiler per post')
+        check(p['A b']['qid'] == 'Q9' and p["C'd"]['qid'] is None and p["C'd"]['wikipediaFil'] == hl.wikipedia_filnamn("C'd") + '.json'
+              and p['Q3']['qid'] is None, 'manifest: titeln slås upp, saknade står med tomt id')
 
 
 def huvudstader():
