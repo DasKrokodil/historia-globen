@@ -933,6 +933,33 @@ if per_path.is_file():
                     if src not in src_ids:
                         err(f'data/perioder.json ({did}/{pid}): källan {src} finns inte i sources.json')
 
+# 8d2. Den geologiska tidsskalan (#1514): filen läses inte av appen än och publiceras inte; den kontrolleras ur repot.
+# Strukturen (unika id, rätt förälder och nivå, äldst före yngst, enheter som följer på varandra utan glapp) kontrolleras av
+# tools/geologi_ics.py, samma kod som bygger filen.
+geo_path = ROOT / 'data' / 'geologi.json'
+if geo_path.is_file():
+    try:
+        geo = json.loads(geo_path.read_text(encoding='utf-8'))
+    except ValueError as e:
+        geo = None
+        err(f'data/geologi.json: går inte att läsa ({e})')
+    if geo is not None:
+        validate_schema_file('data/geologi.json', geo, 'geologi.schema.json')
+        for src in geo.get('table', {}).get('sources', []):
+            if src not in src_ids:
+                err(f'data/geologi.json: källan {src} finns inte i sources.json')
+        for u in geo.get('units', []):
+            for src in u.get('sources', []):
+                if src not in src_ids:
+                    err(f'data/geologi.json ({u.get("id", "?")}): källan {src} finns inte i sources.json')
+        if not any(m.startswith('data/geologi.json') and 'schemafel' in m for m in errors):
+            import importlib.util
+            spec = importlib.util.spec_from_file_location('geologi_ics', ROOT / 'tools' / 'geologi_ics.py')
+            geologi_ics = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(geologi_ics)
+            for problem in geologi_ics.kontrollera_skala(geo):
+                err(f'data/geologi.json: {problem}')
+
 # 8e. Teman (#398): filen publiceras (scripts/build-site.sh) och Fokus läser den. Ett tema är ett urval av befintliga
 # händelser; regler och format står i docs/datamodell.md (teman.json). Varningar stoppar inte bygget.
 VISIBLE = {'source-checked', 'two-sources'}

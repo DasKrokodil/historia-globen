@@ -8855,6 +8855,10 @@
     {"id": "wp-monaco", "title": "Monaco – Wikipedia", "url": "https://en.wikipedia.org/wiki/Monaco", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
     {"id": "wd-q235", "title": "Monaco (Q235) – Wikidata", "url": "https://www.wikidata.org/wiki/Q235", "license": "CC0", "checked": "2026-12-11"},
     {"id": "wd-q39", "title": "Switzerland (Q39) – Wikidata", "url": "https://www.wikidata.org/wiki/Q39", "license": "CC0", "checked": "2026-12-11"},
-    {"id": "pbdb", "title": "The Paleobiology Database (PBDB Data Service: tidsskala, släkten och fynd)", "url": "https://paleobiodb.org/data1.2/", "license": "CC0", "checked": "2026-12-11"}
+    {"id": "pbdb", "title": "The Paleobiology Database (PBDB Data Service: tidsskala, släkten och fynd)", "url": "https://paleobiodb.org/data1.2/", "license": "CC0", "checked": "2026-12-11"},
+    {"id": "ics-chart-2026-06", "title": "International Chronostratigraphic Chart, v2026/06 – International Commission on Stratigraphy (Cohen m.fl., Episodes 2025;48:105–115)", "url": "https://stratigraphy.org/ICSchart/ChronostratChart2026-06.pdf", "license": "CC BY 4.0", "checked": "2026-12-11"},
+    {"id": "ics-chart-data", "title": "ICS Chronostratigraphic Chart som data (chart.ttl) – International Commission on Stratigraphy", "url": "https://github.com/i-c-stratigraphy/chart", "license": "CC BY 4.0", "checked": "2026-12-11"},
+    {"id": "macrostrat-intervals", "title": "Macrostrat API: defs/intervals (ICS-skalans perioder, eror och eoner)", "url": "https://macrostrat.org/api/v2/defs/intervals", "license": "CC BY 4.0", "checked": "2026-12-11"},
+    {"id": "wp-sv-geologiska-tidsskalan", "title": "Geologiska tidsskalan – Wikipedia (svenska namn på tidsenheterna)", "url": "https://sv.wikipedia.org/wiki/Geologiska_tidsskalan", "license": "CC BY-SA 4.0", "checked": "2026-12-11"}
   ]
 }

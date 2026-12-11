@@ -152,6 +152,28 @@ Tabellen `near` står överst i filen: `[{ "until": 0, "years": 100 }, { "years"
 
 Korten "När ett krig bröt ut" lagras inte här. De byggs i koden ur händelserna, inom 5 år från krigets start.
 
+## `geologi.json`: den geologiska tidsskalan (#1514)
+
+Eon, era och period ur ICS International Chronostratigraphic Chart (tabellversion 2026-06, CC BY 4.0), för jordens historia (version 8, #397, [beslut 2026-11-14](beslut/2026-11-14-jordens-historia-design.md) punkt 5). Filen ligger för sig, inte i `perioder.json`, så att epokknapparna i intervallformuläret inte får geologiska perioder. Appen läser den inte än (den publiceras inte av `scripts/build-site.sh`); `scripts/validate-site.py` kontrollerar den ur repot. Beslut: [2026-12-11-geologisk-tidsskala-1514.md](beslut/2026-12-11-geologisk-tidsskala-1514.md).
+
+```json
+{ "id": "cambrian", "level": "period", "parent": "paleozoic",
+  "name": { "sv": "Kambrium", "en": "Cambrian", "de": "Kambrium", "es": "Cámbrico", "fr": "Cambrien" },
+  "oldest": { "ma": 538.8, "margin": 0.6 }, "youngest": { "ma": 486.85, "margin": 1.5 },
+  "sources": ["ics-chart-2026-06", "ics-chart-data", "macrostrat-intervals", "wp-sv-geologiska-tidsskalan"], "review": "source-checked" }
+```
+
+| Fält | Betydelse |
+|---|---|
+| `table` | tabellen som helhet: `name`, `version` (`ÅÅÅÅ-MM`, den som anges i adressen när tiden i jordens läge skrivs) och `unit` (`Ma`, miljoner år före nutid) |
+| `level`, `parent` | `eon` (ingen förälder), `era` (föräldern är en eon) eller `period` (föräldern är en era). Hadeikum har inga eror och Arkeikums eror har inga perioder, precis som i ICS. Epok och ålder (nivåerna under period) ingår inte än; Prekambrium är inget steg (ICS kallar det informellt) |
+| `oldest`, `youngest` | spannet, **år före nutid**: `oldest` är gränsen mot den äldre tiden, `youngest` mot den yngre (nutid är `0`). `ma` är åldern i miljoner år, `margin` tabellens "±" och `approx: true` dess "~" (ungefärlig gräns). ICS reviderar åldrarna löpande; skriv i text "cirka N miljoner år sedan", periodgränser med högst en decimal |
+| `name` | alla fem språken. Engelska, tyska, spanska och franska är ICS egna namn; svenskan är kontrollerad mot svenska Wikipedia (sekundärkälla) |
+| `note` | valfritt: öppen anteckning där källorna skiljer sig (i dag bara gränsen mellan ordovicium och silur: tabellen ±0,9, ICS:s datafil ±1,0) |
+| `sources`, `review` | som i övriga data. Alla enheter är `source-checked`: gränserna är lästa ur ICS:s datafil och kontrollerade mot den tryckta tabellen och Macrostrat, som båda är avläsningar av samma ICS-tabell och därför inte en oberoende andra källa (`two-sources` kräver det) |
+
+`tools/geologi_ics.py` bygger filen (`--hamta MAPP`, sedan `--mapp MAPP`) och **stoppar** om någon gräns, felmarginal eller "~" inte står likadant i den tryckta tabellen, om Macrostrat har ett annat värde, eller om ett svenskt namn inte finns på den svenska sidan. Samma modul kontrollerar strukturen när `validate-site.py` körs: unika id, rätt förälder och nivå, äldst före yngst, och enheter under samma förälder följer på varandra utan glapp eller överlapp och täcker förälderns hela spann. ICS egna färger kopieras inte (färgernas villkor är inte klara, #1510). Prov: `python3 -I tests/geologi-ics-test.py`.
+
 ## `perioder.json`: epoker och perioder (#845, #476)
 
 Namngivna epoker som data, så att tidsålderstext, bildstilar och snabbknappar vid tidslinjen kan läsa samma uppgifter (beslut 2026-11-02 på #476, listan godkänd 2026-11-08, `docs/beslut/2026-11-08-epoker-lgr22.md`). En fil kan ha flera **indelningar** (`divisions`); regionala indelningar läggs till som egna indelningar senare. Än så länge finns bara `lgr22`: epoker enligt den svenska kursplanen i historia. Appen läser filen första gången intervallformuläret öppnas (`loadPerioder()` i `js/model.js`) och visar epokerna som snabbknappar (#965, se `docs/arkitektur.md`, Tidsintervallet); den publiceras med bygget (`scripts/build-site.sh`). Schema: `schemas/perioder.schema.json`; `scripts/validate-site.py` kontrollerar den, och översättningsspärren (`tools/oversattning.py`) räknar texterna.
