@@ -53,23 +53,22 @@ test('ett intervall med ett enda år ger samma händelser som årsurvalet', () =
 });
 
 // Antalen räknas här ur datan med en egen, enkel överlappsregel (start <= till och slut >= från,
-// utan öppna spann äldre än 100 år före slutet), så att testet följer datan när den växer.
-// Förstudien (docs/granskningar/2026-11-07-tidsintervall-forstudie.md) räknade 1914–1918: 23,
-// 500–400 f.Kr.: 26 och 1900–1999: 196 på 761 händelser; med dagens data är det fler. 1914–1918 är 24 sedan
-// emigrationen från Sverige (1840–1925, #1012) lades till, och 25 sedan vandringsduvan (1914, #1336).
+// utan öppna spann äldre än 100 år före slutet), så att testet följer datan när den växer. Inget fast antal:
+// 1914–1918 var 23 i förstudien (docs/granskningar/2026-11-07-tidsintervall-forstudie.md), 47 när det här testet
+// senast räknades upp och 81 när det rättades (#3173); varje ny händelse i intervallet ändrar antalet.
 const reference = (from, to) => events.filter(e => e.start <= to && e.end >= from
   && !(/\/\.\.$/.test(e.edtf ?? '') && e.start <= to - 100));
 
-for (const [name, from, to, expected] of [
-  ['1914–1918', 1914, 1918, 47], // 24 + japanskt styre på Taiwan 1895–1945 (#2713) + vandringsduvan 1914 (#1336) + Kimberley 1871–1914 (#1015) + kvinnlig rösträtt i Danmark 1915 (#1263) + första samiska landsmötet 1918 (#2487) + Porjus kraftverk 1914–1915 (#2487) + armeniska folkmordet 1915–1917 (#1018) + Finlands självständighet 1917 (#1809) + Estlands självständighet 1918 (#1811) + Kungariket Island 1918 (#1810) + Lettlands självständighet 1918 (#1812) + Litauens självständighetsakt 1918 (#1813) + rösträtt för kvinnor i Storbritannien 1918 (#1814) + påskupproret 1916 (#1815) + gasattacken vid Ypern 1915 (#1817) + kvinnlig rösträtt i Tyskland 1918–1919 (#1820) + republiken Tyskösterrike 1918 (#1821) + Polens självständighet 1918 och saltgruvan i Wieliczka 1201–1996 (#1823) + Tjeckoslovakiens självständighet 1918 (#1824) + White Australia-politiken 1901–1973 (#1272) + Ise-helgedomen byggs om vart 20:e år, 690–2013 (#1273) + Lu Xuns En galnings dagbok 1918 (#2923)
-  ['500–400 f.Kr. (−499 till −399)', -499, -399, undefined],
-  ['1900–1999', 1900, 1999, undefined],
+for (const [name, from, to] of [
+  ['1914–1918', 1914, 1918],
+  ['500–400 f.Kr. (−499 till −399)', -499, -399],
+  ['1900–1999', 1900, 1999],
 ]) {
   test(`intervallet ${name} ger samma träffar som den enkla överlappsregeln`, () => {
     const result = selectEventsForRange(events, from, to);
     assert.deepEqual(new Set(result.map(e => e.id)), new Set(reference(from, to).map(e => e.id)));
     assert.equal(result.length, reference(from, to).length);
-    if (expected !== undefined) assert.equal(result.length, expected);
+    assert.ok(result.length > 0, 'intervallet har händelser i datan, så ett tomt urval är fel');
     assert.equal(result.filter(e => e.partial).length, result.filter(e => e.start < from || e.end > to).length);
   });
 }

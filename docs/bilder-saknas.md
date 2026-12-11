@@ -711,7 +711,6 @@ Följande händelser i #2098 lämnas utan bild; granskningslistan och valen finn
 |---|---|
 | `bonnevillefloden` | 2026-11-26: Händelsen saknades i den automatiska listan; ingen egen sökning hann göras. |
 | `monte-verde` | 2026-11-26: Enda kandidaten (Monte Verde 3.JPG, CC BY-SA 3.0) visar enligt filsidan "ett nationalmonument i Chile" men bilden är en park med en vattenspegel utan synliga lämningar; kopplingen till boplatsen är oklar och bilden används inte. |
-| `clovis-kulturen` | 2026-11-26: Enda kandidaten (Clovis spear point, British Museum, CC BY-SA 4.0) flaggades av verktyget (ingen igenkänd licensmall på filsidan); används inte. |
 | `havet-bryter-igenom-vid-berings-sund` | 2026-11-26: Kandidaterna är kartor och en satellitbild med licensen CC BY-SA 3.0 IGO (inte en tillåten licens); används inte. |
 | `pumpan-tams-i-guila-naquitz` | 2026-11-26: Ingen kandidat i listan; ingen egen sökning hann göras. |
 | `lapa-do-santo-begravningar` | 2026-11-26: Enda kandidaten visar en utgrävd begravning med skelett (mänskliga kvarlevor); bilder av kvarlevor avstås. |
@@ -1567,11 +1566,10 @@ Tio av arton händelser fick en bild (`eichmannrattegangen-1961`, `rahima-banu-s
 | `aktenskap-for-par-av-samma-kon` | Båda kandidaterna är från Pride i London 2016, alltså fel plats. |
 ## Amerika förhistoria, omgång 1 av 3 (#3088, 2026-12-11)
 
-Kandidaterna hämtades hemifrån (`inkommande/kandidater-amerika`; samma filer finns i `inkommande/kandidater-nya-satt`). Sju av arton händelser fick bild. De här elva lämnades:
+Kandidaterna hämtades hemifrån (`inkommande/kandidater-amerika`; samma filer finns i `inkommande/kandidater-nya-satt`). Sju av arton händelser fick bild; `clovis-kulturen` fick sin bild efteråt, när verktyget rättats (#3262). De här tio lämnades:
 
 | Händelse (id) | Varför ingen bild |
 |---|---|
-| `clovis-kulturen` | Fotot av en Clovisspets på British Museum (Mike Peel) är bra, och filsidan anger CC BY-SA 4.0 i mallen `self`, men verktyget känner inte igen licensen när mallen har en inbäddad mall (attributionsraden), så licensen flaggades. En människa kan godkänna den (filsidan: CC BY-SA 4.0). |
 | `lapa-do-santo-begravningar` | Licensen är museets egen mall `{{MAE-license}}` (CC BY-SA 4.0 enligt mallen), som verktyget inte känner igen. Bilden är en figur ur en vetenskaplig artikel (flygfoto och skelettet efter ett femårigt barn); vi avstår hellre tills en människa har bedömt den. |
 | `kopparkulturen-vid-stora-sjoarna` | Enda kandidaten är ett kopparstick från cirka 1685 av lustparken i Enghien nära Bryssel, fel motiv. |
 | `chinchorro-tatuering` | Den ena kandidaten (ett nutida foto av en rappare) gick inte att hämta och är fel motiv; den andra är en sida om Haidakonst ur en amerikansk rapport från 1888, inte Chinchorrokulturen. |
@@ -1625,7 +1623,7 @@ Tretton av tjugo händelser fick en bild (`petjerskaklostret-i-kyiv`, `klostret-
 
 ## Europa 800–1050, nya söksätt (#3123, 2026-12-11)
 
-Tolv av tjugo händelser fick en bild (`rokstenen`, `osebergskeppet`, `devin-i-stora-mahren`, `pragborgen-grundlaggs`, `fordraget-i-saint-clair-sur-epte`, `eldgja-utbrottet-939`, `polens-dop-966`, `karlevistenen`, `sofiakatedralen-i-kyiv`, `slaget-vid-clontarf`, `frosostenen`, `nastastenen`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De åtta nedan fick ingen bild:
+Tolv av tjugo händelser fick en bild (`rokstenen`, `osebergskeppet`, `devin-i-stora-mahren`, `pragborgen-grundlaggs`, `fordraget-i-saint-clair-sur-epte`, `eldgja-utbrottet-939`, `polens-dop-966`, `karlevistenen`, `sofiakatedralen-i-kyiv`, `slaget-vid-clontarf`, `frosostenen`, `nastastenen`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). `sigurdsristningen` fick bild i en egen pull request (CC BY 2.5, hel bild utan beskärning). De sju nedan fick ingen bild:
 
 | Händelse (id) | Varför ingen bild |
 |---|---|
@@ -1633,7 +1631,6 @@ Tolv av tjugo händelser fick en bild (`rokstenen`, `osebergskeppet`, `devin-i-s
 | `vikingarna-i-dublin` | Bara ett nutida foto av Dubh Linn-trädgården vid Dublins slott, som inte visar vikingabasen. |
 | `magyarerna-tar-karpaterbackenet` | Bara en animerad modern karta. |
 | `motet-i-gniezno-1000` | Bara ett nutida foto av ett minnesmonument (konstverk) i Kołobrzeg. |
-| `sigurdsristningen` | Det enda fotot visar berghällen där ristningen knappt syns, så motivet går inte att känna igen. |
 | `synagogan-i-worms` | Bara ett nutida foto av en tillbyggnad för kvinnor, inte själva synagogan från 1034. |
 | `overhogdalsbonaderna` | Helbilden är ett sammanställt foto av alla fem bonaderna med en upphovsrättsmärkt webbkälla (© Vatla), och detaljbilden har bara GFDL med migration=relicense, så licensen är för osäker. |
 | `pannonhalma-grundas` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 2.5" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
@@ -1673,6 +1670,34 @@ Tio av tjugo händelser fick en bild (`wiens-universitet-grundas`, `slaget-vid-a
 | `basels-universitet-grundas` | Nutida foto vars licens är Commons egen Attribution-mall, som inte finns bland de tillåtna licenserna. |
 | `venedig-tar-over-cypern` | Bara en karta ur en bok från 1893. |
 
+
+
+## Europa 122–796, nya kandidater (#3122, 2026-12-11)
+
+Fjorton av tjugo händelser fick en bild (`hadrianus-mur`, `marcus-aurelius-i-carnuntum`, `romersk-inskription-i-trencin`, `anundshog`, `musmosaiken-i-vichten`, `bjorkebaten`, `tureholmsskatten`, `nekropolen-i-sopianae`, `fornborgen-pa-rogstaklippen`, `storhogarna-i-hogom`, `klodvig-dops-i-reims`, `clonmacnoise-grundas`, `bjorketorpsstenen`, `klostret-i-echternach`). Kandidaterna hämtades hemifrån (grenarna `inkommande/nya-europa-5` och `inkommande/nya-europa-6`; `inkommande/kandidater-nya-satt` hade inga andra filer för de här händelserna), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De sex nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `judarna-i-koln-321` | Enda kandidaten är stadsvapen från Nottingham och Essex i England, fel motiv. |
+| `avarerna-i-karpaterbackenet` | Bara två moderna kartor (en rysk karta från 2007 och uppslag ur en historisk atlas från 1976, vars upphovsrätt dessutom är oklar). |
+| `augustinus-mission-till-kent` | Enda kandidaten är ett porträtt av drottning Henrietta Maria, fel motiv. |
+| `handelsplatsen-dorestad` | Enda kandidaten är en modern karta över Frisland år 716. |
+| `bonifatius-dodas-vid-dokkum` | Enda kandidaten är en gravyr av Cornelis Bloemaert med Bonifatius som stående helgon, varken samtida eller en bild av händelsen. |
+| `pfalzkapellet-i-aachen` | Fotot av domen i Aachen har licensen CC BY-SA 3.0 i en mall med eget krav på attribution som verktyget inte kände igen; enligt rutinen avstår vi hellre än godkänner en licensmall för hand. |
+
+## Europa 3470 f.Kr.–89, nya kandidater (#3121, 2026-12-11)
+
+Tretton av tjugo händelser fick en bild. Kandidaterna hämtades hemifrån (grenen `inkommande/nya-europa-5`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De sju nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `hypogeet-i-hal-saflieni` | Båda kandidaterna är nutida foton av museibyggnadens fasad med skylten, inte av hypogeet. |
+| `hallristningarna-i-hogsbyn` | Riksantikvarieämbetets foto från 1938 visar ristningarna, men filsidan har bara Flickr-märkningen "No known copyright restrictions", som inte är någon av de tillåtna licenserna (bara Library of Congress-märkningen är godkänd); vi avstår hellre. En människa kan pröva om fotot är fritt på annan grund. |
+| `fyndplatsen-la-tene` | Bara ett nutida foto av en informationstavla och en nutida rekonstruktionsteckning av bron vid Cornaux/Les Sauges, en annan plats. |
+| `rom-tar-malta` | Bara en fransk porträttmålning från 1780 och en akvarell av Pantheon i Rom, fel motiv. |
+| `rom-annekterar-cypern` | Enda kandidaten är en bokillustration från 1894 av en kapplöpning med vagnar, fel motiv, och licensen är bara märkningen "No known copyright restrictions". |
+| `tongeren-grundas` | Bara ett nutida foto av torget Grote Markt med parkerade bilar, inga romerska lämningar. |
+| `varusslaget` | Fotot av de rekonstruerade vallarna vid Kalkriese har bara licensen GFDL på filsidan (inte CC BY-SA), som inte är tillåten. |
 
 ## Europa 1579–1645, nya söksätt (#3128, 2026-12-11)
 
