@@ -7502,6 +7502,34 @@ async function run(browser, vp) {
       await regionSettled(tp);
       const d = await info();
       if (Math.abs(d.lat - c.lat) > 0.02 || Math.abs(d.lon - c.lon) > 0.02 || Math.abs(d.ppd / c.ppd - 1) > 0.01) throw new Error(`den flyttade kartan ändrades av storleken: ${JSON.stringify(c)} → ${JSON.stringify(d)}`);
+      // Drag (#3354): medan man drar ritas den skarpa kartan inte om (det tog mer än en bildruta och gav lagg), men kanten som den gamla
+      // inte täcker är ifylld av grundkartan; när draget stannar ritas den skarpa kartan om
+      {
+        // En punkt på kartan som inte täcks av kortet eller knapparna, med plats att dra åt vänster och nedåt
+        const spot = await tp.evaluate(() => {
+          const cv = document.getElementById('flat-canvas'), r = cv.getBoundingClientRect();
+          for (let fy = 0.9; fy > 0.1; fy -= 0.1) for (let fx = 0.9; fx > 0.4; fx -= 0.1) {
+            const x = r.left + r.width * fx, y = r.top + r.height * fy;
+            if (document.elementFromPoint(x, y) === cv && document.elementFromPoint(x - 250, y + 90) === cv) return { x, y };
+          }
+          return null;
+        });
+        if (!spot) throw new Error('ingen fri punkt på kartan att dra från');
+        const cx = spot.x, cy = spot.y;
+        const before = (await info()).paints;
+        await tp.mouse.move(cx, cy); await tp.mouse.down();
+        const moves = []; for (let i = 1; i <= 30; i++) moves.push(tp.mouse.move(cx - i * 8, cy + i * 3));
+        await Promise.all(moves);
+        const held = await tp.evaluate(() => {
+          const cv = document.getElementById('flat-canvas'), g = cv.getContext('2d'), H = cv.height, W = cv.width;
+          const col = x => { const d = g.getImageData(x, 0, 1, H).data; let t = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 250) t++; return t / H; };
+          return { paints: Number(document.getElementById('flat-view').dataset.regionPaints), edge: Math.max(col(1), col(W - 2)) };
+        });
+        await tp.mouse.up();
+        if (held.paints !== before) throw new Error(`den skarpa kartan ritades om under draget: ${before} → ${held.paints}`);
+        if (held.edge > 0.02) throw new Error(`kanten som den gamla skarpa kartan inte täcker är tom under draget: ${Math.round(held.edge * 100)} % genomskinlig`);
+        await tp.waitForFunction(p => Number(document.getElementById('flat-view').dataset.regionPaints) > p, before, { timeout: T.step });
+      }
       // Återställ (0 på kartan) ramar in platsen igen och säger det; regionvyn står kvar
       await tp.focus('#flat-canvas');
       await tp.keyboard.press('0');

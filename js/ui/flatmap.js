@@ -19,7 +19,8 @@
 // som syns: grundkartan med den finare kusten (`base`, samma paintBase som globens utsnitt) och de lager som räknar i
 // skärmpixlar (`setRegionLayers`, registry.draw med view.region). Bilden är fortfarande ekvirektangulär (beslut 1), men en
 // grad i öst–väst ritas cos(mittbredden) gånger så bred (`kx`), så att platsen får sin form på marken. Den skarpa bilden
-// ritas om när vyn har stått still en stund (SHARP_DELAY); under tiden flyttas och skalas den förra.
+// ritas om när vyn har stått still en stund (SHARP_DELAY); under tiden flyttas och skalas den förra, och medan man drar ritas den
+// inte om alls (#3354), grundkartan fyller kanten som den förra inte täcker.
 //
 // Skarp karta vid inzoomning (#2572): samma teknik som regionvyn används också i vanlig Platt karta så snart 4096-bilden skulle
 // förstoras (SHARP_FROM enhetspixlar per bildpixel): grundkartan och alla lager ritas för det som syns, i skärmens upplösning
@@ -519,14 +520,18 @@ export class FlatMap {
     }
     const same = r && !r.dirty && r.w === this.w && r.h === this.h && r.dpr === dpr && Math.abs(r.sx / sx - 1) < 1e-6 && Math.abs(r.sy / sy - 1) < 1e-6
       && Math.abs((r.X0 - X0) * sx) < 0.25 && Math.abs((r.Y0 - Y0) * sy) < 0.25;
-    if (!same && !this._sharpTimer) this._scheduleSharp();
+    // Medan ett finger eller musen drar ritas den skarpa kartan inte om (#3354): omritningen av hela ytan i skärmens upplösning
+    // tar långt mer än en bildruta, och förut kom den var 120:e ms mitt i draget. Den gamla skarpa kartan flyttas i stället, och
+    // den nya ritas när draget har stannat (SHARP_DELAY efter sista rörelsen).
+    if (!same && (!this._sharpTimer || this._pointers.size)) this._scheduleSharp();
   }
 
   /** Regionvyn: den skarpa kartan, flyttad och skalad till vyn om den ritades för en annan; annars ritas den om strax. */
   _renderRegion(ctx) {
     const sx = this.sx, sy = this.scale;
-    // Tills den skarpa kartan finns: bara grundkartan, uppförstorad
-    this._drawSharp(ctx, () => { if (!this._sharp) this._blit(ctx, this.sources().slice(0, 1)); });
+    // Grundkartan, uppförstorad, ritas under den skarpa kartan när den inte stämmer med vyn (eller inte finns än): medan man drar
+    // ritas den skarpa kartan inte om (#3354), och kanten som den gamla inte täcker ska inte stå tom
+    this._drawSharp(ctx, () => this._blit(ctx, this.sources().slice(0, 1)));
     // Renderingsstatus för webbläsartestet: platsens ruta på skärmen och skärmpixlar per grad
     const b = this._region.bounds, a = this._toScreen(b.north, b.west, this.w);
     const z = { x: a.x + (b.east - b.west) / 360 * IMG_W * sx, y: this._toScreen(b.south, b.west).y };
