@@ -203,7 +203,7 @@
       "kind": "grund",
       "group": "perspective",
       "name": { "sv": "Terräng (modern relief)", "en": "Terrain (modern relief)", "de": "Gelände (moderne Reliefschummerung)", "es": "Terreno (relieve moderno)", "fr": "Relief (moderne)" },
-      "note": { "sv": "dagens relief under platsens karta; just nu Öland, Polen, Egypten, Cypern, Island, Kenya, Taiwan, Danmark, Nederländerna, Belgien, Schweiz och Österrike", "en": "today’s relief beneath the place map; for now Öland, Poland, Egypt, Cyprus, Iceland, Kenya, Taiwan, Denmark, the Netherlands, Belgium, Switzerland and Austria", "de": "heutiges Relief unter der Karte des Ortes; vorerst Öland, Polen, Ägypten, Zypern, Island, Kenia, Taiwan, Dänemark, die Niederlande, Belgien, die Schweiz und Österreich", "es": "relieve actual bajo el mapa del lugar; por ahora Öland, Polonia, Egipto, Chipre, Islandia, Kenia, Taiwán, Dinamarca, los Países Bajos, Bélgica, Suiza y Austria", "fr": "relief actuel sous la carte du lieu ; pour l’instant Öland, la Pologne, l’Égypte, Chypre, l’Islande, le Kenya, Taïwan, le Danemark, les Pays-Bas, la Belgique, la Suisse et l’Autriche" },
+      "note": { "sv": "dagens relief under platsens karta; just nu Öland, Polen, Egypten, Cypern, Island, Kenya, Taiwan, Danmark, Nederländerna, Belgien, Schweiz, Österrike, Nordmakedonien, Albanien, Slovenien, Bosnien och Hercegovina och Moldavien", "en": "today’s relief beneath the place map; for now Öland, Poland, Egypt, Cyprus, Iceland, Kenya, Taiwan, Denmark, the Netherlands, Belgium, Switzerland, Austria, North Macedonia, Albania, Slovenia, Bosnia and Herzegovina and Moldova", "de": "heutiges Relief unter der Karte des Ortes; vorerst Öland, Polen, Ägypten, Zypern, Island, Kenia, Taiwan, Dänemark, die Niederlande, Belgien, die Schweiz, Österreich, Nordmazedonien, Albanien, Slowenien, Bosnien und Herzegowina und die Republik Moldau", "es": "relieve actual bajo el mapa del lugar; por ahora Öland, Polonia, Egipto, Chipre, Islandia, Kenia, Taiwán, Dinamarca, los Países Bajos, Bélgica, Suiza, Austria, Macedonia del Norte, Albania, Eslovenia, Bosnia y Herzegovina y Moldavia", "fr": "relief actuel sous la carte du lieu ; pour l’instant Öland, la Pologne, l’Égypte, Chypre, l’Islande, le Kenya, Taïwan, le Danemark, les Pays-Bas, la Belgique, la Suisse, l’Autriche, la Macédoine du Nord, l’Albanie, la Slovénie, la Bosnie-Herzégovine et la Moldavie" },
       "label": { "sv": "Terräng i dag: skuggad relief ur modern höjddata, inte landskapet vid årets tid", "en": "Terrain today: shaded relief from modern elevation data, not the landscape of the year shown", "de": "Gelände heute: Schummerung aus modernen Höhendaten, nicht die Landschaft des gezeigten Jahres", "es": "Terreno actual: relieve sombreado a partir de datos de elevación modernos, no el paisaje del año mostrado", "fr": "Relief actuel : ombrage issu de données d’altitude modernes, et non le paysage de l’année affichée" },
       "slices": [
         {
@@ -356,6 +356,69 @@
           "small": { "file": "images/karta/terrang-osterrike-small.webp", "width": 800, "height": 406 },
           "from": -99999,
           "bounds": [5.705, 43.832, 20.965, 51.568],
+          "sources": ["natural-earth-relief"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-nordmakedonien",
+          "format": "raster",
+          "file": "images/karta/terrang-nordmakedonien.webp",
+          "width": 922,
+          "height": 616,
+          "from": -99999,
+          "bounds": [19.17, 39.893, 24.29, 43.317],
+          "sources": ["natural-earth-relief"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-albanien",
+          "format": "raster",
+          "file": "images/karta/terrang-albanien.webp",
+          "width": 1032,
+          "height": 1080,
+          "from": -99999,
+          "bounds": [17.288, 38.15, 23.022, 44.15],
+          "sources": ["natural-earth-relief"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-slovenien",
+          "format": "raster",
+          "file": "images/karta/terrang-slovenien.webp",
+          "width": 1130,
+          "height": 636,
+          "small": { "file": "images/karta/terrang-slovenien-small.webp", "width": 800, "height": 450 },
+          "from": -99999,
+          "bounds": [11.81, 44.413, 18.09, 47.947],
+          "sources": ["natural-earth-relief"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-bosnien-och-hercegovina",
+          "format": "raster",
+          "file": "images/karta/terrang-bosnien-och-hercegovina.webp",
+          "width": 1382,
+          "height": 987,
+          "small": { "file": "images/karta/terrang-bosnien-och-hercegovina-small.webp", "width": 800, "height": 571 },
+          "from": -99999,
+          "bounds": [13.82, 41.177, 21.5, 46.663],
+          "sources": ["natural-earth-relief"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-moldavien",
+          "format": "raster",
+          "file": "images/karta/terrang-moldavien.webp",
+          "width": 1431,
+          "height": 1091,
+          "small": { "file": "images/karta/terrang-moldavien-small.webp", "width": 800, "height": 610 },
+          "from": -99999,
+          "bounds": [24.4, 43.935, 32.35, 49.995],
           "sources": ["natural-earth-relief"],
           "review": "source-checked",
           "license": "Public domain, bearbetad"
