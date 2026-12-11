@@ -4500,6 +4500,36 @@
       }
     },
     {
+      "eventId": "forsta-vasaloppet",
+      "eventTitle": "Det första Vasaloppet",
+      "file": "images/events/forsta-vasaloppet.webp",
+      "kind": "historisk",
+      "credit": "Dagens Nyheter / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-forsta-vasaloppet",
+        "title": "DNVasaloppet1922 – Dagens Nyheter (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:DNVasaloppet1922.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "forsta-vinter-os-1924",
+      "eventTitle": "De första olympiska vinterspelen",
+      "file": "images/events/forsta-vinter-os-1924.webp",
+      "kind": "historisk",
+      "credit": "Yrjö Halme (Otava) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-forsta-vinter-os-1924",
+        "title": "Finland chamonix 1924 – Halme, Yrjö / Otava (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Finland_chamonix_1924.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "forstlingen",
       "eventTitle": "Sveriges första ånglok",
       "file": "images/events/forstlingen.webp",
@@ -4707,6 +4737,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Treaty_of_Roskilde_-_peace_banquet_(7949340).jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "fredsavtalet-i-tartu-1920",
+      "eventTitle": "Freden i Tartu",
+      "file": "images/events/fredsavtalet-i-tartu-1920.webp",
+      "kind": "historisk",
+      "credit": "Julian Nyča / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-fredsavtalet-i-tartu-1920",
+        "title": "Treaty of Tartu Table – Julian Nyča (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Treaty_of_Tartu_Table.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -5397,6 +5442,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Las_Medulas_(17504738221).jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "guldmalmen-i-boliden",
+      "eventTitle": "Guldmalmen i Boliden",
+      "file": "images/events/guldmalmen-i-boliden.webp",
+      "kind": "historisk",
+      "credit": "Staffan Vilcans / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-guldmalmen-i-boliden",
+        "title": "GuldmalmBoliden – Staffan Vilcans (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:GuldmalmBoliden.jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -13683,6 +13743,21 @@
       }
     },
     {
+      "eventId": "radiostationen-i-grimeton",
+      "eventTitle": "Radiostationen i Grimeton",
+      "file": "images/events/radiostationen-i-grimeton.webp",
+      "kind": "historisk",
+      "credit": "Chrumps / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-radiostationen-i-grimeton",
+        "title": "Varberg Radio Station – Chrumps (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Varberg_Radio_Station.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "rahima-banu-sista-fallet-av-variola-major-1975",
       "eventTitle": "Rahima Banu, sista kända fallet av variola major",
       "file": "images/events/rahima-banu-sista-fallet-av-variola-major-1975.webp",
@@ -18075,6 +18150,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Folklore_and_Science_Meet_at_Tiwi.jpeg",
         "license": "Public domain",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "tjeckoslovakien-bildas-1918",
+      "eventTitle": "Tjeckoslovakien blir självständigt",
+      "file": "images/events/tjeckoslovakien-bildas-1918.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-tjeckoslovakien-bildas-1918",
+        "title": "Prohlášení nezávislosti (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Prohl%C3%A1%C5%A1en%C3%AD_nez%C3%A1vislosti.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {

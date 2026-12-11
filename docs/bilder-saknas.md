@@ -1868,3 +1868,25 @@ Sju av tjugo händelser fick en bild (`vita-bussarna-1945`, `moldaviens-statliga
 | `alpina-skid-vm-i-are-1954` | Bara en nutida maskot från VM 2019 och en nutida skidlift, inget från 1954. |
 | `osterrikiska-statsfordraget` | Bara en modern karta över ockupationszonerna. |
 | `marsdeportationen-estland-1949` | Bara ett nutida foto av en minnesstund 2015, med vattenstämpel. |
+
+
+## Europa 1918–1929, nya söksätt (#3135, 2026-12-11)
+
+Sex av tjugo händelser fick en bild (`tjeckoslovakien-bildas-1918`, `fredsavtalet-i-tartu-1920`, `forsta-vasaloppet`, `forsta-vinter-os-1924`, `guldmalmen-i-boliden`, `radiostationen-i-grimeton`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De fjorton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `polen-sjalvstandigt-1918` | Bara ett nutida foto av en militärceremoni på självständighetsdagen 2012, inte från händelsen. |
+| `republiken-tyskosterrike-1918` | Bara nazistiska propagandabilder från 1938–1945, fel motiv. |
+| `rostratt-for-kvinnor-i-storbritannien-1918` | Bara nutida foton från Kairo och en amerikansk tävling, fel motiv. |
+| `bauhaus-grundas` | Enda kandidaten är ett nutida foto av Bauhausbyggnaden i Dessau (inte Weimar) med licensen FAL, som inte står på listan över tillåtna licenser. |
+| `folkomrostningen-i-karnten-1920` | Bara en nutida minnestavla och en modern karta. |
+| `belarus-statliga-universitet` | Bara krigsfoton från en landstigning vid en vik, fel motiv, och licensen ”No restrictions” är flaggad. |
+| `burgenland-blir-osterrikiskt` | Bara ett nutida flygfoto av Podersdorf som inte säger något om händelsen. |
+| `folkomrostningen-i-ovre-schlesien` | En modern karta och ett pass från folkomröstningen vars licensmall (PD-Polishsymbol) är tveksam eftersom passet utfärdades av den interallierade kommissionen och innehåller ett foto. |
+| `nordirland-bildas` | Bara moderna kartor över Kastilien och Toulouse år 1000, fel motiv. |
+| `rur-ordet-robot` | Enda kandidaten (en amerikansk uppsättning 1928) är bara 566 px bred, och licensen kunde inte läsas (429). |
+| `irlandska-fristaten-bildas` | Bara en 1600-talsgravyr av biskopsvapen och ett nutida foto av meteorologiska institutet, fel motiv. |
+| `nationalbiblioteket-i-minsk` | Bara tyska krigsfoton från första världskriget i Minsk, fel motiv. |
+| `klaipedaupproret` | Bara nutida foton av vapensköldar i Vilnius, fel motiv. |
+| `tintin-i-sovjet-1929` | Omslaget från 1930 är märkt PD-Art utan upphovsperson, men innehåller Hergés verk som inte är fritt i Belgien; licensen är oklar. |
