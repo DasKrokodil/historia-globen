@@ -249,7 +249,7 @@ export function createAddress(app) {
     return `${location.origin}${location.pathname}${search()}${hashOf(current(), position())}`;
   }
 
-  /** Knappen Dela (#64): delningsmenyn i telefonen, annars kopiera länken. status(text) visar resultatet. */
+  /** Knappen Dela (#64): delningsmenyn i telefonen, annars kopiera länken. status(text, slag) visar resultatet; slag är 'copied' eller 'manual'. */
   async function share(status) {
     const url = link();
     history.replaceState(null, '', url);
@@ -259,9 +259,9 @@ export function createAddress(app) {
     }
     try {
       await navigator.clipboard.writeText(url);
-      status(ui('share.copied'));
+      status(ui('share.copied'), 'copied');
     } catch {
-      status(ui('share.manual'));
+      status(ui('share.manual'), 'manual');
       window.prompt(ui('share.prompt'), url);
     }
   }

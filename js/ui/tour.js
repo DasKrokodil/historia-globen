@@ -11,6 +11,7 @@ import { tourProblems, LOW_WINDOW } from '../tour-format.js';
 import { teacherLink } from './print-sheet.js';
 import { ui } from '../i18n.js';
 import { takeawaysHtml } from './panel.js';
+import { fitAboveTimebar } from './timebar-room.js';
 
 /** Längsta tid (sekunder) som uppspelningen får ta mellan två steg; längre avstånd blir ett hopp. */
 const PLAY_SECONDS = 4;
@@ -169,10 +170,17 @@ export class TourPlayer {
     const li = document.createElement('li');
     const row = document.createElement('details');
     row.className = 'tour-row'; row.dataset.tour = tour.id;
+    // En utfälld rad rullas in i menyn (#3407, U-17): annars låg Starta turen under menyns eller skärmens nederkant utan att något visade att det fanns mer
+    row.addEventListener('toggle', () => { if (row.open) row.scrollIntoView({ block: 'nearest' }); });
     const head = document.createElement('summary');
     head.className = 'tour-pick'; head.dataset.tour = tour.id;
     const name = document.createElement('span'); name.className = 'tour-pick-title'; name.textContent = t(tour.title);
-    head.append(name);
+    if (tour.lesson) { // årskurs och tid syns redan på den hopfällda raden (#3417), så att en lärare ser vilka turer som är lektioner utan att fälla ut
+      const text = document.createElement('span'); text.className = 'tour-pick-text';
+      const lesson = document.createElement('span'); lesson.className = 'tour-pick-lesson'; lesson.textContent = this.lessonMeta(tour);
+      text.append(name, lesson);
+      head.append(text);
+    } else head.append(name);
     const body = document.createElement('div'); body.className = 'tour-row-body';
     if (tour.summary) {
       const meta = document.createElement('p'); meta.className = 'tour-pick-meta'; meta.textContent = t(tour.summary);
@@ -226,6 +234,7 @@ export class TourPlayer {
     this.menu.style.maxHeight = `calc(100dvh - ${r.bottom + 24}px)`;
     for (const d of this.list.querySelectorAll('details.tour-row[open]')) d.open = false; // menyn börjar alltid hopfälld (#1573)
     this.menu.hidden = false;
+    fitAboveTimebar(this.menu); // slutar ovanför tidsreglaget och rullar internt (#3418)
     this.button.setAttribute('aria-expanded', 'true');
     this.onOpen?.();
     this.menu.querySelector('.tour-pick')?.focus({ preventScroll: true });

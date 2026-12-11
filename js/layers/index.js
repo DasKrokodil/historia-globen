@@ -16,11 +16,15 @@ import { entry as places } from './places.js';
 import { entry as spread } from './spread.js';
 import { entry as moments } from './moments.js';
 import { ui } from '../i18n.js';
+import { formatYear } from '../model.js';
 
 // Rader i Lager som inte är lager på kartan
 const funfacts = ({ data }) => ({ id: 'funfacts', name: ui('layer.funfacts'), group: 'people',
   menu: { on: true, aria: ui('layer.funfactsLabel'), note: ui('layer.funfactsNote') },
-  marks: s => !s.focus && s.layers.funfacts ? data.funfacts.map(f => ({ type: 'funfact', at: (f.show[0] + f.show[1]) / 2, label: ui('tlegend.funfact') })) : [] }); // romben heter som kortet och teckenförklaringen: Visste du? (#1867)
+  // Namnet per romb (#3409, U-25): "Visste du? · 1324–1337", så att de cirka 75 rombernas namn skiljer sig åt för skärmläsare och i noten. Årtalen är åren kortet visas (show),
+  // inte ett påhittat enskilt år. Teckenförklaringen och kortet heter fortfarande bara Visste du? (#1867).
+  marks: s => !s.focus && s.layers.funfacts ? data.funfacts.map(f => ({ type: 'funfact', at: (f.show[0] + f.show[1]) / 2,
+    label: ui('tlegend.funfactAt', { when: f.show[0] === f.show[1] ? formatYear(f.show[0]) : `${formatYear(f.show[0])}–${formatYear(f.show[1])}` }) })) : [] });
 const keep = () => ({ id: 'keep', name: ui('layer.keep'), group: 'settings',
   menu: { on: false, note: ui('layer.keepNote') } });
 

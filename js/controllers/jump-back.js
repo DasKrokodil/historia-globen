@@ -8,7 +8,7 @@ export const JUMP_BACK_MS = 20000;
 export function createJumpBack(app, { schedule = setTimeout, cancel = clearTimeout } = {}) {
   const { $, timeline, globe } = app;
   const row = $('jump-back'), text = $('jump-back-text'), button = $('jump-back-button');
-  let previous = null, trigger = null, timer = null, changing = false;
+  let previous = null, trigger = null, timer = null, changing = false, held = null;
 
   function clear() {
     if (timer != null) cancel(timer);
@@ -69,7 +69,7 @@ export function createJumpBack(app, { schedule = setTimeout, cancel = clearTimeo
     if (event.key === 'Escape') clear();
     else if (!['Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(event.key)) dismiss(event);
   }, true);
-  timeline.addEventListener('change', () => { if (!changing) clear(); });
+  timeline.addEventListener('change', () => { if (!changing) { held = null; clear(); } });
   timeline.addEventListener('playstate', () => { if (timeline.playing) clear(); });
   window.addEventListener('popstate', clear);
   return { run, offer, clear };
