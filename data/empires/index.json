@@ -51639,6 +51639,125 @@
    "areaKind": "city-states"
   },
   {
+   "id": "sikhkonfederationen",
+   "name": {
+    "sv": "Sikhkonfederationen",
+    "en": "Sikh Confederacy",
+    "de": "Sikh-Konföderation",
+    "es": "Confederación sij",
+    "fr": "Confédération sikhe"
+   },
+   "color": "#c08a3a",
+   "from": 1762,
+   "to": 1806,
+   "file": "data/empires/sikhkonfederationen.json",
+   "polities": [
+    {
+     "id": "sikhkonfederationen",
+     "name": {
+      "sv": "Sikhkonfederationen",
+      "en": "Sikh Confederacy",
+      "de": "Sikh-Konföderation",
+      "es": "Confederación sij",
+      "fr": "Confédération sikhe"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Sikhkonfederationen var inte en enhetlig stat utan ett förbund av elva eller tolv självständiga sikhiska stater, misler, med Amritsar som gemensam mötesplats (engelska Wikipedia). Kartan visar förbundet 1762 och 1769–1806 med en yta på cirka 63 000 km²; Cliopatria har ingen yta 1763–1768. Från 1800 är ytan bara cirka 3 000–5 600 km², eftersom Ranjit Singh enade mislerna i Sikhriket, som Cliopatria ritar som en egen stat men som inte finns på kartan. Källorna skiljer sig: Wikidata och engelska Wikipedia anger 29 mars 1748 till 7 juli 1799, alltså en början 14 år tidigare och ett slut sju år tidigare än Cliopatria. Den förenklade gränsen överlappar Durranis rike med upp till cirka 5 400 km² (cirka 9 procent av ytan) och Mogulriket med cirka 500 km²; Cliopatrias egna gränser gör det inte.",
+     "en": "The border is Cliopatria’s estimate. The Sikh Confederacy was not a unified state but a confederation of eleven or twelve sovereign Sikh states, the misls, with Amritsar as their common meeting place (English Wikipedia). The map shows the confederacy in 1762 and 1769–1806 with an area of about 63,000 km²; Cliopatria has no area for 1763–1768. From 1800 the area is only about 3,000–5,600 km², because Ranjit Singh united the misls in the Sikh Empire, which Cliopatria draws as a separate state but which is not on the map. The sources differ: Wikidata and English Wikipedia give 29 March 1748 to 7 July 1799, that is a start 14 years earlier and an end seven years earlier than Cliopatria. The simplified border overlaps the Durrani Empire by up to about 5,400 km² (about 9 per cent of the area) and the Mughal Empire by about 500 km²; Cliopatria’s own borders do not.",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Sikh-Konföderation war kein einheitlicher Staat, sondern ein Bund von elf oder zwölf souveränen Sikh-Staaten, den Misls, mit Amritsar als gemeinsamem Versammlungsort (englische Wikipedia). Die Karte zeigt den Bund 1762 und 1769–1806 mit einer Fläche von etwa 63.000 km²; für 1763–1768 hat Cliopatria keine Fläche. Ab 1800 ist die Fläche nur etwa 3.000–5.600 km² groß, weil Ranjit Singh die Misls im Sikh-Reich vereinte, das Cliopatria als eigenen Staat zeichnet, das aber nicht auf der Karte ist. Die Quellen weichen ab: Wikidata und die englische Wikipedia nennen den 29. März 1748 bis 7. Juli 1799, also einen Beginn 14 Jahre früher und ein Ende sieben Jahre früher als Cliopatria. Die vereinfachte Grenze überlappt das Durrani-Reich um bis zu etwa 5.400 km² (etwa 9 Prozent der Fläche) und das Mogulreich um etwa 500 km²; die eigenen Grenzen von Cliopatria tun das nicht.",
+     "es": "La frontera es una estimación de Cliopatria. La Confederación sij no fue un Estado unitario, sino una confederación de once o doce Estados sijs soberanos, los misls, con Amritsar como lugar común de reunión (Wikipedia en inglés). El mapa muestra la confederación en 1762 y en 1769–1806 con una superficie de unos 63 000 km²; Cliopatria no tiene superficie para 1763–1768. Desde 1800 la superficie es solo de unos 3000–5600 km², porque Ranjit Singh unió los misls en el Imperio sij, que Cliopatria dibuja como un Estado aparte, pero que no está en el mapa. Las fuentes difieren: Wikidata y la Wikipedia en inglés indican del 29 de marzo de 1748 al 7 de julio de 1799, es decir, un inicio 14 años antes y un final siete años antes que Cliopatria. La frontera simplificada se superpone al Imperio durrani en hasta unos 5400 km² (cerca del 9 % de la superficie) y al Imperio mogol en unos 500 km²; las fronteras propias de Cliopatria no lo hacen.",
+     "fr": "La frontière est une estimation de Cliopatria. La Confédération sikhe n’était pas un État unitaire, mais une confédération de onze ou douze États sikhs souverains, les misls, avec Amritsar comme lieu de réunion commun (Wikipédia en anglais). La carte montre la confédération en 1762 et en 1769–1806 avec une surface d’environ 63 000 km² ; Cliopatria n’a pas de surface pour 1763–1768. À partir de 1800, la surface n’est plus que d’environ 3 000–5 600 km², car Ranjit Singh a réuni les misls dans l’Empire sikh, que Cliopatria dessine comme un État distinct, mais qui n’est pas sur la carte. Les sources diffèrent : Wikidata et Wikipédia en anglais indiquent du 29 mars 1748 au 7 juillet 1799, soit un début 14 ans plus tôt et une fin sept ans plus tôt que Cliopatria. La frontière simplifiée chevauche l’Empire durrani sur jusqu’à environ 5 400 km² (environ 9 % de la surface) et l’Empire moghol sur environ 500 km² ; les frontières propres de Cliopatria ne le font pas."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-sikh-confederacy",
+     "wp-sikh-confederacy"
+    ],
+    "review": "source-checked"
+   },
+   "capitals": [
+    {
+     "name": {
+      "sv": "Amritsar",
+      "en": "Amritsar",
+      "de": "Amritsar",
+      "es": "Amritsar",
+      "fr": "Amritsar"
+     },
+     "wikidata": "Q48403",
+     "at": [
+      74.877,
+      31.627
+     ],
+     "sources": [
+      "wd-sikh-confederacy",
+      "wp-sikh-confederacy",
+      "wd-amritsar"
+     ],
+     "review": "source-checked",
+     "note": {
+      "sv": "Wikidata och engelska Wikipedia anger Amritsar som huvudstad. Kartans yta 1803–1806 omfattar inte Amritsar.",
+      "en": "Wikidata and English Wikipedia give Amritsar as the capital. The map’s area for 1803–1806 does not include Amritsar.",
+      "de": "Wikidata und die englische Wikipedia nennen Amritsar als Hauptstadt. Die Fläche der Karte für 1803–1806 umfasst Amritsar nicht.",
+      "es": "Wikidata y la Wikipedia en inglés indican Amritsar como capital. La superficie del mapa para 1803–1806 no incluye Amritsar.",
+      "fr": "Wikidata et Wikipédia en anglais indiquent Amritsar comme capitale. La surface de la carte pour 1803–1806 n’inclut pas Amritsar."
+     }
+    }
+   ]
+  },
+  {
+   "id": "liga-federal",
+   "name": {
+    "sv": "Liga Federal",
+    "en": "Federal League",
+    "de": "Liga Federal",
+    "es": "Liga Federal",
+    "fr": "Liga Federal"
+   },
+   "color": "#5a9ac0",
+   "from": 1814,
+   "to": 1819,
+   "file": "data/empires/liga-federal.json",
+   "polities": [
+    {
+     "id": "liga-federal",
+     "name": {
+      "sv": "Liga Federal",
+      "en": "Federal League",
+      "de": "Liga Federal",
+      "es": "Liga Federal",
+      "fr": "Liga Federal"
+     },
+     "sources": [
+      "cliopatria"
+     ],
+     "review": "source-checked"
+    }
+   ],
+   "facts": {
+    "mapNote": {
+     "sv": "Gränsen är Cliopatrias uppskattning. Liga Federal (Fria folkens förbund) var ett förbund av provinser som leddes av José Gervasio Artigas, i dagens Uruguay, Argentina och Brasilien (engelska Wikipedia). Kartan visar förbundet 1814 (cirka 289 000 km²) och 1815–1819 (cirka 605 000 km²). Källorna skiljer sig om årtalen: Cliopatria anger 1814–1819, Wikidata 1815–1820 och engelska Wikipedia 29 juni 1815 till 23 februari 1820, så kartan börjar ett år tidigare och slutar ett år tidigare än de två andra. Källorna skiljer sig också om huvudstaden: Wikidata anger Montevideo och engelska Wikipedia Purificación (provisorisk) och Montevideo, så kartan visar ingen huvudstad. Den förenklade gränsen överlappar Paraguay med cirka 1 700 km².",
+     "en": "The border is Cliopatria’s estimate. The Federal League (League of the Free Peoples) was a confederation of provinces led by José Gervasio Artigas, in what is now Uruguay, Argentina and Brazil (English Wikipedia). The map shows the league in 1814 (about 289,000 km²) and 1815–1819 (about 605,000 km²). The sources differ on the dates: Cliopatria gives 1814–1819, Wikidata 1815–1820 and English Wikipedia 29 June 1815 to 23 February 1820, so the map begins one year earlier and ends one year earlier than the other two. The sources also differ on the capital: Wikidata gives Montevideo and English Wikipedia Purificación (provisional) and Montevideo, so the map shows no capital. The simplified border overlaps Paraguay by about 1,700 km².",
+     "de": "Die Grenze ist eine Schätzung von Cliopatria. Die Liga Federal (Bund der freien Völker) war ein Bund von Provinzen unter der Führung von José Gervasio Artigas im heutigen Uruguay, Argentinien und Brasilien (englische Wikipedia). Die Karte zeigt den Bund 1814 (etwa 289.000 km²) und 1815–1819 (etwa 605.000 km²). Die Quellen weichen bei den Jahren ab: Cliopatria nennt 1814–1819, Wikidata 1815–1820 und die englische Wikipedia den 29. Juni 1815 bis 23. Februar 1820; die Karte beginnt also ein Jahr früher und endet ein Jahr früher als die beiden anderen. Auch bei der Hauptstadt weichen die Quellen ab: Wikidata nennt Montevideo, die englische Wikipedia Purificación (vorläufig) und Montevideo, daher zeigt die Karte keine Hauptstadt. Die vereinfachte Grenze überlappt Paraguay um etwa 1.700 km².",
+     "es": "La frontera es una estimación de Cliopatria. La Liga Federal (Liga de los Pueblos Libres) fue una confederación de provincias dirigida por José Gervasio Artigas, en los actuales Uruguay, Argentina y Brasil (Wikipedia en inglés). El mapa muestra la liga en 1814 (unos 289 000 km²) y en 1815–1819 (unos 605 000 km²). Las fuentes difieren en las fechas: Cliopatria indica 1814–1819, Wikidata 1815–1820 y la Wikipedia en inglés del 29 de junio de 1815 al 23 de febrero de 1820, así que el mapa empieza un año antes y termina un año antes que las otras dos. Las fuentes también difieren en la capital: Wikidata indica Montevideo y la Wikipedia en inglés Purificación (provisional) y Montevideo, por lo que el mapa no muestra capital. La frontera simplificada se superpone a Paraguay en unos 1700 km².",
+     "fr": "La frontière est une estimation de Cliopatria. La Liga Federal (Ligue des peuples libres) était une confédération de provinces dirigée par José Gervasio Artigas, dans l’actuel Uruguay, l’Argentine et le Brésil (Wikipédia en anglais). La carte montre la ligue en 1814 (environ 289 000 km²) et en 1815–1819 (environ 605 000 km²). Les sources diffèrent sur les dates : Cliopatria indique 1814–1819, Wikidata 1815–1820 et Wikipédia en anglais du 29 juin 1815 au 23 février 1820 ; la carte commence donc un an plus tôt et se termine un an plus tôt que les deux autres. Les sources diffèrent aussi sur la capitale : Wikidata indique Montevideo et Wikipédia en anglais Purificación (provisoire) et Montevideo, si bien que la carte ne montre pas de capitale. La frontière simplifiée chevauche le Paraguay sur environ 1 700 km²."
+    },
+    "sources": [
+     "cliopatria",
+     "wd-federal-league",
+     "wp-federal-league"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
    "id": "lachmiderna",
    "name": {
     "sv": "Lachmiderna",

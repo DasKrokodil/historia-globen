@@ -2188,6 +2188,15 @@ GROUPS = {
     'vajji': ('Vajji', 'Vajji', [
         ('Janapada of Vajji', 'vajji', 'Vajji', '#a07a8a', {'en': 'Vajji', 'wikidata': 'Q605199'}),
     ]),
+    # Två förbund som är stater, inte stadsstater (#2990, del av #1300; inventeringen i #2971): vanliga grupper utan areaKind.
+    # Sikh Confederacy (Q2578028) var ett förbund av misler; Federal League (Q2625228) är Artigas Liga Federal. Svenska namnen är egna
+    # översättningar (docs/ordlista-oversattning.md).
+    'sikhkonfederationen': ('Sikhkonfederationen', 'Sikh Confederacy', [
+        ('Sikh Confederacy', 'sikhkonfederationen', 'Sikhkonfederationen', '#c08a3a', {'en': 'Sikh Confederacy', 'wikidata': 'Q2578028'}),
+    ]),
+    'liga-federal': ('Liga Federal', 'Federal League', [
+        ('Federal League', 'liga-federal', 'Liga Federal', '#5a9ac0', {'en': 'Federal League', 'wikidata': 'Q2625228'}),
+    ]),
     'lachmiderna': ('Lachmiderna', 'Lakhmids', [
         ('Lakhmid Kingdom', 'lachmiderna', 'Lachmiderna', '#7a9ab0', {'en': 'Lakhmids'}),
     ]),
@@ -4848,6 +4857,9 @@ for _g in ('baekje', 'singhasari', 'sayyiderna', 'zirider', 'stormahren', 'danis
 for _g in ('aitoliska-forbundet', 'achaiska-forbundet', 'peloponnesiska-forbundet', 'andra-atenska-forbundet', 'malla', 'vajji'):
     OVERRIDES[_g] = (0.05, MERGE, MIN_AREA)
     DECIMALS[_g] = 2
+# Sikhkonfederationen (#2990): 3 000–6 000 km² 1800–1806, som stadsstaterna ovan
+OVERRIDES['sikhkonfederationen'] = (0.05, MERGE, MIN_AREA)
+DECIMALS['sikhkonfederationen'] = 2
 # Kustriken klipps mot land (#1444, pilot, docs/beslut/2026-11-26-kustriken-klipps-mot-land.md). Cliopatrias ytor är grova, och för
 # små kustriken på fastland ligger en stor del i havet (docs/granskningar/2026-11-23-rikesytor-i-havet-1444.md). I rutan (väst, syd,
 # öst, nord) klipps havet bort efter förenklingen: allt som ligger längre än KUST_MARGINAL grader från land i Natural Earth 1:10m
