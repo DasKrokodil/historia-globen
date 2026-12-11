@@ -8726,6 +8726,9 @@
     {"id": "wp-oman", "title": "Oman – Wikipedia", "url": "https://en.wikipedia.org/wiki/Oman", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
     {"id": "wd-q842", "title": "Oman (Q842) – Wikidata", "url": "https://www.wikidata.org/wiki/Q842", "license": "CC0", "checked": "2026-12-11"},
     {"id": "wp-western-qin", "title": "Western Qin – Wikipedia", "url": "https://en.wikipedia.org/wiki/Western_Qin", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
-    {"id": "commons-bild-parmentier-och-potatisen-1772", "title": "Antoine-Auguste Parmentier (1737-1813), agronome et philanthrope – okänd konstnär (Wikimedia Commons, filsida)", "url": "https://commons.wikimedia.org/wiki/File:Antoine-Auguste_Parmentier_(1737-1813),_agronome_et_philanthrope.jpg", "license": "Public domain", "checked": "2026-12-11", "note": "Filsidan anger Licensed-PD-Art; anonym målning, daterad mellan 1801 och 1850."}
+    {"id": "commons-bild-parmentier-och-potatisen-1772", "title": "Antoine-Auguste Parmentier (1737-1813), agronome et philanthrope – okänd konstnär (Wikimedia Commons, filsida)", "url": "https://commons.wikimedia.org/wiki/File:Antoine-Auguste_Parmentier_(1737-1813),_agronome_et_philanthrope.jpg", "license": "Public domain", "checked": "2026-12-11", "note": "Filsidan anger Licensed-PD-Art; anonym målning, daterad mellan 1801 och 1850."},
+    {"id": "wp-history-of-burkina-faso", "title": "History of Burkina Faso – Wikipedia", "url": "https://en.wikipedia.org/wiki/History_of_Burkina_Faso", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
+    {"id": "wp-liberia", "title": "Liberia – Wikipedia", "url": "https://en.wikipedia.org/wiki/Liberia", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
+    {"id": "wp-history-of-liberia", "title": "History of Liberia – Wikipedia", "url": "https://en.wikipedia.org/wiki/History_of_Liberia", "license": "CC BY-SA 4.0", "checked": "2026-12-11"}
   ]
 }
