@@ -1815,6 +1815,36 @@
       }
     },
     {
+      "eventId": "bockstensmannen",
+      "eventTitle": "Bockstensmannen",
+      "file": "images/events/bockstensmannen.webp",
+      "kind": "historisk",
+      "credit": "Peter Lindberg / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-bockstensmannen",
+        "title": "The Bocksten Bog Man 1 – Peter Lindberg (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Bocksten_Bog_Man_1.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "bohus-fastning-byggs",
+      "eventTitle": "Bohus fästning byggs",
+      "file": "images/events/bohus-fastning-byggs.webp",
+      "kind": "historisk",
+      "credit": "Christian Bickel / Wikimedia Commons",
+      "license": "CC BY-SA 2.0 DE",
+      "source": {
+        "id": "commons-bild-bohus-fastning-byggs",
+        "title": "Bohus-Castle6 – Christian Bickel (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bohus-Castle6.jpg",
+        "license": "CC BY-SA 2.0 DE",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "bollplanerna-i-el-tajin",
       "eventTitle": "El Tajín, staden med flest bollplaner",
       "file": "images/events/bollplanerna-i-el-tajin.webp",
@@ -3705,6 +3735,21 @@
       }
     },
     {
+      "eventId": "forbundsbrevet-1291",
+      "eventTitle": "Förbundsbrevet",
+      "file": "images/events/forbundsbrevet-1291.webp",
+      "kind": "historisk",
+      "credit": "Okänd skrivare / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-forbundsbrevet-1291",
+        "title": "Bundesbrief (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bundesbrief.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "fordraget-i-saint-clair-sur-epte",
       "eventTitle": "Vikingen Rollo får Normandie",
       "file": "images/events/fordraget-i-saint-clair-sur-epte.webp",
@@ -4905,6 +4950,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Hans_Egede_p%C3%A5_Gr%C3%B8nland_-_Louis_Moe_(17042)_-_cropped_(cropped).png",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "hansan-pa-bryggen",
+      "eventTitle": "Hansans kontor på Bryggen i Bergen",
+      "file": "images/events/hansan-pa-bryggen.webp",
+      "kind": "historisk",
+      "credit": "Nina Aldin Thune / Wikimedia Commons",
+      "license": "CC BY-SA 2.5",
+      "source": {
+        "id": "commons-bild-hansan-pa-bryggen",
+        "title": "Bryggen, Bergen3 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bryggen,_Bergen3.JPG",
+        "license": "CC BY-SA 2.5",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -6420,6 +6480,21 @@
       }
     },
     {
+      "eventId": "karlsuniversitetet-grundas",
+      "eventTitle": "Karlsuniversitetet grundas i Prag",
+      "file": "images/events/karlsuniversitetet-grundas.webp",
+      "kind": "historisk",
+      "credit": "Stanislav Dusík / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-karlsuniversitetet-grundas",
+        "title": "Praha, Univerzita Karlova - Karolinum – Stanislav Dusík (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Praha,_Univerzita_Karlova_-_Karolinum.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "karnklyvningen-upptacks",
       "eventTitle": "Kärnklyvningen upptäcks",
       "file": "images/events/karnklyvningen-upptacks.webp",
@@ -6694,6 +6769,21 @@
         "id": "commons-bild-klostret-i-alcobaca",
         "title": "Alcobaça-Monsteiro de Santa Maria-Refeitório-Pulpito-20140915 – Daniel VILLAFRUELA . (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Alcoba%C3%A7a-Monsteiro_de_Santa_Maria-Refeit%C3%B3rio-Pulpito-20140915.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "klostret-visoki-decani",
+      "eventTitle": "Det serbisk-ortodoxa klostret Visoki Dečani",
+      "file": "images/events/klostret-visoki-decani.webp",
+      "kind": "historisk",
+      "credit": "Marcin Szala (Pudelek) / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-klostret-visoki-decani",
+        "title": "Manastir Visoki Dečani (Манастир Високи Дечани) - by Pudelek. – Pudelek (Marcin Szala) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Manastir_Visoki_De%C4%8Dani_(%D0%9C%D0%B0%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80_%D0%92%D0%B8%D1%81%D0%BE%D0%BA%D0%B8_%D0%94%D0%B5%D1%87%D0%B0%D0%BD%D0%B8)_-_by_Pudelek..jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-12-11"
       }
@@ -7864,6 +7954,21 @@
       "credit": "AI-genererad med ChatGPT, 2026-10-29",
       "license": "CC BY 4.0",
       "source": null
+    },
+    {
+      "eventId": "magdalenafloden-1342",
+      "eventTitle": "Magdalenafloden i Centraleuropa",
+      "file": "images/events/magdalenafloden-1342.webp",
+      "kind": "historisk",
+      "credit": "Axel Hindemith / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-magdalenafloden-1342",
+        "title": "Münden Hochwasserstände Packhof – Axel Hindemith (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:M%C3%BCnden_Hochwasserst%C3%A4nde_Packhof.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
     },
     {
       "eventId": "magellan-nar-guam",
@@ -9129,6 +9234,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Rongotai,_Wellington,_1939.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "nykopings-gastabud",
+      "eventTitle": "Nyköpings gästabud",
+      "file": "images/events/nykopings-gastabud.webp",
+      "kind": "historisk",
+      "credit": "Arild Vågen / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-nykopings-gastabud",
+        "title": "Nyköping February 2015 07 – Arild Vågen (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Nyk%C3%B6ping_February_2015_07.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -14373,6 +14493,21 @@
       }
     },
     {
+      "eventId": "slaget-vid-visby",
+      "eventTitle": "Slaget vid Visby",
+      "file": "images/events/slaget-vid-visby.webp",
+      "kind": "historisk",
+      "credit": "Rasmus Christiansen / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-slaget-vid-visby",
+        "title": "Valdemar Atterdag indtager Visby (9291726976) – Statens Arkiver - Danish State Archives (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Valdemar_Atterdag_indtager_Visby_(9291726976).jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "slaget-vid-vita-berget",
       "eventTitle": "Slaget vid Vita berget",
       "file": "images/events/slaget-vid-vita-berget.webp",
@@ -16248,6 +16383,21 @@
       }
     },
     {
+      "eventId": "universitetet-i-krakow-grundas",
+      "eventTitle": "Universitetet i Kraków grundas",
+      "file": "images/events/universitetet-i-krakow-grundas.webp",
+      "kind": "historisk",
+      "credit": "Robert Rachwał / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-universitetet-i-krakow-grundas",
+        "title": "Collegium Maius 2017 – Robert Rachwał (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Collegium_Maius_2017.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "universitetet-i-padua-grundas",
       "eventTitle": "Universitetet i Padua grundas",
       "file": "images/events/universitetet-i-padua-grundas.webp",
@@ -16359,6 +16509,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:ISS-66_Atmospheric_plume_from_2022_Hunga_Tonga_eruption_-_edited.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "vadstena-kloster",
+      "eventTitle": "Vadstena kloster grundas",
+      "file": "images/events/vadstena-kloster.webp",
+      "kind": "historisk",
+      "credit": "Artifex / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-vadstena-kloster",
+        "title": "Vadstena klosterkyrka – User:Artifex (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Vadstena_klosterkyrka.JPG",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
