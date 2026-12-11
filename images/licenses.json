@@ -213,6 +213,21 @@
       }
     },
     {
+      "eventId": "aksums-stora-steler",
+      "eventTitle": "Aksums stora steler",
+      "file": "images/events/aksums-stora-steler.webp",
+      "kind": "historisk",
+      "credit": "Sailko / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-aksums-stora-steler",
+        "title": "Aksum, stele 3 detta di re ezana, l'unica mai crollata 05 – Sailko (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Aksum,_stele_3_detta_di_re_ezana,_l%27unica_mai_crollata_05.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "aktion-t4-1939",
       "eventTitle": "Aktion T4: mordet på människor med funktionsnedsättning",
       "file": "images/events/aktion-t4-1939.webp",
@@ -624,6 +639,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Peter_Johann_Nepomuk_Geiger_-_Antonine_Plague_in_Rome,_165-180.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "antoniusklostret",
+      "eventTitle": "Antoniusklostret grundas i Östra öknen",
+      "file": "images/events/antoniusklostret.webp",
+      "kind": "historisk",
+      "credit": "Tentoila / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-antoniusklostret",
+        "title": "St. Anthony's Monastery 2006 – Tentoila ( talk ) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:St._Anthony%27s_Monastery_2006.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -2559,6 +2589,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Houses-after-tracy.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "cyprianus-pest",
+      "eventTitle": "Cyprianus pest",
+      "file": "images/events/cyprianus-pest.webp",
+      "kind": "historisk",
+      "credit": "Mästaren från Messkirch / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-cyprianus-pest",
+        "title": "Heiliger Cyprianus – Master of Messkirch (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Heiliger_Cyprianus.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -5946,6 +5991,21 @@
       }
     },
     {
+      "eventId": "kairouan-grundas",
+      "eventTitle": "Kairouan grundas",
+      "file": "images/events/kairouan-grundas.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-kairouan-grundas",
+        "title": "View of Kairouan from the Minaret of the Great Mosque - Tunisia - 1899 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:View_of_Kairouan_from_the_Minaret_of_the_Great_Mosque_-_Tunisia_-_1899.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "kaitai-shinsho-1774",
       "eventTitle": "Kaitai shinsho, Japans första översatta anatomibok",
       "file": "images/events/kaitai-shinsho-1774.webp",
@@ -6930,6 +6990,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Kyoto_International_Conference_Center_-_exterior.JPG",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "kyrene-grundas",
+      "eventTitle": "Kolonister från Thera grundar Kyrene",
+      "file": "images/events/kyrene-grundas.webp",
+      "kind": "historisk",
+      "credit": "Giovanni Boccardi / Wikimedia Commons",
+      "license": "CC BY-SA 3.0 IGO",
+      "source": {
+        "id": "commons-bild-kyrene-grundas",
+        "title": "Archaeological Site of Cyrene-109025 – Giovanni Boccardi (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Archaeological_Site_of_Cyrene-109025.jpg",
+        "license": "CC BY-SA 3.0 IGO",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -16242,6 +16317,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Yukawa.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "zagwedynastin",
+      "eventTitle": "Zagwedynastin tar makten i norra Etiopien",
+      "file": "images/events/zagwedynastin.webp",
+      "kind": "historisk",
+      "credit": "Sailko / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-zagwedynastin",
+        "title": "Lalibela, san giorgio, esterno 18 – Sailko (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Lalibela,_san_giorgio,_esterno_18.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
