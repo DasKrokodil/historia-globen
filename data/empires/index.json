@@ -11203,7 +11203,10 @@
      "wd-oyo-empire"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Oyo-Ile", "en": "Oyo-Ile", "de": "Oyo-Ile", "es": "Oyo-Ile", "fr": "Oyo-Ile"}, "wikidata": "Q18342086", "at": [3.936, 7.844], "from": 1615, "sources": ["wp-oyo-empire", "wd-oyo-empire", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Oyo-Igboho (cirka 1550–1615) och Oyo-Ile (cirka 1300–1535 och 1615–1835); Wikidata anger bara Oyo-Ile. Oyo-Igboho visas inte, eftersom de källor som öppnats här saknar dess läge.", "en": "Wikipedia gives Oyo-Igboho (c. 1550–1615) and Oyo-Ile (c. 1300–1535 and 1615–1835); Wikidata gives only Oyo-Ile. Oyo-Igboho is not shown, because the sources opened here do not give its location.", "de": "Wikipedia nennt Oyo-Igboho (um 1550–1615) und Oyo-Ile (um 1300–1535 und 1615–1835); Wikidata nennt nur Oyo-Ile. Oyo-Igboho wird nicht gezeigt, weil die hier geöffneten Quellen seine Lage nicht angeben.", "es": "Wikipedia indica Oyo-Igboho (hacia 1550–1615) y Oyo-Ile (hacia 1300–1535 y 1615–1835); Wikidata indica solo Oyo-Ile. Oyo-Igboho no se muestra porque las fuentes consultadas aquí no dan su ubicación.", "fr": "Wikipédia indique Oyo-Igboho (vers 1550–1615) et Oyo-Ile (vers 1300–1535 et 1615–1835) ; Wikidata n’indique qu’Oyo-Ile. Oyo-Igboho n’est pas affichée, car les sources consultées ici ne donnent pas son emplacement."}}
+   ]
   },
   {
    "id": "ashantiriket",
@@ -35932,7 +35935,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Oslo", "en": "Oslo", "de": "Oslo", "es": "Oslo", "fr": "Oslo"}, "wikidata": "Q585", "at": [10.739, 59.913], "sources": ["wp-kingdom-of-norway-1814", "wp-norway", "wd-norway", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "uzbekistan",
@@ -45309,7 +45315,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Karakorum", "en": "Karakorum", "de": "Karakorum", "es": "Karakórum", "fr": "Karakorum"}, "wikidata": "Q62677", "at": [102.824, 47.198], "to": 1388, "sources": ["wp-northern-yuan", "wikidata"], "review": "source-checked", "note": {"sv": "Källorna skiljer sig: Wikipedia anger Shangdu (1368–1369), Yingchang (1369–1370) och Karakorum (1371–1388); Wikidata anger Shangdu. Kartan visar riket från 1375, då Karakorum var huvudstad enligt Wikipedia. Efter 1388 anger Wikipedia ingen huvudstad.", "en": "The sources differ: Wikipedia gives Shangdu (1368–1369), Yingchang (1369–1370) and Karakorum (1371–1388); Wikidata gives Shangdu. The map shows the state from 1375, when Karakorum was the capital according to Wikipedia. After 1388 Wikipedia gives no capital.", "de": "Die Quellen weichen ab: Wikipedia nennt Shangdu (1368–1369), Yingchang (1369–1370) und Karakorum (1371–1388); Wikidata nennt Shangdu. Die Karte zeigt das Reich ab 1375, als laut Wikipedia Karakorum Hauptstadt war. Nach 1388 nennt Wikipedia keine Hauptstadt.", "es": "Las fuentes difieren: Wikipedia indica Shangdu (1368–1369), Yingchang (1369–1370) y Karakórum (1371–1388); Wikidata indica Xanadú. El mapa muestra el Estado desde 1375, cuando Karakórum era la capital según Wikipedia. Después de 1388 Wikipedia no indica ninguna capital.", "fr": "Les sources divergent : Wikipédia indique Shangdu (1368–1369), Yingchang (1369–1370) et Karakorum (1371–1388) ; Wikidata indique Shangdu. La carte montre l’État à partir de 1375, quand Karakorum était la capitale selon Wikipédia. Après 1388, Wikipédia n’indique aucune capitale."}}
+   ]
   },
   {
    "id": "kungariket-alodia",
@@ -47777,7 +47786,11 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Ayutthaya", "en": "Ayutthaya", "de": "Ayutthaya", "es": "Ayutthaya", "fr": "Ayutthaya"}, "wikidata": "Q111905239", "at": [100.561, 14.348], "to": 1463, "sources": ["wp-ayutthaya-kingdom", "wd-ayutthaya-kingdom", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Ayutthaya (1351–1463, 1488 till början av 1680-talet och 1688–1767), Phitsanulok (1463–cirka 1488) och Lopburi (början av 1680-talet–1688) och länkar till historiska parken i Ayutthaya; Wikidata anger posten Historic City of Ayutthaya. Phitsanulok och Lopburi visas inte, eftersom Wikipedia där länkar till provinserna, och åren på 1680-talet är ungefärliga.", "en": "Wikipedia gives Ayutthaya (1351–1463, 1488 to the early 1680s and 1688–1767), Phitsanulok (1463–c. 1488) and Lopburi (early 1680s–1688) and links to Ayutthaya Historical Park; Wikidata gives the item Historic City of Ayutthaya. Phitsanulok and Lopburi are not shown, because Wikipedia links to the provinces there, and the years in the 1680s are approximate.", "de": "Wikipedia nennt Ayutthaya (1351–1463, 1488 bis Anfang der 1680er-Jahre und 1688–1767), Phitsanulok (1463–um 1488) und Lop Buri (Anfang der 1680er-Jahre–1688) und verweist auf den Geschichtspark Ayutthaya; Wikidata nennt den Eintrag Historic City of Ayutthaya. Phitsanulok und Lop Buri werden nicht gezeigt, weil Wikipedia dort auf die Provinzen verweist, und die Jahre in den 1680ern sind ungefähr.", "es": "Wikipedia indica Ayutthaya (1351–1463, 1488 hasta principios de la década de 1680 y 1688–1767), Phitsanulok (1463–hacia 1488) y Lopburi (principios de la década de 1680–1688) y enlaza con el parque histórico de Ayutthaya; Wikidata indica el elemento Historic City of Ayutthaya. Phitsanulok y Lopburi no se muestran porque allí Wikipedia enlaza con las provincias, y los años de la década de 1680 son aproximados.", "fr": "Wikipédia indique Ayutthaya (1351–1463, de 1488 au début des années 1680 et 1688–1767), Phitsanulok (1463–vers 1488) et Lopburi (début des années 1680–1688) et renvoie au parc historique d’Ayutthaya ; Wikidata indique l’élément Historic City of Ayutthaya. Phitsanulok et Lopburi ne sont pas affichées, car Wikipédia y renvoie aux provinces, et les années 1680 sont approximatives."}},
+    {"name": {"sv": "Ayutthaya", "en": "Ayutthaya", "de": "Ayutthaya", "es": "Ayutthaya", "fr": "Ayutthaya"}, "wikidata": "Q111905239", "at": [100.561, 14.348], "from": 1488, "sources": ["wp-ayutthaya-kingdom", "wd-ayutthaya-kingdom", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Ayutthaya (1351–1463, 1488 till början av 1680-talet och 1688–1767), Phitsanulok (1463–cirka 1488) och Lopburi (början av 1680-talet–1688) och länkar till historiska parken i Ayutthaya; Wikidata anger posten Historic City of Ayutthaya. Phitsanulok och Lopburi visas inte, eftersom Wikipedia där länkar till provinserna, och åren på 1680-talet är ungefärliga.", "en": "Wikipedia gives Ayutthaya (1351–1463, 1488 to the early 1680s and 1688–1767), Phitsanulok (1463–c. 1488) and Lopburi (early 1680s–1688) and links to Ayutthaya Historical Park; Wikidata gives the item Historic City of Ayutthaya. Phitsanulok and Lopburi are not shown, because Wikipedia links to the provinces there, and the years in the 1680s are approximate.", "de": "Wikipedia nennt Ayutthaya (1351–1463, 1488 bis Anfang der 1680er-Jahre und 1688–1767), Phitsanulok (1463–um 1488) und Lop Buri (Anfang der 1680er-Jahre–1688) und verweist auf den Geschichtspark Ayutthaya; Wikidata nennt den Eintrag Historic City of Ayutthaya. Phitsanulok und Lop Buri werden nicht gezeigt, weil Wikipedia dort auf die Provinzen verweist, und die Jahre in den 1680ern sind ungefähr.", "es": "Wikipedia indica Ayutthaya (1351–1463, 1488 hasta principios de la década de 1680 y 1688–1767), Phitsanulok (1463–hacia 1488) y Lopburi (principios de la década de 1680–1688) y enlaza con el parque histórico de Ayutthaya; Wikidata indica el elemento Historic City of Ayutthaya. Phitsanulok y Lopburi no se muestran porque allí Wikipedia enlaza con las provincias, y los años de la década de 1680 son aproximados.", "fr": "Wikipédia indique Ayutthaya (1351–1463, de 1488 au début des années 1680 et 1688–1767), Phitsanulok (1463–vers 1488) et Lopburi (début des années 1680–1688) et renvoie au parc historique d’Ayutthaya ; Wikidata indique l’élément Historic City of Ayutthaya. Phitsanulok et Lopburi ne sont pas affichées, car Wikipédia y renvoie aux provinces, et les années 1680 sont approximatives."}}
+   ]
   },
   {
    "id": "fristaten-island",
@@ -49859,7 +49872,10 @@
      "wd-aceh-sultanate"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Banda Aceh", "en": "Banda Aceh", "de": "Banda Aceh", "es": "Banda Aceh", "fr": "Banda Aceh"}, "wikidata": "Q5779", "at": [95.317, 5.55], "to": 1874, "sources": ["wp-aceh-sultanate", "wd-aceh-sultanate", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Kutaraja eller Bandar Aceh Darussalam (dagens Banda Aceh) 1496–1874 och sedan flera tillfälliga huvudstäder (Pagar Ayer, Indrapuri, Keumala, Kuta Sawang med flera); Wikidata anger Banda Aceh. De senare visas inte, eftersom de källor som öppnats här saknar deras läge.", "en": "Wikipedia gives Kutaraja or Bandar Aceh Darussalam (present-day Banda Aceh) in 1496–1874 and then several temporary capitals (Pagar Ayer, Indrapuri, Keumala, Kuta Sawang and others); Wikidata gives Banda Aceh. The later ones are not shown, because the sources opened here do not give their location.", "de": "Wikipedia nennt Kutaraja oder Bandar Aceh Darussalam (das heutige Banda Aceh) 1496–1874 und danach mehrere vorübergehende Hauptstädte (Pagar Ayer, Indrapuri, Keumala, Kuta Sawang und andere); Wikidata nennt Banda Aceh. Die späteren werden nicht gezeigt, weil die hier geöffneten Quellen ihre Lage nicht angeben.", "es": "Wikipedia indica Kutaraja o Bandar Aceh Darussalam (la actual Banda Aceh) en 1496–1874 y después varias capitales provisionales (Pagar Ayer, Indrapuri, Keumala, Kuta Sawang y otras); Wikidata indica Banda Aceh. Las posteriores no se muestran porque las fuentes consultadas aquí no dan su ubicación.", "fr": "Wikipédia indique Kutaraja ou Bandar Aceh Darussalam (l’actuelle Banda Aceh) en 1496–1874, puis plusieurs capitales provisoires (Pagar Ayer, Indrapuri, Keumala, Kuta Sawang et d’autres) ; Wikidata indique Banda Aceh. Les suivantes ne sont pas affichées, car les sources consultées ici ne donnent pas leur emplacement."}}
+   ]
   },
   {
    "id": "sultanatet-banten",
@@ -49933,7 +49949,10 @@
      "wd-malacca-sultanate"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Malacka", "en": "Malacca", "de": "Malakka", "es": "Malaca", "fr": "Malacca"}, "wikidata": "Q61089", "at": [102.251, 2.189], "sources": ["wp-malacca-sultanate", "wd-malacca-sultanate", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "mrauk-u",
@@ -50601,7 +50620,10 @@
      "wd-ahmadnagar-sultanate"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Ahmednagar", "en": "Ahilyanagar", "de": "Ahmednagar", "es": "Ahmednagar", "fr": "Ahmadnagar"}, "wikidata": "Q223517", "at": [74.733, 19.083], "from": 1494, "to": 1600, "sources": ["wp-ahmadnagar-sultanate", "wd-ahmadnagar-sultanate", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Junnar (1490–1494 och 1610), Ahmednagar (1494–1600), Daulatabad (1499–1636, sekundär huvudstad), Paranda (1600–1610) och Aurangabad (1610–1636); Wikidata anger bara Ahmednagar. De andra visas inte, eftersom de källor som öppnats här saknar deras läge.", "en": "Wikipedia gives Junnar (1490–1494 and 1610), Ahmednagar (1494–1600), Daulatabad (1499–1636, secondary capital), Paranda (1600–1610) and Aurangabad (1610–1636); Wikidata gives only Ahmednagar. The others are not shown, because the sources opened here do not give their location.", "de": "Wikipedia nennt Junnar (1490–1494 und 1610), Ahmednagar (1494–1600), Daulatabad (1499–1636, Nebenhauptstadt), Paranda (1600–1610) und Aurangabad (1610–1636); Wikidata nennt nur Ahmednagar. Die übrigen werden nicht gezeigt, weil die hier geöffneten Quellen ihre Lage nicht angeben.", "es": "Wikipedia indica Junnar (1490–1494 y 1610), Ahmednagar (1494–1600), Daulatabad (1499–1636, capital secundaria), Paranda (1600–1610) y Aurangabad (1610–1636); Wikidata indica solo Ahmednagar. Las demás no se muestran porque las fuentes consultadas aquí no dan su ubicación.", "fr": "Wikipédia indique Junnar (1490–1494 et 1610), Ahmadnagar (1494–1600), Daulatabad (1499–1636, capitale secondaire), Paranda (1600–1610) et Aurangabad (1610–1636) ; Wikidata n’indique qu’Ahmadnagar. Les autres ne sont pas affichées, car les sources consultées ici ne donnent pas leur emplacement."}}
+   ]
   },
   {
    "id": "sultanatet-bidar",
@@ -55405,7 +55427,10 @@
      "wd-western-xia"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Tongwan", "en": "Tongwan", "de": "Tongwancheng", "es": "Tongwancheng", "fr": "Tongwancheng"}, "wikidata": "Q897898", "at": [108.847, 37.999], "from": 418, "to": 427, "sources": ["wp-xia-sixteen-kingdoms", "wd-xia-sixteen-kingdoms", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Tongwan 418–427, Shanggui 427–428 och Pingliang 428–430, och ingen huvudstad före 418; Wikidata anger bara Tongwan. Shanggui och Pingliang visas inte, eftersom de källor som öppnats här saknar deras läge.", "en": "Wikipedia gives Tongwan in 418–427, Shanggui in 427–428 and Pingliang in 428–430, and no capital before 418; Wikidata gives only Tongwan. Shanggui and Pingliang are not shown, because the sources opened here do not give their location.", "de": "Wikipedia nennt Tongwan 418–427, Shanggui 427–428 und Pingliang 428–430 und keine Hauptstadt vor 418; Wikidata nennt nur Tongwan. Shanggui und Pingliang werden nicht gezeigt, weil die hier geöffneten Quellen ihre Lage nicht angeben.", "es": "Wikipedia indica Tongwan en 418–427, Shanggui en 427–428 y Pingliang en 428–430, y ninguna capital antes de 418; Wikidata indica solo Tongwan. Shanggui y Pingliang no se muestran porque las fuentes consultadas aquí no dan su ubicación.", "fr": "Wikipédia indique Tongwan en 418–427, Shanggui en 427–428 et Pingliang en 428–430, et aucune capitale avant 418 ; Wikidata n’indique que Tongwan. Shanggui et Pingliang ne sont pas affichées, car les sources consultées ici ne donnent pas leur emplacement."}}
+   ]
   },
   {
    "id": "sodra-liang",
@@ -56463,7 +56488,10 @@
      "wd-xingtai"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Ye", "en": "Ye", "de": "Ye", "es": "Ye", "fr": "Ye"}, "wikidata": "Q1274372", "at": [114.4, 36.275], "to": 350, "sources": ["wp-later-zhao", "wd-later-zhao", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Xiangguo (319–335 och 350–351) och Yecheng (Ye, 335–350); Wikidata anger bara Ye. Xiangguo visas inte, eftersom de källor som öppnats här saknar dess läge.", "en": "Wikipedia gives Xiangguo (319–335 and 350–351) and Yecheng (Ye, 335–350); Wikidata gives only Ye. Xiangguo is not shown, because the sources opened here do not give its location.", "de": "Wikipedia nennt Xiangguo (319–335 und 350–351) und Yecheng (Ye, 335–350); Wikidata nennt nur Ye. Xiangguo wird nicht gezeigt, weil die hier geöffneten Quellen seine Lage nicht angeben.", "es": "Wikipedia indica Xiangguo (319–335 y 350–351) y Yecheng (Ye, 335–350); Wikidata indica solo Ye. Xiangguo no se muestra porque las fuentes consultadas aquí no dan su ubicación.", "fr": "Wikipédia indique Xiangguo (319–335 et 350–351) et Yecheng (Ye, 335–350) ; Wikidata n’indique que Ye. Xiangguo n’est pas affichée, car les sources consultées ici ne donnent pas son emplacement."}}
+   ]
   },
   {
    "id": "kungariket-pergamon",
@@ -58016,7 +58044,10 @@
      "wd-nguyen-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Hué", "en": "Huế", "de": "Huế", "es": "Huế", "fr": "Huế"}, "wikidata": "Q36167", "at": [107.576, 16.456], "sources": ["wp-nguyen-dynasty", "wd-nguyen-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Phú Xuân, i dag en del av Huế; Wikidata anger Huế.", "en": "Wikipedia gives Phú Xuân, now part of Huế; Wikidata gives Huế.", "de": "Wikipedia nennt Phú Xuân, heute Teil von Huế; Wikidata nennt Huế.", "es": "Wikipedia indica Phú Xuân, hoy parte de Huế; Wikidata indica Huế.", "fr": "Wikipédia indique Phú Xuân, aujourd’hui un quartier de Huế ; Wikidata indique Huế."}}
+   ]
   },
   {
    "id": "tay-son-dynastin",
@@ -58539,7 +58570,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Abéché", "en": "Abéché", "de": "Abéché", "es": "Abéché", "fr": "Abéché"}, "wikidata": "Q242587", "at": [20.835, 13.833], "from": 1850, "sources": ["wp-wadai-sultanate", "wd-wadai", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Ouara (1635–1850) och Abéché (1850–1911); Wikidata anger bara Abéché. Ouara visas inte, eftersom de källor som öppnats här saknar dess läge.", "en": "Wikipedia gives Ouara (1635–1850) and Abéché (1850–1911); Wikidata gives only Abéché. Ouara is not shown, because the sources opened here do not give its location.", "de": "Wikipedia nennt Ouara (1635–1850) und Abéché (1850–1911); Wikidata nennt nur Abéché. Ouara wird nicht gezeigt, weil die hier geöffneten Quellen seine Lage nicht angeben.", "es": "Wikipedia indica Ouara (1635–1850) y Abéché (1850–1911); Wikidata indica solo Abéché. Ouara no se muestra porque las fuentes consultadas aquí no dan su ubicación.", "fr": "Wikipédia indique Ouara (1635–1850) et Abéché (1850–1911) ; Wikidata n’indique qu’Abéché. Ouara n’est pas affichée, car les sources consultées ici ne donnent pas son emplacement."}}
+   ]
   },
   {
    "id": "sultanatet-darfur",
@@ -58584,7 +58618,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Al-Fashir", "en": "Al-Fashir", "de": "Al-Faschir", "es": "El Fasher", "fr": "El Fasher"}, "wikidata": "Q311204", "at": [25.35, 13.627], "from": 1790, "sources": ["wp-sultanate-of-darfur", "wd-sultanate-of-darfur", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Turra och skiftande hov före 1790 och al-Fashir efter 1790; Wikidata anger al-Fashir. Före 1790 visas ingen huvudstad.", "en": "Wikipedia gives Turra and itinerant courts before 1790 and al-Fashir after 1790; Wikidata gives al-Fashir. No capital is shown before 1790.", "de": "Wikipedia nennt Turra und wechselnde Hofsitze vor 1790 und al-Faschir nach 1790; Wikidata nennt al-Faschir. Vor 1790 wird keine Hauptstadt gezeigt.", "es": "Wikipedia indica Turra y cortes itinerantes antes de 1790 y El Fasher después de 1790; Wikidata indica El Fasher. Antes de 1790 no se muestra ninguna capital.", "fr": "Wikipédia indique Turra et des cours itinérantes avant 1790, puis El Fasher après 1790 ; Wikidata indique El Fasher. Aucune capitale n’est affichée avant 1790."}}
+   ]
   },
   {
    "id": "forsta-saudiska-riket",
@@ -59123,7 +59160,10 @@
      "cliopatria"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Xacitarxan", "en": "Xacitarxan", "de": "Xacitarxan", "es": "Kayitarkán", "fr": "Xacitarxan"}, "wikidata": "Q2477836", "at": [47.97, 46.441], "sources": ["wp-astrakhan-khanate", "wd-astrakhan-khanate", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "nogajhorden",
@@ -64079,7 +64119,10 @@
      "wp-kediri-kingdom"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kediri", "en": "Kediri", "de": "Kediri", "es": "Kediri", "fr": "Kediri"}, "wikidata": "Q11443", "at": [112.005, -7.811], "sources": ["wp-kediri-kingdom", "wd-kediri-kingdom", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "jaunpursultanatet",
@@ -64125,7 +64168,10 @@
      "wp-lodi-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Jaunpur", "en": "Jaunpur", "de": "Jaunpur", "es": "Jaunpur", "fr": "Jawnpur"}, "wikidata": "Q1025475", "at": [82.687, 25.754], "sources": ["wp-jaunpur-sultanate", "wd-jaunpur-sultanate", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "lodhidynastin",
