@@ -1560,3 +1560,27 @@ Kandidaterna hämtades hemifrån (`inkommande/kandidater-amerika`; samma filer f
 | `el-mirador` | Fotot av pyramiden El Tigre är bara 400 × 300 px. |
 | `dorsetkulturen` | Bara två nutida bilder av ekoregioner på Grönland, inte Dorsetkulturen eller Kinngait. |
 | `saladoider-nar-antillerna` | En nutida schematisk teckning (570 px) av en hällristning på Martinique; filsidan kopplar den inte till saladoiderna. |
+
+## Amerika 300 f.Kr.–1881, omgång 2 av 3 (#3089, 2026-12-11)
+
+Kandidaterna hämtades hemifrån (`inkommande/kandidater-amerika`; `inkommande/kandidater-nya-satt` hade inga andra kandidater för de här händelserna). En av arton händelser fick bild (`moche-kulturen`). De här sjutton lämnades:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `chankillo-tretton-torn` | Kandidaten visar resterna av fästningen i Chankillo, inte de tretton tornen, och den hämtade filen är ett smalt panorama (960 × 226 px). |
+| `san-bartolos-vaggmalningar` | Enda kandidaten är 293 px bred. |
+| `torka-pa-yucatan-150-250` | Bara satellitbilder av bränder på Yucatán 2005 och 2020, inte torkan på 100- och 200-talen. |
+| `la-mojarra-stele-1` | Enda kandidaten är 286 px bred. |
+| `pachacamac` | Den hämtade filen är ett smalt panorama (960 × 242 px) där templen bara syns som kullar; ett 4:3-utsnitt blir för suddigt. |
+| `tainofolk-nar-bahamas` | Ett fartyg ur en engelsk bok från 1884, fel motiv, och licensen flaggades (”No restrictions”). |
+| `gronland-under-norge` | En glaciär på Svalbard, en karta över Norge från 1600-talet och Vinlandskartan, ingen visar Grönland under den norske kungen. |
+| `vasterbygden-overges` | Bara bilder från Israel och Grekland, fel motiv. |
+| `atahualpa-avrattas` | Enda kandidaten är ett senare porträtt (Cuzcoskolan), 355 px brett, och visar inte avrättningen. |
+| `san-marcos-universitet-1551` | Ett nutida collage av universitetets byggnader, inte grundandet. |
+| `sjuarskriget` | Bara en modern karta. |
+| `slaget-vid-vertieres` | Kandidaten visar striden om Crête-à-Pierrot 1802, ett annat slag. |
+| `trippelalliansfordraget` | Bara en modern karta. |
+| `slaget-vid-curupayty` | Målningen av slaget är bara 400 × 285 px. |
+| `humaita-faller-1868` | Bara en nutida schematisk karta. |
+| `slaget-vid-acosta-nu` | Kandidaten är Pedro Américos målning ”Slaget vid Campo Grande” (1871, public domain). Att Campo Grande är samma slag som Acosta Ñu står inte i händelsens text eller på filsidan, och Wikipedia och Wikidata svarade 429 när det skulle kontrolleras. Kan tas i en senare omgång. |
+| `finlay-gula-febern` | Ett brev från Walter Reed, inte Finlay. |
