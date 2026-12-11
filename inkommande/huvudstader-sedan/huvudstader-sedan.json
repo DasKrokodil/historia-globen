@@ -1,0 +1,644 @@
+{
+ "schema": "historia-globen/huvudstader-sedan-inkommande@1",
+ "datum": "2026-12-11",
+ "sparqlFiler": [
+  "wikidata-huvudstader-sedan-1.json",
+  "wikidata-huvudstader-sedan-2.json"
+ ],
+ "kandidatFiler": [
+  "wikidata-kandidater-1.json"
+ ],
+ "stader": [],
+ "riken": [
+  {
+   "id": "israel",
+   "namn": "Israel",
+   "from": 1948,
+   "to": 2024,
+   "qid": "Q801",
+   "wikipedia": [
+    "Israel"
+   ],
+   "namnEn": [
+    "Israel"
+   ],
+   "kandidater": [],
+   "wikipediaFiler": [
+    "wikipedia__Israel.json"
+   ]
+  },
+  {
+   "id": "palestina",
+   "namn": "Palestina",
+   "from": 2014,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "Palestine"
+   ],
+   "namnEn": [
+    "Palestine"
+   ],
+   "kandidater": [
+    {
+     "titel": "Palestine",
+     "artikel": "Palestine",
+     "qid": "Q219060",
+     "kalla": "namn"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Palestine.json"
+   ]
+  },
+  {
+   "id": "kina",
+   "namn": "Kina",
+   "from": 1912,
+   "to": 2024,
+   "qid": "Q175379",
+   "wikipedia": [
+    "Battle of Hainan Island",
+    "Hainan",
+    "Zhoushan Islands",
+    "Retreat of the government of the Republic of China to Taiwan",
+    "Beiyang government",
+    "Empire of China (1915–1916)"
+   ],
+   "namnEn": [
+    "China",
+    "Republic of China",
+    "Empire of China"
+   ],
+   "kandidater": [],
+   "wikipediaFiler": [
+    "wikipedia__Battle_of_Hainan_Island.json",
+    "wikipedia__Hainan.json",
+    "wikipedia__Zhoushan_Islands.json",
+    "wikipedia__Retreat_of_the_government_of_the_Republic_of_China_to_Taiwan.json",
+    "wikipedia__Beiyang_government.json",
+    "wikipedia__Empire_of_China_(1915_1916).json"
+   ]
+  },
+  {
+   "id": "sydafrika",
+   "namn": "Sydafrika",
+   "from": 1932,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "South Africa"
+   ],
+   "namnEn": [
+    "South Africa"
+   ],
+   "kandidater": [
+    {
+     "titel": "South Africa",
+     "artikel": "South Africa",
+     "qid": "Q258",
+     "kalla": "namn"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__South_Africa.json"
+   ]
+  },
+  {
+   "id": "marocko",
+   "namn": "Marocko",
+   "from": 1670,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "Morocco"
+   ],
+   "namnEn": [
+    "Morocco"
+   ],
+   "kandidater": [
+    {
+     "titel": "Morocco",
+     "artikel": "Morocco",
+     "qid": "Q1028",
+     "kalla": "namn"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Morocco.json"
+   ]
+  },
+  {
+   "id": "nepal",
+   "namn": "Nepal",
+   "from": 1775,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "Nepal"
+   ],
+   "namnEn": [
+    "Nepal"
+   ],
+   "kandidater": [
+    {
+     "titel": "Nepal",
+     "artikel": "Nepal",
+     "qid": "Q837",
+     "kalla": "namn"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Nepal.json"
+   ]
+  },
+  {
+   "id": "nicaragua",
+   "namn": "Nicaragua",
+   "from": 1840,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "Nicaragua"
+   ],
+   "namnEn": [
+    "Nicaragua"
+   ],
+   "kandidater": [
+    {
+     "titel": "Nicaragua",
+     "artikel": "Nicaragua",
+     "qid": "Q811",
+     "kalla": "namn"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Nicaragua.json"
+   ]
+  },
+  {
+   "id": "honduras",
+   "namn": "Honduras",
+   "from": 1840,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "Honduras"
+   ],
+   "namnEn": [
+    "Honduras"
+   ],
+   "kandidater": [
+    {
+     "titel": "Honduras",
+     "artikel": "Honduras",
+     "qid": "Q783",
+     "kalla": "namn"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Honduras.json"
+   ]
+  },
+  {
+   "id": "guatemala",
+   "namn": "Guatemala",
+   "from": 1840,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "Guatemala"
+   ],
+   "namnEn": [
+    "Guatemala"
+   ],
+   "kandidater": [
+    {
+     "titel": "Guatemala",
+     "artikel": "Guatemala",
+     "qid": "Q774",
+     "kalla": "namn"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Guatemala.json"
+   ]
+  },
+  {
+   "id": "liberia",
+   "namn": "Liberia",
+   "from": 1848,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "Liberia"
+   ],
+   "namnEn": [
+    "Liberia"
+   ],
+   "kandidater": [
+    {
+     "titel": "Liberia",
+     "artikel": "Liberia",
+     "qid": "Q1014",
+     "kalla": "namn"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Liberia.json"
+   ]
+  },
+  {
+   "id": "irland",
+   "namn": "Irland",
+   "from": 1922,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "Ireland"
+   ],
+   "namnEn": [
+    "Ireland"
+   ],
+   "kandidater": [
+    {
+     "titel": "Ireland",
+     "artikel": "Ireland",
+     "qid": "Q22890",
+     "kalla": "namn"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Ireland.json"
+   ]
+  },
+  {
+   "id": "sri-lanka",
+   "namn": "Sri Lanka",
+   "from": 1948,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "Sri Lanka"
+   ],
+   "namnEn": [
+    "Sri Lanka"
+   ],
+   "kandidater": [
+    {
+     "titel": "Sri Lanka",
+     "artikel": "Sri Lanka",
+     "qid": "Q854",
+     "kalla": "namn"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Sri_Lanka.json"
+   ]
+  },
+  {
+   "id": "costa-rica",
+   "namn": "Costa Rica",
+   "from": 1840,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "Costa Rica"
+   ],
+   "namnEn": [
+    "Costa Rica"
+   ],
+   "kandidater": [
+    {
+     "titel": "Costa Rica",
+     "artikel": "Costa Rica",
+     "qid": "Q800",
+     "kalla": "namn"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Costa_Rica.json"
+   ]
+  },
+  {
+   "id": "dominikanska-republiken",
+   "namn": "Dominikanska republiken",
+   "from": 1846,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "Flag of the Dominican Republic",
+    "Coat of arms of the Dominican Republic",
+    "Dominican Republic"
+   ],
+   "namnEn": [
+    "Dominican Republic"
+   ],
+   "kandidater": [
+    {
+     "titel": "Flag of the Dominican Republic",
+     "artikel": "Flag of the Dominican Republic",
+     "qid": "Q184265",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Coat of arms of the Dominican Republic",
+     "artikel": "Coat of arms of the Dominican Republic",
+     "qid": "Q271201",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Dominican Republic",
+     "artikel": "Dominican Republic",
+     "qid": "Q786",
+     "kalla": "namn"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Flag_of_the_Dominican_Republic.json",
+    "wikipedia__Coat_of_arms_of_the_Dominican_Republic.json",
+    "wikipedia__Dominican_Republic.json"
+   ]
+  },
+  {
+   "id": "georgien",
+   "namn": "Georgien",
+   "from": 1918,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "Georgia"
+   ],
+   "namnEn": [
+    "Georgia"
+   ],
+   "kandidater": [
+    {
+     "titel": "Georgia",
+     "artikel": "Georgia",
+     "qid": "Q4962",
+     "kalla": "namn"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Georgia.json"
+   ]
+  },
+  {
+   "id": "bhutan",
+   "namn": "Bhutan",
+   "from": 1636,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "Bhutan"
+   ],
+   "namnEn": [
+    "Bhutan"
+   ],
+   "kandidater": [
+    {
+     "titel": "Bhutan",
+     "artikel": "Bhutan",
+     "qid": "Q917",
+     "kalla": "namn"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Bhutan.json"
+   ]
+  },
+  {
+   "id": "schweiz",
+   "namn": "Schweiz",
+   "from": 1648,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "Flag of Switzerland",
+    "Germany–Switzerland border",
+    "Austria–Switzerland border",
+    "Austria–Germany border",
+    "Switzerland during the World Wars",
+    "Konstanz",
+    "France–Switzerland border",
+    "Alsace–Lorraine",
+    "Switzerland"
+   ],
+   "namnEn": [
+    "Switzerland"
+   ],
+   "kandidater": [
+    {
+     "titel": "Flag of Switzerland",
+     "artikel": "Flag of Switzerland",
+     "qid": "Q124020",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Germany–Switzerland border",
+     "artikel": "Germany–Switzerland border",
+     "qid": "Q1991810",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Austria–Switzerland border",
+     "artikel": "Austria–Switzerland border",
+     "qid": "Q1991486",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Austria–Germany border",
+     "artikel": "Austria–Germany border",
+     "qid": "Q1991986",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Switzerland during the World Wars",
+     "artikel": "Switzerland during World War I and World War II",
+     "qid": "Q671914",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Konstanz",
+     "artikel": "Konstanz",
+     "qid": "Q3834",
+     "kalla": "källa"
+    },
+    {
+     "titel": "France–Switzerland border",
+     "artikel": "France–Switzerland border",
+     "qid": "Q1991697",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Alsace–Lorraine",
+     "artikel": "Alsace–Lorraine",
+     "qid": "Q155144",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Switzerland",
+     "artikel": "Switzerland",
+     "qid": "Q39",
+     "kalla": "namn"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Flag_of_Switzerland.json",
+    "wikipedia__Germany_Switzerland_border.json",
+    "wikipedia__Austria_Switzerland_border.json",
+    "wikipedia__Austria_Germany_border.json",
+    "wikipedia__Switzerland_during_the_World_Wars.json",
+    "wikipedia__Konstanz.json",
+    "wikipedia__France_Switzerland_border.json",
+    "wikipedia__Alsace_Lorraine.json",
+    "wikipedia__Switzerland.json"
+   ]
+  },
+  {
+   "id": "el-salvador",
+   "namn": "El Salvador",
+   "from": 1840,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "El Salvador"
+   ],
+   "namnEn": [
+    "El Salvador"
+   ],
+   "kandidater": [
+    {
+     "titel": "El Salvador",
+     "artikel": "El Salvador",
+     "qid": "Q792",
+     "kalla": "namn"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__El_Salvador.json"
+   ]
+  },
+  {
+   "id": "eswatini",
+   "namn": "Eswatini",
+   "from": 1969,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "Eswatini"
+   ],
+   "namnEn": [
+    "Eswatini"
+   ],
+   "kandidater": [
+    {
+     "titel": "Eswatini",
+     "artikel": "Eswatini",
+     "qid": "Q1050",
+     "kalla": "namn"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Eswatini.json"
+   ]
+  },
+  {
+   "id": "andorra",
+   "namn": "Andorra",
+   "from": 1815,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "Andorra"
+   ],
+   "namnEn": [
+    "Andorra"
+   ],
+   "kandidater": [
+    {
+     "titel": "Andorra",
+     "artikel": "Andorra",
+     "qid": "Q228",
+     "kalla": "namn"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Andorra.json"
+   ]
+  },
+  {
+   "id": "monaco",
+   "namn": "Monaco",
+   "from": 1642,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "Monaco"
+   ],
+   "namnEn": [
+    "Monaco"
+   ],
+   "kandidater": [
+    {
+     "titel": "Monaco",
+     "artikel": "Monaco",
+     "qid": "Q235",
+     "kalla": "namn"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Monaco.json"
+   ]
+  },
+  {
+   "id": "liechtenstein",
+   "namn": "Liechtenstein",
+   "from": 1806,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "Liechtenstein"
+   ],
+   "namnEn": [
+    "Liechtenstein"
+   ],
+   "kandidater": [
+    {
+     "titel": "Liechtenstein",
+     "artikel": "Liechtenstein",
+     "qid": "Q347",
+     "kalla": "källa"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Liechtenstein.json"
+   ]
+  },
+  {
+   "id": "san-marino",
+   "namn": "San Marino",
+   "from": 1291,
+   "to": 2024,
+   "qid": null,
+   "wikipedia": [
+    "San Marino"
+   ],
+   "namnEn": [
+    "San Marino"
+   ],
+   "kandidater": [
+    {
+     "titel": "San Marino",
+     "artikel": "San Marino",
+     "qid": "Q238",
+     "kalla": "källa"
+    }
+   ],
+   "wikipediaFiler": [
+    "wikipedia__San_Marino.json"
+   ]
+  }
+ ]
+}
