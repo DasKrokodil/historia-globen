@@ -317807,6 +317807,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Ghana, PD-shape)",
      "source": "commons-flagga-ghana"
+    },
+    {
+     "kind": "arms",
+     "file": "ghana-arms",
+     "caption": {
+      "sv": "Ghanas riksvapen",
+      "en": "Coat of arms of Ghana",
+      "de": "Wappen von Ghana",
+      "es": "Escudo de Ghana",
+      "fr": "Armoiries du Ghana"
+     },
+     "credit": "Sodacan, Wikimedia Commons",
+     "license": "CC BY-SA 3.0 eller public domain (PD-GHAGov)",
+     "source": "commons-vapen-ghana"
     }
    ],
    "capitals": [
@@ -317832,7 +317846,8 @@
    ],
    "sources": [
     "natural-earth-countries",
-    "commons-flagga-ghana"
+    "commons-flagga-ghana",
+    "commons-vapen-ghana"
    ],
    "review": "source-checked",
    "boundary": {
@@ -320328,6 +320343,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Mauritania, PD-ineligible)",
      "source": "commons-flagga-mauretanien"
+    },
+    {
+     "kind": "arms",
+     "file": "mauretanien-arms",
+     "caption": {
+      "sv": "Mauretaniens nationella sigill",
+      "en": "National seal of Mauritania",
+      "de": "Staatssiegel von Mauretanien",
+      "es": "Sello nacional de Mauritania",
+      "fr": "Sceau national de la Mauritanie"
+     },
+     "credit": "Jelloud Najem, Wikimedia Commons",
+     "license": "CC BY-SA 4.0 eller public domain (PD-Mauritania)",
+     "source": "commons-vapen-mauretanien"
     }
    ],
    "capitals": [
@@ -320353,7 +320382,8 @@
    ],
    "sources": [
     "natural-earth-countries",
-    "commons-flagga-mauretanien"
+    "commons-flagga-mauretanien",
+    "commons-vapen-mauretanien"
    ],
    "review": "source-checked",
    "boundary": {
@@ -324654,6 +324684,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-shape)",
      "source": "commons-flagga-niger"
+    },
+    {
+     "kind": "arms",
+     "file": "niger-arms",
+     "caption": {
+      "sv": "Nigers riksvapen",
+      "en": "Coat of arms of Niger",
+      "de": "Wappen des Niger",
+      "es": "Escudo de Níger",
+      "fr": "Armoiries du Niger"
+     },
+     "credit": "Pbroks13, Wikimedia Commons",
+     "license": "CC BY-SA 3.0",
+     "source": "commons-vapen-niger"
     }
    ],
    "capitals": [
@@ -324679,7 +324723,8 @@
    ],
    "sources": [
     "natural-earth-countries",
-    "commons-flagga-niger"
+    "commons-flagga-niger",
+    "commons-vapen-niger"
    ],
    "review": "source-checked",
    "boundary": {
@@ -327954,6 +327999,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-shape)",
      "source": "commons-flagga-senegal"
+    },
+    {
+     "kind": "arms",
+     "file": "senegal-arms",
+     "caption": {
+      "sv": "Senegals riksvapen",
+      "en": "Coat of arms of Senegal",
+      "de": "Wappen des Senegal",
+      "es": "Escudo de Senegal",
+      "fr": "Armoiries du Sénégal"
+     },
+     "credit": "Senegals regering (presidence.sn), Wikimedia Commons",
+     "license": "Public domain (PD-Senegal)",
+     "source": "commons-vapen-senegal"
     }
    ],
    "capitals": [
@@ -327979,7 +328038,8 @@
    ],
    "sources": [
     "natural-earth-countries",
-    "commons-flagga-senegal"
+    "commons-flagga-senegal",
+    "commons-vapen-senegal"
    ],
    "review": "source-checked",
    "boundary": {
@@ -331016,6 +331076,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Cameroon, PD-shape)",
      "source": "commons-flagga-kamerun"
+    },
+    {
+     "kind": "arms",
+     "file": "kamerun-arms",
+     "caption": {
+      "sv": "Kameruns riksvapen",
+      "en": "Coat of arms of Cameroon",
+      "de": "Wappen von Kamerun",
+      "es": "Escudo de Camerún",
+      "fr": "Armoiries du Cameroun"
+     },
+     "credit": "Connormah, Wikimedia Commons",
+     "license": "Public domain (PD-Cameroon)",
+     "source": "commons-vapen-kamerun"
     }
    ],
    "capitals": [
@@ -331041,7 +331115,8 @@
    ],
    "sources": [
     "natural-earth-countries",
-    "commons-flagga-kamerun"
+    "commons-flagga-kamerun",
+    "commons-vapen-kamerun"
    ],
    "review": "source-checked",
    "boundary": {
@@ -334823,6 +334898,20 @@
      "credit": "Förenklad teckning efter Wikimedia Commons-filen (upphovspersoner på filsidan)",
      "license": "Public domain (PD-Chad, PD-ineligible)",
      "source": "commons-flagga-tchad"
+    },
+    {
+     "kind": "arms",
+     "file": "tchad-arms",
+     "caption": {
+      "sv": "Tchads riksvapen",
+      "en": "Coat of arms of Chad",
+      "de": "Wappen des Tschad",
+      "es": "Escudo de Chad",
+      "fr": "Armoiries du Tchad"
+     },
+     "credit": "Milenioscuro, Wikimedia Commons",
+     "license": "CC BY 3.0",
+     "source": "commons-vapen-tchad"
     }
    ],
    "capitals": [
@@ -334848,7 +334937,8 @@
    ],
    "sources": [
     "natural-earth-countries",
-    "commons-flagga-tchad"
+    "commons-flagga-tchad",
+    "commons-vapen-tchad"
    ],
    "review": "source-checked",
    "boundary": {

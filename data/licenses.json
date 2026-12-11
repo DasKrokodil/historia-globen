@@ -371,6 +371,7 @@
         "commons-bild-vanuatu-blir-sjalvstandigt",
         "commons-bild-vinkallaren-i-areni-1",
         "commons-bild-zagwedynastin",
+        "commons-vapen-tchad",
         "cp-millan-rodrigo-sahel-2014",
         "cp-nowaczyk-2013-elgygytgyn",
         "cramp-2014-mjolk",
@@ -1118,7 +1119,8 @@
         "commons-bild-visby-blir-varldsarv",
         "commons-bild-vulkanutbrottet-pa-thera",
         "commons-bild-xianrendong-keramik",
-        "commons-bild-xitle-begraver-cuicuilco"
+        "commons-bild-xitle-begraver-cuicuilco",
+        "commons-vapen-niger"
       ]
     },
     {
@@ -1187,6 +1189,12 @@
       "license": "CC BY-SA 3.0 eller GFDL",
       "sourceIds": [
         "commons-vapen-kastilien-1400-tal"
+      ]
+    },
+    {
+      "license": "CC BY-SA 3.0 eller public domain (PD-GHAGov)",
+      "sourceIds": [
+        "commons-vapen-ghana"
       ]
     },
     {
@@ -6171,6 +6179,12 @@
       ]
     },
     {
+      "license": "CC BY-SA 4.0 eller public domain (PD-Mauritania)",
+      "sourceIds": [
+        "commons-vapen-mauretanien"
+      ]
+    },
+    {
       "license": "CC0",
       "sourceIds": [
         "commons-bild-a-gruppen-i-nedre-nubien",
@@ -8716,6 +8730,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-Cameroon)",
+      "sourceIds": [
+        "commons-vapen-kamerun"
+      ]
+    },
+    {
       "license": "Public domain (PD-Cameroon, PD-shape); filens kod är dessutom CC BY-SA 4.0",
       "sourceIds": [
         "commons-flagga-kamerun"
@@ -9032,6 +9052,12 @@
       "license": "Public domain (PD-Saudi Arabia, PD-US-no notice, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-saudi-arabia"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Senegal)",
+      "sourceIds": [
+        "commons-vapen-senegal"
       ]
     },
     {
