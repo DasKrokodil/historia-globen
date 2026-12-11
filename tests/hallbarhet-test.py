@@ -128,6 +128,9 @@ else:
                   f'bara provland och kända tunna länder ska varnas (övriga länder håller riktlinjen i dag): {rader}')
             # En plats av en annan typ varnas inte, hur få händelser den än har
             mall['type'] = 'landskap'
+            # Ett landskap får varken huvudstad (#3182) eller landets historia (#2557); mallandet har båda (#3222)
+            mall.pop('capitals', None)
+            mall.pop('history', None)
             fil.write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')
             run = subprocess.run([sys.executable, '-I', str(ROOT / 'scripts' / 'validate-site.py'), str(kopia)],
                                  capture_output=True, text=True, timeout=300)

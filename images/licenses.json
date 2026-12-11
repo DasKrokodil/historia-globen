@@ -2079,6 +2079,21 @@
       }
     },
     {
+      "eventId": "carlisle-indian-industrial-school-1879",
+      "eventTitle": "Carlisle Indian Industrial School öppnar",
+      "file": "images/events/carlisle-indian-industrial-school-1879.webp",
+      "kind": "historisk",
+      "credit": "William Allen Rogers / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-carlisle-indian-industrial-school-1879",
+        "title": "Carlisle Indian Students at Parade, 1887 – William Allen Rogers (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Carlisle_Indian_Students_at_Parade,_1887.png",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "carranza-dodas-1920",
       "eventTitle": "President Carranza dödas",
       "file": "images/events/carranza-dodas-1920.webp",
@@ -2514,6 +2529,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_portrait.jpg",
         "license": "Public domain",
         "checked": "2026-10-30"
+      }
+    },
+    {
+      "eventId": "dawes-act-1887",
+      "eventTitle": "Dawes Act delar upp urfolks stamland",
+      "file": "images/events/dawes-act-1887.webp",
+      "kind": "historisk",
+      "credit": "USA:s 49:e kongress / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-dawes-act-1887",
+        "title": "Dawes Act - First Page – 49th Congress of the U.S. (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Dawes_Act_-_First_Page.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -5391,6 +5421,21 @@
       }
     },
     {
+      "eventId": "johnstownfloden-1889",
+      "eventTitle": "Johnstownfloden",
+      "file": "images/events/johnstownfloden-1889.webp",
+      "kind": "historisk",
+      "credit": "Francis Schell och Thomas Hogan / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-johnstownfloden-1889",
+        "title": "After the Flood at Johnstown -- Main Street – Francis Schell and Thomas Hogan (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:After_the_Flood_at_Johnstown_--_Main_Street.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "jordbavningen-i-basel-1356",
       "eventTitle": "Jordbävningen i Basel",
       "file": "images/events/jordbavningen-i-basel-1356.webp",
@@ -5403,6 +5448,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Erdbeben_Basel_Jauslin.JPG",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "jordbavningen-i-caracas-1812",
+      "eventTitle": "Jordbävningen i Caracas",
+      "file": "images/events/jordbavningen-i-caracas-1812.webp",
+      "kind": "historisk",
+      "credit": "L. H. Young / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-jordbavningen-i-caracas-1812",
+        "title": "Terremoto de Caracas de 1812 – L.H. Young (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Terremoto_de_Caracas_de_1812.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -6225,6 +6285,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Siege_constantinople_bnf_fr2691.jpg",
         "license": "Public domain",
         "checked": "2026-11-06"
+      }
+    },
+    {
+      "eventId": "konstitutionen-1857",
+      "eventTitle": "Konstitutionen 1857",
+      "file": "images/events/konstitutionen-1857.webp",
+      "kind": "historisk",
+      "credit": "Daniel Utrillo / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-konstitutionen-1857",
+        "title": "DIPUTADOS JURAN LA CONSTITUCIÓN DE 1857 – Daniel Utrillo (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:DIPUTADOS_JURAN_LA_CONSTITUCI%C3%93N_DE_1857.png",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -11892,6 +11967,21 @@
       }
     },
     {
+      "eventId": "sjalvstandigheten-utropas-i-lima-1821",
+      "eventTitle": "Perus självständighet utropas",
+      "file": "images/events/sjalvstandigheten-utropas-i-lima-1821.webp",
+      "kind": "historisk",
+      "credit": "Juan Lepiani / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-sjalvstandigheten-utropas-i-lima-1821",
+        "title": "La Independencia del Perú – Juan Lepiani (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:La_Independencia_del_Per%C3%BA.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "sjalvstandighetsforklaringen",
       "eventTitle": "USA:s självständighetsförklaring",
       "file": "images/events/sjalvstandighetsforklaringen.webp",
@@ -13755,6 +13845,21 @@
       }
     },
     {
+      "eventId": "stora-chicagobranden-1871",
+      "eventTitle": "Den stora branden i Chicago",
+      "file": "images/events/stora-chicagobranden-1871.webp",
+      "kind": "historisk",
+      "credit": "John R. Chapin / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-stora-chicagobranden-1871",
+        "title": "Chicago-fire1 – John R. Chapin (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Chicago-fire1.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "stora-mosken-i-djenne",
       "eventTitle": "Den första stora moskén i Djenné byggs",
       "file": "images/events/stora-mosken-i-djenne.webp",
@@ -13782,6 +13887,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Narva_(Gustaf_Cederstr%C3%B6m)_-_Nationalmuseum_-_18638.tif",
         "license": "Public domain",
         "checked": "2026-11-21"
+      }
+    },
+    {
+      "eventId": "stora-orkanen-1780",
+      "eventTitle": "Den stora orkanen 1780",
+      "file": "images/events/stora-orkanen-1780.webp",
+      "kind": "historisk",
+      "credit": "William Elliott och Valentine Green / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-stora-orkanen-1780",
+        "title": "Representation of the Distressed Situation of His Majesty's Ships Ruby, Hector, Berwick and Bristol when Dismasted in the Great Hurricane October 6th 1780 RMG PY0733 – Lieutenant William Elliott; Valentine Green (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Representation_of_the_Distressed_Situation_of_His_Majesty%27s_Ships_Ruby,_Hector,_Berwick_and_Bristol_when_Dismasted_in_the_Great_Hurricane_October_6th_1780_RMG_PY0733.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -14730,6 +14850,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Kazanlak-tomb-fresco-1.jpg",
         "license": "CC BY 2.5",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "transkontinentala-jarnvagen-1869",
+      "eventTitle": "Den första transkontinentala järnvägen blir klar",
+      "file": "images/events/transkontinentala-jarnvagen-1869.webp",
+      "kind": "historisk",
+      "credit": "Henry T. Williams / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-transkontinentala-jarnvagen-1869",
+        "title": "The Pacific tourist – Williams’ illustrated trans-continental guide of travel (14574417930) – Henry T. Williams (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Pacific_tourist_-_Williams%27_illustrated_trans-continental_guide_of_travel,_from_the_Atlantic_to_the_Pacific_Ocean_-_containing_full_descriptions_of_railroad_routes_A_complete_traveler%27s_guide_of_(14574417930).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
