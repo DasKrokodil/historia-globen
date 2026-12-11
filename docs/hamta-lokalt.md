@@ -145,6 +145,14 @@ python3 tools/hamta_lokalt.py --namn huvudstader-stader --huvudstader kvar --sta
 
 Först hämtas allt som för `--huvudstader kvar`. Sedan läser skriptet länkarna i faktarutans fält `capital`, `capital_exile` och `seat` och slår upp varje stads Wikidata-id via Wikipedias API (`wikipedia-stader-*.json`). Därefter hämtar det varje stads läge, namn på fem språk och engelska artikel ur Wikidata (`wikidata-stader-*.json`, 100 städer per fråga). `data/utkast/huvudstader/extra-titlar.txt` lägger till artiklar för riken vars källor pekar fel (Irland, Georgien och Kina). Riken i `data/utkast/huvudstader/utan-huvudstad.txt` räknas inte till `kvar` ([beslut 2026-12-11](beslut/2026-12-11-huvudstader-stader-och-rekommendationer.md)). Det blir några hundra filer och tar ungefär en halvtimme med tre sekunders paus. `python3 tools/huvudstader_lokalt.py inkommande/huvudstader-stader` visar varje länk med stadens id, läge och namn under artikeln.
 
+**Hela artiklarna för de riken som är kvar (#3433):** när faktarutan inte räcker, för att huvudstaden står längre ner i artikeln eller för att staden saknar länk, lägg till `--hela`:
+
+```bash
+python3 tools/hamta_lokalt.py --namn huvudstader-hela --huvudstader kvar --stader --hela --push
+```
+
+Allt hämtas som med `--stader`, och dessutom hela den engelska artikeln (`wikipedia-hel__*.json`) för varje rikes källor. `data/utkast/huvudstader/extra-stader.txt` (rikets id och stadens artikel, en rad per stad) lägger till städer som källorna nämner utan länk; deras läge och namn hämtas och hela artikeln också. Titlarna i filen säger bara vad som ska slås upp; om staden var huvudstad avgör källorna. I december 2026 blev det cirka 170 hela artiklar för 81 riken, och det tar ungefär en halvtimme.
+
 Skriptet väljer ingen huvudstad. Agenten sammanställer källorna med `python3 tools/huvudstader_lokalt.py inkommande/huvudstader-3`, jämför Wikipedia och Wikidata och skriver datan enligt källpolicyn, och tar bort mappen i sin pull request.
 
 ## Källor och bilder för de godkända temana (beslut 2026-12-10)

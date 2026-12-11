@@ -1,0 +1,75 @@
+# Städer som rikenas källor nämner utan länk, eller vars länkade stad saknar läge (#3433). Läses av
+# tools/hamta_lokalt.py --huvudstader --stader: läget och namnen hämtas, och med --hela hela artikeln.
+# Titlarna är bara vad som ska slås upp; om staden var rikets huvudstad avgörs av vad källorna säger.
+# Format: rikets id<TAB>stadens engelska artikel, en rad per stad.
+senare-yan	Dingzhou
+senare-yan	Chaoyang, Liaoning
+norra-yan	Chaoyang, Liaoning
+vastra-yan	Zhangzi County
+senare-liang	Wuwei, Gansu
+tidigare-liang	Wuwei, Gansu
+sodra-liang	Wuwei, Gansu
+sodra-liang	Ledu District
+sodra-liang	Xining
+sodra-yan	Qingzhou, Shandong
+sodra-yan	Hua County, Henan
+sossoriket	Koulikoro
+mariniderna	Fez, Morocco
+mariniderna	Fes Jdid
+jindynastin-jurchen	Huining Prefecture
+jindynastin-jurchen	Zhongdu
+jindynastin-jurchen	Kaifeng
+vakatakariket	Nandivardhana
+vakatakariket	Washim
+mogulistan	Yarkant County
+northumbria	Bamburgh
+northumbria	York
+kungariket-man	Castletown
+kungariket-man	Peel, Isle of Man
+jamtland	Frösön
+kastilianska-kronan	Toledo, Spain
+kastilianska-kronan	Burgos
+kastilianska-kronan	Valladolid
+aragoniska-kronan	Zaragoza
+aragoniska-kronan	Barcelona
+tumed	Hohhot
+lundariket	Musumba
+yarubidynastin	Rustaq
+yarubidynastin	Al-Hazm Castle
+karamanlidynastin	Tripoli, Libya
+bengalens-nawaber	Murshidabad
+khoshut-khanatet	Lhasa
+tibet-aldre	Nêdong District
+tibet-aldre	Shigatse
+tibet-aldre	Lhasa
+ghuriderna	Firozkoh
+funan	Angkor Borei
+funan	Ba Phnom
+sundariket	Pakuan Pajajaran
+sundariket	Bogor
+sundariket	Kawali
+tidiga-pandyariket	Madurai
+tidiga-pandyariket	Korkai
+tidiga-cholariket	Uraiyur
+tidiga-cholariket	Kaveripattinam
+vastra-chu	Xuzhou
+vastra-regionernas-protektorat	Wulei
+oghuzer	Yangikent
+mitanni	Washukanni
+mitanni	Tell Fekheriye
+akkadiska-riket	Akkad (city)
+khazar-khaganate	Atil
+khazar-khaganate	Samandar (city)
+khazar-khaganate	Balanjar
+rouran	Mumocheng
+heian-japan	Kyoto
+naraperiodens-japan	Nara, Nara
+asukaperiodens-japan	Asuka, Nara
+avarkhanatet	Ring of the Avars
+stormahren	Mikulčice
+stormahren	Veligrad
+kungariket-mataram	Medang Kamulan
+egypten-muhammad-ali	Cairo
+hertigdomet-akvitanien	Bordeaux
+lysimachos-rike	Lysimachia (Thrace)
+kalmuckkhanatet	Engels, Saratov Oblast
