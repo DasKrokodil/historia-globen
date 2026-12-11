@@ -2247,6 +2247,8 @@ Tre av sjutton händelser fick en bild (`slaget-vid-landskrona`, `wienkongressen
 | `andra-varldskriget` | Bara ett kollage. |
 
 
+
+
 ## Europa 1968–2023, nya söksätt (#3101, 2026-12-11)
 
 En av femton händelser fick en bild (`stockholmskonferensen-1972`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De fjorton nedan fick ingen bild:
