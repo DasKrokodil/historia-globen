@@ -2160,3 +2160,23 @@ En av nitton händelser fick en bild (`belagringen-av-khe-sanh`). Kandidaterna k
 | `folkmordet-i-kambodja` | Licensen är oklar: filen laddades upp 2005 av en annan än fotografen (källa justinsomnia.org) med PD-release, nu märkt PD-self, och källsidans villkor kunde inte läsas. |
 | `saigons-fall` | Bara en modern karta. |
 | `iran-irak-kriget` | Bara ett collage, 380 px brett. |
+
+
+## Asien 1981–2021, nya söksätt (#3096, 2026-12-11)
+
+Två av fjorton händelser fick en bild (`irak-invaderar-kuwait`, `slaget-vid-khafji`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De tolv nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `tankerkriget` | Bara en modern karta. |
+| `operation-ramadan` | Bara en modern lägeskarta över Irak. |
+| `forsta-slaget-om-al-faw` | Bara en modern karta över halvön. |
+| `halabja-1988` | Bara ett nutida foto (2011) av gravar efter angreppet, i praktiken ett minnesmärke. |
+| `vapenvilan-iran-irak-1988` | Bara ett collage, som dessutom visar döda kroppar och inte vapenvilan. |
+| `himmelska-fridens-torg-1989` | Licensen är tveksam: CC BY 2.5 bygger på en tweet medan filsidan samtidigt anger Getty Images som rättighetsinnehavare. |
+| `slaget-vid-73-easting` | Den brinnande stridsvagnen är från en brittisk attack, inte från 73 Easting, och fotografen är osäker (möjligen brittisk), så PD-USGov-mallen är en licensrisk. |
+| `kriget-i-afghanistan-2001` | Bara ett collage. |
+| `slaget-vid-tora-bora` | Bara en modern karta. |
+| `operation-anaconda` | Bara en karta över operationsområdet. |
+| `saddam-hussein-tillfangatas` | Bilden visar en fånge nedtryckt mot marken (olämpligt för elever) och filsidans uppladdningslogg ger motstridiga uppgifter om datum och plats. |
+| `talibanerna-intar-kabul-2021` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "Public domain" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
