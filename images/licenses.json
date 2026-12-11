@@ -1140,6 +1140,21 @@
       }
     },
     {
+      "eventId": "batavernas-uppror",
+      "eventTitle": "Batavernas uppror mot Rom",
+      "file": "images/events/batavernas-uppror.webp",
+      "kind": "historisk",
+      "credit": "Antonio Tempesta / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-batavernas-uppror",
+        "title": "Roma and Batavia LACMA 65.37.18 – Antonio Tempesta (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Roma_and_Batavia_LACMA_65.37.18.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "batavia-1619",
       "eventTitle": "Nederländarna grundar Batavia på Jayakartas ruiner",
       "file": "images/events/batavia-1619.webp",
@@ -3315,6 +3330,21 @@
       }
     },
     {
+      "eventId": "flimsskredet",
+      "eventTitle": "Flimsskredet, Alpernas största bergskred",
+      "file": "images/events/flimsskredet.webp",
+      "kind": "historisk",
+      "credit": "Agnes Monkelbaan / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-flimsskredet",
+        "title": "Flims Waldhaus in Graubünden 17-09-2022. (actm.) 25 – Agnes Monkelbaan (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Flims_Waldhaus_in_Graub%C3%BCnden_17-09-2022._(actm.)_25.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "flintgruvorna-i-spiennes",
       "eventTitle": "Flintgruvorna i Spiennes",
       "file": "images/events/flintgruvorna-i-spiennes.webp",
@@ -3430,6 +3460,21 @@
         "id": "commons-bild-forbjudna-staden-1420",
         "title": "Sunset of the Forbidden City 2006 – User:kallgan (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Sunset_of_the_Forbidden_City_2006.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "forsaringen",
+      "eventTitle": "Forsaringen",
+      "file": "images/events/forsaringen.webp",
+      "kind": "historisk",
+      "credit": "Sven Rosborn / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-forsaringen",
+        "title": "The ring from Forsa – Sven Rosborn (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_ring_from_Forsa.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-12-11"
       }
@@ -9024,6 +9069,21 @@
       }
     },
     {
+      "eventId": "palboplatsen-vid-ploca-micov-grad",
+      "eventTitle": "En boplats på pålar vid Ohridsjön",
+      "file": "images/events/palboplatsen-vid-ploca-micov-grad.webp",
+      "kind": "historisk",
+      "credit": "BrankaVV / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-palboplatsen-vid-ploca-micov-grad",
+        "title": "Bay of the Bones, The Ohrid Lake, Macedonia – BrankaVV (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bay_of_the_Bones,_The_Ohrid_Lake,_Macedonia.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "palmyras-tulltaxa",
       "eventTitle": "Palmyras tulltaxa",
       "file": "images/events/palmyras-tulltaxa.webp",
@@ -11715,6 +11775,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Saltsjobadsavtalet.jpg",
         "license": "Public domain",
         "checked": "2026-11-27"
+      }
+    },
+    {
+      "eventId": "saltstaden-solnitsata",
+      "eventTitle": "Saltstaden Solnitsata",
+      "file": "images/events/saltstaden-solnitsata.webp",
+      "kind": "historisk",
+      "credit": "Vanya Ilcheva / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-saltstaden-solnitsata",
+        "title": "Provadia - Solnitsata – Vanya Ilcheva (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Provadia_-_Solnitsata.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -15939,6 +16014,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Ice_Age_Human_Footprints_(a45c5031-d519-43f0-8d64-7b81d653c3ff).JPG",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "wiener-gesera",
+      "eventTitle": "Wiener Gesera: judarna i Österrike förföljs",
+      "file": "images/events/wiener-gesera.webp",
+      "kind": "historisk",
+      "credit": "Franz Kollarž / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-wiener-gesera",
+        "title": "Franz Kollarž - Jewish persecution in Wien, 1420-1421 – Franz Kollarž (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Franz_Kollar%C5%BE_-_Jewish_persecution_in_Wien,_1420-1421.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {

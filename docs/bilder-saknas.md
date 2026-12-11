@@ -1328,3 +1328,23 @@ Fem av elva händelser fick en bild (`kaghaz-e-akhbar-forsta-tidningen-i-iran-18
 | `gevorgianska-seminariet-oppnar-1874` | Bara ett litet foto (640 px) från 2006 som främst visar en nutida port och ett friluftsaltare, inte seminariet tydligt. |
 | `gula-flodens-oversvamning-1887` | Bara en satellitbild från 2020 av flodens delta (fel plats) och ett foto av översvämningen 1938, en annan händelse. |
 | `forsta-damfotbolls-vm-1991` | Bara en karta över VM-värdländer och ett foto från en kvalmatch 2025 på Rarotonga, fel turnering och plats. |
+
+
+## Europa före 1500, nya söksätt (#3227, 2026-12-11)
+
+Sex av arton händelser fick en bild (`flimsskredet`, `saltstaden-solnitsata`, `palboplatsen-vid-ploca-micov-grad`, `batavernas-uppror`, `forsaringen`, `wiener-gesera`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De tolv nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `akrotiri-aetokremnos` | Bara bokillustrationer från omkring 1900 av Klippdomen i Jerusalem och Karthago, fel plats. |
+| `trapalarna-vid-lin` | Bara nutida foton av staden Ohrid i Nordmakedonien, inte Lin vid Buqezë i Albanien. |
+| `skidan-fran-kalvtrask` | Enda kandidaten är bara 146 px bred. |
+| `terparna-vid-kusten` | Bara ett nutida foto av ett hus på en kulle i Biesbosch vid Dordrecht, inte en terp i Friesland eller Groningen. |
+| `araberna-erovrar-malta` | Bara en satellitbild och en karta över Malta. |
+| `stefan-krons-till-kung` | Bara ungerska frimärken från 1928 och 1929. |
+| `panteleimonkyrkan-i-gorno-nerezi` | Bara nutida foton av andra Panteleimonkyrkor, i Ohrid och Niš, inte den i Gorno Nerezi. |
+| `svenskarna-i-estland-namns` | Bara nutida foton från Viljandi, inte Haapsalu eller estlandssvenskarna. |
+| `abo-domkyrka-invigs` | Bara ett foto från 2009 av tre biskopar som poserar, inte Åbo domkyrka. |
+| `angra-atlanthamn` | Bara nutida foton från Paraty i Brasilien, fel plats. |
+| `spisstaderna-pantsatts-till-polen` | Bara en modern karta över de pantsatta Spišstäderna. |
+| `agios-nikolaos-tis-stegis` | Fotot visar ärkeängeln Mikaels kyrka i Pedoulas, en annan av Troodos målade kyrkor, inte Agios Nikolaos tis Stegis; den andra filen är en fresk i Asinou. |
