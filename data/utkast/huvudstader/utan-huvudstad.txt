@@ -2,3 +2,6 @@
 # tools/hamta_lokalt.py --huvudstader kvar. Format: rikets id<TAB>skäl.
 israel	Jerusalems status är omstridd internationellt; ingen huvudstad markeras
 palestina	Jerusalems status är omstridd internationellt; ingen huvudstad markeras
+angevinska-riket	Wikipedia: ingen officiell huvudstad; hovet hölls oftast i Angers och Chinon (#3384)
+kungariket-kastilien	Wikipedia: ingen fast huvudstad; Burgos, Valladolid och Toledo var centrum för kungamakten (#3384)
+furstendomet-kroatien	Wikipedia: inget permanent säte (#3384)

@@ -91,6 +91,22 @@ def norra_cypern_till_cypern(topo):
     lander.remove(norr)
 
 
+def somaliland_till_somalia(topo):
+    """Somaliland räknas till Somalia (DasKrokodils beslut 2026-12-11, fall 13 i docs/omstridda-granser.md): Sverige erkänner
+    inte Somaliland som eget land, och kortet följer de erkända gränserna, som för Abchazien och Nagorno-Karabach.
+    I world-atlas 2.0.2 är Somaliland (utan id) ringen [~442, 444, 445, 446] och Somalia (706) ringen [440, 441, 442, 443],
+    där båge 442 är den gemensamma gränsen. Ta bort den och slå ihop ringarna till [440, 441, 444, 445, 446, 443], och ta
+    bort Somaliland ur listan så att det inte blir en egen granne till Somalia, Etiopien och Djibouti.
+    """
+    lander = topo['objects']['countries']['geometries']
+    norr = next(g for g in lander if g.get('properties', {}).get('name') == 'Somaliland')
+    somalia = next(g for g in lander if g.get('id') == '706')
+    if norr['arcs'] != [[~442, 444, 445, 446]] or somalia['arcs'] != [[440, 441, 442, 443]]:
+        raise ValueError('Kontrollera Somalias och Somalilands bågar i world-atlas')
+    somalia['arcs'] = [[440, 441, 444, 445, 446, 443]]
+    lander.remove(norr)
+
+
 def serbien_donau(arcs):
     """Donausträckan mot Kroatien enligt beslutet i #1836. Övriga gränser följer Natural Earth.
     I world-atlas 2.0.2 går den gemensamma bågen 488 från Bosnien till Ungern, förbi Ilok vid punkt 18.
@@ -493,6 +509,7 @@ def main():
         topo = json.load(r)
     krim_till_ukraina(topo)
     norra_cypern_till_cypern(topo)
+    somaliland_till_somalia(topo)
     arcs = decode(topo)
     olivenza_grans(arcs)
     countries = load_countries(topo, arcs)

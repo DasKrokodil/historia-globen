@@ -16,7 +16,7 @@
 5. **Händelsegräns:** inga av länderna har fler än två händelser, så ingen `major` behövdes.
 
 ## Omstridda frågor
-- **Somalia och Somaliland (fall 13):** Natural Earths kontur för Somalia utesluter Somaliland (som ritas som eget område). Hargeisa och Berbera ligger alltså utanför Somalias kort. UD:s landsida nämner inte Somaliland som eget land, och de flesta kartor räknar det som en del av Somalia. Noten i kortet säger öppet vad konturen gör. **Fråga till DasKrokodil:** ska Somalias kontur i stället omfatta Somaliland (då behövs en egen gränsfil), eller är noten tillräcklig?
+- **Somalia och Somaliland (fall 13):** Natural Earth ritar Somaliland som eget område utanför Somalias kontur. Kortet i den här pull requesten hade först noten att Hargeisa och Berbera låg utanför; DasKrokodil bad om att Somaliland i stället ska ingå, och det gjordes i en separat pull request: [beslutet om Somalia med Somaliland](2026-12-11-somalia-med-somaliland.md).
 - **Komorerna och Mayotte:** konturen följer Natural Earth och omfattar inte Mayotte. Enligt Wikipedia gör Komorerna anspråk på ön med stöd av AU och FN, medan Frankrike förvaltar den. Noten säger det.
 
 ## Källkontroll
