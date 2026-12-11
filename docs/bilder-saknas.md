@@ -2180,3 +2180,21 @@ Två av fjorton händelser fick en bild (`irak-invaderar-kuwait`, `slaget-vid-kh
 | `operation-anaconda` | Bara en karta över operationsområdet. |
 | `saddam-hussein-tillfangatas` | Bilden visar en fånge nedtryckt mot marken (olämpligt för elever) och filsidans uppladdningslogg ger motstridiga uppgifter om datum och plats. |
 | `talibanerna-intar-kabul-2021` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "Public domain" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
+
+
+
+
+## Europa förhistoria, nya söksätt (#3097, 2026-12-11)
+
+Nio av sjutton händelser fick en bild (`pessekanoten`, `barumkvinnan`, `ilumetsakratrarna`, `varna-gravfaltet`, `ggantija`, `otzi`, `newgrange`, `meteoritkratrarna-i-morasko`, `kopparbrytning-i-kargaly`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De åtta nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `lascaux` | Den enda kandidaten visar Lascaux, men filsidans uppgifter verkar felaktiga (konstnär ”EU”, institution ”LIDL”, orimliga mått) och fotografen framgår inte, så licensen kan inte bedömas säkert. |
+| `yngre-dryas` | Bara en modern klimatkarta. |
+| `doggerland-drankes` | Bara en modern karta. |
+| `storeggaskredet` | Bara en modern karta med vågens höjder. |
+| `tybrind-vig` | Bara nutida foton av kopierade bågspetsar ”i Tybrind Vig-stil”, inte fynd från boplatsen, och bågar nämns inte i händelsen. |
+| `gravfaltet-i-naltjik` | Bara ett nutida foto av den judiska begravningsplatsen i Naltjik, fel motiv. |
+| `hallmalningarna-i-astuvansalmi` | Klippan syns men målningarna går inte att urskilja, filsidan saknar datum och licensen är bara GFDL med relicensiering. |
+| `elfenbensdamen-i-valencina` | Bara en forskningsfigur med guldfolie från en grop nära graven och jämförelsefynd från andra platser, inte elfenbensdamen eller hennes grav. |
