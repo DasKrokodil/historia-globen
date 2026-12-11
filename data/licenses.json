@@ -9151,6 +9151,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-Pakistan, PD-ineligible)",
+      "sourceIds": [
+        "commons-flagga-pakistan"
+      ]
+    },
+    {
       "license": "Public domain (PD-Paraguay, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-paraguay"
@@ -9221,6 +9227,12 @@
       "license": "Public domain (PD-South Korea, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-south-korea-1948"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Sri Lanka)",
+      "sourceIds": [
+        "commons-flagga-sri-lanka"
       ]
     },
     {
@@ -9319,6 +9331,12 @@
       "license": "Public domain (PD-Zimbabwe, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-zimbabwe"
+      ]
+    },
+    {
+      "license": "Public domain (PD-ancient-script)",
+      "sourceIds": [
+        "commons-flagga-afghanistan"
       ]
     },
     {
