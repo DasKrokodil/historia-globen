@@ -2,6 +2,8 @@
 
 2026-12-11. Förslag till DasKrokodil. **Inget är byggt eller beslutat.** Ändrar inget i appen, datan eller reglerna. Enligt CLAUDE.md ("Ny idé: föreslå ett issue") slutar dokumentet i ett issue-förslag och en lista med beslut som är dina.
 
+> **Uppdatering efter piloten (2026-12-11, #3394):** fas 0 och 1 är gjorda. Resultat och förslag till port: [pilotrapporten](../ux-review/2026-12-11-pilot-persona-test-3394.md). Viktigast: persona-agenter måste startas utanför repot (annars får de CLAUDE.md i sitt sammanhang), och en körning kostade 122–159 tusen tokens, så en full omgång blir omkring 3–4 miljoner i stället för 4–10.
+
 ## 1. Kort version
 
 **Idén:** låt agenter spela de typiska användare du redan definierat (personorna A–K i [docs/produkt/02](../produkt/02-anvandare-och-intressenter.md)), men **utan att de känner till koden eller dokumentationen**. De får bara en webbläsare, en enhet och en uppgift. De ska tänka högt före varje klick ("jag förväntar mig att …"), och vi mäter samtidigt objektivt vad som händer. Det här kompletterar UX-experten och ersätter den inte.

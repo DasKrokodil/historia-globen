@@ -58,6 +58,13 @@ async function daemon(argv) {
   const konsol = [];
   page.on('console', (m) => { if (m.type() === 'error') konsol.push(m.text().slice(0, 200)); });
   page.on('pageerror', (e) => konsol.push('SIDFEL ' + e.message.slice(0, 200)));
+  // Utskriftsdialogen och urklippet syns inte i en huvudlös webbläsare. Instrumentet räknar anropen (personan ser inget av det),
+  // så att "ingen synlig reaktion" kan skiljas från "ingen reaktion alls".
+  await page.addInitScript(() => {
+    window.__ut = { print: 0, urklipp: 0 };
+    const p0 = window.print; window.print = function () { window.__ut.print++; try { return p0.apply(this, arguments); } catch { /* huvudlös */ } };
+    if (navigator.clipboard && navigator.clipboard.writeText) { const w0 = navigator.clipboard.writeText.bind(navigator.clipboard); navigator.clipboard.writeText = (t) => { window.__ut.urklipp++; return w0(t).catch(() => {}); }; }
+  });
   await page.goto(bas + (arg(argv, 'start', '') || ''), { waitUntil: 'load' });
   await page.waitForTimeout(5000);
 
@@ -65,7 +72,7 @@ async function daemon(argv) {
   const logg = fs.createWriteStream(path.join(mattdir, 'handlingar.jsonl'), { flags: 'a' });
   const t0 = Date.now();
 
-  const signatur = () => page.evaluate(() => `${location.href}|${document.body.innerHTML.length}|${document.querySelectorAll('[hidden]').length}|${document.querySelectorAll('[aria-expanded="true"]').length}|${document.querySelectorAll('[aria-pressed="true"]').length}|${document.scrollingElement.scrollTop}`);
+  const signatur = () => page.evaluate(() => `${location.href}|${document.body.innerHTML.length}|${document.querySelectorAll('[hidden]').length}|${document.querySelectorAll('[aria-expanded="true"]').length}|${document.querySelectorAll('[aria-pressed="true"]').length}|${document.querySelectorAll('[aria-selected="true"]').length}|${(document.getElementById('event-list')||{}).innerText?.length}|${document.scrollingElement.scrollTop}`);
   const vid = (x, y) => page.evaluate(([px, py]) => {
     const el = document.elementFromPoint(px, py);
     if (!el) return null;
@@ -75,8 +82,8 @@ async function daemon(argv) {
 
   async function skärmbild() {
     const fil = path.join(bilddir, `steg-${String(steg).padStart(3, '0')}-${String(Date.now() - t0).padStart(6, '0')}.png`);
-    // Skärmbilden är exakt det en besökare ser (inget mätlager i bilden). Bara i CSS-pixlar per profil.
-    await page.screenshot({ path: fil, scale: profil.ctx.deviceScaleFactor && profil.ctx.deviceScaleFactor > 1 ? 'device' : 'css' });
+    // Skärmbilden är exakt det en besökare ser (inget mätlager i bilden).
+    await page.screenshot({ path: fil, scale: 'css' }); // samma koordinatsystem som tryck (pilotens första körning tryckte fel i en dubbelt så stor bild)
     return path.relative(run, fil);
   }
 
@@ -105,7 +112,8 @@ async function daemon(argv) {
     const info = await utför((m) => { mål = m; }).catch((e) => { notis = String(e.message || e).split('\n')[0]; return null; });
     await page.waitForTimeout(700);
     const efter = await signatur().catch(() => '');
-    const post = { steg, t: Date.now() - t0, cmd, args, mål: info?.mål ?? mål, möjligt_dött_klick: ['tryck', 'tryckpa'].includes(cmd) && info?.mål && info.mål.tagg !== 'canvas' && innan === efter, nya_konsolfel: konsol.slice(konsolFöre), notis };
+    const ut = await page.evaluate(() => window.__ut).catch(() => null);
+    const post = { steg, t: Date.now() - t0, cmd, args, sidans_anrop_hittills: ut, mål: info?.mål ?? mål, möjligt_dött_klick: ['tryck', 'tryckpa'].includes(cmd) && info?.mål && info.mål.tagg !== 'canvas' && innan === efter, nya_konsolfel: konsol.slice(konsolFöre), notis };
     logg.write(JSON.stringify(post) + '\n');
     return { notis, info };
   }
