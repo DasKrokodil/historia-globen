@@ -1944,3 +1944,20 @@ Nio av tjugo händelser fick en bild (`warszawapakten-1955`, `gruvolyckan-i-marc
 | `rubiks-kub` | Bara en generisk vektorteckning av en kub, ingen riktig bild av Rubiks kub från 1970-talet. |
 | `charta-77` | Bara två små namnteckningar, långt under 600 px breda. |
 | `umea-universitet-invigs` | Bildverktyget godkände inte filen (('flaggad', ['licensmallen (action=raw) kunde inte hämtas, så API:ets licens är inte korskontrollerad'])). |
+
+
+## Europa 1979–1990, nya söksätt (#3140, 2026-12-11)
+
+Elva av tjugo händelser fick en bild (`almobron-rasar`, `solidaritet-bildas`, `u-137-gar-pa-grund`, `historiska-museet-i-chisinau`, `schengenavtalet`, `den-sjungande-revolutionen`, `ajtte-oppnas-1989`, `baltiska-kedjan`, `maltatoppmotet`, `sametinget-norge-1989`, `sammetsrevolutionen`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De nio nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `bukarests-tunnelbana` | Bara ett nutida gatufoto från Piața Romană 2015, inte av tunnelbanan. |
+| `medeltidskonst-i-korce` | Bara foton av inträdesbiljetter till museet. |
+| `norra-cypern-utropas` | Bara ett mörkt nutida foto från 2007 av buffertzonen i Nicosia, inte av utropandet eller Norra Nicosia. |
+| `luxemburgska-blir-nationalsprak` | Kandidaten är en SS-fana, helt fel motiv. |
+| `minsk-far-tunnelbana` | Kandidaten är Minards diagram från 1869 över Napoleons fälttåg, fel motiv. |
+| `paneuropeiska-picknicken` | Bara ett nutida foto från 2009 av ett minnesmonument vid gränsövergången. |
+| `lettlands-sjalvstandighet-aterstalls` | Bara nutida foton från 2018 av Frihetsmonumentet i Riga (konstverk), inte av omröstningen. |
+| `litauen-aterstaller-sjalvstandigheten` | Bara nutida foton av Frihetsmonumentet i Riga i Lettland, fel land. |
+| `olympiska-spelen-i-moskva-1980` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY 4.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
