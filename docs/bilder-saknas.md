@@ -1425,3 +1425,28 @@ Sex av nitton händelser fick en bild (`kyrene-grundas`, `cyprianus-pest`, `anto
 | `mapungubwe-riket` | Bara ett collage av guldföremål från flera riken och en modern symbolgrafik från Kongo. |
 | `slaget-vid-kirina` | Fel plats och händelse: en skylt vid Kurukan Fuga, mötesplatsen för Maliförbundet, inte slagfältet vid Kirina. |
 | `salomoniska-dynastin-tar-makten` | Målningens datering till 1600-talet och PD-licensen vilar bara på uppladdarens uppgift med ett webbforum som källa; bilden ser dessutom hopfogad ut. |
+
+
+## Afrika 1347–1921, nya söksätt (#3086, 2026-12-11)
+
+Två av nitton händelser fick en bild (`anglo-zuluiska-kriget`, `slaget-vid-amba-alagi-1895`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De sjutton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `ewuare-oba-i-benin` | Bara ett amatörfoto av en nutida skulptur, uppladdat av användaren utan uppgift om upphov till verket. |
+| `slaget-vid-shimbra-kure` | Gragn-illustrationen är ett bokskann där CC0 bara vilar på uppladdarens försäkran, och miniatyren visar ett annat slag (Yagbea Sion mot Adal). |
+| `slaget-vid-antukyah` | Bara en modern karta, dessutom smalare än 600 px. |
+| `slaget-vid-wofla` | Målningen från omkring 1900 visar händelsen, men CC0 vilar bara på uppladdarens försäkran om en äldre målning med fotorättigheter hos Bridgeman, och den andra versionen är under 600 px bred. |
+| `oyoriket` | Fotot av alaafins palats är bara 500 px brett och utan säker upphovsuppgift. |
+| `asanteriket-grundas` | Bara en karta, under 600 px bred. |
+| `shaka-bygger-zuluriket` | Bara ett nutida foto av ett minnesmonument från 2003. |
+| `invasionen-av-zululand` | Bara en översiktskarta över centrala och södra Afrika. |
+| `slaget-vid-hlobane` | Gravyren är bara 300 px bred. |
+| `muhammad-ahmad-utropar-sig-till-mahdi` | Porträttet saknar upphovsperson, datum och riktig källa; filsidan vet inte ens om det är foto eller teckning, så PD-old är oklart. |
+| `kongofristaten` | Bara en modern järnvägskarta över Belgiska Kongo omkring 1960. |
+| `forsta-italiensk-etiopiska-kriget` | Bara ett collage av flera bilder. |
+| `slaget-vid-coatit` | Fotot visar Asmara 1889, inte Coatit, och licensen vilar på uppladdarens ”fotografia di mia proprietà”. |
+| `belagringen-av-mekelle` | Fotot är kategoriserat som Yohannes IV:s palats i Mekelle, inte det italienska fortet, och upphov och källa (ett forum) är oklara. |
+| `freden-i-addis-abeba-1896` | Bara nutida foton från Afrikanska unionen 2015 och 2017, inte från freden. |
+| `massakern-vid-monte-arruit` | Filsidan säger att fotot visar resterna efter slaget vid Annual, så platsen Monte Arruit är osäker. |
+| `digerdoden-i-egypten` | Bara ett gatufoto från Kairo omkring 1870, drygt 500 år efter pesten; det visar staden men inte händelsen. |

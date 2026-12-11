@@ -612,6 +612,21 @@
       }
     },
     {
+      "eventId": "anglo-zuluiska-kriget",
+      "eventTitle": "Anglo-zuluiska kriget",
+      "file": "images/events/anglo-zuluiska-kriget.webp",
+      "kind": "historisk",
+      "credit": "Alphonse de Neuville / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-anglo-zuluiska-kriget",
+        "title": "Défense de Rorke's Drift – Alphonse de Neuville (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:D%C3%A9fense_de_Rorke%27s_Drift.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "aniakchak-kalderan",
       "eventTitle": "Vulkanen Aniakchak rasar samman till en kaldera",
       "file": "images/events/aniakchak-kalderan.webp",
@@ -12678,6 +12693,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Campaign_of_the_Battle_of_Ain_Jalut_1260.svg",
         "license": "CC BY 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "slaget-vid-amba-alagi-1895",
+      "eventTitle": "Etiopisk seger vid Amba Alagi",
+      "file": "images/events/slaget-vid-amba-alagi-1895.webp",
+      "kind": "historisk",
+      "credit": "Fortuné Méaulle / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-amba-alagi-1895",
+        "title": "Ras Mekonnen Amba Alage-2 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ras_Mekonnen_Amba_Alage-2.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
