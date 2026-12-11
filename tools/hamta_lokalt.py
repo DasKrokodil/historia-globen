@@ -431,12 +431,12 @@ UTAN_HUVUDSTAD = Path('data') / 'utkast' / 'huvudstader' / 'utan-huvudstad.txt'
 
 def kvar_rikesid(rot=None):
     """Alla riken i data/empires/index.json som ännu saknar huvudstad, i filens ordning: grupper utan capitals, utan capitalPoint
-    (stat utan känd gräns, har sin huvudstad där) och utan areaKind (områden som inte är stater får ingen huvudstad)."""
+    (stat utan känd gräns, har sin huvudstad där), utan capitalUnknown (flera städer utan år, #3429) och utan areaKind (områden som inte är stater får ingen huvudstad)."""
     rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
     grupper = json.loads((rot / 'data' / 'empires' / 'index.json').read_text(encoding='utf-8'))['groups']
     utan = utan_huvudstad(rot)  # #3384: riken som inte ska ha någon huvudstad (beslut 2026-12-11)
     return [g['id'] for g in grupper if not g.get('capitals') and not g.get('capitalPoint') and not g.get('areaKind')
-            and g['id'] not in utan]
+            and not g.get('capitalUnknown') and g['id'] not in utan]
 
 
 def _id_rader(fil):

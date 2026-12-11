@@ -691,6 +691,7 @@
   "facts.capitalPoint.span": "Dates selon les sources",
   "facts.capitalPoint.capital": "Capitale",
   "facts.capitalNow": "Capitale {span}",
+  "facts.capitalUnknown": "Les sources citent plusieurs capitales, mais pas à quelle époque, si bien qu’aucune n’est affichée sur la carte.",
   "review.subject.Staten": "État",
   "review.subject.Årtal och huvudstad": "Dates et capitale",
   "review.subjectHelp.Staten": "Le statut porte sur la fiche de l’État. Les dates et la capitale ont leur propre statut, indiqué à côté.",
