@@ -1,0 +1,2386 @@
+{
+ "schema": "historia-globen/huvudstader-inkommande@1",
+ "datum": "2026-12-11",
+ "sparql": "wikidata-huvudstader.json",
+ "sparqlFiler": [
+  "wikidata-huvudstader-1.json",
+  "wikidata-huvudstader-2.json",
+  "wikidata-huvudstader-3.json"
+ ],
+ "kandidatFiler": [
+  "wikidata-kandidater-1.json"
+ ],
+ "riken": [
+  {
+   "id": "tysk-romerska-riket",
+   "namn": "Tysk-romerska riket",
+   "from": 922,
+   "to": 1806,
+   "qid": null,
+   "wikipedia": [
+    "Holy Roman Empire",
+    "Peace of Westphalia",
+    "Electorate of Saxony",
+    "Coat of arms of Germany"
+   ],
+   "namnEn": [
+    "Holy Roman Empire"
+   ],
+   "kandidater": [
+    {
+     "titel": "Holy Roman Empire",
+     "artikel": "Holy Roman Empire",
+     "qid": "Q12548",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Peace of Westphalia",
+     "artikel": "Peace of Westphalia",
+     "qid": "Q150995",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Electorate of Saxony",
+     "artikel": "Electorate of Saxony",
+     "qid": "Q156199",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Coat of arms of Germany",
+     "artikel": "Coat of arms of Germany",
+     "qid": "Q133018",
+     "kalla": "källa"
+    }
+   ],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Holy_Roman_Empire.json",
+    "wikipedia__Peace_of_Westphalia.json",
+    "wikipedia__Electorate_of_Saxony.json",
+    "wikipedia__Coat_of_arms_of_Germany.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Holy_Roman_Empire.json",
+    "wikipedia-hel__Peace_of_Westphalia.json",
+    "wikipedia-hel__Electorate_of_Saxony.json",
+    "wikipedia-hel__Coat_of_arms_of_Germany.json"
+   ]
+  },
+  {
+   "id": "maliriket",
+   "namn": "Maliriket",
+   "from": 1236,
+   "to": 1611,
+   "qid": null,
+   "wikipedia": [
+    "Mali Empire"
+   ],
+   "namnEn": [
+    "Mali Empire"
+   ],
+   "kandidater": [
+    {
+     "titel": "Mali Empire",
+     "artikel": "Mali Empire",
+     "qid": "Q184536",
+     "kalla": "källa"
+    }
+   ],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Mali_Empire.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Mali_Empire.json"
+   ]
+  },
+  {
+   "id": "gronland-koloni",
+   "namn": "Grönland",
+   "from": 1734,
+   "to": 1940,
+   "qid": "Q223",
+   "wikipedia": [
+    "History of Greenland",
+    "Nuuk",
+    "Greenland"
+   ],
+   "namnEn": [
+    "Greenland"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__History_of_Greenland.json",
+    "wikipedia__Nuuk.json",
+    "wikipedia__Greenland.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__History_of_Greenland.json",
+    "wikipedia-hel__Nuuk.json",
+    "wikipedia-hel__Greenland.json"
+   ]
+  },
+  {
+   "id": "kalmarunionen",
+   "namn": "Kalmarunionen",
+   "from": 1402,
+   "to": 1525,
+   "qid": null,
+   "wikipedia": [
+    "Kalmar Union"
+   ],
+   "namnEn": [
+    "Kalmar Union"
+   ],
+   "kandidater": [
+    {
+     "titel": "Kalmar Union",
+     "artikel": "Kalmar Union",
+     "qid": "Q62623",
+     "kalla": "källa"
+    }
+   ],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Kalmar_Union.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Kalmar_Union.json"
+   ]
+  },
+  {
+   "id": "kimek-kipchak",
+   "namn": "Kimek-Kipchak confederation",
+   "from": 750,
+   "to": 1235,
+   "qid": null,
+   "wikipedia": [
+    "Kimak–Kipchak confederation"
+   ],
+   "namnEn": [
+    "Kimek-Kipchak confederation"
+   ],
+   "kandidater": [
+    {
+     "titel": "Kimek-Kipchak confederation",
+     "artikel": "Kimak–Kipchak confederation",
+     "qid": "Q2477776",
+     "kalla": "namn"
+    }
+   ],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Kimak_Kipchak_confederation.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Kimak_Kipchak_confederation.json"
+   ]
+  },
+  {
+   "id": "kungariket-man",
+   "namn": "Kungariket Man",
+   "from": 1085,
+   "to": 1401,
+   "qid": "Q459188",
+   "wikipedia": [
+    "Kingdom of the Isles",
+    "History of the Isle of Man"
+   ],
+   "namnEn": [
+    "Kingdom of the Isles",
+    "Isle of Man"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Castletown",
+    "Peel, Isle of Man"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Kingdom_of_the_Isles.json",
+    "wikipedia__History_of_the_Isle_of_Man.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Kingdom_of_the_Isles.json",
+    "wikipedia-hel__History_of_the_Isle_of_Man.json",
+    "wikipedia-hel__Castletown.json",
+    "wikipedia-hel__Peel,_Isle_of_Man.json"
+   ]
+  },
+  {
+   "id": "northumbria",
+   "namn": "Northumbria",
+   "from": 612,
+   "to": 935,
+   "qid": "Q107299",
+   "wikipedia": [
+    "Northumbria"
+   ],
+   "namnEn": [
+    "Kingdom of Northumbria"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Bamburgh",
+    "York"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Northumbria.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Northumbria.json",
+    "wikipedia-hel__Bamburgh.json",
+    "wikipedia-hel__York.json"
+   ]
+  },
+  {
+   "id": "jamtland",
+   "namn": "Jämtland",
+   "from": 947,
+   "to": 1187,
+   "qid": null,
+   "wikipedia": [
+    "Jämtland"
+   ],
+   "namnEn": [
+    "Jämtland"
+   ],
+   "kandidater": [
+    {
+     "titel": "Jämtland",
+     "artikel": "Jämtland",
+     "qid": "Q211661",
+     "kalla": "källa"
+    }
+   ],
+   "extraStader": [
+    "Frösön"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Jämtland.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Jämtland.json",
+    "wikipedia-hel__Frösön.json"
+   ]
+  },
+  {
+   "id": "konungariket-danmark",
+   "namn": "Konungariket Danmark",
+   "from": 936,
+   "to": 1939,
+   "qid": "Q62651",
+   "wikipedia": [
+    "Dannebrog",
+    "1920 Schleswig plebiscites",
+    "Treaty of Roskilde",
+    "Treaty of Copenhagen (1660)",
+    "Treaty of Kiel",
+    "Denmark–Norway",
+    "Denmark",
+    "Copenhagen"
+   ],
+   "namnEn": [
+    "Kingdom of Denmark",
+    "Denmark–Norway",
+    "Denmark"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Dannebrog.json",
+    "wikipedia__1920_Schleswig_plebiscites.json",
+    "wikipedia__Treaty_of_Roskilde.json",
+    "wikipedia__Treaty_of_Copenhagen_(1660).json",
+    "wikipedia__Treaty_of_Kiel.json",
+    "wikipedia__Denmark_Norway.json",
+    "wikipedia__Denmark.json",
+    "wikipedia__Copenhagen.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Dannebrog.json",
+    "wikipedia-hel__1920_Schleswig_plebiscites.json",
+    "wikipedia-hel__Treaty_of_Roskilde.json",
+    "wikipedia-hel__Treaty_of_Copenhagen_(1660).json",
+    "wikipedia-hel__Treaty_of_Kiel.json",
+    "wikipedia-hel__Denmark_Norway.json",
+    "wikipedia-hel__Denmark.json",
+    "wikipedia-hel__Copenhagen.json"
+   ]
+  },
+  {
+   "id": "kastilianska-kronan",
+   "namn": "Kastilianska kronan",
+   "from": 1236,
+   "to": 1515,
+   "qid": null,
+   "wikipedia": [
+    "Heraldry of Castile",
+    "Crown of Castile"
+   ],
+   "namnEn": [
+    "Crown of Castile"
+   ],
+   "kandidater": [
+    {
+     "titel": "Heraldry of Castile",
+     "artikel": "Heraldry of Castile",
+     "qid": "Q5896520",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Crown of Castile",
+     "artikel": "Crown of Castile",
+     "qid": "Q217196",
+     "kalla": "källa"
+    }
+   ],
+   "extraStader": [
+    "Toledo, Spain",
+    "Burgos",
+    "Valladolid"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Heraldry_of_Castile.json",
+    "wikipedia__Crown_of_Castile.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Heraldry_of_Castile.json",
+    "wikipedia-hel__Crown_of_Castile.json",
+    "wikipedia-hel__Toledo,_Spain.json",
+    "wikipedia-hel__Burgos.json",
+    "wikipedia-hel__Valladolid.json"
+   ]
+  },
+  {
+   "id": "era-of-fragmentation",
+   "namn": "Era of Fragmentation",
+   "from": 850,
+   "to": 1259,
+   "qid": null,
+   "wikipedia": [
+    "Era of Fragmentation"
+   ],
+   "namnEn": [
+    "Era of Fragmentation"
+   ],
+   "kandidater": [
+    {
+     "titel": "Era of Fragmentation",
+     "artikel": "Era of Fragmentation",
+     "qid": "Q2065143",
+     "kalla": "namn"
+    }
+   ],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Era_of_Fragmentation.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Era_of_Fragmentation.json"
+   ]
+  },
+  {
+   "id": "yenisei-kyrgyz",
+   "namn": "Yenisei Kyrgyz",
+   "from": 555,
+   "to": 1219,
+   "qid": null,
+   "wikipedia": [
+    "Yenisei Kyrgyz Khaganate",
+    "Yenisei Kyrgyz"
+   ],
+   "namnEn": [
+    "Yenisei Kyrgyz"
+   ],
+   "kandidater": [
+    {
+     "titel": "Yenisei Kyrgyz Khaganate",
+     "artikel": "Kyrgyz Khaganate",
+     "qid": "Q2047076",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Yenisei Kyrgyz",
+     "artikel": "Yenisei Kyrgyz",
+     "qid": "Q83142",
+     "kalla": "namn"
+    }
+   ],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Yenisei_Kyrgyz_Khaganate.json",
+    "wikipedia__Yenisei_Kyrgyz.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Yenisei_Kyrgyz_Khaganate.json",
+    "wikipedia-hel__Yenisei_Kyrgyz.json"
+   ]
+  },
+  {
+   "id": "rouran",
+   "namn": "Rouran Khaganate",
+   "from": 402,
+   "to": 554,
+   "qid": null,
+   "wikipedia": [
+    "Rouran Khaganate"
+   ],
+   "namnEn": [
+    "Rouran Khaganate"
+   ],
+   "kandidater": [
+    {
+     "titel": "Rouran Khaganate",
+     "artikel": "Rouran Khaganate",
+     "qid": "Q155361",
+     "kalla": "namn"
+    }
+   ],
+   "extraStader": [
+    "Mumocheng"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Rouran_Khaganate.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Rouran_Khaganate.json",
+    "wikipedia-hel__Mumocheng.json"
+   ]
+  },
+  {
+   "id": "ostturkiska-khaganatet",
+   "namn": "Östturkiska khaganatet",
+   "from": 587,
+   "to": 632,
+   "qid": null,
+   "wikipedia": [
+    "Eastern Turkic Khaganate"
+   ],
+   "namnEn": [
+    "Eastern Turkic Khaganate"
+   ],
+   "kandidater": [
+    {
+     "titel": "Eastern Turkic Khaganate",
+     "artikel": "Eastern Turkic Khaganate",
+     "qid": "Q2607292",
+     "kalla": "namn"
+    }
+   ],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Eastern_Turkic_Khaganate.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Eastern_Turkic_Khaganate.json"
+   ]
+  },
+  {
+   "id": "samaniderna",
+   "namn": "Samanider",
+   "from": 886,
+   "to": 999,
+   "qid": null,
+   "wikipedia": [
+    "Samanid Empire"
+   ],
+   "namnEn": [
+    "Samanid dynasty"
+   ],
+   "kandidater": [
+    {
+     "titel": "Samanid dynasty",
+     "artikel": "Samanid Empire",
+     "qid": "Q12150341",
+     "kalla": "namn"
+    }
+   ],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Samanid_Empire.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Samanid_Empire.json"
+   ]
+  },
+  {
+   "id": "khazar-khaganate",
+   "namn": "Khazar Khaganate",
+   "from": 630,
+   "to": 979,
+   "qid": null,
+   "wikipedia": [
+    "Khazars"
+   ],
+   "namnEn": [
+    "Khazar Khaganate"
+   ],
+   "kandidater": [
+    {
+     "titel": "Khazar Khaganate",
+     "artikel": "Khazars",
+     "qid": "Q173282",
+     "kalla": "namn"
+    }
+   ],
+   "extraStader": [
+    "Atil",
+    "Samandar (city)",
+    "Balanjar"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Khazars.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Khazars.json",
+    "wikipedia-hel__Atil.json",
+    "wikipedia-hel__Samandar_(city).json",
+    "wikipedia-hel__Balanjar.json"
+   ]
+  },
+  {
+   "id": "ghuriderna",
+   "namn": "Ghuriderna",
+   "from": 1152,
+   "to": 1209,
+   "qid": null,
+   "wikipedia": [
+    "Ghurid dynasty"
+   ],
+   "namnEn": [
+    "Ghurid dynasty"
+   ],
+   "kandidater": [
+    {
+     "titel": "Ghurid dynasty",
+     "artikel": "Ghurid dynasty",
+     "qid": "Q199443",
+     "kalla": "namn"
+    }
+   ],
+   "extraStader": [
+    "Firozkoh"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Ghurid_dynasty.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Ghurid_dynasty.json",
+    "wikipedia-hel__Firozkoh.json"
+   ]
+  },
+  {
+   "id": "jindynastin-jurchen",
+   "namn": "Jindynastin",
+   "from": 1126,
+   "to": 1235,
+   "qid": null,
+   "wikipedia": [
+    "Jin dynasty (1115–1234)",
+    "Jin"
+   ],
+   "namnEn": [
+    "Jin dynasty"
+   ],
+   "kandidater": [
+    {
+     "titel": "Jin dynasty (1115–1234)",
+     "artikel": "Jin dynasty (1115–1234)",
+     "qid": "Q5066",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Jin dynasty",
+     "artikel": "Jin",
+     "qid": "Q29005",
+     "kalla": "namn"
+    }
+   ],
+   "extraStader": [
+    "Huining Prefecture",
+    "Zhongdu",
+    "Kaifeng"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Jin_dynasty_(1115_1234).json",
+    "wikipedia__Jin.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Jin_dynasty_(1115_1234).json",
+    "wikipedia-hel__Jin.json",
+    "wikipedia-hel__Huining_Prefecture.json",
+    "wikipedia-hel__Zhongdu.json",
+    "wikipedia-hel__Kaifeng.json"
+   ]
+  },
+  {
+   "id": "vakatakariket",
+   "namn": "Vakatakariket",
+   "from": 260,
+   "to": 554,
+   "qid": null,
+   "wikipedia": [
+    "Vakataka dynasty"
+   ],
+   "namnEn": [
+    "Vakataka empire"
+   ],
+   "kandidater": [
+    {
+     "titel": "Vakataka dynasty",
+     "artikel": "Vakataka dynasty",
+     "qid": "Q1501306",
+     "kalla": "källa"
+    }
+   ],
+   "extraStader": [
+    "Nandivardhana",
+    "Washim"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Vakataka_dynasty.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Vakataka_dynasty.json",
+    "wikipedia-hel__Nandivardhana.json",
+    "wikipedia-hel__Washim.json"
+   ]
+  },
+  {
+   "id": "palariket",
+   "namn": "Palariket",
+   "from": 750,
+   "to": 1168,
+   "qid": null,
+   "wikipedia": [
+    "Pala Empire"
+   ],
+   "namnEn": [
+    "Pala Empire"
+   ],
+   "kandidater": [
+    {
+     "titel": "Pala Empire",
+     "artikel": "Pala Empire",
+     "qid": "Q668412",
+     "kalla": "namn"
+    }
+   ],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Pala_Empire.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Pala_Empire.json"
+   ]
+  },
+  {
+   "id": "mariniderna",
+   "namn": "Mariniderna",
+   "from": 1250,
+   "to": 1467,
+   "qid": "Q199688",
+   "wikipedia": [
+    "Marinid Sultanate",
+    "Almohad Caliphate"
+   ],
+   "namnEn": [
+    "Marinid dynasty"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Fez, Morocco",
+    "Fes Jdid"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Marinid_Sultanate.json",
+    "wikipedia__Almohad_Caliphate.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Marinid_Sultanate.json",
+    "wikipedia-hel__Almohad_Caliphate.json",
+    "wikipedia-hel__Fez,_Morocco.json",
+    "wikipedia-hel__Fes_Jdid.json"
+   ]
+  },
+  {
+   "id": "kushan",
+   "namn": "Kushan",
+   "from": 43,
+   "to": 237,
+   "qid": null,
+   "wikipedia": [
+    "Kushan Empire"
+   ],
+   "namnEn": [
+    "Kushan Empire"
+   ],
+   "kandidater": [
+    {
+     "titel": "Kushan Empire",
+     "artikel": "Kushan Empire",
+     "qid": "Q25979",
+     "kalla": "namn"
+    }
+   ],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Kushan_Empire.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Kushan_Empire.json"
+   ]
+  },
+  {
+   "id": "mitanni",
+   "namn": "Mitanni",
+   "from": -1499,
+   "to": -1240,
+   "qid": null,
+   "wikipedia": [
+    "Mitanni"
+   ],
+   "namnEn": [
+    "Mitanni"
+   ],
+   "kandidater": [
+    {
+     "titel": "Mitanni",
+     "artikel": "Mitanni",
+     "qid": "Q178665",
+     "kalla": "namn"
+    }
+   ],
+   "extraStader": [
+    "Washukanni",
+    "Tell Fekheriye"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Mitanni.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Mitanni.json",
+    "wikipedia-hel__Washukanni.json",
+    "wikipedia-hel__Tell_Fekheriye.json"
+   ]
+  },
+  {
+   "id": "vastra-regionernas-protektorat",
+   "namn": "De västra regionernas protektorat",
+   "from": 117,
+   "to": 601,
+   "qid": null,
+   "wikipedia": [
+    "Protectorate of the Western Regions"
+   ],
+   "namnEn": [
+    "Protectorate of the Western Regions"
+   ],
+   "kandidater": [
+    {
+     "titel": "Protectorate of the Western Regions",
+     "artikel": "Protectorate of the Western Regions",
+     "qid": "Q911440",
+     "kalla": "namn"
+    }
+   ],
+   "extraStader": [
+    "Wulei"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Protectorate_of_the_Western_Regions.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Protectorate_of_the_Western_Regions.json",
+    "wikipedia-hel__Wulei.json"
+   ]
+  },
+  {
+   "id": "funan",
+   "namn": "Funan",
+   "from": 51,
+   "to": 627,
+   "qid": "Q867782",
+   "wikipedia": [
+    "Funan"
+   ],
+   "namnEn": [
+    "Funan"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Angkor Borei",
+    "Ba Phnom"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Funan.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Funan.json",
+    "wikipedia-hel__Angkor_Borei.json",
+    "wikipedia-hel__Ba_Phnom.json"
+   ]
+  },
+  {
+   "id": "shangdynastin",
+   "namn": "Shangdynastin",
+   "from": -1599,
+   "to": -1045,
+   "qid": "Q128938",
+   "wikipedia": [
+    "Shang dynasty"
+   ],
+   "namnEn": [
+    "Shang dynasty"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Shang_dynasty.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Shang_dynasty.json"
+   ]
+  },
+  {
+   "id": "takrur",
+   "namn": "Takrur",
+   "from": 1040,
+   "to": 1235,
+   "qid": "Q2272880",
+   "wikipedia": [
+    "Takrur"
+   ],
+   "namnEn": [
+    "Takrur"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Takrur.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Takrur.json"
+   ]
+  },
+  {
+   "id": "four-oirats",
+   "namn": "Four Oirats",
+   "from": 1402,
+   "to": 1474,
+   "qid": null,
+   "wikipedia": [
+    "Oirats",
+    "Oirat Confederation"
+   ],
+   "namnEn": [
+    "Four Oirats"
+   ],
+   "kandidater": [
+    {
+     "titel": "Oirats",
+     "artikel": "Oirats",
+     "qid": "Q689831",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Four Oirats",
+     "artikel": "Oirat Confederation",
+     "qid": "Q4332415",
+     "kalla": "namn"
+    }
+   ],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Oirats.json",
+    "wikipedia__Oirat_Confederation.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Oirats.json",
+    "wikipedia-hel__Oirat_Confederation.json"
+   ]
+  },
+  {
+   "id": "aragoniska-kronan",
+   "namn": "Aragoniska kronan",
+   "from": 1169,
+   "to": 1515,
+   "qid": "Q204920",
+   "wikipedia": [
+    "Crown of Aragon"
+   ],
+   "namnEn": [
+    "Crown of Aragon"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Zaragoza",
+    "Barcelona"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Crown_of_Aragon.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Crown_of_Aragon.json",
+    "wikipedia-hel__Zaragoza.json",
+    "wikipedia-hel__Barcelona.json"
+   ]
+  },
+  {
+   "id": "mogulistan",
+   "namn": "Mogulistan",
+   "from": 1463,
+   "to": 1686,
+   "qid": "Q1191125",
+   "wikipedia": [
+    "Moghulistan",
+    "Yarkent Khanate",
+    "Turpan Khanate"
+   ],
+   "namnEn": [
+    "Moghulistan"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Yarkant County"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Moghulistan.json",
+    "wikipedia__Yarkent_Khanate.json",
+    "wikipedia__Turpan_Khanate.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Moghulistan.json",
+    "wikipedia-hel__Yarkent_Khanate.json",
+    "wikipedia-hel__Turpan_Khanate.json",
+    "wikipedia-hel__Yarkant_County.json"
+   ]
+  },
+  {
+   "id": "tibet-aldre",
+   "namn": "Tibet före 1912",
+   "from": 1363,
+   "to": 1793,
+   "qid": null,
+   "wikipedia": [
+    "History of Tibet",
+    "Phagmodrupa dynasty",
+    "Rinpungpa",
+    "Tsangpa",
+    "Ganden Phodrang"
+   ],
+   "namnEn": [
+    "Tibet before 1912"
+   ],
+   "kandidater": [
+    {
+     "titel": "History of Tibet",
+     "artikel": "History of Tibet",
+     "qid": "Q521263",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Phagmodrupa dynasty",
+     "artikel": "Phagmodrupa dynasty",
+     "qid": "Q126416",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Rinpungpa",
+     "artikel": "Rinpungpa",
+     "qid": "Q1638408",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Tsangpa",
+     "artikel": "Tsangpa",
+     "qid": "Q729540",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Ganden Phodrang",
+     "artikel": "Ganden Phodrang",
+     "qid": "Q17500081",
+     "kalla": "källa"
+    }
+   ],
+   "extraStader": [
+    "Nêdong District",
+    "Shigatse",
+    "Lhasa"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__History_of_Tibet.json",
+    "wikipedia__Phagmodrupa_dynasty.json",
+    "wikipedia__Rinpungpa.json",
+    "wikipedia__Tsangpa.json",
+    "wikipedia__Ganden_Phodrang.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__History_of_Tibet.json",
+    "wikipedia-hel__Phagmodrupa_dynasty.json",
+    "wikipedia-hel__Rinpungpa.json",
+    "wikipedia-hel__Tsangpa.json",
+    "wikipedia-hel__Ganden_Phodrang.json",
+    "wikipedia-hel__Nêdong_District.json",
+    "wikipedia-hel__Shigatse.json",
+    "wikipedia-hel__Lhasa.json"
+   ]
+  },
+  {
+   "id": "khoshut-khanatet",
+   "namn": "Khoshutkhanatet",
+   "from": 1582,
+   "to": 1695,
+   "qid": null,
+   "wikipedia": [
+    "Khoshut Khanate"
+   ],
+   "namnEn": [
+    "Khoshut Khanate"
+   ],
+   "kandidater": [
+    {
+     "titel": "Khoshut Khanate",
+     "artikel": "Khoshut Khanate",
+     "qid": "Q10921634",
+     "kalla": "källa"
+    }
+   ],
+   "extraStader": [
+    "Lhasa"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Khoshut_Khanate.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Khoshut_Khanate.json",
+    "wikipedia-hel__Lhasa.json"
+   ]
+  },
+  {
+   "id": "oiratforbundet",
+   "namn": "Oiratförbundet",
+   "from": 1619,
+   "to": 1676,
+   "qid": null,
+   "wikipedia": [
+    "Oirat Confederation",
+    "Oirats"
+   ],
+   "namnEn": [
+    "Oirat Confederation"
+   ],
+   "kandidater": [
+    {
+     "titel": "Oirat Confederation",
+     "artikel": "Oirat Confederation",
+     "qid": "Q4332415",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Oirats",
+     "artikel": "Oirats",
+     "qid": "Q689831",
+     "kalla": "källa"
+    }
+   ],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Oirat_Confederation.json",
+    "wikipedia__Oirats.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Oirat_Confederation.json",
+    "wikipedia-hel__Oirats.json"
+   ]
+  },
+  {
+   "id": "tumed",
+   "namn": "Tümed",
+   "from": 1547,
+   "to": 1699,
+   "qid": null,
+   "wikipedia": [
+    "Tumed"
+   ],
+   "namnEn": [
+    "Tümed"
+   ],
+   "kandidater": [
+    {
+     "titel": "Tumed",
+     "artikel": "Tumed",
+     "qid": "Q3402317",
+     "kalla": "källa"
+    }
+   ],
+   "extraStader": [
+    "Hohhot"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Tumed.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Tumed.json",
+    "wikipedia-hel__Hohhot.json"
+   ]
+  },
+  {
+   "id": "jagellonska-atten",
+   "namn": "Jagellonska ätten",
+   "from": 1450,
+   "to": 1571,
+   "qid": "Q194355",
+   "wikipedia": [
+    "Crown of the Kingdom of Poland",
+    "Grand Duchy of Lithuania",
+    "Jagiellonian dynasty"
+   ],
+   "namnEn": [
+    "Jagiellonian dynasty"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Crown_of_the_Kingdom_of_Poland.json",
+    "wikipedia__Grand_Duchy_of_Lithuania.json",
+    "wikipedia__Jagiellonian_dynasty.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Crown_of_the_Kingdom_of_Poland.json",
+    "wikipedia-hel__Grand_Duchy_of_Lithuania.json",
+    "wikipedia-hel__Jagiellonian_dynasty.json"
+   ]
+  },
+  {
+   "id": "lilla-nogajhorden",
+   "namn": "Lilla nogajhorden",
+   "from": 1564,
+   "to": 1737,
+   "qid": null,
+   "wikipedia": [
+    "Nogai Horde",
+    "Lesser Nogai Horde"
+   ],
+   "namnEn": [
+    "Lesser Nogai Horde"
+   ],
+   "kandidater": [
+    {
+     "titel": "Nogai Horde",
+     "artikel": "Nogai Horde",
+     "qid": "Q631210",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Lesser Nogai Horde",
+     "artikel": "Lesser Nogai Horde",
+     "qid": "Q4278672",
+     "kalla": "källa"
+    }
+   ],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Nogai_Horde.json",
+    "wikipedia__Lesser_Nogai_Horde.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Nogai_Horde.json",
+    "wikipedia-hel__Lesser_Nogai_Horde.json"
+   ]
+  },
+  {
+   "id": "lundariket",
+   "namn": "Lundariket",
+   "from": 1709,
+   "to": 1889,
+   "qid": null,
+   "wikipedia": [
+    "Lunda Empire"
+   ],
+   "namnEn": [
+    "Lunda Empire"
+   ],
+   "kandidater": [
+    {
+     "titel": "Lunda Empire",
+     "artikel": "Lunda Empire",
+     "qid": "Q1796223",
+     "kalla": "källa"
+    }
+   ],
+   "extraStader": [
+    "Musumba"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Lunda_Empire.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Lunda_Empire.json",
+    "wikipedia-hel__Musumba.json"
+   ]
+  },
+  {
+   "id": "karamanlidynastin",
+   "namn": "Karamanlidynastin i Tripoli",
+   "from": 1713,
+   "to": 1839,
+   "qid": null,
+   "wikipedia": [
+    "Karamanli dynasty",
+    "Ottoman Tripolitania"
+   ],
+   "namnEn": [
+    "Karamanli dynasty"
+   ],
+   "kandidater": [
+    {
+     "titel": "Karamanli dynasty",
+     "artikel": "Karamanli dynasty",
+     "qid": "Q1929987",
+     "kalla": "källa"
+    },
+    {
+     "titel": "Ottoman Tripolitania",
+     "artikel": "Ottoman Tripolitania",
+     "qid": "Q1529261",
+     "kalla": "källa"
+    }
+   ],
+   "extraStader": [
+    "Tripoli, Libya"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Karamanli_dynasty.json",
+    "wikipedia__Ottoman_Tripolitania.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Karamanli_dynasty.json",
+    "wikipedia-hel__Ottoman_Tripolitania.json",
+    "wikipedia-hel__Tripoli,_Libya.json"
+   ]
+  },
+  {
+   "id": "sultanatet-johor",
+   "namn": "Sultanatet Johor",
+   "from": 1529,
+   "to": 1884,
+   "qid": "Q1150344",
+   "wikipedia": [
+    "Johor Sultanate"
+   ],
+   "namnEn": [
+    "Johor Sultanate"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Johor_Sultanate.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Johor_Sultanate.json"
+   ]
+  },
+  {
+   "id": "nguyen-herrarna",
+   "namn": "Nguyễn-herrarna",
+   "from": 1572,
+   "to": 1775,
+   "qid": "Q2301908",
+   "wikipedia": [
+    "Nguyễn lords"
+   ],
+   "namnEn": [
+    "Nguyễn lords"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Nguyễn_lords.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Nguyễn_lords.json"
+   ]
+  },
+  {
+   "id": "yarubidynastin",
+   "namn": "Yarubidynastin",
+   "from": 1626,
+   "to": 1743,
+   "qid": "Q1752110",
+   "wikipedia": [
+    "Ya'rubids"
+   ],
+   "namnEn": [
+    "Yaruba dynasty"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Rustaq",
+    "Al-Hazm Castle"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Ya_rubids.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Ya_rubids.json",
+    "wikipedia-hel__Rustaq.json",
+    "wikipedia-hel__Al-Hazm_Castle.json"
+   ]
+  },
+  {
+   "id": "avarkhanatet",
+   "namn": "Avarkhanatet",
+   "from": 561,
+   "to": 805,
+   "qid": "Q68962",
+   "wikipedia": [
+    "Avar Khaganate",
+    "Pannonian Avars"
+   ],
+   "namnEn": [
+    "Avar Khaganate"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Ring of the Avars"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Avar_Khaganate.json",
+    "wikipedia__Pannonian_Avars.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Avar_Khaganate.json",
+    "wikipedia-hel__Pannonian_Avars.json",
+    "wikipedia-hel__Ring_of_the_Avars.json"
+   ]
+  },
+  {
+   "id": "lysimachos-rike",
+   "namn": "Lysimachos rike",
+   "from": -322,
+   "to": -281,
+   "qid": "Q32133",
+   "wikipedia": [
+    "Lysimachia (Thrace)",
+    "Lysimachus"
+   ],
+   "namnEn": [
+    "Kingdom of Lysimachus"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Lysimachia (Thrace)"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Lysimachia_(Thrace).json",
+    "wikipedia__Lysimachus.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Lysimachia_(Thrace).json",
+    "wikipedia-hel__Lysimachus.json",
+    "wikipedia-hel__Lysimachia_(Thrace).json"
+   ]
+  },
+  {
+   "id": "hertigdomet-akvitanien",
+   "namn": "Hertigdömet Akvitanien",
+   "from": 990,
+   "to": 1439,
+   "qid": "Q7703611",
+   "wikipedia": [
+    "Poitiers",
+    "Duchy of Aquitaine"
+   ],
+   "namnEn": [
+    "Duchy of Aquitaine"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Bordeaux"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Poitiers.json",
+    "wikipedia__Duchy_of_Aquitaine.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Poitiers.json",
+    "wikipedia-hel__Duchy_of_Aquitaine.json",
+    "wikipedia-hel__Bordeaux.json"
+   ]
+  },
+  {
+   "id": "oghuzer",
+   "namn": "Oghuzer",
+   "from": 750,
+   "to": 1055,
+   "qid": "Q494462",
+   "wikipedia": [
+    "Oghuz Yabgu State",
+    "Oghuz Turks"
+   ],
+   "namnEn": [
+    "Oghuz Turks"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Yangikent"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Oghuz_Yabgu_State.json",
+    "wikipedia__Oghuz_Turks.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Oghuz_Yabgu_State.json",
+    "wikipedia-hel__Oghuz_Turks.json",
+    "wikipedia-hel__Yangikent.json"
+   ]
+  },
+  {
+   "id": "heian-japan",
+   "namn": "Heianperiodens Japan",
+   "from": 793,
+   "to": 1187,
+   "qid": "Q193292",
+   "wikipedia": [
+    "Heian-kyō",
+    "Heian period"
+   ],
+   "namnEn": [
+    "Heian Japan"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Kyoto"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Heian-kyō.json",
+    "wikipedia__Heian_period.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Heian-kyō.json",
+    "wikipedia-hel__Heian_period.json",
+    "wikipedia-hel__Kyoto.json"
+   ]
+  },
+  {
+   "id": "kidariterna",
+   "namn": "Kidariterna",
+   "from": 358,
+   "to": 450,
+   "qid": "Q26996",
+   "wikipedia": [
+    "Kidarite Kingdom",
+    "Kidarites"
+   ],
+   "namnEn": [
+    "Kidarites"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Kidarite_Kingdom.json",
+    "wikipedia__Kidarites.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Kidarite_Kingdom.json",
+    "wikipedia-hel__Kidarites.json"
+   ]
+  },
+  {
+   "id": "senare-yan",
+   "namn": "Senare Yan",
+   "from": 387,
+   "to": 409,
+   "qid": "Q1534482",
+   "wikipedia": [
+    "Later Yan"
+   ],
+   "namnEn": [
+    "Later Yan"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Dingzhou",
+    "Chaoyang, Liaoning"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Later_Yan.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Later_Yan.json",
+    "wikipedia-hel__Dingzhou.json",
+    "wikipedia-hel__Chaoyang,_Liaoning.json"
+   ]
+  },
+  {
+   "id": "senare-liang",
+   "namn": "Senare Liang",
+   "from": 387,
+   "to": 406,
+   "qid": "Q2314869",
+   "wikipedia": [
+    "Later Liang (Sixteen Kingdoms)"
+   ],
+   "namnEn": [
+    "Later Liang"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Wuwei, Gansu"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Later_Liang_(Sixteen_Kingdoms).json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Later_Liang_(Sixteen_Kingdoms).json",
+    "wikipedia-hel__Wuwei,_Gansu.json"
+   ]
+  },
+  {
+   "id": "ostra-kushan",
+   "namn": "Östra Kushan",
+   "from": 238,
+   "to": 346,
+   "qid": "Q25979",
+   "wikipedia": [
+    "Kushan Empire"
+   ],
+   "namnEn": [
+    "Eastern Kushans"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Kushan_Empire.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Kushan_Empire.json"
+   ]
+  },
+  {
+   "id": "sodra-xiongnu",
+   "namn": "Södra Xiongnu",
+   "from": 51,
+   "to": 105,
+   "qid": "Q188836",
+   "wikipedia": [
+    "Xiongnu",
+    "Taiyuan",
+    "Southern Xiongnu"
+   ],
+   "namnEn": [
+    "Southern Xiongnu"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Xiongnu.json",
+    "wikipedia__Taiyuan.json",
+    "wikipedia__Southern_Xiongnu.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Xiongnu.json",
+    "wikipedia-hel__Taiyuan.json",
+    "wikipedia-hel__Southern_Xiongnu.json"
+   ]
+  },
+  {
+   "id": "tidiga-pandyariket",
+   "namn": "Tidiga Pandyariket",
+   "from": -290,
+   "to": 305,
+   "qid": "Q3532152",
+   "wikipedia": [
+    "Early Pandyan kingdom"
+   ],
+   "namnEn": [
+    "Early Pandyan kingdom"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Madurai",
+    "Korkai"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Early_Pandyan_kingdom.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Early_Pandyan_kingdom.json",
+    "wikipedia-hel__Madurai.json",
+    "wikipedia-hel__Korkai.json"
+   ]
+  },
+  {
+   "id": "tidiga-cholariket",
+   "namn": "Tidiga Cholariket",
+   "from": -290,
+   "to": 305,
+   "qid": "Q3532146",
+   "wikipedia": [
+    "Early Cholas"
+   ],
+   "namnEn": [
+    "Early Cholas"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Uraiyur",
+    "Kaveripattinam"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Early_Cholas.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Early_Cholas.json",
+    "wikipedia-hel__Uraiyur.json",
+    "wikipedia-hel__Kaveripattinam.json"
+   ]
+  },
+  {
+   "id": "jin-korea",
+   "namn": "Jin (Korea)",
+   "from": -196,
+   "to": -91,
+   "qid": "Q1155101",
+   "wikipedia": [
+    "Jin (Korean state)",
+    "Seoul"
+   ],
+   "namnEn": [
+    "Jin (Korean state)"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Jin_(Korean_state).json",
+    "wikipedia__Seoul.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Jin_(Korean_state).json",
+    "wikipedia-hel__Seoul.json"
+   ]
+  },
+  {
+   "id": "sodra-yan",
+   "namn": "Södra Yan",
+   "from": 402,
+   "to": 409,
+   "qid": "Q1329439",
+   "wikipedia": [
+    "Southern Yan"
+   ],
+   "namnEn": [
+    "Southern Yan"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Qingzhou, Shandong",
+    "Hua County, Henan"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Southern_Yan.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Southern_Yan.json",
+    "wikipedia-hel__Qingzhou,_Shandong.json",
+    "wikipedia-hel__Hua_County,_Henan.json"
+   ]
+  },
+  {
+   "id": "sodra-liang",
+   "namn": "Södra Liang",
+   "from": 397,
+   "to": 413,
+   "qid": "Q1330290",
+   "wikipedia": [
+    "Southern Liang (Sixteen Kingdoms)",
+    "Xining",
+    "Wuwei, Gansu"
+   ],
+   "namnEn": [
+    "Southern Liang"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Wuwei, Gansu",
+    "Ledu District",
+    "Xining"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Southern_Liang_(Sixteen_Kingdoms).json",
+    "wikipedia__Xining.json",
+    "wikipedia__Wuwei,_Gansu.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Southern_Liang_(Sixteen_Kingdoms).json",
+    "wikipedia-hel__Xining.json",
+    "wikipedia-hel__Wuwei,_Gansu.json",
+    "wikipedia-hel__Wuwei,_Gansu.json",
+    "wikipedia-hel__Ledu_District.json",
+    "wikipedia-hel__Xining.json"
+   ]
+  },
+  {
+   "id": "thrakiska-kungariket",
+   "namn": "Thrakiska kungariket",
+   "from": -56,
+   "to": 46,
+   "qid": "Q104834466",
+   "wikipedia": [
+    "Sapaean kingdom",
+    "Bizye"
+   ],
+   "namnEn": [
+    "Thracian kingdom"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Sapaean_kingdom.json",
+    "wikipedia__Bizye.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Sapaean_kingdom.json",
+    "wikipedia-hel__Bizye.json"
+   ]
+  },
+  {
+   "id": "tarumanagara",
+   "namn": "Tarumanagara",
+   "from": 367,
+   "to": 673,
+   "qid": "Q2247225",
+   "wikipedia": [
+    "Tarumanagara"
+   ],
+   "namnEn": [
+    "Tarumanagara"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Tarumanagara.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Tarumanagara.json"
+   ]
+  },
+  {
+   "id": "tidigare-liang",
+   "namn": "Tidigare Liang",
+   "from": 324,
+   "to": 377,
+   "qid": "Q943392",
+   "wikipedia": [
+    "Former Liang",
+    "Wuwei, Gansu"
+   ],
+   "namnEn": [
+    "Former Liang"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Wuwei, Gansu"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Former_Liang.json",
+    "wikipedia__Wuwei,_Gansu.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Former_Liang.json",
+    "wikipedia-hel__Wuwei,_Gansu.json",
+    "wikipedia-hel__Wuwei,_Gansu.json"
+   ]
+  },
+  {
+   "id": "norra-yan",
+   "namn": "Norra Yan",
+   "from": 410,
+   "to": 436,
+   "qid": "Q2006864",
+   "wikipedia": [
+    "Northern Yan",
+    "Longcheng District"
+   ],
+   "namnEn": [
+    "Northern Yan"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Chaoyang, Liaoning"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Northern_Yan.json",
+    "wikipedia__Longcheng_District.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Northern_Yan.json",
+    "wikipedia-hel__Longcheng_District.json",
+    "wikipedia-hel__Chaoyang,_Liaoning.json"
+   ]
+  },
+  {
+   "id": "vastra-yan",
+   "namn": "Västra Yan",
+   "from": 387,
+   "to": 393,
+   "qid": "Q1149230",
+   "wikipedia": [
+    "Western Yan",
+    "Chang'an"
+   ],
+   "namnEn": [
+    "Western Yan"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Zhangzi County"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Western_Yan.json",
+    "wikipedia__Chang_an.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Western_Yan.json",
+    "wikipedia-hel__Chang_an.json",
+    "wikipedia-hel__Zhangzi_County.json"
+   ]
+  },
+  {
+   "id": "sjolandsdynastin",
+   "namn": "Sjölandsdynastin",
+   "from": -1699,
+   "to": -1400,
+   "qid": "Q7440601",
+   "wikipedia": [
+    "Sealand dynasty",
+    "First Sealand dynasty"
+   ],
+   "namnEn": [
+    "First Sealand dynasty"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Sealand_dynasty.json",
+    "wikipedia__First_Sealand_dynasty.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Sealand_dynasty.json",
+    "wikipedia-hel__First_Sealand_dynasty.json"
+   ]
+  },
+  {
+   "id": "odrysiska-riket",
+   "namn": "Odrysiska riket",
+   "from": -449,
+   "to": -337,
+   "qid": "Q870517",
+   "wikipedia": [
+    "Odrysian kingdom"
+   ],
+   "namnEn": [
+    "Odrysian Kingdom"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Odrysian_kingdom.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Odrysian_kingdom.json"
+   ]
+  },
+  {
+   "id": "akkadiska-riket",
+   "namn": "Akkadiska riket",
+   "from": -2299,
+   "to": -2100,
+   "qid": "Q4461035",
+   "wikipedia": [
+    "Akkadian Empire"
+   ],
+   "namnEn": [
+    "Akkadian Empire"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Akkad (city)"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Akkadian_Empire.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Akkadian_Empire.json",
+    "wikipedia-hel__Akkad_(city).json"
+   ]
+  },
+  {
+   "id": "sultanatet-banjar",
+   "namn": "Sultanatet Banjar",
+   "from": 1526,
+   "to": 1859,
+   "qid": "Q1660566",
+   "wikipedia": [
+    "Sultanate of Banjar"
+   ],
+   "namnEn": [
+    "Sultanate of Banjar"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Sultanate_of_Banjar.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Sultanate_of_Banjar.json"
+   ]
+  },
+  {
+   "id": "bengalens-nawaber",
+   "namn": "Bengalens nawaber",
+   "from": 1718,
+   "to": 1761,
+   "qid": "Q2637089",
+   "wikipedia": [
+    "Nawabs of Bengal"
+   ],
+   "namnEn": [
+    "Nawabs of Bengal"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Murshidabad"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Nawabs_of_Bengal.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Nawabs_of_Bengal.json",
+    "wikipedia-hel__Murshidabad.json"
+   ]
+  },
+  {
+   "id": "egypten-muhammad-ali",
+   "namn": "Egypten under ätten Muhammed Ali",
+   "from": 1805,
+   "to": 1884,
+   "qid": "Q142913",
+   "wikipedia": [
+    "History of Egypt under the Muhammad Ali dynasty",
+    "Khedivate of Egypt",
+    "Egypt Eyalet",
+    "Muhammad Ali dynasty"
+   ],
+   "namnEn": [
+    "Egypt under the Muhammad Ali dynasty",
+    "Khedivate of Egypt"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Cairo"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__History_of_Egypt_under_the_Muhammad_Ali_dynasty.json",
+    "wikipedia__Khedivate_of_Egypt.json",
+    "wikipedia__Egypt_Eyalet.json",
+    "wikipedia__Muhammad_Ali_dynasty.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__History_of_Egypt_under_the_Muhammad_Ali_dynasty.json",
+    "wikipedia-hel__Khedivate_of_Egypt.json",
+    "wikipedia-hel__Egypt_Eyalet.json",
+    "wikipedia-hel__Muhammad_Ali_dynasty.json",
+    "wikipedia-hel__Cairo.json"
+   ]
+  },
+  {
+   "id": "kalmuckkhanatet",
+   "namn": "Kalmuckkhanatet",
+   "from": 1632,
+   "to": 1771,
+   "qid": "Q4210248",
+   "wikipedia": [
+    "Kalmyk Khanate",
+    "Kalmyks"
+   ],
+   "namnEn": [
+    "Kalmyk Khanate"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Engels, Saratov Oblast"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Kalmyk_Khanate.json",
+    "wikipedia__Kalmyks.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Kalmyk_Khanate.json",
+    "wikipedia-hel__Kalmyks.json",
+    "wikipedia-hel__Engels,_Saratov_Oblast.json"
+   ]
+  },
+  {
+   "id": "gokturkiska-khaganatet",
+   "namn": "Gökturkiska khaganatet",
+   "from": 555,
+   "to": 586,
+   "qid": "Q15146034",
+   "wikipedia": [
+    "First Turkic Khaganate"
+   ],
+   "namnEn": [
+    "First Turkic Khaganate"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__First_Turkic_Khaganate.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__First_Turkic_Khaganate.json"
+   ]
+  },
+  {
+   "id": "shanstaterna",
+   "namn": "Shanstaterna",
+   "from": 1294,
+   "to": 1563,
+   "qid": "Q4765854",
+   "wikipedia": [
+    "Shan States",
+    "Hsipaw",
+    "Taunggyi",
+    "Shan people"
+   ],
+   "namnEn": [
+    "Shan States"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Shan_States.json",
+    "wikipedia__Hsipaw.json",
+    "wikipedia__Taunggyi.json",
+    "wikipedia__Shan_people.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Shan_States.json",
+    "wikipedia-hel__Hsipaw.json",
+    "wikipedia-hel__Taunggyi.json",
+    "wikipedia-hel__Shan_people.json"
+   ]
+  },
+  {
+   "id": "sundariket",
+   "namn": "Sundariket",
+   "from": 674,
+   "to": 1578,
+   "qid": "Q1469742",
+   "wikipedia": [
+    "Sunda Kingdom"
+   ],
+   "namnEn": [
+    "Sunda Kingdom"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Pakuan Pajajaran",
+    "Bogor",
+    "Kawali"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Sunda_Kingdom.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Sunda_Kingdom.json",
+    "wikipedia-hel__Pakuan_Pajajaran.json",
+    "wikipedia-hel__Bogor.json",
+    "wikipedia-hel__Kawali.json"
+   ]
+  },
+  {
+   "id": "asukaperiodens-japan",
+   "namn": "Asukaperiodens Japan",
+   "from": 540,
+   "to": 709,
+   "qid": "Q210688",
+   "wikipedia": [
+    "Asuka period",
+    "Asuka-kyō",
+    "Fujiwara-kyō"
+   ],
+   "namnEn": [
+    "Asuka Japan"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Asuka, Nara"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Asuka_period.json",
+    "wikipedia__Asuka-kyō.json",
+    "wikipedia__Fujiwara-kyō.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Asuka_period.json",
+    "wikipedia-hel__Asuka-kyō.json",
+    "wikipedia-hel__Fujiwara-kyō.json",
+    "wikipedia-hel__Asuka,_Nara.json"
+   ]
+  },
+  {
+   "id": "naraperiodens-japan",
+   "namn": "Naraperiodens Japan",
+   "from": 710,
+   "to": 792,
+   "qid": "Q189178",
+   "wikipedia": [
+    "Nara period",
+    "Heijō-kyō"
+   ],
+   "namnEn": [
+    "Nara Japan"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Nara, Nara"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Nara_period.json",
+    "wikipedia__Heijō-kyō.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Nara_period.json",
+    "wikipedia-hel__Heijō-kyō.json",
+    "wikipedia-hel__Nara,_Nara.json"
+   ]
+  },
+  {
+   "id": "vita-horden",
+   "namn": "Vita horden",
+   "from": 1363,
+   "to": 1384,
+   "qid": "Q2553863",
+   "wikipedia": [
+    "White Horde",
+    "Blue Horde",
+    "Golden Horde"
+   ],
+   "namnEn": [
+    "White Horde"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__White_Horde.json",
+    "wikipedia__Blue_Horde.json",
+    "wikipedia__Golden_Horde.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__White_Horde.json",
+    "wikipedia-hel__Blue_Horde.json",
+    "wikipedia-hel__Golden_Horde.json"
+   ]
+  },
+  {
+   "id": "bla-horden",
+   "namn": "Blå horden",
+   "from": 1363,
+   "to": 1384,
+   "qid": "Q644979",
+   "wikipedia": [
+    "Blue Horde",
+    "White Horde",
+    "Sarai (city)",
+    "Golden Horde"
+   ],
+   "namnEn": [
+    "Blue Horde"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Blue_Horde.json",
+    "wikipedia__White_Horde.json",
+    "wikipedia__Sarai_(city).json",
+    "wikipedia__Golden_Horde.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Blue_Horde.json",
+    "wikipedia-hel__White_Horde.json",
+    "wikipedia-hel__Sarai_(city).json",
+    "wikipedia-hel__Golden_Horde.json"
+   ]
+  },
+  {
+   "id": "vastra-chu",
+   "namn": "Västra Chu",
+   "from": -205,
+   "to": -202,
+   "qid": "Q13414776",
+   "wikipedia": [
+    "Eighteen Kingdoms",
+    "Chu–Han Contention",
+    "Western Chu"
+   ],
+   "namnEn": [
+    "Western Chu"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Xuzhou"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Eighteen_Kingdoms.json",
+    "wikipedia__Chu_Han_Contention.json",
+    "wikipedia__Western_Chu.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Eighteen_Kingdoms.json",
+    "wikipedia-hel__Chu_Han_Contention.json",
+    "wikipedia-hel__Western_Chu.json",
+    "wikipedia-hel__Xuzhou.json"
+   ]
+  },
+  {
+   "id": "kungariket-mataram",
+   "namn": "Kungariket Mataram",
+   "from": 741,
+   "to": 1009,
+   "qid": "Q402580",
+   "wikipedia": [
+    "Mataram kingdom"
+   ],
+   "namnEn": [
+    "Mataram kingdom"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Medang Kamulan"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Mataram_kingdom.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Mataram_kingdom.json",
+    "wikipedia-hel__Medang_Kamulan.json"
+   ]
+  },
+  {
+   "id": "khadgadynastin",
+   "namn": "Khadgadynastin",
+   "from": 656,
+   "to": 704,
+   "qid": "Q6398879",
+   "wikipedia": [
+    "Khadga dynasty",
+    "Debidwar Upazila"
+   ],
+   "namnEn": [
+    "Khadga dynasty"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Khadga_dynasty.json",
+    "wikipedia__Debidwar_Upazila.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Khadga_dynasty.json",
+    "wikipedia-hel__Debidwar_Upazila.json"
+   ]
+  },
+  {
+   "id": "chandradynastin",
+   "namn": "Chandradynastin",
+   "from": 900,
+   "to": 1050,
+   "qid": "Q5032034",
+   "wikipedia": [
+    "Chandra dynasty",
+    "Bikrampur"
+   ],
+   "namnEn": [
+    "Chandra dynasty"
+   ],
+   "kandidater": [],
+   "extraStader": [],
+   "wikipediaFiler": [
+    "wikipedia__Chandra_dynasty.json",
+    "wikipedia__Bikrampur.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Chandra_dynasty.json",
+    "wikipedia-hel__Bikrampur.json"
+   ]
+  },
+  {
+   "id": "stormahren",
+   "namn": "Stormähren",
+   "from": 833,
+   "to": 907,
+   "qid": "Q193152",
+   "wikipedia": [
+    "Great Moravia"
+   ],
+   "namnEn": [
+    "Great Moravia"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Mikulčice",
+    "Veligrad"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Great_Moravia.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Great_Moravia.json",
+    "wikipedia-hel__Mikulčice.json",
+    "wikipedia-hel__Veligrad.json"
+   ]
+  },
+  {
+   "id": "sossoriket",
+   "namn": "Sossoriket",
+   "from": 1202,
+   "to": 1235,
+   "qid": "Q13099593",
+   "wikipedia": [
+    "Sosso Empire",
+    "Boron, Mali"
+   ],
+   "namnEn": [
+    "Sosso Empire"
+   ],
+   "kandidater": [],
+   "extraStader": [
+    "Koulikoro"
+   ],
+   "wikipediaFiler": [
+    "wikipedia__Sosso_Empire.json",
+    "wikipedia__Boron,_Mali.json"
+   ],
+   "helaFiler": [
+    "wikipedia-hel__Sosso_Empire.json",
+    "wikipedia-hel__Boron,_Mali.json",
+    "wikipedia-hel__Koulikoro.json"
+   ]
+  }
+ ],
+ "staderIdFiler": [
+  "wikipedia-stader-1.json",
+  "wikipedia-stader-2.json",
+  "wikipedia-stader-3.json",
+  "wikipedia-stader-4.json"
+ ],
+ "staderFiler": [
+  "wikidata-stader-1.json",
+  "wikidata-stader-2.json"
+ ]
+}

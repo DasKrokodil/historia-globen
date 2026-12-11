@@ -1,0 +1,7 @@
+# Ej hämtade av tools/hamta_lokalt.py 2026-12-11; kör igen med --lista
+https://en.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&redirects=1&section=0&page=Sealand_dynasty	sjolandsdynastin
+https://en.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&redirects=1&page=Ba_Phnom	funan
+https://en.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&redirects=1&page=Al-Hazm_Castle	yarubidynastin
+https://en.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&redirects=1&page=Ring_of_the_Avars	avarkhanatet
+https://en.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&redirects=1&page=Sealand_dynasty	sjolandsdynastin
+https://en.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&redirects=1&page=Veligrad	stormahren
