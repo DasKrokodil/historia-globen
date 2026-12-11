@@ -24,19 +24,24 @@ Kör från projektets rot:
     python3 tools/terrang.py [--relief SR_HR.tif] [--land ne_10m_land.geojson] [--plats oland polen egypten]
     python3 tools/terrang.py --kvar [N] [--typ country]   de N (standard 5) minsta platserna med ram på 5–15 grader som saknar terräng (#3018)
     python3 tools/terrang.py --visa-kvar     bara listan över dem som återstår, utan nedladdning
+    python3 tools/terrang.py --kvar 99 --typ country --push terrang-1   hemifrån: alla länder som återstår, bilderna i inkommande/terrang-1/
+                                             och uppladdade på grenen inkommande/terrang-1 (#3018, beslutet att hämta hemifrån)
 --kvar hittar själv vad som återstår (platserna i data/platser.json utan images/karta/terrang-<id>.webp), minst ram först, så att
 samma kommando räcker omgång efter omgång och kan köras om efter ett avbrott (beslutet 2026-12-10, punkt 2). Innan bilderna görs
 varnar verktyget för skivor vars rutor överlappar delvis med varandra eller med de som redan står i data/bildlager.json:
 scripts/validate-site.py tillåter bara nästlade rutor (beslutet 2026-12-07) tills #3018 ändrar det.
-Saknas --relief hämtas SR_HR.zip (44 MB) från naciscdn.org och packas upp i en temporär mapp; saknas --land hämtas
+Saknas --relief hämtas SR_HR.zip (44 MB) från naciscdn.org och packas upp i en temporär mapp som tas bort direkt; saknas --land hämtas
 ne_10m_land.geojson ur natural-earth-vector v5.1.2. Indata behandlas som data, inte som kod. Kräver numpy och Pillow, som
 tools/istidens_kust.py: inga nya beroenden.
 """
 import argparse
+import importlib.util
 import io
 import json
 import math
+import re
 import sys
+import shutil
 import tempfile
 import urllib.request
 import zipfile
@@ -85,12 +90,15 @@ def open_relief(path):
     if path:
         im = Image.open(path)
     else:
-        tmp = Path(tempfile.mkdtemp(prefix='terrang-'))  # rensas inte av verktyget (233 MB): ta bort mappen efter körningen
-        print(f'Reliefbilden packas upp i {tmp}; ta bort mappen efteråt', file=sys.stderr)
-        with zipfile.ZipFile(io.BytesIO(fetch(RELIEF_URL))) as z:
-            member = next(n for n in z.namelist() if n.endswith('.tif') and '/' not in n)
-            z.extract(member, tmp)
-        im = Image.open(tmp / member)
+        tmp = Path(tempfile.mkdtemp(prefix='terrang-'))
+        try:
+            with zipfile.ZipFile(io.BytesIO(fetch(RELIEF_URL))) as z:
+                member = next(n for n in z.namelist() if n.endswith('.tif') and '/' not in n)
+                z.extract(member, tmp)
+            im = Image.open(tmp / member)
+            im.load()  # hela bilden i minnet (233 MB), så att den tillfälliga mappen kan tas bort direkt (också i Windows)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
     if im.size != (SRC_W, SRC_H) or im.mode != 'L':
         sys.exit(f'Oväntad reliefbild: {im.size} {im.mode}, väntade {SRC_W} x {SRC_H} L')
     return im
@@ -220,6 +228,30 @@ def befintliga_rutor(path=ROOT / 'data' / 'bildlager.json'):
     return {x['id'][len('terrang-'):]: x['bounds'] for x in rad['slices'] if x.get('bounds')}
 
 
+def skivfil(path, w, h):
+    """Filens uppgifter i terrang.json."""
+    return {'file': Path(path).name, 'width': w, 'height': h, 'bytes': Path(path).stat().st_size}
+
+
+def skriv_manifest(mapp, poster, idag=None):
+    """terrang.json: för varje skiva plats-id, bounds, filer, storlekar och synlig yta, så att agenten kan skriva raderna i
+    data/bildlager.json utan att köra om verktyget. poster är [{id, bounds, synlig, file, width, height, bytes, small?: {file, width, height, bytes}}]."""
+    from datetime import date
+    d = {'schema': 'historia-globen/terrang-inkommande@1', 'datum': idag or date.today().isoformat(),
+         'kalla': 'natural-earth-relief', 'skivor': poster}
+    Path(mapp).mkdir(parents=True, exist_ok=True)
+    (Path(mapp) / 'terrang.json').write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    return d
+
+
+def hamta_lokalt_modul():
+    """tools/hamta_lokalt.py som modul: git-delen (identitet och push till inkommande/<namn>) delas med den."""
+    spec = importlib.util.spec_from_file_location('hamta_lokalt', Path(__file__).resolve().parent / 'hamta_lokalt.py')
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--relief', help='SR_HR.tif (annars hämtas SR_HR.zip)')
@@ -228,6 +260,8 @@ def main():
     ap.add_argument('--kvar', nargs='?', type=int, const=KVAR_ANTAL, metavar='N',
                     help=f'de N (standard {KVAR_ANTAL}) minsta platserna med ram på {KVAR_MIN:g}–{KVAR_MAX:g} grader som saknar terräng')
     ap.add_argument('--typ', help='med --kvar och --visa-kvar: bara en platstyp i data/platser.json (till exempel country)')
+    ap.add_argument('--push', metavar='NAMN', help='lägg skivorna i inkommande/NAMN/ i stället för images/karta/ och pusha dem på grenen inkommande/NAMN '
+                    '(för körning hemifrån, när adressen är spärrad i molnet)')
     ap.add_argument('--visa-kvar', action='store_true', help='skriv bara ut vilka som återstår och avsluta (ingen nedladdning)')
     args = ap.parse_args()
     places = {p['id']: p for p in json.loads((ROOT / 'data' / 'platser.json').read_text(encoding='utf-8'))['places']}
@@ -253,9 +287,21 @@ def main():
             print(f'OBS: rutorna för {a} och {b} överlappar delvis; scripts/validate-site.py tillåter det inte förrän #3018 ändrat valideringen.')
     else:
         ids = args.plats or list(PLATSER)
+    out = OUT
+    hl = None
+    if args.push:
+        if not re.fullmatch(r'[\w\-]+', args.push):
+            ap.error('--push NAMN får bara ha bokstäver, siffror, understreck och bindestreck')
+        hl = hamta_lokalt_modul()
+        try:
+            hl.kontrollera_git_identitet(Path.cwd())  # före nedladdningen, så att ingen väntar i onödan
+        except RuntimeError as e:
+            sys.exit(f'Kan inte använda --push än: {e}')
+        out = ROOT / 'inkommande' / args.push
     relief = open_relief(args.relief)
     polys = land_polygons(args.land)
-    OUT.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
+    manifest = []
     total = 0
     avkodat = 0.0
     for pid in ids:
@@ -266,13 +312,13 @@ def main():
         gray = np.asarray(crop(relief, fr))
         rgba = tone(gray, land_mask(polys, fr, w, h))
         files = {}
-        path = OUT / f'terrang-{pid}.webp'
+        path = out / f'terrang-{pid}.webp'
         save(rgba, path, w, h)
         files['file'] = (path, w, h)
         if max(w, h) > SMALL_FROM:
             k = SMALL_SIDE / max(w, h)
             sw, sh = max(1, round(w * k)), max(1, round(h * k))
-            spath = OUT / f'terrang-{pid}-small.webp'
+            spath = out / f'terrang-{pid}-small.webp'
             save(rgba, spath, sw, sh)
             files['small'] = (spath, sw, sh)
         print(f'  bounds för data/bildlager.json (skiva terrang-{pid}): {json.dumps(fr)}')
@@ -283,7 +329,17 @@ def main():
             total += size
             avkodat += fw * fh * 4 / 2**20
             print(f'  {k}: {p.relative_to(ROOT)} {fw} x {fh}, {size / 1024:.0f} kB, {fw * fh * 4 / 2**20:.1f} MiB avkodad')
+        post = {'id': pid, 'bounds': fr, 'synlig': round(covered, 3), **skivfil(*files['file'])}
+        if 'small' in files:
+            post['small'] = skivfil(*files['small'])
+        manifest.append(post)
     print(f'Summa {total / 1024:.0f} kB, {avkodat:.1f} MiB avkodat (följ summan i #3021: minnestaket på mobil)')
+    if args.push:
+        skriv_manifest(out, manifest)
+        try:
+            hl.push(out, args.push)
+        except RuntimeError as e:
+            sys.exit(f'Kunde inte pusha automatiskt: {e}\nSkivorna ligger kvar i {out.resolve()}. Ladda upp mappen på GitHub (Add file, Upload files, ny gren).')
 
 
 if __name__ == '__main__':
