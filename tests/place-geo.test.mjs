@@ -237,7 +237,7 @@ test('grannländer: varje plats i data/platser.json har en grannlista som täcke
 });
 
 const realEvents = JSON.parse(readFileSync(new URL('../data/events.json', import.meta.url), 'utf8')).events;
-for (const e of realEvents) if (e.location.type === 'Point') [e._lon, e._lat] = e.location.coordinates;
+for (const e of realEvents) if (e.location?.type === 'Point') [e._lon, e._lat] = e.location.coordinates; // en global händelse (#3386) har ingen punkt
 const idsIn = id => new Set(placeEvents(place(id), realEvents).map(e => e.id));
 
 test('grannländer: Fredriksten i Norge hör inte till Sveriges kort, och Helsingborg i Sverige hör inte till Danmarks (#1449)', () => {

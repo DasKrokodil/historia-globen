@@ -52,7 +52,7 @@
 | 27 | Västafrikansk svart noshörning förklaras utdöd ([en](https://en.wikipedia.org/wiki/Western_black_rhinoceros)) | Q2089396 | inget datum i Wikidata; WP: IUCN 2011, ingen hittad sedan 2006 | WP | [12.65, 5.1333] (Kamerun, Q1009, region) | Afrika | ny | ✓ |
 | 28 | Kigalitillägget till Montrealprotokollet ([en](https://en.wikipedia.org/wiki/Kigali_Amendment)) | Q28499112 | i kraft 2019-01-01 (P7588); WP: antaget 2016-10-15 i Kigali | 11 / WP | [30.115, −1.9525] (Kigali, Q3859) | Afrika | ny | ✓ |
 | 29 | Black Summer: bränderna i Australien ([en](https://en.wikipedia.org/wiki/2019%E2%80%9320_Australian_bushfire_season)) | Q77924746 | inget start- eller slutdatum i Wikidata; WP: juni 2019 till 2020-03-31 | WP | saknas för händelsen; Wikidata P276 Tasmanien och Kangaroo Island (se nedan) | Oceanien | ny | ✓ |
-| 30 | 2024 blir första kalenderåret över 1,5 °C | – (Copernicus) | Copernicus: 2024, 1,60 °C över 1850–1900 i ERA5; andra dataserier 1,51–1,55 °C; WMO 1,55 ± 0,13 °C | – | saknas, global (se fråga 3) | global | ny | ✓ |
+| 30 | 2024 blir första kalenderåret över 1,5 °C | – (Copernicus) | Copernicus: 2024, 1,60 °C över 1850–1900 i ERA5; andra dataserier 1,51–1,55 °C; WMO 1,55 ± 0,13 °C | – | saknas, global (se fråga 3) | global | finns: `forsta-kalenderaret-over-1-5-grader-2024`, `scope: "global"` (#3386) | ✓ |
 
 **Batch 1 (20 nya):** nr 2, 5, 7, 8, 10, 11, 12, 13, 15, 17, 18, 19, 22, 23, 24, 25, 27, 28, 29 och 30. De fem befintliga (nr 1, 3, 6, 9 och 16) ingår i temat utan nytt arbete. Batch 2 blir nr 4, 14, 20, 21 och 26.
 

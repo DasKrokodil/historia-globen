@@ -72,7 +72,7 @@ NOTE = 'Genereras av tools/dela_data.py ur {src}. Redigera inte här, utan i kä
 SCHEMA = 'historia-globen/events@1'
 # Beskrivningen av fälten överst i data/events.json (fanns där innan filen började byggas, #394)
 EVENTS_NOTES = ('start/end = astronomiska år (ISO 8601): 0 = 1 f.Kr., -1 = 2 f.Kr. precision = Wikidatas skala '
-                '(7 = århundrade, 8 = decennium, 9 = år, 11 = dag). location = GeoJSON [lon, lat]. review: draft | '
+                '(7 = århundrade, 8 = decennium, 9 = år, 11 = dag). location = GeoJSON [lon, lat]; scope = "global" (#3386) för en händelse som gäller hela jorden, utan location och place. review: draft | '
                 'source-checked | two-sources. kind = "war" för krig (spann); partOf = krigets id för slag och '
                 'händelser i ett krig. top = true för krigets enda viktigaste händelse, som syns även utzoomat; '
                 'major = true för viktiga händelser där uppspelningen pausar i fokusläget: krigets stora händelser, och '
@@ -150,6 +150,14 @@ def dump_lines(head, key, items):
     return '{' + '\n'.join(lines) + f'\n{c(key)}:[\n{body}\n]}}\n'
 
 
+def global_problems(e):
+    """Hela jorden (#3386, beslut 2026-12-11): bara en händelse med scope "global" får sakna plats (location och place),
+    och en sådan har ingen plats alls. Samma regel som global_event_problems i scripts/validate-site.py."""
+    if e.get('scope') == 'global':
+        return [f'scope "global" får inte ha {k}' for k in ('location', 'place', 'locationPrecision') if k in e]
+    return [f'{k} saknas (bara scope "global" får sakna plats)' for k in ('location', 'place') if k not in e]
+
+
 def read_events(root):
     """(händelser, fel) ur redigeringsfilerna i data/handelser/. Fel är text; då ska ingenting skrivas."""
     root = Path(root)
@@ -189,6 +197,10 @@ def read_events(root):
                 continue
             if period_of(start) != pid:
                 errors.append(f'{path} ({e["id"]}): börjar år {start} och ska ligga i {src_file(period_of(start))}')
+                continue
+            place_errors = global_problems(e)
+            if place_errors:
+                errors += [f'{path} ({e["id"]}): {p}' for p in place_errors]
                 continue
             events.append(e)
     return events, errors

@@ -396,6 +396,8 @@ def build(root, today, cliopatria=None):
     with_fact = {eid for f in funfacts if f.get('review') != 'draft' for eid in f.get('events', [])}
     rows = []
     for e in events:
+        if 'location' not in e:
+            continue  # en global händelse (scope "global", #3386) har ingen världsdel
         lon, lat = e['location']['coordinates'][:2]
         rows.append({
             'id': e['id'], 'start': e['start'], 'period': period_of(e['start']), 'region': region(lat, lon),

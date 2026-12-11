@@ -119,6 +119,17 @@ def schema_errors(value, schema, path='$', root=None):
 
     if 'enum' in schema and value not in schema['enum']:
         found.append(f"{path}: {value!r} finns inte i enum")
+    if 'const' in schema and value != schema['const']:
+        found.append(f"{path}: {value!r} ska vara {schema['const']!r}")
+    # Villkor (#3386): if/then/else, not och anyOf, så att en global händelse (scope "global") får sakna plats men ingen annan
+    if 'anyOf' in schema and all(schema_errors(value, s, path, root) for s in schema['anyOf']):
+        found.append(f'{path}: matchar inget av alternativen i anyOf')
+    if 'not' in schema and not schema_errors(value, schema['not'], path, root):
+        found.append(f"{path}: får inte matcha {json.dumps(schema['not'], ensure_ascii=False)}")
+    if 'if' in schema:
+        branch = schema.get('else') if schema_errors(value, schema['if'], path, root) else schema.get('then')
+        if branch:
+            found += schema_errors(value, branch, path, root)
     if 'pattern' in schema and isinstance(value, str) and not re.search(schema['pattern'], value):
         found.append(f"{path}: {value!r} matchar inte pattern {schema['pattern']!r}")
     if 'minimum' in schema and isinstance(value, (int, float)) and not isinstance(value, bool) \
@@ -144,6 +155,15 @@ def schema_errors(value, schema, path='$', root=None):
         for i, item in enumerate(value):
             found += schema_errors(item, schema['items'], f'{path}[{i}]', root)
     return found
+
+
+def global_event_problems(e):
+    """Hela jorden (#3386): plats får saknas bara med scope "global", och en global händelse har ingen plats alls.
+    Samma regel som read_events i tools/dela_data.py, som stoppar felet redan i redigeringsfilerna."""
+    if e.get('scope') == 'global':
+        return [f'scope "global" får inte ha {k} (händelsen gäller hela jorden och visas i rutan Hela jorden, inte som markör)'
+                for k in ('location', 'place', 'locationPrecision') if k in e]
+    return [f'{k} saknas (bara en global händelse, scope "global", får sakna plats)' for k in ('location', 'place') if k not in e]
 
 
 def watch_problems(event_id, watch, channel_ids):
@@ -526,6 +546,10 @@ for e in events['events']:
     # ligger i, och markören visar bara var området finns. Då är platsen ungefärlig; att punkten ligger i en plats kontrolleras under 8f
     if e.get('scope') == 'wide' and e.get('locationPrecision') not in ('region', 'country'):
         err(f"data/events.json ({e['id']}): scope \"wide\" kräver locationPrecision region eller country (markören visar bara var området finns)")
+    # Hela jorden (#3386, beslut 2026-12-11): scope "global" är det enda sättet att sakna plats. En global händelse har ingen
+    # punkt, ingen platstext och ingen platsprecision; en vanlig händelse utan location eller place är fortfarande ett fel
+    for problem in global_event_problems(e):
+        err(f"data/events.json ({e['id']}): {problem}")
     for problem in watch_problems(e['id'], e.get('watch'), watch_channel_ids):
         err(problem)
     for problem in perspective_problems(e, src_ids):
@@ -1067,7 +1091,8 @@ if themes_doc is not None:
                 shown.append(e)
         if len(shown) < 5:
             err(f'{where}: minst 5 av händelserna ska synas (källkontrollerade), men det är {len(shown)}')
-        regions = {region_of(e['location']['coordinates'][1], e['location']['coordinates'][0]) for e in shown}
+        # En global händelse (#3386) har ingen världsdel och räknas inte här
+        regions = {region_of(e['location']['coordinates'][1], e['location']['coordinates'][0]) for e in shown if 'location' in e}
         if len(regions) < 3:
             print(f"validate-site: VARNING: {where}: bara {len(regions)} världsdel(ar) bland de synliga händelserna (minst 3 önskas)", file=sys.stderr)
         before = [e['id'] for e in shown if e.get('start', 0) < EARLIEST_YEAR]
@@ -1133,7 +1158,7 @@ if places_doc is not None:
                     err(f"{where}: huvudstadens källa {src} finns inte i sources.json")
             if c.get('review') == 'two-sources' and len(set(c.get('sources', []))) < 2:
                 err(f"{where}: huvudstaden {c.get('name', {}).get('sv')} är two-sources men har färre än två källor")
-    ev_all = [e for e in events['events'] if e.get('review') in VISIBLE and e['location']['type'] == 'Point']
+    ev_all = [e for e in events['events'] if e.get('review') in VISIBLE and (e.get('location') or {}).get('type') == 'Point']  # inte globala (#3386)
     seen_places = set()
     scoped_in = set()  # händelser med scope "place" som ligger i någon plats (#1674)
 

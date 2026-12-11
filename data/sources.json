@@ -8936,6 +8936,9 @@
     {"id": "wp-tbilisi", "title": "Tbilisi – Wikipedia", "url": "https://en.wikipedia.org/wiki/Tbilisi", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
     {"id": "wd-q230", "title": "Georgia (Q230) – Wikidata", "url": "https://www.wikidata.org/wiki/Q230", "license": "CC0", "checked": "2026-12-11"},
     {"id": "wp-sv-geologiska-tidsskalan", "title": "Geologiska tidsskalan – Wikipedia (svenska namn på tidsenheterna)", "url": "https://sv.wikipedia.org/wiki/Geologiska_tidsskalan", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
-    {"id": "paleocoastlines-v7-3", "title": "PaleoMAP PaleoCoastlines data 7.3 – Kocsis & Scotese (kustlinjer, plattmodell v19o_r1c och plattpolygoner; Zenodo)", "url": "https://zenodo.org/records/7994000", "license": "CC BY 4.0", "checked": "2026-12-11"}
+    {"id": "paleocoastlines-v7-3", "title": "PaleoMAP PaleoCoastlines data 7.3 – Kocsis & Scotese (kustlinjer, plattmodell v19o_r1c och plattpolygoner; Zenodo)", "url": "https://zenodo.org/records/7994000", "license": "CC BY 4.0", "checked": "2026-12-11"},
+    {"id": "c3s-global-climate-highlights-2024", "title": "Copernicus Climate Change Service (C3S/ECMWF): Global Climate Highlights 2024 (publicerad 10 januari 2025)", "url": "https://climate.copernicus.eu/global-climate-highlights-2024", "license": "Återgivning tillåten med källangivelse enligt C3S/ECMWF:s villkor (climate.copernicus.eu/disclaimer-privacy); bara länkad, ingen text kopierad", "checked": "2026-12-11"},
+    {"id": "wmo-2024-varmaste-aret", "title": "WMO: WMO confirms 2024 as warmest year on record at about 1.55°C above pre-industrial level (pressmeddelande 10 januari 2025)", "url": "https://wmo.int/media/press-release/wmo-confirms-2024-warmest-year-record-about-155degc-above-pre-industrial-level", "license": "© WMO (bara länkad, ingen text kopierad)", "checked": "2026-12-11"},
+    {"id": "wmo-state-of-global-climate-2024", "title": "WMO: State of the Global Climate 2024 (publicerad 19 mars 2025)", "url": "https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2024", "license": "© WMO (bara länkad, ingen text kopierad)", "checked": "2026-12-11"}
   ]
 }

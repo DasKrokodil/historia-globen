@@ -5,6 +5,8 @@
 import { loadAll, loadAllEventDetails, loadMoments, loadReligionPolities, loadRoutes, loadSources, loadSpace, spaceFor, t, formatYear, formatEventTime, isVisibleReview, isPerson, CAT } from './model.js';
 import { capitalPointsNear, nearestCapitalPoint, isCapitalPointGroup, STATE_HIT_MOUSE_PX, STATE_HIT_TOUCH_PX } from './capital-point.js';
 import { buildIndex, search as searchIndex } from './search-index.js';
+import { isGlobal, hasPoint } from './global-events.js';
+import { createGlobalBox } from './ui/global-box.js';
 import { placeSuggestions, eventsNear, RADIUS_KM } from './place-search.js';
 import { applyStatic, setupLangPicker, takeReturnYear, LANG_INFO, ui } from './i18n.js';
 import { bindStatus, say } from './ui/status.js';
@@ -386,6 +388,8 @@ async function start() {
     $('detail').querySelector('h3')?.focus({ preventScroll: true }); // fokus på rubriken som för ett nyöppnat platskort (#1260); ritades medan kortet var dolt
   };
   Object.assign(app, { startFocus, endFocus: focusCtl.endFocus, founding: focusCtl.founding, focusMenu: focusCtl.focusMenu, showFocusFacts, clearFocusNotice: focusCtl.clearNotice });
+  // Rutan Hela jorden (#3386): en rad öppnar faktarutan; året står redan rätt
+  app.globalBox = createGlobalBox({ onSelect: id => app.select(id, false) });
   const render = createRender(app);
   Object.assign(app, { render, refresh: render.refresh, syncNameScale: render.syncNameScale, storyFor: render.storyFor });
   // Flödesmotorn (#399): bara i provläget ?flodesprov=1, annars null och ingenting skapas (js/controllers/flow.js, docs/flodesmotor.md)
@@ -525,6 +529,7 @@ async function start() {
     target.focus({ preventScroll: true });
   };
   panel.onShowPlace = e => {
+    if (!hasPoint(e)) return; // en global händelse (#3386) har ingen plats att visa; faktarutan har då ingen sådan knapp
     detailSheet.set('closed');
     globe.flyTo(e._lat, e._lon);
     flatMap.reveal(e._lat, e._lon);
@@ -728,10 +733,11 @@ async function start() {
   // på sitt år (lagret Händelser och händelsens kategori slås på om de är av); resten börjar följas i Fokus.
   let eventIndex = null;
   app.focusMenu.searchEvents = q => {
-    eventIndex ??= buildIndex({ events: data.events }, { t, visible: isVisibleReview }).filter(it => it.type === 'event');
+    // Globala händelser (#3386) går att söka; platsen är då Hela jorden
+    eventIndex ??= buildIndex({ events: [...data.events, ...data.globalEvents] }, { t, visible: isVisibleReview }).filter(it => it.type === 'event');
     return searchIndex(eventIndex, q, 30).map(it => ({
       key: `event:${it.id}`, label: it.title, from: it.start, to: it.end,
-      sub: [formatEventTime(it.ref), it.place].filter(Boolean).join(' · '), color: CAT[it.ref.category]?.color ?? 'var(--brass)',
+      sub: [formatEventTime(it.ref), it.place || (isGlobal(it.ref) ? ui('global.place') : '')].filter(Boolean).join(' · '), color: CAT[it.ref.category]?.color ?? 'var(--brass)',
     }));
   };
   // Vad hände här? (#15): fliken Plats söker i platsnamnen som redan finns i händelserna och listar händelserna inom radien

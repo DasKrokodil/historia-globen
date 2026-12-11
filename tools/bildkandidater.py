@@ -194,6 +194,8 @@ def tackning():
 def del_av(e):
     """(världsdel, period-id) för en händelse, som i tools/tackning.py."""
     t = tackning()
+    if 'location' not in e:
+        return 'Hela jorden', t.period_of(e['start'])  # en global händelse (#3386) har ingen världsdel
     lon, lat = e['location']['coordinates'][:2]
     return t.region(lat, lon), t.period_of(e['start'])
 
@@ -249,6 +251,8 @@ def valj(handelser, period=None, region=None, ids=None, limit=None, exkludera=No
         if period and not (period[0] <= e['start'] <= period[1]):
             continue
         if region:
+            if 'location' not in e:
+                continue  # en global händelse (#3386) hör inte till någon världsdel
             lon, lat = e['location']['coordinates'][:2]
             if region_av(lat, lon).lower() != region.lower():
                 continue
