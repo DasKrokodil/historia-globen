@@ -3323,6 +3323,7 @@
         "wp-history-isle-of-man",
         "wp-history-of-albania",
         "wp-history-of-alexandria",
+        "wp-history-of-algeria",
         "wp-history-of-angola",
         "wp-history-of-australia",
         "wp-history-of-austria",
@@ -3369,6 +3370,7 @@
         "wp-history-of-kuwait",
         "wp-history-of-latvia",
         "wp-history-of-liberia",
+        "wp-history-of-libya",
         "wp-history-of-lima",
         "wp-history-of-lithuania",
         "wp-history-of-luxembourg",
@@ -3379,6 +3381,7 @@
         "wp-history-of-mexico",
         "wp-history-of-moldova",
         "wp-history-of-montenegro",
+        "wp-history-of-morocco",
         "wp-history-of-nauru",
         "wp-history-of-new-zealand",
         "wp-history-of-niger",
@@ -3425,6 +3428,7 @@
         "wp-history-of-tibet",
         "wp-history-of-tonga",
         "wp-history-of-tuberculosis",
+        "wp-history-of-tunisia",
         "wp-history-of-uganda",
         "wp-history-of-ukraine",
         "wp-history-of-vanuatu",
@@ -8792,6 +8796,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-Botswana, PD-Shape, PD-ineligible)",
+      "sourceIds": [
+        "commons-flagga-botswana"
+      ]
+    },
+    {
       "license": "Public domain (PD-BrazilGov)",
       "sourceIds": [
         "commons-flagga-brasilien"
@@ -8988,6 +8998,12 @@
       "license": "Public domain (PD-Lebanon, PD-USGov-CIA-WF, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-lebanon"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Libya, PD-ineligible)",
+      "sourceIds": [
+        "commons-flagga-libya"
       ]
     },
     {
