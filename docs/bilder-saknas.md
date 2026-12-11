@@ -1233,3 +1233,16 @@ Sexton av tjugo händelser fick en bild (`meteoritkratern-elgygytgyn`, `airakald
 | `proto-sinaitisk-skrift` | Teckningen av inskrift 351 (Gardiner, publicerad 1916) har bara mallen PD-1923, som gäller i USA; statusen i ursprungslandet är inte prövad. Den andra filen är en satellitbild med en pil, som fungerar som en karta. |
 | `smittkoppor-i-japan-735` | Fel motiv: ett träsnitt från 1890 om Minamoto no Tametomo som driver bort demoner, och ett nutida foto av en tempelhall i Tōdai-ji. |
 | `delhisultanatet-bildas` | En modern karta över sultanatet omkring 1320–1330 (inte 1206) och ett foto från ett ministermöte i New Delhi 2014. |
+
+## Asien 1321–1804, nya kandidater (#3116, 2026-12-11)
+
+Fjorton av tjugo händelser fick en bild (`tughlaqabad-fortet-byggs`, `ayutthaya-grundas-1351`, `kinkaku-ji-i-kyoto`, `slaget-vid-ankara-1402`, `gur-e-amir-i-samarkand`, `bibi-khanym-moskeen-i-samarkand`, `grona-moskeen-i-bursa`, `forbjudna-staden-1420`, `ulugh-begs-observatorium`, `vijaya-stambha-i-chittorgarh`, `paradesi-synagogan-i-kochi`, `bencao-gangmu-trycks-1596`, `gujin-tushu-jicheng-1725`, `kaitai-shinsho-1774`). Kandidatfilerna hämtades hemifrån (grenarna `inkommande/nya-asien-1` och `inkommande/nya-asien-2`) och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`) 2026-12-11. De sex nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `joseon-grundas` | Frimärket från 1885 är bara 244 px brett; den andra filen är ett nutida foto av palatset Gyeonghuigung som inte visar grundandet. |
+| `fort-zeelandia-byggs` | Filsidan har CC BY-SA 3.0 med ett eget attributionskrav i en användarmall, som verktyget inte känner igen (licens-flagga); enligt beslutet 2026-11-22 avstår vi hellre. Bilden visar dessutom främst ett utsiktstorn, inte det holländska fortet. |
+| `kangxi-ordboken-1716` | Bara ett tomt bokomslag utan text eller bild ur ordboken. |
+| `forsta-kamtjatkaexpeditionen-1725` | Bara kartor (en karta från expeditionen och en förenklad karta efter Vasilij Berch). |
+| `trigonometriska-kartlaggningen-av-indien-1802` | Bara en karta över Punjab och Kashmir och kartans pärmar. |
+| `kejsarstaden-i-hue-byggs` | Fotot från kejsarstaden har en person som poserar mitt i bilden; den andra filen är en karta över Kreta (fel motiv). |
