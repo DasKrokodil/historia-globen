@@ -1925,3 +1925,22 @@ Tio av tjugo händelser fick en bild (`babyn-jar-1941`, `februaristrejken-1941`,
 | `razzian-vid-vel-dhiv` | Bara nutida foton av minnestavlor. |
 | `treblinka-forintelselagret` | Ett nutida foto av minnesmonumentet och ett museifoto av en skylt med licens GFDL ensam. |
 | `razzian-i-roms-getto-1943` | Bara en nutida minnestavla och en modern karta. |
+
+
+## Europa 1955–1977, nya söksätt (#3139, 2026-12-11)
+
+Nio av tjugo händelser fick en bild (`warszawapakten-1955`, `gruvolyckan-i-marcinelle`, `universitetet-i-tirana`, `forsta-paralympiska-spelen-1960`, `frankfurter-auschwitzrattegangen-1963`, `vinter-os-i-innsbruck-1964`, `hogskolan-i-lulea-grundas`, `olandsbron-invigs`, `takern-blir-naturreservat`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De elva nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `ikeas-forsta-varuhus` | Bara nutida varuhusfoton: ett från USA (fel plats) och ett från Älmhult 2006 utan angiven upphovsperson och som inte visar det första varuhuset från 1958. |
+| `kyivs-tunnelbana-oppnas` | Bara en trolleybuss vid en station och en reklamaffisch, inget som visar tunnelbanan eller öppningen. |
+| `rekryteringsavtalet-med-turkiet` | Bara en modern karta. |
+| `malta-blir-sjalvstandigt` | Bara en animerad karta över Balkan, inte Malta. |
+| `pristinas-flygplats-oppnar` | Bara nutida foton av snabbmatsrestauranger och en flygbuss från 2023, inte flygplatsen som sådan. |
+| `irland-gar-med-i-eg` | Fel motiv: ett skolevenemang och en undertecknande från 2000-talet, inget från Irlands inträde 1973. |
+| `malta-blir-republik` | Fel motiv: porträtt av politiker från 2000-talet som poserar, inget från Malta 1974. |
+| `ringhals-forsta-strom` | Enda kandidaten har bara GFDL-licens (ej omlicensierad), saknar datum och är under 720 px bred. |
+| `rubiks-kub` | Bara en generisk vektorteckning av en kub, ingen riktig bild av Rubiks kub från 1970-talet. |
+| `charta-77` | Bara två små namnteckningar, långt under 600 px breda. |
+| `umea-universitet-invigs` | Bildverktyget godkände inte filen (('flaggad', ['licensmallen (action=raw) kunde inte hämtas, så API:ets licens är inte korskontrollerad'])). |
