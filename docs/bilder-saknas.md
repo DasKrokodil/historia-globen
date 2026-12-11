@@ -2246,3 +2246,27 @@ Tre av sjutton händelser fick en bild (`slaget-vid-landskrona`, `wienkongressen
 | `lego-grundas` | Fel motiv: nutida foto från Legoland i London, inte grundandet. |
 | `andra-varldskriget` | Bara ett kollage. |
 
+
+
+
+## Europa 1968–2023, nya söksätt (#3101, 2026-12-11)
+
+En av femton händelser fick en bild (`stockholmskonferensen-1972`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De fjorton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `pragvaren` | Fotot är märkt PD-USGov-CIA men är troligen taget av en tjeckoslovakisk fotograf och bara återpublicerat av CIA, så det är fritt i USA men inte visat fritt i ursprungslandet (licens-risk). |
+| `danmark-gar-med-i-eg` | Bara gruppfoton från ett toppmöte i London 2025, inget med Danmarks inträde 1973 att göra. |
+| `aryabhata-indiens-forsta-satellit` | Bilden är ISRO:s men märkt PD-USGov-NASA (bara hämtad från en NASA-sida), så licensen i Indien är inte visad; dessutom bara 484 px bred. |
+| `sverige-gar-med-i-eu` | Bara en karta över EU:s utvidgning. |
+| `skane-lan-bildas` | Nutida foto av Region Skånes hus i Kristianstad, inte länet eller residensstaden Malmö; för svagt kopplat till händelsen. |
+| `euron-infors` | Båda bilderna visar eurosedlar som omfattas av ECB:s återgivningsregler (Money-EU) i stället för en fri licens, och den ena är dessutom en sammanställning av sedelbilder; licensen är oklar. |
+| `charkivoffensiven-2022` | Soldater som poserar med flagga på ett tak, smal stående bild; personer som poserar lämnas. |
+| `chersons-befrielse` | Båda fotona är från Chersons oblast den 9 oktober 2022, en månad före intåget i staden, och visar en soldat som poserar och en erövrad lastbil, inte Chersons befrielse. |
+| `massakern-i-butja` | Båda bilderna visar döda, delvis namngivna civila; för grafiska för globen, och den ena är en smal videobild. |
+| `ukrainas-offensiv-2023` | Bara en modern karta över hela invasionen. |
+| `pavevalet-2013` | Bara ett porträtt där påven poserar fem dagar efter valet. |
+| `esa-bildas` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 3.0 igo" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
+| `belagringen-av-mariupol` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY 4.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
+| `slaget-om-bachmut` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY 4.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
+
