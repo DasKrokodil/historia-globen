@@ -402,6 +402,21 @@
       }
     },
     {
+      "eventId": "alfabetskongressen-i-bitola",
+      "eventTitle": "En kongress om det albanska alfabetet",
+      "file": "images/events/alfabetskongressen-i-bitola.webp",
+      "kind": "historisk",
+      "credit": "Kel Marubi / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-alfabetskongressen-i-bitola",
+        "title": "Komisioni i Alfabetit Monastir 1908 – Kel Marubi (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Komisioni_i_Alfabetit_Monastir_1908.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "alltinget-grundas",
       "eventTitle": "Alltinget grundas på Island",
       "file": "images/events/alltinget-grundas.webp",
@@ -4890,6 +4905,21 @@
       }
     },
     {
+      "eventId": "gasattacken-vid-ypern-1915",
+      "eventTitle": "Gasattacken vid Ypern",
+      "file": "images/events/gasattacken-vid-ypern-1915.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf (International News Service) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-gasattacken-vid-ypern-1915",
+        "title": "Ruins ypres (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ruins_ypres.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "gaststjarnan-1054",
       "eventTitle": "Gäststjärnan som blev Krabbnebulosan",
       "file": "images/events/gaststjarnan-1054.webp",
@@ -7240,6 +7270,21 @@
         "id": "commons-bild-karlevistenen",
         "title": "Öl1, karlevi – Berig (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:%C3%96l1,_karlevi.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "karlstadskonferensen-1905",
+      "eventTitle": "Förhandlingarna i Karlstad 1905",
+      "file": "images/events/karlstadskonferensen-1905.webp",
+      "kind": "historisk",
+      "credit": "Anders Ericson / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-karlstadskonferensen-1905",
+        "title": "Karlstad Ffrimuererlosjen 0862 – Anders Ericson (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Karlstad_Ffrimuererlosjen_0862.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-12-11"
       }
@@ -11169,6 +11214,21 @@
       }
     },
     {
+      "eventId": "paskupproret",
+      "eventTitle": "Påskupproret i Dublin",
+      "file": "images/events/paskupproret.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-paskupproret",
+        "title": "Sackville Street (Dublin) after the 1916 Easter Rising – Miller, James Martin & H.S. Canfield. (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sackville_Street_(Dublin)_after_the_1916_Easter_Rising.JPG",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "paven-flyttar-till-avignon",
       "eventTitle": "Påvarna flyttar till Avignon",
       "file": "images/events/paven-flyttar-till-avignon.webp",
@@ -13236,6 +13296,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Popocatepetl_1.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "porjus-kraftverk-1915",
+      "eventTitle": "Porjus kraftverk tas i bruk",
+      "file": "images/events/porjus-kraftverk-1915.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf (Almquist & Cöster) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-porjus-kraftverk-1915",
+        "title": "The dam of Porjus water power plant, Jokkmokk, Lappland, Sweden (9664010748) (2) – Swedish National Heritage Board (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_dam_of_Porjus_water_power_plant,_Jokkmokk,_Lappland,_Sweden_(9664010748)_(2).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -16497,6 +16572,21 @@
       }
     },
     {
+      "eventId": "sonfjallets-nationalpark",
+      "eventTitle": "Sonfjället blir nationalpark",
+      "file": "images/events/sonfjallets-nationalpark.webp",
+      "kind": "historisk",
+      "credit": "Jonny Hansson / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-sonfjallets-nationalpark",
+        "title": "Sånfjället Nyvallens fäbodvall – Jonny Hansson (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:S%C3%A5nfj%C3%A4llet_Nyvallens_f%C3%A4bodvall.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "south-african-college-1829",
       "eventTitle": "South African College grundas i Kapstaden",
       "file": "images/events/south-african-college-1829.webp",
@@ -16845,6 +16935,21 @@
       }
     },
     {
+      "eventId": "stora-synagogan-i-hrodna",
+      "eventTitle": "Stora synagogan i Hrodna",
+      "file": "images/events/stora-synagogan-i-hrodna.webp",
+      "kind": "historisk",
+      "credit": "Mike1979 Russia / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-stora-synagogan-i-hrodna",
+        "title": "Hrodna Great Synagogue 2023-06-25 5519 – Mike1979 Russia (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Hrodna_Great_Synagogue_2023-06-25_5519.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "stora-zimbabwe",
       "eventTitle": "Stora Zimbabwe, en stad av sten",
       "file": "images/events/stora-zimbabwe.webp",
@@ -17067,6 +17172,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Sylviornis_neocaledoniae_skull.JPG",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "synagogan-i-sofia",
+      "eventTitle": "Sofias centrala synagoga",
+      "file": "images/events/synagogan-i-sofia.webp",
+      "kind": "historisk",
+      "credit": "Plamen Agov / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-synagogan-i-sofia",
+        "title": "Sofia Synagogue 11c – Plamen Agov (Пламен Агов) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sofia_Synagogue_11c.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -18819,6 +18939,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Maqamat_hariri.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "vittoriano-invigs-1911",
+      "eventTitle": "Monumentet Vittoriano invigs i Rom",
+      "file": "images/events/vittoriano-invigs-1911.webp",
+      "kind": "historisk",
+      "credit": "Dennis G. Jarvis / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-vittoriano-invigs-1911",
+        "title": "Italy-0574 - National Monument of Victor Emmanuel II (5173533482) – Dennis G. Jarvis (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Italy-0574_-_National_Monument_of_Victor_Emmanuel_II_(5173533482).jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-11"
       }
     },
     {
