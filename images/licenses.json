@@ -627,6 +627,21 @@
       }
     },
     {
+      "eventId": "anundshog",
+      "eventTitle": "Anundshög",
+      "file": "images/events/anundshog.webp",
+      "kind": "historisk",
+      "credit": "Christer Johansson / Wikimedia Commons",
+      "license": "CC BY-SA 2.5",
+      "source": {
+        "id": "commons-bild-anundshog",
+        "title": "Anundshög, Västerås1004 – Christer Johansson (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Anundsh%C3%B6g,_V%C3%A4ster%C3%A5s1004.jpg",
+        "license": "CC BY-SA 2.5",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "apollo-11",
       "eventTitle": "Apollo 11 landar på månen",
       "file": "images/events/apollo-11.webp",
@@ -1635,6 +1650,36 @@
       }
     },
     {
+      "eventId": "bjorkebaten",
+      "eventTitle": "Björkebåten",
+      "file": "images/events/bjorkebaten.webp",
+      "kind": "historisk",
+      "credit": "Boatbuilder / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-bjorkebaten",
+        "title": "Hillebåten (2) – Boatbuilder (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Hilleb%C3%A5ten_(2).JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "bjorketorpsstenen",
+      "eventTitle": "Runstenen vid Björketorp",
+      "file": "images/events/bjorketorpsstenen.webp",
+      "kind": "historisk",
+      "credit": "Joachim Bowin / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-bjorketorpsstenen",
+        "title": "Bjorketorpsstenen helbild – Joachim Bowin (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bjorketorpsstenen_helbild.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "blabocken-utrotas",
       "eventTitle": "Blåbocken utrotas",
       "file": "images/events/blabocken-utrotas.webp",
@@ -2400,6 +2445,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Fuciner-lake_nasa.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "clonmacnoise-grundas",
+      "eventTitle": "Klostret i Clonmacnoise grundas",
+      "file": "images/events/clonmacnoise-grundas.webp",
+      "kind": "historisk",
+      "credit": "Bernd Thaller from Graz, Austria / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-clonmacnoise-grundas",
+        "title": "Graves at Clonmacnoise (32907467007) – Bernd Thaller from Graz, Austria (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Graves_at_Clonmacnoise_(32907467007).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -3525,6 +3585,21 @@
       }
     },
     {
+      "eventId": "fornborgen-pa-rogstaklippen",
+      "eventTitle": "Fornborgen på Rogstaklippen",
+      "file": "images/events/fornborgen-pa-rogstaklippen.webp",
+      "kind": "historisk",
+      "credit": "Jan Norrman / Wikimedia Commons",
+      "license": "CC BY 2.5",
+      "source": {
+        "id": "commons-bild-fornborgen-pa-rogstaklippen",
+        "title": "Torsåker - KMB - 16000300024762 – Jan Norrman (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tors%C3%A5ker_-_KMB_-_16000300024762.jpg",
+        "license": "CC BY 2.5",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "forsaringen",
       "eventTitle": "Forsaringen",
       "file": "images/events/forsaringen.webp",
@@ -4515,6 +4590,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Haʻamonga.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-07"
+      }
+    },
+    {
+      "eventId": "hadrianus-mur",
+      "eventTitle": "Hadrianus mur börjar byggas",
+      "file": "images/events/hadrianus-mur.webp",
+      "kind": "historisk",
+      "credit": "quisnovus from Gloucester, England / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-hadrianus-mur",
+        "title": "Section of Hadrian's Wall 1 – quisnovus from Gloucester, England (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Section_of_Hadrian%27s_Wall_1.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -6399,6 +6489,36 @@
       }
     },
     {
+      "eventId": "klodvig-dops-i-reims",
+      "eventTitle": "Frankernas kung Klodvig döps",
+      "file": "images/events/klodvig-dops-i-reims.webp",
+      "kind": "historisk",
+      "credit": "Robinet Testard / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-klodvig-dops-i-reims",
+        "title": "Clovis - Grandes Chroniques de France (BNF, FR 2609), f. 18r – Robinet Testard (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Clovis_-_Grandes_Chroniques_de_France_(BNF,_FR_2609),_f._18r.jpeg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "klostret-i-echternach",
+      "eventTitle": "Willibrord grundar klostret i Echternach",
+      "file": "images/events/klostret-i-echternach.webp",
+      "kind": "historisk",
+      "credit": "Txllxt TxllxT / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-klostret-i-echternach",
+        "title": "Echternach - Abbey of Echternach (698 founded by St Willibrord) 1737 - Baroque architecture - Porte St Willibrord - Romanesque St. Willibrord Basilika rebuilt in Neo-romanesque style after the Battle of the Bulge 1945 - Panorama View 04 – Txllxt TxllxT (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Echternach_-_Abbey_of_Echternach_(698_founded_by_St_Willibrord)_1737_-_Baroque_architecture_-_Porte_St_Willibrord_-_Romanesque_St._Willibrord_Basilika_rebuilt_in_Neo-romanesque_style_after_the_Battle_of_the_Bulge_1945_-_Panorama_View_04.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "koch-tuberkelbakterien",
       "eventTitle": "Koch presenterar tuberkelbakterien",
       "file": "images/events/koch-tuberkelbakterien.webp",
@@ -7710,6 +7830,21 @@
       }
     },
     {
+      "eventId": "marcus-aurelius-i-carnuntum",
+      "eventTitle": "Marcus Aurelius i Carnuntum",
+      "file": "images/events/marcus-aurelius-i-carnuntum.webp",
+      "kind": "historisk",
+      "credit": "Carsten Steger / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-marcus-aurelius-i-carnuntum",
+        "title": "Aerial image of Carnuntum (view from the southeast) – Carsten Steger (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Carnuntum_(view_from_the_southeast).jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "markkonfiskeringarna-1863",
       "eventTitle": "New Zealand Settlements Act: maorisk mark konfiskeras",
       "file": "images/events/markkonfiskeringarna-1863.webp",
@@ -8319,6 +8454,21 @@
       }
     },
     {
+      "eventId": "musmosaiken-i-vichten",
+      "eventTitle": "Musmosaiken i Vichten",
+      "file": "images/events/musmosaiken-i-vichten.webp",
+      "kind": "historisk",
+      "credit": "TimeTravelRome / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-musmosaiken-i-vichten",
+        "title": "Vichten Roman Mosaic (51187227013) – TimeTravelRome (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Vichten_Roman_Mosaic_(51187227013).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "muzirispapyrusen",
       "eventTitle": "Muzirispapyrusen",
       "file": "images/events/muzirispapyrusen.webp",
@@ -8535,6 +8685,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:View_of_the_Former_Dutch_Trading_Post_on_Dejima_from_Tamae_Bridge,_Nagasaki,_20240815_1458_3715.jpg",
         "license": "CC BY 4.0",
         "checked": "2026-11-12"
+      }
+    },
+    {
+      "eventId": "nekropolen-i-sopianae",
+      "eventTitle": "Den tidigkristna nekropolen i Sopianae",
+      "file": "images/events/nekropolen-i-sopianae.webp",
+      "kind": "historisk",
+      "credit": "Lestat (Jan Mehlich) / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-nekropolen-i-sopianae",
+        "title": "Pécs - Early Christian Mausoleum 02 – Lestat (Jan Mehlich) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:P%C3%A9cs_-_Early_Christian_Mausoleum_02.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -11658,6 +11823,21 @@
       }
     },
     {
+      "eventId": "romersk-inskription-i-trencin",
+      "eventTitle": "Romersk inskription i Trenčín",
+      "file": "images/events/romersk-inskription-i-trencin.webp",
+      "kind": "historisk",
+      "credit": "Qasinka / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-romersk-inskription-i-trencin",
+        "title": "2016 Roman inscription in Trencin – Qasinka (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:2016_Roman_inscription_in_Trencin.jpg",
+        "license": "CC0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "rosettastenen-hittas",
       "eventTitle": "Rosettastenen hittas",
       "file": "images/events/rosettastenen-hittas.webp",
@@ -14325,6 +14505,21 @@
       }
     },
     {
+      "eventId": "storhogarna-i-hogom",
+      "eventTitle": "Storhögarna i Högom",
+      "file": "images/events/storhogarna-i-hogom.webp",
+      "kind": "historisk",
+      "credit": "Freddan183 / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-storhogarna-i-hogom",
+        "title": "Högomfältet panorama – Freddan183 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:H%C3%B6gomf%C3%A4ltet_panorama.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "stormningen-av-bastiljen",
       "eventTitle": "Bastiljen stormas",
       "file": "images/events/stormningen-av-bastiljen.webp",
@@ -15450,6 +15645,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:TupacamaruI.JPG",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "tureholmsskatten",
+      "eventTitle": "Tureholmsskatten",
+      "file": "images/events/tureholmsskatten.webp",
+      "kind": "historisk",
+      "credit": "Statens historiska museer / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-tureholmsskatten",
+        "title": "Ledad halsring Tureholmsskatten - Historiska museet - 108881 HST - 14258 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ledad_halsring_Tureholmsskatten_-_Historiska_museet_-_108881_HST_-_14258.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-11"
       }
     },
     {

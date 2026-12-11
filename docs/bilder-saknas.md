@@ -1404,3 +1404,17 @@ Två av fjorton händelser fick en bild (`nationalparken-belavezjskaja-pusjtja`,
 | `forsta-ansiktstransplantationen-2005` | Enda kandidaten är en bokillustration av händer från 1917, fel motiv. |
 | `nordmakedonien-blir-kandidatland` | Bara två porträtt av Ukrainas president från 2022, fel land och fel motiv. |
 | `centralradet-for-sinti-och-romer` | Fotot från 1982 visar erkännandet av folkmordet, inte grundandet, och licensen (PD-user) bygger bara på att uppladdarens konto företräder dokumentationscentrumet; vi avstår hellre. |
+
+
+## Europa 122–796, nya kandidater (#3122, 2026-12-11)
+
+Fjorton av tjugo händelser fick en bild (`hadrianus-mur`, `marcus-aurelius-i-carnuntum`, `romersk-inskription-i-trencin`, `anundshog`, `musmosaiken-i-vichten`, `bjorkebaten`, `tureholmsskatten`, `nekropolen-i-sopianae`, `fornborgen-pa-rogstaklippen`, `storhogarna-i-hogom`, `klodvig-dops-i-reims`, `clonmacnoise-grundas`, `bjorketorpsstenen`, `klostret-i-echternach`). Kandidaterna hämtades hemifrån (grenarna `inkommande/nya-europa-5` och `inkommande/nya-europa-6`; `inkommande/kandidater-nya-satt` hade inga andra filer för de här händelserna), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De sex nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `judarna-i-koln-321` | Enda kandidaten är stadsvapen från Nottingham och Essex i England, fel motiv. |
+| `avarerna-i-karpaterbackenet` | Bara två moderna kartor (en rysk karta från 2007 och uppslag ur en historisk atlas från 1976, vars upphovsrätt dessutom är oklar). |
+| `augustinus-mission-till-kent` | Enda kandidaten är ett porträtt av drottning Henrietta Maria, fel motiv. |
+| `handelsplatsen-dorestad` | Enda kandidaten är en modern karta över Frisland år 716. |
+| `bonifatius-dodas-vid-dokkum` | Enda kandidaten är en gravyr av Cornelis Bloemaert med Bonifatius som stående helgon, varken samtida eller en bild av händelsen. |
+| `pfalzkapellet-i-aachen` | Fotot av domen i Aachen har licensen CC BY-SA 3.0 i en mall med eget krav på attribution som verktyget inte kände igen; enligt rutinen avstår vi hellre än godkänner en licensmall för hand. |
