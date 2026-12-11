@@ -2435,6 +2435,7 @@
 "hejazbanan-nar-medina-1908":{"place":{"es":"Medina, Imperio otomano (hoy Arabia Saudí)"},"title":{"es":"El ferrocarril del Hiyaz llega a Medina"}},
 "southern-cross-over-stilla-havet-1928":{"place":{"es":"Oakland, Estados Unidos - Brisbane, Australia"},"title":{"es":"El Southern Cross cruza el Pacífico en avión"}},
 "huian-ses-for-sista-gangen-1907":{"place":{"es":"Cordillera Tararua, Isla Norte, Nueva Zelanda"},"title":{"es":"El huia se ve por última vez"},"note":{"title":{"es":"Las fuentes difieren"}}},
+"incas-sista-karolinaparakiten-dor-1918":{"place":{"es":"Zoológico de Cincinnati, Ohio, Estados Unidos"},"title":{"es":"Muere Incas, la última cotorra de Carolina"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "kvinnor-rostar-1946":{"place":{"es":"Todo Japón (elecciones a la Dieta en todo el país)"},"title":{"es":"Las japonesas votan por primera vez"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "japans-konstitution-1947":{"place":{"es":"Todo Japón (la constitución rige en todo el país)"},"title":{"es":"Entra en vigor la nueva constitución de Japón"}},
 "snowy-mountains-scheme-bors":{"place":{"es":"Adaminaby, Nueva Gales del Sur (obras en las Snowy Mountains)"},"title":{"es":"Comienza el Snowy Mountains Scheme"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -2687,6 +2688,7 @@
 "chipko-i-mandal-1973":{"place":{"es":"La aldea de Mandal, India (el punto es la ciudad de Gopeshwar, adonde llegaron primero los leñadores)"},"title":{"es":"Chipko: los aldeanos de Mandal detienen la tala"},"note":{"title":{"es":"Sobre el lugar"}}},
 "sevesoolyckan-1976":{"place":{"es":"Meda y Seveso, al norte de Milán, Italia"},"title":{"es":"El desastre de Seveso"},"note":{"title":{"es":"Sobre las cifras"}}},
 "mesopotamiens-traskmarker-toms":{"place":{"es":"Las marismas de Mesopotamia, junto al Éufrates y el Tigris, sur de Irak"},"title":{"es":"Se desecan las marismas de Mesopotamia"},"note":{"title":{"es":"Sobre las cifras"}}},
+"konventionen-om-langvaga-luftfororeningar-1979":{"place":{"es":"Ginebra, Suiza"},"title":{"es":"El Convenio sobre la contaminación atmosférica transfronteriza a gran distancia"},"note":{"title":{"es":"Sobre las fuentes"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"es":"Cusco y Machu Picchu, región del Cusco"},"title":{"es":"Cusco y Machu Picchu son declarados Patrimonio Mundial"}},
 "uluru-aterlamnas-1985":{"place":{"es":"Uluru–Kata Tjuta, Territorio del Norte"},"title":{"es":"Uluru se devuelve a los anangu"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "glasnost-i-sovjetunionen":{"place":{"es":"Unión Soviética (Moscú)"},"title":{"es":"Glásnost: la Unión Soviética se vuelve más abierta"},"note":{"title":{"es":"Uso de la historia en la Unión Soviética"}}},
@@ -2988,5 +2990,8 @@
 "grona-muren-antas-2007":{"place":{"es":"El Sahel, de Dakar (Senegal) a Yibuti (el punto es el de Wikidata para el proyecto)"},"title":{"es":"La Unión Africana adopta la Gran Muralla Verde"},"note":{"title":{"es":"Sobre las cifras"}}},
 "vastafrikansk-svart-noshorning-forklaras-utdod":{"place":{"es":"Camerún"},"title":{"es":"El rinoceronte negro occidental es declarado extinto"}},
 "kigalitillagget-2016":{"place":{"es":"Kigali, Ruanda"},"title":{"es":"La Enmienda de Kigali al Protocolo de Montreal"},"note":{"title":{"es":"Sobre las cifras"}}},
-"black-summer-australien-2019":{"place":{"es":"Sureste de Australia, sobre todo Nueva Gales del Sur y Victoria (el punto es Nueva Gales del Sur)"},"title":{"es":"Black Summer: los incendios forestales de Australia"},"note":{"title":{"es":"Las fuentes difieren"}}}
+"black-summer-australien-2019":{"place":{"es":"Sureste de Australia, sobre todo Nueva Gales del Sur y Victoria (el punto es Nueva Gales del Sur)"},"title":{"es":"Black Summer: los incendios forestales de Australia"},"note":{"title":{"es":"Las fuentes difieren"}}},
+"kuwaits-oljebrander-1991":{"place":{"es":"Campos petrolíferos de Kuwait (el punto es el campo de Burgan)"},"title":{"es":"Los incendios petroleros de Kuwait"},"note":{"title":{"es":"Las cifras difieren"}}},
+"pinatubos-utbrott-1991":{"place":{"es":"Monte Pinatubo, Luzón, Filipinas"},"title":{"es":"La erupción del Pinatubo"},"note":{"title":{"es":"Sobre las cifras"}}},
+"deepwater-horizon-2010":{"place":{"es":"El pozo Macondo en el golfo de México, al sur de Luisiana, Estados Unidos"},"title":{"es":"Deepwater Horizon: el vertido de petróleo en el golfo de México"},"note":{"title":{"es":"Las fuentes difieren"}}}
 }}

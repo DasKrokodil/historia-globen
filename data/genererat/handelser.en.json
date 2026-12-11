@@ -2435,6 +2435,7 @@
 "hejazbanan-nar-medina-1908":{"place":{"en":"Medina, Ottoman Empire (today Saudi Arabia)"},"title":{"en":"The Hejaz Railway reaches Medina"}},
 "southern-cross-over-stilla-havet-1928":{"place":{"en":"Oakland, United States – Brisbane, Australia"},"title":{"en":"The Southern Cross flies across the Pacific"}},
 "huian-ses-for-sista-gangen-1907":{"place":{"en":"Tararua Range, North Island, New Zealand"},"title":{"en":"The huia is seen for the last time"},"note":{"title":{"en":"The sources differ"}}},
+"incas-sista-karolinaparakiten-dor-1918":{"place":{"en":"Cincinnati Zoo, Ohio, United States"},"title":{"en":"Incas, the last Carolina parakeet, dies"},"note":{"title":{"en":"The sources differ"}}},
 "kvinnor-rostar-1946":{"place":{"en":"All of Japan (a nationwide Diet election)"},"title":{"en":"Japanese women vote for the first time"},"note":{"title":{"en":"The sources differ"}}},
 "japans-konstitution-1947":{"place":{"en":"All of Japan (the constitution applies to the whole country)"},"title":{"en":"Japan’s new constitution takes effect"}},
 "snowy-mountains-scheme-bors":{"place":{"en":"Adaminaby, New South Wales (works in the Snowy Mountains)"},"title":{"en":"The Snowy Mountains Scheme gets under way"},"note":{"title":{"en":"The sources differ"}}},
@@ -2687,6 +2688,7 @@
 "chipko-i-mandal-1973":{"place":{"en":"The village of Mandal, India (the point is the town of Gopeshwar, where the loggers first arrived)"},"title":{"en":"Chipko: the villagers of Mandal stop the felling"},"note":{"title":{"en":"About the place"}}},
 "sevesoolyckan-1976":{"place":{"en":"Meda and Seveso, north of Milan, Italy"},"title":{"en":"The Seveso disaster"},"note":{"title":{"en":"About the figures"}}},
 "mesopotamiens-traskmarker-toms":{"place":{"en":"The Mesopotamian Marshes on the Euphrates and Tigris, southern Iraq"},"title":{"en":"The Mesopotamian Marshes are drained"},"note":{"title":{"en":"About the figures"}}},
+"konventionen-om-langvaga-luftfororeningar-1979":{"place":{"en":"Geneva, Switzerland"},"title":{"en":"The Convention on Long-Range Transboundary Air Pollution"},"note":{"title":{"en":"About the sources"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"en":"Cusco and Machu Picchu, Cusco region"},"title":{"en":"Cusco and Machu Picchu become World Heritage Sites"}},
 "uluru-aterlamnas-1985":{"place":{"en":"Uluru–Kata Tjuta, Northern Territory"},"title":{"en":"Uluru is handed back to the Anangu"},"note":{"title":{"en":"The sources differ"}}},
 "glasnost-i-sovjetunionen":{"place":{"en":"Soviet Union (Moscow)"},"title":{"en":"Glasnost: the Soviet Union becomes more open"},"note":{"title":{"en":"History use in the Soviet Union"}}},
@@ -2988,5 +2990,8 @@
 "grona-muren-antas-2007":{"place":{"en":"The Sahel, from Dakar in Senegal to Djibouti (the point is Wikidata’s point for the project)"},"title":{"en":"The African Union adopts the Great Green Wall"},"note":{"title":{"en":"About the figures"}}},
 "vastafrikansk-svart-noshorning-forklaras-utdod":{"place":{"en":"Cameroon"},"title":{"en":"The western black rhinoceros is declared extinct"}},
 "kigalitillagget-2016":{"place":{"en":"Kigali, Rwanda"},"title":{"en":"The Kigali Amendment to the Montreal Protocol"},"note":{"title":{"en":"About the figures"}}},
-"black-summer-australien-2019":{"place":{"en":"South-eastern Australia, mainly New South Wales and Victoria (the point is New South Wales)"},"title":{"en":"Black Summer: the Australian bushfires"},"note":{"title":{"en":"The sources differ"}}}
+"black-summer-australien-2019":{"place":{"en":"South-eastern Australia, mainly New South Wales and Victoria (the point is New South Wales)"},"title":{"en":"Black Summer: the Australian bushfires"},"note":{"title":{"en":"The sources differ"}}},
+"kuwaits-oljebrander-1991":{"place":{"en":"Kuwait’s oil fields (the point is the Burgan field)"},"title":{"en":"The Kuwaiti oil fires"},"note":{"title":{"en":"The figures differ"}}},
+"pinatubos-utbrott-1991":{"place":{"en":"Mount Pinatubo, Luzon, Philippines"},"title":{"en":"The eruption of Mount Pinatubo"},"note":{"title":{"en":"About the figures"}}},
+"deepwater-horizon-2010":{"place":{"en":"The Macondo well in the Gulf of Mexico, south of Louisiana, United States"},"title":{"en":"Deepwater Horizon: the oil spill in the Gulf of Mexico"},"note":{"title":{"en":"The sources differ"}}}
 }}
