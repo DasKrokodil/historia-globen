@@ -1,0 +1,2668 @@
+{
+  "head" : {
+    "vars" : [ "rike", "stad", "rang", "start", "slut", "koord", "artikel", "sv", "en", "de", "es", "fr" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Paris"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "París"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Paris"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Paris"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Paris"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q70972"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.352222222 48.856666666)"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1789-01-01T00:00:00Z"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kingdom_of_France"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q90"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Paris"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "París"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Paris"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Paris"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Paris"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q70972"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.352222222 48.856666666)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kingdom_of_France"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1682-01-01T00:00:00Z"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q334"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Singapour"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Singapur"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Singapur"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Singapore"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Singapore"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q334"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(103.8 1.3)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Singapore"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q621"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Versailles"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Versalles"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Versailles"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Versailles"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Versailles"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q70972"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(2.135 48.805)"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1789-01-01T00:00:00Z"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1682-01-01T00:00:00Z"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kingdom_of_France"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1780"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Bratislava"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Bratislava"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Bratislava"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bratislava"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Bratislava"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q171150"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(17.1093063 48.1516988)"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1848-01-01T00:00:00Z"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1526-01-01T00:00:00Z"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kingdom_of_Hungary"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1781"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Budapest"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Budapest"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Budapest"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Budapest"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Budapest"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q171150"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(19.040833333 47.498333333)"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1873-01-01T00:00:00Z"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kingdom_of_Hungary"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1842"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Luxembourg"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Luxemburgo"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Luxemburg"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Luxembourg"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Luxemburg"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(6.13 49.611388888)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Luxembourg"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2235"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Novgorod"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Nóvgorod"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Weliki Nowgorod"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Veliky Novgorod"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Novgorod"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q151536"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(31.27579 58.52099)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Novgorod_Republic"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2467"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Nassau"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Nasáu"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Nassau"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nassau"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Nassau"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q778"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-77.338611111 25.078055555)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/The_Bahamas"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Addis-Abeba"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Adís Abeba"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Addis Abeba"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Addis Ababa"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Addis Abeba"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(38.7525 9.035833333)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ethiopia"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3856"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Nicosie"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Nicosia"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Nikosia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nicosia"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Nicosia"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q229"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(33.365 35.1725)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Cyprus"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3820"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Beyrouth"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Beirut"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Beirut"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Beirut"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Beirut"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q822"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(35.513055555 33.886944444)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Lebanon"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3861"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Doha"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Doha"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Doha"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Doha"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Doha"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q846"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(51.529444444 25.286111111)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Qatar"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3751"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Praia"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Praia"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Praia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Praia"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Praia"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1011"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-23.509155555 14.917719444)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Cape_Verde"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3726"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Banjul"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Banjul"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Banjul"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Banjul"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Banjul"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1005"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-16.5775 13.453055555)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/The_Gambia"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3882"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Manama"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Manama"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Manama"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Manama"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Manama"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q398"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(50.583333333 26.216666666)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Bahrain"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3904"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Mbabane"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Mbabane"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Mbabane"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mbabane"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Mbabane"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1050"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(31.133333333 -26.316666666)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Eswatini"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3929"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Port-Louis"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Port Louis"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Port Louis"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Port Louis"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Port Louis"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1027"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(57.498888888 -20.161944444)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Mauritius"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3932"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "São Tomé"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Santo Tomé"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "São Tomé"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "São Tomé"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "São Tomé"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1039"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(6.728333333 0.3375)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8131"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Palembang"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Palembang"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Palembang"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Palembang"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Palembang"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q234197"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(104.764444444 -2.983333333)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Srivijaya"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9279"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Bandar Seri Begawan"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Bandar Seri Begawan"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Bandar Seri Begawan"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bandar Seri Begawan"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Bandar Seri Begawan"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q921"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(114.916666666 4.916666666)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Brunei"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3940"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Victoria"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Victoria"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Victoria"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Victoria"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Victoria"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1042"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(55.454444444 -4.623611111)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Seychelles"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9310"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Dili"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Dili"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Dili"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dili"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Dili"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q574"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(125.578333333 -8.553611111)"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1769-10-10T00:00:00Z"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Timor-Leste"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23564"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Podgorica"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Podgorica"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Podgorica"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Podgorica"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Podgorica"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q236"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(19.262777777 42.441388888)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Montenegro"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23800"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "La Valette"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "La Valeta"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Valletta"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Valletta"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Valletta"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q233"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.5125 35.897777777)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Malta"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25270"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Pristina"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Pristina"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Pristina"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pristina"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Pristina"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1246"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(21.166666666 42.666666666)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kosovo"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q34692"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Kingston"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Kingston"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Kingston"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingston"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Kingston"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q766"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-76.793055555 17.971388888)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Jamaica"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28587"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Hamadan"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Hamadán"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Hamadan"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hamadan"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Hamadan"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3708094"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(48.516666666 34.8)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Seljuk_Empire"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36168"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Bridgetown"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Bridgetown"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Bridgetown"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bridgetown"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Bridgetown"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q244"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-59.616666666 13.0975)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Barbados"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36262"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Saint John's"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Saint John"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "St. John's"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Saint John's, Antigua och Barbuda"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q781"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-61.844722222 17.121111111)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Antigua_and_Barbuda"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36281"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Roseau"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Roseau"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Roseau"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Roseau"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Roseau"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q784"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-61.383333333 15.3)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Dominica"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q37806"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Port-Vila"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Port Vila"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Port Vila"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Port Vila"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Port Vila"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q686"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(168.316667 -17.73333)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Vanuatu"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q39178"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Port-d'Espagne"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Puerto España"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Port of Spain"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Port of Spain"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Port of Spain"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q754"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-61.516666666 10.666666666)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Trinidad_and_Tobago"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41547"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Saint-Georges"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Saint George"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "St. George’s"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "St. George's"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Saint George's"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q769"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-61.753055555 12.0525)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Grenada"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41699"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Castries"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Castries"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Castries"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Castries"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Castries"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q760"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-60.989444444 14.010833333)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Saint_Lucia"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42053"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Ispahan"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Isfahán"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Isfahan"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Isfahan"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Esfahan"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3708094"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(51.674722222 32.6525)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Seljuk_Empire"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q130212"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Székesfehérvár"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Székesfehérvár"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Székesfehérvár"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Székesfehérvár"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Székesfehérvár"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q171150"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(18.410811 47.1910169)"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1543-01-01T00:00:00Z"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1000-01-01T00:00:00Z"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kingdom_of_Hungary"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q101418"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Lobamba"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Lobamba"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Lobamba"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lobamba"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Lobamba"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1050"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(31.206411 -26.44648)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Eswatini"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q171353"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Esztergom"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Esztergom"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Esztergom"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Esztergom"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Esztergom"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q171150"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(18.740277777 47.785555555)"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1256-01-01T00:00:00Z"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1001-01-01T00:00:00Z"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kingdom_of_Hungary"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q131350"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Nishapur"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Nishapur"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Nischapur"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nishapur"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Neyshabur"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3708094"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(58.795833333 36.213333333)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Seljuk_Empire"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q131350"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Nishapur"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Nishapur"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Nischapur"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nishapur"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Neyshabur"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3708094"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(58.795833333 36.213333333)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Seljuk_Empire"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41474"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Kingstown"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Kingstown"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Kingstown"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingstown"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Kingstown"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q757"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-61.22742 13.15527)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Saint_Vincent_and_the_Grenadines"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q193325"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Merv"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Merv"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Merw"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Merv"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Merv"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3708094"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(62.1925 37.662777777)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Seljuk_Empire"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q83404"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Timișoara"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Timișoara"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Timișoara"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Timișoara"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Timișoara"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q171150"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(21.23 45.759722222)"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1323-01-01T00:00:00Z"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1315-01-01T00:00:00Z"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kingdom_of_Hungary"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11105411"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "bourg de Lindong"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lindong Town"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4958"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(119.356638888 43.957361111)"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0938-01-01T00:00:00Z"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0918-01-01T00:00:00Z"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Liao_dynasty"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15102448"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Shangjing"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Shangjing Linhuangfu"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4958"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(119.391 43.9625)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Liao_dynasty"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q636188"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Ray"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Rayy"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Ray"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ray"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Rayy"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3708094"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(51.434444444 35.5975)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Seljuk_Empire"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1767796"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Zhongjing"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Stätte der mittleren Hauptstadt der Liao-Dynastie"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Zhongjing"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4958"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(119.15555556 41.56972222)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Liao_dynasty"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4200095"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Imakia"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2477776"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kimak%E2%80%93Kipchak_confederation"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4494881"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Khakan-Kimak"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2477776"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kimak%E2%80%93Kipchak_confederation"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4312918"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liao Nanjing"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4958"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Liao_dynasty"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Liao Nanjing"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(116.351111111 39.890555555)"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10547291"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liaoyang Fu"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4958"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Liao_dynasty"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10934176"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Datong Fu"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4958"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Liao_dynasty"
+      }
+    }, {
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q165432"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Coat_of_arms_of_France"
+      }
+    }, {
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q181137"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Coat_of_arms_of_Hungary"
+      }
+    }, {
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q754317"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Patriarchal_cross"
+      }
+    }, {
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1470141"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/%C3%81rp%C3%A1d_stripes"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q515229"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Ngerulmud"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ngerulmud"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Ngerulmud"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ngerulmud"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Ngerulmud"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q695"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(134.624167 7.500556)"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-10-07T00:00:00Z"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Palau"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q193478"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Buda"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Buda"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Buda"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Buda"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Buda"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q171150"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(19.05 47.466666666)"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kingdom_of_Hungary"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1526-01-01T00:00:00Z"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q548097"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Visegrád"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Visegrád"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Visegrád"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Visegrád"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Visegrád"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q171150"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(18.970245 47.785782)"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1408-01-01T00:00:00Z"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1323-01-01T00:00:00Z"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kingdom_of_Hungary"
+      }
+    }, {
+      "stad" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q527748"
+      },
+      "fr" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Koror"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Koror"
+      },
+      "de" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Koror"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Koror"
+      },
+      "sv" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Koror"
+      },
+      "rike" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q695"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "koord" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(134.48042 7.34333)"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-10-06T00:00:00Z"
+      },
+      "artikel" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Palau"
+      }
+    } ]
+  }
+}

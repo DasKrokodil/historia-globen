@@ -1,0 +1,3921 @@
+{
+  "head" : {
+    "vars" : [ "item", "etikett", "beskrivning", "typ", "typnamn", "start", "slut" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q33837"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "archipelago"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q398"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in the Persian Gulf"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bahrain"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1971-08-14T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7270"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "republic"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q695"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in Oceania"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Palau"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-10-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7270"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "republic"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1039"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "São Tomé and Príncipe"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-07-12T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7270"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "republic"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1042"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state off the eastern coast of Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Seychelles"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-06-29T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q131401"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "caliphate"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q160307"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Egyptian Shia Islamic caliphate (909–1171)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Fatimid Caliphate"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0909-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1171-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q164950"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "dynasty"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q75613"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Berber dynasty that once ruled over Al-Andalus and Maghreb"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Almoravid dynasty"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1040-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1147-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q158454"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "biosphere reserve"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1039"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "São Tomé and Príncipe"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-07-12T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Western Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Luxembourg"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1815-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in the Horn of Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ethiopia"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1995-08-21T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q229"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in the Mediterranean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cyprus"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-08-16T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q233"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Southern Europe situated on an archipelago in the Mediterranean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Malta"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1964-09-21T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q236"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in southeastern Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Montenegro"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-06-03T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q244"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island nation in the Caribbean"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Barbados"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1623-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q334"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign island country and city-state in maritime Southeast Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Singapore"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1965-08-09T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q398"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in the Persian Gulf"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bahrain"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1971-08-14T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q574"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state situated on several islands in Southeast Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Timor-Leste"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-11-28T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q695"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in Oceania"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Palau"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-10-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q754"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Trinidad and Tobago"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-08-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q757"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Vincent and the Grenadines"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1979-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q760"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Lucia"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-03-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q760"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Lucia"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1979-02-22T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q769"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Grenada"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1974-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q781"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Antigua and Barbuda"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1981-11-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q784"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dominica"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1978-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q921"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign country and sultanate on the island of Borneo in south-east Asia, member of the Commonwealth of Nations"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brunei"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1368-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q921"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign country and sultanate on the island of Borneo in south-east Asia, member of the Commonwealth of Nations"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brunei"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1888-09-17T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q921"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign country and sultanate on the island of Borneo in south-east Asia, member of the Commonwealth of Nations"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brunei"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1984-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1011"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state comprising ten islands off the Western coast of Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cape Verde"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-07-05T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1027"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state off of East Africa in the Indian Ocean"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mauritius"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1968-03-12T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1039"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "São Tomé and Príncipe"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-07-12T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1042"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state off the eastern coast of Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Seychelles"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-06-29T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1246"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in southeastern Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kosovo"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-02-17T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q133442"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "city-state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q334"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign island country and city-state in maritime Southeast Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Singapore"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1965-08-09T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q193556"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "provinces of Sweden"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q211661"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical province in Sweden"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jämtland"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q202686"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Commonwealth realm"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q244"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island nation in the Caribbean"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Barbados"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1623-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q202686"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Commonwealth realm"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q757"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Vincent and the Grenadines"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1979-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q202686"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Commonwealth realm"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q760"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Lucia"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-03-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q202686"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Commonwealth realm"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q760"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Lucia"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1979-02-22T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q202686"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Commonwealth realm"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q769"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Grenada"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1974-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q202686"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Commonwealth realm"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q781"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Antigua and Barbuda"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1981-11-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q208511"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "global city"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q334"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign island country and city-state in maritime Southeast Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Singapore"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1965-08-09T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1549591"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "big city"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q334"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign island country and city-state in maritime Southeast Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Singapore"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1965-08-09T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q645466"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "national coat of arms"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q86881"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "official insignia of all branches of government in Norway"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "coat of arms of Norway"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1285-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q645466"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "national coat of arms"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q181137"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "National emblem of Hungary"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Coat of arms of Hungary"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1990-07-03T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q467420"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Christian symbolism"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q754317"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "variant of the Christian cross"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "patriarchal cross"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q165116"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "grand duchy"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Western Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Luxembourg"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1815-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q902814"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "border city"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q334"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign island country and city-state in maritime Southeast Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Singapore"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1965-08-09T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2264924"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "port city"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q334"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign island country and city-state in maritime Southeast Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Singapore"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1965-08-09T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1323642"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "transcontinental country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q160307"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Egyptian Shia Islamic caliphate (909–1171)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Fatimid Caliphate"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0909-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1171-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1079693"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "national emblem"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q165432"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "unofficial French coat of arms"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "coat of arms of France"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1953-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q70972"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "monarchical state that ruled France from 987 to 1792, and again from 1814 to 1848 (except during the Hundred Days in 1815)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingdom of France"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0987-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1791-09-04T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q75613"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Berber dynasty that once ruled over Al-Andalus and Maghreb"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Almoravid dynasty"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1040-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1147-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q151536"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Russian city-state (1136–1478)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Novgorod Republic"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1136-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1478-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q160307"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Egyptian Shia Islamic caliphate (909–1171)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Fatimid Caliphate"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0909-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1171-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q171150"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Central European monarchy (1000–1946)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingdom of Hungary"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1000-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1946-02-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q179876"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historic kingdom on the British Isles (927–1649; 1660–1707)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingdom of England"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0927-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1707-05-11T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q234197"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "empire based on the island of Sumatra from 650 to around 1025"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Srivijaya"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0650-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1377-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q330362"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historic republic on the British Isles (1649–1660)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Commonwealth of England"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1649-05-19T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1660-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2196956"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "former Kingdom from 872 to 1397"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingdom of Norway"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0872-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1397-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2477776"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Medieval Turkic state formed by the Kimek and Kipchak people"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kimek Khanate"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0743-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1220-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3708094"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Turco-Persian Sunni Muslim empire (1037–1194)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Seljuk Empire"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1037-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1194-03-26T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4198907"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "parliamentary republic"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1039"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "São Tomé and Príncipe"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-07-12T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4204060"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Islamic state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q160307"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Egyptian Shia Islamic caliphate (909–1171)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Fatimid Caliphate"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0909-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1171-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q179164"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "unitary state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Western Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Luxembourg"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1815-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q179164"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "unitary state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q754"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Trinidad and Tobago"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-08-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q179164"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "unitary state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1246"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in southeastern Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kosovo"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-02-17T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112099"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q244"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island nation in the Caribbean"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Barbados"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1623-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112099"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q334"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign island country and city-state in maritime Southeast Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Singapore"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1965-08-09T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112099"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q398"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in the Persian Gulf"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bahrain"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1971-08-14T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112099"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q574"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state situated on several islands in Southeast Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Timor-Leste"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-11-28T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112099"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q695"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in Oceania"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Palau"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-10-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112099"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q754"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Trinidad and Tobago"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-08-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112099"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q757"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Vincent and the Grenadines"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1979-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112099"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q760"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Lucia"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-03-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112099"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q760"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Lucia"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1979-02-22T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112099"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q769"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Grenada"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1974-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112099"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q781"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Antigua and Barbuda"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1981-11-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112099"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q784"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dominica"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1978-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112099"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1011"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state comprising ten islands off the Western coast of Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cape Verde"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-07-05T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112099"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1027"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state off of East Africa in the Indian Ocean"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mauritius"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1968-03-12T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112099"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1039"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "São Tomé and Príncipe"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-07-12T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112099"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1042"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state off the eastern coast of Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Seychelles"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-06-29T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12857432"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chinese dynasty"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4958"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Khitan imperial dynasty in East Asia (916-1125), controlling northern and northeastern China, Mongolia, Russian Far East and North Korea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liao dynasty"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0916-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1125-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Western Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Luxembourg"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1815-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in the Horn of Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ethiopia"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1995-08-21T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q229"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in the Mediterranean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cyprus"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-08-16T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q233"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Southern Europe situated on an archipelago in the Mediterranean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Malta"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1964-09-21T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q236"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in southeastern Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Montenegro"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-06-03T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q244"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island nation in the Caribbean"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Barbados"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1623-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q334"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign island country and city-state in maritime Southeast Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Singapore"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1965-08-09T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q398"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in the Persian Gulf"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bahrain"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1971-08-14T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q574"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state situated on several islands in Southeast Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Timor-Leste"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-11-28T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q695"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in Oceania"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Palau"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-10-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q754"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Trinidad and Tobago"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-08-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q757"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Vincent and the Grenadines"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1979-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q760"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Lucia"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-03-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q760"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Lucia"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1979-02-22T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q769"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Grenada"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1974-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3244203"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "monarchy of Antigua and Barbuda"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q781"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Antigua and Barbuda"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1981-11-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q781"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Antigua and Barbuda"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1981-11-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q784"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dominica"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1978-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q921"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign country and sultanate on the island of Borneo in south-east Asia, member of the Commonwealth of Nations"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brunei"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1368-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q921"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign country and sultanate on the island of Borneo in south-east Asia, member of the Commonwealth of Nations"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brunei"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1888-09-17T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q921"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign country and sultanate on the island of Borneo in south-east Asia, member of the Commonwealth of Nations"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brunei"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1984-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1011"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state comprising ten islands off the Western coast of Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cape Verde"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-07-05T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1027"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state off of East Africa in the Indian Ocean"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mauritius"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1968-03-12T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1039"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "São Tomé and Príncipe"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-07-12T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1042"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state off the eastern coast of Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Seychelles"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-06-29T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1246"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in southeastern Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kosovo"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-02-17T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q50068795"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical Chinese state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4958"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Khitan imperial dynasty in East Asia (916-1125), controlling northern and northeastern China, Mongolia, Russian Far East and North Korea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liao dynasty"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0916-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1125-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q27617339"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "two-barred cross"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q754317"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "variant of the Christian cross"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "patriarchal cross"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q51576574"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mediterranean country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q236"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in southeastern Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Montenegro"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-06-03T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q108178728"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "national capital"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q334"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign island country and city-state in maritime Southeast Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Singapore"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1965-08-09T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123480"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "landlocked country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Western Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Luxembourg"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1815-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123480"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "landlocked country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in the Horn of Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ethiopia"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1995-08-21T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123480"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "landlocked country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1246"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in southeastern Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kosovo"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-02-17T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q127693126"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "successor state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q236"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in southeastern Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Montenegro"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-06-03T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140892892"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country sometimes considered transcontinental"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q921"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign country and sultanate on the island of Borneo in south-east Asia, member of the Commonwealth of Nations"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brunei"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1368-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140892892"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country sometimes considered transcontinental"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q921"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign country and sultanate on the island of Borneo in south-east Asia, member of the Commonwealth of Nations"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brunei"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1888-09-17T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140892892"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country sometimes considered transcontinental"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q921"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign country and sultanate on the island of Borneo in south-east Asia, member of the Commonwealth of Nations"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brunei"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1984-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10711424"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "state with limited recognition"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1246"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in southeastern Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kosovo"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-02-17T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1470141"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hungarian heraldic configuration"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Árpád stripes"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11815167"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "archipelagic state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q754"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Trinidad and Tobago"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-08-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11815167"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "archipelagic state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q757"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Vincent and the Grenadines"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1979-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11815167"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "archipelagic state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q769"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Grenada"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1974-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11815167"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "archipelagic state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q781"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Antigua and Barbuda"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1981-11-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12759805"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sultanate"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q921"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign country and sultanate on the island of Borneo in south-east Asia, member of the Commonwealth of Nations"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brunei"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1368-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12759805"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sultanate"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q921"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign country and sultanate on the island of Borneo in south-east Asia, member of the Commonwealth of Nations"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brunei"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1888-09-17T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12759805"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sultanate"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q921"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign country and sultanate on the island of Borneo in south-east Asia, member of the Commonwealth of Nations"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brunei"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1984-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11815167"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "archipelagic state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1011"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state comprising ten islands off the Western coast of Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cape Verde"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-07-05T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11815167"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "archipelagic state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1027"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state off of East Africa in the Indian Ocean"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mauritius"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1968-03-12T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11815167"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "archipelagic state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1039"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state in Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "São Tomé and Príncipe"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-07-12T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11815167"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "archipelagic state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1042"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island sovereign state off the eastern coast of Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Seychelles"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-06-29T00:00:00Z"
+      }
+    } ]
+  }
+}

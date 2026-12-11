@@ -1,0 +1,3050 @@
+{
+  "head" : {
+    "vars" : [ "item", "etikett", "beskrivning", "typ", "typnamn", "start", "slut" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Central Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Poland"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1918-11-11T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in southern Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Italy"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1946-06-18T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Southeast Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Greece"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1821-04-06T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q117"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in West Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ghana"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1957-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q184"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Eastern Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Belarus"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-08-25T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q218"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Southeast Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Romania"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1330-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q241"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state situated on an island in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cuba"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1898-12-10T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q424"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Southeast Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cambodia"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1953-11-09T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q730"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in South America"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Suriname"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-11-25T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q734"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in South America"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Guyana"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1966-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q783"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in Central America"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Honduras"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1821-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q811"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in Central America"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nicaragua"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1821-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q813"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in Central Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kyrgyzstan"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q819"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Southeast Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Laos"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1949-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q837"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in South Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nepal"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-05-28T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q842"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in western Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Oman"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-07-23T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q863"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in Central Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tajikistan"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-09-09T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in North Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tunisia"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1956-03-20T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q962"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in West Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Benin"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-08-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q965"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Burkina Faso"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q986"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in the Horn of Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Eritrea"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1993-05-24T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1000"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country on the Atlantic coast of Central Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gabon"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1006"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in West Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Guinea"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1958-10-02T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1041"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country on the coast of West Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Senegal"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6256"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q157734"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "monarchy on the Arab Peninsula between 1820-1970"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Muscat and Oman"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1820-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7270"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "republic"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q813"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in Central Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kyrgyzstan"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7270"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "republic"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in North Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tunisia"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1956-03-20T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7270"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "republic"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1041"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country on the coast of West Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Senegal"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82794"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "region"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q837"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in South Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nepal"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-05-28T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43229"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "organization"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q191764"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "followers of the Communist Party, Maoists of Kampuchea in Cambodia (until 1998)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Communist Party of the Cambodia (Khmer Rouge)"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1951-06-30T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112099"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "island country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q241"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state situated on an island in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cuba"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1898-12-10T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123480"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "landlocked country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q184"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Eastern Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Belarus"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-08-25T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123480"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "landlocked country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q813"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in Central Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kyrgyzstan"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123480"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "landlocked country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q819"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Southeast Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Laos"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1949-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123480"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "landlocked country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q837"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in South Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nepal"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-05-28T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123480"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "landlocked country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q863"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in Central Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tajikistan"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-09-09T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123480"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "landlocked country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q965"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Burkina Faso"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q186516"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "national flag"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42876"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "national flag of the Italian Republic"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "flag of Italy"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1946-06-18T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q186516"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "national flag"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129132"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "national flag of the Hellenic Republic"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "flag of Greece"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1822-03-27T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q186516"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "national flag"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q130811"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "national flag of Romania"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "flag of Romania"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1848-06-26T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q188686"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "military occupation"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3296124"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "period of Romania under the Russian occupation during and after World War II"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Soviet occupation of Romania"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q417175"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "kingdom"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q203493"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "kingdom in Southeastern Europe between 1881 and 1947"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingdom of Romania"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1881-03-14T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1947-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q133156"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "colony"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7646305"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dutch plantation colony in the Guianas"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Surinam"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1667-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1954-12-14T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q465613"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "people's republic"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q819"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Southeast Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Laos"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1949-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q842112"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "socialist state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q837"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in South Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nepal"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-05-28T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q619610"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "social state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q184"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Eastern Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Belarus"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-08-25T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q625298"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "peace treaty"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q322943"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "treaties signed in Paris on 10 February 1947"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Paris Peace Treaties"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849866"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "communist state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q241"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state situated on an island in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cuba"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1898-12-10T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849866"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "communist state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q819"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Southeast Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Laos"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1949-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q902814"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "border city"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41599"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "city with powiat rights in West Pomeranian Voivodeship, Poland"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Świnoujście"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1765-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q133346"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "border"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q782109"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "separates the territories of the Republic of Poland and the Russian Federation"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Poland–Russia border"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1945-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2185059"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "outport"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41599"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "city with powiat rights in West Pomeranian Voivodeship, Poland"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Świnoujście"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1765-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2264924"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "port city"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41599"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "city with powiat rights in West Pomeranian Voivodeship, Poland"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Świnoujście"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1765-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2366457"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "department"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q716342"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "control authorities by the Allies to control the defeated Axis countries"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Allied Commission"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1943-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1250464"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "realm"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q424"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Southeast Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cambodia"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1953-11-09T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q925381"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "city with powiat rights in Poland"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41599"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "city with powiat rights in West Pomeranian Voivodeship, Poland"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Świnoujście"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1765-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q36"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Central Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Poland"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1918-11-11T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in southern Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Italy"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1946-06-18T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Southeast Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Greece"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1821-04-06T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q117"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in West Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ghana"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1957-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q184"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Eastern Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Belarus"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-08-25T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q218"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Southeast Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Romania"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1330-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q241"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state situated on an island in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cuba"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1898-12-10T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q424"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Southeast Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cambodia"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1953-11-09T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q730"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in South America"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Suriname"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-11-25T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q734"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in South America"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Guyana"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1966-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q783"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in Central America"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Honduras"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1821-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q811"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in Central America"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nicaragua"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1821-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q813"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in Central Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kyrgyzstan"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q819"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Southeast Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Laos"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1949-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q837"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in South Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nepal"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-05-28T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q842"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in western Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Oman"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-07-23T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q863"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in Central Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tajikistan"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-09-09T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in North Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tunisia"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1956-03-20T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q962"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in West Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Benin"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-08-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q965"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Burkina Faso"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q986"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in the Horn of Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Eritrea"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1993-05-24T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1000"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country on the Atlantic coast of Central Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gabon"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1006"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in West Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Guinea"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1958-10-02T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1041"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country on the coast of West Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Senegal"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3624078"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q203493"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "kingdom in Southeastern Europe between 1881 and 1947"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingdom of Romania"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1881-03-14T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1947-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3089219"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "maritime boundary"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q782109"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "separates the territories of the Republic of Poland and the Russian Federation"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Poland–Russia border"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1945-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q157734"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "monarchy on the Arab Peninsula between 1820-1970"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Muscat and Oman"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1820-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q172579"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "kingdom in Southern Europe from 1861 to 1946"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingdom of Italy"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1861-03-17T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1946-06-18T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q203493"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "kingdom in Southeastern Europe between 1881 and 1947"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingdom of Romania"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1881-03-14T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1947-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q207272"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Central and Eastern Europe (1918–1939)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Second Polish Republic"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1918-11-16T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1939-09-28T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q842794"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "1965–1989 republic in Southeastern Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Socialist Republic of Romania"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1965-08-21T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1989-12-27T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3024240"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q870055"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "former country"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingdom of Laos"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1947-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q116052725"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "national geopolitical entity"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q730"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in South America"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Suriname"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-11-25T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q179164"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "unitary state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q184"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Eastern Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Belarus"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-08-25T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q179164"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "unitary state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q241"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state situated on an island in the Caribbean Sea"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cuba"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1898-12-10T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q179164"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "unitary state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q863"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in Central Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tajikistan"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-09-09T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12759805"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sultanate"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q842"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sovereign state in western Asia"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Oman"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-07-23T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12759805"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "sultanate"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q157734"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "monarchy on the Arab Peninsula between 1820-1970"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Muscat and Oman"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1820-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4209223"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rechtsstaat"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1041"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country on the coast of West Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Senegal"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q51576574"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mediterranean country"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in North Africa"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tunisia"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1956-03-20T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q67371697"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "border of the Schengen Area"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q782109"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "separates the territories of the Republic of Poland and the Russian Federation"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Poland–Russia border"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1945-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q179671"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "nation state"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q218"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Southeast Europe"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Romania"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1330-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4946461"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "spa town"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41599"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "city with powiat rights in West Pomeranian Voivodeship, Poland"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Świnoujście"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1765-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q21479969"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British protectorate"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q157734"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "monarchy on the Arab Peninsula between 1820-1970"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Muscat and Oman"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1820-01-01T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15104814"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "land boundary"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q782109"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "separates the territories of the Republic of Poland and the Russian Federation"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Poland–Russia border"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1945-01-01T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11514315"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "historical period"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q207272"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "country in Central and Eastern Europe (1918–1939)"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Second Polish Republic"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1918-11-16T00:00:00Z"
+      },
+      "slut" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1939-09-28T00:00:00Z"
+      }
+    }, {
+      "typ" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12413618"
+      },
+      "typnamn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "international border"
+      },
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q782109"
+      },
+      "beskrivning" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "separates the territories of the Republic of Poland and the Russian Federation"
+      },
+      "etikett" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Poland–Russia border"
+      },
+      "start" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1945-01-01T00:00:00Z"
+      }
+    } ]
+  }
+}
