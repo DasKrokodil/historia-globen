@@ -1770,6 +1770,21 @@
       }
     },
     {
+      "eventId": "belagringen-av-khe-sanh",
+      "eventTitle": "Belägringen av Khe Sanh",
+      "file": "images/events/belagringen-av-khe-sanh.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf (USA:s armé) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-belagringen-av-khe-sanh",
+        "title": "Tquad (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tquad.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "belagringen-av-kut",
       "eventTitle": "Belägringen av Kut",
       "file": "images/events/belagringen-av-kut.webp",

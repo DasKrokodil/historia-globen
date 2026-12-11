@@ -2134,3 +2134,29 @@ En av sexton händelser fick en bild (`slaget-vid-acosta-nu`). Kandidaterna kom 
 | `slaget-vid-curupayty` | Cándido López målning av slaget passar, men filen är bara 400 px bred. |
 | `humaita-faller-1868` | Bara en modern schematisk karta över operationerna. |
 | `finlay-gula-febern` | Bara ett brev av Walter Reed från 1900, som handlar om bekräftelsen och inte om Finlays teori 1881; tveksamt motiv. |
+
+
+## Asien 1950–1980, nya söksätt (#3095, 2026-12-11)
+
+En av nitton händelser fick en bild (`belagringen-av-khe-sanh`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De arton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `slaget-vid-onjong` | Bara en modern stabskarta över de kinesiska anfallen. |
+| `tredje-slaget-om-seoul` | Fotot av brittiska fångar (PD-China) är bara 450 px brett, för litet. |
+| `stora-spranget` | Fotot av folkkommunens matsal är bara 400 px brett och en tidningssida med infälld bild. |
+| `sexdagarskriget` | Rubingers foto vid Västmuren är PD i Israel men markerat Not-PD-US-URAA (skyddat i USA), samma licensrisk som operation-yoav; den andra kandidaten är en karta. |
+| `slaget-vid-abu-ageila-1967` | Stridsvagnsfotot är från en övning i Negev den 20 maj 1967, alltså fel plats och före slaget. |
+| `faltaget-i-kambodja-1970` | Bara en modern karta. |
+| `ohsumi-japans-forsta-satellit` | Kandidaten är ett digitalt montage (satellit inklippt på NASA-bakgrund), inte ett riktigt foto. |
+| `bangladeshs-befrielsekrig` | Bara en modern karta. |
+| `bangladeshs-sjalvstandighet-utropas` | Bara nutida foton från 2026 av politiker vid minnesceremonier. |
+| `mujibnagarregeringen` | Bara ett nutida foto av en minnesskulptur (konstverk). |
+| `operation-lam-son-719` | Bara en modern karta. |
+| `operation-searchlight` | Fel motiv (flygplan på Gibraltar under andra världskriget) och ett diagram. |
+| `ramsarkonventionen` | Fel plats (ett Ramsarområde i Guinea-Bissau, inte Ramsar i Iran) och en skärmbild av en karta. |
+| `saljut-1` | Bara ett frimärke. |
+| `tararnas-dal-1973` | Bara en modern karta. |
+| `folkmordet-i-kambodja` | Licensen är oklar: filen laddades upp 2005 av en annan än fotografen (källa justinsomnia.org) med PD-release, nu märkt PD-self, och källsidans villkor kunde inte läsas. |
+| `saigons-fall` | Bara en modern karta. |
+| `iran-irak-kriget` | Bara ett collage, 380 px brett. |
