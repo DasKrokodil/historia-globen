@@ -1847,3 +1847,24 @@ Tio av tjugo händelser fick en bild (`kristinebergs-havsstation`, `sundsvallsst
 | `kyivs-polytekniska-institut` | Bara ett nutida foto från 2023 av personer i ett laboratorium. |
 | `likhetslagen-1898` | Bara en rysk statsobligation från 1909, fel motiv. |
 | `dreyfusaffaren` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
+
+
+## Europa 1944–1955, nya söksätt (#3138, 2026-12-11)
+
+Sju av tjugo händelser fick en bild (`vita-bussarna-1945`, `moldaviens-statliga-universitet`, `judiska-statsteatern-i-bukarest`, `ddr-bildas`, `forbundsrepubliken-bildas`, `tiranastationen-oppnar`, `cern-grundas`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De tretton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `slovakiska-nationalupproret` | Bara ett nutida foto av ett klocktorn och ett nutida foto av upprorets minnesmonument (konstverk). |
+| `wallenberg-i-budapest-1944` | Bara nutida foton av en minnestavla och ett minnesmonument (konstverk). |
+| `warszawaupproret` | Bra samtida motiv (PD-Polish), men originalet är bara 525 px brett. |
+| `fordrivningen-av-tyskarna-ur-tjeckoslovakien` | Bara nutida stadsvyer från Cieszyn i Polen, fel plats och fel motiv. |
+| `uddevallavarvet` | Bra motiv från 1961 (PD-Sweden-photo), men originalet är bara 544 px brett. |
+| `ungerns-tyskar-fordrivs` | Bara nutida foton av en minnesklocka och en minnestavla. |
+| `operation-wisla` | Licensen är osäker: PD-Polish utan uppgift om var och när bilden först publicerades, okänd fotograf och källan är en ukrainsk nyhetssajt. |
+| `berlinblockaden-1948` | Licensen är osäker: PD-UKGov förutsätter brittisk krona, men bilderna kommer ur en privat samling (George Buckland) med okänd fotograf, och de visar flygplan i Wunstorf, inte Berlin. |
+| `nhs-grundas` | Bara foton från indisk hälsovård, fel motiv. |
+| `stormfloden-1953` | Bara ett foto av en minnesceremoni från 1978 och en nutida informationsskylt med karta. |
+| `alpina-skid-vm-i-are-1954` | Bara en nutida maskot från VM 2019 och en nutida skidlift, inget från 1954. |
+| `osterrikiska-statsfordraget` | Bara en modern karta över ockupationszonerna. |
+| `marsdeportationen-estland-1949` | Bara ett nutida foto av en minnesstund 2015, med vattenstämpel. |
