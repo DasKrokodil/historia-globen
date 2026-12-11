@@ -1272,5 +1272,14 @@
   "jump.onThisDay": "Heute in der Geschichte – {date}: {count} Ereignisse",
   "jump.onThisDay.one": "Heute in der Geschichte – {date}: 1 Ereignis",
   "news.title": "Neu auf der Seite",
-  "time.followPlaceMap": "Folgt {name} · zeigt Ereignisse, die bis {year} begonnen haben"
+  "time.followPlaceMap": "Folgt {name} · zeigt Ereignisse, die bis {year} begonnen haben",
+  "quote.title": "Zitat des Tages",
+  "quote.close": "Zitat des Tages schließen",
+  "quote.translation": "Übersetzung (von Historia-globen):",
+  "quote.attributed": "Zugeschrieben, aber nicht belegbar:",
+  "quote.source": "Quelle:",
+  "quote.rule": "Jeden Tag ein neues Zitat, für alle dasselbe, abwechselnd aus verschiedenen Weltteilen und Zeiten.",
+  "quote.go": "Zu {year} springen",
+  "quote.goEvent": "Zu {year} springen und das Ereignis öffnen",
+  "quote.empty": "Es konnten keine Zitate geladen werden."
 }

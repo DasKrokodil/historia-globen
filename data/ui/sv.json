@@ -1114,5 +1114,14 @@
   "jump.onThisDay": "Idag i historien – {date}: {count} händelser",
   "jump.onThisDay.one": "Idag i historien – {date}: 1 händelse",
   "news.title": "Nytt på sidan",
-  "time.followPlaceMap": "Följer {name} · visar händelser som har börjat senast {year}"
+  "time.followPlaceMap": "Följer {name} · visar händelser som har börjat senast {year}",
+  "quote.title": "Dagens citat",
+  "quote.close": "Stäng Dagens citat",
+  "quote.translation": "Översättning (Historia-globens egen):",
+  "quote.attributed": "Tillskrivs, men går inte att belägga:",
+  "quote.source": "Källa:",
+  "quote.rule": "Ett nytt citat varje dag, samma för alla, växelvis från olika världsdelar och tider.",
+  "quote.go": "Gå till {year}",
+  "quote.goEvent": "Gå till {year} och öppna händelsen",
+  "quote.empty": "Inga citat kunde laddas."
 }

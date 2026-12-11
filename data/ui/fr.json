@@ -1272,5 +1272,14 @@
   "jump.onThisDay": "Ce jour dans l’histoire – {date} : {count} événements",
   "jump.onThisDay.one": "Ce jour dans l’histoire – {date} : 1 événement",
   "news.title": "Nouveautés",
-  "time.followPlaceMap": "Suit {name} · affiche les événements ayant commencé au plus tard en {year}"
+  "time.followPlaceMap": "Suit {name} · affiche les événements ayant commencé au plus tard en {year}",
+  "quote.title": "Citation du jour",
+  "quote.close": "Fermer la citation du jour",
+  "quote.translation": "Traduction (d’Historia-globen) :",
+  "quote.attributed": "Attribuée, mais impossible à attester :",
+  "quote.source": "Source :",
+  "quote.rule": "Une nouvelle citation chaque jour, la même pour tous, en alternant les parties du monde et les époques.",
+  "quote.go": "Aller à {year}",
+  "quote.goEvent": "Aller à {year} et ouvrir l’événement",
+  "quote.empty": "Aucune citation n’a pu être chargée."
 }

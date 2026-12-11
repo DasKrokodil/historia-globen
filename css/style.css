@@ -1024,6 +1024,15 @@ body {
 @media (max-width: 760px) { .teacher-card { width: auto; } .teacher-card .panel-x { min-width: 44px; min-height: 44px; } }
 /* Inställningar (#1574): öppnas ur Mer som För lärare och ligger i menylagret; raderna är samma som i Lager */
 .settings-card { z-index: var(--z-meny); width: min(380px, calc(100vw - 32px)); }
+.quote-card { z-index: var(--z-meny); width: min(400px, calc(100vw - 32px)); }
+.quote-fig { margin: 0; }
+.quote-original { margin: 0 0 8px; font-family: var(--f-display); font-size: 1.12rem; line-height: 1.4; overflow-wrap: anywhere; }
+.quote-translation, .quote-note, .quote-context, .quote-attributed, .quote-source, .quote-rule { margin: 6px 0; line-height: 1.45; overflow-wrap: anywhere; }
+.quote-label { color: var(--brass); font-weight: 600; }
+.quote-by { margin-top: 6px; font-family: var(--f-mono); font-size: .8rem; opacity: .85; }
+.quote-note, .quote-context, .quote-rule, .quote-source { font-size: .85rem; opacity: .9; }
+.quote-go { margin-top: 8px; }
+@media (max-width: 760px) { .quote-card { width: auto; } .quote-card .panel-x { min-width: 44px; min-height: 44px; } }
 .settings-rows { margin-top: 4px; }
 .settings-rows .layer-row { padding: 9px 6px; }
 .settings-rows .layer-subheading { margin: 10px 6px 2px; }

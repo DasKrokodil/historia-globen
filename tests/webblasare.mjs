@@ -3802,11 +3802,81 @@ async function run(browser, vp) {
     }
   });
 
+  // #2617: Dagens citat under Mer. Samma citat hela dagen och ett annat nästa dag (klockan styrs med page.clock), originalet med
+  // rätt lang, märkt översättning, källa med exakt plats, och knappen hoppar till citatets år och öppnar faktarutan för händelsen.
+  await check('Dagens citat: samma citat hela dagen, ett annat nästa dag, och hopp till året (#2617)', async () => {
+    const notes = [];
+    for (const width of [1280, 400]) {
+      const lp = await context.newPage();
+      const errs = [];
+      lp.on('pageerror', e => errs.push(e.message));
+      lp.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+      try {
+        if (THREE_LOCAL) {
+          const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+          await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+          await lp.route(u => isFont(u.href), r => r.abort());
+        }
+        await lp.addInitScript(stubbaTurnstile);
+        await lp.setViewportSize({ width, height: 800 });
+        await lp.clock.install({ time: new Date(2026, 11, 11, 9, 0) });
+        await lp.goto(`${BASE}?ny=2617-${width}`);
+        await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        const openQuote = async () => {
+          if (await lp.isVisible('#quote')) return;
+          if (!(await lp.isVisible('#btn-quote'))) { if (await lp.isVisible('#more-toggle')) await lp.click('#more-toggle'); else await lp.click('#btn-more'); }
+          await lp.click('#btn-quote');
+          await lp.waitForSelector('#quote:not([hidden]) .quote-original', { timeout: T.step });
+        };
+        const read = () => lp.evaluate(() => {
+          const card = document.getElementById('quote');
+          const q = card.querySelector('.quote-original'), go = card.querySelector('.quote-go');
+          return {
+            text: q.textContent, lang: q.lang, title: document.getElementById('quote-title').textContent.trim(),
+            translation: card.querySelector('.quote-translation')?.textContent ?? '', source: card.querySelector('.quote-source')?.textContent ?? '',
+            link: card.querySelector('.quote-source a')?.href ?? '', year: go?.dataset.year, event: go?.dataset.event ?? null,
+            overflow: document.documentElement.scrollWidth > innerWidth, cardRight: card.getBoundingClientRect().right,
+          };
+        });
+        await openQuote();
+        const first = await read();
+        if (first.title !== 'Dagens citat') throw new Error(`rubriken är ${first.title}`);
+        if (!first.text || !first.lang) throw new Error('originalet saknas eller saknar lang');
+        if (first.lang !== 'sv' && !/^Översättning/.test(first.translation)) throw new Error(`översättningen är inte märkt: ${first.translation}`);
+        if (!/^Källa:/.test(first.source) || !/^https:\/\//.test(first.link) || !first.source.includes(',')) throw new Error(`källraden är ${first.source}`);
+        if (first.overflow || first.cardRight > width) throw new Error(`${width} px: kortet går utanför sidan`);
+        // Samma dag på kvällen: samma citat. Nästa dag: ett annat.
+        await lp.keyboard.press('Escape');
+        await lp.clock.setSystemTime(new Date(2026, 11, 11, 23, 30));
+        await openQuote();
+        if ((await read()).text !== first.text) throw new Error('citatet byttes under dagen');
+        await lp.keyboard.press('Escape');
+        await lp.clock.setSystemTime(new Date(2026, 11, 12, 0, 30));
+        await openQuote();
+        const next = await read();
+        if (next.text === first.text) throw new Error('samma citat två dagar i rad');
+        // Knappen hoppar till året och öppnar faktarutan när citatet har en händelse
+        await lp.click('#quote .quote-go');
+        await lp.waitForSelector('#quote', { state: 'hidden', timeout: T.step });
+        await lp.waitForFunction(y => document.getElementById('track').getAttribute('aria-valuenow') === y, next.year, { timeout: T.step })
+          .catch(async () => { throw new Error(`året blev ${await lp.getAttribute('#track', 'aria-valuenow')}, inte ${next.year}`); });
+        if (next.event) {
+          await lp.waitForSelector('#detail:not([hidden])', { timeout: T.step });
+        }
+        if (errs.length) throw new Error(`${width} px: ${errs.join('; ')}`);
+        notes.push(`${width} px: ${first.lang} → ${next.lang ?? ''}${next.event ? ' med faktaruta' : ''}`);
+      } finally {
+        await lp.close();
+      }
+    }
+    return `samma citat hela dagen, annat nästa dag, märkt översättning, källa med plats; ${notes.join(', ')}`;
+  });
+
   // #1712: den fristående Mer-menyn i 800 px bred vy och mobilens Meny i 640 px bred vy får inte
   // lägga de sista valen under nederkanten. Varje val rullas fram, mäts i fönstret och trycks med riktig touch.
   await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#1712)', async () => {
     const actions = [
-      ['#btn-intro', '#intro'], ['#btn-help', '#help'], ['#btn-sources', '#sources-dialog'], ['#btn-teacher', '#teacher'],
+      ['#btn-intro', '#intro'], ['#btn-help', '#help'], ['#btn-sources', '#sources-dialog'], ['#btn-quote', '#quote'], ['#btn-teacher', '#teacher'],
       ['#btn-settings', '#settings'], ['#btn-share', null], ['#btn-feedback', '#feedback'], ['#btn-support', 'popup'],
     ];
     const notes = [];
@@ -3860,7 +3930,7 @@ async function run(browser, vp) {
         notes.push(`${size.width}×${size.height}`);
       } finally { await tctx.close(); }
     }
-    return `${notes.join(' och ')}: Kom igång, Hjälp, Källor, För lärare, Inställningar, Dela, Lämna förslag och Stöd rullas fram och trycks med touch`;
+    return `${notes.join(' och ')}: Kom igång, Hjälp, Källor, Dagens citat, För lärare, Inställningar, Dela, Lämna förslag och Stöd rullas fram och trycks med touch`;
   });
 
   // #1572: i lektionsläget skalas text och kort för projektor från 1 600 px
