@@ -43801,7 +43801,10 @@
      "wd-wessex"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Winchester", "en": "Winchester", "de": "Winchester", "es": "Winchester", "fr": "Winchester"}, "wikidata": "Q172157", "at": [-1.309, 51.063], "sources": ["wd-wessex", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikidata anger Winchester, utan år; Wikipedias inledning anger ingen huvudstad.", "en": "Only Wikidata gives Winchester, without years; the introduction of the Wikipedia article gives no capital.", "de": "Nur Wikidata nennt Winchester, ohne Jahre; die Einleitung des Wikipedia-Artikels nennt keine Hauptstadt.", "es": "Solo Wikidata indica Winchester, sin años; la introducción del artículo de Wikipedia no indica capital.", "fr": "Seul Wikidata indique Winchester, sans années ; l’introduction de l’article de Wikipédia n’indique pas de capitale."}}
+   ]
   },
   {
    "id": "mercia",
@@ -43870,7 +43873,10 @@
      "wd-mercia"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Tamworth", "en": "Tamworth", "de": "Tamworth", "es": "Tamworth", "fr": "Tamworth"}, "wikidata": "Q704864", "at": [-1.695, 52.634], "sources": ["wp-mercia", "wd-mercia", "wikidata"], "review": "source-checked", "note": {"sv": "Enligt Wikipedia hade hovet ingen fast huvudstad: Repton var tidigt ett viktigt kungligt gods och kung Offa föredrog Tamworth. Wikidata anger Tamworth, utan år.", "en": "According to Wikipedia the court had no fixed capital: Repton was an important royal estate early on, and King Offa favoured Tamworth. Wikidata gives Tamworth, without years.", "de": "Laut Wikipedia hatte der Hof keine feste Hauptstadt: Repton war früh ein wichtiges Königsgut, und König Offa bevorzugte Tamworth. Wikidata nennt Tamworth ohne Jahre.", "es": "Según Wikipedia, la corte no tenía capital fija: Repton fue al principio una finca real importante y el rey Offa prefería Tamworth. Wikidata indica Tamworth, sin años.", "fr": "Selon Wikipédia, la cour n’avait pas de capitale fixe : Repton fut d’abord un important domaine royal et le roi Offa privilégiait Tamworth. Wikidata indique Tamworth, sans années."}}
+   ]
   },
   {
    "id": "northumbria",
@@ -47014,7 +47020,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Artasjat", "en": "Artashat", "de": "Artaschat", "es": "Artashat", "fr": "Artachat"}, "wikidata": "Q39560", "at": [44.551, 39.954], "sources": ["wp-armenia-antiquity", "wd-kingdom-of-armenia", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Artaxata (Artasjat), som enligt artikelns källa var huvudstad fram till 300-talet, med undantag för en kort tid i Tigranakert under Tigran den store på 000-talet f.Kr. Wikidata anger också Van och Arshakavan, utan år.", "en": "Wikipedia gives Artaxata (Artashat), which according to the article’s source remained the capital until the 4th century, apart from a brief period at Tigranocerta under Tigranes the Great in the 1st century BC. Wikidata also gives Van and Arshakavan, without years.", "de": "Wikipedia nennt Artaxata (Artaschat), das laut der Quelle des Artikels bis ins 4. Jahrhundert Hauptstadt blieb, abgesehen von einer kurzen Zeit in Tigranokerta unter Tigranes dem Großen im 1. Jahrhundert v. Chr. Wikidata nennt auch Van und Arschakawan, ohne Jahre.", "es": "Wikipedia indica Artaxata (Artashat), que según la fuente del artículo siguió siendo la capital hasta el siglo IV, salvo un breve periodo en Tigranocerta bajo Tigranes el Grande en el siglo I a. C. Wikidata también indica Van y Arshakavan, sin años.", "fr": "Wikipédia indique Artaxata (Artachat), qui selon la source de l’article resta la capitale jusqu’au IVe siècle, sauf une brève période à Tigranakert sous Tigrane le Grand au Ier siècle av. J.-C. Wikidata indique aussi Van et Archakavan, sans années."}}
+   ]
   },
   {
    "id": "himyaritiska-riket",
@@ -47060,7 +47069,11 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Zafar", "en": "Zafar", "de": "Zafar", "es": "Zafar", "fr": "Zafar"}, "wikidata": "Q140131", "at": [44.403, 14.214], "to": 300, "sources": ["wp-himyar", "wd-himyarite-kingdom", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Zafar och Sanaa från början av 300-talet; året 300 är ungefärligt. Wikidata anger bara Zafar, utan år.", "en": "Wikipedia gives Zafar, and Sanaa from the beginning of the 4th century; the year 300 is approximate. Wikidata gives only Zafar, without years.", "de": "Wikipedia nennt Zafar und ab Anfang des 4. Jahrhunderts Sanaa; das Jahr 300 ist ungefähr. Wikidata nennt nur Zafar, ohne Jahre.", "es": "Wikipedia indica Zafar y, desde comienzos del siglo IV, Saná; el año 300 es aproximado. Wikidata solo indica Zafar, sin años.", "fr": "Wikipédia indique Zafar, puis Sanaa à partir du début du IVe siècle ; l’année 300 est approximative. Wikidata n’indique que Zafar, sans années."}},
+    {"name": {"sv": "Sanaa", "en": "Sanaa", "de": "Sanaa", "es": "Saná", "fr": "Sanaa"}, "wikidata": "Q2471", "at": [44.2, 15.35], "from": 300, "sources": ["wp-himyar", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Zafar och Sanaa från början av 300-talet; året 300 är ungefärligt. Wikidata anger bara Zafar, utan år.", "en": "Wikipedia gives Zafar, and Sanaa from the beginning of the 4th century; the year 300 is approximate. Wikidata gives only Zafar, without years.", "de": "Wikipedia nennt Zafar und ab Anfang des 4. Jahrhunderts Sanaa; das Jahr 300 ist ungefähr. Wikidata nennt nur Zafar, ohne Jahre.", "es": "Wikipedia indica Zafar y, desde comienzos del siglo IV, Saná; el año 300 es aproximado. Wikidata solo indica Zafar, sin años.", "fr": "Wikipédia indique Zafar, puis Sanaa à partir du début du IVe siècle ; l’année 300 est approximative. Wikidata n’indique que Zafar, sans années."}}
+   ]
   },
   {
    "id": "liu-song",
@@ -47153,7 +47166,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Pataliputra", "en": "Pataliputra", "de": "Pataliputra", "es": "Pataliputra", "fr": "Pataliputra"}, "wikidata": "Q389755", "at": [85.144, 25.611], "sources": ["wp-shunga-empire", "wd-shunga-empire", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger också Vidisha (Besnagara), utan år.", "en": "Wikipedia also gives Vidisha (Besnagara), without years.", "de": "Wikipedia nennt auch Vidisha (Besnagara), ohne Jahre.", "es": "Wikipedia también indica Vidisha (Besnagara), sin años.", "fr": "Wikipédia indique aussi Vidisha (Besnagara), sans années."}}
+   ]
   },
   {
    "id": "funan",
@@ -50242,7 +50258,11 @@
      "wd-elam"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Anshan", "en": "Anshan", "de": "Anšan", "es": "Anshan", "fr": "Anshan"}, "wikidata": "Q569107", "at": [52.408, 30.012], "to": -1499, "sources": ["wp-elam", "wd-elam", "wikidata"], "review": "source-checked", "note": {"sv": "Wikidata anger Susa och Anshan utan år. Enligt Wikipedia låg Elams centrum först i Anshan och från mitten av andra årtusendet f.Kr. i Susa; skiftet är här satt till cirka 1500 f.Kr.", "en": "Wikidata gives Susa and Anshan without years. According to Wikipedia, Elam was first centred on Anshan and from the middle of the second millennium BC on Susa; the change is set here at about 1500 BC.", "de": "Wikidata nennt Susa und Anšan ohne Jahre. Laut Wikipedia lag das Zentrum Elams zuerst in Anšan und ab der Mitte des 2. Jahrtausends v. Chr. in Susa; der Wechsel ist hier auf etwa 1500 v. Chr. gesetzt.", "es": "Wikidata indica Susa y Anshan sin años. Según Wikipedia, el centro de Elam estuvo primero en Anshan y desde mediados del segundo milenio a. C. en Susa; el cambio se sitúa aquí hacia el 1500 a. C.", "fr": "Wikidata indique Suse et Anshan sans années. Selon Wikipédia, l’Élam était d’abord centré sur Anshan, puis sur Suse à partir du milieu du IIe millénaire av. J.-C. ; le changement est placé ici vers 1500 av. J.-C."}},
+    {"name": {"sv": "Susa", "en": "Susa", "de": "Susa", "es": "Susa", "fr": "Suse"}, "wikidata": "Q180773", "at": [48.256, 32.189], "from": -1499, "sources": ["wp-elam", "wd-elam", "wikidata"], "review": "source-checked", "note": {"sv": "Wikidata anger Susa och Anshan utan år. Enligt Wikipedia låg Elams centrum först i Anshan och från mitten av andra årtusendet f.Kr. i Susa; skiftet är här satt till cirka 1500 f.Kr.", "en": "Wikidata gives Susa and Anshan without years. According to Wikipedia, Elam was first centred on Anshan and from the middle of the second millennium BC on Susa; the change is set here at about 1500 BC.", "de": "Wikidata nennt Susa und Anšan ohne Jahre. Laut Wikipedia lag das Zentrum Elams zuerst in Anšan und ab der Mitte des 2. Jahrtausends v. Chr. in Susa; der Wechsel ist hier auf etwa 1500 v. Chr. gesetzt.", "es": "Wikidata indica Susa y Anshan sin años. Según Wikipedia, el centro de Elam estuvo primero en Anshan y desde mediados del segundo milenio a. C. en Susa; el cambio se sitúa aquí hacia el 1500 a. C.", "fr": "Wikidata indique Suse et Anshan sans années. Selon Wikipédia, l’Élam était d’abord centré sur Anshan, puis sur Suse à partir du milieu du IIe millénaire av. J.-C. ; le changement est placé ici vers 1500 av. J.-C."}}
+   ]
   },
   {
    "id": "babylonien",
@@ -51304,7 +51324,10 @@
      "wd-zayyanid-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Tlemcen", "en": "Tlemcen", "de": "Tlemcen", "es": "Tremecén", "fr": "Tlemcen"}, "wikidata": "Q185134", "at": [-1.317, 34.883], "sources": ["wp-zayyanid-dynasty", "wd-zayyanid-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedias faktaruta anger ingen huvudstad; enligt artikeln hade riket sitt centrum i Tlemcen.", "en": "Wikipedia’s infobox gives no capital; according to the article the kingdom was centred on Tlemcen.", "de": "Der Infokasten der Wikipedia nennt keine Hauptstadt; laut Artikel lag das Zentrum des Reiches in Tlemcen.", "es": "La ficha de Wikipedia no indica capital; según el artículo, el reino tenía su centro en Tremecén.", "fr": "L’infobox de Wikipédia n’indique pas de capitale ; selon l’article, le royaume était centré sur Tlemcen."}}
+   ]
   },
   {
    "id": "champa",
@@ -54944,6 +54967,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Xinzheng", "en": "Xinzheng", "de": "Xinzheng", "es": "Xinzheng", "fr": "Xinzheng"}, "wikidata": "Q17026198", "at": [113.722, 34.412], "from": -374, "sources": ["wp-han-warring-states", "wd-han-state", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Yangzhai före 375 f.Kr. och Xinzheng därefter; Wikidata anger platsen för Zhengs och Hans huvudstad i Xinzheng, utan år. Yangzhai saknar läge i källorna.", "en": "Wikipedia gives Yangzhai before 375 BC and Xinzheng after; Wikidata gives the site of the Zheng and Han capital at Xinzheng, without years. Yangzhai has no location in the sources.", "de": "Wikipedia nennt Yangzhai vor 375 v. Chr. und danach Xinzheng; Wikidata nennt die Stätte der Hauptstadt von Zheng und Han in Xinzheng, ohne Jahre. Für Yangzhai geben die Quellen keine Lage an.", "es": "Wikipedia indica Yangzhai antes del 375 a. C. y Xinzheng después; Wikidata indica el sitio de la capital de Zheng y Han en Xinzheng, sin años. Yangzhai no tiene ubicación en las fuentes.", "fr": "Wikipédia indique Yangzhai avant 375 av. J.-C., puis Xinzheng ; Wikidata indique le site de la capitale de Zheng et de Han à Xinzheng, sans années. Yangzhai n’a pas de localisation dans les sources."}}
    ]
   },
   {
@@ -55826,7 +55852,10 @@
      "wd-shravasti"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Shravasti", "en": "Shravasti", "de": "Shravasti", "es": "Shravasti", "fr": "Sāvatthī"}, "wikidata": "Q2594448", "at": [82.051, 27.517], "sources": ["wp-kosala", "wd-kosala", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Ayodhya och Shravasti (i norra Kosala), utan år; Wikidata anger Shravasti.", "en": "Wikipedia gives Ayodhya and Shravasti (in northern Kosala), without years; Wikidata gives Shravasti.", "de": "Wikipedia nennt Ayodhya und Shravasti (im nördlichen Kosala), ohne Jahre; Wikidata nennt Shravasti.", "es": "Wikipedia indica Ayodhya y Shravasti (en el norte de Kosala), sin años; Wikidata indica Shravasti.", "fr": "Wikipédia indique Ayodhya et Sāvatthī (dans le nord du Kosala), sans années ; Wikidata indique Sāvatthī."}}
+   ]
   },
   {
    "id": "surasena",
@@ -57354,7 +57383,10 @@
      "wd-shishunaga-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Rajgir", "en": "Rajgir", "de": "Rajgir", "es": "Rajgir", "fr": "Rajgir"}, "wikidata": "Q863683", "at": [85.42, 25.03], "sources": ["wp-shaishunaga-dynasty", "wd-shishunaga-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Rajgir som huvudstad, Vaishali som den andra och senare Pataliputra, utan år; Wikidata anger Rajgir.", "en": "Wikipedia gives Rajgir as the main capital, Vaishali as the secondary one and later Pataliputra, without years; Wikidata gives Rajgir.", "de": "Wikipedia nennt Rajgir als Hauptsitz, Vaishali als zweiten und später Pataliputra, ohne Jahre; Wikidata nennt Rajgir.", "es": "Wikipedia indica Rajgir como capital principal, Vaishali como secundaria y más tarde Pataliputra, sin años; Wikidata indica Rajgir.", "fr": "Wikipédia indique Rajgir comme capitale principale, Vaishali comme capitale secondaire, puis Pataliputra, sans années ; Wikidata indique Rajgir."}}
+   ]
   },
   {
    "id": "staten-jin",
@@ -57442,7 +57474,10 @@
      "wd-wu-state"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Wu (Suzhou)", "en": "Wu (Suzhou)", "de": "Wu (Suzhou)", "es": "Wu (Suzhou)", "fr": "Wu (Suzhou)"}, "wikidata": "Q3092999", "at": [120.619, 31.313], "sources": ["wp-wu-state", "wd-wu-state", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger huvudstaden Wu i dagens Wuxi och Suzhou; Wikidata anger Wu härad i Suzhou.", "en": "Wikipedia gives the capital Wu in present-day Wuxi and Suzhou; Wikidata gives Wu County in Suzhou.", "de": "Wikipedia nennt die Hauptstadt Wu im heutigen Wuxi und Suzhou; Wikidata nennt den Kreis Wu in Suzhou.", "es": "Wikipedia indica la capital Wu, en las actuales Wuxi y Suzhou; Wikidata indica el distrito de Wu, en Suzhou.", "fr": "Wikipédia indique la capitale Wu, dans les actuelles Wuxi et Suzhou ; Wikidata indique le xian de Wu, à Suzhou."}}
+   ]
   },
   {
    "id": "staten-qi",
@@ -57533,7 +57568,10 @@
      "wd-yue-state"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kuaiji (Shaoxing)", "en": "Kuaiji (Shaoxing)", "de": "Kuaiji (Shaoxing)", "es": "Kuaiji (Shaoxing)", "fr": "Kuaiji (Shaoxing)"}, "wikidata": "Q42666", "at": [120.583, 30.0], "sources": ["wp-yue-state", "wd-yue-state", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Kuaiji (dagens Shaoxing) och senare Wu, utan år; Wikidata anger Shaoxing.", "en": "Wikipedia gives Kuaiji (present-day Shaoxing) and later Wu, without years; Wikidata gives Shaoxing.", "de": "Wikipedia nennt Kuaiji (das heutige Shaoxing) und später Wu, ohne Jahre; Wikidata nennt Shaoxing.", "es": "Wikipedia indica Kuaiji (la actual Shaoxing) y más tarde Wu, sin años; Wikidata indica Shaoxing.", "fr": "Wikipédia indique Kuaiji (l’actuelle Shaoxing), puis Wu, sans années ; Wikidata indique Shaoxing."}}
+   ]
   },
   {
    "id": "staten-wei",
@@ -57624,7 +57662,10 @@
      "wd-zhao-state"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Handan", "en": "Handan", "de": "Handan", "es": "Handan", "fr": "Handan"}, "wikidata": "Q58570", "at": [114.489, 36.612], "sources": ["wp-zhao-state", "wd-zhao-state", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Jinyang (dagens Taiyuan) och Handan, utan år; Wikidata anger Handan.", "en": "Wikipedia gives Jinyang (present-day Taiyuan) and Handan, without years; Wikidata gives Handan.", "de": "Wikipedia nennt Jinyang (das heutige Taiyuan) und Handan, ohne Jahre; Wikidata nennt Handan.", "es": "Wikipedia indica Jinyang (la actual Taiyuan) y Handan, sin años; Wikidata indica Handan.", "fr": "Wikipédia indique Jinyang (l’actuelle Taiyuan) et Handan, sans années ; Wikidata indique Handan."}}
+   ]
   },
   {
    "id": "tjugoandra-dynastin",
@@ -60768,7 +60809,10 @@
      "wp-ajmer"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Valabhi", "en": "Vallabhi", "de": "Vallabhi", "es": "Vallabhi", "fr": "Vallabhi"}, "wikidata": "Q1534153", "at": [71.95, 21.867], "sources": ["wp-maitraka-dynasty", "wd-maitraka-dynasty", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "bengalsultanatet",
