@@ -1533,11 +1533,13 @@ async function run(browser, vp) {
     if (await introButton.isHidden() && await page.isVisible('#btn-more')) await page.click('#btn-more');
     await visible('#btn-intro');
     if ((await introButton.textContent()).trim() !== 'Kom igång') throw new Error('knappen under Mer har fel text');
+    const yearBeforeIntro = await year();
     await introButton.click();
     await visible('#intro');
     if ((await year()) !== '1889') throw new Error(`introduktionen startade på ${await year()} i stället för 1889`);
     const first = (await page.textContent('#intro')).replace(/\s+/g, ' ').trim();
     if (!first.includes('Eiffeltornet')) throw new Error('introduktionens första steg saknar den valda händelsen');
+    if (!/Vi hoppar till 1889/.test(first)) throw new Error('introduktionens första steg säger inte i förväg att året flyttas till 1889 (#3404)');
     await page.click('#intro-next');
     const second = (await page.textContent('#intro')).replace(/\s+/g, ' ').trim();
     if (!second.includes('Nintendo') || !second.includes('Samma år som Eiffeltornet')) throw new Error('introduktionen visar inte fun facten med två platser');
@@ -1546,6 +1548,12 @@ async function run(browser, vp) {
     await page.keyboard.press('Escape');
     await hidden('#intro');
     if ((await year()) !== '1889') throw new Error('året ändrades när introduktionen stängdes');
+    // Vägen tillbaka till året före introduktionen (#3404, U-02): raden "Från …" med Tillbaka visas när introduktionen stängs
+    await visible('#jump-back');
+    if (!(await page.textContent('#jump-back-text')).includes(yearBeforeIntro.replace(/\s+/g, ' ').trim().split(' ')[0])) throw new Error(`återgångsraden nämner inte startåret: ${await page.textContent('#jump-back-text')}`);
+    await page.click('#jump-back-button');
+    if ((await year()) !== yearBeforeIntro) throw new Error(`Tillbaka efter introduktionen gav ${await year()} i stället för ${yearBeforeIntro}`);
+    await hidden('#jump-back');
     if (await page.evaluate(() => localStorage.getItem('hg-intro-seen') !== null)) throw new Error('introduktionen använder fortfarande hg-intro-seen');
 
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -3089,7 +3097,7 @@ async function run(browser, vp) {
       };
       const muren = await step('kinesiska-muren');
       if (muren.mark !== 'Kinesiska muren') throw new Error(`steget om muren har markören "${muren.mark}"`);
-      if (muren.events !== false || muren.count !== '0') throw new Error(`steget om muren visar händelser (lager ${muren.events}, räknare ${muren.count})`);
+      if (muren.events !== false || muren.count !== '–') throw new Error(`steget om muren visar händelser (lager ${muren.events}, räknare ${muren.count})`);
       const ny = await step('washingtons-tander');
       if (ny.mark !== 'Federal Hall, New York' || ny.events !== false) throw new Error(`steget om Washington: markören "${ny.mark}", händelser ${ny.events}`);
       const frankrike = await step('lat-dem-ata-kakor');
@@ -11023,7 +11031,7 @@ async function run(browser, vp) {
       if (!/^3000 f\.Kr\.–i dag: en tiondel ≈ \d/.test(inSegment)) throw new Error(`skalraden inne i ett segment (reglagets namn, sedan skalan, #1959): "${inSegment}"`);
       await fresh.mouse.move(X(0.30), Y); // ett enda hopp över skarven, så att statusraden hinner läsa upp det en gång
       const crossed = (await note.textContent()).trim();
-      if (!/^Ny skala: en tiondel ≈ \d[\d\s ]* år \(förut \d/.test(crossed)) throw new Error(`skalraden efter skarven: "${crossed}"`);
+      if (!/^Nu: en tiondel av reglaget ≈ \d[\d\s\u00a0]* år \(förut \d/.test(crossed)) throw new Error(`skalraden efter skarven: "${crossed}"`);
       const m = await fresh.evaluate(() => {
         const r = id => document.getElementById(id).getBoundingClientRect();
         const n = document.getElementById('timeline-scale-note');
@@ -11044,7 +11052,7 @@ async function run(browser, vp) {
       // 5. Tangentbord: Home går till reglagets första år, över alla skarvar, och raden säger den nya skalan
       await fresh.focus('#track'); await fresh.keyboard.press('End'); await fresh.keyboard.press('Home');
       const afterHome = (await note.textContent()).trim();
-      if (!/≈ 1200 år/.test(afterHome)) throw new Error(`skalraden efter Home: "${afterHome}"`);
+      if (!/1200 år/.test(afterHome)) throw new Error(`skalraden efter Home: "${afterHome}"`);
       // 6. Raden försvinner av sig själv och teckenförklaringen kommer tillbaka
       await note.waitFor({ state: 'hidden', timeout: 9000 });
       if (await fresh.evaluate(() => getComputedStyle(document.getElementById('timeline-legend')).visibility) !== 'visible') throw new Error('teckenförklaringen kom inte tillbaka');
@@ -11299,7 +11307,7 @@ async function run(browser, vp) {
       await hidden('#layer-menu');
       await page.click('#btn-panel');
       await visible('#panel');
-      if ((await page.locator('#panel-sub').textContent()).trim() !== 'Händelselagret är avstängt.') {
+      if ((await page.locator('#panel-sub').textContent()).trim() !== 'Händelser är avstängda, så här visas ingenting ännu.') {
         throw new Error('Samtidigt förklarar inte att händelselagret är avstängt');
       }
       await page.getByRole('button', { name: 'Slå på händelselagret' }).click();
@@ -11802,6 +11810,35 @@ async function run(browser, vp) {
       if (r.dd !== want.cities.join(', ')) throw new Error(`städerna ${r.dd}, väntade ${want.cities.join(', ')}`);
       if (!/inte när/.test(r.note ?? '')) throw new Error(`förklaringen saknas: ${r.note}`);
       return `${r.dt}: ${r.dd}; ${r.note}`;
+    } finally {
+      await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); }).catch(() => {});
+      await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step }).catch(() => {});
+      await page.evaluate(() => { location.hash = '#y=1325'; }).catch(() => {});
+      await page.waitForFunction(() => !/[&#]f=/.test(location.hash), null, { timeout: T.step }).catch(() => {});
+    }
+  });
+
+  // #3436: ett rike utan faktaruta (bara kartdata) visar ändå huvudstäderna och "huvudstad okänd", med källorna under
+  await check('rike utan faktaruta visar huvudstaden (#3436)', async () => {
+    try {
+      const want = await page.evaluate(async () => {
+        const { groups } = await fetch('data/genererat/riken.json').then(res => res.json());
+        const k = groups.find(x => x.id === 'kushan'), j = groups.find(x => x.id === 'jindynastin-jurchen');
+        return { kushan: (k?.capitalUnknown?.cities ?? []).map(c => c.sv), facts: !!(k?.hasFacts || k?.facts || j?.hasFacts || j?.facts),
+          jin: (j?.capitals ?? []).find(c => (c.from ?? j.from) <= 1200 && 1200 <= (c.to ?? j.to))?.name?.sv };
+      });
+      if (want.kushan.length < 2 || !want.jin) throw new Error(`datan saknas: ${JSON.stringify(want)}`);
+      if (want.facts) throw new Error('Kushan eller Jindynastin har fått en faktaruta; välj andra riken för kontrollen');
+      await page.evaluate(() => { location.hash = '#y=100&f=empire:kushan'; });
+      await page.waitForSelector('#detail .empire-about-sources', { state: 'visible', timeout: T.step });
+      await page.waitForSelector('#detail .capital-unknown', { state: 'attached', timeout: T.step });
+      const k = await page.evaluate(() => ({ dd: document.querySelector('#detail .capital-unknown dd')?.textContent.trim(),
+        src: document.querySelector('#detail .src a')?.textContent.trim() }));
+      if (k.dd !== want.kushan.join(', ')) throw new Error(`Kushan: städerna ${k.dd}, väntade ${want.kushan.join(', ')}`);
+      if (!k.src) throw new Error('Kushan: källan under huvudstaden saknas');
+      await page.evaluate(() => { location.hash = '#y=1200&f=empire:jindynastin-jurchen'; });
+      await page.waitForFunction(name => [...document.querySelectorAll('#detail .capital-now dd')].some(d => d.textContent.trim() === name), want.jin, { timeout: T.step });
+      return `Kushan: ${k.dd} (${k.src}); Jindynastin 1200: ${want.jin}`;
     } finally {
       await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); }).catch(() => {});
       await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step }).catch(() => {});

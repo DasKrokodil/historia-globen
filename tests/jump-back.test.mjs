@@ -54,6 +54,16 @@ test('Tillbaka återställer år och kamera, sparar historiken och lämnar synli
     elements['jump-back-button'].dispatchEvent(new Event('click'));
     assert.equal(timeline.year, 1600);
     assert.equal(elements['jump-back'].hidden, true);
+    // offer: erbjuder en väg tillbaka utan att själv flytta något (introduktionen, #3404)
+    timeline.year = 1889;
+    back.offer({ year: 1325, camera }, elements.source);
+    assert.equal(elements['jump-back'].hidden, false);
+    assert.equal(elements['jump-back-text'].textContent, 'Från 1325');
+    assert.equal(timeline.year, 1889, 'offer flyttar inte året');
+    elements['jump-back-button'].dispatchEvent(new Event('click'));
+    assert.equal(timeline.year, 1325);
+    assert.deepEqual(globe.view, camera);
+    assert.equal(elements['jump-back'].hidden, true);
   } finally { globalThis.document = oldDocument; globalThis.window = oldWindow; }
 });
 

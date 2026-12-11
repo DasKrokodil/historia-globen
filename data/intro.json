@@ -7,7 +7,7 @@
       "kind": "event",
       "event": "eiffeltornet",
       "title": { "sv": "Ett år, en plats", "en": "One year, one place", "fr": "Une année, un lieu", "de": "Ein Jahr, ein Ort", "es": "Un año, un lugar" },
-      "text": { "sv": "Börja med en händelse på globen.", "en": "Start with an event on the globe.", "fr": "Commencez par un événement sur le globe.", "de": "Beginne mit einem Ereignis auf dem Globus.", "es": "Empieza con un acontecimiento en el globo." }
+      "text": { "sv": "Vi hoppar till 1889, året då Eiffeltornet stod klart. Du kan hoppa tillbaka när du vill.", "en": "We jump to 1889, the year the Eiffel Tower was completed. You can jump back whenever you like.", "fr": "Nous sautons à 1889, l’année où la tour Eiffel a été achevée. Vous pouvez revenir en arrière quand vous voulez.", "de": "Wir springen ins Jahr 1889, in dem der Eiffelturm fertiggestellt wurde. Sie können jederzeit zurückspringen.", "es": "Saltamos a 1889, el año en que se terminó la torre Eiffel. Puede volver atrás cuando quiera." }
     },
     {
       "kind": "funfact",
