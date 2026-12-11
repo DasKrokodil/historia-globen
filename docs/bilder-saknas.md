@@ -2042,3 +2042,27 @@ Sju av nitton händelser fick en bild (`belagringen-av-pyongyang-1593`, `adi-gra
 | `svalten-i-bengalen-1770` | Enda kandidaten är en illustration ur The Graphic 1874 av en senare svält i Bengalen, alltså fel händelse. |
 | `tenmei-svalten` | Illustrationen från 1790-talet har okänd upphovsperson men är märkt CC BY-SA 4.0, så licensen är oklar; den andra kandidaten är ett nutida foto av minnesstenar. |
 | `norra-expeditionen-taiping` | Bara ett foto från 1928 av Chiang Kai-shek, fel motiv. |
+
+
+## Asien 1857–1950, nya söksätt (#3094, 2026-12-11)
+
+Tre av nitton händelser fick en bild (`slaget-vid-quingua`, `svalten-i-bengalen-1943`, `lydda-och-ramle-1948`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De sexton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `indiska-upproret-1857` | Bara en karta ur en atlas från 1912. |
+| `slaget-vid-shanghai-1861` | Båda kandidaterna är foton från striderna i Shanghai 1937, alltså fel händelse. |
+| `tredje-slaget-vid-nanjing` | Passande kinesiskt tryck, men filen är bara 538 px bred och licensen är bara antagen (PD-old-assumed) med en webbplats som källa. |
+| `bac-ninh-falttaget` | Passande Épinalbild från 1884, men filen är bara 416 px bred. |
+| `rysk-japanska-kriget` | Bara ett collage av flera bilder. |
+| `raja-harishchandra-har-premiar` | Bara en tidningsannons, och den är bara 256 px bred. |
+| `turkiska-frihetskriget` | Bara ett collage av flera bilder. |
+| `andra-kinesisk-japanska-kriget` | Bara en modern karta. |
+| `jordbavningen-i-erzincan-1939` | Bara en modern världskarta och ett nutida foto av ett monument. |
+| `svalten-i-henan-1942` | Licensen är oklar: filsidan anger PD-China för ett foto av den amerikanske fotografen Harrison Forman, utan uppgift om var och när det publicerades. |
+| `arabisk-israeliska-kriget-1948` | Bara en modern karta. |
+| `nordkoreas-anfall-1950` | Fel motiv: ett amerikanskt anfall mot tåg i Nordkorea och en sydkoreansk torpedbåt, inget från det nordkoreanska anfallet. |
+| `boxarupproret` | Stereokortet finns bara i 572 px bredd, under gränsen på cirka 600 px. |
+| `nanjingmassakern` | Den enda fria bilden visar döda kroppar; för drastisk för en glob som också används av elever. |
+| `operation-yoav` | Fotot är fritt i Israel (PD-Israel) men skyddat i USA (URAA); lämnas tills en människa bedömt det, som tidigare. |
+| `operation-uvda` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 3.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
