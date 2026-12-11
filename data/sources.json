@@ -7764,6 +7764,11 @@
     {"id": "nasa-apollo11-presskonferens", "title": "NASA: Apollo 11 30th Anniversary Press Conference, frågan till Neil Armstrong om ordet ”a”", "url": "https://www.nasa.gov/wp-content/uploads/static/history/ap11ann/pressconf.htm", "license": "Public domain", "checked": "2026-12-08"},
     {"id": "wp-moctezuma-ii", "title": "Moctezuma II – Wikipedia", "url": "https://en.wikipedia.org/wiki/Moctezuma_II", "license": "CC BY-SA 4.0", "checked": "2026-12-10"},
     {"id": "wp-cuauhtemoc", "title": "Cuauhtémoc – Wikipedia", "url": "https://en.wikipedia.org/wiki/Cuauht%C3%A9moc", "license": "CC BY-SA 4.0", "checked": "2026-12-10"},
-    {"id": "wp-tlaxcala-nahua", "title": "Tlaxcala (Nahua state) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Tlaxcala_(Nahua_state)", "license": "CC BY-SA 4.0", "checked": "2026-12-10"}
+    {"id": "wp-tlaxcala-nahua", "title": "Tlaxcala (Nahua state) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Tlaxcala_(Nahua_state)", "license": "CC BY-SA 4.0", "checked": "2026-12-10"},
+    {"id": "wd-sultanate-of-mogadishu", "title": "Sultanate of Mogadishu (Q861784) – Wikidata", "url": "https://www.wikidata.org/wiki/Q861784", "license": "CC0", "checked": "2026-12-11"},
+    {"id": "wd-mogadishu", "title": "Mogadishu (Q2449) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2449", "license": "CC0", "checked": "2026-12-11"},
+    {"id": "wp-sultanate-of-mogadishu", "title": "Sultanate of Mogadishu – Wikipedia (engelska)", "url": "https://en.wikipedia.org/wiki/Sultanate_of_Mogadishu", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
+    {"id": "wp-sv-sultanate-of-mogadishu", "title": "Sultanatet Mogadishu – Wikipedia (svenska)", "url": "https://sv.wikipedia.org/wiki/Sultanatet_Mogadishu", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
+    {"id": "wikidata-help-dates", "title": "Help:Dates – Wikidata (hur precision 7, århundrade, tolkas)", "url": "https://www.wikidata.org/wiki/Help:Dates", "license": "CC BY-SA 4.0", "checked": "2026-12-11"}
   ]
 }

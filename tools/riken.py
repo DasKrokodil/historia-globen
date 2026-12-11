@@ -567,6 +567,8 @@ GROUPS = {
     'jolof': ('Jolof', 'Jolof Empire', [], {'color': '#8a4aa8'}),
     'dahomey': ('Dahomey', 'Dahomey', [], {'color': '#3a5fc0'}),
     'kungariket-kaffa': ('Kungariket Kaffa', 'Kingdom of Kaffa', [], {'color': '#b04a7a'}),
+    # Omgång 2 (#2983): Wikidatas århundraden (precision 7) räknas om enligt docs/beslut/2026-12-11-precision-7-beslutat-2983.md
+    'sultanatet-mogadishu': ('Sultanatet Mogadishu', 'Sultanate of Mogadishu', [], {'color': '#4a9a6a'}),
     # R7 (#407): stater i Amerika som krigen och resorna behöver (inbördeskriget, Paraguaykriget, mexikanska revolutionen)
     'usa': ('USA', 'United States', [
         # Cliopatria räknar Japan till USA 1947–1966 och Okinawa till och med 2005, också de år då Japan är eget land
