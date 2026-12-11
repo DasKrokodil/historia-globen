@@ -2198,3 +2198,26 @@ Nio av sjutton händelser fick en bild (`pessekanoten`, `barumkvinnan`, `ilumets
 | `gravfaltet-i-naltjik` | Bara ett nutida foto av den judiska begravningsplatsen i Naltjik, fel motiv. |
 | `hallmalningarna-i-astuvansalmi` | Klippan syns men målningarna går inte att urskilja, filsidan saknar datum och licensen är bara GFDL med relicensiering. |
 | `elfenbensdamen-i-valencina` | Bara en forskningsfigur med guldfolie från en grop nära graven och jämförelsefynd från andra platser, inte elfenbensdamen eller hennes grav. |
+
+
+## Europa 2250 f.Kr.–101, nya söksätt (#3098, 2026-12-11)
+
+Två av sjutton händelser fick en bild (`nebra-himmelsskivan`, `tjerniachovkulturen`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De femton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `kyla-i-alperna-4-2` | Bara ett modernt diagram över en annan period (romersk tid) och en klimatkarta över Sydasien. |
+| `pest-i-bronsalderns-britannien` | Bara en karikatyr från 1819 om ett annat ämne och en modern karta över Europa 1740. |
+| `kalliasfreden` | Bara en modern karta över grekisk-persiska krigen. |
+| `tollundmannen` | Bilden är bara 391 px bred, för liten. |
+| `slaget-vid-allia` | Målningen från 1893 visar Brennus med byte och nakna fångar, inte slaget, och är en fantasibild; för osäker och olämplig. |
+| `arkimedes-i-syrakusa` | Bara ett nutida monument (konstverk) och en byggnad i Syracuse i USA, fel plats. |
+| `puniska-krigen` | Bara en modern karta. |
+| `slaget-vid-egadiska-oarna` | Bara en modern karta. |
+| `hannibal-over-alperna` | Bara en modern karta över Hannibals väg. |
+| `slaget-vid-cannae` | Bara ett modernt slagdiagram. |
+| `biatec-mynten` | En nutida informationstavla och en sammansatt bild med ett modernt 5-kronorsmynt där det keltiska myntet är för litet (cirka 400 px). |
+| `gravfaltet-vid-driffield-terrace` | Bara en modern karta över klockbägarkulturen, fel tid och motiv. |
+| `kopparbrytning-pa-great-orme` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 2.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
+| `solvagnen-fran-trundholm` | Bildverktyget godkände inte filen (('flaggad', ['motsägelse: filsidans mallar ({{cc-by-sa-2.5}}) och API:et ("CC BY-SA 3.0") anger olika licens'])). |
+| `slaget-vid-mylae` | Bildverktyget godkände inte filen (('flaggad', ['licensen kunde inte avgöras (inga igenkända licensmallar; API: "No restrictions")'])). |
