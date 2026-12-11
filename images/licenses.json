@@ -3192,6 +3192,21 @@
       }
     },
     {
+      "eventId": "de-clieu-kaffe-till-martinique",
+      "eventTitle": "De Clieu för kaffeplantor till Martinique",
+      "file": "images/events/de-clieu-kaffe-till-martinique.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-de-clieu-kaffe-till-martinique",
+        "title": "Gabriel de Clieu – okänd fransk konstnär, 1700-talet (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gabriel_de_Clieu.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "defenestrationen-1419",
       "eventTitle": "Hussiterna: den första defenestrationen i Prag",
       "file": "images/events/defenestrationen-1419.webp",
@@ -3738,6 +3753,21 @@
         "url": "https://www.loc.gov/pictures/item/2022635976/",
         "license": "No known restrictions on publication",
         "checked": "2026-10-29"
+      }
+    },
+    {
+      "eventId": "eisai-tefron-till-japan-1191",
+      "eventTitle": "Eisai för med sig tefrön från Kina till Japan",
+      "file": "images/events/eisai-tefron-till-japan-1191.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-eisai-tefron-till-japan-1191",
+        "title": "Myoan-Eisai-Kennin-ji-Portrait – okänd konstnär (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Myoan-Eisai-Kennin-ji-Portrait.png",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -9153,6 +9183,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Cabildoabierto-Subercaseaux.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "majs-nar-perus-kust",
+      "eventTitle": "Majsen når Perus kust",
+      "file": "images/events/majs-nar-perus-kust.webp",
+      "kind": "historisk",
+      "credit": "AlisonRuthHughes / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-majs-nar-perus-kust",
+        "title": "Huaca Prieta-3 – AlisonRuthHughes (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Huaca_Prieta-3.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -17610,6 +17655,21 @@
       }
     },
     {
+      "eventId": "te-i-han-yangling",
+      "eventTitle": "Te i kejsar Jings gravanläggning",
+      "file": "images/events/te-i-han-yangling.webp",
+      "kind": "historisk",
+      "credit": "Brücke-Osteuropa / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-te-i-han-yangling",
+        "title": "Han Yang Ling 01 – Brücke-Osteuropa (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Han_Yang_Ling_01.JPG",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "tebbutts-komet-1861",
       "eventTitle": "John Tebbutt upptäcker den stora kometen 1861",
       "file": "images/events/tebbutts-komet-1861.webp",
@@ -17805,6 +17865,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:The_old_and_the_young_flee_Tet_offensive_fighting_in_Hue,_managing_to_reach_the_south_shore_of_the_Perfume_River_despite_this_blown_bridge_HD-SN-99-02065.jpg",
         "license": "Public domain",
         "checked": "2026-10-30"
+      }
+    },
+    {
+      "eventId": "tetteh-quarshie-planterar-kakao-1879",
+      "eventTitle": "Tetteh Quarshie planterar kakao i Mampong",
+      "file": "images/events/tetteh-quarshie-planterar-kakao-1879.webp",
+      "kind": "historisk",
+      "credit": "Obruni / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-tetteh-quarshie-planterar-kakao-1879",
+        "title": "Tetteh Quarshie Cocao Farm - One of the original trees, planted 1879 – Obruni (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tetteh_Quarshie_Cocao_Farm_-_One_of_the_original_trees,_planted_1879.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
