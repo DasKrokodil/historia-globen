@@ -22051,6 +22051,76 @@
    }
   },
   {
+   "id": "sultanatet-mogadishu",
+   "name": {
+    "sv": "Sultanatet Mogadishu",
+    "en": "Sultanate of Mogadishu",
+    "de": "Sultanat Mogadischu",
+    "es": "Sultanato de Mogadiscio",
+    "fr": "Sultanat de Mogadiscio"
+   },
+   "color": "#4a9a6a",
+   "from": 901,
+   "to": 1599,
+   "polities": [],
+   "capitalPoint": {
+    "wikidata": "Q861784",
+    "point": {
+     "type": "Point",
+     "coordinates": [
+      45.34194,
+      2.03917
+     ]
+    },
+    "capital": {
+     "name": {
+      "sv": "Mogadishu",
+      "en": "Mogadishu",
+      "de": "Mogadischu",
+      "es": "Mogadiscio",
+      "fr": "Mogadiscio"
+     },
+     "wikidata": "Q2449"
+    },
+    "founded": 901,
+    "dissolved": 1599,
+    "edtf": "09XX/15XX",
+    "precision": 7,
+    "note": {
+     "sv": "Wikidata anger århundraden, inte år: början på 900-talet och slutet på 1500-talet. Wikidata räknar århundraden strikt (900-talet som 901–1000), och kartan visar romben 901–1599, de år som båda räkningarna är överens om (beslut 2026-12-11). Engelska Wikipedia anger också 900-talet till 1500-talet och skriver att Fakhr al-Din-dynastin styrde till slutet av 1500-talet eller början av 1600-talet. Källorna skiljer sig: svenska Wikipedia anger 900-talet till 1600-talet och att sultanatet blev en del av Sultanatet Ajuran under 1600-talet. Huvudstaden är Mogadishu i Wikidata och engelska Wikipedia; kartan använder stadens koordinat.",
+     "en": "Wikidata gives centuries, not years: a start in the 10th century and an end in the 16th century. Wikidata counts centuries strictly (the 10th century as 901–1000), and the map shows the diamond for 901–1599, the years on which both ways of counting agree (decision of 11 December 2026). English Wikipedia also gives the 10th to the 16th century and says that the Fakhr al-Din dynasty ruled until the late 16th century or the start of the 17th. The sources differ: Swedish Wikipedia gives the 10th to the 17th century and says that the sultanate became part of the Ajuran Sultanate in the 17th century. The capital is Mogadishu in Wikidata and English Wikipedia; the map uses the city’s coordinate.",
+     "de": "Wikidata nennt Jahrhunderte, keine Jahre: einen Beginn im 10. und ein Ende im 16. Jahrhundert. Wikidata zählt Jahrhunderte streng (das 10. Jahrhundert als 901–1000), und die Karte zeigt die Raute 901–1599, die Jahre, in denen beide Zählweisen übereinstimmen (Beschluss vom 11. Dezember 2026). Die englische Wikipedia nennt ebenfalls das 10. bis 16. Jahrhundert und schreibt, die Fakhr-al-Din-Dynastie habe bis zum späten 16. oder frühen 17. Jahrhundert geherrscht. Die Quellen weichen ab: Die schwedische Wikipedia nennt das 10. bis 17. Jahrhundert und sagt, das Sultanat sei im 17. Jahrhundert Teil des Sultanats Ajuran geworden. Hauptstadt ist Mogadischu laut Wikidata und der englischen Wikipedia; die Karte verwendet die Koordinate der Stadt.",
+     "es": "Wikidata indica siglos, no años: un inicio en el siglo X y un final en el siglo XVI. Wikidata cuenta los siglos de forma estricta (el siglo X como 901–1000), y el mapa muestra el rombo en 901–1599, los años en que coinciden ambas formas de contar (decisión del 11 de diciembre de 2026). La Wikipedia en inglés indica también del siglo X al XVI y dice que la dinastía Fakhr al-Din gobernó hasta finales del siglo XVI o comienzos del XVII. Las fuentes difieren: la Wikipedia en sueco indica del siglo X al XVII y que el sultanato pasó a formar parte del Sultanato Ajuran en el siglo XVII. La capital es Mogadiscio según Wikidata y la Wikipedia en inglés; el mapa usa la coordenada de la ciudad.",
+     "fr": "Wikidata indique des siècles, non des années : un début au Xe siècle et une fin au XVIe siècle. Wikidata compte les siècles de façon stricte (le Xe siècle comme 901–1000), et la carte montre le losange de 901 à 1599, les années sur lesquelles les deux façons de compter s’accordent (décision du 11 décembre 2026). Wikipédia en anglais indique aussi du Xe au XVIe siècle et précise que la dynastie Fakhr al-Din a régné jusqu’à la fin du XVIe siècle ou au début du XVIIe. Les sources diffèrent : Wikipédia en suédois indique du Xe au XVIIe siècle et que le sultanat est devenu une partie du sultanat Ajuran au XVIIe siècle. La capitale est Mogadiscio selon Wikidata et Wikipédia en anglais ; la carte utilise la coordonnée de la ville."
+    },
+    "sources": [
+     "wd-sultanate-of-mogadishu",
+     "wd-mogadishu",
+     "wp-sultanate-of-mogadishu",
+     "wp-sv-sultanate-of-mogadishu",
+     "wikidata-help-dates"
+    ],
+    "review": "source-checked"
+   },
+   "facts": {
+    "summary": {
+     "sv": "Sultanatet Mogadishu var ett medeltida muslimskt sultanat med centrum i Mogadishu i dagens södra Somalia. Det fanns enligt källorna från 900-talet till 1500-talet eller 1600-talet.",
+     "en": "The Sultanate of Mogadishu was a medieval Muslim sultanate centred on Mogadishu in present-day southern Somalia. According to the sources it existed from the 10th century to the 16th or 17th century.",
+     "de": "Das Sultanat Mogadischu war ein mittelalterliches muslimisches Sultanat mit Zentrum in Mogadischu im heutigen Süden Somalias. Nach den Quellen bestand es vom 10. bis zum 16. oder 17. Jahrhundert.",
+     "es": "El sultanato de Mogadiscio fue un sultanato musulmán medieval con centro en Mogadiscio, en el sur de la actual Somalia. Según las fuentes existió del siglo X al siglo XVI o XVII.",
+     "fr": "Le sultanat de Mogadiscio était un sultanat musulman médiéval centré sur Mogadiscio, dans l’actuel sud de la Somalie. Selon les sources, il a existé du Xe au XVIe ou XVIIe siècle."
+    },
+    "sources": [
+     "wd-sultanate-of-mogadishu",
+     "wd-mogadishu",
+     "wp-sultanate-of-mogadishu",
+     "wp-sv-sultanate-of-mogadishu",
+     "wikidata-help-dates"
+    ],
+    "review": "source-checked"
+   }
+  },
+  {
    "id": "usa",
    "modernState": true,
    "name": {
