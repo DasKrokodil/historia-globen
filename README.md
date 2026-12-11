@@ -309,6 +309,8 @@ För temat Mat och grödor (#2660) är de nya händelserna kontrollerade mot eng
 
 För temat Transport och kommunikation (#2659) är de nya händelserna kontrollerade mot engelska Wikipedia (CC BY-SA 4.0, länkade faktakällor, en källpost `wp-*` per artikel) och Wikidata (CC0) för årtal och koordinater. Linjernas sträckning är inte byggd än; Itiner-e och OpenStreetMap används inte i den här omgången. Händelsetexterna är projektets egna.
 
+För temat Miljöhistoria (#2658) är de nya händelserna kontrollerade mot engelska Wikipedia (CC BY-SA 4.0, länkade faktakällor, en källpost `wp-*` per artikel) och Wikidata (CC0, en källpost `wd-*` per plats eller `wikidata` för händelsens egen post), som ger datum och koordinater. Elva bilder kommer från Wikimedia Commons under public domain, CC BY 2.0, CC BY-SA 2.0 och CC BY-SA 3.0, med en källpost per filsida. Ingen text eller data är kopierad; händelsetexterna är projektets egna.
+
 Se också [licenssammanställningen](CONTENT-LICENSE.md), [tredjepartsnotiserna](THIRD-PARTY-NOTICES.md) och de maskinläsbara manifesten `data/licenses.json` och `images/licenses.json`.
 
 - **Koden** är licensierad under [GNU GPL v3.0](LICENSE). Du får använda, ändra och sprida den, men det du sprider vidare måste också vara öppet under GPL.

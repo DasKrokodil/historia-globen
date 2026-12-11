@@ -2175,6 +2175,21 @@
       }
     },
     {
+      "eventId": "black-summer-australien-2019",
+      "eventTitle": "Black Summer: bränderna i Australien",
+      "file": "images/events/black-summer-australien-2019.webp",
+      "kind": "historisk",
+      "credit": "NOAA / NESDIS / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-black-summer-australien-2019",
+        "title": "NSW & QLD bushfires Dec 17, 2019 – NOAA / NESDIS (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:NSW_%26_QLD_bushfires_Dec_17,_2019.png",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "blockaden-av-biafra",
       "eventTitle": "Blockaden och svälten i Biafra",
       "file": "images/events/blockaden-av-biafra.webp",
@@ -3078,6 +3093,21 @@
       }
     },
     {
+      "eventId": "chico-mendes-mordas-1988",
+      "eventTitle": "Chico Mendes mördas i Xapuri",
+      "file": "images/events/chico-mendes-mordas-1988.webp",
+      "kind": "historisk",
+      "credit": "Miranda Smith, Miranda Productions / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-chico-mendes-mordas-1988",
+        "title": "Chico Mendes in 1988 – Miranda Smith, Miranda Productions, Inc. (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Chico_Mendes_in_1988.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "chinchorromumier",
       "eventTitle": "Chinchorromumierna",
       "file": "images/events/chinchorromumier.webp",
@@ -3503,6 +3533,21 @@
         "title": "Gabriel de Clieu – okänd fransk konstnär, 1700-talet (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Gabriel_de_Clieu.jpg",
         "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "de-tre-ravinernas-damm-byggs",
+      "eventTitle": "De tre ravinernas damm byggs",
+      "file": "images/events/de-tre-ravinernas-damm-byggs.webp",
+      "kind": "historisk",
+      "credit": "Le Grand Portage, bearbetning: Rehman / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-de-tre-ravinernas-damm-byggs",
+        "title": "ThreeGorgesDam-China2009 – Source file : Le Grand Portage Derivative work: Rehman (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:ThreeGorgesDam-China2009.jpg",
+        "license": "CC BY 2.0",
         "checked": "2026-12-11"
       }
     },
@@ -6030,6 +6075,21 @@
       }
     },
     {
+      "eventId": "guldpaddan-ses-for-sista-gangen-1989",
+      "eventTitle": "Guldpaddan ses för sista gången",
+      "file": "images/events/guldpaddan-ses-for-sista-gangen-1989.webp",
+      "kind": "historisk",
+      "credit": "Charles H. Smith, U.S. Fish and Wildlife Service / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-guldpaddan-ses-for-sista-gangen-1989",
+        "title": "Bufo periglenes2 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bufo_periglenes2.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "guldrushen-i-kalifornien",
       "eventTitle": "Guldrushen i Kalifornien",
       "file": "images/events/guldrushen-i-kalifornien.webp",
@@ -6826,6 +6886,21 @@
         "id": "commons-bild-hudiksvall-grundas",
         "title": "Hudiksvall 1900 (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Hudiksvall_1900.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "huian-ses-for-sista-gangen-1907",
+      "eventTitle": "Huian ses för sista gången",
+      "file": "images/events/huian-ses-for-sista-gangen-1907.webp",
+      "kind": "historisk",
+      "credit": "J. G. Keulemans / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-huian-ses-for-sista-gangen-1907",
+        "title": "Huia Buller – J. G. Keulemans (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Huia_Buller.jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
       }
@@ -8010,6 +8085,21 @@
       }
     },
     {
+      "eventId": "kampanjen-mot-de-fyra-skadedjuren",
+      "eventTitle": "Kampanjen mot de fyra skadedjuren",
+      "file": "images/events/kampanjen-mot-de-fyra-skadedjuren.webp",
+      "kind": "historisk",
+      "credit": "Kinas regering / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-kampanjen-mot-de-fyra-skadedjuren",
+        "title": "Kill bird and insect – China Government (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Kill_bird_and_insect.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "kanemriket",
       "eventTitle": "Kanemriket vid Tchadsjön",
       "file": "images/events/kanemriket.webp",
@@ -8067,6 +8157,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Charles_Bell_-_Jan_van_Riebeeck_se_aankoms_aan_die_Kaap.jpg",
         "license": "Public domain",
         "checked": "2026-11-20"
+      }
+    },
+    {
+      "eventId": "karibadammen-byggs",
+      "eventTitle": "Karibadammen dämmer Zambezi",
+      "file": "images/events/karibadammen-byggs.webp",
+      "kind": "historisk",
+      "credit": "Rhys Jones / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-karibadammen-byggs",
+        "title": "KaribaDam – Rhys Jones (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:KaribaDam.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -9773,6 +9878,21 @@
         "title": "Great Fire London (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Great_Fire_London.jpg",
         "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "londonsmogen-1952",
+      "eventTitle": "Den stora smogen i London",
+      "file": "images/events/londonsmogen-1952.webp",
+      "kind": "historisk",
+      "credit": "N T Stobbs / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-londonsmogen-1952",
+        "title": "Nelson's Column during the Great Smog of 1952 – N T Stobbs (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Nelson%27s_Column_during_the_Great_Smog_of_1952.jpg",
+        "license": "CC BY-SA 2.0",
         "checked": "2026-12-11"
       }
     },
@@ -15648,6 +15768,21 @@
       }
     },
     {
+      "eventId": "sevesoolyckan-1976",
+      "eventTitle": "Sevesoolyckan",
+      "file": "images/events/sevesoolyckan-1976.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-sevesoolyckan-1976",
+        "title": "SEVESO-1976 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:SEVESO-1976.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "sexdagarskriget-i-kisangani",
       "eventTitle": "Sexdagarskriget i Kisangani",
       "file": "images/events/sexdagarskriget-i-kisangani.webp",
@@ -19140,6 +19275,21 @@
       }
     },
     {
+      "eventId": "tchadsjon-krymper",
+      "eventTitle": "Tchadsjön krymper",
+      "file": "images/events/tchadsjon-krymper.webp",
+      "kind": "historisk",
+      "credit": "NASA / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-tchadsjon-krymper",
+        "title": "ShrinkingLakeChad-1973-1997-EO – NASA (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:ShrinkingLakeChad-1973-1997-EO.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "te-i-han-yangling",
       "eventTitle": "Te i kejsar Jings gravanläggning",
       "file": "images/events/te-i-han-yangling.webp",
@@ -20604,6 +20754,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:A_chegada_de_Vasco_da_Gama_a_Calicute_em_1498.jpg",
         "license": "Public domain",
         "checked": "2026-11-06"
+      }
+    },
+    {
+      "eventId": "vastafrikansk-svart-noshorning-forklaras-utdod",
+      "eventTitle": "Västafrikansk svart noshörning förklaras utdöd",
+      "file": "images/events/vastafrikansk-svart-noshorning-forklaras-utdod.webp",
+      "kind": "historisk",
+      "credit": "Senckenbergmuseet / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-vastafrikansk-svart-noshorning-forklaras-utdod",
+        "title": "Diceros bicornis longipes – Senckenberg Museum (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Diceros_bicornis_longipes.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
