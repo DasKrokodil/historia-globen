@@ -4185,6 +4185,21 @@
       }
     },
     {
+      "eventId": "eyjafjallajokull-2010",
+      "eventTitle": "Askan från Eyjafjallajökull stänger Europas luftrum",
+      "file": "images/events/eyjafjallajokull-2010.webp",
+      "kind": "historisk",
+      "credit": "NASA, Jeff Schmaltz (MODIS Rapid Response Team) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-eyjafjallajokull-2010",
+        "title": "Eruption of Eyjafjallajökull Volcano, Iceland Germany 2010-04-16 large (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Eruption_of_Eyjafjallaj%C3%B6kull_Volcano,_Iceland_Germany_2010-04-16_large.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "falu-gruva-blir-varldsarv",
       "eventTitle": "Falu gruva blir världsarv",
       "file": "images/events/falu-gruva-blir-varldsarv.webp",
@@ -6060,6 +6075,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Rock_Paintig_Twyfelfontein_Namibia.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "halsingegardar-blir-varldsarv",
+      "eventTitle": "Hälsingegårdar blir världsarv",
+      "file": "images/events/halsingegardar-blir-varldsarv.webp",
+      "kind": "historisk",
+      "credit": "Catasa / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-halsingegardar-blir-varldsarv",
+        "title": "Fågelsjö Gammelgård Interiör – Catasa (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:F%C3%A5gelsj%C3%B6_Gammelg%C3%A5rd_Interi%C3%B6r.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -8505,6 +8535,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Taking_of_Jerusalem_by_the_Crusaders,_15th_July_1099.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "kosovos-sjalvstandighetsforklaring",
+      "eventTitle": "Kosovos självständighetsförklaring",
+      "file": "images/events/kosovos-sjalvstandighetsforklaring.webp",
+      "kind": "historisk",
+      "credit": "Shkumbins / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-kosovos-sjalvstandighetsforklaring",
+        "title": "Singing Kosovo Independence Declaration Moments – Shkumbins (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Singing_Kosovo_Independence_Declaration_Moments.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -17565,6 +17610,21 @@
       }
     },
     {
+      "eventId": "stari-most-ateruppbyggd",
+      "eventTitle": "Mostars gamla bro byggs upp igen",
+      "file": "images/events/stari-most-ateruppbyggd.webp",
+      "kind": "historisk",
+      "credit": "Tony Hisgett / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-stari-most-ateruppbyggd",
+        "title": "The Bridge at Mostar 2 (4060787820) – Tony Hisgett from Birmingham, UK (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Bridge_at_Mostar_2_(4060787820).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "staronova-synagogan",
       "eventTitle": "Staronova synagogan i Prag",
       "file": "images/events/staronova-synagogan.webp",
@@ -17967,6 +18027,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:The_Susruta-Samhita_or_Sahottara-Tantra_(A_Treatise_on_Ayurvedic_Medicine)_LACMA_M.87.271a-g_(1_of_8).jpg",
         "license": "Public domain",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "svalbards-globala-frovalv",
+      "eventTitle": "Svalbards globala frövalv öppnas",
+      "file": "images/events/svalbards-globala-frovalv.webp",
+      "kind": "historisk",
+      "credit": "Michael Major (Crop Trust) / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-svalbards-globala-frovalv",
+        "title": "Svalbard Global Seed Vault February 2025 – Michael Major for Crop Trust (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Svalbard_Global_Seed_Vault_February_2025.jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-11"
       }
     },
     {

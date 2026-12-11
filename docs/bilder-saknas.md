@@ -1983,3 +1983,26 @@ Sex av tjugo händelser fick en bild (`tysklands-aterforening`, `visby-blir-varl
 | `samkonade-aktenskap-2001` | Fel land: firande i Spanien och ett bröllop i Seattle, inget från Nederländerna 2001. |
 | `moldavien-forklarar-sig-sjalvstandigt` | Bara en banderoll inför en årsdag 2006, inte från självständigheten. |
 | `sofias-tunnelbana` | Bara en station på en senare linje (M3), inte den första tunnelbanan. |
+
+
+## Europa 2004–2012, nya söksätt (#3142, 2026-12-11)
+
+Fem av tjugo händelser fick en bild (`stari-most-ateruppbyggd`, `kosovos-sjalvstandighetsforklaring`, `svalbards-globala-frovalv`, `eyjafjallajokull-2010`, `halsingegardar-blir-varldsarv`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De femton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `cypern-med-i-eu` | Bara en romersk relief utan koppling till händelsen och ett räntediagram. |
+| `malta-gar-med-i-eu` | Bara ett engelskt krigsmonument och en liten karta. |
+| `slovakien-gar-med-i-eu` | Bara nutida politikerfoton från 2022 och 2024 utan koppling till anslutningen. |
+| `slovenien-gar-med-i-eu` | Bara foton från en debatt i Europaparlamentet, inte från anslutningen. |
+| `tjeckien-gar-med-i-eu` | Bara en karta över utvidgningen 2004. |
+| `ungern-gar-med-i-eu` | Bara en passtämpel från 2003 och ett polismärke från 1970-talet. |
+| `eurovision-i-kyiv-2005` | Bara ett smalt porträtt av en artist från 2008, inte från tävlingen. |
+| `kasjubiska-blir-regionsprak` | Bara en butiksskylt från 2024, osäkert som bild av lagen om regionalt språk. |
+| `montenegro-forklarar-sig-sjalvstandigt` | Bara två mycket små kartor. |
+| `bulgarien-gar-med-i-eu` | Bara talarfoton från Europaparlamentet 2022. |
+| `rumanien-gar-med-i-eu` | Bara foton av ett amerikanskt besök på en flygbas 2022, fel motiv. |
+| `bankkrisen-pa-island-2008` | Bara en karta över skuldkrisen och ett foto från Sibirien, fel plats. |
+| `cypern-inforer-euron` | Bara ett gruppfoto från Europeiska rådet 1995 och ett nutida foto av Ukrainas president. |
+| `malta-infor-euron` | Bara en hög frimärken och en karta över euroområdet. |
+| `judiska-museet-i-belmonte` | Bara museets skylt från 2016, inte byggnaden. |
