@@ -7764,6 +7764,11 @@
     {"id": "nasa-apollo11-presskonferens", "title": "NASA: Apollo 11 30th Anniversary Press Conference, frågan till Neil Armstrong om ordet ”a”", "url": "https://www.nasa.gov/wp-content/uploads/static/history/ap11ann/pressconf.htm", "license": "Public domain", "checked": "2026-12-08"},
     {"id": "wp-moctezuma-ii", "title": "Moctezuma II – Wikipedia", "url": "https://en.wikipedia.org/wiki/Moctezuma_II", "license": "CC BY-SA 4.0", "checked": "2026-12-10"},
     {"id": "wp-cuauhtemoc", "title": "Cuauhtémoc – Wikipedia", "url": "https://en.wikipedia.org/wiki/Cuauht%C3%A9moc", "license": "CC BY-SA 4.0", "checked": "2026-12-10"},
-    {"id": "wp-tlaxcala-nahua", "title": "Tlaxcala (Nahua state) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Tlaxcala_(Nahua_state)", "license": "CC BY-SA 4.0", "checked": "2026-12-10"}
+    {"id": "wp-tlaxcala-nahua", "title": "Tlaxcala (Nahua state) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Tlaxcala_(Nahua_state)", "license": "CC BY-SA 4.0", "checked": "2026-12-10"},
+    {"id": "wd-sikh-confederacy", "title": "Sikh Confederacy (Q2578028) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2578028", "license": "CC0", "checked": "2026-12-11"},
+    {"id": "wp-sikh-confederacy", "title": "Sikh Confederacy – Wikipedia (engelska)", "url": "https://en.wikipedia.org/wiki/Sikh_Confederacy", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
+    {"id": "wd-amritsar", "title": "Amritsar (Q48403) – Wikidata", "url": "https://www.wikidata.org/wiki/Q48403", "license": "CC0", "checked": "2026-12-11"},
+    {"id": "wd-federal-league", "title": "Federal League (Q2625228) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2625228", "license": "CC0", "checked": "2026-12-11"},
+    {"id": "wp-federal-league", "title": "Federal League (1815–1820) – Wikipedia (engelska)", "url": "https://en.wikipedia.org/wiki/Federal_League_(1815%E2%80%931820)", "license": "CC BY-SA 4.0", "checked": "2026-12-11"}
   ]
 }
