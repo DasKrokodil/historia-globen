@@ -102,6 +102,12 @@ def main():
         check(lagrad == d and d['schema'] == 'historia-globen/terrang-inkommande@1' and d['skivor'][0]['small'] ==
               {'file': 'terrang-x-small.webp', 'width': 80, 'height': 40, 'bytes': 4} and d['skivor'][0]['bytes'] == 10,
               f'manifest: {d}')
+    # Saknas numpy ska verktyget säga hur det installeras, inte krascha med en traceback
+    import subprocess
+    r = subprocess.run([sys.executable, '-I', '-c', "import sys, runpy; sys.modules['numpy'] = None; runpy.run_path(sys.argv[1], run_name='x')",
+                        str(ROOT / 'tools' / 'terrang.py')], stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
+    check(r.returncode == 1 and 'pip install numpy pillow' in r.stderr and 'venv' in r.stderr and 'Traceback' not in r.stderr,
+          f'saknad numpy: {r.returncode} {r.stderr[-300:]}')
     print('terrang-test: ok')
 
 

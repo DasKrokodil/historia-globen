@@ -47,8 +47,14 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-import numpy as np
-from PIL import Image, ImageDraw
+try:
+    import numpy as np
+    from PIL import Image, ImageDraw
+except ImportError as e:  # inte standardbiblioteket: säg hur de installeras i stället för att krascha
+    sys.exit(f'terrang.py behöver numpy och Pillow ({e}). Installera dem en gång:\n'
+             '  python3 -m pip install numpy pillow\n'
+             'Svarar pip "externally-managed-environment" (Python från Homebrew): gör en egen miljö och kör om kommandot i den:\n'
+             '  python3 -m venv .venv && source .venv/bin/activate && pip install numpy pillow')
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ortnamn  # noqa: E402  (ramen runt en plats; importen hämtar ingenting)

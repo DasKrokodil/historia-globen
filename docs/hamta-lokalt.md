@@ -214,7 +214,19 @@ Skriptet godkänner ingen bild. Agenten öppnar varje filsida, kontrollerar lice
 
 ## Terräng till platsens karta (#3018)
 
-Reliefbilden (44 MB, `naciscdn.org`) är spärrad i vissa molnmiljöer, så terrängen hämtas hemifrån (DasKrokodil 2026-12-11). Ett kommando gör skivorna för alla länder som återstår och laddar upp dem:
+Reliefbilden (44 MB, `naciscdn.org`) är spärrad i vissa molnmiljöer, så terrängen hämtas hemifrån (DasKrokodil 2026-12-11). Till skillnad från de andra kommandona här behöver `terrang.py` två Python-paket, som du installerar en gång:
+
+```bash
+python3 -m pip install numpy pillow
+```
+
+Svarar pip `externally-managed-environment` (Python från Homebrew på Mac), gör en egen miljö och kör kommandona nedan i den:
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate && pip install numpy pillow
+```
+
+Ett kommando gör skivorna för alla länder som återstår och laddar upp dem:
 
 ```bash
 python3 tools/terrang.py --kvar 99 --typ country --push terrang-1
