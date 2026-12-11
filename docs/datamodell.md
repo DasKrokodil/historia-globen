@@ -46,6 +46,7 @@ Läs detta först och sök sedan upp det avsnitt du behöver.
 | Text | Per språk, svenska först. Saknas ett språk visas engelska, sedan svenska. | `{ "sv": "Jerusalem" }` |
 | Källor | Lista med id ur `sources.json` | `["wp-crucifixion"]` |
 | Granskning | `review`: `draft`, `source-checked` eller `two-sources`. Se [kallor.md](kallor.md). | `"source-checked"` |
+| Tidsdomän (kod, inte data; #1513) | Fältet `domains` på lagerposter (`js/layers/`) och fokustypernas poster (`js/focus/`): en lista ur `TIME_DOMAINS` i `js/state.js`, `human` (människans historia, standard) eller `geologic` (jordens historia, version 8; värdena är preliminära tills #1516). Utan fältet gäller posten människans historia. Datafilerna i `data/` har inget sådant fält; datan för jordens historia får egna filer när den byggs (#1514, #53, #52). Se [arkitektur.md](arkitektur.md#lagerregistret-338) | `"domains": ["geologic"]` |
 
 ## `handelser/` och `events.json`: händelser
 
