@@ -1,7 +1,7 @@
 # Flödesmotorn: egen liten flödescanvas i stället för att rita om hela lagerbilden (#2604)
 
 **Datum:** 2026-12-11
-**Status:** förslag till DasKrokodil, **inte beslutat**. Inget byggs förrän han har sagt ja.
+**Status:** beslutat 2026-12-11 (ja av DasKrokodil, se [beslutet om batch 2](2026-12-11-batch-2-och-flodesmotorn.md)). Villkoren nedan gäller innan flödet visas för besökare.
 
 ## Beslut (föreslaget)
 Animerade flöden (först slavhandeln, #399) ritas inte genom att hela lagerbilden ritas om varje bildruta. I stället får flödet en **egen ekvirektangulär canvas, 1024×512 (högst 2048×1024)**, som läggs som en andra, genomskinlig textur på sfären och i Platt vy och som ensam ritas om och laddas upp medan flödet rör sig. Partikelkoden ligger i linjelagret (`js/layers/lines.js`); resten av lagerbilden ritas som i dag, bara vid `refresh`.
