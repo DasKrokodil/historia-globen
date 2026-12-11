@@ -114,6 +114,7 @@ data/intro.json       introduktionens steg och referenser till befintliga hände
 data/uppdrag.json     elevuppdragen (Samtidighetsjakten): år, spann, antal världsdelar och texter (#741)
 data/turer/           guidade turer: index.json och en fil per tur (#47, beslut 2026-11-01)
 data/sources.json     källregister
+data/citat.json       Dagens citat: original, egna översättningar och exakt plats i källan (#566, #2618)
 data/version.json     versionsnummer och länk till releaserna
 data/affisch-a.json   godkända blad för affisch A: vilka händelser och källor år 1000 har (#2582, #2586)
 data/licenses.json    genererat register över källornas licensuppgifter (#393)

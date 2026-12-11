@@ -675,7 +675,7 @@ if space:
     validate_schema_file('data/rymd.json', space, 'rymd.schema.json')  # rymden (#1527)
 if moments:
     validate_schema_file('data/moments.json', moments, 'moments.schema.json')  # ögonblick (#2605)
-# Dagens citat (#566, #2616): data/citat.json finns inte än. Den läses ur repot (inte dist/) tills rutan byggs i #2617.
+# Dagens citat (#566, #2616, #2618): data/citat.json läses ur repot (inte dist/) tills rutan byggs i #2617.
 if (ROOT / 'data/citat.json').is_file():
     try:
         quotes = json.loads((ROOT / 'data/citat.json').read_text(encoding='utf-8'))
