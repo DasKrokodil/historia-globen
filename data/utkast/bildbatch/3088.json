@@ -1,0 +1,1162 @@
+{
+  "schema": "historia-globen/bildbatch@1",
+  "status": "förslag",
+  "namn": "3088",
+  "datum": "2026-12-11",
+  "urval": "ids=18 licens=strikt",
+  "redan_bild_eller_utkast": [],
+  "handelser": [
+    {
+      "id": "monte-verde",
+      "titel": "Boplatsen Monte Verde i Chile",
+      "start": -12499,
+      "plats": "Monte Verde, Chile",
+      "wikidata": "Q975775",
+      "kandidater": [
+        {
+          "fil": "File:Monte Verde 3.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Monte_Verde_3.JPG",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Rodolfo Ditzel Lacoa",
+          "datum": "2012-09-30 15:45:46",
+          "datum_original": "2012-09-30 15:45:46",
+          "datum_fil": "2012-09-30 22:47:28",
+          "kredit": "Own work",
+          "beskrivning": "This is a photo of a national monument in Chile:",
+          "bredd": 4608,
+          "hojd": 2216,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Monte_Verde_3.JPG/960px-Monte_Verde_3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Monte Verde, Chile"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "konstverk"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "grotta"
+    },
+    {
+      "id": "clovis-kulturen",
+      "titel": "Clovis-kulturen i Nordamerika",
+      "start": -11099,
+      "plats": "Blackwater Draw nära Clovis, New Mexico, USA (fynd över stora delar av Nordamerika)",
+      "wikidata": "Q3485378",
+      "kandidater": [
+        {
+          "fil": "File:Clovis spear point, British Museum.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Clovis_spear_point,_British_Museum.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Photograph by Mike Peel ( www.mikepeel.net ).",
+          "datum": "2010-09-12",
+          "datum_original": "2010-09-12",
+          "datum_fil": "2010-09-26 07:52:34",
+          "kredit": "Own work",
+          "beskrivning": "Clovis spear point. Object 5 of 100. British Museum",
+          "bredd": 1770,
+          "hojd": 2585,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Clovis_spear_point%2C_British_Museum.jpg/960px-Clovis_spear_point%2C_British_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "A History of The World in 100 Objects",
+            "Clovis points"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "CC BY-SA 4.0",
+            "skal": [
+              "API:et säger \"CC BY-SA 4.0\" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "grotta"
+    },
+    {
+      "id": "lapa-do-santo-begravningar",
+      "titel": "Begravningsritualer i Lapa do Santo",
+      "start": -8599,
+      "plats": "Lapa do Santo i Lagoa Santa-karsten, Minas Gerais, Brasilien",
+      "wikidata": "Q56678621",
+      "kandidater": [
+        {
+          "fil": "File:Lapa do Santo - Overview mais esqueleto para apresentar.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Lapa_do_Santo_-_Overview_mais_esqueleto_para_apresentar.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Strauss MAE-USP",
+          "datum": "2018-10-06 10:03:56",
+          "datum_original": "2018-10-06 10:03:56",
+          "datum_fil": "2018-10-06 13:07:05",
+          "kredit": "Own work",
+          "beskrivning": "Lapa do Santo - Vista aérea do maciço e esqueleto humano de cinco anos de idade. Os padrões de sepultamento do sítio arqueológico Lapa do Santo (Holoceno Inicial, Brasil) , p. 254 - Emílio Goeldi. A Lapa do Santo é um sítio arqueológico localizado na região de Lagoa Santa em Minas Gerais. Apresenta um rico registro da cultura material dos grupos que habitaram o Brasil central durante Holoceno Inicial, Médio e Final. Dezenas de sepultamentos humanos foram encontrados na Lapa do Santo. Também é o local onde foi descoberto o caso de decapitação mais antigo das américas.",
+          "bredd": 1742,
+          "hojd": 865,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Lapa_do_Santo_-_Overview_mais_esqueleto_para_apresentar.jpg/960px-Lapa_do_Santo_-_Overview_mais_esqueleto_para_apresentar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Lapa do Santo archaeological site",
+            "Museu de Arqueologia e Etnologia da Universidade de São Paulo"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "CC BY-SA 4.0",
+            "skal": [
+              "API:et säger \"CC BY-SA 4.0\" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "grotta"
+    },
+    {
+      "id": "koster-hundgravar",
+      "titel": "Amerikas äldsta kända hundgravar",
+      "start": -7899,
+      "plats": "Koster nära Eldred i Illinoisflodens dal, Illinois, USA",
+      "wikidata": "Q16893638",
+      "kandidater": [
+        {
+          "fil": "File:COLLEGE STUDENTS WORK WITH ARCHAEOLOGISTS AT \"KOSTER DIG\" AN ANCIENT INDIAN BURIAL SITE - NARA - 552495.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:COLLEGE_STUDENTS_WORK_WITH_ARCHAEOLOGISTS_AT_%22KOSTER_DIG%22_AN_ANCIENT_INDIAN_BURIAL_SITE_-_NARA_-_552495.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Arthur Greenberg",
+          "datum": "June 1973 date QS:P571,+1973-06-00T00:00:00Z/10",
+          "datum_original": "June 1973 date QS:P571,+1973-06-00T00:00:00Z/10",
+          "datum_fil": "2011-10-29 07:48:05",
+          "kredit": "U.S. National Archives and Records Administration",
+          "beskrivning": null,
+          "bredd": 3000,
+          "hojd": 2010,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/COLLEGE_STUDENTS_WORK_WITH_ARCHAEOLOGISTS_AT_%22KOSTER_DIG%22_AN_ANCIENT_INDIAN_BURIAL_SITE_-_NARA_-_552495.jpg/960px-COLLEGE_STUDENTS_WORK_WITH_ARCHAEOLOGISTS_AT_%22KOSTER_DIG%22_AN_ANCIENT_INDIAN_BURIAL_SITE_-_NARA_-_552495.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1973 in archaeology",
+            "Archaeological sites in Illinois",
+            "DOCUMERICA photographs by Arthur Greenberg",
+            "DOCUMERICA photographs of Illinois",
+            "June 1973 in Illinois",
+            "Pre-Columbian cultures of North America"
+          ],
+          "smal": false,
+          "flaggor": [],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-EPA"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "grotta"
+    },
+    {
+      "id": "kopparkulturen-vid-stora-sjoarna",
+      "titel": "Kopparkulturen vid de stora sjöarna",
+      "start": -6499,
+      "plats": "Området kring de stora sjöarna, Nordamerika (punkten: Oconto, Wisconsin)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Atlas Van der Hagen-KW1049B11 075 14-Aangezicht op het pavilioen van Samson en het meer van- sijn Hoogheyt.jpeg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Atlas_Van_der_Hagen-KW1049B11_075_14-Aangezicht_op_het_pavilioen_van_Samson_en_het_meer_van-_sijn_Hoogheyt.jpeg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Romeyn de Hooghe / Nicolaes Visscher II",
+          "datum": "circa 1685 date QS:P571,+1685-00-00T00:00:00Z/9,P1480,Q5727902",
+          "datum_original": "circa 1685 date QS:P571,+1685-00-00T00:00:00Z/9,P1480,Q5727902",
+          "datum_fil": "2015-07-18 12:51:48",
+          "kredit": "This digital media file - and/or the physical objects depicted on it - originates from the digital and/or physical collections of the Koninklijke Bibliotheek , national library of the Netherlands.",
+          "beskrivning": "The print shows the complex of pleasure gardens of Enghien near Brussels. The plan is part of a series of prints commissioned by Nicolaes Visscher II (1649-1702) and engraved by Romeyn de Hooghe (1645-1708). De Hooghe has drawn his visitors on the crossroad of two lanes. Left is the Grote Alleé that leads to a great lake in the Parc dEnguien. Across the lake is the Pavilion of Samson. To the right the Maliebaan, the playing grounds, where people are playing the Kolfspel. At the far end of the Maliebaan is the Malie house, an inn for the players to relax.",
+          "bredd": 5500,
+          "hojd": 4509,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Atlas_Van_der_Hagen-KW1049B11_075_14-Aangezicht_op_het_pavilioen_van_Samson_en_het_meer_van-_sijn_Hoogheyt.jpeg/960px-Atlas_Van_der_Hagen-KW1049B11_075_14-Aangezicht_op_het_pavilioen_van_Samson_en_het_meer_van-_sijn_Hoogheyt.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Atlas van der Hagen",
+            "Atlas van der Hagen (Volume 2)",
+            "Jeu de mail in art",
+            "Parc d’Enghien in art",
+            "Prints by Romeyn de Hooghe",
+            "Prints published by Nicolaes Visscher II"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-art"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "grotta"
+    },
+    {
+      "id": "chinchorromumier",
+      "titel": "Chinchorromumierna",
+      "start": -5049,
+      "plats": "Arica och Camaronesdalen, norra Chile",
+      "wikidata": "Q27096877",
+      "kandidater": [
+        {
+          "fil": "File:Chinchorro mummy heads Arica.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Chinchorro_mummy_heads_Arica.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "Zorka Ostojic Espinoza",
+          "datum": "2004-01-25 17:16:03",
+          "datum_original": "2004-01-25 17:16:03",
+          "datum_fil": "2009-06-02 10:32:11",
+          "kredit": "originally posted to Flickr as Momias Chichorro de Arica: 10 mil años de antigüeda",
+          "beskrivning": "Original caption: En Arica están las momias más antiguas del mundo, pertenecen a la Cultura Chinchorro con diez mil años de antigüedad. Hace relativamente poco tiempo se encontraron en un sitio en el centro de la ciudad nuevos cuerpos momificados, corresponden a un periodo tardío de la cultura Chinchorro, así que son un poco más \"jóvenes\", tienen aproximadamente 9.500 años. Estas imágenes son de este lugar que pronto se convertirá en un museo in situ, para mi fue muy sobrecogedor estar ahí. Los chinchorros preparaban esmeradamente a sus muertos para que continuaran el camino hacia otra vida y lo lograron, porque después de diez mil años están presentes...",
+          "bredd": 1600,
+          "hojd": 1200,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Chinchorro_mummy_heads_Arica.jpg/960px-Chinchorro_mummy_heads_Arica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Arica",
+            "Chinchorro mummies"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Momia cultura chinchorro año 3000 AC.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Momia_cultura_chinchorro_a%C3%B1o_3000_AC.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "Pablo Trincado",
+          "datum": "2008-09-26 22:28:19",
+          "datum_original": "2008-09-26 22:28:19",
+          "datum_fil": "2009-10-27 19:08:28",
+          "kredit": "originally posted to Flickr as cultura chinchorro año 3000 AC",
+          "beskrivning": "Head of a mummy from the Chinchorro culture, found in Northern Chile.",
+          "bredd": 2816,
+          "hojd": 2112,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Momia_cultura_chinchorro_a%C3%B1o_3000_AC.jpg/960px-Momia_cultura_chinchorro_a%C3%B1o_3000_AC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Chinchorro mummies"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Chinchorro mummy bodies Arica.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Chinchorro_mummy_bodies_Arica.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "Zorka Ostojic Espinoza",
+          "datum": "2004-01-25 17:16:03",
+          "datum_original": "2004-01-25 17:16:03",
+          "datum_fil": "2009-06-02 10:37:12",
+          "kredit": "originally posted to Flickr as Momias Chichorro de Arica: 10 mil años de antigüedad",
+          "beskrivning": "Original caption: En Arica están las momias más antiguas del mundo, pertenecen a la Cultura Chinchorro con diez mil años de antigüedad. Hace relativamente poco tiempo se encontraron en un sitio en el centro de la ciudad nuevos cuerpos momificados, corresponden a un periodo tardío de la cultura Chinchorro, así que son un poco más \"jóvenes\", tienen aproximadamente 9.500 años. Estas imágenes son de este lugar que pronto se convertirá en un museo in situ, para mi fue muy sobrecogedor estar ahí. Los chinchorros preparaban esmeradamente a sus muertos para que continuaran el camino hacia otra vida y lo lograron, porque después de diez mil años están presentes...",
+          "bredd": 1600,
+          "hojd": 1200,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Chinchorro_mummy_bodies_Arica.jpg/960px-Chinchorro_mummy_bodies_Arica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Arica",
+            "Chinchorro mummies"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "grotta"
+    },
+    {
+      "id": "chinchorro-tatuering",
+      "titel": "Den äldsta kända tatueringen i Amerika",
+      "start": -2562,
+      "plats": "Chinchorrokulturen vid kusten i norra Chile",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Blanco Sombre.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Blanco_Sombre.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "ZachUploads",
+          "datum": "2025-10-16",
+          "datum_original": "2025-10-16",
+          "datum_fil": "2026-05-17 17:51:46",
+          "kredit": "Own work",
+          "beskrivning": "Blanco Sombre, also known as Jamie Ratledge, is a young 17 year old rapper affiliated with the PBS Sureños faction of the Southside. He is recognized for his music as well as his involvement in various legal matters. In multiple private interviews and podcasts, he has shared insights into his life experiences, including growing up in a low-income household with periods of homelessness, surviving an abusive stepfather, and the incarceration and subsequent death of his biological father. Additionally, his brother tragically died by suicide in 2020 at the age of 17. Throughout his affiliations, Blanco Sombre has faced numerous challenges, such as being assaulted in alleyways, multiple probation periods and juvenile detentions, and a record of charges including assault, battery, firearm offenses, narcotics distribution, and attempted homicide. Recently, he was convicted of armed burglary and juvenile possession of a stolen shotgun. He is currently subject to probation and faces additional charges related to narcotics possession. He resides in Tennessee, where he remains an active member of the gang community, operating discreetly. Blanco Sombre promotes his music through a YouTube channel called @LilSombreMusic, utilizing AI voice modification technology. He has also secured significant financial opportunities through his music career and co-ownership of a recording studio. His primary contact within the gang is Fernando Rodriguez, also known as Big F, who serves as a senior member for the Baltimore West Side Playboys 13 gang, a subset of the Sureños affiliated with the Mexican Mafia, often identified by the number 13. Blanco Sombre has been a member of this Latino-based gang for approximately five years, as of 2026. He has several tattoos that identify his affiliations, including \"PBS SUR,\" \"13,\" and memorial tattoos honoring his brother Isaiah, who passed away in 2020. Blanco Sombre was born on August 11, 2008. His social media profile is known as LilSombre Rapero. His mother, Michella Nuttle, has a history of legal issues, including multiple DUIs, domestic violence charges, and incidents involving underage substance use. His father, Joey Lee Ratledge, spent much of his adult life incarcerated in Blount County Jail and also in juvenile detention during adolescence. He passed away in 2022 due to hypertension. Joey Ratledge was also associated with drug use, assault, and theft. His stepfather, John Charles Sosebee Jr., has faced numerous Child Protective Services cases related to alleged child abuse, which Blanco Sombre has publicly confirmed. Age: 17 Current gang affiliation: Active member of the Playboy Surenos.",
+          "bredd": 960,
+          "hojd": 960,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Blanco_Sombre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Celebrities",
+            "News",
+            "Podcasts",
+            "Police interviews"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "saknas",
+            "licens": null,
+            "skal": [
+              "saknas"
+            ],
+            "note": null
+          }
+        },
+        {
+          "fil": "File:Annual report of the Bureau of Ethnology to the Secretary of the Smithsonian Institution (1888) (18740440454).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Annual_report_of_the_Bureau_of_Ethnology_to_the_Secretary_of_the_Smithsonian_Institution_(1888)_(18740440454).jpg",
+          "kalla": "commons-sok",
+          "licens": "No restrictions",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://www.flickr.com/commons/usage/",
+          "upphovsperson": "Internet Archive Book Images",
+          "datum": "1888",
+          "datum_original": "1888",
+          "datum_fil": "2018-11-24 04:14:38",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/18740440454/ Source book page: https://archive.org/stream/annualreportofbu1018881889smit/#page/n486/mode/1up",
+          "beskrivning": "Title : Annual report of the Bureau of Ethnology to the Secretary of the Smithsonian Institution Identifier : annualreportofbu1018881889smit ( find matches ) Year : 1880 ( 1880s ) Authors : Smithsonian Institution. Bureau of Ethnology Subjects : Ethnology ; Indians Publisher : Washington : G. P. O. Contributing Library : Smithsonian Libraries Digitizing Sponsor : Smithsonian Libraries View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: PACIFIC COAST TATTOO. 397 As is wfill known, the black pigments, when picked into the human skin, become rather bluish, which tint, when beneath the yellowish tinge of the Indian's cuticle, appears of an olive or sometimes a greenish-blue shade. The colors, inmicdiatcly after being tattooed upon the skin, retain more or less of the bhu' hhuk shade; but by absorption of the pigment and the persistence of the coloring matter of the pigmentary membrane the greenish tint soon appears, becoming gradually less con- spicuous as time progresses, so that in some of the oldest tattooed Indians the designs are greatly weakened in coloration. c^i^ Text Appearing After Image: Fig. 517.—Haida tattoo, sculpin ami dragon fly. Upon the bodies of some persons examined the results of ulceration are conspicuous. This destruction of tissue is the result of inflamma- tion caused by the tattooing and the introduction under the skiu of so great a quantity of irritating foreign matter that, instead of designs in color, there are distinct, sharply deiined figures in white or nearly white cicatrices, the pigmentary membrane having been totally destroyed by the ulceration. Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 1886,
+          "hojd": 3093,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Annual_report_of_the_Bureau_of_Ethnology_to_the_Secretary_of_the_Smithsonian_Institution_%281888%29_%2818740440454%29.jpg/960px-Annual_report_of_the_Bureau_of_Ethnology_to_the_Secretary_of_the_Smithsonian_Institution_%281888%29_%2818740440454%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Annual report of the Bureau of Ethnology to the Secretary of the Smithsonian Institution 1888-1889 (1893)",
+            "Haida art",
+            "Indigenous body art of the Americas"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions",
+          "flaggor": [
+            "staende",
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": null,
+            "skal": [
+              "licensen kunde inte avgöras (inga igenkända licensmallar; API: \"No restrictions\")"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "egypten"
+    },
+    {
+      "id": "saqqaqkulturen",
+      "titel": "Saqqaqkulturen på Grönland",
+      "start": -2499,
+      "plats": "Saqqaq, Grönland, orten som har gett kulturen dess namn",
+      "wikidata": "Q666758",
+      "kandidater": [
+        {
+          "fil": "File:Artefact saqqaquien baie Disko 3.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Artefact_saqqaquien_baie_Disko_3.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Christian Pingel, 1843",
+          "datum": "2018-04-29",
+          "datum_original": "2018-04-29",
+          "datum_fil": "2018-04-29 09:24:04",
+          "kredit": "Extraits des Mémoires et Revue de la Société Royale des Antiquaires du Nord - Antiquarisk tidsskrift",
+          "beskrivning": "Artefacts paléoeskimos retrouvée dans la baie de Disko au début du XIXe siècle.",
+          "bredd": 747,
+          "hojd": 434,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Artefact_saqqaquien_baie_Disko_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Saqqaq culture"
+          ],
+          "smal": true,
+          "flaggor": [
+            "nutida-foto",
+            "smal"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "egypten"
+    },
+    {
+      "id": "el-manati-offermossen",
+      "titel": "Olmekernas offermosse i El Manatí",
+      "start": -1599,
+      "plats": "El Manatí i kommunen Hidalgotitlán, Veracruz (Mexiko)",
+      "wikidata": "Q907731",
+      "kandidater": [
+        {
+          "fil": "File:Olmec Heartland Overview 4.svg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Olmec_Heartland_Overview_4.svg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY 3.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/3.0",
+          "upphovsperson": null,
+          "datum": "2007-12-30 01:03:10",
+          "datum_original": null,
+          "datum_fil": "2007-12-30 01:03:10",
+          "kredit": null,
+          "beskrivning": null,
+          "bredd": 1788,
+          "hojd": 1273,
+          "mime": "image/svg+xml",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Olmec_Heartland_Overview_4.svg/960px-Olmec_Heartland_Overview_4.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Coatzacoalcos River",
+            "La Venta",
+            "Laguna de los Cerros",
+            "Maps of Olmec",
+            "Maps of Sierra de los Tuxtlas",
+            "Maps of the Gulf of Mexico",
+            "Olmec archeological sites",
+            "SVG maps of the history of Mexico",
+            "San Lorenzo Tenochtitlán",
+            "Tres Zapotes"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "datum-osakert"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY 3.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{self|GFDL}}, {{self|cc-by-3.0}}. Commons API (LicenseShortName): \"CC BY 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY 3.0.",
+            "risker": [],
+            "mallar": [
+              "self|GFDL",
+              "self|cc-by-3.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "egypten"
+    },
+    {
+      "id": "olmekerna-san-lorenzo",
+      "titel": "Olmekernas San Lorenzo och kolossalhuvudena",
+      "start": -1399,
+      "plats": "San Lorenzo Tenochtitlán i Veracruz (i dag Mexiko)",
+      "wikidata": "Q772613",
+      "kandidater": [
+        {
+          "fil": "File:CabezaColosal1 MuseoXalapa v1.1.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:CabezaColosal1_MuseoXalapa_v1.1.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": null,
+          "datum": "2006-01-21 14:06:21",
+          "datum_original": null,
+          "datum_fil": "2006-01-21 14:06:21",
+          "kredit": null,
+          "beskrivning": null,
+          "bredd": 800,
+          "hojd": 533,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/2/20/CabezaColosal1_MuseoXalapa_v1.1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "San Lorenzo Colossal Head 1"
+          ],
+          "smal": false,
+          "flaggor": [
+            "datum-osakert"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{GFDL}}, {{GFDL|migration=relicense}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0.",
+            "risker": [],
+            "mallar": [
+              "GFDL",
+              "GFDL|migration=relicense"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "egypten"
+    },
+    {
+      "id": "paso-de-la-amada-bollplan",
+      "titel": "Mesoamerikas äldsta kända bollplan",
+      "start": -1399,
+      "plats": "Paso de la Amada i Chiapas, Mexiko",
+      "wikidata": "Q2309062",
+      "kandidater": [
+        {
+          "fil": "File:Paso de la amada figurine.PNG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Paso_de_la_amada_figurine.PNG",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Anonymous ( Olmecas ) Unknown author",
+          "datum": "between 900 and 600 BC (Middle Formative)",
+          "datum_original": "between 900 and 600 BC (Middle Formative)",
+          "datum_fil": "2012-12-05 21:05:21",
+          "kredit": "Walters Art Museum : Home page Info about artwork",
+          "beskrivning": "The identification of this figure as a ballplayer rests on the characteristically wide belt, or \"yoke,\" around his waist. He carries a rectangular item in his left arm, and his right hand clutches a cylindrical object, perhaps a ball-striking implement used in some versions of the game. Underneath the yoke, the player wears a loincloth and hip wrap, which falls below his buttocks. His head is tied with a wide knotted strap, and his large disk pendant resembles the divining mirror seen on other Olmec-style figurines. The Mesoamerican ballgame was a multifaceted event. It was played as sport, and among the sixteenth-century Aztecs, there was much betting and revelry. The game also was a ritualized reflection of cosmic forces, a ceremonial petition for fertility, and a rite during which the supernatural realm was made manifest. The ballgame has very ancient origins in Mesoamerica; the earliest known ballcourt, dating to about 1400 BCE, was found at Paso de la Amada in Chiapas, Mexico.",
+          "bredd": 160,
+          "hojd": 211,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/5/58/Paso_de_la_amada_figurine.PNG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Loincloths in art",
+            "Olmec art in the Walters Art Museum",
+            "Olmec jade figurines",
+            "Paso de la Amada, Mazatán",
+            "Traditional sports"
+          ],
+          "smal": true,
+          "flaggor": [
+            "smal",
+            "staende",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "Public domain",
+            "skal": [
+              "API:et säger \"Public domain\" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "egypten"
+    },
+    {
+      "id": "cascajalblocket",
+      "titel": "Cascajalblocket med okända tecken",
+      "start": -899,
+      "plats": "Lomas de Tacamichapan i kommunen Jáltipan, nära San Lorenzo (Veracruz, Mexiko)",
+      "wikidata": "Q1046912",
+      "kandidater": [
+        {
+          "fil": "File:Cascajal-text.svg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Cascajal-text.svg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY 3.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/3.0",
+          "upphovsperson": "Cascajal-text.jpg : Michael Everson derivative work: Jon C ( talk )",
+          "datum": "2012-01-18 01:02",
+          "datum_original": "2012-01-18 01:02",
+          "datum_fil": "2022-01-31 16:45:36",
+          "kredit": "This file was derived from: Cascajal-text.jpg :",
+          "beskrivning": "A drawing of the Cascajal block. This high-resolution image was drawn by me, based loosely on a the low-resolution greyscale image published by \"Science\" and re-published by a number of other news providers, such as the \"National Geographic\".",
+          "bredd": 1057,
+          "hojd": 1761,
+          "mime": "image/svg+xml",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Cascajal-text.svg/960px-Cascajal-text.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Cascajal Block",
+            "Mesoamerican writing",
+            "Undeciphered writing systems"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|Cc-by-3.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "egypten"
+    },
+    {
+      "id": "paracaskulturen",
+      "titel": "Paracaskulturen och dess textilier",
+      "start": -799,
+      "plats": "Paracashalvön i regionen Ica (i dag Peru)",
+      "wikidata": "Q1127723",
+      "kandidater": [
+        {
+          "fil": "File:ParacasSkullsIcaMuseum.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:ParacasSkullsIcaMuseum.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "Marcin Tlustochowicz from Poland",
+          "datum": "2008-08-23 11:15",
+          "datum_original": "2008-08-23 11:15",
+          "datum_fil": "2010-10-21 19:52:33",
+          "kredit": "Elongated Skulls Characteristic of the Paracas Culture",
+          "beskrivning": "These skulls are on display at Museo Regional de Ica in the city of Ica in Peru. They are related to the en:Paracas Textiles",
+          "bredd": 1600,
+          "hojd": 1000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/ParacasSkullsIcaMuseum.jpg/960px-ParacasSkullsIcaMuseum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Artificial cranial deformation in Peru",
+            "Museo Regional de Ica",
+            "Paracas culture",
+            "Prehistoric American Trepanation in Peru"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "samma-fil"
+          ],
+          "samma_fil_som": [
+            "trepanation-i-paracaskulturen"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "egypten"
+    },
+    {
+      "id": "trepanation-i-paracaskulturen",
+      "titel": "Trepanation i Paracaskulturen",
+      "start": -799,
+      "plats": "Paracashalvön i regionen Ica (i dag Peru)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:ParacasSkullsIcaMuseum.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:ParacasSkullsIcaMuseum.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "Marcin Tlustochowicz from Poland",
+          "datum": "2008-08-23 11:15",
+          "datum_original": "2008-08-23 11:15",
+          "datum_fil": "2010-10-21 19:52:33",
+          "kredit": "Elongated Skulls Characteristic of the Paracas Culture",
+          "beskrivning": "These skulls are on display at Museo Regional de Ica in the city of Ica in Peru. They are related to the en:Paracas Textiles",
+          "bredd": 1600,
+          "hojd": 1000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/ParacasSkullsIcaMuseum.jpg/960px-ParacasSkullsIcaMuseum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Artificial cranial deformation in Peru",
+            "Museo Regional de Ica",
+            "Paracas culture",
+            "Prehistoric American Trepanation in Peru"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning",
+            "samma-fil"
+          ],
+          "samma_fil_som": [
+            "paracaskulturen"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:ParacasSkullsIcaMuseumOne.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:ParacasSkullsIcaMuseumOne.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "ParacasSkullsIcaMuseum.jpg : Marcin Tlustochowicz from Poland derivative work: Victuallers ( talk )",
+          "datum": "2010-10-21 19:58",
+          "datum_original": "2010-10-21 19:58",
+          "datum_fil": "2010-10-21 19:59:42",
+          "kredit": "ParacasSkullsIcaMuseum.jpg",
+          "beskrivning": "Skull on display at Museo Regional de Ica in the city of Ica in Peru. They are related to the en:Paracas Textiles",
+          "bredd": 750,
+          "hojd": 750,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/c/c4/ParacasSkullsIcaMuseumOne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Artificial cranial deformation in Peru",
+            "Human parietal bones",
+            "Museo Regional de Ica",
+            "Paracas culture",
+            "Prehistoric American Trepanation in Peru"
+          ],
+          "smal": true,
+          "flaggor": [
+            "nutida-foto",
+            "smal",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|Cc-by-2.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "egypten"
+    },
+    {
+      "id": "el-mirador",
+      "titel": "Mayastaden El Mirador blomstrar",
+      "start": -599,
+      "plats": "El Mirador i norra Petén (i dag Guatemala)",
+      "wikidata": "Q504904",
+      "kandidater": [
+        {
+          "fil": "File:Elmiradortigre.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Elmiradortigre.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 2.5",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.5",
+          "upphovsperson": "No machine-readable author provided. Authenticmaya~commonswiki assumed (based on copyright claims).",
+          "datum": "20 January 2007 (original upload date)",
+          "datum_original": "20 January 2007 (original upload date)",
+          "datum_fil": "2007-01-20 17:39:58",
+          "kredit": "No machine-readable source provided. Own work assumed (based on copyright claims).",
+          "beskrivning": "Piramide del Tigre la segunda mayor del Mirador, cubierta de Selva virgen, 2005",
+          "bredd": 400,
+          "hojd": 300,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/8/80/Elmiradortigre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "El Mirador",
+            "Petén-Veracruz moist forests",
+            "Triadic pyramid"
+          ],
+          "smal": true,
+          "flaggor": [
+            "nutida-foto",
+            "smal"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 2.5",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-2.5"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "egypten"
+    },
+    {
+      "id": "dorsetkulturen",
+      "titel": "Dorsetkulturen i Nordamerikas Arktis",
+      "start": -499,
+      "plats": "Kinngait (Cape Dorset) i Nunavut, Kanada",
+      "wikidata": "Q603749",
+      "kandidater": [
+        {
+          "fil": "File:Kalaallit Nunaat Arctic Steppe Ecoregion.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Kalaallit_Nunaat_Arctic_Steppe_Ecoregion.png",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Z3lvs",
+          "datum": "2025-10-17",
+          "datum_original": "2025-10-17",
+          "datum_fil": "2025-10-17 22:14:28",
+          "kredit": "Own work background : Natural Earth II (public domain) by Tom Patterson, US National Park Service national borders : Natural Earth - Admin 0 – Countries (public domain) Boundary data is from Ecoregions 2017 Resolve Shapefile (CC-BY 4.0) This PNG graphic was created with QGIS .",
+          "beskrivning": "Kalaallit Nunaat Arctic Steppe Ecoregion",
+          "bredd": 2432,
+          "hojd": 1529,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Kalaallit_Nunaat_Arctic_Steppe_Ecoregion.png/960px-Kalaallit_Nunaat_Arctic_Steppe_Ecoregion.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Kalaallit Nunaat Arctic Steppe Ecoregion"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Kalaallit Nunaat High Arctic Tundra Ecoregion.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Kalaallit_Nunaat_High_Arctic_Tundra_Ecoregion.png",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Z3lvs",
+          "datum": "2025-10-17",
+          "datum_original": "2025-10-17",
+          "datum_fil": "2025-10-17 22:14:27",
+          "kredit": "Own work background : Natural Earth II (public domain) by Tom Patterson, US National Park Service national borders : Natural Earth - Admin 0 – Countries (public domain) Boundary data is from Ecoregions 2017 Resolve Shapefile (CC-BY 4.0) This PNG graphic was created with QGIS .",
+          "beskrivning": "Kalaallit Nunaat High Arctic Tundra Ecoregion",
+          "bredd": 2432,
+          "hojd": 1529,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Kalaallit_Nunaat_High_Arctic_Tundra_Ecoregion.png/960px-Kalaallit_Nunaat_High_Arctic_Tundra_Ecoregion.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Kalaallit Nunaat High Arctic Tundra Ecoregion"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Kalaallit Nunaat Arctic Steppe Ecoregion - Relief Map Zoom.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Kalaallit_Nunaat_Arctic_Steppe_Ecoregion_-_Relief_Map_Zoom.png",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Z3lvs",
+          "datum": "2026-10-11",
+          "datum_original": "2026-10-11",
+          "datum_fil": "2026-10-12 22:17:18",
+          "kredit": "Own work",
+          "beskrivning": "This close-up map depicts the boundaries of the Kalaallit Nunaat Arctic Steppe Ecoregion (magenta outline). The relief map was sourced from maps-for-free.com (CC-0). Boundary data is from Ecoregions 2017 Resolve Shapefile (CC-BY 4.0). White shading indicates rock and ice.",
+          "bredd": 2784,
+          "hojd": 1704,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Kalaallit_Nunaat_Arctic_Steppe_Ecoregion_-_Relief_Map_Zoom.png/960px-Kalaallit_Nunaat_Arctic_Steppe_Ecoregion_-_Relief_Map_Zoom.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Kalaallit Nunaat Arctic Steppe Ecoregion",
+            "Topographic maps of ecoregions"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "antik"
+    },
+    {
+      "id": "monte-alban-grundas",
+      "titel": "Monte Albán grundas",
+      "start": -499,
+      "plats": "Monte Albán i Oaxacadalen (i dag Mexiko)",
+      "wikidata": "Q464899",
+      "kandidater": [
+        {
+          "fil": "File:Monte Albán archeological site, Oaxaca.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Monte_Alb%C3%A1n_archeological_site,_Oaxaca.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": null,
+          "datum": "2005-04-27 07:40:42",
+          "datum_original": null,
+          "datum_fil": "2005-04-27 07:40:42",
+          "kredit": null,
+          "beskrivning": null,
+          "bredd": 640,
+          "hojd": 480,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Monte_Alb%C3%A1n_archeological_site%2C_Oaxaca.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Monte Albán"
+          ],
+          "smal": true,
+          "flaggor": [
+            "datum-osakert",
+            "smal"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{GFDL}}, {{GFDL|migration=relicense}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0.",
+            "risker": [],
+            "mallar": [
+              "GFDL",
+              "GFDL|migration=relicense"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "antik"
+    },
+    {
+      "id": "saladoider-nar-antillerna",
+      "titel": "Saladoiderna tar sig ut till Antillerna",
+      "start": -499,
+      "plats": "Små Antillerna och Puerto Rico, från nedre Orinoco (Venezuela)",
+      "wikidata": "Q4405634",
+      "kandidater": [
+        {
+          "fil": "File:Schéma de la roche gravée de Montravail.svg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sch%C3%A9ma_de_la_roche_grav%C3%A9e_de_Montravail.svg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Xfigpower",
+          "datum": "2019-10-18",
+          "datum_original": "2019-10-18",
+          "datum_fil": "2019-10-18 13:14:44",
+          "kredit": "Own work",
+          "beskrivning": "schéma reconstitué d'après la photo de la roche [1]",
+          "bredd": 570,
+          "hojd": 388,
+          "mime": "image/svg+xml",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Sch%C3%A9ma_de_la_roche_grav%C3%A9e_de_Montravail.svg/960px-Sch%C3%A9ma_de_la_roche_grav%C3%A9e_de_Montravail.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Archaeological sites in Martinique",
+            "Formative period in the Americas"
+          ],
+          "smal": true,
+          "flaggor": [
+            "nutida-foto",
+            "smal"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-11-22",
+      "stil": "antik"
+    }
+  ],
+  "utan_kandidat": []
+}
