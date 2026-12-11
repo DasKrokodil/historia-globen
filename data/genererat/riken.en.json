@@ -172,7 +172,7 @@
 "slovakien":{"flags":{"0":{"label":{"en":"Flag of Slovakia"}}}},
 "bhutan":{"flags":{"0":{"label":{"en":"Flag of Bhutan"}}}},
 "schweiz":{"flags":{"0":{"label":{"en":"Federal coat of arms: white cross on red"}},"1":{"label":{"en":"Flag of Switzerland"}}}},
-"nederlanderna":{"flags":{"0":{"label":{"en":"Flag of the Netherlands"}}}},
+"nederlanderna":{"flags":{"0":{"label":{"en":"Flag of the Netherlands"}}},"capitals":{"0":{"note":{"en":"Wikipedia: Amsterdam is the constitutional capital, while the government and the royal family are seated in The Hague."}}}},
 "salomonoarna":{"flags":{"0":{"label":{"en":"Flag of Solomon Islands"}}}},
 "guinea-bissau":{"flags":{"0":{"label":{"en":"Flag of Guinea-Bissau"}}}},
 "storbritannien":{"flags":{"0":{"label":{"en":"Union Flag"}}}},
