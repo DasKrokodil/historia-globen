@@ -3666,6 +3666,21 @@
       }
     },
     {
+      "eventId": "dokufest-i-prizren",
+      "eventTitle": "En filmfestival i Prizren",
+      "file": "images/events/dokufest-i-prizren.webp",
+      "kind": "historisk",
+      "credit": "Bujar Imer Gashi / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-dokufest-i-prizren",
+        "title": "Prizren C – Bujar Imer Gashi (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Prizren_C.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "dong-fang-hong-1",
       "eventTitle": "Dong Fang Hong 1, Kinas första satellit",
       "file": "images/events/dong-fang-hong-1.webp",
@@ -4167,6 +4182,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Ignition_of_Jupiter-C_with_Explorer_1.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "falu-gruva-blir-varldsarv",
+      "eventTitle": "Falu gruva blir världsarv",
+      "file": "images/events/falu-gruva-blir-varldsarv.webp",
+      "kind": "historisk",
+      "credit": "Arild Vågen / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-falu-gruva-blir-varldsarv",
+        "title": "Falu koppargruva July 2017 01 – Arild Vågen (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Falu_koppargruva_July_2017_01.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -9063,6 +9093,21 @@
       }
     },
     {
+      "eventId": "laponia-varldsarv-1996",
+      "eventTitle": "Laponia blir världsarv",
+      "file": "images/events/laponia-varldsarv-1996.webp",
+      "kind": "historisk",
+      "credit": "Mg-k (M. Klüber) / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-laponia-varldsarv-1996",
+        "title": "Sarek Skierffe Rapadelta – Photographer: Mg-k . (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sarek_Skierffe_Rapadelta.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "lapphyttan",
       "eventTitle": "Masugnen vid Lapphyttan",
       "file": "images/events/lapphyttan.webp",
@@ -11523,6 +11568,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Katrina_2005-08-28_1700Z.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "orlogsstaden-karlskrona-varldsarv",
+      "eventTitle": "Örlogsstaden Karlskrona blir världsarv",
+      "file": "images/events/orlogsstaden-karlskrona-varldsarv.webp",
+      "kind": "historisk",
+      "credit": "Patrik Nylin / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-orlogsstaden-karlskrona-varldsarv",
+        "title": "KungsholmsFortKarlskrona2 – Patrik Nylin (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:KungsholmsFortKarlskrona2.JPG",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -19233,6 +19293,21 @@
       }
     },
     {
+      "eventId": "tysklands-aterforening",
+      "eventTitle": "Tyskland återförenas",
+      "file": "images/events/tysklands-aterforening.webp",
+      "kind": "historisk",
+      "credit": "Peer Grimm / Bundesarchiv / Wikimedia Commons",
+      "license": "CC BY-SA 3.0 DE",
+      "source": {
+        "id": "commons-bild-tysklands-aterforening",
+        "title": "Bundesarchiv Bild 183-1990-1003-400, Berlin, deutsche Vereinigung, vor dem Reichstag – Peer Grimm (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1990-1003-400,_Berlin,_deutsche_Vereinigung,_vor_dem_Reichstag.jpg",
+        "license": "CC BY-SA 3.0 DE",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "tysklands-kapitulation",
       "eventTitle": "Tyskland kapitulerar",
       "file": "images/events/tysklands-kapitulation.webp",
@@ -19898,6 +19973,21 @@
         "title": "A view of the Bergisel ski jump from the 1964 Winter Olympics, Innsbruck, Austria – Jack Bain (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:A_view_of_the_Bergisel_ski_jump_from_the_1964_Winter_Olympics,_Innsbruck,_Austria.jpg",
         "license": "CC BY 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "visby-blir-varldsarv",
+      "eventTitle": "Visby blir världsarv",
+      "file": "images/events/visby-blir-varldsarv.webp",
+      "kind": "historisk",
+      "credit": "Artifex / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-visby-blir-varldsarv",
+        "title": "Visby ringmur vid Östergravar – Artifex (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Visby_ringmur_vid_%C3%96stergravar.jpg",
+        "license": "CC BY-SA 3.0",
         "checked": "2026-12-11"
       }
     },

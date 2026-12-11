@@ -1961,3 +1961,25 @@ Elva av tjugo händelser fick en bild (`almobron-rasar`, `solidaritet-bildas`, `
 | `lettlands-sjalvstandighet-aterstalls` | Bara nutida foton från 2018 av Frihetsmonumentet i Riga (konstverk), inte av omröstningen. |
 | `litauen-aterstaller-sjalvstandigheten` | Bara nutida foton av Frihetsmonumentet i Riga i Lettland, fel land. |
 | `olympiska-spelen-i-moskva-1980` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY 4.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
+
+
+## Europa 1990–2002, nya söksätt (#3141, 2026-12-11)
+
+Sex av tjugo händelser fick en bild (`tysklands-aterforening`, `visby-blir-varldsarv`, `laponia-varldsarv-1996`, `orlogsstaden-karlskrona-varldsarv`, `falu-gruva-blir-varldsarv`, `dokufest-i-prizren`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De fjorton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `estlands-sjalvstandighet-aterstalls` | Bara ett foto av Frihetsmonumentet i Riga (fel land) och ett foto av Alexander Nevskij-katedralen i Tallinn som inte visar händelsen. |
+| `januarihandelserna-i-vilnius` | Bara nutida foton av minnesmärken vid tv-tornet. |
+| `olympiska-spelen-i-barcelona-1992` | Bara utsiktsbilder över botaniska trädgården på Montjuïc från 2011 där olympiaanläggningarna knappt syns. |
+| `belgien-blir-forbundsstat` | Fel motiv: en belgisk soldat i Sarajevo 1996 och en amerikansk uniformsbroschyrsida om belgiska armén. |
+| `slovakien-blir-egen-stat-1993` | Bara en modern karta. |
+| `tjeckien-blir-egen-stat-1993` | Fel motiv: Österrikes anslutning 1938 och en flaggkarta över Sovjetunionen. |
+| `luxemburgs-fastning-blir-varldsarv` | Fel plats: Korfu och Mada'in Salih, inget från Luxemburg. |
+| `bombdadet-i-oberwart-1995` | Bara nutida foton av minnesmärket för romer och sinti, varav ett med en fotograf i bild. |
+| `langfredagsavtalet` | Bara foton av poserande politiker vid en minnesceremoni i Europaparlamentet 2023. |
+| `hoga-kusten-blir-varldsarv` | Oklart motiv (en klippvägg utan närmare plats) och filsidan har bara GFDL utan genomförd omlicensiering. |
+| `sodra-olands-odlingslandskap-varldsarv` | Fel plats: väderkvarnarna i Lerkaka ligger i Borgholms kommun på östra Öland, inte i världsarvet på södra Öland. |
+| `samkonade-aktenskap-2001` | Fel land: firande i Spanien och ett bröllop i Seattle, inget från Nederländerna 2001. |
+| `moldavien-forklarar-sig-sjalvstandigt` | Bara en banderoll inför en årsdag 2006, inte från självständigheten. |
+| `sofias-tunnelbana` | Bara en station på en senare linje (M3), inte den första tunnelbanan. |
