@@ -1,0 +1,381 @@
+{
+ "schema": "historia-globen/terrang-inkommande@1",
+ "datum": "2026-12-11",
+ "kalla": "natural-earth-relief",
+ "skivor": [
+  {
+   "id": "slovenien",
+   "bounds": [
+    12.438,
+    44.848,
+    17.462,
+    47.512
+   ],
+   "synlig": 0.8,
+   "file": "terrang-slovenien.webp",
+   "width": 904,
+   "height": 480,
+   "bytes": 172520
+  },
+  {
+   "id": "belgien",
+   "bounds": [
+    1.381,
+    48.779,
+    7.509,
+    52.221
+   ],
+   "synlig": 0.591,
+   "file": "terrang-belgien.webp",
+   "width": 1103,
+   "height": 620,
+   "bytes": 232282,
+   "small": {
+    "file": "terrang-belgien-small.webp",
+    "width": 800,
+    "height": 450,
+    "bytes": 176666
+   }
+  },
+  {
+   "id": "bosnien-och-hercegovina",
+   "bounds": [
+    14.588,
+    41.73,
+    20.732,
+    46.11
+   ],
+   "synlig": 0.612,
+   "file": "terrang-bosnien-och-hercegovina.webp",
+   "width": 1106,
+   "height": 788,
+   "bytes": 285644,
+   "small": {
+    "file": "terrang-bosnien-och-hercegovina-small.webp",
+    "width": 800,
+    "height": 570,
+    "bytes": 198858
+   }
+  },
+  {
+   "id": "moldavien",
+   "bounds": [
+    25.288,
+    44.541,
+    31.462,
+    49.389
+   ],
+   "synlig": 0.732,
+   "file": "terrang-moldavien.webp",
+   "width": 1111,
+   "height": 873,
+   "bytes": 325124,
+   "small": {
+    "file": "terrang-moldavien-small.webp",
+    "width": 800,
+    "height": 629,
+    "bytes": 234606
+   }
+  },
+  {
+   "id": "nederlanderna",
+   "bounds": [
+    1.941,
+    49.886,
+    8.609,
+    54.494
+   ],
+   "synlig": 0.314,
+   "file": "terrang-nederlanderna.webp",
+   "width": 1200,
+   "height": 829,
+   "bytes": 185264,
+   "small": {
+    "file": "terrang-nederlanderna-small.webp",
+    "width": 800,
+    "height": 553,
+    "bytes": 137764
+   }
+  },
+  {
+   "id": "schweiz",
+   "bounds": [
+    4.623,
+    44.908,
+    11.807,
+    48.702
+   ],
+   "synlig": 0.9,
+   "file": "terrang-schweiz.webp",
+   "width": 1293,
+   "height": 683,
+   "bytes": 388392,
+   "small": {
+    "file": "terrang-schweiz-small.webp",
+    "width": 800,
+    "height": 423,
+    "bytes": 204584
+   }
+  },
+  {
+   "id": "serbien",
+   "bounds": [
+    17.135,
+    41.061,
+    24.625,
+    47.349
+   ],
+   "synlig": 0.746,
+   "file": "terrang-serbien.webp",
+   "width": 1348,
+   "height": 1132,
+   "bytes": 572438,
+   "small": {
+    "file": "terrang-serbien-small.webp",
+    "width": 800,
+    "height": 672,
+    "bytes": 301944
+   }
+  },
+  {
+   "id": "irland",
+   "bounds": [
+    -12.353,
+    50.3,
+    -4.067,
+    56.54
+   ],
+   "synlig": 0.249,
+   "file": "terrang-irland.webp",
+   "width": 1491,
+   "height": 1123,
+   "bytes": 207750,
+   "small": {
+    "file": "terrang-irland-small.webp",
+    "width": 800,
+    "height": 603,
+    "bytes": 94090
+   }
+  },
+  {
+   "id": "slovakien",
+   "bounds": [
+    15.156,
+    46.635,
+    24.244,
+    50.725
+   ],
+   "synlig": 0.78,
+   "file": "terrang-slovakien.webp",
+   "width": 1600,
+   "height": 720,
+   "bytes": 439652,
+   "small": {
+    "file": "terrang-slovakien-small.webp",
+    "width": 800,
+    "height": 360,
+    "bytes": 181672
+   }
+  },
+  {
+   "id": "kroatien",
+   "bounds": [
+    11.756,
+    41.171,
+    21.164,
+    47.759
+   ],
+   "synlig": 0.624,
+   "file": "terrang-kroatien.webp",
+   "width": 1600,
+   "height": 1120,
+   "bytes": 602652,
+   "small": {
+    "file": "terrang-kroatien-small.webp",
+    "width": 800,
+    "height": 560,
+    "bytes": 235548
+   }
+  },
+  {
+   "id": "litauen",
+   "bounds": [
+    19.136,
+    52.882,
+    28.544,
+    57.418
+   ],
+   "synlig": 0.52,
+   "file": "terrang-litauen.webp",
+   "width": 1600,
+   "height": 771,
+   "bytes": 440356,
+   "small": {
+    "file": "terrang-litauen-small.webp",
+    "width": 800,
+    "height": 386,
+    "bytes": 186498
+   }
+  },
+  {
+   "id": "bulgarien",
+   "bounds": [
+    20.465,
+    39.863,
+    30.465,
+    45.617
+   ],
+   "synlig": 0.681,
+   "file": "terrang-bulgarien.webp",
+   "width": 1600,
+   "height": 921,
+   "bytes": 503318,
+   "small": {
+    "file": "terrang-bulgarien-small.webp",
+    "width": 800,
+    "height": 460,
+    "bytes": 188674
+   }
+  },
+  {
+   "id": "estland",
+   "bounds": [
+    19.96,
+    56.535,
+    30.04,
+    60.625
+   ],
+   "synlig": 0.344,
+   "file": "terrang-estland.webp",
+   "width": 1600,
+   "height": 649,
+   "bytes": 277340,
+   "small": {
+    "file": "terrang-estland-small.webp",
+    "width": 800,
+    "height": 324,
+    "bytes": 112672
+   }
+  },
+  {
+   "id": "tjeckien",
+   "bounds": [
+    10.068,
+    47.275,
+    20.852,
+    52.345
+   ],
+   "synlig": 0.812,
+   "file": "terrang-tjeckien.webp",
+   "width": 1600,
+   "height": 752,
+   "bytes": 536328,
+   "small": {
+    "file": "terrang-tjeckien-small.webp",
+    "width": 800,
+    "height": 376,
+    "bytes": 200706
+   }
+  },
+  {
+   "id": "ungern",
+   "bounds": [
+    14.053,
+    44.365,
+    24.917,
+    49.935
+   ],
+   "synlig": 0.778,
+   "file": "terrang-ungern.webp",
+   "width": 1600,
+   "height": 820,
+   "bytes": 581810,
+   "small": {
+    "file": "terrang-ungern-small.webp",
+    "width": 800,
+    "height": 410,
+    "bytes": 223028
+   }
+  },
+  {
+   "id": "danmark",
+   "bounds": [
+    6.014,
+    53.458,
+    17.246,
+    58.912
+   ],
+   "synlig": 0.334,
+   "file": "terrang-danmark.webp",
+   "width": 1600,
+   "height": 777,
+   "bytes": 251204,
+   "small": {
+    "file": "terrang-danmark-small.webp",
+    "width": 800,
+    "height": 388,
+    "bytes": 105670
+   }
+  },
+  {
+   "id": "lettland",
+   "bounds": [
+    18.866,
+    54.493,
+    30.354,
+    59.237
+   ],
+   "synlig": 0.403,
+   "file": "terrang-lettland.webp",
+   "width": 1600,
+   "height": 661,
+   "bytes": 372794,
+   "small": {
+    "file": "terrang-lettland-small.webp",
+    "width": 800,
+    "height": 330,
+    "bytes": 142504
+   }
+  },
+  {
+   "id": "osterrike",
+   "bounds": [
+    7.231,
+    44.859,
+    19.439,
+    50.541
+   ],
+   "synlig": 0.841,
+   "file": "terrang-osterrike.webp",
+   "width": 1600,
+   "height": 745,
+   "bytes": 595352,
+   "small": {
+    "file": "terrang-osterrike-small.webp",
+    "width": 800,
+    "height": 372,
+    "bytes": 208780
+   }
+  },
+  {
+   "id": "grekland",
+   "bounds": [
+    17.045,
+    32.887,
+    30.835,
+    43.783
+   ],
+   "synlig": 0.363,
+   "file": "terrang-grekland.webp",
+   "width": 1600,
+   "height": 1264,
+   "bytes": 501162,
+   "small": {
+    "file": "terrang-grekland-small.webp",
+    "width": 800,
+    "height": 632,
+    "bytes": 167888
+   }
+  }
+ ]
+}
