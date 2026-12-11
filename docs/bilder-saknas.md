@@ -1698,3 +1698,115 @@ Tretton av tjugo händelser fick en bild. Kandidaterna hämtades hemifrån (gren
 | `rom-annekterar-cypern` | Enda kandidaten är en bokillustration från 1894 av en kapplöpning med vagnar, fel motiv, och licensen är bara märkningen "No known copyright restrictions". |
 | `tongeren-grundas` | Bara ett nutida foto av torget Grote Markt med parkerade bilar, inga romerska lämningar. |
 | `varusslaget` | Fotot av de rekonstruerade vallarna vid Kalkriese har bara licensen GFDL på filsidan (inte CC BY-SA), som inte är tillåten. |
+
+## Europa 1579–1645, nya söksätt (#3128, 2026-12-11)
+
+Åtta av nitton händelser fick en bild (`hudiksvall-grundas`, `slottet-i-njasvizj`, `trinity-college-dublin-grundas`, `ediktet-i-nantes`, `kristianopel-anlaggs`, `sinan-pashas-moske-i-prizren`, `vasteras-gymnasium-1623`, `nattvakten-1642`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De elva nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `vilnius-universitet-grundas` | Bara nutida foton av sentida väggmålningar inne i universitetet, inget som visar grundandet eller den tidiga akademin. |
+| `skogsfinnarna-i-varmland` | Bara en nutida flagga för en låtsasrepublik (festival), inte skogsfinnarna eller Finnskogen. |
+| `harnosand-grundas` | Bara ett nutida foto av ett skolfartyg och ett foto från 1944 av ett bankhus från 1900-talet, inget som rör grundandet. |
+| `voc-grundas-1602` | Foto av VOC-flaggan på en replik; filsidan har bara GFDL-user-de med migration=relicense för en fil uppladdad 2009, så CC BY-SA-licensen är osäker. |
+| `sundsvall-grundas` | Ett foto från 1896 av män som poserar i Skön och en målning från 1889 av en tjärn med okänd konstnär och liten upplösning (519 px), inget som rör grundandet. |
+| `umea-grundas` | Bara ett collage och ett nutida foto av rådhuset från 1800-talets slut, inget som rör grundandet 1622. |
+| `stora-synagogan-i-vilnius` | Bara ett nutida foto av fönster med uppsatta bilder, där motivet inte går att se tydligt. |
+| `tartu-universitet-grundas` | Bara en stadskarta från 1914 och en anatomisk plansch från 1864, fel motiv. |
+| `nasafjall-silvergruva-1635` | Bara en kartdetalj (från 1646), och kartor lämnas. |
+| `kungliga-akademien-i-abo` | Sigillbilden är för liten (337 px bred) och är en tryckt återgivning från 1901. |
+| `jamtland-blir-svenskt` | Bara ett nutida naturfoto och ett foto av Gustaf VI Adolf från 1972, fel motiv. |
+
+
+## Europa 1492–1579, nya söksätt (#3127, 2026-12-11)
+
+Fjorton av tjugo händelser fick en bild (`nederlulea-kyrka-invigs`, `stenkyrkan-i-backen`, `maste-pauls-altare-i-levoca`, `silvret-i-sala`, `slaget-vid-mohacs`, `antwerpens-bors-1531`, `gripsholms-slott-1537`, `osmanerna-intar-buda`, `dackefejden`, `hertigdomet-kurland-bildas`, `brestbibeln`, `lublinunionen`, `warszawakonfederationen`, `utrechtunionen-1579`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De sex nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `klostret-i-curtea-de-arges` | Enda kandidaten visar katedralen i Tjernivtsi i Ukraina, inte kyrkan i Curtea de Argeș. |
+| `bretagne-forenas-med-frankrike` | Bellangés bild visar en hyllning i Nantes omkring 1365 och den andra ett karnevalsvykort från 1913, ingen av dem unionen 1532. |
+| `ronneby-blodbad` | Bara en närbild av en trädörr med huggmärken som traditionen knyter till blodbadet; motivet säger för lite och är osäkert. |
+| `belagringen-av-malta-1565` | Ett nutida nattfoto av Senglea och en målning från 1919–1922 av Stora hamnen med Vallettas senare bastioner; inget visar belägringen säkert. |
+| `valletta-grundas` | Bara ett gatufoto från 1980 och ett nutida foto av ett försörjningsfartyg i hamnen. |
+| `ostroh-akademin` | Båda kandidaterna visar en kyrklig högskola i Belgrad från 1993, fel plats och fel motiv. |
+
+
+## Europa 1812–1849, nya söksätt (#3131, 2026-12-11)
+
+Åtta av tjugo händelser fick en bild (`norges-grundlag-1814`, `frankenstein-pa-villa-diodati`, `brukenthalmuseet-i-sibiu`, `motala-verkstad-grundas`, `belgiska-revolutionen`, `stora-svalten-pa-irland`, `neptunus-upptacks-1846`, `kedjebron-oppnas`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De tolv nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `grundlagen-i-cadiz` | Bara nutida foton från 2015 av en modern bro och av minnesmonumentet över grundlagen. |
+| `malta-blir-brittiskt` | Kandidaterna visar Världsutställningen 1851 och ett bokband, inte Malta eller Parisfreden 1814. |
+| `beethovens-nionde-symfoni` | Notbladet är relevant men filen är bara cirka 500 px bred, för smal. |
+| `forsta-kapprodden-oxford-cambridge-1829` | Fel händelse: fotot visar damernas kapprodd i Oxford 1927. |
+| `nationalbibliotekets-rotter-i-chisinau` | Bara nutida foton av en annan biblioteksfilial och av en inskription på en husvägg. |
+| `kalevala-ges-ut` | Bara nutida foton av en minnessten och dess minnestavla. |
+| `haparanda-blir-stad` | Bara ett nutida, mycket brett panoramafoto av stadshotellet som säger lite om 1842 och passar dåligt i formatet. |
+| `revolutionen-i-pest-1848` | Kandidaten är ett collage av flera bilder. |
+| `schweiz-blir-forbundsstat-1848` | Fel motiv: amerikansk ambassadörsed i Washington 2014. |
+| `slaveriet-avskaffas-1848` | Bara ett tryck från 1794 om det första förbudet, inte dekretet 1848. |
+| `pilsner-1842` | Bara ett nutida foto av ett ölglas med varumärke, som ligger nära reklam. |
+| `nationalforsamlingen-i-frankfurt` | Bara ett foto av en äldre kolorerad bild där konstnär och år saknas, så licensen för förlagan är oklar. |
+
+
+## Europa 1747–1810, nya söksätt (#3130, 2026-12-11)
+
+Sex av tjugo händelser fick en bild (`korsika-blir-franskt`, `slaget-vid-kvistrum`, `ceres-upptacks-1801`, `borgholms-slott-brinner`, `slaget-vid-savar`, `chopin-fods`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De fjorton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `stora-sillperioden` | Båda kandidaterna är hästmålningar av John Frederick Herring, fel motiv (namnet Herring, inte sill). |
+| `johnsons-ordbok` | Bara nutida foton av statyn av Johnsons katt Hodge och en minnesplakett från 1997, inte ordboken. |
+| `mozart-fods-i-salzburg` | Båda kandidaterna är nutida foton av minnestavlan på födelsehuset, inte av huset eller händelsen. |
+| `bergsakademin-i-banska-stiavnica` | Nutida foton av en minnesbyst och en park i botaniska trädgården; kopplingen till akademin syns inte och är osäker. |
+| `polens-delningar` | Chełmońskis målning från 1875 visar Pułaski vid Częstochowa under Barkonfederationen, inte delningarna. |
+| `ostersund-grundas` | Bara ett nutida foto av rådhuset från 1912, som inte har med grundandet att göra. |
+| `judarna-blir-medborgare-1791` | Fel motiv: en hästannons ur en amerikansk tidskrift från 1898. |
+| `napoleon-intar-malta` | Ett nutida foto av en segelbåt och ett porträtt av den brittiske kaptenen Ball, inte av Napoleons intagande. |
+| `trollhatte-kanal-oppnas` | Bara nutida foton av järnvägs- och svängbroar från 2025, inte av kanalen från 1800. |
+| `unionen-storbritannien-irland-1801` | Bara en karta från 1907 och ett nutida foto av en engelsk landsväg. |
+| `universitetet-i-charkiv` | Fel lärosäten: ett foto från ett annat universitet i Charkiv och en skärmbild med text. |
+| `kapitulationen-i-kalix` | Adlercreutz bild från 1898 passade, men licensen kunde inte läsas (429). |
+| `statskuppen-1809-borjar-i-karlstad` | Etsningen visar arresteringen av kungen i Stockholm och är bara 242 px bred, och upphov och datum saknas på filsidan. |
+| `tredje-maj-konstitutionen` | Handskriften finns bara i 554 px bredd, under gränsen på cirka 600 px. |
+
+
+## Europa 1853–1877, nya söksätt (#3132, 2026-12-11)
+
+Fem av nitton händelser fick en bild (`forstlingen`, `roda-korset-grundas`, `mendels-arftlighetsforsok`, `forsta-landskampen-i-fotboll`, `balastugan`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De fjorton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `uppenbarelserna-i-lourdes-1858` | Bara ett nutida foto (2014) av Mariastatyn i grottan, alltså ett konstverk och inte händelsen. |
+| `savojen-och-nice-blir-franska` | Bara en karta ur en bok från 1906. |
+| `universitetet-i-iasi` | Bara ett collage och ett nutida foto av en byst vid universitetet. |
+| `matica-slovenska-grundas` | Nutida foto av litteraturmuseet i Martin; filsidan kopplar inte byggnaden till Matica slovenská. |
+| `hungersnoden-i-finland-1866-1868` | Bara minnesmärken över andra hungersnöder (Finland 1697 och Irland). |
+| `forsta-estniska-sangfestivalen` | Bara en minnestavla från 1988 över en annan händelse. |
+| `gavle-brinner-1869` | Bara foton av Gävlebocken, fel motiv. |
+| `alsace-lorraine-blir-tyskt` | Bara en minnesplatta i Paris om återlämnandet 1918 och en karta. |
+| `budapest-bildas` | Bara nutida foton av senare byggnader i Budapest, inte sammanslagningen. |
+| `forsta-lettiska-sangfestivalen` | Bara ett foto av jubileumskonserten 1923, inte festivalen 1873. |
+| `frans-josefs-land-upptacks-1873` | En karta och en satellitbild från 2011 med delat amerikanskt-japanskt upphov (licensrisk). |
+| `jarnvagsstationen-i-mitrovica` | Båda bilderna visar stationen i Sremska Mitrovica i Serbien, fel ort. |
+| `forsta-wimbledon-1877` | Bara foton av spelare från 2013. |
+| `forsta-vatikankonciliet` | Filsidan anger både PD-old och Free Art License och källan är en blogg, så licensen är oklar. |
+
+
+## Europa 1658–1742, nya söksätt (#3129, 2026-12-11)
+
+Tolv av tjugo händelser fick en bild (`canal-du-midi-oppnas`, `londons-stora-brand`, `pitea-brinner-1666`, `galtstroms-bruk`, `portugisiska-synagogan-i-amsterdam`, `regalskeppet-kronan-sjunker`, `slaget-vid-halmstad`, `slaget-vid-wien-1683`, `palatset-i-mogosoaia`, `linne-fods-i-rashult`, `rundale-slott-byggs`, `kosta-glasbruk-grundas`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De åtta nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `universitetet-i-lviv` | Båda kandidaterna är samma nutida foto av en 1800-talsbyggnad som inte var jesuitkollegiet 1661, så motivet stöder inte händelsen. |
+| `belagringen-av-luxemburg-1684` | Enda kandidaten är en karta (samtida belägringsplan), och kartor lämnas i den här omgången. |
+| `unionen-england-skottland-1707` | Enda kandidaten är ett medeltida riddarvapen för Hugh Burnell, fel motiv. |
+| `stora-kylan-1709` | Bara ett nutida teaterfoto och en nutida 3D-rendering av slottet i Meudon, inget som visar vintern 1709. |
+| `slaget-vid-selanger` | Bara ett nutida foto av en minnessten. |
+| `ronneby-brunn` | Bara Direktörsvillan från 1884 i brunnsparken, som inte visar källan från 1705. |
+| `trakyrkan-i-bodruzal` | Bildverktyget godkände inte filen (('flaggad', ['licensen är inte tillåten: fair ({{Self|Cc-by-sa-3.0}}, {{Copyrighted free use}}; API: "CC BY-SA 3.0")', 'motsägelse: en tillåten och en otillåten licens anges'])). |
+| `karlskrona-grundas` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 3.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
