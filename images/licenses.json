@@ -7371,6 +7371,21 @@
       }
     },
     {
+      "eventId": "jerusalem-intas-637",
+      "eventTitle": "Jerusalem kapitulerar för kalifen Umar",
+      "file": "images/events/jerusalem-intas-637.webp",
+      "kind": "historisk",
+      "credit": "Barbara Kabel / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-jerusalem-intas-637",
+        "title": "Al aqsa moschee 2 – Barbara Kabel (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Al_aqsa_moschee_2.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "jesu-fodelse",
       "eventTitle": "Jesus föds",
       "file": "images/events/jesu-fodelse.webp",
@@ -17310,6 +17325,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Tuyuti1.jpg",
         "license": "Public domain",
         "checked": "2026-10-30"
+      }
+    },
+    {
+      "eventId": "slaget-vid-uji-1180",
+      "eventTitle": "Slaget vid Uji",
+      "file": "images/events/slaget-vid-uji-1180.webp",
+      "kind": "historisk",
+      "credit": "Oilstreet / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-slaget-vid-uji-1180",
+        "title": "Byodoin Phoenix Hall Uji 10-2R – Oilstreet ( talk ) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Byodoin_Phoenix_Hall_Uji_10-2R.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {

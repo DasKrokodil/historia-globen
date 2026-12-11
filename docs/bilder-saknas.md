@@ -2088,3 +2088,26 @@ Fyra av arton händelser fick en bild (`slaget-vid-palonegro`, `mont-pelee-1902`
 | `obama-valjs-till-president` | Bara en gruppbild av anställda som skålar dagen efter valet och ett foto av Obama och Trump från 2016, inget från valet eller segertalet. |
 | `os-i-rio-2016` | Bara ett foto från 2009 av politiker som poserar med kandidaturflaggan i Genève, inte från spelen. |
 | `fn-resolution-es-11-1` | Bara en modern karta över omröstningen. |
+
+
+## Asien 204 f.Kr.–1400, nya söksätt (#3092, 2026-12-11)
+
+Två av sjutton händelser fick en bild (`jerusalem-intas-637`, `slaget-vid-uji-1180`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De femton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `slaget-vid-weifloden` | Rullmålningen skildrar enligt filsidan dunganupproret 1862–1877, inte slaget 204 f.Kr., och den andra kandidaten är en amerikansk staty. |
+| `slaget-vid-gindarus` | Bara två moderna kartor från 1903 och 1912. |
+| `jordbavningen-i-judeen-31-fkr` | Två 1800-talsvyer, Tiberias i Galileen och en oidentifierad stad, som inte visar Judeen eller skalvet. |
+| `gula-floden-byter-lopp-ar-11` | Två nutida foton av ett gammalt flodlopp där det inte framgår att det är just kursändringen år 11 eller Wei-kommendanturen. |
+| `vita-hastens-tempel` | Bara en nutida hästskulptur och den moderna thailändska hallen vid templet, som ger fel bild av ett kinesiskt tempel från år 68. |
+| `rabatakinskriften` | Båda kandidaterna visar Surkh Kotal-inskriften, en annan inskrift, inte Rabatakstenen. |
+| `slaget-vid-vita-vargens-berg` | Bara en modern karta över krigsherrarna. |
+| `jordbavningarna-i-galileen-363` | Nutida foton av synagogruiner i Galileen där filsidorna inte kopplar ruinerna till skalven 363. |
+| `arabiska-erovringarna` | Bara en modern karta. |
+| `slaget-vid-jalula` | Bara två moderna schematiska stridsskisser. |
+| `slaget-vid-zab` | Serieillustration från 1962 med PD-Lebanon, licensrisk (troligen skyddad i USA) och en sen tolkning. |
+| `forsta-slaget-i-hakatabukten` | Rullmålningen visar försvarsmuren vid Hakata, som hör till den andra invasionen 1281, och är dessutom en mycket smal remsa; för osäker för det första slaget. |
+| `mongolerna-landar-pa-tsushima-1274` | Bara en karta över Qingriket från 1754 (två versioner av samma fil). |
+| `malacka-grundas` | Portugisiska mynt från 1500-talet, inte från sultanatets grundande. |
+| `sukhothairiket-grundas` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY 4.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
