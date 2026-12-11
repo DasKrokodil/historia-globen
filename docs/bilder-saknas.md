@@ -2301,3 +2301,33 @@ Sex av sjutton händelser fick en bild (`vattengraven-i-levanluhta`, `slaget-vid
 | `runorna-fran-vimose` | Bildverktyget godkände inte filen (('flaggad', ['motsägelse: filsidans mallar ({{cc-by-sa-2.5}}) och API:et ("CC BY-SA 3.0") anger olika licens'])). |
 | `guldhornen-fran-gallehus` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 3.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
 | `florinen-praglas` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 2.5" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
+
+
+## Blandade händelser, sökning hemifrån (#3081, 2026-12-11)
+
+Fyra av 26 händelser fick en bild (`akademin-i-gundishapur`, `vikramashila-grundas`, `venuspassagen-1769-pa-tahiti`, `kejsarsnitt-i-kahura-1879`). Kandidaterna söktes och hämtades hemifrån med `--bildsok alla` (grenen `inkommande/bildsok-kvar`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De 22 nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `tandborrning-i-mehrgarh` | Ruinfotot har bara Wikimapia-mallen och en uppladdare som inte säkert är fotografen, och tänderna syns inte; den andra är en karta. |
+| `jarnframstallning-i-nok` | Bara en Nok-terrakotta, som inte visar järnframställningen (indirekt motiv). |
+| `assyriska-solformorkelsen` | Bara två bokillustrationer från 1904 och 1916 som inte visar förmörkelsen eller Assur (indirekta motiv). |
+| `bakhshalimanuskriptet` | Bara en tryckt tabell över sifferformerna från 1887, en smal remsa och ett diagram, inte manuskriptet. |
+| `digerdoden-i-tunis-1348` | Inga kandidater. |
+| `slaget-vid-stangebro` | Inga kandidater. |
+| `universitetet-i-quito-1620` | Bara ett nutida gatufoto av Universidad Centrals moderna campus, inte jesuiternas universitet (indirekt motiv). |
+| `kaffe-planteras-pa-java` | Bara nutida foton av kaffeplantor i Peru, fel plats. |
+| `mysores-raketer` | Målning av Charles Hubbell 'efter 1960' med mallen PD-US-not renewed, som är osäker när utgivningsåret inte är känt; dessutom en sen fantasibild. |
+| `morses-telegraf-washington-baltimore-1844` | Bara en minnesplakett från 1944 (konstverk) och ett frimärke. |
+| `egyptens-forsta-jarnvag` | Ett nutida stationsfoto där filsidan inte anger vilken station, och ett vykort med en utgrävningsbana i Luxor (fel motiv). |
+| `panamajarnvagen-1855` | Bara ett ångfartyg ur en bok från 1911 och en karta över Panamakanalen. |
+| `ugandabanan-nar-kisumu` | Bara foton från 2010 av järnvägsbroar i Uganda, inte sträckan Mombasa–Kisumu. |
+| `hejazbanan-nar-medina-1908` | Bara två osmanska kartor. |
+| `eddingtons-formorkelse-pa-principe` | Fotot visar instrumenten i Sobral, inte Príncipe, och har bara PD-1923 (PD i USA) för ett brittiskt foto av C. Davidson. |
+| `mesopotamiens-traskmarker-toms` | Bara ett porträtt av en flicka som poserar och en CIA-karta från 1994. |
+| `cuyahogafloden-brinner-1969` | Bara ett foto av en familjegrav på en kyrkogård i Cleveland, fel motiv. |
+| `sarskilda-ekonomiska-zoner-i-kina` | Inga kandidater. |
+| `ozonhalet-over-antarktis-rapporteras-1985` | Bara ett foto från 2017 av Palmerhalvön från NASA:s flygplan, inte Halley eller ozonmätningarna. |
+| `grona-muren-antas-2007` | Bara en modern karta över Sahel. |
+| `montenegros-eu-forhandlingar` | Inga kandidater. |
+| `sn-1006-i-egypten` | Bildverktyget godkände inte filen (('flaggad', ['licensen kunde inte avgöras (inga igenkända licensmallar; API: "No restrictions")'])). |
