@@ -1470,6 +1470,21 @@
       }
     },
     {
+      "eventId": "barumkvinnan",
+      "eventTitle": "Barumkvinnan begravs i Skåne",
+      "file": "images/events/barumkvinnan.webp",
+      "kind": "historisk",
+      "credit": "Gabriel Hildebrand, SHM / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-barumkvinnan",
+        "title": "Ben från Bäckaskogskvinnan - Historiska museet - 222358 HST - 325086 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ben_fr%C3%A5n_B%C3%A4ckaskogskvinnan_-_Historiska_museet_-_222358_HST_-_325086.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "bass-sund-bildas",
       "eventTitle": "Tasmanien blir en ö",
       "file": "images/events/bass-sund-bildas.webp",
@@ -5625,6 +5640,21 @@
       }
     },
     {
+      "eventId": "ggantija",
+      "eventTitle": "Templen i Ġgantija på Gozo",
+      "file": "images/events/ggantija.webp",
+      "kind": "historisk",
+      "credit": "BoneA / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-ggantija",
+        "title": "Ggantija Temples, Xaghra, Gozo – BoneA (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ggantija_Temples,_Xaghra,_Gozo.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "ghanas-sjalvstandighet",
       "eventTitle": "Ghana blir självständigt",
       "file": "images/events/ghanas-sjalvstandighet.webp",
@@ -5772,6 +5802,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Gonur_ruins.jpg",
         "license": "CC BY 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "gota-kanal-invigs",
+      "eventTitle": "Göta kanal öppnas",
+      "file": "images/events/gota-kanal-invigs.webp",
+      "kind": "historisk",
+      "credit": "Pål-Nils Nilsson / Wikimedia Commons",
+      "license": "CC BY 2.5",
+      "source": {
+        "id": "commons-bild-gota-kanal-invigs",
+        "title": "Göta kanal - KMB - 16001000013273 – Pål-Nils Nilsson (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:G%C3%B6ta_kanal_-_KMB_-_16001000013273.jpg",
+        "license": "CC BY 2.5",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -7026,6 +7071,21 @@
       }
     },
     {
+      "eventId": "ilumetsakratrarna",
+      "eventTitle": "Kratrarna i Ilumetsa",
+      "file": "images/events/ilumetsakratrarna.webp",
+      "kind": "historisk",
+      "credit": "Miraceti / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-ilumetsakratrarna",
+        "title": "Ilumetsa crater, Estonia – Miraceti (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ilumetsa_crater,_Estonia.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "imenkovokulturen-vid-volga",
       "eventTitle": "Imenkovokulturen vid mellersta Volga",
       "file": "images/events/imenkovokulturen-vid-volga.webp",
@@ -7203,6 +7263,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:U.S._Marines_with_Iraqi_POWs_-_March_21,_2003.jpg",
         "license": "Public domain",
         "checked": "2026-10-30"
+      }
+    },
+    {
+      "eventId": "irak-invaderar-kuwait",
+      "eventTitle": "Irak invaderar Kuwait",
+      "file": "images/events/irak-invaderar-kuwait.webp",
+      "kind": "historisk",
+      "credit": "J.R. Roark, US Marines / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-irak-invaderar-kuwait",
+        "title": "An abandoned Iraqi Type 69 tank on the road into Kuwait City during the Gulf War – J.R. Roark, US Marines (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:An_abandoned_Iraqi_Type_69_tank_on_the_road_into_Kuwait_City_during_the_Gulf_War.JPEG",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -8760,6 +8835,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Copernican_heliocentrism.jpg",
         "license": "Public domain",
         "checked": "2026-11-06"
+      }
+    },
+    {
+      "eventId": "kopparbrytning-i-kargaly",
+      "eventTitle": "Kopparbrytningen i Kargaly",
+      "file": "images/events/kopparbrytning-i-kargaly.webp",
+      "kind": "historisk",
+      "credit": "Chernykh Evgenij / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-kopparbrytning-i-kargaly",
+        "title": "Kargaly-fig-03 – Chernykh Evgenij (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Kargaly-fig-03.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -10560,6 +10650,21 @@
       }
     },
     {
+      "eventId": "meteoritkratrarna-i-morasko",
+      "eventTitle": "Meteoritkratrarna i Morasko",
+      "file": "images/events/meteoritkratrarna-i-morasko.webp",
+      "kind": "historisk",
+      "credit": "Radomil / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-meteoritkratrarna-i-morasko",
+        "title": "Morasko krater zima (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Morasko_krater_zima.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "mexikansk-amerikanska-kriget",
       "eventTitle": "Mexikansk-amerikanska kriget",
       "file": "images/events/mexikansk-amerikanska-kriget.webp",
@@ -11358,6 +11463,21 @@
       }
     },
     {
+      "eventId": "nebra-himmelsskivan",
+      "eventTitle": "Himmelsskivan från Nebra",
+      "file": "images/events/nebra-himmelsskivan.webp",
+      "kind": "historisk",
+      "credit": "Anagoria / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-nebra-himmelsskivan",
+        "title": "1600 Himmelsscheibe von Nebra sky disk anagoria (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:1600_Himmelsscheibe_von_Nebra_sky_disk_anagoria.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "nederlandarna-till-dejima",
       "eventTitle": "Nederländarna flyttas till Dejima",
       "file": "images/events/nederlandarna-till-dejima.webp",
@@ -11445,6 +11565,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Urfa_museum_Neval%C4%B1_%C3%87ori_Temple_in_2025_1225.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "newgrange",
+      "eventTitle": "Newgrange och ljuset vid vintersolståndet",
+      "file": "images/events/newgrange.webp",
+      "kind": "historisk",
+      "credit": "Tjp finn / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-newgrange",
+        "title": "Irelands history – Tjp finn (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Irelands_history.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -12117,6 +12252,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Hvalsey_Church_2014_10.jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "otzi",
+      "eventTitle": "Ötzi dör i Alperna",
+      "file": "images/events/otzi.webp",
+      "kind": "historisk",
+      "credit": "120 / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-otzi",
+        "title": "Otzi-Quinson – 120 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Otzi-Quinson.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -14121,6 +14271,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Wolfgang-amadeus-mozart_1.jpg",
         "license": "Public domain",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "pessekanoten",
+      "eventTitle": "Kanoten från Pesse",
+      "file": "images/events/pessekanoten.webp",
+      "kind": "historisk",
+      "credit": "C messier / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-pessekanoten",
+        "title": "Drents Museum prehistoric 8943 – C messier (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Drents_Museum_prehistoric_8943.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -16830,6 +16995,21 @@
       }
     },
     {
+      "eventId": "slaget-vid-khafji",
+      "eventTitle": "Slaget vid Khafji",
+      "file": "images/events/slaget-vid-khafji.webp",
+      "kind": "historisk",
+      "credit": "Charles G. Grow / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-khafji",
+        "title": "Cleaning up Khafji – Captain Charles G. Grow (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Cleaning_up_Khafji.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "slaget-vid-kororareka",
       "eventTitle": "Slaget vid Kororāreka",
       "file": "images/events/slaget-vid-kororareka.webp",
@@ -16870,6 +17050,21 @@
         "id": "commons-bild-slaget-vid-kvistrum",
         "title": "Affæren ved Quistrumbro – Anthon Christoffer Rüde (1744–1815) (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Aff%C3%A6ren_ved_Quistrumbro.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "slaget-vid-landskrona",
+      "eventTitle": "Slaget vid Landskrona",
+      "file": "images/events/slaget-vid-landskrona.webp",
+      "kind": "historisk",
+      "credit": "Johan Philip Lemke / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-landskrona",
+        "title": "Battle of Tirups Hed-Johan Philip Lemke – Johann Philipp Lemke (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Battle_of_Tirups_Hed-Johan_Philip_Lemke.jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
       }
@@ -18210,6 +18405,21 @@
       }
     },
     {
+      "eventId": "stockholmskonferensen-1972",
+      "eventTitle": "FN:s miljökonferens i Stockholm",
+      "file": "images/events/stockholmskonferensen-1972.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf (Pressens Bild) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-stockholmskonferensen-1972",
+        "title": "UN-environment-in-Stockholm-1972 – Anonymous Unknown author / Pressens Bild (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:UN-environment-in-Stockholm-1972.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "stonehenge",
       "eventTitle": "Stonehenge byggs",
       "file": "images/events/stonehenge.webp",
@@ -19458,6 +19668,21 @@
       }
     },
     {
+      "eventId": "tjerniachovkulturen",
+      "eventTitle": "Tjernjahovkulturen",
+      "file": "images/events/tjerniachovkulturen.webp",
+      "kind": "historisk",
+      "credit": "Ismoon / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-tjerniachovkulturen",
+        "title": "Sântana de Mureș culture, Moldova, 4th c AD. Fibulae. National History Museum of Moldova – Ismoon ( talk ) 19:54, 23 September 2020 (UTC) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:S%C3%A2ntana_de_Mure%C8%99_culture,_Moldova,_4th_c_AD._Fibulae._National_History_Museum_of_Moldova.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "tjernobylkatastrofen",
       "eventTitle": "Tjernobylkatastrofen",
       "file": "images/events/tjernobylkatastrofen.webp",
@@ -20397,6 +20622,21 @@
       }
     },
     {
+      "eventId": "varna-gravfaltet",
+      "eventTitle": "Guldet i Varnagravfältet",
+      "file": "images/events/varna-gravfaltet.webp",
+      "kind": "historisk",
+      "credit": "Yelkrokoyade / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-varna-gravfaltet",
+        "title": "Or de Varna - Nécropole – Yelkrokoyade (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Or_de_Varna_-_N%C3%A9cropole.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "vasa-sjunker",
       "eventTitle": "Regalskeppet Vasa sjunker",
       "file": "images/events/vasa-sjunker.webp",
@@ -20963,6 +21203,21 @@
         "title": "Franz Kollarž - Jewish persecution in Wien, 1420-1421 – Franz Kollarž (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Franz_Kollar%C5%BE_-_Jewish_persecution_in_Wien,_1420-1421.jpg",
         "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "wienkongressen",
+      "eventTitle": "Wienkongressen",
+      "file": "images/events/wienkongressen.webp",
+      "kind": "historisk",
+      "credit": "Thomas Ledl / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-wienkongressen",
+        "title": "Wiener Kongress Abschlussdokument 2 – Thomas Ledl (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Wiener_Kongress_Abschlussdokument_2.JPG",
+        "license": "CC BY-SA 4.0",
         "checked": "2026-12-11"
       }
     },

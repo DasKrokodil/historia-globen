@@ -2160,3 +2160,113 @@ En av nitton händelser fick en bild (`belagringen-av-khe-sanh`). Kandidaterna k
 | `folkmordet-i-kambodja` | Licensen är oklar: filen laddades upp 2005 av en annan än fotografen (källa justinsomnia.org) med PD-release, nu märkt PD-self, och källsidans villkor kunde inte läsas. |
 | `saigons-fall` | Bara en modern karta. |
 | `iran-irak-kriget` | Bara ett collage, 380 px brett. |
+
+
+## Asien 1981–2021, nya söksätt (#3096, 2026-12-11)
+
+Två av fjorton händelser fick en bild (`irak-invaderar-kuwait`, `slaget-vid-khafji`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De tolv nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `tankerkriget` | Bara en modern karta. |
+| `operation-ramadan` | Bara en modern lägeskarta över Irak. |
+| `forsta-slaget-om-al-faw` | Bara en modern karta över halvön. |
+| `halabja-1988` | Bara ett nutida foto (2011) av gravar efter angreppet, i praktiken ett minnesmärke. |
+| `vapenvilan-iran-irak-1988` | Bara ett collage, som dessutom visar döda kroppar och inte vapenvilan. |
+| `himmelska-fridens-torg-1989` | Licensen är tveksam: CC BY 2.5 bygger på en tweet medan filsidan samtidigt anger Getty Images som rättighetsinnehavare. |
+| `slaget-vid-73-easting` | Den brinnande stridsvagnen är från en brittisk attack, inte från 73 Easting, och fotografen är osäker (möjligen brittisk), så PD-USGov-mallen är en licensrisk. |
+| `kriget-i-afghanistan-2001` | Bara ett collage. |
+| `slaget-vid-tora-bora` | Bara en modern karta. |
+| `operation-anaconda` | Bara en karta över operationsområdet. |
+| `saddam-hussein-tillfangatas` | Bilden visar en fånge nedtryckt mot marken (olämpligt för elever) och filsidans uppladdningslogg ger motstridiga uppgifter om datum och plats. |
+| `talibanerna-intar-kabul-2021` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "Public domain" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
+
+
+
+
+## Europa förhistoria, nya söksätt (#3097, 2026-12-11)
+
+Nio av sjutton händelser fick en bild (`pessekanoten`, `barumkvinnan`, `ilumetsakratrarna`, `varna-gravfaltet`, `ggantija`, `otzi`, `newgrange`, `meteoritkratrarna-i-morasko`, `kopparbrytning-i-kargaly`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De åtta nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `lascaux` | Den enda kandidaten visar Lascaux, men filsidans uppgifter verkar felaktiga (konstnär ”EU”, institution ”LIDL”, orimliga mått) och fotografen framgår inte, så licensen kan inte bedömas säkert. |
+| `yngre-dryas` | Bara en modern klimatkarta. |
+| `doggerland-drankes` | Bara en modern karta. |
+| `storeggaskredet` | Bara en modern karta med vågens höjder. |
+| `tybrind-vig` | Bara nutida foton av kopierade bågspetsar ”i Tybrind Vig-stil”, inte fynd från boplatsen, och bågar nämns inte i händelsen. |
+| `gravfaltet-i-naltjik` | Bara ett nutida foto av den judiska begravningsplatsen i Naltjik, fel motiv. |
+| `hallmalningarna-i-astuvansalmi` | Klippan syns men målningarna går inte att urskilja, filsidan saknar datum och licensen är bara GFDL med relicensiering. |
+| `elfenbensdamen-i-valencina` | Bara en forskningsfigur med guldfolie från en grop nära graven och jämförelsefynd från andra platser, inte elfenbensdamen eller hennes grav. |
+
+
+## Europa 2250 f.Kr.–101, nya söksätt (#3098, 2026-12-11)
+
+Två av sjutton händelser fick en bild (`nebra-himmelsskivan`, `tjerniachovkulturen`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De femton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `kyla-i-alperna-4-2` | Bara ett modernt diagram över en annan period (romersk tid) och en klimatkarta över Sydasien. |
+| `pest-i-bronsalderns-britannien` | Bara en karikatyr från 1819 om ett annat ämne och en modern karta över Europa 1740. |
+| `kalliasfreden` | Bara en modern karta över grekisk-persiska krigen. |
+| `tollundmannen` | Bilden är bara 391 px bred, för liten. |
+| `slaget-vid-allia` | Målningen från 1893 visar Brennus med byte och nakna fångar, inte slaget, och är en fantasibild; för osäker och olämplig. |
+| `arkimedes-i-syrakusa` | Bara ett nutida monument (konstverk) och en byggnad i Syracuse i USA, fel plats. |
+| `puniska-krigen` | Bara en modern karta. |
+| `slaget-vid-egadiska-oarna` | Bara en modern karta. |
+| `hannibal-over-alperna` | Bara en modern karta över Hannibals väg. |
+| `slaget-vid-cannae` | Bara ett modernt slagdiagram. |
+| `biatec-mynten` | En nutida informationstavla och en sammansatt bild med ett modernt 5-kronorsmynt där det keltiska myntet är för litet (cirka 400 px). |
+| `gravfaltet-vid-driffield-terrace` | Bara en modern karta över klockbägarkulturen, fel tid och motiv. |
+| `kopparbrytning-pa-great-orme` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 2.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
+| `solvagnen-fran-trundholm` | Bildverktyget godkände inte filen (('flaggad', ['motsägelse: filsidans mallar ({{cc-by-sa-2.5}}) och API:et ("CC BY-SA 3.0") anger olika licens'])). |
+| `slaget-vid-mylae` | Bildverktyget godkände inte filen (('flaggad', ['licensen kunde inte avgöras (inga igenkända licensmallar; API: "No restrictions")'])). |
+
+
+
+
+## Europa 1677–1939, nya söksätt (#3100, 2026-12-11)
+
+Tre av sjutton händelser fick en bild (`slaget-vid-landskrona`, `wienkongressen`, `gota-kanal-invigs`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De fjorton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `freden-i-lund` | Bara ett nutida foto av Kungshuset i Lund, och filsidan säger inget om att freden har med byggnaden att göra. |
+| `kapitulationen-vid-perevolotjna` | Bara två kartor över Perevolotjna. |
+| `slaget-vid-jena-auerstedt` | Bara en modern karta över slaget. |
+| `slavhandeln-forbjuds-1807` | Bara ett riksvapen, som inte visar händelsen. |
+| `slaget-vid-leipzig` | Bara en karta ur ett uppslagsverk från 1890. |
+| `slaget-vid-vitoria` | Bara ett nutida foto av en diorama (modell, konstverk) inomhus i ett museum. |
+| `andra-parisfreden` | Bara en karta och ett tidningsurklipp om fredskonferensen 1919, alltså fel händelse. |
+| `grundloven-1849` | Fel motiv: ett foto från Alaska. |
+| `de-forsta-nobelprisen` | Fel motiv: en Ig Nobel-gala 2026 och en medalj som inte är Nobelmedaljen från 1901. |
+| `sveriges-forsta-nationalparker` | Fel plats: nutida foton från Palūšė i Litauen. |
+| `armeniska-folkmordet` | Enda kandidaten är ett drastiskt foto av döda kroppar, som lämnas enligt uppdraget. |
+| `holodomor` | Ett drastiskt foto av döda på gatan (lämnas enligt uppdraget) och en karta. |
+| `lego-grundas` | Fel motiv: nutida foto från Legoland i London, inte grundandet. |
+| `andra-varldskriget` | Bara ett kollage. |
+
+
+
+
+## Europa 1968–2023, nya söksätt (#3101, 2026-12-11)
+
+En av femton händelser fick en bild (`stockholmskonferensen-1972`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De fjorton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `pragvaren` | Fotot är märkt PD-USGov-CIA men är troligen taget av en tjeckoslovakisk fotograf och bara återpublicerat av CIA, så det är fritt i USA men inte visat fritt i ursprungslandet (licens-risk). |
+| `danmark-gar-med-i-eg` | Bara gruppfoton från ett toppmöte i London 2025, inget med Danmarks inträde 1973 att göra. |
+| `aryabhata-indiens-forsta-satellit` | Bilden är ISRO:s men märkt PD-USGov-NASA (bara hämtad från en NASA-sida), så licensen i Indien är inte visad; dessutom bara 484 px bred. |
+| `sverige-gar-med-i-eu` | Bara en karta över EU:s utvidgning. |
+| `skane-lan-bildas` | Nutida foto av Region Skånes hus i Kristianstad, inte länet eller residensstaden Malmö; för svagt kopplat till händelsen. |
+| `euron-infors` | Båda bilderna visar eurosedlar som omfattas av ECB:s återgivningsregler (Money-EU) i stället för en fri licens, och den ena är dessutom en sammanställning av sedelbilder; licensen är oklar. |
+| `charkivoffensiven-2022` | Soldater som poserar med flagga på ett tak, smal stående bild; personer som poserar lämnas. |
+| `chersons-befrielse` | Båda fotona är från Chersons oblast den 9 oktober 2022, en månad före intåget i staden, och visar en soldat som poserar och en erövrad lastbil, inte Chersons befrielse. |
+| `massakern-i-butja` | Båda bilderna visar döda, delvis namngivna civila; för grafiska för globen, och den ena är en smal videobild. |
+| `ukrainas-offensiv-2023` | Bara en modern karta över hela invasionen. |
+| `pavevalet-2013` | Bara ett porträtt där påven poserar fem dagar efter valet. |
+| `esa-bildas` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 3.0 igo" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
+| `belagringen-av-mariupol` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY 4.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
+| `slaget-om-bachmut` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY 4.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
+
