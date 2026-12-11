@@ -182,6 +182,20 @@ export class Globe {
     this.invalidate();
   }
 
+  /**
+   * Byter grundkartans land (#1420, #397): today = sant för dagens karta, falskt för en annan grundkarta (en forntida kust). Grundkartan
+   * ritas alltså om när skivan byts. Det skarpa utsnittet, regionvyn och Platt vy läser samma land (baseLand), så en forntida kust
+   * byts aldrig mot dagens vid inzoomning. Den som byter ritar först när den nya kartan är laddad, så den gamla står kvar tills dess.
+   */
+  setBase(land, today = false) {
+    this.baseIsToday = !!today;
+    this.drawBase(land);
+    this.detail?.reset(); // utsnittet som redan syns ritas om med det nya landet
+  }
+
+  /** Landet som alla ritningar av grundkartan ska använda: dagens finare 1:10m-kust när den har laddats, annars grundkartans eget land. */
+  baseLand() { return this.baseIsToday !== false ? (this.detail?.fineLand ?? this._land) : this._land; }
+
   overlayContext() {
     const ctx = this.overlayCanvas.getContext('2d');
     ctx.clearRect(0, 0, this.overlayCanvas.width, this.overlayCanvas.height);

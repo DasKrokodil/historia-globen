@@ -41,6 +41,7 @@
     {
       "id": "exempel-grund",
       "kind": "grund",
+      "domains": ["geologic"],
       "name": { "sv": "Exempel: grundkarta", "en": "Example: base map", "de": "Beispiel: Grundkarte", "es": "Ejemplo: mapa base", "fr": "Exemple : fond de carte" },
       "label": { "sv": "Forntida kust (exempel)", "en": "Ancient coast (example)", "de": "Urzeitliche Küste (Beispiel)", "es": "Costa antigua (ejemplo)", "fr": "Côte ancienne (exemple)" },
       "slices": [

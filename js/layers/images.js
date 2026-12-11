@@ -13,8 +13,8 @@
 // Skivan väljs efter året och efter platsen: den skiva vars ruta täcker mest av platsens ruta (groundSliceFor). Raden är en egen rad
 // i Lager, avslagen från början (en karta från tiden är aldrig förval), och dess label står alltid i platsens ruta tillsammans med
 // källorna och licensen (js/controllers/ground.js). Bilden laddas först när platsens karta är öppen och släpps när den stängs, när
-// året lämnar skivans period och när raden slås av (#1421, #1521). Växlingen av hela grundkartan på globen (#1420, #397) är inte byggd;
-// en grund-skiva utan bounds hoppas därför över.
+// året lämnar skivans period och när raden slås av (#1421, #1521). Växlingen av hela grundkartan på globen (#1420, #397) läser vektorskivor utan
+// bounds i js/base-map.js och js/layers/basemap.js; en grund-skiva utan bounds hoppas över här.
 //
 // Historisk karta (#2694, först Ortelius 1570): en skiva med fixed följer inte tidsreglaget utan visas vid alla år, och from är
 // kartans eget år. Raden i Lager säger "Kartans år: 1570. Den följer inte tidsreglaget." och har ingen rad om data som saknas.

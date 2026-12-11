@@ -1,0 +1,959 @@
+{
+ "schema": "historia-globen/geologi@1",
+ "note": "Den geologiska tidsskalan: eon, era och period ur ICS International Chronostratigraphic Chart (tabellversion 2026-06, CC BY 4.0), byggd av tools/geologi_ics.py (#1514). Åldrarna är miljoner år före nutid (Ma) som spann: oldest är gränsen mot den äldre tiden, youngest mot den yngre. \"margin\" är tabellens \"±\" och \"approx\" dess \"~\" (ungefärlig gräns); ICS reviderar åldrarna löpande. Perioderna och erorna är kontrollerade mot den tryckta tabellen och mot Macrostrat; på nivåerna eon, era och period är gränserna oförändrade mellan tabellversionerna 2024-12 och 2026-06. Nivån under (epok och ålder) och ICS egna färger ingår inte. Prekambrium är inget eget steg, ICS kallar det informellt. Svenska namn är kontrollerade mot svenska Wikipedia (sekundärkälla); engelska, tyska, spanska och franska namn är ICS egna. Se docs/datamodell.md.",
+ "table": {
+  "name": "ICS International Chronostratigraphic Chart",
+  "version": "2026-06",
+  "unit": "Ma",
+  "sources": [
+   "ics-chart-2026-06",
+   "ics-chart-data"
+  ]
+ },
+ "units": [
+  {
+   "id": "hadean",
+   "level": "eon",
+   "parent": null,
+   "name": {
+    "sv": "Hadeikum",
+    "en": "Hadean",
+    "de": "Hadaikum",
+    "es": "Hádico",
+    "fr": "Hadéen"
+   },
+   "oldest": {
+    "ma": 4567
+   },
+   "youngest": {
+    "ma": 4031,
+    "margin": 3
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "archean",
+   "level": "eon",
+   "parent": null,
+   "name": {
+    "sv": "Arkeikum",
+    "en": "Archean",
+    "de": "Archaikum",
+    "es": "Arcaico",
+    "fr": "Archéen"
+   },
+   "oldest": {
+    "ma": 4031,
+    "margin": 3
+   },
+   "youngest": {
+    "ma": 2500
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "eoarchean",
+   "level": "era",
+   "parent": "archean",
+   "name": {
+    "sv": "Eoarkeikum",
+    "en": "Eoarchean",
+    "de": "Eoarchaikum",
+    "es": "Eoarcaico",
+    "fr": "Éoarchéen"
+   },
+   "oldest": {
+    "ma": 4031,
+    "margin": 3
+   },
+   "youngest": {
+    "ma": 3600
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "paleoarchean",
+   "level": "era",
+   "parent": "archean",
+   "name": {
+    "sv": "Paleoarkeikum",
+    "en": "Paleoarchean",
+    "de": "Paläoarchaikum",
+    "es": "Paleoarcaico",
+    "fr": "Paléoarchéen"
+   },
+   "oldest": {
+    "ma": 3600
+   },
+   "youngest": {
+    "ma": 3200
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "mesoarchean",
+   "level": "era",
+   "parent": "archean",
+   "name": {
+    "sv": "Mesoarkeikum",
+    "en": "Mesoarchean",
+    "de": "Mesoarchaikum",
+    "es": "Mesoarcaico",
+    "fr": "Mésoarchéen"
+   },
+   "oldest": {
+    "ma": 3200
+   },
+   "youngest": {
+    "ma": 2800
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "neoarchean",
+   "level": "era",
+   "parent": "archean",
+   "name": {
+    "sv": "Neoarkeikum",
+    "en": "Neoarchean",
+    "de": "Neoarchaikum",
+    "es": "Neoarcaico",
+    "fr": "Néoarchéen"
+   },
+   "oldest": {
+    "ma": 2800
+   },
+   "youngest": {
+    "ma": 2500
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "proterozoic",
+   "level": "eon",
+   "parent": null,
+   "name": {
+    "sv": "Proterozoikum",
+    "en": "Proterozoic",
+    "de": "Proterozoikum",
+    "es": "Proterozoico",
+    "fr": "Protérozoïque"
+   },
+   "oldest": {
+    "ma": 2500
+   },
+   "youngest": {
+    "ma": 538.8,
+    "margin": 0.6
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "paleoproterozoic",
+   "level": "era",
+   "parent": "proterozoic",
+   "name": {
+    "sv": "Paleoproterozoikum",
+    "en": "Paleoproterozoic",
+    "de": "Paläoproterozoikum",
+    "es": "Paleoproterozoico",
+    "fr": "Paléoprotérozoïque"
+   },
+   "oldest": {
+    "ma": 2500
+   },
+   "youngest": {
+    "ma": 1600
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "siderian",
+   "level": "period",
+   "parent": "paleoproterozoic",
+   "name": {
+    "sv": "Siderium",
+    "en": "Siderian",
+    "de": "Siderium",
+    "es": "Sidérico",
+    "fr": "Sidérien"
+   },
+   "oldest": {
+    "ma": 2500
+   },
+   "youngest": {
+    "ma": 2300
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "rhyacian",
+   "level": "period",
+   "parent": "paleoproterozoic",
+   "name": {
+    "sv": "Ryacium",
+    "en": "Rhyacian",
+    "de": "Rhyacium",
+    "es": "Riácico",
+    "fr": "Rhyacien"
+   },
+   "oldest": {
+    "ma": 2300
+   },
+   "youngest": {
+    "ma": 2050
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "orosirian",
+   "level": "period",
+   "parent": "paleoproterozoic",
+   "name": {
+    "sv": "Orosirium",
+    "en": "Orosirian",
+    "de": "Orosirium",
+    "es": "Orosírico",
+    "fr": "Orosirien"
+   },
+   "oldest": {
+    "ma": 2050
+   },
+   "youngest": {
+    "ma": 1800
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "statherian",
+   "level": "period",
+   "parent": "paleoproterozoic",
+   "name": {
+    "sv": "Staterium",
+    "en": "Statherian",
+    "de": "Statherium",
+    "es": "Estatérico",
+    "fr": "Stathérien"
+   },
+   "oldest": {
+    "ma": 1800
+   },
+   "youngest": {
+    "ma": 1600
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "mesoproterozoic",
+   "level": "era",
+   "parent": "proterozoic",
+   "name": {
+    "sv": "Mesoproterozoikum",
+    "en": "Mesoproterozoic",
+    "de": "Mesoproterozoikum",
+    "es": "Mesoproterozoico",
+    "fr": "Mésoprotérozoïque"
+   },
+   "oldest": {
+    "ma": 1600
+   },
+   "youngest": {
+    "ma": 1000
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "calymmian",
+   "level": "period",
+   "parent": "mesoproterozoic",
+   "name": {
+    "sv": "Kalymmium",
+    "en": "Calymmian",
+    "de": "Calymmium",
+    "es": "Calímico",
+    "fr": "Calymmien"
+   },
+   "oldest": {
+    "ma": 1600
+   },
+   "youngest": {
+    "ma": 1400
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "ectasian",
+   "level": "period",
+   "parent": "mesoproterozoic",
+   "name": {
+    "sv": "Ectasium",
+    "en": "Ectasian",
+    "de": "Ectasium",
+    "es": "Ectásico",
+    "fr": "Ectasien"
+   },
+   "oldest": {
+    "ma": 1400
+   },
+   "youngest": {
+    "ma": 1200
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "stenian",
+   "level": "period",
+   "parent": "mesoproterozoic",
+   "name": {
+    "sv": "Stenium",
+    "en": "Stenian",
+    "de": "Stenium",
+    "es": "Esténico",
+    "fr": "Sténien"
+   },
+   "oldest": {
+    "ma": 1200
+   },
+   "youngest": {
+    "ma": 1000
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "neoproterozoic",
+   "level": "era",
+   "parent": "proterozoic",
+   "name": {
+    "sv": "Neoproterozoikum",
+    "en": "Neoproterozoic",
+    "de": "Neoproterozoikum",
+    "es": "Neoproterozoico",
+    "fr": "Néoprotérozoïque"
+   },
+   "oldest": {
+    "ma": 1000
+   },
+   "youngest": {
+    "ma": 538.8,
+    "margin": 0.6
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "tonian",
+   "level": "period",
+   "parent": "neoproterozoic",
+   "name": {
+    "sv": "Tonium",
+    "en": "Tonian",
+    "de": "Tonium",
+    "es": "Tónico",
+    "fr": "Tonien"
+   },
+   "oldest": {
+    "ma": 1000
+   },
+   "youngest": {
+    "ma": 720,
+    "approx": true
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "cryogenian",
+   "level": "period",
+   "parent": "neoproterozoic",
+   "name": {
+    "sv": "Kryogenium",
+    "en": "Cryogenian",
+    "de": "Cryogenium",
+    "es": "Criogénico",
+    "fr": "Cryogénien"
+   },
+   "oldest": {
+    "ma": 720,
+    "approx": true
+   },
+   "youngest": {
+    "ma": 635,
+    "approx": true
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "ediacaran",
+   "level": "period",
+   "parent": "neoproterozoic",
+   "name": {
+    "sv": "Ediacara",
+    "en": "Ediacaran",
+    "de": "Ediacarium",
+    "es": "Ediacárico",
+    "fr": "Édiacarien"
+   },
+   "oldest": {
+    "ma": 635,
+    "approx": true
+   },
+   "youngest": {
+    "ma": 538.8,
+    "margin": 0.6
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "phanerozoic",
+   "level": "eon",
+   "parent": null,
+   "name": {
+    "sv": "Fanerozoikum",
+    "en": "Phanerozoic",
+    "de": "Phanerozoikum",
+    "es": "Fanerozoico",
+    "fr": "Phanérozoïque"
+   },
+   "oldest": {
+    "ma": 538.8,
+    "margin": 0.6
+   },
+   "youngest": {
+    "ma": 0
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "paleozoic",
+   "level": "era",
+   "parent": "phanerozoic",
+   "name": {
+    "sv": "Paleozoikum",
+    "en": "Paleozoic",
+    "de": "Paläozoikum",
+    "es": "Paleozoico",
+    "fr": "Paléozoïque"
+   },
+   "oldest": {
+    "ma": 538.8,
+    "margin": 0.6
+   },
+   "youngest": {
+    "ma": 251.902,
+    "margin": 0.024
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "cambrian",
+   "level": "period",
+   "parent": "paleozoic",
+   "name": {
+    "sv": "Kambrium",
+    "en": "Cambrian",
+    "de": "Kambrium",
+    "es": "Cámbrico",
+    "fr": "Cambrien"
+   },
+   "oldest": {
+    "ma": 538.8,
+    "margin": 0.6
+   },
+   "youngest": {
+    "ma": 486.85,
+    "margin": 1.5
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "ordovician",
+   "level": "period",
+   "parent": "paleozoic",
+   "name": {
+    "sv": "Ordovicium",
+    "en": "Ordovician",
+    "de": "Ordovizium",
+    "es": "Ordovícico",
+    "fr": "Ordovicien"
+   },
+   "oldest": {
+    "ma": 486.85,
+    "margin": 1.5
+   },
+   "youngest": {
+    "ma": 443.1,
+    "margin": 0.9
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked",
+   "note": {
+    "sv": "Källorna skiljer sig: ICS:s tryckta tabell anger felmarginalen ±0,9 för den här gränsen, ICS:s datafil ±1,0. Tabellen följs. Åldern, 443,1 miljoner år, är densamma i båda.",
+    "en": "The sources differ: the printed ICS chart gives the margin ±0.9 for this boundary, ICS's data file ±1.0. The chart is followed. The age, 443.1 million years, is the same in both.",
+    "de": "Die Quellen weichen ab: Die gedruckte ICS-Tabelle gibt für diese Grenze ±0,9 an, die ICS-Datendatei ±1,0. Die Tabelle wird übernommen. Das Alter, 443,1 Millionen Jahre, ist in beiden gleich.",
+    "es": "Las fuentes difieren: la tabla impresa de la ICS indica ±0,9 para este límite y el archivo de datos de la ICS ±1,0. Se sigue la tabla. La edad, 443,1 millones de años, es la misma en ambas.",
+    "fr": "Les sources diffèrent : la charte imprimée de l'ICS indique ±0,9 pour cette limite, le fichier de données de l'ICS ±1,0. La charte est suivie. L'âge, 443,1 millions d'années, est le même dans les deux."
+   }
+  },
+  {
+   "id": "silurian",
+   "level": "period",
+   "parent": "paleozoic",
+   "name": {
+    "sv": "Silur",
+    "en": "Silurian",
+    "de": "Silur",
+    "es": "Silúrico",
+    "fr": "Silurien"
+   },
+   "oldest": {
+    "ma": 443.1,
+    "margin": 0.9
+   },
+   "youngest": {
+    "ma": 419.62,
+    "margin": 1.36
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked",
+   "note": {
+    "sv": "Källorna skiljer sig: ICS:s tryckta tabell anger felmarginalen ±0,9 för den här gränsen, ICS:s datafil ±1,0. Tabellen följs. Åldern, 443,1 miljoner år, är densamma i båda.",
+    "en": "The sources differ: the printed ICS chart gives the margin ±0.9 for this boundary, ICS's data file ±1.0. The chart is followed. The age, 443.1 million years, is the same in both.",
+    "de": "Die Quellen weichen ab: Die gedruckte ICS-Tabelle gibt für diese Grenze ±0,9 an, die ICS-Datendatei ±1,0. Die Tabelle wird übernommen. Das Alter, 443,1 Millionen Jahre, ist in beiden gleich.",
+    "es": "Las fuentes difieren: la tabla impresa de la ICS indica ±0,9 para este límite y el archivo de datos de la ICS ±1,0. Se sigue la tabla. La edad, 443,1 millones de años, es la misma en ambas.",
+    "fr": "Les sources diffèrent : la charte imprimée de l'ICS indique ±0,9 pour cette limite, le fichier de données de l'ICS ±1,0. La charte est suivie. L'âge, 443,1 millions d'années, est le même dans les deux."
+   }
+  },
+  {
+   "id": "devonian",
+   "level": "period",
+   "parent": "paleozoic",
+   "name": {
+    "sv": "Devon",
+    "en": "Devonian",
+    "de": "Devon",
+    "es": "Devónico",
+    "fr": "Dévonien"
+   },
+   "oldest": {
+    "ma": 419.62,
+    "margin": 1.36
+   },
+   "youngest": {
+    "ma": 358.86,
+    "margin": 0.19
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "carboniferous",
+   "level": "period",
+   "parent": "paleozoic",
+   "name": {
+    "sv": "Karbon",
+    "en": "Carboniferous",
+    "de": "Karbon",
+    "es": "Carbonífero",
+    "fr": "Carbonifère"
+   },
+   "oldest": {
+    "ma": 358.86,
+    "margin": 0.19
+   },
+   "youngest": {
+    "ma": 298.9,
+    "margin": 0.15
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "permian",
+   "level": "period",
+   "parent": "paleozoic",
+   "name": {
+    "sv": "Perm",
+    "en": "Permian",
+    "de": "Perm",
+    "es": "Pérmico",
+    "fr": "Permien"
+   },
+   "oldest": {
+    "ma": 298.9,
+    "margin": 0.15
+   },
+   "youngest": {
+    "ma": 251.902,
+    "margin": 0.024
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "mesozoic",
+   "level": "era",
+   "parent": "phanerozoic",
+   "name": {
+    "sv": "Mesozoikum",
+    "en": "Mesozoic",
+    "de": "Mesozoikum",
+    "es": "Mesozoico",
+    "fr": "Mésozoïque"
+   },
+   "oldest": {
+    "ma": 251.902,
+    "margin": 0.024
+   },
+   "youngest": {
+    "ma": 66
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "triassic",
+   "level": "period",
+   "parent": "mesozoic",
+   "name": {
+    "sv": "Trias",
+    "en": "Triassic",
+    "de": "Trias",
+    "es": "Triásico",
+    "fr": "Trias"
+   },
+   "oldest": {
+    "ma": 251.902,
+    "margin": 0.024
+   },
+   "youngest": {
+    "ma": 201.4,
+    "margin": 0.2
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "jurassic",
+   "level": "period",
+   "parent": "mesozoic",
+   "name": {
+    "sv": "Jura",
+    "en": "Jurassic",
+    "de": "Jura",
+    "es": "Jurásico",
+    "fr": "Jurassique"
+   },
+   "oldest": {
+    "ma": 201.4,
+    "margin": 0.2
+   },
+   "youngest": {
+    "ma": 143.1,
+    "margin": 0.6
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "cretaceous",
+   "level": "period",
+   "parent": "mesozoic",
+   "name": {
+    "sv": "Krita",
+    "en": "Cretaceous",
+    "de": "Kreide",
+    "es": "Cretácico",
+    "fr": "Crétacé"
+   },
+   "oldest": {
+    "ma": 143.1,
+    "margin": 0.6
+   },
+   "youngest": {
+    "ma": 66
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "cenozoic",
+   "level": "era",
+   "parent": "phanerozoic",
+   "name": {
+    "sv": "Kenozoikum",
+    "en": "Cenozoic",
+    "de": "Känozoikum",
+    "es": "Cenozoico",
+    "fr": "Cénozoïque"
+   },
+   "oldest": {
+    "ma": 66
+   },
+   "youngest": {
+    "ma": 0
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "paleogene",
+   "level": "period",
+   "parent": "cenozoic",
+   "name": {
+    "sv": "Paleogen",
+    "en": "Paleogene",
+    "de": "Paläogen",
+    "es": "Paleógeno",
+    "fr": "Paléogène"
+   },
+   "oldest": {
+    "ma": 66
+   },
+   "youngest": {
+    "ma": 23.04
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "neogene",
+   "level": "period",
+   "parent": "cenozoic",
+   "name": {
+    "sv": "Neogen",
+    "en": "Neogene",
+    "de": "Neogen",
+    "es": "Neógeno",
+    "fr": "Néogène"
+   },
+   "oldest": {
+    "ma": 23.04
+   },
+   "youngest": {
+    "ma": 2.58
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  },
+  {
+   "id": "quaternary",
+   "level": "period",
+   "parent": "cenozoic",
+   "name": {
+    "sv": "Kvartär",
+    "en": "Quaternary",
+    "de": "Quartär",
+    "es": "Cuaternario",
+    "fr": "Quaternaire"
+   },
+   "oldest": {
+    "ma": 2.58
+   },
+   "youngest": {
+    "ma": 0
+   },
+   "sources": [
+    "ics-chart-2026-06",
+    "ics-chart-data",
+    "macrostrat-intervals",
+    "wp-sv-geologiska-tidsskalan"
+   ],
+   "review": "source-checked"
+  }
+ ]
+}

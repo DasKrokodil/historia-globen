@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Historia-globen: den geologiska tidsskalan (#1514)",
+  "type": "object",
+  "required": ["schema", "table", "units"],
+  "properties": {
+    "schema": { "type": "string", "pattern": "^historia-globen/geologi@1$" },
+    "note": { "type": "string" },
+    "table": {
+      "type": "object",
+      "required": ["name", "version", "unit", "sources"],
+      "properties": {
+        "name": { "type": "string", "pattern": ".+" },
+        "version": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "unit": { "type": "string", "enum": ["Ma"] },
+        "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": ".+" } }
+      }
+    },
+    "units": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "level", "parent", "name", "oldest", "youngest", "sources", "review"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "level": { "type": "string", "enum": ["eon", "era", "period"] },
+          "parent": { "type": ["string", "null"], "pattern": "^[a-z0-9-]+$" },
+          "name": { "$ref": "#/$defs/text" },
+          "note": { "$ref": "#/$defs/text" },
+          "oldest": { "$ref": "#/$defs/boundary" },
+          "youngest": { "$ref": "#/$defs/boundary" },
+          "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": ".+" } },
+          "review": { "type": "string", "enum": ["draft", "source-checked", "two-sources"] }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "boundary": {
+      "type": "object",
+      "required": ["ma"],
+      "properties": {
+        "ma": { "type": "number", "minimum": 0 },
+        "margin": { "type": "number", "minimum": 0 },
+        "approx": { "type": "boolean" }
+      }
+    },
+    "text": {
+      "type": "object",
+      "required": ["sv", "en", "de", "es", "fr"],
+      "properties": {
+        "sv": { "type": "string", "pattern": ".+" }, "en": { "type": "string", "pattern": ".+" }, "de": { "type": "string", "pattern": ".+" },
+        "es": { "type": "string", "pattern": ".+" }, "fr": { "type": "string", "pattern": ".+" }
+      }
+    }
+  }
+}

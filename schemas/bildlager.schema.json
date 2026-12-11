@@ -12,12 +12,13 @@
         "required": ["id", "kind", "name", "slices"],
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-          "kind": { "type": "string", "enum": ["lager", "grund"], "description": "lager: läggs ovanpå kartan, en rad i Lager. grund: en annan kartbotten; kräver label. I dag läses bara grund-skivor med bounds, och bara i platsens karta i Platt vy (#2702); att byta hela grundkartan på globen är #1420 och #397." },
+          "kind": { "type": "string", "enum": ["lager", "grund"], "description": "lager: läggs ovanpå kartan, en rad i Lager. grund: en annan kartbotten; kräver label. En rasterskiva med bounds är en regional kartbotten för platsens karta i Platt vy (#2702). En vektorskiva utan bounds byter hela grundkartan på globen (#1420, #397) och kräver att raden anger domains." },
           "aliases": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
           "group": { "type": "string", "pattern": "^[a-z0-9-]+$" },
           "name": { "$ref": "#/$defs/text" },
           "note": { "$ref": "#/$defs/text" },
           "label": { "$ref": "#/$defs/text", "description": "Den synliga märkningen av en kartbotten (kind grund), till exempel Terräng: modern höjddata. Står alltid i platsens ruta med källorna och licensen (#2702, #129)." },
+          "domains": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "enum": ["human", "geologic"] }, "description": "Tidsdomäner som raden gäller i (#1513, #1420): human = människans historia, geologic = jordens historia (värdena är preliminära tills #1516). En grundkarta som byter hela kartan byter den bara i domänerna den listar; utan fältet byter den aldrig (grundkartan växlar inte i människans historia, beslut 2026-11-13)." },
           "opacityControl": { "type": "boolean", "description": "Ett reglage för genomskinlighet i radens plats i Lager (#2694). Reglaget börjar på skivans opacity. Bara för kind lager." },
           "keys": {
             "type": "array",

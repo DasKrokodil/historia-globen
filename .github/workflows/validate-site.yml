@@ -83,6 +83,7 @@ jobs:
           python3 -I tests/bild-hamta-test.py
           python3 -I tests/hamta-lokalt-test.py
           python3 -I tests/jordens-urval-test.py
+          python3 -I tests/geologi-ics-test.py
       - name: Kontrollera att terrang.py --kvar väljer platser med ram på 5–15 grader som saknar terräng och varnar för delvis överlapp (#3018)
         run: |
           python3 -m pip install pillow numpy

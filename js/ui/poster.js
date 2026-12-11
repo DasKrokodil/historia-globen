@@ -46,8 +46,17 @@ function drawWrappedText(ctx, text, x, y, width, size, lineHeight) {
   return lines.length;
 }
 
-/** Skapar affischbilden, men laddar inte ned den. Exporteras för att kunna testas utan DOM-etiketter. */
-export function createPoster({ baseCanvas, overlayCanvas, year, events, srcById = {} }) {
+/**
+ * Märkningen av en annan grundkarta än dagens (#1420) som en rad på affischen: rubriken (radens label), skivans rubrik och osäkerhet,
+ * och licensen. Tom när grundkartan är dagens. Samma anmärkning (baseNote i js/base-map.js) som står i teckenförklaringen.
+ */
+export function baseMapNoteText(note) {
+  if (!note) return '';
+  return [note.title, note.text, note.credit].filter(Boolean).join(' · ');
+}
+
+/** Skapar affischbilden, men laddar inte ned den. Exporteras för att kunna testas utan DOM-etiketter. mapNote: märkningen av grundkartan (#1420), tom för dagens. */
+export function createPoster({ baseCanvas, overlayCanvas, year, events, srcById = {}, mapNote = '' }) {
   const canvas = document.createElement('canvas');
   canvas.width = WIDTH; canvas.height = HEIGHT;
   const ctx = canvas.getContext('2d');
@@ -69,6 +78,12 @@ export function createPoster({ baseCanvas, overlayCanvas, year, events, srcById 
   y += 48;
   ctx.fillStyle = COLORS.muted;
   drawText(ctx, ui('poster.legend'), MARGIN, y, 32);
+  if (mapNote) {
+    // Kartan är inte dagens: märkningen står alltid på affischen, med text och inte bara färg (#129, #1420)
+    y += 44;
+    ctx.fillStyle = COLORS.accent;
+    drawWrappedText(ctx, mapNote, MARGIN, y, WIDTH - MARGIN * 2, 30, 38);
+  }
 
   const listTop = y + 70;
   const columnCount = listed.length > 4 ? 2 : 1;
