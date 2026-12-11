@@ -164,6 +164,7 @@ const identicalUiExceptions = {
   'detail.evidence.image': ['de'], // Bild är också det tyska ordet.
   'facts.kind.religion': ['en', 'de', 'fr'], // Religion stavas lika.
   'ff.illustration': ['en', 'de', 'fr'], // Illustration stavas lika.
+  'facts.card.status': ['en', 'de'], // Status stavas lika (raden på kortet för tro utan stat, #2615).
   'print.exit': ['en', 'es'], // Exit ticket är den etablerade pedagogiska termen här.
   'time.rateDays': ['en', 'de', 'es', 'fr'], // Platshållare och SI-symbolen s för sekunder.
   'time.dayShort': ['en', 'es'], // Samma förkortning d för dagar.

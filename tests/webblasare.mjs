@@ -12439,6 +12439,94 @@ async function run(browser, vp) {
     }
   });
 
+  // Tro utan stat som kort (#2615, beslut docs/beslut/2026-12-03-tro-utan-stat-kort-873.md): en post utan snapshots får inte krascha lagret
+  // eller Fokus. Kortet öppnas från Lager → Religioner, är tidlöst (ingen rad Året på tidslinjen, samma innehåll vilket år det än är),
+  // har Tidsram, Status och Källurval först, står inte i Fokus-menyn och en adress till det ger ett besked i stället för ett fokus.
+  // Provkortet läggs till i minnet med page.route (som utanTitelPaSprak); data/ rörs inte och kortets text är inte riktig data.
+  await check('tro utan stat: tidlöst kort utan områden öppnas och följer inte året (#2615)', async () => {
+    const tab = await context.newPage();
+    const errors = [];
+    tab.on('pageerror', e => errors.push(e.message));
+    const ID = 'provkort-2615';
+    const provkort = { id: ID, name: { sv: 'Provkort 2615', en: 'Test card 2615' }, color: '#7a6a4f', status: 'living', sensitivity: 'restricted-sources-only',
+      facts: { summary: { sv: 'Provtext för webbläsartestet, inte riktig data.' },
+        timeframe: { text: { sv: 'Provtidsram för testet.' }, sources: ['cliopatria'] },
+        items: [{ label: { sv: 'Provrad' }, text: { sv: 'Provtext.' } }], sources: ['cliopatria'], review: 'source-checked' } };
+    if (THREE_LOCAL) {
+      await tab.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+      await tab.route(u => isFont(u.href), r => r.abort());
+    }
+    let styrd = 0;
+    await tab.route(u => new URL(u.href).pathname.endsWith('/data/religions.json'), async route => {
+      const res = await route.fetch();
+      const doc = await res.json();
+      doc.religions.push(provkort);
+      styrd++;
+      await route.fulfill({ response: res, json: doc });
+    });
+    const tabView = async sel => {
+      if (await tab.isHidden(sel) && await tab.isVisible('#more-toggle')) await tab.click('#more-toggle');
+      if (await tab.isHidden(sel) && await tab.isVisible('#btn-more')) await tab.click('#btn-more');
+      await tab.click(sel);
+    };
+    const cardText = () => tab.evaluate(() => {
+      const d = document.getElementById('detail');
+      return { h3: d.querySelector('h3')?.textContent.trim() ?? '', year: !!d.querySelector('.facts-year'),
+        rows: [...d.querySelectorAll('.religion-facts dt')].map(x => x.textContent.trim()),
+        dd: [...d.querySelectorAll('.religion-facts dd')].map(x => x.textContent.trim()),
+        scroll: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) > innerWidth };
+    });
+    try {
+      await tab.goto(`${BASE}?lang=sv#y=1325`);
+      await tab.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      // Lagret Religioner slås på: datan med provkortet laddas och ritas (krascha inte på r.snapshots)
+      await tabView('#btn-layers');
+      await tab.waitForSelector('#layer-menu', { state: 'visible', timeout: T.step });
+      const box = tab.locator('#layer-menu input[data-layer="religions"]');
+      // Raden ligger i en hopfälld grupp i Fler val (#1574), som i setLayer
+      if (await box.isHidden() && await tab.locator('#layer-custom').isHidden()) await tab.click('#layer-customize');
+      await box.evaluate(el => el.closest('details.layer-sect')?.setAttribute('open', ''));
+      await box.waitFor({ state: 'visible', timeout: T.step });
+      if (!(await box.isChecked())) await box.click();
+      const btn = tab.locator(`#religion-list [data-religion-card="${ID}"]`);
+      await btn.waitFor({ state: 'visible', timeout: T.load });
+      if (!styrd) throw new Error('testets styrning fungerade inte: religions.json hämtades inte genom styrningen');
+      if (await tab.locator(`#religion-list label[data-religion="${ID}"]`).count()) throw new Error('kortet har en kryssruta bland områdena');
+      await btn.click();
+      await tab.waitForSelector('#detail h3', { state: 'visible', timeout: T.step });
+      const first = await cardText();
+      if (!first.h3.includes('Provkort 2615')) throw new Error(`kortet öppnades inte: rubriken är "${first.h3}"`);
+      if (first.year) throw new Error('det tidlösa kortet har raden Året på tidslinjen');
+      if (first.rows.slice(0, 3).join(', ') !== 'Tidsram, Status, Källurval') throw new Error(`raderna börjar med ${first.rows.join(', ')}`);
+      if (first.dd[0] !== 'Provtidsram för testet.') throw new Error(`Tidsram säger "${first.dd[0]}"`);
+      if (!/^Levande tro/.test(first.dd[1])) throw new Error(`Status säger "${first.dd[1]}"`);
+      if (first.scroll) throw new Error('kortet ger horisontell scroll');
+      // Året byts: kortet är detsamma (tidlöst), och lagret ritar fortfarande utan fel
+      await tab.evaluate(() => { location.hash = '#y=-500'; });
+      await tab.waitForFunction(() => document.getElementById('year-era')?.textContent.trim() === 'f.Kr.', null, { timeout: T.step });
+      await tab.waitForTimeout(300);
+      const second = await cardText();
+      if (JSON.stringify({ ...second, scroll: false }) !== JSON.stringify({ ...first, scroll: false })) throw new Error('kortet ändrades när året byttes');
+      // Fokus: kortet står inte i menyn, och en adress till det ger beskedet i stället för ett fokus
+      await tab.keyboard.press('Escape');
+      await tabView('#btn-focus');
+      await tab.waitForSelector('#focus-menu', { state: 'visible', timeout: T.step });
+      await tab.click('#focus-menu [data-tab="Religioner"]');
+      await tab.locator('#focus-menu .focus-item[data-key="religion:kristendom"]').waitFor({ state: 'visible', timeout: T.load });
+      if (await tab.locator(`#focus-menu .focus-item[data-key="religion:${ID}"]`).count()) throw new Error('kortet står i Fokus-menyn');
+      await tab.keyboard.press('Escape');
+      await tab.evaluate(id => { location.hash = `#y=1325&f=religion:${id}`; }, ID);
+      await tab.waitForSelector('#focus-notice', { state: 'visible', timeout: T.step });
+      const notice = (await tab.textContent('#focus-notice')).trim();
+      if (!/tidlös/.test(notice)) throw new Error(`beskedet säger "${notice}"`);
+      if (await tab.isVisible('#focus-bar')) throw new Error('ett fokus började för kortet');
+      if (errors.length) throw new Error(errors[0]);
+      return `kortet öppnas från Lager, raderna ${first.rows.slice(0, 3).join(', ')}, ingen årsrad, oförändrat efter årsbyte, inte i Fokus (beskedet: ${notice.slice(0, 40)}…)`;
+    } finally {
+      await stangSida(tab);
+    }
+  });
+
   await check('Tillbaka återställer tid och lager för alla Fokus-typer', async () => {
     const previousYear = await yearNumber();
     const layerNames = ['events', 'routes'];

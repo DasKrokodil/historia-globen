@@ -886,6 +886,18 @@ Upptäcktsvyn slås på i Lager. Filen styr allt den visar (ritas av `js/layers/
   - `milestonesTitle` (valfritt, #270) är rubriken över nyckelåren. Utan den heter rubriken "Statsreligion i riken"; religioner vars nyckelår handlar om annat (till exempel heliga skrifter eller tempel) har "Nyckelår" (islam, buddhism, hinduism, judendom och sikhism).
   - `milestones` är nyckelår, till exempel när ett rike gjorde religionen till statsreligion. `year` är astronomiskt år och knappen hoppar dit i tiden; `label` är det som står på knappen och kan visa osäkerhet ("301 eller 314"). Varje nyckelår har egna `sources`.
   - `sources` och `review` fungerar som för händelser. Rutan listar både rutans och nyckelårens källor.
+  - `timeframe` (krävs på ett kort, #2615) är raden **Tidsram**: `{ "text": { "sv": "…", "en": "…", … }, "sources": ["<id i sources.json>"] }`, vilken tid kortet gäller, med egen källa. Kortet följer inte året; det som går att datera blir vanliga händelser.
+  - `note` (`{ "title": {…}, "text": {…} }`, som för händelser) krävs på ett kort som bara bygger på texter som skrevs ned i efterhand (beslut 2026-12-03, punkt 3), och säger det. På ett tidlöst kort står noten som en egen rad efter Status.
+- **Tro utan stat som kort (#873, #2615, [beslut 2026-12-03](beslut/2026-12-03-tro-utan-stat-kort-873.md)):** en post utan `snapshots` är ett tidlöst kort utan yta på kartan (asatro som `facts` på `germansk`, Inuit på Grönland och Yoruba som egna poster). Kortet har inget `origin` och ingen kryssruta i Lager, står inte i Fokus-menyn och räknas aldrig som "samtidigt". Två fält, kontrollerade av `schemas/religions.schema.json` och `scripts/validate-site.py`:
+  - `status` (krävs på ett kort): `living` (levande tro, skrivs i presens och beskrivs aldrig som förlorad), `historical` (historisk tro, känd genom källor) eller `revived` (återupplivad tro, eget stycke och egen källa). Får också stå på en religion med områden, som då visas som ett tidlöst kort med samma rader.
+  - `sensitivity` (krävs på ett kort): `open` eller `restricted-sources-only`. Det senare betyder bara öppet publicerat och ingen text om hemligt eller heligt material, även om det finns i en källa, och visas som raden Källurval.
+  - Statusreglerna: `draft` tills källsidan är öppnad; `source-checked` när varje påstående har en öppnad källa och kortet säger vem som skrev ned det, när och på vilket språk; `two-sources` bara med två oberoende källor (Eddan och en runsten räknas, Snorre och Eddan räknas inte). Ett kort som bara bygger på efterhandsnedtecknade texter blir aldrig `two-sources` för "vad man trodde" och har alltid `note`. Ordval: "berättelse" i stället för "myt".
+
+```json
+{ "id": "<kortets id>", "name": { "sv": "…" }, "color": "#7a6a4f", "status": "living", "sensitivity": "open",
+  "facts": { "summary": { "sv": "…" }, "timeframe": { "text": { "sv": "…" }, "sources": ["<källa>"] },
+    "items": [], "note": { "title": { "sv": "…" }, "text": { "sv": "…" } }, "sources": ["<källa>"], "review": "source-checked" } }
+```
 
 ## `religions-polities.json`: rikenas gränser i religionslagret (#194)
 
