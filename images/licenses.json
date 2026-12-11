@@ -13713,6 +13713,21 @@
       }
     },
     {
+      "eventId": "sigurdsristningen",
+      "eventTitle": "Sigurdsristningen vid Ramsund",
+      "file": "images/events/sigurdsristningen.webp",
+      "kind": "historisk",
+      "credit": "Berig / Wikimedia Commons",
+      "license": "CC BY 2.5",
+      "source": {
+        "id": "commons-bild-sigurdsristningen",
+        "title": "Sö 101, Ramsund – Berig (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:S%C3%B6_101,_Ramsund.jpg",
+        "license": "CC BY 2.5",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "siloamtunneln",
       "eventTitle": "Siloamtunneln i Jerusalem",
       "file": "images/events/siloamtunneln.webp",
