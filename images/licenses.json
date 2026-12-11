@@ -3033,6 +3033,21 @@
       }
     },
     {
+      "eventId": "colstonstatyn-rivs-2020",
+      "eventTitle": "Colstonstatyn välts i Bristol",
+      "file": "images/events/colstonstatyn-rivs-2020.webp",
+      "kind": "historisk",
+      "credit": "Greenhill22 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-colstonstatyn-rivs-2020",
+        "title": "Toppling of Colston Statue – Greenhill22 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Toppling_of_Colston_Statue.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "columbus",
       "eventTitle": "Columbus når Amerika",
       "file": "images/events/columbus.webp",
@@ -10889,6 +10904,36 @@
         "title": "Bielaviežskaja Pušča 05 – Da voli (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Bielavie%C5%BEskaja_Pu%C5%A1%C4%8Da_05.jpg",
         "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "nationalparken-bjeshket-e-nemuna",
+      "eventTitle": "Bjeshkët e Nemuna blir nationalpark",
+      "file": "images/events/nationalparken-bjeshket-e-nemuna.webp",
+      "kind": "historisk",
+      "credit": "Gashi Bujar / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-nationalparken-bjeshket-e-nemuna",
+        "title": "Parku Kombëtar Bjeshkët Nemuna, Liqeni i madh ne Liqenat, Rugove – Gashi Bujar (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Parku_Komb%C3%ABtar_Bjeshk%C3%ABt_Nemuna,_Liqeni_i_madh_ne_Liqenat,_Rugove.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "nationalparken-orhei",
+      "eventTitle": "Orhei blir nationalpark",
+      "file": "images/events/nationalparken-orhei.webp",
+      "kind": "historisk",
+      "credit": "Anna Stavenskaya / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-nationalparken-orhei",
+        "title": "Orhei Moldova – Anna Stavenskaya (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Orhei_Moldova.jpg",
+        "license": "CC BY-SA 4.0",
         "checked": "2026-12-11"
       }
     },

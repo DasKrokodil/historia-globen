@@ -2006,3 +2006,19 @@ Fem av tjugo händelser fick en bild (`stari-most-ateruppbyggd`, `kosovos-sjalvs
 | `cypern-inforer-euron` | Bara ett gruppfoto från Europeiska rådet 1995 och ett nutida foto av Ukrainas president. |
 | `malta-infor-euron` | Bara en hög frimärken och en karta över euroområdet. |
 | `judiska-museet-i-belmonte` | Bara museets skylt från 2016, inte byggnaden. |
+
+
+## Europa 2012–2026, nya söksätt (#3143, 2026-12-11)
+
+Tre av elva händelser fick en bild (`nationalparken-bjeshket-e-nemuna`, `nationalparken-orhei`, `colstonstatyn-rivs-2020`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De åtta nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `richard-iii-hittas-i-leicester` | Bra motiv (skelettet i graven, CC BY 4.0 enligt metadata), men licensen kunde inte läsas (429) efter nytt försök; pröva File:The King In The Car Park - Page 15 - Figure 12.png igen senare. |
+| `kroatien-gar-med-i-eu` | Bara foton av Andrej Plenković i Europaparlamentet 2022, inte från anslutningen 2013. |
+| `flyktingkrisen-2015-sverige` | Bara ett foto av en demonstration 2019 där personer poserar, inte från 2015. |
+| `marubis-fotomuseum-oppnar` | Bara en skylt till det äldre fotoarkivet från 2005, inte det nya museet från 2016. |
+| `brexit` | Bara en reklamaffisch i en busskur och ett orelaterat höstfoto från 1940. |
+| `gratis-kollektivtrafik-i-luxemburg` | Fel motiv: en brittisk pontonbro omkring 1900 och en klimatdemonstration i Storbritannien. |
+| `albaniens-eu-forhandlingar` | Bara foton av politiker i Europaparlamentet 2019, inte från Albaniens förhandlingar 2022. |
+| `bulgarien-infor-euron` | Bara en modern karta och ett foto av ett protestläger mot euron 2025, inte av själva övergången. |
