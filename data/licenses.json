@@ -2432,6 +2432,7 @@
         "wp-dejima",
         "wp-delhi",
         "wp-delhi-sultanate",
+        "wp-democratic-republic-of-the-congo",
         "wp-denisovan",
         "wp-denmark",
         "wp-denmark-norway",
@@ -3293,6 +3294,7 @@
         "wp-history-isle-of-man",
         "wp-history-of-albania",
         "wp-history-of-alexandria",
+        "wp-history-of-angola",
         "wp-history-of-australia",
         "wp-history-of-austria",
         "wp-history-of-belarus",
@@ -3312,6 +3314,7 @@
         "wp-history-of-cyprus",
         "wp-history-of-denmark",
         "wp-history-of-egypt",
+        "wp-history-of-eritrea",
         "wp-history-of-estonia",
         "wp-history-of-ethiopia",
         "wp-history-of-fiji",
@@ -3360,6 +3363,7 @@
         "wp-history-of-portugal",
         "wp-history-of-riga",
         "wp-history-of-romania",
+        "wp-history-of-rwanda",
         "wp-history-of-senegal",
         "wp-history-of-serbia",
         "wp-history-of-skiing",
@@ -3375,8 +3379,10 @@
         "wp-history-of-sweden-800-1521",
         "wp-history-of-switzerland",
         "wp-history-of-taiwan",
+        "wp-history-of-tanzania",
         "wp-history-of-tea",
         "wp-history-of-the-czech-lands",
+        "wp-history-of-the-democratic-republic-of-the-congo",
         "wp-history-of-the-jews-in-cologne",
         "wp-history-of-the-jews-in-france",
         "wp-history-of-the-jews-in-germany",
@@ -3388,6 +3394,7 @@
         "wp-history-of-tibet",
         "wp-history-of-tonga",
         "wp-history-of-tuberculosis",
+        "wp-history-of-uganda",
         "wp-history-of-ukraine",
         "wp-history-of-vanuatu",
         "wp-history-of-wine",
@@ -8755,6 +8762,12 @@
       "license": "Public domain (PD-Cuba, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-kuba"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Democratic Republic of the Congo, PD-ineligible)",
+      "sourceIds": [
+        "commons-flagga-kongo-kinshasa"
       ]
     },
     {
