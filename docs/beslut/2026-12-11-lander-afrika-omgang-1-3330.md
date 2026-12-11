@@ -1,5 +1,7 @@
 # Länderkort för hela världen: omgång 1, Västafrika och Sahel (#3330)
 
+**Uppdatering 2026-12-11:** gränsen sänktes samma dag från fem till tre händelser ([beslutet](2026-12-11-handelsgrans-tre-for-lander.md)); Burkina Faso och Liberia fick därför kort i en andra pull request. Tabellen nedan visar läget med fem.
+
 **Datum:** 2026-12-11. Del av #3205, enligt [beslutet 2026-12-10](2026-12-10-alla-lander-och-jordens-historia.md) (DasKrokodil: "ja till rekommendationerna … kör dessa två nu"; 2026-12-11: "skapa först upp alla issues och börja sen med omgång 1 för Afrika").
 
 ## Vad som gjordes
