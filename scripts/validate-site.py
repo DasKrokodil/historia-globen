@@ -801,7 +801,7 @@ def image_layer_problems(doc, reserved, groups):
         if ground:
             # Kartbottnar (#2702, #2703, #3018): skivor för olika platser får gälla samma tid. Rutor som delvis överlappar (grannländer som
             # Danmark och Polen) och rutor som ligger helt inom en annan (Öland inom Polen) är tillåtna: groundSliceFor väljer skivan som
-            # täcker mest av platsens ruta och vid lika täckning den minsta rutan. Fel är bara identiska rutor och skivor utan ruta (hela
+            # täcker mest av platsens ruta och vid lika täckning den vars mitt ligger närmast platsens mitt (#3342). Fel är bara identiska rutor och skivor utan ruta (hela
             # jorden), eftersom där finns inget som skiljer skivorna åt (DasKrokodil 2026-12-08, beslut 2026-12-11)
             for i, (s1, e1, a, box_a) in enumerate(spans):
                 for s2, e2, b, box_b in spans[i + 1:]:
