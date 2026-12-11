@@ -2802,6 +2802,21 @@
       }
     },
     {
+      "eventId": "devin-i-stora-mahren",
+      "eventTitle": "Devín i Stora Mähren",
+      "file": "images/events/devin-i-stora-mahren.webp",
+      "kind": "historisk",
+      "credit": "Punteador / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-devin-i-stora-mahren",
+        "title": "Devín Castle – foundations of the Great Moravian church with a model – Punteador (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Dev%C3%ADn_Castle_%E2%80%93_foundations_of_the_Great_Moravian_church_with_a_model.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "dhar-tichitt",
       "eventTitle": "Stenbyarna vid Dhar Tichitt",
       "file": "images/events/dhar-tichitt.webp",
@@ -3153,6 +3168,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Eketorp_main_view.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "eldgja-utbrottet-939",
+      "eventTitle": "Lavautbrottet i Eldgjá på Island",
+      "file": "images/events/eldgja-utbrottet-939.webp",
+      "kind": "historisk",
+      "credit": "Илья Григорик / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-eldgja-utbrottet-939",
+        "title": "Эльдгьяу – Илья Григорик (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:%D0%AD%D0%BB%D1%8C%D0%B4%D0%B3%D1%8C%D1%8F%D1%83.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -3585,6 +3615,21 @@
       }
     },
     {
+      "eventId": "fordraget-i-saint-clair-sur-epte",
+      "eventTitle": "Vikingen Rollo får Normandie",
+      "file": "images/events/fordraget-i-saint-clair-sur-epte.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-fordraget-i-saint-clair-sur-epte",
+        "title": "La Normandie Jules Janin illustration 06 – Man vyi (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:La_Normandie_Jules_Janin_illustration_06.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "fornborgen-pa-rogstaklippen",
       "eventTitle": "Fornborgen på Rogstaklippen",
       "file": "images/events/fornborgen-pa-rogstaklippen.webp",
@@ -3957,6 +4002,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Statue_of_Liberty_and_a_sightseeing_boat,_Liberty_Island,_New_York.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "frosostenen",
+      "eventTitle": "Frösöstenen och Jämtlands kristnande",
+      "file": "images/events/frosostenen.webp",
+      "kind": "historisk",
+      "credit": "Lavallen / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-frosostenen",
+        "title": "Frösöstenen sommar – Lavallen (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Fr%C3%B6s%C3%B6stenen_sommar.JPG",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -6222,6 +6282,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Carl_Wahlbom_-_Karl_XII-s_d%C3%B6d_-_NMH_5-1889_-_Nationalmuseum.jpg",
         "license": "Public domain",
         "checked": "2026-11-20"
+      }
+    },
+    {
+      "eventId": "karlevistenen",
+      "eventTitle": "Karlevistenen reses på Öland",
+      "file": "images/events/karlevistenen.webp",
+      "kind": "historisk",
+      "credit": "Johan Göransson / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-karlevistenen",
+        "title": "Bautil 1071 - Öl 1 – Johan Göransson. Stockholm (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bautil_1071_-_%C3%96l_1.png",
+        "license": "CC0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -8598,6 +8673,21 @@
       }
     },
     {
+      "eventId": "nastastenen",
+      "eventTitle": "Nastastenen",
+      "file": "images/events/nastastenen.webp",
+      "kind": "historisk",
+      "credit": "Hedman / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-nastastenen",
+        "title": "Nastastenen – Hedman (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Nastastenen.JPG",
+        "license": "CC0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "natet-fran-antrea",
       "eventTitle": "Nätet från Antrea",
       "file": "images/events/natet-fran-antrea.webp",
@@ -9243,6 +9333,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Stamp_1956_Australia_MiNr0266_pm_B002.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "osebergskeppet",
+      "eventTitle": "Osebergskeppet läggs i graven",
+      "file": "images/events/osebergskeppet.webp",
+      "kind": "historisk",
+      "credit": "Petter Ulleland / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-osebergskeppet",
+        "title": "Osebergskipet 2016 – Petter Ulleland (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Osebergskipet_2016.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -11289,6 +11394,21 @@
       }
     },
     {
+      "eventId": "polens-dop-966",
+      "eventTitle": "Mieszko I döps",
+      "file": "images/events/polens-dop-966.webp",
+      "kind": "historisk",
+      "credit": "Jan Matejko / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-polens-dop-966",
+        "title": "Matejko Christianization of Poland – Jan Matejko (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Matejko_Christianization_of_Poland.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "polynesier-nar-aotearoa",
       "eventTitle": "Polynesier bosätter sig på Aotearoa (Nya Zeeland)",
       "file": "images/events/polynesier-nar-aotearoa.webp",
@@ -11466,6 +11586,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Mound_A_at_Poverty_Point.jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "pragborgen-grundlaggs",
+      "eventTitle": "Pragborgen grundläggs",
+      "file": "images/events/pragborgen-grundlaggs.webp",
+      "kind": "historisk",
+      "credit": "Diego Delso / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-pragborgen-grundlaggs",
+        "title": "Castillo de Praga, Praga, República Checa, 2022-07-02, DD 209 – Diego Delso (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_Praga,_Praga,_Rep%C3%BAblica_Checa,_2022-07-02,_DD_209.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -11820,6 +11955,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Fele%27s_Cave.jpg",
         "license": "CC BY 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "rokstenen",
+      "eventTitle": "Rökstenen reses",
+      "file": "images/events/rokstenen.webp",
+      "kind": "historisk",
+      "credit": "Bengt Olof Åradsson / Wikimedia Commons",
+      "license": "CC BY 1.0",
+      "source": {
+        "id": "commons-bild-rokstenen",
+        "title": "Rökstenen 1 – Bengt Olof ÅRADSSON (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:R%C3%B6kstenen_1.JPG",
+        "license": "CC BY 1.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -12374,6 +12524,21 @@
         "title": "Sigiriya lion gate 04 – Cherubino (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Sigiriya_lion_gate_04.JPG",
         "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "sigurdsristningen",
+      "eventTitle": "Sigurdsristningen vid Ramsund",
+      "file": "images/events/sigurdsristningen.webp",
+      "kind": "historisk",
+      "credit": "Berig / Wikimedia Commons",
+      "license": "CC BY 2.5",
+      "source": {
+        "id": "commons-bild-sigurdsristningen",
+        "title": "Sö 101, Ramsund – Berig (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:S%C3%B6_101,_Ramsund.jpg",
+        "license": "CC BY 2.5",
         "checked": "2026-12-11"
       }
     },
@@ -12963,6 +13128,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:CHICO_DIABO_atravessando_com_uma_lan%C3%A7a_Solano_L%C3%B3pez_(Semana_Illustrada_n_485,_27.03.1870).JPG",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "slaget-vid-clontarf",
+      "eventTitle": "Slaget vid Clontarf",
+      "file": "images/events/slaget-vid-clontarf.webp",
+      "kind": "historisk",
+      "credit": "Hugh Frazer / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-clontarf",
+        "title": "'Battle of Clontarf', oil on canvas painting by Hugh Frazer, 1826 – Hugh Frazer (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:%27Battle_of_Clontarf%27,_oil_on_canvas_painting_by_Hugh_Frazer,_1826.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -14189,6 +14369,21 @@
         "title": "Signing Of The Social Security Act – Social Security Online (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Signing_Of_The_Social_Security_Act.jpg",
         "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "sofiakatedralen-i-kyiv",
+      "eventTitle": "Sofiakatedralen i Kyiv",
+      "file": "images/events/sofiakatedralen-i-kyiv.webp",
+      "kind": "historisk",
+      "credit": "Rbrechko / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-sofiakatedralen-i-kyiv",
+        "title": "80-391-0151 Kyiv St.Sophia's Cathedral RB 18 2 – Rbrechko (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:80-391-0151_Kyiv_St.Sophia%27s_Cathedral_RB_18_2.jpg",
+        "license": "CC BY-SA 4.0",
         "checked": "2026-12-11"
       }
     },

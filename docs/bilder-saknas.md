@@ -1418,3 +1418,18 @@ Fjorton av tjugo händelser fick en bild (`hadrianus-mur`, `marcus-aurelius-i-ca
 | `handelsplatsen-dorestad` | Enda kandidaten är en modern karta över Frisland år 716. |
 | `bonifatius-dodas-vid-dokkum` | Enda kandidaten är en gravyr av Cornelis Bloemaert med Bonifatius som stående helgon, varken samtida eller en bild av händelsen. |
 | `pfalzkapellet-i-aachen` | Fotot av domen i Aachen har licensen CC BY-SA 3.0 i en mall med eget krav på attribution som verktyget inte kände igen; enligt rutinen avstår vi hellre än godkänner en licensmall för hand. |
+
+
+## Europa 800–1050, nya kandidater (#3123, 2026-12-11)
+
+Tretton av tjugo händelser fick en bild (`rokstenen`, `osebergskeppet`, `devin-i-stora-mahren`, `pragborgen-grundlaggs`, `fordraget-i-saint-clair-sur-epte`, `eldgja-utbrottet-939`, `polens-dop-966`, `karlevistenen`, `sigurdsristningen`, `sofiakatedralen-i-kyiv`, `slaget-vid-clontarf`, `frosostenen`, `nastastenen`). Kandidaterna hämtades hemifrån (grenen `inkommande/nya-europa-6`; `inkommande/kandidater-nya-satt` hade inga andra filer för de här händelserna), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De sju nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `pribinas-kyrka-i-nitra` | Enda kandidaten är ett nutida foto av Peter och Paulus kyrka vid Pribinatorget i Nitra, inte Pribinas kyrka. |
+| `vikingarna-i-dublin` | Enda kandidaten är ett nutida foto av trädgården Dubhlinn Gardens vid Dublin Castle, som inte visar vikingabosättningen. |
+| `magyarerna-tar-karpaterbackenet` | Enda kandidaten är en modern karta. |
+| `pannonhalma-grundas` | Flygfotot av klostret har licensmallen `civertan license`, som verktygen inte känner igen; enligt rutinen avstår vi hellre än godkänner en okänd mall för hand. |
+| `motet-i-gniezno-1000` | Enda kandidaten är ett nutida minnesmonument i Kołobrzeg från 2000. |
+| `synagogan-i-worms` | Enda kandidaten visar en tillbyggnad till synagogans tidigare kvinnobönehus, inte synagogan från 1034. |
+| `overhogdalsbonaderna` | Översiktsbilden av bonaderna är hämtad från en webbplats vars bildadress anger upphovsrätt (© Vatla) och står på Commons bara som PD-Art; detaljbilden har bara GFDL. Licensen går inte att avgöra säkert, så vi avstår. |
