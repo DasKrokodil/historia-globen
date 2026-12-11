@@ -339,9 +339,57 @@ with tempfile.TemporaryDirectory() as tmp:
         if expected is not None and (result.returncode == 0 or expected not in result.stderr):
             raise SystemExit(f'Stat utan känd gräns, {name}: underkändes inte av rätt skäl:\n{result.stderr}')
 
+
+# Tro utan stat som kort (#2615, beslut 2026-12-03): ett provkort (inte riktig data) godkänns, och kort som saknar status,
+# sensitivity, tidsram eller har okända värden eller källor underkänns
+religion_schema = json.loads((ROOT / 'schemas' / 'religions.schema.json').read_text(encoding='utf-8'))
+religion_card_problems = helpers['religion_card_problems']
+CARD_SOURCES = {'provkalla'}
+
+
+def test_card(**change):
+    r = {'id': 'provkort', 'name': {'sv': 'Provkort'}, 'color': '#123456', 'status': 'living', 'sensitivity': 'open',
+         'facts': {'summary': {'sv': 'Provtext.'}, 'timeframe': {'text': {'sv': 'Provtid.'}, 'sources': ['provkalla']},
+                   'sources': ['provkalla'], 'review': 'draft'}}
+    for key, value in change.items():
+        target = r['facts'] if key.startswith('f_') else r
+        name = key.removeprefix('f_')
+        if value is None:
+            target.pop(name)
+        else:
+            target[name] = value
+    return r
+
+
+def card_errors(r):
+    doc = {'schema': 'historia-globen/religions@3', 'notes': '', 'religions': [r], 'polities': []}
+    return schema_errors(doc, religion_schema) + religion_card_problems(doc, CARD_SOURCES)
+
+
+if card_errors(test_card()):
+    raise SystemExit(f'Tro utan stat: provkortet ska godkännas: {card_errors(test_card())}')
+card_cases = [
+    ('utan status', test_card(status=None), 'ska ha status'),
+    ('utan sensitivity', test_card(sensitivity=None), 'ska ha sensitivity'),
+    ('okänd status', test_card(status='lost'), "'lost' finns inte i enum"),
+    ('okänd sensitivity', test_card(sensitivity='secret'), "'secret' finns inte i enum"),
+    ('utan tidsram', test_card(f_timeframe=None), 'ska ha facts.timeframe'),
+    ('tidsram utan källa', test_card(f_timeframe={'text': {'sv': 'Provtid.'}, 'sources': []}), 'ska ha minst 1 post'),
+    ('okänd källa i tidsramen', test_card(f_timeframe={'text': {'sv': 'Provtid.'}, 'sources': ['saknas']}), 'källan saknas finns inte'),
+    ('utan faktaruta', test_card(facts=None), 'ska ha facts'),
+]
+for name, r, expected in card_cases:
+    problems = card_errors(r)
+    if not any(expected in problem for problem in problems):
+        raise SystemExit(f'Tro utan stat, {name}: underkändes inte av rätt skäl: {problems}')
+# En post med områden behöver inga kortfält
+if card_errors({**test_card(status=None, sensitivity=None, f_timeframe=None), 'snapshots': [{'start': 1, 'end': 2}]}):
+    raise SystemExit('Tro utan stat: en religion med områden ska inte kräva kortfälten')
+
 print(f'validate-schema-test: ok (saknad title och ogiltig evidence underkänns; ruttens mode ship godkänns och okänt värde underkänns; '
       f'bildlagrets exempel godkänns och {len(cases)} avsiktliga fel underkänns; '
       f'{len(ortnamn_cases())} fel i ortnamnen underkänns; giltiga filmtips godkänns och '
       f'{len(watch_cases) + len(watch_validation_cases)} filmtipsfel underkänns; ett perspektiv godkänns och '
       f'{len(perspective_cases)} perspektivfel underkänns; ett citat godkänns och {len(citat_cases)} citatfel underkänns; '
-      f'en stat utan känd gräns godkänns och {len(capital_point_cases) + 1} fel underkänns)')
+      f'en stat utan känd gräns godkänns och {len(capital_point_cases) + 1} fel underkänns; ett provkort för tro utan stat godkänns och '
+      f'{len(card_cases)} kortfel underkänns)')
