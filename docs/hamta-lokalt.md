@@ -121,6 +121,12 @@ För varje rike hämtas Wikidatas uppgift om huvudstaden (med årtal, stadens l�
 python3 tools/hamta_lokalt.py --namn huvudstader-kvar --huvudstader kvar --push
 ```
 
+**Riken utan Wikidata-id (#3303):** för riken som saknar Wikidata-källa i faktarutan, bland dem de moderna staterna, slår skriptet först upp id:t via Wikipedias API (`wikipedia-id-*.json`). Underlaget är rikets engelska Wikipedia-källor och rikets och delarnas engelska namn. Varje id är bara en kandidat. Wikidata ger kandidatens etikett, beskrivning, typ och år (`wikidata-kandidater-*.json`), och sedan hämtas kandidaternas huvudstäder och artiklar som för andra riken. Agenten avgör vilken kandidat som är riket. I december 2026 var det 269 riken och 368 titlar i 8 frågor, före huvudstäderna och artiklarna. Kommandot är detsamma som ovan, med ett nytt namn på mappen:
+
+```bash
+python3 tools/hamta_lokalt.py --namn huvudstader-id --huvudstader kvar --push
+```
+
 Landskortens huvudstäder (#3182) behöver ingen hämtning hemifrån; de kom ur Wikidata och Natural Earth direkt i molnet.
 
 Skriptet väljer ingen huvudstad. Agenten sammanställer källorna med `python3 tools/huvudstader_lokalt.py inkommande/huvudstader-3`, jämför Wikipedia och Wikidata och skriver datan enligt källpolicyn, och tar bort mappen i sin pull request.

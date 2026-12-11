@@ -24,7 +24,11 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
                  med faktarutan för varje rike. Sparas oförändrat som JSON; agenten sammanställer med tools/huvudstader_lokalt.py
                  och skriver datan själv. Verktyget väljer ingen huvudstad. Ordet kvar i stället för id tar alla riken som ännu
                  saknar huvudstad (inte stater utan känd gräns eller områden som inte är stater); Wikidata frågas då i bitar
-                 om 40 riken
+                 om 40 riken. Riken utan Wikidata-källa i faktarutan (#3303) får först sina kandidater: Wikipedias API
+                 slår upp Wikidata-id för rikets engelska Wikipedia-källor och för rikets och delarnas engelska namn
+                 (wikipedia-id-*.json), och Wikidata ger varje kandidats etikett, beskrivning, typ och år
+                 (wikidata-kandidater-*.json). Kandidaternas huvudstäder och artiklar hämtas som för andra riken;
+                 agenten avgör vilken kandidat som är riket
   --teman [FIL … | N]
                  de godkända temaurvalen. Omgång 1 (beslut 2026-12-10): byggnadsverk #2646, utbildning #2648, teknik och
                  medicin #2663, politik #2649, kulturpaketet #2651, krigare #2655 och personerna #2643. Omgång 2 (#3263,
@@ -304,6 +308,9 @@ SPARQL_FIL = 'wikidata-huvudstader'
 MANIFEST = 'huvudstader.json'
 SPARQL_BIT = 40          # så många riken per SPARQL-fråga; fler delas i flera frågor (wikidata-huvudstader-1, -2 …), så att ingen fråga blir för lång
 KVAR = 'kvar'            # --huvudstader kvar: alla riken som ännu saknar huvudstad
+ID_FIL = 'wikipedia-id'  # #3303: Wikipedias API slår upp Wikidata-id för titlar (riken utan wd-källa)
+ID_BIT = 50              # så många titlar tar Wikipedias API i en fråga
+KANDIDAT_FIL = 'wikidata-kandidater'
 
 
 def kvar_rikesid(rot=None):
@@ -351,9 +358,117 @@ def rike_kallor(ids, rot=None):
                 t = urllib.parse.unquote(m.group(1)).replace('_', ' ')
                 if t not in titlar:
                     titlar.append(t)
+        namn_en = []
+        for n in [g.get('name')] + [p.get('name') for p in g.get('polities') or []]:
+            n = (n or {}).get('en') if isinstance(n, dict) else None
+            if n and n not in namn_en:
+                namn_en.append(n)
         ut.append({'id': i, 'namn': (g.get('name') or {}).get('sv'), 'from': g.get('from'), 'to': g.get('to'), 'qid': qid,
-                   'wikipedia': titlar})
+                   'wikipedia': titlar, 'namnEn': namn_en, 'kandidater': []})
     return ut
+
+
+def id_titlar(riken):
+    """Titlarna att slå upp för riken utan Wikidata-id (#3303): rikets engelska Wikipedia-källor och rikets och delarnas
+    engelska namn, i den ordningen och utan dubbletter, för alla sådana riken tillsammans."""
+    ut = []
+    for r in riken:
+        if not r['qid']:
+            for t in r['wikipedia'] + r.get('namnEn', []):
+                if t not in ut:
+                    ut.append(t)
+    return ut
+
+
+def id_url(titlar):
+    """Wikipedias API: Wikidata-id (pageprops wikibase_item) för upp till ID_BIT titlar, med omdirigeringar."""
+    return (WIKIPEDIA_API + '?action=query&format=json&redirects=1&prop=pageprops&ppprop=wikibase_item&titles='
+            + urllib.parse.quote('|'.join(titlar), safe=''))
+
+
+def id_bitar(riken):
+    t = id_titlar(riken)
+    bitar = [t[i:i + ID_BIT] for i in range(0, len(t), ID_BIT)]
+    return [(f'{ID_FIL}-{n}', b) for n, b in enumerate(bitar, 1)]
+
+
+def id_poster(riken):
+    """Första varvet för riken utan Wikidata-id: en fråga till Wikipedias API per ID_BIT titlar."""
+    return [{'ref': id_url(b), 'id': None, 'passa': False, 'filnamn': f, 'typ': 'json'} for f, b in id_bitar(riken)]
+
+
+def kandidat_fraga(qids):
+    """Vad kandidaten är: engelsk etikett och beskrivning, typ (P31) med engelskt namn, grundad (P571) och upplöst (P576)."""
+    varden = ' '.join(f'wd:{q}' for q in qids)
+    return ('SELECT ?item ?etikett ?beskrivning ?typ ?typnamn ?start ?slut WHERE { '
+            f'VALUES ?item {{ {varden} }} '
+            'OPTIONAL { ?item rdfs:label ?etikett FILTER(LANG(?etikett) = "en") } '
+            'OPTIONAL { ?item schema:description ?beskrivning FILTER(LANG(?beskrivning) = "en") } '
+            'OPTIONAL { ?item wdt:P31 ?typ. OPTIONAL { ?typ rdfs:label ?typnamn FILTER(LANG(?typnamn) = "en") } } '
+            'OPTIONAL { ?item wdt:P571 ?start } OPTIONAL { ?item wdt:P576 ?slut } }')
+
+
+def kandidat_qids(riken):
+    ut = []
+    for r in riken:
+        for k in r.get('kandidater', []):
+            if k['qid'] not in ut:
+                ut.append(k['qid'])
+    return ut
+
+
+def kandidat_bitar(riken):
+    q = kandidat_qids(riken)
+    bitar = [q[i:i + SPARQL_BIT] for i in range(0, len(q), SPARQL_BIT)]
+    return [(f'{KANDIDAT_FIL}-{n}', b) for n, b in enumerate(bitar, 1)]
+
+
+def kandidater_fran_id(mapp, riken):
+    """Läser svaren från Wikipedias API (id_poster) och ger varje rike utan Wikidata-id sina kandidater
+    [{titel, artikel, qid, kalla}] (kalla: 'källa' för rikets Wikipedia-källor, 'namn' för de engelska namnen), en per qid.
+    Artiklar som inte redan finns bland rikets källor läggs till i rikets lista, så att faktarutan hämtas. Returnerar nya
+    poster: kandidaternas artiklar och en SPARQL-fråga om kandidaterna per SPARQL_BIT id. Verktyget väljer ingen kandidat."""
+    karta = {}  # sökt titel -> (artikelns titel, qid)
+    for namn, titlar in id_bitar(riken):
+        f = Path(mapp) / (namn + '.json')
+        if not f.exists():
+            continue
+        q = json.loads(f.read_text(encoding='utf-8')).get('query', {})
+        steg = {}  # normaliserad titel och omdirigering: från -> till
+        for n in q.get('normalized', []) + q.get('redirects', []):
+            steg[n['from']] = n['to']
+        sidor = {s.get('title'): s for s in (q.get('pages') or {}).values()}
+        for t in titlar:
+            mal, sedda = t, set()
+            while mal in steg and mal not in sedda:
+                sedda.add(mal)
+                mal = steg[mal]
+            sida = sidor.get(mal)
+            if sida and (sida.get('pageprops') or {}).get('wikibase_item'):
+                karta[t] = (mal, sida['pageprops']['wikibase_item'])
+    alla = {t for r in riken for t in r['wikipedia']}
+    nya = []
+    for r in riken:
+        if r['qid']:
+            continue
+        r['kandidater'] = []
+        kallor = list(r['wikipedia'])
+        for t in kallor + r.get('namnEn', []):
+            if t not in karta:
+                continue
+            artikel, qid = karta[t]
+            if any(k['qid'] == qid for k in r['kandidater']):
+                continue
+            r['kandidater'].append({'titel': t, 'artikel': artikel, 'qid': qid, 'kalla': 'källa' if t in kallor else 'namn'})
+            if artikel not in r['wikipedia'] and t not in r['wikipedia']:
+                r['wikipedia'].append(artikel)
+                if artikel not in alla:
+                    alla.add(artikel)
+                    nya.append({'ref': wikipedia_url(artikel), 'id': r['id'], 'passa': False, 'filnamn': wikipedia_filnamn(artikel),
+                                'typ': 'json'})
+    nya += [{'ref': WIKIDATA_SPARQL + '?format=json&query=' + urllib.parse.quote(kandidat_fraga(b)), 'id': None, 'passa': False,
+             'filnamn': f, 'typ': 'json'} for f, b in kandidat_bitar(riken)]
+    return nya
 
 
 def sparql_fraga(qids):
@@ -385,7 +500,11 @@ def wikipedia_filnamn(titel):
 def sparql_bitar(riken):
     """[(filnamn, qids)]: rikenas Wikidata-id i bitar om SPARQL_BIT. En enda bit heter wikidata-huvudstader som förut, flera
     wikidata-huvudstader-1, -2 …."""
-    qids = [r['qid'] for r in riken if r['qid']]
+    qids = []
+    for r in riken:  # rikets eget id, eller kandidaternas (#3303)
+        for q in [r['qid']] if r['qid'] else [k['qid'] for k in r.get('kandidater', [])]:
+            if q not in qids:
+                qids.append(q)
     bitar = [qids[i:i + SPARQL_BIT] for i in range(0, len(qids), SPARQL_BIT)]
     return [(SPARQL_FIL if len(bitar) == 1 else f'{SPARQL_FIL}-{n}', b) for n, b in enumerate(bitar, 1)]
 
@@ -431,6 +550,7 @@ def skriv_manifest(mapp, riken, idag=None):
     """huvudstader.json: vilka riken omgången gäller, med Wikidata-id och artiklar, för tools/huvudstader_lokalt.py."""
     d = {'schema': 'historia-globen/huvudstader-inkommande@1', 'datum': idag or date.today().isoformat(),
          'sparql': SPARQL_FIL + '.json', 'sparqlFiler': [f + '.json' for f, _ in sparql_bitar(riken)],
+         'kandidatFiler': [f + '.json' for f, _ in kandidat_bitar(riken)],
          'riken': [dict(r, wikipediaFiler=[wikipedia_filnamn(t) + '.json' for t in r['wikipedia']]) for r in riken]}
     (Path(mapp) / MANIFEST).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
@@ -1144,10 +1264,13 @@ def main(argv=None):
             riken = rike_kallor(las_rikesid(a.huvudstader))
         except ValueError as e:
             ap.error(str(e))
-        for r in riken:
-            if not r['qid']:
-                print(f'Obs: {r["id"]} har ingen Wikidata-källa (wd-…) i faktarutan; bara Wikipedia hämtas för det riket.')
-        poster += huvudstad_poster(riken)
+        utan = [r['id'] for r in riken if not r['qid']]
+        if utan:
+            # #3303: id:t slås först upp via engelska Wikipedia; SPARQL-frågorna byggs när kandidaterna är kända
+            print(f'{len(utan)} riken saknar Wikidata-källa i faktarutan; först slås kandidaternas Wikidata-id upp via engelska Wikipedia.')
+            poster += id_poster(riken)
+        else:
+            poster += huvudstad_poster(riken)
     teman = []
     if a.teman is not None:
         try:
@@ -1181,6 +1304,13 @@ def main(argv=None):
     hamtare = Hamtare(max_vanta=a.max_vanta, max_mb=a.max_mb)
     try:
         index = kor(unika, mapp, hamtare, original=a.original, bredd=0 if a.original else a.bredd, paus=a.paus)
+        if riken and any(not r['qid'] for r in riken) and not index.get('stoppad'):
+            # Efter id-varvet (#3303): kandidaterna, deras SPARQL-frågor och artiklar, och resten av första varvet
+            nya = [p for p in kandidater_fran_id(mapp, riken) + huvudstad_poster(riken) if p['ref'] not in sedda]
+            sedda.update(p['ref'] for p in nya)
+            print(f'Hämtar {len(nya)} filer till om rikena och kandidaterna.')
+            unika += nya
+            index = kor(unika, mapp, hamtare, paus=a.paus)
         if riken:
             # Andra varvet: Wikidatas engelska artikel för riken vars källor saknar den (kräver SPARQL-svaret från första varvet)
             nya = [p for p in artiklar_fran_sparql(mapp, riken) if p['ref'] not in sedda]
