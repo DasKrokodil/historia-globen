@@ -1,0 +1,20 @@
+# Indata till python3 tools/bild_hamta.py --lista (#2183). En rad per händelse: referens, tabb, händelse-id.
+# Ta bort # på de rader som är godkända i granskningslistan; byt fil om en annan kandidat valdes.
+File:Monte Verde 3.JPG	monte-verde
+File:Clovis spear point, British Museum.jpg	clovis-kulturen	passa-in
+File:Lapa do Santo - Overview mais esqueleto para apresentar.jpg	lapa-do-santo-begravningar	passa-in
+File:COLLEGE STUDENTS WORK WITH ARCHAEOLOGISTS AT "KOSTER DIG" AN ANCIENT INDIAN BURIAL SITE - NARA - 552495.jpg	koster-hundgravar
+# File:Atlas Van der Hagen-KW1049B11 075 14-Aangezicht op het pavilioen van Samson en het meer van- sijn Hoogheyt.jpeg	kopparkulturen-vid-stora-sjoarna
+File:Momia cultura chinchorro año 3000 AC.jpg	chinchorromumier
+# File:Blanco Sombre.jpg	chinchorro-tatuering
+File:Artefact saqqaquien baie Disko 3.jpg	saqqaqkulturen	passa-in
+# File:Olmec Heartland Overview 4.svg	el-manati-offermossen
+File:CabezaColosal1 MuseoXalapa v1.1.jpg	olmekerna-san-lorenzo	passa-in
+# File:Paso de la amada figurine.PNG	paso-de-la-amada-bollplan
+# File:Cascajal-text.svg	cascajalblocket
+File:ParacasSkullsIcaMuseum.jpg	paracaskulturen
+# File:ParacasSkullsIcaMuseum.jpg	trepanation-i-paracaskulturen
+# File:Elmiradortigre.jpg	el-mirador
+# File:Kalaallit Nunaat Arctic Steppe Ecoregion.png	dorsetkulturen
+File:Monte Albán archeological site, Oaxaca.jpg	monte-alban-grundas
+# File:Schéma de la roche gravée de Montravail.svg	saladoider-nar-antillerna
