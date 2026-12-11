@@ -14,6 +14,10 @@
 //               synligt bara när lagret är på (bildlager med opacityControl, #2694)
 //   layer       lagret självt (klassen i layers/), för det main.js gör med det utöver ritningen (klick, fokus)
 //   enabled(s)  om lagret syns i tillståndet s; registret sätter layer.enabled och s.on[id]
+//   domains     valfritt (#1513): vilka tidsdomäner lagret gäller i, en lista ur TIME_DOMAINS i state.js. Utan fältet gäller lagret
+//               människans historia (standard), så inget befintligt lager ändras. I en annan domän är lagret av (state.on[id] är
+//               falskt och layer.enabled falskt) i stället för att ritas fel; registret läser domänen ur state.domain, som tills
+//               vidare saknas och då är standardvärdet (#1516 skriver den)
 //   apply(s)    körs när valen ändras (Lager, fokus, Lugn rörelse), efter att alla lager fått enabled
 //   update(s)   väljer vad som syns (beslut 2) och returnerar det; körs vid varje omritning
 //   z           platsen i ritordningen (se Z nedan); drawOverlay(ctx, W, H) ritar lagret på lagerbilden.
@@ -37,9 +41,15 @@
 //               bara lager som är påslagna i Lager (registry.coverage) och Lager visar en rad när året ligger utanför
 //   covers()    id för händelser vars medalj lagrets egen 3D-markör täcker; händelsens medalj döljs då
 //   animating() sant så länge lagerbilden behöver ritas om varje bildruta (rikenas övergångar, #78)
+//   drawFlow(ctx, W, H, t)  valfritt (flödesmotorn, #399, beslut 2026-12-11): ritar lagrets flöde på flödesbilden, en egen liten
+//               ekvirektangulär bild (1024 × 512, högst 2048 × 1024) som ligger ovanpå lagerbilden på klotet och i Platt vy. Bara den
+//               ritas om medan flödet rör sig; lagerbilden ritas som förut bara vid refresh. t = flödets klocka i sekunder (står still
+//               när uppspelningen är pausad och vid minskad rörelse). Returnerar antalet prickar. Lager utan fältet berörs inte
+//   flowing()   sant när lagret har ett flöde att rita just nu (krävs tillsammans med drawFlow)
 // En post utan layer och update är bara en rad i Lager (till exempel Samtidigt-kortet och "Behåll mina lager").
 
 import { outsideCoverage } from '../layer-coverage.js';
+import { appliesIn, domainsProblem } from '../state.js';
 
 /** Ritordningen nedifrån och upp. Luckorna gör att ett nytt lager kan läggas in mellan två andra. */
 export const Z = {
@@ -92,6 +102,8 @@ export class LayerRegistry {
   /** Anmäler ett lager. Ordningen är radernas ordning i Lager och ordningen lagren uppdateras i. */
   add(entry) {
     if (!entry?.id || this.entries.some(e => e.id === entry.id)) throw new Error(`Lagret ${entry?.id} finns redan eller saknar id`);
+    const problem = domainsProblem(entry);
+    if (problem) throw new Error(`Lagret ${entry.id}: ${problem}`);
     this.entries.push(entry);
     return entry.layer;
   }
@@ -167,7 +179,7 @@ export class LayerRegistry {
   apply(state) {
     for (const e of this.entries) {
       if (!e.enabled) continue;
-      const on = !!e.enabled(state);
+      const on = appliesIn(e, state.domain) && !!e.enabled(state); // ett lager som inte gäller i domänen är av (#1513)
       state.on[e.id] = on;
       if (e.layer && 'enabled' in e.layer) e.layer.enabled = on;
       if (e.menu?.opacity?.row) e.menu.opacity.row.hidden = !on; // reglaget syns bara när lagret är på (#2694)
@@ -234,6 +246,24 @@ export class LayerRegistry {
 
   /** Behöver lagerbilden ritas om nästa bildruta? */
   animating() { return this.entries.some(e => e.animating?.()); }
+
+  /** Har något lager ett flöde att rita på flödesbilden (#399)? */
+  flowing() { return this.entries.some(e => e.drawFlow && e.flowing?.()); }
+
+  /**
+   * Ritar lagrens flöden på flödesbilden (#399) i ordning efter z. Ett dämpat lager (#235) ritas med genomskinligheten FADE.
+   * Returnerar antalet prickar som ritades.
+   */
+  drawFlow(ctx, W, H, state, t) {
+    let n = 0;
+    for (const e of this.entries.filter(x => x.drawFlow && x.flowing?.()).sort((a, b) => (a.z ?? 0) - (b.z ?? 0))) {
+      ctx.save();
+      if (state.faded?.has(e.id)) ctx.globalAlpha = FADE;
+      n += e.drawFlow(ctx, W, H, t) || 0;
+      ctx.restore();
+    }
+    return n;
+  }
 
   /**
    * Ritar alla lager på lagerbilden i ordning efter z, nedifrån och upp. Dämpade lager ritas via

@@ -533,6 +533,8 @@
         "herrscher-2024-sigatoka",
         "hervella-neolitikum-rumanien",
         "hutchinson-2019-white-river-ash",
+        "ics-chart-2026-06",
+        "ics-chart-data",
         "inskip-2015-great-chesterford",
         "kacar-crvena-stijena",
         "kavanagh-2026-budj-bim",
@@ -545,6 +547,7 @@
         "loftus-2025-sydafrika-klimat",
         "lougas-2023-tumlare",
         "lu-2016-te-sidenvagen",
+        "macrostrat-intervals",
         "martiniano-2016-york",
         "matthews-bird-2017-quilotoa",
         "mcgowan-2018-yarrangobilly",
@@ -3071,6 +3074,7 @@
         "wp-george-cross-malta",
         "wp-george-washingtons-teeth",
         "wp-georges-lemaitre",
+        "wp-georgia-country",
         "wp-georgian-national-opera-theater",
         "wp-gerard-behar-center",
         "wp-gerard-of-cremona",
@@ -4160,6 +4164,7 @@
         "wp-malawi",
         "wp-malaysia",
         "wp-malbork",
+        "wp-maldives",
         "wp-mali",
         "wp-mali-empire",
         "wp-malietoa",
@@ -4643,6 +4648,7 @@
         "wp-palais-de-chaillot",
         "wp-palau",
         "wp-palermo",
+        "wp-palestine",
         "wp-palio-di-siena",
         "wp-pallava-dynasty",
         "wp-palmares",
@@ -5464,6 +5470,7 @@
         "wp-sv-gastrikland",
         "wp-sv-gavle",
         "wp-sv-genesmon",
+        "wp-sv-geologiska-tidsskalan",
         "wp-sv-glosa",
         "wp-sv-gota-kanal",
         "wp-sv-gotland",
@@ -7578,6 +7585,12 @@
       ]
     },
     {
+      "license": "Enkel geometrisk form utan statsvapnet",
+      "sourceIds": [
+        "commons-flagga-oman"
+      ]
+    },
+    {
       "license": "FN, upphovsrättsskyddad (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "un-news-eccc-2018"
@@ -8643,6 +8656,7 @@
         "frus-1950-hainan",
         "frus-kisinjov-1903",
         "gao-kosovo-unmik",
+        "gebco-2026",
         "groeneveldt-1876-mingshi",
         "herodotos-historier-bok-9",
         "hsg-cypern",
@@ -8952,6 +8966,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-Iran, PD-trivial)",
+      "sourceIds": [
+        "commons-flagga-iran"
+      ]
+    },
+    {
       "license": "Public domain (PD-Iraq, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-iraq",
@@ -9144,6 +9164,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-Pakistan, PD-ineligible)",
+      "sourceIds": [
+        "commons-flagga-pakistan"
+      ]
+    },
+    {
       "license": "Public domain (PD-Paraguay, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-paraguay"
@@ -9214,6 +9240,12 @@
       "license": "Public domain (PD-South Korea, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-south-korea-1948"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Sri Lanka)",
+      "sourceIds": [
+        "commons-flagga-sri-lanka"
       ]
     },
     {
@@ -9315,6 +9347,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-ancient-script)",
+      "sourceIds": [
+        "commons-flagga-afghanistan"
+      ]
+    },
+    {
       "license": "Public domain (PD-flag)",
       "sourceIds": [
         "commons-flagga-brunei"
@@ -9381,6 +9419,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-self, PD-shape)",
+      "sourceIds": [
+        "commons-flagga-syria"
+      ]
+    },
+    {
       "license": "Public domain (PD-self; en äldre PD-OpenClipart-mall står bortkommenterad på filsidan)",
       "sourceIds": [
         "commons-flagga-spain"
@@ -9419,9 +9463,21 @@
       ]
     },
     {
+      "license": "Public domain (PD-shape, PD-Bahrain)",
+      "sourceIds": [
+        "commons-flagga-bahrain"
+      ]
+    },
+    {
       "license": "Public domain (PD-shape, PD-IDOld-Art30)",
       "sourceIds": [
         "commons-flagga-indonesia"
+      ]
+    },
+    {
+      "license": "Public domain (PD-shape, PD-Maldives)",
+      "sourceIds": [
+        "commons-flagga-maldives"
       ]
     },
     {

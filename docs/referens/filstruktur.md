@@ -14,6 +14,7 @@ css/affisch-a.css     den ljusa utskriftsvyns stilmall och print-CSS (#2582)
 js/main.js            startar allt och kopplar ihop delarna
 js/controllers/       main.js uppdelad i val, fokus, faktarutor, omritning, uppspelning, berättelse, etiketter (#402), adressen (#501), tidsintervallet (range.js, #755), raden om en trasig länk (link-notice.js, #1324), återgång efter hopp (jump-back.js, #997), tryck på platsens kontur (places.js, #1161), fokus när faktarutan stängs (detail-focus.js, #1436) och presentationsläget (presentation.js, #488, #1315)
 js/controllers/region.js regionvyn i Platt vy: knappen "Visa i regionvy", ramen, rutan, markörerna och listan som hör ihop, Escape och vägen ut (#1641, #1642)
+js/controllers/flow.js   flödesmotorn: flödesbilden på klotet och i Platt vy och flödets klocka; bara i provläget ?flodesprov=1 (#399, docs/flodesmotor.md)
 js/controllers/ground.js kartbotten i platsens karta: ger raderna med kind "grund" i data/bildlager.json platsens ruta, släpper bilden när vyn stängs och visar märkningen med källa och licens (#2702)
 js/model.js           språk, kategorier, granskningsstatus, tidsformat, laddning
 js/i18n.js            språkval och gränssnittets texter: ui('nyckel') ur data/ui/<språk>.json och data-i18n i index.html (#63)
@@ -102,6 +103,8 @@ functions/api/feedback.js  Cloudflare Pages Function som skapar issues i ett pri
 tests/                tester för functions/ och CSS-lagerordningen (#1065) med node:test (node --test 'tests/*.test.mjs')
 tests/webblasare.mjs  webbläsartest med Playwright, körs i GitHub Actions för varje PR (#339); delas i tretton Chromium-jobb med BREDD, ENDAST och UTAN (tests/urval.mjs, tests/jobb.json, #864)
 tests/regionfokus.mjs fristående Playwright-kontroll av fokus från platskort till karta, 1280/400 px och reducerad rörelse (#1950); node tests/regionfokus.mjs <port>
+tests/flodesmatning.mjs fristående mätning av flödesmotorn (bilder/s på dator och i mobilprofil, glob och Platt vy, #399); ingen kontroll
+tests/fixtures/flodesprov.json PROVDATA för flödesmotorn (syntetiska värden, läses bara med ?flodesprov=1 och publiceras inte, #399, docs/flodesmotor.md)
 data/LICENSE          licens för data: CC BY 4.0
 data/handelser/       händelserna, en redigeringsfil per period (fkr.json, 1-1499.json … 1946-1979.json, 1980-.json); här redigeras händelser (#394)
 data/events.json      alla händelser i en fil, byggs av tools/dela_data.py ur data/handelser/; redigeras inte
@@ -114,6 +117,7 @@ data/upptackt-europa.json Europa som hemregion i upptäcktsvyn, lyft från börj
 data/bildlager.json   bildlager: tidsstyrda rasterbilder och deras källor, bland annat nattljus och istidens kust (#54, #1325)
 data/teman.json        teman: namngivna urval av händelser som följs i Fokus (#398); innehåller temat Teknik (#105)
 data/perioder.json    epoker i fyra indelningar: Lgr22 (fem perioder), Nordens forntid (stenålder, bronsålder, järnålder enligt Historiska museet), antiken och industrialiseringen, med årtal, källa och förenklingstext; epokknapparna i intervallformuläret läser den (#845, #965)
+data/geologi.json     den geologiska tidsskalan: eon, era och period ur ICS-tabellen (2026-06), ålder som spann i miljoner år före nutid; läses inte av appen än (#1514)
 data/intro.json       introduktionens steg och referenser till befintliga händelser/fun facts (#363)
 data/uppdrag.json     elevuppdragen (Samtidighetsjakten): år, spann, antal världsdelar och texter (#741)
 data/turer/           guidade turer: index.json och en fil per tur (#47, beslut 2026-11-01)

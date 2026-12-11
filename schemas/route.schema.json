@@ -21,6 +21,7 @@
           "edtf": { "type": "string", "pattern": ".+" },
           "sources": { "type": "array", "items": { "type": "string", "pattern": ".+" } },
           "review": { "type": "string", "enum": ["draft", "source-checked", "two-sources"] },
+          "flowUnit": { "type": "integer", "minimum": 1, "description": "Flödet (#399): hur många människor en prick står för, samma tal i teckenförklaringen. Krävs när en etapp har flow." },
           "legs": {
             "type": "array",
             "items": {
@@ -30,6 +31,21 @@
                 "from": { "type": "number" },
                 "to": { "type": "number" },
                 "mode": { "type": "string", "enum": ["ship"] },
+                "flow": {
+                  "description": "Flödet (#399, docs/flodesmotor.md): perioder med hur många människor som fördes längs etappen, i den ordning path står. people är ett tal eller ett spann [lägst, högst]; varje period har egna källor.",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["from", "to", "people", "sources"],
+                    "properties": {
+                      "from": { "type": "integer" },
+                      "to": { "type": "integer" },
+                      "people": { "description": "Ett heltal eller ett spann [lägst, högst]; tests/flodesmotor.test.mjs kontrollerar formen" },
+                      "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": ".+" } },
+                      "note": { "type": "object", "properties": { "sv": { "type": "string", "pattern": ".+" } } }
+                    }
+                  }
+                },
                 "path": { "type": "array", "items": { "type": "array", "items": { "type": "number", "minimum": -180, "maximum": 180 } } },
                 "places": { "type": "array", "items": { "type": "object", "properties": {
                   "at": { "type": "array", "items": { "type": "number" } },

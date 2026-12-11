@@ -276,6 +276,7 @@ def main():
         check(list(lok) == ['File:A.jpg'] and lok['File:A.jpg'].read_bytes() == JPEG, 'las_lokal_mapp tar bara filer som finns och är ok')
     huvudstader()
     huvudstader_sedan()
+    huvudstader_stader()
     teman()
     lander()
     jordens_historia()
@@ -703,6 +704,73 @@ def huvudstader_sedan():
                   and st[2]['stadsartikel']['fil'] is None, 'sedan: meningen om huvudstaden ur artikeln, saknad artikel syns')
             txt = hs.text_sedan(ut)
             check('» In 1880 the capital' in txt and 'ingen huvudstad i Wikidata' in txt and 'inte hämtad' in txt, 'sedan: texten')
+
+
+def huvudstader_stader():
+    """--huvudstader --stader (#3384): extra titlar, riken utan huvudstad, länkarna i faktarutan, städernas id och läge,
+    manifestet och sammanställningen."""
+    hs = ladda('huvudstader_lokalt', 'huvudstader_lokalt.py')
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'data' / 'empires').mkdir(parents=True)
+        (rot / 'data' / 'utkast' / 'huvudstader').mkdir(parents=True)
+        (rot / 'data' / 'empires' / 'index.json').write_text(json.dumps({'groups': [
+            {'id': 'rike', 'name': {'sv': 'Rike', 'en': 'Realm'}, 'facts': {'sources': ['wp-rike', 'wd-rike']}},
+            {'id': 'irland', 'name': {'sv': 'Irland', 'en': 'Ireland'}, 'facts': {'sources': []}},
+            {'id': 'israel', 'name': {'sv': 'Israel'}, 'facts': {'sources': []}}]}), encoding='utf-8')
+        (rot / 'data' / 'sources.json').write_text(json.dumps({'sources': [
+            {'id': 'wp-rike', 'url': 'https://en.wikipedia.org/wiki/Realm'},
+            {'id': 'wd-rike', 'url': 'https://www.wikidata.org/wiki/Q1'}]}), encoding='utf-8')
+        (rot / hl.EXTRA_TITLAR).write_text('# kommentar\nirland\tRepublic of Ireland\nirland\tRepublic of Ireland\n', encoding='utf-8')
+        (rot / hl.UTAN_HUVUDSTAD).write_text('israel\tomstridd # kommentar\n', encoding='utf-8')
+        check(hl.kvar_rikesid(rot) == ['rike', 'irland'], f'stader: riken utan huvudstad räknas inte till kvar: {hl.kvar_rikesid(rot)}')
+        riken = hl.rike_kallor(['rike', 'irland'], rot)
+        check(riken[1]['wikipedia'] == ['Republic of Ireland'] and riken[0]['wikipedia'] == ['Realm'],
+              f'stader: extra titel en gång, bara för sitt rike: {riken}')
+        text = ('{{Infobox country\n| capital = [[Ribe]] (800–900)<ref>[[Fel]]</ref><br>[[winchester|Winchester]]\n'
+                '| capital_exile = [[File:X.png]] [[#Exil|exil]]\n| seat = [[Ribe]], [[Jelling_town]]\n| year_start = 800\n}}')
+        check(hl.stadstitlar_ur_faktaruta(text) == ['Ribe', 'Winchester', 'Jelling town'],
+              f'stader: länkarna i capital och seat, utan fil, avsnitt, ref och dubbletter: {hl.stadstitlar_ur_faktaruta(text)}')
+        with tempfile.TemporaryDirectory() as m:
+            mapp = Path(m)
+            (mapp / (hl.wikipedia_filnamn('Realm') + '.json')).write_text(json.dumps({'parse': {'title': 'Realm', 'wikitext': {'*': text}}}),
+                                                                         encoding='utf-8')
+            ip = hl.stader_id_poster(mapp, riken)
+            check(len(ip) == 1 and ip[0]['filnamn'] == hl.STADER_ID_FIL + '-1' and 'pageprops' in ip[0]['ref']
+                  and 'Ribe|Winchester|Jelling town' in urllib.parse.unquote(ip[0]['ref']), 'stader: id-frågan till Wikipedia')
+            check(hl.stader_poster(mapp, riken) == [], 'stader: ingen SPARQL-fråga innan id:na finns')
+            (mapp / (hl.STADER_ID_FIL + '-1.json')).write_text(json.dumps({'query': {
+                'normalized': [{'from': 'Jelling town', 'to': 'Jelling Town'}], 'redirects': [{'from': 'Jelling Town', 'to': 'Jelling'}],
+                'pages': {'1': {'title': 'Ribe', 'pageprops': {'wikibase_item': 'Q322361'}},
+                          '2': {'title': 'Winchester', 'pageprops': {'wikibase_item': 'Q172157'}},
+                          '3': {'title': 'Jelling', 'pageprops': {'wikibase_item': 'Q1012510'}},
+                          '-1': {'title': 'Saknas', 'missing': ''}}}}), encoding='utf-8')
+            check(hl.stader_qids(mapp, riken) == ['Q322361', 'Q172157', 'Q1012510'], 'stader: städernas Wikidata-id')
+            sp = hl.stader_poster(mapp, riken)
+            q = urllib.parse.unquote(sp[0]['ref'])
+            check(len(sp) == 1 and sp[0]['filnamn'] == hl.STADER_FIL + '-1' and 'wd:Q322361 wd:Q172157 wd:Q1012510' in q
+                  and 'P625' in q and '?fr' in q, 'stader: en SPARQL-fråga med läge och namn')
+            e = 'http://www.wikidata.org/entity/'
+            (mapp / (hl.STADER_FIL + '-1.json')).write_text(json.dumps({'results': {'bindings': [
+                {'stad': {'value': e + 'Q322361'}, 'koord': {'value': 'Point(8.76 55.33)'}, 'sv': {'value': 'Ribe'},
+                 'en': {'value': 'Ribe'}, 'artikel': {'value': 'https://en.wikipedia.org/wiki/Ribe'}},
+                {'stad': {'value': e + 'Q1012510'}, 'en': {'value': 'Jelling'}}]}}), encoding='utf-8')
+            hl.skriv_manifest(mapp, riken, idag='2026-12-11', stader=True)
+            man = json.loads((mapp / hl.MANIFEST).read_text(encoding='utf-8'))
+            check(man['staderIdFiler'] == [hl.STADER_ID_FIL + '-1.json'] and man['staderFiler'] == [hl.STADER_FIL + '-1.json'],
+                  f'stader: manifestet listar filerna: {man}')
+            hl.skriv_manifest(mapp, riken, idag='2026-12-11')
+            check('staderFiler' not in json.loads((mapp / hl.MANIFEST).read_text(encoding='utf-8')), 'stader: utan --stader som förut')
+            hl.skriv_manifest(mapp, riken, idag='2026-12-11', stader=True)
+            ut = hs.sammanstall(mapp)
+            st = ut[0]['wikipedia'][0]['stader']
+            check([(s['falt'], s['lank'], s['qid']) for s in st] == [('capital', 'Ribe', 'Q322361'), ('capital', 'Winchester', 'Q172157'),
+                                                                     ('seat', 'Ribe', 'Q322361'), ('seat', 'Jelling town', 'Q1012510')]
+                  and st[0]['at'] == [[8.76, 55.33]] and st[1]['at'] == [] and st[3]['name'] == {'en': 'Jelling'},
+                  f'stader: varje länk med fält, id och läge: {st}')
+            txt = hs.text(ut)
+            check('Länk capital [[Ribe]] → Q322361 at [[8.76, 55.33]] | sv: Ribe, en: Ribe' in txt and 'Länk seat [[Jelling town]] → Q1012510' in txt
+                  and 'inte hämtad' in txt, f'stader: texten: {txt}')
 
 
 def jordens_historia():

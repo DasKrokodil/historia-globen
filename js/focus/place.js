@@ -7,6 +7,7 @@ import { placeEvents, placeBounds } from '../place-geo.js';
 import { regionButtonKey } from '../region-frame.js';
 import { formatYearSpan } from '../controllers/facts.js';
 import { langs, selectionSpan, warnHuntImpossible } from './util.js';
+import { MIN_YEAR, MAX_YEAR } from '../state.js';
 
 /**
  * Knappen i platskortet: "Visa i regionvyn" för en plats som får regionvyn (js/region-frame.js), i Platt vy (Skåne, Danmark) eller
@@ -168,6 +169,12 @@ export function rangeEndedNote(range, year, events = []) {
 /** Händelserna inom platsens gräns i tidsordning, bara de som syns (draft visas aldrig). */
 export const visibleEvents = (place, events) => placeEvents(place, events).filter(e => isVisibleReview(e.review));
 
+/**
+ * Ett land utan en enda synlig händelse har ändå kort (beslut 2026-12-11, alla-lander-far-kort): flagga, huvudstad och en kort historia.
+ * Platsen följs då över hela tidslinjen, och kortet säger att det ännu inte finns några händelser. Gäller bara länder med gräns.
+ */
+export const isBareCountry = (place, events) => place?.type === 'country' && !!place.boundary?.geometry && !events.length;
+
 export function entry(app) {
   const { data } = app;
   const visible = place => visibleEvents(place, data.events);
@@ -190,10 +197,11 @@ export function entry(app) {
       // Platserna kunde inte hämtas: säg det, i stället för att säga att platsen saknas (#2491)
       if (!place && placesLoadStatus() === 'error') return { unavailable: 'place.loadError' };
       const evs = place ? visible(place) : [];
-      if (!evs.length) return { unavailable: 'place.unavailable' };
+      const bare = isBareCountry(place, evs);
+      if (!evs.length && !bare) return { unavailable: 'place.unavailable' };
       await ensurePlaceFacts(place);
-      const { from, to, lastEnd } = selectionSpan(evs);
-      return { title: `${t(place.name)} · ${formatYearSpan(evs[0].start, lastEnd)}`, short: t(place.name), from, to,
+      const { from, to, lastEnd } = bare ? { from: MIN_YEAR, to: MAX_YEAR, lastEnd: MAX_YEAR } : selectionSpan(evs);
+      return { title: bare ? t(place.name) : `${t(place.name)} · ${formatYearSpan(evs[0].start, lastEnd)}`, short: t(place.name), from, to,
         center: place.view.center, zoom: place.view.zoom, place, themeEvents: evs, eventIds: new Set(evs.map(e => e.id)) };
     },
     start(f, { fromAddress = false } = {}) {
@@ -213,13 +221,15 @@ export function entry(app) {
     menu: () => {
       const list = loadedPlaces(), status = placesLoadStatus();
       const items = list.map(pl => {
-        const evs = visible(pl);
-        if (!evs.length) return null;
-        const to = Math.max(...evs.map(e => e.end));
+        const evs = visible(pl), bare = isBareCountry(pl, evs);
+        if (!evs.length && !bare) return null;
+        const to = bare ? MAX_YEAR : Math.max(...evs.map(e => e.end));
         const parent = parentOf(pl, list), [lat, lon] = (parent ?? pl).view.center;
         return { key: `place:${pl.id}`, id: pl.id, parent: parent?.id ?? null, type: pl.type, region: region(lat, lon),
           nameIn: pl.nameIn ? t(pl.nameIn) : null, label: t(pl.name), terms: langs(pl.name),
-          sub: `${ui(`place.type.${pl.type}`)} · ${pluralUi('place.eventsWithin', evs.length, { count: evs.length })} · ${formatYearSpan(evs[0].start, to)}`, from: evs[0].start, to };
+          sub: bare ? `${ui(`place.type.${pl.type}`)} · ${ui('place.eventsNoneShort')}`
+            : `${ui(`place.type.${pl.type}`)} · ${pluralUi('place.eventsWithin', evs.length, { count: evs.length })} · ${formatYearSpan(evs[0].start, to)}`,
+          from: bare ? MIN_YEAR : evs[0].start, to };
       }).filter(Boolean);
       return [{ title: 'Platser', note: ui('focus.note.places'), tree: true, loading: status === 'idle' || status === 'loading', loadError: status === 'error', items }];
     },

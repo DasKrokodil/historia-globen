@@ -49,19 +49,23 @@ test('bara rader med kind grund, label och regionala rasterskivor som inte är u
     'terrang-rumanien', 'terrang-belarus', 'terrang-tyskland', 'terrang-nigeria', 'terrang-italien',
     'terrang-frankrike', 'terrang-storbritannien', 'terrang-etiopien', 'terrang-finland', 'terrang-ukraina',
     'terrang-sverige', 'terrang-montenegro',
-    'terrang-senegal', 'terrang-ghana', 'terrang-kamerun', 'terrang-mauretanien']);
+    'terrang-senegal', 'terrang-ghana', 'terrang-kamerun', 'terrang-mauretanien',
+    'terrang-skane', 'terrang-blekinge']);
   for (const x of real[0].slices) {
     const ratio = (x.bounds[2] - x.bounds[0]) / (x.bounds[3] - x.bounds[1]);
     assert.ok(Math.abs(x.width / x.height / ratio - 1) < 0.005, `${x.id}: bildens form följer bounds (lika många bildpunkter per grad i båda led)`);
   }
-  for (const x of real[0].slices) assert.equal(groundSliceFor([x], 1680, { west: x.bounds[0] + 1, south: x.bounds[1] + 1, east: x.bounds[2] - 1, north: x.bounds[3] - 1 }), x, `${x.id} gäller alla år`);
+  for (const x of real[0].slices) {
+    const mx = (x.bounds[2] - x.bounds[0]) * 0.1, my = (x.bounds[3] - x.bounds[1]) * 0.1; // en tiondel av rutan, så att också smala landskap får en giltig ruta inuti
+    assert.equal(groundSliceFor([x], 1680, { west: x.bounds[0] + mx, south: x.bounds[1] + my, east: x.bounds[2] - mx, north: x.bounds[3] - my }), x, `${x.id} gäller alla år`);
+  }
 });
 
 test('varje terrängskiva väljs för sin egen plats och täcker hela platsens ruta, också där grannarnas rutor överlappar delvis (#3018)', async () => {
   const { placeBounds } = await import('../js/place-geo.js');
   const places = read('data/platser.json').places;
   const slices = groundRows(read('data/bildlager.json')).find(r => r.id === 'terrang').slices;
-  assert.ok(slices.length >= 44);
+  assert.ok(slices.length >= 46);
   for (const x of slices) {
     const id = x.id.replace(/^terrang-/, '');
     const place = places.find(p => p.id === id);
