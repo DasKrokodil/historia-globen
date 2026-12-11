@@ -7533,6 +7533,7 @@
         "md-monumentregister",
         "md-museiregister",
         "md-sjalvstandighetsforklaring",
+        "nara-declaration-transcript",
         "nasa-apollo11-goss-377",
         "nasa-apollo11-presskonferens",
         "nasa-apollo11-sp4029",
@@ -7573,6 +7574,12 @@
       "license": "Public domain (Emerging Infectious Diseases, CDC)",
       "sourceIds": [
         "eid-acuna-soto-2002"
+      ]
+    },
+    {
+      "license": "Public domain (FN-dokument enligt ST/AI/189/Add.9/Rev.2); Wikisources text CC BY-SA 4.0",
+      "sourceIds": [
+        "ws-en-udhr"
       ]
     },
     {
@@ -8254,6 +8261,12 @@
       ]
     },
     {
+      "license": "Public domain (Project Gutenberg License)",
+      "sourceIds": [
+        "gutenberg-tagore-gitanjali"
+      ]
+    },
+    {
       "license": "Public domain (US-regeringens verk)",
       "sourceIds": [
         "loc-et-19c",
@@ -8289,15 +8302,77 @@
       ]
     },
     {
+      "license": "Public domain (talet enligt sidan); sidan © Abraham Lincoln Online, bara länkad",
+      "sourceIds": [
+        "alo-gettysburg-address"
+      ]
+    },
+    {
+      "license": "Public domain (talet); bara länkad",
+      "sourceIds": [
+        "loc-gettysburg-nicolay"
+      ]
+    },
+    {
+      "license": "Public domain (talet); sidan © Ashbrook Center, bara länkad",
+      "sourceIds": [
+        "tah-douglass-fourth-of-july"
+      ]
+    },
+    {
+      "license": "Public domain (verket); Darwin Online: citat med hänvisning kräver inget tillstånd",
+      "sourceIds": [
+        "darwin-online-origin-1859"
+      ]
+    },
+    {
+      "license": "Public domain (verket); Wikisource-text",
+      "sourceIds": [
+        "ws-de-kant-aufklaerung"
+      ]
+    },
+    {
       "license": "Public domain (verket); Wikisources text CC BY-SA 4.0",
       "sourceIds": [
-        "wikisource-lee-1829-ibn-batuta"
+        "wikisource-lee-1829-ibn-batuta",
+        "ws-es-respuesta-sor-filotea",
+        "ws-fr-de-gouges-1791",
+        "ws-ja-oku-no-hosomichi",
+        "ws-la-de-revolutionibus-1",
+        "ws-la-magna-carta-bemont",
+        "ws-te-tiriti-o-waitangi",
+        "ws-zh-daodejing-wangbi",
+        "ws-zh-lunyu-weizheng"
+      ]
+    },
+    {
+      "license": "Public domain (verket); sidans licens inte angiven, bara länkad",
+      "sourceIds": [
+        "latinlibrary-augustinus-confessiones-1"
+      ]
+    },
+    {
+      "license": "Public domain (verket); webbplatsens texter fritt återgivbara med källhänvisning enligt mentions légales",
+      "sourceIds": [
+        "conseil-constitutionnel-ddhc-1789"
       ]
     },
     {
       "license": "Public domain enligt Library of Congress",
       "sourceIds": [
         "loc-theatrum-1570"
+      ]
+    },
+    {
+      "license": "Public domain enligt sidan (släppt av upphovsrättshavaren); Wikisources text CC BY-SA 4.0",
+      "sourceIds": [
+        "ws-en-pafmeca-1962"
+      ]
+    },
+    {
+      "license": "Public domain i Indonesien enligt sidan (UU 28/2014 art. 42); Wikisources text CC BY-SA 4.0",
+      "sourceIds": [
+        "ws-id-proklamasi-1945"
       ]
     },
     {
@@ -8311,6 +8386,12 @@
       "sourceIds": [
         "nasa-black-marble-2016",
         "nasa-media-guidelines"
+      ]
+    },
+    {
+      "license": "Public domain i Vietnam enligt sidan (officiellt dokument); Wikisources text CC BY-SA 4.0",
+      "sourceIds": [
+        "ws-vi-tuyen-ngon-doc-lap-1945"
       ]
     },
     {
@@ -8778,6 +8859,12 @@
       "license": "© Nelson Mandela Bay Tourism (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "nmbt-st-georges-park"
+      ]
+    },
+    {
+      "license": "© Nelson Mandela Foundation; kort citat med källhänvisning (citaträtt), ingen annan text kopierad",
+      "sourceIds": [
+        "nmf-prepared-to-die"
       ]
     },
     {

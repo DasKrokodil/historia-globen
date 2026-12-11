@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Historia-globen: Dagens citat (#566, #2616)",
-  "description": "data/citat.json (finns inte än; rutan byggs i #2617 och första batchen skrivs i #2618). Det som schemat inte kan uttrycka (person eller verk, att källor och händelser finns, längden på korta citat, att tillskrivna citat har ett skäl och att ingen översättning ligger på originalets språk) kontrolleras i scripts/validate-site.py (citat_problems).",
+  "description": "data/citat.json (första batchen i #2618; rutan byggs i #2617). Det som schemat inte kan uttrycka (person eller verk, att källor och händelser finns, längden på korta citat, att tillskrivna citat har ett skäl och att ingen översättning ligger på originalets språk) kontrolleras i scripts/validate-site.py (citat_problems).",
   "type": "object",
   "required": ["schema", "citat"],
   "additionalProperties": false,

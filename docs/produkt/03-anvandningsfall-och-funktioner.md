@@ -55,7 +55,7 @@ Det här är beslut från 2026-11-27 och framåt som en läsare av beslutsmappen
 |---|---|---|
 | Humorläge (satir i faktarutan, av som standard, aldrig i lektion eller jakt) | [2026-12-01](../beslut/2026-12-01-humorlage-2622.md) (#2622) | inte byggt: `data/humor/`, `js/humor-policy.js` och `js/ui/humor.js` finns inte, och `MODES` i `js/state.js` har fortfarande fem lägen. Beslutet listar frågor som måste lösas före kod |
 | Resespel för 9–10 år (en tur med en egenskap, inget sjätte läge) | [2026-12-01](../beslut/2026-12-01-resespel-9-10-ar-2624.md) (#2624) | inte byggt (samma kontroll av `MODES`); stegfältet kräver en egen beslutsfil före kod |
-| Dagens citat | datamodell [2026-12-03](../beslut/2026-12-03-dagens-citat-datamodell.md) (#2616, del av #566) | inte byggt: `data/citat.json` finns inte |
+| Dagens citat | datamodell [2026-12-03](../beslut/2026-12-03-dagens-citat-datamodell.md) (#2616, del av #566) | första batchen med 21 citat i `data/citat.json` (#2618); rutan inte byggd (#2617) |
 | Filmtips på händelser (`watch`) | [2026-12-01](../beslut/2026-12-01-watch-kanaler-2619.md) (#2619) | bara data och validering: `data/watch-kanaler.json` finns, ingen händelse har fältet och inget gränssnitt visar det |
 | Personer (urvalsregler) | [2026-12-01](../beslut/2026-12-01-personer-urvalsregler-161.md) (#161) | urvalet ska godkännas av DasKrokodil före bygge (#2643); inget kontrollerat här om det är gjort |
 | Krigare och vapen som tema med vanliga händelser | [2026-12-01](../beslut/2026-12-01-krigare-som-tema-436.md) (#436) | `data/teman.json` har tre teman (Teknik, Språk och skrift, Förintelsen) och inget om krigare |
