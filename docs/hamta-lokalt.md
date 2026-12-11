@@ -129,6 +129,14 @@ python3 tools/hamta_lokalt.py --namn huvudstader-id --huvudstader kvar --push
 
 Landskortens huvudstäder (#3182) behöver ingen hämtning hemifrån; de kom ur Wikidata och Natural Earth direkt i molnet.
 
+**Sedan när staden är huvudstad (#3359):** för moderna stater anger källorna ofta bara dagens huvudstad, utan år. När statens period på kartan börjar tidigare går det inte att anta att samma stad var huvudstad hela tiden. Kör då:
+
+```bash
+python3 tools/hamta_lokalt.py --namn huvudstader-sedan --huvudstader-sedan kvar --push
+```
+
+`kvar` tar de moderna stater som ännu saknar huvudstad (i december 2026 var det 23, varav 14 börjar före 1900). Stater utan Wikidata-källa slås först upp via engelska Wikipedia, som i omgången med `--huvudstader kvar`. Sedan frågar skriptet Wikidata om alla städer som har varit statens eller föregångarens huvudstad, med år, läge och namn, och hämtar hela den engelska artikeln om varje sådan stad, där det oftast står när den blev huvudstad. Det blir ungefär 100 filer och tar några minuter. Agenten sammanställer med `python3 tools/huvudstader_lokalt.py inkommande/huvudstader-sedan`, som visar städerna med år och de meningar i artiklarna som nämner huvudstaden tillsammans med ett årtal.
+
 Skriptet väljer ingen huvudstad. Agenten sammanställer källorna med `python3 tools/huvudstader_lokalt.py inkommande/huvudstader-3`, jämför Wikipedia och Wikidata och skriver datan enligt källpolicyn, och tar bort mappen i sin pull request.
 
 ## Källor och bilder för de godkända temana (beslut 2026-12-10)

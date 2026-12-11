@@ -11,6 +11,10 @@ Riken utan Wikidata-källa (#3303) får i stället kandidater: Wikidata-id som W
 och engelska namn, med kandidatens etikett, beskrivning, typ, år och huvudstäder. Agenten avgör vilken kandidat som är riket
 (inte en flagga, ett slag eller en stad) innan huvudstaden används.
 
+Mappar från --huvudstader-sedan (#3359, huvudstader-sedan.json) sammanställs per stat med alla städer som har varit statens
+eller föregångarens huvudstad (via: P36 eller P1376, fore-P36 eller fore-P1376 för föregångaren), med år, läge och namn, och för
+varje stad de meningar i hela artikeln som nämner capital tillsammans med ett årtal. Hela artikeln finns i wikipedia-hel__*.json.
+
 Verktyget skriver aldrig i data/ och väljer ingen huvudstad. Agenten läser sammanställningen, öppnar vid behov artikeln,
 jämför källorna och skriver capitals själv enligt källpolicyn (oense källor öppet i note, högst source-checked utan andra källa).
 
@@ -143,6 +147,120 @@ def sammanstall(mapp):
     return ut
 
 
+def sedan_per_land(sparql):
+    """{land-qid: [{stad, via, fore, rang, from, to, at, name, artikel}]} ur SPARQL-svaren från --huvudstader-sedan."""
+    ut = {}
+    for b in sparql.get('results', {}).get('bindings', []):
+        v = lambda k: b.get(k, {}).get('value')
+        land, stad = v('land').rsplit('/', 1)[-1], (v('stad') or '').rsplit('/', 1)[-1]
+        if not stad:
+            continue
+        rang = (v('rang') or '').rsplit('#', 1)[-1].replace('Rank', '').lower() or None
+        fore = (v('fore') or '').rsplit('/', 1)[-1] or None
+        nyckel = (stad, v('via'), fore, rang, wikidata_ar(v('start')), wikidata_ar(v('slut')))
+        lista = ut.setdefault(land, [])
+        h = next((x for x in lista if (x['stad'], x['via'], x['fore'], x['rang'], x['from'], x['to']) == nyckel), None)
+        if h is None:
+            h = {'stad': stad, 'via': nyckel[1], 'fore': fore, 'rang': rang, 'from': nyckel[4], 'to': nyckel[5], 'at': [], 'name': {},
+                 'artikel': None}
+            lista.append(h)
+        p = punkt(v('koord'))
+        if p and p not in h['at']:
+            h['at'].append(p)
+        if v('artikel'):
+            h['artikel'] = v('artikel')
+        for l in SPRAK:
+            if v(l) and l not in h['name']:
+                h['name'][l] = v(l)
+    return ut
+
+
+def ren_text(wikitext):
+    """Wikitext utan referenser, mallar och länkmarkering, ungefär som läsbar text."""
+    t = re.sub(r'<ref[^>]*/>|<ref[^>]*>.*?</ref>|<!--.*?-->', '', wikitext, flags=re.S)
+    for _ in range(3):
+        t = re.sub(r'\{\{[^{}]*\}\}', '', t)
+    t = re.sub(r'\[\[(?:[^\]|]*\|)?([^\]]*)\]\]', r'\1', t)
+    return re.sub(r"'{2,}", '', t)
+
+
+def huvudstadsmeningar(wikitext, max_antal=12):
+    """De meningar i artikeln som nämner capital (huvudstad) och ett årtal, i artikelns ordning, högst max_antal."""
+    ut = []
+    for m in re.split(r'(?<=[.!?])\s+|\n+', ren_text(wikitext)):
+        m = ' '.join(m.split())
+        if re.search(r'\bcapital', m, re.I) and re.search(r'\b1\d{3}\b|\b20\d{2}\b', m) and m not in ut:
+            ut.append(m[:400])
+            if len(ut) >= max_antal:
+                break
+    return ut
+
+
+def sammanstall_sedan(mapp):
+    """Lista med ett objekt per stat i huvudstader-sedan.json: städerna per Wikidata-id (statens eller kandidaternas), statens
+    faktarutor och för varje stad meningarna om huvudstaden ur hela artikeln."""
+    mapp = Path(mapp)
+    man = json.loads((mapp / 'huvudstader-sedan.json').read_text(encoding='utf-8'))
+    rader, krader = [], []
+    for fil, lista in [(f, rader) for f in man.get('sparqlFiler', [])] + [(f, krader) for f in man.get('kandidatFiler', [])]:
+        f = mapp / fil
+        if f.exists():
+            lista += json.loads(f.read_text(encoding='utf-8')).get('results', {}).get('bindings', [])
+    per_land = sedan_per_land({'results': {'bindings': rader}})
+    info = kandidat_info({'results': {'bindings': krader}})
+    stader = {}
+    for s in man.get('stader', []):
+        f = mapp / s['fil']
+        if f.exists():
+            wt = json.loads(f.read_text(encoding='utf-8')).get('parse', {}).get('wikitext', {}).get('*', '')
+            stader[s['stad']] = {'titel': s['titel'], 'fil': s['fil'], 'meningar': huvudstadsmeningar(wt)}
+        else:
+            stader[s['stad']] = {'titel': s['titel'], 'fil': None, 'meningar': []}
+    ut = []
+    for r in man['riken']:
+        wp = []
+        for t, fil in zip(r['wikipedia'], r.get('wikipediaFiler', [])):
+            f = mapp / fil
+            if f.exists():
+                d = json.loads(f.read_text(encoding='utf-8')).get('parse', {})
+                wp.append({'titel': d.get('title', t), 'faktaruta': faktaruta('\n' + d.get('wikitext', {}).get('*', ''))})
+            else:
+                wp.append({'titel': t, 'saknas': True})
+        qids = [r['qid']] if r.get('qid') else [k['qid'] for k in r.get('kandidater', [])]
+        kand = {k['qid']: k for k in r.get('kandidater', [])}
+        lander = [dict({'qid': q}, **{k: v for k, v in kand.get(q, {}).items() if k != 'qid'}, **info.get(q, {}),
+                       stader=[dict(h, stadsartikel=stader.get(h['stad'])) for h in per_land.get(q, [])]) for q in qids]
+        ut.append({'id': r['id'], 'namn': r.get('namn'), 'from': r.get('from'), 'to': r.get('to'), 'qid': r.get('qid'),
+                   'lander': lander, 'wikipedia': wp})
+    return ut
+
+
+def text_sedan(riken):
+    rader = []
+    for r in riken:
+        rader.append(f'== {r["id"]} ({r["namn"]}), {r["from"]}–{r["to"]}, Wikidata {r["qid"] or "saknas (kandidater nedan)"}')
+        for l in r['lander']:
+            rader.append(f'  {l["qid"]}: {l.get("etikett")}; typ {", ".join(l.get("typer") or []) or "?"}; '
+                         f'{l.get("start") if l.get("start") is not None else "…"}–{l.get("slut") if l.get("slut") is not None else "…"}')
+            if not l['stader']:
+                rader.append('    ingen huvudstad i Wikidata')
+            for h in l['stader']:
+                ar = f'{h["from"] if h["from"] is not None else "…"}–{h["to"] if h["to"] is not None else "…"}'
+                rader.append(f'    {h["via"]}{" via " + h["fore"] if h["fore"] else ""}: {h["stad"]} {h["name"].get("en") or h["name"].get("sv")} '
+                             f'{ar} (rang {h["rang"]}) at {h["at"] or "saknas"}')
+                sa = h.get('stadsartikel') or {}
+                for m in sa.get('meningar', []):
+                    rader.append(f'      » {m}')
+                if sa and not sa.get('fil'):
+                    rader.append(f'      artikeln {sa["titel"]} är inte hämtad')
+        for w in r['wikipedia']:
+            if w.get('saknas'):
+                rader.append(f'  Wikipedia {w["titel"]}: inte hämtad')
+            elif w['faktaruta']:
+                rader.append(f'  Wikipedia {w["titel"]}: ' + '; '.join(f'{k} = {" ".join(v.split())[:200]}' for k, v in w['faktaruta'].items()))
+    return '\n'.join(rader)
+
+
 def huvudstad_rader(hs, prefix):
     if not hs:
         return [f'{prefix}: ingen huvudstad (P36)']
@@ -179,8 +297,12 @@ def main(argv=None):
     ap.add_argument('mapp', help='inkommande/<namn>')
     ap.add_argument('--json', action='store_true', help='skriv JSON i stället för text')
     a = ap.parse_args(argv)
+    if (Path(a.mapp) / 'huvudstader-sedan.json').exists():
+        riken = sammanstall_sedan(a.mapp)
+        print(json.dumps(riken, ensure_ascii=False, indent=1) if a.json else text_sedan(riken))
+        return 0
     if not (Path(a.mapp) / 'huvudstader.json').exists():
-        ap.error(f'{a.mapp}/huvudstader.json saknas: är det en mapp från hamta_lokalt.py --huvudstader?')
+        ap.error(f'{a.mapp}/huvudstader.json saknas: är det en mapp från hamta_lokalt.py --huvudstader eller --huvudstader-sedan?')
     riken = sammanstall(a.mapp)
     print(json.dumps(riken, ensure_ascii=False, indent=1) if a.json else text(riken))
     return 0
