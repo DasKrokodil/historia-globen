@@ -11782,6 +11782,34 @@ async function run(browser, vp) {
     }
   });
 
+  // #3429: ett rike vars källor nämner flera huvudstäder utan år (capitalUnknown) får raden "Huvudstad" med städerna och en kort
+  // förklaring i faktarutan, och ingen huvudstad på kartan
+  await check('rikets faktaruta säger att huvudstaden är okänd (#3429)', async () => {
+    try {
+      const want = await page.evaluate(async () => {
+        const { groups } = await fetch('data/genererat/riken.json').then(res => res.json());
+        const g = groups.find(x => x.id === 'persiska-riket');
+        return { cities: (g?.capitalUnknown?.cities ?? []).map(c => c.sv), capitals: (g?.capitals ?? []).length };
+      });
+      if (want.cities.length < 2) throw new Error('Persiska riket saknar capitalUnknown med minst två städer i datan');
+      if (want.capitals) throw new Error('Persiska riket har både capitals och capitalUnknown');
+      await page.evaluate(() => { location.hash = '#y=-500&f=empire:persiska-riket'; });
+      await page.waitForSelector('#detail .capital-unknown', { state: 'attached', timeout: T.step });
+      const r = await page.evaluate(() => ({ dt: document.querySelector('#detail .capital-unknown dt')?.textContent.trim(),
+        dd: document.querySelector('#detail .capital-unknown dd')?.textContent.trim(),
+        note: document.querySelector('#detail .capital-unknown + .lineage-note')?.textContent.trim() }));
+      if (r.dt !== 'Huvudstad') throw new Error(`raden heter ${r.dt}`);
+      if (r.dd !== want.cities.join(', ')) throw new Error(`städerna ${r.dd}, väntade ${want.cities.join(', ')}`);
+      if (!/inte när/.test(r.note ?? '')) throw new Error(`förklaringen saknas: ${r.note}`);
+      return `${r.dt}: ${r.dd}; ${r.note}`;
+    } finally {
+      await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); }).catch(() => {});
+      await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step }).catch(() => {});
+      await page.evaluate(() => { location.hash = '#y=1325'; }).catch(() => {});
+      await page.waitForFunction(() => !/[&#]f=/.test(location.hash), null, { timeout: T.step }).catch(() => {});
+    }
+  });
+
   // #3182: platsens kort visar dagens huvudstad ("Huvudstad i dag" och stadens namn; "Huvudstäder i dag" för Sydafrika med tre), jämfört med data/platser.json
   await check('platsens kort visar dagens huvudstad (#3182)', async () => {
     try {

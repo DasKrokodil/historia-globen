@@ -1068,7 +1068,7 @@ Commons svarade ofta 429 (Retry-After 600 s) från sessionen. Händelser där de
 | `zapotekisk-skrift` | 2026-12-03: Kandidaterna var ett museirelief från Monte Albán (CC0, inte inskriften från San José Mogote) och Monument 3 (CC BY 2.5, bara 309 × 391 px). Fel motiv respektive för liten. |
 | `tibetansk-skrift` | 2026-12-03: Kandidaterna var nutida foton av tibetansk text på en vägg i Shangri-La; inte kopplat till skriftens tillkomst. |
 | `hangul-skapas` | 2026-12-03: Kandidaterna var moderna teckentabeller och en senare tryckt sida; Hunminjeongeum söktes inte klart (429). |
-| `forsta-boktryckeriet-i-amerika` | 2026-12-03: Kandidaterna var ett hus och en affisch från 1900-talet; fel motiv. Tryck från Juan Pablos söktes inte klart (429). |
+| `forsta-boktryckeriet-i-amerika` | 2026-12-03: Kandidaterna var ett hus och en affisch från 1900-talet; fel motiv. Tryck från Juan Pablos söktes inte klart (429). Den 11 december 2026 fick kortet en bild från ett tryck från 1544, se #2463. |
 | `bibeln-oversatts-till-lettiska` | 2026-12-03: Kandidaterna var Alūksnes vapen; fel motiv. Glücks bibel söktes inte klart (429). |
 | `latgaliskan-forbjuds-i-tryck` | 2026-12-03: Söktes inte klart (429). |
 | `hawaiianska-forbjuds-som-undervisningssprak` | 2026-12-03: Söktes inte klart (429). |

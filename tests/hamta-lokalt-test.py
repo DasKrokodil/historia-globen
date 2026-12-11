@@ -771,6 +771,20 @@ def huvudstader_stader():
             txt = hs.text(ut)
             check('Länk capital [[Ribe]] → Q322361 at [[8.76, 55.33]] | sv: Ribe, en: Ribe' in txt and 'Länk seat [[Jelling town]] → Q1012510' in txt
                   and 'inte hämtad' in txt, f'stader: texten: {txt}')
+        # #3433: städer utan länk i extra-stader.txt och hela artiklar med --hela
+        (rot / hl.EXTRA_STADER).write_text('rike\tGuzang\nrike\tGuzang\n', encoding='utf-8')
+        riken = hl.rike_kallor(['rike', 'irland'], rot)
+        check(riken[0]['extraStader'] == ['Guzang'] and riken[1]['extraStader'] == [], f'hela: extra stad en gång: {riken}')
+        with tempfile.TemporaryDirectory() as m:
+            mapp = Path(m)
+            check(hl.stadstitlar(mapp, riken) == ['Guzang'], 'hela: extra staden slås upp som faktarutornas städer')
+            hp = hl.hela_poster(riken)
+            check([p['filnamn'] for p in hp] == [hl.hel_artikel_filnamn(t) for t in ('Realm', 'Guzang', 'Republic of Ireland')]
+                  and all('section=' not in p['ref'] for p in hp), f'hela: hela artikeln för källorna och staden: {hp}')
+            hl.skriv_manifest(mapp, riken, idag='2026-12-11', stader=True, hela=True)
+            man = json.loads((mapp / hl.MANIFEST).read_text(encoding='utf-8'))
+            check(man['riken'][0]['helaFiler'] == [hl.hel_artikel_filnamn('Realm') + '.json', hl.hel_artikel_filnamn('Guzang') + '.json'],
+                  f'hela: manifestet listar hela artiklarna: {man["riken"][0]}')
 
 
 def jordens_historia():

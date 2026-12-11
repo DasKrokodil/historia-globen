@@ -1087,7 +1087,8 @@
     ],
     "review": "source-checked"
    },
-   "symbol": "eagle-standard"
+   "symbol": "eagle-standard",
+   "capitalUnknown": {"cities": [{"sv": "Babylon", "en": "Babylon", "de": "Babylon", "es": "Babilonia", "fr": "Babylone"}, {"sv": "Pasargad", "en": "Pasargadae", "de": "Pasargadae", "es": "Pasargada", "fr": "Pasargades"}, {"sv": "Ekbatana", "en": "Ecbatana", "de": "Ekbatana", "es": "Ecbatana", "fr": "Ecbatane"}, {"sv": "Susa", "en": "Susa", "de": "Susa", "es": "Susa", "fr": "Suse"}, {"sv": "Persepolis", "en": "Persepolis", "de": "Persepolis", "es": "Persépolis", "fr": "Persépolis"}], "sources": ["wp-achaemenid-empire", "wd-achaemenid-empire", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "alexanders-rike",
@@ -4388,7 +4389,8 @@
     ],
     "review": "two-sources"
    },
-   "symbol": "archer"
+   "symbol": "archer",
+   "capitalUnknown": {"cities": [{"sv": "Ktesifon", "en": "Ctesiphon", "de": "Seleukia-Ktesiphon", "es": "Ctesifonte", "fr": "Ctésiphon"}, {"sv": "Ekbatana", "en": "Ecbatana", "de": "Ekbatana", "es": "Ecbatana", "fr": "Ecbatane"}, {"sv": "Hecatompylos", "en": "Hecatompylos", "de": "Schahr-e Qumis", "es": "Hecatompylos", "fr": "Shahr-e Qumis"}, {"sv": "Susa", "en": "Susa", "de": "Susa", "es": "Susa", "fr": "Suse"}, {"sv": "Nisa", "en": "Nisa", "de": "Nisa", "es": "Nisa", "fr": "Nisa"}, {"sv": "Asaak", "en": "Asaak", "de": "Asaak", "es": "Asaak", "fr": "Asaak"}, {"sv": "Rayy", "en": "Ray", "de": "Ray", "es": "Rayy", "fr": "Ray"}], "sources": ["wp-parthian-empire", "wd-q1986139", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "sasanidriket",
@@ -10534,7 +10536,11 @@
      "wd-greenland"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Godthåb (Nuuk)", "en": "Godthåb (Nuuk)", "de": "Godthåb (Nuuk)", "es": "Godthåb (Nuuk)", "fr": "Godthåb (Nuuk)"}, "wikidata": "Q226", "at": [-51.733, 64.175], "sources": ["wp-nuuk", "wikidata"], "review": "source-checked", "note": {"sv": "Enligt Wikipedia var Godthåb säte för kolonin Sydgrönland och Godhavn huvudstad för Nordgrönland fram till 1940, då förvaltningen samlades i Godthåb. Från vilket år anges inte.", "en": "According to Wikipedia, Godthåb was the seat of the colony of South Greenland and Godhavn the capital of North Greenland until 1940, when the administration was unified in Godthåb. The source does not say from which year.", "de": "Laut Wikipedia war Godthåb Sitz der Kolonie Südgrönland und Godhavn bis 1940 Hauptstadt Nordgrönlands, als die Verwaltung in Godthåb vereint wurde. Seit welchem Jahr, wird nicht angegeben.", "es": "Según Wikipedia, Godthåb era la sede de la colonia de Groenlandia del Sur y Godhavn la capital de Groenlandia del Norte hasta 1940, cuando la administración se unificó en Godthåb. No se indica desde qué año.", "fr": "Selon Wikipédia, Godthåb était le siège de la colonie du Groenland du Sud et Godhavn la capitale du Groenland du Nord jusqu’en 1940, date à laquelle l’administration fut réunie à Godthåb. L’année de départ n’est pas indiquée."}},
+    {"name": {"sv": "Godhavn (Qeqertarsuaq)", "en": "Godhavn (Qeqertarsuaq)", "de": "Godhavn (Qeqertarsuaq)", "es": "Godhavn (Qeqertarsuaq)", "fr": "Godhavn (Qeqertarsuaq)"}, "wikidata": "Q847668", "at": [-53.533, 69.247], "to": 1940, "sources": ["wp-nuuk", "wikidata"], "review": "source-checked", "note": {"sv": "Enligt Wikipedia var Godthåb säte för kolonin Sydgrönland och Godhavn huvudstad för Nordgrönland fram till 1940, då förvaltningen samlades i Godthåb. Från vilket år anges inte.", "en": "According to Wikipedia, Godthåb was the seat of the colony of South Greenland and Godhavn the capital of North Greenland until 1940, when the administration was unified in Godthåb. The source does not say from which year.", "de": "Laut Wikipedia war Godthåb Sitz der Kolonie Südgrönland und Godhavn bis 1940 Hauptstadt Nordgrönlands, als die Verwaltung in Godthåb vereint wurde. Seit welchem Jahr, wird nicht angegeben.", "es": "Según Wikipedia, Godthåb era la sede de la colonia de Groenlandia del Sur y Godhavn la capital de Groenlandia del Norte hasta 1940, cuando la administración se unificó en Godthåb. No se indica desde qué año.", "fr": "Selon Wikipédia, Godthåb était le siège de la colonie du Groenland du Sud et Godhavn la capitale du Groenland du Nord jusqu’en 1940, date à laquelle l’administration fut réunie à Godthåb. L’année de départ n’est pas indiquée."}}
+   ]
   },
   {
    "id": "danska-indien",
@@ -18281,7 +18287,10 @@
      "wp-kalmar-union"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Köpenhamn", "en": "Copenhagen", "de": "Kopenhagen", "es": "Copenhague", "fr": "Copenhague"}, "wikidata": "Q1748", "at": [12.569, 55.676], "from": 1416, "sources": ["wp-kalmar-union", "wp-copenhagen", "wikidata"], "review": "source-checked", "note": {"sv": "Enligt Wikipedia hade unionen ingen huvudstad de jure, medan Köpenhamn var huvudstad de facto. Köpenhamn blev Danmarks huvudstad omkring 1416. Uppgiften i unionens faktaruta saknar källhänvisning. Åren är ungefärliga.", "en": "According to Wikipedia, the union had no de jure capital, while Copenhagen was the de facto capital. Copenhagen became Denmark’s capital around 1416. The statement in the union’s infobox lacks a citation. The years are approximate.", "de": "Laut Wikipedia hatte die Union de jure keine Hauptstadt, während Kopenhagen de facto Hauptstadt war. Kopenhagen wurde um 1416 Hauptstadt Dänemarks. Die Angabe in der Infobox der Union ist nicht belegt. Die Jahre sind ungefähr.", "es": "Según Wikipedia, la unión no tenía capital de iure, mientras que Copenhague era la capital de facto. Copenhague se convirtió en capital de Dinamarca hacia 1416. El dato de la ficha de la unión no tiene referencia. Los años son aproximados.", "fr": "Selon Wikipédia, l’union n’avait pas de capitale de jure, tandis que Copenhague était la capitale de facto. Copenhague devint la capitale du Danemark vers 1416. L’indication de l’infobox de l’union n’est pas sourcée. Les années sont approximatives."}}
+   ]
   },
   {
    "id": "preussen",
@@ -43407,7 +43416,8 @@
      "wd-kungariket-man"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Peel", "en": "Peel", "de": "Peel", "es": "Peel", "fr": "Peel"}, {"sv": "Castletown", "en": "Castletown", "de": "Castletown", "es": "Castletown", "fr": "Castletown"}], "sources": ["wp-history-isle-of-man", "wp-peel-isle-of-man"], "review": "source-checked"}
   },
   {
    "id": "wessex",
@@ -43603,7 +43613,10 @@
      "wd-northumbria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "York", "en": "York", "de": "York", "es": "York", "fr": "York"}, "wikidata": "Q42462", "at": [-1.083, 53.95], "sources": ["wp-york", "wikidata"], "review": "source-checked", "note": {"sv": "Enligt Wikipedia var York huvudstad för Deira och Northumbria. Källan anger inga år.", "en": "According to Wikipedia, York was the capital of Deira and Northumbria. The source gives no years.", "de": "Laut Wikipedia war York Hauptstadt von Deira und Northumbria. Die Quelle nennt keine Jahre.", "es": "Según Wikipedia, York fue la capital de Deira y Northumbria. La fuente no indica años.", "fr": "Selon Wikipédia, York fut la capitale de la Deira et de la Northumbrie. La source n’indique pas d’années."}}
+   ]
   },
   {
    "id": "dal-riata",
@@ -43744,7 +43757,8 @@
      "wd-strathclyde"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Dumbarton", "en": "Dumbarton", "de": "Dumbarton", "es": "Dumbarton", "fr": "Dumbarton"}, {"sv": "Govan", "en": "Govan", "de": "Govan", "es": "Govan", "fr": "Govan"}], "sources": ["wp-kingdom-of-strathclyde", "wd-strathclyde", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "jamtland",
@@ -44482,6 +44496,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Köpenhamn", "en": "Copenhagen", "de": "Kopenhagen", "es": "Copenhague", "fr": "Copenhague"}, "wikidata": "Q1748", "at": [12.569, 55.676], "from": 1416, "sources": ["wp-copenhagen", "wp-denmark-norway", "wikidata"], "review": "source-checked", "note": {"sv": "Enligt Wikipedia blev Köpenhamn Danmarks huvudstad omkring 1416, när Erik av Pommern flyttade sitt säte dit. Någon tidigare huvudstad anges inte. Åren är ungefärliga.", "en": "According to Wikipedia, Copenhagen became Denmark’s capital around 1416, when Eric of Pomerania moved his seat there. No earlier capital is given. The years are approximate.", "de": "Laut Wikipedia wurde Kopenhagen um 1416 Hauptstadt Dänemarks, als Erich von Pommern seinen Sitz dorthin verlegte. Eine frühere Hauptstadt wird nicht genannt. Die Jahre sind ungefähr.", "es": "Según Wikipedia, Copenhague se convirtió en capital de Dinamarca hacia 1416, cuando Erico de Pomerania trasladó allí su sede. No se indica ninguna capital anterior. Los años son aproximados.", "fr": "Selon Wikipédia, Copenhague devint la capitale du Danemark vers 1416, lorsque Éric de Poméranie y transféra son siège. Aucune capitale antérieure n’est indiquée. Les années sont approximatives."}}
    ]
   },
   {
@@ -44797,6 +44814,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Ordu Baliq", "en": "Ordu-Baliq", "de": "Karabalgasun", "es": "Ordu-Baliq", "fr": "Ordu-Baliq"}, "wikidata": "Q2475401", "at": [102.659, 47.431], "from": 840, "to": 925, "sources": ["wp-yenisei-kyrgyz-khaganate", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta. Utan läge i källorna och därför inte visade: bosättningar vid floden Ujbat (före 840) och i Tuva (från 925) samt Khagan-Kirghiz.", "en": "The years are from Wikipedia’s infobox. Not shown because the sources give no location: settlements by the Uybat River (before 840) and in Tuva (from 925), and Khagan-Kirghiz.", "de": "Die Jahre stammen aus der Infobox der Wikipedia. Nicht gezeigt, da die Quellen keine Lage angeben: Siedlungen am Fluss Uibat (vor 840) und in Tuwa (ab 925) sowie Khagan-Kirghiz.", "es": "Los años proceden de la ficha de Wikipedia. No se muestran porque las fuentes no dan ubicación: asentamientos junto al río Uybat (antes de 840) y en Tuvá (desde 925), y Khagan-Kirghiz.", "fr": "Les années proviennent de l’infobox de Wikipédia. Non affichées faute de localisation dans les sources : des établissements sur l’Uybat (avant 840) et en Touva (à partir de 925), ainsi que Khagan-Kirghiz."}}
    ]
   },
   {
@@ -44953,6 +44973,10 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Samarkand", "en": "Samarkand", "de": "Samarqand", "es": "Samarcanda", "fr": "Samarcande"}, "wikidata": "Q5753", "at": [66.976, 39.655], "from": 886, "to": 892, "sources": ["wp-samanid-empire", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta.", "en": "The years are from Wikipedia’s infobox.", "de": "Die Jahre stammen aus der Infobox der Wikipedia.", "es": "Los años proceden de la ficha de Wikipedia.", "fr": "Les années proviennent de l’infobox de Wikipédia."}},
+    {"name": {"sv": "Buchara", "en": "Bukhara", "de": "Buchara", "es": "Bujará", "fr": "Boukhara"}, "wikidata": "Q5764", "at": [64.429, 39.775], "from": 892, "to": 999, "sources": ["wp-samanid-empire", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta.", "en": "The years are from Wikipedia’s infobox.", "de": "Die Jahre stammen aus der Infobox der Wikipedia.", "es": "Los años proceden de la ficha de Wikipedia.", "fr": "Les années proviennent de l’infobox de Wikipédia."}}
    ]
   },
   {
@@ -45181,7 +45205,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"cities": [{"sv": "Kunduz", "en": "Kunduz", "de": "Kundus", "es": "Kunduz", "fr": "Kondôz"}, {"sv": "Balkh", "en": "Balkh", "de": "Balch", "es": "Balj", "fr": "Balkh"}], "sources": ["wp-hephthalites", "wd-q26576", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "sodra-qidynastin",
@@ -45345,6 +45370,12 @@
      "from": 1139,
      "to": 1235
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Huiningfu (Shangjing)", "en": "Huiningfu (Shangjing)", "de": "Huiningfu (Shangjing)", "es": "Huiningfu (Shangjing)", "fr": "Huiningfu (Shangjing)"}, "wikidata": "Q877229", "at": [126.974, 45.501], "to": 1153, "sources": ["wp-jin-dynasty-1115-1234", "wp-huining-prefecture", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta.", "en": "The years are from Wikipedia’s infobox.", "de": "Die Jahre stammen aus der Infobox der Wikipedia.", "es": "Los años proceden de la ficha de Wikipedia.", "fr": "Les années proviennent de l’infobox de Wikipédia."}},
+    {"name": {"sv": "Zhongdu (Peking)", "en": "Zhongdu (Beijing)", "de": "Zhongdu (Peking)", "es": "Zhongdu (Pekín)", "fr": "Zhongdu (Pékin)"}, "wikidata": "Q4515514", "at": [116.333, 39.867], "from": 1153, "to": 1214, "sources": ["wp-jin-dynasty-1115-1234", "wp-zhongdu", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta.", "en": "The years are from Wikipedia’s infobox.", "de": "Die Jahre stammen aus der Infobox der Wikipedia.", "es": "Los años proceden de la ficha de Wikipedia.", "fr": "Les années proviennent de l’infobox de Wikipédia."}},
+    {"name": {"sv": "Kaifeng", "en": "Kaifeng", "de": "Kaifeng", "es": "Kaifeng", "fr": "Kaifeng"}, "wikidata": "Q208471", "at": [114.345, 34.795], "from": 1214, "to": 1233, "sources": ["wp-jin-dynasty-1115-1234", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta.", "en": "The years are from Wikipedia’s infobox.", "de": "Die Jahre stammen aus der Infobox der Wikipedia.", "es": "Los años proceden de la ficha de Wikipedia.", "fr": "Les années proviennent de l’infobox de Wikipédia."}},
+    {"name": {"sv": "Caizhou", "en": "Caizhou", "de": "Caizhou", "es": "Caizhou", "fr": "Caizhou"}, "wikidata": "Q925681", "at": [114.353, 33.004], "from": 1233, "to": 1234, "sources": ["wp-jin-dynasty-1115-1234", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta. Läget är Runan härad.", "en": "The years are from Wikipedia’s infobox. The location is that of Runan County.", "de": "Die Jahre stammen aus der Infobox der Wikipedia. Die Lage ist die von des Kreises Runan.", "es": "Los años proceden de la ficha de Wikipedia. La ubicación es la de del condado de Runan.", "fr": "Les années proviennent de l’infobox de Wikipédia. La localisation est celle de du xian de Runan."}}
    ]
   },
   {
@@ -45375,7 +45406,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"cities": [{"sv": "Gaochang", "en": "Gaochang", "de": "Kocho", "es": "Ruinas de Gaochang", "fr": "Gaochang"}, {"sv": "Beiting", "en": "Beiting", "de": "Beiting", "es": "Beiting", "fr": "Beiting"}], "sources": ["wp-qocho", "wd-q2662180", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "tulunider",
@@ -45537,7 +45569,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"cities": [{"sv": "Chimgi-Tura", "en": "Chimgi-Tura", "de": "Tschingi-Tura", "es": "Chimgi-Tura", "fr": "Chimgi-Tura"}, {"sv": "Qashliq", "en": "Isker", "de": "Qashliq", "es": "Qashliq", "fr": "Qashliq"}], "sources": ["wp-khanate-of-sibir", "wd-q190513", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "rashtrakutariket",
@@ -45633,7 +45666,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"cities": [{"sv": "Nandivardhana", "en": "Nandivardhana", "de": "Nandivardhana", "es": "Nandivardhana", "fr": "Nandivardhana"}, {"sv": "Pravarapura", "en": "Pravarapura", "de": "Pravarapura", "es": "Pravarapura", "fr": "Pravarapura"}, {"sv": "Vatsagulma (Washim)", "en": "Vatsagulma (Washim)", "de": "Vatsagulma (Washim)", "es": "Vatsagulma (Washim)", "fr": "Vatsagulma (Washim)"}], "sources": ["wp-vakataka-dynasty"], "review": "source-checked"}
   },
   {
    "id": "norra-wei",
@@ -45750,7 +45784,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"cities": [{"sv": "Volodymyr", "en": "Volodymyr", "de": "Wolodymyr", "es": "Volodímir", "fr": "Volodymyr"}, {"sv": "Halytj", "en": "Halych", "de": "Halytsch", "es": "Halych", "fr": "Halytch"}], "sources": ["wp-kingdom-of-galicia-volhynia", "wd-q239502", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "kungariket-nobatia",
@@ -46016,7 +46051,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"cities": [{"sv": "Ujjain", "en": "Ujjain", "de": "Ujjain", "es": "Ujjain", "fr": "Ujjain"}, {"sv": "Kannauj", "en": "Kannauj", "de": "Kannauj", "es": "Kannauj", "fr": "Kânnauj"}], "sources": ["wp-pratihara-dynasty", "wd-q5324", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "kara-khanid",
@@ -46190,7 +46226,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"cities": [{"sv": "Gauda", "en": "Gauda", "de": "Gauda", "es": "Gauda", "fr": "Gauda"}, {"sv": "Ramavati", "en": "Ramavati", "de": "Ramavati", "es": "Ramavati", "fr": "Ramavati"}], "sources": ["wp-pala-empire"], "review": "source-checked"}
   },
   {
    "id": "xixia",
@@ -46346,6 +46383,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Fès", "en": "Fez", "de": "Fès", "es": "Fez", "fr": "Fès"}, "wikidata": "Q80985", "at": [-5.003, 34.043], "sources": ["wp-marinid-sultanate", "wp-fez-morocco", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Fès som huvudstad från 1250.", "en": "Wikipedia gives Fez as the capital from 1250.", "de": "Wikipedia nennt Fès ab 1250 als Hauptstadt.", "es": "Wikipedia indica Fez como capital desde 1250.", "fr": "Wikipédia indique Fès comme capitale à partir de 1250."}}
    ]
   },
   {
@@ -46492,7 +46532,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"cities": [{"sv": "Kapisa", "en": "Kapisa", "de": "Kapisa", "es": "Kapisa", "fr": "Kapisa"}, {"sv": "Pushkalavati", "en": "Pushkalavati", "de": "Pushkalavati", "es": "Pushkalavati", "fr": "Pushkalavati"}, {"sv": "Purushapura (Peshawar)", "en": "Purushapura (Peshawar)", "de": "Purushapura (Peschawar)", "es": "Purushapura (Peshawar)", "fr": "Purushapura (Peshawar)"}, {"sv": "Mathura", "en": "Mathura", "de": "Mathura", "es": "Mathura", "fr": "Mathura"}, {"sv": "Taxila", "en": "Taxila", "de": "Taxila", "es": "Taxila", "fr": "Taxila"}], "sources": ["wp-kushan-empire"], "review": "source-checked"}
   },
   {
    "id": "satavahana",
@@ -46522,7 +46563,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"cities": [{"sv": "Paithan", "en": "Paithan", "de": "Paithan", "es": "Paithan", "fr": "Paithan"}, {"sv": "Amaravathi", "en": "Amaravathi", "de": "Amaravati", "es": "Amarāvatī", "fr": "Amaravati"}, {"sv": "Pauni", "en": "Pauni", "de": "Pauni", "es": "Pauni", "fr": "Pauni"}, {"sv": "Junnar", "en": "Junnar", "de": "Junnar", "es": "Junnar", "fr": "Junnar"}], "sources": ["wp-satavahana-dynasty", "wd-q5257", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "kush",
@@ -46552,7 +46594,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"cities": [{"sv": "Kerma", "en": "Kerma", "de": "Kerma", "es": "Kerma", "fr": "Kerma"}, {"sv": "Napata", "en": "Napata", "de": "Napata", "es": "Napata", "fr": "Napata"}, {"sv": "Meroë", "en": "Meroë", "de": "Meroe", "es": "Meroe", "fr": "Méroé"}], "sources": ["wp-kingdom-of-kush", "wd-q241790", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "ptolemaiska-riket",
@@ -46738,7 +46781,8 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Ujjain", "en": "Ujjain", "de": "Ujjain", "es": "Ujjain", "fr": "Ujjain"}, {"sv": "Bharuch", "en": "Bharuch", "de": "Bharuch", "es": "Bharuch", "fr": "Bharuch"}, {"sv": "Minnagara", "en": "Minnagara", "de": "Minnagara", "es": "Minnagara", "fr": "Minnagara"}], "sources": ["wp-western-satraps", "wd-western-satraps", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "zhoudynastin",
@@ -47119,7 +47163,8 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Balkh", "en": "Balkh", "de": "Balch", "es": "Balj", "fr": "Balkh"}, {"sv": "Ai Khanoum", "en": "Ai-Khanoum", "de": "Ai Chanum", "es": "Alejandría de Oxiana", "fr": "Aï Khanoum"}], "sources": ["wp-greco-bactrian-kingdom", "wd-greco-bactrian-kingdom", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "shangdynastin",
@@ -47164,7 +47209,8 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Bo", "en": "Bo", "de": "Bo", "es": "Bo", "fr": "Bo"}, {"sv": "Ao", "en": "Ao", "de": "Ao", "es": "Ao", "fr": "Ao"}, {"sv": "Yan", "en": "Yan", "de": "Yan", "es": "Yan", "fr": "Yan"}, {"sv": "Xiang", "en": "Xiang", "de": "Xiang", "es": "Xiang", "fr": "Xiang"}, {"sv": "Yin", "en": "Yin", "de": "Yin", "es": "Yin", "fr": "Yin"}, {"sv": "Zhaoge", "en": "Zhaoge", "de": "Zhaoge", "es": "Zhaoge", "fr": "Zhaoge"}], "sources": ["wp-shang-dynasty"], "review": "source-checked"}
   },
   {
    "id": "ostra-wu",
@@ -47260,7 +47306,8 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Volubilis", "en": "Volubilis", "de": "Volubilis", "es": "Volubilis", "fr": "Oualili"}, {"sv": "Cherchell", "en": "Cherchell", "de": "Cherchell", "es": "Cherchell", "fr": "Cherchell"}], "sources": ["wp-mauretania", "wd-mauretania", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "sultanatet-ifat",
@@ -47353,7 +47400,8 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Tumbere Jiinge", "en": "Tumbere Jiinge", "de": "Tumbere Jiinge", "es": "Tumbere Jiinge", "fr": "Tumbere Jiinge"}, {"sv": "Taaga", "en": "Taaga", "de": "Taaga", "es": "Taaga", "fr": "Taaga"}, {"sv": "Hoorewendu", "en": "Hoorewendu", "de": "Hoorewendu", "es": "Hoorewendu", "fr": "Hoorewendu"}], "sources": ["wp-takrur"], "review": "source-checked"}
   },
   {
    "id": "adal",
@@ -47855,7 +47903,8 @@
      ],
      "review": "source-checked"
     }
-   ]
+   ],
+   "capitalUnknown": {"cities": [{"sv": "Pazhayarai", "en": "Pazhayarai", "de": "Pazhayarai", "es": "Pazhayarai", "fr": "Pazhayarai"}, {"sv": "Thanjavur", "en": "Thanjavur", "de": "Thanjavur", "es": "Thanjavur", "fr": "Tanjavûr"}, {"sv": "Gangaikonda Cholapuram", "en": "Gangaikonda Cholapuram", "de": "Gangaikonda Cholapuram", "es": "Templo Gangaikondacholisvaram", "fr": "Gangaikondacholapuram"}], "sources": ["wp-chola-empire", "wd-q6806806", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "kamarupariket",
@@ -47900,7 +47949,8 @@
      "cliopatria"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Pragjyotishpura", "en": "Pragjyotishpura", "de": "Pragjyotishpura", "es": "Pragjyotishpura", "fr": "Pragjyotishpura"}, {"sv": "Haruppeswara (Tezpur)", "en": "Haruppeswara (Tezpur)", "de": "Haruppeswara (Tezpur)", "es": "Haruppeswara (Tezpur)", "fr": "Haruppeswara (Tezpur)"}, {"sv": "Durjaya", "en": "Durjaya", "de": "Durjaya", "es": "Durjaya", "fr": "Durjaya"}], "sources": ["wp-kamarupa", "wd-kamarupa", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "vijayanagar",
@@ -48207,7 +48257,8 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Nashik", "en": "Nashik", "de": "Nashik", "es": "Nashik", "fr": "Nasik"}, {"sv": "Ahmednagar", "en": "Ahilyanagar", "de": "Ahmednagar", "es": "Ahmednagar", "fr": "Ahmadnagar"}, {"sv": "Devagiri", "en": "Devagiri", "de": "Devagiri", "es": "Devagiri", "fr": "Devagiri"}], "sources": ["wp-seuna-dynasty", "wd-seuna-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "mamlukdynastin-i-delhi",
@@ -48348,7 +48399,8 @@
      "cliopatria"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Barcelona", "en": "Barcelona", "de": "Barcelona", "es": "Barcelona", "fr": "Barcelone"}, {"sv": "Valencia", "en": "Valencia", "de": "Valencia", "es": "Valencia", "fr": "Valence"}, {"sv": "Neapel", "en": "Naples", "de": "Neapel", "es": "Nápoles", "fr": "Naples"}], "sources": ["wp-crown-of-aragon"], "review": "source-checked"}
   },
   {
    "id": "idrisider",
@@ -48611,7 +48663,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Lhasa", "en": "Lhasa", "de": "Lhasa", "es": "Lhasa", "fr": "Lhassa"}, "wikidata": "Q5869", "at": [91.141, 29.646], "from": 1642, "sources": ["wp-ganden-phodrang", "wp-lhasa", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Lhasa som huvudstad från 1642 (Ganden Phodrang). Före det styrde ätterna Phagmodrupa (Nêdong), Rinpungpa och Tsangpa (båda Shigatse) under delvis samma år, så ingen huvudstad visas före 1642.", "en": "Wikipedia gives Lhasa as the capital from 1642 (Ganden Phodrang). Before that, the Phagmodrupa (Nêdong), Rinpungpa and Tsangpa (both Shigatse) dynasties ruled in partly overlapping years, so no capital is shown before 1642.", "de": "Wikipedia nennt Lhasa ab 1642 als Hauptstadt (Ganden Phodrang). Davor herrschten die Dynastien Phagmodrupa (Nêdong), Rinpungpa und Tsangpa (beide Shigatse) in sich teilweise überschneidenden Jahren, daher wird vor 1642 keine Hauptstadt gezeigt.", "es": "Wikipedia indica Lhasa como capital desde 1642 (Ganden Phodrang). Antes gobernaron las dinastías Phagmodrupa (Nêdong), Rinpungpa y Tsangpa (ambas en Shigatse) en años en parte coincidentes, por lo que no se muestra capital antes de 1642.", "fr": "Wikipédia indique Lhassa comme capitale à partir de 1642 (Ganden Phodrang). Auparavant, les dynasties Phagmodrupa (Nêdong), Rinpungpa et Tsangpa (toutes deux à Shigatsé) régnèrent sur des années en partie communes, si bien qu’aucune capitale n’est affichée avant 1642."}}
+   ]
   },
   {
    "id": "khoshut-khanatet",
@@ -49018,7 +49073,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Musumba", "en": "Musumba", "de": "Musumba", "es": "Musumba", "fr": "Musumba"}, "wikidata": "Q451850", "at": [22.642, -8.361], "sources": ["wp-musumba", "wikidata"], "review": "source-checked", "note": {"sv": "Enligt Wikipedia var Musumba huvudstad i Lundariket. Källan anger inga år.", "en": "According to Wikipedia, Musumba was the capital of the Lunda kingdom. The source gives no years.", "de": "Laut Wikipedia war Musumba die Hauptstadt des Lunda-Reiches. Die Quelle nennt keine Jahre.", "es": "Según Wikipedia, Musumba fue la capital del reino lunda. La fuente no indica años.", "fr": "Selon Wikipédia, Musumba était la capitale du royaume lunda. La source n’indique pas d’années."}}
+   ]
   },
   {
    "id": "karamanlidynastin",
@@ -49062,7 +49120,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Tripoli", "en": "Tripoli", "de": "Tripolis", "es": "Trípoli", "fr": "Tripoli"}, "wikidata": "Q3579", "at": [13.188, 32.888], "sources": ["wp-ottoman-tripolitania", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Tripoli som huvudstad i det osmanska Tripolitanien, som Karamanlidynastin styrde. Artikeln om dynastin anger ingen huvudstad.", "en": "Wikipedia gives Tripoli as the capital of Ottoman Tripolitania, which the Karamanli dynasty ruled. The article on the dynasty gives no capital.", "de": "Wikipedia nennt Tripolis als Hauptstadt des osmanischen Tripolitanien, das die Karamanli-Dynastie regierte. Der Artikel über die Dynastie nennt keine Hauptstadt.", "es": "Wikipedia indica Trípoli como capital de la Tripolitania otomana, que gobernó la dinastía Karamanli. El artículo sobre la dinastía no indica capital.", "fr": "Wikipédia indique Tripoli comme capitale de la Tripolitaine ottomane, gouvernée par la dynastie des Karamanli. L’article sur la dynastie n’indique pas de capitale."}}
+   ]
   },
   {
    "id": "regentskapet-alger",
@@ -49536,7 +49597,8 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Sasaram", "en": "Sasaram", "de": "Sasaram", "es": "Sasaram", "fr": "Sasaram"}, {"sv": "Delhi", "en": "Delhi", "de": "Delhi", "es": "Delhi", "fr": "Delhi"}], "sources": ["wp-en-sur-empire", "wd-q373650", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "bijapursultanatet",
@@ -49771,7 +49833,12 @@
      "wd-johor-sultanate"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Johor Lama", "en": "Johor Lama", "de": "Johor Lama", "es": "Johor Lama", "fr": "Johor Lama"}, "wikidata": "Q3524136", "at": [104.022, 1.574], "from": 1536, "to": 1564, "sources": ["wp-johor-sultanate", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta. Utan läge i källorna och därför inte visade: Sayong Pinang, Bukit Seluyut, Batu Sawar och Pancur. Lingga och Riau anges bara som områden.", "en": "The years are from Wikipedia’s infobox. Not shown because the sources give no location: Sayong Pinang, Bukit Seluyut, Batu Sawar and Pancur. Lingga and Riau are given only as areas.", "de": "Die Jahre stammen aus der Infobox der Wikipedia. Nicht gezeigt, da die Quellen keine Lage angeben: Sayong Pinang, Bukit Seluyut, Batu Sawar und Pancur. Lingga und Riau werden nur als Gebiete angegeben.", "es": "Los años proceden de la ficha de Wikipedia. No se muestran porque las fuentes no dan ubicación: Sayong Pinang, Bukit Seluyut, Batu Sawar y Pancur. Lingga y Riau solo se indican como zonas.", "fr": "Les années proviennent de l’infobox de Wikipédia. Non affichées faute de localisation dans les sources : Sayong Pinang, Bukit Seluyut, Batu Sawar et Pancur. Lingga et Riau ne sont indiqués que comme des territoires."}},
+    {"name": {"sv": "Johor Lama", "en": "Johor Lama", "de": "Johor Lama", "es": "Johor Lama", "fr": "Johor Lama"}, "wikidata": "Q3524136", "at": [104.022, 1.574], "from": 1570, "to": 1587, "sources": ["wp-johor-sultanate", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta. Utan läge i källorna och därför inte visade: Sayong Pinang, Bukit Seluyut, Batu Sawar och Pancur. Lingga och Riau anges bara som områden.", "en": "The years are from Wikipedia’s infobox. Not shown because the sources give no location: Sayong Pinang, Bukit Seluyut, Batu Sawar and Pancur. Lingga and Riau are given only as areas.", "de": "Die Jahre stammen aus der Infobox der Wikipedia. Nicht gezeigt, da die Quellen keine Lage angeben: Sayong Pinang, Bukit Seluyut, Batu Sawar und Pancur. Lingga und Riau werden nur als Gebiete angegeben.", "es": "Los años proceden de la ficha de Wikipedia. No se muestran porque las fuentes no dan ubicación: Sayong Pinang, Bukit Seluyut, Batu Sawar y Pancur. Lingga y Riau solo se indican como zonas.", "fr": "Les années proviennent de l’infobox de Wikipédia. Non affichées faute de localisation dans les sources : Sayong Pinang, Bukit Seluyut, Batu Sawar et Pancur. Lingga et Riau ne sont indiqués que comme des territoires."}},
+    {"name": {"sv": "Kota Tinggi", "en": "Kota Tinggi", "de": "Kota Tinggi", "es": "Kota Tinggi", "fr": "Kota Tinggi"}, "wikidata": "Q935184", "at": [103.9, 1.738], "from": 1688, "to": 1700, "sources": ["wp-johor-sultanate", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta. Utan läge i källorna och därför inte visade: Sayong Pinang, Bukit Seluyut, Batu Sawar och Pancur. Lingga och Riau anges bara som områden.", "en": "The years are from Wikipedia’s infobox. Not shown because the sources give no location: Sayong Pinang, Bukit Seluyut, Batu Sawar and Pancur. Lingga and Riau are given only as areas.", "de": "Die Jahre stammen aus der Infobox der Wikipedia. Nicht gezeigt, da die Quellen keine Lage angeben: Sayong Pinang, Bukit Seluyut, Batu Sawar und Pancur. Lingga und Riau werden nur als Gebiete angegeben.", "es": "Los años proceden de la ficha de Wikipedia. No se muestran porque las fuentes no dan ubicación: Sayong Pinang, Bukit Seluyut, Batu Sawar y Pancur. Lingga y Riau solo se indican como zonas.", "fr": "Les années proviennent de l’infobox de Wikipédia. Non affichées faute de localisation dans les sources : Sayong Pinang, Bukit Seluyut, Batu Sawar et Pancur. Lingga et Riau ne sont indiqués que comme des territoires."}}
+   ]
   },
   {
    "id": "sultanatet-aceh",
@@ -50120,7 +50187,11 @@
      "wd-nguyen-lords"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Phú Xuân", "en": "Phú Xuân", "de": "Phú Xuân", "es": "Phú Xuân", "fr": "Phú Xuân"}, "wikidata": "Q2234243", "at": [107.583, 16.467], "from": 1687, "to": 1712, "sources": ["wp-nguyen-lords", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta. Faktarutan anger flera huvudstäder 1558–1775. Bara Phú Xuân visas, eftersom de andra saknar läge eller anges med ett helt distrikt. Wikidata anger Huế 1558–1774.", "en": "The years are from Wikipedia’s infobox. The infobox gives several capitals for 1558–1775. Only Phú Xuân is shown, as the others have no location or are given as a whole district. Wikidata gives Huế for 1558–1774.", "de": "Die Jahre stammen aus der Infobox der Wikipedia. Die Infobox nennt mehrere Hauptstädte für 1558–1775. Nur Phú Xuân wird gezeigt, da die anderen keine Lage haben oder nur als ganzer Bezirk angegeben sind. Wikidata nennt Huế für 1558–1774.", "es": "Los años proceden de la ficha de Wikipedia. La ficha indica varias capitales para 1558–1775. Solo se muestra Phú Xuân, porque las demás no tienen ubicación o se indican como un distrito entero. Wikidata indica Huế para 1558–1774.", "fr": "Les années proviennent de l’infobox de Wikipédia. L’infobox indique plusieurs capitales pour 1558–1775. Seule Phú Xuân est affichée, car les autres n’ont pas de localisation ou sont indiquées comme un district entier. Wikidata indique Huế pour 1558–1774."}},
+    {"name": {"sv": "Phú Xuân", "en": "Phú Xuân", "de": "Phú Xuân", "es": "Phú Xuân", "fr": "Phú Xuân"}, "wikidata": "Q2234243", "at": [107.583, 16.467], "from": 1738, "to": 1775, "sources": ["wp-nguyen-lords", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta. Faktarutan anger flera huvudstäder 1558–1775. Bara Phú Xuân visas, eftersom de andra saknar läge eller anges med ett helt distrikt. Wikidata anger Huế 1558–1774.", "en": "The years are from Wikipedia’s infobox. The infobox gives several capitals for 1558–1775. Only Phú Xuân is shown, as the others have no location or are given as a whole district. Wikidata gives Huế for 1558–1774.", "de": "Die Jahre stammen aus der Infobox der Wikipedia. Die Infobox nennt mehrere Hauptstädte für 1558–1775. Nur Phú Xuân wird gezeigt, da die anderen keine Lage haben oder nur als ganzer Bezirk angegeben sind. Wikidata nennt Huế für 1558–1774.", "es": "Los años proceden de la ficha de Wikipedia. La ficha indica varias capitales para 1558–1775. Solo se muestra Phú Xuân, porque las demás no tienen ubicación o se indican como un distrito entero. Wikidata indica Huế para 1558–1774.", "fr": "Les années proviennent de l’infobox de Wikipédia. L’infobox indique plusieurs capitales pour 1558–1775. Seule Phú Xuân est affichée, car les autres n’ont pas de localisation ou sont indiquées comme un district entier. Wikidata indique Huế pour 1558–1774."}}
+   ]
   },
   {
    "id": "elam",
@@ -50826,7 +50897,8 @@
      "wd-yaruba-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Rustaq", "en": "Rustaq", "de": "Rustaq", "es": "Rustaq", "fr": "Rustaq"}, {"sv": "Nizwa", "en": "Nizwa", "de": "Nizwa", "es": "Nizwa", "fr": "Nizwa"}, {"sv": "Al-Hazm", "en": "Al-Hazm", "de": "Al-Hazm", "es": "Al-Hazm", "fr": "Al-Hazm"}], "sources": ["wp-ya-rubids", "wp-rustaq"], "review": "source-checked"}
   },
   {
    "id": "sultanatet-jambi",
@@ -52016,7 +52088,8 @@
      "wd-hittites"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Hattusa", "en": "Hattusa", "de": "Hattuša", "es": "Hattusa", "fr": "Hattusa"}, {"sv": "Šamuḫa", "en": "Šamuḫa", "de": "Šamuḫa", "es": "Šamuḫa", "fr": "Šamuḫa"}, {"sv": "Tarḫuntašša", "en": "Tarḫuntašša", "de": "Tarhuntašša", "es": "Tarhuntassa", "fr": "Tarhuntassa"}], "sources": ["wp-hittites", "wd-hittites", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "xianbei",
@@ -52150,7 +52223,8 @@
      "wd-indo-scythians"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Ujjain", "en": "Ujjain", "de": "Ujjain", "es": "Ujjain", "fr": "Ujjain"}, {"sv": "Mathura", "en": "Mathura", "de": "Mathura", "es": "Mathura", "fr": "Mathura"}, {"sv": "Taxila", "en": "Taxila", "de": "Taxila", "es": "Taxila", "fr": "Taxila"}], "sources": ["wp-indo-scythian-kingdom", "wd-indo-scythians", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "avarkhanatet",
@@ -52238,7 +52312,10 @@
      "wd-lysimachus"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Lysimachia", "en": "Lysimachia", "de": "Lysimacheia", "es": "Lisimaquia", "fr": "Lysimacheia"}, "wikidata": "Q517690", "at": [26.88, 40.58], "from": -308, "sources": ["wp-lysimachia-thrace", "wikidata"], "review": "source-checked", "note": {"sv": "Enligt Wikipedia byggdes staden 309 f.Kr. och Lysimachos gjorde den till sin huvudstad.", "en": "According to Wikipedia, the city was built in 309 BC and Lysimachus made it his capital.", "de": "Laut Wikipedia wurde die Stadt 309 v. Chr. erbaut, und Lysimachos machte sie zu seiner Hauptstadt.", "es": "Según Wikipedia, la ciudad se construyó en el 309 a. C. y Lisímaco la convirtió en su capital.", "fr": "Selon Wikipédia, la ville fut bâtie en 309 av. J.-C. et Lysimaque en fit sa capitale."}}
+   ]
   },
   {
    "id": "khaldjidynastin",
@@ -52473,7 +52550,8 @@
      "wd-kingdom-of-asturias"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Cangas de Onís", "en": "Cangues d'Onís", "de": "Cangas de Onís", "es": "Cangas de Onís", "fr": "Cangas de Onís"}, {"sv": "San Martín del Rey Aurelio", "en": "Samartín del Rei Aurelio", "de": "San Martín del Rey Aurelio", "es": "San Martín del Rey Aurelio", "fr": "San Martín del Rey Aurelio"}, {"sv": "Pravia", "en": "Pravia", "de": "Pravia", "es": "Pravia", "fr": "Pravia"}, {"sv": "Oviedo", "en": "Oviedo", "de": "Oviedo", "es": "Oviedo", "fr": "Oviedo"}], "sources": ["wp-kingdom-of-asturias", "wd-kingdom-of-asturias", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "bosporanska-riket",
@@ -52704,7 +52782,10 @@
      "wd-oghuz-turks"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Yangikent", "en": "Yangikent", "de": "Yangikent", "es": "Yangikent", "fr": "Yangikent"}, "wikidata": "Q4537933", "at": [61.922, 45.612], "from": 900, "sources": ["wp-oghuz-yabgu-state", "wp-yangikent", "wikidata"], "review": "source-checked", "note": {"sv": "Enligt Wikipedia var Yangikent huvudstad på 900- och 1000-talen. Den tidigare huvudstaden Guziya saknar läge. Åren är ungefärliga.", "en": "According to Wikipedia, Yangikent was the capital in the 10th and 11th centuries. The earlier capital Guziya has no location. The years are approximate.", "de": "Laut Wikipedia war Yangikent im 10. und 11. Jahrhundert Hauptstadt. Die frühere Hauptstadt Guziya hat keine Lage. Die Jahre sind ungefähr.", "es": "Según Wikipedia, Yangikent fue la capital en los siglos X y XI. La capital anterior, Guziya, no tiene ubicación. Los años son aproximados.", "fr": "Selon Wikipédia, Yangikent fut la capitale aux Xe et XIe siècles. L’ancienne capitale Guziya n’a pas de localisation. Les années sont approximatives."}}
+   ]
   },
   {
    "id": "buyider",
@@ -52797,7 +52878,10 @@
      "wd-heian-period"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Heian-kyō (Kyoto)", "en": "Heian-kyō (Kyoto)", "de": "Heian-kyō (Kyōto)", "es": "Heian-kyō (Kioto)", "fr": "Heian-kyō (Kyoto)"}, "wikidata": "Q34600", "at": [135.768, 35.012], "from": 794, "sources": ["wp-heian-period", "wp-heian-kyo", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger att huvudstaden flyttades till Heian-kyō (Kyoto) 794. Några månader 1180 låg den i Fukuhara-kyō, vilket inte visas.", "en": "Wikipedia gives the move of the capital to Heian-kyō (Kyoto) in 794. For a few months in 1180 it was at Fukuhara-kyō, which is not shown.", "de": "Wikipedia nennt die Verlegung der Hauptstadt nach Heian-kyō (Kyōto) 794. Einige Monate im Jahr 1180 lag sie in Fukuhara-kyō, was nicht gezeigt wird.", "es": "Wikipedia indica el traslado de la capital a Heian-kyō (Kioto) en 794. Durante unos meses de 1180 estuvo en Fukuhara-kyō, lo que no se muestra.", "fr": "Wikipédia indique le transfert de la capitale à Heian-kyō (Kyoto) en 794. Pendant quelques mois en 1180, elle se trouva à Fukuhara-kyō, ce qui n’est pas affiché."}}
+   ]
   },
   {
    "id": "habbaridynastin",
@@ -52890,7 +52974,8 @@
      "wp-kingdom-of-hadhramaut"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Shabwa", "en": "Shabwa", "de": "Schabwat", "es": "Shabwa", "fr": "Chabwa"}, {"sv": "Shibam", "en": "Shibam", "de": "Schibam", "es": "Shibam", "fr": "Chibam"}], "sources": ["wp-kingdom-of-hadhramaut", "wd-kingdom-of-hadhramaut", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "anuradhapurska-kungariket",
@@ -53249,7 +53334,8 @@
      "wd-principality-of-hungary"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Esztergom", "en": "Esztergom", "de": "Esztergom", "es": "Esztergom", "fr": "Esztergom"}, {"sv": "Székesfehérvár", "en": "Székesfehérvár", "de": "Székesfehérvár", "es": "Székesfehérvár", "fr": "Székesfehérvár"}], "sources": ["wp-principality-of-hungary", "wd-principality-of-hungary", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "kungariket-arles",
@@ -53481,7 +53567,8 @@
      "wd-indo-greek-kingdom"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Taxila (Sirkap)", "en": "Taxila (Sirkap)", "de": "Taxila (Sirkap)", "es": "Taxila (Sirkap)", "fr": "Taxila (Sirkap)"}, {"sv": "Sagala", "en": "Sagala", "de": "Sangala", "es": "Sagala", "fr": "Sagala"}], "sources": ["wp-indo-greek-kingdom", "wd-indo-greek-kingdom", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "kidariterna",
@@ -53525,7 +53612,10 @@
      "wd-kidarites"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Samarkand", "en": "Samarkand", "de": "Samarqand", "es": "Samarcanda", "fr": "Samarcande"}, "wikidata": "Q5753", "at": [66.976, 39.655], "sources": ["wp-kidarite-kingdom", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedias text anger Samarkand, medan faktarutan anger landskapet Baktrien. Källorna skiljer sig. Källan anger inga år.", "en": "Wikipedia’s text gives Samarkand, while the infobox gives the region of Bactria. The sources differ. The source gives no years.", "de": "Der Wikipedia-Text nennt Samarqand, die Infobox dagegen die Landschaft Baktrien. Die Quellen weichen voneinander ab. Die Quelle nennt keine Jahre.", "es": "El texto de Wikipedia indica Samarcanda, mientras que la ficha indica la región de Bactriana. Las fuentes difieren. La fuente no indica años.", "fr": "Le texte de Wikipédia indique Samarcande, tandis que l’infobox indique la région de Bactriane. Les sources divergent. La source n’indique pas d’années."}}
+   ]
   },
   {
    "id": "nanyue",
@@ -53681,7 +53771,8 @@
      "wp-de-albania-kaukasus"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Kabalak (Qabala)", "en": "Kabalak (Qabala)", "de": "Kabalak (Qabala)", "es": "Kabalak (Qabala)", "fr": "Kabalak (Qabala)"}, {"sv": "Partaw (Barda)", "en": "Partaw (Barda)", "de": "Partaw (Barda)", "es": "Partaw (Barda)", "fr": "Partaw (Barda)"}], "sources": ["wp-caucasian-albania", "wd-caucasian-albania", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "atropatene",
@@ -53868,7 +53959,8 @@
      "wd-kingdom-of-iberia"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Armazi", "en": "Armazi", "de": "Armazi", "es": "Armazi", "fr": "Armazi"}, {"sv": "Mtscheta", "en": "Mtskheta", "de": "Mzcheta", "es": "Mtsjeta", "fr": "Mtskheta"}, {"sv": "Tbilisi", "en": "Tbilisi", "de": "Tiflis", "es": "Tiflis", "fr": "Tbilissi"}], "sources": ["wp-kingdom-of-iberia", "wd-kingdom-of-iberia", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "grekiska-stadsstater",
@@ -53957,7 +54049,8 @@
      "wd-minyue"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Dongye (Fuzhou)", "en": "Dongye (Fuzhou)", "de": "Dongye (Fuzhou)", "es": "Dongye (Fuzhou)", "fr": "Dongye (Fuzhou)"}, {"sv": "Minwangcheng (Wuyishan)", "en": "Minwangcheng (Wuyishan)", "de": "Minwangcheng (Wuyishan)", "es": "Minwangcheng (Wuyishan)", "fr": "Minwangcheng (Wuyishan)"}], "sources": ["wp-minyue", "wd-minyue", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "saba",
@@ -54002,7 +54095,8 @@
      "wp-sheba"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Marib", "en": "Marib", "de": "Ma'rib", "es": "Ma'rib", "fr": "Marib"}, {"sv": "Sanaa", "en": "Sanaa", "de": "Sanaa", "es": "Saná", "fr": "Sanaa"}], "sources": ["wp-sheba", "wd-sheba", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "senare-yan",
@@ -54046,7 +54140,11 @@
      "wd-later-yan"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Zhongshan (Baoding)", "en": "Zhongshan (Baoding)", "de": "Zhongshan (Baoding)", "es": "Zhongshan (Baoding)", "fr": "Zhongshan (Baoding)"}, "wikidata": "Q58584", "at": [115.485, 38.867], "to": 397, "sources": ["wp-later-yan", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta. Zhongshan låg i dagens Baoding. Läget är Baoding.", "en": "The years are from Wikipedia’s infobox. Zhongshan was in present-day Baoding. The location is that of Baoding.", "de": "Die Jahre stammen aus der Infobox der Wikipedia. Zhongshan lag im heutigen Baoding. Die Lage ist die von Baoding.", "es": "Los años proceden de la ficha de Wikipedia. Zhongshan estaba en la actual Baoding. La ubicación es la de Baoding.", "fr": "Les années proviennent de l’infobox de Wikipédia. Zhongshan se trouvait dans l’actuelle Baoding. La localisation est celle de Baoding."}},
+    {"name": {"sv": "Longcheng (Chaoyang)", "en": "Longcheng (Chaoyang)", "de": "Longcheng (Chaoyang)", "es": "Longcheng (Chaoyang)", "fr": "Longcheng (Chaoyang)"}, "wikidata": "Q75336", "at": [120.449, 41.576], "from": 397, "sources": ["wp-later-yan", "wp-chaoyang-liaoning", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta. Longcheng är dagens Chaoyang.", "en": "The years are from Wikipedia’s infobox. Longcheng is present-day Chaoyang.", "de": "Die Jahre stammen aus der Infobox der Wikipedia. Longcheng ist das heutige Chaoyang.", "es": "Los años proceden de la ficha de Wikipedia. Longcheng es la actual Chaoyang.", "fr": "Les années proviennent de l’infobox de Wikipédia. Longcheng est l’actuelle Chaoyang."}}
+   ]
   },
   {
    "id": "senare-qin",
@@ -54138,7 +54236,8 @@
      "wd-ji-beijing"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Ji", "en": "Ji", "de": "Ji", "es": "Ji", "fr": "Ji"}, {"sv": "Xiadu", "en": "Xiadu", "de": "Xiadu", "es": "Xiadu", "fr": "Xiadu"}], "sources": ["wp-yan-state", "wd-yan-state", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "nabatea",
@@ -54344,7 +54443,8 @@
      "wd-twenty-third-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Thebe", "en": "Thebes", "de": "Theben", "es": "Tebas", "fr": "Thèbes"}, {"sv": "Herakleopolis", "en": "Herakleopolis Magna", "de": "Herakleopolis Magna", "es": "Heracleópolis Magna", "fr": "Héracléopolis Magna"}], "sources": ["wp-twenty-third-dynasty-of-egypt", "wd-twenty-third-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "olmeker",
@@ -54692,7 +54792,10 @@
      "wd-later-liang-sixteen-kingdoms"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Guzang (Wuwei)", "en": "Guzang (Wuwei)", "de": "Guzang (Wuwei)", "es": "Guzang (Wuwei)", "fr": "Guzang (Wuwei)"}, "wikidata": "Q249007", "at": [102.633, 37.928], "sources": ["wp-later-liang-sixteen-kingdoms", "wp-wuwei", "wikidata"], "review": "source-checked", "note": {"sv": "Enligt Wikipedia var Guzang, i dagens Wuwei, huvudstad.", "en": "According to Wikipedia, Guzang, in present-day Wuwei, was the capital.", "de": "Laut Wikipedia war Guzang im heutigen Wuwei die Hauptstadt.", "es": "Según Wikipedia, Guzang, en la actual Wuwei, fue la capital.", "fr": "Selon Wikipédia, Guzang, dans l’actuelle Wuwei, était la capitale."}}
+   ]
   },
   {
    "id": "antigoniderna",
@@ -54736,7 +54839,8 @@
      "wd-antigonid-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Antigonia", "en": "Antigonia", "de": "Antigonia", "es": "Antigonia", "fr": "Antigonie (Syrie)"}, {"sv": "Demetrias", "en": "Demetrias", "de": "Demetrias", "es": "Demetríade", "fr": "Démétrias"}, {"sv": "Pella", "en": "Pella", "de": "Pella", "es": "Pela", "fr": "Pella"}], "sources": ["wp-antigonid-dynasty", "wd-antigonid-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "fenicien",
@@ -55016,7 +55120,10 @@
      "wd-kushan-empire"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Taxila", "en": "Taxila", "de": "Taxila", "es": "Taxila", "fr": "Taxila"}, "wikidata": "Q156093", "at": [72.815, 33.746], "sources": ["wp-kushan-empire", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Taxila som huvudstad på 200- och 300-talen. Wikidata anger Bagram. Källorna skiljer sig.", "en": "Wikipedia gives Taxila as the capital in the 3rd and 4th centuries. Wikidata gives Bagram. The sources differ.", "de": "Wikipedia nennt Taxila als Hauptstadt im 3. und 4. Jahrhundert. Wikidata nennt Bagram. Die Quellen weichen voneinander ab.", "es": "Wikipedia indica Taxila como capital en los siglos III y IV. Wikidata indica Bagram. Las fuentes difieren.", "fr": "Wikipédia indique Taxila comme capitale aux IIIe et IVe siècles. Wikidata indique Bagram. Les sources divergent."}}
+   ]
   },
   {
    "id": "sodra-xiongnu",
@@ -55106,7 +55213,8 @@
      "wd-early-pandyan-kingdom"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Korkai", "en": "Korkai", "de": "Korkai", "es": "Korkai", "fr": "Korkai"}, {"sv": "Madurai", "en": "Madurai", "de": "Madurai", "es": "Madurai", "fr": "Madurai"}], "sources": ["wp-early-pandyan-kingdom"], "review": "source-checked"}
   },
   {
    "id": "tidiga-cholariket",
@@ -55150,7 +55258,8 @@
      "wd-early-cholas"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Uraiyur", "en": "Uraiyur", "de": "Uraiyur", "es": "Uraiyur", "fr": "Uraiyur"}, {"sv": "Kaveripattinam", "en": "Kaveripattinam", "de": "Kaveripattinam", "es": "Kaveripattinam", "fr": "Kaveripattinam"}], "sources": ["wp-early-cholas", "wp-uraiyur"], "review": "source-checked"}
   },
   {
    "id": "tidiga-cherariket",
@@ -55194,7 +55303,8 @@
      "wd-chera-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Vanchi (Karur)", "en": "Vanchi (Karur)", "de": "Vanchi (Karur)", "es": "Vanchi (Karur)", "fr": "Vanchi (Karur)"}, {"sv": "Muchiri (Muziris)", "en": "Muchiri (Muziris)", "de": "Muchiri (Muziris)", "es": "Muchiri (Muziris)", "fr": "Muchiri (Muziris)"}, {"sv": "Thondi", "en": "Thondi", "de": "Thondi", "es": "Thondi", "fr": "Thondi"}], "sources": ["wp-chera-dynasty", "wd-chera-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "jin-korea",
@@ -55382,7 +55492,8 @@
      "wp-zhengzhou"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Zheng", "en": "Zheng", "de": "Zheng", "es": "Zheng", "fr": "Zheng"}, {"sv": "Xinzheng", "en": "Xinzheng", "de": "Xinzheng", "es": "Xinzheng", "fr": "Xinzheng"}], "sources": ["wp-zheng-state", "wd-zheng-state", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "sodra-yan",
@@ -55426,7 +55537,10 @@
      "wd-southern-yan"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Guanggu (Qingzhou)", "en": "Guanggu (Qingzhou)", "de": "Guanggu (Qingzhou)", "es": "Guanggu (Qingzhou)", "fr": "Guanggu (Qingzhou)"}, "wikidata": "Q1360781", "at": [118.48, 36.697], "sources": ["wp-southern-yan", "wp-qingzhou-shandong", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta. Guanggu låg i dagens Qingzhou och var huvudstad 399–410.", "en": "The years are from Wikipedia’s infobox. Guanggu was in present-day Qingzhou and was the capital in 399–410.", "de": "Die Jahre stammen aus der Infobox der Wikipedia. Guanggu lag im heutigen Qingzhou und war 399–410 Hauptstadt.", "es": "Los años proceden de la ficha de Wikipedia. Guanggu estaba en la actual Qingzhou y fue la capital en 399–410.", "fr": "Les années proviennent de l’infobox de Wikipédia. Guanggu se trouvait dans l’actuelle Qingzhou et fut la capitale en 399–410."}}
+   ]
   },
   {
    "id": "xia-sexton-kungadomena",
@@ -55522,7 +55636,13 @@
      "wp-wuwei"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Xiping (Xining)", "en": "Xiping (Xining)", "de": "Xiping (Xining)", "es": "Xiping (Xining)", "fr": "Xiping (Xining)"}, "wikidata": "Q69060", "at": [101.779, 36.624], "from": 399, "to": 402, "sources": ["wp-southern-liang-sixteen-kingdoms", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta. Utan läge i källorna och därför inte visade: Lianchuan (397–399).", "en": "The years are from Wikipedia’s infobox. Not shown because the sources give no location: Lianchuan (397–399).", "de": "Die Jahre stammen aus der Infobox der Wikipedia. Nicht gezeigt, da die Quellen keine Lage angeben: Lianchuan (397–399).", "es": "Los años proceden de la ficha de Wikipedia. No se muestran porque las fuentes no dan ubicación: Lianchuan (397–399).", "fr": "Les années proviennent de l’infobox de Wikipédia. Non affichées faute de localisation dans les sources : Lianchuan (397–399)."}},
+    {"name": {"sv": "Ledu", "en": "Ledu", "de": "Ledu", "es": "Ledu", "fr": "Ledu"}, "wikidata": "Q1202880", "at": [102.399, 36.48], "from": 402, "to": 406, "sources": ["wp-southern-liang-sixteen-kingdoms", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta. Utan läge i källorna och därför inte visade: Lianchuan (397–399).", "en": "The years are from Wikipedia’s infobox. Not shown because the sources give no location: Lianchuan (397–399).", "de": "Die Jahre stammen aus der Infobox der Wikipedia. Nicht gezeigt, da die Quellen keine Lage angeben: Lianchuan (397–399).", "es": "Los años proceden de la ficha de Wikipedia. No se muestran porque las fuentes no dan ubicación: Lianchuan (397–399).", "fr": "Les années proviennent de l’infobox de Wikipédia. Non affichées faute de localisation dans les sources : Lianchuan (397–399)."}},
+    {"name": {"sv": "Guzang (Wuwei)", "en": "Guzang (Wuwei)", "de": "Guzang (Wuwei)", "es": "Guzang (Wuwei)", "fr": "Guzang (Wuwei)"}, "wikidata": "Q249007", "at": [102.633, 37.928], "from": 406, "to": 410, "sources": ["wp-southern-liang-sixteen-kingdoms", "wp-wuwei", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta. Utan läge i källorna och därför inte visade: Lianchuan (397–399).", "en": "The years are from Wikipedia’s infobox. Not shown because the sources give no location: Lianchuan (397–399).", "de": "Die Jahre stammen aus der Infobox der Wikipedia. Nicht gezeigt, da die Quellen keine Lage angeben: Lianchuan (397–399).", "es": "Los años proceden de la ficha de Wikipedia. No se muestran porque las fuentes no dan ubicación: Lianchuan (397–399).", "fr": "Les années proviennent de l’infobox de Wikipédia. Non affichées faute de localisation dans les sources : Lianchuan (397–399)."}},
+    {"name": {"sv": "Ledu", "en": "Ledu", "de": "Ledu", "es": "Ledu", "fr": "Ledu"}, "wikidata": "Q1202880", "at": [102.399, 36.48], "from": 410, "sources": ["wp-southern-liang-sixteen-kingdoms", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta. Utan läge i källorna och därför inte visade: Lianchuan (397–399).", "en": "The years are from Wikipedia’s infobox. Not shown because the sources give no location: Lianchuan (397–399).", "de": "Die Jahre stammen aus der Infobox der Wikipedia. Nicht gezeigt, da die Quellen keine Lage angeben: Lianchuan (397–399).", "es": "Los años proceden de la ficha de Wikipedia. No se muestran porque las fuentes no dan ubicación: Lianchuan (397–399).", "fr": "Les années proviennent de l’infobox de Wikipédia. Non affichées faute de localisation dans les sources : Lianchuan (397–399)."}}
+   ]
   },
   {
    "id": "kungariket-sophene",
@@ -55569,7 +55689,8 @@
      "wd-carcathiocerta"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Karkathiokerta", "en": "Karkathiokerta", "de": "Karkathiokerta", "es": "Karkathiokerta", "fr": "Karkathiokerta"}, {"sv": "Arsamosata", "en": "Arsamosata", "de": "Arsamosata", "es": "Arsamosata", "fr": "Arsamosate"}], "sources": ["wp-kingdom-of-sophene", "wd-kingdom-of-sophene", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "thrakiska-kungariket",
@@ -55615,7 +55736,10 @@
      "wd-vize"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Bizye (Vize)", "en": "Bizye (Vize)", "de": "Bizye (Vize)", "es": "Bizye (Vize)", "fr": "Bizye (Vize)"}, "wikidata": "Q364021", "at": [27.765, 41.574], "sources": ["wp-sapaean-kingdom", "wp-vize", "wikidata"], "review": "source-checked", "note": {"sv": "Enligt Wikipedia styrde sapaierna från huvudstaden Bizye, dagens Vize. Källan anger inga år.", "en": "According to Wikipedia, the Sapaeans ruled from their capital Bizye, present-day Vize. The source gives no years.", "de": "Laut Wikipedia herrschten die Sapaier von ihrer Hauptstadt Bizye, dem heutigen Vize, aus. Die Quelle nennt keine Jahre.", "es": "Según Wikipedia, los sapeos gobernaban desde su capital Bizye, la actual Vize. La fuente no indica años.", "fr": "Selon Wikipédia, les Sapéens gouvernaient depuis leur capitale Bizye, l’actuelle Vize. La source n’indique pas d’années."}}
+   ]
   },
   {
    "id": "tarumanagara",
@@ -55907,7 +56031,8 @@
      "wd-kannauj"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Ahichatra", "en": "Ahichatra", "de": "Ahichatra", "es": "Ajichatra", "fr": "Ahicchatrâ"}, {"sv": "Kampilya", "en": "Kampilya", "de": "Kampilya", "es": "Kampilya", "fr": "Kampilya"}], "sources": ["wp-panchala", "wd-panchala", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "wang-mangs-interregnum",
@@ -56200,7 +56325,8 @@
      "wp-vidisha"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Pataliputra", "en": "Pataliputra", "de": "Pataliputra", "es": "Pataliputra", "fr": "Pataliputra"}, {"sv": "Besnagara (Vidisha)", "en": "Besnagara (Vidisha)", "de": "Besnagara (Vidisha)", "es": "Besnagara (Vidisha)", "fr": "Besnagara (Vidisha)"}], "sources": ["wp-kanva-dynasty", "wd-kanva-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "indo-partiska-riket",
@@ -56449,7 +56575,10 @@
      "wp-wuwei"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Guzang (Wuwei)", "en": "Guzang (Wuwei)", "de": "Guzang (Wuwei)", "es": "Guzang (Wuwei)", "fr": "Guzang (Wuwei)"}, "wikidata": "Q249007", "at": [102.633, 37.928], "sources": ["wp-former-liang", "wp-wuwei", "wikidata"], "review": "source-checked", "note": {"sv": "Enligt Wikipedia var Guzang, i dagens Wuwei, huvudstad. Den blev huvudstad 317.", "en": "According to Wikipedia, Guzang, in present-day Wuwei, was the capital. It became the capital in 317.", "de": "Laut Wikipedia war Guzang im heutigen Wuwei die Hauptstadt. Sie wurde 317 Hauptstadt.", "es": "Según Wikipedia, Guzang, en la actual Wuwei, fue la capital. Se convirtió en capital en 317.", "fr": "Selon Wikipédia, Guzang, dans l’actuelle Wuwei, était la capitale. Elle devint capitale en 317."}}
+   ]
   },
   {
    "id": "galliska-imperiet",
@@ -56646,7 +56775,8 @@
      "wp-pataliputra"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Rajagriha (Rajgir)", "en": "Rajagriha (Rajgir)", "de": "Rajagriha (Rajgir)", "es": "Rajagriha (Rajgir)", "fr": "Rajagriha (Rajgir)"}, {"sv": "Pataliputra", "en": "Pataliputra", "de": "Pataliputra", "es": "Pataliputra", "fr": "Pataliputra"}], "sources": ["wp-haryanka-dynasty", "wd-haryanka-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "lazica",
@@ -56790,7 +56920,10 @@
      "wp-longcheng-district"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Longcheng (Chaoyang)", "en": "Longcheng (Chaoyang)", "de": "Longcheng (Chaoyang)", "es": "Longcheng (Chaoyang)", "fr": "Longcheng (Chaoyang)"}, "wikidata": "Q75336", "at": [120.449, 41.576], "sources": ["wp-northern-yan", "wp-chaoyang-liaoning", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Longcheng, dagens Chaoyang, som huvudstad under hela tiden.", "en": "Wikipedia gives Longcheng, present-day Chaoyang, as the capital throughout.", "de": "Wikipedia nennt Longcheng, das heutige Chaoyang, als Hauptstadt während der ganzen Zeit.", "es": "Wikipedia indica Longcheng, la actual Chaoyang, como capital durante todo el periodo.", "fr": "Wikipédia indique Longcheng, l’actuelle Chaoyang, comme capitale pendant toute la période."}}
+   ]
   },
   {
    "id": "vastra-yan",
@@ -56837,7 +56970,10 @@
      "wp-changan"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Zhangzi", "en": "Zhangzi", "de": "Zhangzi", "es": "Zhangzi", "fr": "Zhangzi"}, "wikidata": "Q197400", "at": [112.879, 36.119], "sources": ["wp-western-yan", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta. Wikipedia anger Zhangzi, i dagens Changzhi, som huvudstad 386–394. Läget är Zhangzi härad.", "en": "The years are from Wikipedia’s infobox. Wikipedia gives Zhangzi, in present-day Changzhi, as the capital in 386–394. The location is that of Zhangzi County.", "de": "Die Jahre stammen aus der Infobox der Wikipedia. Wikipedia nennt Zhangzi im heutigen Changzhi als Hauptstadt 386–394. Die Lage ist die von des Kreises Zhangzi.", "es": "Los años proceden de la ficha de Wikipedia. Wikipedia indica Zhangzi, en la actual Changzhi, como capital en 386–394. La ubicación es la de del condado de Zhangzi.", "fr": "Les années proviennent de l’infobox de Wikipédia. Wikipédia indique Zhangzi, dans l’actuelle Changzhi, comme capitale en 386–394. La localisation est celle de du xian de Zhangzi."}}
+   ]
   },
   {
    "id": "kommagene",
@@ -56983,7 +57119,8 @@
      "wp-rhizon"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Rhizon", "en": "Rhizon", "de": "Rhizon", "es": "Rhizon", "fr": "Rhizon"}, {"sv": "Skodra", "en": "Skodra", "de": "Skodra", "es": "Skodra", "fr": "Skodra"}], "sources": ["wp-illyrian-kingdom", "wd-illyrian-kingdom", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "sumer",
@@ -57394,7 +57531,8 @@
      "wd-jin-chinese-state"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Tang", "en": "Tang", "de": "Tang", "es": "Tang", "fr": "Tang"}, {"sv": "Quwo", "en": "Quwo", "de": "Quwo", "es": "Quwo", "fr": "Quwo"}, {"sv": "Jiang", "en": "Jiang", "de": "Jiang", "es": "Jiang", "fr": "Jiang"}, {"sv": "Xintian", "en": "Xintian", "de": "Xintian", "es": "Xintian", "fr": "Xintian"}], "sources": ["wp-jin-chinese-state", "wd-jin-chinese-state", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "staten-wu",
@@ -57673,7 +57811,8 @@
      "wd-twenty-second-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Bubastis", "en": "Bubastis", "de": "Bubastis", "es": "Bubastis", "fr": "Tell Basta"}, {"sv": "Tanis", "en": "Tanis", "de": "Tanis", "es": "Tanis", "fr": "Tanis"}], "sources": ["wp-twenty-second-dynasty-of-egypt", "wd-twenty-second-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "odrysiska-riket",
@@ -57761,7 +57900,8 @@
      "wd-early-dynastic-period-egypt"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Thinis", "en": "Thinis", "de": "Thinis", "es": "Tinis", "fr": "Thinis"}, {"sv": "Memfis", "en": "Memphis", "de": "Memphis", "es": "Menfis", "fr": "Memphis"}], "sources": ["wp-early-dynastic-period-of-egypt", "wd-early-dynastic-period-egypt", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "akkadiska-riket",
@@ -58081,7 +58221,12 @@
      "wd-sultanate-of-banjar"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Banjarmasin", "en": "Banjarmasin", "de": "Banjarmasin", "es": "Banjarmasin", "fr": "Banjarmasin"}, "wikidata": "Q14182", "at": [114.592, -3.314], "from": 1663, "to": 1680, "sources": ["wp-sultanate-of-banjar", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta. Övriga huvudstäder i faktarutan saknar läge.", "en": "The years are from Wikipedia’s infobox. The other capitals in the infobox have no location.", "de": "Die Jahre stammen aus der Infobox der Wikipedia. Die übrigen Hauptstädte der Infobox haben keine Lage.", "es": "Los años proceden de la ficha de Wikipedia. Las demás capitales de la ficha no tienen ubicación.", "fr": "Les années proviennent de l’infobox de Wikipédia. Les autres capitales de l’infobox n’ont pas de localisation."}},
+    {"name": {"sv": "Martapura", "en": "Martapura", "de": "Martapura", "es": "Martapura", "fr": "Martapura"}, "wikidata": "Q19725410", "at": [114.848, -3.409], "from": 1771, "to": 1806, "sources": ["wp-sultanate-of-banjar", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta. Övriga huvudstäder i faktarutan saknar läge.", "en": "The years are from Wikipedia’s infobox. The other capitals in the infobox have no location.", "de": "Die Jahre stammen aus der Infobox der Wikipedia. Die übrigen Hauptstädte der Infobox haben keine Lage.", "es": "Los años proceden de la ficha de Wikipedia. Las demás capitales de la ficha no tienen ubicación.", "fr": "Les années proviennent de l’infobox de Wikipédia. Les autres capitales de l’infobox n’ont pas de localisation."}},
+    {"name": {"sv": "Banjarmasin", "en": "Banjarmasin", "de": "Banjarmasin", "es": "Banjarmasin", "fr": "Banjarmasin"}, "wikidata": "Q14182", "at": [114.592, -3.314], "from": 1857, "sources": ["wp-sultanate-of-banjar", "wikidata"], "review": "source-checked", "note": {"sv": "Åren kommer från Wikipedias faktaruta. Övriga huvudstäder i faktarutan saknar läge.", "en": "The years are from Wikipedia’s infobox. The other capitals in the infobox have no location.", "de": "Die Jahre stammen aus der Infobox der Wikipedia. Die übrigen Hauptstädte der Infobox haben keine Lage.", "es": "Los años proceden de la ficha de Wikipedia. Las demás capitales de la ficha no tienen ubicación.", "fr": "Les années proviennent de l’infobox de Wikipédia. Les autres capitales de l’infobox n’ont pas de localisation."}}
+   ]
   },
   {
    "id": "nguyendynastin",
@@ -58221,7 +58366,10 @@
      "wd-nawab-of-bengal"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Murshidabad", "en": "Murshidabad", "de": "Murshidabad", "es": "Murshidabad", "fr": "Murshidabad"}, "wikidata": "Q1017175", "at": [88.27, 24.18], "sources": ["wp-nawabs-of-bengal", "wp-murshidabad", "wikidata"], "review": "source-checked", "note": {"sv": "Enligt Wikipedia flyttades Bengalens huvudstad från Dhaka till Murshidabad 1716. Mir Qasim hade senare sin huvudstad i Munger, vilket inte visas.", "en": "According to Wikipedia, Bengal’s capital was moved from Dhaka to Murshidabad in 1716. Mir Qasim later had his capital at Munger, which is not shown.", "de": "Laut Wikipedia wurde die Hauptstadt Bengalens 1716 von Dhaka nach Murshidabad verlegt. Mir Qasim hatte später seine Hauptstadt in Munger, was nicht gezeigt wird.", "es": "Según Wikipedia, la capital de Bengala se trasladó de Daca a Murshidabad en 1716. Más tarde Mir Qasim tuvo su capital en Munger, lo que no se muestra.", "fr": "Selon Wikipédia, la capitale du Bengale fut transférée de Dacca à Murshidabad en 1716. Mir Qasim eut ensuite sa capitale à Munger, ce qui n’est pas affiché."}}
+   ]
   },
   {
    "id": "talpurdynastin",
@@ -58265,7 +58413,8 @@
      "wd-talpur-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Hyderabad", "en": "Hyderabad", "de": "Hyderabad", "es": "Hyderabad", "fr": "Hyderâbâd"}, {"sv": "Khairpur", "en": "Khairpur", "de": "Khairpur", "es": "Khairpur", "fr": "Khayrpur"}, {"sv": "Mirpur Khas", "en": "Mirpur Khas", "de": "Mirpur Khas", "es": "Mirpur Khas", "fr": "Mirpur Khas"}], "sources": ["wp-talpur-dynasty", "wd-talpur-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "ukrainska-folkrepubliken",
@@ -58533,7 +58682,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kairo", "en": "Cairo", "de": "Kairo", "es": "El Cairo", "fr": "Le Caire"}, "wikidata": "Q85", "at": [31.236, 30.044], "sources": ["wp-egypt-eyalet", "wp-khedivate-of-egypt", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Kairo både för Egypten som osmansk provins och för khedivatet.", "en": "Wikipedia gives Cairo both for Egypt as an Ottoman province and for the Khedivate.", "de": "Wikipedia nennt Kairo sowohl für Ägypten als osmanische Provinz als auch für das Khedivat.", "es": "Wikipedia indica El Cairo tanto para Egipto como provincia otomana como para el jedivato.", "fr": "Wikipédia indique Le Caire à la fois pour l’Égypte province ottomane et pour le khédivat."}}
+   ]
   },
   {
    "id": "sokotokalifatet",
@@ -60497,7 +60649,8 @@
      "wd-volga-bulgaria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Bolghar", "en": "Bolghar", "de": "Bolghar", "es": "Bolghar", "fr": "Bolghar"}, {"sv": "Bilär", "en": "Bilär", "de": "Bilär", "es": "Bilär", "fr": "Bilär"}], "sources": ["wp-volga-bulgaria", "wd-volga-bulgaria", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "zengiddynastin",
@@ -60589,7 +60742,8 @@
      "wd-paramara-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Dhar", "en": "Dhar", "de": "Dhar", "es": "Dhar", "fr": "Dhâr"}, {"sv": "Māndu", "en": "Mandu", "de": "Mandu", "es": "Mandu", "fr": "Mândû"}], "sources": ["wp-paramara-dynasty", "wd-paramara-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "liangdynastin",
@@ -60816,7 +60970,8 @@
      "wp-puri-city"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Kalinganagara", "en": "Kalinganagara", "de": "Kalinganagara", "es": "Kalinganagara", "fr": "Kalinganagara"}, {"sv": "Dantapura", "en": "Dantapura", "de": "Dantapura", "es": "Dantapura", "fr": "Dantapura"}, {"sv": "Kataka (Cuttack)", "en": "Kataka (Cuttack)", "de": "Kataka (Cuttack)", "es": "Kataka (Cuttack)", "fr": "Kataka (Cuttack)"}, {"sv": "Paralākhemundi", "en": "Paralakhemundi", "de": "Paralakhemundi", "es": "Paralakhemundi", "fr": "Paralakhemundi"}], "sources": ["wp-eastern-ganga-dynasty", "wd-eastern-ganga-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "maitrakadynastin",
@@ -60962,7 +61117,8 @@
      "wp-sambor-prei-kuk"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Shrestapura", "en": "Shrestapura", "de": "Shrestapura", "es": "Shrestapura", "fr": "Shrestapura"}, {"sv": "Isanapura", "en": "Isanapura", "de": "Isanapura", "es": "Isanapura", "fr": "Isanapura"}, {"sv": "Sambhupura", "en": "Sambhupura", "de": "Sambhupura", "es": "Sambhupura", "fr": "Sambhupura"}], "sources": ["wp-chenla", "wd-chenla", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "senadynastin",
@@ -61009,7 +61165,8 @@
      "wp-nabadwip"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Gauda (Lakhnauti)", "en": "Gauda (Lakhnauti)", "de": "Gauda (Lakhnauti)", "es": "Gauda (Lakhnauti)", "fr": "Gauda (Lakhnauti)"}, {"sv": "Bikrampur", "en": "Bikrampur", "de": "Bikrampur", "es": "Bikrampur", "fr": "Bikrampur"}, {"sv": "Nabadwip", "en": "Nabadwip", "de": "Nabadwip", "es": "Nabadwip", "fr": "Nabadwip"}], "sources": ["wp-sena-dynasty", "wd-sena-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "sundariket",
@@ -61054,7 +61211,10 @@
      "wp-sunda-kingdom"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Pakuan Pajajaran (Bogor)", "en": "Pakuan Pajajaran (Bogor)", "de": "Pakuan Pajajaran (Bogor)", "es": "Pakuan Pajajaran (Bógor)", "fr": "Pakuan Pajajaran (Bogor)"}, "wikidata": "Q10393", "at": [106.799, -6.598], "from": 1482, "sources": ["wp-pakuan-pajajaran", "wp-bogor", "wikidata"], "review": "source-checked", "note": {"sv": "Enligt Wikipedia var Pakuan Pajajaran, i dagens Bogor, huvudstad 1482–1579. Tidigare huvudstäder, bland andra Kawali, saknar läge.", "en": "According to Wikipedia, Pakuan Pajajaran, in present-day Bogor, was the capital in 1482–1579. Earlier capitals, among them Kawali, have no location.", "de": "Laut Wikipedia war Pakuan Pajajaran im heutigen Bogor 1482–1579 Hauptstadt. Frühere Hauptstädte, darunter Kawali, haben keine Lage.", "es": "Según Wikipedia, Pakuan Pajajaran, en la actual Bogor, fue la capital en 1482–1579. Las capitales anteriores, entre ellas Kawali, no tienen ubicación.", "fr": "Selon Wikipédia, Pakuan Pajajaran, dans l’actuelle Bogor, fut la capitale en 1482–1579. Les capitales antérieures, dont Kawali, n’ont pas de localisation."}}
+   ]
   },
   {
    "id": "kakatiya-dynastin",
@@ -61437,7 +61597,10 @@
      "natural-earth-ortnamn"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Fujiwara-kyō", "en": "Fujiwara-kyō", "de": "Fujiwara-kyō", "es": "Fujiwara-kyō", "fr": "Fujiwara-kyō"}, "wikidata": "Q1196381", "at": [135.807, 34.502], "from": 694, "sources": ["wp-asuka-period", "wp-fujiwara-kyo", "wikidata"], "review": "source-checked", "note": {"sv": "Enligt Wikipedia hade riket ingen fast huvudstad före Fujiwara-kyō, dit huvudstaden flyttades 694.", "en": "According to Wikipedia, there was no permanent capital before Fujiwara-kyō, to which the capital was moved in 694.", "de": "Laut Wikipedia gab es vor Fujiwara-kyō, wohin die Hauptstadt 694 verlegt wurde, keine feste Hauptstadt.", "es": "Según Wikipedia, no hubo capital permanente antes de Fujiwara-kyō, adonde se trasladó la capital en 694.", "fr": "Selon Wikipédia, il n’y eut pas de capitale permanente avant Fujiwara-kyō, où la capitale fut transférée en 694."}}
+   ]
   },
   {
    "id": "naraperiodens-japan",
@@ -61482,7 +61645,12 @@
      "wp-nara-period"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Heijō-kyō (Nara)", "en": "Heijō-kyō (Nara)", "de": "Heijō-kyō (Nara)", "es": "Heijō-kyō (Nara)", "fr": "Heijō-kyō (Nara)"}, "wikidata": "Q169134", "at": [135.805, 34.685], "to": 740, "sources": ["wp-nara-period", "wp-heijo-kyo", "wikidata"], "review": "source-checked", "note": {"sv": "Enligt Wikipedia var Heijō-kyō (Nara) huvudstad 710–784 utom 740–745, då huvudstaden flyttades flera gånger, och Nagaoka-kyō från 784.", "en": "According to Wikipedia, Heijō-kyō (Nara) was the capital in 710–784 except 740–745, when the capital moved several times, and Nagaoka-kyō from 784.", "de": "Laut Wikipedia war Heijō-kyō (Nara) 710–784 Hauptstadt, außer 740–745, als die Hauptstadt mehrmals verlegt wurde, und ab 784 Nagaoka-kyō.", "es": "Según Wikipedia, Heijō-kyō (Nara) fue la capital en 710–784 salvo en 740–745, cuando la capital se trasladó varias veces, y Nagaoka-kyō desde 784.", "fr": "Selon Wikipédia, Heijō-kyō (Nara) fut la capitale en 710–784, sauf en 740–745, quand la capitale changea plusieurs fois, puis Nagaoka-kyō à partir de 784."}},
+    {"name": {"sv": "Heijō-kyō (Nara)", "en": "Heijō-kyō (Nara)", "de": "Heijō-kyō (Nara)", "es": "Heijō-kyō (Nara)", "fr": "Heijō-kyō (Nara)"}, "wikidata": "Q169134", "at": [135.805, 34.685], "from": 745, "to": 784, "sources": ["wp-nara-period", "wp-heijo-kyo", "wikidata"], "review": "source-checked", "note": {"sv": "Enligt Wikipedia var Heijō-kyō (Nara) huvudstad 710–784 utom 740–745, då huvudstaden flyttades flera gånger, och Nagaoka-kyō från 784.", "en": "According to Wikipedia, Heijō-kyō (Nara) was the capital in 710–784 except 740–745, when the capital moved several times, and Nagaoka-kyō from 784.", "de": "Laut Wikipedia war Heijō-kyō (Nara) 710–784 Hauptstadt, außer 740–745, als die Hauptstadt mehrmals verlegt wurde, und ab 784 Nagaoka-kyō.", "es": "Según Wikipedia, Heijō-kyō (Nara) fue la capital en 710–784 salvo en 740–745, cuando la capital se trasladó varias veces, y Nagaoka-kyō desde 784.", "fr": "Selon Wikipédia, Heijō-kyō (Nara) fut la capitale en 710–784, sauf en 740–745, quand la capitale changea plusieurs fois, puis Nagaoka-kyō à partir de 784."}},
+    {"name": {"sv": "Nagaoka-kyō", "en": "Nagaoka-kyō", "de": "Nagaoka-kyō", "es": "Nagaoka-kyō", "fr": "Nagaoka-kyō"}, "wikidata": "Q1052803", "at": [135.703, 34.943], "from": 784, "sources": ["wp-nara-period", "wikidata"], "review": "source-checked", "note": {"sv": "Enligt Wikipedia var Heijō-kyō (Nara) huvudstad 710–784 utom 740–745, då huvudstaden flyttades flera gånger, och Nagaoka-kyō från 784.", "en": "According to Wikipedia, Heijō-kyō (Nara) was the capital in 710–784 except 740–745, when the capital moved several times, and Nagaoka-kyō from 784.", "de": "Laut Wikipedia war Heijō-kyō (Nara) 710–784 Hauptstadt, außer 740–745, als die Hauptstadt mehrmals verlegt wurde, und ab 784 Nagaoka-kyō.", "es": "Según Wikipedia, Heijō-kyō (Nara) fue la capital en 710–784 salvo en 740–745, cuando la capital se trasladó varias veces, y Nagaoka-kyō desde 784.", "fr": "Selon Wikipédia, Heijō-kyō (Nara) fut la capitale en 710–784, sauf en 740–745, quand la capitale changea plusieurs fois, puis Nagaoka-kyō à partir de 784."}}
+   ]
   },
   {
    "id": "ashikaga-shogunatet",
@@ -61722,7 +61890,8 @@
      "wp-kingdom-of-ava"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Sagaing", "en": "Sagaing", "de": "Sagaing", "es": "Sagaing", "fr": "Sagaing"}, {"sv": "Pinya", "en": "Pinya", "de": "Pinya", "es": "Pinya", "fr": "Pinya"}, {"sv": "Ava (Inwa)", "en": "Ava (Inwa)", "de": "Ava (Inwa)", "es": "Ava (Inwa)", "fr": "Ava (Inwa)"}], "sources": ["wp-kingdom-of-ava", "wd-ava-kingdom", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "kashmirsultanatet",
@@ -61820,7 +61989,8 @@
      "wp-chandela-empire"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Khajuraho", "en": "Khajuraho", "de": "Khajuraho", "es": "Khajuraho", "fr": "Khajurâho"}, {"sv": "Kalanjara", "en": "Kalanjara", "de": "Kalanjara", "es": "Kalanjara", "fr": "Kalanjara"}, {"sv": "Mahoba", "en": "Mahoba", "de": "Mahoba", "es": "Mahoba", "fr": "Mahoba"}], "sources": ["wp-chandela-empire", "wd-chandela", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "gahadavaladynastin",
@@ -61865,7 +62035,8 @@
      "wp-gahadavala-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Varanasi", "en": "Varanasi", "de": "Varanasi", "es": "Benarés", "fr": "Bénarès"}, {"sv": "Kannauj", "en": "Kannauj", "de": "Kannauj", "es": "Kannauj", "fr": "Kânnauj"}], "sources": ["wp-gahadavala-dynasty", "wd-gahadavala", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "maukharidynastin",
@@ -62102,7 +62273,8 @@
      "wp-duchy-of-brittany"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Nantes", "en": "Nantes", "de": "Nantes", "es": "Nantes", "fr": "Nantes"}, {"sv": "Rennes", "en": "Rennes", "de": "Rennes", "es": "Rennes", "fr": "Rennes"}, {"sv": "Vannes", "en": "Vannes", "de": "Vannes", "es": "Vannes", "fr": "Vannes"}], "sources": ["wp-duchy-of-brittany", "wd-duchy-of-brittany", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "senare-liangdynastin",
@@ -62690,7 +62862,8 @@
      "wp-yangzhou"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Jinling (Nanjing)", "en": "Jinling (Nanjing)", "de": "Jinling (Nanjing)", "es": "Jinling (Nanjing)", "fr": "Jinling (Nanjing)"}, {"sv": "Guangling (Yangzhou)", "en": "Guangling (Yangzhou)", "de": "Guangling (Yangzhou)", "es": "Guangling (Yangzhou)", "fr": "Guangling (Yangzhou)"}, {"sv": "Nanchang", "en": "Nanchang", "de": "Nanchang", "es": "Nanchang", "fr": "Nanchang"}], "sources": ["wp-southern-tang", "wd-southern-tang", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "wu-tio-rikena",
@@ -63424,7 +63597,10 @@
      "wd-hangzhou"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Pengcheng (Xuzhou)", "en": "Pengcheng (Xuzhou)", "de": "Pengcheng (Xuzhou)", "es": "Pengcheng (Xuzhou)", "fr": "Pengcheng (Xuzhou)"}, "wikidata": "Q57719", "at": [117.186, 34.261], "sources": ["wp-chu-han-contention", "wp-xuzhou", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Pengcheng, dagens Xuzhou, som Chus huvudstad. Källan anger inga år.", "en": "Wikipedia gives Pengcheng, present-day Xuzhou, as the capital of Chu. The source gives no years.", "de": "Wikipedia nennt Pengcheng, das heutige Xuzhou, als Hauptstadt von Chu. Die Quelle nennt keine Jahre.", "es": "Wikipedia indica Pengcheng, la actual Xuzhou, como capital de Chu. La fuente no indica años.", "fr": "Wikipédia indique Pengcheng, l’actuelle Xuzhou, comme capitale de Chu. La source n’indique pas d’années."}}
+   ]
   },
   {
    "id": "avanti",
@@ -63616,7 +63792,8 @@
      "wp-thanesar"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Sthanvishvara (Thanesar)", "en": "Sthanvishvara (Thanesar)", "de": "Sthanvishvara (Thanesar)", "es": "Sthanvishvara (Thanesar)", "fr": "Sthanvishvara (Thanesar)"}, {"sv": "Kanyakubja (Kannauj)", "en": "Kanyakubja (Kannauj)", "de": "Kanyakubja (Kannauj)", "es": "Kanyakubja (Kannauj)", "fr": "Kanyakubja (Kannauj)"}], "sources": ["wp-pushyabhuti-dynasty", "wd-pushyabhuti-dynasty", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "varmandynastin-kannauj",
@@ -63806,7 +63983,8 @@
      "wp-mataram-kingdom"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Medang", "en": "Medang", "de": "Medang", "es": "Medang", "fr": "Medang"}, {"sv": "Poh Pitu", "en": "Poh Pitu", "de": "Poh Pitu", "es": "Poh Pitu", "fr": "Poh Pitu"}, {"sv": "Tamwlang", "en": "Tamwlang", "de": "Tamwlang", "es": "Tamwlang", "fr": "Tamwlang"}, {"sv": "Watugaluh", "en": "Watugaluh", "de": "Watugaluh", "es": "Watugaluh", "fr": "Watugaluh"}, {"sv": "Wwatan", "en": "Wwatan", "de": "Wwatan", "es": "Wwatan", "fr": "Wwatan"}], "sources": ["wp-mataram-kingdom"], "review": "source-checked"}
   },
   {
    "id": "ziyadiderna",
@@ -63951,7 +64129,10 @@
      "wp-debidwar-upazila"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Karmanta Vasaka", "en": "Karmanta Vasaka", "de": "Karmanta Vasaka", "es": "Karmanta Vasaka", "fr": "Karmanta Vasaka"}, "wikidata": "Q5248092", "at": [90.992, 23.6], "sources": ["wp-khadga-dynasty", "wp-debidwar-upazila", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Karmanta Vasaka, dagens Barakamata i Debidwar. Läget är Debidwar upazila. Källan anger inga år.", "en": "Wikipedia gives Karmanta Vasaka, present-day Barakamata in Debidwar. The location is that of Debidwar Upazila. The source gives no years.", "de": "Wikipedia nennt Karmanta Vasaka, das heutige Barakamata in Debidwar. Die Lage ist die von des Upazila Debidwar. Die Quelle nennt keine Jahre.", "es": "Wikipedia indica Karmanta Vasaka, la actual Barakamata en Debidwar. La ubicación es la de del upazila de Debidwar. La fuente no indica años.", "fr": "Wikipédia indique Karmanta Vasaka, l’actuelle Barakamata à Debidwar. La localisation est celle de de l’upazila de Debidwar. La source n’indique pas d’années."}}
+   ]
   },
   {
    "id": "chandradynastin",
@@ -64045,7 +64226,8 @@
      "wp-solin-croatia"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Nin", "en": "Nin", "de": "Nin", "es": "Nin", "fr": "Nin"}, {"sv": "Biograd na Moru", "en": "Biograd na Moru", "de": "Biograd na Moru", "es": "Biograd na Moru", "fr": "Biograd na Moru"}, {"sv": "Solin", "en": "Solin", "de": "Solin", "es": "Solin", "fr": "Solin"}, {"sv": "Knin", "en": "Knin", "de": "Knin", "es": "Knin", "fr": "Knin"}], "sources": ["wp-kingdom-of-croatia-925-1102", "wd-kingdom-of-croatia-925-1102", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "hammadider",
@@ -64824,7 +65006,10 @@
      "wd-nitra"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Veligrad (troligen Mikulčice)", "en": "Veligrad (probably Mikulčice)", "de": "Veligrad (vermutlich Mikulčice)", "es": "Veligrad (probablemente Mikulčice)", "fr": "Veligrad (probablement Mikulčice)"}, "wikidata": "Q1017815", "at": [17.051, 48.816], "sources": ["wp-great-moravia", "wp-mikulcice", "wikidata"], "review": "source-checked", "note": {"sv": "Läget för huvudstaden Veligrad är inte fastställt. Wikipedia anger Mikulčice som den troligaste platsen. Källan anger inga år.", "en": "The location of the capital Veligrad has not been identified. Wikipedia gives Mikulčice as the most widely accepted candidate. The source gives no years.", "de": "Die Lage der Hauptstadt Veligrad ist nicht gesichert. Wikipedia nennt Mikulčice als wahrscheinlichsten Ort. Die Quelle nennt keine Jahre.", "es": "La ubicación de la capital Veligrad no está identificada. Wikipedia indica Mikulčice como el candidato más aceptado. La fuente no indica años.", "fr": "La localisation de la capitale Veligrad n’est pas établie. Wikipédia indique Mikulčice comme le site le plus probable. La source n’indique pas d’années."}}
+   ]
   },
   {
    "id": "danishmenderna",
@@ -64872,7 +65057,8 @@
      "wd-malatya"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Sivas", "en": "Sivas", "de": "Sivas", "es": "Sivas", "fr": "Sivas"}, {"sv": "Niksar", "en": "Niksar", "de": "Niksar", "es": "Niksar", "fr": "Niksar"}], "sources": ["wp-danishmendids", "wd-danishmendids", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "lilla-armenien",
@@ -64970,7 +65156,10 @@
      "wp-boron-mali"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Sosso", "en": "Sosso", "de": "Sosso", "es": "Sosso", "fr": "Sosso"}, "wikidata": "Q1761536", "at": [-7.454, 13.231], "sources": ["wp-sosso-empire", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger att huvudstaden Sosso finns kvar nära Boron i Mali. Läget är Boron. Källan anger inga år.", "en": "Wikipedia says that the capital Sosso still exists near Boron in Mali. The location is that of Boron. The source gives no years.", "de": "Laut Wikipedia existiert die Hauptstadt Sosso noch heute nahe Boron in Mali. Die Lage ist die von Boron. Die Quelle nennt keine Jahre.", "es": "Según Wikipedia, la capital Sosso sigue existiendo cerca de Boron, en Malí. La ubicación es la de Boron. La fuente no indica años.", "fr": "Selon Wikipédia, la capitale Sosso existe encore près de Boron, au Mali. La localisation est celle de Boron. La source n’indique pas d’années."}}
+   ]
   },
   {
    "id": "teotihuacan",

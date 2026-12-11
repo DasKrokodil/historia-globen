@@ -136,6 +136,9 @@ export function createFacts(app) {
     const capitalNow = capitalPoint ? [] : (g.capitals ?? []).filter(c => isVisibleReview(c.review) && (!own || !c.polity || c.polity === polity.id))
       .sort((a, b) => (a.from ?? g.from) - (b.from ?? g.from))
       .map(c => ({ name: t(c.name), span: formatYearSpan(c.from ?? g.from, c.to ?? g.to), note: t(c.note), sources: c.sources ?? [] }));
+    // Huvudstad okänd (#3429, capitalUnknown): källorna nämner flera städer utan år, så ingen visas på kartan; kortet nämner dem
+    const cu = !capitalPoint && !capitalNow.length && !own && isVisibleReview(g.capitalUnknown?.review) ? g.capitalUnknown : null;
+    const capitalUnknown = cu ? { names: (cu.cities ?? []).map(c => t(c)), sources: cu.sources ?? [] } : null;
     // Område som inte är en stat (#1300): kortet säger typordet och aldrig "rike"; rapporten behåller typen empire (feedback-rules.js)
     const kind = lineage ? 'vanished' : capitalPoint ? 'capitalPoint' : g.areaKind ? 'area' : 'empire';
     // Dagens länder vars kort nämner riket (#1955). Platserna laddas första gången ett rikeskort öppnas; har de inte kommit än
@@ -147,7 +150,7 @@ export function createFacts(app) {
       if (placesFor(list).length && panel.detail.dataset.facts === cardKey && !panel.detail.hidden) showEmpireFacts(id, polity);
     });
     panel.showFacts({ kind, kindWord: areaKindWord(g.areaKind), name: t(own ? polity.name : g.name), color: g.color, facts, place, curveId, empireId: own || g.areaKind ? null : g.id, year: Math.round(timeline.year),
-      symbol: sym, symbolKind, wars, lineage: lineage ?? ties, capitalPoint, capitalNow, places: placesFor(loadedPlaces()), factsKey: cardKey,
+      symbol: sym, symbolKind, wars, lineage: lineage ?? ties, capitalPoint, capitalNow, capitalUnknown, places: placesFor(loadedPlaces()), factsKey: cardKey,
       focusCard: !!options.focus,
       empireMap: !!g.file,
       report: { type: lineage ? 'vanished-country' : 'empire', id: own ? polity.id : g.id, label: t(own ? polity.name : g.name), year: Math.round(timeline.year) },
