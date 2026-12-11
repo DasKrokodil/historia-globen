@@ -220,7 +220,7 @@ Reliefbilden (44 MB, `naciscdn.org`) är spärrad i vissa molnmiljöer, så terr
 python3 tools/terrang.py --kvar 99 --typ country --push terrang-1
 ```
 
-- `--kvar N` tar de N minsta platserna med ram på 5–15 grader som saknar terräng (`--kvar 99` tar alla; med `--typ country` är det 19 länder, utan filtret 28 inklusive landskap). Samma kommando kan köras om.
+- `--kvar N` tar de N minsta platserna som får platsens karta och har ram på 5–45 grader som saknar terräng (`--kvar 99` tar alla; med `--typ country` är det länder, utan filtret också landskap; platser vars land är över 15 grader på marken får globflyget och räknas inte). Samma kommando kan köras om.
 - Skivorna hamnar i `inkommande/terrang-1/` (inte i `images/karta/`) och laddas upp på grenen `inkommande/terrang-1`. Mappen har också `terrang.json` med varje skivas bounds, mått och filstorlek, så att agenten kan skriva raderna i `data/bildlager.json` utan att köra om. Det tar ungefär en minut per ett par länder, plus nedladdningen av reliefbilden.
 - Reliefbilden hämtas och packas upp tillfälligt och tas bort automatiskt.
 - Skriv sedan till Claude Code: "Grenen `inkommande/terrang-1` finns". Agenten lägger in skivorna i omgångar om högst fem, med mätning av filstorlek och minne (#3021), och tar bort mappen i sin pull request.
