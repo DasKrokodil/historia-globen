@@ -1292,3 +1292,25 @@ Sju av sexton händelser fick en bild (`faras-katedralens-malningar`, `duff-nar-
 | `nag-hammadi-biblioteket-hittas-1945` | Fel motiv: sockerrörsskörd vid Nag Hammadi och ett latinskt manuskript från 800-talet, inte kodexarna. |
 | `forsta-afrikanska-mastarskapet-i-fotboll` | Bara nutida bilder: en arena 2013 och ett förstadagskuvert från 2019. |
 | `uluru-aterlamnas-1985` | Ett nutida foto av startpunkten för klättringen på Uluru, inte överlämnandet 1985. |
+
+
+## Amerika och Asien före 1800, nya söksätt (#3225, 2026-12-11)
+
+Tre av sjutton händelser fick en bild (`galoppbanan-i-saratoga-1863`, `tangdynastin-grundas`, `kvinnor-forbjuds-i-kabuki-1629`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De fjorton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `torka-pa-yucatan-800` | Bara ett nutida foto av en vägskylt till Uxmal och Kabah, inte sjön eller städerna. |
+| `torkan-i-mexiko-1500-talet` | Bara ett diagram över befolkningsminskningen, ingen bild av torkan eller platsen. |
+| `jorullo-bildas-1759` | Gravyren från 1891 visar enligt filsidan en ausol vid Ahuachapán i El Salvador, inte Jorullo; den andra är en smal anfang. |
+| `ms-st-louis-1939` | Porthålsfotot är enligt filsidan från Haifa på 1950-talet och inte St. Louis; den andra är ett tidningsurklipp om Galveston 1863. |
+| `marshallplanen-1948` | Bara en ritning av en järnvägsstation från 1906, fel motiv. |
+| `forsta-meddelandet-pa-arpanet-1969` | Bara en nutida symbolgrafik med Wingdings, ingen bild av händelsen. |
+| `sanningskommissionen-peru-2003` | Bara ett titelblad från 1585 om Virginia, fel motiv. |
+| `person-muhammed` | Båda kandidaterna avbildar Muhammed, vilket aldrig visas. |
+| `kejsarkanalen-fullbordas` | Fel plats: Yellowstone och en engelsk kanal. |
+| `person-aisha` | Miniatyren avbildar Muhammed, vilket aldrig visas. |
+| `jogan-tsunamin-869` | Ett nutida foto av tallarna vid Sue no Matsuyama utan stöd på filsidan för kopplingen till tsunamin, och en modern karta. |
+| `spanska-formosa` | Bara kartor. |
+| `cricket-vid-cambay-1721` | En tidningssida från Texas 1910 och ett för smalt foto av Bradmans slagträ, fel motiv. |
+| `dream-of-the-red-chamber-1791` | Fel verk: omslaget till en Ming-utgåva av Västra kammaren, inte Drömmar om röda gemak. |
