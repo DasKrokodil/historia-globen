@@ -7584,6 +7584,7 @@
   {
    "id": "asanteriket-grundas",
    "significance": 1,
+   "major": true,
    "category": "civilisationer",
    "start": 1701,
    "end": 1902,
