@@ -434,6 +434,62 @@ def huvudstader():
         ut = {r['id']: r for r in hs.sammanstall(mapp)}
         check(ut['r0']['wikidata']['huvudstader'][0]['stad'] == 'Q1' and ut[f'r{hl.SPARQL_BIT}']['wikidata']['huvudstader'][0]['stad'] == 'Q2',
               'sammanstall: läser alla SPARQL-svaren (sparqlFiler)')
+    # #3303: riken utan wd-källa får kandidater via Wikipedias API (titlar och engelska namn), sedan P36 för kandidaterna
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'data' / 'empires').mkdir(parents=True)
+        (rot / 'data' / 'empires' / 'index.json').write_text(json.dumps({'groups': [
+            {'id': 'persien', 'name': {'sv': 'Persiska riket', 'en': 'Achaemenid Empire'}, 'from': -549, 'to': -326,
+             'facts': {'sources': ['wp-ach', 'wp-flagga']}, 'polities': [{'id': 'p1', 'name': {'en': 'Persian Empire'}}]},
+            {'id': 'danmark', 'modernState': True, 'name': {'sv': 'Danmark', 'en': 'Denmark'}, 'from': 1945, 'to': 2024,
+             'polities': [{'id': 'danmark', 'name': {'en': 'Denmark'}}]},
+            {'id': 'pontus', 'name': {'sv': 'Pontus'}, 'facts': {'sources': ['wd-pontus']}}]}), encoding='utf-8')
+        (rot / 'data' / 'sources.json').write_text(json.dumps({'sources': [
+            {'id': 'wp-ach', 'url': 'https://en.wikipedia.org/wiki/Achaemenid_Empire'},
+            {'id': 'wp-flagga', 'url': 'https://en.wikipedia.org/wiki/Flag_of_Iran'},
+            {'id': 'wd-pontus', 'url': 'https://www.wikidata.org/wiki/Q7380487'}]}), encoding='utf-8')
+        riken = hl.rike_kallor(hl.las_rikesid(['kvar'], rot), rot)
+        check([r['id'] for r in riken] == ['persien', 'danmark', 'pontus'], 'kvar: moderna stater räknas med')
+        check(riken[0]['namnEn'] == ['Achaemenid Empire', 'Persian Empire'] and riken[1]['namnEn'] == ['Denmark'], 'rike_kallor: engelska namn')
+        check(hl.id_titlar(riken) == ['Achaemenid Empire', 'Flag of Iran', 'Persian Empire', 'Denmark'],
+              f'id_titlar: källor först, sedan namn, utan dubbletter och bara riken utan id ({hl.id_titlar(riken)})')
+        poster = hl.id_poster(riken)
+        check(len(poster) == 1 and poster[0]['filnamn'] == hl.ID_FIL + '-1' and 'Flag%20of%20Iran%7C' in poster[0]['ref']
+              and 'wikibase_item' in poster[0]['ref'], 'id_poster: en fråga för alla titlar')
+        mapp = rot / 'ink'
+        mapp.mkdir()
+        (mapp / (hl.ID_FIL + '-1.json')).write_text(json.dumps({'query': {
+            'redirects': [{'from': 'Persian Empire', 'to': 'Achaemenid Empire'}],
+            'pages': {'1': {'title': 'Achaemenid Empire', 'pageprops': {'wikibase_item': 'Q389688'}},
+                      '2': {'title': 'Flag of Iran', 'pageprops': {'wikibase_item': 'Q49202'}},
+                      '3': {'title': 'Denmark', 'pageprops': {'wikibase_item': 'Q35'}}}}}), encoding='utf-8')
+        nya = hl.kandidater_fran_id(mapp, riken)
+        check([(k['qid'], k['kalla']) for k in riken[0]['kandidater']] == [('Q389688', 'källa'), ('Q49202', 'källa')],
+              f'kandidater: en per qid, omdirigeringen ger ingen dubblett ({riken[0]["kandidater"]})')
+        check(riken[1]['kandidater'] == [{'titel': 'Denmark', 'artikel': 'Denmark', 'qid': 'Q35', 'kalla': 'namn'}]
+              and riken[1]['wikipedia'] == ['Denmark'] and riken[2]['kandidater'] == [], 'kandidater: namnets artikel läggs till')
+        check([p['filnamn'] for p in nya] == [hl.wikipedia_filnamn('Denmark'), hl.KANDIDAT_FIL + '-1'] and 'wd%3AQ35' in nya[1]['ref'],
+              f'kandidater_fran_id: nya artiklar och en kandidatfråga ({[p["filnamn"] for p in nya]})')
+        sp = hl.huvudstad_poster(riken)[0]
+        check(all(f'wd%3A{q}' in sp['ref'] for q in ('Q389688', 'Q49202', 'Q35', 'Q7380487')), 'SPARQL: kandidaternas id och rikets eget')
+        (mapp / (hl.SPARQL_FIL + '.json')).write_text(json.dumps({'results': {'bindings': [
+            {'rike': {'value': 'http://www.wikidata.org/entity/Q35'}, 'stad': {'value': 'http://www.wikidata.org/entity/Q1748'},
+             'rang': {'value': 'http://wikiba.se/ontology#NormalRank'}, 'koord': {'value': 'Point(12.57 55.68)'}, 'en': {'value': 'Copenhagen'}}]}}),
+            encoding='utf-8')
+        (mapp / (hl.KANDIDAT_FIL + '-1.json')).write_text(json.dumps({'results': {'bindings': [
+            {'item': {'value': 'http://www.wikidata.org/entity/Q35'}, 'etikett': {'value': 'Denmark'}, 'beskrivning': {'value': 'country'},
+             'typnamn': {'value': 'sovereign state'}},
+            {'item': {'value': 'http://www.wikidata.org/entity/Q35'}, 'typnamn': {'value': 'country'}},
+            {'item': {'value': 'http://www.wikidata.org/entity/Q389688'}, 'etikett': {'value': 'Achaemenid Empire'},
+             'start': {'value': '-0549-01-01T00:00:00Z'}}]}}), encoding='utf-8')
+        hl.skriv_manifest(mapp, riken, idag='2026-12-11')
+        ut = {r['id']: r for r in hs.sammanstall(mapp)}
+        k = ut['danmark']['kandidater'][0]
+        check(k['typer'] == ['sovereign state', 'country'] and k['huvudstader'][0]['stad'] == 'Q1748' and k['beskrivning'] == 'country',
+              f'sammanstall: kandidatens typ, beskrivning och huvudstad ({k})')
+        check(ut['persien']['kandidater'][0]['start'] == -548 and 'kandidater' not in ut['pontus'], 'sammanstall: kandidatens år, inga kandidater med id')
+        t = hs.text(list(ut.values()))
+        check('Kandidat Q35 (namn "Denmark" → Denmark)' in t and 'Kandidat Q49202' in t, 'text: kandidaterna syns')
     check(hs.wikidata_ar('+0427-01-01T00:00:00Z') == 427 and hs.wikidata_ar('-0001-01-01T00:00:00Z') == 0 and hs.wikidata_ar(None) is None,
           'wikidata_ar')
 
