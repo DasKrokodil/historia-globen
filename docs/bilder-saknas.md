@@ -1670,3 +1670,32 @@ Tio av tjugo händelser fick en bild (`wiens-universitet-grundas`, `slaget-vid-a
 | `gavle-far-stadsprivilegier` | Bara ett nutida foto av rådhuset från 1784–1790, som inte säger något om privilegierna 1446. |
 | `basels-universitet-grundas` | Nutida foto vars licens är Commons egen Attribution-mall, som inte finns bland de tillåtna licenserna. |
 | `venedig-tar-over-cypern` | Bara en karta ur en bok från 1893. |
+
+
+
+## Europa 122–796, nya kandidater (#3122, 2026-12-11)
+
+Fjorton av tjugo händelser fick en bild (`hadrianus-mur`, `marcus-aurelius-i-carnuntum`, `romersk-inskription-i-trencin`, `anundshog`, `musmosaiken-i-vichten`, `bjorkebaten`, `tureholmsskatten`, `nekropolen-i-sopianae`, `fornborgen-pa-rogstaklippen`, `storhogarna-i-hogom`, `klodvig-dops-i-reims`, `clonmacnoise-grundas`, `bjorketorpsstenen`, `klostret-i-echternach`). Kandidaterna hämtades hemifrån (grenarna `inkommande/nya-europa-5` och `inkommande/nya-europa-6`; `inkommande/kandidater-nya-satt` hade inga andra filer för de här händelserna), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De sex nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `judarna-i-koln-321` | Enda kandidaten är stadsvapen från Nottingham och Essex i England, fel motiv. |
+| `avarerna-i-karpaterbackenet` | Bara två moderna kartor (en rysk karta från 2007 och uppslag ur en historisk atlas från 1976, vars upphovsrätt dessutom är oklar). |
+| `augustinus-mission-till-kent` | Enda kandidaten är ett porträtt av drottning Henrietta Maria, fel motiv. |
+| `handelsplatsen-dorestad` | Enda kandidaten är en modern karta över Frisland år 716. |
+| `bonifatius-dodas-vid-dokkum` | Enda kandidaten är en gravyr av Cornelis Bloemaert med Bonifatius som stående helgon, varken samtida eller en bild av händelsen. |
+| `pfalzkapellet-i-aachen` | Fotot av domen i Aachen har licensen CC BY-SA 3.0 i en mall med eget krav på attribution som verktyget inte kände igen; enligt rutinen avstår vi hellre än godkänner en licensmall för hand. |
+
+## Europa 3470 f.Kr.–89, nya kandidater (#3121, 2026-12-11)
+
+Tretton av tjugo händelser fick en bild. Kandidaterna hämtades hemifrån (grenen `inkommande/nya-europa-5`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De sju nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `hypogeet-i-hal-saflieni` | Båda kandidaterna är nutida foton av museibyggnadens fasad med skylten, inte av hypogeet. |
+| `hallristningarna-i-hogsbyn` | Riksantikvarieämbetets foto från 1938 visar ristningarna, men filsidan har bara Flickr-märkningen "No known copyright restrictions", som inte är någon av de tillåtna licenserna (bara Library of Congress-märkningen är godkänd); vi avstår hellre. En människa kan pröva om fotot är fritt på annan grund. |
+| `fyndplatsen-la-tene` | Bara ett nutida foto av en informationstavla och en nutida rekonstruktionsteckning av bron vid Cornaux/Les Sauges, en annan plats. |
+| `rom-tar-malta` | Bara en fransk porträttmålning från 1780 och en akvarell av Pantheon i Rom, fel motiv. |
+| `rom-annekterar-cypern` | Enda kandidaten är en bokillustration från 1894 av en kapplöpning med vagnar, fel motiv, och licensen är bara märkningen "No known copyright restrictions". |
+| `tongeren-grundas` | Bara ett nutida foto av torget Grote Markt med parkerade bilar, inga romerska lämningar. |
+| `varusslaget` | Fotot av de rekonstruerade vallarna vid Kalkriese har bara licensen GFDL på filsidan (inte CC BY-SA), som inte är tillåten. |
