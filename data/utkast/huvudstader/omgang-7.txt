@@ -1,0 +1,33 @@
+# Huvudstäder omgång 7 (del av #3074): rikenas id i data/empires/index.json, äldst först.
+# Källorna finns redan på grenen inkommande/huvudstader-kvar (hämtad 2026-12-10 med --huvudstader kvar); ingen ny hämtning behövs.
+# Läs in: git fetch origin inkommande/huvudstader-kvar && git checkout FETCH_HEAD -- inkommande/huvudstader-kvar
+# Sammanställ: python3 tools/huvudstader_lokalt.py inkommande/huvudstader-kvar
+# Urval: riken med en enda huvudstad i Wikidata (P36) och en faktaruta i Wikipedia som länkar till en artikel med samma namn som
+# Wikidatas engelska namn för staden. Flera har ändå fler huvudstäder med årtal i faktarutan; läs den innan du skriver.
+kungariket-arles
+taifan-badajoz
+andra-bulgariska-riket
+khaldjidynastin
+kongoriket
+hotakidynastin
+gronland-koloni
+andra-saudiska-riket
+peru-bolivianska-konfederationen
+republiken-natalia
+oranjefristaten
+sydafrikanska-republiken
+jabal-shammar
+kina
+mongoliet
+tibet
+kungariket-hijaz
+fria-staden-danzig
+weimarrepubliken
+nazityskland
+# reserver
+osttyskland
+vasttyskland
+zimbabwe
+ghaznaviderna
+kyrkostaten
+danishmenderna

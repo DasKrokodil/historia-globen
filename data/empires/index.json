@@ -10837,7 +10837,10 @@
      "wp-tzintzuntzan-site"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Tzintzuntzán", "en": "Tzintzuntzan", "de": "Tzintzuntzan", "es": "Tzintzuntzan", "fr": "Tzintzuntzan"}, "wikidata": "Q1574289", "at": [-101.579, 19.628], "sources": ["wp-purepecha-empire", "wp-tzintzuntzan-site", "wd-tarascan-state", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia länkar till den arkeologiska platsen Tzintzuntzan; Wikidata anger Tzintzuntzan, och om det är platsen eller dagens ort går inte att se i källorna.", "en": "Wikipedia links to the archaeological site of Tzintzuntzan; Wikidata gives Tzintzuntzan, and the sources do not show whether this is the site or the present-day town.", "de": "Wikipedia verweist auf die archäologische Stätte Tzintzuntzan; Wikidata nennt Tzintzuntzan, und aus den Quellen geht nicht hervor, ob die Stätte oder der heutige Ort gemeint ist.", "es": "Wikipedia enlaza con el sitio arqueológico de Tzintzuntzan; Wikidata indica Tzintzuntzan, y las fuentes no muestran si se trata del sitio o de la localidad actual.", "fr": "Wikipédia renvoie au site archéologique de Tzintzuntzan ; Wikidata indique Tzintzuntzan, et les sources ne montrent pas s’il s’agit du site ou de la localité actuelle."}}
+   ]
   },
   {
    "id": "songhairiket",
@@ -11478,7 +11481,10 @@
      "wd-ashanti-empire"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kumasi", "en": "Kumasi", "de": "Kumasi", "es": "Kumasi", "fr": "Kumasi"}, "wikidata": "Q182059", "at": [-1.625, 6.7], "sources": ["wp-asante-empire", "wd-ashanti-empire", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "gronland-koloni",
@@ -48681,7 +48687,10 @@
      "cliopatria"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Yining", "en": "Yining", "de": "Gulja", "es": "Yining", "fr": "Yining"}, "wikidata": "Q866021", "at": [81.317, 43.917], "sources": ["wp-dzungar-khanate", "wd-dzungar-khanate", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Ghulja; Wikidata anger Yining, som där också har det tyska namnet Gulja.", "en": "Wikipedia gives Ghulja; Wikidata gives Yining, which there also has the German name Gulja.", "de": "Wikipedia nennt Ghulja; Wikidata nennt Yining, das dort auf Deutsch Gulja heißt.", "es": "Wikipedia indica Ghulja; Wikidata indica Yining, que allí también tiene el nombre alemán Gulja.", "fr": "Wikipédia indique Ghulja ; Wikidata indique Yining, qui y porte aussi le nom allemand Gulja."}}
+   ]
   },
   {
    "id": "mogulistan",
@@ -50762,7 +50771,10 @@
      "wd-bidar-sultanate"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Bidar", "en": "Bidar", "de": "Bidar", "es": "Bidar", "fr": "Bîdâr"}, "wikidata": "Q461922", "at": [77.55, 17.9], "sources": ["wp-bidar-sultanate", "wd-bidar-sultanate", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "sultanatet-berar",
@@ -50982,7 +50994,10 @@
      "wd-jambi-sultanate"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Jambi", "en": "Jambi", "de": "Jambi", "es": "Jambi", "fr": "Jambi"}, "wikidata": "Q7578", "at": [103.608, -1.629], "sources": ["wp-jambi-sultanate", "wd-jambi-sultanate", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Tanah Pilih och länkar till staden Jambi; Wikidata anger Jambi.", "en": "Wikipedia gives Tanah Pilih and links to Jambi City; Wikidata gives Jambi.", "de": "Wikipedia nennt Tanah Pilih und verweist auf die Stadt Jambi; Wikidata nennt Jambi.", "es": "Wikipedia indica Tanah Pilih y enlaza con la ciudad de Jambi; Wikidata indica Jambi.", "fr": "Wikipédia indique Tanah Pilih et renvoie à la ville de Jambi ; Wikidata indique Jambi."}}
+   ]
   },
   {
    "id": "sultanatet-maguindanao",
@@ -51070,7 +51085,10 @@
      "wd-thonburi-kingdom"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Thonburi", "en": "Thonburi", "de": "Thonburi", "es": "Thonburi", "fr": "Thonburi"}, "wikidata": "Q6580711", "at": [100.486, 13.725], "sources": ["wp-thonburi-kingdom", "wd-thonburi-kingdom", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Thonburi; Wikidata anger posten Thonburi Province.", "en": "Wikipedia gives Thonburi; Wikidata gives the item Thonburi Province.", "de": "Wikipedia nennt Thonburi; Wikidata nennt den Eintrag Thonburi Province.", "es": "Wikipedia indica Thonburi; Wikidata indica el elemento Thonburi Province.", "fr": "Wikipédia indique Thonburi ; Wikidata indique l’élément Thonburi Province."}}
+   ]
   },
   {
    "id": "kungariket-portugal",
@@ -53383,7 +53401,10 @@
      "wd-duchy-of-sandomierz"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Sandomierz", "en": "Sandomierz", "de": "Sandomierz", "es": "Sandomierz", "fr": "Sandomierz"}, "wikidata": "Q193177", "at": [21.75, 50.683], "sources": ["wp-duchy-of-sandomierz", "wd-duchy-of-sandomierz", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "kungariket-kappadokien",
@@ -53474,7 +53495,10 @@
      "wd-kingdom-of-naples"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Neapel", "en": "Naples", "de": "Neapel", "es": "Nápoles", "fr": "Naples"}, "wikidata": "Q2634", "at": [14.249, 40.836], "sources": ["wp-kingdom-of-naples", "wd-kingdom-of-naples", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "indo-grekiska-riken",
@@ -58570,7 +58594,10 @@
      "cliopatria"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Antananarivo", "en": "Antananarivo", "de": "Antananarivo", "es": "Antananarivo", "fr": "Antananarivo"}, "wikidata": "Q3915", "at": [47.525, -18.91], "sources": ["wp-imerina", "wd-merina-kingdom", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "wadai",
@@ -58706,7 +58733,10 @@
      "cliopatria"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Diriyah", "en": "Diriyah", "de": "Diriyya", "es": "Diriyah", "fr": "Dariya"}, "wikidata": "Q277505", "at": [46.576, 24.733], "sources": ["wp-first-saudi-state", "wd-first-saudi-state", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "andra-saudiska-riket",
@@ -58954,7 +58984,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Buchara", "en": "Bukhara", "de": "Buchara", "es": "Bujará", "fr": "Boukhara"}, "wikidata": "Q5764", "at": [64.429, 39.775], "from": 1562, "sources": ["wp-khanate-of-bukhara", "wp-emirate-of-bukhara", "wd-khanate-of-bukhara", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "khanatet-khiva",
@@ -59135,7 +59168,10 @@
      "cliopatria"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kazan", "en": "Kazan", "de": "Kasan", "es": "Kazán", "fr": "Kazan"}, "wikidata": "Q900", "at": [49.114, 55.791], "sources": ["wp-khanate-of-kazan", "wd-khanate-of-kazan", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "astrachankhanatet",
@@ -59226,7 +59262,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Saray-Jük", "en": "Saray-Jük", "de": "Saray-Jük", "es": "Saray-Jük", "fr": "Saraïtchik"}, "wikidata": "Q2996387", "at": [51.733, 47.5], "sources": ["wp-nogai-horde", "wd-nogai-horde", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "andorra",
@@ -60910,7 +60949,10 @@
      "wd-kakatiya-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Warangal", "en": "Warangal", "de": "Varangal", "es": "Warangal", "fr": "Varangal"}, "wikidata": "Q25563103", "at": [79.601, 17.976], "sources": ["wp-kakatiya-dynasty", "wd-kakatiya-dynasty", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "vastra-weidynastin",
@@ -61329,7 +61371,10 @@
      "wp-ashikaga-shogunate"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Heian-kyō", "en": "Heian-kyō", "de": "Heian-kyō", "es": "Heian-kyō", "fr": "Heian-kyō"}, "wikidata": "Q751907", "at": [135.767, 35.0], "sources": ["wp-ashikaga-shogunate", "wd-ashikaga-shogunate", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "kungariket-khotan",
@@ -61794,7 +61839,10 @@
      "wp-kart-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Herat", "en": "Herat", "de": "Herat", "es": "Herat", "fr": "Hérat"}, "wikidata": "Q45313", "at": [62.203, 34.342], "sources": ["wp-kart-dynasty", "wd-kartids", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "hoysala",
@@ -62690,7 +62738,10 @@
      "wp-samma-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Thatta", "en": "Thatta", "de": "Thatta", "es": "Thatta", "fr": "Thatta"}, "wikidata": "Q27212", "at": [67.924, 24.746], "sources": ["wp-samma-dynasty", "wd-samma-dynasty", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "kungariket-sicilien",
@@ -64180,7 +64231,10 @@
      "wp-lodi-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Delhi", "en": "Delhi", "de": "Delhi", "es": "Delhi", "fr": "Delhi"}, "wikidata": "Q1353", "at": [77.217, 28.667], "sources": ["wp-lodi-dynasty", "wd-lodi-dynasty", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "tahiridsultanatet",
@@ -64365,7 +64419,10 @@
      "wd-singosari"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Malang", "en": "Malang", "de": "Malang", "es": "Malang", "fr": "Malang"}, "wikidata": "Q11445", "at": [112.633, -7.969], "sources": ["wp-singhasari", "wd-singhasari", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Tumapel, senare kallad Kutaraja Singhasari, i utkanten av dagens Malang; Wikidata anger staden Malang.", "en": "Wikipedia gives Tumapel, later called Kutaraja Singhasari, on the outskirts of present-day Malang; Wikidata gives the city of Malang.", "de": "Wikipedia nennt Tumapel, später Kutaraja Singhasari genannt, am Rand des heutigen Malang; Wikidata nennt die Stadt Malang.", "es": "Wikipedia indica Tumapel, más tarde llamada Kutaraja Singhasari, en las afueras del actual Malang; Wikidata indica la ciudad de Malang.", "fr": "Wikipédia indique Tumapel, appelée plus tard Kutaraja Singhasari, en périphérie de l’actuelle Malang ; Wikidata indique la ville de Malang."}}
+   ]
   },
   {
    "id": "sayyiderna",
@@ -64411,7 +64468,10 @@
      "wd-delhi-stad"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Delhi", "en": "Delhi", "de": "Delhi", "es": "Delhi", "fr": "Delhi"}, "wikidata": "Q1353", "at": [77.217, 28.667], "sources": ["wp-sayyid-dynasty", "wd-sayyid-dynasty", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "zirider",
