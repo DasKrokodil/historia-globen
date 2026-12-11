@@ -32,7 +32,8 @@ def point_group(gid, sv, en, color, old_group):
     src = v if isinstance(v, dict) and 'point' in v else cp if isinstance(cp, dict) and 'point' in cp else None
     if src is None:
         return None
-    g = {'id': gid, 'name': {'sv': sv, 'en': en}, 'color': color, 'from': src['founded'], 'to': src['dissolved'], 'polities': []}
+    # Namnets övriga språk (de, es, fr) behålls som för grupperna med gräns (#2983: de försvann vid ombyggnad)
+    g = {'id': gid, 'name': keep_langs({'sv': sv, 'en': en}, old_group.get('name')), 'color': color, 'from': src['founded'], 'to': src['dissolved'], 'polities': []}
     if v is not None:
         g['vanished'] = v
     g.update(kept_fields(old_group))
