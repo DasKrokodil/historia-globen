@@ -70,19 +70,30 @@ export function boundsCover(bounds, place) {
   return best;
 }
 
+/** Avståndet (i grader, östvästligt som nordsydligt) mellan skivans mitt och platsens mitt; platsens ruta kan gå förbi ±180. */
+function centerDistance(bounds, place) {
+  const cx = (bounds[0] + bounds[2]) / 2, cy = (bounds[1] + bounds[3]) / 2;
+  const px = (place.west + place.east) / 2, py = (place.south + place.north) / 2;
+  let dx = Infinity;
+  for (const k of [-360, 0, 360]) dx = Math.min(dx, Math.abs(cx - (px + k)));
+  return Math.hypot(dx, cy - py);
+}
+
 /**
  * Skivan för året och platsen (#2702): bland skivorna som gäller året den som täcker mest av platsens ruta, och vid lika täckning den
- * minsta (den mest detaljerade). En skiva som inte når platsen alls väljs aldrig. Utan plats (platsens karta är stängd) ingen skiva.
+ * vars mitt ligger närmast platsens mitt (#3342; förut den minsta rutan). Skivan som gjordes för platsen ligger mitt på den, så den väljs
+ * också när en granne råkar täcka hela rutan (Litauens skiva täcker hela Lettlands ruta) och när rutorna är nästlade (Öland inom Polen).
+ * En skiva som inte når platsen alls väljs aldrig. Utan plats (platsens karta är stängd) ingen skiva.
  */
 export function groundSliceFor(slices, year, place) {
   if (!place || year == null) return null;
-  let best = null, bestCover = 0, bestArea = Infinity;
+  let best = null, bestCover = 0, bestDist = Infinity;
   for (const x of slices) {
     if (!(year >= x.from && (x.to == null || year <= x.to))) continue;
     const cover = boundsCover(x.bounds, place);
     if (cover <= 0) continue;
-    const area = (x.bounds[2] - x.bounds[0]) * (x.bounds[3] - x.bounds[1]);
-    if (cover > bestCover + 1e-9 || (Math.abs(cover - bestCover) <= 1e-9 && area < bestArea)) { best = x; bestCover = cover; bestArea = area; }
+    const dist = centerDistance(x.bounds, place);
+    if (cover > bestCover + 1e-9 || (Math.abs(cover - bestCover) <= 1e-9 && dist < bestDist)) { best = x; bestCover = cover; bestDist = dist; }
   }
   return best;
 }

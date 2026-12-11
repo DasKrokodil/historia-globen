@@ -60,7 +60,7 @@ LAND_URL = ortnamn.BASE + 'ne_10m_land.geojson'
 SRC_PPD = 60.0                 # källans bildpunkter per grad: 21 600 / 360
 SRC_W, SRC_H = 21600, 10800
 # Marginal runt platsens ruta, andel av längsta sidan (ortnamn.frame), per plats. Rutor får ligga inom varandra (Ölands ruta inom Polens; Ölands marginal är 0,45 så att dess norrkant ligger söder om Polens,
-# beslutet 2026-12-07, punkt 5): groundSliceFor väljer mest täckning och sedan minsta ruta. Delvis överlappande rutor tillåts sedan
+# beslutet 2026-12-07, punkt 5): groundSliceFor väljer mest täckning och sedan den vars mitt ligger närmast platsens mitt (#3342). Delvis överlappande rutor tillåts sedan
 # beslutet 2026-12-11 (#3018); identiska rutor underkänns av scripts/validate-site.py.
 PLATSER = {'oland': 0.45, 'polen': 0.5, 'egypten': 0.5, 'island': 0.5, 'kenya': 0.5, 'taiwan': 0.5, 'cypern': 0.5}
 MARGINAL = 0.5                 # marginal för platser som inte står i PLATSER (andel av längsta sidan); samma som pilotens 0,5: med 0,3 syns skivans kant i datorfönstret (#3018)
