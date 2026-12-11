@@ -702,6 +702,21 @@
       }
     },
     {
+      "eventId": "antwerpens-bors-1531",
+      "eventTitle": "Antwerpens börs öppnar",
+      "file": "images/events/antwerpens-bors-1531.webp",
+      "kind": "historisk",
+      "credit": "Maxime Lalanne / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-antwerpens-bors-1531",
+        "title": "Maxime Lalanne Börse von Antwerpen – Maxime Lalanne (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Maxime_Lalanne_B%C3%B6rse_von_Antwerpen.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "apollo-11",
       "eventTitle": "Apollo 11 landar på månen",
       "file": "images/events/apollo-11.webp",
@@ -1974,6 +1989,21 @@
       }
     },
     {
+      "eventId": "brestbibeln",
+      "eventTitle": "Brestbibeln ges ut",
+      "file": "images/events/brestbibeln.webp",
+      "kind": "historisk",
+      "credit": "Okänd (tryck från 1563) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-brestbibeln",
+        "title": "Brest Bible - title page (67678265) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Brest_Bible_-_title_page_(67678265).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "bretton-woods-konferensen",
       "eventTitle": "Bretton Woods-konferensen",
       "file": "images/events/bretton-woods-konferensen.webp",
@@ -2814,6 +2844,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg",
         "license": "Public domain",
         "checked": "2026-11-20"
+      }
+    },
+    {
+      "eventId": "dackefejden",
+      "eventTitle": "Dackefejden",
+      "file": "images/events/dackefejden.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-dackefejden",
+        "title": "Gustav Vasa triumphs 4 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gustav_Vasa_triumphs_4.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -4785,6 +4830,21 @@
       }
     },
     {
+      "eventId": "gripsholms-slott-1537",
+      "eventTitle": "Gustav Vasa bygger Gripsholm",
+      "file": "images/events/gripsholms-slott-1537.webp",
+      "kind": "historisk",
+      "credit": "Håkan Svensson (Xauxa) / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-gripsholms-slott-1537",
+        "title": "Gripsholms slott view2 – Xauxa Håkan Svensson (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gripsholms_slott_view2.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "grito-de-dolores",
       "eventTitle": "Grito de Dolores",
       "file": "images/events/grito-de-dolores.webp",
@@ -5409,6 +5469,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Torre_de_H%C3%A9rcules_2023.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "hertigdomet-kurland-bildas",
+      "eventTitle": "Hertigdömet Kurland bildas",
+      "file": "images/events/hertigdomet-kurland-bildas.webp",
+      "kind": "historisk",
+      "credit": "Šiaulių „Aušros“ muziejus / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-hertigdomet-kurland-bildas",
+        "title": "Double-Denar of the Duchy of Courland and Semigallia with Steponas Batoras monogram and Vytis (Waykimas), 1578 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Double-Denar_of_the_Duchy_of_Courland_and_Semigallia_with_Steponas_Batoras_monogram_and_Vytis_(Waykimas),_1578.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -8217,6 +8292,21 @@
       }
     },
     {
+      "eventId": "lublinunionen",
+      "eventTitle": "Lublinunionen: Polen och Litauen blir en stat",
+      "file": "images/events/lublinunionen.webp",
+      "kind": "historisk",
+      "credit": "Jan Matejko / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-lublinunionen",
+        "title": "Lublin Union 1569 – Jan Matejko (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Lublin_Union_1569.PNG",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "luftkriget-mot-irak-1991",
       "eventTitle": "Koalitionen inleder luftkriget",
       "file": "images/events/luftkriget-mot-irak-1991.webp",
@@ -8607,6 +8697,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Coral_Reef_Bleaching.jpg",
         "license": "CC BY 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "maste-pauls-altare-i-levoca",
+      "eventTitle": "Mäster Pauls altare i Levoča",
+      "file": "images/events/maste-pauls-altare-i-levoca.webp",
+      "kind": "historisk",
+      "credit": "Gerda Arendt / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-maste-pauls-altare-i-levoca",
+        "title": "St. James, Levoča, Main altar, 2017 – Gerda Arendt (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:St._James,_Levo%C4%8Da,_Main_altar,_2017.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -9513,6 +9618,21 @@
       }
     },
     {
+      "eventId": "nederlulea-kyrka-invigs",
+      "eventTitle": "Nederluleå kyrka invigs",
+      "file": "images/events/nederlulea-kyrka-invigs.webp",
+      "kind": "historisk",
+      "credit": "Lars Falkdalen Lindahl / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-nederlulea-kyrka-invigs",
+        "title": "Nederluleå church October 2011 – Lars Falkdalen Lindahl (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Nederlule%C3%A5_church_October_2011.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "nero-och-korinthkanalen",
       "eventTitle": "Nero börjar gräva en kanal genom Korinthiska näset",
       "file": "images/events/nero-och-korinthkanalen.webp",
@@ -10127,6 +10247,21 @@
         "title": "Osebergskipet 2016 – Petter Ulleland (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Osebergskipet_2016.jpg",
         "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "osmanerna-intar-buda",
+      "eventTitle": "Osmanerna intar Buda",
+      "file": "images/events/osmanerna-intar-buda.webp",
+      "kind": "historisk",
+      "credit": "Okänd gravör efter samtida bild / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-osmanerna-intar-buda",
+        "title": "Budavár ostroma 1541 – Tolnai -korabeli kép alapján (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Budav%C3%A1r_ostroma_1541.jpg",
+        "license": "Public domain",
         "checked": "2026-12-11"
       }
     },
@@ -13458,6 +13593,21 @@
       }
     },
     {
+      "eventId": "silvret-i-sala",
+      "eventTitle": "Silvret i Sala",
+      "file": "images/events/silvret-i-sala.webp",
+      "kind": "historisk",
+      "credit": "Riggwelter / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-silvret-i-sala",
+        "title": "Queen Christina shaft, Sala Silver mine, Sala, Sweden – Photo: Riggwelter , March 26, 2006. (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Queen_Christina_shaft,_Sala_Silver_mine,_Sala,_Sweden.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "simmarnas-grotta",
       "eventTitle": "Simmarnas grotta i Gilf Kebir",
       "file": "images/events/simmarnas-grotta.webp",
@@ -14670,6 +14820,21 @@
       }
     },
     {
+      "eventId": "slaget-vid-mohacs",
+      "eventTitle": "Slaget vid Mohács",
+      "file": "images/events/slaget-vid-mohacs.webp",
+      "kind": "historisk",
+      "credit": "Mór Than / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-mohacs",
+        "title": "Than Mór Mohácsi csata – Mór Than (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Than_M%C3%B3r_Moh%C3%A1csi_csata.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "slaget-vid-mohi",
       "eventTitle": "Slaget vid Mohi",
       "file": "images/events/slaget-vid-mohi.webp",
@@ -15640,6 +15805,21 @@
         "id": "commons-bild-staronova-synagogan",
         "title": "Old New Synagogue 01(js) – Jerzy Strzelecki (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Old_New_Synagogue_01(js).jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "stenkyrkan-i-backen",
+      "eventTitle": "Stenkyrkan i Backen byggs",
+      "file": "images/events/stenkyrkan-i-backen.webp",
+      "kind": "historisk",
+      "credit": "Jonny Hansson / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-stenkyrkan-i-backen",
+        "title": "Backens kyrka Umeå – Jonny Hansson (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Backens_kyrka_Ume%C3%A5.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-12-11"
       }
@@ -17262,6 +17442,21 @@
       }
     },
     {
+      "eventId": "utrechtunionen-1579",
+      "eventTitle": "Utrechtunionen",
+      "file": "images/events/utrechtunionen-1579.webp",
+      "kind": "historisk",
+      "credit": "Okänd skrivare / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-utrechtunionen-1579",
+        "title": "Unie van Utrecht (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Unie_van_Utrecht.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "vadstena-kloster",
       "eventTitle": "Vadstena kloster grundas",
       "file": "images/events/vadstena-kloster.webp",
@@ -17694,6 +17889,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Rock_painting_of_Wandjina_from_Bachsten_Camp.jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "warszawakonfederationen",
+      "eventTitle": "Warszawakonfederationen lovar religionsfrihet",
+      "file": "images/events/warszawakonfederationen.webp",
+      "kind": "historisk",
+      "credit": "Okänd skrivare / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-warszawakonfederationen",
+        "title": "Akt Konfederacji Warszawskiej – Unknown Unknown from Warsaw (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Akt_Konfederacji_Warszawskiej.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
