@@ -1,0 +1,41 @@
+{
+ "enhet": "iphone13",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 8,
+ "handlingar": 59,
+ "möjliga_döda_klick": 2,
+ "konsolfel": 0,
+ "tid_s": 374,
+ "möjliga_döda_klick_rader": [
+  {
+   "steg": 35,
+   "cmd": "tryck",
+   "args": [
+    190,
+    125
+   ],
+   "mål": {
+    "tagg": "input",
+    "text": "Search events, wars, states and areas, c",
+    "storlek": "326×44"
+   }
+  },
+  {
+   "steg": 47,
+   "cmd": "tryck",
+   "args": [
+    160,
+    28
+   ],
+   "mål": {
+    "tagg": "aside",
+    "id": "intro",
+    "text": "Step 1 of 3 × One year, one place Start ",
+    "storlek": "390×664"
+   }
+  }
+ ],
+ "konsolfel_unika": [],
+ "körmapp_med_skärmbilder": "omgang/vag1/p12-rastlos-iphone13/bild"
+}

@@ -163,6 +163,20 @@ const beforeHumanDomain = year => year < clampYear(year, { from: MIN_YEAR });
 /** Börjar händelsen före tidslinjens första år (#942)? Reglaget kan då inte stå på dess första år. */
 export const beforeTimelineStart = e => Number.isFinite(e?.start) && beforeHumanDomain(e.start);
 
+/**
+ * Raden i ett öppet kort när året har flyttats sedan kortet öppnades (#3413, U-03, beslut 2026-12-11): "Från 1324 · du står nu på 1889", så att
+ * kortet inte ser ut att gälla "nu". Tom text när året står kvar där kortet öppnades, och när det ligger inom händelsens egen tid (ett krig som
+ * pågår 1337–1453 gäller fortfarande 1400). Ren funktion: openedYear är året när kortet öppnades, nowYear året nu.
+ */
+export function detailYearNote(e, openedYear, nowYear) {
+  if (!e || !Number.isFinite(openedYear) || !Number.isFinite(nowYear)) return '';
+  const now = Math.floor(nowYear);
+  if (now === Math.floor(openedYear)) return '';
+  const from = Math.floor(e.start), to = Math.floor(e.end ?? e.start);
+  if (Number.isFinite(from) && now >= from && now <= (Number.isFinite(to) ? to : from)) return '';
+  return ui('detail.fromYear', { when: formatEventTime(e), now: formatYear(now) });
+}
+
 /** Förhistoria före 10 000 f.Kr.: texten räknar i år sedan medan årtalen står i f.Kr., så faktarutan förklarar skillnaden (#1384). */
 const inDeepTime = e => Number.isFinite(e?.start) && e.start < -9999;
 
@@ -290,6 +304,27 @@ export function markBrokenImage(img) {
 
 /** Diskret knapp "Rapportera faktafel" nedtill i faktarutan, bredvid granskningsstatusen. */
 const reportBtn = ({ type, id, label }) => `<button type="button" class="link-btn report-btn" data-report-type="${esc(type)}" data-report-id="${esc(id)}" data-report-label="${esc(label)}" aria-haspopup="dialog" aria-controls="feedback">${esc(ui('detail.report'))}</button>`;
+
+/**
+ * Rapportera faktafel direkt under raden Källor (#3405, U-15): knappen låg längst ned inne i det hopfällda avsnittet och hittades
+ * först efter flera handlingar. Raden står utanför avsnittet och syns därför också när det är hopfällt.
+ */
+const reportRow = html => `<div class="detail-report-row">${html}</div>`;
+
+/**
+ * Ett avsnitt i faktarutan som fälls ut (Källor, Hur vet vi det, Källor och karta) rullas in i bild (#3405, U-15): annars fälls listan ut
+ * under kortets nedre kant och det ser ut som att inget händer. 'nearest' rör inte kortet om avsnittet redan syns.
+ */
+function bindSourceScroll(detail) {
+  // Klicket på rubriken (mus, tryck och tangentbord ger alla ett klick), inte toggle-händelsen: den kommer också när ett kort ritas om med avsnittet öppet
+  detail.addEventListener('click', ev => {
+    const d = ev.target.closest?.('summary')?.parentElement;
+    if (!d?.matches?.('details.detail-about, details.how-know, details.facts-section')) return;
+    requestAnimationFrame(() => {
+      if (d.open) d.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+}
 
 let speechBinding = null;
 
@@ -546,6 +581,7 @@ export class Panel {
     for (const e of events) for (const tag of (isVisibleReview(e.review) ? eventTags(e) : [])) this.tagCounts.set(tag, (this.tagCounts.get(tag) ?? 0) + 1);
     // Bilden i faktarutan som inte laddas (#884): error bubblar inte, så lyssnaren fångar på vägen ned
     detail.addEventListener('error', ev => { if (ev.target?.tagName === 'IMG') markBrokenImage(ev.target); }, true);
+    bindSourceScroll(detail);
     this.onSelect = () => {};
     this.onFilter = () => {};
     this.onSources = () => {};
@@ -562,6 +598,9 @@ export class Panel {
     this.onEndTheme = () => {};
     this.onPlaceFlat = null; // (plats) => Visa i Platt karta (#1161): knappen i platsens kort visas bara när återanropet finns
     this.selectedId = null;
+    this.yearNow = null; // året nu (setDetailYear) och året när det öppna händelsekortet öppnades: raden Från … märker kortet när de skiljer sig (#3413)
+    this.detailYear0 = null;
+    this.detailEvent = null;
     this.shown = null; // det faktarutan visar just nu; en rad som laddas klart ritar bara om samma ruta (#337)
     this.expandedRegions = new Set();
     this.copy = panel;
@@ -716,7 +755,7 @@ export class Panel {
     if (this.tabs) this.tabs.hidden = true; // visas igen när listan har världsdelar att välja mellan
     if (this.countNote) this.countNote.hidden = true; // visas när det finns händelser som ligger nära men inte räknas i märket
     if (!eventsOn) {
-      this.count.textContent = '0';
+      this.count.textContent = '–'; // inte 0: det läses som "här finns inget" (#3404, U-01); aria-label säger att lagret är av
       this.toggle.setAttribute('aria-label', this.accessibleName(t(this.copy.eventsOff)));
       this.sub.textContent = t(this.copy.eventsOff);
       const help = document.createElement('p');
@@ -819,10 +858,12 @@ export class Panel {
       const fine = !!labels?.fine, whole = Math.floor(year);
       return [formatOffset(when, fine ? dist : when === 'past' ? whole - e.end : e.start - whole, fine)];
     };
-    const row = (v, name = '') => { const { e, inside, partial } = v; return `
+    // Kategorin som text (#3409, U-27): färgpricken ensam når inte den som inte ser färgen. Namnet står i knappens namn (skärmläsare) och som liten text först i
+    // metaraden på bred skärm (.cat, css döljer den i smal skärm, där raden är trång)
+    const row = (v, name = '') => { const { e, inside, partial } = v; const cat = CAT[e.category] ? t(CAT[e.category].name) : ''; return `
           <li class="event-item${inside ? '' : ' is-near'}${partial ? ' is-partial' : ''}${e.id === this.selectedId ? ' is-selected' : ''}">
-            <button type="button" class="event-btn" data-id="${esc(e.id)}" aria-label="${esc([...offset(v), `${formatEventTime(e)}, ${t(e.title)}${name ? `, ${regionName(name)}` : ''}`, ...notes(e, partial), reviewLabel(e.review, 'Händelsen')].join(', '))}"${e.id === this.selectedId ? ' aria-current="true"' : ''}>
-              <span class="dot" style="background:${CAT[e.category]?.color}"></span><span class="ttl"${langAttr(e.title)}>${esc(t(e.title))}</span><span class="meta">${esc([...offset(v), formatEventTime(e), t(e.place), ...notes(e, partial)].join(' · '))}</span>
+            <button type="button" class="event-btn" data-id="${esc(e.id)}" aria-label="${esc([...offset(v), `${formatEventTime(e)}, ${t(e.title)}${cat ? `, ${cat}` : ''}${name ? `, ${regionName(name)}` : ''}`, ...notes(e, partial), reviewLabel(e.review, 'Händelsen')].join(', '))}"${e.id === this.selectedId ? ' aria-current="true"' : ''}>
+              <span class="dot" style="background:${CAT[e.category]?.color}"></span><span class="ttl"${langAttr(e.title)}>${esc(t(e.title))}</span><span class="meta">${cat ? `<span class="cat">${esc(cat)} · </span>` : ''}${esc([...offset(v), formatEventTime(e), t(e.place), ...notes(e, partial)].join(' · '))}</span>
             </button>
           </li>`; };
     const present = [...groups].filter(([, vs]) => vs.length);
@@ -1157,10 +1198,16 @@ export class Panel {
   }
 
   /** Minimalt kort för ett kartlagt rike utan faktaruta: bara namn, kartans år och källförklaring. */
-  showEmpireBoundaryCard({ name, color, span, focus = false }) {
+  showEmpireBoundaryCard(opts) {
+    const { name, color, span, focus = false, capitalNow = [], capitalUnknown = null } = opts;
     const hadFocus = this.detail.contains(document.activeElement);
+    // Huvudstäderna (#3436): ett rike utan faktaruta kan ha huvudstäder eller "huvudstad okänd"; källorna står under dem
+    const capSrcIds = [...new Set([...capitalNow.flatMap(c => c.sources), ...(capitalUnknown?.sources ?? [])])];
     this.selectedId = null;
     this.shown = null;
+    const pending = capSrcIds.length ? this._whenLoaded(needDetails([]), () => this.showEmpireBoundaryCard({ ...opts, focus: false })) : false;
+    const capSrcs = capSrcIds.map(id => this.srcById?.[id]).filter(Boolean);
+    const caps = `${capitalNow.length ? capitalNowHtml(capitalNow) : ''}${capitalUnknown ? capitalUnknownHtml(capitalUnknown) : ''}`;
     this.curve = this.curveArgs = null;
     delete this.detail.dataset.eventId;
     delete this.detail.dataset.facts;
@@ -1171,6 +1218,7 @@ export class Panel {
       <h3>${esc(name)}</h3>
       <p class="facts-year">${esc(ui('empire.mapData', { span }))}</p>
       <p class="detail-note">${esc(ui('empire.approxBoundary'))}</p>
+      ${caps ? `${caps}${srcLine(capSrcs, pending)}` : ''}
       <button type="button" class="link-btn empire-about-sources">${esc(ui('empire.aboutSources'))}</button>`;
     this.setDetailOpen(true);
     this.detail.scrollTop = 0;
@@ -1226,11 +1274,13 @@ export class Panel {
     const sourcesAndMap = `${mapNote ? `<aside class="detail-note"><h4>${esc(ui('facts.aboutMap'))}</h4><p>${esc(mapNote)}</p>${empireMapKey}</aside>` : ''}
       ${srcLine(srcs, pending)}
       ${pending ? '' : howWeKnowRow(srcs, f.review, f.note?.kind === 'disagreement', this.howTour?.())}
-      <div class="detail-actions">${reviewRow(f.review, subj)}${this.onReport && report ? reportBtn(report) : ''}</div>`;
+      <div class="detail-actions">${reviewRow(f.review, subj)}${this.onReport && report && !isEmpire ? reportBtn(report) : ''}</div>`;
+    // Ett riks Källor och karta är ett hopfällt avsnitt: Rapportera faktafel står under det, som i händelsekortet (#3405)
+    const reportBelow = isEmpire && this.onReport && report ? reportRow(reportBtn(report)) : '';
     const body = isEmpire ? `
       ${hasOverview ? `<details class="facts-section" open><summary>${esc(ui('facts.overview'))}</summary>${overview}</details>` : ''}
       ${development ? `<details class="facts-section"><summary>${esc(ui('facts.development'))}</summary>${development}</details>` : ''}
-      <details class="facts-section"${hasOverview ? '' : ' open'}><summary>${esc(ui('facts.sourcesMap'))}</summary>${sourcesAndMap}</details>` : `
+      <details class="facts-section"${hasOverview ? '' : ' open'}><summary>${esc(ui('facts.sourcesMap'))}</summary>${sourcesAndMap}</details>${reportBelow}` : `
       ${overview}
       ${origin ? `<p class="war-link">${symbol ? ui('facts.originSymbol', { symbol: symbol.replace('rel-sym-h', 'rel-sym-in') }) : esc(ui('facts.origin'))} <button type="button" class="link-btn" data-goto="${esc(origin.id)}">${esc(t(origin.title))}</button> <span class="meta">${esc(formatEventTime(origin))} · ${esc(t(origin.place))}</span></p>` : ''}
       ${development}
@@ -1290,6 +1340,19 @@ export class Panel {
     if (this.curve?.fig.isConnected) this.curve.curve.setYear(this.curve.fig, year);
   }
 
+  /** Året nu (anropas av refresh() i js/controllers/render.js): märker ett öppet händelsekort som inte längre hör till året (#3413). */
+  setDetailYear(year) {
+    this.yearNow = year;
+    this.syncYearNote();
+  }
+  syncYearNote() {
+    const note = this.detail.querySelector?.('[data-year-note]'), e = this.detailEvent;
+    if (!note || !e || this.detail.dataset?.eventId !== e.id) return; // ett annat slags kort (rike, religion) har ingen rad
+    const text = detailYearNote(e, this.detailYear0, this.yearNow);
+    if (note.textContent !== text) note.textContent = text;
+    note.hidden = !text;
+  }
+
   /**
    * (i)-knappen vid granskningsstatusen (#310): fäller ut och in förklaringen. Escape stänger först förklaringen
    * och lämnar fokus på knappen; faktarutan stängs först vid nästa Escape.
@@ -1338,6 +1401,8 @@ export class Panel {
     // Noten och Om uppgifterna (#1571) står kvar öppna när samma händelse ritas om
     const noteOpen = same && !!this.detail.querySelector('details.detail-note[open]');
     const aboutOpen = same && !!this.detail.querySelector('details.detail-about[open]');
+    if (!same) this.detailYear0 = this.yearNow; // en omritning av samma händelse (språk, laddad detaljfil) behåller året kortet öppnades vid (#3413)
+    this.detailEvent = e;
     this.detail.dataset.eventId = e.id;
     this.detail.className = `detail detail-card frame-${st.frame}`;
     delete this.detail.dataset?.facts; // inget rikeskort längre: dess huvudstad syns inte (#3076)
@@ -1363,6 +1428,7 @@ export class Panel {
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
       <h3${langAttr(e.title)}>${esc(t(e.title))}</h3>
+      <p class="detail-year-note" data-year-note hidden></p>
       <div class="meta meta-when">${esc(formatEventTime(e))}${evidence.marker('date')}${mark}${ago ? ` · <span class="meta-ago">${esc(ago)}</span>` : ''}</div>
       <div class="meta meta-where"><span class="meta-place">${esc(placeText)}</span>${evidence.marker('location')} · ${esc(t(CAT[e.category]?.name))}</div>
       ${tagMarks(e, this.tags)}
@@ -1397,14 +1463,15 @@ export class Panel {
         <div class="detail-actions">
           ${reviewRow(e.review, 'Händelsen')}
           ${loading ? '' : `<button type="button" class="link-btn" data-citation>${esc(ui('citation.copy'))}</button><span data-citation-status role="status" aria-live="polite"></span>`}
-          ${this.onReport ? reportBtn({ type: 'event', id: e.id, label: t(e.title) }) : ''}
         </div>
-      </details>`;
+      </details>
+      ${this.onReport ? reportRow(reportBtn({ type: 'event', id: e.id, label: t(e.title) })) : ''}`;
     // En källhänvisning [n] i texten pekar på en rad i Om uppgifterna: öppna avsnittet först, så att länken har något att hoppa till
     for (const a of this.detail.querySelectorAll('.evidence-ref a')) a.addEventListener('click', () => { this.detail.querySelector('details.detail-about')?.setAttribute('open', ''); });
     for (const tag of keepOpen) this.detail.querySelector(`details.tag-mark[data-tag="${CSS.escape(tag)}"]`)?.setAttribute('open', '');
     this.detail.scrollTop = 0;
     this.setDetailOpen(true);
+    this.syncYearNote();
     bindReadAloud(this.detail.querySelector('[data-read-aloud]'), this.detail.querySelector('[data-read-aloud-status]'), speechText);
     this.detail.querySelector('[data-close]').addEventListener('click', () => this.onSelect(null));
     for (const b of this.detail.querySelectorAll('[data-goto]')) b.addEventListener('click', () => this.onSelect(b.dataset.goto));

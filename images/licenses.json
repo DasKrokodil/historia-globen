@@ -4920,6 +4920,21 @@
       }
     },
     {
+      "eventId": "forsta-boktryckeriet-i-amerika",
+      "eventTitle": "Det första boktryckeriet i Amerika",
+      "file": "images/events/forsta-boktryckeriet-i-amerika.webp",
+      "kind": "historisk",
+      "credit": "John Carter Brown Library / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-forsta-boktryckeriet-i-amerika",
+        "title": "Tryck från Casa de Juan Cromberger i Mexiko, 1544 (John Carter Brown Library, Wikimedia Commons)",
+        "url": "https://commons.wikimedia.org/wiki/File:Este_es_vn_co(m)pe(n)dio_breue_que_tracta_d(e)la_manera_de_como_se_ha(n)_de_hazer_las_p(ro)cessiones-_(IA_esteesvncompendi00deny).pdf",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "forsta-flottan-sydney",
       "eventTitle": "Första flottan når Sydney",
       "file": "images/events/forsta-flottan-sydney.webp",

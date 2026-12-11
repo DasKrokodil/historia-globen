@@ -6,8 +6,10 @@
    färre än 4 sekler, färre än 3 kategorier utöver krig, mer än 50 % krig. Gränsfallen (12 händelser, 4 sekler,
    3 kategorier, 50 % krig) varnar inte, och både kind "war" och kategorin krig räknas som krig.
 2. Hela valideringen mot en kopia av dist/ med ett konstruerat land som har 5–11 händelser: varningen skrivs till stderr
-   med landets id, bygget stoppas inte (utgångskod 0), och inget av de verkliga länderna får en felaktig varning här.
-   Förutsätter att dist/ är byggd (bash scripts/build-site.sh), som i CI.
+   med landets id, bygget stoppas inte (utgångskod 0), och varje verkligt land som varnas är märkt thin i data/platser.json
+   (#3424, beslut 2026-12-11) och varnas som "känd tunn". Ett omärkt tunt land och ett märkt land som håller riktlinjen
+   (föråldrad märkning) gör testet rött; prov med provlandet märkt och omärkt, ett märkt land som håller riktlinjen och
+   thin på ett landskap (stoppar bygget) visar det. Förutsätter att dist/ är byggd (bash scripts/build-site.sh), som i CI.
 Körs i CI: python3 -I tests/hallbarhet-test.py
 """
 import copy
@@ -106,6 +108,7 @@ else:
             mall = copy.deepcopy(next(p for p in doc['places'] if p['type'] == 'country'))
             orig_id = mall['id']
             mall['id'] = 'provland'
+            mall.pop('thin', None)  # provlandet är omärkt, också om mallandet är ett känt tunt land (#3424)
             mall['boundary']['geometry'] = {'type': 'Polygon', 'coordinates': [[
                 [lon0 - r, lat0 - r], [lon0 + r, lat0 - r], [lon0 + r, lat0 + r], [lon0 - r, lat0 + r], [lon0 - r, lat0 - r]]]}
             doc['places'].append(mall)
@@ -121,16 +124,72 @@ else:
             rader = [x for x in run.stderr.splitlines() if 'VARNING' in x and 'hållbarhetsriktlinjen' in x]
             check(any('(provland)' in x and 'synliga händelser' in x for x in rader),
                   f'provland ska varnas för antalet händelser: {rader}')
-            # Bosnien och Hercegovina (#1835) och Serbien (#1836) når femhändelsekravet men ligger under riktvärdet tolv.
-            # Ukraina (#1843, #2790): krigsandelen sänktes under 50 % med nio händelser som inte är krig, så landet varnas inte längre.
-            kanda_tunna = ('(bosnien-och-hercegovina)', '(serbien)', '(slovenien)', '(kroatien)', '(montenegro)')
-            check(all('(provland)' in x or any(k in x for k in kanda_tunna) for x in rader),
-                  f'bara provland och kända tunna länder ska varnas (övriga länder håller riktlinjen i dag): {rader}')
+            # Kända tunna länder (#3424, beslut 2026-12-11): listan står i datan (thin på landet i data/platser.json), inte här.
+            # Varje land som varnas ska vara märkt och ha etiketten "känd tunn"; ett omärkt tunt land gör testet rött, och ett
+            # märkt land som håller riktlinjen också (föråldrad märkning: ta bort thin). Provlandet är omärkt och undantas.
+            def markningsfel(rader, places, undantag=()):
+                thin_ids = {p['id'] for p in places if p.get('type') == 'country' and p.get('thin') is not None}
+                out = []
+                for x in rader:
+                    pid = x.split('platser.json (', 1)[-1].split(')', 1)[0]
+                    if pid in undantag:
+                        continue
+                    if '(föråldrad märkning)' in x:
+                        out.append(f'{pid} håller riktlinjen men är märkt thin; ta bort thin ur data/platser.json: {x}')
+                    elif pid not in thin_ids or not x.startswith('validate-site: VARNING (känd tunn):'):
+                        out.append(f'{pid} varnas men är inte märkt thin i data/platser.json (#3424); märk landet eller fyll på: {x}')
+                return out
+
+            for f in markningsfel(rader, doc['places'], undantag=('provland',)):
+                check(False, f)
+            prov_rader = [x for x in rader if '(provland)' in x]
+            check(prov_rader and all(x.startswith('validate-site: VARNING (omärkt):') for x in prov_rader)
+                  and any('saknar thin' in x for x in prov_rader), f'provland är omärkt och ska varnas som omärkt: {prov_rader}')
+            # Prov: ett konstruerat omärkt tunt land (provland utan thin) är rött i samma kontroll
+            check(any('provland' in f for f in markningsfel(rader, doc['places'])),
+                  'ett omärkt tunt land ska ge fel i kontrollen av märkningen')
+
+            # Prov i samma kopia: provland märkt thin är grönt ("känd tunn"), och ett land som håller riktlinjen och märks thin
+            # ger varningen om föråldrad märkning, som kontrollen räknar som fel
+            prov = doc['places'][-1]
+            prov['thin'] = {'reason': 'prov'}
+            fri = next((p for p in doc['places'] if p.get('type') == 'country' and p.get('thin') is None
+                        and p.get('review') in ('source-checked', 'two-sources')
+                        and not any(f"({p['id']})" in x for x in rader)), None)
+            check(fri is not None, 'hittade inget land som håller riktlinjen att pröva föråldrad märkning på')
+            if fri:
+                fri['thin'] = {'reason': 'prov'}
+            fil.write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')
+            run = subprocess.run([sys.executable, '-I', str(ROOT / 'scripts' / 'validate-site.py'), str(kopia)],
+                                 capture_output=True, text=True, timeout=300)
+            rader2 = [x for x in run.stderr.splitlines() if 'VARNING' in x and 'hållbarhetsriktlinjen' in x]
+            check(run.returncode == 0, f'märkningen får inte stoppa bygget (utgångskod {run.returncode}): {run.stderr[-800:]}')
+            prov_rader = [x for x in rader2 if '(provland)' in x]
+            check(prov_rader and all(x.startswith('validate-site: VARNING (känd tunn):') for x in prov_rader),
+                  f'provland märkt thin ska varnas som känd tunn: {prov_rader}')
+            fel2 = markningsfel(rader2, doc['places'])
+            check(not any('provland' in f for f in fel2), f'ett märkt tunt land ska vara grönt i kontrollen: {fel2}')
+            if fri:
+                check(any(f"({fri['id']})" in x and '(föråldrad märkning)' in x for x in rader2),
+                      f"{fri['id']} håller riktlinjen och är märkt thin: varningen om föråldrad märkning saknas: {rader2}")
+                check(any(fri['id'] in f and 'ta bort thin' in f for f in fel2),
+                      f"föråldrad märkning på {fri['id']} ska ge fel i kontrollen: {fel2}")
+                fri.pop('thin')
+            prov.pop('thin')
+
             # En plats av en annan typ varnas inte, hur få händelser den än har
             mall['type'] = 'landskap'
             # Ett landskap får varken huvudstad (#3182) eller landets historia (#2557); mallandet har båda (#3222)
             mall.pop('capitals', None)
             mall.pop('history', None)
+            # thin (#3424) får bara stå på ett land: på ett landskap stoppar det bygget
+            mall['thin'] = {'reason': 'prov'}
+            fil.write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')
+            run = subprocess.run([sys.executable, '-I', str(ROOT / 'scripts' / 'validate-site.py'), str(kopia)],
+                                 capture_output=True, text=True, timeout=300)
+            check(run.returncode != 0 and 'thin (känt tunt land, #3424) får bara stå' in run.stderr,
+                  f'thin på ett landskap ska stoppa bygget: {run.returncode} {run.stderr[-800:]}')
+            mall.pop('thin')
             fil.write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')
             run = subprocess.run([sys.executable, '-I', str(ROOT / 'scripts' / 'validate-site.py'), str(kopia)],
                                  capture_output=True, text=True, timeout=300)

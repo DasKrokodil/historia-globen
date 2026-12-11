@@ -8,7 +8,7 @@ import { buildIndex, search as searchIndex } from './search-index.js';
 import { isGlobal, hasPoint } from './global-events.js';
 import { createGlobalBox } from './ui/global-box.js';
 import { placeSuggestions, eventsNear, RADIUS_KM } from './place-search.js';
-import { applyStatic, setupLangPicker, takeReturnYear, LANG_INFO, ui } from './i18n.js';
+import { applyStatic, setupLangPicker, takeReturnYear, takeReturnView, LANG_INFO, ui } from './i18n.js';
 import { bindStatus, say } from './ui/status.js';
 import { Globe, paintBase } from './globe.js';
 import { paintRegionBase, loadWater, waterLoaded } from './region-paper.js';
@@ -52,6 +52,7 @@ import { createRegion } from './controllers/region.js';
 import { createGround } from './controllers/ground.js';
 import { createAddress } from './controllers/address.js';
 import { createJumpBack } from './controllers/jump-back.js';
+import { createRestart } from './controllers/restart.js';
 import { createLinkNotice } from './controllers/link-notice.js';
 import { createPresentation } from './controllers/presentation.js';
 import { startView, WIDE_QUERY, hasSharedAddress, chooseStartView, readSavedView, saveView } from './start-view.js';
@@ -785,6 +786,8 @@ async function start() {
   };
   // Inställningar (#1574): rörelse och pauser, flyttade från Lager till Mer
   const settingsCard = new Help({ root: $('settings'), button: $('btn-settings'), close: $('settings-close') });
+  // Om projektet (#3414): samma kort som Inställningar; raderna längst ned öppnar förslagsformuläret och Om källorna
+  const aboutCard = new Help({ root: $('about'), button: $('btn-about'), close: $('about-close') });
   // Dagens citat (#2617, del av #566): kortet ritas när knappen trycks (QuoteCard före Help), och knappen hoppar till citatets år.
   // Har citatet en händelse öppnas faktarutan för den, annars visas bara året. I en tur eller lektion med låst tid hoppar knappen inte.
   const quoteCard = new QuoteCard({ root: $('quote'), body: $('quote-body'), button: $('btn-quote') }, data,
@@ -805,16 +808,20 @@ async function start() {
   $('help-feedback').addEventListener('click', () => { help.close(false); feedback.open({ opener: $('btn-help') }); });
   $('btn-feedback').addEventListener('click', () => feedback.open({ opener: $('btn-feedback') })); // Lämna förslag i Mer (#1575)
   sources.onFeedback = () => { sources.hide(); feedback.open({ opener: $('btn-sources') }); }; // och i raden om projektet i Om källorna
+  // Om projektet (#3414): kortet stängs först, och fokus går till menyknappen (som är synlig, eller Mer när menyn är stängd) innan nästa ruta öppnas
+  $('about-feedback').addEventListener('click', () => { aboutCard.close(false); feedback.open({ opener: $('btn-about') }); });
+  $('about-sources').addEventListener('click', () => { aboutCard.close(true); sources.open(); });
   const report = (object, btn) => {
     object.year = Math.round(timeline.year);
     feedback.open({ opener: btn, event: object.type === 'event' ? data.byId[object.id] : null, object });
   };
   panel.onReport = report;
   routePop.onReport = report;
+  const homeYear = views?.startYear ?? timeline.year; // Börja om (#3415) går hit
   timeline.init(takeReturnYear() ?? views?.startYear ?? timeline.year); // året finns kvar efter byte av språk; startåret står i data/vyer.json (#2559)
   // Språkväljaren i översta raden (#1167). Adressen skapas längre ned; beforeReload anropas först vid byte.
   const langPicker = setupLangPicker({
-    toggle: $('btn-lang'), menu: $('lang-menu'), getYear: () => timeline.year,
+    toggle: $('btn-lang'), menu: $('lang-menu'), getYear: () => timeline.year, getView: () => ({ flat: !flatMap.hidden }),
     beforeReload: () => app.address?.flush(), onOpen: () => surfaces.opened('lang'),
   });
   surfaces.register('lang', 'meny', () => langPicker.close());
@@ -825,17 +832,28 @@ async function start() {
   globe.autoRotate = false;
 
   // Frivillig introduktion (#363, #516): startas från Utforska och sätter bara då introduktionens år.
+  let introFrom = null;
   intro = new Intro({
     root: $('intro'), close: $('intro-close'), progress: $('intro-progress'), title: $('intro-title'), content: $('intro-content'),
     back: $('intro-back'), next: $('intro-next'), skip: $('intro-skip'),
   }, introData, {
     events: data.events, funfacts: data.funfacts,
-    onStart: year => { if (Number.isInteger(year)) timeline.year = year; },
+    onStart: year => {
+      if (!Number.isInteger(year)) return;
+      introFrom = { year: timeline.year, camera: { ...globe.view } }; // för "Tillbaka till …" när introduktionen stängs (#3404, U-02)
+      timeline.year = year;
+    },
+    onClose: () => {
+      const from = introFrom;
+      introFrom = null;
+      if (from && from.year !== timeline.year) jumpBack.offer(from, introButton);
+    },
     onExplore: () => $('track').focus({ preventScroll: true }),
     onFollow: () => $('btn-focus').click(),
     onTask: () => $('track').focus({ preventScroll: true }),
     fallbackFocus: () => $('btn-more'),
   });
+  createRestart(app, { jumpBack, startYear: homeYear }); // Börja om under Mer (#3415)
   const introButton = $('btn-intro');
   introButton.hidden = !intro.ready;
   introButton.textContent = introData?.labels?.start ? t(introData.labels.start) : introButton.textContent;
@@ -936,6 +954,7 @@ async function start() {
   surfaces.onDialogOpen = () => { timeline.pause(); app.playback.stopCountdown(); };
   surfaces.watch('help', $('help'), 'dialog', refocus => help.close(refocus !== false), { opener: () => help.opener?.isConnected ? help.opener : $('btn-help') });
   surfaces.watch('settings', $('settings'), 'dialog', refocus => settingsCard.close(refocus !== false), { opener: $('btn-settings') });
+  surfaces.watch('about', $('about'), 'dialog', refocus => aboutCard.close(refocus !== false), { opener: $('btn-about') });
   surfaces.watch('teacher', $('teacher'), 'dialog', refocus => teacher.close(refocus !== false), { opener: $('btn-teacher') });
   surfaces.watch('sources', $('sources-dialog'), 'dialog', () => sources.hide(), { opener: $('btn-sources') });
   surfaces.watch('intro', $('intro'), 'dialog', refocus => intro.close(refocus !== false), { opener: $('btn-intro') });
@@ -996,17 +1015,17 @@ async function start() {
   const address = createAddress(app);
   app.address = address;
   await address.start();
+  // Språkbytet (#3410) laddar om sidan: Platt karta, som adressen inte bär, öppnas igen (Upptäcktsresor står i adressens l=)
+  if (takeReturnView()?.flat) app.viewMode.setSurface('flat');
   // Startvyn (#2559) är kortet och dess egna händelser: står sidan i den när adressen är läst (nytt besök, eller en länk eller ett
-  // språkbyte med samma lager), öppnas kortet utan att det sparas som besökarens val. Inte i en tur eller lektion.
-  if (views?.defaultView && layers.currentView() === views.defaultView && !tour.active && ff.openForStart()) app.refresh?.();
-  const shareBtn = $('btn-share');
-  let shareTimer = 0;
-  shareBtn.addEventListener('click', () => address.share(text => {
-    const label = shareBtn.textContent;
-    shareBtn.textContent = text;
+  // språkbyte med samma lager), öppnas kortet utan att det sparas som besökarens val. Inte i en tur eller lektion, och inte i smal skärm (#3412).
+  if (views?.defaultView && layers.currentView() === views.defaultView && !tour.active && ff.openForStart(true)) app.refresh?.();
+  // Dela (#64): bekräftelsen visas i besked-raden (#3406, U-05), där ögat är. Knappen ligger i en meny som stängs av klicket, så texten på knappen syntes aldrig.
+  // Skärmläsaren får samma text i statusraden (say), och raden läses därför inte upp en gång till (announce: false). Ingen rad när länken ska kopieras för hand: då visar webbläsaren en egen ruta.
+  const SHARE_NOTICE_MS = 4000;
+  $('btn-share').addEventListener('click', () => address.share((text, kind) => {
     say(text, 'dela', { priority: 1, immediate: true });
-    clearTimeout(shareTimer);
-    shareTimer = setTimeout(() => { shareBtn.textContent = label; }, 2500);
+    if (kind === 'copied') app.linkNotice.showText(text, { ms: SHARE_NOTICE_MS, announce: false });
   }));
 }
 

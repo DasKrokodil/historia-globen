@@ -8,7 +8,7 @@ export const JUMP_BACK_MS = 20000;
 export function createJumpBack(app, { schedule = setTimeout, cancel = clearTimeout } = {}) {
   const { $, timeline, globe } = app;
   const row = $('jump-back'), text = $('jump-back-text'), button = $('jump-back-button');
-  let previous = null, trigger = null, timer = null, changing = false;
+  let previous = null, trigger = null, timer = null, changing = false, held = null;
 
   function clear() {
     if (timer != null) cancel(timer);
@@ -28,6 +28,16 @@ export function createJumpBack(app, { schedule = setTimeout, cancel = clearTimeo
     app.address?.flush();
     changing = true;
     try { action(); app.address?.flush(); } finally { changing = false; }
+    previous = before;
+    trigger = source;
+    text.textContent = ui('jumpBack.from', { year: formatYear(before.year) });
+    row.hidden = false;
+    timer = schedule(clear, JUMP_BACK_MS);
+  }
+
+  /** Erbjud vägen tillbaka till ett läge som besökaren lämnade utan att ha begärt det, till exempel när introduktionen har flyttat året (#3404, U-02). */
+  function offer(before, source = $('year-jump')) {
+    clear();
     previous = before;
     trigger = source;
     text.textContent = ui('jumpBack.from', { year: formatYear(before.year) });
@@ -59,8 +69,8 @@ export function createJumpBack(app, { schedule = setTimeout, cancel = clearTimeo
     if (event.key === 'Escape') clear();
     else if (!['Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(event.key)) dismiss(event);
   }, true);
-  timeline.addEventListener('change', () => { if (!changing) clear(); });
+  timeline.addEventListener('change', () => { if (!changing) { held = null; clear(); } });
   timeline.addEventListener('playstate', () => { if (timeline.playing) clear(); });
   window.addEventListener('popstate', clear);
-  return { run, clear };
+  return { run, offer, clear };
 }

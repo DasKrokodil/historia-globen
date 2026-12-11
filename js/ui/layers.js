@@ -4,6 +4,7 @@
 import { t, tagViewNote, formatYear, pluralUi } from '../model.js';
 import { coverageYear, countMissing } from '../layer-coverage.js';
 import { ui } from '../i18n.js';
+import { fitAboveTimebar } from './timebar-room.js';
 
 async function getJSON(path) {
   const res = await fetch(path);
@@ -218,6 +219,9 @@ export class LayerMenu {
     this.viewStatus.hidden = true;
     box.append(head, row, this.viewStatus, this.customBtn);
     this.menu.append(box, this.customBox);
+    // Vad betyder symbolerna? (#3416): ligger i index.html bland raderna och flyttas ut ur Anpassa själv, så att den syns utan det valet
+    const symbols = this.customBox.querySelector('.layer-symbols');
+    if (symbols) this.menu.append(symbols);
     // Stängknappen i mobil (#1309): först i menyn. Den ligger här och inte i index.html, eftersom raderna i menyn flyttas in i "Anpassa själv".
     const close = document.createElement('button');
     close.type = 'button'; close.className = 'menu-x'; close.textContent = '×'; close.setAttribute('aria-label', ui('common.close'));
@@ -412,6 +416,7 @@ export class LayerMenu {
     this.menu.style.top = `${r.bottom + 8}px`;
     this.menu.style.maxHeight = `calc(100dvh - ${r.bottom + 24}px)`; // lång meny rullar i stället
     this.menu.hidden = false;
+    fitAboveTimebar(this.menu); // slutar ovanför tidsreglaget (#3418)
     this.button.setAttribute('aria-expanded', 'true');
     this.onOpen();
     // Fokus in i menyn (#246): första synliga kontrollen. Kryssknappen är dold på dator och kan inte få fokus (#1578)

@@ -173,7 +173,7 @@ test('byte av reglage: ett meddelande en gång, via ett steg, och skalan och år
   const note = timeline.takeStepNote();
   assert.match(note, /Tidslinjen visar nu tiden före 3000 f\.Kr\./);
   assert.doesNotMatch(note, /\.\./, 'mallen har ingen slutpunkt, så namnets "f.Kr." ger en enda punkt');
-  assert.doesNotMatch(note, /Ny skala/, 'ett steg över gränsen ger ett besked om reglaget, inte också "Ny skala"');
+  assert.doesNotMatch(note, /Ny skala|förut/, 'ett steg över gränsen ger ett besked om reglaget, inte också "Ny skala"');
   assert.equal(timeline.takeStepNote(), '', 'meddelandet läses en gång');
   timeline.setByUser(-4000); // inom samma reglage: inget nytt byte
   assert.deepEqual(swaps, ['human-pre']);

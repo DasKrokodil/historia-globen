@@ -1,0 +1,34 @@
+{
+ "enhet": "ipad-liggande",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 8,
+ "handlingar": 17,
+ "möjliga_döda_klick": 2,
+ "konsolfel": 0,
+ "tid_s": 159,
+ "sista_mått": {
+  "vyn": "1080×810",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 22,
+  "tidslinjemarkeringar": {
+   "antal": 74,
+   "minsta": "13×13"
+  },
+  "tackta": [],
+  "sma": [
+   {
+    "knapp": "button.level-btn.is-door \"←Före 3000 f.Kr.\"",
+    "storlek": "126×32"
+   },
+   {
+    "knapp": "button.level-btn \"3000 f.Kr.–i dag\"",
+    "storlek": "113×32"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [],
+  "fri_glob_procent": 74
+ }
+}

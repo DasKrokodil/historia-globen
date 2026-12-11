@@ -3,6 +3,7 @@
 import { selectEventsForMonthDay } from '../date-events.js';
 import { formatYear, isVisibleReview, t } from '../model.js';
 import { LANG, ui } from '../i18n.js';
+import { fitAboveTimebar } from './timebar-room.js';
 
 export class Help {
   constructor({ root, button, close, events = [], onHistoryEvent, canShowHistory = () => true }) {
@@ -39,6 +40,7 @@ export class Help {
     this.root.style.top = `${Math.round(r.bottom + 10)}px`;
     this.root.style.maxHeight = `calc(100dvh - ${Math.round(r.bottom + 18)}px)`;
     this.root.hidden = false;
+    fitAboveTimebar(this.root); // slutar ovanför tidsreglaget och rullar internt (#3418)
     this.button.setAttribute('aria-expanded', 'true');
     if (fromButton) this.closeBtn.focus({ preventScroll: true });
   }
