@@ -90,7 +90,7 @@ test('knapparnas namn är reglagens egna, med stor bokstav, och samma i skalrade
   assert.match(here, /^Före 3000 f\.Kr\.: en tiondel ≈ /);
   assert.match(scaleText(1325, null, HISTORY, timeline.scaleName(HISTORY)), /^3000 f\.Kr\.–i dag: en tiondel ≈ /);
   // vid en skarv står den vanliga raden kvar (reglaget är detsamma, och raden ryms i 400 px)
-  assert.match(scaleText(1325, segmentAt(500), HISTORY, timeline.scaleName(HISTORY)), /^Nu är en tiondel av reglaget ≈ /);
+  assert.match(scaleText(1325, segmentAt(500), HISTORY, timeline.scaleName(HISTORY)), /^Nu: en tiondel av reglaget /);
   // utan namn (en enda skala) är texten som förut
   assert.match(scaleText(1325), /^Här är en tiondel av reglaget cirka /);
   assert.ok(scaleTextFull(1325, segmentAt(500)));

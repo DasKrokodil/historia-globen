@@ -35,23 +35,9 @@ export function createJumpBack(app, { schedule = setTimeout, cancel = clearTimeo
     timer = schedule(clear, JUMP_BACK_MS);
   }
 
-  /**
-   * Hoppet först, raden sedan (#3404): introduktionen flyttar året när den öppnas, men en "Från 1325 · Tillbaka"-rad mitt i dialogen
-   * vore bara i vägen. Utgångsläget sparas när hoppet görs, och raden visas när `release()` anropas (när introduktionen stängs).
-   * Står året då kvar där hoppet slutade visas raden; har det ändrats av något annat (timeline 'change' utanför hoppet) tappas utgångsläget,
-   * som vid ett vanligt hopp. Escape och klick stänger inte det sparade läget, eftersom de används för att stänga introduktionen.
-   */
-  function defer(action) {
+  /** Erbjud vägen tillbaka till ett läge som besökaren lämnade utan att ha begärt det, till exempel när introduktionen har flyttat året (#3404, U-02). */
+  function offer(before, source = $('year-jump')) {
     clear();
-    held = { year: timeline.year, camera: { ...globe.view } };
-    app.address?.flush();
-    changing = true;
-    try { action(); app.address?.flush(); } finally { changing = false; }
-  }
-  function release(source = $('year-jump')) {
-    const before = held;
-    held = null;
-    if (!before || before.year === timeline.year) return;
     previous = before;
     trigger = source;
     text.textContent = ui('jumpBack.from', { year: formatYear(before.year) });
@@ -86,5 +72,5 @@ export function createJumpBack(app, { schedule = setTimeout, cancel = clearTimeo
   timeline.addEventListener('change', () => { if (!changing) { held = null; clear(); } });
   timeline.addEventListener('playstate', () => { if (timeline.playing) clear(); });
   window.addEventListener('popstate', clear);
-  return { run, clear, defer, release };
+  return { run, offer, clear };
 }

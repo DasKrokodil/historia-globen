@@ -419,7 +419,12 @@ def build(place, ne_places, marine, countries, country_ne):
     # Först som förut: namnet på landets delar inom ortmarginalen och inom ramen (Island vid Grönland). Ger de ingen punkt, läggs
     # namnet på delarna inom landsmarginalen och landet får far: true, så att regionvyn prövar det först efter orterna och haven.
     close = {iso: near for _, iso, _, near in sea_neighbours(place, countries, fr, pad_km, skip)}
+    klara = set()
     for km, iso, f, near in sea_neighbours(place, countries, lfr, land_km, skip):
+        # Flera poster kan dela ISO-numret (Bajkonur har Kazakstans 398): bara den närmaste, som kommer först, får ett namn.
+        if iso in klara:
+            continue
+        klara.add(iso)
         pt, far = (label_point(close[iso], fr), False) if iso in close else (None, True)
         if pt is None:
             pt, far = label_point(near, lfr, reach), True

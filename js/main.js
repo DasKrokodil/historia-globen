@@ -826,15 +826,22 @@ async function start() {
   globe.autoRotate = false;
 
   // Frivillig introduktion (#363, #516): startas från Utforska och sätter bara då introduktionens år.
+  let introFrom = null;
   intro = new Intro({
     root: $('intro'), close: $('intro-close'), progress: $('intro-progress'), title: $('intro-title'), content: $('intro-content'),
     back: $('intro-back'), next: $('intro-next'), skip: $('intro-skip'),
   }, introData, {
     events: data.events, funfacts: data.funfacts,
-    // Introduktionen flyttar året (data/intro.json säger det i förväg). Utgångsåret sparas så att en "Från 1325 · Tillbaka"-rad kan visas
-    // när dialogen stängs (#3404, beslut 2026-12-11), via samma mekanism som andra hopp (#997).
-    onStart: year => { if (Number.isInteger(year)) jumpBack.defer(() => { timeline.year = year; }); },
-    onClose: () => jumpBack.release(),
+    onStart: year => {
+      if (!Number.isInteger(year)) return;
+      introFrom = { year: timeline.year, camera: { ...globe.view } }; // för "Tillbaka till …" när introduktionen stängs (#3404, U-02)
+      timeline.year = year;
+    },
+    onClose: () => {
+      const from = introFrom;
+      introFrom = null;
+      if (from && from.year !== timeline.year) jumpBack.offer(from, introButton);
+    },
     onExplore: () => $('track').focus({ preventScroll: true }),
     onFollow: () => $('btn-focus').click(),
     onTask: () => $('track').focus({ preventScroll: true }),

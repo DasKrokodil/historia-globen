@@ -104,8 +104,10 @@ export function createFacts(app) {
       if (!g?.file) return false;
       const period = options.period;
       app.store.setSelected(null);
+      // Huvudstäderna (#3436) står också i kortet för ett rike utan faktaruta
+      const caps = empireCapitals(g, null, null);
       panel.showEmpireBoundaryCard({ name: t(g.name), color: g.color,
-        span: formatYearSpan(period?.start ?? g.from, period?.end ?? g.to), focus: !!options.focus });
+        span: formatYearSpan(period?.start ?? g.from, period?.end ?? g.to), focus: !!options.focus, ...caps });
       app.surfaces.closeAll({ narrow: app.narrow.matches });
       app.refresh();
       return true;
@@ -133,9 +135,7 @@ export function createFacts(app) {
     const capitalPoint = isCapitalPointGroup(g) && !own ? { ...g.capitalPoint, span: capitalPointSpan(g.capitalPoint) } : null;
     // Huvudstäderna (#3076, capitals): en rad per stad i tidsordning, med åren den gällde och källornas not, så att flyttarna syns
     // och raden stämmer vilket år man än står på. En stat utan känd gräns har sin huvudstad i capitalPoint och visar den där
-    const capitalNow = capitalPoint ? [] : (g.capitals ?? []).filter(c => isVisibleReview(c.review) && (!own || !c.polity || c.polity === polity.id))
-      .sort((a, b) => (a.from ?? g.from) - (b.from ?? g.from))
-      .map(c => ({ name: t(c.name), span: formatYearSpan(c.from ?? g.from, c.to ?? g.to), note: t(c.note), sources: c.sources ?? [] }));
+    const { capitalNow, capitalUnknown } = empireCapitals(g, own ? polity : null, capitalPoint);
     // Område som inte är en stat (#1300): kortet säger typordet och aldrig "rike"; rapporten behåller typen empire (feedback-rules.js)
     const kind = lineage ? 'vanished' : capitalPoint ? 'capitalPoint' : g.areaKind ? 'area' : 'empire';
     // Dagens länder vars kort nämner riket (#1955). Platserna laddas första gången ett rikeskort öppnas; har de inte kommit än
@@ -147,7 +147,7 @@ export function createFacts(app) {
       if (placesFor(list).length && panel.detail.dataset.facts === cardKey && !panel.detail.hidden) showEmpireFacts(id, polity);
     });
     panel.showFacts({ kind, kindWord: areaKindWord(g.areaKind), name: t(own ? polity.name : g.name), color: g.color, facts, place, curveId, empireId: own || g.areaKind ? null : g.id, year: Math.round(timeline.year),
-      symbol: sym, symbolKind, wars, lineage: lineage ?? ties, capitalPoint, capitalNow, places: placesFor(loadedPlaces()), factsKey: cardKey,
+      symbol: sym, symbolKind, wars, lineage: lineage ?? ties, capitalPoint, capitalNow, capitalUnknown, places: placesFor(loadedPlaces()), factsKey: cardKey,
       focusCard: !!options.focus,
       empireMap: !!g.file,
       report: { type: lineage ? 'vanished-country' : 'empire', id: own ? polity.id : g.id, label: t(own ? polity.name : g.name), year: Math.round(timeline.year) },
@@ -159,6 +159,18 @@ export function createFacts(app) {
     app.surfaces.closeAll({ narrow: app.narrow.matches });
     app.refresh();
     return true;
+  }
+  /** Huvudstäderna (#3076, capitals): en rad per stad i tidsordning, med åren den gällde och källornas not, så att flyttarna syns
+   *  och raden stämmer vilket år man än står på. En stat utan känd gräns har sin huvudstad i capitalPoint och visar den där.
+   *  Huvudstad okänd (#3429, capitalUnknown): källorna nämner flera städer utan år, så ingen visas på kartan; kortet nämner dem.
+   *  ownPolity = ett rike i gruppen med egen faktaruta (#301): bara dess huvudstäder, och aldrig gruppens capitalUnknown. */
+  function empireCapitals(g, ownPolity, capitalPoint) {
+    const capitalNow = capitalPoint ? [] : (g.capitals ?? []).filter(c => isVisibleReview(c.review) && (!ownPolity || !c.polity || c.polity === ownPolity.id))
+      .sort((a, b) => (a.from ?? g.from) - (b.from ?? g.from))
+      .map(c => ({ name: t(c.name), span: formatYearSpan(c.from ?? g.from, c.to ?? g.to), note: t(c.note), sources: c.sources ?? [] }));
+    const cu = !capitalPoint && !capitalNow.length && !ownPolity && isVisibleReview(g.capitalUnknown?.review) ? g.capitalUnknown : null;
+    const capitalUnknown = cu ? { names: (cu.cities ?? []).map(c => t(c)), sources: cu.sources ?? [] } : null;
+    return { capitalNow, capitalUnknown };
   }
   /** Inflytandet runt riket (#75) i rutan Om kartan: lydriken och vasaller enligt Cliopatrias relationer. */
   function influenceNote(g) {

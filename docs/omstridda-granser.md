@@ -150,6 +150,7 @@ DasKrokodil beslutade 2026-11-29 att kartan följer Cliopatrias linje längs Don
 - **Källa:** [Somalia, regeringen.se](https://www.regeringen.se/sveriges-regering/utrikesdepartementet/sveriges-forbindelser-med-omvarlden/afrika/somalia/), kontrollerad 2026-11-06.
 - **Cliopatria:** en punkt vid Hargeisa hör till Somalia (Federal Republic of Somalia) 2013–2024.
 - **Förslag:** ingen ändring och ingen not, eftersom kartan inte ritar något som UD säger emot.
+- **Gjort (2026-12-11, landskortet Somalia):** Natural Earth (world-atlas) ritar Somaliland som eget område, men landskortet för Somalia har Somaliland inräknat, i linje med de erkända gränserna som för Abchazien och Nagorno-Karabach (DasKrokodil godkände förslaget). `somaliland_till_somalia()` i `tools/platser_gransar.py` slår ihop polygonerna, så Somaliland inte heller är en egen granne till Somalia, Etiopien och Djibouti. Noten i landskortet säger det på fem språk; den stöder sig på UD:s sida (ingen text om Somaliland) och engelska Wikipedias artikel om Somalia (området styrs i praktiken av det delvis erkända Republiken Somaliland).
 
 ### 14. Östtimor
 - **Sveriges hållning:** UD skriver att Sverige aldrig erkände Indonesiens ockupation av den forna portugisiska kolonin 1975, att Östtimor blev självständigt 2002 efter ett par år som FN-protektorat, och att Sverige upprättade diplomatiska förbindelser med landet 2002.
@@ -184,6 +185,12 @@ DasKrokodil beslutade 2026-11-29 att kartan följer Cliopatrias linje längs Don
 
 ### 21. Gränsen mellan Kina och Indien (Aksai Chin, Arunachal Pradesh) och Hongkong, Macao och Taiwan i Kinas kontur (#2528, 2026-12-02)
 - Punktprov mot Kinas kontur: Aksai Chin ligger innanför (Kina förvaltar området, Indien gör anspråk på det), Tawang i Arunachal Pradesh utanför, och Hongkong, Macao och Taipei utanför (de ritas som egna områden i Natural Earth). Noten på kortet säger det öppet och att kortet visar den linje kartdatan visar, alltså vem som kontrollerar områdena och inte vem de tillhör. Källa för gränsfrågan: [Sino-Indian border dispute, Wikipedia](https://en.wikipedia.org/wiki/Sino-Indian_border_dispute) (sekundärkälla). Taiwan har eget kort längre fram (fall 10).
+
+### 22. Guayana Esequiba (Guyana och Venezuela, 2026-12-11)
+- **Sveriges hållning:** inte undersökt. UD:s sidor om Guyana och Venezuela har inte öppnats, så ingen hållning anges.
+- **Vad vi ritar:** Natural Earths kontur (1:50m) räknar området väster om Essequibofloden till Guyana, som förvaltar det. Engelska Wikipedias artikel om Venezuela märker området "territory claimed but not controlled" i kartans förklaring, länkad till [Guyana–Venezuela territorial dispute](https://en.wikipedia.org/wiki/Guyana%E2%80%93Venezuela_territorial_dispute); fakta om själva tvisten har inte hämtats därifrån.
+- **Gjort:** noten i `introNotes` på både Guyanas och Venezuelas landskort säger öppet att konturen följer Natural Earth och att Venezuela gör anspråk på en del av området utan att styra det. Ingen händelse läggs på området på grund av tvisten.
+- **Beslut av DasKrokodil:** väntar (förslaget ligger i pull requesten för Amerika, omgång 1).
 
 ## Ockupation och inbördeskrig (#1332, beslut 2026-11-13)
 

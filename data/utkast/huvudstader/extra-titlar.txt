@@ -4,3 +4,43 @@ irland	Republic of Ireland
 georgien	Georgia (country)
 kina	Republic of China (1912–1949)
 kina	China
+# #3433: rätt artikel för riken vars källor gäller en annan stat, tid eller dynasti
+jindynastin-jurchen	Jin dynasty (1115–1234)
+vakatakariket	Vakataka dynasty
+mariniderna	Marinid Sultanate
+mogulistan	Yarkent Khanate
+mogulistan	Turpan Khanate
+sodra-xiongnu	Southern Xiongnu
+vastra-chu	Western Chu
+oghuzer	Oghuz Yabgu State
+tibet-aldre	Phagmodrupa dynasty
+tibet-aldre	Rinpungpa
+tibet-aldre	Tsangpa
+tibet-aldre	Ganden Phodrang
+jagellonska-atten	Crown of the Kingdom of Poland
+jagellonska-atten	Grand Duchy of Lithuania
+egypten-muhammad-ali	Egypt Eyalet
+egypten-muhammad-ali	Khedivate of Egypt
+lilla-nogajhorden	Lesser Nogai Horde
+karamanlidynastin	Ottoman Tripolitania
+konungariket-danmark	Denmark
+konungariket-danmark	Copenhagen
+gronland-koloni	Nuuk
+yenisei-kyrgyz	Yenisei Kyrgyz Khaganate
+four-oirats	Oirats
+oiratforbundet	Oirats
+kalmuckkhanatet	Kalmyks
+shanstaterna	Shan people
+vita-horden	Golden Horde
+bla-horden	Golden Horde
+avarkhanatet	Avar Khaganate
+heian-japan	Heian-kyō
+naraperiodens-japan	Heijō-kyō
+asukaperiodens-japan	Asuka-kyō
+asukaperiodens-japan	Fujiwara-kyō
+odrysiska-riket	Odrysian kingdom
+thrakiska-kungariket	Bizye
+lysimachos-rike	Lysimachia (Thrace)
+sjolandsdynastin	Sealand dynasty
+hertigdomet-akvitanien	Poitiers
+kidariterna	Kidarite Kingdom

@@ -62,7 +62,7 @@ export class Intro {
       target?.focus({ preventScroll: true });
     }
     this.opener = null;
-    this.onClose?.(); // main.js visar "Från 1325 · Tillbaka" här, när dialogen inte längre skymmer (#3404)
+    this.onClose?.(); // huvudprogrammet kan då erbjuda vägen tillbaka till året före introduktionen (#3404)
   }
 
   onKeydown(event) {
