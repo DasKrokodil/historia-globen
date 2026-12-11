@@ -384,6 +384,47 @@
       ],
       "sources": [],
       "review": "source-checked"
+    },
+    {
+      "id": "himlen",
+      "name": {
+        "sv": "Himlen",
+        "en": "The sky",
+        "de": "Der Himmel",
+        "es": "El cielo",
+        "fr": "Le ciel"
+      },
+      "intro": {
+        "sv": "Ett handplockat urval, inte en heltäckande lista, av sådant som människor har sett på himlen: förmörkelser, kometer, nya stjärnor, en venuspassage och nedslag, från den assyriska solförmörkelsen 763 f.Kr. till Murchisonmeteoriten 1969. Följ dem i tidsordning och se vad som hände samtidigt på andra håll i världen. Punkten är där vittnet fanns, inte där fenomenet syntes bäst, och för flera händelser är den ungefärlig. Datum och förlopp bygger bland annat på NASA:s förmörkelsekataloger (Fred Espenak, NASA/GSFC), JPL och Chandra. Oceanien finns med först från 1769.",
+        "en": "A hand-picked selection, not a complete list, of things people have seen in the sky: eclipses, comets, new stars, a transit of Venus and impacts, from the Assyrian eclipse of 763 BC to the Murchison meteorite in 1969. Follow them in time order and see what was happening at the same time elsewhere in the world. The point marks where the witness was, not where the phenomenon was best seen, and for several events it is approximate. Dates and details draw among other sources on NASA's eclipse catalogues (Fred Espenak, NASA/GSFC), JPL and Chandra. Oceania appears only from 1769.",
+        "de": "Eine handverlesene Auswahl (keine vollständige Liste) dessen, was Menschen am Himmel gesehen haben: Finsternisse, Kometen, neue Sterne, ein Venustransit und Einschläge, von der assyrischen Sonnenfinsternis 763 v. Chr. bis zum Murchison-Meteoriten 1969. Verfolgen Sie sie zeitlich und sehen Sie, was gleichzeitig anderswo auf der Welt geschah. Der Punkt zeigt, wo sich der Zeuge befand, nicht wo das Ereignis am besten zu sehen war, und bei mehreren Ereignissen ist er nur ungefähr. Daten und Abläufe stützen sich unter anderem auf die Finsterniskataloge der NASA (Fred Espenak, NASA/GSFC), das JPL und Chandra. Ozeanien ist erst ab 1769 vertreten.",
+        "es": "Una selección escogida a mano, no una lista exhaustiva, de lo que la gente ha visto en el cielo: eclipses, cometas, estrellas nuevas, un tránsito de Venus e impactos, desde el eclipse asirio del 763 a. C. hasta el meteorito de Murchison en 1969. Sígalos en orden cronológico y vea qué ocurría al mismo tiempo en otras partes del mundo. El punto marca dónde estaba el testigo, no dónde mejor se vio el fenómeno, y en varios casos es aproximado. Las fechas y los detalles se basan, entre otras fuentes, en los catálogos de eclipses de la NASA (Fred Espenak, NASA/GSFC), el JPL y Chandra. Oceanía solo aparece a partir de 1769.",
+        "fr": "Une sélection choisie à la main, et non une liste exhaustive, de ce que les humains ont vu dans le ciel : éclipses, comètes, nouvelles étoiles, un transit de Vénus et des impacts, de l’éclipse assyrienne de 763 av. J.-C. à la météorite de Murchison en 1969. Suivez-les dans l’ordre chronologique et voyez ce qui se passait au même moment ailleurs dans le monde. Le point indique où se trouvait le témoin, et non où le phénomène était le mieux visible ; pour plusieurs événements, il est approximatif. Les dates et le déroulement s’appuient notamment sur les catalogues d’éclipses de la NASA (Fred Espenak, NASA/GSFC), le JPL et Chandra. L’Océanie n’apparaît qu’à partir de 1769."
+      },
+      "events": [
+        "assyriska-solformorkelsen",
+        "halleys-komet-i-babylon",
+        "gaststjarnan-sn-185",
+        "sn-1006-i-egypten",
+        "gaststjarnan-1054",
+        "halleys-komet-over-england-1066",
+        "columbus-manformorkelse-1504",
+        "tycho-brahe-ser-nya-stjarnan-1572",
+        "stora-kometen-1577-i-istanbul",
+        "venuspassagen-1761-i-tobolsk",
+        "venuspassagen-1769-pa-tahiti",
+        "tenskwatawas-solformorkelse-1806",
+        "tebbutts-komet-1861",
+        "mongkut-forutsager-solformorkelsen-1868",
+        "venuspassagen-1874-i-asien",
+        "venuspassagen-1874-i-afrika",
+        "kometen-i-sohag-1882",
+        "tunguskaexplosionen",
+        "eddingtons-formorkelse-pa-principe",
+        "murchisonmeteoriten-faller"
+      ],
+      "sources": [],
+      "review": "source-checked"
     }
   ]
 }
