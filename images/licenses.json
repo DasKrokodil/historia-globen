@@ -7131,6 +7131,21 @@
       }
     },
     {
+      "eventId": "irak-invaderar-kuwait",
+      "eventTitle": "Irak invaderar Kuwait",
+      "file": "images/events/irak-invaderar-kuwait.webp",
+      "kind": "historisk",
+      "credit": "J.R. Roark, US Marines / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-irak-invaderar-kuwait",
+        "title": "An abandoned Iraqi Type 69 tank on the road into Kuwait City during the Gulf War – J.R. Roark, US Marines (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:An_abandoned_Iraqi_Type_69_tank_on_the_road_into_Kuwait_City_during_the_Gulf_War.JPEG",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "irakkriget",
       "eventTitle": "Irakkriget",
       "file": "images/events/irakkriget.webp",
@@ -16692,6 +16707,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Iao_Valley_State_Park_Maui._(11248131064).jpg",
         "license": "CC0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "slaget-vid-khafji",
+      "eventTitle": "Slaget vid Khafji",
+      "file": "images/events/slaget-vid-khafji.webp",
+      "kind": "historisk",
+      "credit": "Charles G. Grow / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-khafji",
+        "title": "Cleaning up Khafji – Captain Charles G. Grow (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Cleaning_up_Khafji.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
