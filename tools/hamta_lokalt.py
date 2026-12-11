@@ -17,6 +17,15 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
   --urls FIL     en rad per fil, "adress<TAB>filnamn" (filnamn är valfritt): för andra källor än Commons
   --bildbacklogg alla bilder i data/utkast/bildbatch/ (både *-ej-hamtade.txt och godkända rader i *-lista.txt) vars händelse
                  ännu saknar images/events/<id>.webp: allt som väntar på en nedladdning, utan att du letar upp listorna
+  --bildsok TEMA|ID,ID|alla
+                 söker OCH hämtar bilder i ett kommando (#2463–#2467): för händelserna i ett tema i data/teman.json (till exempel
+                 sprak-skrift), för några händelse-id, eller för alla, som saknar bild (images/events/<id>.webp) och inte är
+                 draft. Skriptet söker Commons själv (tools/bildkandidater.py, med samma cache och väntan på 429), hoppar över
+                 händelser som redan har kandidater, och hämtar sedan de två främsta kandidaterna per händelse. Kandidaternas
+                 licens, upphovsperson och filsida sparas i bildsok.json bredvid bilderna, så att agenten kan bedöma licens och
+                 motiv utan att söka om. Begränsa med --region, --limit N och --per-handelse N; --sok-om söker även händelser som
+                 redan har kandidater. Händelser vars sökning stoppades av 429 tas om vid nästa körning av samma kommando.
+                 Verktyget godkänner ingen bild och väljer inget motiv
   --huvudstader ID,ID eller FIL
                  källorna för rikenas huvudstäder (#3181, del av #3074): rikenas id i data/empires/index.json, kommaseparerade
                  eller en fil med ett id per rad (# är kommentar). Hämtar Wikidatas huvudstad (P36) med årtal och städernas
@@ -61,6 +70,7 @@ Exempel (från projektets rot):
     python3 tools/hamta_lokalt.py --namn bilder --bildbacklogg --push
     python3 tools/hamta_lokalt.py --namn kandidater-afrika --bildkandidater --region Afrika --push
     python3 tools/hamta_lokalt.py --namn vapen --original --lista vapen.txt --push
+    python3 tools/hamta_lokalt.py --namn sprak-skrift --bildsok sprak-skrift --push
     python3 tools/hamta_lokalt.py --namn huvudstader-3 --huvudstader data/utkast/huvudstader/omgang-3.txt --push
     python3 tools/hamta_lokalt.py --namn huvudstader-kvar --huvudstader kvar --push
     python3 tools/hamta_lokalt.py --namn teman-1 --teman 1 --push
@@ -74,6 +84,7 @@ Mappen blir inkommande/<namn>/ med filerna och index.json. Kör du samma kommand
 """
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -271,10 +282,10 @@ def redan_hamtade(foralder):
     return ref
 
 
-def bildkandidater(rot=None, region=None, per_handelse=2, hoppa_over=()):
+def bildkandidater(rot=None, region=None, per_handelse=2, hoppa_over=(), ids=None):
     """Poster ur data/utkast/bildkandidater/*.json för händelser som saknar images/events/<id>.webp.
     Högst per_handelse kandidater per händelse: licens 'trolig' före 'flagga' (aldrig 'avvisad'), bredare bilder före smala,
-    i filens ordning i övrigt. Samma fil till flera händelser hämtas en gång."""
+    i filens ordning i övrigt. Samma fil till flera händelser hämtas en gång. Med ids bara de händelserna."""
     rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
     poster, sedda = [], set(hoppa_over)
     klara_id = set()
@@ -282,6 +293,8 @@ def bildkandidater(rot=None, region=None, per_handelse=2, hoppa_over=()):
         d = json.loads(fil.read_text(encoding='utf-8'))
         for h in d.get('handelser', []):
             if h['id'] in klara_id or (rot / 'images' / 'events' / f'{h["id"]}.webp').exists():
+                continue
+            if ids is not None and h['id'] not in ids:
                 continue
             if region and h.get('varldsdel', '').lower() != region.lower():
                 continue
@@ -294,6 +307,87 @@ def bildkandidater(rot=None, region=None, per_handelse=2, hoppa_over=()):
             if valda:
                 klara_id.add(h['id'])
     return poster
+
+
+# ---------------------------------------------------------------- sök och hämta bilder i ett kommando (#2463–#2467)
+BILDSOK_MANIFEST = 'bildsok.json'
+BILDSOK_ALLA = 'alla'
+
+
+def bildkandidater_modul():
+    """tools/bildkandidater.py som modul (sökningen på Wikidata och Commons, licensklassningen och cachen)."""
+    spec = importlib.util.spec_from_file_location('bildkandidater', Path(__file__).resolve().parent / 'bildkandidater.py')
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def bildsok_handelser(val, rot=None, region=None, limit=None):
+    """Händelserna som --bildsok gäller: de som saknar bild och inte är draft (tools/bildkandidater.valj), i tidsordning.
+    val är 'alla', ett tema-id i data/teman.json eller händelse-id åtskilda med komma. ValueError för ett okänt tema eller id."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    bk = bildkandidater_modul()
+    alla = bk.las_handelser(rot / 'data' / 'handelser')
+    val = (val or '').strip()
+    if not val:
+        raise ValueError('--bildsok behöver ett tema, händelse-id eller alla')
+    if val.lower() == BILDSOK_ALLA:
+        ids = None
+    else:
+        teman = {t['id']: t['events'] for t in json.loads((rot / 'data' / 'teman.json').read_text(encoding='utf-8'))['themes']}
+        if val in teman:
+            ids = list(teman[val])
+        else:
+            ids = [x.strip() for x in val.split(',') if x.strip()]
+            kanda = {e['id'] for e in alla}
+            okanda = [i for i in ids if i not in kanda]
+            if okanda:
+                raise ValueError(f'okänt tema eller okänd händelse: {", ".join(okanda)} (teman: {", ".join(sorted(teman))})')
+    if ids is not None and not ids:
+        return []
+    return bk.valj(alla, region=region, ids=ids, limit=limit, region_av=bk.region_funktion() if region else None)
+
+
+def bildsok_att_soka(handelser, rot=None, om=False):
+    """Händelserna som ännu inte är sökta: de utan post i data/utkast/bildkandidater/, och de vars sökning stoppades (ej_hamtad).
+    En händelse som söktes utan träff söks inte om (cachen gör det billigt, men svaret blir detsamma); --sok-om söker alla."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    bk = bildkandidater_modul()
+    redan = bk.las_mapp(rot / 'data' / 'utkast' / 'bildkandidater')
+    return [h for h in handelser if om or h['id'] not in redan or 'ej_hamtad' in redan[h['id']]]
+
+
+def bildsok_sok(handelser, val, rot=None, klient=None, logg=print):
+    """Söker kandidater på Wikidata och Commons och sparar dem i data/utkast/bildkandidater/ (bit för bit, så att ett avbrott inte
+    tappar det som redan är sökt). Returnerar {id: post}."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    bk = bildkandidater_modul()
+    klient = klient or bk.Klient(cache_dir=bk.cache_katalog(), log=logg)
+    poster, _ = bk.kor_och_spara(handelser, klient, rot / 'data' / 'utkast' / 'bildkandidater', f'bildsok={val}', log=logg)
+    return poster
+
+
+def skriv_bildsok_manifest(mapp, val, handelser, index=None, rot=None, idag=None):
+    """bildsok.json: för varje sökt händelse kandidaterna med licensklass, upphovsperson och filsida, och vilka som hämtades."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    bk = bildkandidater_modul()
+    kand = bk.las_mapp(rot / 'data' / 'utkast' / 'bildkandidater')
+    hamtade = {f['ref']: f.get('fil') for f in (index or {}).get('filer', []) if f.get('status') == 'ok'}
+    ut = []
+    for h in handelser:
+        p = kand.get(h['id'], {})
+        post = {'id': h['id'], 'titel': (h.get('title') or {}).get('sv'), 'start': h['start'], 'varldsdel': p.get('varldsdel'),
+                'kandidater': [dict(c, hamtad_fil=hamtade.get(c['fil'])) for c in p.get('kandidater', [])]}
+        for nyckel in ('ej_hamtad', 'soktext', 'anmarkningar'):
+            if p.get(nyckel):
+                post[nyckel] = p[nyckel]
+        ut.append(post)
+    d = {'schema': 'historia-globen/bildsok-inkommande@1', 'datum': idag or date.today().isoformat(), 'urval': val,
+         'anmarkning': 'FÖRSLAG, inte beslut: licens och motiv bedöms av en agent som öppnar filsidan (docs/bilder-riktiga.md). '
+                       'Händelser utan kandidater eller med ej_hamtad är inte avgjorda; ingen slutsats om att en fri bild saknas.',
+         'handelser': ut}
+    (Path(mapp) / BILDSOK_MANIFEST).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    return d
 
 
 # ---------------------------------------------------------------- huvudstäder (#3181)
@@ -1106,8 +1200,12 @@ def main(argv=None):
     ap.add_argument('--urls', action='append', default=[], metavar='FIL', help='adress<TAB>filnamn per rad, för andra källor än Commons')
     ap.add_argument('--bildbacklogg', action='store_true', help='alla bilder i data/utkast/bildbatch/ som ännu saknar images/events/<id>.webp')
     ap.add_argument('--bildkandidater', action='store_true', help='kandidaterna i data/utkast/bildkandidater/ för händelser som saknar bild')
-    ap.add_argument('--region', help='med --bildkandidater: bara en världsdel (Afrika, Amerika, Asien, Europa, Oceanien)')
-    ap.add_argument('--per-handelse', type=int, default=2, help='med --bildkandidater: högst så många kandidater per händelse (standard 2)')
+    ap.add_argument('--bildsok', metavar='TEMA|ID,ID|alla',
+                    help='söker och hämtar bilder i ett kommando för händelser som saknar bild: ett tema i data/teman.json, händelse-id eller alla (#2463–#2467)')
+    ap.add_argument('--sok-om', action='store_true', help='med --bildsok: sök även händelser som redan har kandidater')
+    ap.add_argument('--limit', type=int, help='med --bildsok: högst så många händelser')
+    ap.add_argument('--region', help='med --bildkandidater och --bildsok: bara en världsdel (Afrika, Amerika, Asien, Europa, Oceanien)')
+    ap.add_argument('--per-handelse', type=int, default=2, help='med --bildkandidater och --bildsok: högst så många kandidater per händelse (standard 2)')
     ap.add_argument('--huvudstader', action='append', default=[], metavar='ID,ID|FIL|kvar',
                     help='källorna för rikenas huvudstäder: rikenas id (kommaseparerade) eller en fil med ett id per rad, eller kvar för alla riken som saknar huvudstad (#3181)')
     ap.add_argument('--teman', nargs='*', metavar='FIL|N',
@@ -1138,6 +1236,28 @@ def main(argv=None):
         poster += bildbacklogg()
     if a.bildkandidater:
         poster += bildkandidater(region=a.region, per_handelse=a.per_handelse, hoppa_over=redan_hamtade(a.ut))
+    sokta = []
+    if a.bildsok:
+        if a.push:
+            try:
+                kontrollera_git_identitet(Path.cwd())  # före sökningen, som kan ta lång tid
+            except RuntimeError as e:
+                print(f'\nKan inte använda --push än: {e}')
+                return 2
+        try:
+            sokta = bildsok_handelser(a.bildsok, region=a.region, limit=a.limit)
+        except ValueError as e:
+            ap.error(str(e))
+        att_soka = bildsok_att_soka(sokta, om=a.sok_om)
+        print(f'{len(sokta)} händelser saknar bild ({a.bildsok}); {len(att_soka)} behöver sökas på Commons.')
+        if att_soka:
+            try:
+                bildsok_sok(att_soka, a.bildsok)
+            except KeyboardInterrupt:
+                print('\nAvbrutet. Det som redan är sökt är sparat; kör samma kommando igen för att fortsätta.')
+                return 130
+        poster += bildkandidater(region=a.region, per_handelse=a.per_handelse, hoppa_over=redan_hamtade(a.ut),
+                                 ids={h['id'] for h in sokta})
     riken = []
     if a.huvudstader:
         try:
@@ -1163,8 +1283,15 @@ def main(argv=None):
         ap.error('--regioner hör ihop med --lander')
     if a.lander:
         poster += lander_poster()
+    if not poster and a.bildsok:
+        mapp = Path(a.ut) / a.namn
+        mapp.mkdir(parents=True, exist_ok=True)
+        skriv_bildsok_manifest(mapp, a.bildsok, sokta)
+        print(f'Inga kandidater att hämta för {a.bildsok}: antingen saknar händelserna fria kandidater eller så har sökningen stoppats (ej_hamtad). '
+              f'Läget står i {mapp / BILDSOK_MANIFEST}; kör samma kommando igen senare om sökningen stoppades.')
+        return 0
     if not poster:
-        ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --huvudstader, --teman, --lander, --jordens-historia, --bildbacklogg eller --bildkandidater (eller så finns inget kvar att hämta)')
+        ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --huvudstader, --teman, --lander, --jordens-historia, --bildbacklogg, --bildkandidater eller --bildsok (eller så finns inget kvar att hämta)')
     sedda, unika = set(), []
     for p in poster:
         if p['ref'] not in sedda:
@@ -1200,6 +1327,8 @@ def main(argv=None):
             skriv_tema_manifest(mapp, teman, index)
         if a.jordens_historia:
             skriv_jord_manifest(mapp, index)
+        if a.bildsok:
+            skriv_bildsok_manifest(mapp, a.bildsok, sokta, index)
         if a.lander:
             # Andra och tredje varvet kräver listan över länder från första varvet
             befintliga = befintliga_landnummer()

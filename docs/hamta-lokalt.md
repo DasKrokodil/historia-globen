@@ -190,6 +190,48 @@ Skriptet hämtar allt; urvalet (20–40 välkända arter) görs av agenten efter
 
 Skriv sedan till Claude Code: "Grenen `inkommande/jordens-historia-1` finns".
 
+## Sök och hämta bilder till händelser som saknar bild (#2463–#2467)
+
+Sökningen på Commons stoppas ofta av 429 i molnet, och `--bildkandidater` hämtar bara kandidater som redan är funna. `--bildsok` gör båda delarna i ett kommando. Ge ett tema i `data/teman.json`, händelse-id eller `alla`:
+
+```bash
+python3 tools/hamta_lokalt.py --namn sprak-skrift --bildsok sprak-skrift --push
+```
+
+- **Urval:** händelserna i temat som saknar `images/events/<id>.webp` och inte är `draft`. Med `--region Europa` och `--limit 20` begränsas det.
+- **Sökning:** skriptet söker kandidater (Wikidata P18 och Commons, samma som `tools/bildkandidater.py`) och hoppar över händelser som redan är sökta. En sökning som stoppades av 429 tas om nästa gång; `--sok-om` söker allt på nytt.
+- **Hämtning:** de två främsta kandidaterna per händelse (licens "trolig" före "flagga", aldrig "avvisad") hämtas i 960 px.
+- **Resultat:** `bildsok.json` i mappen har för varje händelse alla kandidater med licensklass, upphovsperson, datum och filsida, och vilka som hämtades. Hittades inget, står händelsen där utan kandidater, och det betyder inte att en fri bild saknas.
+- **Tid:** ungefär en minut per händelse när Commons svarar, längre vid 429. Avbryts det, kör samma kommando igen.
+
+Skriptet godkänner ingen bild. Agenten öppnar varje filsida, kontrollerar licensen och att motivet visar händelsen, och skriver bildtext och källpost (`tools/bild_hamta.py --lokal-mapp inkommande/sprak-skrift`). Skriv sedan till Claude Code: "Grenen `inkommande/sprak-skrift` finns".
+
+## Terräng till platsens karta (#3018)
+
+`tools/terrang.py` hämtar själv reliefbilden (44 MB, `naciscdn.org`) och gör skivor. Är adressen spärrad i molnet, kör du det hemifrån:
+
+```bash
+python3 tools/terrang.py --visa-kvar
+python3 tools/terrang.py --kvar 5 --typ country
+```
+
+- `--visa-kvar` listar platserna med ram på 5–15 grader som saknar terräng, minst ram först, utan nedladdning.
+- `--kvar N` tar de N första (standard 5). Samma kommando räcker omgång efter omgång.
+- Innan bilderna görs varnar skriptet för skivor vars rutor överlappar delvis med varandra eller med de som redan finns. `scripts/validate-site.py` tillåter det inte förrän #3018 ändrat valideringen.
+- Skivorna ligger i `images/karta/`; raderna i `data/bildlager.json` skrivs av agenten med de bounds skriptet skriver ut. Pusha bilderna på en `inkommande/`-gren eller lägg dem i en pull request.
+
+## Odlad mark ur HYDE (#8)
+
+`tools/hyde_forstudie.py` hämtar bara de filer som behövs ur DANS-zippen (Range-anrop, ungefär 47 MB för två tidssteg) och går bra i molnet:
+
+```bash
+python3 -I tools/hyde_forstudie.py alla --kvar
+```
+
+- `--kvar` tar bara de tidssteg i skriptets `STEG` som saknas i `data/utkast/hyde/resultat.json` och slår ihop resultatet med det som finns. Stegen 1900 och 1950 lades till efter beslutet 2026-12-02. `--bara 1900AD,1950AD` väljer steg för hand.
+- Utan `--kvar` hämtas och räknas alla steg (cirka 8 minuter). Arbetskatalogen `/tmp/hyde-ra` finns inte kvar mellan sessioner.
+- Lagerbilderna i 4096 × 2048 hamnar i `/tmp/hyde-ra/stora/`; de små förhandsbilderna och klassrutorna i `data/utkast/hyde/`.
+
 ## Om något går fel
 
 | Du ser | Gör så här |
