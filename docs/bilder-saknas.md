@@ -1606,3 +1606,69 @@ Kandidaterna hämtades hemifrån (`inkommande/kandidater-amerika`; `inkommande/k
 | `humaita-faller-1868` | Bara en nutida schematisk karta. |
 | `slaget-vid-acosta-nu` | Kandidaten är Pedro Américos målning ”Slaget vid Campo Grande” (1871, public domain). Att Campo Grande är samma slag som Acosta Ñu står inte i händelsens text eller på filsidan, och Wikipedia och Wikidata svarade 429 när det skulle kontrolleras. Kan tas i en senare omgång. |
 | `finlay-gula-febern` | Ett brev från Walter Reed, inte Finlay. |
+
+
+## Europa 1051–1290, nya söksätt (#3124, 2026-12-11)
+
+Tretton av tjugo händelser fick en bild (`petjerskaklostret-i-kyiv`, `klostret-i-alcobaca`, `urnes-stavkyrka`, `vaxjo-stift-bildas`, `lapphyttan`, `riseberga-kloster`, `beginerna-i-flandern`, `saltgruvan-i-wieliczka`, `slaget-vid-lyndanise`, `montsegur-1244`, `staronova-synagogan`, `slaget-pa-marchfeld`, `varbergs-fastning`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De sju nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `boris-och-glebs-kyrka-i-hrodna` | Den ena bilden visar församlingsbyggnader, inte kyrkan, och den andra är en annan Boris och Glebs kyrka i Navahrudak. |
+| `venderna-branner-kungahalla` | Bara ett nutida foto av en informationsskylt vid Ragnhildsholmen, en annan borg än Kungahälla. |
+| `normanderna-landstiger-pa-irland` | Bara nutida gatufoton från Kildare (en pub och en gata), inte Bannow Bay eller landstigningen. |
+| `julita-kloster` | Bara ett foto av den senare herrgården Julita gård; inget av klostret syns och det är osäkert vad bilden visar av klosterplatsen. |
+| `riga-grundas` | Bara nutida foton av Svarthuvudenas hus fasad och en staty av Barclay de Tolly, inget med Rigas grundande att göra. |
+| `kopparberget-i-falun-i-skrift` | Bara ett nutida foto av gruvmuseets byggnad med flaggor, inte gruvan eller Kopparberget. |
+| `judarna-fordrivs-ur-england` | Den ena bilden är ett japanskt påbud från 1587 (fel motiv) och den andra ett mynt av Edvard I som inte visar förvisningen. |
+
+
+## Europa 800–1050, nya söksätt (#3123, 2026-12-11)
+
+Tolv av tjugo händelser fick en bild (`rokstenen`, `osebergskeppet`, `devin-i-stora-mahren`, `pragborgen-grundlaggs`, `fordraget-i-saint-clair-sur-epte`, `eldgja-utbrottet-939`, `polens-dop-966`, `karlevistenen`, `sofiakatedralen-i-kyiv`, `slaget-vid-clontarf`, `frosostenen`, `nastastenen`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De åtta nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `pribinas-kyrka-i-nitra` | Bara ett nutida foto av Peter och Pauls kyrka vid Pribinatorget, en senare kyrka och inte Pribinas kyrka från 828. |
+| `vikingarna-i-dublin` | Bara ett nutida foto av Dubh Linn-trädgården vid Dublins slott, som inte visar vikingabasen. |
+| `magyarerna-tar-karpaterbackenet` | Bara en animerad modern karta. |
+| `motet-i-gniezno-1000` | Bara ett nutida foto av ett minnesmonument (konstverk) i Kołobrzeg. |
+| `sigurdsristningen` | Det enda fotot visar berghällen där ristningen knappt syns, så motivet går inte att känna igen. |
+| `synagogan-i-worms` | Bara ett nutida foto av en tillbyggnad för kvinnor, inte själva synagogan från 1034. |
+| `overhogdalsbonaderna` | Helbilden är ett sammanställt foto av alla fem bonaderna med en upphovsrättsmärkt webbkälla (© Vatla), och detaljbilden har bara GFDL med migration=relicense, så licensen är för osäker. |
+| `pannonhalma-grundas` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 2.5" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
+
+
+## Europa 1291–1364, nya söksätt (#3125, 2026-12-11)
+
+Elva av tjugo händelser fick en bild (`forbundsbrevet-1291`, `bohus-fastning-byggs`, `nykopings-gastabud`, `klostret-visoki-decani`, `magdalenafloden-1342`, `vadstena-kloster`, `karlsuniversitetet-grundas`, `bockstensmannen`, `hansan-pa-bryggen`, `slaget-vid-visby`, `universitetet-i-krakow-grundas`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De nio nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `pragergroschen` | Båda mynten finns bara i 177 px, för små för att användas. |
+| `guldsporreslaget` | Reliefen på Kortrijk-kistan är rätt motiv, men filsidan har bara PD-Art för ett tredimensionellt föremål och anger inte fotografen, så fotots licens är oklar. |
+| `judarna-fordrivs-ur-frankrike-1306` | Fel händelser: en målning av fördrivningen ur Spanien 1492 och en miniatyr om fördrivningen ur England 1290. |
+| `arbroathdeklarationen` | Filsidan säger Tyninghame-exemplaret (ett enskilt brev), men bilden visar en inbunden handskrift i en monter, så motivet är osäkert. |
+| `vilnius-namns-1323` | Bara nutida foton av rådhuset, som nämns först 1432 och inte har med brevet 1323 att göra. |
+| `sankt-gorans-natts-uppror` | Fel plats (ett foto från Saint Paul i USA) och en modern karta. |
+| `digerdoden-nar-norge` | Två foton från Nansens polarexpedition på 1890-talet, fel motiv. |
+| `karlsbron-borjar-byggas` | Fotot har bara Free Art License (FAL), som inte finns bland de tillåtna licenserna. |
+| `grote-mandrenke-1362` | Bara kartor från 1600-talet. |
+
+
+## Europa 1365–1492, nya söksätt (#3126, 2026-12-11)
+
+Tio av tjugo händelser fick en bild (`wiens-universitet-grundas`, `slaget-vid-asle`, `gravstenarna-i-radimlja`, `astronomiska-uret-i-prag`, `slaget-vid-grunwald`, `defenestrationen-1419`, `elisabethfloden-1421`, `belagringen-av-orleans-1429`, `gentaltaret`, `mustafa-pashas-moske-i-skopje`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De tio nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `kilkennystatuterna` | Bara en karta från 1799 och en 1800-talsteckning av en statyett av Lionel av Clarence, som inte visar lagarna eller Kilkenny. |
+| `litauen-kristnas` | Bara en karta över Polen och Litauen från omkring 1700. |
+| `den-medeltida-fastningen-i-soroca` | Bara ett frimärksark från 2018. |
+| `universitetet-i-leuven-grundas` | Två teckningar från 1900-talet av Klein Begijnhof och Kardinaal Mercierplaats, inte av universitetet, och tecknaren dog 1985. |
+| `filip-den-gode-tar-luxemburg` | Bara nutida foton av monument på Martyrernas torg i Bryssel, fel plats och fel motiv. |
+| `forslavade-afrikaner-i-lagos` | Bara ett nutida foto av ett minnesmärke i Badagry i Nigeria, inte Lagos i Algarve. |
+| `motet-i-lezhe` | Bara en modern karta och ett nutida foto av en minnestavla. |
+| `gavle-far-stadsprivilegier` | Bara ett nutida foto av rådhuset från 1784–1790, som inte säger något om privilegierna 1446. |
+| `basels-universitet-grundas` | Nutida foto vars licens är Commons egen Attribution-mall, som inte finns bland de tillåtna licenserna. |
+| `venedig-tar-over-cypern` | Bara en karta ur en bok från 1893. |
