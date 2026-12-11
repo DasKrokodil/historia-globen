@@ -395,6 +395,8 @@
   "place.typeOf": "{type} {of}",
   "place.borderNote": "Die Linie auf der Karte zeigt die heutige Grenze, nicht die damalige.",
   "place.sample": "Sie sehen eine Auswahl von Ereignissen innerhalb der heutigen Grenzen, auch aus der Zeit vor der Staatsgründung.",
+  "place.noEvents": "Auf dem Globus gibt es zu diesem Land noch keine Ereignisse. Die Karte zeigt die Flagge, die Hauptstadt und eine kurze Geschichte des Landes.",
+  "place.eventsNoneShort": "noch keine Ereignisse",
   "place.history": "Die Geschichte des Landes in Kürze",
   "place.capital": "Hauptstadt heute",
   "place.capitals": "Hauptstädte heute",

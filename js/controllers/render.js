@@ -204,7 +204,7 @@ export function createRender(app) {
       ? ui(emptyText.next, { next: `${formatEventTime(nextThemeEvent)} · ${t(nextThemeEvent.title)}` })
       : ui(emptyText.year);
     // Tillståndsraden i landskortet (#1260): året före landets form eller utan händelser förklaras i kortet, inte bara i listan som är stängd
-    panel.setPlaceState(focus?.type === 'place' ? placeStateLine(focus.place, wholeYear, themeEmpty, data.empireGroups) : '');
+    panel.setPlaceState(focus?.type === 'place' ? placeStateLine(focus.place, wholeYear, focus.themeEvents?.length ? themeEmpty : null, data.empireGroups) : '');
     panel.render(visible, wholeYear, window, eventsOn, range ? { at: ui('range.at', { range: rangeLabel }), bare: rangeLabel, within, range }
       : fine ? { at: ui('time.onDate', { date: timeline.format(year) }), bare: timeline.format(year), within, fine: true }
       // Före 3000 f.Kr. säger en tom lista att det inte finns fynd i vår data där, inte att något saknas (#1958)

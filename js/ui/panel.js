@@ -1064,8 +1064,11 @@ export class Panel {
     const introHtml = `<p class="place-intro">${esc(t(intro))}</p>`;
     // Landets historia i korthet (#2557): fast text om landet, oberoende av året på tidslinjen. Rubriken är en h4 under namnet (h3), källorna står under Om kartan och källor.
     const historyHtml = placeCard && countryCard && historyShown ? `<div class="place-history"><h4 class="place-history-title">${esc(ui('place.history'))}</h4><p class="place-history-text"${langAttr(history)}>${esc(t(history))}</p></div>` : '';
+    // Ett land utan händelser (beslut 2026-12-11) har ingen att följa: kortet säger det i stället för inledningen om att följa landet
+    const bareCountry = placeCard && countryCard && !events.length;
     const countryIntro = countryCard
-      ? `<p class="place-intro place-card-intro"${langAttr(intro)}>${esc(t(intro))}</p><p class="theme-filter-note place-sample">${esc(ui('place.sample'))}</p>`
+      ? (bareCountry ? `<p class="place-intro place-card-intro">${esc(ui('place.noEvents'))}</p>`
+        : `<p class="place-intro place-card-intro"${langAttr(intro)}>${esc(t(intro))}</p><p class="theme-filter-note place-sample">${esc(ui('place.sample'))}</p>`)
       : '';
 
     const aboutHtml = placeCard ? `<details class="theme-event-list place-about">
@@ -1073,7 +1076,7 @@ export class Panel {
         ${onGlossary ? `<button type="button" class="link-btn" data-place-glossary aria-controls="help">${esc(ui('help.glossary.title'))}</button>` : ''}
         ${countryCard ? mapNoteHtml : ''}${introNotesHtml}${emblemCredits}${credits}${notesHtml}${srcs.length ? srcLine(srcs, false) : ''}
       </details>` : '';
-    const body = placeCard ? [countryCard ? '' : actionHtml, eventsHtml, empireHtml, aboutHtml, exitHtml] : [actionHtml, notesHtml, exitHtml, empireHtml, eventsHtml];
+    const body = placeCard ? [countryCard ? '' : actionHtml, bareCountry ? '' : eventsHtml, empireHtml, aboutHtml, exitHtml] : [actionHtml, notesHtml, exitHtml, empireHtml, eventsHtml];
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
       <div class="story-label">${esc(label)}</div>

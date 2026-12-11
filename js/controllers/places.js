@@ -11,7 +11,7 @@
 // händelsemarkör, en väg eller en religion hanteras som förut (main.js) och kommer aldrig hit.
 import { loadPlaces, isVisibleReview, t } from '../model.js';
 import { placeAt, placeEvents, placeBounds } from '../place-geo.js';
-import { showPlaceCard, visibleEvents, ensurePlaceFacts } from '../focus/place.js';
+import { showPlaceCard, visibleEvents, ensurePlaceFacts, isBareCountry } from '../focus/place.js';
 import { ui } from '../i18n.js';
 import { say } from '../ui/status.js';
 import { createPlacesHere } from '../ui/places-here.js';
@@ -36,13 +36,13 @@ export function createPlaces(app) {
   const followed = () => (state.focus?.type === 'place' && state.focus.place?.boundary?.geometry ? state.focus.place : null);
   const inFollowed = ll => { const p = followed(); return !!(p && ll && placeAt([p], ll.lon, ll.lat)); };
 
-  /** Laddar platserna en gång. Bara de som har minst en synlig händelse har ett kort (som i Sök och följ). */
+  /** Laddar platserna en gång. De som har minst en synlig händelse har ett kort (som i Sök och följ), och ett land har kort också utan händelser. */
   function ensure() {
     const next = loadPlaces();
     if (next !== request) {
       request = next;
       loading = request.then(list => {
-        cards = list.filter(p => placeEvents(p, data.events).some(e => isVisibleReview(e.review)));
+        cards = list.filter(p => placeEvents(p, data.events).some(e => isVisibleReview(e.review)) || isBareCountry(p, []));
         layer.cards = cards;
         if (state.labels?.placeHints && cards.length) app.refresh();
         return cards;

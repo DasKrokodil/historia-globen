@@ -395,6 +395,8 @@
   "place.typeOf": "{type} {of}",
   "place.borderNote": "La línea del mapa muestra la frontera actual, no la de aquella época.",
   "place.sample": "Aquí puede ver una selección de acontecimientos dentro de las fronteras actuales, incluso de épocas anteriores a la formación del Estado.",
+  "place.noEvents": "Todavía no hay acontecimientos de este país en el globo. La ficha muestra la bandera, la capital y una breve historia del país.",
+  "place.eventsNoneShort": "aún sin acontecimientos",
   "place.history": "La historia del país en breve",
   "place.capital": "Capital actual",
   "place.capitals": "Capitales actuales",
