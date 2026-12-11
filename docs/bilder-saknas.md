@@ -2223,6 +2223,8 @@ Två av sjutton händelser fick en bild (`nebra-himmelsskivan`, `tjerniachovkult
 | `slaget-vid-mylae` | Bildverktyget godkände inte filen (('flaggad', ['licensen kunde inte avgöras (inga igenkända licensmallar; API: "No restrictions")'])). |
 
 
+
+
 ## Europa 1677–1939, nya söksätt (#3100, 2026-12-11)
 
 Tre av sjutton händelser fick en bild (`slaget-vid-landskrona`, `wienkongressen`, `gota-kanal-invigs`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De fjorton nedan fick ingen bild:
