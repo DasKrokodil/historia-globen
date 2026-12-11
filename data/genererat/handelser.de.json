@@ -2442,6 +2442,7 @@
 "hejazbanan-nar-medina-1908":{"place":{"de":"Medina, Osmanisches Reich (heute Saudi-Arabien)"},"title":{"de":"Die Hedschasbahn erreicht Medina"}},
 "southern-cross-over-stilla-havet-1928":{"place":{"de":"Oakland, USA – Brisbane, Australien"},"title":{"de":"Die Southern Cross überfliegt den Pazifik"}},
 "huian-ses-for-sista-gangen-1907":{"place":{"de":"Tararua Range, Nordinsel, Neuseeland"},"title":{"de":"Der Lappenhopf wird zum letzten Mal gesehen"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
+"incas-sista-karolinaparakiten-dor-1918":{"place":{"de":"Zoo Cincinnati, Ohio, USA"},"title":{"de":"Incas, der letzte Carolinasittich, stirbt"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "kvinnor-rostar-1946":{"place":{"de":"Ganz Japan (Parlamentswahl im ganzen Land)"},"title":{"de":"Japanerinnen wählen zum ersten Mal"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "japans-konstitution-1947":{"place":{"de":"Ganz Japan (die Verfassung gilt für das ganze Land)"},"title":{"de":"Japans neue Verfassung tritt in Kraft"}},
 "snowy-mountains-scheme-bors":{"place":{"de":"Adaminaby, New South Wales (Arbeiten in den Snowy Mountains)"},"title":{"de":"Das Snowy Mountains Scheme beginnt"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
@@ -2694,6 +2695,7 @@
 "chipko-i-mandal-1973":{"place":{"de":"Das Dorf Mandal, Indien (der Punkt ist die Stadt Gopeshwar, wo die Holzfäller zuerst ankamen)"},"title":{"de":"Chipko: Die Dorfbewohner von Mandal stoppen das Fällen"},"note":{"title":{"de":"Zum Ort"}}},
 "sevesoolyckan-1976":{"place":{"de":"Meda und Seveso, nördlich von Mailand, Italien"},"title":{"de":"Das Sevesounglück"},"note":{"title":{"de":"Zu den Zahlen"}}},
 "mesopotamiens-traskmarker-toms":{"place":{"de":"Die mesopotamischen Sümpfe an Euphrat und Tigris, Südirak"},"title":{"de":"Die mesopotamischen Sümpfe werden trockengelegt"},"note":{"title":{"de":"Zu den Zahlen"}}},
+"konventionen-om-langvaga-luftfororeningar-1979":{"place":{"de":"Genf, Schweiz"},"title":{"de":"Das Übereinkommen über weiträumige grenzüberschreitende Luftverunreinigung"},"note":{"title":{"de":"Zu den Quellen"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"de":"Cusco und Machu Picchu, Region Cusco"},"title":{"de":"Cusco und Machu Picchu werden Welterbe"}},
 "uluru-aterlamnas-1985":{"place":{"de":"Uluru–Kata Tjuta, Northern Territory"},"title":{"de":"Uluru wird den Anangu zurückgegeben"},"note":{"title":{"de":"Die Quellen unterscheiden sich"}}},
 "glasnost-i-sovjetunionen":{"place":{"de":"Sowjetunion (Moskau)"},"title":{"de":"Glasnost: Die Sowjetunion wird offener"},"note":{"title":{"de":"Geschichtsgebrauch in der Sowjetunion"}}},
@@ -2995,5 +2997,8 @@
 "grona-muren-antas-2007":{"place":{"de":"Der Sahel, von Dakar im Senegal bis Dschibuti (der Punkt ist der Punkt von Wikidata für das Projekt)"},"title":{"de":"Die Afrikanische Union beschließt die Große Grüne Mauer"},"note":{"title":{"de":"Zu den Zahlen"}}},
 "vastafrikansk-svart-noshorning-forklaras-utdod":{"place":{"de":"Kamerun"},"title":{"de":"Das Westliche Spitzmaulnashorn wird für ausgestorben erklärt"}},
 "kigalitillagget-2016":{"place":{"de":"Kigali, Ruanda"},"title":{"de":"Die Kigali-Änderung des Montreal-Protokolls"},"note":{"title":{"de":"Zu den Zahlen"}}},
-"black-summer-australien-2019":{"place":{"de":"Südostaustralien, vor allem New South Wales und Victoria (der Punkt ist New South Wales)"},"title":{"de":"Black Summer: die Buschbrände in Australien"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}}
+"black-summer-australien-2019":{"place":{"de":"Südostaustralien, vor allem New South Wales und Victoria (der Punkt ist New South Wales)"},"title":{"de":"Black Summer: die Buschbrände in Australien"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
+"kuwaits-oljebrander-1991":{"place":{"de":"Kuwaits Ölfelder (der Punkt ist das Burgan-Feld)"},"title":{"de":"Die Ölbrände in Kuwait"},"note":{"title":{"de":"Die Angaben weichen voneinander ab"}}},
+"pinatubos-utbrott-1991":{"place":{"de":"Pinatubo, Luzon, Philippinen"},"title":{"de":"Der Ausbruch des Pinatubo"},"note":{"title":{"de":"Zu den Zahlen"}}},
+"deepwater-horizon-2010":{"place":{"de":"Bohrloch Macondo, Golf von Mexiko, südlich von Louisiana, USA"},"title":{"de":"Deepwater Horizon: die Ölpest im Golf von Mexiko"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}}
 }}

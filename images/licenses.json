@@ -3552,6 +3552,21 @@
       }
     },
     {
+      "eventId": "deepwater-horizon-2010",
+      "eventTitle": "Deepwater Horizon: oljeutsläppet i Mexikanska golfen",
+      "file": "images/events/deepwater-horizon-2010.webp",
+      "kind": "historisk",
+      "credit": "Casey Ware, 102nd Public Affairs Detachment / DVIDSHUB / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-deepwater-horizon-2010",
+        "title": "Flickr - DVIDSHUB - Oil Spill – DVIDSHUB (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Flickr_-_DVIDSHUB_-_Oil_Spill.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "defenestrationen-1419",
       "eventTitle": "Hussiterna: den första defenestrationen i Prag",
       "file": "images/events/defenestrationen-1419.webp",
@@ -7161,6 +7176,21 @@
       }
     },
     {
+      "eventId": "incas-sista-karolinaparakiten-dor-1918",
+      "eventTitle": "Incas, den sista karolinaparakiten, dör",
+      "file": "images/events/incas-sista-karolinaparakiten-dor-1918.webp",
+      "kind": "historisk",
+      "credit": "Fritz Geller-Grimm / Wikimedia Commons",
+      "license": "CC BY-SA 2.5",
+      "source": {
+        "id": "commons-bild-incas-sista-karolinaparakiten-dor-1918",
+        "title": "Karolinasittich 01 – Fritz Geller-Grimm (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Karolinasittich_01.jpg",
+        "license": "CC BY-SA 2.5",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "independence-i-kulturen",
       "eventTitle": "Independence I-kulturen i norra Grönland",
       "file": "images/events/independence-i-kulturen.webp",
@@ -9300,6 +9330,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:President_Vladimir_Putin_talks_with_the_governor_of_Kursk_in_August_2024.jpg",
         "license": "CC BY 4.0",
         "checked": "2026-11-27"
+      }
+    },
+    {
+      "eventId": "kuwaits-oljebrander-1991",
+      "eventTitle": "Kuwaits oljebränder",
+      "file": "images/events/kuwaits-oljebrander-1991.webp",
+      "kind": "historisk",
+      "credit": "Perry Heimer, United States Army / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-kuwaits-oljebrander-1991",
+        "title": "BrennendeOelquellenKuwait1991 – United States Army (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:BrennendeOelquellenKuwait1991.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -14406,6 +14451,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Maui-Piilanihale-Heiau-corner.JPG",
         "license": "CC0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "pinatubos-utbrott-1991",
+      "eventTitle": "Pinatubos utbrott",
+      "file": "images/events/pinatubos-utbrott-1991.webp",
+      "kind": "historisk",
+      "credit": "United States Geological Survey / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-pinatubos-utbrott-1991",
+        "title": "VulcanoPinatuboJune1991 – United States Geological Survey (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:VulcanoPinatuboJune1991.gif",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
