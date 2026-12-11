@@ -29635,7 +29635,12 @@
      "wp-grans-kongo"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Boma", "en": "Boma", "de": "Boma", "es": "Boma", "fr": "Boma"}, "wikidata": "Q223917", "at": [13.05, -5.85], "polity": "kongostaten", "sources": ["wp-congo-free-state", "wd-congo-free-state", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Boma", "en": "Boma", "de": "Boma", "es": "Boma", "fr": "Boma"}, "wikidata": "Q223917", "at": [13.05, -5.85], "polity": "belgiska-kongo", "to": 1923, "sources": ["wp-belgian-congo", "wd-belgian-congo", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Kinshasa", "en": "Kinshasa", "de": "Kinshasa", "es": "Kinsasa", "fr": "Kinshasa"}, "wikidata": "Q3838", "at": [15.312, -4.322], "polity": "belgiska-kongo", "from": 1923, "sources": ["wp-belgian-congo", "wd-belgian-congo", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "italienska-kolonier",
@@ -44347,6 +44352,10 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Tinmel", "en": "Tinmel", "de": "Tinmal", "es": "Tinmel", "fr": "Tinmel"}, "wikidata": "Q1948981", "at": [-8.228, 30.985], "to": 1147, "sources": ["wp-almohad-caliphate", "wd-almohad-caliphate", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Marrakech", "en": "Marrakech", "de": "Marrakesch", "es": "Marrakech", "fr": "Marrakech"}, "wikidata": "Q101625", "at": [-7.981, 31.629], "from": 1147, "sources": ["wp-almohad-caliphate", "wd-almohad-caliphate", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Tinmel (cirka 1124–1147) och Marrakech (1147–1269), och i al-Andalus Sevilla (1147–1162 och 1163–1248) och Córdoba (1162–1163); Wikidata anger Tinmel och Marrakech. Sevilla och Córdoba visas inte, eftersom de källor som öppnats här saknar deras läge.", "en": "Wikipedia gives Tinmel (c. 1124–1147) and Marrakesh (1147–1269), and in al-Andalus Seville (1147–1162 and 1163–1248) and Córdoba (1162–1163); Wikidata gives Tinmel and Marrakesh. Seville and Córdoba are not shown, because the sources opened here do not give their location.", "de": "Wikipedia nennt Tinmal (um 1124–1147) und Marrakesch (1147–1269) sowie in al-Andalus Sevilla (1147–1162 und 1163–1248) und Córdoba (1162–1163); Wikidata nennt Tinmal und Marrakesch. Sevilla und Córdoba werden nicht gezeigt, weil die hier geöffneten Quellen ihre Lage nicht angeben.", "es": "Wikipedia indica Tinmel (hacia 1124–1147) y Marrakech (1147–1269), y en al-Ándalus Sevilla (1147–1162 y 1163–1248) y Córdoba (1162–1163); Wikidata indica Tinmel y Marrakech. Sevilla y Córdoba no se muestran porque las fuentes consultadas aquí no dan su ubicación.", "fr": "Wikipédia indique Tinmel (vers 1124–1147) et Marrakech (1147–1269), et en al-Andalus Séville (1147–1162 et 1163–1248) et Cordoue (1162–1163) ; Wikidata indique Tinmel et Marrakech. Séville et Cordoue ne sont pas affichées, car les sources consultées ici ne donnent pas leur emplacement."}}
    ]
   },
   {
@@ -47746,7 +47755,12 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Nikea", "en": "Nicaea", "de": "Nicäa", "es": "Nicea", "fr": "Nicée"}, "wikidata": "Q739037", "at": [29.72, 40.429], "to": 1097, "sources": ["wp-sultanate-of-rum", "wd-sultanate-of-rum", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Nicaea (1077–1097), Konya (1097–1308) och Sivas (1211–1220); Wikidata anger Nicaea 1077–1098 och Konya 1098–1307. Åren här är Wikipedias.", "en": "Wikipedia gives Nicaea (1077–1097), Konya (1097–1308) and Sivas (1211–1220); Wikidata gives Nicaea in 1077–1098 and Konya in 1098–1307. The years here are Wikipedia’s.", "de": "Wikipedia nennt Nicäa (1077–1097), Konya (1097–1308) und Sivas (1211–1220); Wikidata nennt Nicäa 1077–1098 und Konya 1098–1307. Die Jahre hier sind die der Wikipedia.", "es": "Wikipedia indica Nicea (1077–1097), Konya (1097–1308) y Sivas (1211–1220); Wikidata indica Nicea en 1077–1098 y Konya en 1098–1307. Los años aquí son los de Wikipedia.", "fr": "Wikipédia indique Nicée (1077–1097), Konya (1097–1308) et Sivas (1211–1220) ; Wikidata indique Nicée en 1077–1098 et Konya en 1098–1307. Les années sont ici celles de Wikipédia."}},
+    {"name": {"sv": "Konya", "en": "Konya", "de": "Konya", "es": "Konya", "fr": "Konya"}, "wikidata": "Q79857", "at": [32.492, 37.873], "from": 1097, "sources": ["wp-sultanate-of-rum", "wd-sultanate-of-rum", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Nicaea (1077–1097), Konya (1097–1308) och Sivas (1211–1220); Wikidata anger Nicaea 1077–1098 och Konya 1098–1307. Åren här är Wikipedias.", "en": "Wikipedia gives Nicaea (1077–1097), Konya (1097–1308) and Sivas (1211–1220); Wikidata gives Nicaea in 1077–1098 and Konya in 1098–1307. The years here are Wikipedia’s.", "de": "Wikipedia nennt Nicäa (1077–1097), Konya (1097–1308) und Sivas (1211–1220); Wikidata nennt Nicäa 1077–1098 und Konya 1098–1307. Die Jahre hier sind die der Wikipedia.", "es": "Wikipedia indica Nicea (1077–1097), Konya (1097–1308) y Sivas (1211–1220); Wikidata indica Nicea en 1077–1098 y Konya en 1098–1307. Los años aquí son los de Wikipedia.", "fr": "Wikipédia indique Nicée (1077–1097), Konya (1097–1308) et Sivas (1211–1220) ; Wikidata indique Nicée en 1077–1098 et Konya en 1098–1307. Les années sont ici celles de Wikipédia."}},
+    {"name": {"sv": "Sivas", "en": "Sivas", "de": "Sivas", "es": "Sivas", "fr": "Sivas"}, "wikidata": "Q107401", "at": [37.017, 39.75], "from": 1211, "to": 1220, "sources": ["wp-sultanate-of-rum", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Nicaea (1077–1097), Konya (1097–1308) och Sivas (1211–1220); Wikidata anger Nicaea 1077–1098 och Konya 1098–1307. Åren här är Wikipedias.", "en": "Wikipedia gives Nicaea (1077–1097), Konya (1097–1308) and Sivas (1211–1220); Wikidata gives Nicaea in 1077–1098 and Konya in 1098–1307. The years here are Wikipedia’s.", "de": "Wikipedia nennt Nicäa (1077–1097), Konya (1097–1308) und Sivas (1211–1220); Wikidata nennt Nicäa 1077–1098 und Konya 1098–1307. Die Jahre hier sind die der Wikipedia.", "es": "Wikipedia indica Nicea (1077–1097), Konya (1097–1308) y Sivas (1211–1220); Wikidata indica Nicea en 1077–1098 y Konya en 1098–1307. Los años aquí son los de Wikipedia.", "fr": "Wikipédia indique Nicée (1077–1097), Konya (1097–1308) et Sivas (1211–1220) ; Wikidata indique Nicée en 1077–1098 et Konya en 1098–1307. Les années sont ici celles de Wikipédia."}}
+   ]
   },
   {
    "id": "ayutthaya",
@@ -48098,7 +48112,11 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Vijayanagara", "en": "Vijayanagara", "de": "Vijayanagara", "es": "Vijayanagara", "fr": "Vijayanagara"}, "wikidata": "Q1611788", "at": [76.465, 15.325], "to": 1565, "sources": ["wp-vijayanagara-empire", "wd-vijayanagara-empire", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Penukonda", "en": "Penukonda", "de": "Penukonda", "es": "Penukonda", "fr": "Penukonda"}, "wikidata": "Q2572975", "at": [77.597, 14.085], "from": 1565, "sources": ["wp-vijayanagara-empire", "wd-vijayanagara-empire", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "balhae",
@@ -48996,7 +49014,11 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kraków", "en": "Kraków", "de": "Krakau", "es": "Cracovia", "fr": "Cracovie"}, "wikidata": "Q31487", "at": [19.937, 50.061], "to": 1596, "sources": ["wp-polish-lithuanian-commonwealth", "wd-polish-lithuanian-commonwealth", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Kraków (1569–1596) och Warszawa (1596–1795); Wikidata anger också Vilnius 1569–1596.", "en": "Wikipedia gives Kraków (1569–1596) and Warsaw (1596–1795); Wikidata also gives Vilnius in 1569–1596.", "de": "Wikipedia nennt Krakau (1569–1596) und Warschau (1596–1795); Wikidata nennt außerdem Vilnius 1569–1596.", "es": "Wikipedia indica Cracovia (1569–1596) y Varsovia (1596–1795); Wikidata indica también Vilna en 1569–1596.", "fr": "Wikipédia indique Cracovie (1569–1596) et Varsovie (1596–1795) ; Wikidata indique aussi Vilnius en 1569–1596."}},
+    {"name": {"sv": "Warszawa", "en": "Warsaw", "de": "Warschau", "es": "Varsovia", "fr": "Varsovie"}, "wikidata": "Q270", "at": [21.011, 52.23], "from": 1596, "sources": ["wp-polish-lithuanian-commonwealth", "wd-polish-lithuanian-commonwealth", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "peru-bolivianska-konfederationen",
@@ -50035,7 +50057,11 @@
      "wd-kingdom-of-mysore"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Mysore", "en": "Mysore", "de": "Mysuru", "es": "Mysore", "fr": "Mysore"}, "wikidata": "Q10086", "at": [76.653, 12.309], "to": 1610, "sources": ["wp-kingdom-of-mysore", "wd-kingdom-of-mysore", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Mysore, Srirangapatna och Bangalore utan år; åren här är Wikidatas (Mysore 1399–1610, Srirangapatna 1610–1799).", "en": "Wikipedia gives Mysore, Srirangapatna and Bangalore without years; the years here are Wikidata’s (Mysore 1399–1610, Srirangapatna 1610–1799).", "de": "Wikipedia nennt Mysuru, Shrirangapattana und Bengaluru ohne Jahre; die Jahre hier sind die von Wikidata (Mysuru 1399–1610, Shrirangapattana 1610–1799).", "es": "Wikipedia indica Mysore, Srirangapatna y Bangalore sin años; los años aquí son los de Wikidata (Mysore 1399–1610, Srirangapatna 1610–1799).", "fr": "Wikipédia indique Mysore, Srirangapatna et Bengaluru, sans années ; les années sont ici celles de Wikidata (Mysore 1399–1610, Srirangapatna 1610–1799)."}},
+    {"name": {"sv": "Seringapatam", "en": "Srirangapatna", "de": "Shrirangapattana", "es": "Srirangapatna", "fr": "Srirangapatna"}, "wikidata": "Q653988", "at": [76.695, 12.418], "from": 1610, "sources": ["wp-kingdom-of-mysore", "wd-kingdom-of-mysore", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Mysore, Srirangapatna och Bangalore utan år; åren här är Wikidatas (Mysore 1399–1610, Srirangapatna 1610–1799).", "en": "Wikipedia gives Mysore, Srirangapatna and Bangalore without years; the years here are Wikidata’s (Mysore 1399–1610, Srirangapatna 1610–1799).", "de": "Wikipedia nennt Mysuru, Shrirangapattana und Bengaluru ohne Jahre; die Jahre hier sind die von Wikidata (Mysuru 1399–1610, Shrirangapattana 1610–1799).", "es": "Wikipedia indica Mysore, Srirangapatna y Bangalore sin años; los años aquí son los de Wikidata (Mysore 1399–1610, Srirangapatna 1610–1799).", "fr": "Wikipédia indique Mysore, Srirangapatna et Bengaluru, sans années ; les années sont ici celles de Wikidata (Mysore 1399–1610, Srirangapatna 1610–1799)."}}
+   ]
   },
   {
    "id": "hotakidynastin",
@@ -50814,7 +50840,13 @@
      "wd-mataram-sultanate"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kotagede", "en": "Kotagede", "de": "Kotagede", "es": "Kota Gede", "fr": "Kota Gede"}, "wikidata": "Q657168", "at": [110.395, -7.818], "to": 1613, "sources": ["wp-mataram-sultanate", "wd-mataram-sultanate", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Karta", "en": "Kerto", "de": "Kerto", "es": "Kerto", "fr": "Kerto"}, "wikidata": "Q12489692", "at": [110.401, -7.871], "from": 1613, "to": 1645, "sources": ["wp-mataram-sultanate", "wd-mataram-sultanate", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Pleret", "en": "Pleret", "de": "Pleret", "es": "Pleret", "fr": "Pleret"}, "wikidata": "Q12505828", "at": [110.407, -7.871], "from": 1646, "to": 1680, "sources": ["wp-mataram-sultanate", "wd-mataram-sultanate", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Kartasura", "en": "Kartasura", "de": "Kartasura", "es": "Kartasura", "fr": "Kartasura"}, "wikidata": "Q3183029", "at": [110.762, -7.569], "from": 1680, "sources": ["wp-mataram-sultanate", "wd-mataram-sultanate", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "yarubidynastin",
@@ -51040,7 +51072,11 @@
      "wd-kingdom-of-portugal"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Coimbra", "en": "Coimbra", "de": "Coimbra", "es": "Coímbra", "fr": "Coimbra"}, "wikidata": "Q45412", "at": [-8.429, 40.211], "to": 1255, "sources": ["wp-kingdom-of-portugal", "wd-kingdom-of-portugal", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Coimbra till 1255 och Lissabon från 1255, med en not om att Rio de Janeiro var hovets säte 1808–1821; Wikidata anger Coimbra 1143–1256 och Lissabon från 1256. Åren här är Wikipedias.", "en": "Wikipedia gives Coimbra until 1255 and Lisbon from 1255, with a note that Rio de Janeiro was the seat of the court in 1808–1821; Wikidata gives Coimbra in 1143–1256 and Lisbon from 1256. The years here are Wikipedia’s.", "de": "Wikipedia nennt Coimbra bis 1255 und Lissabon ab 1255, mit dem Hinweis, dass Rio de Janeiro 1808–1821 Sitz des Hofes war; Wikidata nennt Coimbra 1143–1256 und Lissabon ab 1256. Die Jahre hier sind die der Wikipedia.", "es": "Wikipedia indica Coímbra hasta 1255 y Lisboa desde 1255, con una nota de que Río de Janeiro fue sede de la corte en 1808–1821; Wikidata indica Coímbra en 1143–1256 y Lisboa desde 1256. Los años aquí son los de Wikipedia.", "fr": "Wikipédia indique Coimbra jusqu’en 1255 et Lisbonne à partir de 1255, avec une note précisant que Rio de Janeiro fut le siège de la cour en 1808–1821 ; Wikidata indique Coimbra en 1143–1256 et Lisbonne à partir de 1256. Les années sont ici celles de Wikipédia."}},
+    {"name": {"sv": "Lissabon", "en": "Lisbon", "de": "Lissabon", "es": "Lisboa", "fr": "Lisbonne"}, "wikidata": "Q597", "at": [-9.139, 38.708], "from": 1255, "sources": ["wp-kingdom-of-portugal", "wd-kingdom-of-portugal", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Coimbra till 1255 och Lissabon från 1255, med en not om att Rio de Janeiro var hovets säte 1808–1821; Wikidata anger Coimbra 1143–1256 och Lissabon från 1256. Åren här är Wikipedias.", "en": "Wikipedia gives Coimbra until 1255 and Lisbon from 1255, with a note that Rio de Janeiro was the seat of the court in 1808–1821; Wikidata gives Coimbra in 1143–1256 and Lisbon from 1256. The years here are Wikipedia’s.", "de": "Wikipedia nennt Coimbra bis 1255 und Lissabon ab 1255, mit dem Hinweis, dass Rio de Janeiro 1808–1821 Sitz des Hofes war; Wikidata nennt Coimbra 1143–1256 und Lissabon ab 1256. Die Jahre hier sind die der Wikipedia.", "es": "Wikipedia indica Coímbra hasta 1255 y Lisboa desde 1255, con una nota de que Río de Janeiro fue sede de la corte en 1808–1821; Wikidata indica Coímbra en 1143–1256 y Lisboa desde 1256. Los años aquí son los de Wikipedia.", "fr": "Wikipédia indique Coimbra jusqu’en 1255 et Lisbonne à partir de 1255, avec une note précisant que Rio de Janeiro fut le siège de la cour en 1808–1821 ; Wikidata indique Coimbra en 1143–1256 et Lisbonne à partir de 1256. Les années sont ici celles de Wikipédia."}}
+   ]
   },
   {
    "id": "kungariket-kastilien",
@@ -51847,7 +51883,10 @@
      "wd-vladimir-suzdal"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Vladimir", "en": "Vladimir", "de": "Wladimir", "es": "Vladímir", "fr": "Vladimir"}, "wikidata": "Q2684", "at": [40.406, 56.129], "to": 1389, "sources": ["wp-vladimir-suzdal", "wd-vladimir-suzdal", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "mediska-riket",
@@ -52576,7 +52615,12 @@
      "wd-federal-republic-of-central-america"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Guatemala City", "en": "Guatemala City", "de": "Guatemala-Stadt", "es": "Ciudad de Guatemala", "fr": "Guatemala"}, "wikidata": "Q1555", "at": [-90.513, 14.642], "to": 1834, "sources": ["wp-federal-republic-of-central-america", "wd-federal-republic-of-central-america", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Sonsonate", "en": "Sonsonate", "de": "Sonsonate", "es": "Sonsonate", "fr": "Sonsonate"}, "wikidata": "Q1014248", "at": [-89.727, 13.721], "from": 1834, "to": 1834, "sources": ["wp-federal-republic-of-central-america", "wd-federal-republic-of-central-america", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "San Salvador", "en": "San Salvador", "de": "San Salvador", "es": "San Salvador", "fr": "San Salvador"}, "wikidata": "Q3110", "at": [-89.191, 13.698], "from": 1834, "sources": ["wp-federal-republic-of-central-america", "wd-federal-republic-of-central-america", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "tjugosjatte-dynastin",
@@ -58999,7 +59043,11 @@
      "cliopatria"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kunja-Urgentj", "en": "Köneürgenç", "de": "Köneürgenç", "es": "Kunya-Urgench", "fr": "Köneürgenç"}, "wikidata": "Q48472", "at": [59.153, 42.326], "to": 1598, "sources": ["wp-khanate-of-khiva", "wd-khanate-of-khiva", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Konye-Urgench (1511–1598) och Khiva (1599–1920); Wikidata anger Köneürgenç och Khiva utan år.", "en": "Wikipedia gives Konye-Urgench (1511–1598) and Khiva (1599–1920); Wikidata gives Köneürgenç and Khiva without years.", "de": "Wikipedia nennt Konye-Urgench (1511–1598) und Xiva (1599–1920); Wikidata nennt Köneürgenç und Xiva ohne Jahre.", "es": "Wikipedia indica Konye-Urgench (1511–1598) y Jiva (1599–1920); Wikidata indica Kunya-Urgench y Jiva sin años.", "fr": "Wikipédia indique Konye-Urgench (1511–1598) et Khiva (1599–1920) ; Wikidata indique Köneürgenç et Khiva, sans années."}},
+    {"name": {"sv": "Chiva", "en": "Khiva", "de": "Xiva", "es": "Jiva", "fr": "Khiva"}, "wikidata": "Q486195", "at": [60.361, 41.381], "from": 1599, "sources": ["wp-khanate-of-khiva", "wd-khanate-of-khiva", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "khanatet-kokand",
@@ -60215,7 +60263,11 @@
      "wd-bahmani-sultanate"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Gulbarga", "en": "Kalaburagi", "de": "Kalaburagi", "es": "Kalaburagi", "fr": "Gulbarga"}, "wikidata": "Q37112", "at": [76.833, 17.333], "to": 1425, "sources": ["wp-bahmani-kingdom", "wd-bahmani-sultanate", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Gulbarga (1347–1425); Wikidata anger staden, utan år, under namnet Kalaburagi.", "en": "Wikipedia gives Gulbarga (1347–1425); Wikidata gives the city, without years, under the name Kalaburagi.", "de": "Wikipedia nennt Gulbarga (1347–1425); Wikidata nennt die Stadt ohne Jahre unter dem Namen Kalaburagi.", "es": "Wikipedia indica Gulbarga (1347–1425); Wikidata indica la ciudad, sin años, con el nombre de Kalaburagi.", "fr": "Wikipédia indique Gulbarga (1347–1425) ; Wikidata indique la ville, sans années, sous le nom de Kalaburagi."}},
+    {"name": {"sv": "Bidar", "en": "Bidar", "de": "Bidar", "es": "Bidar", "fr": "Bîdâr"}, "wikidata": "Q461922", "at": [77.55, 17.9], "from": 1425, "sources": ["wp-bahmani-kingdom", "wd-bahmani-sultanate", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "sukhothai",
@@ -60259,7 +60311,11 @@
      "wd-sukhothai-kingdom"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Sukhothai", "en": "Sukhothai", "de": "Sukhothai", "es": "Sukhothai", "fr": "Sukhothaï"}, "wikidata": "Q423654", "at": [99.704, 17.021], "to": 1347, "sources": ["wp-sukhothai-kingdom", "wd-sukhothai-kingdom", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Phitsanulok", "en": "Phitsanulok", "de": "Phitsanulok", "es": "Phitsanulok", "fr": "Phitsanulok"}, "wikidata": "Q867579", "at": [100.264, 16.816], "from": 1347, "sources": ["wp-sukhothai-kingdom", "wd-sukhothai-kingdom", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Song Khwae (1347–1438) och länkar till provinsen Phitsanulok; Wikidata anger staden Phitsanulok utan år.", "en": "Wikipedia gives Song Khwae (1347–1438) and links to Phitsanulok Province; Wikidata gives the city of Phitsanulok without years.", "de": "Wikipedia nennt Song Khwae (1347–1438) und verweist auf die Provinz Phitsanulok; Wikidata nennt die Stadt Phitsanulok ohne Jahre.", "es": "Wikipedia indica Song Khwae (1347–1438) y enlaza con la provincia de Phitsanulok; Wikidata indica la ciudad de Phitsanulok sin años.", "fr": "Wikipédia indique Song Khwae (1347–1438) et renvoie à la province de Phitsanulok ; Wikidata indique la ville de Phitsanulok, sans années."}}
+   ]
   },
   {
    "id": "shogunatet-kamakura",
@@ -60391,7 +60447,11 @@
      "wd-zengid-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Mosul", "en": "Mosul", "de": "Mossul", "es": "Mosul", "fr": "Mossoul"}, "wikidata": "Q83317", "at": [43.129, 36.342], "to": 1234, "sources": ["wp-zengid-dynasty", "wd-zengid-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger flera baser: Mosul (till 1234) och Damaskus (1154–1174); Wikidata anger Damaskus, Aleppo och Mosul utan år.", "en": "Wikipedia gives multiple bases: Mosul (until 1234) and Damascus (1154–1174); Wikidata gives Damascus, Aleppo and Mosul without years.", "de": "Wikipedia nennt mehrere Stützpunkte: Mossul (bis 1234) und Damaskus (1154–1174); Wikidata nennt Damaskus, Aleppo und Mossul ohne Jahre.", "es": "Wikipedia indica varias bases: Mosul (hasta 1234) y Damasco (1154–1174); Wikidata indica Damasco, Alepo y Mosul sin años.", "fr": "Wikipédia indique plusieurs bases : Mossoul (jusqu’en 1234) et Damas (1154–1174) ; Wikidata indique Damas, Alep et Mossoul, sans années."}},
+    {"name": {"sv": "Damaskus", "en": "Damascus", "de": "Damaskus", "es": "Damasco", "fr": "Damas"}, "wikidata": "Q3766", "at": [36.292, 33.513], "from": 1154, "to": 1174, "sources": ["wp-zengid-dynasty", "wd-zengid-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger flera baser: Mosul (till 1234) och Damaskus (1154–1174); Wikidata anger Damaskus, Aleppo och Mosul utan år.", "en": "Wikipedia gives multiple bases: Mosul (until 1234) and Damascus (1154–1174); Wikidata gives Damascus, Aleppo and Mosul without years.", "de": "Wikipedia nennt mehrere Stützpunkte: Mossul (bis 1234) und Damaskus (1154–1174); Wikidata nennt Damaskus, Aleppo und Mossul ohne Jahre.", "es": "Wikipedia indica varias bases: Mosul (hasta 1234) y Damasco (1154–1174); Wikidata indica Damasco, Alepo y Mosul sin años.", "fr": "Wikipédia indique plusieurs bases : Mossoul (jusqu’en 1234) et Damas (1154–1174) ; Wikidata indique Damas, Alep et Mossoul, sans années."}}
+   ]
   },
   {
    "id": "paramaradynastin",
@@ -61602,7 +61662,15 @@
      "wp-kashmir-sultanate"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Baramula", "en": "Baramulla", "de": "Baramulla", "es": "Baramulla", "fr": "Baramulla"}, "wikidata": "Q712644", "at": [74.343, 34.209], "to": 1354, "sources": ["wp-kashmir-sultanate", "wd-kashmir-sultanate", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikidata anger Baramulla 1343–1354; Wikipedia anger Srinagar 1339–1343 och från 1354, och inget för åren däremellan.", "en": "Only Wikidata gives Baramulla in 1343–1354; Wikipedia gives Srinagar in 1339–1343 and from 1354, and nothing for the years in between.", "de": "Nur Wikidata nennt Baramulla 1343–1354; Wikipedia nennt Srinagar 1339–1343 und ab 1354 und nichts für die Jahre dazwischen.", "es": "Solo Wikidata indica Baramulla en 1343–1354; Wikipedia indica Srinagar en 1339–1343 y desde 1354, y nada para los años intermedios.", "fr": "Seul Wikidata indique Baramulla en 1343–1354 ; Wikipédia indique Srinagar en 1339–1343 et à partir de 1354, et rien pour les années intermédiaires."}},
+    {"name": {"sv": "Srinagar", "en": "Srinagar", "de": "Srinagar", "es": "Srinagar", "fr": "Srinagar"}, "wikidata": "Q170115", "at": [74.806, 34.091], "from": 1354, "to": 1470, "sources": ["wp-kashmir-sultanate", "wd-kashmir-sultanate", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Nowhatta", "en": "Nowhatta", "de": "Nowhatta", "es": "Nowhatta", "fr": "Nowhatta"}, "wikidata": "Q7066653", "at": [74.81, 34.1], "from": 1470, "to": 1472, "sources": ["wp-kashmir-sultanate", "wd-kashmir-sultanate", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Srinagar", "en": "Srinagar", "de": "Srinagar", "es": "Srinagar", "fr": "Srinagar"}, "wikidata": "Q170115", "at": [74.806, 34.091], "from": 1472, "to": 1529, "sources": ["wp-kashmir-sultanate", "wd-kashmir-sultanate", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Nowshera", "en": "Nowshera", "de": "Nowshera", "es": "Naushehra", "fr": "Nowshera"}, "wikidata": "Q2454236", "at": [74.8, 34.13], "from": 1529, "to": 1530, "sources": ["wp-kashmir-sultanate", "wd-kashmir-sultanate", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Srinagar", "en": "Srinagar", "de": "Srinagar", "es": "Srinagar", "fr": "Srinagar"}, "wikidata": "Q170115", "at": [74.806, 34.091], "from": 1530, "to": 1586, "sources": ["wp-kashmir-sultanate", "wd-kashmir-sultanate", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Chandrakot (1586–1587) och Varmul, dagens Baramulla (1587–1588); Wikidata anger Sopore (1586–1588), Chanderkot (1586–1587) och Baramulla (1587–1588). Chandrakot saknar läge i källorna och visas inte.", "en": "Wikipedia gives Chandrakot (1586–1587) and Varmul, present-day Baramulla (1587–1588); Wikidata gives Sopore (1586–1588), Chanderkot (1586–1587) and Baramulla (1587–1588). Chandrakot has no location in the sources and is not shown.", "de": "Wikipedia nennt Chandrakot (1586–1587) und Varmul, das heutige Baramulla (1587–1588); Wikidata nennt Sopore (1586–1588), Chanderkot (1586–1587) und Baramulla (1587–1588). Chandrakot hat in den Quellen keine Lage und wird nicht gezeigt.", "es": "Wikipedia indica Chandrakot (1586–1587) y Varmul, la actual Baramulla (1587–1588); Wikidata indica Sopore (1586–1588), Chanderkot (1586–1587) y Baramulla (1587–1588). Chandrakot no tiene ubicación en las fuentes y no se muestra.", "fr": "Wikipédia indique Chandrakot (1586–1587) et Varmul, l’actuelle Baramulla (1587–1588) ; Wikidata indique Sopore (1586–1588), Chanderkot (1586–1587) et Baramulla (1587–1588). Chandrakot n’a pas d’emplacement dans les sources et n’est pas affichée."}}
+   ]
   },
   {
    "id": "chandelariket",
@@ -62802,7 +62870,10 @@
      "wp-palermo"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Palermo", "en": "Palermo", "de": "Palermo", "es": "Palermo", "fr": "Palerme"}, "wikidata": "Q2656", "at": [13.361, 38.116], "sources": ["wp-kingdom-of-sicily", "wd-kingdom-of-sicily", "wikidata"], "review": "source-checked", "note": {"sv": "Källorna skiljer sig: Wikipedia anger Palermo för hela riket; Wikidata anger Palermo 1130–1266, Neapel 1266–1282 och Catania 1282–1401.", "en": "The sources differ: Wikipedia gives Palermo for the whole period; Wikidata gives Palermo in 1130–1266, Naples in 1266–1282 and Catania in 1282–1401.", "de": "Die Quellen weichen ab: Wikipedia nennt Palermo für die ganze Zeit; Wikidata nennt Palermo 1130–1266, Neapel 1266–1282 und Catania 1282–1401.", "es": "Las fuentes difieren: Wikipedia indica Palermo para todo el período; Wikidata indica Palermo en 1130–1266, Nápoles en 1266–1282 y Catania en 1282–1401.", "fr": "Les sources divergent : Wikipédia indique Palerme pour toute la période ; Wikidata indique Palerme en 1130–1266, Naples en 1266–1282 et Catane en 1282–1401."}}
+   ]
   },
   {
    "id": "karamaniderna",
@@ -62894,7 +62965,10 @@
      "wp-empire-of-nicaea"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Nikea", "en": "Nicaea", "de": "Nicäa", "es": "Nicea", "fr": "Nicée"}, "wikidata": "Q739037", "at": [29.72, 40.429], "sources": ["wp-empire-of-nicaea", "wd-empire-of-nicaea", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Nicaea (dagens İznik) som huvudstad formellt och Nymphaion (dagens Kemalpaşa) i praktiken; Wikidata anger Nicaea.", "en": "Wikipedia gives Nicaea (present-day İznik) as the de jure capital and Nymphaion (present-day Kemalpaşa) as the de facto one; Wikidata gives Nicaea.", "de": "Wikipedia nennt Nicäa (das heutige İznik) als Hauptstadt de jure und Nymphaion (das heutige Kemalpaşa) de facto; Wikidata nennt Nicäa.", "es": "Wikipedia indica Nicea (la actual İznik) como capital de iure y Ninfeo (la actual Kemalpaşa) de facto; Wikidata indica Nicea.", "fr": "Wikipédia indique Nicée (l’actuelle İznik) comme capitale de jure et Nymphaion (l’actuelle Kemalpaşa) de facto ; Wikidata indique Nicée."}}
+   ]
   },
   {
    "id": "kungariket-hanthawaddy",
@@ -62939,7 +63013,12 @@
      "wp-hanthawaddy-kingdom"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Mottama", "en": "Mottama", "de": "Mottama", "es": "Mottama", "fr": "Martaban"}, "wikidata": "Q1950091", "at": [97.602, 16.53], "to": 1364, "sources": ["wp-hanthawaddy-kingdom", "wd-hanthawaddy-kingdom", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Donwun", "en": "Donwun", "de": "Donwun", "es": "Donwun", "fr": "Donwun"}, "wikidata": "Q5296932", "at": [97.291, 17.143], "from": 1364, "to": 1369, "sources": ["wp-hanthawaddy-kingdom", "wd-hanthawaddy-kingdom", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Martaban (1287–1364), Donwun (1364–1369) och Pegu (1369–1538 och 1550–1552); Wikidata anger Donwun från 1363 och Pegu till 1539. Åren här är Wikipedias.", "en": "Wikipedia gives Martaban (1287–1364), Donwun (1364–1369) and Pegu (1369–1538 and 1550–1552); Wikidata gives Donwun from 1363 and Pegu until 1539. The years here are Wikipedia’s.", "de": "Wikipedia nennt Martaban (1287–1364), Donwun (1364–1369) und Pegu (1369–1538 und 1550–1552); Wikidata nennt Donwun ab 1363 und Pegu bis 1539. Die Jahre hier sind die der Wikipedia.", "es": "Wikipedia indica Martaban (1287–1364), Donwun (1364–1369) y Pegu (1369–1538 y 1550–1552); Wikidata indica Donwun desde 1363 y Pegu hasta 1539. Los años aquí son los de Wikipedia.", "fr": "Wikipédia indique Martaban (1287–1364), Donwun (1364–1369) et Pégou (1369–1538 et 1550–1552) ; Wikidata indique Donwun à partir de 1363 et Pégou jusqu’en 1539. Les années sont ici celles de Wikipédia."}},
+    {"name": {"sv": "Bago", "en": "Bago", "de": "Bago", "es": "Pegu", "fr": "Pégou"}, "wikidata": "Q800122", "at": [96.498, 17.343], "from": 1369, "to": 1538, "sources": ["wp-hanthawaddy-kingdom", "wd-hanthawaddy-kingdom", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Martaban (1287–1364), Donwun (1364–1369) och Pegu (1369–1538 och 1550–1552); Wikidata anger Donwun från 1363 och Pegu till 1539. Åren här är Wikipedias.", "en": "Wikipedia gives Martaban (1287–1364), Donwun (1364–1369) and Pegu (1369–1538 and 1550–1552); Wikidata gives Donwun from 1363 and Pegu until 1539. The years here are Wikipedia’s.", "de": "Wikipedia nennt Martaban (1287–1364), Donwun (1364–1369) und Pegu (1369–1538 und 1550–1552); Wikidata nennt Donwun ab 1363 und Pegu bis 1539. Die Jahre hier sind die der Wikipedia.", "es": "Wikipedia indica Martaban (1287–1364), Donwun (1364–1369) y Pegu (1369–1538 y 1550–1552); Wikidata indica Donwun desde 1363 y Pegu hasta 1539. Los años aquí son los de Wikipedia.", "fr": "Wikipédia indique Martaban (1287–1364), Donwun (1364–1369) et Pégou (1369–1538 et 1550–1552) ; Wikidata indique Donwun à partir de 1363 et Pégou jusqu’en 1539. Les années sont ici celles de Wikipédia."}}
+   ]
   },
   {
    "id": "lan-na",
@@ -64708,7 +64787,11 @@
      "wd-kozan"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Tarsus", "en": "Tarsus", "de": "Tarsus", "es": "Tarso", "fr": "Tarse"}, "wikidata": "Q134287", "at": [34.9, 36.917], "to": 1198, "sources": ["wp-armenian-kingdom-of-cilicia", "wd-armenian-kingdom-of-cilicia", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Kozan", "en": "Kozan", "de": "Kozan", "es": "Kozan", "fr": "Kozan"}, "wikidata": "Q926426", "at": [35.812, 37.451], "from": 1198, "sources": ["wp-armenian-kingdom-of-cilicia", "wd-armenian-kingdom-of-cilicia", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "sossoriket",
