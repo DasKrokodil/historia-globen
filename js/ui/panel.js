@@ -1156,10 +1156,16 @@ export class Panel {
   }
 
   /** Minimalt kort för ett kartlagt rike utan faktaruta: bara namn, kartans år och källförklaring. */
-  showEmpireBoundaryCard({ name, color, span, focus = false }) {
+  showEmpireBoundaryCard(opts) {
+    const { name, color, span, focus = false, capitalNow = [], capitalUnknown = null } = opts;
     const hadFocus = this.detail.contains(document.activeElement);
+    // Huvudstäderna (#3436): ett rike utan faktaruta kan ha huvudstäder eller "huvudstad okänd"; källorna står under dem
+    const capSrcIds = [...new Set([...capitalNow.flatMap(c => c.sources), ...(capitalUnknown?.sources ?? [])])];
     this.selectedId = null;
     this.shown = null;
+    const pending = capSrcIds.length ? this._whenLoaded(needDetails([]), () => this.showEmpireBoundaryCard({ ...opts, focus: false })) : false;
+    const capSrcs = capSrcIds.map(id => this.srcById?.[id]).filter(Boolean);
+    const caps = `${capitalNow.length ? capitalNowHtml(capitalNow) : ''}${capitalUnknown ? capitalUnknownHtml(capitalUnknown) : ''}`;
     this.curve = this.curveArgs = null;
     delete this.detail.dataset.eventId;
     delete this.detail.dataset.facts;
@@ -1170,6 +1176,7 @@ export class Panel {
       <h3>${esc(name)}</h3>
       <p class="facts-year">${esc(ui('empire.mapData', { span }))}</p>
       <p class="detail-note">${esc(ui('empire.approxBoundary'))}</p>
+      ${caps ? `${caps}${srcLine(capSrcs, pending)}` : ''}
       <button type="button" class="link-btn empire-about-sources">${esc(ui('empire.aboutSources'))}</button>`;
     this.setDetailOpen(true);
     this.detail.scrollTop = 0;

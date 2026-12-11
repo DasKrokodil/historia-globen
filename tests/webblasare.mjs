@@ -11818,6 +11818,35 @@ async function run(browser, vp) {
     }
   });
 
+  // #3436: ett rike utan faktaruta (bara kartdata) visar ändå huvudstäderna och "huvudstad okänd", med källorna under
+  await check('rike utan faktaruta visar huvudstaden (#3436)', async () => {
+    try {
+      const want = await page.evaluate(async () => {
+        const { groups } = await fetch('data/genererat/riken.json').then(res => res.json());
+        const k = groups.find(x => x.id === 'kushan'), j = groups.find(x => x.id === 'jindynastin-jurchen');
+        return { kushan: (k?.capitalUnknown?.cities ?? []).map(c => c.sv), facts: !!(k?.hasFacts || k?.facts || j?.hasFacts || j?.facts),
+          jin: (j?.capitals ?? []).find(c => (c.from ?? j.from) <= 1200 && 1200 <= (c.to ?? j.to))?.name?.sv };
+      });
+      if (want.kushan.length < 2 || !want.jin) throw new Error(`datan saknas: ${JSON.stringify(want)}`);
+      if (want.facts) throw new Error('Kushan eller Jindynastin har fått en faktaruta; välj andra riken för kontrollen');
+      await page.evaluate(() => { location.hash = '#y=100&f=empire:kushan'; });
+      await page.waitForSelector('#detail .empire-about-sources', { state: 'visible', timeout: T.step });
+      await page.waitForSelector('#detail .capital-unknown', { state: 'attached', timeout: T.step });
+      const k = await page.evaluate(() => ({ dd: document.querySelector('#detail .capital-unknown dd')?.textContent.trim(),
+        src: document.querySelector('#detail .src a')?.textContent.trim() }));
+      if (k.dd !== want.kushan.join(', ')) throw new Error(`Kushan: städerna ${k.dd}, väntade ${want.kushan.join(', ')}`);
+      if (!k.src) throw new Error('Kushan: källan under huvudstaden saknas');
+      await page.evaluate(() => { location.hash = '#y=1200&f=empire:jindynastin-jurchen'; });
+      await page.waitForFunction(name => [...document.querySelectorAll('#detail .capital-now dd')].some(d => d.textContent.trim() === name), want.jin, { timeout: T.step });
+      return `Kushan: ${k.dd} (${k.src}); Jindynastin 1200: ${want.jin}`;
+    } finally {
+      await page.evaluate(() => { document.querySelector('#detail .detail-close')?.click(); }).catch(() => {});
+      await page.waitForSelector('#detail .detail-close', { state: 'hidden', timeout: T.step }).catch(() => {});
+      await page.evaluate(() => { location.hash = '#y=1325'; }).catch(() => {});
+      await page.waitForFunction(() => !/[&#]f=/.test(location.hash), null, { timeout: T.step }).catch(() => {});
+    }
+  });
+
   // #3182: platsens kort visar dagens huvudstad ("Huvudstad i dag" och stadens namn; "Huvudstäder i dag" för Sydafrika med tre), jämfört med data/platser.json
   await check('platsens kort visar dagens huvudstad (#3182)', async () => {
     try {
