@@ -1496,3 +1496,26 @@ En av nitton händelser fick en bild (`slaget-om-alger`). Kandidaterna kom från
 | `syrian-protestant-college-oppnar-1866` | Bara växtplanscher ur en flora från 1896, fel motiv. |
 | `forsta-teodlingen-pa-ceylon-1867` | Bara ett nutida foto av en teplantage i Sri Lanka där filsidan inte säger att det är Loolecondera. |
 | `afghanistans-forsta-frimarken-1871` | Bara afghanska frimärken från 1965 och 1974, inte de första från 1871. |
+
+
+## Asien 1872–1953, nya söksätt (#3118, 2026-12-11)
+
+Fem av tjugo händelser fick en bild (`meijikonstitutionen-1889`, `javamannen-hittas-vid-trinil`, `228-handelsen`, `forsta-asiatiska-spelen-1951`, `babs-helgedom-i-haifa-fardig-1953`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De femton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `jarnvagen-haydarpasa-izmit-1872` | Bara en karta över Osmanska riket, ingen bild av järnvägen. |
+| `tokyos-nationalmuseum-1872` | Fel motiv: en japansk rulle från 1300–1400-talet i Cleveland och en dansk landskapsmålning, inget av museet eller utställningen 1872. |
+| `hungersnoden-i-norra-kina-1876` | Bara ett collage av flera händelser och en modern världskarta. |
+| `transkaspiska-jarnvagen-nar-samarkand-1888` | Bara en karta över järnvägen ur en bok från 1902. |
+| `japanskt-styre-pa-taiwan` | Vykortet från 1920-talet har licensmallen PD-old-100-expired trots okänd fotograf, så licensen är oklar, och diplomet vilar bara på uppladdarens eget foto av ett äldre dokument. |
+| `republiken-formosa` | Bara en karta över Portugals imperium och ett nutida foto av en minnessten. |
+| `jordbavningen-i-assam-1897` | Bara kartor och skisser över förkastningar ur Oldhams rapport från 1899. |
+| `solobservatoriet-i-kodaikanal` | Bara nutida foton av en besöksgrupp i en utställningssal och av en modell, inte av observatoriet självt. |
+| `lu-xun-en-galnings-dagbok-1918` | Uppladdarens eget foto från 2007 av tidskriften i en monter har bara mallen PD-China för texten, ingen licens för själva fotot. |
+| `caodaismen-grundas-1926` | Fel plats: båda fotona visar ett caodaisttempel i Cái Bè, inte Tây Ninh. |
+| `kvinnor-rostar-1946` | Fel motiv: ett porträtt från en amerikansk fototävling 2011 och en amerikansk dödsruna från 1959. |
+| `japans-konstitution-1947` | Fel motiv: krigsförklaringen från 1941 och en amerikansk blomstertidning. |
+| `regeringen-retirerar-till-taiwan` | Bara en modern karta och en målning av den serbiska reträtten 1915. |
+| `slaget-vid-chamdo-1950` | Bara en modern karta och ett foto från Lhasa 1938, inte från Chamdo 1950. |
+| `forsta-allmanna-valet-i-indien` | Valaffischfotot anges som uppladdarens eget verk trots okänd fotograf 1952, och det andra är ett foto från 2017 av en person som poserar. |
