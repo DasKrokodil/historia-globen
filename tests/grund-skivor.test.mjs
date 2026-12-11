@@ -3,7 +3,7 @@
 // skivans period eller raden slås av (#1421, #1521). Körs med node --test 'tests/*.test.mjs'.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { GroundLayer, groundRows, groundSliceFor, validBounds, boundsCover, entries, imageRows } from '../js/layers/images.js';
 import { Z } from '../js/layers/registry.js';
 
@@ -38,15 +38,38 @@ test('bara rader med kind grund, label och regionala rasterskivor som inte är u
   assert.deepEqual(groundRows(doc([{ id: 'x', kind: 'grund', label, slices: [slice({ review: 'draft' })] }])), [], 'utkast visas inte');
   assert.deepEqual(groundRows(doc([{ id: 'x', kind: 'grund', label, slices: [slice({ bounds: [15, 55, 12, 57] })] }])), [], 'ogiltig ruta hoppas över');
   assert.deepEqual(groundRows(null), []);
-  // Den riktiga filen har en kartbotten, terrängpiloten (#2703): skivor för Öland, Polen, Egypten, Cypern, Island, Kenya och Taiwan
+  // Den riktiga filen har en kartbotten, terrängpiloten (#2703): skivor för Öland, Polen, Egypten, Cypern, Island, Kenya och Taiwan, sedan omgång 1 (#3018) Danmark, Nederländerna, Belgien, Schweiz och Österrike
   const real = groundRows(read('data/bildlager.json'));
   assert.deepEqual(real.map(r => r.id), ['terrang']);
-  assert.deepEqual(real[0].slices.map(x => x.id), ['terrang-oland', 'terrang-polen', 'terrang-egypten', 'terrang-island', 'terrang-kenya', 'terrang-taiwan', 'terrang-cypern']);
+  assert.deepEqual(real[0].slices.map(x => x.id), ['terrang-oland', 'terrang-polen', 'terrang-egypten', 'terrang-island', 'terrang-kenya', 'terrang-taiwan', 'terrang-cypern',
+    'terrang-danmark', 'terrang-nederlanderna', 'terrang-belgien', 'terrang-schweiz', 'terrang-osterrike']);
   for (const x of real[0].slices) {
     const ratio = (x.bounds[2] - x.bounds[0]) / (x.bounds[3] - x.bounds[1]);
     assert.ok(Math.abs(x.width / x.height / ratio - 1) < 0.005, `${x.id}: bildens form följer bounds (lika många bildpunkter per grad i båda led)`);
   }
   for (const x of real[0].slices) assert.equal(groundSliceFor([x], 1680, { west: x.bounds[0] + 1, south: x.bounds[1] + 1, east: x.bounds[2] - 1, north: x.bounds[3] - 1 }), x, `${x.id} gäller alla år`);
+});
+
+test('varje terrängskiva väljs för sin egen plats och täcker hela platsens ruta, också där grannarnas rutor överlappar delvis (#3018)', async () => {
+  const { placeBounds } = await import('../js/place-geo.js');
+  const places = read('data/platser.json').places;
+  const slices = groundRows(read('data/bildlager.json')).find(r => r.id === 'terrang').slices;
+  assert.ok(slices.length >= 12);
+  for (const x of slices) {
+    const id = x.id.replace(/^terrang-/, '');
+    const place = places.find(p => p.id === id);
+    assert.ok(place, `${x.id}: platsen ${id} finns i data/platser.json`);
+    const b = placeBounds(place);
+    assert.equal(boundsCover(x.bounds, b), 1, `${x.id}: skivan täcker hela rutan för ${id}`);
+    assert.equal(groundSliceFor(slices, 1900, b)?.id, x.id, `${x.id}: väljs för ${id}, inte för en granne`);
+    assert.ok(existsSync(new URL(`../${x.file}`, import.meta.url)), `${x.file} finns`);
+    if (x.small) assert.ok(existsSync(new URL(`../${x.small.file}`, import.meta.url)) && x.small.width < x.width, `${x.small.file} finns och är mindre`);
+  }
+  // Inga identiska rutor, men delvis överlapp förekommer (Schweiz och Österrike)
+  const key = x => x.bounds.join(',');
+  assert.equal(new Set(slices.map(key)).size, slices.length, 'inga identiska rutor');
+  const sz = slices.find(x => x.id === 'terrang-schweiz').bounds, oe = slices.find(x => x.id === 'terrang-osterrike').bounds;
+  assert.ok(sz[0] < oe[2] && oe[0] < sz[2] && !(sz[0] >= oe[0] && sz[2] <= oe[2]), 'Schweiz och Österrike överlappar delvis');
 });
 
 test('täckningen är andelen av platsens ruta som skivan täcker, också förbi datumlinjen', () => {

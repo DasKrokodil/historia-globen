@@ -437,6 +437,7 @@
   "regionView.placePrefix": ["al norte de ", "al oeste de ", "al este de ", "al sur de ", "cerca de ", "junto a "],
   "regionView.legend": "Anillo discontinuo: lugar aproximado",
   "regionView.groundSource": "Fuente:",
+  "regionView.groundBadge": "Relieve actual",
   "regionView.pileApprox": ["{n} de ellos con lugar aproximado", "{n} de ellos con lugar aproximado"],
   "regionView.pileApproxPlace": "Lugar aproximado: {place}",
   "regionView.fanOpen": ["Desplegado: {name}, {n} acontecimiento", "Desplegado: {name}, {n} acontecimientos"],
