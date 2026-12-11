@@ -459,6 +459,7 @@
   "facts.capitalPoint.span": "Årtal enligt källorna",
   "facts.capitalPoint.capital": "Huvudstad",
   "facts.capitalNow": "Huvudstad {span}",
+  "facts.capitalUnknown": "Källorna nämner flera huvudstäder men inte när de gällde, så ingen visas på kartan.",
   "review.subjectHelp.Staten": "Statusen gäller statens faktaruta. Årtal och huvudstad har en egen status, som står vid dem.",
   "focus.capitalPoint": "punkt på huvudstaden",
   "legend.capitalPoint": "Stater utan känd gräns",

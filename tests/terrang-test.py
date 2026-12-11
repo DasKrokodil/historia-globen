@@ -118,6 +118,14 @@ def main():
     check(t.hillshade(ramp, 56.0)[10, 10] > t.hillshade(plan, 56.0)[10, 10], 'sluttning mot ljuset blir ljusare än platt mark')
     check(t.hillshade(ramp[:, ::-1], 56.0)[10, 10] < t.hillshade(plan, 56.0)[10, 10], 'sluttning från ljuset blir mörkare än platt mark')
     check(t.hillshade(np.full((9, 9), -500.0), 56.0).min() == t.hillshade(plan[:9, :9], 56.0).min(), 'havsbotten klipps till 0')
+    rem = t.gebco_remsor(1000, 4000, 1_000_000)   # 250 rader per remsa
+    check(rem == [(0, 250), (250, 500), (500, 750), (750, 1000)], f'remsor: {rem}')
+    rem = t.gebco_remsor(10, 4000, 1_000_000)
+    check(rem == [(0, 10)], f'en liten ram är en remsa: {rem}')
+    rem = t.gebco_remsor(7, 5_000_000, 1_000_000)  # en rad är större än taket: en rad per remsa
+    check(rem == [(i, i + 1) for i in range(7)], f'en rad per remsa: {rem}')
+    rem = t.gebco_remsor(1003, 3000, 1_000_000)
+    check(rem[0][0] == 0 and rem[-1][1] == 1003 and all(a[1] == b[0] for a, b in zip(rem, rem[1:])), f'remsorna täcker raderna utan hål: {rem}')
     ppd, w, h = t.size_for([11.388, 54.748, 15.652, 57.13], t.GEBCO_PPD)
     check(ppd == 240 and (w, h) == (1023, 572), f'GEBCO: högst källans egen upplösning: {ppd} {w} {h}')
     check(t.size_for([-3.5, 48.5, 38.8, 75.9], t.GEBCO_PPD)[0] < 240, 'stora ramar begränsas av LONG_SIDE')

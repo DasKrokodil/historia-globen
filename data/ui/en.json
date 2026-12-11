@@ -698,6 +698,7 @@
   "facts.capitalPoint.span": "Years according to the sources",
   "facts.capitalPoint.capital": "Capital",
   "facts.capitalNow": "Capital {span}",
+  "facts.capitalUnknown": "The sources name several capitals but not when they applied, so none is shown on the map.",
   "review.subject.Staten": "State",
   "review.subject.Årtal och huvudstad": "Years and capital",
   "review.subjectHelp.Staten": "The status applies to the state’s fact box. The years and the capital have their own status, shown next to them.",
