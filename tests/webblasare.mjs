@@ -14512,6 +14512,79 @@ async function run(browser, vp) {
     }
   });
 
+  // #3416 (beslut 8 i #3394): Vad betyder symbolerna? sist i Lager. Texterna ska vara samma som i språkfilerna, och bara det koden och dokumenten styrker
+  await check('Lager: Vad betyder symbolerna? förklarar medaljen, klungan, religionens kors och statens symbol (#3416)', async () => {
+    const legendKeys = ['legend.symbols.medal', 'legend.symbols.major', 'legend.symbols.arc', 'legend.symbols.cluster', 'legend.symbols.religion', 'legend.symbols.state', 'legend.symbols.person'];
+    // Språkfilens text med samma blanksteg som sidans (franskans hårda mellanrum blir vanligt mellanrum i read)
+    const ui = lang => Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'ui', `${lang}.json`), 'utf8'))).map(([k, v]) => [k, typeof v === 'string' ? v.replace(/\s+/g, ' ') : v]));
+    const read = async pg => pg.evaluate(() => ({
+      title: document.querySelector('#layer-symbols > summary')?.textContent.replace(/\s+/g, ' ').trim(),
+      rows: [...document.querySelectorAll('#layer-symbols li > span')].map(x => x.textContent.replace(/\s+/g, ' ').trim()), // bara förklaringen, inte siffran 6 i klungans teckning
+    }));
+    try {
+      await clickView('#btn-layers');
+      await visible('#layer-menu');
+      const sect = page.locator('#layer-menu > #layer-symbols');
+      await sect.waitFor({ state: 'visible', timeout: T.step }); // direkt i menyn, inte inne i Anpassa själv
+      if (await page.locator('#layer-custom').isVisible()) await page.click('#layer-customize'); // Anpassa själv är hopfälld: förklaringen syns ändå
+      if (await sect.evaluate(d => d.open)) throw new Error('förklaringen är öppen från början och tar plats i menyn');
+      const summaryBox = await sect.locator('> summary').boundingBox();
+      if (!summaryBox || summaryBox.height < 44) throw new Error(`rubriken är ${summaryBox?.height} px hög (minst 44 px)`);
+      await sect.locator('> summary').focus();
+      await page.keyboard.press('Enter'); // tangentbord: Enter fäller ut
+      if (!(await sect.evaluate(d => d.open))) throw new Error('Enter på rubriken fäller inte ut förklaringen');
+      const got = await read(page), want = ui('sv');
+      if (got.title !== want['legend.symbols']) throw new Error(`rubriken är "${got.title}"`);
+      if (got.rows.length !== legendKeys.length) throw new Error(`${got.rows.length} rader, väntade ${legendKeys.length}`);
+      legendKeys.forEach((key, i) => { if (got.rows[i] !== want[key]) throw new Error(`rad ${i + 1} är "${got.rows[i]}", väntade "${want[key]}"`); });
+      if (got.rows.some(r => /legend\.symbols/.test(r))) throw new Error('en rad visar en rå textnyckel');
+      // Det som personorna frågade om: kors, hammare och skära och siffra i cirkel förklaras; bägare gör det inte, eftersom koden och dokumenten inte säger vad en bägare betyder
+      const all = got.rows.join(' ');
+      for (const part of ['kors', 'hammaren och skäran', 'Siffra i en cirkel']) if (!all.includes(part)) throw new Error(`förklaringen nämner inte "${part}"`);
+      // Varje teckning pekar på en ikon som finns, och ingen rad ger sidled
+      const layout = await page.evaluate(async () => {
+        const hrefs = [...document.querySelectorAll('#layer-symbols image')].map(i => i.getAttribute('href'));
+        const missing = [];
+        for (const h of new Set(hrefs)) if (!(await fetch(h)).ok) missing.push(h);
+        const menu = document.getElementById('layer-menu').getBoundingClientRect();
+        const outside = [...document.querySelectorAll('#layer-symbols li')].filter(li => li.getBoundingClientRect().right > menu.right + 1).length;
+        return { svgs: document.querySelectorAll('#layer-symbols svg.hm').length, hrefs: hrefs.length, missing, outside, wide: document.documentElement.scrollWidth > document.documentElement.clientWidth };
+      });
+      if (layout.svgs < legendKeys.length || layout.missing.length) throw new Error(`teckningarna saknas eller pekar på en ikon som inte finns: ${JSON.stringify(layout)}`);
+      if (layout.outside || layout.wide) throw new Error(`förklaringen ger sidled: ${JSON.stringify(layout)}`);
+      await sect.scrollIntoViewIfNeeded();
+      await shot('3416-symboler');
+      // Alla fem språk: samma rubrik och rader som språkfilen, utan svenska rester
+      if (vp.name === 'dator') {
+        for (const lang of ['en', 'de', 'es', 'fr']) {
+          const lp = await context.newPage();
+          const lpAw = abortWatch(lp);
+          const errs = [];
+          lp.on('pageerror', e => { if (!lpAw.defer(e.message)) errs.push(e.message); });
+          try {
+            if (THREE_LOCAL) {
+              await lp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+              await lp.route(u => isFont(u.href), r => r.abort());
+            }
+            await lpAw.goto(`${BASE}?lang=${lang}`);
+            await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+            await lp.click('#btn-layers');
+            await lp.waitForSelector('#layer-menu:not([hidden]) #layer-symbols', { state: 'visible', timeout: T.step });
+            await lp.locator('#layer-symbols > summary').click();
+            const text = await read(lp), dict = ui(lang);
+            if (text.title !== dict['legend.symbols']) throw new Error(`${lang}: rubriken är "${text.title}"`);
+            legendKeys.forEach((key, i) => { if (text.rows[i] !== dict[key]) throw new Error(`${lang}: rad ${i + 1} är "${text.rows[i]}", väntade "${dict[key]}"`); });
+            errs.push(...lpAw.settle());
+            if (errs.length) throw new Error(`${lang}: sidfel: ${errs[0]}`);
+          } finally { await lp.close(); }
+        }
+      }
+      return 'sju rader med teckning och text ur språkfilerna (sv, en, de, es, fr), kors, hammaren och skäran och siffra i cirkel förklaras';
+    } finally {
+      if (await page.locator('#layer-menu').isVisible()) { await page.keyboard.press('Escape'); await hidden('#layer-menu'); }
+    }
+  });
+
   if (vp.name === 'dator') {
     await check('versionsraden döljs om versionsfilen saknas', async () => {
       const fallbackPage = await context.newPage();
