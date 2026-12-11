@@ -28,23 +28,25 @@ def plats(pid, w, s, e, n, typ='country'):
 
 
 def main():
-    # Marginalen är 30 % av längsta sidan åt varje håll: en gräns på L grader ger ramen 1,6 L (vid ekvatorn, där cos är 1)
+    # Marginalen (0,5 av längsta sidan åt varje håll, #3018) gör ramen 2 L för en gräns på L grader (vid ekvatorn, där cos är 1)
     places = {p['id']: p for p in [
         plats('liten', 0, 0, 2, 2),             # ram cirka 3,2°: under 5
         plats('fem', 10, 0, 13.2, 3.2),         # cirka 5,1°
         plats('sex', 20, 0, 24, 4, 'landskap'), # cirka 6,4°
         plats('tio', 30, 0, 36, 6),             # cirka 9,6°
-        plats('stor', 50, 0, 60, 10),           # cirka 16°: över 15
+        plats('stor', 50, 0, 60, 10),           # ram cirka 20°: över 15 men under 45, landet är 10° (får platsens karta)
+        plats('enorm', 70, 0, 90, 20),          # landet är 20°: över 15 grader på marken, får globflyget och ingen skiva
     ]}
     kvar = t.kvar_platser(places, set(), antal=None)
-    check([i for i, _ in kvar] == ['fem', 'sex', 'tio'], f'kvar: bara ramar på 5–15 grader, minst först: {kvar}')
+    check([i for i, _ in kvar] == ['fem', 'sex', 'tio', 'stor'], f'kvar: bara ramar på 5–45 grader och platser under 15 grader på marken, minst först: {kvar}')
     check([i for i, _ in t.kvar_platser(places, set(), antal=2)] == ['fem', 'sex'], 'kvar: antal begränsar omgången')
-    check([i for i, _ in t.kvar_platser(places, {'fem'}, antal=None)] == ['sex', 'tio'], 'kvar: de som har terräng räknas bort')
-    check([i for i, _ in t.kvar_platser(places, set(), antal=None, typ='country')] == ['fem', 'tio'], 'kvar: --typ')
-    check(t.kvar_platser(places, {'fem', 'sex', 'tio'}, antal=None) == [], 'kvar: tomt när allt är gjort')
-    check([i for i, _ in t.kvar_platser({**places, 'utan': {'id': 'utan', 'type': 'country'}}, set(), antal=None)] == ['fem', 'sex', 'tio'],
+    check([i for i, _ in t.kvar_platser(places, {'fem'}, antal=None)] == ['sex', 'tio', 'stor'], 'kvar: de som har terräng räknas bort')
+    check([i for i, _ in t.kvar_platser(places, set(), antal=None, typ='country')] == ['fem', 'tio', 'stor'], 'kvar: --typ')
+    check(t.kvar_platser(places, {'fem', 'sex', 'tio', 'stor'}, antal=None) == [], 'kvar: tomt när allt är gjort')
+    check([i for i, _ in t.kvar_platser({**places, 'utan': {'id': 'utan', 'type': 'country'}}, set(), antal=None)] == ['fem', 'sex', 'tio', 'stor'],
           'kvar: en plats utan gräns hoppas över')
-    check(all(5 <= s <= 15 for _, s in kvar), 'kvar: spannet anges i grader')
+    check(all(5 <= s <= 45 for _, s in kvar), 'kvar: spannet anges i grader')
+    check(t.markstorlek(places['stor']) < 15 < t.markstorlek(places['enorm']), 'markstorlek: landets ruta på marken avgör om platsen får platsens karta')
 
     # Terrängfilerna som redan finns: -small räknas inte som en egen plats
     with tempfile.TemporaryDirectory() as tmp:
