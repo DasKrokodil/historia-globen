@@ -1314,3 +1314,17 @@ Tre av sjutton händelser fick en bild (`galoppbanan-i-saratoga-1863`, `tangdyna
 | `spanska-formosa` | Bara kartor. |
 | `cricket-vid-cambay-1721` | En tidningssida från Texas 1910 och ett för smalt foto av Bradmans slagträ, fel motiv. |
 | `dream-of-the-red-chamber-1791` | Fel verk: omslaget till en Ming-utgåva av Västra kammaren, inte Drömmar om röda gemak. |
+
+
+## Asien 1800–2000, nya söksätt (#3226, 2026-12-11)
+
+Fem av elva händelser fick en bild (`kaghaz-e-akhbar-forsta-tidningen-i-iran-1837`, `operan-i-tbilisi-oppnar-1851`, `akinchi-forsta-azerbajdzjanska-tidningen-1875`, `hungersnoden-i-indien-1876`, `alam-ara-har-premiar-1931`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De sex nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `brahmo-samaj-grundas-1828` | Enda kandidaten är ett porträtt av Har Dayal ur en bok från 1916, fel person och fel tid. |
+| `singapores-botaniska-tradgard-grundas` | Bara två konstnärliga foton från 2023 genom en glaskula, där trädgården syns förvrängd och osäkert. |
+| `jattepandan-beskrivs-1869` | Enda kandidaten är en rymdbild från James Webb-teleskopet, helt fel motiv. |
+| `gevorgianska-seminariet-oppnar-1874` | Bara ett litet foto (640 px) från 2006 som främst visar en nutida port och ett friluftsaltare, inte seminariet tydligt. |
+| `gula-flodens-oversvamning-1887` | Bara en satellitbild från 2020 av flodens delta (fel plats) och ett foto av översvämningen 1938, en annan händelse. |
+| `forsta-damfotbolls-vm-1991` | Bara en karta över VM-värdländer och ett foto från en kvalmatch 2025 på Rarotonga, fel turnering och plats. |
