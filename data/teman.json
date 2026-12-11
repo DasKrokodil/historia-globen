@@ -443,6 +443,7 @@
     },
     {
       "id": "mat",
+      "view": "resor",
       "name": {
         "sv": "Mat och grödor",
         "en": "Food and crops",
@@ -494,6 +495,7 @@
     },
     {
       "id": "transport-kommunikation",
+      "view": "resor",
       "name": {
         "sv": "Transport och kommunikation",
         "en": "Transport and communication",
