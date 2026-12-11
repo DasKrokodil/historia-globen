@@ -85,7 +85,8 @@ function collect({ sources, events, funfacts, polities, empireGroups = [], land,
     // Faktarutan om religionen (#90) och dess nyckelår
     for (const r of religionsDoc.religions ?? []) {
       if (!r.facts) continue;
-      add('religions', r.facts.sources ?? [], ui('sources.factBox', { name: t(r.name) }), r.facts.review);
+      // Kortets rad Tidsram (tro utan stat, #2615) har egna källor, som räknas till samma faktaruta
+      add('religions', [...(r.facts.sources ?? []), ...(r.facts.timeframe?.sources ?? [])], ui('sources.factBox', { name: t(r.name) }), r.facts.review);
       for (const m of r.facts.milestones ?? []) add('religions', m.sources ?? [], `${t(r.name)}: ${t(m.label)}`, r.facts.review);
     }
   }

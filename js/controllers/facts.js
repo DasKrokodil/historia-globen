@@ -5,6 +5,7 @@ import { ui } from '../i18n.js';
 import { areaKindWord } from '../area-kind.js';
 import { empirePlaces } from '../focus/place.js';
 import { isCapitalPointGroup, capitalPointSpan } from '../capital-point.js';
+import { isReligionCard, isTimeless, timelessFacts } from '../religion-card.js';
 
 export const formatYearSpan = (a, b) => formatEventTime({ start: a, end: b, edtf: '' });
 
@@ -30,11 +31,29 @@ export function createFacts(app) {
         about.addEventListener('click', () => showAboutReligions());
         $('religion-list').append(about);
       }
-      // Att bocka i eller ur en religion ändrar bara lagret; menyn står kvar öppen (#308)
-      layers.sublist($('religion-list'), doc.religions.map(r => ({ id: r.id, name: t(r.name), color: r.color, symbol: symbolUrl(r), info: !!r.facts })), (id, on) => {
+      // Att bocka i eller ur en religion ändrar bara lagret; menyn står kvar öppen (#308). Kort utan områden (tro utan stat, #2615)
+      // har inget att bocka i eller ur och listas under egen rubrik med en knapp som öppnar kortet
+      const areas = doc.religions.filter(r => !isReligionCard(r)), cards = doc.religions.filter(r => isReligionCard(r) && r.facts);
+      layers.sublist($('religion-list'), areas.map(r => ({ id: r.id, name: t(r.name), color: r.color, symbol: symbolUrl(r), info: !!r.facts })), (id, on) => {
         on ? religions.hidden.delete(id) : religions.hidden.add(id);
         app.refresh();
       }, id => showReligionFacts(id));
+      if (cards.length) {
+        const box = document.createElement('div');
+        box.className = 'rel-cards';
+        const head = document.createElement('p');
+        head.className = 'meta'; head.textContent = ui('facts.card.listTitle');
+        box.append(head);
+        for (const r of cards) {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'info-btn rel-about'; btn.dataset.religionCard = r.id;
+          btn.textContent = t(r.name);
+          btn.setAttribute('aria-label', ui('layer.factsAbout', { name: t(r.name) }));
+          btn.addEventListener('click', () => { layers.close(); showReligionFacts(r.id); });
+          box.append(btn);
+        }
+        $('religion-list').append(box);
+      }
       data.religionsDoc = doc;
       app.refresh();
     } catch (err) {
@@ -56,7 +75,10 @@ export function createFacts(app) {
     if (!r?.facts) return false;
     const origin = data.byId[r.facts.origin];
     app.store.setSelected(origin?.id ?? null);
-    panel.showReligion(r, origin, { type: 'religion', id: r.id, label: t(r.name), year: Math.round(timeline.year) }, Math.round(timeline.year));
+    // Tro utan stat (#2615): kortet är tidlöst, så raden "Året på tidslinjen" saknas och Tidsram och Status står först
+    const timeless = isTimeless(r);
+    panel.showReligion(timeless ? { ...r, facts: timelessFacts(r, ui) } : r, origin,
+      { type: 'religion', id: r.id, label: t(r.name), year: Math.round(timeline.year) }, timeless ? null : Math.round(timeline.year));
     // Menyerna stängs så att faktarutan och punkten syns
     app.surfaces.closeAll({ narrow: app.narrow.matches });
     if (origin && fly) globe.flyTo(origin._lat, origin._lon);
