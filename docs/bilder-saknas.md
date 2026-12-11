@@ -1404,3 +1404,16 @@ Två av fjorton händelser fick en bild (`nationalparken-belavezjskaja-pusjtja`,
 | `forsta-ansiktstransplantationen-2005` | Enda kandidaten är en bokillustration av händer från 1917, fel motiv. |
 | `nordmakedonien-blir-kandidatland` | Bara två porträtt av Ukrainas president från 2022, fel land och fel motiv. |
 | `centralradet-for-sinti-och-romer` | Fotot från 1982 visar erkännandet av folkmordet, inte grundandet, och licensen (PD-user) bygger bara på att uppladdarens konto företräder dokumentationscentrumet; vi avstår hellre. |
+
+## Europa förhistoria, nya kandidater (#3120, 2026-12-11)
+
+Fjorton av tjugo händelser fick en bild. Kandidaterna hämtades hemifrån (grenen `inkommande/nya-europa-5`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De sex nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `samu-i-vertesszolos` | Båda kandidaterna är fel motiv: en rugbyspelare som heter Samu och ett foto från 1967 från byn As-Samu på Västbanken. |
+| `venus-fran-moravany` | Enda kandidaten har licensmallen {{attribution}} på filsidan, som inte är någon av de tillåtna licenserna; vi avstår hellre. |
+| `gravfaltet-i-zvejnieki` | Enda kandidaten är en rekonstruktion av en grav från sydvästra Sverige på Trelleborgs museum, fel plats. |
+| `bagarna-fran-holmegards-mosse` | Den ena filen visar "ett exempel på en båge av Holmegårdstyp" utan att säga om det är fyndet eller en kopia, den andra en monter i Holmegaard Værk där bågen inte syns tydligt; osäkert motiv. |
+| `palbyggnader-runt-alperna` | Enda kandidaten är en nutida rekonstruktion av en bronsåldersby ute i vattnet i Unteruhldingen, medan händelsens källa säger att husen oftast stod på sank mark vid stranden och inte ute i vattnet; bilden skulle ge fel bild. |
+| `pest-vid-vasiljevskij-kordon` | Bara en karta över Romarriket år 395 och en satellitbild av skogsbränder i Kanada, fel motiv. |
