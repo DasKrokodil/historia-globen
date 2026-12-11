@@ -1282,7 +1282,7 @@
   },
   {
    "id": "hanriket",
-   "name": {"sv": "Hanriket", "en": "Han dynasty", "es": "Dinastía Han", "de": "Han-Dynastie"},
+   "name": {"sv": "Hanriket", "en": "Han dynasty", "es": "Dinastía Han", "de": "Han-Dynastie", "fr": "Dynastie Han"},
    "color": "#d0703a",
    "from": -201,
    "to": 237,
@@ -1290,7 +1290,7 @@
    "polities": [
     {
      "id": "hanriket",
-     "name": {"sv": "Hanriket", "en": "Han Dynasty", "es": "Dinastía Han", "de": "Han-Dynastie"},
+     "name": {"sv": "Hanriket", "en": "Han Dynasty", "es": "Dinastía Han", "de": "Han-Dynastie", "fr": "Dynastie Han"},
      "sources": [
       "cliopatria"
      ],
@@ -1298,118 +1298,118 @@
     }
    ],
    "facts": {
-    "summary": {"sv": "Handynastin var en kejsardynasti i Kina, grundad av Liu Bang. Den räknas som en guldålder i Kinas historia, och majoritetsfolket i dagens Kina kallar sig fortfarande han.", "en": "The Han dynasty was an imperial dynasty in China, founded by Liu Bang. It is regarded as a golden age in Chinese history, and the majority people of present-day China still call themselves Han.", "es": "La dinastía Han fue una dinastía imperial de China, fundada por Liu Bang. Se considera una edad de oro en la historia de China, y la mayoría de los habitantes de la China actual aún se llaman a sí mismos han.", "de": "Die Han-Dynastie war eine von Liu Bang gegründete Kaiserdynastie in China. Sie gilt als goldenes Zeitalter der chinesischen Geschichte, und das Mehrheitsvolk im heutigen China bezeichnet sich noch immer als Han."},
+    "summary": {"sv": "Handynastin var en kejsardynasti i Kina, grundad av Liu Bang. Den räknas som en guldålder i Kinas historia, och majoritetsfolket i dagens Kina kallar sig fortfarande han.", "en": "The Han dynasty was an imperial dynasty in China, founded by Liu Bang. It is regarded as a golden age in Chinese history, and the majority people of present-day China still call themselves Han.", "es": "La dinastía Han fue una dinastía imperial de China, fundada por Liu Bang. Se considera una edad de oro en la historia de China, y la mayoría de los habitantes de la China actual aún se llaman a sí mismos han.", "de": "Die Han-Dynastie war eine von Liu Bang gegründete Kaiserdynastie in China. Sie gilt als goldenes Zeitalter der chinesischen Geschichte, und das Mehrheitsvolk im heutigen China bezeichnet sich noch immer als Han.", "fr": "La dynastie Han était une dynastie impériale de Chine, fondée par Liu Bang. Elle est considérée comme un âge d’or de l’histoire chinoise, et le peuple majoritaire de la Chine actuelle se désigne toujours comme Han."},
     "items": [
      {
-      "label": {"sv": "När och var det uppstod", "en": "When and where it arose", "es": "Cuándo y dónde surgió", "de": "Wann und wo es entstand"},
-      "text": {"sv": "Liu Bang utropades till kejsare 202 f.Kr., efter slaget vid Gaixia. Dynastin följde på den kortlivade Qindynastin. Den delas i Västra Han (202 f.Kr.–9 e.Kr.) och Östra Han (25–220), med Xindynastin (9–23), som regenten Wang Mang grundade, emellan.", "en": "Liu Bang was proclaimed emperor in 202 BC, after the Battle of Gaixia. The dynasty followed the short-lived Qin dynasty. It is divided into the Western Han (202 BC–9 AD) and the Eastern Han (25–220), with the Xin dynasty (9–23), which the regent Wang Mang founded, in between.", "es": "Liu Bang fue proclamado emperador en el 202 a. C., tras la batalla de Gaixia. La dinastía sucedió a la efímera dinastía Qin. Se divide en los Han occidentales (202 a. C.-9 d. C.) y los Han orientales (25-220), con la dinastía Xin (9-23), fundada por el regente Wang Mang, entre ambos.", "de": "Liu Bang wurde nach der Schlacht bei Gaixia 202 v. Chr. zum Kaiser ausgerufen. Die Dynastie folgte auf die kurzlebige Qin-Dynastie. Sie wird in die Westliche Han (202 v. Chr.–9 n. Chr.) und die Östliche Han (25–220) unterteilt, mit der vom Regenten Wang Mang gegründeten Xin-Dynastie (9–23) dazwischen."}
+      "label": {"sv": "När och var det uppstod", "en": "When and where it arose", "es": "Cuándo y dónde surgió", "de": "Wann und wo es entstand", "fr": "Quand et où il est apparu"},
+      "text": {"sv": "Liu Bang utropades till kejsare 202 f.Kr., efter slaget vid Gaixia. Dynastin följde på den kortlivade Qindynastin. Den delas i Västra Han (202 f.Kr.–9 e.Kr.) och Östra Han (25–220), med Xindynastin (9–23), som regenten Wang Mang grundade, emellan.", "en": "Liu Bang was proclaimed emperor in 202 BC, after the Battle of Gaixia. The dynasty followed the short-lived Qin dynasty. It is divided into the Western Han (202 BC–9 AD) and the Eastern Han (25–220), with the Xin dynasty (9–23), which the regent Wang Mang founded, in between.", "es": "Liu Bang fue proclamado emperador en el 202 a. C., tras la batalla de Gaixia. La dinastía sucedió a la efímera dinastía Qin. Se divide en los Han occidentales (202 a. C.-9 d. C.) y los Han orientales (25-220), con la dinastía Xin (9-23), fundada por el regente Wang Mang, entre ambos.", "de": "Liu Bang wurde nach der Schlacht bei Gaixia 202 v. Chr. zum Kaiser ausgerufen. Die Dynastie folgte auf die kurzlebige Qin-Dynastie. Sie wird in die Westliche Han (202 v. Chr.–9 n. Chr.) und die Östliche Han (25–220) unterteilt, mit der vom Regenten Wang Mang gegründeten Xin-Dynastie (9–23) dazwischen.", "fr": "Liu Bang fut proclamé empereur en 202 av. J.-C., après la bataille de Gaixia. La dynastie succéda à l’éphémère dynastie Qin. Elle se divise en Han occidentaux (202 av. J.-C.–9 apr. J.-C.) et Han orientaux (25–220), séparés par la dynastie Xin (9–23), fondée par le régent Wang Mang."}
      },
      {
-      "label": {"sv": "Hur det slutade", "en": "How it ended", "es": "Cómo terminó", "de": "Wie es endete"},
-      "text": {"sv": "Efter år 92 fick hovets eunucker allt mer makt, och stora daoistiska rörelser startade uppror, bland annat de gula turbanernas uppror. Riket delades mellan krigsherrar, och dynastin tog slut 220, när Cao Pi av Wei tog tronen från kejsar Xian. Därefter följde De tre rikenas tid.", "en": "After the year 92 the court eunuchs gained ever more power, and large Daoist movements started revolts, among them the Yellow Turban Rebellion. The empire was divided among warlords, and the dynasty ended in 220, when Cao Pi of Wei took the throne from Emperor Xian. The Three Kingdoms period then followed.", "es": "Después del año 92, los eunucos de la corte ganaron cada vez más poder, y grandes movimientos taoístas iniciaron revueltas, entre ellas la rebelión de los Turbantes Amarillos. El imperio se dividió entre señores de la guerra, y la dinastía terminó en el 220, cuando Cao Pi, de Wei, arrebató el trono al emperador Xian. Después vino el período de los Tres Reinos.", "de": "Nach dem Jahr 92 gewannen die Eunuchen am Hof immer mehr Macht, und große daoistische Bewegungen begannen Aufstände, darunter den Aufstand der Gelben Turbane. Das Reich wurde unter Kriegsherren aufgeteilt, und die Dynastie endete 220, als Cao Pi von Wei Kaiser Xian den Thron nahm. Danach folgte die Zeit der Drei Reiche."}
+      "label": {"sv": "Hur det slutade", "en": "How it ended", "es": "Cómo terminó", "de": "Wie es endete", "fr": "Comment il a pris fin"},
+      "text": {"sv": "Efter år 92 fick hovets eunucker allt mer makt, och stora daoistiska rörelser startade uppror, bland annat de gula turbanernas uppror. Riket delades mellan krigsherrar, och dynastin tog slut 220, när Cao Pi av Wei tog tronen från kejsar Xian. Därefter följde De tre rikenas tid.", "en": "After the year 92 the court eunuchs gained ever more power, and large Daoist movements started revolts, among them the Yellow Turban Rebellion. The empire was divided among warlords, and the dynasty ended in 220, when Cao Pi of Wei took the throne from Emperor Xian. The Three Kingdoms period then followed.", "es": "Después del año 92, los eunucos de la corte ganaron cada vez más poder, y grandes movimientos taoístas iniciaron revueltas, entre ellas la rebelión de los Turbantes Amarillos. El imperio se dividió entre señores de la guerra, y la dinastía terminó en el 220, cuando Cao Pi, de Wei, arrebató el trono al emperador Xian. Después vino el período de los Tres Reinos.", "de": "Nach dem Jahr 92 gewannen die Eunuchen am Hof immer mehr Macht, und große daoistische Bewegungen begannen Aufstände, darunter den Aufstand der Gelben Turbane. Das Reich wurde unter Kriegsherren aufgeteilt, und die Dynastie endete 220, als Cao Pi von Wei Kaiser Xian den Thron nahm. Danach folgte die Zeit der Drei Reiche.", "fr": "Après l’an 92, les eunuques de la cour gagnèrent de plus en plus de pouvoir, et de grands mouvements taoïstes déclenchèrent des révoltes, dont celle des Turbans jaunes. L’empire fut partagé entre des seigneurs de guerre, et la dynastie prit fin en 220, lorsque Cao Pi, du Wei, s’empara du trône de l’empereur Xian. La période des Trois Royaumes suivit."}
      },
      {
-      "label": {"sv": "Huvudstäder", "en": "Capitals", "es": "Capitales", "de": "Hauptstädte"},
-      "text": {"sv": "Chang'an (206 f.Kr.–9 e.Kr. och 190–195), Luoyang (23–190 och 196) och Xuchang (196–220).", "en": "Chang'an (206 BC–9 AD and 190–195), Luoyang (23–190 and 196) and Xuchang (196–220).", "es": "Chang'an (206 a. C.-9 d. C. y 190-195), Luoyang (23-190 y 196) y Xuchang (196-220).", "de": "Chang'an (206 v. Chr.–9 n. Chr. und 190–195), Luoyang (23–190 und 196) und Xuchang (196–220)."}
+      "label": {"sv": "Huvudstäder", "en": "Capitals", "es": "Capitales", "de": "Hauptstädte", "fr": "Capitales"},
+      "text": {"sv": "Chang'an (206 f.Kr.–9 e.Kr. och 190–195), Luoyang (23–190 och 196) och Xuchang (196–220).", "en": "Chang'an (206 BC–9 AD and 190–195), Luoyang (23–190 and 196) and Xuchang (196–220).", "es": "Chang'an (206 a. C.-9 d. C. y 190-195), Luoyang (23-190 y 196) y Xuchang (196-220).", "de": "Chang'an (206 v. Chr.–9 n. Chr. und 190–195), Luoyang (23–190 und 196) und Xuchang (196–220).", "fr": "Chang'an (206 av. J.-C.–9 apr. J.-C. et 190–195), Luoyang (23–190 et 196) et Xuchang (196–220)."}
      },
      {
-      "label": {"sv": "Kända härskare", "en": "Famous rulers", "es": "Gobernantes célebres", "de": "Bekannte Herrscher"},
-      "text": {"sv": "Kejsar Gaozu, det vill säga Liu Bang (202–195 f.Kr.), kejsar Wu (141–87 f.Kr.), kejsar Xuan (74–48 f.Kr.), kejsar Guangwu (25–57) och den siste, kejsar Xian (189–220).", "en": "Emperor Gaozu, that is Liu Bang (202–195 BC), Emperor Wu (141–87 BC), Emperor Xuan (74–48 BC), Emperor Guangwu (25–57) and the last, Emperor Xian (189–220).", "es": "El emperador Gaozu, es decir, Liu Bang (202-195 a. C.), el emperador Wu (141-87 a. C.), el emperador Xuan (74-48 a. C.), el emperador Guangwu (25-57) y el último, el emperador Xian (189-220).", "de": "Kaiser Gaozu, also Liu Bang (202–195 v. Chr.), Kaiser Wu (141–87 v. Chr.), Kaiser Xuan (74–48 v. Chr.), Kaiser Guangwu (25–57) und der letzte, Kaiser Xian (189–220)."}
+      "label": {"sv": "Kända härskare", "en": "Famous rulers", "es": "Gobernantes célebres", "de": "Bekannte Herrscher", "fr": "Souverains connus"},
+      "text": {"sv": "Kejsar Gaozu, det vill säga Liu Bang (202–195 f.Kr.), kejsar Wu (141–87 f.Kr.), kejsar Xuan (74–48 f.Kr.), kejsar Guangwu (25–57) och den siste, kejsar Xian (189–220).", "en": "Emperor Gaozu, that is Liu Bang (202–195 BC), Emperor Wu (141–87 BC), Emperor Xuan (74–48 BC), Emperor Guangwu (25–57) and the last, Emperor Xian (189–220).", "es": "El emperador Gaozu, es decir, Liu Bang (202-195 a. C.), el emperador Wu (141-87 a. C.), el emperador Xuan (74-48 a. C.), el emperador Guangwu (25-57) y el último, el emperador Xian (189-220).", "de": "Kaiser Gaozu, also Liu Bang (202–195 v. Chr.), Kaiser Wu (141–87 v. Chr.), Kaiser Xuan (74–48 v. Chr.), Kaiser Guangwu (25–57) und der letzte, Kaiser Xian (189–220).", "fr": "L’empereur Gaozu, c’est-à-dire Liu Bang (202–195 av. J.-C.), l’empereur Wu (141–87 av. J.-C.), l’empereur Xuan (74–48 av. J.-C.), l’empereur Guangwu (25–57) et le dernier, l’empereur Xian (189–220)."}
      },
      {
-      "label": {"sv": "Största utbredning", "en": "Greatest extent", "es": "Mayor extensión", "de": "Größte Ausdehnung"},
-      "text": {"sv": "Uppskattningsvis cirka 6 miljoner km² omkring 50 f.Kr. (Västra Han) och cirka 6,5 miljoner km² omkring år 100 (Östra Han), enligt Wikipedias faktaruta. Folkräkningen år 2 e.Kr. gav cirka 57,7 miljoner invånare.", "en": "An estimated 6 million km² around 50 BC (Western Han) and about 6.5 million km² around the year 100 (Eastern Han), according to Wikipedia’s fact box. The census in 2 AD gave about 57.7 million inhabitants.", "es": "Se estima en unos 6 millones de km² hacia el 50 a. C. (Han occidentales) y en unos 6,5 millones de km² hacia el año 100 (Han orientales), según el recuadro de datos de Wikipedia. El censo del año 2 d. C. arrojó unos 57,7 millones de habitantes.", "de": "Geschätzt etwa 6 Millionen km² um 50 v. Chr. (Westliche Han) und etwa 6,5 Millionen km² um das Jahr 100 (Östliche Han), laut der Infobox von Wikipedia. Die Volkszählung im Jahr 2 n. Chr. ergab etwa 57,7 Millionen Einwohner."}
+      "label": {"sv": "Största utbredning", "en": "Greatest extent", "es": "Mayor extensión", "de": "Größte Ausdehnung", "fr": "Extension maximale"},
+      "text": {"sv": "Uppskattningsvis cirka 6 miljoner km² omkring 50 f.Kr. (Västra Han) och cirka 6,5 miljoner km² omkring år 100 (Östra Han), enligt Wikipedias faktaruta. Folkräkningen år 2 e.Kr. gav cirka 57,7 miljoner invånare.", "en": "An estimated 6 million km² around 50 BC (Western Han) and about 6.5 million km² around the year 100 (Eastern Han), according to Wikipedia’s fact box. The census in 2 AD gave about 57.7 million inhabitants.", "es": "Se estima en unos 6 millones de km² hacia el 50 a. C. (Han occidentales) y en unos 6,5 millones de km² hacia el año 100 (Han orientales), según el recuadro de datos de Wikipedia. El censo del año 2 d. C. arrojó unos 57,7 millones de habitantes.", "de": "Geschätzt etwa 6 Millionen km² um 50 v. Chr. (Westliche Han) und etwa 6,5 Millionen km² um das Jahr 100 (Östliche Han), laut der Infobox von Wikipedia. Die Volkszählung im Jahr 2 n. Chr. ergab etwa 57,7 Millionen Einwohner.", "fr": "Une superficie estimée à environ 6 millions de km² vers 50 av. J.-C. (Han occidentaux) et environ 6,5 millions de km² vers l’an 100 (Han orientaux), selon l’infobox de Wikipédia. Le recensement de l’an 2 apr. J.-C. donna environ 57,7 millions d’habitants."}
      },
      {
-      "label": {"sv": "Fler fakta", "en": "More facts", "es": "Más datos", "de": "Weitere Fakten"},
-      "text": {"sv": "Språk: fornkinesiska. Från kejsar Wu stödde hovet officiellt konfucianismen i utbildning och politik. Under Han uppfanns papperstillverkning och seismometrar. Fälttågen mot xiongnu gav Han kontroll över Hexikorridoren och Tarimbäckenet, vilket hjälpte Sidenvägen att växa fram.", "en": "Language: Old Chinese. From Emperor Wu the court officially supported Confucianism in education and politics. Under the Han, papermaking and seismometers were invented. The campaigns against the Xiongnu gave the Han control of the Hexi Corridor and the Tarim Basin, which helped the Silk Road to emerge.", "es": "Idioma: chino antiguo. Desde el emperador Wu, la corte apoyó oficialmente el confucianismo en la educación y la política. Bajo los Han se inventaron la fabricación de papel y los sismómetros. Las campañas contra los xiongnu dieron a los Han el control del corredor de Hexi y de la cuenca del Tarim, lo que ayudó al surgimiento de la Ruta de la Seda.", "de": "Sprache: Altchinesisch. Seit Kaiser Wu unterstützte der Hof offiziell den Konfuzianismus in Bildung und Politik. Unter den Han wurden die Papierherstellung und Seismometer erfunden. Die Feldzüge gegen die Xiongnu brachten den Han die Kontrolle über den Hexi-Korridor und das Tarimbecken, was zur Entstehung der Seidenstraße beitrug."}
+      "label": {"sv": "Fler fakta", "en": "More facts", "es": "Más datos", "de": "Weitere Fakten", "fr": "Autres faits"},
+      "text": {"sv": "Språk: fornkinesiska. Från kejsar Wu stödde hovet officiellt konfucianismen i utbildning och politik. Under Han uppfanns papperstillverkning och seismometrar. Fälttågen mot xiongnu gav Han kontroll över Hexikorridoren och Tarimbäckenet, vilket hjälpte Sidenvägen att växa fram.", "en": "Language: Old Chinese. From Emperor Wu the court officially supported Confucianism in education and politics. Under the Han, papermaking and seismometers were invented. The campaigns against the Xiongnu gave the Han control of the Hexi Corridor and the Tarim Basin, which helped the Silk Road to emerge.", "es": "Idioma: chino antiguo. Desde el emperador Wu, la corte apoyó oficialmente el confucianismo en la educación y la política. Bajo los Han se inventaron la fabricación de papel y los sismómetros. Las campañas contra los xiongnu dieron a los Han el control del corredor de Hexi y de la cuenca del Tarim, lo que ayudó al surgimiento de la Ruta de la Seda.", "de": "Sprache: Altchinesisch. Seit Kaiser Wu unterstützte der Hof offiziell den Konfuzianismus in Bildung und Politik. Unter den Han wurden die Papierherstellung und Seismometer erfunden. Die Feldzüge gegen die Xiongnu brachten den Han die Kontrolle über den Hexi-Korridor und das Tarimbecken, was zur Entstehung der Seidenstraße beitrug.", "fr": "Langue : chinois archaïque. À partir de l’empereur Wu, la cour soutint officiellement le confucianisme dans l’éducation et la politique. La fabrication du papier et les sismomètres furent inventés sous les Han. Les campagnes contre les Xiongnu donnèrent aux Han le contrôle du corridor du Hexi et du bassin du Tarim, ce qui favorisa l’émergence de la route de la soie."}
      }
     ],
     "milestones": [
      {
       "year": -201,
-      "label": {"sv": "202 f.Kr.", "en": "202 BC", "es": "202 a. C.", "de": "202 v. Chr."},
-      "title": {"sv": "Handynastin grundas", "en": "The Han dynasty is founded", "es": "Se funda la dinastía Han", "de": "Die Han-Dynastie wird gegründet"},
-      "text": {"sv": "Liu Bang utropas till kejsare. Handynastin börjar.", "en": "Liu Bang is proclaimed emperor. The Han dynasty begins.", "es": "Liu Bang es proclamado emperador. Comienza la dinastía Han.", "de": "Liu Bang wird zum Kaiser ausgerufen. Die Han-Dynastie beginnt."},
+      "label": {"sv": "202 f.Kr.", "en": "202 BC", "es": "202 a. C.", "de": "202 v. Chr.", "fr": "202 av. J.-C."},
+      "title": {"sv": "Handynastin grundas", "en": "The Han dynasty is founded", "es": "Se funda la dinastía Han", "de": "Die Han-Dynastie wird gegründet", "fr": "Fondation de la dynastie Han"},
+      "text": {"sv": "Liu Bang utropas till kejsare. Handynastin börjar.", "en": "Liu Bang is proclaimed emperor. The Han dynasty begins.", "es": "Liu Bang es proclamado emperador. Comienza la dinastía Han.", "de": "Liu Bang wird zum Kaiser ausgerufen. Die Han-Dynastie beginnt.", "fr": "Liu Bang est proclamé empereur. La dynastie Han commence."},
       "sources": [
        "wp-han-dynasty"
       ]
      },
      {
       "year": -132,
-      "label": {"sv": "133 f.Kr.", "en": "133 BC", "es": "133 a. C.", "de": "133 v. Chr."},
-      "title": {"sv": "Krig mot xiongnu", "en": "War against the Xiongnu", "es": "Guerra contra los xiongnu", "de": "Krieg gegen die Xiongnu"},
-      "text": {"sv": "Kejsar Wu börjar en rad fälttåg mot xiongnu.", "en": "Emperor Wu begins a series of campaigns against the Xiongnu.", "es": "El emperador Wu inicia una serie de campañas contra los xiongnu.", "de": "Kaiser Wu beginnt eine Reihe von Feldzügen gegen die Xiongnu."},
+      "label": {"sv": "133 f.Kr.", "en": "133 BC", "es": "133 a. C.", "de": "133 v. Chr.", "fr": "133 av. J.-C."},
+      "title": {"sv": "Krig mot xiongnu", "en": "War against the Xiongnu", "es": "Guerra contra los xiongnu", "de": "Krieg gegen die Xiongnu", "fr": "Guerre contre les Xiongnu"},
+      "text": {"sv": "Kejsar Wu börjar en rad fälttåg mot xiongnu.", "en": "Emperor Wu begins a series of campaigns against the Xiongnu.", "es": "El emperador Wu inicia una serie de campañas contra los xiongnu.", "de": "Kaiser Wu beginnt eine Reihe von Feldzügen gegen die Xiongnu.", "fr": "L’empereur Wu lance une série de campagnes contre les Xiongnu."},
       "sources": [
        "wp-han-dynasty"
       ]
      },
      {
       "year": -120,
-      "label": {"sv": "121 f.Kr.", "en": "121 BC", "es": "121 a. C.", "de": "121 v. Chr."},
-      "title": {"sv": "Hexikorridoren", "en": "The Hexi Corridor", "es": "El corredor de Hexi", "de": "Der Hexi-Korridor"},
-      "text": {"sv": "Han driver ut xiongnu från ett stort område från Hexikorridoren till Lop Nur. År 111 f.Kr. inrättas fyra nya gränsprefekturer där, som befolkas med soldatbosättare.", "en": "The Han drive the Xiongnu out of a large area from the Hexi Corridor to Lop Nur. In 111 BC four new border prefectures are established there, settled with soldier-colonists.", "es": "Los Han expulsan a los xiongnu de una gran zona que va desde el corredor de Hexi hasta Lop Nur. En el 111 a. C. se establecen allí cuatro nuevas prefecturas fronterizas, pobladas con colonos militares.", "de": "Die Han vertreiben die Xiongnu aus einem großen Gebiet vom Hexi-Korridor bis Lop Nur. Im Jahr 111 v. Chr. werden dort vier neue Grenzpräfekturen eingerichtet, die mit Soldaten als Siedlern besiedelt werden."},
+      "label": {"sv": "121 f.Kr.", "en": "121 BC", "es": "121 a. C.", "de": "121 v. Chr.", "fr": "121 av. J.-C."},
+      "title": {"sv": "Hexikorridoren", "en": "The Hexi Corridor", "es": "El corredor de Hexi", "de": "Der Hexi-Korridor", "fr": "Le corridor du Hexi"},
+      "text": {"sv": "Han driver ut xiongnu från ett stort område från Hexikorridoren till Lop Nur. År 111 f.Kr. inrättas fyra nya gränsprefekturer där, som befolkas med soldatbosättare.", "en": "The Han drive the Xiongnu out of a large area from the Hexi Corridor to Lop Nur. In 111 BC four new border prefectures are established there, settled with soldier-colonists.", "es": "Los Han expulsan a los xiongnu de una gran zona que va desde el corredor de Hexi hasta Lop Nur. En el 111 a. C. se establecen allí cuatro nuevas prefecturas fronterizas, pobladas con colonos militares.", "de": "Die Han vertreiben die Xiongnu aus einem großen Gebiet vom Hexi-Korridor bis Lop Nur. Im Jahr 111 v. Chr. werden dort vier neue Grenzpräfekturen eingerichtet, die mit Soldaten als Siedlern besiedelt werden.", "fr": "Les Han chassent les Xiongnu d’un vaste territoire allant du corridor du Hexi au Lop Nur. En 111 av. J.-C., quatre nouvelles préfectures frontalières y sont créées et peuplées de soldats-colons."},
       "sources": [
        "wp-han-dynasty",
        "wp-han-xiongnu-wars"
       ],
-      "mapNote": {"sv": "Kartan visar tillväxten först från 110 f.Kr.", "en": "The map shows the growth only from 110 BC.", "es": "El mapa muestra el crecimiento solo a partir del 110 a. C.", "de": "Die Karte zeigt das Wachstum erst ab 110 v. Chr."}
+      "mapNote": {"sv": "Kartan visar tillväxten först från 110 f.Kr.", "en": "The map shows the growth only from 110 BC.", "es": "El mapa muestra el crecimiento solo a partir del 110 a. C.", "de": "Die Karte zeigt das Wachstum erst ab 110 v. Chr.", "fr": "La carte ne montre l’expansion qu’à partir de 110 av. J.-C."}
      },
      {
       "year": -107,
-      "label": {"sv": "108 f.Kr.", "en": "108 BC", "es": "108 a. C.", "de": "108 v. Chr."},
-      "title": {"sv": "Erövringar i söder och i Korea", "en": "Conquests in the south and in Korea", "es": "Conquistas en el sur y en Corea", "de": "Eroberungen im Süden und in Korea"},
-      "text": {"sv": "Han erövrar Gojoseon på Koreahalvön, efter att ha tagit Nanyue (111 f.Kr.) och Dian (109 f.Kr.) i söder.", "en": "The Han conquer Gojoseon on the Korean Peninsula, after having taken Nanyue (111 BC) and Dian (109 BC) in the south.", "es": "Los Han conquistan Gojoseon, en la península de Corea, tras haber tomado Nanyue (111 a. C.) y Dian (109 a. C.) en el sur.", "de": "Die Han erobern Gojoseon auf der Koreanischen Halbinsel, nachdem sie im Süden Nanyue (111 v. Chr.) und Dian (109 v. Chr.) eingenommen haben."},
+      "label": {"sv": "108 f.Kr.", "en": "108 BC", "es": "108 a. C.", "de": "108 v. Chr.", "fr": "108 av. J.-C."},
+      "title": {"sv": "Erövringar i söder och i Korea", "en": "Conquests in the south and in Korea", "es": "Conquistas en el sur y en Corea", "de": "Eroberungen im Süden und in Korea", "fr": "Conquêtes dans le sud et en Corée"},
+      "text": {"sv": "Han erövrar Gojoseon på Koreahalvön, efter att ha tagit Nanyue (111 f.Kr.) och Dian (109 f.Kr.) i söder.", "en": "The Han conquer Gojoseon on the Korean Peninsula, after having taken Nanyue (111 BC) and Dian (109 BC) in the south.", "es": "Los Han conquistan Gojoseon, en la península de Corea, tras haber tomado Nanyue (111 a. C.) y Dian (109 a. C.) en el sur.", "de": "Die Han erobern Gojoseon auf der Koreanischen Halbinsel, nachdem sie im Süden Nanyue (111 v. Chr.) und Dian (109 v. Chr.) eingenommen haben.", "fr": "Les Han conquièrent Gojoseon dans la péninsule coréenne, après avoir pris Nanyue (111 av. J.-C.) et Dian (109 av. J.-C.) dans le sud."},
       "sources": [
        "wp-han-dynasty"
       ]
      },
      {
       "year": -59,
-      "label": {"sv": "60 eller 59 f.Kr.", "en": "60 or 59 BC", "es": "60 o 59 a. C.", "de": "60 oder 59 v. Chr."},
-      "title": {"sv": "Västra regionerna", "en": "The Western Regions", "es": "Las Regiones Occidentales", "de": "Die Westlichen Regionen"},
-      "text": {"sv": "Efter strider med xiongnu om oasstäderna i Tarimbäckenen från cirka 115 f.Kr. inrättar Han ett protektorat över Västra regionerna. Det är första gången en kinesisk regering styr området direkt.", "en": "After fighting with the Xiongnu over the oasis cities of the Tarim Basin from about 115 BC, the Han set up a protectorate over the Western Regions. It is the first time a Chinese government rules the area directly.", "es": "Tras los combates con los xiongnu por las ciudades oasis de la cuenca del Tarim desde aproximadamente el 115 a. C., los Han establecen un protectorado sobre las Regiones Occidentales. Es la primera vez que un gobierno chino gobierna directamente la zona.", "de": "Nach Kämpfen mit den Xiongnu um die Oasenstädte im Tarimbecken ab etwa 115 v. Chr. richten die Han ein Protektorat über die Westlichen Regionen ein. Zum ersten Mal regiert eine chinesische Regierung das Gebiet unmittelbar."},
+      "label": {"sv": "60 eller 59 f.Kr.", "en": "60 or 59 BC", "es": "60 o 59 a. C.", "de": "60 oder 59 v. Chr.", "fr": "60 ou 59 av. J.-C."},
+      "title": {"sv": "Västra regionerna", "en": "The Western Regions", "es": "Las Regiones Occidentales", "de": "Die Westlichen Regionen", "fr": "Les Régions de l’Ouest"},
+      "text": {"sv": "Efter strider med xiongnu om oasstäderna i Tarimbäckenen från cirka 115 f.Kr. inrättar Han ett protektorat över Västra regionerna. Det är första gången en kinesisk regering styr området direkt.", "en": "After fighting with the Xiongnu over the oasis cities of the Tarim Basin from about 115 BC, the Han set up a protectorate over the Western Regions. It is the first time a Chinese government rules the area directly.", "es": "Tras los combates con los xiongnu por las ciudades oasis de la cuenca del Tarim desde aproximadamente el 115 a. C., los Han establecen un protectorado sobre las Regiones Occidentales. Es la primera vez que un gobierno chino gobierna directamente la zona.", "de": "Nach Kämpfen mit den Xiongnu um die Oasenstädte im Tarimbecken ab etwa 115 v. Chr. richten die Han ein Protektorat über die Westlichen Regionen ein. Zum ersten Mal regiert eine chinesische Regierung das Gebiet unmittelbar.", "fr": "Après des combats contre les Xiongnu pour les cités-oasis du bassin du Tarim à partir d’environ 115 av. J.-C., les Han établissent un protectorat sur les Régions de l’Ouest. C’est la première fois qu’un gouvernement chinois dirige directement ce territoire."},
       "sources": [
        "wp-han-dynasty",
        "wp-western-regions"
       ],
-      "mapNote": {"sv": "Kartan visar tillväxten i perioden från 50 f.Kr.", "en": "The map shows the growth in the period from 50 BC.", "es": "El mapa muestra el crecimiento en el período a partir del 50 a. C.", "de": "Die Karte zeigt das Wachstum im Zeitraum ab 50 v. Chr."}
+      "mapNote": {"sv": "Kartan visar tillväxten i perioden från 50 f.Kr.", "en": "The map shows the growth in the period from 50 BC.", "es": "El mapa muestra el crecimiento en el período a partir del 50 a. C.", "de": "Die Karte zeigt das Wachstum im Zeitraum ab 50 v. Chr.", "fr": "La carte montre l’expansion dans la période qui commence en 50 av. J.-C."}
      },
      {
       "year": 9,
-      "label": {"sv": "9–23", "en": "9–23", "es": "9-23", "de": "9–23"},
-      "title": {"sv": "Wang Mang tar makten", "en": "Wang Mang takes power", "es": "Wang Mang toma el poder", "de": "Wang Mang übernimmt die Macht"},
-      "text": {"sv": "Regenten Wang Mang tar makten och grundar Xindynastin. Han återupprättas 25 som Östra Han.", "en": "The regent Wang Mang takes power and founds the Xin dynasty. The Han are restored in 25 as the Eastern Han.", "es": "El regente Wang Mang toma el poder y funda la dinastía Xin. Los Han son restaurados en el 25 como Han orientales.", "de": "Der Regent Wang Mang übernimmt die Macht und gründet die Xin-Dynastie. Die Han werden 25 als Östliche Han wiederhergestellt."},
+      "label": {"sv": "9–23", "en": "9–23", "es": "9-23", "de": "9–23", "fr": "9–23"},
+      "title": {"sv": "Wang Mang tar makten", "en": "Wang Mang takes power", "es": "Wang Mang toma el poder", "de": "Wang Mang übernimmt die Macht", "fr": "Wang Mang prend le pouvoir"},
+      "text": {"sv": "Regenten Wang Mang tar makten och grundar Xindynastin. Han återupprättas 25 som Östra Han.", "en": "The regent Wang Mang takes power and founds the Xin dynasty. The Han are restored in 25 as the Eastern Han.", "es": "El regente Wang Mang toma el poder y funda la dinastía Xin. Los Han son restaurados en el 25 como Han orientales.", "de": "Der Regent Wang Mang übernimmt die Macht und gründet die Xin-Dynastie. Die Han werden 25 als Östliche Han wiederhergestellt.", "fr": "Le régent Wang Mang prend le pouvoir et fonde la dynastie Xin. Les Han sont rétablis en 25 sous le nom de Han orientaux."},
       "sources": [
        "wp-han-dynasty"
       ],
-      "mapNote": {"sv": "Kartan visar nästan ingen yta för Hanriket 6–13 och ingen alls 14–29. Östra Han syns från år 30.", "en": "The map shows almost no area for the Han Empire in 6–13 and none at all in 14–29. The Eastern Han is visible from the year 30.", "es": "El mapa muestra casi ninguna superficie para el Imperio Han en 6-13 y ninguna en absoluto en 14-29. Los Han orientales aparecen a partir del año 30.", "de": "Die Karte zeigt für das Han-Reich 6–13 fast keine Fläche und 14–29 überhaupt keine. Die Östlichen Han sind ab dem Jahr 30 sichtbar."}
+      "mapNote": {"sv": "Kartan visar nästan ingen yta för Hanriket 6–13 och ingen alls 14–29. Östra Han syns från år 30.", "en": "The map shows almost no area for the Han Empire in 6–13 and none at all in 14–29. The Eastern Han is visible from the year 30.", "es": "El mapa muestra casi ninguna superficie para el Imperio Han en 6-13 y ninguna en absoluto en 14-29. Los Han orientales aparecen a partir del año 30.", "de": "Die Karte zeigt für das Han-Reich 6–13 fast keine Fläche und 14–29 überhaupt keine. Die Östlichen Han sind ab dem Jahr 30 sichtbar.", "fr": "La carte ne montre presque aucun territoire pour l’empire Han en 6–13, et aucun en 14–29. Les Han orientaux apparaissent à partir de l’an 30."}
      },
      {
       "year": 89,
-      "label": {"sv": "89–91", "en": "89–91", "es": "89-91", "de": "89–91"},
-      "title": {"sv": "Seger över norra xiongnu", "en": "Victory over the Northern Xiongnu", "es": "Victoria sobre los xiongnu del norte", "de": "Sieg über die nördlichen Xiongnu"},
-      "text": {"sv": "Han besegrar norra xiongnu vid Ikh Bayan år 89, och 91 flyr de till Ilidalen. Samma år inrättas ämbetet som protektor över Västra regionerna igen, med Ban Chao på posten.", "en": "The Han defeat the Northern Xiongnu at Ikh Bayan in 89, and in 91 they flee to the Ili Valley. The same year the office of Protector of the Western Regions is established again, with Ban Chao in the post.", "es": "Los Han derrotan a los xiongnu del norte en Ikh Bayan en el 89, y en el 91 estos huyen al valle del Ili. Ese mismo año se vuelve a establecer el cargo de protector de las Regiones Occidentales, con Ban Chao en el puesto.", "de": "Die Han besiegen die nördlichen Xiongnu 89 bei Ikh Bayan, und 91 fliehen diese ins Ili-Tal. Im selben Jahr wird das Amt des Protektors der Westlichen Regionen wieder eingerichtet und mit Ban Chao besetzt."},
+      "label": {"sv": "89–91", "en": "89–91", "es": "89-91", "de": "89–91", "fr": "89–91"},
+      "title": {"sv": "Seger över norra xiongnu", "en": "Victory over the Northern Xiongnu", "es": "Victoria sobre los xiongnu del norte", "de": "Sieg über die nördlichen Xiongnu", "fr": "Victoire sur les Xiongnu du Nord"},
+      "text": {"sv": "Han besegrar norra xiongnu vid Ikh Bayan år 89, och 91 flyr de till Ilidalen. Samma år inrättas ämbetet som protektor över Västra regionerna igen, med Ban Chao på posten.", "en": "The Han defeat the Northern Xiongnu at Ikh Bayan in 89, and in 91 they flee to the Ili Valley. The same year the office of Protector of the Western Regions is established again, with Ban Chao in the post.", "es": "Los Han derrotan a los xiongnu del norte en Ikh Bayan en el 89, y en el 91 estos huyen al valle del Ili. Ese mismo año se vuelve a establecer el cargo de protector de las Regiones Occidentales, con Ban Chao en el puesto.", "de": "Die Han besiegen die nördlichen Xiongnu 89 bei Ikh Bayan, und 91 fliehen diese ins Ili-Tal. Im selben Jahr wird das Amt des Protektors der Westlichen Regionen wieder eingerichtet und mit Ban Chao besetzt.", "fr": "Les Han vainquent les Xiongnu du Nord à Ikh Bayan en 89, et ceux-ci fuient vers la vallée de l’Ili en 91. La même année, la fonction de protecteur des Régions de l’Ouest est rétablie et confiée à Ban Chao."},
       "sources": [
        "wp-han-dynasty"
       ]
      },
      {
       "year": 184,
-      "label": {"sv": "184", "en": "184", "es": "184", "de": "184"},
-      "title": {"sv": "Gula turbanernas uppror", "en": "The Yellow Turban Rebellion", "es": "La rebelión de los Turbantes Amarillos", "de": "Der Aufstand der Gelben Turbane"},
-      "text": {"sv": "Ett stort uppror slås ned inom ett år, men generalerna som kämpade mot det behåller sina arméer och bygger upp egen makt när kejsarmakten faller sönder.", "en": "A large uprising is put down within a year, but the generals who fought against it keep their armies and build up power of their own as imperial authority falls apart.", "es": "Una gran sublevación es sofocada en menos de un año, pero los generales que combatieron contra ella conservan sus ejércitos y construyen un poder propio a medida que el poder imperial se desintegra.", "de": "Ein großer Aufstand wird innerhalb eines Jahres niedergeschlagen, doch die Generäle, die ihn bekämpft haben, behalten ihre Heere und bauen eigene Macht auf, während die kaiserliche Herrschaft zerfällt."},
+      "label": {"sv": "184", "en": "184", "es": "184", "de": "184", "fr": "184"},
+      "title": {"sv": "Gula turbanernas uppror", "en": "The Yellow Turban Rebellion", "es": "La rebelión de los Turbantes Amarillos", "de": "Der Aufstand der Gelben Turbane", "fr": "La rébellion des Turbans jaunes"},
+      "text": {"sv": "Ett stort uppror slås ned inom ett år, men generalerna som kämpade mot det behåller sina arméer och bygger upp egen makt när kejsarmakten faller sönder.", "en": "A large uprising is put down within a year, but the generals who fought against it keep their armies and build up power of their own as imperial authority falls apart.", "es": "Una gran sublevación es sofocada en menos de un año, pero los generales que combatieron contra ella conservan sus ejércitos y construyen un poder propio a medida que el poder imperial se desintegra.", "de": "Ein großer Aufstand wird innerhalb eines Jahres niedergeschlagen, doch die Generäle, die ihn bekämpft haben, behalten ihre Heere und bauen eigene Macht auf, während die kaiserliche Herrschaft zerfällt.", "fr": "Une grande révolte est réprimée en moins d’un an, mais les généraux qui l’ont combattue gardent leurs armées et renforcent leur propre pouvoir tandis que l’autorité impériale se désagrège."},
       "sources": [
        "wp-han-dynasty",
        "wp-yellow-turban"
       ],
-      "mapNote": {"sv": "Kartan visar minskningen först från 197 och kraftigare från 207.", "en": "The map shows the decrease only from 197 and more sharply from 207.", "es": "El mapa muestra la disminución solo a partir del 197 y más acusada desde el 207.", "de": "Die Karte zeigt die Verkleinerung erst ab 197 und deutlicher ab 207."}
+      "mapNote": {"sv": "Kartan visar minskningen först från 197 och kraftigare från 207.", "en": "The map shows the decrease only from 197 and more sharply from 207.", "es": "El mapa muestra la disminución solo a partir del 197 y más acusada desde el 207.", "de": "Die Karte zeigt die Verkleinerung erst ab 197 und deutlicher ab 207.", "fr": "La carte ne montre la réduction qu’à partir de 197, puis de manière plus marquée à partir de 207."}
      },
      {
       "year": 208,
-      "label": {"sv": "208", "en": "208", "es": "208", "de": "208"},
-      "title": {"sv": "Slaget vid Röda klipporna", "en": "The Battle of Red Cliffs", "es": "La batalla de los Acantilados Rojos", "de": "Die Schlacht am Roten Felsen"},
-      "text": {"sv": "Krigsherren Cao Cao förlorar sjöslaget vid Röda klipporna och kan inte ta landet söder om Yangtze. Kina delas i tre maktsfärer: Cao Cao i norr, Sun Quan i söder och Liu Bei i väster.", "en": "The warlord Cao Cao loses the naval battle at Red Cliffs and cannot take the land south of the Yangtze. China is divided into three spheres of power: Cao Cao in the north, Sun Quan in the south and Liu Bei in the west.", "es": "El señor de la guerra Cao Cao pierde la batalla naval de los Acantilados Rojos y no puede tomar las tierras al sur del Yangtsé. China se divide en tres esferas de poder: Cao Cao en el norte, Sun Quan en el sur y Liu Bei en el oeste.", "de": "Der Kriegsherr Cao Cao verliert die Seeschlacht am Roten Felsen und kann das Land südlich des Jangtse nicht erobern. China wird in drei Machtsphären aufgeteilt: Cao Cao im Norden, Sun Quan im Süden und Liu Bei im Westen."},
+      "label": {"sv": "208", "en": "208", "es": "208", "de": "208", "fr": "208"},
+      "title": {"sv": "Slaget vid Röda klipporna", "en": "The Battle of Red Cliffs", "es": "La batalla de los Acantilados Rojos", "de": "Die Schlacht am Roten Felsen", "fr": "La bataille de la Falaise rouge"},
+      "text": {"sv": "Krigsherren Cao Cao förlorar sjöslaget vid Röda klipporna och kan inte ta landet söder om Yangtze. Kina delas i tre maktsfärer: Cao Cao i norr, Sun Quan i söder och Liu Bei i väster.", "en": "The warlord Cao Cao loses the naval battle at Red Cliffs and cannot take the land south of the Yangtze. China is divided into three spheres of power: Cao Cao in the north, Sun Quan in the south and Liu Bei in the west.", "es": "El señor de la guerra Cao Cao pierde la batalla naval de los Acantilados Rojos y no puede tomar las tierras al sur del Yangtsé. China se divide en tres esferas de poder: Cao Cao en el norte, Sun Quan en el sur y Liu Bei en el oeste.", "de": "Der Kriegsherr Cao Cao verliert die Seeschlacht am Roten Felsen und kann das Land südlich des Jangtse nicht erobern. China wird in drei Machtsphären aufgeteilt: Cao Cao im Norden, Sun Quan im Süden und Liu Bei im Westen.", "fr": "Le seigneur de guerre Cao Cao perd la bataille navale de la Falaise rouge et ne peut pas conquérir les terres au sud du Yangtze. La Chine est partagée en trois sphères de pouvoir : Cao Cao au nord, Sun Quan au sud et Liu Bei à l’ouest."},
       "sources": [
        "wp-han-dynasty",
        "wp-red-cliffs"
@@ -1417,15 +1417,15 @@
      },
      {
       "year": 220,
-      "label": {"sv": "220", "en": "220", "es": "220", "de": "220"},
-      "title": {"sv": "Handynastin tar slut", "en": "The Han dynasty ends", "es": "Termina la dinastía Han", "de": "Die Han-Dynastie endet"},
-      "text": {"sv": "Cao Pi tar tronen från kejsar Xian, och Handynastin tar slut. De tre kungarikenas tid börjar.", "en": "Cao Pi takes the throne from Emperor Xian, and the Han dynasty ends. The Three Kingdoms period begins.", "es": "Cao Pi arrebata el trono al emperador Xian, y la dinastía Han termina. Comienza el período de los Tres Reinos.", "de": "Cao Pi nimmt Kaiser Xian den Thron, und die Han-Dynastie endet. Die Zeit der Drei Reiche beginnt."},
+      "label": {"sv": "220", "en": "220", "es": "220", "de": "220", "fr": "220"},
+      "title": {"sv": "Handynastin tar slut", "en": "The Han dynasty ends", "es": "Termina la dinastía Han", "de": "Die Han-Dynastie endet", "fr": "La fin de la dynastie Han"},
+      "text": {"sv": "Cao Pi tar tronen från kejsar Xian, och Handynastin tar slut. De tre kungarikenas tid börjar.", "en": "Cao Pi takes the throne from Emperor Xian, and the Han dynasty ends. The Three Kingdoms period begins.", "es": "Cao Pi arrebata el trono al emperador Xian, y la dinastía Han termina. Comienza el período de los Tres Reinos.", "de": "Cao Pi nimmt Kaiser Xian den Thron, und die Han-Dynastie endet. Die Zeit der Drei Reiche beginnt.", "fr": "Cao Pi s’empare du trône de l’empereur Xian, et la dynastie Han prend fin. La période des Trois Royaumes commence."},
       "sources": [
        "wp-han-dynasty"
       ]
      }
     ],
-    "mapNote": {"sv": "Källan anger 202 f.Kr.–220 e.Kr. Wikidata anger grundandet till 206 f.Kr., året då Liu Bang blev kung av Han enligt Wikipedia.", "en": "The source gives 202 BC–220 AD. Wikidata gives the founding as 206 BC, the year Liu Bang became King of Han according to Wikipedia.", "es": "La fuente indica 202 a. C.-220 d. C. Wikidata sitúa la fundación en el 206 a. C., el año en que Liu Bang se convirtió en rey de Han según Wikipedia.", "de": "Die Quelle nennt 202 v. Chr.–220 n. Chr. Wikidata datiert die Gründung auf 206 v. Chr., das Jahr, in dem Liu Bang laut Wikipedia König von Han wurde."},
+    "mapNote": {"sv": "Källan anger 202 f.Kr.–220 e.Kr. Wikidata anger grundandet till 206 f.Kr., året då Liu Bang blev kung av Han enligt Wikipedia.", "en": "The source gives 202 BC–220 AD. Wikidata gives the founding as 206 BC, the year Liu Bang became King of Han according to Wikipedia.", "es": "La fuente indica 202 a. C.-220 d. C. Wikidata sitúa la fundación en el 206 a. C., el año en que Liu Bang se convirtió en rey de Han según Wikipedia.", "de": "Die Quelle nennt 202 v. Chr.–220 n. Chr. Wikidata datiert die Gründung auf 206 v. Chr., das Jahr, in dem Liu Bang laut Wikipedia König von Han wurde.", "fr": "La source indique 202 av. J.-C.–220 apr. J.-C. Wikidata situe la fondation en 206 av. J.-C., l’année où Liu Bang devint roi de Han selon Wikipédia."},
     "sources": [
      "wp-han-dynasty",
      "wikidata"
@@ -1434,7 +1434,7 @@
    },
    "capitals": [
     {
-     "name": {"sv": "Chang'an", "en": "Chang'an", "es": "Chang'an", "de": "Chang'an"},
+     "name": {"sv": "Chang'an", "en": "Chang'an", "es": "Chang'an", "de": "Chang'an", "fr": "Chang'an"},
      "wikidata": "Q6501000",
      "at": [
       108.858,
@@ -1447,10 +1447,10 @@
       "wikidata"
      ],
      "review": "source-checked",
-     "note": {"sv": "Källorna skiljer sig något om när Chang'an blev huvudstad: Wikipedia anger 206 f.Kr., Wikidata 202 f.Kr. Åren 9–23 styrde Xindynastin, och då hade Hanriket ingen huvudstad.", "en": "The sources differ somewhat on when Chang'an became the capital: Wikipedia gives 206 BC, Wikidata 202 BC. In 9–23 the Xin dynasty ruled, and then the Han Empire had no capital.", "es": "Las fuentes difieren algo sobre cuándo Chang'an se convirtió en capital: Wikipedia indica el 206 a. C. y Wikidata el 202 a. C. En 9-23 gobernó la dinastía Xin, y entonces el Imperio Han no tuvo capital.", "de": "Die Quellen unterscheiden sich etwas darin, wann Chang'an Hauptstadt wurde: Wikipedia nennt 206 v. Chr., Wikidata 202 v. Chr. In den Jahren 9–23 herrschte die Xin-Dynastie, und das Han-Reich hatte damals keine Hauptstadt."}
+     "note": {"sv": "Källorna skiljer sig något om när Chang'an blev huvudstad: Wikipedia anger 206 f.Kr., Wikidata 202 f.Kr. Åren 9–23 styrde Xindynastin, och då hade Hanriket ingen huvudstad.", "en": "The sources differ somewhat on when Chang'an became the capital: Wikipedia gives 206 BC, Wikidata 202 BC. In 9–23 the Xin dynasty ruled, and then the Han Empire had no capital.", "es": "Las fuentes difieren algo sobre cuándo Chang'an se convirtió en capital: Wikipedia indica el 206 a. C. y Wikidata el 202 a. C. En 9-23 gobernó la dinastía Xin, y entonces el Imperio Han no tuvo capital.", "de": "Die Quellen unterscheiden sich etwas darin, wann Chang'an Hauptstadt wurde: Wikipedia nennt 206 v. Chr., Wikidata 202 v. Chr. In den Jahren 9–23 herrschte die Xin-Dynastie, und das Han-Reich hatte damals keine Hauptstadt.", "fr": "Les sources diffèrent légèrement sur la date à laquelle Chang'an devint la capitale : Wikipédia indique 206 av. J.-C., Wikidata 202 av. J.-C. La dynastie Xin régna en 9–23, et l’empire Han n’avait alors pas de capitale."}
     },
     {
-     "name": {"sv": "Luoyang", "en": "Luoyang", "es": "Luoyang", "de": "Luoyang"},
+     "name": {"sv": "Luoyang", "en": "Luoyang", "es": "Luoyang", "de": "Luoyang", "fr": "Luoyang"},
      "wikidata": "Q187136",
      "at": [
       112.424,
@@ -1463,10 +1463,10 @@
       "wikidata"
      ],
      "review": "source-checked",
-     "note": {"sv": "Källorna skiljer sig något: Wikipedia anger 23 som början, Wikidata 25.", "en": "The sources differ somewhat: Wikipedia gives 23 as the beginning, Wikidata 25.", "es": "Las fuentes difieren algo: Wikipedia indica el 23 como comienzo y Wikidata el 25.", "de": "Die Quellen unterscheiden sich etwas: Wikipedia nennt 23 als Beginn, Wikidata 25."}
+     "note": {"sv": "Källorna skiljer sig något: Wikipedia anger 23 som början, Wikidata 25.", "en": "The sources differ somewhat: Wikipedia gives 23 as the beginning, Wikidata 25.", "es": "Las fuentes difieren algo: Wikipedia indica el 23 como comienzo y Wikidata el 25.", "de": "Die Quellen unterscheiden sich etwas: Wikipedia nennt 23 als Beginn, Wikidata 25.", "fr": "Les sources diffèrent légèrement : Wikipédia indique 23 comme début, Wikidata 25."}
     },
     {
-     "name": {"sv": "Chang'an", "en": "Chang'an", "es": "Chang'an", "de": "Chang'an"},
+     "name": {"sv": "Chang'an", "en": "Chang'an", "es": "Chang'an", "de": "Chang'an", "fr": "Chang'an"},
      "wikidata": "Q6501000",
      "at": [
       108.858,
@@ -1481,7 +1481,7 @@
      "review": "two-sources"
     },
     {
-     "name": {"sv": "Luoyang", "en": "Luoyang", "es": "Luoyang", "de": "Luoyang"},
+     "name": {"sv": "Luoyang", "en": "Luoyang", "es": "Luoyang", "de": "Luoyang", "fr": "Luoyang"},
      "wikidata": "Q187136",
      "at": [
       112.424,
@@ -1496,7 +1496,7 @@
      "review": "two-sources"
     },
     {
-     "name": {"sv": "Xuchang", "en": "Xuchang", "es": "Xuchang", "de": "Xuchang"},
+     "name": {"sv": "Xuchang", "en": "Xuchang", "es": "Xuchang", "de": "Xuchang", "fr": "Xuchang"},
      "wikidata": "Q404529",
      "at": [
       113.82,
@@ -1514,11 +1514,7 @@
   },
   {
    "id": "mauryariket",
-   "name": {
-    "sv": "Mauryariket",
-    "en": "Maurya Empire",
-    "es": "Imperio maurya"
-   },
+   "name": {"sv": "Mauryariket", "en": "Maurya Empire", "es": "Imperio maurya", "fr": "Empire maurya"},
    "color": "#5f9e4a",
    "from": -317,
    "to": -170,
@@ -1526,11 +1522,7 @@
    "polities": [
     {
      "id": "mauryariket",
-     "name": {
-      "sv": "Mauryariket",
-      "en": "Maurya Empire",
-      "es": "Imperio maurya"
-     },
+     "name": {"sv": "Mauryariket", "en": "Maurya Empire", "es": "Imperio maurya", "fr": "Empire maurya"},
      "sources": [
       "cliopatria"
      ],
@@ -1538,141 +1530,53 @@
     }
    ],
    "facts": {
-    "summary": {
-     "sv": "Mauryariket var en stormakt i Sydasien med maktbas i Magadha i Gangesslätten. Mycket av det vi vet kommer från Ashokas påbud, inskrifter spridda över Sydasien, och från bevarade delar av Megasthenes förlorade historieverk.",
-     "en": "The Maurya Empire was a great power in South Asia with its power base in Magadha on the Ganges plain. Much of what we know comes from the edicts of Ashoka, inscriptions spread across South Asia, and from surviving parts of Megasthenes’s lost historical work.",
-     "es": "El Imperio maurya fue una gran potencia del sur de Asia con su base de poder en Magadha, en la llanura del Ganges. Gran parte de lo que sabemos procede de los edictos de Ashoka, inscripciones repartidas por el sur de Asia, y de las partes conservadas de la obra histórica perdida de Megástenes."
-    },
+    "summary": {"sv": "Mauryariket var en stormakt i Sydasien med maktbas i Magadha i Gangesslätten. Mycket av det vi vet kommer från Ashokas påbud, inskrifter spridda över Sydasien, och från bevarade delar av Megasthenes förlorade historieverk.", "en": "The Maurya Empire was a great power in South Asia with its power base in Magadha on the Ganges plain. Much of what we know comes from the edicts of Ashoka, inscriptions spread across South Asia, and from surviving parts of Megasthenes’s lost historical work.", "es": "El Imperio maurya fue una gran potencia del sur de Asia con su base de poder en Magadha, en la llanura del Ganges. Gran parte de lo que sabemos procede de los edictos de Ashoka, inscripciones repartidas por el sur de Asia, y de las partes conservadas de la obra histórica perdida de Megástenes.", "fr": "L’Empire maurya était une grande puissance d’Asie du Sud, dont la base de pouvoir se trouvait au Magadha, dans la plaine du Gange. Une grande partie de nos connaissances provient des édits d’Ashoka, des inscriptions dispersées en Asie du Sud, et des fragments conservés de l’œuvre historique perdue de Mégasthène."},
     "items": [
      {
-      "label": {
-       "sv": "När och var det uppstod",
-       "en": "When and where it arose",
-       "es": "Cuándo y dónde surgió"
-      },
-      "text": {
-       "sv": "Chandragupta Maurya grundade riket omkring 320 f.Kr. (faktarutan säger cirka 321 f.Kr.) sedan han besegrat Nandadynastin. Han utsträckte sitt välde västerut till Afghanistan söder om Hindukush och söderut till norra Deckan.",
-       "en": "Chandragupta Maurya founded the empire around 320 BC (the fact box says about 321 BC) after he had defeated the Nanda dynasty. He extended his rule westward to Afghanistan south of the Hindu Kush and southward to the northern Deccan.",
-       "es": "Chandragupta Maurya fundó el imperio hacia 320 a. C. (el recuadro de datos indica aproximadamente 321 a. C.) después de derrotar a la dinastía Nanda. Extendió su dominio hacia el oeste hasta Afganistán, al sur del Hindú Kush, y hacia el sur hasta el norte del Decán."
-      }
+      "label": {"sv": "När och var det uppstod", "en": "When and where it arose", "es": "Cuándo y dónde surgió", "fr": "Quand et où il est apparu"},
+      "text": {"sv": "Chandragupta Maurya grundade riket omkring 320 f.Kr. (faktarutan säger cirka 321 f.Kr.) sedan han besegrat Nandadynastin. Han utsträckte sitt välde västerut till Afghanistan söder om Hindukush och söderut till norra Deckan.", "en": "Chandragupta Maurya founded the empire around 320 BC (the fact box says about 321 BC) after he had defeated the Nanda dynasty. He extended his rule westward to Afghanistan south of the Hindu Kush and southward to the northern Deccan.", "es": "Chandragupta Maurya fundó el imperio hacia 320 a. C. (el recuadro de datos indica aproximadamente 321 a. C.) después de derrotar a la dinastía Nanda. Extendió su dominio hacia el oeste hasta Afganistán, al sur del Hindú Kush, y hacia el sur hasta el norte del Decán.", "fr": "Chandragupta Maurya fonda l’empire vers 320 av. J.-C. (l’infobox indique environ 321 av. J.-C.) après avoir vaincu la dynastie Nanda. Il étendit son autorité vers l’ouest jusqu’à l’Afghanistan au sud de l’Hindou Kouch, et vers le sud jusqu’au nord du Deccan."}
      },
      {
-      "label": {
-       "sv": "Hur det slutade",
-       "en": "How it ended",
-       "es": "Cómo terminó"
-      },
-      "text": {
-       "sv": "Riket hölls löst samman fram till 185 f.Kr., då den siste kejsaren, Brihadratha, mördades av Pushyamitra Shunga.",
-       "en": "The empire was held loosely together until 185 BC, when the last emperor, Brihadratha, was murdered by Pushyamitra Shunga.",
-       "es": "El imperio se mantuvo débilmente unido hasta 185 a. C., cuando el último emperador, Brihadratha, fue asesinado por Pushyamitra Shunga."
-      }
+      "label": {"sv": "Hur det slutade", "en": "How it ended", "es": "Cómo terminó", "fr": "Comment il a pris fin"},
+      "text": {"sv": "Riket hölls löst samman fram till 185 f.Kr., då den siste kejsaren, Brihadratha, mördades av Pushyamitra Shunga.", "en": "The empire was held loosely together until 185 BC, when the last emperor, Brihadratha, was murdered by Pushyamitra Shunga.", "es": "El imperio se mantuvo débilmente unido hasta 185 a. C., cuando el último emperador, Brihadratha, fue asesinado por Pushyamitra Shunga.", "fr": "L’empire resta uni de manière lâche jusqu’en 185 av. J.-C., lorsque le dernier empereur, Brihadratha, fut assassiné par Pushyamitra Shunga."}
      },
      {
-      "label": {
-       "sv": "Huvudstad",
-       "en": "Capital",
-       "es": "Capital"
-      },
-      "text": {
-       "sv": "Pataliputra, nära dagens Patna.",
-       "en": "Pataliputra, near present-day Patna.",
-       "es": "Pataliputra, cerca de la actual Patna."
-      }
+      "label": {"sv": "Huvudstad", "en": "Capital", "es": "Capital", "fr": "Capitale"},
+      "text": {"sv": "Pataliputra, nära dagens Patna.", "en": "Pataliputra, near present-day Patna.", "es": "Pataliputra, cerca de la actual Patna.", "fr": "Pataliputra, près de l’actuelle Patna."}
      },
      {
-      "label": {
-       "sv": "Kända härskare",
-       "en": "Famous rulers",
-       "es": "Gobernantes célebres"
-      },
-      "text": {
-       "sv": "Chandragupta (cirka 321–298 f.Kr.), Bindusara (298–272 f.Kr.) och Ashoka (cirka 268–232 f.Kr.).",
-       "en": "Chandragupta (about 321–298 BC), Bindusara (298–272 BC) and Ashoka (about 268–232 BC).",
-       "es": "Chandragupta (aproximadamente 321–298 a. C.), Bindusara (298–272 a. C.) y Ashoka (aproximadamente 268–232 a. C.)."
-      }
+      "label": {"sv": "Kända härskare", "en": "Famous rulers", "es": "Gobernantes célebres", "fr": "Souverains connus"},
+      "text": {"sv": "Chandragupta (cirka 321–298 f.Kr.), Bindusara (298–272 f.Kr.) och Ashoka (cirka 268–232 f.Kr.).", "en": "Chandragupta (about 321–298 BC), Bindusara (298–272 BC) and Ashoka (about 268–232 BC).", "es": "Chandragupta (aproximadamente 321–298 a. C.), Bindusara (298–272 a. C.) y Ashoka (aproximadamente 268–232 a. C.).", "fr": "Chandragupta (vers 321–298 av. J.-C.), Bindusâra (298–272 av. J.-C.) et Ashoka (vers 268–232 av. J.-C.)."}
      },
      {
-      "label": {
-       "sv": "Största utbredning",
-       "en": "Greatest extent",
-       "es": "Mayor extensión"
-      },
-      "text": {
-       "sv": "Under Ashoka, när riket en kort tid styrde de stora städerna och huvudvägarna på hela subkontinenten utom längst i söder. Källan anger ingen yta. Utanför kärnområdena berodde rikets utsträckning på hur lojala de lokala befälhavarna var.",
-       "en": "Under Ashoka, when the empire for a short time ruled the great cities and main roads of the whole subcontinent except the far south. The source gives no area. Outside the core areas the empire’s extent depended on how loyal the local commanders were.",
-       "es": "Bajo Ashoka, cuando el imperio controló durante un breve período las grandes ciudades y las principales vías de todo el subcontinente, salvo el extremo sur. La fuente no indica ninguna superficie. Fuera de las zonas centrales, la extensión del imperio dependía de la lealtad de los comandantes locales."
-      }
+      "label": {"sv": "Största utbredning", "en": "Greatest extent", "es": "Mayor extensión", "fr": "Extension maximale"},
+      "text": {"sv": "Under Ashoka, när riket en kort tid styrde de stora städerna och huvudvägarna på hela subkontinenten utom längst i söder. Källan anger ingen yta. Utanför kärnområdena berodde rikets utsträckning på hur lojala de lokala befälhavarna var.", "en": "Under Ashoka, when the empire for a short time ruled the great cities and main roads of the whole subcontinent except the far south. The source gives no area. Outside the core areas the empire’s extent depended on how loyal the local commanders were.", "es": "Bajo Ashoka, cuando el imperio controló durante un breve período las grandes ciudades y las principales vías de todo el subcontinente, salvo el extremo sur. La fuente no indica ninguna superficie. Fuera de las zonas centrales, la extensión del imperio dependía de la lealtad de los comandantes locales.", "fr": "Sous Ashoka, lorsque l’empire contrôla brièvement les grandes villes et les routes principales de tout le sous-continent, sauf l’extrême sud. La source ne donne aucune superficie. En dehors des régions centrales, l’étendue de l’empire dépendait de la loyauté des commandants locaux."}
      },
      {
-      "label": {
-       "sv": "Fler fakta",
-       "en": "More facts",
-       "es": "Más datos"
-      },
-      "text": {
-       "sv": "Ashoka blev buddhist efter det våldsamma Kalingakriget och sände missionärer bland annat till Sri Lanka och Centralasien, vilket bidrog till att buddhismen blev en världsreligion. Sydasiens befolkning under perioden uppskattas till 15–30 miljoner. Språk: magadhi-prakrit, och troligen sanskrit i litteraturen. Ashokas lejonkapitäl i Sarnath blev Indiens statsvapen 1947.",
-       "en": "Ashoka became a Buddhist after the violent Kalinga War and sent missionaries to, among other places, Sri Lanka and Central Asia, which contributed to Buddhism becoming a world religion. The population of South Asia in the period is estimated at 15–30 million. Language: Magadhi Prakrit, and probably Sanskrit in literature. Ashoka’s lion capital at Sarnath became India’s state emblem in 1947.",
-       "es": "Ashoka se hizo budista tras la violenta guerra de Kalinga y envió misioneros, entre otros lugares, a Sri Lanka y Asia Central, lo que contribuyó a que el budismo se convirtiera en una religión mundial. La población del sur de Asia en ese período se estima en 15–30 millones. Idiomas: prácrito magadhi y, probablemente, sánscrito en la literatura. El capitel de los leones de Ashoka en Sarnath se convirtió en el emblema nacional de la India en 1947."
-      }
+      "label": {"sv": "Fler fakta", "en": "More facts", "es": "Más datos", "fr": "Autres faits"},
+      "text": {"sv": "Ashoka blev buddhist efter det våldsamma Kalingakriget och sände missionärer bland annat till Sri Lanka och Centralasien, vilket bidrog till att buddhismen blev en världsreligion. Sydasiens befolkning under perioden uppskattas till 15–30 miljoner. Språk: magadhi-prakrit, och troligen sanskrit i litteraturen. Ashokas lejonkapitäl i Sarnath blev Indiens statsvapen 1947.", "en": "Ashoka became a Buddhist after the violent Kalinga War and sent missionaries to, among other places, Sri Lanka and Central Asia, which contributed to Buddhism becoming a world religion. The population of South Asia in the period is estimated at 15–30 million. Language: Magadhi Prakrit, and probably Sanskrit in literature. Ashoka’s lion capital at Sarnath became India’s state emblem in 1947.", "es": "Ashoka se hizo budista tras la violenta guerra de Kalinga y envió misioneros, entre otros lugares, a Sri Lanka y Asia Central, lo que contribuyó a que el budismo se convirtiera en una religión mundial. La población del sur de Asia en ese período se estima en 15–30 millones. Idiomas: prácrito magadhi y, probablemente, sánscrito en la literatura. El capitel de los leones de Ashoka en Sarnath se convirtió en el emblema nacional de la India en 1947.", "fr": "Ashoka devint bouddhiste après la violente guerre du Kalinga et envoya des missionnaires notamment au Sri Lanka et en Asie centrale, ce qui contribua à faire du bouddhisme une religion mondiale. La population de l’Asie du Sud à cette époque est estimée à 15–30 millions. Langue : prakrit magadhi, et probablement sanskrit dans la littérature. Le chapiteau aux lions d’Ashoka à Sarnath devint l’emblème de l’Inde en 1947."}
      },
      {
-      "label": {
-       "sv": "Symbolen på kartan",
-       "en": "The symbol on the map",
-       "es": "El símbolo en el mapa"
-      },
-      "text": {
-       "sv": "Lejonkapitälet från Sarnath, toppen på en pelare som kejsar Ashoka lät resa cirka 250 f.Kr.: fyra lejon rygg mot rygg på en rund platta. Lejonen tolkas bland annat som ett tecken för Ashokas makt. Kapitälet är förebild för dagens indiska statsvapen. Teckningen visar lejonen och plattan, inte hjulet som en gång satt ovanpå.",
-       "en": "The lion capital from Sarnath, the top of a pillar that Emperor Ashoka had erected about 250 BC: four lions back to back on a round plate. The lions are interpreted, among other things, as a sign of Ashoka’s power. The capital is the model for today’s Indian state emblem. The drawing shows the lions and the plate, not the wheel that once sat on top.",
-       "es": "El capitel de los leones de Sarnath, la parte superior de una columna que el emperador Ashoka mandó erigir hacia 250 a. C.: cuatro leones espalda con espalda sobre una plataforma redonda. Los leones se interpretan, entre otras cosas, como un signo del poder de Ashoka. El capitel es el modelo del actual emblema nacional de la India. El dibujo muestra los leones y la plataforma, no la rueda que antaño estaba encima."
-      }
+      "label": {"sv": "Symbolen på kartan", "en": "The symbol on the map", "es": "El símbolo en el mapa", "fr": "Le symbole sur la carte"},
+      "text": {"sv": "Lejonkapitälet från Sarnath, toppen på en pelare som kejsar Ashoka lät resa cirka 250 f.Kr.: fyra lejon rygg mot rygg på en rund platta. Lejonen tolkas bland annat som ett tecken för Ashokas makt. Kapitälet är förebild för dagens indiska statsvapen. Teckningen visar lejonen och plattan, inte hjulet som en gång satt ovanpå.", "en": "The lion capital from Sarnath, the top of a pillar that Emperor Ashoka had erected about 250 BC: four lions back to back on a round plate. The lions are interpreted, among other things, as a sign of Ashoka’s power. The capital is the model for today’s Indian state emblem. The drawing shows the lions and the plate, not the wheel that once sat on top.", "es": "El capitel de los leones de Sarnath, la parte superior de una columna que el emperador Ashoka mandó erigir hacia 250 a. C.: cuatro leones espalda con espalda sobre una plataforma redonda. Los leones se interpretan, entre otras cosas, como un signo del poder de Ashoka. El capitel es el modelo del actual emblema nacional de la India. El dibujo muestra los leones y la plataforma, no la rueda que antaño estaba encima.", "fr": "Le chapiteau aux lions de Sarnath, au sommet d’un pilier que l’empereur Ashoka fit ériger vers 250 av. J.-C. : quatre lions dos à dos sur un plateau circulaire. Les lions sont notamment interprétés comme un symbole du pouvoir d’Ashoka. Le chapiteau est le modèle de l’emblème actuel de l’Inde. Le dessin montre les lions et le plateau, pas la roue qui se trouvait autrefois au-dessus."}
      }
     ],
     "milestones": [
      {
       "year": -319,
-      "label": {
-       "sv": "cirka 320 f.Kr.",
-       "en": "about 320 BC",
-       "es": "hacia 320 a. C."
-      },
-      "title": {
-       "sv": "Chandragupta grundar riket",
-       "en": "Chandragupta founds the empire",
-       "es": "Chandragupta funda el imperio"
-      },
-      "text": {
-       "sv": "Chandragupta Maurya besegrar Nandadynastin och grundar riket, med sin maktbas i Magadha. Hans välde når västerut till Afghanistan söder om Hindukush och söderut till norra Deckan.",
-       "en": "Chandragupta Maurya defeats the Nanda dynasty and founds the empire, with his power base in Magadha. His rule reaches westward to Afghanistan south of the Hindu Kush and southward to the northern Deccan.",
-       "es": "Chandragupta Maurya derrota a la dinastía Nanda y funda el imperio, con su base de poder en Magadha. Su dominio llega hacia el oeste hasta Afganistán, al sur del Hindú Kush, y hacia el sur hasta el norte del Decán."
-      },
+      "label": {"sv": "cirka 320 f.Kr.", "en": "about 320 BC", "es": "hacia 320 a. C.", "fr": "vers 320 av. J.-C."},
+      "title": {"sv": "Chandragupta grundar riket", "en": "Chandragupta founds the empire", "es": "Chandragupta funda el imperio", "fr": "Chandragupta fonde l’empire"},
+      "text": {"sv": "Chandragupta Maurya besegrar Nandadynastin och grundar riket, med sin maktbas i Magadha. Hans välde når västerut till Afghanistan söder om Hindukush och söderut till norra Deckan.", "en": "Chandragupta Maurya defeats the Nanda dynasty and founds the empire, with his power base in Magadha. His rule reaches westward to Afghanistan south of the Hindu Kush and southward to the northern Deccan.", "es": "Chandragupta Maurya derrota a la dinastía Nanda y funda el imperio, con su base de poder en Magadha. Su dominio llega hacia el oeste hasta Afganistán, al sur del Hindú Kush, y hacia el sur hasta el norte del Decán.", "fr": "Chandragupta Maurya vainc la dynastie Nanda et fonde l’empire, avec sa base de pouvoir au Magadha. Son autorité s’étend vers l’ouest jusqu’à l’Afghanistan au sud de l’Hindou Kouch, et vers le sud jusqu’au nord du Deccan."},
       "sources": [
        "wp-maurya-empire"
       ],
-      "mapNote": {
-       "sv": "Kartan visar riket från 318 f.Kr.",
-       "en": "The map shows the empire from 318 BC.",
-       "es": "El mapa muestra el imperio a partir de 318 a. C."
-      }
+      "mapNote": {"sv": "Kartan visar riket från 318 f.Kr.", "en": "The map shows the empire from 318 BC.", "es": "El mapa muestra el imperio a partir de 318 a. C.", "fr": "La carte montre l’empire à partir de 318 av. J.-C."}
      },
      {
       "year": -302,
-      "label": {
-       "sv": "305–302 f.Kr.",
-       "en": "305–302 BC",
-       "es": "305–302 a. C."
-      },
-      "title": {
-       "sv": "Fred med Seleukos",
-       "en": "Peace with Seleucus",
-       "es": "Paz con Seleuco"
-      },
-      "text": {
-       "sv": "Seleukos I, som styr den asiatiska delen av Alexanders forna rike, går över Indus och möter Chandragupta. De sluter ett förbund med giftermål: Seleukos lämnar över sina östligaste provinser, bland annat Gandhara, och får 500 krigselefanter. Källorna daterar konflikten olika, till 305–303 eller 303–302 f.Kr.",
-       "en": "Seleucus I, who rules the Asian part of Alexander’s former empire, crosses the Indus and meets Chandragupta. They conclude an alliance sealed by marriage: Seleucus hands over his easternmost provinces, among them Gandhara, and receives 500 war elephants. The sources date the conflict differently, to 305–303 or 303–302 BC.",
-       "es": "Seleuco I, que gobierna la parte asiática del antiguo imperio de Alejandro, cruza el Indo y se enfrenta a Chandragupta. Sellan una alianza con un matrimonio: Seleuco cede sus provincias más orientales, entre ellas Gandhara, y recibe 500 elefantes de guerra. Las fuentes fechan el conflicto de manera distinta, en 305–303 o en 303–302 a. C."
-      },
+      "label": {"sv": "305–302 f.Kr.", "en": "305–302 BC", "es": "305–302 a. C.", "fr": "305–302 av. J.-C."},
+      "title": {"sv": "Fred med Seleukos", "en": "Peace with Seleucus", "es": "Paz con Seleuco", "fr": "Paix avec Séleucos"},
+      "text": {"sv": "Seleukos I, som styr den asiatiska delen av Alexanders forna rike, går över Indus och möter Chandragupta. De sluter ett förbund med giftermål: Seleukos lämnar över sina östligaste provinser, bland annat Gandhara, och får 500 krigselefanter. Källorna daterar konflikten olika, till 305–303 eller 303–302 f.Kr.", "en": "Seleucus I, who rules the Asian part of Alexander’s former empire, crosses the Indus and meets Chandragupta. They conclude an alliance sealed by marriage: Seleucus hands over his easternmost provinces, among them Gandhara, and receives 500 war elephants. The sources date the conflict differently, to 305–303 or 303–302 BC.", "es": "Seleuco I, que gobierna la parte asiática del antiguo imperio de Alejandro, cruza el Indo y se enfrenta a Chandragupta. Sellan una alianza con un matrimonio: Seleuco cede sus provincias más orientales, entre ellas Gandhara, y recibe 500 elefantes de guerra. Las fuentes fechan el conflicto de manera distinta, en 305–303 o en 303–302 a. C.", "fr": "Séleucos Ier, qui gouverne la partie asiatique de l’ancien empire d’Alexandre, franchit l’Indus et rencontre Chandragupta. Ils concluent une alliance scellée par un mariage : Séleucos cède ses provinces les plus orientales, dont le Gandhara, et reçoit 500 éléphants de guerre. Les sources datent différemment le conflit, de 305–303 ou de 303–302 av. J.-C."},
       "sources": [
        "wp-maurya-empire",
        "wp-seleucid-mauryan-war"
@@ -1680,136 +1584,56 @@
      },
      {
       "year": -296,
-      "label": {
-       "sv": "cirka 297 f.Kr.",
-       "en": "about 297 BC",
-       "es": "hacia 297 a. C."
-      },
-      "title": {
-       "sv": "Bindusara erövrar söderut",
-       "en": "Bindusara conquers southward",
-       "es": "Bindusara conquista hacia el sur"
-      },
-      "text": {
-       "sv": "Chandraguptas son Bindusara blir kejsare och utvidgar riket söderut, till dagens Karnataka. Nästan hela den indiska halvön lyder under honom, utom tamilrikena längst i söder och Kalinga på östkusten.",
-       "en": "Chandragupta’s son Bindusara becomes emperor and extends the empire southward, to present-day Karnataka. Almost the whole Indian peninsula is under him, except the Tamil kingdoms in the far south and Kalinga on the east coast.",
-       "es": "Bindusara, hijo de Chandragupta, se convierte en emperador y amplía el imperio hacia el sur, hasta la actual Karnataka. Casi toda la península india le está sometida, salvo los reinos tamiles del extremo sur y Kalinga, en la costa oriental."
-      },
+      "label": {"sv": "cirka 297 f.Kr.", "en": "about 297 BC", "es": "hacia 297 a. C.", "fr": "vers 297 av. J.-C."},
+      "title": {"sv": "Bindusara erövrar söderut", "en": "Bindusara conquers southward", "es": "Bindusara conquista hacia el sur", "fr": "Bindusâra étend ses conquêtes vers le sud"},
+      "text": {"sv": "Chandraguptas son Bindusara blir kejsare och utvidgar riket söderut, till dagens Karnataka. Nästan hela den indiska halvön lyder under honom, utom tamilrikena längst i söder och Kalinga på östkusten.", "en": "Chandragupta’s son Bindusara becomes emperor and extends the empire southward, to present-day Karnataka. Almost the whole Indian peninsula is under him, except the Tamil kingdoms in the far south and Kalinga on the east coast.", "es": "Bindusara, hijo de Chandragupta, se convierte en emperador y amplía el imperio hacia el sur, hasta la actual Karnataka. Casi toda la península india le está sometida, salvo los reinos tamiles del extremo sur y Kalinga, en la costa oriental.", "fr": "Bindusâra, fils de Chandragupta, devient empereur et étend l’empire vers le sud, jusqu’à l’actuel Karnataka. Il domine presque toute la péninsule indienne, sauf les royaumes tamouls à l’extrême sud et le Kalinga sur la côte est."},
       "sources": [
        "wp-maurya-empire"
       ],
-      "mapNote": {
-       "sv": "Kartan visar en stor tillväxt, närmare 50 procent, från 291 f.Kr.",
-       "en": "The map shows a large growth, close to 50 per cent, from 291 BC.",
-       "es": "El mapa muestra un gran crecimiento, de casi el 50 %, a partir de 291 a. C."
-      }
+      "mapNote": {"sv": "Kartan visar en stor tillväxt, närmare 50 procent, från 291 f.Kr.", "en": "The map shows a large growth, close to 50 per cent, from 291 BC.", "es": "El mapa muestra un gran crecimiento, de casi el 50 %, a partir de 291 a. C.", "fr": "La carte montre une forte expansion, de près de 50 %, à partir de 291 av. J.-C."}
      },
      {
       "year": -267,
-      "label": {
-       "sv": "cirka 268 f.Kr.",
-       "en": "about 268 BC",
-       "es": "hacia 268 a. C."
-      },
-      "title": {
-       "sv": "Ashoka blir kejsare",
-       "en": "Ashoka becomes emperor",
-       "es": "Ashoka se convierte en emperador"
-      },
-      "text": {
-       "sv": "Ashoka, Chandraguptas sonson, blir kejsare. Under honom kontrollerar riket en kort tid de viktigaste städerna och vägarna på hela subkontinenten utom längst i söder. Källan anger på ett annat ställe 272 f.Kr. som början på hans regering.",
-       "en": "Ashoka, Chandragupta’s grandson, becomes emperor. Under him the empire for a short time controls the most important cities and roads of the whole subcontinent except the far south. The source gives 272 BC elsewhere as the beginning of his reign.",
-       "es": "Ashoka, nieto de Chandragupta, se convierte en emperador. Bajo su mando, el imperio controla durante un breve período las ciudades y las vías más importantes de todo el subcontinente, salvo el extremo sur. En otro pasaje, la fuente indica 272 a. C. como comienzo de su reinado."
-      },
+      "label": {"sv": "cirka 268 f.Kr.", "en": "about 268 BC", "es": "hacia 268 a. C.", "fr": "vers 268 av. J.-C."},
+      "title": {"sv": "Ashoka blir kejsare", "en": "Ashoka becomes emperor", "es": "Ashoka se convierte en emperador", "fr": "Ashoka devient empereur"},
+      "text": {"sv": "Ashoka, Chandraguptas sonson, blir kejsare. Under honom kontrollerar riket en kort tid de viktigaste städerna och vägarna på hela subkontinenten utom längst i söder. Källan anger på ett annat ställe 272 f.Kr. som början på hans regering.", "en": "Ashoka, Chandragupta’s grandson, becomes emperor. Under him the empire for a short time controls the most important cities and roads of the whole subcontinent except the far south. The source gives 272 BC elsewhere as the beginning of his reign.", "es": "Ashoka, nieto de Chandragupta, se convierte en emperador. Bajo su mando, el imperio controla durante un breve período las ciudades y las vías más importantes de todo el subcontinente, salvo el extremo sur. En otro pasaje, la fuente indica 272 a. C. como comienzo de su reinado.", "fr": "Ashoka, petit-fils de Chandragupta, devient empereur. Sous son règne, l’empire contrôle brièvement les villes et les routes les plus importantes de tout le sous-continent, sauf l’extrême sud. La source indique ailleurs 272 av. J.-C. comme début de son règne."},
       "sources": [
        "wp-maurya-empire"
       ]
      },
      {
       "year": -260,
-      "label": {
-       "sv": "cirka 261 f.Kr.",
-       "en": "about 261 BC",
-       "es": "hacia 261 a. C."
-      },
-      "title": {
-       "sv": "Kalingakriget",
-       "en": "The Kalinga War",
-       "es": "La guerra de Kalinga"
-      },
-      "text": {
-       "sv": "Ashoka erövrar Kalinga på östkusten, i dagens Odisha. Uppskattningsvis 100 000 soldater och civila dödas. Efter förödelsen vänder sig Ashoka till buddhismen och tar avstånd från krig, men Kalinga förblir en del av riket.",
-       "en": "Ashoka conquers Kalinga on the east coast, in present-day Odisha. An estimated 100,000 soldiers and civilians are killed. After the devastation Ashoka turns to Buddhism and distances himself from war, but Kalinga remains part of the empire.",
-       "es": "Ashoka conquista Kalinga, en la costa oriental, en la actual Odisha. Se estima que mueren 100 000 soldados y civiles. Tras la devastación, Ashoka se vuelve hacia el budismo y se distancia de la guerra, pero Kalinga sigue siendo parte del imperio."
-      },
+      "label": {"sv": "cirka 261 f.Kr.", "en": "about 261 BC", "es": "hacia 261 a. C.", "fr": "vers 261 av. J.-C."},
+      "title": {"sv": "Kalingakriget", "en": "The Kalinga War", "es": "La guerra de Kalinga", "fr": "La guerre du Kalinga"},
+      "text": {"sv": "Ashoka erövrar Kalinga på östkusten, i dagens Odisha. Uppskattningsvis 100 000 soldater och civila dödas. Efter förödelsen vänder sig Ashoka till buddhismen och tar avstånd från krig, men Kalinga förblir en del av riket.", "en": "Ashoka conquers Kalinga on the east coast, in present-day Odisha. An estimated 100,000 soldiers and civilians are killed. After the devastation Ashoka turns to Buddhism and distances himself from war, but Kalinga remains part of the empire.", "es": "Ashoka conquista Kalinga, en la costa oriental, en la actual Odisha. Se estima que mueren 100 000 soldados y civiles. Tras la devastación, Ashoka se vuelve hacia el budismo y se distancia de la guerra, pero Kalinga sigue siendo parte del imperio.", "fr": "Ashoka conquiert le Kalinga sur la côte est, dans l’actuel Odisha. On estime que 100 000 soldats et civils sont tués. Après ces ravages, Ashoka se tourne vers le bouddhisme et prend ses distances avec la guerre, mais le Kalinga reste une partie de l’empire."},
       "sources": [
        "wp-maurya-empire",
        "wp-kalinga-war"
       ],
-      "mapNote": {
-       "sv": "Kartan visar bara en liten ökning, cirka 3 procent, från 256 f.Kr.",
-       "en": "The map shows only a small increase, about 3 per cent, from 256 BC.",
-       "es": "El mapa muestra solo un pequeño aumento, de aproximadamente el 3 %, a partir de 256 a. C."
-      }
+      "mapNote": {"sv": "Kartan visar bara en liten ökning, cirka 3 procent, från 256 f.Kr.", "en": "The map shows only a small increase, about 3 per cent, from 256 BC.", "es": "El mapa muestra solo un pequeño aumento, de aproximadamente el 3 %, a partir de 256 a. C.", "fr": "La carte ne montre qu’une légère augmentation, d’environ 3 %, à partir de 256 av. J.-C."}
      },
      {
       "year": -231,
-      "label": {
-       "sv": "232 f.Kr.",
-       "en": "232 BC",
-       "es": "232 a. C."
-      },
-      "title": {
-       "sv": "Ashoka dör",
-       "en": "Ashoka dies",
-       "es": "Muere Ashoka"
-      },
-      "text": {
-       "sv": "Efter Ashokas död följer en rad svagare kejsare. Riket förlorar många områden under hans sonson Dasharatha. En del återtas av Samprati, men därefter krymper riket steg för steg.",
-       "en": "After Ashoka’s death a series of weaker emperors follows. The empire loses many areas under his grandson Dasharatha. Some are retaken by Samprati, but after that the empire shrinks step by step.",
-       "es": "Tras la muerte de Ashoka le suceden varios emperadores más débiles. El imperio pierde muchos territorios bajo su nieto Dasharatha. Samprati recupera algunos, pero después el imperio se reduce paso a paso."
-      },
+      "label": {"sv": "232 f.Kr.", "en": "232 BC", "es": "232 a. C.", "fr": "232 av. J.-C."},
+      "title": {"sv": "Ashoka dör", "en": "Ashoka dies", "es": "Muere Ashoka", "fr": "Ashoka meurt"},
+      "text": {"sv": "Efter Ashokas död följer en rad svagare kejsare. Riket förlorar många områden under hans sonson Dasharatha. En del återtas av Samprati, men därefter krymper riket steg för steg.", "en": "After Ashoka’s death a series of weaker emperors follows. The empire loses many areas under his grandson Dasharatha. Some are retaken by Samprati, but after that the empire shrinks step by step.", "es": "Tras la muerte de Ashoka le suceden varios emperadores más débiles. El imperio pierde muchos territorios bajo su nieto Dasharatha. Samprati recupera algunos, pero después el imperio se reduce paso a paso.", "fr": "Après la mort d’Ashoka, une série d’empereurs plus faibles lui succède. L’empire perd de nombreux territoires sous son petit-fils Dasharatha. Samprati en reconquiert une partie, mais l’empire se réduit ensuite peu à peu."},
       "sources": [
        "wp-maurya-empire"
       ],
-      "mapNote": {
-       "sv": "Kartan visar en minskning med cirka 70 procent från 225 f.Kr.",
-       "en": "The map shows a decrease of about 70 per cent from 225 BC.",
-       "es": "El mapa muestra una reducción de aproximadamente el 70 % a partir de 225 a. C."
-      }
+      "mapNote": {"sv": "Kartan visar en minskning med cirka 70 procent från 225 f.Kr.", "en": "The map shows a decrease of about 70 per cent from 225 BC.", "es": "El mapa muestra una reducción de aproximadamente el 70 % a partir de 225 a. C.", "fr": "La carte montre une réduction d’environ 70 % à partir de 225 av. J.-C."}
      },
      {
       "year": -184,
-      "label": {
-       "sv": "185 f.Kr.",
-       "en": "185 BC",
-       "es": "185 a. C."
-      },
-      "title": {
-       "sv": "Riket upphör",
-       "en": "The empire ends",
-       "es": "El imperio llega a su fin"
-      },
-      "text": {
-       "sv": "Den siste kejsaren, Brihadratha, mördas av sin general Pushyamitra Shunga, som grundar Shungariket. Källan anger 185 f.Kr., men på ett ställe 180 f.Kr.",
-       "en": "The last emperor, Brihadratha, is murdered by his general Pushyamitra Shunga, who founds the Shunga Empire. The source gives 185 BC, but in one place 180 BC.",
-       "es": "El último emperador, Brihadratha, es asesinado por su general Pushyamitra Shunga, quien funda el Imperio shunga. La fuente indica 185 a. C., pero en un pasaje 180 a. C."
-      },
+      "label": {"sv": "185 f.Kr.", "en": "185 BC", "es": "185 a. C.", "fr": "185 av. J.-C."},
+      "title": {"sv": "Riket upphör", "en": "The empire ends", "es": "El imperio llega a su fin", "fr": "La fin de l’empire"},
+      "text": {"sv": "Den siste kejsaren, Brihadratha, mördas av sin general Pushyamitra Shunga, som grundar Shungariket. Källan anger 185 f.Kr., men på ett ställe 180 f.Kr.", "en": "The last emperor, Brihadratha, is murdered by his general Pushyamitra Shunga, who founds the Shunga Empire. The source gives 185 BC, but in one place 180 BC.", "es": "El último emperador, Brihadratha, es asesinado por su general Pushyamitra Shunga, quien funda el Imperio shunga. La fuente indica 185 a. C., pero en un pasaje 180 a. C.", "fr": "Le dernier empereur, Brihadratha, est assassiné par son général Pushyamitra Shunga, qui fonde l’Empire Shunga. La source indique 185 av. J.-C., mais 180 av. J.-C. à un endroit."},
       "sources": [
        "wp-maurya-empire"
       ],
-      "mapNote": {
-       "sv": "Kartan visar ett kraftigt minskat rike till och med 171 f.Kr.",
-       "en": "The map shows a greatly reduced empire up to and including 171 BC.",
-       "es": "El mapa muestra un imperio muy reducido hasta 171 a. C. inclusive."
-      }
+      "mapNote": {"sv": "Kartan visar ett kraftigt minskat rike till och med 171 f.Kr.", "en": "The map shows a greatly reduced empire up to and including 171 BC.", "es": "El mapa muestra un imperio muy reducido hasta 171 a. C. inclusive.", "fr": "La carte montre un empire très réduit jusqu’en 171 av. J.-C. inclus."}
      }
     ],
-    "mapNote": {
-     "sv": "Källan anger cirka 320 till 185 f.Kr.",
-     "en": "The source gives about 320 to 185 BC.",
-     "es": "La fuente indica de aproximadamente 320 a 185 a. C."
-    },
+    "mapNote": {"sv": "Källan anger cirka 320 till 185 f.Kr.", "en": "The source gives about 320 to 185 BC.", "es": "La fuente indica de aproximadamente 320 a 185 a. C.", "fr": "La source indique environ 320 à 185 av. J.-C."},
     "sources": [
      "wp-maurya-empire",
      "wp-lion-capital-ashoka"
@@ -1819,11 +1643,7 @@
    "symbol": "lion-capital",
    "capitals": [
     {
-     "name": {
-      "sv": "Pataliputra",
-      "en": "Pataliputra",
-      "es": "Pataliputra"
-     },
+     "name": {"sv": "Pataliputra", "en": "Pataliputra", "es": "Pataliputra", "fr": "Pataliputra"},
      "wikidata": "Q389755",
      "at": [
       85.144,
