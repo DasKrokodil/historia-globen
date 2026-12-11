@@ -3295,6 +3295,8 @@
         "wp-history-of-belgium",
         "wp-history-of-bosnia-and-herzegovina",
         "wp-history-of-bulgaria",
+        "wp-history-of-cameroon",
+        "wp-history-of-chad",
         "wp-history-of-china",
         "wp-history-of-chocolate",
         "wp-history-of-coffee",
@@ -3312,6 +3314,7 @@
         "wp-history-of-finland",
         "wp-history-of-france",
         "wp-history-of-germany",
+        "wp-history-of-ghana",
         "wp-history-of-golf",
         "wp-history-of-greece",
         "wp-history-of-greenland",
@@ -3334,11 +3337,13 @@
         "wp-history-of-malaria",
         "wp-history-of-mali",
         "wp-history-of-malta",
+        "wp-history-of-mauritania",
         "wp-history-of-mexico",
         "wp-history-of-moldova",
         "wp-history-of-montenegro",
         "wp-history-of-nauru",
         "wp-history-of-new-zealand",
+        "wp-history-of-niger",
         "wp-history-of-nigeria",
         "wp-history-of-north-macedonia",
         "wp-history-of-norway",
@@ -3351,6 +3356,7 @@
         "wp-history-of-portugal",
         "wp-history-of-riga",
         "wp-history-of-romania",
+        "wp-history-of-senegal",
         "wp-history-of-serbia",
         "wp-history-of-skiing",
         "wp-history-of-slovakia",
@@ -8691,6 +8697,12 @@
       ]
     },
     {
+      "license": "Public domain (PD-Cameroon, PD-shape); filens kod är dessutom CC BY-SA 4.0",
+      "sourceIds": [
+        "commons-flagga-kamerun"
+      ]
+    },
+    {
       "license": "Public domain (PD-Cameroon, PD-shape); koden även CC BY-SA 4.0",
       "sourceIds": [
         "commons-flagga-cameroon"
@@ -8700,6 +8712,12 @@
       "license": "Public domain (PD-Central African Republic, PD-ineligible)",
       "sourceIds": [
         "commons-flagga-central-african-republic"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Chad, PD-ineligible)",
+      "sourceIds": [
+        "commons-flagga-tchad"
       ]
     },
     {
@@ -8760,6 +8778,12 @@
       "license": "Public domain (PD-Georgia, PD-self)",
       "sourceIds": [
         "commons-flagga-georgia-1990"
+      ]
+    },
+    {
+      "license": "Public domain (PD-Ghana, PD-shape, PD-ineligible)",
+      "sourceIds": [
+        "commons-flagga-ghana"
       ]
     },
     {
@@ -8860,6 +8884,7 @@
     {
       "license": "Public domain (PD-Mauritania, PD-ineligible)",
       "sourceIds": [
+        "commons-flagga-mauretanien",
         "commons-flagga-mauritania"
       ]
     },
@@ -9199,9 +9224,11 @@
         "commons-flagga-guinea-bissau",
         "commons-flagga-kuwait",
         "commons-flagga-mauritius",
+        "commons-flagga-niger",
         "commons-flagga-norge",
         "commons-flagga-saint-vincent",
         "commons-flagga-sao-tome-and-principe",
+        "commons-flagga-senegal",
         "commons-flagga-singapore",
         "commons-flagga-somalia",
         "commons-flagga-sverige",
