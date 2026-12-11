@@ -16835,7 +16835,8 @@ async function run(browser, vp) {
         await wp.waitForSelector('#event-list .event-item', { state: 'attached', timeout: T.step });
       };
       const row = () => wp.evaluate(() => document.getElementById('year-segment').textContent.trim());
-      const metas = () => wp.evaluate(() => [...document.querySelectorAll('#event-list .event-item .meta')].map(m => m.textContent));
+      // Kategorin (.cat, #3409) står först i metaraden på bred skärm och hör inte till tidsriktningen: den lämnas utanför texten
+      const metas = () => wp.evaluate(() => [...document.querySelectorAll('#event-list .event-item .meta')].map(m => [...m.childNodes].filter(n => !n.classList?.contains('cat')).map(n => n.textContent).join('')));
       const labels = () => wp.evaluate(() => [...document.querySelectorAll('#labels .glabel')].map(l => l.textContent));
       const want = async (hash, pattern) => {
         await open(hash);
@@ -16861,7 +16862,7 @@ async function run(browser, vp) {
       if ((sub.match(/pågår/g) ?? []).length !== 1 || /träffar/.test(sub)) throw new Error(`panelens sammanfattning upprepar sig: ${sub}`);
       await wp.click('#btn-panel');
       const nearButton = wp.locator('#event-list .event-item.is-near .event-btn:visible').first();
-      const direction = (await nearButton.locator('.meta').textContent()).split(' · ')[0];
+      const direction = (await nearButton.locator('.meta').evaluate(m => [...m.childNodes].filter(n => !n.classList?.contains('cat')).map(n => n.textContent).join(''))).split(' · ')[0]; // utan kategorin (.cat, #3409)
       // Knappens aria-label sätter det tillgängliga namnet (och ersätter den synliga texten): riktningen står där exakt en gång.
       // ariaSnapshot() räknas inte: den skriver både namnet och barntexten och visar därför frasen två gånger utan att den läses två gånger.
       const spoken = (await nearButton.getAttribute('aria-label')) ?? '';
