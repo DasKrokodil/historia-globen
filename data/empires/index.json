@@ -33686,7 +33686,10 @@
      "wp-matsu-islands"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Taipei", "en": "Taipei", "de": "Taipeh", "es": "Taipéi", "fr": "Taipei"}, "wikidata": "Q1867", "at": [121.568, 25.036], "sources": ["wp-taiwan", "wd-q865", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia: Taipei är regeringens officiella säte, men grundlagen anger ingen huvudstad. Wikidata anger Taipei från 1949.", "en": "Wikipedia: Taipei is the official seat of government, but the constitution does not specify a capital. Wikidata gives Taipei from 1949.", "de": "Wikipedia: Taipeh ist offizieller Regierungssitz, die Verfassung legt aber keine Hauptstadt fest. Wikidata nennt Taipeh ab 1949.", "es": "Wikipedia: Taipéi es la sede oficial del Gobierno, pero la Constitución no fija una capital. Wikidata indica Taipéi desde 1949.", "fr": "Wikipédia : Taipei est le siège officiel du gouvernement, mais la Constitution ne précise pas de capitale. Wikidata indique Taipei à partir de 1949."}}
+   ]
   },
   {
    "id": "kazakstan",
@@ -33736,6 +33739,10 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Almaty", "en": "Almaty", "de": "Almaty", "es": "Almaty", "fr": "Almaty"}, "wikidata": "Q35493", "at": [76.915, 43.24], "to": 1997, "sources": ["wp-kazakhstan", "wd-q232", "wikidata"], "review": "source-checked", "note": {"sv": "Åren är Wikidatas (1991–1997); Wikipedias faktaruta anger bara dagens huvudstad.", "en": "The years are Wikidata’s (1991–1997); Wikipedia’s infobox gives only the present capital.", "de": "Die Jahre stammen von Wikidata (1991–1997); der Infokasten der Wikipedia nennt nur die heutige Hauptstadt.", "es": "Los años son los de Wikidata (1991–1997); la ficha de Wikipedia solo indica la capital actual.", "fr": "Les années sont celles de Wikidata (1991–1997) ; l’infobox de Wikipédia n’indique que la capitale actuelle."}},
+    {"name": {"sv": "Astana", "en": "Astana", "de": "Astana", "es": "Astaná", "fr": "Astana"}, "wikidata": "Q1520", "at": [71.433, 51.133], "from": 1997, "sources": ["wp-kazakhstan", "wd-q232", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -33921,7 +33928,12 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Yogyakarta", "en": "Yogyakarta", "de": "Yogyakarta", "es": "Yogyakarta", "fr": "Yogyakarta"}, "wikidata": "Q7568", "at": [110.391, -7.8], "to": 1948, "sources": ["wp-indonesia", "wd-q252", "wikidata"], "review": "source-checked", "note": {"sv": "Åren är Wikidatas (1946–1948); Wikipedias faktaruta anger bara dagens huvudstad.", "en": "The years are Wikidata’s (1946–1948); Wikipedia’s infobox gives only the present capital.", "de": "Die Jahre stammen von Wikidata (1946–1948); der Infokasten der Wikipedia nennt nur die heutige Hauptstadt.", "es": "Los años son los de Wikidata (1946–1948); la ficha de Wikipedia solo indica la capital actual.", "fr": "Les années sont celles de Wikidata (1946–1948) ; l’infobox de Wikipédia n’indique que la capitale actuelle."}},
+    {"name": {"sv": "Bukittinggi", "en": "Bukittinggi", "de": "Bukittinggi", "es": "Bukittinggi", "fr": "Bukittinggi"}, "wikidata": "Q7248", "at": [100.375, -0.31], "from": 1948, "to": 1950, "sources": ["wp-indonesia", "wd-q252", "wikidata"], "review": "source-checked", "note": {"sv": "Åren är Wikidatas (1948–1950); Wikipedias faktaruta anger bara dagens huvudstad.", "en": "The years are Wikidata’s (1948–1950); Wikipedia’s infobox gives only the present capital.", "de": "Die Jahre stammen von Wikidata (1948–1950); der Infokasten der Wikipedia nennt nur die heutige Hauptstadt.", "es": "Los años son los de Wikidata (1948–1950); la ficha de Wikipedia solo indica la capital actual.", "fr": "Les années sont celles de Wikidata (1948–1950) ; l’infobox de Wikipédia n’indique que la capitale actuelle."}},
+    {"name": {"sv": "Jakarta", "en": "Jakarta", "de": "Jakarta", "es": "Yakarta", "fr": "Jakarta"}, "wikidata": "Q3630", "at": [106.827, -6.175], "from": 1950, "sources": ["wp-indonesia", "wd-q252", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "saudiarabien",
@@ -33985,6 +33997,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Riyadh", "en": "Riyadh", "de": "Riad", "es": "Riad", "fr": "Riyad"}, "wikidata": "Q3692", "at": [46.715, 24.638], "sources": ["wp-saudi-arabia", "wd-q851", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -34116,6 +34131,11 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"polity": "kungariket-libyen", "name": {"sv": "Tripoli", "en": "Tripoli", "de": "Tripolis", "es": "Trípoli", "fr": "Tripoli"}, "wikidata": "Q3579", "at": [13.188, 32.888], "to": 1963, "sources": ["wp-kingdom-of-libya", "wd-q31454", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Tripoli och Benghazi som huvudstäder 1951–1963 och Bayda 1963–1969; Wikidata anger alla tre utan år.", "en": "Wikipedia gives Tripoli and Benghazi as capitals in 1951–1963 and Bayda in 1963–1969; Wikidata gives all three without years.", "de": "Wikipedia nennt Tripolis und Bengasi als Hauptstädte 1951–1963 und al-Baida 1963–1969; Wikidata nennt alle drei ohne Jahre.", "es": "Wikipedia indica Trípoli y Bengasi como capitales en 1951–1963 y Bayda en 1963–1969; Wikidata indica las tres sin años.", "fr": "Wikipédia indique Tripoli et Benghazi comme capitales en 1951–1963 et Bayda en 1963–1969 ; Wikidata indique les trois sans années."}},
+    {"polity": "kungariket-libyen", "name": {"sv": "Al-Bayda", "en": "Al Bayda", "de": "al-Baida", "es": "Al Baida", "fr": "El Beïda"}, "wikidata": "Q35784", "at": [21.755, 32.763], "from": 1963, "to": 1969, "sources": ["wp-kingdom-of-libya", "wd-q31454", "wikidata"], "review": "two-sources"},
+    {"polity": "libyen", "name": {"sv": "Tripoli", "en": "Tripoli", "de": "Tripolis", "es": "Trípoli", "fr": "Tripoli"}, "wikidata": "Q3579", "at": [13.188, 32.888], "sources": ["wp-libya", "wd-q1016", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -34656,7 +34676,11 @@
      "natural-earth-lander"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Dar es-Salaam", "en": "Dar es Salaam", "de": "Daressalam", "es": "Dar es-Salaam", "fr": "Dar es Salam"}, "wikidata": "Q1960", "at": [39.28, -6.816], "to": 1996, "sources": ["wp-tanzania", "wd-q924", "wikidata"], "review": "source-checked", "note": {"sv": "Åren är Wikidatas (till 1996); Wikipedias faktaruta anger bara dagens huvudstad.", "en": "The years are Wikidata’s (until 1996); Wikipedia’s infobox gives only the present capital.", "de": "Die Jahre stammen von Wikidata (bis 1996); der Infokasten der Wikipedia nennt nur die heutige Hauptstadt.", "es": "Los años son los de Wikidata (hasta 1996); la ficha de Wikipedia solo indica la capital actual.", "fr": "Les années sont celles de Wikidata (jusqu’en 1996) ; l’infobox de Wikipédia n’indique que la capitale actuelle."}},
+    {"name": {"sv": "Dodoma", "en": "Dodoma", "de": "Dodoma", "es": "Dodoma", "fr": "Dodoma"}, "wikidata": "Q3866", "at": [35.746, -6.184], "from": 1996, "sources": ["wp-tanzania", "wd-q924", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "namibia",
@@ -34930,6 +34954,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Paris", "en": "Paris", "de": "Paris", "es": "París", "fr": "Paris"}, "wikidata": "Q90", "at": [2.353, 48.858], "sources": ["wp-france", "wd-q142", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -34961,6 +34988,10 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Rangoon", "en": "Yangon", "de": "Rangun", "es": "Rangún", "fr": "Rangoun"}, "wikidata": "Q37995", "at": [96.156, 16.805], "to": 2005, "sources": ["wp-myanmar", "wd-q836", "wikidata"], "review": "source-checked", "note": {"sv": "Åren är Wikidatas (1948–2005); Wikipedias faktaruta anger bara dagens huvudstad.", "en": "The years are Wikidata’s (1948–2005); Wikipedia’s infobox gives only the present capital.", "de": "Die Jahre stammen von Wikidata (1948–2005); der Infokasten der Wikipedia nennt nur die heutige Hauptstadt.", "es": "Los años son los de Wikidata (1948–2005); la ficha de Wikipedia solo indica la capital actual.", "fr": "Les années sont celles de Wikidata (1948–2005) ; l’infobox de Wikipédia n’indique que la capitale actuelle."}},
+    {"name": {"sv": "Naypyidaw", "en": "Naypyidaw", "de": "Naypyidaw", "es": "Naipyidó", "fr": "Naypyidaw"}, "wikidata": "Q37400", "at": [96.115, 19.747], "from": 2005, "sources": ["wp-myanmar", "wd-q836", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -35185,7 +35216,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Juba", "en": "Juba", "de": "Juba", "es": "Yuba", "fr": "Djouba"}, "wikidata": "Q1947", "at": [31.582, 4.854], "sources": ["wp-south-sudan", "wd-q958", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "kenya",
@@ -35479,7 +35513,10 @@
       "review": "source-checked"
      }
     }
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Bangkok", "en": "Bangkok", "de": "Bangkok", "es": "Bangkok", "fr": "Bangkok"}, "wikidata": "Q1861", "at": [100.517, 13.75], "sources": ["wp-thailand", "wd-q869", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "turkmenistan",
@@ -35755,7 +35792,10 @@
      "commons-flagga-spain"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Madrid", "en": "Madrid", "de": "Madrid", "es": "Madrid", "fr": "Madrid"}, "wikidata": "Q2807", "at": [-3.685, 40.402], "sources": ["wp-spain", "wd-q29", "wikidata"], "review": "source-checked", "note": {"sv": "Under inbördeskriget flyttade republikens regering enligt Wikipedia till Valencia i november 1936 och till Barcelona i oktober 1937, och nationalisternas centrum var Salamanca (Wikidata 1936–1939) med förvaltning i Burgos.", "en": "During the civil war, according to Wikipedia, the Republic’s government moved to Valencia in November 1936 and to Barcelona in October 1937, and the Nationalists were centred on Salamanca (Wikidata 1936–1939), with administration in Burgos.", "de": "Im Bürgerkrieg zog die Regierung der Republik laut Wikipedia im November 1936 nach Valencia und im Oktober 1937 nach Barcelona; Zentrum der Nationalisten war Salamanca (Wikidata 1936–1939), die Verwaltung saß in Burgos.", "es": "Durante la guerra civil, según Wikipedia, el Gobierno de la República se trasladó a Valencia en noviembre de 1936 y a Barcelona en octubre de 1937, y el centro de los sublevados fue Salamanca (Wikidata 1936–1939), con la administración en Burgos.", "fr": "Pendant la guerre civile, selon Wikipédia, le gouvernement de la République s’installa à Valence en novembre 1936 puis à Barcelone en octobre 1937 ; le centre des nationalistes était Salamanque (Wikidata 1936–1939), l’administration étant à Burgos."}}
+   ]
   },
   {
    "id": "jemen",
@@ -35921,7 +35961,14 @@
       "review": "source-checked"
      }
     }
-   }
+   },
+   "capitals": [
+    {"polity": "kungariket-jemen", "name": {"sv": "Sanaa", "en": "Sanaa", "de": "Sanaa", "es": "Saná", "fr": "Sanaa"}, "wikidata": "Q2471", "at": [44.2, 15.35], "to": 1948, "sources": ["wp-kingdom-of-yemen", "wd-kingdom-of-yemen", "wikidata"], "review": "two-sources"},
+    {"polity": "kungariket-jemen", "name": {"sv": "Taiz", "en": "Taiz", "de": "Taizz", "es": "Taiz", "fr": "Taëz"}, "wikidata": "Q139829337", "at": [44.012, 13.572], "from": 1948, "to": 1962, "sources": ["wp-kingdom-of-yemen", "wd-kingdom-of-yemen", "wikidata"], "review": "two-sources"},
+    {"polity": "arabrepubliken-jemen", "name": {"sv": "Sanaa", "en": "Sanaa", "de": "Sanaa", "es": "Saná", "fr": "Sanaa"}, "wikidata": "Q2471", "at": [44.2, 15.35], "sources": ["wp-yemen-arab-republic", "wd-yemen-arab-republic", "wikidata"], "review": "two-sources"},
+    {"polity": "sydjemen", "name": {"sv": "Aden", "en": "Aden", "de": "Aden", "es": "Adén", "fr": "Aden"}, "wikidata": "Q131694", "at": [45.033, 12.8], "sources": ["wp-south-yemen", "wd-south-yemen", "wikidata"], "review": "two-sources"},
+    {"polity": "jemen", "name": {"sv": "Sanaa", "en": "Sanaa", "de": "Sanaa", "es": "Saná", "fr": "Sanaa"}, "wikidata": "Q2471", "at": [44.2, 15.35], "sources": ["wp-yemen", "wd-q805", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia: huvudstad enligt grundlagen, under huthirörelsens kontroll sedan 2014. Wikidata anger också Aden, utan år.", "en": "Wikipedia: constitutional capital, under de facto Houthi control since 2014. Wikidata also gives Aden, without years.", "de": "Wikipedia: Hauptstadt laut Verfassung, seit 2014 faktisch unter Kontrolle der Huthi. Wikidata nennt auch Aden, ohne Jahre.", "es": "Wikipedia: capital según la Constitución, bajo control de facto de los hutíes desde 2014. Wikidata también indica Adén, sin años.", "fr": "Wikipédia : capitale selon la Constitution, de fait sous le contrôle des Houthis depuis 2014. Wikidata indique aussi Aden, sans années."}}
+   ]
   },
   {
    "id": "norge",
@@ -36103,6 +36150,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Tokyo", "en": "Tokyo", "de": "Tokio", "es": "Tokio", "fr": "Tokyo"}, "wikidata": "Q1490", "at": [139.749, 35.687], "sources": ["wp-japan", "wd-q17", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -36385,7 +36435,10 @@
      "wp-konstanz"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Berlin", "en": "Berlin", "de": "Berlin", "es": "Berlín", "fr": "Berlin"}, "wikidata": "Q64", "at": [13.383, 52.517], "sources": ["wp-germany", "wd-q183", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia: Berlin är den enda huvudstaden enligt grundlagen, men Bonn har titeln förbundsstad och är säte för flera departement. Wikidata anger också Bonn fram till 1999.", "en": "Wikipedia: Berlin is the sole constitutional capital, but Bonn has the title of federal city and is the seat of several ministries. Wikidata also gives Bonn until 1999.", "de": "Wikipedia: Berlin ist laut Grundgesetz die einzige Hauptstadt, Bonn trägt aber den Titel Bundesstadt und ist Sitz mehrerer Ministerien. Wikidata nennt außerdem Bonn bis 1999.", "es": "Wikipedia: Berlín es la única capital según la Constitución, pero Bonn tiene el título de ciudad federal y es sede de varios ministerios. Wikidata también indica Bonn hasta 1999.", "fr": "Wikipédia : Berlin est la seule capitale selon la Constitution, mais Bonn porte le titre de ville fédérale et accueille plusieurs ministères. Wikidata indique aussi Bonn jusqu’en 1999."}}
+   ]
   },
   {
    "id": "malaysia",
@@ -36435,6 +36488,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Kuala Lumpur", "en": "Kuala Lumpur", "de": "Kuala Lumpur", "es": "Kuala Lumpur", "fr": "Kuala Lumpur"}, "wikidata": "Q1865", "at": [101.695, 3.148], "sources": ["wp-malaysia", "wd-q833", "wikidata"], "review": "source-checked", "note": {"sv": "Wikidata anger också Putrajaya; Wikipedia anger Kuala Lumpur som huvudstad enligt grundlagen.", "en": "Wikidata also gives Putrajaya; Wikipedia gives Kuala Lumpur as the constitutional capital.", "de": "Wikidata nennt auch Putrajaya; Wikipedia nennt Kuala Lumpur als Hauptstadt laut Verfassung.", "es": "Wikidata también indica Putrajaya; Wikipedia indica Kuala Lumpur como capital según la Constitución.", "fr": "Wikidata indique aussi Putrajaya ; Wikipédia indique Kuala Lumpur comme capitale selon la Constitution."}}
    ]
   },
   {
@@ -36571,6 +36627,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Helsingfors", "en": "Helsinki", "de": "Helsinki", "es": "Helsinki", "fr": "Helsinki"}, "wikidata": "Q1757", "at": [24.932, 60.164], "sources": ["wp-finland", "wd-q33", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -36620,6 +36679,10 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Abidjan", "en": "Abidjan", "de": "Abidjan", "es": "Abiyán", "fr": "Abidjan"}, "wikidata": "Q1515", "at": [-4.027, 5.336], "to": 1983, "sources": ["wp-ivory-coast", "wd-q1008", "wikidata"], "review": "source-checked", "note": {"sv": "Åren är Wikidatas (1933–1983); Wikipedias faktaruta anger bara dagens huvudstad.", "en": "The years are Wikidata’s (1933–1983); Wikipedia’s infobox gives only the present capital.", "de": "Die Jahre stammen von Wikidata (1933–1983); der Infokasten der Wikipedia nennt nur die heutige Hauptstadt.", "es": "Los años son los de Wikidata (1933–1983); la ficha de Wikipedia solo indica la capital actual.", "fr": "Les années sont celles de Wikidata (1933–1983) ; l’infobox de Wikipédia n’indique que la capitale actuelle."}},
+    {"name": {"sv": "Yamoussoukro", "en": "Yamoussoukro", "de": "Yamoussoukro", "es": "Yamusukro", "fr": "Yamoussoukro"}, "wikidata": "Q3768", "at": [-5.274, 6.816], "from": 1983, "sources": ["wp-ivory-coast", "wd-q1008", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -36807,7 +36870,10 @@
      "wp-swinoujscie"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Warszawa", "en": "Warsaw", "de": "Warschau", "es": "Varsovia", "fr": "Varsovie"}, "wikidata": "Q270", "at": [21.005, 52.231], "sources": ["wp-poland", "wd-q36", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "oman",
@@ -36995,7 +37061,12 @@
      "commons-flagga-kungariket-italien"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Turin", "en": "Turin", "de": "Turin", "es": "Turín", "fr": "Turin"}, "wikidata": "Q495", "at": [7.676, 45.079], "to": 1865, "sources": ["wp-kingdom-of-italy", "wd-q172579", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Florens", "en": "Florence", "de": "Florenz", "es": "Florencia", "fr": "Florence"}, "wikidata": "Q2044", "at": [11.254, 43.771], "from": 1865, "to": 1871, "sources": ["wp-kingdom-of-italy", "wd-q172579", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Rom", "en": "Rome", "de": "Rom", "es": "Roma", "fr": "Rome"}, "wikidata": "Q220", "at": [12.481, 41.898], "from": 1871, "sources": ["wp-kingdom-of-italy", "wd-q172579", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger också Brindisi som huvudstad i praktiken 1943–1944.", "en": "Wikipedia also gives Brindisi as the de facto capital in 1943–1944.", "de": "Wikipedia nennt außerdem Brindisi als faktische Hauptstadt 1943–1944.", "es": "Wikipedia también indica Brindisi como capital de facto en 1943–1944.", "fr": "Wikipédia indique aussi Brindisi comme capitale de fait en 1943–1944."}}
+   ]
   },
   {
    "id": "burkina-faso",
@@ -37384,7 +37455,10 @@
       }
      }
     ]
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Bukarest", "en": "Bucharest", "de": "Bukarest", "es": "Bucarest", "fr": "Bucarest"}, "wikidata": "Q19660", "at": [26.098, 44.435], "sources": ["wp-romania", "wd-q218", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "laos",
@@ -37429,6 +37503,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Vientiane", "en": "Vientiane", "de": "Vientiane", "es": "Vientián", "fr": "Vientiane"}, "wikidata": "Q9326", "at": [102.63, 17.98], "sources": ["wp-laos", "wd-q819", "wikidata"], "review": "source-checked", "note": {"sv": "Under kungadömet (1947–1975 enligt Wikidata) anger Wikipedia Vientiane som administrativ och Luang Prabang som kunglig huvudstad.", "en": "Under the kingdom (1947–1975 according to Wikidata) Wikipedia gives Vientiane as the administrative and Luang Prabang as the royal capital.", "de": "Für das Königreich (1947–1975 laut Wikidata) nennt Wikipedia Vientiane als Verwaltungs- und Luang Prabang als königliche Hauptstadt.", "es": "Durante el reino (1947–1975 según Wikidata), Wikipedia indica Vientián como capital administrativa y Luang Prabang como capital real.", "fr": "Pour le royaume (1947–1975 selon Wikidata), Wikipédia indique Vientiane comme capitale administrative et Luang Prabang comme capitale royale."}}
    ]
   },
   {
@@ -37983,7 +38060,10 @@
       "review": "source-checked"
      }
     }
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Paramaribo", "en": "Paramaribo", "de": "Paramaribo", "es": "Paramaribo", "fr": "Paramaribo"}, "wikidata": "Q3001", "at": [-55.167, 5.867], "sources": ["wp-suriname", "wd-q730", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Paramaribo för både kolonin och staten; Wikidata anger Paramaribo för staten och Fort Zeelandia i Paramaribo för kolonin, utan år.", "en": "Wikipedia gives Paramaribo for both the colony and the state; Wikidata gives Paramaribo for the state and Fort Zeelandia in Paramaribo for the colony, without years.", "de": "Wikipedia nennt Paramaribo für die Kolonie und den Staat; Wikidata nennt Paramaribo für den Staat und Fort Zeelandia in Paramaribo für die Kolonie, ohne Jahre.", "es": "Wikipedia indica Paramaribo para la colonia y para el Estado; Wikidata indica Paramaribo para el Estado y el Fuerte Zeelandia, en Paramaribo, para la colonia, sin años.", "fr": "Wikipédia indique Paramaribo pour la colonie comme pour l’État ; Wikidata indique Paramaribo pour l’État et le fort Zeelandia, à Paramaribo, pour la colonie, sans années."}}
+   ]
   },
   {
    "id": "tadzjikistan",
@@ -38352,7 +38432,12 @@
      "commons-flagga-greece"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Aegina", "en": "Aegina", "de": "Aigina", "es": "Egina", "fr": "Égine"}, "wikidata": "Q3720429", "at": [23.427, 37.747], "from": 1826, "to": 1828, "sources": ["wp-greece", "wd-q41", "wikidata"], "review": "source-checked", "note": {"sv": "Åren är Wikidatas (1826–1828); Wikipedias faktaruta anger bara dagens huvudstad.", "en": "The years are Wikidata’s (1826–1828); Wikipedia’s infobox gives only the present capital.", "de": "Die Jahre stammen von Wikidata (1826–1828); der Infokasten der Wikipedia nennt nur die heutige Hauptstadt.", "es": "Los años son los de Wikidata (1826–1828); la ficha de Wikipedia solo indica la capital actual.", "fr": "Les années sont celles de Wikidata (1826–1828) ; l’infobox de Wikipédia n’indique que la capitale actuelle."}},
+    {"name": {"sv": "Nafplion", "en": "Nafplio", "de": "Nafplio", "es": "Nauplia", "fr": "Nauplie"}, "wikidata": "Q202337", "at": [22.8, 37.566], "from": 1828, "to": 1833, "sources": ["wp-greece", "wd-q41", "wikidata"], "review": "source-checked", "note": {"sv": "Åren är Wikidatas (1828–1833); Wikipedias faktaruta anger bara dagens huvudstad.", "en": "The years are Wikidata’s (1828–1833); Wikipedia’s infobox gives only the present capital.", "de": "Die Jahre stammen von Wikidata (1828–1833); der Infokasten der Wikipedia nennt nur die heutige Hauptstadt.", "es": "Los años son los de Wikidata (1828–1833); la ficha de Wikipedia solo indica la capital actual.", "fr": "Les années sont celles de Wikidata (1828–1833) ; l’infobox de Wikipédia n’indique que la capitale actuelle."}},
+    {"name": {"sv": "Aten", "en": "Athens", "de": "Athen", "es": "Atenas", "fr": "Athènes"}, "wikidata": "Q1524", "at": [23.731, 37.985], "from": 1834, "sources": ["wp-greece", "wd-q41", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "benin",
@@ -38417,6 +38502,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Porto-Novo", "en": "Porto-Novo", "de": "Porto-Novo", "es": "Porto Novo", "fr": "Porto-Novo"}, "wikidata": "Q3799", "at": [2.617, 6.483], "sources": ["wp-benin", "wd-q962", "wikidata"], "review": "source-checked", "note": {"sv": "Wikidata anger också Cotonou.", "en": "Wikidata also gives Cotonou.", "de": "Wikidata nennt auch Cotonou.", "es": "Wikidata también indica Cotonú.", "fr": "Wikidata indique aussi Cotonou."}}
    ]
   },
   {
@@ -38529,6 +38617,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Reykjavík", "en": "Reykjavík", "de": "Reykjavík", "es": "Reikiavik", "fr": "Reykjavik"}, "wikidata": "Q1764", "at": [-21.937, 64.143], "sources": ["wp-iceland", "wd-q189", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -38822,6 +38913,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Lissabon", "en": "Lisbon", "de": "Lissabon", "es": "Lisboa", "fr": "Lisbonne"}, "wikidata": "Q597", "at": [-9.147, 38.725], "sources": ["wp-portugal", "wd-q45", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -38853,6 +38947,10 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Zomba", "en": "Zomba", "de": "Zomba", "es": "Zomba", "fr": "Zomba"}, "wikidata": "Q219117", "at": [35.319, -15.386], "to": 1975, "sources": ["wp-malawi", "wd-q1020", "wikidata"], "review": "source-checked", "note": {"sv": "Åren är Wikidatas (1880–1975); Wikipedias faktaruta anger bara dagens huvudstad.", "en": "The years are Wikidata’s (1880–1975); Wikipedia’s infobox gives only the present capital.", "de": "Die Jahre stammen von Wikidata (1880–1975); der Infokasten der Wikipedia nennt nur die heutige Hauptstadt.", "es": "Los años son los de Wikidata (1880–1975); la ficha de Wikipedia solo indica la capital actual.", "fr": "Les années sont celles de Wikidata (1880–1975) ; l’infobox de Wikipédia n’indique que la capitale actuelle."}},
+    {"name": {"sv": "Lilongwe", "en": "Lilongwe", "de": "Lilongwe", "es": "Lilongüe", "fr": "Lilongwe"}, "wikidata": "Q3876", "at": [33.768, -13.986], "from": 1975, "sources": ["wp-malawi", "wd-q1020", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -39335,7 +39433,10 @@
       "review": "source-checked"
      }
     }
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Belgrad", "en": "Belgrade", "de": "Belgrad", "es": "Belgrado", "fr": "Belgrade"}, "wikidata": "Q3711", "at": [20.466, 44.821], "sources": ["wp-serbia", "wd-q403", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "irland",
@@ -39667,7 +39768,11 @@
       }
      }
     ]
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kaunas", "en": "Kaunas", "de": "Kaunas", "es": "Kaunas", "fr": "Kaunas"}, "wikidata": "Q4115712", "at": [23.933, 54.9], "from": 1920, "to": 1939, "sources": ["wp-lithuania", "wd-q37", "wikidata"], "review": "source-checked", "note": {"sv": "Åren är Wikidatas (1920–1939); Wikipedias faktaruta anger bara dagens huvudstad.", "en": "The years are Wikidata’s (1920–1939); Wikipedia’s infobox gives only the present capital.", "de": "Die Jahre stammen von Wikidata (1920–1939); der Infokasten der Wikipedia nennt nur die heutige Hauptstadt.", "es": "Los años son los de Wikidata (1920–1939); la ficha de Wikipedia solo indica la capital actual.", "fr": "Les années sont celles de Wikidata (1920–1939) ; l’infobox de Wikipédia n’indique que la capitale actuelle."}},
+    {"name": {"sv": "Vilnius", "en": "Vilnius", "de": "Vilnius", "es": "Vilna", "fr": "Vilnius"}, "wikidata": "Q216", "at": [25.317, 54.683], "from": 1939, "sources": ["wp-lithuania", "wd-q37", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "togo",
@@ -40897,6 +41002,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Malabo", "en": "Malabo", "de": "Malabo", "es": "Malabo", "fr": "Malabo"}, "wikidata": "Q3818", "at": [8.774, 3.752], "sources": ["wp-equatorial-guinea", "wd-q983", "wikidata"], "review": "source-checked", "note": {"sv": "Wikidata anger Malabo 1968–2026 och Ciudad de la Paz från 2026; Wikipedias faktaruta anger Ciudad de la Paz.", "en": "Wikidata gives Malabo in 1968–2026 and Ciudad de la Paz from 2026; Wikipedia’s infobox gives Ciudad de la Paz.", "de": "Wikidata nennt Malabo 1968–2026 und Ciudad de la Paz ab 2026; der Infokasten der Wikipedia nennt Ciudad de la Paz.", "es": "Wikidata indica Malabo en 1968–2026 y Ciudad de la Paz desde 2026; la ficha de Wikipedia indica Ciudad de la Paz.", "fr": "Wikidata indique Malabo en 1968–2026 et Ciudad de la Paz à partir de 2026 ; l’infobox de Wikipédia indique Ciudad de la Paz."}}
    ]
   },
   {
@@ -41266,6 +41374,10 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Bujumbura", "en": "Bujumbura", "de": "Bujumbura", "es": "Buyumbura", "fr": "Bujumbura"}, "wikidata": "Q3854", "at": [29.361, -3.382], "to": 2019, "sources": ["wp-burundi", "wd-q967", "wikidata"], "review": "source-checked", "note": {"sv": "Åren är Wikidatas (till 2019); Wikipedia anger i dag Gitega som politisk och Bujumbura som ekonomisk huvudstad.", "en": "The years are Wikidata’s (until 2019); Wikipedia today gives Gitega as the political and Bujumbura as the economic capital.", "de": "Die Jahre stammen von Wikidata (bis 2019); Wikipedia nennt heute Gitega als politische und Bujumbura als wirtschaftliche Hauptstadt.", "es": "Los años son los de Wikidata (hasta 2019); Wikipedia indica hoy Gitega como capital política y Buyumbura como capital económica.", "fr": "Les années sont celles de Wikidata (jusqu’en 2019) ; Wikipédia indique aujourd’hui Gitega comme capitale politique et Bujumbura comme capitale économique."}},
+    {"name": {"sv": "Gitega", "en": "Gitega", "de": "Gitega", "es": "Guitega", "fr": "Gitega"}, "wikidata": "Q167551", "at": [29.925, -3.428], "from": 2019, "sources": ["wp-burundi", "wd-q967", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Gitega som politisk och Bujumbura som ekonomisk huvudstad; Wikidata anger Gitega från 2019.", "en": "Wikipedia gives Gitega as the political and Bujumbura as the economic capital; Wikidata gives Gitega from 2019.", "de": "Wikipedia nennt Gitega als politische und Bujumbura als wirtschaftliche Hauptstadt; Wikidata nennt Gitega ab 2019.", "es": "Wikipedia indica Gitega como capital política y Buyumbura como capital económica; Wikidata indica Gitega desde 2019.", "fr": "Wikipédia indique Gitega comme capitale politique et Bujumbura comme capitale économique ; Wikidata indique Gitega à partir de 2019."}}
    ]
   },
   {
@@ -41704,6 +41816,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Port Vila", "en": "Port Vila", "de": "Port Vila", "es": "Port Vila", "fr": "Port-Vila"}, "wikidata": "Q37806", "at": [168.317, -17.733], "sources": ["wp-vanuatu", "wd-q686", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedias faktaruta hämtar huvudstaden från Wikidata, så källorna är inte oberoende av varandra.", "en": "Wikipedia’s infobox takes the capital from Wikidata, so the sources are not independent of each other.", "de": "Der Infokasten der Wikipedia übernimmt die Hauptstadt aus Wikidata; die Quellen sind also nicht unabhängig voneinander.", "es": "La ficha de Wikipedia toma la capital de Wikidata, por lo que las fuentes no son independientes entre sí.", "fr": "L’infobox de Wikipédia reprend la capitale de Wikidata : les sources ne sont donc pas indépendantes l’une de l’autre."}}
    ]
   },
   {
@@ -42954,6 +43069,10 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Koror", "en": "Koror", "de": "Koror", "es": "Koror", "fr": "Koror"}, "wikidata": "Q527748", "at": [134.48, 7.343], "to": 2006, "sources": ["wp-palau", "wd-q695", "wikidata"], "review": "source-checked", "note": {"sv": "Åren är Wikidatas (till 2006); Wikipedias faktaruta anger bara dagens huvudstad.", "en": "The years are Wikidata’s (until 2006); Wikipedia’s infobox gives only the present capital.", "de": "Die Jahre stammen von Wikidata (bis 2006); der Infokasten der Wikipedia nennt nur die heutige Hauptstadt.", "es": "Los años son los de Wikidata (hasta 2006); la ficha de Wikipedia solo indica la capital actual.", "fr": "Les années sont celles de Wikidata (jusqu’en 2006) ; l’infobox de Wikipédia n’indique que la capitale actuelle."}},
+    {"name": {"sv": "Ngerulmud", "en": "Ngerulmud", "de": "Ngerulmud", "es": "Ngerulmud", "fr": "Ngerulmud"}, "wikidata": "Q515229", "at": [134.624, 7.501], "from": 2006, "sources": ["wp-palau", "wd-q695", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -59761,7 +59880,10 @@
      "wp-land-saint-kitts-och-nevis"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Basseterre", "en": "Basseterre", "de": "Basseterre", "es": "Basseterre", "fr": "Basseterre"}, "wikidata": "Q41295", "at": [-62.734, 17.298], "sources": ["wp-land-saint-kitts-och-nevis", "wd-q763", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "mikronesiska-federationen",
@@ -59808,7 +59930,11 @@
      "wp-land-mikronesiska-federationen"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kolonia", "en": "Kolonia", "de": "Kolonia", "es": "Kolonia", "fr": "Kolonia"}, "wikidata": "Q514165", "at": [158.208, 6.964], "to": 1989, "sources": ["wp-land-mikronesiska-federationen", "wd-q702", "wikidata"], "review": "source-checked", "note": {"sv": "Åren är Wikidatas (1979–1989); Wikipedias faktaruta anger bara dagens huvudstad.", "en": "The years are Wikidata’s (1979–1989); Wikipedia’s infobox gives only the present capital.", "de": "Die Jahre stammen von Wikidata (1979–1989); der Infokasten der Wikipedia nennt nur die heutige Hauptstadt.", "es": "Los años son los de Wikidata (1979–1989); la ficha de Wikipedia solo indica la capital actual.", "fr": "Les années sont celles de Wikidata (1979–1989) ; l’infobox de Wikipédia n’indique que la capitale actuelle."}},
+    {"name": {"sv": "Palikir", "en": "Palikir", "de": "Palikir", "es": "Palikir", "fr": "Palikir"}, "wikidata": "Q42751", "at": [158.185, 6.918], "from": 1989, "sources": ["wp-land-mikronesiska-federationen", "wd-q702", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "kiribati",
@@ -59855,7 +59981,10 @@
      "wp-land-kiribati"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "South Tarawa", "en": "South Tarawa", "de": "South Tarawa", "es": "Tarawa Sur", "fr": "Tarawa-Sud"}, "wikidata": "Q131233", "at": [172.967, 1.333], "sources": ["wp-land-kiribati", "wd-q710", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Tarawa (atollen); Wikidata anger South Tarawa.", "en": "Wikipedia gives Tarawa (the atoll); Wikidata gives South Tarawa.", "de": "Wikipedia nennt Tarawa (das Atoll); Wikidata nennt South Tarawa.", "es": "Wikipedia indica Tarawa (el atolón); Wikidata indica Tarawa Sur.", "fr": "Wikipédia indique Tarawa (l’atoll) ; Wikidata indique Tarawa-Sud."}}
+   ]
   },
   {
    "id": "komorerna",
@@ -59902,7 +60031,10 @@
      "wp-land-komorerna"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Moroni", "en": "Moroni", "de": "Moroni", "es": "Moroni", "fr": "Moroni"}, "wikidata": "Q3901", "at": [43.254, -11.704], "sources": ["wp-land-komorerna", "wd-q970", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "liechtenstein",
@@ -59996,7 +60128,10 @@
      "wp-land-maldiverna"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Malé", "en": "Malé", "de": "Malé", "es": "Malé", "fr": "Malé"}, "wikidata": "Q9347", "at": [73.508, 4.175], "sources": ["wp-land-maldiverna", "wd-q826", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "marshalloarna",
@@ -60043,7 +60178,10 @@
      "wp-land-marshalloarna"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Majuro", "en": "Majuro", "de": "Majuro", "es": "Majuro", "fr": "Majuro"}, "wikidata": "Q12919", "at": [171.38, 7.092], "sources": ["wp-land-marshalloarna", "wd-q709", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "nauru",
@@ -60090,7 +60228,10 @@
      "wp-land-nauru"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Yaren", "en": "Yaren", "de": "Yaren", "es": "Yaren", "fr": "Yaren"}, "wikidata": "Q31026", "at": [166.921, -0.548], "sources": ["wp-land-nauru", "wd-q697", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia: Nauru har ingen officiell huvudstad, men parlamentet sitter i Yaren. Wikidata anger distriktet Yaren.", "en": "Wikipedia: Nauru has no official capital, but Yaren is the seat of parliament. Wikidata gives Yaren District.", "de": "Wikipedia: Nauru hat keine offizielle Hauptstadt, Yaren ist aber Sitz des Parlaments. Wikidata nennt den Distrikt Yaren.", "es": "Wikipedia: Nauru no tiene capital oficial, pero Yaren es la sede del Parlamento. Wikidata indica el distrito de Yaren.", "fr": "Wikipédia : Nauru n’a pas de capitale officielle, mais Yaren est le siège du Parlement. Wikidata indique le district de Yaren."}}
+   ]
   },
   {
    "id": "samoa",
@@ -60137,7 +60278,10 @@
      "wp-land-samoa"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Apia", "en": "Apia", "de": "Apia", "es": "Apia", "fr": "Apia"}, "wikidata": "Q36260", "at": [-171.833, -13.833], "sources": ["wp-land-samoa", "wd-q683", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "san-marino",
@@ -60250,7 +60394,10 @@
      "wp-land-tonga"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Nuku'alofa", "en": "Nukuʻalofa", "de": "Nukuʻalofa", "es": "Nukualofa", "fr": "Nukuʻalofa"}, "wikidata": "Q38834", "at": [-175.202, -21.134], "sources": ["wp-land-tonga", "wd-q678", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "tuvalu",
@@ -60333,7 +60480,10 @@
      "wp-land-tuvalu"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Funafuti", "en": "Funafuti", "de": "Funafuti", "es": "Funafuti", "fr": "Funafuti"}, "wikidata": "Q34126", "at": [179.117, -8.505], "sources": ["wp-land-tuvalu", "wd-q672", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "gokturkiska-khaganatet",
