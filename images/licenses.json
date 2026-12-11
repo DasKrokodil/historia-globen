@@ -9702,6 +9702,21 @@
       }
     },
     {
+      "eventId": "lydda-och-ramle-1948",
+      "eventTitle": "Fördrivningen från Lydda och Ramle",
+      "file": "images/events/lydda-och-ramle-1948.webp",
+      "kind": "historisk",
+      "credit": "Benno Rothenberg / Meitar Collection, National Library of Israel / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-lydda-och-ramle-1948",
+        "title": "1948 Arab-Israeli War 997008137024705171 – Benno Rothenberg (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:1948_Arab-Israeli_War_997008137024705171.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "lydenburghuvudena",
       "eventTitle": "Lydenburghuvudena",
       "file": "images/events/lydenburghuvudena.webp",
@@ -16929,6 +16944,21 @@
       }
     },
     {
+      "eventId": "slaget-vid-quingua",
+      "eventTitle": "Slaget vid Quingua",
+      "file": "images/events/slaget-vid-quingua.webp",
+      "kind": "historisk",
+      "credit": "Kurz & Allison / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-quingua",
+        "title": "Battle of Quingua – Kurz & Allison (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Battle_of_Quingua.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "slaget-vid-rangiriri",
       "eventTitle": "Slaget vid Rangiriri",
       "file": "images/events/slaget-vid-rangiriri.webp",
@@ -18191,6 +18221,21 @@
         "title": "Svalbard Global Seed Vault February 2025 – Michael Major for Crop Trust (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Svalbard_Global_Seed_Vault_February_2025.jpg",
         "license": "CC BY-SA 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "svalten-i-bengalen-1943",
+      "eventTitle": "Svälten i Bengalen",
+      "file": "images/events/svalten-i-bengalen-1943.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-svalten-i-bengalen-1943",
+        "title": "MotherWithShredsOfClothingAndChildCalcutta1943 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:MotherWithShredsOfClothingAndChildCalcutta1943.jpg",
+        "license": "Public domain",
         "checked": "2026-12-11"
       }
     },
