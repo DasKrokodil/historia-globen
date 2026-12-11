@@ -1829,3 +1829,21 @@ Nio av tjugo händelser fick en bild (`karlstadskonferensen-1905`, `stora-synago
 | `kvinnlig-rostratt-tyskland-1918` | Fel motiv: foton från en amerikansk sångtävling 2008. |
 | `lettlands-sjalvstandighetsforklaring` | Fel motiv: nutida foton från Litauen, inte Riga. |
 | `litauens-sjalvstandighetsakt` | Bara 1990 års akt om återupprättad självständighet, inte akten från 1918. |
+
+
+## Europa 1877–1900, nya söksätt (#3133, 2026-12-11)
+
+Tio av tjugo händelser fick en bild (`kristinebergs-havsstation`, `sundsvallsstrejken-1879`, `potatisatarna-1885`, `mesonjetorja-i-korce`, `stadsbranden-i-umea`, `sundsvallsbranden`, `tunnelbanan-i-budapest`, `andrees-ballongfard-1897`, `freuds-dromtydning`, `kiruna-grundas-1900`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De tio nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `gotthardtunneln-oppnas` | Båda kandidaterna är nutida foton från 2015 av en tunnelstump för biltåg i Göschenen med en museivagn, inte av själva järnvägstunneln från 1882. |
+| `sjukforsakringslagen-1883` | Bara en sida ur en kalifornisk lantbrukstidning från 1875, fel motiv. |
+| `gatubelysning-i-timisoara` | Bara ett nutida foto av en minneslykta med text, smalare än 600 px. |
+| `benz-patent-motorwagen` | Bilden är ett pressfoto från DaimlerChrysler med licens som bygger på GFDL-migrering och utan uppgift om det är originalet eller en kopia; för osäkert. |
+| `malmtaget-till-lulea` | Bara ett nutida foto av ett malmtåg vid Torneträsk, alltså på en annan sträcka än Gällivare–Luleå. |
+| `universitetet-i-sofia` | Båda kandidaterna visar Konstakademin i Sofia, inte universitetet. |
+| `folkinitiativet-infors-1891` | Bara ett nutida foto från 2007 av en demonstration med banderoll vid inlämning av ett annat initiativ. |
+| `kyivs-polytekniska-institut` | Bara ett nutida foto från 2023 av personer i ett laboratorium. |
+| `likhetslagen-1898` | Bara en rysk statsobligation från 1909, fel motiv. |
+| `dreyfusaffaren` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
