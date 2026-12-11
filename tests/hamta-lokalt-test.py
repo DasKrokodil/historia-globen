@@ -286,6 +286,14 @@ def teman():
     alla = hl.las_teman()
     check(len(alla) == len(hl.TEMAN) and all(t['qids'] or t['titlar'] for t in alla), 'teman: alla godkända urval ger poster')
     check(next(t for t in alla if t['issue'] == 2643)['qids'][:2] == ['Q302', 'Q692'], 'teman: personurvalet i tabellens ordning')
+    omg2 = hl.las_teman(['2'])
+    check([t['issue'] for t in omg2] == [2641, 2658, 2659, 2660], f'teman: omgång 2 är de fyra nya urvalen: {[t["issue"] for t in omg2]}')
+    check(len(hl.las_teman(['1'])) == len(hl.TEMAN) - 4, 'teman: omgång 1 är de sju första')
+    try:
+        hl.las_teman(['9'])
+        check(False, 'teman: okänd omgång ger fel')
+    except ValueError:
+        pass
     with tempfile.TemporaryDirectory() as tmp:
         rot = Path(tmp)
         (rot / 'docs').mkdir()
