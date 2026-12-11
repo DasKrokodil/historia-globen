@@ -146,6 +146,8 @@
   "place.typeOf": "{type} {of}",
   "place.borderNote": "Linjen på kartan visar dagens gräns, inte den gräns som gällde då.",
   "place.sample": "Du ser ett urval av händelser inom dagens gränser, även från tiden innan staten fanns.",
+  "place.noEvents": "Det finns ännu inga händelser på globen från det här landet. Kortet visar landets flagga, huvudstad och en kort historia.",
+  "place.eventsNoneShort": "inga händelser än",
   "place.history": "Landets historia i korthet",
   "place.capital": "Huvudstad i dag",
   "place.capitals": "Huvudstäder i dag",

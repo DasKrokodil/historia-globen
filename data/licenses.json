@@ -3074,6 +3074,7 @@
         "wp-george-cross-malta",
         "wp-george-washingtons-teeth",
         "wp-georges-lemaitre",
+        "wp-georgia-country",
         "wp-georgian-national-opera-theater",
         "wp-gerard-behar-center",
         "wp-gerard-of-cremona",
@@ -4164,6 +4165,7 @@
         "wp-malawi",
         "wp-malaysia",
         "wp-malbork",
+        "wp-maldives",
         "wp-mali",
         "wp-mali-empire",
         "wp-malietoa",
@@ -7584,6 +7586,12 @@
       ]
     },
     {
+      "license": "Enkel geometrisk form utan statsvapnet",
+      "sourceIds": [
+        "commons-flagga-oman"
+      ]
+    },
+    {
       "license": "FN, upphovsrättsskyddad (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "un-news-eccc-2018"
@@ -9455,9 +9463,21 @@
       ]
     },
     {
+      "license": "Public domain (PD-shape, PD-Bahrain)",
+      "sourceIds": [
+        "commons-flagga-bahrain"
+      ]
+    },
+    {
       "license": "Public domain (PD-shape, PD-IDOld-Art30)",
       "sourceIds": [
         "commons-flagga-indonesia"
+      ]
+    },
+    {
+      "license": "Public domain (PD-shape, PD-Maldives)",
+      "sourceIds": [
+        "commons-flagga-maldives"
       ]
     },
     {
