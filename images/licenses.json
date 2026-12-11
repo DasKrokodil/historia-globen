@@ -3,6 +3,21 @@
   "scope": "data/events.json events[].image; data/turer/*.json steps[].image",
   "images": [
     {
+      "eventId": "228-handelsen",
+      "eventTitle": "228-händelsen",
+      "file": "images/events/228-handelsen.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-228-handelsen",
+        "title": "228 Incident h (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:228_Incident_h.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "a-gruppen-i-nedre-nubien",
       "eventTitle": "A-gruppen i Nedre Nubien",
       "file": "images/events/a-gruppen-i-nedre-nubien.webp",
@@ -1053,6 +1068,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Azul_-_Primera_edici%C3%B3n.JPG",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "babs-helgedom-i-haifa-fardig-1953",
+      "eventTitle": "Bábs helgedom i Haifa står färdig",
+      "file": "images/events/babs-helgedom-i-haifa-fardig-1953.webp",
+      "kind": "historisk",
+      "credit": "Michael Paul Gollmer / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-babs-helgedom-i-haifa-fardig-1953",
+        "title": "Haifa Shrine and Port – Michael Paul Gollmer de:Benutzer:Mipago (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Haifa_Shrine_and_Port.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -3645,6 +3675,21 @@
       }
     },
     {
+      "eventId": "forsta-asiatiska-spelen-1951",
+      "eventTitle": "Första asiatiska spelen",
+      "file": "images/events/forsta-asiatiska-spelen-1951.webp",
+      "kind": "historisk",
+      "credit": "The Hindu / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-forsta-asiatiska-spelen-1951",
+        "title": "India contingent at the Ist Asian Games, 1951 New Delhi – The Hindu (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:India_contingent_at_the_Ist_Asian_Games,_1951_New_Delhi.webp",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "forsta-flottan-sydney",
       "eventTitle": "Första flottan når Sydney",
       "file": "images/events/forsta-flottan-sydney.webp",
@@ -5643,6 +5688,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Oresundstag_Malmo_C_20120109_0033F_(8184247339).jpg",
         "license": "CC BY 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "javamannen-hittas-vid-trinil",
+      "eventTitle": "Javamannen hittas vid Trinil",
+      "file": "images/events/javamannen-hittas-vid-trinil.webp",
+      "kind": "historisk",
+      "credit": "Eugène Dubois / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-javamannen-hittas-vid-trinil",
+        "title": "Smithsonian Report (1898), 0528 – Eugène Dubois (1858–1940) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Smithsonian_Report_(1898),_0528.png",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -8052,6 +8112,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Mehrgarh.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "meijikonstitutionen-1889",
+      "eventTitle": "Meijikonstitutionen utfärdas",
+      "file": "images/events/meijikonstitutionen-1889.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär (The Graphic) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-meijikonstitutionen-1889",
+        "title": "Promulgation of The New Japanese Constitution (1889) – Unknown author Unknown author and signed (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Promulgation_of_The_New_Japanese_Constitution_(1889).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
