@@ -35,6 +35,16 @@ export function createJumpBack(app, { schedule = setTimeout, cancel = clearTimeo
     timer = schedule(clear, JUMP_BACK_MS);
   }
 
+  /** Erbjud vägen tillbaka till ett läge som besökaren lämnade utan att ha begärt det, till exempel när introduktionen har flyttat året (#3404, U-02). */
+  function offer(before, source = $('year-jump')) {
+    clear();
+    previous = before;
+    trigger = source;
+    text.textContent = ui('jumpBack.from', { year: formatYear(before.year) });
+    row.hidden = false;
+    timer = schedule(clear, JUMP_BACK_MS);
+  }
+
   button.addEventListener('click', () => {
     if (!previous) return;
     const saved = previous;
@@ -62,5 +72,5 @@ export function createJumpBack(app, { schedule = setTimeout, cancel = clearTimeo
   timeline.addEventListener('change', () => { if (!changing) clear(); });
   timeline.addEventListener('playstate', () => { if (timeline.playing) clear(); });
   window.addEventListener('popstate', clear);
-  return { run, clear };
+  return { run, offer, clear };
 }

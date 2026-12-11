@@ -706,7 +706,7 @@ export class Panel {
     if (this.tabs) this.tabs.hidden = true; // visas igen när listan har världsdelar att välja mellan
     if (this.countNote) this.countNote.hidden = true; // visas när det finns händelser som ligger nära men inte räknas i märket
     if (!eventsOn) {
-      this.count.textContent = '0';
+      this.count.textContent = '–'; // inte 0: det läses som "här finns inget" (#3404, U-01); aria-label säger att lagret är av
       this.toggle.setAttribute('aria-label', this.accessibleName(t(this.copy.eventsOff)));
       this.sub.textContent = t(this.copy.eventsOff);
       const help = document.createElement('p');
