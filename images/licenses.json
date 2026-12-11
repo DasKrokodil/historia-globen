@@ -3,6 +3,21 @@
   "scope": "data/events.json events[].image; data/turer/*.json steps[].image",
   "images": [
     {
+      "eventId": "228-handelsen",
+      "eventTitle": "228-händelsen",
+      "file": "images/events/228-handelsen.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-228-handelsen",
+        "title": "228 Incident h (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:228_Incident_h.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "a-gruppen-i-nedre-nubien",
       "eventTitle": "A-gruppen i Nedre Nubien",
       "file": "images/events/a-gruppen-i-nedre-nubien.webp",
@@ -1053,6 +1068,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Azul_-_Primera_edici%C3%B3n.JPG",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "babs-helgedom-i-haifa-fardig-1953",
+      "eventTitle": "Bábs helgedom i Haifa står färdig",
+      "file": "images/events/babs-helgedom-i-haifa-fardig-1953.webp",
+      "kind": "historisk",
+      "credit": "Michael Paul Gollmer / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-babs-helgedom-i-haifa-fardig-1953",
+        "title": "Haifa Shrine and Port – Michael Paul Gollmer de:Benutzer:Mipago (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Haifa_Shrine_and_Port.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -2274,6 +2304,21 @@
       }
     },
     {
+      "eventId": "ceidefalten",
+      "eventTitle": "Stenmurarna vid Céide",
+      "file": "images/events/ceidefalten.webp",
+      "kind": "historisk",
+      "credit": "Gunther Tschuch / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-ceidefalten",
+        "title": "Céide Fields 05 – Gunther Tschuch (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:C%C3%A9ide_Fields_05.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "celsius-temperaturskala",
       "eventTitle": "Anders Celsius föreslår sin temperaturskala",
       "file": "images/events/celsius-temperaturskala.webp",
@@ -2391,6 +2436,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Chavin_de_Huantar_El_Castillo_06122009.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "cheddarmannen",
+      "eventTitle": "Cheddarmannen",
+      "file": "images/events/cheddarmannen.webp",
+      "kind": "historisk",
+      "credit": "Geni / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-cheddarmannen",
+        "title": "Cheddar man skull – Photo by user:geni (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Cheddar_man_skull.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -2961,6 +3021,21 @@
       }
     },
     {
+      "eventId": "djurristningarna-i-coadalen",
+      "eventTitle": "Djur ristades i Côadalen",
+      "file": "images/events/djurristningarna-i-coadalen.webp",
+      "kind": "historisk",
+      "credit": "Pedro Caetano / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-djurristningarna-i-coadalen",
+        "title": "Look closer (28034103212) – Pedro from Maia (Porto), Portugal (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Look_closer_(28034103212).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "dna-strukturen",
       "eventTitle": "DNA-molekylens dubbelspiral",
       "file": "images/events/dna-strukturen.webp",
@@ -3198,6 +3273,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:1897_bis_1902_wurde_das_%C3%84gyptische_Museum_in_Kairo_gebaut._04.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "eichmannrattegangen-1961",
+      "eventTitle": "Eichmannrättegången i Jerusalem",
+      "file": "images/events/eichmannrattegangen-1961.webp",
+      "kind": "historisk",
+      "credit": "Israel Government Press Office / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-eichmannrattegangen-1961",
+        "title": "Moshe Bejski at the Eichmann Trial in 1961 – Israel Government Press Office (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Moshe_Bejski_at_the_Eichmann_Trial_in_1961.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -3540,6 +3630,21 @@
       }
     },
     {
+      "eventId": "flintgruvorna-i-krzemionki",
+      "eventTitle": "Flintgruvorna i Krzemionki",
+      "file": "images/events/flintgruvorna-i-krzemionki.webp",
+      "kind": "historisk",
+      "credit": "Slawianin / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-flintgruvorna-i-krzemionki",
+        "title": "Rysunek węglem krzemionki – Slawianin (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Rysunek_w%C4%99glem_krzemionki.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "flintgruvorna-i-spiennes",
       "eventTitle": "Flintgruvorna i Spiennes",
       "file": "images/events/flintgruvorna-i-spiennes.webp",
@@ -3671,6 +3776,21 @@
         "title": "The ring from Forsa – Sven Rosborn (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:The_ring_from_Forsa.jpg",
         "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "forsta-asiatiska-spelen-1951",
+      "eventTitle": "Första asiatiska spelen",
+      "file": "images/events/forsta-asiatiska-spelen-1951.webp",
+      "kind": "historisk",
+      "credit": "The Hindu / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-forsta-asiatiska-spelen-1951",
+        "title": "India contingent at the Ist Asian Games, 1951 New Delhi – The Hindu (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:India_contingent_at_the_Ist_Asian_Games,_1951_New_Delhi.webp",
+        "license": "Public domain",
         "checked": "2026-12-11"
       }
     },
@@ -3867,6 +3987,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:FIFA_World_Cup_2010_Spain_with_cup.jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "fotsparen-vid-happisburgh",
+      "eventTitle": "Fotspåren vid Happisburgh",
+      "file": "images/events/fotsparen-vid-happisburgh.webp",
+      "kind": "historisk",
+      "credit": "Simon Parfitt, i Ashton m.fl. 2014 (PLoS ONE) / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-fotsparen-vid-happisburgh",
+        "title": "Photographs of Area A at Happisburgh (2) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Photographs_of_Area_A_at_Happisburgh_(2).png",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -5166,6 +5301,21 @@
       }
     },
     {
+      "eventId": "hsinchu-science-park",
+      "eventTitle": "Hsinchu Science Park grundas",
+      "file": "images/events/hsinchu-science-park.webp",
+      "kind": "historisk",
+      "credit": "Peellden / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-hsinchu-science-park",
+        "title": "Hsinchu Science and Industrial Park Administration 20101017 – Peellden (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Hsinchu_Science_and_Industrial_Park_Administration_20101017.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "humboldt-i-amerika",
       "eventTitle": "Alexander von Humboldts resa i Amerika",
       "file": "images/events/humboldt-i-amerika.webp",
@@ -5676,6 +5826,21 @@
       }
     },
     {
+      "eventId": "javamannen-hittas-vid-trinil",
+      "eventTitle": "Javamannen hittas vid Trinil",
+      "file": "images/events/javamannen-hittas-vid-trinil.webp",
+      "kind": "historisk",
+      "credit": "Eugène Dubois / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-javamannen-hittas-vid-trinil",
+        "title": "Smithsonian Report (1898), 0528 – Eugène Dubois (1858–1940) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Smithsonian_Report_(1898),_0528.png",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "jebel-irhoud",
       "eventTitle": "Jebel Irhoud: de äldsta fynden som räknas till Homo sapiens",
       "file": "images/events/jebel-irhoud.webp",
@@ -5886,6 +6051,21 @@
       }
     },
     {
+      "eventId": "jordbavningen-i-kobe-1995",
+      "eventTitle": "Jordbävningen i Kobe (Hanshin–Awaji)",
+      "file": "images/events/jordbavningen-i-kobe-1995.webp",
+      "kind": "historisk",
+      "credit": "Kobe stad / Wikimedia Commons",
+      "license": "CC BY 2.1 JP",
+      "source": {
+        "id": "commons-bild-jordbavningen-i-kobe-1995",
+        "title": "Fire of Great Hanshin earthquake Seen from Portisland – 神戸市 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Fire_of_Great_Hanshin_earthquake_Seen_from_Portisland.jpg",
+        "license": "CC BY 2.1 JP",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "jordbavningen-i-lissabon-1755",
       "eventTitle": "Jordbävningen i Lissabon",
       "file": "images/events/jordbavningen-i-lissabon-1755.webp",
@@ -5943,6 +6123,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Valdivia_after_earthquake%2C_1960.jpg",
         "license": "Public domain",
         "checked": "2026-11-05"
+      }
+    },
+    {
+      "eventId": "jordbavningen-och-tsunamin-i-tohoku-2011",
+      "eventTitle": "Jordbävningen och tsunamin i Tōhoku",
+      "file": "images/events/jordbavningen-och-tsunamin-i-tohoku-2011.webp",
+      "kind": "historisk",
+      "credit": "Steve White, U.S. Navy / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-jordbavningen-och-tsunamin-i-tohoku-2011",
+        "title": "US Navy 110314-N-3997W-062 Debris float in the Pacific Ocean off the coast of Japan after a 9.0 magnitude earthquake and subsequent tsunami struck – U.S. Navy photo by Mass Communication Specialist Seaman Steve White (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:US_Navy_110314-N-3997W-062_Debris_float_in_the_Pacific_Ocean_off_the_coast_of_Japan_after_a_9.0_magnitude_earthquake_and_subsequent_tsunami_struck.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -6327,6 +6522,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Moruroa_1971_b%C3%A2che_d%27eau.jpg",
         "license": "CC BY 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "kartarpurkorridoren-oppnas-2019",
+      "eventTitle": "Kartarpurkorridoren öppnas",
+      "file": "images/events/kartarpurkorridoren-oppnas-2019.webp",
+      "kind": "historisk",
+      "credit": "Guglani / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-kartarpurkorridoren-oppnas-2019",
+        "title": "Immigration Terminal (Pakistan Side) – Guglani (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Immigration_Terminal_(Pakistan_Side).jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -7572,6 +7782,21 @@
       }
     },
     {
+      "eventId": "loschbourmannen",
+      "eventTitle": "Loschbourmannen",
+      "file": "images/events/loschbourmannen.webp",
+      "kind": "historisk",
+      "credit": "Ingozwank / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-loschbourmannen",
+        "title": "Loschbur-Mann IMG 4779 – (iz). Ingozwank at de.wikipedia (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Loschbur-Mann_IMG_4779.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "lothagam-north",
       "eventTitle": "Pelarplatsen vid Lothagam North",
       "file": "images/events/lothagam-north.webp",
@@ -8082,6 +8307,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Mehrgarh.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "meijikonstitutionen-1889",
+      "eventTitle": "Meijikonstitutionen utfärdas",
+      "file": "images/events/meijikonstitutionen-1889.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär (The Graphic) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-meijikonstitutionen-1889",
+        "title": "Promulgation of The New Japanese Constitution (1889) – Unknown author Unknown author and signed (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Promulgation_of_The_New_Japanese_Constitution_(1889).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -8733,6 +8973,21 @@
       }
     },
     {
+      "eventId": "neandertalbarnet-i-engis",
+      "eventTitle": "Neandertalbarnet från Engis",
+      "file": "images/events/neandertalbarnet-i-engis.webp",
+      "kind": "historisk",
+      "credit": "Ur Philippe-Charles Schmerling, Recherches sur les ossemens fossiles…, 1833–1834 / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-neandertalbarnet-i-engis",
+        "title": "Schmerling Planche I – illisible (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Schmerling_Planche_I.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "nederlandarna-till-dejima",
       "eventTitle": "Nederländarna flyttas till Dejima",
       "file": "images/events/nederlandarna-till-dejima.webp",
@@ -9081,6 +9336,36 @@
       }
     },
     {
+      "eventId": "olympiska-spelen-i-peking-2008",
+      "eventTitle": "Olympiska sommarspelen i Peking",
+      "file": "images/events/olympiska-spelen-i-peking-2008.webp",
+      "kind": "historisk",
+      "credit": "Richard Giles / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-olympiska-spelen-i-peking-2008",
+        "title": "Usain Bolt Olympics Celebration – Richard Giles (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Usain_Bolt_Olympics_Celebration.jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "olympiska-spelen-i-seoul-1988",
+      "eventTitle": "Olympiska sommarspelen i Seoul",
+      "file": "images/events/olympiska-spelen-i-seoul-1988.webp",
+      "kind": "historisk",
+      "credit": "Ken Hackman, U.S. Air Force / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-olympiska-spelen-i-seoul-1988",
+        "title": "Seoul Olympic torch – Ken Hackman, U.S. Air Force (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Seoul_Olympic_torch.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "om-arternas-uppkomst",
       "eventTitle": "Darwins Om arternas uppkomst",
       "file": "images/events/om-arternas-uppkomst.webp",
@@ -9327,6 +9612,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Ounjougou_confluence.JPG",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "oversvamningarna-i-pakistan-2022",
+      "eventTitle": "Översvämningarna i Pakistan 2022",
+      "file": "images/events/oversvamningarna-i-pakistan-2022.webp",
+      "kind": "historisk",
+      "credit": "Ali Hyder Junejo / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-oversvamningarna-i-pakistan-2022",
+        "title": "Flood in Sindh 2022 – Ali Hyder Junejo (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Flood_in_Sindh_2022.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -11544,6 +11844,21 @@
       }
     },
     {
+      "eventId": "pulli-boplatsen",
+      "eventTitle": "Boplatsen i Pulli",
+      "file": "images/events/pulli-boplatsen.webp",
+      "kind": "historisk",
+      "credit": "Oskar.susi / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-pulli-boplatsen",
+        "title": "Pulli kiviaja asulakoht – Oskar.susi (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Pulli_kiviaja_asulakoht.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "pungvargen-forsvinner-fran-fastlandet",
       "eventTitle": "Pungvargen och pungdjävulen dör ut på fastlandet",
       "file": "images/events/pungvargen-forsvinner-fran-fastlandet.webp",
@@ -11670,6 +11985,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Danish_Rescue_Boat_(USHMM).jpg",
         "license": "CC BY 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "rahima-banu-sista-fallet-av-variola-major-1975",
+      "eventTitle": "Rahima Banu, sista kända fallet av variola major",
+      "file": "images/events/rahima-banu-sista-fallet-av-variola-major-1975.webp",
+      "kind": "historisk",
+      "credit": "Stanley O. Foster, CDC/WHO / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-rahima-banu-sista-fallet-av-variola-major-1975",
+        "title": "Rahima Banu – CDC/ World Health Organization Stanley O. Foster M.D., M.P.H. (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Rahima_Banu.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -14436,6 +14766,21 @@
       }
     },
     {
+      "eventId": "spjuten-fran-schoningen",
+      "eventTitle": "Spjuten från Schöningen",
+      "file": "images/events/spjuten-fran-schoningen.webp",
+      "kind": "historisk",
+      "credit": "P. Pfarr, Niedersächsisches Landesamt für Denkmalpflege / Wikimedia Commons",
+      "license": "CC BY-SA 3.0 DE",
+      "source": {
+        "id": "commons-bild-spjuten-fran-schoningen",
+        "title": "Schöningen Speer VII im Sediment 1997 © P. Pfarr NLD – P. Pfarr NLD (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sch%C3%B6ningen_Speer_VII_im_Sediment_1997_%C2%A9_P._Pfarr_NLD.jpg",
+        "license": "CC BY-SA 3.0 DE",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "sputnik",
       "eventTitle": "Sputnik 1, första satelliten",
       "file": "images/events/sputnik.webp",
@@ -14472,6 +14817,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Star_wars_cinema_1977.jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-10-30"
+      }
+    },
+    {
+      "eventId": "stenraderna-i-carnac",
+      "eventTitle": "Stenraderna i Carnac",
+      "file": "images/events/stenraderna-i-carnac.webp",
+      "kind": "historisk",
+      "credit": "Myrabella / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-stenraderna-i-carnac",
+        "title": "Alignement Menec Carnac – Myrabella (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Alignement_Menec_Carnac.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -15057,6 +15417,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Taung_-_MCN_4141.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "tautavelmanniskan",
+      "eventTitle": "Tautavelmänniskan i Aragogrottan",
+      "file": "images/events/tautavelmanniskan.webp",
+      "kind": "historisk",
+      "credit": "Gerbil / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-tautavelmanniskan",
+        "title": "Caune de l'Arago 012 – Gerbil (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Caune_de_l%27Arago_012.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -15858,6 +16233,36 @@
       }
     },
     {
+      "eventId": "undantagstillstandet-havs",
+      "eventTitle": "Undantagstillståndet på Taiwan hävs",
+      "file": "images/events/undantagstillstandet-havs.webp",
+      "kind": "historisk",
+      "credit": "Taiwans provinsregering och Taiwans garnisonskommando / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-undantagstillstandet-havs",
+        "title": "Martial law order taiwan may 1949 – Taiwan Provincial Government and Taiwan Garrison Command (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Martial_law_order_taiwan_may_1949.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "underkaken-fran-mauer",
+      "eventTitle": "Underkäken från Mauer",
+      "file": "images/events/underkaken-fran-mauer.webp",
+      "kind": "historisk",
+      "credit": "Gerbil / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-underkaken-fran-mauer",
+        "title": "Unterkiefer von Mauer (Replika) – Gerbil (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Unterkiefer_von_Mauer_(Replika).JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "ungernrevolten-1956",
       "eventTitle": "Ungernrevolten",
       "file": "images/events/ungernrevolten-1956.webp",
@@ -16134,6 +16539,36 @@
         "url": "https://commons.wikimedia.org/wiki/File:Barbegal_aqueduct_01.jpg",
         "license": "CC BY 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "venus-fran-dolni-vestonice",
+      "eventTitle": "Venus från Dolní Věstonice",
+      "file": "images/events/venus-fran-dolni-vestonice.webp",
+      "kind": "historisk",
+      "credit": "Petr Novák (che) / Wikimedia Commons",
+      "license": "CC BY-SA 2.5",
+      "source": {
+        "id": "commons-bild-venus-fran-dolni-vestonice",
+        "title": "Vestonicka venuse edit (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Vestonicka_venuse_edit.jpg",
+        "license": "CC BY-SA 2.5",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "venus-fran-willendorf",
+      "eventTitle": "Venus från Willendorf",
+      "file": "images/events/venus-fran-willendorf.webp",
+      "kind": "historisk",
+      "credit": "Matthias Kabel / Wikimedia Commons",
+      "license": "CC BY 2.5",
+      "source": {
+        "id": "commons-bild-venus-fran-willendorf",
+        "title": "Venus von Willendorf 01 – User:MatthiasKabel (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Venus_von_Willendorf_01.jpg",
+        "license": "CC BY 2.5",
+        "checked": "2026-12-11"
       }
     },
     {
