@@ -10638,5 +10638,101 @@
     "source": "commons-bild-meroitisk-skrift",
     "id": "meroitisk-skrift",
     "file": "meroitisk-skrift.webp"
+  },
+  {
+    "kind": "historisk",
+    "style": "antik",
+    "caption": {
+      "sv": "Kam av hjorthorn från Vimose på Fyn i Danmark, med runorna harja (”krigare”). Föremål fotograferat av Nationalmuseet i Köpenhamn. Foto: Nationalmuseet, Roberto Fortuna och Kira Ursem. Licens: CC BY-SA 3.0.",
+      "en": "Antler comb from Vimose on Funen, Denmark, with the runes harja (“warrior”). Object photographed by the National Museum of Denmark in Copenhagen. Photo: Nationalmuseet, Roberto Fortuna and Kira Ursem. Licence: CC BY-SA 3.0.",
+      "de": "Kamm aus Geweih aus Vimose auf Fünen in Dänemark, mit den Runen harja („Krieger“). Objekt, fotografiert vom Dänischen Nationalmuseum in Kopenhagen. Foto: Nationalmuseet, Roberto Fortuna und Kira Ursem. Lizenz: CC BY-SA 3.0.",
+      "es": "Peine de asta de Vimose, en Fionia (Dinamarca), con las runas harja («guerrero»). Objeto fotografiado por el Museo Nacional de Dinamarca en Copenhague. Foto: Nationalmuseet, Roberto Fortuna y Kira Ursem. Licencia: CC BY-SA 3.0.",
+      "fr": "Peigne en bois de cervidé de Vimose, sur l’île de Fionie (Danemark), portant les runes harja (« guerrier »). Objet photographié par le Musée national du Danemark à Copenhague. Photo : Nationalmuseet, Roberto Fortuna et Kira Ursem. Licence : CC BY-SA 3.0."
+    },
+    "credit": "Nationalmuseet, Roberto Fortuna og Kira Ursem / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-runorna-fran-vimose",
+    "id": "runorna-fran-vimose",
+    "file": "runorna-fran-vimose.webp"
+  },
+  {
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Nutida foto (2014) av English Heritages blå minnesskylt (uppsatt 1990) på Michael Ventris tidigare hem på 19 North End i Hampstead, London, inte från händelsens tid. Foto: Spudgun67. Licens: CC BY-SA 4.0.",
+      "en": "Modern photograph (2014) of the English Heritage blue plaque (erected 1990) on Michael Ventris’s former home at 19 North End, Hampstead, London, not from the time of the event. Photo: Spudgun67. Licence: CC BY-SA 4.0.",
+      "de": "Heutiges Foto (2014) der blauen Gedenktafel von English Heritage (1990 angebracht) am früheren Wohnhaus von Michael Ventris, 19 North End in Hampstead, London, nicht aus der Zeit des Ereignisses. Foto: Spudgun67. Lizenz: CC BY-SA 4.0.",
+      "es": "Foto actual (2014) de la placa azul de English Heritage (colocada en 1990) en la antigua casa de Michael Ventris, en 19 North End, Hampstead (Londres), no de la época del acontecimiento. Foto: Spudgun67. Licencia: CC BY-SA 4.0.",
+      "fr": "Photo actuelle (2014) de la plaque bleue d’English Heritage (posée en 1990) sur l’ancienne maison de Michael Ventris, au 19 North End à Hampstead (Londres), et non de l’époque de l’événement. Photo : Spudgun67. Licence : CC BY-SA 4.0."
+    },
+    "credit": "Spudgun67 / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-linear-b-tydd",
+    "id": "linear-b-tydd",
+    "file": "linear-b-tydd.webp"
+  },
+  {
+    "kind": "historisk",
+    "style": "korea-joseon",
+    "caption": {
+      "sv": "Sida ur Songganggasa, en diktsamling av Jeong Cheol, tryckt 1768 med koreansk blandskrift. Bilden är från mer än 300 år efter att hangul skapades och visar skriften i bruk, inte dess första tid. Licens: Public domain.",
+      "en": "A page from the Songganggasa, a collection of poems by Jeong Cheol, printed in 1768 in Korean mixed script. The image dates from more than 300 years after Hangul was created and shows the script in use, not from its first period. Licence: Public domain.",
+      "de": "Seite aus dem Songganggasa, einer Gedichtsammlung von Jeong Cheol, 1768 in koreanischer Mischschrift gedruckt. Das Bild stammt aus der Zeit mehr als 300 Jahre nach der Entstehung von Hangul und zeigt die Schrift im Gebrauch, nicht aus ihrer Anfangszeit. Lizenz: gemeinfrei.",
+      "es": "Página del Songganggasa, una colección de poemas de Jeong Cheol, impresa en 1768 en escritura mixta coreana. La imagen es de más de 300 años después de la creación del hangul y muestra la escritura en uso, no de su primera época. Licencia: dominio público.",
+      "fr": "Page du Songganggasa, un recueil de poèmes de Jeong Cheol, imprimé en 1768 en écriture mixte coréenne. L’image date de plus de 300 ans après la création du hangeul et montre l’écriture en usage, et non de sa première époque. Licence : domaine public."
+    },
+    "credit": "Jeong Cheol / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-hangul-skapas",
+    "id": "hangul-skapas",
+    "file": "hangul-skapas.webp"
+  },
+  {
+    "kind": "historisk",
+    "style": "tidig-medeltid",
+    "caption": {
+      "sv": "Nutida foto (2008) av ett väggfragment med tibetansk skrift i gamla stan i Shangri-La, Yunnan, Kina, inte från händelsens tid. Foto: BrokenSphere. Licens: CC BY-SA 3.0.",
+      "en": "Modern photograph (2008) of a wall fragment with Tibetan script in the Old Town of Shangri-La, Yunnan, China, not from the time of the event. Photo: BrokenSphere. Licence: CC BY-SA 3.0.",
+      "de": "Heutiges Foto (2008) eines Wandfragments mit tibetischer Schrift in der Altstadt von Shangri-La, Yunnan, China, nicht aus der Zeit des Ereignisses. Foto: BrokenSphere. Lizenz: CC BY-SA 3.0.",
+      "es": "Foto actual (2008) de un fragmento de pared con escritura tibetana en el casco antiguo de Shangri-La, Yunnan (China), no de la época del acontecimiento. Foto: BrokenSphere. Licencia: CC BY-SA 3.0.",
+      "fr": "Photo actuelle (2008) d’un fragment de mur portant de l’écriture tibétaine dans la vieille ville de Shangri-La, au Yunnan (Chine), et non de l’époque de l’événement. Photo : BrokenSphere. Licence : CC BY-SA 3.0."
+    },
+    "credit": "BrokenSphere / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-tibetansk-skrift",
+    "id": "tibetansk-skrift",
+    "file": "tibetansk-skrift.webp"
+  },
+  {
+    "kind": "historisk",
+    "style": "1800-tal",
+    "caption": {
+      "sv": "Modern tabell (2022) över tecknen i Vai-skriften med deras uttal i det internationella fonetiska alfabetet, ritad av Leviavery. Tabellen är inte från skriftens tid. Licens: CC0.",
+      "en": "Modern chart (2022) of the letters of the Vai syllabary with their pronunciation in the International Phonetic Alphabet, drawn by Leviavery. The chart is not from the time the script was created. Licence: CC0.",
+      "de": "Moderne Tabelle (2022) der Zeichen der Vai-Silbenschrift mit ihrer Aussprache im Internationalen Phonetischen Alphabet, gezeichnet von Leviavery. Die Tabelle stammt nicht aus der Entstehungszeit der Schrift. Lizenz: CC0.",
+      "es": "Tabla moderna (2022) de los signos del silabario vai con su pronunciación en el Alfabeto Fonético Internacional, dibujada por Leviavery. La tabla no es de la época de la creación de la escritura. Licencia: CC0.",
+      "fr": "Tableau moderne (2022) des signes du syllabaire vaï avec leur prononciation en alphabet phonétique international, dessiné par Leviavery. Le tableau n’est pas de l’époque de la création de l’écriture. Licence : CC0."
+    },
+    "credit": "Leviavery / Wikimedia Commons",
+    "license": "CC0",
+    "source": "commons-bild-vai-skriften",
+    "id": "vai-skriften",
+    "file": "vai-skriften.webp"
+  },
+  {
+    "kind": "historisk",
+    "style": "egypten",
+    "caption": {
+      "sv": "Modern teckning (2012) av tecknen på Cascajalblocket, ritad löst efter ett fotografi som publicerats i tidskriften Science. Teckningen är inte själva blocket och inte från händelsens tid. Teckning: Michael Everson, bearbetning: Jon C. Licens: CC BY 3.0.",
+      "en": "Modern drawing (2012) of the signs on the Cascajal Block, drawn loosely after a photograph published in the journal Science. The drawing is not the block itself and not from the time of the event. Drawing: Michael Everson, adapted by Jon C. Licence: CC BY 3.0.",
+      "de": "Moderne Zeichnung (2012) der Zeichen auf dem Cascajal-Block, locker nach einem in der Zeitschrift Science veröffentlichten Foto gezeichnet. Die Zeichnung ist nicht der Block selbst und nicht aus der Zeit des Ereignisses. Zeichnung: Michael Everson, bearbeitet von Jon C. Lizenz: CC BY 3.0.",
+      "es": "Dibujo moderno (2012) de los signos del bloque de Cascajal, trazado libremente a partir de una fotografía publicada en la revista Science. El dibujo no es el bloque en sí ni es de la época del acontecimiento. Dibujo: Michael Everson, adaptado por Jon C. Licencia: CC BY 3.0.",
+      "fr": "Dessin moderne (2012) des signes du bloc de Cascajal, tracé librement d’après une photographie publiée dans la revue Science. Le dessin n’est pas le bloc lui-même et ne date pas de l’époque de l’événement. Dessin : Michael Everson, adapté par Jon C. Licence : CC BY 3.0."
+    },
+    "credit": "Michael Everson, bearbetning: Jon C / Wikimedia Commons",
+    "license": "CC BY 3.0",
+    "source": "commons-bild-cascajalblocket",
+    "id": "cascajalblocket",
+    "file": "cascajalblocket.webp"
   }
 ]

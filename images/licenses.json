@@ -2799,6 +2799,21 @@
       }
     },
     {
+      "eventId": "cascajalblocket",
+      "eventTitle": "Cascajalblocket med okända tecken",
+      "file": "images/events/cascajalblocket.webp",
+      "kind": "historisk",
+      "credit": "Michael Everson, bearbetning: Jon C / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-cascajalblocket",
+        "title": "Cascajal-text – Cascajal-text.jpg : Michael Everson derivative work: Jon C ( talk ) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Cascajal-text.svg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "catalhoyuk",
       "eventTitle": "Çatalhöyük, en tidig stor boplats",
       "file": "images/events/catalhoyuk.webp",
@@ -6318,6 +6333,21 @@
       }
     },
     {
+      "eventId": "hangul-skapas",
+      "eventTitle": "Hangul skapas i Korea",
+      "file": "images/events/hangul-skapas.webp",
+      "kind": "historisk",
+      "credit": "Jeong Cheol / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-hangul-skapas",
+        "title": "Songganggasa15-2 – Jeong Cheol (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Songganggasa15-2.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "hans-egede-kommer-till-gronland",
       "eventTitle": "Hans Egede kommer till Grönland",
       "file": "images/events/hans-egede-kommer-till-gronland.webp",
@@ -9670,6 +9700,21 @@
       "credit": "AI-genererad med ChatGPT, 2026-10-29",
       "license": "CC BY 4.0",
       "source": null
+    },
+    {
+      "eventId": "linear-b-tydd",
+      "eventTitle": "Michael Ventris tyder Linear B",
+      "file": "images/events/linear-b-tydd.webp",
+      "kind": "historisk",
+      "credit": "Spudgun67 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-linear-b-tydd",
+        "title": "Michael Ventris 1922-1956 Architect and Decipherer of Linear B script lived here – Spudgun67 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Michael_Ventris_1922-1956_Architect_and_Decipherer_of_Linear_B_script_lived_here.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
     },
     {
       "eventId": "linne-fods-i-rashult",
@@ -15138,6 +15183,21 @@
       }
     },
     {
+      "eventId": "runorna-fran-vimose",
+      "eventTitle": "Runorna från Vimose",
+      "file": "images/events/runorna-fran-vimose.webp",
+      "kind": "historisk",
+      "credit": "Nationalmuseet, Roberto Fortuna og Kira Ursem / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-runorna-fran-vimose",
+        "title": "Kam-med-runer-fra-Vimose DO-4148 2000 – Nationalmuseet, Roberto Fortuna og Kira Ursem (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Kam-med-runer-fra-Vimose_DO-4148_2000.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "rysslands-invasion-av-ukraina",
       "eventTitle": "Rysslands invasion av Ukraina",
       "file": "images/events/rysslands-invasion-av-ukraina.webp",
@@ -19383,6 +19443,21 @@
       }
     },
     {
+      "eventId": "tibetansk-skrift",
+      "eventTitle": "Den tibetanska skriften skapas",
+      "file": "images/events/tibetansk-skrift.webp",
+      "kind": "historisk",
+      "credit": "BrokenSphere / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-tibetansk-skrift",
+        "title": "Tibetan script on wall fragment, Shangri-La – BrokenSphere (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tibetan_script_on_wall_fragment,_Shangri-La.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "tikal-vaxer-fram",
       "eventTitle": "Tikal växer fram som mayastad",
       "file": "images/events/tikal-vaxer-fram.webp",
@@ -20348,6 +20423,21 @@
         "title": "Vadstena klosterkyrka – User:Artifex (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Vadstena_klosterkyrka.JPG",
         "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "vai-skriften",
+      "eventTitle": "Vai-skriften skapas i Liberia",
+      "file": "images/events/vai-skriften.webp",
+      "kind": "historisk",
+      "credit": "Leviavery / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-vai-skriften",
+        "title": "Vai Syllabary Chart – Leviavery (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Vai_Syllabary_Chart.svg",
+        "license": "CC0",
         "checked": "2026-12-11"
       }
     },
