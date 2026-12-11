@@ -2628,6 +2628,21 @@
       }
     },
     {
+      "eventId": "clovis-kulturen",
+      "eventTitle": "Clovis-kulturen i Nordamerika",
+      "file": "images/events/clovis-kulturen.webp",
+      "kind": "historisk",
+      "credit": "Mike Peel (www.mikepeel.net) / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-clovis-kulturen",
+        "title": "Clovis spear point, British Museum – Mike Peel (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Clovis_spear_point,_British_Museum.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "codex-zouche-nuttall",
       "eventTitle": "Codex Zouche-Nuttall målas",
       "file": "images/events/codex-zouche-nuttall.webp",
