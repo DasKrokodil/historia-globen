@@ -643,6 +643,7 @@
   "detail.showPlace": "Auf dem Globus zeigen",
   "detail.showPlaceLabel": "{place}: auf dem Globus zeigen",
   "detail.partOf": "Teil von:",
+  "detail.fromYear": "Von {when} · Sie stehen jetzt bei {now}",
   "detail.turningPoint.title": "Wendepunkt laut der Quelle",
   "detail.myth.title": "Verbreiteter Irrtum",
   "detail.myth.claim": "Viele glauben:",

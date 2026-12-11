@@ -643,6 +643,7 @@
   "detail.showPlace": "Show on the globe",
   "detail.showPlaceLabel": "{place}: show on the globe",
   "detail.partOf": "Part of:",
+  "detail.fromYear": "From {when} · you are now at {now}",
   "detail.turningPoint.title": "Turning point according to the source",
   "detail.myth.title": "Common misconception",
   "detail.myth.claim": "Many believe:",

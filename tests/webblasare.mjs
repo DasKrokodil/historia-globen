@@ -1680,6 +1680,57 @@ async function run(browser, vp) {
     } finally { await fresh.close(); }
   });
 
+  // #3413 (U-03): ett öppet händelsekort ligger kvar när året flyttas och såg ut att gälla "nu". Det märks nu "Från …", och raden försvinner när året
+  // står där kortet öppnades eller ligger inom händelsens egen tid. Egen sida; året flyttas via adressen, som en länk eller ett hopp gör.
+  await check('öppet kort märks "Från …" när året flyttas bort från händelsen (#3413)', async () => {
+    const fresh = await context.newPage();
+    try {
+      await fresh.addInitScript(() => { try { localStorage.setItem('hg-year-tip', '1'); } catch { /* utan lagring */ } });
+      await fresh.goto(`${BASE}#y=1325&l=events,funfacts`);
+      await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (await fresh.locator('#panel.open').count() === 0) await fresh.click('#btn-panel');
+      await fresh.waitForSelector('#event-list .event-btn', { timeout: T.step });
+      await fresh.locator('#event-list .event-btn').first().click();
+      await fresh.waitForSelector('#detail', { state: 'visible', timeout: T.step });
+      const card = () => fresh.evaluate(() => {
+        const n = document.querySelector('#detail [data-year-note]');
+        return { title: document.querySelector('#detail h3')?.textContent.trim(), when: document.querySelector('#detail .meta-when')?.textContent.trim(), note: n && !n.hidden ? n.textContent.trim() : null,
+          year: document.getElementById('year-big').textContent.trim(), open: !document.getElementById('detail').hidden, scroll: document.documentElement.scrollWidth > innerWidth };
+      });
+      const jump = async y => {
+        await fresh.evaluate(h => { location.hash = h; }, `#y=${y}&l=events,funfacts`);
+        await fresh.waitForFunction(v => document.getElementById('year-big').textContent.trim().replace(/\s/g, '') === v, String(Math.abs(y)), { timeout: T.step });
+      };
+      const opened = await card();
+      if (opened.note) throw new Error(`kortet märks redan när det öppnas: "${opened.note}"`);
+      // Året flyttas långt bort: kortet ligger kvar men märks med händelsens tid och året nu
+      await jump(1889);
+      const away = await card();
+      if (!away.open) throw new Error('kortet stängdes när året flyttades (förslaget är att märka det, inte stänga det)');
+      if (away.title !== opened.title) throw new Error(`kortet byttes: ${opened.title} → ${away.title}`);
+      if (!away.note || !away.note.startsWith('Från ') || !away.note.includes(opened.when.split(/\s/)[0]) || !/du står nu på 1889$/.test(away.note)) {
+        throw new Error(`kortet saknar raden "Från … · du står nu på 1889": ${JSON.stringify(away)}`);
+      }
+      if (/^detail\./.test(away.note) || away.scroll) throw new Error(`rå nyckel eller horisontell scroll: ${JSON.stringify(away)}`);
+      const noteBox = await fresh.locator('#detail [data-year-note]').boundingBox(), cardBox = await fresh.locator('#detail').boundingBox();
+      if (!noteBox || !cardBox || noteBox.x < cardBox.x - 1 || noteBox.x + noteBox.width > cardBox.x + cardBox.width + 1) throw new Error(`raden ligger utanför kortet: ${JSON.stringify({ noteBox, cardBox })}`);
+      // Tillbaka till året kortet öppnades vid: raden försvinner
+      await jump(1325);
+      if ((await card()).note) throw new Error('raden låg kvar när året var tillbaka där kortet öppnades');
+      // Stäng, flytta året och öppna ett nytt kort: det öppnas utan märkning
+      await jump(1889);
+      await fresh.click('#detail .detail-close');
+      await fresh.waitForSelector('#detail', { state: 'hidden', timeout: T.step });
+      if (await fresh.locator('#panel.open').count() === 0) await fresh.click('#btn-panel');
+      await fresh.waitForSelector('#event-list .event-btn', { timeout: T.step });
+      await fresh.locator('#event-list .event-btn').first().click();
+      await fresh.waitForSelector('#detail', { state: 'visible', timeout: T.step });
+      const reopened = await card();
+      if (reopened.note) throw new Error(`ett nytt kort märks fast det öppnades vid året nu: "${reopened.note}"`);
+      return `"${away.note}" när året flyttas från 1325 till 1889, borta när året är tillbaka, och inget på ett nytt kort`;
+    } finally { await fresh.close(); }
+  });
+
   // Samtidighetsjakten (#741): starta från Mer, lägg händelser i jakten från faktarutan, samma världsdel ger besked,
   // tre världsdelar ger frågan och källorna, uppdraget står i adressen, Escape avslutar och fokus kommer tillbaka
   await check('Samtidighetsjakten räknar världsdelar och år ur datan (#741)', async () => {

@@ -405,6 +405,7 @@
   "detail.showPlace": "Visa på globen",
   "detail.showPlaceLabel": "{place}: visa på globen",
   "detail.partOf": "Del av:",
+  "detail.fromYear": "Från {when} · du står nu på {now}",
   "detail.turningPoint.title": "Vändpunkt enligt källan",
   "detail.myth.title": "Vanlig missuppfattning",
   "detail.myth.claim": "Många tror:",

@@ -162,6 +162,20 @@ const beforeHumanDomain = year => year < clampYear(year, { from: MIN_YEAR });
 /** Börjar händelsen före tidslinjens första år (#942)? Reglaget kan då inte stå på dess första år. */
 export const beforeTimelineStart = e => Number.isFinite(e?.start) && beforeHumanDomain(e.start);
 
+/**
+ * Raden i ett öppet kort när året har flyttats sedan kortet öppnades (#3413, U-03, beslut 2026-12-11): "Från 1324 · du står nu på 1889", så att
+ * kortet inte ser ut att gälla "nu". Tom text när året står kvar där kortet öppnades, och när det ligger inom händelsens egen tid (ett krig som
+ * pågår 1337–1453 gäller fortfarande 1400). Ren funktion: openedYear är året när kortet öppnades, nowYear året nu.
+ */
+export function detailYearNote(e, openedYear, nowYear) {
+  if (!e || !Number.isFinite(openedYear) || !Number.isFinite(nowYear)) return '';
+  const now = Math.floor(nowYear);
+  if (now === Math.floor(openedYear)) return '';
+  const from = Math.floor(e.start), to = Math.floor(e.end ?? e.start);
+  if (Number.isFinite(from) && now >= from && now <= (Number.isFinite(to) ? to : from)) return '';
+  return ui('detail.fromYear', { when: formatEventTime(e), now: formatYear(now) });
+}
+
 /** Förhistoria före 10 000 f.Kr.: texten räknar i år sedan medan årtalen står i f.Kr., så faktarutan förklarar skillnaden (#1384). */
 const inDeepTime = e => Number.isFinite(e?.start) && e.start < -9999;
 
@@ -552,6 +566,9 @@ export class Panel {
     this.onEndTheme = () => {};
     this.onPlaceFlat = null; // (plats) => Visa i Platt karta (#1161): knappen i platsens kort visas bara när återanropet finns
     this.selectedId = null;
+    this.yearNow = null; // året nu (setDetailYear) och året när det öppna händelsekortet öppnades: raden Från … märker kortet när de skiljer sig (#3413)
+    this.detailYear0 = null;
+    this.detailEvent = null;
     this.shown = null; // det faktarutan visar just nu; en rad som laddas klart ritar bara om samma ruta (#337)
     this.expandedRegions = new Set();
     this.copy = panel;
@@ -1280,6 +1297,19 @@ export class Panel {
     if (this.curve?.fig.isConnected) this.curve.curve.setYear(this.curve.fig, year);
   }
 
+  /** Året nu (anropas av refresh() i js/controllers/render.js): märker ett öppet händelsekort som inte längre hör till året (#3413). */
+  setDetailYear(year) {
+    this.yearNow = year;
+    this.syncYearNote();
+  }
+  syncYearNote() {
+    const note = this.detail.querySelector?.('[data-year-note]'), e = this.detailEvent;
+    if (!note || !e || this.detail.dataset?.eventId !== e.id) return; // ett annat slags kort (rike, religion) har ingen rad
+    const text = detailYearNote(e, this.detailYear0, this.yearNow);
+    if (note.textContent !== text) note.textContent = text;
+    note.hidden = !text;
+  }
+
   /**
    * (i)-knappen vid granskningsstatusen (#310): fäller ut och in förklaringen. Escape stänger först förklaringen
    * och lämnar fokus på knappen; faktarutan stängs först vid nästa Escape.
@@ -1328,6 +1358,8 @@ export class Panel {
     // Noten och Om uppgifterna (#1571) står kvar öppna när samma händelse ritas om
     const noteOpen = same && !!this.detail.querySelector('details.detail-note[open]');
     const aboutOpen = same && !!this.detail.querySelector('details.detail-about[open]');
+    if (!same) this.detailYear0 = this.yearNow; // en omritning av samma händelse (språk, laddad detaljfil) behåller året kortet öppnades vid (#3413)
+    this.detailEvent = e;
     this.detail.dataset.eventId = e.id;
     this.detail.className = `detail detail-card frame-${st.frame}`;
     delete this.detail.dataset?.facts; // inget rikeskort längre: dess huvudstad syns inte (#3076)
@@ -1352,6 +1384,7 @@ export class Panel {
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
       <h3${langAttr(e.title)}>${esc(t(e.title))}</h3>
+      <p class="detail-year-note" data-year-note hidden></p>
       <div class="meta meta-when">${esc(formatEventTime(e))}${evidence.marker('date')}${mark}${ago ? ` · <span class="meta-ago">${esc(ago)}</span>` : ''}</div>
       <div class="meta meta-where"><span class="meta-place">${esc(placeText)}</span>${evidence.marker('location')} · ${esc(t(CAT[e.category]?.name))}</div>
       ${tagMarks(e, this.tags)}
@@ -1394,6 +1427,7 @@ export class Panel {
     for (const tag of keepOpen) this.detail.querySelector(`details.tag-mark[data-tag="${CSS.escape(tag)}"]`)?.setAttribute('open', '');
     this.detail.scrollTop = 0;
     this.setDetailOpen(true);
+    this.syncYearNote();
     bindReadAloud(this.detail.querySelector('[data-read-aloud]'), this.detail.querySelector('[data-read-aloud-status]'), speechText);
     this.detail.querySelector('[data-close]').addEventListener('click', () => this.onSelect(null));
     for (const b of this.detail.querySelectorAll('[data-goto]')) b.addEventListener('click', () => this.onSelect(b.dataset.goto));
