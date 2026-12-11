@@ -462,6 +462,21 @@
       }
     },
     {
+      "eventId": "allendemeteoriten-1969",
+      "eventTitle": "Allendemeteoriten faller i Chihuahua",
+      "file": "images/events/allendemeteoriten-1969.webp",
+      "kind": "historisk",
+      "credit": "H. Raab / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-allendemeteoriten-1969",
+        "title": "AllendeMeteorite – H. Raab (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:AllendeMeteorite.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "alltinget-grundas",
       "eventTitle": "Alltinget grundas på Island",
       "file": "images/events/alltinget-grundas.webp",
@@ -2634,6 +2649,21 @@
       }
     },
     {
+      "eventId": "caesars-komet-i-rom",
+      "eventTitle": "Caesars komet lyser över Rom",
+      "file": "images/events/caesars-komet-i-rom.webp",
+      "kind": "historisk",
+      "credit": "James St. John / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-caesars-komet-i-rom",
+        "title": "Comet Caesar (Roman denarius) – James St. John (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Comet_Caesar_(Roman_denarius).png",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "caguana-ceremoniplats",
       "eventTitle": "Taínofolket bygger ceremoniplatsen i Caguana",
       "file": "images/events/caguana-ceremoniplats.webp",
@@ -4311,6 +4341,21 @@
       }
     },
     {
+      "eventId": "ensisheimmeteoriten-1492",
+      "eventTitle": "En meteorit faller vid Ensisheim",
+      "file": "images/events/ensisheimmeteoriten-1492.webp",
+      "kind": "historisk",
+      "credit": "Konrad Andrä / Wikimedia Commons",
+      "license": "CC BY-SA 2.0 DE",
+      "source": {
+        "id": "commons-bild-ensisheimmeteoriten-1492",
+        "title": "Ensisheim meteorit donnerstein 1 vss2007 – Konrad Andrä (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ensisheim_meteorit_donnerstein_1_vss2007.jpg",
+        "license": "CC BY-SA 2.0 DE",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "erik-den-rode-utforskar-gronland",
       "eventTitle": "Erik den röde utforskar Grönland",
       "file": "images/events/erik-den-rode-utforskar-gronland.webp",
@@ -4796,6 +4841,21 @@
         "title": "Hungary, Budapest Fortepan 72743 (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Hungary,_Budapest_Fortepan_72743.jpg",
         "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "formorkelsen-i-sobral-1919",
+      "eventTitle": "Förmörkelsen 1919 fotograferas i Sobral",
+      "file": "images/events/formorkelsen-i-sobral-1919.webp",
+      "kind": "historisk",
+      "credit": "C. Davidson / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-formorkelsen-i-sobral-1919",
+        "title": "Eclipse instruments at Sobral – C. Davidson (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Eclipse_instruments_at_Sobral.jpg",
+        "license": "Public domain",
         "checked": "2026-12-11"
       }
     },
@@ -6300,6 +6360,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Deklarasyon_Endepandans_Ayiti.jpg",
         "license": "Public domain",
         "checked": "2026-10-30"
+      }
+    },
+    {
+      "eventId": "halleys-solformorkelse-1715",
+      "eventTitle": "Halley ser sin förutsagda solförmörkelse i London",
+      "file": "images/events/halleys-solformorkelse-1715.webp",
+      "kind": "historisk",
+      "credit": "Mabel Loomis Todd, Total Eclipses of the Sun / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-halleys-solformorkelse-1715",
+        "title": "Solar eclipse 1715May03-Cambridge England – From public domain book (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Solar_eclipse_1715May03-Cambridge_England.png",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -8442,6 +8517,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Looking_Towards_Stone_Leaning_Post,_Pu%27ukohola_Heiau_National_Historic_Site,_Hawaii_(4527363439).jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "kepler-foljer-nya-stjarnan-1604",
+      "eventTitle": "Kepler följer den nya stjärnan från Prag",
+      "file": "images/events/kepler-foljer-nya-stjarnan-1604.webp",
+      "kind": "historisk",
+      "credit": "NASA/ESA/JHU/R.Sankrit & W.Blair / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-kepler-foljer-nya-stjarnan-1604",
+        "title": "Keplers supernova – NASA/ESA/JHU/R.Sankrit & W.Blair (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Keplers_supernova.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -15993,6 +16083,21 @@
       }
     },
     {
+      "eventId": "sichote-alin-meteoriten-1947",
+      "eventTitle": "Järnmeteoriter regnar över Sichote-Alin",
+      "file": "images/events/sichote-alin-meteoriten-1947.webp",
+      "kind": "historisk",
+      "credit": "H. Raab / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-sichote-alin-meteoriten-1947",
+        "title": "SikhoteAlinMeteorite – H. Raab ( User:Vesta ) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:SikhoteAlinMeteorite.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "sigiriya-kassapas-huvudstad",
       "eventTitle": "Kung Kassapa I bygger sin huvudstad på Sigiriya",
       "file": "images/events/sigiriya-kassapas-huvudstad.webp",
@@ -18297,6 +18402,21 @@
       "source": null
     },
     {
+      "eventId": "solformorkelsen-nar-ibrahim-dog-632",
+      "eventTitle": "Solen förmörkas när Muhammeds son Ibrahim dör",
+      "file": "images/events/solformorkelsen-nar-ibrahim-dog-632.webp",
+      "kind": "historisk",
+      "credit": "NASA / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-solformorkelsen-nar-ibrahim-dog-632",
+        "title": "SE0632Jan27A – NASA (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:SE0632Jan27A.png",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "solidaritet-bildas",
       "eventTitle": "Solidaritet bildas",
       "file": "images/events/solidaritet-bildas.webp",
@@ -18685,6 +18805,21 @@
         "id": "commons-bild-stora-chicagobranden-1871",
         "title": "Chicago-fire1 – John R. Chapin (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Chicago-fire1.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "stora-januarikometen-1910",
+      "eventTitle": "Robert Innes studerar stora januarikometen i Johannesburg",
+      "file": "images/events/stora-januarikometen-1910.webp",
+      "kind": "historisk",
+      "credit": "Percival Lowell / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-stora-januarikometen-1910",
+        "title": "Comet 1910 A1 – Percival Lowell (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Comet_1910_A1.jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
       }
@@ -19889,6 +20024,21 @@
         "title": "Prohlášení nezávislosti (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Prohl%C3%A1%C5%A1en%C3%AD_nez%C3%A1vislosti.jpg",
         "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "tjeljabinskmeteoren-2013",
+      "eventTitle": "Meteoren över Tjeljabinsk",
+      "file": "images/events/tjeljabinskmeteoren-2013.webp",
+      "kind": "historisk",
+      "credit": "Joan Rosell, rosellminerals.com / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-tjeljabinskmeteoren-2013",
+        "title": "RM1886-Meteorit-chelyabinsk – Joan Rosell , from rosellminerals.com (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:RM1886-Meteorit-chelyabinsk.jpg",
+        "license": "CC BY 4.0",
         "checked": "2026-12-11"
       }
     },
