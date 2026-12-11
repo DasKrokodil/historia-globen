@@ -203,7 +203,7 @@
       "kind": "grund",
       "group": "perspective",
       "name": { "sv": "Terräng (modern relief)", "en": "Terrain (modern relief)", "de": "Gelände (moderne Reliefschummerung)", "es": "Terreno (relieve moderno)", "fr": "Relief (moderne)" },
-      "note": { "sv": "dagens relief under platsens karta; just nu Öland, Polen, Egypten, Cypern, Island, Kenya, Taiwan, Danmark, Nederländerna, Belgien, Schweiz, Österrike, Nordmakedonien, Albanien, Slovenien, Bosnien och Hercegovina, Moldavien, Serbien, Irland, Slovakien, Litauen och Kroatien", "en": "today’s relief beneath the place map; for now Öland, Poland, Egypt, Cyprus, Iceland, Kenya, Taiwan, Denmark, the Netherlands, Belgium, Switzerland, Austria, North Macedonia, Albania, Slovenia, Bosnia and Herzegovina, Moldova, Serbia, Ireland, Slovakia, Lithuania and Croatia", "de": "heutiges Relief unter der Karte des Ortes; vorerst Öland, Polen, Ägypten, Zypern, Island, Kenia, Taiwan, Dänemark, die Niederlande, Belgien, die Schweiz, Österreich, Nordmazedonien, Albanien, Slowenien, Bosnien und Herzegowina, die Republik Moldau, Serbien, Irland, die Slowakei, Litauen und Kroatien", "es": "relieve actual bajo el mapa del lugar; por ahora Öland, Polonia, Egipto, Chipre, Islandia, Kenia, Taiwán, Dinamarca, los Países Bajos, Bélgica, Suiza, Austria, Macedonia del Norte, Albania, Eslovenia, Bosnia y Herzegovina, Moldavia, Serbia, Irlanda, Eslovaquia, Lituania y Croacia", "fr": "relief actuel sous la carte du lieu ; pour l’instant Öland, la Pologne, l’Égypte, Chypre, l’Islande, le Kenya, Taïwan, le Danemark, les Pays-Bas, la Belgique, la Suisse, l’Autriche, la Macédoine du Nord, l’Albanie, la Slovénie, la Bosnie-Herzégovine, la Moldavie, la Serbie, l’Irlande, la Slovaquie, la Lituanie et la Croatie" },
+      "note": { "sv": "dagens relief under platsens karta; just nu Öland, Polen, Egypten, Cypern, Island, Kenya, Taiwan, Danmark, Nederländerna, Belgien, Schweiz, Österrike, Nordmakedonien, Albanien, Slovenien, Bosnien och Hercegovina, Moldavien, Serbien, Irland, Slovakien, Litauen, Kroatien, Bulgarien, Estland, Tjeckien och Ungern", "en": "today’s relief beneath the place map; for now Öland, Poland, Egypt, Cyprus, Iceland, Kenya, Taiwan, Denmark, the Netherlands, Belgium, Switzerland, Austria, North Macedonia, Albania, Slovenia, Bosnia and Herzegovina, Moldova, Serbia, Ireland, Slovakia, Lithuania, Croatia, Bulgaria, Estonia, Czech Republic and Hungary", "de": "heutiges Relief unter der Karte des Ortes; vorerst Öland, Polen, Ägypten, Zypern, Island, Kenia, Taiwan, Dänemark, die Niederlande, Belgien, die Schweiz, Österreich, Nordmazedonien, Albanien, Slowenien, Bosnien und Herzegowina, die Republik Moldau, Serbien, Irland, die Slowakei, Litauen, Kroatien, Bulgarien, Estland, Tschechien und Ungarn", "es": "relieve actual bajo el mapa del lugar; por ahora Öland, Polonia, Egipto, Chipre, Islandia, Kenia, Taiwán, Dinamarca, los Países Bajos, Bélgica, Suiza, Austria, Macedonia del Norte, Albania, Eslovenia, Bosnia y Herzegovina, Moldavia, Serbia, Irlanda, Eslovaquia, Lituania, Croacia, Bulgaria, Estonia, República Checa y Hungría", "fr": "relief actuel sous la carte du lieu ; pour l’instant Öland, la Pologne, l’Égypte, Chypre, l’Islande, le Kenya, Taïwan, le Danemark, les Pays-Bas, la Belgique, la Suisse, l’Autriche, la Macédoine du Nord, l’Albanie, la Slovénie, la Bosnie-Herzégovine, la Moldavie, la Serbie, l’Irlande, la Slovaquie, la Lituanie, la Croatie, la Bulgarie, l’Estonie, la Tchéquie et la Hongrie" },
       "label": { "sv": "Terräng i dag: skuggad relief ur modern höjddata, inte landskapet vid årets tid", "en": "Terrain today: shaded relief from modern elevation data, not the landscape of the year shown", "de": "Gelände heute: Schummerung aus modernen Höhendaten, nicht die Landschaft des gezeigten Jahres", "es": "Terreno actual: relieve sombreado a partir de datos de elevación modernos, no el paisaje del año mostrado", "fr": "Relief actuel : ombrage issu de données d’altitude modernes, et non le paysage de l’année affichée" },
       "slices": [
         {
@@ -484,6 +484,58 @@
           "small": { "file": "images/karta/terrang-kroatien-small.webp", "width": 800, "height": 562 },
           "from": -99999,
           "bounds": [10.58, 40.332, 22.34, 48.598],
+          "sources": ["natural-earth-relief"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-bulgarien",
+          "format": "raster",
+          "file": "images/karta/terrang-bulgarien.webp",
+          "width": 1600,
+          "height": 972,
+          "small": { "file": "images/karta/terrang-bulgarien-small.webp", "width": 800, "height": 486 },
+          "from": -99999,
+          "bounds": [19.215, 38.945, 31.715, 46.535],
+          "sources": ["natural-earth-relief"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-estland",
+          "format": "raster",
+          "file": "images/karta/terrang-estland.webp",
+          "width": 1600,
+          "height": 686,
+          "small": { "file": "images/karta/terrang-estland-small.webp", "width": 800, "height": 343 },
+          "from": -99999,
+          "bounds": [18.7, 55.878, 31.3, 61.282],
+          "sources": ["natural-earth-relief"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-tjeckien",
+          "format": "raster",
+          "file": "images/karta/terrang-tjeckien.webp",
+          "width": 1600,
+          "height": 808,
+          "small": { "file": "images/karta/terrang-tjeckien-small.webp", "width": 800, "height": 404 },
+          "from": -99999,
+          "bounds": [8.72, 46.405, 22.2, 53.215],
+          "sources": ["natural-earth-relief"],
+          "review": "source-checked",
+          "license": "Public domain, bearbetad"
+        },
+        {
+          "id": "terrang-ungern",
+          "format": "raster",
+          "file": "images/karta/terrang-ungern.webp",
+          "width": 1600,
+          "height": 874,
+          "small": { "file": "images/karta/terrang-ungern-small.webp", "width": 800, "height": 437 },
+          "from": -99999,
+          "bounds": [12.695, 43.441, 26.275, 50.859],
           "sources": ["natural-earth-relief"],
           "review": "source-checked",
           "license": "Public domain, bearbetad"
