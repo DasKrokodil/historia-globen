@@ -156,7 +156,7 @@
 "slovakien":{"flags":{"0":{"label":{"es":"Bandera de Eslovaquia"}}}},
 "bhutan":{"flags":{"0":{"label":{"es":"Bandera de Bután"}}}},
 "schweiz":{"flags":{"0":{"label":{"es":"Escudo federal: cruz blanca sobre rojo"}},"1":{"label":{"es":"Bandera de Suiza"}}}},
-"nederlanderna":{"flags":{"0":{"label":{"es":"Bandera de los Países Bajos"}}}},
+"nederlanderna":{"flags":{"0":{"label":{"es":"Bandera de los Países Bajos"}}},"capitals":{"0":{"note":{"es":"Wikipedia: Ámsterdam es la capital según la Constitución, mientras que el Gobierno y la familia real tienen su sede en La Haya."}}}},
 "salomonoarna":{"flags":{"0":{"label":{"es":"Bandera de las Islas Salomón"}}}},
 "guinea-bissau":{"flags":{"0":{"label":{"es":"Bandera de Guinea-Bisáu"}}}},
 "storbritannien":{"flags":{"0":{"label":{"es":"Bandera del Reino Unido"}}}},

@@ -151,7 +151,7 @@
 "slovakien":{"flags":{"0":{"label":{"de":"Flagge der Slowakei"}}}},
 "bhutan":{"flags":{"0":{"label":{"de":"Flagge Bhutans"}}}},
 "schweiz":{"flags":{"0":{"label":{"de":"Eidgenössisches Wappen: weißes Kreuz auf Rot"}},"1":{"label":{"de":"Flagge der Schweiz"}}}},
-"nederlanderna":{"flags":{"0":{"label":{"de":"Flagge der Niederlande"}}}},
+"nederlanderna":{"flags":{"0":{"label":{"de":"Flagge der Niederlande"}}},"capitals":{"0":{"note":{"de":"Wikipedia: Amsterdam ist laut Verfassung die Hauptstadt, während Regierung und Königshaus ihren Sitz in Den Haag haben."}}}},
 "salomonoarna":{"flags":{"0":{"label":{"de":"Flagge der Salomonen"}}}},
 "guinea-bissau":{"flags":{"0":{"label":{"de":"Flagge Guinea-Bissaus"}}}},
 "storbritannien":{"flags":{"0":{"label":{"de":"Union Flag"}}}},

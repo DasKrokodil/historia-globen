@@ -151,7 +151,7 @@
 "slovakien":{"flags":{"0":{"label":{"fr":"Drapeau de la Slovaquie"}}}},
 "bhutan":{"flags":{"0":{"label":{"fr":"Drapeau du Bhoutan"}}}},
 "schweiz":{"flags":{"0":{"label":{"fr":"Armoiries fédérales : croix blanche sur fond rouge"}},"1":{"label":{"fr":"Drapeau de la Suisse"}}}},
-"nederlanderna":{"flags":{"0":{"label":{"fr":"Drapeau des Pays-Bas"}}}},
+"nederlanderna":{"flags":{"0":{"label":{"fr":"Drapeau des Pays-Bas"}}},"capitals":{"0":{"note":{"fr":"Wikipédia : Amsterdam est la capitale selon la Constitution, tandis que le gouvernement et la famille royale siègent à La Haye."}}}},
 "salomonoarna":{"flags":{"0":{"label":{"fr":"Drapeau des Îles Salomon"}}}},
 "guinea-bissau":{"flags":{"0":{"label":{"fr":"Drapeau de la Guinée-Bissau"}}}},
 "storbritannien":{"flags":{"0":{"label":{"fr":"Union Flag"}}}},
