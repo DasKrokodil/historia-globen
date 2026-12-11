@@ -46289,7 +46289,12 @@
      "cliopatria"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Balasagun", "en": "Balasagun", "de": "Balasagun", "es": "Balasagun", "fr": "Balasagun"}, "wikidata": "Q1764282", "at": [75.248, 42.748], "from": 942, "to": 1130, "sources": ["wp-kara-khanid-khanate", "wd-kara-khanid-khanate", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Kashgar", "en": "Kashgar", "de": "Kaxgar", "es": "Kasgar", "fr": "Kachgar"}, "wikidata": "Q170521", "at": [75.983, 39.45], "from": 1130, "sources": ["wp-kara-khanid-khanate", "wd-kara-khanid-khanate", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Samarkand", "en": "Samarkand", "de": "Samarkand", "es": "Samarkand", "fr": "Samarkand"}, "wikidata": "Q5753", "at": [66.976, 39.655], "from": 1040, "sources": ["wp-kara-khanid-khanate", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Samarkand (1040–1212) vid sidan av Balasagun (942–1130) och Kashgar (1130–1211); Wikidata anger Balasagun och Kashgar utan år.", "en": "Only Wikipedia gives Samarkand (1040–1212) alongside Balasagun (942–1130) and Kashgar (1130–1211); Wikidata gives Balasagun and Kashgar without years.", "de": "Nur Wikipedia nennt Samarkand (1040–1212) neben Balasagun (942–1130) und Kaxgar (1130–1211); Wikidata nennt Balasagun und Kaxgar ohne Jahre.", "es": "Solo Wikipedia indica Samarkand (1040–1212) junto a Balasagun (942–1130) y Kasgar (1130–1211); Wikidata indica Balasagun y Kasgar sin años.", "fr": "Seule Wikipédia indique Samarkand (1040–1212) à côté de Balasagun (942–1130) et de Kachgar (1130–1211) ; Wikidata indique Balasagun et Kachgar, sans années."}}
+   ]
   },
   {
    "id": "dali",
@@ -48509,7 +48514,11 @@
      "cliopatria"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Volubilis", "en": "Volubilis", "de": "Volubilis", "es": "Volubilis", "fr": "Oualili"}, "wikidata": "Q391215", "at": [-5.563, 34.04], "to": 808, "sources": ["wp-idrisid-dynasty", "wd-idrisid-dynasty", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Fès", "en": "Fez", "de": "Fès", "es": "Fez", "fr": "Fès"}, "wikidata": "Q80985", "at": [-5.003, 34.043], "from": 808, "to": 927, "sources": ["wp-idrisid-dynasty", "wd-idrisid-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Volubilis (788–808), Fès (808–927) och Hajar an-Nasar (927–985); Wikidata anger Volubilis och Fès. Hajar an-Nasar visas inte, eftersom de källor som öppnats här saknar dess läge.", "en": "Wikipedia gives Volubilis (788–808), Fez (808–927) and Hajar an-Nasar (927–985); Wikidata gives Volubilis and Fez. Hajar an-Nasar is not shown, because the sources opened here do not give its location.", "de": "Wikipedia nennt Volubilis (788–808), Fès (808–927) und Hajar an-Nasar (927–985); Wikidata nennt Volubilis und Fès. Hajar an-Nasar wird nicht gezeigt, weil die hier geöffneten Quellen seine Lage nicht angeben.", "es": "Wikipedia indica Volubilis (788–808), Fez (808–927) y Hajar an-Nasar (927–985); Wikidata indica Volubilis y Fez. Hajar an-Nasar no se muestra porque las fuentes consultadas aquí no dan su ubicación.", "fr": "Wikipédia indique Oualili (788–808), Fès (808–927) et Hajar an-Nasar (927–985) ; Wikidata indique Oualili et Fès. Hajar an-Nasar n’est pas affichée, car les sources consultées ici ne donnent pas son emplacement."}}
+   ]
   },
   {
    "id": "dzungarkhanatet",
@@ -50345,7 +50354,10 @@
      "wd-vandal-kingdom"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Karthago", "en": "Carthage", "de": "Karthago", "es": "Cartago", "fr": "Carthage"}, "wikidata": "Q6343", "at": [10.323, 36.853], "sources": ["wp-vandal-kingdom", "wd-vandal-kingdom", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "republiken-natalia",
@@ -52424,7 +52436,12 @@
      "wd-republic-of-venice"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Eraclea", "en": "Eraclea", "de": "Eraclea", "es": "Eraclea", "fr": "Eraclea"}, "wikidata": "Q47986", "at": [12.683, 45.583], "to": 742, "sources": ["wp-republic-of-venice", "wd-republic-of-venice", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Malamocco", "en": "Malamocco", "de": "Malamocco", "es": "Malamocco", "fr": "Malamocco"}, "wikidata": "Q1886727", "at": [12.338, 45.372], "from": 742, "to": 810, "sources": ["wp-republic-of-venice", "wd-republic-of-venice", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Venedig", "en": "Venice", "de": "Venedig", "es": "Venecia", "fr": "Venise"}, "wikidata": "Q641", "at": [12.332, 45.44], "from": 810, "sources": ["wp-republic-of-venice", "wd-republic-of-venice", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "kungariket-asturien",
@@ -52738,7 +52755,12 @@
      "wd-buyid-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Shiraz", "en": "Shiraz", "de": "Schiras", "es": "Shiraz", "fr": "Chiraz"}, "wikidata": "Q6397066", "at": [52.531, 29.61], "sources": ["wp-buyid-dynasty", "wd-buyid-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger en huvudstad för var och en av rikets tre grenar: Shiraz (Fars, 934–1062), Ray (Jibal, 943–1029) och Bagdad (Irak, 945–1055); Wikidata anger också Hamadan.", "en": "Wikipedia gives a capital for each of the three branches of the dynasty: Shiraz (Fars, 934–1062), Ray (Jibal, 943–1029) and Baghdad (Iraq, 945–1055); Wikidata also gives Hamadan.", "de": "Wikipedia nennt für jeden der drei Zweige der Dynastie eine Hauptstadt: Schiras (Fars, 934–1062), Ray (Dschibal, 943–1029) und Bagdad (Irak, 945–1055); Wikidata nennt außerdem Hamadan.", "es": "Wikipedia indica una capital para cada una de las tres ramas de la dinastía: Shiraz (Fars, 934–1062), Rayy (Yibal, 943–1029) y Bagdad (Irak, 945–1055); Wikidata indica también Hamadán.", "fr": "Wikipédia indique une capitale pour chacune des trois branches de la dynastie : Chiraz (Fars, 934–1062), Ray (Djibal, 943–1029) et Bagdad (Irak, 945–1055) ; Wikidata indique aussi Hamadan."}},
+    {"name": {"sv": "Rayy", "en": "Ray", "de": "Ray", "es": "Rayy", "fr": "Ray"}, "wikidata": "Q636188", "at": [51.434, 35.597], "from": 943, "to": 1029, "sources": ["wp-buyid-dynasty", "wd-buyid-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger en huvudstad för var och en av rikets tre grenar: Shiraz (Fars, 934–1062), Ray (Jibal, 943–1029) och Bagdad (Irak, 945–1055); Wikidata anger också Hamadan.", "en": "Wikipedia gives a capital for each of the three branches of the dynasty: Shiraz (Fars, 934–1062), Ray (Jibal, 943–1029) and Baghdad (Iraq, 945–1055); Wikidata also gives Hamadan.", "de": "Wikipedia nennt für jeden der drei Zweige der Dynastie eine Hauptstadt: Schiras (Fars, 934–1062), Ray (Dschibal, 943–1029) und Bagdad (Irak, 945–1055); Wikidata nennt außerdem Hamadan.", "es": "Wikipedia indica una capital para cada una de las tres ramas de la dinastía: Shiraz (Fars, 934–1062), Rayy (Yibal, 943–1029) y Bagdad (Irak, 945–1055); Wikidata indica también Hamadán.", "fr": "Wikipédia indique une capitale pour chacune des trois branches de la dynastie : Chiraz (Fars, 934–1062), Ray (Djibal, 943–1029) et Bagdad (Irak, 945–1055) ; Wikidata indique aussi Hamadan."}},
+    {"name": {"sv": "Bagdad", "en": "Baghdad", "de": "Bagdad", "es": "Bagdad", "fr": "Bagdad"}, "wikidata": "Q1530", "at": [44.366, 33.315], "from": 945, "sources": ["wp-buyid-dynasty", "wd-buyid-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger en huvudstad för var och en av rikets tre grenar: Shiraz (Fars, 934–1062), Ray (Jibal, 943–1029) och Bagdad (Irak, 945–1055); Wikidata anger också Hamadan.", "en": "Wikipedia gives a capital for each of the three branches of the dynasty: Shiraz (Fars, 934–1062), Ray (Jibal, 943–1029) and Baghdad (Iraq, 945–1055); Wikidata also gives Hamadan.", "de": "Wikipedia nennt für jeden der drei Zweige der Dynastie eine Hauptstadt: Schiras (Fars, 934–1062), Ray (Dschibal, 943–1029) und Bagdad (Irak, 945–1055); Wikidata nennt außerdem Hamadan.", "es": "Wikipedia indica una capital para cada una de las tres ramas de la dinastía: Shiraz (Fars, 934–1062), Rayy (Yibal, 943–1029) y Bagdad (Irak, 945–1055); Wikidata indica también Hamadán.", "fr": "Wikipédia indique une capitale pour chacune des trois branches de la dynastie : Chiraz (Fars, 934–1062), Ray (Djibal, 943–1029) et Bagdad (Irak, 945–1055) ; Wikidata indique aussi Hamadan."}}
+   ]
   },
   {
    "id": "heian-japan",
@@ -60049,7 +60071,12 @@
      "wd-goryeo"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kaesong", "en": "Kaesong", "de": "Kaesŏng", "es": "Kaesong", "fr": "Kaesŏng"}, "wikidata": "Q109079", "at": [126.553, 37.972], "to": 1232, "sources": ["wp-goryeo", "wd-goryeo", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Kaesong (Gaegyeong) som huvudstad med en not om flera namn och ett system med flera huvudstäder, och tillfälligt Cheorwon (918–919), Ganghwa (1232–1270) och Hanyang (1382–1383, 1390–1391); Wikidata anger Kaesong och Ganghwa (1232–1270). Hanyang visas inte, eftersom de källor som öppnats här saknar dess läge.", "en": "Wikipedia gives Kaesong (Gaegyeong) as the capital, with a note on several names and a system of multiple capitals, and temporarily Cheorwon (918–919), Ganghwa (1232–1270) and Hanyang (1382–1383, 1390–1391); Wikidata gives Kaesong and Ganghwa (1232–1270). Hanyang is not shown, because the sources opened here do not give its location.", "de": "Wikipedia nennt Kaesŏng (Gaegyeong) als Hauptstadt, mit einem Hinweis auf mehrere Namen und ein System mehrerer Hauptstädte, und vorübergehend Cheorwon (918–919), Ganghwa (1232–1270) und Hanyang (1382–1383, 1390–1391); Wikidata nennt Kaesŏng und Ganghwa (1232–1270). Hanyang wird nicht gezeigt, weil die hier geöffneten Quellen seine Lage nicht angeben.", "es": "Wikipedia indica Kaesong (Gaegyeong) como capital, con una nota sobre varios nombres y un sistema de varias capitales, y temporalmente Cheorwon (918–919), Ganghwa (1232–1270) y Hanyang (1382–1383, 1390–1391); Wikidata indica Kaesong y Ganghwa (1232–1270). Hanyang no se muestra porque las fuentes consultadas aquí no dan su ubicación.", "fr": "Wikipédia indique Kaesŏng (Gaegyeong) comme capitale, avec une note sur plusieurs noms et un système de plusieurs capitales, et temporairement Cheorwon (918–919), Ganghwa (1232–1270) et Hanyang (1382–1383, 1390–1391) ; Wikidata indique Kaesŏng et Ganghwa (1232–1270). Hanyang n’est pas affichée, car les sources consultées ici ne donnent pas son emplacement."}},
+    {"name": {"sv": "Ganghwado", "en": "Ganghwa Island", "de": "Ganghwa", "es": "Isla Ganghwa", "fr": "Kanghwa"}, "wikidata": "Q494786", "at": [126.44, 37.71], "from": 1232, "to": 1270, "sources": ["wp-goryeo", "wd-goryeo", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Kaesong", "en": "Kaesong", "de": "Kaesŏng", "es": "Kaesong", "fr": "Kaesŏng"}, "wikidata": "Q109079", "at": [126.553, 37.972], "from": 1270, "sources": ["wp-goryeo", "wd-goryeo", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Kaesong (Gaegyeong) som huvudstad med en not om flera namn och ett system med flera huvudstäder, och tillfälligt Cheorwon (918–919), Ganghwa (1232–1270) och Hanyang (1382–1383, 1390–1391); Wikidata anger Kaesong och Ganghwa (1232–1270). Hanyang visas inte, eftersom de källor som öppnats här saknar dess läge.", "en": "Wikipedia gives Kaesong (Gaegyeong) as the capital, with a note on several names and a system of multiple capitals, and temporarily Cheorwon (918–919), Ganghwa (1232–1270) and Hanyang (1382–1383, 1390–1391); Wikidata gives Kaesong and Ganghwa (1232–1270). Hanyang is not shown, because the sources opened here do not give its location.", "de": "Wikipedia nennt Kaesŏng (Gaegyeong) als Hauptstadt, mit einem Hinweis auf mehrere Namen und ein System mehrerer Hauptstädte, und vorübergehend Cheorwon (918–919), Ganghwa (1232–1270) und Hanyang (1382–1383, 1390–1391); Wikidata nennt Kaesŏng und Ganghwa (1232–1270). Hanyang wird nicht gezeigt, weil die hier geöffneten Quellen seine Lage nicht angeben.", "es": "Wikipedia indica Kaesong (Gaegyeong) como capital, con una nota sobre varios nombres y un sistema de varias capitales, y temporalmente Cheorwon (918–919), Ganghwa (1232–1270) y Hanyang (1382–1383, 1390–1391); Wikidata indica Kaesong y Ganghwa (1232–1270). Hanyang no se muestra porque las fuentes consultadas aquí no dan su ubicación.", "fr": "Wikipédia indique Kaesŏng (Gaegyeong) comme capitale, avec une note sur plusieurs noms et un système de plusieurs capitales, et temporairement Cheorwon (918–919), Ganghwa (1232–1270) et Hanyang (1382–1383, 1390–1391) ; Wikidata indique Kaesŏng et Ganghwa (1232–1270). Hanyang n’est pas affichée, car les sources consultées ici ne donnent pas son emplacement."}}
+   ]
   },
   {
    "id": "kungariket-georgien",
@@ -60093,7 +60120,11 @@
      "wd-kingdom-of-georgia"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kutaisi", "en": "Kutaisi", "de": "Kutaissi", "es": "Kutaisi", "fr": "Koutaïssi"}, "wikidata": "Q172415", "at": [42.706, 42.272], "to": 1122, "sources": ["wp-kingdom-of-georgia", "wd-kingdom-of-georgia", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Tbilisi", "en": "Tbilisi", "de": "Tiflis", "es": "Tiflis", "fr": "Tbilissi"}, "wikidata": "Q994", "at": [44.792, 41.722], "from": 1122, "sources": ["wp-kingdom-of-georgia", "wd-kingdom-of-georgia", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "saffariderna",
@@ -60466,6 +60497,11 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Jiankang", "en": "Jiankang", "de": "Jiankang", "es": "Jiankang", "fr": "Jiankang"}, "wikidata": "Q1330294", "at": [118.796, 32.058], "to": 552, "sources": ["wp-liang-dynasty", "wd-liang-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Jiankang 502–552 och 555–557 och Jiangling 552–555; Wikidata anger Jiankang till 555 och Nanjing 555–557. Åren här är Wikipedias.", "en": "Wikipedia gives Jiankang in 502–552 and 555–557 and Jiangling in 552–555; Wikidata gives Jiankang until 555 and Nanjing in 555–557. The years here are Wikipedia’s.", "de": "Wikipedia nennt Jiankang 502–552 und 555–557 und Jiangling 552–555; Wikidata nennt Jiankang bis 555 und Nanjing 555–557. Die Jahre hier sind die der Wikipedia.", "es": "Wikipedia indica Jiankang en 502–552 y 555–557 y Jiangling en 552–555; Wikidata indica Jiankang hasta 555 y Nankín en 555–557. Los años aquí son los de Wikipedia.", "fr": "Wikipédia indique Jiankang en 502–552 et 555–557 et Jiangling en 552–555 ; Wikidata indique Jiankang jusqu’en 555 et Nankin en 555–557. Les années sont ici celles de Wikipédia."}},
+    {"name": {"sv": "Jiangling", "en": "Jiangling County", "de": "Jiangling", "es": "Jiangling County", "fr": "xian de Jiangling"}, "wikidata": "Q1363632", "at": [112.411, 30.034], "from": 552, "to": 555, "sources": ["wp-liang-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Jiankang 502–552 och 555–557 och Jiangling 552–555; Wikidata anger Jiankang till 555 och Nanjing 555–557. Åren här är Wikipedias.", "en": "Wikipedia gives Jiankang in 502–552 and 555–557 and Jiangling in 552–555; Wikidata gives Jiankang until 555 and Nanjing in 555–557. The years here are Wikipedia’s.", "de": "Wikipedia nennt Jiankang 502–552 und 555–557 und Jiangling 552–555; Wikidata nennt Jiankang bis 555 und Nanjing 555–557. Die Jahre hier sind die der Wikipedia.", "es": "Wikipedia indica Jiankang en 502–552 y 555–557 y Jiangling en 552–555; Wikidata indica Jiankang hasta 555 y Nankín en 555–557. Los años aquí son los de Wikipedia.", "fr": "Wikipédia indique Jiankang en 502–552 et 555–557 et Jiangling en 552–555 ; Wikidata indique Jiankang jusqu’en 555 et Nankin en 555–557. Les années sont ici celles de Wikipédia."}},
+    {"name": {"sv": "Jiankang", "en": "Jiankang", "de": "Jiankang", "es": "Jiankang", "fr": "Jiankang"}, "wikidata": "Q1330294", "at": [118.796, 32.058], "from": 555, "sources": ["wp-liang-dynasty", "wd-liang-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Jiankang 502–552 och 555–557 och Jiangling 552–555; Wikidata anger Jiankang till 555 och Nanjing 555–557. Åren här är Wikipedias.", "en": "Wikipedia gives Jiankang in 502–552 and 555–557 and Jiangling in 552–555; Wikidata gives Jiankang until 555 and Nanjing in 555–557. The years here are Wikipedia’s.", "de": "Wikipedia nennt Jiankang 502–552 und 555–557 und Jiangling 552–555; Wikidata nennt Jiankang bis 555 und Nanjing 555–557. Die Jahre hier sind die der Wikipedia.", "es": "Wikipedia indica Jiankang en 502–552 y 555–557 y Jiangling en 552–555; Wikidata indica Jiankang hasta 555 y Nankín en 555–557. Los años aquí son los de Wikipedia.", "fr": "Wikipédia indique Jiankang en 502–552 et 555–557 et Jiangling en 552–555 ; Wikidata indique Jiankang jusqu’en 555 et Nankin en 555–557. Les années sont ici celles de Wikipédia."}}
    ]
   },
   {
@@ -62525,7 +62561,10 @@
      "wp-southern-tang"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Yangzhou", "en": "Yangzhou", "de": "Yangzhou", "es": "Yangzhou", "fr": "Yangzhou"}, "wikidata": "Q57906", "at": [119.436, 32.391], "sources": ["wp-yang-wu", "wd-yang-wu", "wikidata"], "review": "source-checked", "note": {"sv": "Källorna skiljer sig: Wikipedia anger Guangling (dagens Yangzhou) för hela riket; Wikidata anger Yangzhou 902–933 och Nanjing 933–937.", "en": "The sources differ: Wikipedia gives Guangling (present-day Yangzhou) for the whole period; Wikidata gives Yangzhou in 902–933 and Nanjing in 933–937.", "de": "Die Quellen weichen ab: Wikipedia nennt Guangling (das heutige Yangzhou) für die ganze Zeit; Wikidata nennt Yangzhou 902–933 und Nanjing 933–937.", "es": "Las fuentes difieren: Wikipedia indica Guangling (la actual Yangzhou) para todo el período; Wikidata indica Yangzhou en 902–933 y Nankín en 933–937.", "fr": "Les sources divergent : Wikipédia indique Guangling (l’actuelle Yangzhou) pour toute la période ; Wikidata indique Yangzhou en 902–933 et Nankin en 933–937."}}
+   ]
   },
   {
    "id": "wuyue",
@@ -63137,7 +63176,11 @@
      "wd-lyon"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Worms", "en": "Worms", "de": "Worms", "es": "Worms", "fr": "Worms"}, "wikidata": "Q3852", "at": [8.362, 49.63], "to": 437, "sources": ["wp-kingdom-of-the-burgundians", "wd-kingdom-of-the-burgundians", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Lyon", "en": "Lyon", "de": "Lyon", "es": "Lyon", "fr": "Lyon"}, "wikidata": "Q456", "at": [4.835, 45.767], "from": 461, "sources": ["wp-kingdom-of-the-burgundians", "wd-kingdom-of-the-burgundians", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Worms (411–437), Genève (443–461) och Lyon (461–534); Wikidata anger Worms (411–437) och Lyon (443–534). Genève visas inte, eftersom de källor som öppnats här saknar dess läge.", "en": "Wikipedia gives Worms (411–437), Geneva (443–461) and Lyon (461–534); Wikidata gives Worms (411–437) and Lyon (443–534). Geneva is not shown, because the sources opened here do not give its location.", "de": "Wikipedia nennt Worms (411–437), Genf (443–461) und Lyon (461–534); Wikidata nennt Worms (411–437) und Lyon (443–534). Genf wird nicht gezeigt, weil die hier geöffneten Quellen seine Lage nicht angeben.", "es": "Wikipedia indica Worms (411–437), Ginebra (443–461) y Lyon (461–534); Wikidata indica Worms (411–437) y Lyon (443–534). Ginebra no se muestra porque las fuentes consultadas aquí no dan su ubicación.", "fr": "Wikipédia indique Worms (411–437), Genève (443–461) et Lyon (461–534) ; Wikidata indique Worms (411–437) et Lyon (443–534). Genève n’est pas affichée, car les sources consultées ici ne donnent pas son emplacement."}}
+   ]
   },
   {
    "id": "vastra-chu",
@@ -63468,7 +63511,10 @@
      "wp-dabuyid-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Fuman", "en": "Fuman", "de": "Fuman", "es": "Fuman", "fr": "Fuman"}, "wikidata": "Q2151629", "at": [49.312, 37.224], "from": 660, "sources": ["wp-dabuyid-dynasty", "wd-dabuyid-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Fuman (660–760); Wikidata anger Fuman och Sari utan år.", "en": "Wikipedia gives Fuman (660–760); Wikidata gives Fuman and Sari without years.", "de": "Wikipedia nennt Fuman (660–760); Wikidata nennt Fuman und Sari ohne Jahre.", "es": "Wikipedia indica Fuman (660–760); Wikidata indica Fuman y Sarí sin años.", "fr": "Wikipédia indique Fuman (660–760) ; Wikidata indique Fuman et Sari, sans années."}}
+   ]
   },
   {
    "id": "silla",
@@ -63651,7 +63697,13 @@
      "wp-bagratid-armenia"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Bagaran", "en": "Bagaran", "de": "Bagaran", "es": "Bagaran", "fr": "Bagaran"}, "wikidata": "Q19817341", "at": [43.65, 40.2], "to": 890, "sources": ["wp-bagratid-armenia", "wd-bagratid-armenia", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Shirakavan", "en": "Shirakavan", "de": "Schirakawan", "es": "Shirakavan", "fr": "Shirakavan"}, "wikidata": "Q2632366", "at": [43.722, 40.716], "from": 890, "to": 929, "sources": ["wp-bagratid-armenia", "wd-bagratid-armenia", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Kars", "en": "Kars", "de": "Kars", "es": "Kars", "fr": "Kars"}, "wikidata": "Q127063", "at": [43.096, 40.608], "from": 929, "to": 961, "sources": ["wp-bagratid-armenia", "wd-bagratid-armenia", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Ani", "en": "Ani", "de": "Ani", "es": "Ani", "fr": "Ani"}, "wikidata": "Q546010", "at": [43.573, 40.508], "from": 961, "sources": ["wp-bagratid-armenia", "wd-bagratid-armenia", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "khadgadynastin",
@@ -63838,7 +63890,11 @@
      "wp-bejaia"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Al Qal'a av Beni Hammad", "en": "Qal'at Bani Hammad", "de": "Beni-Hammad-Festung", "es": "Al-Qal'a de Beni Hammad", "fr": "Kalâa des Béni Hammad"}, "wikidata": "Q500367", "at": [4.793, 35.814], "to": 1090, "sources": ["wp-hammadid-dynasty", "wd-hammadid-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Qal’at Bani Hammad (cirka 1007–1090) och Béjaïa (cirka 1090–1152); Wikidata anger båda utan år. Året för bytet är ungefärligt.", "en": "Wikipedia gives Qal’at Bani Hammad (c. 1007–1090) and Béjaïa (c. 1090–1152); Wikidata gives both without years. The year of the move is approximate.", "de": "Wikipedia nennt Qal’at Bani Hammad (um 1007–1090) und Bejaia (um 1090–1152); Wikidata nennt beide ohne Jahre. Das Jahr des Wechsels ist ungefähr.", "es": "Wikipedia indica Al-Qal’a de Beni Hammad (hacia 1007–1090) y Bugía (hacia 1090–1152); Wikidata indica ambas sin años. El año del traslado es aproximado.", "fr": "Wikipédia indique la Kalâa des Béni Hammad (vers 1007–1090) et Béjaïa (vers 1090–1152) ; Wikidata indique les deux, sans années. L’année du transfert est approximative."}},
+    {"name": {"sv": "Béjaïa", "en": "Béjaïa", "de": "Bejaia", "es": "Bugía", "fr": "Béjaïa"}, "wikidata": "Q59975", "at": [5.064, 36.751], "from": 1090, "sources": ["wp-hammadid-dynasty", "wd-hammadid-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Qal’at Bani Hammad (cirka 1007–1090) och Béjaïa (cirka 1090–1152); Wikidata anger båda utan år. Året för bytet är ungefärligt.", "en": "Wikipedia gives Qal’at Bani Hammad (c. 1007–1090) and Béjaïa (c. 1090–1152); Wikidata gives both without years. The year of the move is approximate.", "de": "Wikipedia nennt Qal’at Bani Hammad (um 1007–1090) und Bejaia (um 1090–1152); Wikidata nennt beide ohne Jahre. Das Jahr des Wechsels ist ungefähr.", "es": "Wikipedia indica Al-Qal’a de Beni Hammad (hacia 1007–1090) y Bugía (hacia 1090–1152); Wikidata indica ambas sin años. El año del traslado es aproximado.", "fr": "Wikipédia indique la Kalâa des Béni Hammad (vers 1007–1090) et Béjaïa (vers 1090–1152) ; Wikidata indique les deux, sans années. L’année du transfert est approximative."}}
+   ]
   },
   {
    "id": "taifan-badajoz",
@@ -64506,7 +64562,10 @@
      "wd-mahdia"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Mahdia", "en": "Mahdia", "de": "Mahdia", "es": "Mahdia", "fr": "Mahdia"}, "wikidata": "Q466054", "at": [11.062, 35.505], "from": 1057, "sources": ["wp-zirid-dynasty", "wd-zirid-dynasty", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "stormahren",
