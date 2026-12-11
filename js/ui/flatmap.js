@@ -604,6 +604,40 @@ export class FlatMap {
     // Regionvyn med platsens händelser: numrerade markörer, bricka, högar och ortnamn (#1642) i stället för medaljerna
     if (this._region && this.regionMarks.active) { this._hideMarkers(); this.regionMarks.render(ctx); }
     else this._renderMarkers(ctx);
+    if (this._flow) this.drawFlow(); // flödet följer kartans vy när man panorerar och zoomar (#399)
+  }
+
+  /**
+   * Flödesmotorn (#399): flödesbilden (globe.flowCanvas) visas på en egen genomskinlig canvas ovanpå kartan, under etiketterna, så
+   * att bara den ritas om medan flödet rör sig och kartan, medaljerna och etiketterna står kvar. Skapas bara när ett flöde slås på.
+   */
+  enableFlow(source) {
+    if (this._flow) return;
+    const c = document.createElement('canvas');
+    c.className = 'flat-flow'; c.setAttribute('aria-hidden', 'true');
+    this.canvas.after(c);
+    this._flow = { canvas: c, ctx: c.getContext('2d'), source, on: false };
+  }
+
+  /**
+   * Ritar flödesbilden i kartans vy. on = om det finns ett flöde (annars töms ytan); utan argument som senast. Ytan har en bildpunkt
+   * per CSS-pixel, inte skärmens upplösning: flödesbilden är bara 1024 bred, så fler bildpunkter blir inte skarpare men kostar
+   * mer varje bildruta (i mobilen med devicePixelRatio 2 fyra gånger så många).
+   */
+  drawFlow(on = this._flow?.on) {
+    const f = this._flow;
+    if (!f) return;
+    f.on = !!on;
+    if (this.hidden || !this.w) return;
+    const { canvas: c, ctx } = f;
+    const k = Math.min(1, 1 / this.dpr), w = Math.round(this.canvas.width * k), h = Math.round(this.canvas.height * k);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    if (!f.on) return;
+    ctx.imageSmoothingEnabled = true;
+    ctx.setTransform(w / this.canvas.width, 0, 0, h / this.canvas.height, 0, 0); // _blit räknar i kartans enhetspixlar
+    this._blit(ctx, [f.source]);
   }
 
   /** Medaljerna, klungorna och etiketterna göms (regionvyn ritar sina egna markörer, #1642). */
@@ -625,7 +659,8 @@ export class FlatMap {
       const sx0 = Math.max(0, x0 - k * IMG_W), sx1 = Math.min(IMG_W, x0 + cw / Sx - k * IMG_W);
       if (sx1 <= sx0) continue;
       const dx0 = Math.round((k * IMG_W + sx0 - x0) * Sx), dx1 = Math.round((k * IMG_W + sx1 - x0) * Sx);
-      for (const src of sources) ctx.drawImage(src, sx0, sy0, sx1 - sx0, sy1 - sy0, dx0, dy0, dx1 - dx0, dy1 - dy0);
+      // k: bildens bredd mot 4096 (flödesbilden, #399, är mindre än grundkartan och lagerbilden; för dem är k = 1)
+      for (const src of sources) { const k = src.width / IMG_W; ctx.drawImage(src, sx0 * k, sy0 * k, (sx1 - sx0) * k, (sy1 - sy0) * k, dx0, dy0, dx1 - dx0, dy1 - dy0); }
     }
   }
 

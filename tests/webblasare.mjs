@@ -13393,6 +13393,89 @@ async function run(browser, vp) {
     return `${n} pixlar ändras när Resor och handelsvägar slås på`;
   });
 
+  // Flödesmotorn (#399, beslut 2026-12-11): flödet är av för besökare (ingen flödesbild, ingen hämtning av provdatan). Med provparametern
+  // ?flodesprov=1 ritas prickar ur provdatan (tests/fixtures/flodesprov.json, som inte publiceras och därför serveras här) på klotet och
+  // i Platt vy; de rör sig bara medan uppspelningen spelar och står still vid paus och vid minskad rörelse (prefers-reduced-motion)
+  await check('flödesprovet (#399): av för besökare, prickar ur provdata på klotet och i Platt vy, stilla vid paus och minskad rörelse', async () => {
+    const vanlig = await page.evaluate(() => ({
+      flow: document.getElementById('globe-canvas').dataset.flow ?? null,
+      canvas: !!document.querySelector('.flat-flow'),
+      fetched: performance.getEntriesByType('resource').some(e => e.name.includes('flodesprov')),
+    }));
+    if (vanlig.flow !== null || vanlig.canvas || vanlig.fetched) throw new Error(`flödet syns eller laddas utan provparametern: ${JSON.stringify(vanlig)}`);
+    const prov = fs.readFileSync(new URL('./fixtures/flodesprov.json', import.meta.url), 'utf8');
+    const sv = JSON.parse(fs.readFileSync(new URL('../data/ui/sv.json', import.meta.url), 'utf8'));
+    const open = async (ctx) => {
+      const pg = await ctx.newPage();
+      const fel = [];
+      pg.on('pageerror', e => fel.push(e.message));
+      pg.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url || '')) fel.push(m.text()); });
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await pg.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await pg.route(u => isFont(u.href), r => r.abort());
+      }
+      await pg.route(u => u.pathname.endsWith('/tests/fixtures/flodesprov.json'), r => r.fulfill({ status: 200, contentType: 'application/json', body: prov }));
+      await pg.goto(`${BASE}?flodesprov=1#y=1750&l=routes`);
+      await pg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await pg.waitForFunction(() => Number(document.getElementById('globe-canvas').dataset.flow?.split(',')[0]) > 0, null, { timeout: T.step });
+      return { pg, fel };
+    };
+    const status = pg => pg.evaluate(() => {
+      const [n, frames, clock, size] = document.getElementById('globe-canvas').dataset.flow.split(',');
+      return { n: Number(n), frames: Number(frames), clock: Number(clock), size, playing: document.getElementById('btn-play').getAttribute('aria-pressed') === 'true' };
+    });
+    const playBtn = pg => pg.evaluate(() => document.getElementById('btn-play').click());
+    const { pg, fel } = await open(context);
+    let note = '';
+    try {
+      const a = await status(pg);
+      if (a.size !== '1024x512') throw new Error(`flödesbilden är ${a.size}, inte 1024x512`);
+      if (a.frames !== 0 || a.clock !== 0) throw new Error(`flödet rör sig utan uppspelning: ${JSON.stringify(a)}`);
+      // Teckenförklaringen: en prick står för ett fast antal människor, och att siffrorna är provdata (synlig text, inga råa nycklar)
+      const legend = await pg.evaluate(() => document.querySelector('#religion-legend [data-image-note="flow"]')?.textContent ?? '');
+      const unit = sv['legend.flowUnit'].split('{n}')[0].trim();
+      if (!legend.includes(unit) || !legend.includes(sv['legend.flowProv'].slice(0, 20)) || /legend\.flow/.test(legend)) throw new Error(`teckenförklaringen saknar flödets rad: "${legend.slice(0, 160)}"`);
+      await playBtn(pg);
+      await pg.waitForFunction(() => { const s = document.getElementById('globe-canvas').dataset.flow.split(','); return Number(s[1]) > 5 && Number(s[2]) > 0; }, null, { timeout: T.step });
+      await playBtn(pg);
+      await pg.waitForFunction(() => document.getElementById('btn-play').getAttribute('aria-pressed') === 'false', null, { timeout: T.step });
+      const b = await status(pg);
+      await pg.waitForTimeout(800);
+      const c = await status(pg);
+      if (c.frames !== b.frames || c.clock !== b.clock) throw new Error(`flödet rör sig efter paus: ${JSON.stringify(b)} → ${JSON.stringify(c)}`);
+      // Platt vy: flödesbilden på en egen canvas ovanpå kartan, med prickar
+      await pg.evaluate(() => document.getElementById('btn-flat').click());
+      await pg.waitForSelector('#flat-view', { state: 'visible', timeout: T.step });
+      await pg.waitForFunction(() => {
+        const cv = document.querySelector('#flat-box .flat-flow');
+        if (!cv?.width) return false;
+        const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
+        for (let i = 3; i < d.length; i += 4) if (d[i] > 0) return true;
+        return false;
+      }, null, { timeout: T.step });
+      await pg.screenshot({ path: path.join(OUT, `${vp.name}-flodesprov-platt.png`) });
+      if (fel.length) throw new Error(`fel i provsidan: ${fel.join(' | ')}`);
+      note = `${a.n} prickar ur provdatan, ${c.frames} bildrutor med rörelse under uppspelningen`;
+    } finally {
+      await pg.close();
+    }
+    // Minskad rörelse: prickarna ritas men flyttas inte, också medan uppspelningen spelar
+    const rctx = await newTestContext(browser, { viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+    try {
+      const r = await open(rctx);
+      await playBtn(r.pg);
+      await r.pg.waitForFunction(() => document.getElementById('btn-play').getAttribute('aria-pressed') === 'true', null, { timeout: T.step });
+      await r.pg.waitForTimeout(1200);
+      const d = await status(r.pg);
+      if (d.frames !== 0 || d.clock !== 0) throw new Error(`flödet rör sig med prefers-reduced-motion: ${JSON.stringify(d)}`);
+      if (r.fel.length) throw new Error(`fel i provsidan med minskad rörelse: ${r.fel.join(' | ')}`);
+    } finally {
+      await rctx.close();
+    }
+    return note;
+  });
+
   await check('nattljus syns från 2016', async () => {
     await jumpTo(2016);
     const n = await layerDraws('nattljus', 5000);
