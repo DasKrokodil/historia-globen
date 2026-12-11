@@ -1928,11 +1928,11 @@
     { "id": "natural-earth-relief", "title": "Natural Earth 1:10m Shaded Relief (SR_HR 2.0.0, med ne_10m_land)", "url": "https://www.naturalearthdata.com/downloads/10m-raster-data/10m-shaded-relief/", "license": "Public domain", "checked": "2026-12-09" },
     {
       "id": "gebco-2026",
-      "title": "GEBCO_2026 Grid (15 bågsekunder; på land söder om 60° N SRTM15+ V2.8, med ne_10m_land)",
+      "title": "GEBCO_2026 Grid (15 bågsekunder; på land SRTM15+ V2.8 söder om 60° N och GMTED2010 m.fl. norr därom, med ne_10m_land)",
       "url": "https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2026-grid",
       "license": "Public domain",
       "checked": "2026-12-11",
-      "note": "Användarvillkor (https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use, lästa 2026-12-11): placerad i public domain, får kopieras, bearbetas och användas kommersiellt; källan ska anges. GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid - a continuous terrain model for oceans and land at 15 arc-second intervals. doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa"
+      "note": "Användarvillkor (https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use, lästa 2026-12-11): placerad i public domain, får kopieras, bearbetas och användas kommersiellt; källan ska anges. GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid - a continuous terrain model for oceans and land at 15 arc-second intervals. doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa. Norr om 60° N kommer landet enligt GEBCO:s sida i huvudsak ur andra källor (BedMachine Grönland, Svalbards terrängmodell, GMTED2010, GSHHG); USGS märker GMTED2010 \"Public Domain\" (sidan lästes 2026-12-11, källistan i GMTED:s metadata gick inte att läsa)."
     },
     { "id": "wp-land-saint-kitts-och-nevis", "title": "Saint Kitts and Nevis – Wikipedia (faktarutan: självständighet)", "url": "https://en.wikipedia.org/wiki/Saint_Kitts_and_Nevis", "license": "CC BY-SA 4.0", "checked": "2026-11-07" },
     { "id": "wp-land-mikronesiska-federationen", "title": "Federated States of Micronesia – Wikipedia (faktarutan: självständighet)", "url": "https://en.wikipedia.org/wiki/Federated_States_of_Micronesia", "license": "CC BY-SA 4.0", "checked": "2026-11-07" },
