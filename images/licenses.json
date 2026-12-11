@@ -2478,6 +2478,21 @@
       }
     },
     {
+      "eventId": "chinchorromumier",
+      "eventTitle": "Chinchorromumierna",
+      "file": "images/events/chinchorromumier.webp",
+      "kind": "historisk",
+      "credit": "Pablo Trincado / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-chinchorromumier",
+        "title": "Momia cultura chinchorro año 3000 AC – Pablo Trincado (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Momia_cultura_chinchorro_a%C3%B1o_3000_AC.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "chor-minor-byggs-i-buchara",
       "eventTitle": "Chor Minor byggs i Buchara",
       "file": "images/events/chor-minor-byggs-i-buchara.webp",
@@ -6918,6 +6933,21 @@
       }
     },
     {
+      "eventId": "koster-hundgravar",
+      "eventTitle": "Amerikas äldsta kända hundgravar",
+      "file": "images/events/koster-hundgravar.webp",
+      "kind": "historisk",
+      "credit": "Arthur Greenberg / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-koster-hundgravar",
+        "title": "College students work with archaeologists at \"Koster dig\" an ancient Indian burial site – Arthur Greenberg, NARA 552495 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:COLLEGE_STUDENTS_WORK_WITH_ARCHAEOLOGISTS_AT_%22KOSTER_DIG%22_AN_ANCIENT_INDIAN_BURIAL_SITE_-_NARA_-_552495.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "kot-diji",
       "eventTitle": "Kot Diji före Indusstäderna",
       "file": "images/events/kot-diji.webp",
@@ -8454,6 +8484,36 @@
       }
     },
     {
+      "eventId": "monte-alban-grundas",
+      "eventTitle": "Monte Albán grundas",
+      "file": "images/events/monte-alban-grundas.webp",
+      "kind": "historisk",
+      "credit": "Hajor / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-monte-alban-grundas",
+        "title": "Monte Albán archeological site, Oaxaca – Hajor (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Monte_Alb%C3%A1n_archeological_site,_Oaxaca.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "monte-verde",
+      "eventTitle": "Boplatsen Monte Verde i Chile",
+      "file": "images/events/monte-verde.webp",
+      "kind": "historisk",
+      "credit": "Rodolfo Ditzel Lacoa / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-monte-verde",
+        "title": "Monte Verde 3 – Rodolfo Ditzel Lacoa (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Monte_Verde_3.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "montrealprotokollet",
       "eventTitle": "Montrealprotokollet skyddar ozonlagret",
       "file": "images/events/montrealprotokollet.webp",
@@ -9162,6 +9222,21 @@
       }
     },
     {
+      "eventId": "olmekerna-san-lorenzo",
+      "eventTitle": "Olmekernas San Lorenzo och kolossalhuvudena",
+      "file": "images/events/olmekerna-san-lorenzo.webp",
+      "kind": "historisk",
+      "credit": "Fotografen namnges inte på filsidan / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-olmekerna-san-lorenzo",
+        "title": "CabezaColosal1 MuseoXalapa v1.1 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:CabezaColosal1_MuseoXalapa_v1.1.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "olympiska-sommarspelen-i-sydney-2000",
       "eventTitle": "Olympiska sommarspelen i Sydney",
       "file": "images/events/olympiska-sommarspelen-i-sydney-2000.webp",
@@ -9621,6 +9696,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Paquim%C3%A9_(ruinas)_(3451489543).jpg",
         "license": "CC BY 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "paracaskulturen",
+      "eventTitle": "Paracaskulturen och dess textilier",
+      "file": "images/events/paracaskulturen.webp",
+      "kind": "historisk",
+      "credit": "Marcin Tlustochowicz / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-paracaskulturen",
+        "title": "ParacasSkullsIcaMuseum – Marcin Tlustochowicz (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:ParacasSkullsIcaMuseum.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -12360,6 +12450,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Sankore_Moske_Timboektoe.JPG",
         "license": "CC BY 2.5 NL",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "saqqaqkulturen",
+      "eventTitle": "Saqqaqkulturen på Grönland",
+      "file": "images/events/saqqaqkulturen.webp",
+      "kind": "historisk",
+      "credit": "Christian Pingel, 1843 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-saqqaqkulturen",
+        "title": "Artefact saqqaquien baie Disko 3 – Christian Pingel, 1843 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Artefact_saqqaquien_baie_Disko_3.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {

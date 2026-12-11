@@ -1535,3 +1535,20 @@ Tio av arton händelser fick en bild (`eichmannrattegangen-1961`, `rahima-banu-s
 | `skogsrattighetslagen-i-indien` | Bara en paradvagn från 2011 och ett porträtt av en minister, inget som visar lagen. |
 | `indien-forklaras-poliofritt` | Bara gatubilder från Delhi 1954 utan koppling till poliofriheten 2014. |
 | `aktenskap-for-par-av-samma-kon` | Båda kandidaterna är från Pride i London 2016, alltså fel plats. |
+## Amerika förhistoria, omgång 1 av 3 (#3088, 2026-12-11)
+
+Kandidaterna hämtades hemifrån (`inkommande/kandidater-amerika`; samma filer finns i `inkommande/kandidater-nya-satt`). Sju av arton händelser fick bild. De här elva lämnades:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `clovis-kulturen` | Fotot av en Clovisspets på British Museum (Mike Peel) är bra, och filsidan anger CC BY-SA 4.0 i mallen `self`, men verktyget känner inte igen licensen när mallen har en inbäddad mall (attributionsraden), så licensen flaggades. En människa kan godkänna den (filsidan: CC BY-SA 4.0). |
+| `lapa-do-santo-begravningar` | Licensen är museets egen mall `{{MAE-license}}` (CC BY-SA 4.0 enligt mallen), som verktyget inte känner igen. Bilden är en figur ur en vetenskaplig artikel (flygfoto och skelettet efter ett femårigt barn); vi avstår hellre tills en människa har bedömt den. |
+| `kopparkulturen-vid-stora-sjoarna` | Enda kandidaten är ett kopparstick från cirka 1685 av lustparken i Enghien nära Bryssel, fel motiv. |
+| `chinchorro-tatuering` | Den ena kandidaten (ett nutida foto av en rappare) gick inte att hämta och är fel motiv; den andra är en sida om Haidakonst ur en amerikansk rapport från 1888, inte Chinchorrokulturen. |
+| `el-manati-offermossen` | Bara en modern karta över olmekernas kärnområde. |
+| `paso-de-la-amada-bollplan` | Enda kandidaten, en figur av en bollspelare i Walters Art Museum, är bara 160 px bred. |
+| `cascajalblocket` | En nutida teckning som enligt filsidan bara är ”löst” baserad på ett lågupplöst pressfoto av blocket, så den återger inte tecknen säkert. |
+| `trepanation-i-paracaskulturen` | Kandidaterna är samma foto av avlånga skallar som `paracaskulturen` fick (och ett utsnitt av det); ingen trepanation syns. |
+| `el-mirador` | Fotot av pyramiden El Tigre är bara 400 × 300 px. |
+| `dorsetkulturen` | Bara två nutida bilder av ekoregioner på Grönland, inte Dorsetkulturen eller Kinngait. |
+| `saladoider-nar-antillerna` | En nutida schematisk teckning (570 px) av en hällristning på Martinique; filsidan kopplar den inte till saladoiderna. |
