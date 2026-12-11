@@ -18270,6 +18270,21 @@
       }
     },
     {
+      "eventId": "stockholmskonferensen-1972",
+      "eventTitle": "FN:s miljökonferens i Stockholm",
+      "file": "images/events/stockholmskonferensen-1972.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf (Pressens Bild) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-stockholmskonferensen-1972",
+        "title": "UN-environment-in-Stockholm-1972 – Anonymous Unknown author / Pressens Bild (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:UN-environment-in-Stockholm-1972.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "stonehenge",
       "eventTitle": "Stonehenge byggs",
       "file": "images/events/stonehenge.webp",
