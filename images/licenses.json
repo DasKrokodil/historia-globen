@@ -4215,6 +4215,21 @@
       }
     },
     {
+      "eventId": "genpeikriget",
+      "eventTitle": "Genpeikriget",
+      "file": "images/events/genpeikriget.webp",
+      "kind": "historisk",
+      "credit": "Kanō Motonobu (tillskriven) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-genpeikriget",
+        "title": "Genpei kassen – Kanō Motonobu (tillskriven) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Genpei_kassen.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "ghanas-sjalvstandighet",
       "eventTitle": "Ghana blir självständigt",
       "file": "images/events/ghanas-sjalvstandighet.webp",
@@ -16512,6 +16527,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Grand_Prismatic_Spring_2013.jpg",
         "license": "CC BY 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "yingpanmannen",
+      "eventTitle": "Yingpanmannen vid Sidenvägen",
+      "file": "images/events/yingpanmannen.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-yingpanmannen",
+        "title": "Details of fabric of Yingpan Man (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Details_of_fabric_of_Yingpan_Man.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
