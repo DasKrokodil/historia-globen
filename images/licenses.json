@@ -153,6 +153,21 @@
       }
     },
     {
+      "eventId": "akinchi-forsta-azerbajdzjanska-tidningen-1875",
+      "eventTitle": "Akinchi, den första tidningen på azerbajdzjanska",
+      "file": "images/events/akinchi-forsta-azerbajdzjanska-tidningen-1875.webp",
+      "kind": "historisk",
+      "credit": "Hasan bey Zardabi / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-akinchi-forsta-azerbajdzjanska-tidningen-1875",
+        "title": "Əkinçi 1875 N1 – Hasan bey Zardabi (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:%C6%8Fkin%C3%A7i_1875_N1.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "akkos-fall-1291",
       "eventTitle": "Akkos fall",
       "file": "images/events/akkos-fall-1291.webp",
@@ -249,6 +264,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:University_of_Al_Qaraouiyine.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "alam-ara-har-premiar-1931",
+      "eventTitle": "Alam Ara, Indiens första ljudfilm",
+      "file": "images/events/alam-ara-har-premiar-1931.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-alam-ara-har-premiar-1931",
+        "title": "Ardeshir Irani recording Alam Ara, 1931 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ardeshir_Irani_recording_Alam_Ara,_1931.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -4911,6 +4941,21 @@
       }
     },
     {
+      "eventId": "hungersnoden-i-indien-1876",
+      "eventTitle": "Den stora hungersnöden i Indien 1876–1878",
+      "file": "images/events/hungersnoden-i-indien-1876.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär (The Illustrated London News) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-hungersnoden-i-indien-1876",
+        "title": "Famine in India Natives Waiting for Relief in Bangalore – Illustrated London News/scan by Adam63 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Famine_in_India_Natives_Waiting_for_Relief_in_Bangalore.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "ibn-al-haytham-optikens-bok",
       "eventTitle": "Ibn al-Haytham skriver Optikens bok i Kairo",
       "file": "images/events/ibn-al-haytham-optikens-bok.webp",
@@ -5718,6 +5763,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Okuni_kabuki_byobu-zu.jpg",
         "license": "Public domain",
         "checked": "2026-11-12"
+      }
+    },
+    {
+      "eventId": "kaghaz-e-akhbar-forsta-tidningen-i-iran-1837",
+      "eventTitle": "Irans första tidning, Kaghaz-e Akhbar",
+      "file": "images/events/kaghaz-e-akhbar-forsta-tidningen-i-iran-1837.webp",
+      "kind": "historisk",
+      "credit": "Kaghaz-e Akhbar / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-kaghaz-e-akhbar-forsta-tidningen-i-iran-1837",
+        "title": "The Jumada al-Ula 1253 (3 August 1837 – 1 September 1837) issue of Kaghaz-e Akhbar – Kaghaz-e Akhbar (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Jumada_al-Ula_1253_(3_August_1837_%E2%80%93_1_September_1837)_issue_of_Kaghaz-e_Akhbar.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -8688,6 +8748,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Wien_-_OPEC-Zentrale_(a).JPG",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "operan-i-tbilisi-oppnar-1851",
+      "eventTitle": "Operan i Tbilisi öppnar",
+      "file": "images/events/operan-i-tbilisi-oppnar-1851.webp",
+      "kind": "historisk",
+      "credit": "Francisco Anzola / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-operan-i-tbilisi-oppnar-1851",
+        "title": "National Opera House. Tbilisi, Georgia – Francisco Anzola (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:National_Opera_House._Tbilisi,_Georgia.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-11"
       }
     },
     {
