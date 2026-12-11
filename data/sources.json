@@ -7731,6 +7731,11 @@
     {"id": "wp-jin-dynasty-266-420", "title": "Jin dynasty (266–420) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Jin_dynasty_(266%E2%80%93420)", "license": "CC BY-SA 4.0", "checked": "2026-12-10"},
     {"id": "nasa-apollo11-sp4029", "title": "NASA, Apollo by the Numbers: Apollo 11, Mission Summary", "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm", "license": "Public domain", "checked": "2026-12-08"},
     {"id": "nasa-apollo11-goss-377", "title": "NASA: Apollo 11 Technical Air-to-Ground Voice Transcription, GOSS NET 1, band 70/24, s. 377", "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11transcript_tec.html", "license": "Public domain", "checked": "2026-12-08"},
-    {"id": "nasa-apollo11-presskonferens", "title": "NASA: Apollo 11 30th Anniversary Press Conference, frågan till Neil Armstrong om ordet ”a”", "url": "https://www.nasa.gov/wp-content/uploads/static/history/ap11ann/pressconf.htm", "license": "Public domain", "checked": "2026-12-08"}
+    {"id": "nasa-apollo11-presskonferens", "title": "NASA: Apollo 11 30th Anniversary Press Conference, frågan till Neil Armstrong om ordet ”a”", "url": "https://www.nasa.gov/wp-content/uploads/static/history/ap11ann/pressconf.htm", "license": "Public domain", "checked": "2026-12-08"},
+    {"id": "wd-sikh-confederacy", "title": "Sikh Confederacy (Q2578028) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2578028", "license": "CC0", "checked": "2026-12-11"},
+    {"id": "wp-sikh-confederacy", "title": "Sikh Confederacy – Wikipedia (engelska)", "url": "https://en.wikipedia.org/wiki/Sikh_Confederacy", "license": "CC BY-SA 4.0", "checked": "2026-12-11"},
+    {"id": "wd-amritsar", "title": "Amritsar (Q48403) – Wikidata", "url": "https://www.wikidata.org/wiki/Q48403", "license": "CC0", "checked": "2026-12-11"},
+    {"id": "wd-federal-league", "title": "Federal League (Q2625228) – Wikidata", "url": "https://www.wikidata.org/wiki/Q2625228", "license": "CC0", "checked": "2026-12-11"},
+    {"id": "wp-federal-league", "title": "Federal League (1815–1820) – Wikipedia (engelska)", "url": "https://en.wikipedia.org/wiki/Federal_League_(1815%E2%80%931820)", "license": "CC BY-SA 4.0", "checked": "2026-12-11"}
   ]
 }
