@@ -186,6 +186,12 @@ DasKrokodil beslutade 2026-11-29 att kartan följer Cliopatrias linje längs Don
 ### 21. Gränsen mellan Kina och Indien (Aksai Chin, Arunachal Pradesh) och Hongkong, Macao och Taiwan i Kinas kontur (#2528, 2026-12-02)
 - Punktprov mot Kinas kontur: Aksai Chin ligger innanför (Kina förvaltar området, Indien gör anspråk på det), Tawang i Arunachal Pradesh utanför, och Hongkong, Macao och Taipei utanför (de ritas som egna områden i Natural Earth). Noten på kortet säger det öppet och att kortet visar den linje kartdatan visar, alltså vem som kontrollerar områdena och inte vem de tillhör. Källa för gränsfrågan: [Sino-Indian border dispute, Wikipedia](https://en.wikipedia.org/wiki/Sino-Indian_border_dispute) (sekundärkälla). Taiwan har eget kort längre fram (fall 10).
 
+### 22. Guayana Esequiba (Guyana och Venezuela, 2026-12-11)
+- **Sveriges hållning:** inte undersökt. UD:s sidor om Guyana och Venezuela har inte öppnats, så ingen hållning anges.
+- **Vad vi ritar:** Natural Earths kontur (1:50m) räknar området väster om Essequibofloden till Guyana, som förvaltar det. Engelska Wikipedias artikel om Venezuela märker området "territory claimed but not controlled" i kartans förklaring, länkad till [Guyana–Venezuela territorial dispute](https://en.wikipedia.org/wiki/Guyana%E2%80%93Venezuela_territorial_dispute); fakta om själva tvisten har inte hämtats därifrån.
+- **Gjort:** noten i `introNotes` på både Guyanas och Venezuelas landskort säger öppet att konturen följer Natural Earth och att Venezuela gör anspråk på en del av området utan att styra det. Ingen händelse läggs på området på grund av tvisten.
+- **Beslut av DasKrokodil:** väntar (förslaget ligger i pull requesten för Amerika, omgång 1).
+
 ## Ockupation och inbördeskrig (#1332, beslut 2026-11-13)
 
 Regeln ([beslut/2026-11-13-ockupation-och-inbordeskrig.md](beslut/2026-11-13-ockupation-och-inbordeskrig.md), DasKrokodils svar på #1332): där Cliopatria efter 1945 ritar en ockupationsmakt eller en part i ett inbördeskrig i stället för en stat, ritas den **internationellt erkända staten**, och ockupationen eller kontrollen står med källa i rutan Om kartan. Det är en annan fråga än fallen ovan: där gäller Sveriges hållning om vem ett område tillhör, här vilken stat som ritas när Cliopatria ritar en makt som kontrollerade landet.
