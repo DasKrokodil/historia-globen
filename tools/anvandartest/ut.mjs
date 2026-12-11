@@ -55,6 +55,8 @@ async function daemon(argv) {
   const ctx = await browser.newContext({ ...profil.ctx, locale: språk === 'sv' ? 'sv-SE' : språk, reducedMotion: argv.includes('--lugn-rorelse') ? 'reduce' : 'no-preference' });
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
+  const synfel = arg(argv, 'synfel', '');
+  if (synfel) await cdp.send('Emulation.setEmulatedVisionDeficiency', { type: synfel }); // protanopia, deuteranopia, tritanopia, achromatopsia
   const konsol = [];
   page.on('console', (m) => { if (m.type() === 'error') konsol.push(m.text().slice(0, 200)); });
   page.on('pageerror', (e) => konsol.push('SIDFEL ' + e.message.slice(0, 200)));

@@ -1,0 +1,41 @@
+{
+ "enhet": "projektor",
+ "språk": "sv",
+ "frö": 2,
+ "jitter": 0,
+ "handlingar": 14,
+ "möjliga_döda_klick": 2,
+ "konsolfel": 0,
+ "tid_s": 174,
+ "möjliga_döda_klick_rader": [
+  {
+   "steg": 6,
+   "cmd": "tryckpa",
+   "args": [
+    "Skriv ut elev- och lärarblad"
+   ],
+   "mål": {
+    "tagg": "button",
+    "id": "lesson-print",
+    "text": "Skriv ut elev- och lärarblad",
+    "storlek": "210×38"
+   }
+  },
+  {
+   "steg": 8,
+   "cmd": "tryck",
+   "args": [
+    1644,
+    23
+   ],
+   "mål": {
+    "tagg": "button",
+    "id": "lesson-print",
+    "text": "Skriv ut elev- och lärarblad",
+    "storlek": "210×38"
+   }
+  }
+ ],
+ "konsolfel_unika": [],
+ "körmapp_med_skärmbilder": "omgang/vag2/p2-johan-projektor/bild"
+}

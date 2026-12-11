@@ -19,6 +19,7 @@ export function enhetsprofil(namn) {
     // Dator
     dator: { beskrivning: 'Dator 1440×900', puls: false, ctx: { viewport: { width: 1440, height: 900 } } },
     dator1280: { beskrivning: 'Dator 1280×800', puls: false, ctx: { viewport: { width: 1280, height: 800 } } },
+    dator125: { beskrivning: 'Dator 1280×800 med sidzoom 125 % (1024×640 CSS-px)', puls: false, ctx: { viewport: { width: 1024, height: 640 } } },
     dator1366: { beskrivning: 'Skolbärbar 1366×768', puls: false, ctx: { viewport: { width: 1366, height: 768 } } },
     projektor: { beskrivning: 'Projektor 1920×1080', puls: false, ctx: { viewport: { width: 1920, height: 1080 } } },
     zoom200: { beskrivning: '200 % zoom av 1280×800 (640×400 CSS-px)', puls: false, ctx: { viewport: { width: 640, height: 400 } } },
@@ -28,4 +29,4 @@ export function enhetsprofil(namn) {
   return p;
 }
 
-export const ENHETSNAMN = ['iphone13', 'iphone13-liggande', 'android', 'ipad', 'ipad-liggande', 'ipadpro11', 'dator', 'dator1280', 'dator1366', 'projektor', 'zoom200'];
+export const ENHETSNAMN = ['iphone13', 'iphone13-liggande', 'android', 'ipad', 'ipad-liggande', 'ipadpro11', 'dator', 'dator1280', 'dator125', 'dator1366', 'projektor', 'zoom200'];

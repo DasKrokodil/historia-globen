@@ -68,6 +68,7 @@ fs.writeFileSync(path.join(run, 'UPPDRAG.md'), uppdrag);
 
 const args = ['--daemon', '--run', run, '--site', site, '--enhet', enhet, '--seed', frö, '--jitter', jitter, '--sprak', meta.sprak || 'sv'];
 if (meta.start) args.push('--start', meta.start);
+if (meta.synfel) args.push('--synfel', meta.synfel);
 if (meta.bara_text === 'ja') args.push('--bara-text');
 if (meta.lugn_rorelse === 'ja') args.push('--lugn-rorelse');
 const barn = spawn(process.execPath, [path.join(here_ut(), 'ut.mjs'), ...args], { detached: true, stdio: ['ignore', fs.openSync(path.join(run, 'daemon.log'), 'a'), fs.openSync(path.join(run, 'daemon.log'), 'a')] });
