@@ -2022,3 +2022,23 @@ Tre av elva händelser fick en bild (`nationalparken-bjeshket-e-nemuna`, `nation
 | `gratis-kollektivtrafik-i-luxemburg` | Fel motiv: en brittisk pontonbro omkring 1900 och en klimatdemonstration i Storbritannien. |
 | `albaniens-eu-forhandlingar` | Bara foton av politiker i Europaparlamentet 2019, inte från Albaniens förhandlingar 2022. |
 | `bulgarien-infor-euron` | Bara en modern karta och ett foto av ett protestläger mot euron 2025, inte av själva övergången. |
+
+
+## Asien 1556–1857, nya söksätt (#3093, 2026-12-11)
+
+Sju av nitton händelser fick en bild (`belagringen-av-pyongyang-1593`, `adi-granth-i-gyllene-templet`, `khalsa-grundas`, `skarmytslingen-vid-kowloon-1839`, `andra-slaget-vid-chuanbi`, `belagringen-av-cawnpore`, `belagringen-av-lucknow`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De tolv nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `jordbavningen-i-shaanxi-1556` | Bara nutida foton från 2009 av buddhastatyer och interiör i Daci'en-templet i Xi'an, som inte visar jordbävningen eller Huaxian. |
+| `slaget-vid-komaki-nagakute` | Bara ett nutida foto av en minnessten på slagfältet i Nagakute. |
+| `farden-till-vastern-1592` | Bara nutida foton av ett tåg från 2026, fel motiv. |
+| `sjoslaget-vid-hansan` | Enda kandidaten är en nutida fantasimålning med licensen KOGL Typ 1, som inte är en av de tillåtna licenserna. |
+| `slaget-vid-chungju-1592` | Enda kandidaten är en skanning ur en nutida koreansk artikel med inklistrad bildtext, 588 px bred, och visar en romanscen ur Ehon Taikōki snarare än slaget. |
+| `slaget-vid-haengju` | Bara ett nutida foto av ett minnesmonument. |
+| `sjoslaget-vid-myeongnyang` | Enda kandidaten är en propagandamålning från omkring 1941 som enligt filsidan inte visar något bestämt slag, och den är bara 464 px bred. |
+| `sirhind-1758` | Bara skanningar av marathiska brev om Ala Singh, som inte visar intagandet av Sirhind. |
+| `marathas-tar-delhi-1760` | Bara två kartor över Indien. |
+| `svalten-i-bengalen-1770` | Enda kandidaten är en illustration ur The Graphic 1874 av en senare svält i Bengalen, alltså fel händelse. |
+| `tenmei-svalten` | Illustrationen från 1790-talet har okänd upphovsperson men är märkt CC BY-SA 4.0, så licensen är oklar; den andra kandidaten är ett nutida foto av minnesstenar. |
+| `norra-expeditionen-taiping` | Bara ett foto från 1928 av Chiang Kai-shek, fel motiv. |

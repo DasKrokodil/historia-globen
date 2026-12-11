@@ -78,6 +78,21 @@
       }
     },
     {
+      "eventId": "adi-granth-i-gyllene-templet",
+      "eventTitle": "Adi Granth placeras i Gyllene templet",
+      "file": "images/events/adi-granth-i-gyllene-templet.webp",
+      "kind": "historisk",
+      "credit": "Rupeshsarkar / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-adi-granth-i-gyllene-templet",
+        "title": "Golden Temple - Amritsar - Punjab - 0002 – Rupeshsarkar (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Golden_Temple_-_Amritsar_-_Punjab_-_0002.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "afghansk-marathiska-kriget",
       "eventTitle": "Afghansk-marathiska kriget",
       "file": "images/events/afghansk-marathiska-kriget.webp",
@@ -624,6 +639,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Fallujah_2004.JPG",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "andra-slaget-vid-chuanbi",
+      "eventTitle": "Andra slaget vid Chuanbi",
+      "file": "images/events/andra-slaget-vid-chuanbi.webp",
+      "kind": "historisk",
+      "credit": "H. Adlard efter Thomas Allom / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-andra-slaget-vid-chuanbi",
+        "title": "Attack and Capture of Chuenpee, near Canton (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Attack_and_Capture_of_Chuenpee,_near_Canton.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -1605,6 +1635,21 @@
       }
     },
     {
+      "eventId": "belagringen-av-cawnpore",
+      "eventTitle": "Belägringen av Cawnpore",
+      "file": "images/events/belagringen-av-cawnpore.webp",
+      "kind": "historisk",
+      "credit": "Okänd gravör (i Charles Balls The History of the Indian Mutiny) / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-belagringen-av-cawnpore",
+        "title": "Massacre in the boats off Cawnpore - The history of the Indian Mutiny (1858-1859), opposite 336 - BL – Charles Ball (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Massacre_in_the_boats_off_Cawnpore_-_The_history_of_the_Indian_Mutiny_(1858-1859),_opposite_336_-_BL.jpg",
+        "license": "CC0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "belagringen-av-charleston-1780",
       "eventTitle": "Belägringen av Charleston",
       "file": "images/events/belagringen-av-charleston-1780.webp",
@@ -1725,6 +1770,21 @@
       }
     },
     {
+      "eventId": "belagringen-av-lucknow",
+      "eventTitle": "Belägringen av Lucknow",
+      "file": "images/events/belagringen-av-lucknow.webp",
+      "kind": "historisk",
+      "credit": "Thomas Jones Barker / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-belagringen-av-lucknow",
+        "title": "The Relief of Lucknow – Thomas J. Barker (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Relief_of_Lucknow.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "belagringen-av-orleans-1429",
       "eventTitle": "Jeanne d’Arc och belägringen av Orléans",
       "file": "images/events/belagringen-av-orleans-1429.webp",
@@ -1735,6 +1795,21 @@
         "id": "commons-bild-belagringen-av-orleans-1429",
         "title": "Lenepveu, Jeanne d'Arc au siège d'Orléans – Eugène Lenepveu (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Lenepveu,_Jeanne_d%27Arc_au_si%C3%A8ge_d%27Orl%C3%A9ans.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "belagringen-av-pyongyang-1593",
+      "eventTitle": "Belägringen av Pyongyang",
+      "file": "images/events/belagringen-av-pyongyang-1593.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-belagringen-av-pyongyang-1593",
+        "title": "Chinapyongyangimjin (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Chinapyongyangimjin.jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
       }
@@ -8022,6 +8097,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Kerma_city.JPG",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "khalsa-grundas",
+      "eventTitle": "Guru Gobind Singh grundar Khalsa",
+      "file": "images/events/khalsa-grundas.webp",
+      "kind": "historisk",
+      "credit": "Ms Sarah Welch / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-khalsa-grundas",
+        "title": "1 Sri Kesgarh Takhat Anandpur Sahib Khalsa birthplace Punjab India – Ms Sarah Welch (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:1_Sri_Kesgarh_Takhat_Anandpur_Sahib_Khalsa_birthplace_Punjab_India.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -15618,6 +15708,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Orkney_Skara_Brae.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "skarmytslingen-vid-kowloon-1839",
+      "eventTitle": "Skärmytslingen vid Kowloon",
+      "file": "images/events/skarmytslingen-vid-kowloon-1839.webp",
+      "kind": "historisk",
+      "credit": "S. Fisher efter Thomas Allom / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-skarmytslingen-vid-kowloon-1839",
+        "title": "Hong-kong, from Kow-loon (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Hong-kong,_from_Kow-loon.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {

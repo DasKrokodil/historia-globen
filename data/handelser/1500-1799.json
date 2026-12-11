@@ -304,6 +304,21 @@
     "en": "On 6–8 February 1593 a Chinese and Korean army under the Ming commander Li Rusong attacks the Japanese in Pyongyang, with cannon, fire arrows and Korean warrior monks. During the night of 8 February what remains of Konishi Yukinaga’s forces makes its way out of the city.",
     "de": "Vom 6. bis 8. Februar 1593 greift ein chinesisches und koreanisches Heer unter dem Ming-Feldherrn Li Rusong die Japaner in Pjöngjang an, mit Kanonen, Brandpfeilen und koreanischen Kriegermönchen. In der Nacht des 8. Februar gelangt der Rest der Truppen Konishi Yukinagas aus der Stadt.", "es": "Entre el 6 y el 8 de febrero de 1593 un ejército chino y coreano al mando del general Ming Li Rusong ataca a los japoneses en Pyongyang, con cañones, flechas incendiarias y monjes guerreros coreanos. Durante la noche del 8 de febrero lo que queda de las fuerzas de Konishi Yukinaga sale de la ciudad.", "fr": "Du 6 au 8 février 1593, une armée chinoise et coréenne commandée par le général Ming Li Rusong attaque les Japonais à Pyongyang, avec des canons, des flèches incendiaires et des moines guerriers coréens. Dans la nuit du 8 février, ce qui reste des forces de Konishi Yukinaga sort de la ville."
    },
+   "image": {
+    "file": "images/events/belagringen-av-pyongyang-1593.webp",
+    "kind": "historisk",
+    "style": "kina-tusch",
+    "caption": {
+     "sv": "Kinesiskt rytteri och fotfolk anfaller Pyongyangs murar 1593. Detalj av en målad skärm som enligt filsidan är kinesisk och gjord före 1644. Licens: Public domain.",
+     "en": "Chinese cavalry and infantry attack the walls of Pyongyang in 1593. Detail of a painted screen which, according to the file page, is Chinese and dates from before 1644. Licence: Public domain.",
+     "de": "Chinesische Reiter und Fußtruppen greifen 1593 die Mauern von Pjöngjang an. Ausschnitt eines bemalten Wandschirms, der laut Dateiseite chinesisch ist und vor 1644 entstand. Lizenz: gemeinfrei.",
+     "es": "La caballería y la infantería chinas atacan las murallas de Pyongyang en 1593. Detalle de un biombo pintado que, según la página del archivo, es chino y anterior a 1644. Licencia: dominio público.",
+     "fr": "La cavalerie et l’infanterie chinoises attaquent les murailles de Pyongyang en 1593. Détail d’un paravent peint qui, selon la page du fichier, est chinois et antérieur à 1644. Licence : domaine public."
+    },
+    "credit": "Okänd konstnär / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-belagringen-av-pyongyang-1593"
+   },
    "wikidata": "Q14475856",
    "sources": [
     "wp-siege-pyongyang-1593",
@@ -9289,6 +9304,21 @@
     "es": "En 1604 Guru Arjan, el quinto gurú de los sijs, colocó una copia de la escritura sagrada Adi Granth en el Harmandir Sahib de Amritsar. El templo de ladrillo se había terminado en 1589. Hoy se llama Templo Dorado.",
     "fr": "En 1604, Guru Arjan, cinquième gourou des sikhs, plaça une copie de l’écriture sainte Adi Granth dans le Harmandir Sahib d’Amritsar. Le temple en briques lui-même avait été achevé en 1589. On l’appelle aujourd’hui le Temple d’or."
    },
+   "image": {
+    "file": "images/events/adi-granth-i-gyllene-templet.webp",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+     "sv": "Harmandir Sahib, Gyllene templet i Amritsar, upplyst en kväll i augusti 2019. Nutida foto, inte från 1604. Licens: CC BY-SA 4.0.",
+     "en": "Harmandir Sahib, the Golden Temple in Amritsar, lit up on an evening in August 2019. A modern photograph, not from 1604. Licence: CC BY-SA 4.0.",
+     "de": "Harmandir Sahib, der Goldene Tempel in Amritsar, beleuchtet an einem Abend im August 2019. Heutiges Foto, nicht aus dem Jahr 1604. Lizenz: CC BY-SA 4.0.",
+     "es": "Harmandir Sahib, el Templo Dorado de Amritsar, iluminado una noche de agosto de 2019. Fotografía actual, no de 1604. Licencia: CC BY-SA 4.0.",
+     "fr": "Harmandir Sahib, le Temple d’or d’Amritsar, illuminé un soir d’août 2019. Photo actuelle, et non de 1604. Licence : CC BY-SA 4.0."
+    },
+    "credit": "Rupeshsarkar / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-adi-granth-i-gyllene-templet"
+   },
    "sources": [
     "wp-golden-temple"
    ],
@@ -9457,6 +9487,21 @@
      "es": "El año 1699 solo se aceptó de forma general a través de una obra de finales del siglo XIX. Las primeras fuentes sijs del siglo XVIII indican años entre 1695 y 1698, y una fuente indica 1689.",
      "fr": "L’année 1699 ne s’est imposée qu’à travers un ouvrage de la fin du XIXe siècle. Les premières sources sikhes du XVIIIe siècle donnent des années entre 1695 et 1698, et une source donne 1689."
     }
+   },
+   "image": {
+    "file": "images/events/khalsa-grundas.webp",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+     "sv": "Takht Sri Kesgarh Sahib i Anandpur Sahib, platsen där Khalsa enligt traditionen grundades. Nutida foto från 2017 av en senare byggnad, inte från 1699. Licens: CC BY-SA 4.0.",
+     "en": "Takht Sri Kesgarh Sahib in Anandpur Sahib, the site where, according to tradition, the Khalsa was founded. A modern photograph from 2017 of a later building, not from 1699. Licence: CC BY-SA 4.0.",
+     "de": "Takht Sri Kesgarh Sahib in Anandpur Sahib, der Ort, an dem der Überlieferung nach die Khalsa gegründet wurde. Heutiges Foto von 2017, das ein späteres Gebäude zeigt, nicht aus dem Jahr 1699. Lizenz: CC BY-SA 4.0.",
+     "es": "Takht Sri Kesgarh Sahib, en Anandpur Sahib, el lugar donde, según la tradición, se fundó la Khalsa. Fotografía actual de 2017 de un edificio posterior, no de 1699. Licencia: CC BY-SA 4.0.",
+     "fr": "Takht Sri Kesgarh Sahib, à Anandpur Sahib, le lieu où, selon la tradition, la Khalsa fut fondée. Photo actuelle de 2017 d’un bâtiment plus tardif, et non de 1699. Licence : CC BY-SA 4.0."
+    },
+    "credit": "Ms Sarah Welch / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-khalsa-grundas"
    },
    "sources": [
     "wp-khalsa"
