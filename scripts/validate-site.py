@@ -287,6 +287,29 @@ def capital_point_problems(g):
     return found
 
 
+def religion_card_problems(doc, source_ids):
+    """Tro utan stat (#2615): ett kort utan snapshots ska ha status, sensitivity och facts med timeframe; alla källor i
+    faktarutorna (även tidsramens) ska finnas i sources.json. Ger en lista med fel som text, tom när allt stämmer."""
+    found = []
+    for r in doc.get('religions', []):
+        where = f"data/religions.json ({r.get('id')})"
+        f = r.get('facts') or {}
+        if not r.get('snapshots'):
+            for name in ('status', 'sensitivity'):
+                if name not in r:
+                    found.append(f'{where}: ett kort utan snapshots ska ha {name}')
+            if not f:
+                found.append(f'{where}: ett kort utan snapshots ska ha facts')
+            elif 'timeframe' not in f:
+                found.append(f'{where}: ett kort utan snapshots ska ha facts.timeframe (raden Tidsram med källa)')
+        ids = [*f.get('sources', []), *(f.get('timeframe') or {}).get('sources', []),
+               *[i for m in f.get('milestones', []) for i in m.get('sources', [])]]
+        for i in ids:
+            if i not in source_ids:
+                found.append(f'{where}: källan {i} finns inte i sources.json')
+    return found
+
+
 def load_schema(name):
     path = ROOT / 'schemas' / name
     try:
@@ -682,6 +705,11 @@ if quotes is not None:
     for problem in citat_problems(quotes, src_ids, ev_ids):
         err(problem)
 validate_schema_file('data/turer/index.json', tours_index or {}, 'tours-index.schema.json')
+# Religionerna (#391) och tro utan stat som kort (#2615, beslut 2026-12-03): schemat, och det som schemat inte kan uttrycka
+if religions:
+    validate_schema_file('data/religions.json', religions, 'religions.schema.json')
+    for problem in religion_card_problems(religions, src_ids):
+        err(problem)
 for path, tour in tours:
     validate_schema_file(path, tour, 'tour.schema.json')
 
