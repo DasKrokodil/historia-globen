@@ -11178,7 +11178,10 @@
      "wd-kingdom-of-kongo"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Mbanza-Kongo", "en": "M'banza-Kongo", "de": "M’banza Kongo", "es": "M'Banza Kongo", "fr": "Mbanza-Kongo"}, "wikidata": "Q500189", "at": [14.25, -6.267], "sources": ["wp-kongo", "wd-kingdom-of-kongo", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger São Salvador, i dag M’banza-Kongo, med en not om att staden hette São Salvador från slutet av 1500-talet till 1975; Wikidata anger M’banza-Kongo.", "en": "Wikipedia gives São Salvador, today M’banza-Kongo, with a note that the city was named São Salvador from the late 16th century until 1975; Wikidata gives M’banza-Kongo.", "de": "Wikipedia nennt São Salvador, heute M’banza Kongo, mit dem Hinweis, dass die Stadt vom späten 16. Jahrhundert bis 1975 São Salvador hieß; Wikidata nennt M’banza Kongo.", "es": "Wikipedia indica São Salvador, hoy M’banza Kongo, con una nota de que la ciudad se llamó São Salvador desde finales del siglo XVI hasta 1975; Wikidata indica M’banza Kongo.", "fr": "Wikipédia indique São Salvador, aujourd’hui Mbanza-Kongo, avec une note précisant que la ville s’appela São Salvador de la fin du XVIe siècle à 1975 ; Wikidata indique Mbanza-Kongo."}}
+   ]
   },
   {
    "id": "funjsultanatet",
@@ -16640,7 +16643,10 @@
      "wp-flag-germany"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Berlin", "en": "Berlin", "de": "Berlin", "es": "Berlín", "fr": "Berlin"}, "wikidata": "Q64", "at": [13.383, 52.517], "sources": ["wp-weimar-republic", "wd-weimar-republic", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "nazityskland",
@@ -16962,7 +16968,10 @@
      "wp-france-switzerland-border"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Berlin", "en": "Berlin", "de": "Berlin", "es": "Berlín", "fr": "Berlin"}, "wikidata": "Q64", "at": [13.383, 52.517], "sources": ["wp-nazi-germany", "wd-nazi-germany", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "vasttyskland",
@@ -17266,7 +17275,10 @@
      "wp-flag-germany"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Bonn", "en": "Bonn", "de": "Bonn", "es": "Bonn", "fr": "Bonn"}, "wikidata": "Q586", "at": [7.102, 50.735], "sources": ["wp-west-germany", "wd-west-germany", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Bonn, med en not om att staden först bara kallades provisoriskt regeringssäte och från början av 1970-talet förbundshuvudstad; Wikidata anger Bonn.", "en": "Wikipedia gives Bonn, with a note that the city was at first called only the provisional seat of government and from the early 1970s the federal capital; Wikidata gives Bonn.", "de": "Wikipedia nennt Bonn mit dem Hinweis, dass die Stadt zunächst nur vorläufiger Regierungssitz hieß und ab Anfang der 1970er-Jahre Bundeshauptstadt; Wikidata nennt Bonn.", "es": "Wikipedia indica Bonn, con una nota de que la ciudad se llamó al principio solo sede provisional del gobierno y, desde principios de los años setenta, capital federal; Wikidata indica Bonn.", "fr": "Wikipédia indique Bonn, avec une note précisant que la ville fut d’abord désignée seulement comme siège provisoire du gouvernement, puis, à partir du début des années 1970, comme capitale fédérale ; Wikidata indique Bonn."}}
+   ]
   },
   {
    "id": "osttyskland",
@@ -17607,7 +17619,10 @@
      "commons-flagga-ddr"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Östberlin", "en": "East Berlin", "de": "Ost-Berlin", "es": "Berlín Este", "fr": "Berlin-Est"}, "wikidata": "Q56037", "at": [13.404, 52.519], "sources": ["wp-east-germany", "wd-east-germany", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Östberlin med en not om att det bara delvis erkändes som huvudstad; Wikidata anger Östberlin.", "en": "Wikipedia gives East Berlin, with a note that it was only partially recognised as the capital; Wikidata gives East Berlin.", "de": "Wikipedia nennt Ost-Berlin mit dem Hinweis, dass es als Hauptstadt nur teilweise anerkannt war; Wikidata nennt Ost-Berlin.", "es": "Wikipedia indica Berlín Este, con una nota de que solo fue reconocida parcialmente como capital; Wikidata indica Berlín Este.", "fr": "Wikipédia indique Berlin-Est, avec une note précisant qu’il ne fut que partiellement reconnu comme capitale ; Wikidata indique Berlin-Est."}}
+   ]
   },
   {
    "id": "osterrike-ungern",
@@ -34374,7 +34389,10 @@
      "cliopatria"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Ulan Bator", "en": "Ulaanbaatar", "de": "Ulaanbaatar", "es": "Ulán Bator", "fr": "Oulan-Bator"}, "wikidata": "Q23430", "at": [106.906, 47.921], "polity": "bogd-khanate", "sources": ["wp-bogd-khanate", "wd-bogd-khanate", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "tchad",
@@ -36806,7 +36824,10 @@
      "wp-malbork"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Gdańsk", "en": "Gdańsk", "de": "Danzig", "es": "Gdansk", "fr": "Gdańsk"}, "wikidata": "Q1792", "at": [18.654, 54.348], "sources": ["wp-free-city-of-danzig", "wd-free-city-of-danzig", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "polen",
@@ -48809,7 +48830,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Lhasa", "en": "Lhasa", "de": "Lhasa", "es": "Lhasa", "fr": "Lhassa"}, "wikidata": "Q5869", "at": [91.141, 29.646], "sources": ["wp-tibet-1912-1951", "wd-tibet-1912-1951", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedias faktaruta länkar till artikeln Lhasa, som Wikidata knyter till distriktet Chengguan (Q1026100); Wikidata anger staden Lhasa (Q5869).", "en": "Wikipedia’s infobox links to the article Lhasa, which Wikidata connects to Chengguan District (Q1026100); Wikidata gives the city of Lhasa (Q5869).", "de": "Die Infobox der Wikipedia verweist auf den Artikel Lhasa, den Wikidata dem Stadtbezirk Chengguan (Q1026100) zuordnet; Wikidata nennt die Stadt Lhasa (Q5869).", "es": "La ficha de Wikipedia enlaza con el artículo Lhasa, que Wikidata asocia al distrito de Chengguan (Q1026100); Wikidata indica la ciudad de Lhasa (Q5869).", "fr": "L’infobox de Wikipédia renvoie à l’article Lhassa, que Wikidata rattache au district de Chengguan (Q1026100) ; Wikidata indique la ville de Lhassa (Q5869)."}}
+   ]
   },
   {
    "id": "tibet-aldre",
@@ -49161,7 +49185,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Tacna", "en": "Tacna", "de": "Tacna", "es": "Tacna", "fr": "Tacna"}, "wikidata": "Q272795", "at": [-70.248, -18.056], "sources": ["wp-peru-bolivian-confederation", "wd-peru-bolivian-confederation", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "lilla-nogajhorden",
@@ -50191,7 +50218,12 @@
      "wd-hotak-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kandahar", "en": "Kandahar", "de": "Kandahar", "es": "Kandahar", "fr": "Kandahâr"}, "wikidata": "Q45604", "at": [65.716, 31.621], "to": 1722, "sources": ["wp-hotak-dynasty", "wd-hotak-dynasty", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Esfahan", "en": "Isfahan", "de": "Isfahan", "es": "Isfahán", "fr": "Ispahan"}, "wikidata": "Q42053", "at": [51.675, 32.653], "from": 1722, "to": 1729, "sources": ["wp-hotak-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Isfahan (1722–1729); Wikidata anger bara Kandahar. Enligt Wikipedia var Kandahar huvudstad igen från 1725, så åren 1725–1729 har båda städerna.", "en": "Only Wikipedia gives Isfahan (1722–1729); Wikidata gives only Kandahar. According to Wikipedia, Kandahar was the capital again from 1725, so both cities are listed for 1725–1729.", "de": "Nur Wikipedia nennt Isfahan (1722–1729); Wikidata nennt nur Kandahar. Laut Wikipedia war Kandahar ab 1725 wieder Hauptstadt, daher stehen für 1725–1729 beide Städte.", "es": "Solo Wikipedia indica Isfahán (1722–1729); Wikidata indica solo Kandahar. Según Wikipedia, Kandahar volvió a ser capital desde 1725, por lo que en 1725–1729 figuran ambas ciudades.", "fr": "Seule Wikipédia indique Ispahan (1722–1729) ; Wikidata n’indique que Kandahâr. Selon Wikipédia, Kandahâr redevint capitale à partir de 1725 ; les deux villes figurent donc pour 1725–1729."}},
+    {"name": {"sv": "Kandahar", "en": "Kandahar", "de": "Kandahar", "es": "Kandahar", "fr": "Kandahâr"}, "wikidata": "Q45604", "at": [65.716, 31.621], "from": 1725, "sources": ["wp-hotak-dynasty", "wd-hotak-dynasty", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "trinh-herrarna",
@@ -50505,7 +50537,10 @@
      "wd-natalia-republic"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Pietermaritzburg", "en": "Pietermaritzburg", "de": "Pietermaritzburg", "es": "Pietermaritzburg", "fr": "Pietermaritzburg"}, "wikidata": "Q185591", "at": [30.38, -29.601], "sources": ["wp-natalia-republic", "wd-natalia-republic", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "sydafrikanska-republiken",
@@ -50549,7 +50584,10 @@
      "wd-south-african-republic"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Pretoria", "en": "Pretoria", "de": "Pretoria", "es": "Pretoria", "fr": "Pretoria"}, "wikidata": "Q3926", "at": [28.188, -25.746], "sources": ["wp-south-african-republic", "wd-south-african-republic", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Pretoria som huvudstad men Potchefstroom som administrativt centrum 1858–1860 och Heidelberg 1880–1881 (i exil); Wikidata anger Pretoria.", "en": "Wikipedia gives Pretoria as the capital but Potchefstroom as the administrative centre in 1858–1860 and Heidelberg in 1880–1881 (in exile); Wikidata gives Pretoria.", "de": "Wikipedia nennt Pretoria als Hauptstadt, aber Potchefstroom als Verwaltungssitz 1858–1860 und Heidelberg 1880–1881 (im Exil); Wikidata nennt Pretoria.", "es": "Wikipedia indica Pretoria como capital, pero Potchefstroom como centro administrativo en 1858–1860 y Heidelberg en 1880–1881 (en el exilio); Wikidata indica Pretoria.", "fr": "Wikipédia indique Pretoria comme capitale, mais Potchefstroom comme centre administratif en 1858–1860 et Heidelberg en 1880–1881 (en exil) ; Wikidata indique Pretoria."}}
+   ]
   },
   {
    "id": "oranjefristaten",
@@ -50593,7 +50631,10 @@
      "wd-orange-free-state"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Bloemfontein", "en": "Bloemfontein", "de": "Bloemfontein", "es": "Bloemfontein", "fr": "Bloemfontein"}, "wikidata": "Q37701", "at": [26.217, -29.1], "sources": ["wp-orange-free-state", "wd-orange-free-state", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "mayakulturen",
@@ -52381,7 +52422,10 @@
      "wd-khalji-dynasty"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Delhi", "en": "Delhi", "de": "Delhi", "es": "Delhi", "fr": "Delhi"}, "wikidata": "Q1353", "at": [77.217, 28.667], "sources": ["wp-khalji-dynasty", "wd-khalji-dynasty", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia anger Delhi och Kilokhri (i dag en del av Jungpura i sydöstra Delhi); Wikidata anger Delhi.", "en": "Wikipedia gives Delhi and Kilokhri (today part of Jungpura in South East Delhi); Wikidata gives Delhi.", "de": "Wikipedia nennt Delhi und Kilokhri (heute Teil von Jungpura im Südosten Delhis); Wikidata nennt Delhi.", "es": "Wikipedia indica Delhi y Kilokhri (hoy parte de Jungpura, en el sureste de Delhi); Wikidata indica Delhi.", "fr": "Wikipédia indique Delhi et Kilokhri (aujourd’hui un quartier de Jungpura, dans le sud-est de Delhi) ; Wikidata indique Delhi."}}
+   ]
   },
   {
    "id": "andra-bulgariska-riket",
@@ -52425,7 +52469,11 @@
      "wd-second-bulgarian-empire"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Veliko Tărnovo", "en": "Veliko Tarnovo", "de": "Weliko Tarnowo", "es": "Veliko Tarnovo", "fr": "Veliko Tarnovo"}, "wikidata": "Q173474", "at": [25.628, 43.079], "to": 1393, "sources": ["wp-second-bulgarian-empire", "wd-second-bulgarian-empire", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Nikopol", "en": "Nikopol", "de": "Nikopol", "es": "Nikopol", "fr": "Nikopol"}, "wikidata": "Q409102", "at": [24.892, 43.699], "from": 1393, "sources": ["wp-second-bulgarian-empire", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Nikopol som huvudstad 1393–1395; Wikidata anger bara Tarnovo. Wikipedia nämner också Vidin, som huvudstad för Tsardömet Vidin.", "en": "Only Wikipedia gives Nikopol as the capital in 1393–1395; Wikidata gives only Tarnovo. Wikipedia also mentions Vidin, as the capital of the Tsardom of Vidin.", "de": "Nur Wikipedia nennt Nikopol als Hauptstadt 1393–1395; Wikidata nennt nur Tarnowo. Wikipedia erwähnt außerdem Widin als Hauptstadt des Zartums Widin.", "es": "Solo Wikipedia indica Nikopol como capital en 1393–1395; Wikidata indica solo Tarnovo. Wikipedia menciona también Vidin, como capital del zarato de Vidin.", "fr": "Seule Wikipédia indique Nikopol comme capitale en 1393–1395 ; Wikidata n’indique que Tarnovo. Wikipédia mentionne aussi Vidine, capitale du tsarat de Vidine."}}
+   ]
   },
   {
    "id": "furstendomet-smolensk",
@@ -53357,7 +53405,10 @@
      "wd-kingdom-of-arles"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Arles", "en": "Arles", "de": "Arles", "es": "Arlés", "fr": "Arles"}, "wikidata": "Q48292", "at": [4.629, 43.677], "sources": ["wp-kingdom-of-arles", "wd-kingdom-of-arles", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "hertigdomet-sandomierz",
@@ -58784,7 +58835,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Riyadh", "en": "Riyadh", "de": "Riad", "es": "Riad", "fr": "Riyad"}, "wikidata": "Q3692", "at": [46.715, 24.638], "sources": ["wp-second-saudi-state", "wd-second-saudi-state", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "tredje-saudiska-riket",
@@ -58877,7 +58931,10 @@
      "cliopatria"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Hail", "en": "Ha'il", "de": "Ha'il", "es": "Hail", "fr": "Haïl"}, "wikidata": "Q675568", "at": [41.683, 27.517], "sources": ["wp-emirate-of-jabal-shammar", "wd-emirate-of-jabal-shammar", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "kungariket-hijaz",
@@ -58922,7 +58979,11 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Mekka", "en": "Mecca", "de": "Mekka", "es": "La Meca", "fr": "La Mecque"}, "wikidata": "Q5806", "at": [39.826, 21.422], "to": 1924, "sources": ["wp-kingdom-of-hejaz", "wd-kingdom-of-hejaz", "wikidata"], "review": "two-sources"},
+    {"name": {"sv": "Jidda", "en": "Jeddah", "de": "Dschidda", "es": "Yeda", "fr": "Djeddah"}, "wikidata": "Q374365", "at": [39.161, 21.529], "from": 1924, "sources": ["wp-kingdom-of-hejaz", "wikidata"], "review": "source-checked", "note": {"sv": "Bara Wikipedia anger Jidda som huvudstad 1924–1925; Wikidata anger bara Mekka.", "en": "Only Wikipedia gives Jeddah as the capital in 1924–1925; Wikidata gives only Mecca.", "de": "Nur Wikipedia nennt Dschidda als Hauptstadt 1924–1925; Wikidata nennt nur Mekka.", "es": "Solo Wikipedia indica Yeda como capital en 1924–1925; Wikidata indica solo La Meca.", "fr": "Seule Wikipédia indique Djeddah comme capitale en 1924–1925 ; Wikidata n’indique que La Mecque."}}
+   ]
   },
   {
    "id": "buchara",
@@ -63907,7 +63968,10 @@
      "wp-taifa-of-badajoz"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Badajoz", "en": "Badajoz", "de": "Badajoz", "es": "Badajoz", "fr": "Badajoz"}, "wikidata": "Q15679", "at": [-6.971, 38.878], "sources": ["wp-taifa-of-badajoz", "wd-taifa-of-badajoz", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "karantanien",
