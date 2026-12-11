@@ -1272,5 +1272,14 @@
   "jump.onThisDay": "On this day – {date}: {count} events",
   "jump.onThisDay.one": "On this day – {date}: 1 event",
   "news.title": "What’s new",
-  "time.followPlaceMap": "Following {name} · shows events that have started by {year}"
+  "time.followPlaceMap": "Following {name} · shows events that have started by {year}",
+  "quote.title": "Quote of the day",
+  "quote.close": "Close Quote of the day",
+  "quote.translation": "Translation (Historia-globen’s own):",
+  "quote.attributed": "Attributed, but cannot be documented:",
+  "quote.source": "Source:",
+  "quote.rule": "A new quotation every day, the same for everyone, alternating between parts of the world and periods.",
+  "quote.go": "Go to {year}",
+  "quote.goEvent": "Go to {year} and open the event",
+  "quote.empty": "No quotations could be loaded."
 }

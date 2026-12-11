@@ -86,6 +86,8 @@ for f in events funfacts missuppfattningar quiz perioder teman platser intro upp
 done
 # Videokanalernas register kontrolleras av validate-site.py (#2619); det används inte i gränssnittet ännu.
 copy data/watch-kanaler.json
+# Dagens citat (#2617): citaten som kortet under Mer laddar när det öppnas (js/ui/citat.js)
+copy data/citat.json
 copy data/licenses.json
 
 # Ortnamn för regionvyn (#1643): en fil per plats, skriven av tools/ortnamn.py

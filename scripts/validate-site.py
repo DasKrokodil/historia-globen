@@ -675,16 +675,12 @@ if space:
     validate_schema_file('data/rymd.json', space, 'rymd.schema.json')  # rymden (#1527)
 if moments:
     validate_schema_file('data/moments.json', moments, 'moments.schema.json')  # ögonblick (#2605)
-# Dagens citat (#566, #2616, #2618): data/citat.json läses ur repot (inte dist/) tills rutan byggs i #2617.
-if (ROOT / 'data/citat.json').is_file():
-    try:
-        quotes = json.loads((ROOT / 'data/citat.json').read_text(encoding='utf-8'))
-    except ValueError as e:
-        err(f'data/citat.json: går inte att läsa ({e})')
-    else:
-        validate_schema_file('data/citat.json', quotes, 'citat.schema.json')
-        for problem in citat_problems(quotes, src_ids, ev_ids):
-            err(problem)
+# Dagens citat (#566, #2616, #2617): data/citat.json publiceras och läses av kortet under Mer (js/ui/citat.js), så den måste finnas i dist/.
+quotes = load('data/citat.json')
+if quotes is not None:
+    validate_schema_file('data/citat.json', quotes, 'citat.schema.json')
+    for problem in citat_problems(quotes, src_ids, ev_ids):
+        err(problem)
 validate_schema_file('data/turer/index.json', tours_index or {}, 'tours-index.schema.json')
 for path, tour in tours:
     validate_schema_file(path, tour, 'tour.schema.json')

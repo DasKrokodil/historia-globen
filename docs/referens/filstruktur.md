@@ -64,6 +64,8 @@ js/ui/viewmenu.js     mobilmenyn Meny (Lager, Fokus, Turer, Platt vy, Kom igång
 js/ui/zoomlevels.js   vad som syns på vilken zoomnivå: tre nivåer och tröskelvärden (#358)
 js/ui/areacurve.js    rikets yta över tid som SVG-kurva i faktarutan (#77)
 js/ui/citation.js     kopierbara hänvisningar till händelsens registrerade källor (#844)
+js/ui/citat.js        kortet Dagens citat under Mer (#2617)
+js/citat-rules.js     urvalet av dagens citat efter datum, spritt över världsdelar och tider (#2617)
 js/ui/legend.js       teckenförklaring, klickruta för religioner och information om dämpade lager (#166, #235)
 js/ui/level-switch.js nivåväxlaren: en rad knappar för nivåer i ordning med en dörr (pil) vid kanten; används för tidsreglagen "Före 3000 f.Kr." och "3000 f.Kr.–i dag" och delas med lägesväxlaren i #1517 (#1959)
 js/ui/status.js       gemensam statusrad för skärmläsare med prioritet för faktarutans rubrik (#1419)

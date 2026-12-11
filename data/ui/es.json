@@ -1272,5 +1272,14 @@
   "jump.onThisDay": "Un día como hoy – {date}: {count} acontecimientos",
   "jump.onThisDay.one": "Un día como hoy – {date}: 1 acontecimiento",
   "news.title": "Novedades",
-  "time.followPlaceMap": "Siguiendo {name} · muestra los acontecimientos que comenzaron a más tardar en {year}"
+  "time.followPlaceMap": "Siguiendo {name} · muestra los acontecimientos que comenzaron a más tardar en {year}",
+  "quote.title": "Cita del día",
+  "quote.close": "Cerrar la cita del día",
+  "quote.translation": "Traducción (de Historia-globen):",
+  "quote.attributed": "Atribuida, pero no se puede documentar:",
+  "quote.source": "Fuente:",
+  "quote.rule": "Una cita nueva cada día, la misma para todos, alternando partes del mundo y épocas.",
+  "quote.go": "Ir a {year}",
+  "quote.goEvent": "Ir a {year} y abrir el acontecimiento",
+  "quote.empty": "No se pudieron cargar las citas."
 }
