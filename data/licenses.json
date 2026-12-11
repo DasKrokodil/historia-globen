@@ -258,6 +258,7 @@
         "commons-bild-terrakottaarmen",
         "commons-bild-tjurhoppning-pa-knossos",
         "commons-bild-todai-ji-stora-buddha-752",
+        "commons-bild-uluru-uttalandet-fran-hjartat-2017",
         "commons-bild-vattenkvarnarna-i-barbegal",
         "commons-bild-yellowstone-nationalpark"
       ]
@@ -976,6 +977,12 @@
       ]
     },
     {
+      "license": "CC BY-SA 3.0 FR",
+      "sourceIds": [
+        "commons-bild-sahelanthropus-hittas-i-tchad"
+      ]
+    },
+    {
       "license": "CC BY-SA 3.0 IGO",
       "sourceIds": [
         "commons-bild-kratersjon-i-trou-au-natron",
@@ -1135,6 +1142,7 @@
         "commons-bild-san-agustins-statyer",
         "commons-bild-schamanens-grav-i-hilazon-tachtit",
         "commons-bild-shahr-e-sukhteh-vaxer-fram",
+        "commons-bild-shembe-grundar-nazaretkyrkan-1913",
         "commons-bild-skeletten-i-roopkund",
         "commons-bild-slaget-vid-salamis",
         "commons-bild-soltemplet-i-konark",
@@ -1149,6 +1157,7 @@
         "commons-bild-teotihuacan",
         "commons-bild-teotihuacan-solpyramiden",
         "commons-bild-tikal-vaxer-fram",
+        "commons-bild-torkan-i-vastra-kapprovinsen-2015",
         "commons-bild-tughlaqabad-fortet-byggs",
         "commons-bild-tutankhamons-grav-hittas",
         "commons-bild-tygerna-i-tjortovy-vorota",
@@ -7040,6 +7049,7 @@
         "commons-bild-dodahavsrullarna",
         "commons-bild-dresdenkodexen",
         "commons-bild-dronten-sista-gangen",
+        "commons-bild-duff-nar-tahiti-1797",
         "commons-bild-dunmores-proklamation",
         "commons-bild-dust-bowl",
         "commons-bild-ebola-upptacks-i-yambuku",
@@ -7049,6 +7059,7 @@
         "commons-bild-eterdagen-1846",
         "commons-bild-etiopisk-adalska-kriget",
         "commons-bild-explorer-1",
+        "commons-bild-faras-katedralens-malningar",
         "commons-bild-faxians-pilgrimsresa",
         "commons-bild-fibonaccis-liber-abaci",
         "commons-bild-florentinerkodexen-blir-klar-1569",
@@ -7143,6 +7154,7 @@
         "commons-bild-landstigningen-vid-alhucemas",
         "commons-bild-landstigningen-vid-inchon",
         "commons-bild-larda-i-timbuktu-sankore",
+        "commons-bild-laveran-malariaparasiten-1880",
         "commons-bild-lewis-och-clarks-expedition",
         "commons-bild-lexington-och-concord",
         "commons-bild-lincoln-fods",
