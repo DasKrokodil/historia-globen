@@ -169,6 +169,8 @@ export class TourPlayer {
     const li = document.createElement('li');
     const row = document.createElement('details');
     row.className = 'tour-row'; row.dataset.tour = tour.id;
+    // En utfälld rad rullas in i menyn (#3407, U-17): annars låg Starta turen under menyns eller skärmens nederkant utan att något visade att det fanns mer
+    row.addEventListener('toggle', () => { if (row.open) row.scrollIntoView({ block: 'nearest' }); });
     const head = document.createElement('summary');
     head.className = 'tour-pick'; head.dataset.tour = tour.id;
     const name = document.createElement('span'); name.className = 'tour-pick-title'; name.textContent = t(tour.title);

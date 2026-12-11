@@ -1202,6 +1202,10 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .app.lesson .view-mode, .app.lesson .style-mode, .app.lesson #btn-layers, .app.lesson #btn-focus, .app.lesson #btn-tour, .app.lesson #btn-intro,
 .app.lesson #filters, .app.lesson #panel-filters, .app.lesson .focus-btn, .app.lesson [data-follow-war],
 .app.lesson #btn-teacher, .app.lesson .help-teacher, .app.lesson #btn-support, .app.lesson .app.lesson #tour-close, .app.lesson #tour-end, .app.lesson .story-tour { display: none !important; }
+/* Tomma rubriker i lektionsläget (#3407, U-10): raderna ovan döljs, men rubriken över dem stod kvar ("För skolan" över ingenting; "Utforska" i mobil, där Samtidigt
+   ligger i översta raden och gruppen bara har rubriken kvar). Bara rubriker utan synligt innehåll döljs; "Lär dig", "Anpassa" och "Hjälp projektet" har kvar sina rader. */
+.app.lesson .extra-label:has(+ #btn-teacher) { display: none; }
+.app.lesson .action-group:has(> #ag-explore):not(:has(> #btn-panel)) { display: none; }
 .tour-lesson-end { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--control-line); }
 .tour-lesson-end[hidden] { display: none; }
 .tour-lesson-end-label { margin: 0; font: 500 12px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
@@ -1514,6 +1518,15 @@ html.calm .year-tip { animation: none; }
   .presentation-mode .level-btn { height: 40px; border-radius: 20px; font-size: 14px; }
 }
 .timeline-mark-note { pointer-events: none; /* noten är bara text och ligger över reglagets nedre kant: ett tryck där ska hoppa till året */ margin: -2px 0 0; min-height: 16px; font: 400 11px/1.3 var(--f-mono); color: var(--parchment-dim); }
+/* Bara en rad åt gången i bottenremsan (#3407, U-11): markeringsnoten, skalraden, engångstipset och teckenförklaringen delar samma rad och låg förut över varandra.
+   Ordningen är markeringsnot, skalrad, tips, teckenförklaring: den som kommer först döljer de efter sig (visibility, så att inget flyttas). Markeringsnoten döljs av
+   js/timeline.js efter fyra sekunder. "Tecken" ska gå att nå med Tab även då (samma lösning som för skalraden ovan), och får "Tecken" fokus tonas noten ned i stället för
+   att försvinna, så att skärmläsaren ändå får den. */
+.timebar:has(.timeline-mark-note:not([hidden])) :is(.timeline-scale-note, .year-tip) { visibility: hidden; }
+.timebar:has(.timeline-mark-note:not([hidden])) .timeline-legend:not(:focus-within) { visibility: hidden; }
+.timebar:has(.timeline-mark-note:not([hidden])) .timeline-legend:not(:focus-within) summary { visibility: visible; opacity: 0; pointer-events: none; }
+.timebar:has(.timeline-legend:focus-within) .timeline-mark-note { opacity: 0; }
+.timebar:has(.timeline-scale-note:not([hidden])) .year-tip { visibility: hidden; }
 .thumb {
   position: absolute; top: 4px; width: 0; height: 28px;
   pointer-events: none;
@@ -2268,7 +2281,7 @@ details.used-by summary:hover { color: var(--parchment); }
    står en gång i raden ("cirka" i datumet och märket); knappen har ett namn och leder till raden */
 .unc-mark { margin-left: 4px; vertical-align: middle; }
 .uncertainty-row:focus { outline: 2px solid var(--card-accent); outline-offset: 3px; border-radius: 3px; }
-@media (max-width: 760px) { .detail-fig img { aspect-ratio: 16 / 9; } }
+@media (max-width: 760px) { .detail-fig img { aspect-ratio: 16 / 9; max-height: 35vh; } } /* max-height: bilden tar aldrig mer än en tredjedel av höjden (#3407, U-16) */
 
 /* ---------- ramar efter tidsålder (#129) ----------
    Ramen följer händelsens tid och fungerar även utan bild. */
@@ -3362,8 +3375,9 @@ span.theme-event:hover { background: none; outline: none; }
    faktarutan visade bara rubrik och bild, och turkortet blev 28 px högt med Nästa utanför skärmen. Reglerna gäller bara låg höjd,
    så den vanliga stora skärmen (1400 × 900 och uppåt) och mobil stående (400 × 800) är oförändrade. */
 
-/* Bärbar dator: faktarutan får mer höjd och bilden mindre, så att texten syns under bilden. Krysset är redan "sticky" och följer med vid rullning. */
-@media (min-width: 761px) and (max-height: 880px) {
+/* Dator: faktarutan får mer höjd och bilden mindre, så att texten syns under bilden. Krysset är redan "sticky" och följer med vid rullning.
+   Gäller alla höjder (#3407, U-16): förut bara upp till 880 px, och i 1400 × 900 fyllde bilden (294 px) hela rutan så att texten låg gömd under den. */
+@media (min-width: 761px) {
   .detail-card { max-height: max(150px, min(56vh, calc(100dvh - 330px))); scrollbar-width: thin; scrollbar-color: var(--brass-deep) var(--night-3); }
   .detail-fig img { aspect-ratio: auto; height: clamp(110px, 22vh, 220px); }
 }
