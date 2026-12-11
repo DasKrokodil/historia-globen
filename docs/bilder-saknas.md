@@ -2282,3 +2282,22 @@ En av femton händelser fick en bild (`stockholmskonferensen-1972`). Kandidatern
 | `belagringen-av-mariupol` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY 4.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
 | `slaget-om-bachmut` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY 4.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
 
+
+
+## Europa 160–1666, nya söksätt (#3099, 2026-12-11)
+
+Sex av sjutton händelser fick en bild (`vattengraven-i-levanluhta`, `slaget-vid-hastings`, `tornet-i-pisa-grundlaggs`, `slaget-vid-nordlingen-1634`, `slaget-vid-rocroi`, `freden-i-kopenhamn-1660`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De elva nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `kyla-i-syditalien-245-275` | Bara ett nutida satellitfoto av ökendamm och en modern väderkarta, inget som visar klimatet 245–275. |
+| `justinianska-pesten-541` | Barberinidiptyken visar en kejsare, inte pesten, och mikroskopbilden av pestbakterien är ett nutida laboratoriefoto som inte visar händelsen. |
+| `jyske-lov` | Handskriften Codex Holmiensis passar motivmässigt men filen är bara 385 px bred. |
+| `stockholm-namns-1252` | Bara ett brev från 1923 som inte har med Stockholms första omnämnande att göra. |
+| `tordesillasfordraget` | Fördragssidan är bara 536 px bred och filsidan saknar datum och närmare uppgift om vilket exemplar det är. |
+| `slaget-vid-jankau` | Gravyren är bara 460 px bred och filsidan saknar upphov, datum och fungerande källa. |
+| `lunds-universitet-grundas` | Nutida lågupplöst foto av universitetshuset (byggt långt senare än 1666), och filsidan anger ingen upphovsperson för CC BY-SA. |
+| `stora-svalten-1315` | Indirekt motiv (allegori ur Uppenbarelseboken), inte svälten själv |
+| `runorna-fran-vimose` | Bildverktyget godkände inte filen (('flaggad', ['motsägelse: filsidans mallar ({{cc-by-sa-2.5}}) och API:et ("CC BY-SA 3.0") anger olika licens'])). |
+| `guldhornen-fran-gallehus` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 3.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
+| `florinen-praglas` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 2.5" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
