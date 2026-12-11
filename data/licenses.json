@@ -1312,6 +1312,7 @@
         "wp-1692-jamaica-earthquake",
         "wp-1746-lima-callao-earthquake",
         "wp-1755-lisbon-earthquake",
+        "wp-1769-transit-of-venus-tahiti",
         "wp-1789-sydney-smallpox",
         "wp-1791-slave-rebellion",
         "wp-1815-tambora",
@@ -1470,6 +1471,7 @@
         "wp-algerian-war",
         "wp-algiers-putsch-1961",
         "wp-alhucemas-landing",
+        "wp-ali-ibn-ridwan",
         "wp-ali-maow-maalin",
         "wp-all-saints-church-wittenberg",
         "wp-allied-control-commission",
@@ -1595,7 +1597,9 @@
         "wp-askov-hojskole",
         "wp-assassination-kabila",
         "wp-assassination-of-julius-caesar",
+        "wp-assur",
         "wp-assyria",
+        "wp-assyrian-eclipse",
         "wp-asterix-satellit",
         "wp-astrakhan",
         "wp-astrakhan-khanate",
@@ -2136,6 +2140,7 @@
         "wp-conquest-inca",
         "wp-conquest-jerusalem-637",
         "wp-constantinople",
+        "wp-constantinople-observatory",
         "wp-constitution-1857",
         "wp-constitution-3-may-1791",
         "wp-constitution-act-1986",
@@ -2334,6 +2339,7 @@
         "wp-economic-liberalisation-in-india",
         "wp-economy-of-the-han-dynasty",
         "wp-ecuador",
+        "wp-eddington-experiment",
         "wp-edict-of-expulsion",
         "wp-edict-of-nantes",
         "wp-edict-thessalonica",
@@ -2890,6 +2896,7 @@
         "wp-great-chicago-fire",
         "wp-great-comet-1861",
         "wp-great-comet-1882",
+        "wp-great-comet-of-1577",
         "wp-great-divine-temple",
         "wp-great-famine-1315-1317",
         "wp-great-famine-ireland",
@@ -2922,6 +2929,7 @@
         "wp-greenland-ec-referendum-1982",
         "wp-greenland-home-rule-referendum-1979",
         "wp-greenland-self-government-referendum-2008",
+        "wp-greenville-ohio",
         "wp-gregor-mendel",
         "wp-gregorian-mission",
         "wp-grito-de-dolores",
@@ -2975,6 +2983,7 @@
         "wp-hal-saflieni-hypogeum",
         "wp-halabja-massacre",
         "wp-halaib-triangle",
+        "wp-halleys-comet",
         "wp-hallstatt",
         "wp-hamadan",
         "wp-hamdanid-dynasty",
@@ -3034,6 +3043,7 @@
         "wp-henry-ii-duke-of-austria",
         "wp-heraldry-of-castile",
         "wp-herero-nama-genocide",
+        "wp-herrevad-abbey",
         "wp-heungdeoksa",
         "wp-hexi-corridor",
         "wp-hideki-yukawa",
@@ -3841,6 +3851,7 @@
         "wp-maragheh-observatory",
         "wp-maratha-empire",
         "wp-marc-chagall-museum",
+        "wp-march-1504-lunar-eclipse",
         "wp-march-on-washington",
         "wp-marcinelle-mining-disaster",
         "wp-marco-island",
@@ -4021,6 +4032,7 @@
         "wp-munster",
         "wp-muqaddimah",
         "wp-murasaki-shikibu",
+        "wp-murchison-meteorite",
         "wp-murshidabad",
         "wp-musalla-complex",
         "wp-musawwarat-es-sufra",
@@ -4375,6 +4387,7 @@
         "wp-plus-ultra",
         "wp-pnyx",
         "wp-podpec-brezovica",
+        "wp-point-venus",
         "wp-poland-piast-dynasty",
         "wp-poland-russia-border",
         "wp-polish-lithuanian-commonwealth",
@@ -4411,6 +4424,7 @@
         "wp-principality-of-albania",
         "wp-principality-of-nitra",
         "wp-principality-of-smolensk",
+        "wp-principe",
         "wp-principia",
         "wp-printing-press",
         "wp-privilegium-minus",
@@ -4840,6 +4854,9 @@
         "wp-smallpox",
         "wp-smallpox-australia",
         "wp-smallpox-mexico",
+        "wp-sn-1006",
+        "wp-sn-1054",
+        "wp-sn-1572",
         "wp-sn-185",
         "wp-snowy-mountains-scheme",
         "wp-sobibor",
@@ -4850,8 +4867,12 @@
         "wp-sofia-metro",
         "wp-sofia-synagogue",
         "wp-sofia-university",
+        "wp-sohag",
         "wp-sokoto-caliphate",
+        "wp-solar-eclipse-1806",
         "wp-solar-eclipse-1868",
+        "wp-solar-eclipse-1882",
+        "wp-solar-eclipse-1919",
         "wp-solidarity-trade-union",
         "wp-solin-croatia",
         "wp-solnitsata",
@@ -4902,6 +4923,7 @@
         "wp-spqr",
         "wp-sputnik",
         "wp-ss-ideal-x",
+        "wp-st-anns-bay",
         "wp-st-elizabeths-flood-1421",
         "wp-st-georges-night-uprising",
         "wp-st-georges-park-cricket-ground",
@@ -5264,6 +5286,7 @@
         "wp-tanker-war",
         "wp-tannenberg-1914",
         "wp-taputapuatea-marae",
+        "wp-taqi-ad-din",
         "wp-tarikh-al-sudan",
         "wp-tarim-basin",
         "wp-tarim-mummies",
@@ -5296,6 +5319,7 @@
         "wp-teng-state",
         "wp-tenochtitlan",
         "wp-tenoumer-crater",
+        "wp-tenskwatawa",
         "wp-teotihuacan",
         "wp-teouma",
         "wp-terp",
@@ -5445,6 +5469,7 @@
         "wp-tumaco-la-tolita-culture",
         "wp-tumed",
         "wp-tungasuca",
+        "wp-tunguska-event",
         "wp-tunis",
         "wp-tuong-lam",
         "wp-tupac-amaru",
@@ -5640,6 +5665,7 @@
         "wp-western-wei",
         "wp-western-yan",
         "wp-westerplatte",
+        "wp-westminster",
         "wp-wey-state",
         "wp-what-is-enlightenment",
         "wp-white-australia-policy",
@@ -5686,6 +5712,7 @@
         "wp-wuwei",
         "wp-wuyue",
         "wp-www",
+        "wp-x-1882-k1-tewfik",
         "wp-xepon",
         "wp-xia-sixteen-kingdoms",
         "wp-xiangshan-county",
@@ -6820,6 +6847,13 @@
       ]
     },
     {
+      "license": "Chandra hävdar ingen upphovsrätt för eget material (NASA/CXC/SAO)",
+      "sourceIds": [
+        "chandra-sn-1006",
+        "chandra-tycho"
+      ]
+    },
+    {
       "license": "Datenlizenz Deutschland – Zero – Version 2.0",
       "sourceIds": [
         "berlin-mauer-1989"
@@ -6934,6 +6968,21 @@
       "license": "Ingen licens angiven: länkad källa för årtal och plats, ingen text kopierad",
       "sourceIds": [
         "uni-potsdam-tupaias-map"
+      ]
+    },
+    {
+      "license": "Inte upphovsrättsskyddat (NASA); kredit: courtesy of Fred Espenak, NASA/Goddard Space Flight Center, from eclipse.gsfc.nasa.gov",
+      "sourceIds": [
+        "nasa-espenak-lehistory",
+        "nasa-espenak-se-1801-1900",
+        "nasa-espenak-sehistory",
+        "nasa-espenak-venuspassager"
+      ]
+    },
+    {
+      "license": "Inte upphovsrättsskyddat (NASA/JPL, NASA:s riktlinjer för media)",
+      "sourceIds": [
+        "jpl-sbdb-c1577-v1"
       ]
     },
     {
@@ -7189,6 +7238,7 @@
         "commons-bild-cherokeeskriften",
         "commons-bild-chicago-pile-1",
         "commons-bild-claudius-tunnel-vid-fucinosjon",
+        "commons-bild-columbus-manformorkelse-1504",
         "commons-bild-cook-gar-i-land-turanganui",
         "commons-bild-cook-nar-australien",
         "commons-bild-cortes-moter-moctezuma",
@@ -7244,6 +7294,7 @@
         "commons-bild-galoppbanan-i-saratoga-1863",
         "commons-bild-garfagelns-sista-pa-eldey",
         "commons-bild-garimaevangelierna",
+        "commons-bild-gaststjarnan-1054",
         "commons-bild-genpeikriget",
         "commons-bild-gentaltaret",
         "commons-bild-gladzors-universitet",
@@ -7372,6 +7423,7 @@
         "commons-bild-mouhot-besoker-angkor",
         "commons-bild-mount-lamingtons-utbrott",
         "commons-bild-mungokvinnan-kremeras",
+        "commons-bild-murchisonmeteoriten-faller",
         "commons-bild-muskotkrigen",
         "commons-bild-muzirispapyrusen",
         "commons-bild-myall-creek-massakern",
@@ -7632,6 +7684,7 @@
         "commons-bild-stadsstaten-cusco-grundas",
         "commons-bild-stora-barriarrevets-marinpark",
         "commons-bild-stora-chicagobranden-1871",
+        "commons-bild-stora-kometen-1577-i-istanbul",
         "commons-bild-stora-nordiska-kriget",
         "commons-bild-stora-orkanen-1780",
         "commons-bild-stora-zimbabwe",
@@ -7653,6 +7706,7 @@
         "commons-bild-telegraflinjen-genom-australien",
         "commons-bild-templo-mayor-forsta-templet",
         "commons-bild-tenochtitlans-fall",
+        "commons-bild-tenskwatawas-solformorkelse-1806",
         "commons-bild-tetoffensiven",
         "commons-bild-texas-sjalvstandighet",
         "commons-bild-thebe-forstors",
@@ -7669,7 +7723,9 @@
         "commons-bild-trieste-nar-challengerdjupet",
         "commons-bild-tryckforbudet-i-litauen",
         "commons-bild-tsunamin-i-indiska-oceanen-2004",
+        "commons-bild-tunguskaexplosionen",
         "commons-bild-tupac-amaru-avrattas",
+        "commons-bild-tycho-brahe-ser-nya-stjarnan-1572",
         "commons-bild-tyfonen-kamikaze-1281",
         "commons-bild-tyska-kejsardomet-utropas",
         "commons-bild-tysklands-kapitulation",
@@ -8592,6 +8648,7 @@
     {
       "license": "Public domain (verket); Wikisources text CC BY-SA 4.0",
       "sourceIds": [
+        "wikisource-asc-giles-1066",
         "wikisource-lee-1829-ibn-batuta",
         "ws-es-respuesta-sor-filotea",
         "ws-fr-de-gouges-1791",
@@ -8644,6 +8701,14 @@
       "sourceIds": [
         "nasa-black-marble-2016",
         "nasa-media-guidelines"
+      ]
+    },
+    {
+      "license": "Public domain i USA enligt NASA:s riktlinjer för media",
+      "sourceIds": [
+        "nasa-1p-halley",
+        "nasa-hubble-messier-1",
+        "nasa-tunguska-115-ar"
       ]
     },
     {
