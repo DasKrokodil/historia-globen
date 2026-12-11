@@ -205,6 +205,23 @@ def perspective_problems(event, src_ids):
     return found
 
 
+def turning_point_problems(event, src_ids):
+    """Vändpunkt (#465, #2612): varje källa finns i sources.json och står i händelsens sources, så att den räknas under Om uppgifterna."""
+    tp = event.get('turningPoint')
+    if not isinstance(tp, dict):
+        return []
+    found = []
+    where = f"data/events.json ({event.get('id', '?')}, turningPoint)"
+    for s in tp.get('sources') or []:
+        if not isinstance(s, str):
+            continue  # JSON Schema ger ett tydligare formfel.
+        if s not in src_ids:
+            found.append(f"{where}: källan {s} finns inte i sources.json")
+        elif s not in (event.get('sources') or []):
+            found.append(f"{where}: källan {s} saknas i händelsens sources")
+    return found
+
+
 QUOTE_SHORT_MAX = 300  # tecken i original.text för rights short-quote (citaträtten, #566)
 
 
@@ -513,6 +530,8 @@ for e in events['events']:
         err(problem)
     for problem in perspective_problems(e, src_ids):
         err(problem)
+    for problem in turning_point_problems(e, src_ids):
+        err(problem)
     for s in e.get('sources', []) + (e.get('story') or {}).get('sources', []):
         if s not in src_ids:
             err(f"data/events.json ({e['id']}): källan {s} finns inte i sources.json")
@@ -801,7 +820,7 @@ def image_layer_problems(doc, reserved, groups):
         if ground:
             # Kartbottnar (#2702, #2703, #3018): skivor för olika platser får gälla samma tid. Rutor som delvis överlappar (grannländer som
             # Danmark och Polen) och rutor som ligger helt inom en annan (Öland inom Polen) är tillåtna: groundSliceFor väljer skivan som
-            # täcker mest av platsens ruta och vid lika täckning den minsta rutan. Fel är bara identiska rutor och skivor utan ruta (hela
+            # täcker mest av platsens ruta och vid lika täckning den vars mitt ligger närmast platsens mitt (#3342). Fel är bara identiska rutor och skivor utan ruta (hela
             # jorden), eftersom där finns inget som skiljer skivorna åt (DasKrokodil 2026-12-08, beslut 2026-12-11)
             for i, (s1, e1, a, box_a) in enumerate(spans):
                 for s2, e2, b, box_b in spans[i + 1:]:

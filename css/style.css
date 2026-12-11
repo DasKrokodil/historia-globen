@@ -2408,6 +2408,9 @@ details.used-by summary:hover { color: var(--parchment); }
 .detail-myth .myth-origin summary { cursor: pointer; font-weight: 600; }
 .detail-myth .myth-origin p { margin-top: 4px; }
 .detail-myth .src { margin-top: 8px; }
+/* Vändpunkt enligt källan (#2612): samma ruta som missuppfattningen, källan direkt under texten */
+.detail-turning p { margin: 4px 0 0; }
+.detail-turning .src { margin-top: 8px; }
 .detail-myth .myth-review { margin-top: 6px; }
 
 /* ---------- faktaruta om en religion (#90) ---------- */
@@ -3697,6 +3700,61 @@ span.theme-event:hover { background: none; outline: none; }
 @media (max-width: 760px) {
   .app.region-view #detail.detail-place[data-sheet="closed"]:not(.sheet-dragging) > .place-head { display: flex; }
   .app.region-view #detail.detail-place[data-sheet="closed"]:not(.sheet-dragging) .place-emblems { display: none; }
+}
+
+/* ---------- Platsens karta i stående mobil: en sak att titta på (#3345) ----------
+   Uppmätt 390 × 844 (Småland): rubrikrad, ruta (135 px), platskort (81 px), fokusrad (152 px) och tidsreglage lämnade kartan 31 % av skärmen.
+   Fem ändringar, bara i stående mobil (högst 760 px bred, minst 481 px hög; dator och liggande telefon har sina egna regler ovan):
+   1. Rutan är en rad: Stäng platsens karta och ?-knappen. Hjälpraderna (hur man trycker, vad den streckade ringen är) syns första gången
+      (klassen hint-open sätts av js/controllers/region.js) och sedan bakom ?.
+   2. Platskortet i litet läge göms medan kartan är öppen; Om platsen i fokusraden öppnar det, och en markör öppnar händelsens kort som förut.
+   3. Platsens namn står inte i rutan när man följer den (rubrikraden och fokusraden säger det); följs den inte står det kvar.
+   4. De två utgångarna ser olika ut: Stäng platsens karta är en stor knapp i rutan, Sluta följa {plats} är en tyst knapp i fokusraden (texten: region.js).
+   5. Fokusraden är två rader: rubrik, Om platsen och Spela överst; Föregående, Nästa och Sluta följa under. Tillståndet ("1772 · Står still")
+      döljs för ögat men finns kvar för skärmläsare, eftersom årtalet står överst och knappen Spela/Paus visar läget.
+   Alla knappar behåller 44 px träffyta. */
+.flat-region-help { display: none; }
+@media (max-width: 760px) and (min-height: 481px) {
+  .flat-region-help {
+    display: inline-flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
+    font: 600 16px/1 var(--f-mono); color: var(--parchment); background: transparent; border: 1px solid var(--brass-deep); border-radius: 50%; cursor: pointer;
+  }
+  .flat-region-help:hover, .flat-region-help[aria-expanded="true"] { border-color: var(--brass); color: var(--brass); }
+  .flat-region-help:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+  .flat-region.flat-region:not(.hint-open) :is(.flat-region-context, .flat-region-tap, .flat-region-legend) { display: none; }
+  .flat-region-name { flex-basis: 100%; }
+  /* Dolt för ögat men kvar för skärmläsare (rutan heter efter platsen) när platsen följs: namnet står redan i rubrikraden och fokusraden */
+  .app.focusing .flat-region .flat-region-name {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  /* Platskortet i litet läge säger bara namnet en gång till; arket kommer upp med Om platsen */
+  .app.region-view #detail.detail-place[data-sheet="closed"]:not(.sheet-dragging) { display: none; }
+
+  /* Fokusraden: tolv kolumner, två rader */
+  .app.region-view .focus-bar {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; gap: 4px;
+    padding: 6px 8px 6px 12px;
+  }
+  .app.region-view .focus-bar > * { min-width: 0; }
+  .app.region-view .focus-bar .focus-title { grid-column: 1 / 6; grid-row: 1; flex: none; }
+  .app.region-view .focus-bar #focus-facts { grid-column: 6 / 9; grid-row: 1; }
+  .app.region-view .focus-bar .focus-action { grid-column: 9 / 13; grid-row: 1; justify-self: stretch; text-align: center; white-space: nowrap; overflow-wrap: normal; }
+  .app.region-view .focus-bar #focus-prev-event { grid-column: 1 / 5; grid-row: 2; }
+  .app.region-view .focus-bar #focus-next-event { grid-column: 5 / 9; grid-row: 2; }
+  .app.region-view .focus-bar #focus-exit { grid-column: 9 / 13; grid-row: 2; }
+  .app.region-view .focus-bar :is(#focus-origin, #focus-region, .focus-moved) { grid-column: 1 / -1; }
+  .app.region-view .focus-bar #focus-region { display: none; } /* Stäng platsens karta i rutan är vägen ur kartan */
+  .app.region-view .focus-bar .focus-state {
+    position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .app.region-view .focus-bar .chip-btn, .app.region-view .focus-bar .focus-action {
+    min-height: 44px; padding: 4px 6px; line-height: 1.15; text-align: center;
+  }
+  .app.region-view .focus-bar .chip-btn { white-space: normal; overflow-wrap: anywhere; }
+  /* Om platsen och Sluta följa är tysta: samma träffyta, men ingen ram, så att Spela och stegknapparna är det man ser först */
+  .app.region-view .focus-bar :is(#focus-facts, #focus-exit) { border-color: transparent; background: transparent; color: var(--parchment-dim); text-decoration: underline; text-underline-offset: 3px; }
+  .app.region-view .focus-bar :is(#focus-facts, #focus-exit):hover { color: var(--brass); }
 }
 @media (max-width: 760px) and (min-height: 481px) {
   .app.region-view:not(.globe-region-view) #detail.detail-place[data-sheet="half"] { max-height: min(23dvh, 190px); }

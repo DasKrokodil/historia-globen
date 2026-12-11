@@ -3717,8 +3717,8 @@ async function run(browser, vp) {
       if (await lp.locator('#detail [data-selection-action]').isVisible()) throw new Error('knappen står kvar i kortet medan regionvyn är öppen');
       const chipText = (await lp.textContent('#globe-region-chip')).replace(/\s+/g, ' ');
       if (!/Tryck på en markör eller på platsen för fakta/.test(chipText)) throw new Error(`rutan säger inte hur man får fakta: "${chipText}"`);
-      if (await lp.locator('button:visible', { hasText: 'Lämna platsens karta' }).count() !== 1) throw new Error('Lämna platsens karta finns inte exakt en gång');
-      await lp.locator('button:visible', { hasText: 'Lämna platsens karta' }).click();
+      if (await lp.locator('button:visible', { hasText: 'Stäng platsens karta' }).count() !== 1) throw new Error('Stäng platsens karta finns inte exakt en gång');
+      await lp.locator('button:visible', { hasText: 'Stäng platsens karta' }).click();
       await lp.waitForSelector('#globe-region-chip', { state: 'hidden', timeout: T.step });
       // Tryck på platsen i Fokus: kortet öppnas igen utan nytt Fokus (försök runt mitten, eftersom en markör kan ligga i vägen)
       await lp.goto(`${BASE}?ny=1791#y=1325&f=place:skane`);
@@ -6564,6 +6564,8 @@ async function run(browser, vp) {
     const { tp, tctx, errs } = await placeTapPage('#y=2024&f=place:gronland', 'globregion2');
     try {
       const enter = async () => {
+        // Escape lämnar vyn direkt (kortet göms i stående mobil och står kvar i litet läge): Om platsen lyfter det igen
+        await tp.evaluate(() => { const b = document.querySelector('#detail [data-selection-action]'); if (!b || !b.getClientRects().length) document.getElementById('focus-facts')?.click(); });
         await tp.waitForSelector('#detail [data-selection-action]', { state: 'visible', timeout: T.step });
         await tp.locator('#detail [data-selection-action]').focus();
         await tp.keyboard.press('Enter');
@@ -6667,6 +6669,16 @@ async function run(browser, vp) {
       last = now;
     }
     await pg.waitForTimeout(400); // den skarpa kartan ritas 120 ms efter att vyn stannat
+  };
+  /**
+   * Stående mobil (#3345): rutans hjälprader (hur man trycker, vad ringen är) syns bara första gången platsens karta visas i en webbläsare, sedan bakom ?.
+   * Provet fäller ut dem om de är hopfällda. Gör inget där ?-knappen inte syns (dator, liggande telefon).
+   */
+  const showRegionHint = async pg => {
+    for (const id of ['flat-region-help', 'globe-region-help']) {
+      const h = pg.locator(`#${id}`);
+      if (await h.isVisible() && (await h.getAttribute('aria-expanded')) === 'false') await h.click();
+    }
   };
   /** Öppnar regionvyn från platskortet med tangentbordet: fokus på knappen och Enter. */
   const openRegion = async (pg, id) => {
@@ -6781,20 +6793,27 @@ async function run(browser, vp) {
       await waitRegion('blekinge');
       await regionSettled(tp);
       const said = await status();
-      if (!said.startsWith(sv['regionView.shown'].split('{')[0].replace(/\s+$/, '')) || !/Blekinge/.test(said) || !/Lämna platsens karta/.test(said)) throw new Error(`statusraden säger inte att platsens karta öppnades: "${said}"`);
+      if (!said.startsWith(sv['regionView.shown'].split('{')[0].replace(/\s+$/, '')) || !/Blekinge/.test(said) || !/Stäng platsens karta/.test(said)) throw new Error(`statusraden säger inte att platsens karta öppnades: "${said}"`);
       if ((await tp.evaluate(() => document.activeElement?.id)) !== 'flat-region-back') throw new Error('fokus ligger inte på Lämna platsens karta');
       const wide = vp.width > 760;
       // Genvägen visas när platskortet är stängt (med kortet öppet har kortet sin egen knapp): i dator ligger kortet kvar, så det stängs först
       const closeCard = async () => { if (await tp.locator('#detail').isVisible()) { await tp.click('#detail [data-close]'); await tp.waitForSelector('#detail', { state: 'hidden', timeout: T.step }); } };
-      await closeCard();
-      let sc = await shortcut();
-      if (!sc.shown || sc.text !== sv['focus.placeMapBackGlobe']) throw new Error(`genvägen i fokusraden säger inte Tillbaka till globen medan vyn är öppen: ${JSON.stringify(sc)}`);
-      // 2. Genvägen lämnar vyn: globen är tillbaka, statusraden säger det, fokus står kvar på genvägen som nu öppnar vyn igen
-      await tp.click('#focus-region');
+      let sc;
+      if (wide) {
+        await closeCard();
+        sc = await shortcut();
+        if (!sc.shown || sc.text !== sv['focus.placeMapBackGlobe']) throw new Error(`genvägen i fokusraden säger inte Tillbaka till globen medan vyn är öppen: ${JSON.stringify(sc)}`);
+      } else if ((await shortcut()).shown) {
+        // Stående mobil (#3345): Stäng platsens karta i rutan är vägen ut, så genvägen i fokusraden syns inte medan kartan är öppen
+        throw new Error('genvägen i fokusraden syns medan platsens karta är öppen i mobil');
+      }
+      // 2. Genvägen lämnar vyn (i mobil Stäng platsens karta): globen är tillbaka, statusraden säger det, fokus står kvar på genvägen som nu öppnar vyn igen
+      await tp.click(wide ? '#focus-region' : '#flat-region-back');
       await tp.waitForFunction(() => !document.getElementById('app').classList.contains('region-view'), null, { timeout: T.step });
       if (await regionIs()) throw new Error('vyn är kvar efter genvägen');
       if (!/Platsens karta är stängd\. Tillbaka till globen\./.test(await status())) throw new Error(`statusraden säger inte att globen är tillbaka: "${await status()}"`);
-      if ((await tp.evaluate(() => document.activeElement?.id)) !== 'focus-region') throw new Error('fokus gick inte kvar på genvägen');
+      if (wide && (await tp.evaluate(() => document.activeElement?.id)) !== 'focus-region') throw new Error('fokus gick inte kvar på genvägen');
+      if (!wide) await closeCard(); // kortet syns i litet läge igen, och genvägen visas när det är stängt
       sc = await shortcut();
       if (sc.text !== sv['focus.placeMap'] || !/Blekinge/.test(sc.label)) throw new Error(`genvägen säger inte Platsens karta med platsens namn: ${JSON.stringify(sc)}`);
       await tp.click('#focus-region');
@@ -6802,6 +6821,7 @@ async function run(browser, vp) {
       // 3. Escape lämnar vyn som förut (först det som ligger ovanpå, till exempel kortet), och genvägen står kvar
       for (let i = 0; i < 3 && await regionIs(); i++) { await tp.keyboard.press('Escape'); await tp.waitForTimeout(500); }
       if (await regionIs()) throw new Error('Escape lämnade inte vyn');
+      await closeCard(); // i stående mobil lämnar första Escape vyn och kortet står kvar i litet läge
       if (!(await shortcut()).shown) throw new Error('genvägen försvann när vyn lämnades med Escape');
       // 4. Ett annat landskap öppnar sin egen vy
       await leaveFocus();
@@ -6828,6 +6848,100 @@ async function run(browser, vp) {
       await waitRegion('blekinge');
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return `${wide ? 'dator' : 'mobil'}: Blekinge och Skåne öppnar platsens karta, genvägen lämnar och öppnar den, Sverige och adressen öppnar ingen vy`;
+    } finally { await tctx.close(); }
+  });
+  // #3345: stående mobil, platsens karta. Uppmätt före ändringen (390 × 844, Småland): rubrikrad, ruta (135 px), platskort (81 px), fokusrad (152 px)
+  // och tidsreglage lämnade kartan 31 % av skärmen. Nu: rutan är en rad (Stäng platsens karta och ?), hjälpraderna syns första gången, platskortet i litet
+  // läge göms, de två utgångarna heter olika, och fokusraden har två rader. Dator och liggande telefon har sina egna regler och provas på annat håll.
+  await check('platsens karta i stående mobil: rutan är en rad med ?-knapp, kortet göms, utgångarna heter olika och fokusraden har två rader (#3345)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const sv = JSON.parse(fs.readFileSync(new URL('../data/ui/sv.json', import.meta.url), 'utf8'));
+    const { tp, tctx, errs } = await touchPage(vp);
+    const waitRegion = (id, timeout = T.step) => tp.waitForFunction(x => { const d = document.getElementById('flat-view').dataset; return !document.getElementById('flat-view').hidden && d.region === x && !!d.regionSharp; }, id, { timeout });
+    const follow = async id => {
+      if (await tp.isHidden('#btn-focus') && await tp.isVisible('#more-toggle')) await tp.click('#more-toggle');
+      if (await tp.isHidden('#btn-focus') && await tp.isVisible('#btn-more')) await tp.click('#btn-more');
+      if (!(await tp.locator('#focus-menu').isVisible())) await tp.click('#btn-focus');
+      await tp.click('#focus-menu [data-tab="Platser"]');
+      await tp.locator('#focus-menu [data-key="place:danmark"]').waitFor({ state: 'visible', timeout: T.step });
+      const kids = tp.locator('#focus-menu [data-node="c:sverige:landskap"]');
+      if ((await kids.getAttribute('aria-expanded')) === 'false') await kids.click();
+      await tp.locator(`#focus-menu [data-key="place:${id}"]`).click();
+    };
+    const regionOpen = () => tp.evaluate(() => document.getElementById('app').classList.contains('region-view'));
+    const rows = () => tp.evaluate(() => {
+      const vis = id => { const el = document.getElementById(id), r = el.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden'; };
+      const chip = document.getElementById('flat-region').getBoundingClientRect(), bar = document.getElementById('focus-bar').getBoundingClientRect();
+      return { hint: document.getElementById('flat-region').classList.contains('hint-open'), expanded: document.getElementById('flat-region-help').getAttribute('aria-expanded'),
+        tap: vis('flat-region-tap'), legend: vis('flat-region-legend'), context: vis('flat-region-context'), name: vis('flat-region-name'),
+        chipH: chip.height, chipBottom: chip.bottom, barTop: bar.top, barH: bar.height, vh: innerHeight, sw: document.documentElement.scrollWidth > innerWidth };
+    });
+    try {
+      await tp.goto(`${BASE}?ny=3345#y=1680`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await follow('blekinge');
+      await waitRegion('blekinge');
+      await regionSettled(tp);
+      // 1. Första gången: hjälpraderna är öppna, och att de har setts sparas
+      let r = await rows();
+      if (!r.hint || r.expanded !== 'true' || !r.tap || !r.legend || !r.context) throw new Error(`första gången ska hjälpraderna synas: ${JSON.stringify(r)}`);
+      if (await tp.evaluate(() => localStorage.getItem('hg-region-hint')) !== '1') throw new Error('att hjälpen har setts sparas inte');
+      // 2. ?-knappen fäller ihop dem: rutan blir en rad, och namnet (som rubrikraden redan säger) är dolt för ögat men kvar för skärmläsare
+      await tp.click('#flat-region-help');
+      await tp.waitForFunction(() => !document.getElementById('flat-region').classList.contains('hint-open'), null, { timeout: T.step });
+      await regionSettled(tp);
+      r = await rows();
+      if (r.tap || r.legend || r.context || r.expanded !== 'false') throw new Error(`hjälpraderna är kvar efter ?: ${JSON.stringify(r)}`);
+      if (r.chipH > 64) throw new Error(`rutan är ${Math.round(r.chipH)} px hög, ska vara en rad (högst 64 px)`);
+      if (r.name) throw new Error('platsens namn syns i rutan fast platsen följs (rubrikraden och fokusraden säger det)');
+      if (!/Blekinge/.test(await tp.textContent('#flat-region-name'))) throw new Error('rutans namn finns inte kvar för skärmläsare');
+      if ((await tp.getAttribute('#flat-region', 'aria-labelledby')) !== 'flat-region-name') throw new Error('rutan heter inte efter platsen');
+      // 3. ?-knappen fäller ut dem igen
+      await tp.click('#flat-region-help');
+      r = await rows();
+      if (!r.tap || !r.legend || !r.context || r.expanded !== 'true') throw new Error(`?-knappen fäller inte ut hjälpraderna: ${JSON.stringify(r)}`);
+      await tp.click('#flat-region-help');
+      await regionSettled(tp);
+      // 4. Platskortet i litet läge göms, och kartan får minst hälften av höjden mellan rutan och fokusraden (förut 31 % av skärmen)
+      const card = await tp.evaluate(() => { const c = document.getElementById('detail'), r = c.getBoundingClientRect(); return { hiddenAttr: c.hidden, display: getComputedStyle(c).display, h: r.height }; });
+      if (card.display !== 'none') throw new Error(`platskortet i litet läge syns i platsens karta: ${JSON.stringify(card)}`);
+      r = await rows();
+      if ((r.barTop - r.chipBottom) / r.vh < 0.5) throw new Error(`kartan får bara ${Math.round(100 * (r.barTop - r.chipBottom) / r.vh)} % av höjden mellan rutan och fokusraden (minst 50 %): ${JSON.stringify(r)}`);
+      if (r.barH > 118) throw new Error(`fokusraden är ${Math.round(r.barH)} px hög, ska vara två rader (högst 118 px)`);
+      if (r.sw) throw new Error('horisontell scroll');
+      // 5. Utgångarna heter olika, och genvägen i fokusraden (en tredje väg ut) är dold
+      const back = (await tp.textContent('#flat-region-back')).trim(), exit = (await tp.textContent('#focus-exit')).trim();
+      if (back !== sv['regionView.leave'] || exit !== sv['focus.exitPlace'].replace('{place}', 'Blekinge') || back === exit) throw new Error(`utgångarna heter "${back}" och "${exit}"`);
+      if (await tp.isVisible('#focus-region')) throw new Error('genvägen i fokusraden syns medan platsens karta är öppen');
+      // 6. Fokusraden har två rader av knappar, och alla knappar har 44 px träffyta
+      const bar = await tp.evaluate(() => [...document.querySelectorAll('#focus-bar button')].filter(b => b.getClientRects().length && getComputedStyle(b).visibility !== 'hidden')
+        .map(b => ({ id: b.id, top: Math.round(b.getBoundingClientRect().top), h: b.getBoundingClientRect().height, w: b.getBoundingClientRect().width, right: b.getBoundingClientRect().right })));
+      if (new Set(bar.map(b => b.top)).size > 2) throw new Error(`fokusraden har fler än två rader knappar: ${JSON.stringify(bar)}`);
+      const small = bar.filter(b => b.h < 43.5 || b.w < 43.5 || b.right > vp.width);
+      if (small.length) throw new Error(`knappar i fokusraden är under 44 px eller utanför bilden: ${JSON.stringify(small)}`);
+      const rb = await tp.evaluate(() => ['flat-region-back', 'flat-region-help'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return { id, h: r.height, w: r.width }; }));
+      if (rb.some(b => b.h < 43.5 || b.w < 43.5)) throw new Error(`knapparna i rutan är under 44 px: ${JSON.stringify(rb)}`);
+      // 7. Om platsen lyfter kortet, flyttar fokus till rubriken och läser upp den (kortet har inte setts, så det räknas som nyöppnat)
+      await tp.click('#focus-facts');
+      await tp.waitForFunction(() => document.getElementById('detail').getBoundingClientRect().height > 100, null, { timeout: T.step });
+      const opened = await tp.evaluate(() => ({ status: document.getElementById('screen-reader-status').textContent.trim(), active: document.activeElement?.matches('#detail .place-head h3') }));
+      if (opened.status !== `${sv['place.followLabel']}: Blekinge` || !opened.active) throw new Error(`Om platsen: ${JSON.stringify(opened)}`);
+      // 8. Stäng platsens karta lämnar vyn, platsen följs kvar och utgången i fokusraden heter som förut
+      await tp.click('#flat-region-back');
+      await tp.waitForFunction(() => !document.getElementById('app').classList.contains('region-view'), null, { timeout: T.step });
+      if ((await tp.textContent('#focus-exit')).trim() !== sv['focus.exit']) throw new Error('utgången i fokusraden heter fortfarande Sluta följa efter att kartan stängts');
+      if (!(await tp.isVisible('#focus-bar'))) throw new Error('platsen följs inte längre efter Stäng platsens karta');
+      // 9. Ett annat landskap: kortet göms, och Escape lämnar vyn i första trycket (ingen osynlig kortstängning först)
+      await tp.click('#focus-exit');
+      await tp.waitForSelector('#focus-bar', { state: 'hidden', timeout: T.step });
+      await follow('skane');
+      await waitRegion('skane');
+      await regionSettled(tp);
+      if ((await rows()).hint) throw new Error('hjälpraderna öppnades en andra gång');
+      await tp.keyboard.press('Escape');
+      await tp.waitForFunction(() => !document.getElementById('app').classList.contains('region-view'), null, { timeout: T.step });
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `rutan ${Math.round((await rows()).chipH)} px efter ?, kartan ${Math.round(100 * (r.barTop - r.chipBottom) / r.vh)} % av höjden, fokusraden ${Math.round(r.barH)} px`;
     } finally { await tctx.close(); }
   });
   await check('platsens karta ritar grannlandskapens konturer tunt och nedtonat i skärmpixlar, under platsens egen kant, och inte på globen (#2698)', async () => {
@@ -6970,15 +7084,20 @@ async function run(browser, vp) {
       // 1. Följ Öland: platsens karta öppnas av sig själv
       await follow('oland');
       await expectRegion('följ Öland');
-      // 2. Genvägen i fokusraden lämnar vyn och öppnar den igen (kortet stängs först: med det öppet har kortet sin egen knapp)
-      if (await tp.locator('#detail').isVisible()) { await tp.click('#detail [data-close]'); await tp.waitForSelector('#detail', { state: 'hidden', timeout: T.step }); }
-      await tp.click('#focus-region');
-      await tp.waitForFunction(() => !document.getElementById('app').classList.contains('region-view'), null, { timeout: T.step });
+      // 2. Genvägen i fokusraden lämnar vyn och öppnar den igen (kortet stängs först: med det öppet har kortet sin egen knapp).
+      // I stående mobil (#3345) är genvägen dold medan kartan är öppen: Stäng platsens karta lämnar den, och kortet som kommer tillbaka i litet läge stängs sedan
+      const leaveMap = async () => {
+        await tp.click(await tp.isVisible('#focus-region') ? '#focus-region' : '#flat-region-back');
+        await tp.waitForFunction(() => !document.getElementById('app').classList.contains('region-view'), null, { timeout: T.step });
+      };
+      const closeCard = async () => { if (await tp.locator('#detail').isVisible()) { await tp.click('#detail [data-close]'); await tp.waitForSelector('#detail', { state: 'hidden', timeout: T.step }); } };
+      await closeCard();
+      await leaveMap();
+      await closeCard();
       await tp.click('#focus-region');
       await expectRegion('genvägen i fokusraden');
       // 3. Knappen i kortet: lämna vyn, öppna kortet och tryck på knappen. Den ska lova platsens karta och ge den.
-      await tp.click('#focus-region');
-      await tp.waitForFunction(() => !document.getElementById('app').classList.contains('region-view'), null, { timeout: T.step });
+      await leaveMap();
       await tp.click('#focus-facts');
       const button = tp.locator('#detail [data-selection-action]');
       await button.waitFor({ state: 'visible', timeout: T.step });
@@ -7084,7 +7203,7 @@ async function run(browser, vp) {
         await tp.goto(`${BASE}?ny=tryckplatsen1978n${i}#y=1325&f=place:${sc.id}`);
         await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
         await tp.waitForSelector('#detail.detail-selection', { state: 'visible', timeout: T.step });
-        if (!sc.globe) { await openRegion(tp, sc.id); await regionSettled(tp); }
+        if (!sc.globe) { await openRegion(tp, sc.id); await regionSettled(tp); await showRegionHint(tp); }
         const canvas = sc.globe ? '#globe-canvas' : '#flat-canvas';
         // Rutan säger hur man får fakta (bara i regionvyn)
         if (!sc.globe && sc.hint) {
@@ -7221,7 +7340,7 @@ async function run(browser, vp) {
       // Statusraden och rutan säger vilken plats regionvyn visar, och rutan har vägen ut
       await tp.waitForFunction(() => /^Platsens karta: Skåne[.,]/.test(document.getElementById('screen-reader-status').textContent.trim()), null, { timeout: T.step });
       if ((await tp.textContent('#flat-region-name')).trim() !== 'Platsens karta: Skåne') throw new Error(`rutan säger ${await tp.textContent('#flat-region-name')}`);
-      if (!/Lämna platsens karta/.test(await tp.textContent('#flat-region-back'))) throw new Error('rutan saknar Lämna platsens karta');
+      if (!/Stäng platsens karta/.test(await tp.textContent('#flat-region-back'))) throw new Error('rutan saknar Stäng platsens karta');
       if ((await tp.getAttribute('#btn-flat', 'aria-pressed')) !== 'true') throw new Error('Platt karta är inte vald i Vy');
       if (!/Skåne/.test(await tp.textContent('#focus-title'))) throw new Error('platsen följs inte längre');
       const r = await tp.evaluate(async () => {
@@ -7764,6 +7883,7 @@ async function run(browser, vp) {
         await tp.waitForSelector('#detail .place-type', { state: 'visible', timeout: T.step });
         await openRegion(tp, 'danmark');
         await regionSettled(tp);
+        await showRegionHint(tp);
         const r = await tp.evaluate(() => {
           const zoom = document.querySelector('#flat-view .flat-zoom');
           const hitsZoom = (x, y) => { const el = document.elementFromPoint(x, y); return !!el && zoom.contains(el); };
@@ -18628,6 +18748,59 @@ async function run(browser, vp) {
       await blockedPage.close();
     }
     return 'filen efterfrågas en gång, källraden syns, ingen missuppfattningsruta, felet loggas en gång';
+  });
+
+  // Vändpunkt enligt källan (#465, #2612): en händelse med fältet turningPoint får en egen ruta med rubrik, text och källa,
+  // skild från texten om vad som hände. Ingen riktig händelse har fältet än, så periodfilen styrs i minnet med page.route
+  // (ett påhittat provexempel, ingenting i data/ rörs). En händelse utan fältet får ingen ruta.
+  await check('faktarutan visar vändpunkt enligt källan i egen ruta med källa (#2612)', async () => {
+    const tpPage = await context.newPage();
+    const msgs = [];
+    tpPage.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url)) msgs.push(m.text()); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await tpPage.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      }
+      await tpPage.route(u => isFont(u.href), r => r.abort());
+      await tpPage.route(u => new URL(u.href).pathname.endsWith('/data/genererat/handelser-1-1499.json'), async route => {
+        const res = await route.fetch();
+        const doc = await res.json();
+        const ev = doc.events?.['machu-picchu'];
+        if (ev) ev.turningPoint = { text: { sv: 'Provtext för vändpunkten.' }, sources: [ev.sources?.[0] ?? 'wp-machu-picchu'] };
+        await route.fulfill({ response: res, json: doc });
+      });
+      await tpPage.goto(BASE);
+      await tpPage.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const open = async q => {
+        if (await tpPage.isHidden('#btn-focus') && await tpPage.isVisible('#more-toggle')) await tpPage.click('#more-toggle');
+        await tpPage.click('#btn-focus');
+        await tpPage.click('#focus-menu [data-tab="Alla"]');
+        await tpPage.fill('#focus-menu .focus-search', q);
+        await tpPage.waitForSelector('#focus-menu [data-key="event:machu-picchu"], #focus-menu [data-key^="event:"]', { timeout: T.step });
+        await tpPage.press('#focus-menu .focus-search', 'Enter');
+        await tpPage.waitForSelector('#detail details.detail-about', { timeout: T.step });
+      };
+      await open('machu picchu');
+      const title = (await tpPage.locator('#detail h3').textContent()).trim();
+      if (!/Machu Picchu/i.test(title)) throw new Error(`fel händelse öppnades: ${title}`);
+      await tpPage.waitForSelector('#detail .detail-turning', { timeout: T.step });
+      const box = tpPage.locator('#detail .detail-turning');
+      const text = (await box.textContent()).replace(/\s+/g, ' ');
+      if (!/Vändpunkt enligt källan/.test(text)) throw new Error(`rubriken saknas: ${text.slice(0, 120)}`);
+      if (!/Provtext för vändpunkten/.test(text)) throw new Error(`texten saknas: ${text.slice(0, 120)}`);
+      if (!await box.locator('.src a[href^="http"]').count()) throw new Error('vändpunkten saknar källänk');
+      if (await box.evaluate(el => !!el.closest('details.detail-about'))) throw new Error('vändpunkten ska stå i egen ruta, inte under Om uppgifterna');
+      const w = await tpPage.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (w > 0) throw new Error(`sidan rullar i sidled (${w} px)`);
+      await tpPage.keyboard.press('Escape');
+      await open('pompeji');
+      if (await tpPage.locator('#detail .detail-turning').count()) throw new Error('Pompeji har ingen vändpunkt men fick en ruta');
+      if (msgs.length) throw new Error(`konsolfel: ${msgs.slice(0, 3).join(' | ')}`);
+    } finally {
+      await stangSida(tpPage);
+    }
+    return 'provfältet på Machu Picchu ger rutan med rubrik, text och källa; Pompeji får ingen ruta';
   });
 
   // Sök och följ med bara tangentbordet (#708): Enter öppnar, sökrutan får fokus (dator), pil ner når listan,

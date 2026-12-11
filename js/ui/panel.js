@@ -65,6 +65,22 @@ export function mythsHtml(list, srcById, pending = false, young = false) {
   }).join('');
 }
 /**
+ * Vändpunkt enligt källan (#465, #2612, beslut 2026-11-13 punkt 6): vad som stod på spel, som källan själv beskriver det.
+ * En egen ruta med källan direkt under, skild från texten om vad som hände, så att den aldrig förväxlas med förloppet.
+ * Tom text när händelsen saknar fältet, när källregistret laddas (pending) eller i en lektion för åk 4–6 (young): vändpunkter
+ * är aldrig skolinnehåll för den åldern (beslutets punkt 4).
+ */
+export function turningPointHtml(e, srcById, pending = false, young = false) {
+  const tp = e?.turningPoint;
+  if (pending || young || !tp?.text) return '';
+  const srcs = (tp.sources ?? []).map(id => srcById?.[id]).filter(Boolean);
+  return `<aside class="detail-note detail-turning" data-turning-point>
+      <h4>${esc(ui('detail.turningPoint.title'))}</h4>
+      <p${langAttr(tp.text)}>${esc(t(tp.text))}</p>
+      ${srcLine(srcs, false)}
+    </aside>`;
+}
+/**
  * Filmtips (#2620, fältet watch från #2619): en vanlig länk i ny flik, ingen inbäddad spelare (inga externa skript eller kakor).
  * Märkt som tips från kanalen och inte som källa; kontrolldatumet står vid varje länk. Kanalens namn står i data/ui
  * (watch.channel.<id>), och en kanal utan namn visas inte. tools/filmlankar.py hittar filmer som tagits bort.
@@ -1336,6 +1352,7 @@ export class Panel {
       ${loading ? '' : `<button type="button" class="chip-btn detail-speech" data-read-aloud data-speaking="false" hidden>${esc(ui('detail.readAloud'))}</button>`}
       ${loading ? '' : '<span class="detail-speech-status" data-read-aloud-status role="status" aria-live="polite"></span>'}
       ${e.note ? `<details class="detail-note"${noteOpen ? ' open' : ''}><summary>${esc(t(e.note.title))}</summary><p>${esc(t(e.note.text))}</p></details>` : ''}
+      ${loading ? '' : turningPointHtml(e, this.srcById, pending, !!this.youngReaders?.())}
       ${loading ? '' : mythsHtml(misconceptionsFor(e.id), this.srcById, pending, !!this.youngReaders?.())}
       ${loading ? '' : watchHtml(e)}
       ${e._war ? `<p class="war-link">${esc(ui('detail.partOf'))} <button type="button" class="link-btn" data-goto="${esc(e._war.id)}">${esc(t(e._war.title))}</button></p>` : ''}
