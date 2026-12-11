@@ -1417,3 +1417,17 @@ Fjorton av tjugo händelser fick en bild. Kandidaterna hämtades hemifrån (gren
 | `bagarna-fran-holmegards-mosse` | Den ena filen visar "ett exempel på en båge av Holmegårdstyp" utan att säga om det är fyndet eller en kopia, den andra en monter i Holmegaard Værk där bågen inte syns tydligt; osäkert motiv. |
 | `palbyggnader-runt-alperna` | Enda kandidaten är en nutida rekonstruktion av en bronsåldersby ute i vattnet i Unteruhldingen, medan händelsens källa säger att husen oftast stod på sank mark vid stranden och inte ute i vattnet; bilden skulle ge fel bild. |
 | `pest-vid-vasiljevskij-kordon` | Bara en karta över Romarriket år 395 och en satellitbild av skogsbränder i Kanada, fel motiv. |
+
+## Europa 3470 f.Kr.–89, nya kandidater (#3121, 2026-12-11)
+
+Tretton av tjugo händelser fick en bild. Kandidaterna hämtades hemifrån (grenen `inkommande/nya-europa-5`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De sju nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `hypogeet-i-hal-saflieni` | Båda kandidaterna är nutida foton av museibyggnadens fasad med skylten, inte av hypogeet. |
+| `hallristningarna-i-hogsbyn` | Riksantikvarieämbetets foto från 1938 visar ristningarna, men filsidan har bara Flickr-märkningen "No known copyright restrictions", som inte är någon av de tillåtna licenserna (bara Library of Congress-märkningen är godkänd); vi avstår hellre. En människa kan pröva om fotot är fritt på annan grund. |
+| `fyndplatsen-la-tene` | Bara ett nutida foto av en informationstavla och en nutida rekonstruktionsteckning av bron vid Cornaux/Les Sauges, en annan plats. |
+| `rom-tar-malta` | Bara en fransk porträttmålning från 1780 och en akvarell av Pantheon i Rom, fel motiv. |
+| `rom-annekterar-cypern` | Enda kandidaten är en bokillustration från 1894 av en kapplöpning med vagnar, fel motiv, och licensen är bara märkningen "No known copyright restrictions". |
+| `tongeren-grundas` | Bara ett nutida foto av torget Grote Markt med parkerade bilar, inga romerska lämningar. |
+| `varusslaget` | Fotot av de rekonstruerade vallarna vid Kalkriese har bara licensen GFDL på filsidan (inte CC BY-SA), som inte är tillåten. |
