@@ -150,6 +150,7 @@ DasKrokodil beslutade 2026-11-29 att kartan följer Cliopatrias linje längs Don
 - **Källa:** [Somalia, regeringen.se](https://www.regeringen.se/sveriges-regering/utrikesdepartementet/sveriges-forbindelser-med-omvarlden/afrika/somalia/), kontrollerad 2026-11-06.
 - **Cliopatria:** en punkt vid Hargeisa hör till Somalia (Federal Republic of Somalia) 2013–2024.
 - **Förslag:** ingen ändring och ingen not, eftersom kartan inte ritar något som UD säger emot.
+- **Gjort (2026-12-11, landskortet Somalia):** Natural Earth (world-atlas) ritar Somaliland som eget område, men landskortet för Somalia har Somaliland inräknat, i linje med de erkända gränserna som för Abchazien och Nagorno-Karabach (DasKrokodil godkände förslaget). `somaliland_till_somalia()` i `tools/platser_gransar.py` slår ihop polygonerna, så Somaliland inte heller är en egen granne till Somalia, Etiopien och Djibouti. Noten i landskortet säger det på fem språk; den stöder sig på UD:s sida (ingen text om Somaliland) och engelska Wikipedias artikel om Somalia (området styrs i praktiken av det delvis erkända Republiken Somaliland).
 
 ### 14. Östtimor
 - **Sveriges hållning:** UD skriver att Sverige aldrig erkände Indonesiens ockupation av den forna portugisiska kolonin 1975, att Östtimor blev självständigt 2002 efter ett par år som FN-protektorat, och att Sverige upprättade diplomatiska förbindelser med landet 2002.
