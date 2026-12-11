@@ -3,7 +3,7 @@ import test from 'node:test';
 import { MIN_YEAR } from '../js/state.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { uncertaintyRow, mythsHtml, emptyCause, emptyTextKey, beforeTimelineStart, overviewCount, panelTimeGroup } from '../js/ui/panel.js';
+import { uncertaintyRow, mythsHtml, turningPointHtml, emptyCause, emptyTextKey, beforeTimelineStart, overviewCount, panelTimeGroup } from '../js/ui/panel.js';
 
 const events = JSON.parse(readFileSync(new URL('../data/events.json', import.meta.url))).events;
 
@@ -61,6 +61,25 @@ test('missuppfattningarnas enklare texter har samma språk som vuxentexten (#131
       assert.deepEqual(Object.keys(m.young[part]).sort(), Object.keys(m[part]).sort(), `${m.id}: young.${part} har inte samma språk som ${part}`);
     }
   }
+});
+
+// Vändpunkt enligt källan (#2612): påhittat testexempel, ingen riktig data
+
+const turn = { id: 'prov', turningPoint: { text: { sv: 'Det som stod <i>på spel</i>' }, sources: ['a', 'saknas'] } };
+
+test('vändpunkten står i en egen ruta med källan under, och undflyr HTML', () => {
+  const html = turningPointHtml(turn, srcs);
+  assert.match(html, /class="detail-note detail-turning" data-turning-point/);
+  assert.match(html, /<h4>/);
+  assert.match(html, /Det som stod &lt;i&gt;på spel&lt;\/i&gt;/);
+  assert.ok(!html.includes('<i>på spel</i>'), 'texten ska inte tolkas som HTML');
+  assert.match(html, /href="https:\/\/example\.org\/a"/);
+});
+
+test('vändpunkten ritas inte utan fält, medan källorna laddas eller i en lektion för åk 4–6 (beslut 2026-11-13 punkt 4)', () => {
+  assert.equal(turningPointHtml({ id: 'x' }, srcs), '');
+  assert.equal(turningPointHtml(turn, srcs, true), '');
+  assert.equal(turningPointHtml(turn, srcs, false, true), '');
 });
 
 // Varför listan är tom (#886)

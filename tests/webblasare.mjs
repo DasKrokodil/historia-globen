@@ -18630,6 +18630,59 @@ async function run(browser, vp) {
     return 'filen efterfrågas en gång, källraden syns, ingen missuppfattningsruta, felet loggas en gång';
   });
 
+  // Vändpunkt enligt källan (#465, #2612): en händelse med fältet turningPoint får en egen ruta med rubrik, text och källa,
+  // skild från texten om vad som hände. Ingen riktig händelse har fältet än, så periodfilen styrs i minnet med page.route
+  // (ett påhittat provexempel, ingenting i data/ rörs). En händelse utan fältet får ingen ruta.
+  await check('faktarutan visar vändpunkt enligt källan i egen ruta med källa (#2612)', async () => {
+    const tpPage = await context.newPage();
+    const msgs = [];
+    tpPage.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url)) msgs.push(m.text()); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await tpPage.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      }
+      await tpPage.route(u => isFont(u.href), r => r.abort());
+      await tpPage.route(u => new URL(u.href).pathname.endsWith('/data/genererat/handelser-1-1499.json'), async route => {
+        const res = await route.fetch();
+        const doc = await res.json();
+        const ev = doc.events?.['machu-picchu'];
+        if (ev) ev.turningPoint = { text: { sv: 'Provtext för vändpunkten.' }, sources: [ev.sources?.[0] ?? 'wp-machu-picchu'] };
+        await route.fulfill({ response: res, json: doc });
+      });
+      await tpPage.goto(BASE);
+      await tpPage.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const open = async q => {
+        if (await tpPage.isHidden('#btn-focus') && await tpPage.isVisible('#more-toggle')) await tpPage.click('#more-toggle');
+        await tpPage.click('#btn-focus');
+        await tpPage.click('#focus-menu [data-tab="Alla"]');
+        await tpPage.fill('#focus-menu .focus-search', q);
+        await tpPage.waitForSelector('#focus-menu [data-key="event:machu-picchu"], #focus-menu [data-key^="event:"]', { timeout: T.step });
+        await tpPage.press('#focus-menu .focus-search', 'Enter');
+        await tpPage.waitForSelector('#detail details.detail-about', { timeout: T.step });
+      };
+      await open('machu picchu');
+      const title = (await tpPage.locator('#detail h3').textContent()).trim();
+      if (!/Machu Picchu/i.test(title)) throw new Error(`fel händelse öppnades: ${title}`);
+      await tpPage.waitForSelector('#detail .detail-turning', { timeout: T.step });
+      const box = tpPage.locator('#detail .detail-turning');
+      const text = (await box.textContent()).replace(/\s+/g, ' ');
+      if (!/Vändpunkt enligt källan/.test(text)) throw new Error(`rubriken saknas: ${text.slice(0, 120)}`);
+      if (!/Provtext för vändpunkten/.test(text)) throw new Error(`texten saknas: ${text.slice(0, 120)}`);
+      if (!await box.locator('.src a[href^="http"]').count()) throw new Error('vändpunkten saknar källänk');
+      if (await box.evaluate(el => !!el.closest('details.detail-about'))) throw new Error('vändpunkten ska stå i egen ruta, inte under Om uppgifterna');
+      const w = await tpPage.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (w > 0) throw new Error(`sidan rullar i sidled (${w} px)`);
+      await tpPage.keyboard.press('Escape');
+      await open('pompeji');
+      if (await tpPage.locator('#detail .detail-turning').count()) throw new Error('Pompeji har ingen vändpunkt men fick en ruta');
+      if (msgs.length) throw new Error(`konsolfel: ${msgs.slice(0, 3).join(' | ')}`);
+    } finally {
+      await stangSida(tpPage);
+    }
+    return 'provfältet på Machu Picchu ger rutan med rubrik, text och källa; Pompeji får ingen ruta';
+  });
+
   // Sök och följ med bara tangentbordet (#708): Enter öppnar, sökrutan får fokus (dator), pil ner når listan,
   // Escape stänger och fokus går tillbaka till knappen som öppnade panelen (i mobil: Meny, som bär knappen)
   await check('Sök och följ med tangentbord: fokus in, pil ner, Escape och fokus tillbaka', async () => {

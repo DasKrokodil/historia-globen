@@ -2408,6 +2408,9 @@ details.used-by summary:hover { color: var(--parchment); }
 .detail-myth .myth-origin summary { cursor: pointer; font-weight: 600; }
 .detail-myth .myth-origin p { margin-top: 4px; }
 .detail-myth .src { margin-top: 8px; }
+/* Vändpunkt enligt källan (#2612): samma ruta som missuppfattningen, källan direkt under texten */
+.detail-turning p { margin: 4px 0 0; }
+.detail-turning .src { margin-top: 8px; }
 .detail-myth .myth-review { margin-top: 6px; }
 
 /* ---------- faktaruta om en religion (#90) ---------- */
