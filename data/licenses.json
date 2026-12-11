@@ -216,6 +216,7 @@
       "license": "CC BY 2.0",
       "sourceIds": [
         "commons-bild-ajantagrottorna-1819",
+        "commons-bild-almobron-rasar",
         "commons-bild-arabiska-varen",
         "commons-bild-astronomiska-uret-i-prag",
         "commons-bild-attackerna-11-september-2001",
@@ -238,6 +239,7 @@
         "commons-bild-gonur-depe",
         "commons-bild-hadrianus-mur",
         "commons-bild-hammurabis-lagar",
+        "commons-bild-historiska-museet-i-chisinau",
         "commons-bild-independence-i-kulturen",
         "commons-bild-insulin-forsta-patienten",
         "commons-bild-jarnvagen-malmo-lund",
@@ -267,6 +269,7 @@
         "commons-bild-rainbow-warrior-sanks",
         "commons-bild-regeringsformen-1809",
         "commons-bild-roi-mata-hovdingarna",
+        "commons-bild-sametinget-norge-1989",
         "commons-bild-schliemann-graver-i-hisarlik",
         "commons-bild-slaget-vid-ollantaytambo",
         "commons-bild-stonehenge",
@@ -420,9 +423,11 @@
         "commons-bild-lister-antiseptik",
         "commons-bild-nederlandarna-till-dejima",
         "commons-bild-sabeltandade-kattungen-i-jakutien",
+        "commons-bild-sammetsrevolutionen",
         "commons-bild-sibudu-pil-och-bage",
         "commons-bild-tambora-1815",
         "commons-bild-tureholmsskatten",
+        "commons-bild-u-137-gar-pa-grund",
         "commons-bild-vinter-os-i-innsbruck-1964",
         "courel-keramik-datering-bilaga",
         "courel-keramik-ostersjoomradet",
@@ -797,6 +802,7 @@
         "commons-bild-caral",
         "commons-bild-chor-minor-byggs-i-buchara",
         "commons-bild-copans-kungaatt-grundas",
+        "commons-bild-den-sjungande-revolutionen",
         "commons-bild-ensamme-george-dor-2012",
         "commons-bild-folkrepubliken-kina-utropas",
         "commons-bild-forsta-missionen-rangihoua",
@@ -898,6 +904,7 @@
     {
       "license": "CC BY-SA 3.0",
       "sourceIds": [
+        "commons-bild-ajtte-oppnas-1989",
         "commons-bild-akropolis-perikles",
         "commons-bild-al-mustansiriya-grundas",
         "commons-bild-aldsta-langa-rakningen-chiapa-de-corzo",
@@ -1016,6 +1023,7 @@
         "commons-bild-royal-national-park",
         "commons-bild-rundetarn-star-klart",
         "commons-bild-sarazm-och-handeln",
+        "commons-bild-schengenavtalet",
         "commons-bild-sechin-bajo",
         "commons-bild-sesklo",
         "commons-bild-shwezigonpagoden",
@@ -1120,6 +1128,12 @@
       ]
     },
     {
+      "license": "CC BY-SA 3.0 PL",
+      "sourceIds": [
+        "commons-bild-solidaritet-bildas"
+      ]
+    },
+    {
       "license": "CC BY-SA 3.0 RO",
       "sourceIds": [
         "commons-bild-trajanus-bro-over-donau"
@@ -1160,6 +1174,7 @@
         "commons-bild-atta-hjort-jaguarklo",
         "commons-bild-attentaten-mot-moskeerna-i-christchurch",
         "commons-bild-babyloniska-astronomiska-dagbocker",
+        "commons-bild-baltiska-kedjan",
         "commons-bild-bamiyan-buddhorna-forstors",
         "commons-bild-bamiyans-buddhastatyer-huggs-ut",
         "commons-bild-beginerna-i-flandern",
@@ -7527,6 +7542,7 @@
         "commons-bild-maimonides-skriver-more-nebuchim",
         "commons-bild-majrevolutionen-1810",
         "commons-bild-malariamyggan-utrotas-i-brasilien-1940",
+        "commons-bild-maltatoppmotet",
         "commons-bild-mandela-friges",
         "commons-bild-marco-polos-resa",
         "commons-bild-marschen-till-washington",
