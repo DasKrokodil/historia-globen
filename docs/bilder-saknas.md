@@ -1769,3 +1769,19 @@ Fem av nitton händelser fick en bild (`forstlingen`, `roda-korset-grundas`, `me
 | `jarnvagsstationen-i-mitrovica` | Båda bilderna visar stationen i Sremska Mitrovica i Serbien, fel ort. |
 | `forsta-wimbledon-1877` | Bara foton av spelare från 2013. |
 | `forsta-vatikankonciliet` | Filsidan anger både PD-old och Free Art License och källan är en blogg, så licensen är oklar. |
+
+
+## Europa 1658–1742, nya söksätt (#3129, 2026-12-11)
+
+Tolv av tjugo händelser fick en bild (`canal-du-midi-oppnas`, `londons-stora-brand`, `pitea-brinner-1666`, `galtstroms-bruk`, `portugisiska-synagogan-i-amsterdam`, `regalskeppet-kronan-sjunker`, `slaget-vid-halmstad`, `slaget-vid-wien-1683`, `palatset-i-mogosoaia`, `linne-fods-i-rashult`, `rundale-slott-byggs`, `kosta-glasbruk-grundas`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De åtta nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `universitetet-i-lviv` | Båda kandidaterna är samma nutida foto av en 1800-talsbyggnad som inte var jesuitkollegiet 1661, så motivet stöder inte händelsen. |
+| `belagringen-av-luxemburg-1684` | Enda kandidaten är en karta (samtida belägringsplan), och kartor lämnas i den här omgången. |
+| `unionen-england-skottland-1707` | Enda kandidaten är ett medeltida riddarvapen för Hugh Burnell, fel motiv. |
+| `stora-kylan-1709` | Bara ett nutida teaterfoto och en nutida 3D-rendering av slottet i Meudon, inget som visar vintern 1709. |
+| `slaget-vid-selanger` | Bara ett nutida foto av en minnessten. |
+| `ronneby-brunn` | Bara Direktörsvillan från 1884 i brunnsparken, som inte visar källan från 1705. |
+| `trakyrkan-i-bodruzal` | Bildverktyget godkände inte filen (('flaggad', ['licensen är inte tillåten: fair ({{Self|Cc-by-sa-3.0}}, {{Copyrighted free use}}; API: "CC BY-SA 3.0")', 'motsägelse: en tillåten och en otillåten licens anges'])). |
+| `karlskrona-grundas` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 3.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
