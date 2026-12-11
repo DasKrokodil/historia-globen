@@ -1222,3 +1222,18 @@ Fyra av arton händelser fick en bild (`kompaniets-tradgard-1652`, `zemene-mesaf
 | `vicekungadomet-peru-1542` | Ett vapen från 1616 och en tidskriftssida från 1927 om silverföremål; inget av dem visar händelsen. |
 | `pueblorevolten-1680` | En väggmålning från 1936 som är så bred (960 × 291) att 4:3-utsnittet bara visar en liten del, och en modern karta. |
 | `jordbavningen-i-lima-och-callao-1746` | Målningen visar enligt filsidan skadorna efter jordbävningen 1687 och en händelse 1711, inte 1746; den andra filen är en nutida tsunamiskylt. |
+
+## Amerika 1780–1930, nya kandidater (#3113, 2026-12-11)
+
+Nio av sjutton händelser fick en bild (`stora-orkanen-1780`, `jordbavningen-i-caracas-1812`, `sjalvstandigheten-utropas-i-lima-1821`, `konstitutionen-1857`, `transkontinentala-jarnvagen-1869`, `stora-chicagobranden-1871`, `carlisle-indian-industrial-school-1879`, `dawes-act-1887`, `johnstownfloden-1889`). Kandidatfilerna hämtades hemifrån (gren `inkommande/nya-amerika-1`) och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`) 2026-12-11. De åtta nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `alaskakopet-1867` | Fel motiv (tlingitkvinnor som säljer varor i Sitka omkring 1900), och licensen kunde inte avgöras: filsidan har ingen licensmall som verktyget känner igen. |
+| `cordobaobservatoriet-grundas-1871` | Nutida foton (2009 och 2011) med en mall om frihet för panorama som inte är bedömd; den ena visar dessutom observatoriet i Bosque Alegre, inte det i staden Córdoba. |
+| `marsmanarna-upptacks-1877` | En nutida rymdbild av Phobos och Deimos, bara 398 px bred; den visar inte upptäckten 1877. |
+| `ellis-island-oppnar-1892` | Fel motiv (ritningar och foton av karantänstationen Lazaretto i Pennsylvania). |
+| `boston-marathon-grundas` | Nutida foton från loppet 2025. |
+| `lincoln-memorial-invigs-1922` | Fel motiv (ett minnesmärke över flygare i Leek i England). |
+| `indian-citizenship-act-1924` | Personer som poserar med presidenten, och osäkert motiv: filsidan daterar fotot till 1925-02-18 och en annan version av samma foto säger att männen ”möjligen” kom från Platåområdet, inte att de var osage. Den andra filen är ett dollarmynt från 2024. |
+| `brittiska-imperiespelen-1930` | Ett porträtt av en enskild idrottare, inte spelen, och en modern karta. |

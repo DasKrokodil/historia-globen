@@ -1,0 +1,1850 @@
+{
+  "schema": "historia-globen/bildbatch@1",
+  "status": "förslag",
+  "namn": "3113",
+  "datum": "2026-12-11",
+  "urval": "ids=17 licens=strikt",
+  "redan_bild_eller_utkast": [],
+  "handelser": [
+    {
+      "id": "stora-orkanen-1780",
+      "titel": "Den stora orkanen 1780",
+      "start": 1780,
+      "plats": "Barbados och Små Antillerna",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Representation of the Distressed Situation of His Majesty's Ships Ruby, Hector, Berwick and Bristol when Dismasted in the Great Hurricane October 6th 1780 RMG PY0733.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Representation_of_the_Distressed_Situation_of_His_Majesty%27s_Ships_Ruby,_Hector,_Berwick_and_Bristol_when_Dismasted_in_the_Great_Hurricane_October_6th_1780_RMG_PY0733.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Lieutenant William Elliott; Valentine Green",
+          "datum": "30 April 1784 date QS:P571,+1784-04-30T00:00:00Z/11",
+          "datum_original": "30 April 1784 date QS:P571,+1784-04-30T00:00:00Z/11",
+          "datum_fil": "2017-10-04 10:04:31",
+          "kredit": "http://collections.rmg.co.uk/collections/objects/140680",
+          "beskrivning": "Representation of the Distressed Situation of His Majesty's Ships Ruby, Hector, Berwick and Bristol when Dismasted in the Great Hurricane October 6th 1780 Print",
+          "bredd": 1280,
+          "hojd": 904,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Representation_of_the_Distressed_Situation_of_His_Majesty%27s_Ships_Ruby%2C_Hector%2C_Berwick_and_Bristol_when_Dismasted_in_the_Great_Hurricane_October_6th_1780_RMG_PY0733.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1780 Atlantic hurricane season",
+            "1780 natural disasters",
+            "1780 storms",
+            "HMS Berwick (ship, 1775)",
+            "HMS Bristol (1775)",
+            "HMS Hector (ship, 1774)",
+            "HMS Ruby (ship, 1776)",
+            "Prints, drawings and watercolours of the Royal Museums Greenwich",
+            "Valentine Green",
+            "William Elliott (lieutenant)"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Art"
+            ]
+          }
+        },
+        {
+          "fil": "File:Representation of the distressed situation of his Majesty's Ships Hector and Bristol when dismasted in the Great Hurricane, Oct 6th 1780 - the Hector's Guns were thrown overboard to prevent the ship foundering RMG PY0731.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Representation_of_the_distressed_situation_of_his_Majesty%27s_Ships_Hector_and_Bristol_when_dismasted_in_the_Great_Hurricane,_Oct_6th_1780_-_the_Hector%27s_Guns_were_thrown_overboard_to_prevent_the_ship_foundering_RMG_PY0731.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Lieutenant William Elliott; Valentine Green",
+          "datum": "30 April 1784 date QS:P571,+1784-04-30T00:00:00Z/11",
+          "datum_original": "30 April 1784 date QS:P571,+1784-04-30T00:00:00Z/11",
+          "datum_fil": "2017-10-04 10:06:42",
+          "kredit": "http://collections.rmg.co.uk/collections/objects/140678",
+          "beskrivning": "Representation of the distressed situation of his Majesty's Ships Hector and Bristol when dismasted in the Great Hurricane, Oct 6th 1780.... the Hector's Guns were thrown overboard to prevent the ship foundering Print",
+          "bredd": 1280,
+          "hojd": 917,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Representation_of_the_distressed_situation_of_his_Majesty%27s_Ships_Hector_and_Bristol_when_dismasted_in_the_Great_Hurricane%2C_Oct_6th_1780_-_the_Hector%27s_Guns_were_thrown_overboard_to_prevent_the_ship_foundering_RMG_PY0731.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1780 Atlantic hurricane season",
+            "1780 natural disasters",
+            "1780 storms",
+            "HMS Bristol (1775)",
+            "HMS Hector (ship, 1774)",
+            "Prints, drawings and watercolours of the Royal Museums Greenwich",
+            "Valentine Green",
+            "William Elliott (lieutenant)"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Art"
+            ]
+          }
+        },
+        {
+          "fil": "File:Great hurricane of 1780 Sint Eustatius.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Great_hurricane_of_1780_Sint_Eustatius.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Walter Hellebrand",
+          "datum": "2008-06-17",
+          "datum_original": "2008-06-17",
+          "datum_fil": "2009-10-27 23:55:40",
+          "kredit": "Own work",
+          "beskrivning": "Warehouses along the beach of Lower Town in Sint Eustatius were destroyed by the hurricane",
+          "bredd": 2336,
+          "hojd": 1742,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Great_hurricane_of_1780_Sint_Eustatius.jpg/960px-Great_hurricane_of_1780_Sint_Eustatius.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Beaches of Sint Eustatius",
+            "Unidentified Arecaceae"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{self|cc-by-sa-3.0}}, {{self|GFDL}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0.",
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0",
+              "self|GFDL"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "barock"
+    },
+    {
+      "id": "jordbavningen-i-caracas-1812",
+      "titel": "Jordbävningen i Caracas",
+      "start": 1812,
+      "plats": "Caracas, Venezuela",
+      "wikidata": "Q3646645",
+      "kandidater": [
+        {
+          "fil": "File:Terremoto de Caracas de 1812.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Terremoto_de_Caracas_de_1812.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "L.H. Young",
+          "datum": "1834",
+          "datum_original": "1834",
+          "datum_fil": "2026-08-04 01:01:13",
+          "kredit": "The Historical Cabinet: Containing Authentic Accounts of Many Remarkable and Interesting Events, which Have Taken Place in Modern Times",
+          "beskrivning": "Ilustración del terremoto de Caracas de 1812, publicada en «The Historical Cabinet», de L. H. Young, en 1838.",
+          "bredd": 2457,
+          "hojd": 1989,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Terremoto_de_Caracas_de_1812.jpg/960px-Terremoto_de_Caracas_de_1812.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1812 Caracas earthquake",
+            "History of Venezuela"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-old-70"
+            ]
+          }
+        },
+        {
+          "fil": "File:Ruinas de la iglesia de la Santísima Trinidad en Caracas - Ferdinand Bellermann.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ruinas_de_la_iglesia_de_la_Sant%C3%ADsima_Trinidad_en_Caracas_-_Ferdinand_Bellermann.JPG",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Ferdinand Bellerman (1814-1889)",
+          "datum": "(c.1842-1845)",
+          "datum_original": "(c.1842-1845)",
+          "datum_fil": "2012-02-14 18:46:03",
+          "kredit": "Galería de arte Nacional - Caracas - Venezuela",
+          "beskrivning": "Dibujo de Ferdinand Bellermann de las ruinas de la iglesia de la Santísima Trinidad en Caracas , (c.1842-1845)",
+          "bredd": 1325,
+          "hojd": 1346,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Ruinas_de_la_iglesia_de_la_Sant%C3%ADsima_Trinidad_en_Caracas_-_Ferdinand_Bellermann.JPG/960px-Ruinas_de_la_iglesia_de_la_Sant%C3%ADsima_Trinidad_en_Caracas_-_Ferdinand_Bellermann.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1812 Caracas earthquake",
+            "1840s drawings",
+            "Caracas in the 1840s",
+            "Churches in Venezuela built in 1781",
+            "Destroyed in Venezuela in 1812",
+            "Ferdinand Bellermann",
+            "National Pantheon of Venezuela",
+            "Ruins of churches in Venezuela"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Venezuela"
+            ]
+          }
+        },
+        {
+          "fil": "File:Helicóptero de ayuda humanitaria por el terremoto en Caracas 2026.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Helic%C3%B3ptero_de_ayuda_humanitaria_por_el_terremoto_en_Caracas_2026.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "RatUnderground",
+          "datum": "29 June 2026 (according to Exif data)",
+          "datum_original": "29 June 2026 (according to Exif data)",
+          "datum_fil": "2026-06-29 20:24:59",
+          "kredit": "Own work",
+          "beskrivning": "Helicóptero de ayuda humanitaria y rescate sobrevolando Caracas luego del terremoto de Caracas (captura 29/06/2026)",
+          "bredd": 12240,
+          "hojd": 16320,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Helic%C3%B3ptero_de_ayuda_humanitaria_por_el_terremoto_en_Caracas_2026.jpg/960px-Helic%C3%B3ptero_de_ayuda_humanitaria_por_el_terremoto_en_Caracas_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2026 earthquakes in Venezuela",
+            "Caracas",
+            "Helicopters in 2026",
+            "Uploaded via Campaign:Wiki Support Venezuela 2026"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "sjalvstandigheten-utropas-i-lima-1821",
+      "titel": "Perus självständighet utropas",
+      "start": 1821,
+      "plats": "Lima",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:La Independencia del Perú.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:La_Independencia_del_Per%C3%BA.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Juan Lepiani",
+          "datum": "1904 date QS:P571,+1904-00-00T00:00:00Z/9",
+          "datum_original": "1904 date QS:P571,+1904-00-00T00:00:00Z/9",
+          "datum_fil": "2013-07-29 11:01:06",
+          "kredit": "Imagen fotografiada y subida por Discjockey",
+          "beskrivning": "San Martín proclaims the independence of Peru on July 28, 1821, in Lima, Peru.",
+          "bredd": 1560,
+          "hojd": 1052,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/La_Independencia_del_Per%C3%BA.jpg/960px-La_Independencia_del_Per%C3%BA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "History of Peru",
+            "Proclamación de la Independencia del Perú"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Art"
+            ]
+          }
+        },
+        {
+          "fil": "File:Non-Native American Nations Control over South America 1700 and on.gif",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Non-Native_American_Nations_Control_over_South_America_1700_and_on.gif",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Esemono",
+          "datum": "2008-04",
+          "datum_original": "2008-04",
+          "datum_fil": "2010-02-20 01:36:22",
+          "kredit": "Own work",
+          "beskrivning": "Non-Native American Nations Control over South America — 1700 and on",
+          "bredd": 800,
+          "hojd": 1100,
+          "mime": "image/gif",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/4/42/Non-Native_American_Nations_Control_over_South_America_1700_and_on.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Animated GIF maps with white background",
+            "Animated maps of South America",
+            "Animated maps showing changing boundaries over time",
+            "Animations of ancient history",
+            "Animations of history",
+            "Argentina in the 18th century",
+            "Argentina in the 19th century",
+            "Brazil in the 18th century",
+            "Brazil in the 19th century",
+            "Chile in the 18th century",
+            "Chile in the 19th century",
+            "Computer generated animations",
+            "Guiana Arbitration Tribunal, Paris 1899",
+            "Jesuit reductions",
+            "Maps of Spanish South America",
+            "Maps of colonial South America",
+            "Maps of former colonies of Portugal in South America",
+            "Maps of territorial evolution of South America",
+            "Peru in the 18th century",
+            "Peru in the 19th century",
+            "Rio protocol",
+            "Slideshow videos",
+            "South America in the 18th century",
+            "South America in the 19th century",
+            "Venezuela in the 18th century",
+            "Venezuela in the 19th century"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "nutida-foto",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-self"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "konstitutionen-1857",
+      "titel": "Konstitutionen 1857",
+      "start": 1857,
+      "plats": "Mexiko (källan anger ingen stad)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:DIPUTADOS JURAN LA CONSTITUCIÓN DE 1857.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:DIPUTADOS_JURAN_LA_CONSTITUCI%C3%93N_DE_1857.png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Daniel Utrillo",
+          "datum": "1901-01-02",
+          "datum_original": "1901-01-02",
+          "datum_fil": "2023-06-24 20:39:41",
+          "kredit": "https://relatosehistorias.mx/nuestras-historias/1857-en-mexico-y-en-el-mundo",
+          "beskrivning": "Mexican deputies swearing an oath to the Constitution of 1857",
+          "bredd": 893,
+          "hojd": 500,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/9/9b/DIPUTADOS_JURAN_LA_CONSTITUCI%C3%93N_DE_1857.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "1857 events in North America",
+            "1857 in Mexico",
+            "Constitutions of Mexico",
+            "People of Mexico in the 1850s"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-old-70-expired"
+            ]
+          }
+        },
+        {
+          "fil": "File:Alegoría de la Constitución de 1857.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Alegor%C3%ADa_de_la_Constituci%C3%B3n_de_1857.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Petronilo Monroy",
+          "datum": "1869 date QS:P571,+1869-00-00T00:00:00Z/9",
+          "datum_original": "1869 date QS:P571,+1869-00-00T00:00:00Z/9",
+          "datum_fil": "2016-01-20 12:57:48",
+          "kredit": "México en tres momentos, 1810-1910-2010: hacia la conmemoración del bicentenario de la Independencia y del centenario de la Revolución Mexicana : retos y perspectivas, Volume 1",
+          "beskrivning": null,
+          "bredd": 1428,
+          "hojd": 2298,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Alegor%C3%ADa_de_la_Constituci%C3%B3n_de_1857.jpg/960px-Alegor%C3%ADa_de_la_Constituci%C3%B3n_de_1857.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "19th-century paintings from Mexico",
+            "Constitutions of Mexico",
+            "Interior of the National Palace (Mexico)",
+            "Personifications of Mexico",
+            "Petronilo Monroy"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Art"
+            ]
+          }
+        },
+        {
+          "fil": "File:La Constitución de 1857 y las leyes de Reforma de México Ricardo García Granados México 1906 Tipografía Económica biblioteca Gustavo Sandoval López.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:La_Constituci%C3%B3n_de_1857_y_las_leyes_de_Reforma_de_M%C3%A9xico_Ricardo_Garc%C3%ADa_Granados_M%C3%A9xico_1906_Tipograf%C3%ADa_Econ%C3%B3mica_biblioteca_Gustavo_Sandoval_L%C3%B3pez.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Correogsk",
+          "datum": "2025-02-01 16:19:32",
+          "datum_original": "2025-02-01 16:19:32",
+          "datum_fil": "2025-02-01 22:41:21",
+          "kredit": "Own work",
+          "beskrivning": "The Constitution of 1857 and the Reform laws in Mexico Ricardo García Granados Mexico 1906 Tipografía Económica Gustavo Sandoval López's library",
+          "bredd": 2570,
+          "hojd": 3664,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/La_Constituci%C3%B3n_de_1857_y_las_leyes_de_Reforma_de_M%C3%A9xico_Ricardo_Garc%C3%ADa_Granados_M%C3%A9xico_1906_Tipograf%C3%ADa_Econ%C3%B3mica_biblioteca_Gustavo_Sandoval_L%C3%B3pez.jpg/960px-La_Constituci%C3%B3n_de_1857_y_las_leyes_de_Reforma_de_M%C3%A9xico_Ricardo_Garc%C3%ADa_Granados_M%C3%A9xico_1906_Tipograf%C3%ADa_Econ%C3%B3mica_biblioteca_Gustavo_Sandoval_L%C3%B3pez.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1857 in Mexico",
+            "1906 in Mexico City",
+            "Alexander von Humboldt",
+            "Antonio López de Santa Anna",
+            "Benito Juárez",
+            "Common land",
+            "Constitutions",
+            "Constitutions of Mexico",
+            "Deputies of Mexico",
+            "History of Mexico by subject",
+            "Law",
+            "Political parties in Mexico",
+            "Reform",
+            "Separation of church and state in Mexico",
+            "Social scientists from Mexico"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "alaskakopet-1867",
+      "titel": "Alaska säljs av Ryssland till USA",
+      "start": 1867,
+      "plats": "Sitka, Alaska, USA",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Tlingit women selling goods outside of the Sitka Trading Company, Alaska, ca. 1900 - DPLA - d93b02d9459bbb9d474e47693a9edbf9 (page 2).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Tlingit_women_selling_goods_outside_of_the_Sitka_Trading_Company,_Alaska,_ca._1900_-_DPLA_-_d93b02d9459bbb9d474e47693a9edbf9_(page_2).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Merrill, Elbridge Warren, 1870-1929",
+          "datum": "2025-01-09 17:33:49",
+          "datum_original": null,
+          "datum_fil": "2025-01-09 17:33:49",
+          "kredit": "This file was contributed to Wikimedia Commons by Seattle Public Library as part of a cooperation project. The donation was facilitated by the Digital Public Library of America , via its partner Northwest Digital Heritage . Record in source catalog DPLA identifier: d93b02d9459bbb9d474e47693a9edbf9 Seattle Public Library identifier: spl_nwp_01332",
+          "beskrivning": "The women sit on a wood plank sidewalk with their backs against the building. They appear to have several containers of berries available for purchase. The Sitka Trading Post was formerly home to the Russian soldier barracks.",
+          "bredd": 3364,
+          "hojd": 2187,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Tlingit_women_selling_goods_outside_of_the_Sitka_Trading_Company%2C_Alaska%2C_ca._1900_-_DPLA_-_d93b02d9459bbb9d474e47693a9edbf9_%28page_2%29.jpg/960px-Tlingit_women_selling_goods_outside_of_the_Sitka_Trading_Company%2C_Alaska%2C_ca._1900_-_DPLA_-_d93b02d9459bbb9d474e47693a9edbf9_%28page_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [],
+          "smal": false,
+          "flaggor": [
+            "datum-osakert",
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "Public domain",
+            "skal": [
+              "API:et säger \"Public domain\" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        },
+        {
+          "fil": "File:Tlingit women selling goods outside of the Sitka Trading Company, Alaska, ca. 1900 - DPLA - d93b02d9459bbb9d474e47693a9edbf9 (page 1).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Tlingit_women_selling_goods_outside_of_the_Sitka_Trading_Company,_Alaska,_ca._1900_-_DPLA_-_d93b02d9459bbb9d474e47693a9edbf9_(page_1).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Merrill, Elbridge Warren, 1870-1929",
+          "datum": "2025-01-09 17:33:47",
+          "datum_original": null,
+          "datum_fil": "2025-01-09 17:33:47",
+          "kredit": "This file was contributed to Wikimedia Commons by Seattle Public Library as part of a cooperation project. The donation was facilitated by the Digital Public Library of America , via its partner Northwest Digital Heritage . Record in source catalog DPLA identifier: d93b02d9459bbb9d474e47693a9edbf9 Seattle Public Library identifier: spl_nwp_01332",
+          "beskrivning": "The women sit on a wood plank sidewalk with their backs against the building. They appear to have several containers of berries available for purchase. The Sitka Trading Post was formerly home to the Russian soldier barracks.",
+          "bredd": 3364,
+          "hojd": 2187,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Tlingit_women_selling_goods_outside_of_the_Sitka_Trading_Company%2C_Alaska%2C_ca._1900_-_DPLA_-_d93b02d9459bbb9d474e47693a9edbf9_%28page_1%29.jpg/960px-Tlingit_women_selling_goods_outside_of_the_Sitka_Trading_Company%2C_Alaska%2C_ca._1900_-_DPLA_-_d93b02d9459bbb9d474e47693a9edbf9_%28page_1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [],
+          "smal": false,
+          "flaggor": [
+            "datum-osakert",
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "Public domain",
+            "skal": [
+              "API:et säger \"Public domain\" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        },
+        {
+          "fil": "File:Indian women selling baskets along Lincoln Street with the and the Russian Orthodox Cathedral of Saint Michael in the background (AL+CA 3028).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Indian_women_selling_baskets_along_Lincoln_Street_with_the_and_the_Russian_Orthodox_Cathedral_of_Saint_Michael_in_the_background_(AL%2BCA_3028).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "F. Jay Haynes & Bro.",
+          "datum": "1891 date QS:P571,+1891-00-00T00:00:00Z/9",
+          "datum_original": "1891 date QS:P571,+1891-00-00T00:00:00Z/9",
+          "datum_fil": "2023-08-29 23:38:21",
+          "kredit": "Alaska, Western Canada and United States Collection",
+          "beskrivning": "PH Coll 614.23 Subjects (LCTGM): Indians of North America--Arts & crafts--Alaska--Sitka; Indians of North America--Commerce--Alaska--Sitka; Streets--Alaska--Sitka; Wooden buildings--Alaska--Sitka; Orthodox churches--Alaska--Sitka; Baskets Subjects (LCSH): Indian women--Alaska--Sitka; St. Michael the Archangel Cathedral (Sitka, Alaska); Lincoln Street (Sitka, Alaska); Sitka (Alaska)--Buildings, structures, etc.",
+          "bredd": 768,
+          "hojd": 476,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Indian_women_selling_baskets_along_Lincoln_Street_with_the_and_the_Russian_Orthodox_Cathedral_of_Saint_Michael_in_the_background_%28AL%2BCA_3028%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Alaska Natives",
+            "Black and white photographs of churches in Alaska",
+            "Lincoln Street (Sitka)",
+            "People with baskets",
+            "Saint Michael's Cathedral (Sitka, Alaska)",
+            "Streets in Alaska",
+            "Wooden buildings in Alaska"
+          ],
+          "smal": true,
+          "flaggor": [
+            "smal",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-US-expired"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "transkontinentala-jarnvagen-1869",
+      "titel": "Den första transkontinentala järnvägen blir klar",
+      "start": 1869,
+      "plats": "Promontory, Utah, USA",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Dale Creek Iron Viaduct 1869.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Dale_Creek_Iron_Viaduct_1869.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Charles Roscoe Savage",
+          "datum": "circa 1876 date QS:P,+1876-00-00T00:00:00Z/9,P1480,Q5727902 . (Note: secondary source states date as 1869, however the iron bridge at the site was built in 1876.)",
+          "datum_original": "circa 1876 date QS:P,+1876-00-00T00:00:00Z/9,P1480,Q5727902 . (Note: secondary source states date as 1869, however the iron bridge at the site was built in 1876.)",
+          "datum_fil": "2009-07-02 17:31:57",
+          "kredit": "http://www.bassenge.com/",
+          "beskrivning": "\"Dale Creek Iron Viaduct, Promontory, Utah.\" Albumen print. 23 x 28,4 cm",
+          "bredd": 940,
+          "hojd": 766,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/8/85/Dale_Creek_Iron_Viaduct_1869.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "1876 in Wyoming",
+            "1876 in rail transport in the United States",
+            "4-4-0 locomotives of the United States",
+            "Black and white photographs of bridges in Wyoming",
+            "Black and white photographs of trains in the United States in the 1870s",
+            "Bridges in the United States completed in 1876",
+            "Dale Creek Crossing",
+            "Iron truss railway bridges in the United States",
+            "Passenger trains of the Union Pacific Railroad",
+            "Photographs by Charles Roscoe Savage",
+            "Trains on bridges in the United States",
+            "Union Pacific Railroad steam locomotives"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-old-100-expired"
+            ]
+          }
+        },
+        {
+          "fil": "File:The Pacific tourist - Williams' illustrated trans-continental guide of travel, from the Atlantic to the Pacific Ocean - containing full descriptions of railroad routes A complete traveler's guide of (14574417930).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_Pacific_tourist_-_Williams%27_illustrated_trans-continental_guide_of_travel,_from_the_Atlantic_to_the_Pacific_Ocean_-_containing_full_descriptions_of_railroad_routes_A_complete_traveler%27s_guide_of_(14574417930).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Williams, Henry T",
+          "datum": "1878",
+          "datum_original": "1878",
+          "datum_fil": "2015-10-16 12:25:00",
+          "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14574417930/ Source book page: https://archive.org/stream/pacifictouristwi01will/pacifictouristwi01will#page/n176/mode/1up",
+          "beskrivning": "Identifier : pacifictouristwi01will ( find matches ) Title : The Pacific tourist : Williams' illustrated trans-continental guide of travel, from the Atlantic to the Pacific Ocean : containing full descriptions of railroad routes ... A complete traveler's guide of the Union and Central Pacific railroads ... Year : 1878 ( 1870s ) Authors : Williams, Henry T Subjects : Union Pacific Railroad Company Central Pacific Railroad Company Publisher : New York : H.T. Williams Contributing Library : Northeastern University, Snell Library Digitizing Sponsor : Northeastern University, Snell Library View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: fficer at Promon-tory said : We have got done praying, the spike is aboutto be presented. Chicago replied: We understand, all areready in the East. From Promontory Point. AII ready noiv;the spike will soon be driven. The signal will bethree dots for the commencement of the blows. For a moment the instrument was silent, andthen the hammer of the magnet tapped the bell,one, two, thi-ee, the signal. Another pause of afew seconds, and the lightning came ffashingeastward, 2,400 miles to Washington; and theblows of the hammer on the spike were repeatedinstantly in telegraphic accents upon the bell ofthe Capitol. At 2.47 p. m.. Promontory Pointgave the signal, Done ; and the great Amer-ican Continent was successfully spanned.Immediately thereafter, flashed over the line,the following official announcement to the As-sociated Press: Promontory Summit, Utah, May 10.—The LAST RAIL IS LAID ! ThE LAST SPIKE IS DRIVEN! The Pacific Railroad is Com-pleted 1 The point of junction is 1,086 miles west Text Appearing After Image: , ^ . . ^^ , THE GREAT RAILROAD WEDDING. l.-Dnv,ng the last Spike. 2.-Union of the East and West. 3._First Whistle of the Iron Horse. 166 wmm ^m€iWK T&wMmw. of the Missouri River, and 690 miles east of Sacra-mento City. Leland Stanford, Central Pacific Railroad. T. C. DURANT, ^ Sidney Dillon, >• Union Pacific Railroad.John Duff, ) Such were the telegraphic incidents that at-tended the completion of the greatest work of theage,—but during these few expectant moments,the scene itself at Promontory Point, was veryimpressive. After the rival engines had moved up towardeach other, a call was made for the people tostand back, in order that all might have achance to see. Prayer was offered by Rev. Dr.Todd of Massachusetts. Brief remarks werethen made by General Dodge and GovernorStanford. Three cheers were given for theGovernment of the United States, for the Rail-road, for the Presidents, for the Star SpangledBanner, for the Laborers, and for those respec-tively, who furnished Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+          "bredd": 2244,
+          "hojd": 3130,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/The_Pacific_tourist_-_Williams%27_illustrated_trans-continental_guide_of_travel%2C_from_the_Atlantic_to_the_Pacific_Ocean_-_containing_full_descriptions_of_railroad_routes_A_complete_traveler%27s_guide_of_%2814574417930%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "First Transcontinental Railroad",
+            "Rail transport in art",
+            "The Pacific tourist (1878)"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Art"
+            ]
+          }
+        },
+        {
+          "fil": "File:Haasis & Lubrecht American Union Railroad Map 1871 UTA.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Haasis_%26_Lubrecht_American_Union_Railroad_Map_1871_UTA.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Haasis & Lubrecht",
+          "datum": "1871",
+          "datum_original": "1871",
+          "datum_fil": "2022-03-25 21:59:32",
+          "kredit": "UTA Libraries Cartographic Connections : map / text",
+          "beskrivning": "By 1871, when the New York publishers Haasis & Lubrecht produced this large, bold, and colorful folding map, the first transcontinental railroad was already in operation, having been completed just two years earlier. (The Central Pacific Railroad, building east from Sacramento, and the Union Pacific, building west from Omaha, Nebraska, met at Promontory Summit, Utah, on May 10, 1869). Oddly, only the Central Pacific is labeled on the map, and there is no key or list of railroads; nevertheless, many of the first transcontinental railroad's actual stops are depicted along the solid line. The line of the Kansas Pacific Railway, running west from Kansas City is shown as completed to Denver, having arrived there in August 1870 where it linked up with the recently completed Denver Pacific Railway that linked the whole line with the Union Pacific at Cheyenne, Wyoming. A number of proposed railroads also appear on the map, shown by reticulated lines. These include the important Northern Pacific and Southern Pacific, to mention only a couple. The Haasis & Lubrecht railroad map, issued in 1870, 1871, and 1872 editions, had a number of interesting features intended to attract purchasers. The stylish cartouche employs an exuberant tri-colored font for the title mixed with other fonts reminiscent of the attention-drawing broadsides advertising circuses, musical and theater performances in the Victorian or \"Gilded Age\" of boosterism. The image of an American-type 2-4-0 wood-burning locomotive arriving at, or departing from, an eastern, northern, or midwestern city or town, the vignettes of sail- and steamships, and the large landscape panorama at the top of the map adds to the map's attraction for buyers. Arguably, perhaps more practical is the inclusion at the lower left of the \"Time and Distance Table between Washington and the Principal Places in North and Central America\". This highlights a problem that confronted the railroads over vast distances. To run efficiently, the railroads had to establish a better control of time and soon proposed the system of \"time zones\" employed today. Finally, the pictorial panorama with the railroad running through it at the top of the map conveys a sense of the expanse of the nation and the optimistic sense that the new technology of the railroad or \"machine in the garden\" would succeed in uniting the two coasts and the country's differences after the terrible Civil War.",
+          "bredd": 2526,
+          "hojd": 1824,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Haasis_%26_Lubrecht_American_Union_Railroad_Map_1871_UTA.jpg/960px-Haasis_%26_Lubrecht_American_Union_Railroad_Map_1871_UTA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1870s rail transport maps of the United States",
+            "1871 maps of the United States",
+            "English-language maps of the United States",
+            "Maps by Haasis & Lubrecht"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-anon-expired"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "cordobaobservatoriet-grundas-1871",
+      "titel": "Argentinas nationalobservatorium grundas i Córdoba",
+      "start": 1871,
+      "plats": "Córdoba, Argentina",
+      "wikidata": "Q67665",
+      "kandidater": [
+        {
+          "fil": "File:Observatorio-cba.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Observatorio-cba.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Máximo E. Calderón",
+          "datum": "2011-10-21",
+          "datum_original": "2011-10-21",
+          "datum_fil": "2011-10-31 18:47:53",
+          "kredit": "Propia",
+          "beskrivning": "Fachada principal del Observatorio astronómico de Córdoba (Argentina).",
+          "bredd": 4000,
+          "hojd": 3000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Observatorio-cba.jpg/960px-Observatorio-cba.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "History of Córdoba, Argentina",
+            "Observatorio Astronómico de Córdoba"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "licens-risk"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)",
+              "risk: filsidan har en mall om frihet för panorama: kontrollera upphovsrätten för konstverket i bilden"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{self|GFDL}}, {{self|cc-by-sa-3.0}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0. Att kontrollera: filsidan har en mall om frihet för panorama: kontrollera upphovsrätten för konstverket i bilden.",
+            "risker": [
+              "filsidan har en mall om frihet för panorama: kontrollera upphovsrätten för konstverket i bilden"
+            ],
+            "mallar": [
+              "self|GFDL",
+              "self|cc-by-sa-3.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Observatorio de Bosque Alegre.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Observatorio_de_Bosque_Alegre.JPG",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Dario Alpern",
+          "datum": "2009-10-14",
+          "datum_original": "2009-10-14",
+          "datum_fil": "2009-10-15 14:27:11",
+          "kredit": "Own work",
+          "beskrivning": "Observatorio de Bosque Alegre, en la provincia de Córdoba, Argentina.",
+          "bredd": 2848,
+          "hojd": 2134,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Observatorio_de_Bosque_Alegre.JPG/960px-Observatorio_de_Bosque_Alegre.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2009 in Córdoba Province, Argentina",
+            "Built in Argentina in 1942",
+            "Observatorio Astronómico de Córdoba",
+            "October 2009 Argentina photographs",
+            "Stone buildings in Argentina"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "licens-risk"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 4.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)",
+              "risk: filsidan har en mall om frihet för panorama: kontrollera upphovsrätten för konstverket i bilden"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{self|GFDL}}, {{self|cc-by-sa-all}}. Commons API (LicenseShortName): \"CC BY-SA 4.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 4.0. Att kontrollera: filsidan har en mall om frihet för panorama: kontrollera upphovsrätten för konstverket i bilden.",
+            "risker": [
+              "filsidan har en mall om frihet för panorama: kontrollera upphovsrätten för konstverket i bilden"
+            ],
+            "mallar": [
+              "self|GFDL",
+              "self|cc-by-sa-all"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "stora-chicagobranden-1871",
+      "titel": "Den stora branden i Chicago",
+      "start": 1871,
+      "plats": "Chicago, Illinois, USA",
+      "wikidata": "Q70520",
+      "kandidater": [
+        {
+          "fil": "File:Chicago-fire1.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Chicago-fire1.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "John R. Chapin , died 1907",
+          "datum": "1871",
+          "datum_original": "1871",
+          "datum_fil": "2018-03-08 14:28:15",
+          "kredit": "From [1] . Originally from Harper's Weekly .",
+          "beskrivning": "The Great Chicago Fire, an artists rendering, Chicago in Flames -- The Rush for Lives Over Randolph Street Bridge",
+          "bredd": 1103,
+          "hojd": 732,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Chicago-fire1.jpg/960px-Chicago-fire1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Great Chicago Fire of 1871",
+            "Harper's Weekly, 1871",
+            "Randolph Street Bridge (Chicago, 1864)",
+            "Works by John R. Chapin"
+          ],
+          "smal": false,
+          "flaggor": [],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-old-100"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "marsmanarna-upptacks-1877",
+      "titel": "Asaph Hall upptäcker Mars två månar",
+      "start": 1877,
+      "plats": "US Naval Observatory i Foggy Bottom, Washington, D.C., USA",
+      "wikidata": "Q177268",
+      "kandidater": [
+        {
+          "fil": "File:Phobos deimos diff rotated.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Phobos_deimos_diff_rotated.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA",
+          "datum": "2007-03-01",
+          "datum_original": "2007-03-01",
+          "datum_fil": "2007-03-01 21:00:02",
+          "kredit": "de:Bild:Phobos_deimos_diff.jpg",
+          "beskrivning": "rotated version to better fit page, Mars' moons",
+          "bredd": 398,
+          "hojd": 250,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Phobos_deimos_diff_rotated.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Moons of Mars"
+          ],
+          "smal": true,
+          "flaggor": [
+            "nutida-foto",
+            "smal"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-NASA"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "carlisle-indian-industrial-school-1879",
+      "titel": "Carlisle Indian Industrial School öppnar",
+      "start": 1879,
+      "plats": "Carlisle, Pennsylvania, USA",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Carlisle pupils.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Carlisle_pupils.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Unknown author Unknown author",
+          "datum": "2008-09-16 13:40:30",
+          "datum_original": null,
+          "datum_fil": "2008-09-16 13:40:30",
+          "kredit": "Unknown source Unknown source",
+          "beskrivning": "Pupils at Carlisle Native Industrial School , Pennsylvania (c. 1900). Source: Frontier Forts",
+          "bredd": 800,
+          "hojd": 462,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/0/07/Carlisle_pupils.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Carlisle Indian Industrial School",
+            "Pennsylvania in the 1900s"
+          ],
+          "smal": false,
+          "flaggor": [
+            "datum-osakert",
+            "ur-sokning",
+            "licens-risk"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "Public domain",
+            "skal": [
+              "risk: public domain bara i USA (pd-us): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{PD-US}}. Commons API (LicenseShortName): \"Public domain\". Att kontrollera: public domain bara i USA (pd-us): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet.",
+            "risker": [
+              "public domain bara i USA (pd-us): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet"
+            ],
+            "mallar": [
+              "PD-US"
+            ]
+          }
+        },
+        {
+          "fil": "File:Native American students in a workshop at the United States Indian Industrial Training School, by Choate, J. N. (John N. ), 1848-1902.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Native_American_students_in_a_workshop_at_the_United_States_Indian_Industrial_Training_School,_by_Choate,_J._N._(John_N._),_1848-1902.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Choate, J. N. (John N. ), 1848-1902 -- Photographer",
+          "datum": "Created: 187-. Coverage: 187-. Source Imprint: 1865?-1885?. Digital item published 6-14-2006; updated 2-13-2009.",
+          "datum_original": "Created: 187-. Coverage: 187-. Source Imprint: 1865?-1885?. Digital item published 6-14-2006; updated 2-13-2009.",
+          "datum_fil": "2009-08-05 03:07:10",
+          "kredit": "This image is available from the New York Public Library 's Digital Library under the digital ID G91F328_005ZF: digitalgallery.nypl.org → digitalcollections.nypl.org",
+          "beskrivning": null,
+          "bredd": 760,
+          "hojd": 496,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/a/af/Native_American_students_in_a_workshop_at_the_United_States_Indian_Industrial_Training_School%2C_by_Choate%2C_J._N._%28John_N._%29%2C_1848-1902.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Carlisle Indian Industrial School",
+            "Stereo cards of Carlisle, Pennsylvania",
+            "Stereo cards of the Indigenous peoples of the United States"
+          ],
+          "smal": true,
+          "flaggor": [
+            "smal",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Scan"
+            ]
+          }
+        },
+        {
+          "fil": "File:Group portrait of Native American students on the steps of the United States Indian Industrial Training School, by Choate, J. N. (John N. ), 1848-1902.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Group_portrait_of_Native_American_students_on_the_steps_of_the_United_States_Indian_Industrial_Training_School,_by_Choate,_J._N._(John_N._),_1848-1902.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Choate, J. N. (John N. ), 1848-1902 -- Photographer",
+          "datum": "Created: 187-. Coverage: 187-. Source Imprint: 1865?-1885?. Digital item published 6-14-2006; updated 2-13-2009.",
+          "datum_original": "Created: 187-. Coverage: 187-. Source Imprint: 1865?-1885?. Digital item published 6-14-2006; updated 2-13-2009.",
+          "datum_fil": "2009-08-05 03:07:40",
+          "kredit": "This image is available from the New York Public Library 's Digital Library under the digital ID G91F328_008ZF: digitalgallery.nypl.org → digitalcollections.nypl.org",
+          "beskrivning": null,
+          "bredd": 760,
+          "hojd": 431,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/1/17/Group_portrait_of_Native_American_students_on_the_steps_of_the_United_States_Indian_Industrial_Training_School%2C_by_Choate%2C_J._N._%28John_N._%29%2C_1848-1902.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Carlisle Indian Industrial School",
+            "Group portrait photographs",
+            "Photographs of Native Americans",
+            "Stereo cards of Carlisle, Pennsylvania"
+          ],
+          "smal": true,
+          "flaggor": [
+            "smal",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Scan"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "dawes-act-1887",
+      "titel": "Dawes Act delar upp urfolks stamland",
+      "start": 1887,
+      "plats": "USA (landspunkt)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Dawes Act - First Page.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Dawes_Act_-_First_Page.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "49th Congress of the U.S.",
+          "datum": "1887-02-08",
+          "datum_original": "1887-02-08",
+          "datum_fil": "2008-04-03 20:49:10",
+          "kredit": "http://www.ourdocuments.gov",
+          "beskrivning": "The first page of the Dawes Act.",
+          "bredd": 2338,
+          "hojd": 3128,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Dawes_Act_-_First_Page.jpg/960px-Dawes_Act_-_First_Page.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1887-02-08",
+            "1887 documents of the United States",
+            "1887 in American law",
+            "49th United States Congress",
+            "February 1887 in the United States",
+            "Federal legislation of the United States",
+            "History of civil rights in the United States",
+            "Opening pages"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov"
+            ]
+          }
+        },
+        {
+          "fil": "File:Dawes Act - Last Page.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Dawes_Act_-_Last_Page.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "49th Congress of the U.S.",
+          "datum": "1887-02-08",
+          "datum_original": "1887-02-08",
+          "datum_fil": "2008-04-03 20:50:19",
+          "kredit": "http://www.ourdocuments.gov",
+          "beskrivning": "The last page of the Dawes Act.",
+          "bredd": 2307,
+          "hojd": 3120,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Dawes_Act_-_Last_Page.jpg/960px-Dawes_Act_-_Last_Page.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1887 in American law",
+            "49th United States Congress",
+            "February 1887 in the United States",
+            "Federal legislation of the United States",
+            "History of civil rights in the United States",
+            "Supreme Court of the United States"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov"
+            ]
+          }
+        },
+        {
+          "fil": "File:Dawes Act of 1887 - DPLA - 7bacd2372092b028acda7a0524f7c388 (page 2).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Dawes_Act_of_1887_-_DPLA_-_7bacd2372092b028acda7a0524f7c388_(page_2).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "National Archives and Records Administration. Office of the Federal Register. (04/01/1985)",
+          "datum": "1887-02-08",
+          "datum_original": "1887-02-08",
+          "datum_fil": "2026-07-03 08:11:53",
+          "kredit": "Catalog record",
+          "beskrivning": "This item is the Public Law establishing the Dawes Act which emphasized the treatment of Native Americans as individuals rather than as members of tribes, that was signed on February 8, 1887.",
+          "bredd": 445,
+          "hojd": 600,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/3/38/Dawes_Act_of_1887_-_DPLA_-_7bacd2372092b028acda7a0524f7c388_%28page_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [],
+          "smal": true,
+          "flaggor": [
+            "smal",
+            "staende",
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "Public domain",
+            "skal": [
+              "API:et säger \"Public domain\" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "johnstownfloden-1889",
+      "titel": "Johnstownfloden",
+      "start": 1889,
+      "plats": "Johnstown, Pennsylvania, USA",
+      "wikidata": "Q691404",
+      "kandidater": [
+        {
+          "fil": "File:After the Flood at Johnstown -- Main Street.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:After_the_Flood_at_Johnstown_--_Main_Street.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Francis Schell and Thomas Hogan",
+          "datum": "1889-06-15",
+          "datum_original": "1889-06-15",
+          "datum_fil": "2010-05-01 11:34:50",
+          "kredit": "from a drawing published in Harper's Weekly",
+          "beskrivning": "After the Flood at Johnstown -- Main Street , a wood engraving",
+          "bredd": 869,
+          "hojd": 637,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/d/df/After_the_Flood_at_Johnstown_--_Main_Street.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Flood damage in the United States",
+            "Johnstown Flood"
+          ],
+          "smal": false,
+          "flaggor": [],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-art"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "ellis-island-oppnar-1892",
+      "titel": "Ellis Island blir USA:s immigrationsstation",
+      "start": 1892,
+      "plats": "Ellis Island, New Yorks hamn, USA",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Lazaretto Quarantine Station Title Sheet. - Lazaretto Quarantine Station, Wanamaker Avenue and East Second Street, Essington, Delaware County, PA HABS PA-6659 (sheet 1 of 10).tif",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Lazaretto_Quarantine_Station_Title_Sheet._-_Lazaretto_Quarantine_Station,_Wanamaker_Avenue_and_East_Second_Street,_Essington,_Delaware_County,_PA_HABS_PA-6659_(sheet_1_of_10).tif",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Arzola, Robert R., creator",
+          "datum": "2006",
+          "datum_original": "2006",
+          "datum_fil": "2014-08-01 06:43:59",
+          "kredit": "https://www.loc.gov/pictures/item/pa3813.sheet.00001a",
+          "beskrivning": "Philadelphia Board of Health; Orchard Club; Essington School of Aviation; Bowes, Joseph; Price, Virginia B, transmitter; Elliott, Joseph, photographer; Arzola, Robert R, project manager",
+          "bredd": 17601,
+          "hojd": 13601,
+          "mime": "image/tiff",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Lazaretto_Quarantine_Station_Title_Sheet._-_Lazaretto_Quarantine_Station%2C_Wanamaker_Avenue_and_East_Second_Street%2C_Essington%2C_Delaware_County%2C_PA_HABS_PA-6659_%28sheet_1_of_10%29.tif/lossy-page1-960px-thumbnail.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Philadelphia Lazaretto"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-NPS"
+            ]
+          }
+        },
+        {
+          "fil": "File:View of the west end of the north elevation looking south - Lazaretto Quarantine Station, Wanamaker Avenue and East Second Street, Essington, Delaware County, PA HABS PA-6659-5.tif",
+          "filsida": "https://commons.wikimedia.org/wiki/File:View_of_the_west_end_of_the_north_elevation_looking_south_-_Lazaretto_Quarantine_Station,_Wanamaker_Avenue_and_East_Second_Street,_Essington,_Delaware_County,_PA_HABS_PA-6659-5.tif",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Elliott, Joseph, creator",
+          "datum": "2000",
+          "datum_original": "2000",
+          "datum_fil": "2014-08-01 06:26:34",
+          "kredit": "https://www.loc.gov/pictures/item/pa3813.photos.381304p",
+          "beskrivning": "Philadelphia Board of Health; Orchard Club; Essington School of Aviation; Bowes, Joseph; Price, Virginia B, transmitter; Elliott, Joseph, photographer; Arzola, Robert R, project manager",
+          "bredd": 5500,
+          "hojd": 4420,
+          "mime": "image/tiff",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/View_of_the_west_end_of_the_north_elevation_looking_south_-_Lazaretto_Quarantine_Station%2C_Wanamaker_Avenue_and_East_Second_Street%2C_Essington%2C_Delaware_County%2C_PA_HABS_PA-6659-5.tif/lossy-page1-960px-thumbnail.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Philadelphia Lazaretto"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-NPS"
+            ]
+          }
+        },
+        {
+          "fil": "File:View looking west porch along the porch on the south side - Lazaretto Quarantine Station, Wanamaker Avenue and East Second Street, Essington, Delaware County, PA HABS PA-6659-13.tif",
+          "filsida": "https://commons.wikimedia.org/wiki/File:View_looking_west_porch_along_the_porch_on_the_south_side_-_Lazaretto_Quarantine_Station,_Wanamaker_Avenue_and_East_Second_Street,_Essington,_Delaware_County,_PA_HABS_PA-6659-13.tif",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Elliott, Joseph, creator",
+          "datum": "2000",
+          "datum_original": "2000",
+          "datum_fil": "2014-08-01 06:26:47",
+          "kredit": "https://www.loc.gov/pictures/item/pa3813.photos.381312p",
+          "beskrivning": "Philadelphia Board of Health; Orchard Club; Essington School of Aviation; Bowes, Joseph; Price, Virginia B, transmitter; Elliott, Joseph, photographer; Arzola, Robert R, project manager",
+          "bredd": 5500,
+          "hojd": 4466,
+          "mime": "image/tiff",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/View_looking_west_porch_along_the_porch_on_the_south_side_-_Lazaretto_Quarantine_Station%2C_Wanamaker_Avenue_and_East_Second_Street%2C_Essington%2C_Delaware_County%2C_PA_HABS_PA-6659-13.tif/lossy-page1-960px-thumbnail.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Philadelphia Lazaretto"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-NPS"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "boston-marathon-grundas",
+      "titel": "Boston Marathon grundas",
+      "start": 1897,
+      "plats": "Boston, USA",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Marcel Hug is awarded 129th-boston-marathon 54474854372 o.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Marcel_Hug_is_awarded_129th-boston-marathon_54474854372_o.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Margot Murphy (Massachusetts Governor’s Press Office)",
+          "datum": "2025-04-21",
+          "datum_original": "2025-04-21",
+          "datum_fil": "2025-04-27 17:55:02",
+          "kredit": "https://www.flickr.com/photos/massgovernor/albums/72177720325523864",
+          "beskrivning": "129th Boston Marathon",
+          "bredd": 6720,
+          "hojd": 4480,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Marcel_Hug_is_awarded_129th-boston-marathon_54474854372_o.jpg/960px-Marcel_Hug_is_awarded_129th-boston-marathon_54474854372_o.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Adidas advertisements at the 2025 Boston Marathon",
+            "Bank of America advertisements at the 2025 Boston Marathon",
+            "Finishing line of the 2025 Boston Marathon",
+            "Marcel Hug in the 2025 Boston Marathon",
+            "William F. Galvin in 2025"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-MAGov"
+            ]
+          }
+        },
+        {
+          "fil": "File:Marcel Hug winning the 129th Boston Marathon 54475971643.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Marcel_Hug_winning_the_129th_Boston_Marathon_54475971643.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Margot Murphy (Massachusetts Governor’s Press Office)",
+          "datum": "2025-04-21",
+          "datum_original": "2025-04-21",
+          "datum_fil": "2025-04-27 17:56:21",
+          "kredit": "https://www.flickr.com/photos/massgovernor/albums/72177720325523864",
+          "beskrivning": "129th Boston Marathon",
+          "bredd": 4424,
+          "hojd": 2949,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Marcel_Hug_winning_the_129th_Boston_Marathon_54475971643.jpg/960px-Marcel_Hug_winning_the_129th_Boston_Marathon_54475971643.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Adidas advertisements at the 2025 Boston Marathon",
+            "Bank of America advertisements at the 2025 Boston Marathon",
+            "Finishing line of the 2025 Boston Marathon",
+            "Marcel Hug in the 2025 Boston Marathon"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-MAGov"
+            ]
+          }
+        },
+        {
+          "fil": "File:Jetze Plat finishing at the 129th Boston Marathon 54475890204.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Jetze_Plat_finishing_at_the_129th_Boston_Marathon_54475890204.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Margot Murphy (Massachusetts Governor’s Press Office)",
+          "datum": "2025-04-21",
+          "datum_original": "2025-04-21",
+          "datum_fil": "2025-04-27 17:55:46",
+          "kredit": "https://www.flickr.com/photos/massgovernor/albums/72177720325523864",
+          "beskrivning": "129th Boston Marathon",
+          "bredd": 5642,
+          "hojd": 3761,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Jetze_Plat_finishing_at_the_129th_Boston_Marathon_54475890204.jpg/960px-Jetze_Plat_finishing_at_the_129th_Boston_Marathon_54475890204.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Adidas advertisements at the 2025 Boston Marathon",
+            "Bank of America advertisements at the 2025 Boston Marathon",
+            "Finishing line of the 2025 Boston Marathon",
+            "Jetze Plat",
+            "Security and public safety at the 2025 Boston Marathon",
+            "Wheelchair racing at the 2025 Boston Marathon"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-MAGov"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "1800-tal"
+    },
+    {
+      "id": "lincoln-memorial-invigs-1922",
+      "titel": "Lincolnmonumentet invigs: svarta gäster får en egen sektion",
+      "start": 1922,
+      "plats": "Washington, D.C., USA",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Air Mens Memorial St Edward's Leek.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Air_Mens_Memorial_St_Edward%27s_Leek.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Memorialman",
+          "datum": "2009-06-16 11:31:27",
+          "datum_original": "2009-06-16 11:31:27",
+          "datum_fil": "2021-08-19 06:37:45",
+          "kredit": "Own work",
+          "beskrivning": "Memorial in commemoration of RAF RAAF RCAF RNZAF USAAF,",
+          "bredd": 3840,
+          "hojd": 2880,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Air_Mens_Memorial_St_Edward%27s_Leek.jpg/960px-Air_Mens_Memorial_St_Edward%27s_Leek.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Churches in England photographed in 2009",
+            "June 2009 in Staffordshire",
+            "Junkers Ju 88 aircrew",
+            "Kampfgeschwader 76",
+            "Leek Air Crews WWII Memorial Board, Staffordshire",
+            "Memorials to Boeing B-17 crashes",
+            "Monuments and memorials to Avro Lancaster aircrew",
+            "Monuments and memorials to Douglas C-47 Skytrain aircrew",
+            "Monuments and memorials to Handley Page Halifax aircrew",
+            "Monuments and memorials to Lockheed P-38 Lightning aircrew",
+            "Monuments and memorials to Republic P-47 Thunderbolt aircrew",
+            "Monuments and memorials to Short Stirling aircrew",
+            "Monuments and memorials to Supermarine Spitfire aircrew",
+            "Monuments and memorials to Vickers Wellington aircrew",
+            "Monuments and memorials to aviators"
+          ],
+          "smal": false,
+          "flaggor": [
+            "konstverk",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "affisch"
+    },
+    {
+      "id": "indian-citizenship-act-1924",
+      "titel": "Urfolk får amerikanskt medborgarskap 1924",
+      "start": 1924,
+      "plats": "USA (landspunkt)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:1924 Indian Citizenship Act.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:1924_Indian_Citizenship_Act.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "National Photo Company Collection",
+          "datum": "1925-02-18",
+          "datum_original": "1925-02-18",
+          "datum_fil": "2010-10-21 21:20:05",
+          "kredit": "This image is available from the United States Library of Congress 's Prints and Photographs division under the digital ID cph.3c11409 . This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing .",
+          "beskrivning": "U.S. President Calvin Coolidge with four Osage Indians after Coolidge signed the bill granting Indians full citizenship.",
+          "bredd": 3321,
+          "hojd": 2532,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/1924_Indian_Citizenship_Act.jpg/960px-1924_Indian_Citizenship_Act.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1925 black and white portrait photographs",
+            "Calvin Coolidge in 1925",
+            "Osage",
+            "White House South side",
+            "White House in 1925"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-National Photo Company"
+            ]
+          }
+        },
+        {
+          "fil": "File:2024 Native American Dollar Reverse.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:2024_Native_American_Dollar_Reverse.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Design by Phebe Hemphill, United States Mint medallic artist",
+          "datum": "2024",
+          "datum_original": "2024",
+          "datum_fil": "2026-09-19 05:31:02",
+          "kredit": "https://www.usmint.gov/learn/coins-and-medals/collectible-coins/native-american-dollar-coins/2024-indian-citizenship-act-of-1924",
+          "beskrivning": "$1 coin",
+          "bredd": 1280,
+          "hojd": 1280,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/2024_Native_American_Dollar_Reverse.jpg/960px-2024_Native_American_Dollar_Reverse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Native American dollars"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "affisch"
+    },
+    {
+      "id": "brittiska-imperiespelen-1930",
+      "titel": "Brittiska imperiespelen 1930",
+      "start": 1930,
+      "plats": "Hamilton, Kanada",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:IvorWynneStadium Hamilton.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:IvorWynneStadium_Hamilton.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "Mikerussell at English Wikipedia",
+          "datum": "10 April 2007 (original upload date)",
+          "datum_original": "10 April 2007 (original upload date)",
+          "datum_fil": "2007-06-09 18:59:56",
+          "kredit": "Transferred from en.wikipedia to Commons.",
+          "beskrivning": "self made",
+          "bredd": 2551,
+          "hojd": 1901,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/IvorWynneStadium_Hamilton.jpg/960px-IvorWynneStadium_Hamilton.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2007 in sports in Canada",
+            "April 2007 in Hamilton, Ontario",
+            "Ivor Wynne Stadium"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{GFDL-user-en}}, {{GFDL-user-en|migration=relicense}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0.",
+            "risker": [],
+            "mallar": [
+              "GFDL-user-en",
+              "GFDL-user-en|migration=relicense"
+            ]
+          }
+        },
+        {
+          "fil": "File:Bobby Pearce in a single scull.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Bobby_Pearce_in_a_single_scull.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Australian National Maritime Museum on The Commons",
+          "datum": "2009-04-22 14:18",
+          "datum_original": "2009-04-22 14:18",
+          "datum_fil": "2014-08-19 19:06:27",
+          "kredit": "Bobby Pearce in a single scull",
+          "beskrivning": "This black and white photograph of Henry Robert 'Bobby' Pearce (1905-1976) was taken by Milton Kent in Sydney. Pearce was the first Australian to win a gold medal in the single sculls. Later in 1928 he entered the prestigious Henley Diamond Sculls but was ruled ineligible because he was a carpenter by trade. The Henley race rules deemed anyone ineligible to compete who was 'by trade or employment for wages a mechanic, artisan or labourer'. He went on to win the single sculls at the British Empire Games in 1930 held in Hamilton Ontario. During the Depression, Pearce had difficulty finding employment despite his sporting reputation. After the Empire Games he worked picking up scraps of paper at the Sydney Show Ground to earn enough money to eat. Eventually he was offered a job in Canada by the Scottish whisky tycoon Lord Dewar who appointed Pearce as his Canadian sales representative. In 1931 with his new job and status as 'distinguished gentleman' Pearce was permitted to compete at Henley where he won the Diamond Sculls. Despite his Canadian residency, Pearce competed for Australia at the Los Angeles Olympics in 1932. Again he won the gold medal in the single sculls event. He then turned professional and went on the win the world title in 1933. This photo was uploaded by the Australian National Maritime Museum to Flickr. Object number ANMS1288[021]",
+          "bredd": 3016,
+          "hojd": 2488,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Bobby_Pearce_in_a_single_scull.jpg/960px-Bobby_Pearce_in_a_single_scull.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Henry Robert Pearce",
+            "Single sculls",
+            "Sports in New South Wales"
+          ],
+          "smal": false,
+          "flaggor": [
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Art"
+            ]
+          }
+        },
+        {
+          "fil": "File:Empire games 1930 countries map.PNG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Empire_games_1930_countries_map.PNG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": null,
+          "datum": "2021-03-07 00:55:57",
+          "datum_original": null,
+          "datum_fil": "2021-03-07 00:55:57",
+          "kredit": null,
+          "beskrivning": null,
+          "bredd": 1425,
+          "hojd": 625,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Empire_games_1930_countries_map.PNG/960px-Empire_games_1930_countries_map.PNG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "1930 British Empire Games",
+            "Commonwealth Games maps"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{GFDL-self}}, {{GFDL-self|migration=relicense}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0.",
+            "risker": [],
+            "mallar": [
+              "GFDL-self",
+              "GFDL-self|migration=relicense"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "affisch"
+    }
+  ],
+  "utan_kandidat": []
+}
