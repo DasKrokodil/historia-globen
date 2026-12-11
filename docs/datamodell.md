@@ -758,7 +758,7 @@ En post i `files` är en sökväg från repots rot eller ett filnamn i `data/rou
 |---|---|
 | `id` | Läsbart och unikt |
 | `kind` | `voyage` (resa, ritas fram över tiden) eller `trade` (handelsväg, syns som en dämpad linje medan den användes) |
-| `category` | `upptackter` eller `ekonomi`; linjen får kategorins färg och följer kategorifiltret |
+| `category` | `upptackter`, `ekonomi` eller `vetenskap` (fast lista; `vetenskap` tillagd [2026-12-11](beslut/2026-12-11-linjer-kategori-och-synlighet.md)); linjen får kategorins färg och följer kategorifiltret. En linje kopplad till en händelse får samma kategori som händelsen när den är tillåten |
 | `title`, `summary` | Text per språk, som för händelser |
 | `start`, `end`, `edtf`, `precision` | Hela vägens tid, som för händelser (astronomiska år) |
 | `event` (valfritt) | Id för en händelse i `events.json`; klickrutan får "Läs mer" dit |
