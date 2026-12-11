@@ -1,0 +1,72 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Coat of arms of Ghana.svg",
+   "id": "Q117",
+   "status": "ok",
+   "fil": "Q117__Coat_of_arms_of_Ghana.svg",
+   "bytes": 72496,
+   "sha256": "b0026491e67fe9bf9fd3cfceeb7278ae6b98dda7d49d877233b66930db387aa8",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Coat_of_arms_of_Ghana.svg",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Coat of arms of Niger.svg",
+   "id": "Q1032",
+   "status": "ok",
+   "fil": "Q1032__Coat_of_arms_of_Niger.svg",
+   "bytes": 21210,
+   "sha256": "6e93e3323d18cc7df750bbc2223b290e9c860b0e22fd68e3218f62904b35a842",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Coat_of_arms_of_Niger.svg",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:National Seal of Mauritania.svg",
+   "id": "Q1025",
+   "status": "ok",
+   "fil": "Q1025__National_Seal_of_Mauritania.svg",
+   "bytes": 129286,
+   "sha256": "867749a088d0b5fcc04e95d8daec6866e65a2631569f989e2087ac4422e303db",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/National_Seal_of_Mauritania.svg",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Coat of arms of Senegal (official version).svg",
+   "id": "Q1041",
+   "status": "ok",
+   "fil": "Q1041__Coat_of_arms_of_Senegal_(official_version).svg",
+   "bytes": 251223,
+   "sha256": "5079563626f55285427d2d3ec00ed0f1a965a785b7f86f3f226c1c68ab41719f",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Coat_of_arms_of_Senegal_%28official_version%29.svg",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Coat of arms of Cameroon.svg",
+   "id": "Q1009",
+   "status": "ok",
+   "fil": "Q1009__Coat_of_arms_of_Cameroon.svg",
+   "bytes": 46595,
+   "sha256": "5ba1c99211189c057c9a714947fd6bd79a4e49542576fcae4a5d4823bdad685b",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Coat_of_arms_of_Cameroon.svg",
+   "datum": "2026-12-11"
+  },
+  {
+   "ref": "File:Coat of arms of Chad.svg",
+   "id": "Q657",
+   "status": "ok",
+   "fil": "Q657__Coat_of_arms_of_Chad.svg",
+   "bytes": 763497,
+   "sha256": "dfc04bf318c6cbf083e5edac91c3fb6f3eb3038172065d9f558c159b3480f7be",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Coat_of_arms_of_Chad.svg",
+   "datum": "2026-12-11"
+  }
+ ],
+ "stoppad": null
+}
