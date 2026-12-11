@@ -1,0 +1,6 @@
+# Ej hämtade av tools/hamta_lokalt.py 2026-12-11; kör igen med --lista
+https://en.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&redirects=1&section=0&page=X%2F1882_K1_%28Tewfik
+https://en.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&redirects=1&section=0&page=Great_Green_Wall_%28Africa
+https://en.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&redirects=1&section=0&page=Yam_%28route
+https://en.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&redirects=1&section=0&page=Southern_Cross_%28aircraft
+https://en.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&redirects=1&section=0&page=Santa_Ana_%28La_Florida

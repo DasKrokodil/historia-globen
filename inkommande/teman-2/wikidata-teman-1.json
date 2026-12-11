@@ -1,0 +1,5592 @@
+{
+  "head" : {
+    "vars" : [ "post", "q", "egenskap", "varde", "rang", "precision" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Halley%27s_Comet"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Halley%27s_Comet"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Halley%27s_Comet"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Halley%27s_Comet"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Halley"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Halley%27s_Comet"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Halley's Comet"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Halley%27s_Comet"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Halleyscher Komet"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Halley%27s_Comet"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "comète de Halley"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Halley%27s_Comet"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Halleys komet"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1054"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Supernova 1054"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1054"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "SN 1054"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1054"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "SN 1054"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1054"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "SN 1054"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1054"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "SN 1054"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Eclipse_of_Thales"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Eclipse of Thales"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Eclipse_of_Thales"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Sonnenfinsternis vom 28. Mai 585 v. Chr."
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Eclipse_of_Thales"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Eclipse de sol (28 de mayo de 585 a. C)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Eclipse_of_Thales"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "éclipse de Thalès"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1572"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q554280"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tycho's Supernova"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1006"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Supernova 1006"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1006"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "SN 1006"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1006"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "SN 1006"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1006"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "SN 1006"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Halley"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Halley's Comet"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Halleyscher Komet"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "comète de Halley"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Halleys komet"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Tunguska-händelsen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Leonids"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Leoniden"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Leónidas"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Léonides"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Leoniderna"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Supernova 1054"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "SN 1054"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "SN 1054"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "SN 1054"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "SN 1054"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tunguska event"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Tunguska-Ereignis"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Evento de Tunguska"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Événement de la Toungouska"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Supernova 1604"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "SN 1604"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "SN 1604"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "SN 1604"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Keplers stjärna"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Eclipse of Thales"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Sonnenfinsternis vom 28. Mai 585 v. Chr."
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Eclipse de sol (28 de mayo de 585 a. C)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tunguska_event"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1054"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Leonids"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kepler%27s_Supernova"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "éclipse de Thalès"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q554280"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q554280"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tycho's Supernova"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Sikhote-Alin"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sikhote-Alin meteorite"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Meteorito de Sijoté-Alín"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Météorite de Sikhote-Aline"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Sichote-Alin-nedslaget"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Supernova 1006"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "SN 1006"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "SN 1006"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "SN 1006"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "SN 1006"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Murchison"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Murchison meteorite"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Meteorito Murchison"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Murchison"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Murchisonmeteoriten"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "C/1577 V1 (Großer Komet von 1577)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Great Comet of 1577"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Gran Cometa de 1577"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Grande comète de 1577"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Murchison_meteorite"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_Comet_of_1577"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1006"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Caesar%27s_Comet"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Caesar's Comet"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Caesar%27s_Comet"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cometa de César"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Caesar%27s_Comet"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Comète de César"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Caesar%27s_Comet"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Caesars komet"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Caesar%27s_Comet"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "C/-43 K1"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ensisheim_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ensisheim"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ensisheim_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Ensisheim"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ensisheim_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Meteorito de Ensisheim"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ensisheim_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Météorite d'Ensisheim"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Assyrian_eclipse"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Sonnenfinsternis vom 15. Juni 763 v. Chr."
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Assyrian_eclipse"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Assyrian eclipse"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Assyrian_eclipse"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Eclipse de Bur Sagale"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Assyrian_eclipse"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "éclipse solaire du 15 juin 763 av. J.-C."
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/N%C5%8Dgata_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nogata"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/N%C5%8Dgata_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Nogata (Meteorit)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/N%C5%8Dgata_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Nōgata (météorite)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/March_1504_lunar_eclipse"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6756695"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "March 1504 lunar eclipse"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/March_1504_lunar_eclipse"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6756695"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "éclipse lunaire du 1er mars 1504"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Muhammad%27s_eclipse"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Sonnenfinsternis vom 27. Januar 632"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Muhammad%27s_eclipse"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Solar eclipse of January 27, 632"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Muhammad%27s_eclipse"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "eclipse solar del 27 de enero de 632"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Muhammad%27s_eclipse"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "éclipse solaire du 27 janvier 632"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1006"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "SN 1006"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_Comet_of_1577"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "C/1577 V1 (Großer Komet von 1577)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_Comet_of_1577"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Great Comet of 1577"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_Comet_of_1577"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Gran Cometa de 1577"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_Comet_of_1577"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Grande comète de 1577"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_Comet_of_1577"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "C/1577 V1"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1054"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1054"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Eclipse_of_Thales"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Eclipse_of_Thales"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1572"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q554280"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1572"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1006"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1006"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "C/1577 V1"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Caesar's Comet"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cometa de César"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Comète de César"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Caesars komet"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "C/-43 K1"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ensisheim"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Ensisheim"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Meteorito de Ensisheim"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Météorite d'Ensisheim"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Johannesburger Komet"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Great January comet of 1910"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Gran Cometa de Enero (Daylight) de 1910"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Grande comète de janvier 1910"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "C/1910 A1 (Great January comet)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Sonnenfinsternis vom 15. Juni 763 v. Chr."
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Assyrian eclipse"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Eclipse de Bur Sagale"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "éclipse solaire du 15 juin 763 av. J.-C."
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Allende"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Allende"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Allende meteorite"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Meteorito Allende"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nogata"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Nogata (Meteorit)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Nōgata (météorite)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2035756"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2035756"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Sonnenfinsternis vom 29. Mai 1919"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2035756"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2035756"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "solar eclipse of May 29, 1919"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2035756"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2035756"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Eclipse solar del 29 de mayo de 1919"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2035756"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2035756"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "éclipse solaire du 29 mai 1919"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2377304"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2377304"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "X/1882 K1"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2377304"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2377304"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Gran Cometa del eclipse de 1882"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Eclipse_of_Thales"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q554280"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q554280"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1572"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sikhote-Alin_meteorite"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2377304"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2377304"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Solförmörkelsekometen 1882"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4553059"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4553059"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "1769 Transit of Venus observed from Tahiti"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4553059"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4553059"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Observación del tránsito de Venus de 1769 desde Tahití"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4553059"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4553059"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "transit de Vénus de 1769 vu depuis Tahiti"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Tscheljabinsk (Meteorit)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chelyabinsk meteor"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Bólido de Cheliábinsk"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "superbolide de Tcheliabinsk"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Meteoritnedslaget i Ryssland 2013"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6756695"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6756695"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "March 1504 lunar eclipse"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6756695"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6756695"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "éclipse lunaire du 1er mars 1504"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556351"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556351"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "solar eclipse of January 22, 1879"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556351"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556351"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "éclipse solaire du 22 janvier 1879"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556427"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556427"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "solar eclipse of June 16, 1806"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556427"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556427"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "éclipse solaire du 16 juin 1806"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556514"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556514"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "solar eclipse of May 17, 1882"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556514"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556514"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "éclipse solaire du 17 mai 1882"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556539"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556539"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Sonnenfinsternis vom 3. Mai 1715"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556539"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556539"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "solar eclipse of May 3, 1715"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556539"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556539"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "éclipse solaire du 3 mai 1715"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Sonnenfinsternis vom 27. Januar 632"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Solar eclipse of January 27, 632"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "eclipse solar del 27 de enero de 632"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "éclipse solaire du 27 janvier 632"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65041294"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65041294"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Eddington experiment"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_Comet_of_1577"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_Comet_of_1577"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Caesar%27s_Comet"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Caesar%27s_Comet"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ensisheim_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ensisheim_meteorite"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Assyrian_eclipse"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Assyrian_eclipse"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Caesar%27s_Comet"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ensisheim_meteorite"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_January_Comet_of_1910"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Assyrian_eclipse"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Allende_meteorite"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/N%C5%8Dgata_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/N%C5%8Dgata_meteorite"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Muhammad%27s_eclipse"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Muhammad%27s_eclipse"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/March_1504_lunar_eclipse"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6756695"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/March_1504_lunar_eclipse"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/N%C5%8Dgata_meteorite"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2035756"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2035756"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Solar_eclipse_of_May_29,_1919"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2377304"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2377304"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/X/1882_K1_(Tewfik)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4553059"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4553059"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1769_transit_of_Venus_observed_from_Tahiti"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chelyabinsk_meteor"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Muhammad%27s_eclipse"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65041294"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65041294"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Eddington_experiment"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6756695"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6756695"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/March_1504_lunar_eclipse"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556351"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556351"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Solar_eclipse_of_January_22,_1879"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556427"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556427"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Solar_eclipse_of_June_16,_1806"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556514"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556514"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Solar_eclipse_of_May_17,_1882"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556539"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556539"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Solar_eclipse_of_May_3,_1715"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6756695"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6756695"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1504-03-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6756695"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/March_1504_lunar_eclipse"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1504-03-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0632-01-27T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Muhammad%27s_eclipse"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0632-01-27T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1969-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4553059"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4553059"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1769-06-04T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P582"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4553059"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4553059"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1769-06-03T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P580"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-02-15T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P580"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-02-15T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-02-15T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P582"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0861-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/N%C5%8Dgata_meteorite"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0861-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1908-06-30T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2035756"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2035756"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1919-05-29T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "-0762-06-15T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Assyrian_eclipse"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "-0762-06-15T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556351"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556351"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1879-01-22T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556427"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556427"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1806-06-16T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556514"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556514"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1882-05-17T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556539"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556539"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1715-05-03T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65041294"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65041294"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1919-05-29T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1492-11-16T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ensisheim_meteorite"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1492-11-16T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "-0584-05-28T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Eclipse_of_Thales"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "-0584-05-28T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1577-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_Comet_of_1577"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1577-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q554280"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q554280"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Tycho-supernova-xray.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q554280"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1572"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Tycho-supernova-xray.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6756695"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6756695"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Lunar%20eclipse%20chart%20close-1504Mar01.png"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6756695"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/March_1504_lunar_eclipse"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Lunar%20eclipse%20chart%20close-1504Mar01.png"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(70.5 22.7)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Muhammad%27s_eclipse"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(70.5 22.7)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/SE0632Jan27A.png"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56370564"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Muhammad%27s_eclipse"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/SE0632Jan27A.png"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1054"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Crab%20Nebula.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q32037"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Crab%20Nebula.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Keplers%20supernova.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/1966%20leonids%20big.gif"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Comet%201910%20A1.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-105.316667 26.966667)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/AllendeMeteorite.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Comet%20Caesar%20%28Roman%20denarius%29.png"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1247098"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Caesar%27s_Comet"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Comet%20Caesar%20%28Roman%20denarius%29.png"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(61.380277777 55.154722222)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/RM1886-Meteorit-chelyabinsk.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(130.75 33.725)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/N%C5%8Dgata_meteorite"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(130.75 33.725)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(130.732 33.7417)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1995438"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/N%C5%8Dgata_meteorite"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(130.732 33.7417)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(101.95 60.916666666)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Tunguska%20Ereignis-1.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2035756"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2035756"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-16.7 4.4)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2035756"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2035756"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-16.7 4.4)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2035756"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2035756"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/1919%20eclipse%20positive.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(54.3 38.9)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1571353"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Assyrian_eclipse"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(54.3 38.9)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556351"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556351"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(8.5 -29.8)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556351"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556351"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(8.5 -29.8)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556351"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556351"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-18.5 -29.8)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556427"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556427"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-64.6 42.2)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556427"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556427"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-64.6 42.2)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556427"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556427"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Solar%20eclipse%201806Jun16-Corona-Ferrer.png"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556514"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556514"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(61.6 38.4)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556514"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556514"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(61.6 38.4)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556514"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556514"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%BE%D0%BC%D0%B5%D1%82%D0%B0%20%D0%97%D0%B0%D1%82%D0%BC%D0%B5%D0%BD%D0%B8%D1%8F%2017%20%D0%BC%D0%B0%D1%8F%201882.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556539"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556539"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(17.8956 59.3869)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556539"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556539"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(17.9 59.4)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556539"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556539"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(17.9 59.4)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556539"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7556539"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Solar%20eclipse%201715May03-Cambridge%20England.png"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(145.2 -36.6167)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Murchison-meteorite-ANL.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65041294"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65041294"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Eclipse%20instruments%20at%20Sobral.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(7.35 47.86667)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ensisheim_meteorite"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(7.35 47.86667)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(7.376111111 47.852777777)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ensisheim_meteorite"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(7.376111111 47.852777777)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ensisheim%20meteorit%20donnerstein%201%20vss2007.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1344365"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ensisheim_meteorite"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ensisheim%20meteorit%20donnerstein%201%20vss2007.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(134.653333333 46.16)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/SikhoteAlinMeteorite.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-45.0 38.03333333)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Eclipse_of_Thales"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-45.0 38.03333333)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-45.0 38.2)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Eclipse_of_Thales"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-45.0 38.2)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-45.0 38.2)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q537110"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Eclipse_of_Thales"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-45.0 38.2)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Great%20comet%201577.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194959"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_Comet_of_1577"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Great%20comet%201577.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/SN%201006.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q934700"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SN_1006"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/SN%201006.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Halley%27s_Comet"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Lspn%20comet%20halley.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23054"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Lspn%20comet%20halley.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    } ]
+  }
+}

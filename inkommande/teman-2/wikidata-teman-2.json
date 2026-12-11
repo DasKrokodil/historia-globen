@@ -1,0 +1,5583 @@
+{
+  "head" : {
+    "vars" : [ "post", "q", "egenskap", "varde", "rang", "precision" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12514"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12514"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Three_Gorges_Dam"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8190"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8190"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Seveso_disaster"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8190"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8190"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Sevesounglück"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8190"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8190"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Seveso disaster"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8190"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8190"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "desastre de Seveso"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8190"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8190"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "catastrophe de Seveso"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8190"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8190"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Sevesokatastrofen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12514"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12514"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Drei-Schluchten-Talsperre"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12514"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12514"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Three Gorges Dam"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12514"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12514"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Presa de las Tres Gargantas"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12514"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12514"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "barrage des Trois-Gorges"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tunguska_event"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tunguska_event"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Leonids"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Leonids"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Tchadsjön"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q183140"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q183140"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "ozone depletion"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q183140"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q183140"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "destruction de la couche d'ozone"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q183140"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q183140"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "ozonhål"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q183140"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q183140"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Ozonabbau"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q183140"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q183140"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "agujero de la capa de ozono"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q183140"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q183140"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Ozone_depletion"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320632"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320632"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Incilius periglenes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320632"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320632"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "golden toad"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320632"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320632"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Incilius periglenes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320632"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320632"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Incilius periglenes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320632"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320632"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Incilius periglenes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q331611"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q331611"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Übereinkommen über weiträumige grenzüberschreitende Luftverunreinigung"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q331611"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q331611"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Convention on Long-Range Transboundary Air Pollution"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q331611"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q331611"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Convenio sobre la contaminación atmosférica transfronteriza a gran distancia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q331611"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q331611"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Convention sur la pollution atmosphérique transfrontière à longue distance"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Huia"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Huia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kepler%27s_Supernova"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kepler%27s_Supernova"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Leonids"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Leoniden"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Leonids"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Leónidas"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Leonids"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Léonides"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Leonids"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Leoniderna"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Huia"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Huia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Huia"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Huia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Huia"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "huia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Huia"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Heteralocha acutirostris"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Huia"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Huia dimorphe"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Huia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320632"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320632"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Golden_toad"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q331611"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q331611"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Convention_on_Long-Range_Transboundary_Air_Pollution"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Huia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Huia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "huia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Heteralocha acutirostris"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Huia dimorphe"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q387790"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q387790"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Grande muraille verte"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q387790"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q387790"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Afrikas Grüne Mauer im Sahel"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q387790"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q387790"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "African Great Green Wall"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q387790"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q387790"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Gran muralla verde (Africa)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q387790"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q387790"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Stora gröna muren"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q550176"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q550176"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Chico Mendes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q550176"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q550176"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chico Mendes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q550176"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q550176"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chico Mendes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q550176"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q550176"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Chico Mendes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q550176"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q550176"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Chico Mendes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q629204"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q629204"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Karolinasittich"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q629204"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q629204"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Carolina Parakeet"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q629204"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q629204"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Conuropsis carolinensis"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kepler%27s_Supernova"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Supernova 1604"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kepler%27s_Supernova"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "SN 1604"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kepler%27s_Supernova"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "SN 1604"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kepler%27s_Supernova"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "SN 1604"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kepler%27s_Supernova"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Keplers stjärna"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12514"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12514"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "De tre ravinernas damm"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Tschadsee"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lake Chad"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Lago Chad"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "lac Tchad"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q629204"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q629204"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Conure de Caroline"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q629204"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q629204"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Karolinaparakit"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q724095"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q724095"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "James Hansen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q724095"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q724095"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "James Hansen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q724095"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q724095"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "James E. Hansen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q724095"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q724095"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "James E. Hansen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q724095"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q724095"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "James Hansen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q779863"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q779863"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Ausrottung der vier Plagen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q779863"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q779863"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Four Pests Campaign"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q779863"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q779863"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Exterminio de gorriones en China"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q779863"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q779863"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "campagne des quatre nuisibles"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sikhote-Alin_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Sikhote-Alin"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sikhote-Alin_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sikhote-Alin meteorite"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sikhote-Alin_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Meteorito de Sijoté-Alín"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sikhote-Alin_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Météorite de Sikhote-Aline"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sikhote-Alin_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Sichote-Alin-nedslaget"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Battle_of_Isandlwana"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q747589"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Battle of Isandlwana"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Battle_of_Isandlwana"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q747589"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Schlacht bei Isandhlwana"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Battle_of_Isandlwana"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q747589"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Batalla de Isandhlwana"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Battle_of_Isandlwana"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q747589"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "bataille d'Isandhlwana"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Battle_of_Isandlwana"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q747589"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Slaget vid Isandlwana"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Murchison_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Murchison"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Murchison_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Murchison meteorite"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Murchison_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Meteorito Murchison"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Murchison_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Murchison"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Smog-Katastrophe in London 1952"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Great Smog of London"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Gran Niebla de 1952 en Londres"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Grand smog de Londres"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Londonsmogen 1952"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1074585"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1074585"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "trädkramare"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1074585"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1074585"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Chipko-Bewegung"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1074585"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1074585"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chipko movement"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1074585"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1074585"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chipko"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1074585"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1074585"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Mouvement Chipko"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2089396"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2089396"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Diceros bicornis longipes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4115156"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4115156"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kuwaiti oil fires"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4115156"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4115156"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Incendios petroleros de Kuwait"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4115156"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4115156"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Incendies de pétrole au Koweït"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4462461"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4462461"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "collapse of the Atlantic northwest cod fishery"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4462461"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4462461"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "effondrement de la pêcherie de morue de Terre-Neuve"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Ölpest im Golf von Mexiko 2010"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Deepwater Horizon oil spill"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Derrame de petróleo de Deepwater Horizon"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "marée noire de Deepwater Horizon"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Oljeutsläppet i Mexikanska golfen 2010"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Lake_Chad"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q387790"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q387790"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_Green_Wall_(Africa)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q550176"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q550176"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chico_Mendes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q629204"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q629204"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Carolina_parakeet"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q724095"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q724095"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/James_Hansen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q779863"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q779863"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Four_Pests_campaign"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_Smog_of_London"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5305560"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5305560"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Draining of the Mesopotamian Marshes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5305560"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5305560"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "drenaje de las marismas de Mesopotamia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28499112"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28499112"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Kigali-Änderung"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28499112"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28499112"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kigali Accord"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28499112"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28499112"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "enmienda de Kigali"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28499112"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28499112"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "accord de Kigali"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31191031"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31191031"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "1991 eruption of Mount Pinatubo"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31191031"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31191031"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "éruption du Pinatubo en 1991"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q77924746"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q77924746"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Buschbrände in Australien 2019/2020"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q77924746"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q77924746"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "2019–20 Australian bushfire season"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q77924746"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q77924746"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Temporada de incendios forestales de Australia 2019-2020"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q77924746"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q77924746"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "feux de brousse de 2019-2020 en Australie"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q114152914"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q114152914"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Incas"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Eddington_experiment"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65041294"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Eddington_experiment"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146724"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146724"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Cuyahoga River"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146724"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146724"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cuyahoga River"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146724"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146724"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Río Cuyahoga"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146724"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146724"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Cuyahoga"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146724"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146724"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Cuyahoga River"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Kariba-Talsperre"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kariba Dam"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Presa de Kariba"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "barrage de Kariba"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Karibadammen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2089396"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2089396"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Diceros bicornis longipes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2089396"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2089396"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Western black rhinoceros"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2089396"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2089396"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Diceros bicornis longipes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2089396"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2089396"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Rhinocéros noir d’Afrique de l’Ouest"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chelyabinsk_meteor"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Tscheljabinsk (Meteorit)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chelyabinsk_meteor"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chelyabinsk meteor"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chelyabinsk_meteor"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Bólido de Cheliábinsk"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chelyabinsk_meteor"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "superbolide de Tcheliabinsk"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chelyabinsk_meteor"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Meteoritnedslaget i Ryssland 2013"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Eddington_experiment"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65041294"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Eddington experiment"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Murchison_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Murchisonmeteoriten"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_January_Comet_of_1910"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Johannesburger Komet"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_January_Comet_of_1910"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Great January comet of 1910"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_January_Comet_of_1910"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Gran Cometa de Enero (Daylight) de 1910"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_January_Comet_of_1910"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Grande comète de janvier 1910"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_January_Comet_of_1910"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "C/1910 A1 (Great January comet)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Allende_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Allende"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Allende_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Allende"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Allende_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Allende meteorite"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Allende_meteorite"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Meteorito Allende"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1769_transit_of_Venus_observed_from_Tahiti"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4553059"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "1769 Transit of Venus observed from Tahiti"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1769_transit_of_Venus_observed_from_Tahiti"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4553059"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Observación del tránsito de Venus de 1769 desde Tahití"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1769_transit_of_Venus_observed_from_Tahiti"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4553059"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "transit de Vénus de 1769 vu depuis Tahiti"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tunguska_event"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tunguska event"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tunguska_event"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Tunguska-Ereignis"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tunguska_event"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Evento de Tunguska"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tunguska_event"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Événement de la Toungouska"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tunguska_event"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Tunguska-händelsen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Leonids"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Leonids"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1955-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1959-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P1619"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4115156"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4115156"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "7"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q183140"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q183140"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1950-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P580"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31191031"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31191031"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-04-02T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P580"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31191031"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31191031"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31191031"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31191031"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-09-02T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P582"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Allende_meteorite"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1969-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4553059"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1769_transit_of_Venus_observed_from_Tahiti"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1769-06-04T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P582"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4553059"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1769_transit_of_Venus_observed_from_Tahiti"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1769-06-03T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P580"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8190"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8190"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-07-10T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12514"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12514"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12514"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12514"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P1619"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chelyabinsk_meteor"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-02-15T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P580"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chelyabinsk_meteor"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-02-15T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chelyabinsk_meteor"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-02-15T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P582"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q724095"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q724095"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1941-03-29T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P569"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tunguska_event"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1908-06-30T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-04-15T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-04-20T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P580"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q114152914"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q114152914"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1918-02-21T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P570"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q747589"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Battle_of_Isandlwana"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1879-01-22T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1952-12-05T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P580"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "10"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1952-12-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1952-12-09T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P582"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65041294"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Eddington_experiment"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1919-05-29T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P585"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "8"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5305560"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5305560"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1950-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P580"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5305560"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5305560"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2003-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P582"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q779863"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q779863"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1958-03-18T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P580"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q779863"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q779863"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1962-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P582"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q550176"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q550176"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1988-12-22T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P570"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q550176"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q550176"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1944-12-15T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P569"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1074585"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1074585"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chipko_movement"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146724"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146724"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Cuyahoga_River"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Murchison_meteorite"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Murchison_meteorite"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sikhote-Alin_meteorite"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sikhote-Alin_meteorite"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q747589"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Battle_of_Isandlwana"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Battle_of_Isandlwana"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kariba_Dam"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2089396"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2089396"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Western_black_rhinoceros"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4115156"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4115156"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kuwaiti_oil_fires"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4462461"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4462461"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Collapse_of_the_Atlantic_northwest_cod_fishery"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Deepwater_Horizon_oil_spill"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28499112"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28499112"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kigali_Amendment"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31191031"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31191031"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1991_eruption_of_Mount_Pinatubo"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5305560"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5305560"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Draining_of_the_Mesopotamian_Marshes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q77924746"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q77924746"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/2019%E2%80%9320_Australian_bushfire_season"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q114152914"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q114152914"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Incas_(parakeet)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_January_Comet_of_1910"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_January_Comet_of_1910"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Allende_meteorite"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Allende_meteorite"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4553059"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1769_transit_of_Venus_observed_from_Tahiti"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/1769_transit_of_Venus_observed_from_Tahiti"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chelyabinsk_meteor"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chelyabinsk_meteor"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(28.7614 -16.5217)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367609"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/KaribaDam.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4115156"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4115156"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/BrennendeOelquellenKuwait1991.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q183140"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q183140"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/NASA%20and%20NOAA%20Announce%20Ozone%20Hole%20is%20a%20Double%20Record%20Breaker.png"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31191031"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31191031"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(120.35 15.141666666)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31191031"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31191031"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/VulcanoPinatuboJune1991.gif"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320632"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320632"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Bufo%20periglenes2.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q320670"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Kepler%27s_Supernova"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Keplers%20supernova.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189698"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Leonids"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/1966%20leonids%20big.gif"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1472640"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Great_January_Comet_of_1910"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Comet%201910%20A1.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Allende_meteorite"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-105.316667 26.966667)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1930079"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Allende_meteorite"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/AllendeMeteorite.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q331611"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q331611"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Convention%20on%20Long-Range%20Transboundary%20Air%20Pollution.png"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8190"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8190"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(9.148269444 45.654052777)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8190"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8190"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/SEVESO-1976.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12514"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12514"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(111.00367 30.82386)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12514"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12514"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/ThreeGorgesDam-China2009.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chelyabinsk_meteor"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(61.380277777 55.154722222)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661508"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chelyabinsk_meteor"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/RM1886-Meteorit-chelyabinsk.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(14.533807443 13.097886246)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/ShrinkingLakeChad-1973-1997-EO.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Lake%20Chad%20from%20Apollo%207.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Lake%20Chad%20OSM.png"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125309"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/LakeChadCameroonTown.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q724095"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q724095"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/James%20Hansen%20profile%20%28cropped%29.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tunguska_event"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(101.95 60.916666666)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125953"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tunguska_event"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Tunguska%20Ereignis-1.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-88.387222222 28.736666666)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Skimming%20Oil%20in%20Gulf%20of%20Mexico.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flickr%20-%20DVIDSHUB%20-%20Oil%20Spill.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4735638"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Deepwater%20Horizon%20oil%20spill%20-%20May%2024%2C%202010.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q114152914"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q114152914"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/The%20birds%20of%20America%20%28Pl.%20278%29%20%288576561959%29.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146724"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146724"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-81.712222222 41.503611111)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146724"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146724"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-81.152044444 41.440608333)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146724"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146724"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Cuyahoga%20River%20Towpath%20View.JPG"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146724"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146724"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Collision%20Bend%20-%20Cuyahoga%20River%20-%20Cleveland.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q747589"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Battle_of_Isandlwana"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(30.6525 -28.356388888)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q747589"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Battle_of_Isandlwana"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Isandlwana.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2089396"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2089396"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Diceros%20bicornis%20longipes.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q629204"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q629204"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Karolinasittich%2001.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Murchison_meteorite"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(145.2 -36.6167)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1164183"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Murchison_meteorite"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Murchison-meteorite-ANL.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(0.116666666 51.516666666)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q913640"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Nelson%27s%20Column%20during%20the%20Great%20Smog%20of%201952.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Huia%20Buller.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q285008"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Huia"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Huia%20Buller.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65041294"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Eddington_experiment"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Eclipse%20instruments%20at%20Sobral.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5305560"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5305560"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(47.025 31.04)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sikhote-Alin_meteorite"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(134.653333333 46.16)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q652204"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Sikhote-Alin_meteorite"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/SikhoteAlinMeteorite.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q77924746"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q77924746"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/NSW%20%26%20QLD%20bushfires%20Dec%2017%2C%202019.png"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q779863"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q779863"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kill%20bird%20and%20insect.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1074585"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1074585"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Chipko%20Andolan%204.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q387790"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q387790"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(10.0 17.0)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q387790"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q387790"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Sahel%20Map-Africa%20rough.png"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q550176"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q550176"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Chico%20Mendes%20in%201988.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    } ]
+  }
+}

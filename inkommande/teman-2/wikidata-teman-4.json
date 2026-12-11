@@ -1,0 +1,5402 @@
+{
+  "head" : {
+    "vars" : [ "post", "q", "egenskap", "varde", "rang", "precision" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11974"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11974"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Las_Palmas"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12892"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12892"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Antwerp"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11974"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11974"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Las Palmas de Gran Canaria"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11974"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11974"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Las Palmas de Gran Canaria"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11974"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11974"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Las Palmas de Gran Canaria"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11974"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11974"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Las Palmas de Grande Canarie"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11974"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11974"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Las Palmas de Gran Canaria"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Penny_Black"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q107701"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Penny Black"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Penny_Black"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q107701"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "One Penny Black"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Appian_Way"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189417"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Via Appia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Appian_Way"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189417"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Via Appia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Appian_Way"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189417"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Appian Way"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Appian_Way"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189417"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Vía Apia"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Appian_Way"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189417"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "voie Appienne"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Universal_Postal_Union"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17495"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Weltpostverein"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Universal_Postal_Union"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17495"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Universal Postal Union"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Universal_Postal_Union"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17495"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Unión Postal Universal"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Universal_Postal_Union"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17495"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Union postale universelle"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Universal_Postal_Union"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17495"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Världspostföreningen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Penny_Black"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q107701"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "One Penny Black"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Penny_Black"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q107701"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Penny Black"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Penny_Black"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q107701"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Penny Black"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Appian_Way"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189417"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Appian_Way"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Royal_Road"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q220796"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Royal_Road"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360312"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360312"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Antoine-Augustin_Parmentier"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12892"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12892"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Antwerp"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12892"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12892"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Antwerpen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12892"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12892"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Anvers"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12892"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12892"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Antwerpen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12892"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12892"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Amberes"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Grand_Trunk_Road"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q300701"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Grand Trunk Road"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Grand_Trunk_Road"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q300701"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Grand Trunk Road"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Grand_Trunk_Road"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q300701"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Grand Trunk Road"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Optical_telegraph"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q378499"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "sémaphore"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Optical_telegraph"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q378499"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "optische Telegrafie"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Optical_telegraph"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q378499"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "semaphore line"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Optical_telegraph"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q378499"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "telégrafo óptico"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Optical_telegraph"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q378499"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Optisk telegraf"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Uganda_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q500115"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Uganda-Bahn"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Uganda_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q500115"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Uganda Railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Uganda_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q500115"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ferrocarril de Uganda"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Uganda_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q500115"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "chemin de fer de l'Ouganda"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Uganda_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q500115"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Ugandiska järnvägen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Penny_Black"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q107701"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Penny_Black"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Universal_Postal_Union"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17495"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Universal_Postal_Union"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360312"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360312"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Antoine Parmentier"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360312"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360312"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Antoine Parmentier"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360312"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360312"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Antoine-Augustin Parmentier"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360312"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360312"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Antoine Parmentier"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360312"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360312"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Antoine Parmentier"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Tōkaidō-Shinkansen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tōkaidō Shinkansen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tōkaidō Shinkansen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "ligne Shinkansen Tōkaidō"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Tokaido Shinkansen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Hedschasbahn"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hejaz Railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ferrocarril del Hiyaz"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "chemin de fer du Hedjaz"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Uganda_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q500115"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Uganda_Railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Panama_Canal_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q649965"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Panama_Canal_Railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tokaido_Shinkansen"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tokaido_Shinkansen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Royal_Road"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q220796"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Royal Road"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Royal_Road"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q220796"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Persische Königsstraße"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Royal_Road"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q220796"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Camino Real Persa"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Royal_Road"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q220796"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "voie royale perse"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Royal_Road"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q220796"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Persiska kungsvägen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Egyptian_National_Railways"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q253927"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Ägyptische Staatsbahnen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Egyptian_National_Railways"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q253927"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Egyptian National Railways"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Egyptian_National_Railways"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q253927"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Egyptian National Railways"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Egyptian_National_Railways"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q253927"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Egyptian National Railways"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Grand_Trunk_Road"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q300701"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Grand Trunk Road"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Egyptian_National_Railways"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q253927"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Egyptian_National_Railways"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Grand_Trunk_Road"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q300701"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Grand_Trunk_Road"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Optical_telegraph"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q378499"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Optical_telegraph"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948642"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948642"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Hemudu-Kultur"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948642"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948642"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hemudu culture"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948642"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948642"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cultura Hemudu"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948642"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948642"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "culture de Hemudu"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Transaustralische Eisenbahn"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Trans-Australian Railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Transaustraliano"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Trans-Australian Railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Tanzania–Zambia Railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "TAZARA Railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "chemin de fer Tanzanie-Zambie"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Tazara-järnvägen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1458632"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1458632"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Kartoffelbefehl"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1458632"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1458632"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Édit des pommes de terre"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1458632"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1458632"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Potato Edict"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1632701"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1632701"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Huaca Prieta"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1632701"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1632701"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Huaca Prieta"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1632701"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1632701"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Huaca Prieta"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1632701"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1632701"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Huaca Prieta"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2635744"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2635744"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "history of coffee"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2635744"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2635744"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "historia del café"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2635744"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2635744"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "histoire de la caféiculture"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2728219"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2728219"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hōkūleʻa"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2728219"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2728219"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Hokule'a"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2728219"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2728219"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Hōkūleʻa"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2728219"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2728219"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Hokuleʻa"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2749045"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2749045"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Distrikt Ancón"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2749045"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2749045"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ancón District"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2749045"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2749045"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Distrito de Ancón"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2749045"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2749045"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Ancón"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2749045"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2749045"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Ancón"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3438624"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3438624"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Southern Cross"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3438624"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3438624"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Southern Cross"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3438624"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3438624"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Southern Cross"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3438624"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3438624"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Southern Cross"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3492221"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3492221"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "SAT-3/WASC"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3492221"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3492221"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "South Africa Transit 3/West Africa Submarine Cable"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24089769"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24089769"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pacific Cable Station"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24089769"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24089769"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Pacific Cable Station"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24089769"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24089769"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Pacific Cable Station"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Inca_road_system"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948975"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Inkarikets vägnät"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chasqui"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1068064"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Chaski"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chasqui"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1068064"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chaqui"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chasqui"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1068064"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chasqui"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chasqui"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1068064"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Chaski"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Poldhu"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1129610"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Poldhu"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Poldhu"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1129610"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Poldhu"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Poldhu"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1129610"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Poldhu"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Trans-Australian_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Transaustralische Eisenbahn"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Trans-Australian_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Trans-Australian Railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Trans-Australian_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Transaustraliano"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Trans-Australian_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Trans-Australian Railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/TAZARA_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Tanzania–Zambia Railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/TAZARA_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "TAZARA Railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/TAZARA_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "chemin de fer Tanzanie-Zambie"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/TAZARA_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Tazara-järnvägen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chasqui"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1068064"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chasqui"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Poldhu"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1129610"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Poldhu"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Trans-Australian_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Trans-Australian_Railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/TAZARA_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/TAZARA_Railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Trans-Australian_Railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/TAZARA_Railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1632701"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1632701"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Huaca_Prieta"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2635744"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2635744"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/History_of_coffee"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2728219"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2728219"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/H%C5%8Dk%C5%ABle%CA%BBa"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948642"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948642"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hemudu_culture"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1458632"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1458632"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Potato_Edict"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tokaido_Shinkansen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hejaz_railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q859130"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Pony_Express"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Pony_Express"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hejaz_railway"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hejaz_railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948975"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Inca_road_system"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Inca_road_system"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Panama_Canal_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q649965"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Panama Canal Railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Panama_Canal_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q649965"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Panama Canal Railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Panama_Canal_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q649965"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ferrocarril de Panamá"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Panama_Canal_Railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q649965"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "chemin de fer du Panama"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tokaido_Shinkansen"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Tōkaidō-Shinkansen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tokaido_Shinkansen"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tōkaidō Shinkansen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tokaido_Shinkansen"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tōkaidō Shinkansen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tokaido_Shinkansen"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "ligne Shinkansen Tōkaidō"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tokaido_Shinkansen"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Tokaido Shinkansen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Pony_Express"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q859130"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Pony Express"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Pony_Express"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q859130"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pony Express"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Pony_Express"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q859130"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Pony-Express"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Pony_Express"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q859130"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Ponnyexpressen"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Pony_Express"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q859130"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Pony Express"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2395922"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Transatlantisches Telegrafenkabel"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2395922"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "transatlantic telegraph cable"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2395922"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cable telegráfico transatlántico"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2395922"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Câble télégraphique transatlantique"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2395922"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "transatlantiska telegrafkabeln"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/H%C5%8Dk%C5%ABle%CA%BBa"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2728219"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hōkūleʻa"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/H%C5%8Dk%C5%ABle%CA%BBa"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2728219"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Hokule'a"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/H%C5%8Dk%C5%ABle%CA%BBa"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2728219"
+      },
+      "varde" : {
+        "xml:lang" : "sv",
+        "type" : "literal",
+        "value" : "Hōkūleʻa"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:sv"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/H%C5%8Dk%C5%ABle%CA%BBa"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2728219"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Hokuleʻa"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/All_Red_Line"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2837523"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "All Red Line"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/All_Red_Line"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2837523"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "All Red Line"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/All_Red_Line"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2837523"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "All Red Line"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Baltimore%E2%80%93Washington_telegraph_line"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4852762"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Telegrafenlinie Baltimore–Washington"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Baltimore%E2%80%93Washington_telegraph_line"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4852762"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Baltimore-Washington telegraph line"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24089769"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24089769"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Pacific_Cable_Station"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2749045"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2749045"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Anc%C3%B3n_District"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3438624"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3438624"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Southern_Cross_(aircraft)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3492221"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3492221"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/SAT-3/WASC"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2395922"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2728219"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/H%C5%8Dk%C5%ABle%CA%BBa"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/H%C5%8Dk%C5%ABle%CA%BBa"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2837523"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/All_Red_Line"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/All_Red_Line"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4852762"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Baltimore%E2%80%93Washington_telegraph_line"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Baltimore%E2%80%93Washington_telegraph_line"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "enwiki"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hejaz_railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Hedschasbahn"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hejaz_railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hejaz Railway"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hejaz_railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ferrocarril del Hiyaz"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hejaz_railway"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "chemin de fer du Hedjaz"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Inca_road_system"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948975"
+      },
+      "varde" : {
+        "xml:lang" : "de",
+        "type" : "literal",
+        "value" : "Inka-Straßensystem"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:de"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Inca_road_system"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948975"
+      },
+      "varde" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Inca road system"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:en"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Inca_road_system"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948975"
+      },
+      "varde" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Qhapaq Ñan"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:es"
+      }
+    }, {
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Inca_road_system"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948975"
+      },
+      "varde" : {
+        "xml:lang" : "fr",
+        "type" : "literal",
+        "value" : "Chemins incas"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "namn:fr"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Trans-Australian_Railway"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1917-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1917-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2395922"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1858-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P580"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/TAZARA_Railway"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/TAZARA_Railway"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P1619"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P1619"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189417"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Appian_Way"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "-0311-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "7"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q220796"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Royal_Road"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "-0500-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q253927"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Egyptian_National_Railways"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1853-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "10"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3492221"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3492221"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-04-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360312"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360312"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1813-12-17T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P570"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360312"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360312"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1737-08-12T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P569"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360312"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360312"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1737-08-13T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P569"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2749045"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2749045"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1874-10-29T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q500115"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Uganda_Railway"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1903-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P1619"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hejaz_railway"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1908-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P1619"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1908-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P1619"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q859130"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Pony_Express"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1861-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P576"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q859130"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Pony_Express"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1860-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q649965"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Panama_Canal_Railway"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1855-01-28T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P1619"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11974"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11974"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1833-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17495"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Universal_Postal_Union"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1874-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q107701"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Penny_Black"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1840-04-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1964-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "9"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tokaido_Shinkansen"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1964-01-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P571"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1964-10-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P1619"
+      }
+    }, {
+      "precision" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#integer",
+        "type" : "literal",
+        "value" : "11"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tokaido_Shinkansen"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1964-10-01T00:00:00Z"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P1619"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q300701"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Grand_Trunk_Road"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(79.0625 27.3375)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q300701"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Grand_Trunk_Road"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Grand%20Trunk%20Road%20-%20Chandan%20Nagar%20-%20Hooghly%20-%202013-05-19%207311.JPG"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Trans-Australian_Railway"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Indian%20Pacific%20in%20Cook%2C%20South%20Australia.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Indian%20Pacific%20in%20Cook%2C%20South%20Australia.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Trans-Australian_Railway"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/00%203363%20Passengers%20at%20Rawlinna%20on%20the%20Trans-Australian%20Railway.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1361233"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/00%203363%20Passengers%20at%20Rawlinna%20on%20the%20Trans-Australian%20Railway.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1068064"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Chasqui"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Guam%C3%A1n%20Poma%20de%20Ayala%2C%20Felipe%20%281616%29.%20Chasqui.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948642"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948642"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(121.3444 29.9642)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948975"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Inca_road_system"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-69.59166667 -18.25)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948975"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Inca_road_system"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Qapaq%20Nan%20at%20Mosollaqta%20lake%20DSC%202822.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948975"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Inca_road_system"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Qhapaq%20%C3%91an%20Poma%20de%20Ayala.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948975"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Inca_road_system"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/The%20Inka%20coastal%20road%20at%20Pachacamac%20DSC%200318.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948975"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Inca_road_system"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Qapaq%20Nan%20on%20causeway%20from%20Chucuito%20DSC%204275.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24089769"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24089769"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(153.4289 -27.9836)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24089769"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24089769"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Southport%20Cable%20Hut.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/TAZARA_Railway"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(32.76353 -9.31563)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(32.76353 -9.31563)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/TAZARA_Railway"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Tazara%20crossing%20bridge.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1432750"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Tazara%20crossing%20bridge.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189417"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Appian_Way"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(12.5325 41.841389)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189417"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Appian_Way"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Appian%20Way.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3438624"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3438624"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/StateLibQld%201%20139254%20Landing%20the%20aircraft%2C%20Southern%20Cross%20in%20Brisbane%2C%20Queensland%2C%20ca.%201928.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1129610"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Poldhu"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-5.26527778 50.02972222)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1129610"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Poldhu"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Poldhu%20radio%20station.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1129610"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Poldhu"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#PreferredRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Marconi%20moument%20at%20Poldhu.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3492221"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3492221"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/SAT-3--WASC-route.png"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360312"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q360312"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Antoine-Auguste%20Parmentier%20%281737-1813%29%2C%20agronome%20et%20philanthrope.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q859130"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Pony_Express"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-104.517222222 42.213333333)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12892"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12892"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(4.399722222 51.221111111)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12892"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12892"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Amberes%3B%20vistas%20MAS%202.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2728219"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/H%C5%8Dk%C5%ABle%CA%BBa"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Hokule%27a.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2728219"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2728219"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Hokule%27a.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2749045"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2749045"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-77.175 -11.775)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2749045"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2749045"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ancon%2C%20Peru%20002%20-%20Lima%2C%20Peru.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q500115"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Uganda_Railway"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(36.8704 -1.2983)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q500115"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Uganda_Railway"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/URCengines.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2395922"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Deep-water%20and%20shore-end%20specimens%20of%20the%201865%20Atlantic%20telegraph%20cable%20%28Museums%20Victoria%20ST%205685%29.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q649965"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Panama_Canal_Railway"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Panama%20Canal%20Railway%20%28Corozal%20Estaci%C3%B3n%20de%20Pasajeros%29.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1632701"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1632701"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-79.306955 -7.92402)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1632701"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1632701"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Huaca%20Prieta-3.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2837523"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/All_Red_Line"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Inside%20Porthcurno%20Cable%20Hut%20-%20geograph.org.uk%20-%20318578.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2837523"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/All_Red_Line"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/All%20Red%20Line.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(36.1037 32.6298)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hejaz_railway"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(36.1037 32.6298)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Wadi%20Rum%20railway%20track%2C%20Hejaz%20railway%2C%20Jordan.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q924225"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Hejaz_railway"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Wadi%20Rum%20railway%20track%2C%20Hejaz%20railway%2C%20Jordan.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q859130"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Pony_Express"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Pony-express-joseph.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q649965"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Panama_Canal_Railway"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-79.56773 8.97702)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q649965"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Panama_Canal_Railway"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Panama%20Canal%20Railway%20-%20Container%20Train.JPG"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q378499"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Optical_telegraph"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Chappe%20semaphore.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11974"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11974"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-15.431388888 28.127222222)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11974"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11974"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Collage%20Las%20Palmas%20de%20Gran%20Canaria%20%28new%29.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17495"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Universal_Postal_Union"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(7.473333333 46.938888888)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17495"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Universal_Postal_Union"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/20250208%20Weltpostverein-3339%2005.tif"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q253927"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Egyptian_National_Railways"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(31.244194444 30.063333333)"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P625"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q107701"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Penny_Black"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Penny%20black.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Series-N700a-Mt.Fuji.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q660895"
+      },
+      "post" : {
+        "type" : "uri",
+        "value" : "https://en.wikipedia.org/wiki/Tokaido_Shinkansen"
+      },
+      "rang" : {
+        "type" : "uri",
+        "value" : "http://wikiba.se/ontology#NormalRank"
+      },
+      "varde" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Series-N700a-Mt.Fuji.jpg"
+      },
+      "egenskap" : {
+        "type" : "literal",
+        "value" : "P18"
+      }
+    } ]
+  }
+}

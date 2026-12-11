@@ -1,0 +1,2119 @@
+{
+ "schema": "historia-globen/teman-inkommande@1",
+ "datum": "2026-12-11",
+ "sparqlFiler": [
+  "wikidata-teman-1.json",
+  "wikidata-teman-2.json",
+  "wikidata-teman-3.json",
+  "wikidata-teman-4.json",
+  "wikidata-teman-5.json"
+ ],
+ "teman": [
+  {
+   "issue": 2641,
+   "fil": "docs/utkast/issue-2641/urval-himlen.md",
+   "poster": [
+    {
+     "post": "Q1571353",
+     "qid": "Q1571353",
+     "enwiki": "Assyrian eclipse",
+     "wikipediaFil": "wikipedia__Assyrian_eclipse.json",
+     "bilder": []
+    },
+    {
+     "post": "Q537110",
+     "qid": "Q537110",
+     "enwiki": "Eclipse of Thales",
+     "wikipediaFil": "wikipedia__Eclipse_of_Thales.json",
+     "bilder": []
+    },
+    {
+     "post": "Q23054",
+     "qid": "Q23054",
+     "enwiki": "Halley's Comet",
+     "wikipediaFil": "wikipedia__Halley_s_Comet.json",
+     "bilder": [
+      {
+       "commons": "File:Lspn comet halley.jpg",
+       "fil": "Q23054__Lspn_comet_halley.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1247098",
+     "qid": "Q1247098",
+     "enwiki": "Caesar's Comet",
+     "wikipediaFil": "wikipedia__Caesar_s_Comet.json",
+     "bilder": [
+      {
+       "commons": "File:Comet Caesar (Roman denarius).png",
+       "fil": "Q1247098__Comet_Caesar_(Roman_denarius).png"
+      }
+     ]
+    },
+    {
+     "post": "Q56370564",
+     "qid": "Q56370564",
+     "enwiki": "Muhammad's eclipse",
+     "wikipediaFil": "wikipedia__Muhammad_s_eclipse.json",
+     "bilder": [
+      {
+       "commons": "File:SE0632Jan27A.png",
+       "fil": "Q56370564__SE0632Jan27A.png"
+      }
+     ]
+    },
+    {
+     "post": "Q934700",
+     "qid": "Q934700",
+     "enwiki": "SN 1006",
+     "wikipediaFil": "wikipedia__SN_1006.json",
+     "bilder": [
+      {
+       "commons": "File:SN 1006.jpg",
+       "fil": "Q934700__SN_1006.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q32037",
+     "qid": "Q32037",
+     "enwiki": "SN 1054",
+     "wikipediaFil": "wikipedia__SN_1054.json",
+     "bilder": [
+      {
+       "commons": "File:Crab Nebula.jpg",
+       "fil": "Q32037__Crab_Nebula.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1995438",
+     "qid": "Q1995438",
+     "enwiki": "Nōgata meteorite",
+     "wikipediaFil": "wikipedia__Nōgata_meteorite.json",
+     "bilder": []
+    },
+    {
+     "post": "Q1344365",
+     "qid": "Q1344365",
+     "enwiki": "Ensisheim meteorite",
+     "wikipediaFil": "wikipedia__Ensisheim_meteorite.json",
+     "bilder": [
+      {
+       "commons": "File:Ensisheim meteorit donnerstein 1 vss2007.jpg",
+       "fil": "Q1344365__Ensisheim_meteorit_donnerstein_1_vss2007.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q6756695",
+     "qid": "Q6756695",
+     "enwiki": "March 1504 lunar eclipse",
+     "wikipediaFil": "wikipedia__March_1504_lunar_eclipse.json",
+     "bilder": [
+      {
+       "commons": "File:Lunar eclipse chart close-1504Mar01.png",
+       "fil": "Q6756695__Lunar_eclipse_chart_close-1504Mar01.png"
+      }
+     ]
+    },
+    {
+     "post": "Q554280",
+     "qid": "Q554280",
+     "enwiki": "SN 1572",
+     "wikipediaFil": "wikipedia__SN_1572.json",
+     "bilder": [
+      {
+       "commons": "File:Tycho-supernova-xray.jpg",
+       "fil": "Q554280__Tycho-supernova-xray.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1194959",
+     "qid": "Q1194959",
+     "enwiki": "Great Comet of 1577",
+     "wikipediaFil": "wikipedia__Great_Comet_of_1577.json",
+     "bilder": [
+      {
+       "commons": "File:Great comet 1577.jpg",
+       "fil": "Q1194959__Great_comet_1577.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q320670",
+     "qid": "Q320670",
+     "enwiki": "Kepler's Supernova",
+     "wikipediaFil": "wikipedia__Kepler_s_Supernova.json",
+     "bilder": [
+      {
+       "commons": "File:Keplers supernova.jpg",
+       "fil": "Q320670__Keplers_supernova.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q7556539",
+     "qid": "Q7556539",
+     "enwiki": "Solar eclipse of May 3, 1715",
+     "wikipediaFil": "wikipedia__Solar_eclipse_of_May_3,_1715.json",
+     "bilder": [
+      {
+       "commons": "File:Solar eclipse 1715May03-Cambridge England.png",
+       "fil": "Q7556539__Solar_eclipse_1715May03-Cambridge_England.png"
+      }
+     ]
+    },
+    {
+     "post": "Q4553059",
+     "qid": "Q4553059",
+     "enwiki": "1769 transit of Venus observed from Tahiti",
+     "wikipediaFil": "wikipedia__1769_transit_of_Venus_observed_from_Tahiti.json",
+     "bilder": []
+    },
+    {
+     "post": "Q7556427",
+     "qid": "Q7556427",
+     "enwiki": "Solar eclipse of June 16, 1806",
+     "wikipediaFil": "wikipedia__Solar_eclipse_of_June_16,_1806.json",
+     "bilder": [
+      {
+       "commons": "File:Solar eclipse 1806Jun16-Corona-Ferrer.png",
+       "fil": "Q7556427__Solar_eclipse_1806Jun16-Corona-Ferrer.png"
+      }
+     ]
+    },
+    {
+     "post": "Q189698",
+     "qid": "Q189698",
+     "enwiki": "Leonids",
+     "wikipediaFil": "wikipedia__Leonids.json",
+     "bilder": [
+      {
+       "commons": "File:1966 leonids big.gif",
+       "fil": "Q189698__1966_leonids_big.gif"
+      }
+     ]
+    },
+    {
+     "post": "Q7556351",
+     "qid": "Q7556351",
+     "enwiki": "Solar eclipse of January 22, 1879",
+     "wikipediaFil": "wikipedia__Solar_eclipse_of_January_22,_1879.json",
+     "bilder": []
+    },
+    {
+     "post": "Q7556514",
+     "qid": "Q7556514",
+     "enwiki": "Solar eclipse of May 17, 1882",
+     "wikipediaFil": "wikipedia__Solar_eclipse_of_May_17,_1882.json",
+     "bilder": [
+      {
+       "commons": "File:Комета Затмения 17 мая 1882.jpg",
+       "fil": "Q7556514__Комета_Затмения_17_мая_1882.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2377304",
+     "qid": "Q2377304",
+     "enwiki": "X/1882 K1 (Tewfik)",
+     "wikipediaFil": "wikipedia__X_1882_K1_(Tewfik).json",
+     "bilder": []
+    },
+    {
+     "post": "Q1472640",
+     "qid": "Q1472640",
+     "enwiki": "Great January Comet of 1910",
+     "wikipediaFil": "wikipedia__Great_January_Comet_of_1910.json",
+     "bilder": [
+      {
+       "commons": "File:Comet 1910 A1.jpg",
+       "fil": "Q1472640__Comet_1910_A1.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q125953",
+     "qid": "Q125953",
+     "enwiki": "Tunguska event",
+     "wikipediaFil": "wikipedia__Tunguska_event.json",
+     "bilder": [
+      {
+       "commons": "File:Tunguska Ereignis-1.jpg",
+       "fil": "Q125953__Tunguska_Ereignis-1.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q65041294",
+     "qid": "Q65041294",
+     "enwiki": "Eddington experiment",
+     "wikipediaFil": "wikipedia__Eddington_experiment.json",
+     "bilder": [
+      {
+       "commons": "File:Eclipse instruments at Sobral.jpg",
+       "fil": "Q65041294__Eclipse_instruments_at_Sobral.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2035756",
+     "qid": "Q2035756",
+     "enwiki": "Solar eclipse of May 29, 1919",
+     "wikipediaFil": "wikipedia__Solar_eclipse_of_May_29,_1919.json",
+     "bilder": [
+      {
+       "commons": "File:1919 eclipse positive.jpg",
+       "fil": "Q2035756__1919_eclipse_positive.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q652204",
+     "qid": "Q652204",
+     "enwiki": "Sikhote-Alin meteorite",
+     "wikipediaFil": "wikipedia__Sikhote-Alin_meteorite.json",
+     "bilder": [
+      {
+       "commons": "File:SikhoteAlinMeteorite.jpg",
+       "fil": "Q652204__SikhoteAlinMeteorite.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1930079",
+     "qid": "Q1930079",
+     "enwiki": "Allende meteorite",
+     "wikipediaFil": "wikipedia__Allende_meteorite.json",
+     "bilder": [
+      {
+       "commons": "File:AllendeMeteorite.jpg",
+       "fil": "Q1930079__AllendeMeteorite.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1164183",
+     "qid": "Q1164183",
+     "enwiki": "Murchison meteorite",
+     "wikipediaFil": "wikipedia__Murchison_meteorite.json",
+     "bilder": [
+      {
+       "commons": "File:Murchison-meteorite-ANL.jpg",
+       "fil": "Q1164183__Murchison-meteorite-ANL.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q4661508",
+     "qid": "Q4661508",
+     "enwiki": "Chelyabinsk meteor",
+     "wikipediaFil": "wikipedia__Chelyabinsk_meteor.json",
+     "bilder": [
+      {
+       "commons": "File:RM1886-Meteorit-chelyabinsk.jpg",
+       "fil": "Q4661508__RM1886-Meteorit-chelyabinsk.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Assyrian eclipse",
+     "qid": "Q1571353",
+     "enwiki": "Assyrian eclipse",
+     "wikipediaFil": "wikipedia__Assyrian_eclipse.json",
+     "bilder": []
+    },
+    {
+     "post": "Eclipse of Thales",
+     "qid": "Q537110",
+     "enwiki": "Eclipse of Thales",
+     "wikipediaFil": "wikipedia__Eclipse_of_Thales.json",
+     "bilder": []
+    },
+    {
+     "post": "Halley's Comet",
+     "qid": "Q23054",
+     "enwiki": "Halley's Comet",
+     "wikipediaFil": "wikipedia__Halley_s_Comet.json",
+     "bilder": [
+      {
+       "commons": "File:Lspn comet halley.jpg",
+       "fil": "Q23054__Lspn_comet_halley.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Caesar's Comet",
+     "qid": "Q1247098",
+     "enwiki": "Caesar's Comet",
+     "wikipediaFil": "wikipedia__Caesar_s_Comet.json",
+     "bilder": [
+      {
+       "commons": "File:Comet Caesar (Roman denarius).png",
+       "fil": "Q1247098__Comet_Caesar_(Roman_denarius).png"
+      }
+     ]
+    },
+    {
+     "post": "Muhammad's eclipse",
+     "qid": "Q56370564",
+     "enwiki": "Muhammad's eclipse",
+     "wikipediaFil": "wikipedia__Muhammad_s_eclipse.json",
+     "bilder": [
+      {
+       "commons": "File:SE0632Jan27A.png",
+       "fil": "Q56370564__SE0632Jan27A.png"
+      }
+     ]
+    },
+    {
+     "post": "SN 1006",
+     "qid": "Q934700",
+     "enwiki": "SN 1006",
+     "wikipediaFil": "wikipedia__SN_1006.json",
+     "bilder": [
+      {
+       "commons": "File:SN 1006.jpg",
+       "fil": "Q934700__SN_1006.jpg"
+      }
+     ]
+    },
+    {
+     "post": "SN 1054",
+     "qid": "Q32037",
+     "enwiki": "SN 1054",
+     "wikipediaFil": "wikipedia__SN_1054.json",
+     "bilder": [
+      {
+       "commons": "File:Crab Nebula.jpg",
+       "fil": "Q32037__Crab_Nebula.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Nōgata meteorite",
+     "qid": "Q1995438",
+     "enwiki": "Nōgata meteorite",
+     "wikipediaFil": "wikipedia__Nōgata_meteorite.json",
+     "bilder": []
+    },
+    {
+     "post": "Ensisheim meteorite",
+     "qid": "Q1344365",
+     "enwiki": "Ensisheim meteorite",
+     "wikipediaFil": "wikipedia__Ensisheim_meteorite.json",
+     "bilder": [
+      {
+       "commons": "File:Ensisheim meteorit donnerstein 1 vss2007.jpg",
+       "fil": "Q1344365__Ensisheim_meteorit_donnerstein_1_vss2007.jpg"
+      }
+     ]
+    },
+    {
+     "post": "March 1504 lunar eclipse",
+     "qid": "Q6756695",
+     "enwiki": "March 1504 lunar eclipse",
+     "wikipediaFil": "wikipedia__March_1504_lunar_eclipse.json",
+     "bilder": [
+      {
+       "commons": "File:Lunar eclipse chart close-1504Mar01.png",
+       "fil": "Q6756695__Lunar_eclipse_chart_close-1504Mar01.png"
+      }
+     ]
+    },
+    {
+     "post": "SN 1572",
+     "qid": "Q554280",
+     "enwiki": "SN 1572",
+     "wikipediaFil": "wikipedia__SN_1572.json",
+     "bilder": [
+      {
+       "commons": "File:Tycho-supernova-xray.jpg",
+       "fil": "Q554280__Tycho-supernova-xray.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Great Comet of 1577",
+     "qid": "Q1194959",
+     "enwiki": "Great Comet of 1577",
+     "wikipediaFil": "wikipedia__Great_Comet_of_1577.json",
+     "bilder": [
+      {
+       "commons": "File:Great comet 1577.jpg",
+       "fil": "Q1194959__Great_comet_1577.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Kepler's Supernova",
+     "qid": "Q320670",
+     "enwiki": "Kepler's Supernova",
+     "wikipediaFil": "wikipedia__Kepler_s_Supernova.json",
+     "bilder": [
+      {
+       "commons": "File:Keplers supernova.jpg",
+       "fil": "Q320670__Keplers_supernova.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Solar eclipse of May 3, 1715",
+     "qid": null,
+     "enwiki": "Solar eclipse of May 3, 1715",
+     "wikipediaFil": "wikipedia__Solar_eclipse_of_May_3,_1715.json",
+     "bilder": []
+    },
+    {
+     "post": "1769 transit of Venus observed from Tahiti",
+     "qid": "Q4553059",
+     "enwiki": "1769 transit of Venus observed from Tahiti",
+     "wikipediaFil": "wikipedia__1769_transit_of_Venus_observed_from_Tahiti.json",
+     "bilder": []
+    },
+    {
+     "post": "Solar eclipse of June 16, 1806",
+     "qid": null,
+     "enwiki": "Solar eclipse of June 16, 1806",
+     "wikipediaFil": "wikipedia__Solar_eclipse_of_June_16,_1806.json",
+     "bilder": []
+    },
+    {
+     "post": "Leonids",
+     "qid": "Q189698",
+     "enwiki": "Leonids",
+     "wikipediaFil": "wikipedia__Leonids.json",
+     "bilder": [
+      {
+       "commons": "File:1966 leonids big.gif",
+       "fil": "Q189698__1966_leonids_big.gif"
+      }
+     ]
+    },
+    {
+     "post": "Battle of Isandlwana",
+     "qid": "Q747589",
+     "enwiki": "Battle of Isandlwana",
+     "wikipediaFil": "wikipedia__Battle_of_Isandlwana.json",
+     "bilder": [
+      {
+       "commons": "File:Isandlwana.jpg",
+       "fil": "Q747589__Isandlwana.jpg"
+      }
+     ]
+    },
+    {
+     "post": "X/1882 K1 (Tewfik",
+     "qid": null,
+     "enwiki": "X/1882 K1 (Tewfik",
+     "wikipediaFil": "wikipedia__X_1882_K1_(Tewfik.json",
+     "bilder": []
+    },
+    {
+     "post": "Great January Comet of 1910",
+     "qid": "Q1472640",
+     "enwiki": "Great January Comet of 1910",
+     "wikipediaFil": "wikipedia__Great_January_Comet_of_1910.json",
+     "bilder": [
+      {
+       "commons": "File:Comet 1910 A1.jpg",
+       "fil": "Q1472640__Comet_1910_A1.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Tunguska event",
+     "qid": "Q125953",
+     "enwiki": "Tunguska event",
+     "wikipediaFil": "wikipedia__Tunguska_event.json",
+     "bilder": [
+      {
+       "commons": "File:Tunguska Ereignis-1.jpg",
+       "fil": "Q125953__Tunguska_Ereignis-1.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Eddington experiment",
+     "qid": "Q65041294",
+     "enwiki": "Eddington experiment",
+     "wikipediaFil": "wikipedia__Eddington_experiment.json",
+     "bilder": [
+      {
+       "commons": "File:Eclipse instruments at Sobral.jpg",
+       "fil": "Q65041294__Eclipse_instruments_at_Sobral.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Sikhote-Alin meteorite",
+     "qid": "Q652204",
+     "enwiki": "Sikhote-Alin meteorite",
+     "wikipediaFil": "wikipedia__Sikhote-Alin_meteorite.json",
+     "bilder": [
+      {
+       "commons": "File:SikhoteAlinMeteorite.jpg",
+       "fil": "Q652204__SikhoteAlinMeteorite.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Allende meteorite",
+     "qid": "Q1930079",
+     "enwiki": "Allende meteorite",
+     "wikipediaFil": "wikipedia__Allende_meteorite.json",
+     "bilder": [
+      {
+       "commons": "File:AllendeMeteorite.jpg",
+       "fil": "Q1930079__AllendeMeteorite.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Murchison meteorite",
+     "qid": "Q1164183",
+     "enwiki": "Murchison meteorite",
+     "wikipediaFil": "wikipedia__Murchison_meteorite.json",
+     "bilder": [
+      {
+       "commons": "File:Murchison-meteorite-ANL.jpg",
+       "fil": "Q1164183__Murchison-meteorite-ANL.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Chelyabinsk meteor",
+     "qid": "Q4661508",
+     "enwiki": "Chelyabinsk meteor",
+     "wikipediaFil": "wikipedia__Chelyabinsk_meteor.json",
+     "bilder": [
+      {
+       "commons": "File:RM1886-Meteorit-chelyabinsk.jpg",
+       "fil": "Q4661508__RM1886-Meteorit-chelyabinsk.jpg"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "issue": 2658,
+   "fil": "docs/utkast/issue-2658/urval-miljo.md",
+   "poster": [
+    {
+     "post": "Q285008",
+     "qid": "Q285008",
+     "enwiki": "Huia",
+     "wikipediaFil": "wikipedia__Huia.json",
+     "bilder": [
+      {
+       "commons": "File:Huia Buller.jpg",
+       "fil": "Q285008__Huia_Buller.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q114152914",
+     "qid": "Q114152914",
+     "enwiki": "Incas (parakeet)",
+     "wikipediaFil": "wikipedia__Incas_(parakeet).json",
+     "bilder": [
+      {
+       "commons": "File:The birds of America (Pl. 278) (8576561959).jpg",
+       "fil": "Q114152914__The_birds_of_America_(Pl._278)_(8576561959).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q629204",
+     "qid": "Q629204",
+     "enwiki": "Carolina parakeet",
+     "wikipediaFil": "wikipedia__Carolina_parakeet.json",
+     "bilder": [
+      {
+       "commons": "File:Karolinasittich 01.jpg",
+       "fil": "Q629204__Karolinasittich_01.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q913640",
+     "qid": "Q913640",
+     "enwiki": "Great Smog of London",
+     "wikipediaFil": "wikipedia__Great_Smog_of_London.json",
+     "bilder": [
+      {
+       "commons": "File:Nelson's Column during the Great Smog of 1952.jpg",
+       "fil": "Q913640__Nelson_s_Column_during_the_Great_Smog_of_1952.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q779863",
+     "qid": "Q779863",
+     "enwiki": "Four Pests campaign",
+     "wikipediaFil": "wikipedia__Four_Pests_campaign.json",
+     "bilder": [
+      {
+       "commons": "File:Kill bird and insect.jpg",
+       "fil": "Q779863__Kill_bird_and_insect.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1367609",
+     "qid": "Q1367609",
+     "enwiki": "Kariba Dam",
+     "wikipediaFil": "wikipedia__Kariba_Dam.json",
+     "bilder": [
+      {
+       "commons": "File:KaribaDam.jpg",
+       "fil": "Q1367609__KaribaDam.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q125309",
+     "qid": "Q125309",
+     "enwiki": "Lake Chad",
+     "wikipediaFil": "wikipedia__Lake_Chad.json",
+     "bilder": [
+      {
+       "commons": "File:LakeChadCameroonTown.jpg",
+       "fil": "Q125309__LakeChadCameroonTown.jpg"
+      },
+      {
+       "commons": "File:ShrinkingLakeChad-1973-1997-EO.jpg",
+       "fil": "Q125309__ShrinkingLakeChad-1973-1997-EO.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1146724",
+     "qid": "Q1146724",
+     "enwiki": "Cuyahoga River",
+     "wikipediaFil": "wikipedia__Cuyahoga_River.json",
+     "bilder": [
+      {
+       "commons": "File:Collision Bend - Cuyahoga River - Cleveland.jpg",
+       "fil": "Q1146724__Collision_Bend_-_Cuyahoga_River_-_Cleveland.jpg"
+      },
+      {
+       "commons": "File:Cuyahoga River Towpath View.JPG",
+       "fil": "Q1146724__Cuyahoga_River_Towpath_View.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1074585",
+     "qid": "Q1074585",
+     "enwiki": "Chipko movement",
+     "wikipediaFil": "wikipedia__Chipko_movement.json",
+     "bilder": [
+      {
+       "commons": "File:Chipko Andolan 4.jpg",
+       "fil": "Q1074585__Chipko_Andolan_4.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q8190",
+     "qid": "Q8190",
+     "enwiki": "Seveso disaster",
+     "wikipediaFil": "wikipedia__Seveso_disaster.json",
+     "bilder": [
+      {
+       "commons": "File:SEVESO-1976.jpg",
+       "fil": "Q8190__SEVESO-1976.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q331611",
+     "qid": "Q331611",
+     "enwiki": "Convention on Long-Range Transboundary Air Pollution",
+     "wikipediaFil": "wikipedia__Convention_on_Long-Range_Transboundary_Air_Pollution.json",
+     "bilder": [
+      {
+       "commons": "File:Convention on Long-Range Transboundary Air Pollution.png",
+       "fil": "Q331611__Convention_on_Long-Range_Transboundary_Air_Pollution.png"
+      }
+     ]
+    },
+    {
+     "post": "Q183140",
+     "qid": "Q183140",
+     "enwiki": "Ozone depletion",
+     "wikipediaFil": "wikipedia__Ozone_depletion.json",
+     "bilder": [
+      {
+       "commons": "File:NASA and NOAA Announce Ozone Hole is a Double Record Breaker.png",
+       "fil": "Q183140__NASA_and_NOAA_Announce_Ozone_Hole_is_a_Double_Record_Breaker.png"
+      }
+     ]
+    },
+    {
+     "post": "Q724095",
+     "qid": "Q724095",
+     "enwiki": "James Hansen",
+     "wikipediaFil": "wikipedia__James_Hansen.json",
+     "bilder": [
+      {
+       "commons": "File:James Hansen profile (cropped).jpg",
+       "fil": "Q724095__James_Hansen_profile_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q550176",
+     "qid": "Q550176",
+     "enwiki": "Chico Mendes",
+     "wikipediaFil": "wikipedia__Chico_Mendes.json",
+     "bilder": [
+      {
+       "commons": "File:Chico Mendes in 1988.jpg",
+       "fil": "Q550176__Chico_Mendes_in_1988.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q320632",
+     "qid": "Q320632",
+     "enwiki": "Golden toad",
+     "wikipediaFil": "wikipedia__Golden_toad.json",
+     "bilder": [
+      {
+       "commons": "File:Bufo periglenes2.jpg",
+       "fil": "Q320632__Bufo_periglenes2.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q4115156",
+     "qid": "Q4115156",
+     "enwiki": "Kuwaiti oil fires",
+     "wikipediaFil": "wikipedia__Kuwaiti_oil_fires.json",
+     "bilder": [
+      {
+       "commons": "File:BrennendeOelquellenKuwait1991.jpg",
+       "fil": "Q4115156__BrennendeOelquellenKuwait1991.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q31191031",
+     "qid": "Q31191031",
+     "enwiki": "1991 eruption of Mount Pinatubo",
+     "wikipediaFil": "wikipedia__1991_eruption_of_Mount_Pinatubo.json",
+     "bilder": [
+      {
+       "commons": "File:VulcanoPinatuboJune1991.gif",
+       "fil": "Q31191031__VulcanoPinatuboJune1991.gif"
+      }
+     ]
+    },
+    {
+     "post": "Q4462461",
+     "qid": "Q4462461",
+     "enwiki": "Collapse of the Atlantic northwest cod fishery",
+     "wikipediaFil": "wikipedia__Collapse_of_the_Atlantic_northwest_cod_fishery.json",
+     "bilder": []
+    },
+    {
+     "post": "Q5305560",
+     "qid": "Q5305560",
+     "enwiki": "Draining of the Mesopotamian Marshes",
+     "wikipediaFil": "wikipedia__Draining_of_the_Mesopotamian_Marshes.json",
+     "bilder": []
+    },
+    {
+     "post": "Q12514",
+     "qid": "Q12514",
+     "enwiki": "Three Gorges Dam",
+     "wikipediaFil": "wikipedia__Three_Gorges_Dam.json",
+     "bilder": [
+      {
+       "commons": "File:ThreeGorgesDam-China2009.jpg",
+       "fil": "Q12514__ThreeGorgesDam-China2009.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q387790",
+     "qid": "Q387790",
+     "enwiki": "Great Green Wall (Africa)",
+     "wikipediaFil": "wikipedia__Great_Green_Wall_(Africa).json",
+     "bilder": [
+      {
+       "commons": "File:Sahel Map-Africa rough.png",
+       "fil": "Q387790__Sahel_Map-Africa_rough.png"
+      }
+     ]
+    },
+    {
+     "post": "Q4735638",
+     "qid": "Q4735638",
+     "enwiki": "Deepwater Horizon oil spill",
+     "wikipediaFil": "wikipedia__Deepwater_Horizon_oil_spill.json",
+     "bilder": [
+      {
+       "commons": "File:Flickr - DVIDSHUB - Oil Spill.jpg",
+       "fil": "Q4735638__Flickr_-_DVIDSHUB_-_Oil_Spill.jpg"
+      },
+      {
+       "commons": "File:Skimming Oil in Gulf of Mexico.jpg",
+       "fil": "Q4735638__Skimming_Oil_in_Gulf_of_Mexico.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2089396",
+     "qid": "Q2089396",
+     "enwiki": "Western black rhinoceros",
+     "wikipediaFil": "wikipedia__Western_black_rhinoceros.json",
+     "bilder": [
+      {
+       "commons": "File:Diceros bicornis longipes.jpg",
+       "fil": "Q2089396__Diceros_bicornis_longipes.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q28499112",
+     "qid": "Q28499112",
+     "enwiki": "Kigali Amendment",
+     "wikipediaFil": "wikipedia__Kigali_Amendment.json",
+     "bilder": []
+    },
+    {
+     "post": "Q77924746",
+     "qid": "Q77924746",
+     "enwiki": "2019–20 Australian bushfire season",
+     "wikipediaFil": "wikipedia__2019_20_Australian_bushfire_season.json",
+     "bilder": [
+      {
+       "commons": "File:NSW & QLD bushfires Dec 17, 2019.png",
+       "fil": "Q77924746__NSW_QLD_bushfires_Dec_17,_2019.png"
+      }
+     ]
+    },
+    {
+     "post": "Huia",
+     "qid": "Q285008",
+     "enwiki": "Huia",
+     "wikipediaFil": "wikipedia__Huia.json",
+     "bilder": [
+      {
+       "commons": "File:Huia Buller.jpg",
+       "fil": "Q285008__Huia_Buller.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Carolina parakeet",
+     "qid": "Q629204",
+     "enwiki": "Carolina parakeet",
+     "wikipediaFil": "wikipedia__Carolina_parakeet.json",
+     "bilder": [
+      {
+       "commons": "File:Karolinasittich 01.jpg",
+       "fil": "Q629204__Karolinasittich_01.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Great Smog of London",
+     "qid": "Q913640",
+     "enwiki": "Great Smog of London",
+     "wikipediaFil": "wikipedia__Great_Smog_of_London.json",
+     "bilder": [
+      {
+       "commons": "File:Nelson's Column during the Great Smog of 1952.jpg",
+       "fil": "Q913640__Nelson_s_Column_during_the_Great_Smog_of_1952.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Four Pests campaign",
+     "qid": "Q779863",
+     "enwiki": "Four Pests campaign",
+     "wikipediaFil": "wikipedia__Four_Pests_campaign.json",
+     "bilder": [
+      {
+       "commons": "File:Kill bird and insect.jpg",
+       "fil": "Q779863__Kill_bird_and_insect.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Kariba Dam",
+     "qid": "Q1367609",
+     "enwiki": "Kariba Dam",
+     "wikipediaFil": "wikipedia__Kariba_Dam.json",
+     "bilder": [
+      {
+       "commons": "File:KaribaDam.jpg",
+       "fil": "Q1367609__KaribaDam.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Lake Chad",
+     "qid": "Q125309",
+     "enwiki": "Lake Chad",
+     "wikipediaFil": "wikipedia__Lake_Chad.json",
+     "bilder": [
+      {
+       "commons": "File:LakeChadCameroonTown.jpg",
+       "fil": "Q125309__LakeChadCameroonTown.jpg"
+      },
+      {
+       "commons": "File:ShrinkingLakeChad-1973-1997-EO.jpg",
+       "fil": "Q125309__ShrinkingLakeChad-1973-1997-EO.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Cuyahoga River",
+     "qid": "Q1146724",
+     "enwiki": "Cuyahoga River",
+     "wikipediaFil": "wikipedia__Cuyahoga_River.json",
+     "bilder": [
+      {
+       "commons": "File:Collision Bend - Cuyahoga River - Cleveland.jpg",
+       "fil": "Q1146724__Collision_Bend_-_Cuyahoga_River_-_Cleveland.jpg"
+      },
+      {
+       "commons": "File:Cuyahoga River Towpath View.JPG",
+       "fil": "Q1146724__Cuyahoga_River_Towpath_View.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Chipko movement",
+     "qid": "Q1074585",
+     "enwiki": "Chipko movement",
+     "wikipediaFil": "wikipedia__Chipko_movement.json",
+     "bilder": [
+      {
+       "commons": "File:Chipko Andolan 4.jpg",
+       "fil": "Q1074585__Chipko_Andolan_4.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Seveso disaster",
+     "qid": "Q8190",
+     "enwiki": "Seveso disaster",
+     "wikipediaFil": "wikipedia__Seveso_disaster.json",
+     "bilder": [
+      {
+       "commons": "File:SEVESO-1976.jpg",
+       "fil": "Q8190__SEVESO-1976.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Convention on Long-Range Transboundary Air Pollution",
+     "qid": "Q331611",
+     "enwiki": "Convention on Long-Range Transboundary Air Pollution",
+     "wikipediaFil": "wikipedia__Convention_on_Long-Range_Transboundary_Air_Pollution.json",
+     "bilder": [
+      {
+       "commons": "File:Convention on Long-Range Transboundary Air Pollution.png",
+       "fil": "Q331611__Convention_on_Long-Range_Transboundary_Air_Pollution.png"
+      }
+     ]
+    },
+    {
+     "post": "Ozone depletion",
+     "qid": "Q183140",
+     "enwiki": "Ozone depletion",
+     "wikipediaFil": "wikipedia__Ozone_depletion.json",
+     "bilder": [
+      {
+       "commons": "File:NASA and NOAA Announce Ozone Hole is a Double Record Breaker.png",
+       "fil": "Q183140__NASA_and_NOAA_Announce_Ozone_Hole_is_a_Double_Record_Breaker.png"
+      }
+     ]
+    },
+    {
+     "post": "James Hansen",
+     "qid": "Q724095",
+     "enwiki": "James Hansen",
+     "wikipediaFil": "wikipedia__James_Hansen.json",
+     "bilder": [
+      {
+       "commons": "File:James Hansen profile (cropped).jpg",
+       "fil": "Q724095__James_Hansen_profile_(cropped).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Chico Mendes",
+     "qid": "Q550176",
+     "enwiki": "Chico Mendes",
+     "wikipediaFil": "wikipedia__Chico_Mendes.json",
+     "bilder": [
+      {
+       "commons": "File:Chico Mendes in 1988.jpg",
+       "fil": "Q550176__Chico_Mendes_in_1988.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Golden toad",
+     "qid": "Q320632",
+     "enwiki": "Golden toad",
+     "wikipediaFil": "wikipedia__Golden_toad.json",
+     "bilder": [
+      {
+       "commons": "File:Bufo periglenes2.jpg",
+       "fil": "Q320632__Bufo_periglenes2.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Kuwaiti oil fires",
+     "qid": "Q4115156",
+     "enwiki": "Kuwaiti oil fires",
+     "wikipediaFil": "wikipedia__Kuwaiti_oil_fires.json",
+     "bilder": [
+      {
+       "commons": "File:BrennendeOelquellenKuwait1991.jpg",
+       "fil": "Q4115156__BrennendeOelquellenKuwait1991.jpg"
+      }
+     ]
+    },
+    {
+     "post": "1991 eruption of Mount Pinatubo",
+     "qid": "Q31191031",
+     "enwiki": "1991 eruption of Mount Pinatubo",
+     "wikipediaFil": "wikipedia__1991_eruption_of_Mount_Pinatubo.json",
+     "bilder": [
+      {
+       "commons": "File:VulcanoPinatuboJune1991.gif",
+       "fil": "Q31191031__VulcanoPinatuboJune1991.gif"
+      }
+     ]
+    },
+    {
+     "post": "Collapse of the Atlantic northwest cod fishery",
+     "qid": "Q4462461",
+     "enwiki": "Collapse of the Atlantic northwest cod fishery",
+     "wikipediaFil": "wikipedia__Collapse_of_the_Atlantic_northwest_cod_fishery.json",
+     "bilder": []
+    },
+    {
+     "post": "Draining of the Mesopotamian Marshes",
+     "qid": "Q5305560",
+     "enwiki": "Draining of the Mesopotamian Marshes",
+     "wikipediaFil": "wikipedia__Draining_of_the_Mesopotamian_Marshes.json",
+     "bilder": []
+    },
+    {
+     "post": "Three Gorges Dam",
+     "qid": "Q12514",
+     "enwiki": "Three Gorges Dam",
+     "wikipediaFil": "wikipedia__Three_Gorges_Dam.json",
+     "bilder": [
+      {
+       "commons": "File:ThreeGorgesDam-China2009.jpg",
+       "fil": "Q12514__ThreeGorgesDam-China2009.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Great Green Wall (Africa",
+     "qid": null,
+     "enwiki": "Great Green Wall (Africa",
+     "wikipediaFil": "wikipedia__Great_Green_Wall_(Africa.json",
+     "bilder": []
+    },
+    {
+     "post": "Deepwater Horizon oil spill",
+     "qid": "Q4735638",
+     "enwiki": "Deepwater Horizon oil spill",
+     "wikipediaFil": "wikipedia__Deepwater_Horizon_oil_spill.json",
+     "bilder": [
+      {
+       "commons": "File:Flickr - DVIDSHUB - Oil Spill.jpg",
+       "fil": "Q4735638__Flickr_-_DVIDSHUB_-_Oil_Spill.jpg"
+      },
+      {
+       "commons": "File:Skimming Oil in Gulf of Mexico.jpg",
+       "fil": "Q4735638__Skimming_Oil_in_Gulf_of_Mexico.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Western black rhinoceros",
+     "qid": "Q2089396",
+     "enwiki": "Western black rhinoceros",
+     "wikipediaFil": "wikipedia__Western_black_rhinoceros.json",
+     "bilder": [
+      {
+       "commons": "File:Diceros bicornis longipes.jpg",
+       "fil": "Q2089396__Diceros_bicornis_longipes.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Kigali Amendment",
+     "qid": "Q28499112",
+     "enwiki": "Kigali Amendment",
+     "wikipediaFil": "wikipedia__Kigali_Amendment.json",
+     "bilder": []
+    },
+    {
+     "post": "2019–20 Australian bushfire season",
+     "qid": "Q77924746",
+     "enwiki": "2019–20 Australian bushfire season",
+     "wikipediaFil": "wikipedia__2019_20_Australian_bushfire_season.json",
+     "bilder": [
+      {
+       "commons": "File:NSW & QLD bushfires Dec 17, 2019.png",
+       "fil": "Q77924746__NSW_QLD_bushfires_Dec_17,_2019.png"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "issue": 2659,
+   "fil": "docs/utkast/issue-2659/urval-transport.md",
+   "poster": [
+    {
+     "post": "Q220796",
+     "qid": "Q220796",
+     "enwiki": "Royal Road",
+     "wikipediaFil": "wikipedia__Royal_Road.json",
+     "bilder": []
+    },
+    {
+     "post": "Q189417",
+     "qid": "Q189417",
+     "enwiki": "Appian Way",
+     "wikipediaFil": "wikipedia__Appian_Way.json",
+     "bilder": [
+      {
+       "commons": "File:Appian Way.jpg",
+       "fil": "Q189417__Appian_Way.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q948975",
+     "qid": "Q948975",
+     "enwiki": "Inca road system",
+     "wikipediaFil": "wikipedia__Inca_road_system.json",
+     "bilder": [
+      {
+       "commons": "File:Qapaq Nan at Mosollaqta lake DSC 2822.jpg",
+       "fil": "Q948975__Qapaq_Nan_at_Mosollaqta_lake_DSC_2822.jpg"
+      },
+      {
+       "commons": "File:Qhapaq Ñan Poma de Ayala.jpg",
+       "fil": "Q948975__Qhapaq_Ñan_Poma_de_Ayala.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1068064",
+     "qid": "Q1068064",
+     "enwiki": "Chasqui",
+     "wikipediaFil": "wikipedia__Chasqui.json",
+     "bilder": [
+      {
+       "commons": "File:Guamán Poma de Ayala, Felipe (1616). Chasqui.jpg",
+       "fil": "Q1068064__Guamán_Poma_de_Ayala,_Felipe_(1616)._Chasqui.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q300701",
+     "qid": "Q300701",
+     "enwiki": "Grand Trunk Road",
+     "wikipediaFil": "wikipedia__Grand_Trunk_Road.json",
+     "bilder": [
+      {
+       "commons": "File:Grand Trunk Road - Chandan Nagar - Hooghly - 2013-05-19 7311.JPG",
+       "fil": "Q300701__Grand_Trunk_Road_-_Chandan_Nagar_-_Hooghly_-_2013-05-19_7311.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2369507",
+     "qid": "Q2369507",
+     "enwiki": "Yam (route)",
+     "wikipediaFil": "wikipedia__Yam_(route).json",
+     "bilder": []
+    },
+    {
+     "post": "Q378499",
+     "qid": "Q378499",
+     "enwiki": "Optical telegraph",
+     "wikipediaFil": "wikipedia__Optical_telegraph.json",
+     "bilder": [
+      {
+       "commons": "File:Chappe semaphore.jpg",
+       "fil": "Q378499__Chappe_semaphore.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q107701",
+     "qid": "Q107701",
+     "enwiki": "Penny Black",
+     "wikipediaFil": "wikipedia__Penny_Black.json",
+     "bilder": [
+      {
+       "commons": "File:Penny black.jpg",
+       "fil": "Q107701__Penny_black.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q4852762",
+     "qid": "Q4852762",
+     "enwiki": "Baltimore–Washington telegraph line",
+     "wikipediaFil": "wikipedia__Baltimore_Washington_telegraph_line.json",
+     "bilder": []
+    },
+    {
+     "post": "Q253927",
+     "qid": "Q253927",
+     "enwiki": "Egyptian National Railways",
+     "wikipediaFil": "wikipedia__Egyptian_National_Railways.json",
+     "bilder": []
+    },
+    {
+     "post": "Q649965",
+     "qid": "Q649965",
+     "enwiki": "Panama Canal Railway",
+     "wikipediaFil": "wikipedia__Panama_Canal_Railway.json",
+     "bilder": [
+      {
+       "commons": "File:Panama Canal Railway (Corozal Estación de Pasajeros).jpg",
+       "fil": "Q649965__Panama_Canal_Railway_(Corozal_Estación_de_Pasajeros).jpg"
+      },
+      {
+       "commons": "File:Panama Canal Railway - Container Train.JPG",
+       "fil": "Q649965__Panama_Canal_Railway_-_Container_Train.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2395922",
+     "qid": "Q2395922",
+     "enwiki": "Transatlantic telegraph cable",
+     "wikipediaFil": "wikipedia__Transatlantic_telegraph_cable.json",
+     "bilder": [
+      {
+       "commons": "File:Deep-water and shore-end specimens of the 1865 Atlantic telegraph cable (Museums Victoria ST 5685).jpg",
+       "fil": "Q2395922__Deep-water_and_shore-end_specimens_of_the_1865_Atlantic_telegraph_cable_(Museums_Victoria_ST_5685).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q859130",
+     "qid": "Q859130",
+     "enwiki": "Pony Express",
+     "wikipediaFil": "wikipedia__Pony_Express.json",
+     "bilder": [
+      {
+       "commons": "File:Pony-express-joseph.jpg",
+       "fil": "Q859130__Pony-express-joseph.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q17495",
+     "qid": "Q17495",
+     "enwiki": "Universal Postal Union",
+     "wikipediaFil": "wikipedia__Universal_Postal_Union.json",
+     "bilder": [
+      {
+       "commons": "File:20250208 Weltpostverein-3339 05.tif",
+       "fil": "Q17495__20250208_Weltpostverein-3339_05.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q500115",
+     "qid": "Q500115",
+     "enwiki": "Uganda Railway",
+     "wikipediaFil": "wikipedia__Uganda_Railway.json",
+     "bilder": [
+      {
+       "commons": "File:URCengines.jpg",
+       "fil": "Q500115__URCengines.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1129610",
+     "qid": "Q1129610",
+     "enwiki": "Poldhu",
+     "wikipediaFil": "wikipedia__Poldhu.json",
+     "bilder": [
+      {
+       "commons": "File:Marconi moument at Poldhu.jpg",
+       "fil": "Q1129610__Marconi_moument_at_Poldhu.jpg"
+      },
+      {
+       "commons": "File:Poldhu radio station.jpg",
+       "fil": "Q1129610__Poldhu_radio_station.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2837523",
+     "qid": "Q2837523",
+     "enwiki": "All Red Line",
+     "wikipediaFil": "wikipedia__All_Red_Line.json",
+     "bilder": [
+      {
+       "commons": "File:Inside Porthcurno Cable Hut - geograph.org.uk - 318578.jpg",
+       "fil": "Q2837523__Inside_Porthcurno_Cable_Hut_-_geograph.org.uk_-_318578.jpg"
+      },
+      {
+       "commons": "File:All Red Line.jpg",
+       "fil": "Q2837523__All_Red_Line.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q24089769",
+     "qid": "Q24089769",
+     "enwiki": "Pacific Cable Station",
+     "wikipediaFil": "wikipedia__Pacific_Cable_Station.json",
+     "bilder": [
+      {
+       "commons": "File:Southport Cable Hut.jpg",
+       "fil": "Q24089769__Southport_Cable_Hut.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q924225",
+     "qid": "Q924225",
+     "enwiki": "Hejaz railway",
+     "wikipediaFil": "wikipedia__Hejaz_railway.json",
+     "bilder": [
+      {
+       "commons": "File:Wadi Rum railway track, Hejaz railway, Jordan.jpg",
+       "fil": "Q924225__Wadi_Rum_railway_track,_Hejaz_railway,_Jordan.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1361233",
+     "qid": "Q1361233",
+     "enwiki": "Trans-Australian Railway",
+     "wikipediaFil": "wikipedia__Trans-Australian_Railway.json",
+     "bilder": [
+      {
+       "commons": "File:Indian Pacific in Cook, South Australia.jpg",
+       "fil": "Q1361233__Indian_Pacific_in_Cook,_South_Australia.jpg"
+      },
+      {
+       "commons": "File:00 3363 Passengers at Rawlinna on the Trans-Australian Railway.jpg",
+       "fil": "Q1361233__00_3363_Passengers_at_Rawlinna_on_the_Trans-Australian_Railway.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q3438624",
+     "qid": "Q3438624",
+     "enwiki": "Southern Cross (aircraft)",
+     "wikipediaFil": "wikipedia__Southern_Cross_(aircraft).json",
+     "bilder": [
+      {
+       "commons": "File:StateLibQld 1 139254 Landing the aircraft, Southern Cross in Brisbane, Queensland, ca. 1928.jpg",
+       "fil": "Q3438624__StateLibQld_1_139254_Landing_the_aircraft,_Southern_Cross_in_Brisbane,_Queensland,_ca._1928.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q660895",
+     "qid": "Q660895",
+     "enwiki": "Tokaido Shinkansen",
+     "wikipediaFil": "wikipedia__Tokaido_Shinkansen.json",
+     "bilder": [
+      {
+       "commons": "File:Series-N700a-Mt.Fuji.jpg",
+       "fil": "Q660895__Series-N700a-Mt.Fuji.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1432750",
+     "qid": "Q1432750",
+     "enwiki": "TAZARA Railway",
+     "wikipediaFil": "wikipedia__TAZARA_Railway.json",
+     "bilder": [
+      {
+       "commons": "File:Tazara crossing bridge.jpg",
+       "fil": "Q1432750__Tazara_crossing_bridge.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2728219",
+     "qid": "Q2728219",
+     "enwiki": "Hōkūleʻa",
+     "wikipediaFil": "wikipedia__Hōkūleʻa.json",
+     "bilder": [
+      {
+       "commons": "File:Hokule'a.jpg",
+       "fil": "Q2728219__Hokule_a.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q3492221",
+     "qid": "Q3492221",
+     "enwiki": "SAT-3/WASC",
+     "wikipediaFil": "wikipedia__SAT-3_WASC.json",
+     "bilder": [
+      {
+       "commons": "File:SAT-3--WASC-route.png",
+       "fil": "Q3492221__SAT-3--WASC-route.png"
+      }
+     ]
+    },
+    {
+     "post": "Royal Road",
+     "qid": "Q220796",
+     "enwiki": "Royal Road",
+     "wikipediaFil": "wikipedia__Royal_Road.json",
+     "bilder": []
+    },
+    {
+     "post": "Appian Way",
+     "qid": "Q189417",
+     "enwiki": "Appian Way",
+     "wikipediaFil": "wikipedia__Appian_Way.json",
+     "bilder": [
+      {
+       "commons": "File:Appian Way.jpg",
+       "fil": "Q189417__Appian_Way.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Inca road system",
+     "qid": "Q948975",
+     "enwiki": "Inca road system",
+     "wikipediaFil": "wikipedia__Inca_road_system.json",
+     "bilder": [
+      {
+       "commons": "File:Qapaq Nan at Mosollaqta lake DSC 2822.jpg",
+       "fil": "Q948975__Qapaq_Nan_at_Mosollaqta_lake_DSC_2822.jpg"
+      },
+      {
+       "commons": "File:Qhapaq Ñan Poma de Ayala.jpg",
+       "fil": "Q948975__Qhapaq_Ñan_Poma_de_Ayala.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Chasqui",
+     "qid": "Q1068064",
+     "enwiki": "Chasqui",
+     "wikipediaFil": "wikipedia__Chasqui.json",
+     "bilder": [
+      {
+       "commons": "File:Guamán Poma de Ayala, Felipe (1616). Chasqui.jpg",
+       "fil": "Q1068064__Guamán_Poma_de_Ayala,_Felipe_(1616)._Chasqui.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Grand Trunk Road",
+     "qid": "Q300701",
+     "enwiki": "Grand Trunk Road",
+     "wikipediaFil": "wikipedia__Grand_Trunk_Road.json",
+     "bilder": [
+      {
+       "commons": "File:Grand Trunk Road - Chandan Nagar - Hooghly - 2013-05-19 7311.JPG",
+       "fil": "Q300701__Grand_Trunk_Road_-_Chandan_Nagar_-_Hooghly_-_2013-05-19_7311.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Yam (route",
+     "qid": null,
+     "enwiki": "Yam (route",
+     "wikipediaFil": "wikipedia__Yam_(route.json",
+     "bilder": []
+    },
+    {
+     "post": "Optical telegraph",
+     "qid": "Q378499",
+     "enwiki": "Optical telegraph",
+     "wikipediaFil": "wikipedia__Optical_telegraph.json",
+     "bilder": [
+      {
+       "commons": "File:Chappe semaphore.jpg",
+       "fil": "Q378499__Chappe_semaphore.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Penny Black",
+     "qid": "Q107701",
+     "enwiki": "Penny Black",
+     "wikipediaFil": "wikipedia__Penny_Black.json",
+     "bilder": [
+      {
+       "commons": "File:Penny black.jpg",
+       "fil": "Q107701__Penny_black.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Baltimore–Washington telegraph line",
+     "qid": "Q4852762",
+     "enwiki": "Baltimore–Washington telegraph line",
+     "wikipediaFil": "wikipedia__Baltimore_Washington_telegraph_line.json",
+     "bilder": []
+    },
+    {
+     "post": "Egyptian National Railways",
+     "qid": "Q253927",
+     "enwiki": "Egyptian National Railways",
+     "wikipediaFil": "wikipedia__Egyptian_National_Railways.json",
+     "bilder": []
+    },
+    {
+     "post": "Panama Canal Railway",
+     "qid": "Q649965",
+     "enwiki": "Panama Canal Railway",
+     "wikipediaFil": "wikipedia__Panama_Canal_Railway.json",
+     "bilder": [
+      {
+       "commons": "File:Panama Canal Railway (Corozal Estación de Pasajeros).jpg",
+       "fil": "Q649965__Panama_Canal_Railway_(Corozal_Estación_de_Pasajeros).jpg"
+      },
+      {
+       "commons": "File:Panama Canal Railway - Container Train.JPG",
+       "fil": "Q649965__Panama_Canal_Railway_-_Container_Train.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Transatlantic telegraph cable",
+     "qid": "Q2395922",
+     "enwiki": "Transatlantic telegraph cable",
+     "wikipediaFil": "wikipedia__Transatlantic_telegraph_cable.json",
+     "bilder": [
+      {
+       "commons": "File:Deep-water and shore-end specimens of the 1865 Atlantic telegraph cable (Museums Victoria ST 5685).jpg",
+       "fil": "Q2395922__Deep-water_and_shore-end_specimens_of_the_1865_Atlantic_telegraph_cable_(Museums_Victoria_ST_5685).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Pony Express",
+     "qid": "Q859130",
+     "enwiki": "Pony Express",
+     "wikipediaFil": "wikipedia__Pony_Express.json",
+     "bilder": [
+      {
+       "commons": "File:Pony-express-joseph.jpg",
+       "fil": "Q859130__Pony-express-joseph.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Universal Postal Union",
+     "qid": "Q17495",
+     "enwiki": "Universal Postal Union",
+     "wikipediaFil": "wikipedia__Universal_Postal_Union.json",
+     "bilder": [
+      {
+       "commons": "File:20250208 Weltpostverein-3339 05.tif",
+       "fil": "Q17495__20250208_Weltpostverein-3339_05.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Uganda Railway",
+     "qid": "Q500115",
+     "enwiki": "Uganda Railway",
+     "wikipediaFil": "wikipedia__Uganda_Railway.json",
+     "bilder": [
+      {
+       "commons": "File:URCengines.jpg",
+       "fil": "Q500115__URCengines.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Poldhu",
+     "qid": "Q1129610",
+     "enwiki": "Poldhu",
+     "wikipediaFil": "wikipedia__Poldhu.json",
+     "bilder": [
+      {
+       "commons": "File:Marconi moument at Poldhu.jpg",
+       "fil": "Q1129610__Marconi_moument_at_Poldhu.jpg"
+      },
+      {
+       "commons": "File:Poldhu radio station.jpg",
+       "fil": "Q1129610__Poldhu_radio_station.jpg"
+      }
+     ]
+    },
+    {
+     "post": "All Red Line",
+     "qid": "Q2837523",
+     "enwiki": "All Red Line",
+     "wikipediaFil": "wikipedia__All_Red_Line.json",
+     "bilder": [
+      {
+       "commons": "File:Inside Porthcurno Cable Hut - geograph.org.uk - 318578.jpg",
+       "fil": "Q2837523__Inside_Porthcurno_Cable_Hut_-_geograph.org.uk_-_318578.jpg"
+      },
+      {
+       "commons": "File:All Red Line.jpg",
+       "fil": "Q2837523__All_Red_Line.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Hejaz railway",
+     "qid": "Q924225",
+     "enwiki": "Hejaz railway",
+     "wikipediaFil": "wikipedia__Hejaz_railway.json",
+     "bilder": [
+      {
+       "commons": "File:Wadi Rum railway track, Hejaz railway, Jordan.jpg",
+       "fil": "Q924225__Wadi_Rum_railway_track,_Hejaz_railway,_Jordan.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Trans-Australian Railway",
+     "qid": "Q1361233",
+     "enwiki": "Trans-Australian Railway",
+     "wikipediaFil": "wikipedia__Trans-Australian_Railway.json",
+     "bilder": [
+      {
+       "commons": "File:Indian Pacific in Cook, South Australia.jpg",
+       "fil": "Q1361233__Indian_Pacific_in_Cook,_South_Australia.jpg"
+      },
+      {
+       "commons": "File:00 3363 Passengers at Rawlinna on the Trans-Australian Railway.jpg",
+       "fil": "Q1361233__00_3363_Passengers_at_Rawlinna_on_the_Trans-Australian_Railway.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Southern Cross (aircraft",
+     "qid": null,
+     "enwiki": "Southern Cross (aircraft",
+     "wikipediaFil": "wikipedia__Southern_Cross_(aircraft.json",
+     "bilder": []
+    },
+    {
+     "post": "Tokaido Shinkansen",
+     "qid": "Q660895",
+     "enwiki": "Tokaido Shinkansen",
+     "wikipediaFil": "wikipedia__Tokaido_Shinkansen.json",
+     "bilder": [
+      {
+       "commons": "File:Series-N700a-Mt.Fuji.jpg",
+       "fil": "Q660895__Series-N700a-Mt.Fuji.jpg"
+      }
+     ]
+    },
+    {
+     "post": "TAZARA Railway",
+     "qid": "Q1432750",
+     "enwiki": "TAZARA Railway",
+     "wikipediaFil": "wikipedia__TAZARA_Railway.json",
+     "bilder": [
+      {
+       "commons": "File:Tazara crossing bridge.jpg",
+       "fil": "Q1432750__Tazara_crossing_bridge.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Hōkūleʻa",
+     "qid": "Q2728219",
+     "enwiki": "Hōkūleʻa",
+     "wikipediaFil": "wikipedia__Hōkūleʻa.json",
+     "bilder": [
+      {
+       "commons": "File:Hokule'a.jpg",
+       "fil": "Q2728219__Hokule_a.jpg"
+      }
+     ]
+    },
+    {
+     "post": "SAT-3/WASC",
+     "qid": null,
+     "enwiki": "SAT-3/WASC",
+     "wikipediaFil": "wikipedia__SAT-3_WASC.json",
+     "bilder": []
+    }
+   ]
+  },
+  {
+   "issue": 2660,
+   "fil": "docs/utkast/issue-2660/urval-mat.md",
+   "poster": [
+    {
+     "post": "Q948642",
+     "qid": "Q948642",
+     "enwiki": "Hemudu culture",
+     "wikipediaFil": "wikipedia__Hemudu_culture.json",
+     "bilder": []
+    },
+    {
+     "post": "Q1632701",
+     "qid": "Q1632701",
+     "enwiki": "Huaca Prieta",
+     "wikipediaFil": "wikipedia__Huaca_Prieta.json",
+     "bilder": [
+      {
+       "commons": "File:Huaca Prieta-3.jpg",
+       "fil": "Q1632701__Huaca_Prieta-3.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q11974",
+     "qid": "Q11974",
+     "enwiki": "Las Palmas",
+     "wikipediaFil": "wikipedia__Las_Palmas.json",
+     "bilder": [
+      {
+       "commons": "File:Collage Las Palmas de Gran Canaria (new).jpg",
+       "fil": "Q11974__Collage_Las_Palmas_de_Gran_Canaria_(new).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2749045",
+     "qid": "Q2749045",
+     "enwiki": "Ancón District",
+     "wikipediaFil": "wikipedia__Ancón_District.json",
+     "bilder": [
+      {
+       "commons": "File:Ancon, Peru 002 - Lima, Peru.jpg",
+       "fil": "Q2749045__Ancon,_Peru_002_-_Lima,_Peru.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q12892",
+     "qid": "Q12892",
+     "enwiki": "Antwerp",
+     "wikipediaFil": "wikipedia__Antwerp.json",
+     "bilder": [
+      {
+       "commons": "File:Amberes; vistas MAS 2.jpg",
+       "fil": "Q12892__Amberes_vistas_MAS_2.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1458632",
+     "qid": "Q1458632",
+     "enwiki": "Potato Edict",
+     "wikipediaFil": "wikipedia__Potato_Edict.json",
+     "bilder": []
+    },
+    {
+     "post": "Q360312",
+     "qid": "Q360312",
+     "enwiki": "Antoine-Augustin Parmentier",
+     "wikipediaFil": "wikipedia__Antoine-Augustin_Parmentier.json",
+     "bilder": [
+      {
+       "commons": "File:Antoine-Auguste Parmentier (1737-1813), agronome et philanthrope.jpg",
+       "fil": "Q360312__Antoine-Auguste_Parmentier_(1737-1813),_agronome_et_philanthrope.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q2635744",
+     "qid": "Q2635744",
+     "enwiki": "History of coffee",
+     "wikipediaFil": "wikipedia__History_of_coffee.json",
+     "bilder": []
+    },
+    {
+     "post": "Q5806",
+     "qid": "Q5806",
+     "enwiki": "Mecca",
+     "wikipediaFil": "wikipedia__Mecca.json",
+     "bilder": [
+      {
+       "commons": "File:Makkah Montage.jpg",
+       "fil": "Q5806__Makkah_Montage.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1576733",
+     "qid": "Q1576733",
+     "enwiki": "Hortus Botanicus (Amsterdam)",
+     "wikipediaFil": "wikipedia__Hortus_Botanicus_(Amsterdam).json",
+     "bilder": [
+      {
+       "commons": "File:Hortus Botanicus (17527952245).jpg",
+       "fil": "Q1576733__Hortus_Botanicus_(17527952245).jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q3630",
+     "qid": "Q3630",
+     "enwiki": "Jakarta",
+     "wikipediaFil": "wikipedia__Jakarta.json",
+     "bilder": [
+      {
+       "commons": "File:Jakarta.jpg",
+       "fil": "Q3630__Jakarta.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1488844",
+     "qid": "Q1488844",
+     "enwiki": "Gabriel de Clieu",
+     "wikipediaFil": "wikipedia__Gabriel_de_Clieu.json",
+     "bilder": [
+      {
+       "commons": "File:Gabriel de Clieu.jpg",
+       "fil": "Q1488844__Gabriel_de_Clieu.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q1350906",
+     "qid": "Q1350906",
+     "enwiki": "Yangling Mausoleum of Han",
+     "wikipediaFil": "wikipedia__Yangling_Mausoleum_of_Han.json",
+     "bilder": [
+      {
+       "commons": "File:Han Yang Ling 01.JPG",
+       "fil": "Q1350906__Han_Yang_Ling_01.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q366128",
+     "qid": "Q366128",
+     "enwiki": "Eisai",
+     "wikipediaFil": "wikipedia__Eisai.json",
+     "bilder": [
+      {
+       "commons": "File:Myoan-Eisai-Kennin-ji-Portrait.png",
+       "fil": "Q366128__Myoan-Eisai-Kennin-ji-Portrait.png"
+      }
+     ]
+    },
+    {
+     "post": "Q25247942",
+     "qid": "Q25247942",
+     "enwiki": "Santa Ana (La Florida)",
+     "wikipediaFil": "wikipedia__Santa_Ana_(La_Florida).json",
+     "bilder": []
+    },
+    {
+     "post": "Q233124",
+     "qid": "Q233124",
+     "enwiki": "São Tomé (island)",
+     "wikipediaFil": "wikipedia__São_Tomé_(island).json",
+     "bilder": [
+      {
+       "commons": "File:Sao tome fish.jpg",
+       "fil": "Q233124__Sao_tome_fish.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q16733489",
+     "qid": "Q16733489",
+     "enwiki": "Tetteh Quarshie cocoa farm",
+     "wikipediaFil": "wikipedia__Tetteh_Quarshie_cocoa_farm.json",
+     "bilder": [
+      {
+       "commons": "File:Tetteh Quarshie Cocao Farm - One of the original trees, planted 1879.JPG",
+       "fil": "Q16733489__Tetteh_Quarshie_Cocao_Farm_-_One_of_the_original_trees,_planted_1879.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q108081844",
+     "qid": "Q108081844",
+     "enwiki": "Gadachrili Gora",
+     "wikipediaFil": "wikipedia__Gadachrili_Gora.json",
+     "bilder": []
+    },
+    {
+     "post": "Q590259",
+     "qid": "Q590259",
+     "enwiki": "Company's Garden",
+     "wikipediaFil": "wikipedia__Company_s_Garden.json",
+     "bilder": [
+      {
+       "commons": "File:Walking-companygardens.jpg",
+       "fil": "Q590259__Walking-companygardens.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Q3130",
+     "qid": "Q3130",
+     "enwiki": "Sydney",
+     "wikipediaFil": "wikipedia__Sydney.json",
+     "bilder": [
+      {
+       "commons": "File:00 3178 Sydney, Australia.jpg",
+       "fil": "Q3130__00_3178_Sydney,_Australia.jpg"
+      },
+      {
+       "commons": "File:Sydney skyline at dusk - Dec 2008.jpg",
+       "fil": "Q3130__Sydney_skyline_at_dusk_-_Dec_2008.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Hemudu culture",
+     "qid": "Q948642",
+     "enwiki": "Hemudu culture",
+     "wikipediaFil": "wikipedia__Hemudu_culture.json",
+     "bilder": []
+    },
+    {
+     "post": "Huaca Prieta",
+     "qid": "Q1632701",
+     "enwiki": "Huaca Prieta",
+     "wikipediaFil": "wikipedia__Huaca_Prieta.json",
+     "bilder": [
+      {
+       "commons": "File:Huaca Prieta-3.jpg",
+       "fil": "Q1632701__Huaca_Prieta-3.jpg"
+      }
+     ]
+    },
+    {
+     "post": "History of the potato",
+     "qid": "Q337562",
+     "enwiki": "History of the potato",
+     "wikipediaFil": "wikipedia__History_of_the_potato.json",
+     "bilder": []
+    },
+    {
+     "post": "Potato Edict",
+     "qid": "Q1458632",
+     "enwiki": "Potato Edict",
+     "wikipediaFil": "wikipedia__Potato_Edict.json",
+     "bilder": []
+    },
+    {
+     "post": "Antoine-Augustin Parmentier",
+     "qid": "Q360312",
+     "enwiki": "Antoine-Augustin Parmentier",
+     "wikipediaFil": "wikipedia__Antoine-Augustin_Parmentier.json",
+     "bilder": [
+      {
+       "commons": "File:Antoine-Auguste Parmentier (1737-1813), agronome et philanthrope.jpg",
+       "fil": "Q360312__Antoine-Auguste_Parmentier_(1737-1813),_agronome_et_philanthrope.jpg"
+      }
+     ]
+    },
+    {
+     "post": "History of coffee",
+     "qid": "Q2635744",
+     "enwiki": "History of coffee",
+     "wikipediaFil": "wikipedia__History_of_coffee.json",
+     "bilder": []
+    },
+    {
+     "post": "Gabriel de Clieu",
+     "qid": "Q1488844",
+     "enwiki": "Gabriel de Clieu",
+     "wikipediaFil": "wikipedia__Gabriel_de_Clieu.json",
+     "bilder": [
+      {
+       "commons": "File:Gabriel de Clieu.jpg",
+       "fil": "Q1488844__Gabriel_de_Clieu.jpg"
+      }
+     ]
+    },
+    {
+     "post": "Eisai",
+     "qid": "Q366128",
+     "enwiki": "Eisai",
+     "wikipediaFil": "wikipedia__Eisai.json",
+     "bilder": [
+      {
+       "commons": "File:Myoan-Eisai-Kennin-ji-Portrait.png",
+       "fil": "Q366128__Myoan-Eisai-Kennin-ji-Portrait.png"
+      }
+     ]
+    },
+    {
+     "post": "History of tea",
+     "qid": "Q3137951",
+     "enwiki": "History of tea",
+     "wikipediaFil": "wikipedia__History_of_tea.json",
+     "bilder": []
+    },
+    {
+     "post": "Santa Ana (La Florida",
+     "qid": null,
+     "enwiki": "Santa Ana (La Florida",
+     "wikipediaFil": "wikipedia__Santa_Ana_(La_Florida.json",
+     "bilder": []
+    },
+    {
+     "post": "History of chocolate",
+     "qid": "Q2899948",
+     "enwiki": "History of chocolate",
+     "wikipediaFil": "wikipedia__History_of_chocolate.json",
+     "bilder": []
+    },
+    {
+     "post": "Tetteh Quarshie",
+     "qid": "Q2406883",
+     "enwiki": "Tetteh Quarshie",
+     "wikipediaFil": "wikipedia__Tetteh_Quarshie.json",
+     "bilder": []
+    },
+    {
+     "post": "Gadachrili Gora",
+     "qid": "Q108081844",
+     "enwiki": "Gadachrili Gora",
+     "wikipediaFil": "wikipedia__Gadachrili_Gora.json",
+     "bilder": []
+    },
+    {
+     "post": "History of South African wine",
+     "qid": "Q17050546",
+     "enwiki": "History of South African wine",
+     "wikipediaFil": "wikipedia__History_of_South_African_wine.json",
+     "bilder": []
+    },
+    {
+     "post": "History of wine",
+     "qid": "Q1647494",
+     "enwiki": "History of wine",
+     "wikipediaFil": "wikipedia__History_of_wine.json",
+     "bilder": []
+    }
+   ]
+  }
+ ]
+}
