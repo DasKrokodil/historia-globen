@@ -1,0 +1,2166 @@
+{
+  "schema": "historia-globen/bildbatch@1",
+  "status": "förslag",
+  "namn": "3115",
+  "datum": "2026-12-11",
+  "urval": "ids=20 licens=strikt",
+  "redan_bild_eller_utkast": [],
+  "handelser": [
+    {
+      "id": "meteoritkratern-elgygytgyn",
+      "titel": "Meteoritkratern El'gygytgyn i Sibirien",
+      "start": -3618050,
+      "plats": "Kratern El'gygytgyn i Tjukotka, nordöstra Sibirien, Ryssland; punkten är kraterns koordinater enligt Wikipedia, och proven med träkol togs 20–40 km söder om kratern",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Lake El'gygytgyn Russia lansat 7 image.gif",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Lake_El%27gygytgyn_Russia_lansat_7_image.gif",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA",
+          "datum": "Unknown date",
+          "datum_original": "Unknown date",
+          "datum_fil": "2010-06-02 19:21:31",
+          "kredit": "http://www.meteorites.ru/images/ruscraters/full/ruscraters19.gif",
+          "beskrivning": "Landsat 7 image of Lake El'gygytgyn (Russian Эльгыгытгын) is an impact crater lake located in the Chukotka Autonomous Okrug in north-east Siberia, about 150km southeast of Chaunskaya Bay.",
+          "bredd": 1508,
+          "hojd": 1429,
+          "mime": "image/gif",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Lake_El%27gygytgyn_Russia_lansat_7_image.gif/960px-Lake_El%27gygytgyn_Russia_lansat_7_image.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Elgygytgyn",
+            "Landsat images of Russia"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-NASA"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "grotta"
+    },
+    {
+      "id": "airakalderan-bildas",
+      "titel": "Airakalderan bildas",
+      "start": -28198,
+      "plats": "Airakalderan i Kagoshimabukten, Kyushu, Japan; punkten är kalderans ungefärliga mitt i bukten",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Ito Ignimbrite Aira Caldera Kyushu Japan.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ito_Ignimbrite_Aira_Caldera_Kyushu_Japan.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "ChaseKiwi",
+          "datum": "2022-09-17",
+          "datum_original": "2022-09-17",
+          "datum_fil": "2022-09-17 19:01:59",
+          "kredit": "Own work",
+          "beskrivning": "Approximate distribution of Ito Ignimbrite in yellow from the Ito eruption that formed the Aira Caldera, Kyushu, Japan",
+          "bredd": 1630,
+          "hojd": 1446,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Ito_Ignimbrite_Aira_Caldera_Kyushu_Japan.jpg/960px-Ito_Ignimbrite_Aira_Caldera_Kyushu_Japan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Ignimbrite formations in Japan",
+            "NASA MODIS images of islands",
+            "Pleistocene eruption products in Japan",
+            "Satellite pictures of Japan",
+            "Satellite pictures of volcanoes in Japan"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "Public domain",
+            "skal": [
+              "flera licenser: Public domain, CC BY-SA 4.0"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{PD-WorldWind}}, {{self|cc-by-sa-4.0}}. Commons API (LicenseShortName): \"Public domain\". Flera licenser anges (Public domain och CC BY-SA 4.0); bilden används under Public domain. Kontrollera vilken licens som gäller vilken del (verk respektive foto).",
+            "risker": [],
+            "mallar": [
+              "PD-WorldWind",
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Sakura-jima from space.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sakura-jima_from_space.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA/JPL-Caltech",
+          "datum": "1999-04-15",
+          "datum_original": "1999-04-15",
+          "datum_fil": "2007-07-17 14:53:04",
+          "kredit": "en:File:Sakura-jima from space.jpg",
+          "beskrivning": "Sakurajima volcano and Aira Caldera from space. Original Caption Released with Image: The active volcano Sakura-Jima on the island of Kyushu, Japan is shown in the center of this radar image. The volcano occupies the peninsula in the center of Kagoshima Bay, which was formed by the explosion and collapse of an ancient predecessor of today's volcano. The volcano has been in near continuous eruption since 1955. Its explosions of ash and gas are closely monitored by local authorities due to the proximity of the city of Kagoshima across a narrow strait from the volcano's center, shown below and to the left of the central peninsula in this image. City residents have grown accustomed to clearing ash deposits from sidewalks, cars and buildings following Sakura-jima's eruptions. The volcano is one of 15 identified by scientists as potentially hazardous to local populations, as part of the international \"Decade Volcano\" program. The image was acquired by the Spaceborne Imaging Radar-C/X-Band Synthetic Aperture Radar (SIR-C/X-SAR) onboard the space shuttle Endeavour on October 9, 1994. SIR-C/X-SAR, a joint mission of the German, Italian and the United States space agencies, is part of NASA's Mission to Planet Earth. The image is centered at 31.6 degrees North latitude and 130.6 degrees East longitude. North is toward the upper left. The area shown measures 37.5 kilometers by 46.5 kilometers (23.3 miles by 28.8 miles). The colors in the image are assigned to different frequencies and polarizations of the radar as follows: red is L-band vertically transmitted, vertically received; green is the average of L-band vertically transmitted, vertically received and C-band vertically transmitted, vertically received; blue is C-band vertically transmitted, vertically received.",
+          "bredd": 3000,
+          "hojd": 3716,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Sakura-jima_from_space.jpg/960px-Sakura-jima_from_space.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Aira Caldera",
+            "Breaches in caldera rims",
+            "Radar images of Japan",
+            "Radar images of volcanoes",
+            "SIR-C/X-SAR",
+            "Satellite pictures of Sakurajima",
+            "Somma volcanoes",
+            "Volcanic eruptions in 1999",
+            "Volcanic eruptions of Sakurajima",
+            "Volcano monitoring",
+            "Volcano monitoring in Japan",
+            "Volcanoes in Japan in 1999"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-NASA"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "grotta"
+    },
+    {
+      "id": "baxian-grottorna",
+      "titel": "Baxian-grottorna: människor på Taiwan",
+      "start": -27999,
+      "plats": "Baxian-grottorna, Changbin, Taitung",
+      "wikidata": "Q4866817",
+      "kandidater": [
+        {
+          "fil": "File:Bashian Caves 01.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Bashian_Caves_01.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Bernard Gagnon",
+          "datum": "2011-06-09",
+          "datum_original": "2011-06-09",
+          "datum_fil": "2011-12-12 22:36:19",
+          "kredit": "Own work",
+          "beskrivning": "Bashian Caves , Hualien County, Taiwan",
+          "bredd": 2985,
+          "hojd": 2145,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Bashian_Caves_01.jpg/960px-Bashian_Caves_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Bashian Caves",
+            "Trees in Taitung",
+            "Vulva-shaped objects"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{self|GFDL}}, {{self|cc-by-sa-3.0,2.5,2.0,1.0}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0.",
+            "risker": [],
+            "mallar": [
+              "self|GFDL",
+              "self|cc-by-sa-3.0,2.5,2.0,1.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "grotta"
+    },
+    {
+      "id": "lerkarlen-i-odai-yamamoto",
+      "titel": "Lerkärlen i Ōdai Yamamoto",
+      "start": -14499,
+      "plats": "Ōdai Yamamoto I i Sotogahama, Aomori prefektur, norra Japan",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Odai Yamamoto I potsherds.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Odai_Yamamoto_I_potsherds.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Mccunicano",
+          "datum": "2020-09-27 14:39:14",
+          "datum_original": "2020-09-27 14:39:14",
+          "datum_fil": "2020-10-02 00:12:59",
+          "kredit": "Own work",
+          "beskrivning": "Potsherds from the Odai Yamamoto I site dating at from 14,000 to 16,500 years old",
+          "bredd": 3130,
+          "hojd": 1365,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Odai_Yamamoto_I_potsherds.jpg/960px-Odai_Yamamoto_I_potsherds.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Jōmon pottery",
+            "Odai Yamamoto I site"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:太平山本I 土器破片.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:%E5%A4%AA%E5%B9%B3%E5%B1%B1%E6%9C%ACI_%E5%9C%9F%E5%99%A8%E7%A0%B4%E7%89%87.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "らんで at Japanese Wikipedia",
+          "datum": "2003-10",
+          "datum_original": "2003-10",
+          "datum_fil": "2019-05-04 12:58:57",
+          "kredit": "own work by the original uploader ( Original text: 自ら撮影 )",
+          "beskrivning": "Earthenware from Ōdaiyama Ichi, Sotogahama, Aomori, Japan",
+          "bredd": 640,
+          "hojd": 480,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/0/0e/%E5%A4%AA%E5%B9%B3%E5%B1%B1%E6%9C%ACI_%E5%9C%9F%E5%99%A8%E7%A0%B4%E7%89%87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Jōmon pottery",
+            "Odai Yamamoto I site"
+          ],
+          "smal": true,
+          "flaggor": [
+            "nutida-foto",
+            "smal",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-user-ja"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "grotta"
+    },
+    {
+      "id": "schamanens-grav-i-hilazon-tachtit",
+      "titel": "En schamans grav i Hilazon Tachtit",
+      "start": -10050,
+      "plats": "Grottan Hilazon Tachtit i Galileen, Israel; punkten är grannplatsen Hayonimgrottan, inte Hilazon Tachtit",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:HILAZON (334).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:HILAZON_(334).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "נפתלי הילגר",
+          "datum": "2006-07-11 17:58:23",
+          "datum_original": "2006-07-11 17:58:23",
+          "datum_fil": "2020-02-12 17:32:18",
+          "kredit": "התמונות מהפרויקט שלי ויש לי את הזכויות עליהם",
+          "beskrivning": "HILAZON excavation site July 2006",
+          "bredd": 3872,
+          "hojd": 2592,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/HILAZON_%28334%29.jpg/960px-HILAZON_%28334%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Bottom \"Hilazon\" cave"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:HILAZON 16.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:HILAZON_16.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "נפתלי הילגר",
+          "datum": "2006-07-11 14:24:42",
+          "datum_original": "2006-07-11 14:24:42",
+          "datum_fil": "2020-02-12 17:32:18",
+          "kredit": "התמונות מהפרויקט שלי ויש לי את הזכויות עליהם",
+          "beskrivning": "HILAZON excavation site July 2006",
+          "bredd": 1024,
+          "hojd": 685,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/HILAZON_16.jpg/960px-HILAZON_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Bottom \"Hilazon\" cave"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Israel North relief location map 2.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Israel_North_relief_location_map_2.png",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0 de",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+          "upphovsperson": "NordNordWest",
+          "datum": "2018-01-22",
+          "datum_original": "2018-01-22",
+          "datum_fil": "2018-01-22 09:07:33",
+          "kredit": "Own work , using OpenStreetMap File:Golan 1994.jpg by CIA SRTM30 v.2 data",
+          "beskrivning": "Location map of the north of Israel",
+          "bredd": 1015,
+          "hojd": 1059,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Israel_North_relief_location_map_2.png/960px-Israel_North_relief_location_map_2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Relief location maps of Israel"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "nutida-foto",
+            "staende",
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "CC BY-SA 3.0 DE",
+            "skal": [
+              "API:et säger \"CC BY-SA 3.0 de\" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "grotta"
+    },
+    {
+      "id": "en-sjo-i-gobioknen",
+      "titel": "En sjö i Gobiöknen",
+      "start": -6180,
+      "plats": "Den uttorkade sjön Luulityn Toirom vid Arts Bogd, Gobiöknen, Mongoliet; punkten är ungefärlig",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Gobi Lakes Valley Desert Steppe Ecoregion - Relief Map Angle.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map_Angle.png",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Z3lvs",
+          "datum": "2025-08-02",
+          "datum_original": "2025-08-02",
+          "datum_fil": "2026-10-25 21:17:49",
+          "kredit": "Own work",
+          "beskrivning": "This map depicts the boundaries of the Gobi Lakes Valley Desert Steppe Ecoregion (cyan outline). Terrain and relief shading are from the Copernicus DEM GLO-90 (ESA / Copernicus, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA). Colour scale and water are from maps-for-free.com (CC-0). Boundary data is from Ecoregions 2017 Resolve Shapefile (CC-BY 4.0).",
+          "bredd": 3500,
+          "hojd": 2050,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map_Angle.png/960px-Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map_Angle.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Gobi Lakes Valley Desert Steppe Ecoregion",
+            "Topographic maps of ecoregions"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Gobi Lakes Valley Desert Steppe Ecoregion - Relief Map.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map.png",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Z3lvs",
+          "datum": "2026-10-11",
+          "datum_original": "2026-10-11",
+          "datum_fil": "2026-10-25 21:17:14",
+          "kredit": "Own work",
+          "beskrivning": "This map depicts the boundaries of the Gobi Lakes Valley Desert Steppe Ecoregion (cyan outline). Terrain and relief shading are from the Copernicus DEM GLO-90 (ESA / Copernicus, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA). Colour scale and water are from maps-for-free.com (CC-0). Boundary data is from Ecoregions 2017 Resolve Shapefile (CC-BY 4.0).",
+          "bredd": 2800,
+          "hojd": 1858,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map.png/960px-Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Gobi Lakes Valley Desert Steppe Ecoregion",
+            "Topographic maps of ecoregions"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Gobi Lakes Valley Desert Steppe Ecoregion - Relief Map Zoom.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map_Zoom.png",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Z3lvs",
+          "datum": "2026-10-11",
+          "datum_original": "2026-10-11",
+          "datum_fil": "2026-10-25 21:17:32",
+          "kredit": "Own work",
+          "beskrivning": "This close-up map depicts the boundaries of the Gobi Lakes Valley Desert Steppe Ecoregion (cyan outline). Terrain and relief shading are from the Copernicus DEM GLO-90 (ESA / Copernicus, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA). Colour scale and water are from maps-for-free.com (CC-0). Boundary data is from Ecoregions 2017 Resolve Shapefile (CC-BY 4.0).",
+          "bredd": 2800,
+          "hojd": 1632,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map_Zoom.png/960px-Gobi_Lakes_Valley_Desert_Steppe_Ecoregion_-_Relief_Map_Zoom.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Gobi Lakes Valley Desert Steppe Ecoregion",
+            "Topographic maps of ecoregions"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "grotta"
+    },
+    {
+      "id": "valfangst-vid-ulsan",
+      "titel": "Valfångst vid Ulsan",
+      "start": -3550,
+      "plats": "Hällristningarna vid Bangudae i Daegok-ri nära Ulsan, Sydkorea; valbenen kommer från en skalhög i Ulsan, inte från punkten",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Whale Vertebrae with Imbedded Harpoon Mark.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Whale_Vertebrae_with_Imbedded_Harpoon_Mark.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 3.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/3.0",
+          "upphovsperson": "오모군",
+          "datum": "2018-08-25 12:49:58",
+          "datum_original": "2018-08-25 12:49:58",
+          "datum_fil": "2018-08-27 20:35:03",
+          "kredit": "Own work",
+          "beskrivning": "Whale vertebrae with imbedded harpoon mark.",
+          "bredd": 2272,
+          "hojd": 1704,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Whale_Vertebrae_with_Imbedded_Harpoon_Mark.jpg/960px-Whale_Vertebrae_with_Imbedded_Harpoon_Mark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Cetacea vertebrae",
+            "Ulsan Museum",
+            "Whaling"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-3.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Bangudae Petroglyphs from Ulsan (5329613206).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Bangudae_Petroglyphs_from_Ulsan_(5329613206).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "InSapphoWeTrust from Los Angeles, California, USA",
+          "datum": "2008-11-18 10:24",
+          "datum_original": "2008-11-18 10:24",
+          "datum_fil": "2013-01-27 17:27:37",
+          "kredit": "Bangudae Petroglyphs from Ulsan 반구대 암각화 盤龜臺 岩刻畵",
+          "beskrivning": "Ulsan, just south of Gyeongju, today may be a major metropolis, home to the world's largest automobile assembly plant (Hyundai Motor Company), the world's largest drydock (Hyundai Heavy Industries), and the world's largest oil refinery (SK Energy), but as recently as the mid-20th Century, it was just a very small, sleepy fishing town. But it did have a very long history of human habitation, as evidenced by this petroglyph (this is a replica at the National Museum Gyeongju Branch). No dates are stated in the captions, but the petroglyph is from the Bronze Age. On the left, three turtles swim in formation, denoting fertility and mystery. In the middle right, a shaman performs a ceremony for abundant hunting and whaling; there is a whale below him. The shaman has a tail and a very large penis.",
+          "bredd": 800,
+          "hojd": 600,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/2/29/Bangudae_Petroglyphs_from_Ulsan_%285329613206%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Bangudae Petroglyphs replica in the Gyeongju National Museum",
+            "Ulsan"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-2.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "grotta"
+    },
+    {
+      "id": "shahr-e-sukhteh-vaxer-fram",
+      "titel": "Shahr-e Sukhteh, den brända staden",
+      "start": -3549,
+      "plats": "Shahr-e Sukhteh vid Helmandfloden, Sistan och Baluchistan, sydöstra Iran",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:کاخ سوخته شهر سوحته.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:%DA%A9%D8%A7%D8%AE_%D8%B3%D9%88%D8%AE%D8%AA%D9%87_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AD%D8%AA%D9%87.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Saeedrahdari (سعید راهداری)",
+          "datum": "Taken on 5 August 2017",
+          "datum_original": "Taken on 5 August 2017",
+          "datum_fil": "2017-08-05 16:57:41",
+          "kredit": "Own work",
+          "beskrivning": "The burnt palace, the burnt city",
+          "bredd": 1280,
+          "hojd": 530,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/%DA%A9%D8%A7%D8%AE_%D8%B3%D9%88%D8%AE%D8%AA%D9%87_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AD%D8%AA%D9%87.jpg/960px-%DA%A9%D8%A7%D8%AE_%D8%B3%D9%88%D8%AE%D8%AA%D9%87_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AD%D8%AA%D9%87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Shahr-e Sukhteh"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:ورودی شهر سوخته.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:%D9%88%D8%B1%D9%88%D8%AF%DB%8C_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AE%D8%AA%D9%87.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Saeedrahdari (سعید راهداری)",
+          "datum": "Taken on 5 August 2017",
+          "datum_original": "Taken on 5 August 2017",
+          "datum_fil": "2017-08-05 16:57:38",
+          "kredit": "Own work",
+          "beskrivning": "The entrance to the burnt city",
+          "bredd": 1280,
+          "hojd": 710,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/%D9%88%D8%B1%D9%88%D8%AF%DB%8C_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AE%D8%AA%D9%87.jpg/960px-%D9%88%D8%B1%D9%88%D8%AF%DB%8C_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AE%D8%AA%D9%87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Shahr-e Sukhteh",
+            "Tourist signs in Sistan and Baluchestan Province"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:محوطه شهر سوخته.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%AD%D9%88%D8%B7%D9%87_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AE%D8%AA%D9%87.JPG",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Rasool abbasi17",
+          "datum": "2014-01-24 11:55:44",
+          "datum_original": "2014-01-24 11:55:44",
+          "datum_fil": "2014-08-02 17:00:11",
+          "kredit": "Own work",
+          "beskrivning": "Burnt City area",
+          "bredd": 2000,
+          "hojd": 1171,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/%D9%85%D8%AD%D9%88%D8%B7%D9%87_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AE%D8%AA%D9%87.JPG/960px-%D9%85%D8%AD%D9%88%D8%B7%D9%87_%D8%B4%D9%87%D8%B1_%D8%B3%D9%88%D8%AE%D8%AA%D9%87.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Shahr-e Sukhteh"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "grotta"
+    },
+    {
+      "id": "indusskriften",
+      "titel": "Indusskriften",
+      "start": -2799,
+      "plats": "Harappa, Pakistan (skriften fanns i hela Indusdalen)",
+      "wikidata": "Q601388",
+      "kandidater": [
+        {
+          "fil": "File:Indus script.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Indus_script.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 2.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+          "upphovsperson": "ALFGRN",
+          "datum": "2006-01-01 01:01:46",
+          "datum_original": "2006-01-01 01:01:46",
+          "datum_fil": "2018-11-08 07:11:47",
+          "kredit": "Flickr [1]",
+          "beskrivning": "Indus script",
+          "bredd": 985,
+          "hojd": 624,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Indus_script.jpg/960px-Indus_script.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Elephants in jewellery",
+            "Indus script tablets"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-2.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Indus script recovered from Khirsara, Indus Valley Civilization.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Indus_script_recovered_from_Khirsara,_Indus_Valley_Civilization.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Anil K. Pokharia, Rajesh Agnihotri , Shalini Sharma, Sunil Bajpai, Jitendra Nath, R. N. Kumaran, Bipin Chandra Negi",
+          "datum": "2019-05-11",
+          "datum_original": "2019-05-11",
+          "datum_fil": "2019-05-11 07:36:47",
+          "kredit": "Altered cropping pattern and cultural continuation with declined prosperity following abrupt and extreme arid event at ~4,200 yrs BP: Evidence from an Indus archaeological site Khirsara, Gujarat, western India \"From PLOS ONE, an open-access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited. \"© 2017 Pokharia et al. This is an open-access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited.\"",
+          "beskrivning": "Indus script recovered from Khirsara, Indus Valley Civilization",
+          "bredd": 2565,
+          "hojd": 833,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Indus_script_recovered_from_Khirsara%2C_Indus_Valley_Civilization.jpg/960px-Indus_script_recovered_from_Khirsara%2C_Indus_Valley_Civilization.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Indus script tablets",
+            "Khirasara"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "CC BY 4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Indus seal impression.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Indus_seal_impression.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "PHGCOM IndusValleySeals.JPG",
+          "datum": "2008-11-21 10:55",
+          "datum_original": "2008-11-21 10:55",
+          "datum_fil": "2008-11-21 10:56:40",
+          "kredit": "IndusValleySeals.JPG",
+          "beskrivning": "Impression of an Indus Valley seal, showing an \"Indus script\" string of five characters (British Museum, 2005 photograph)",
+          "bredd": 276,
+          "hojd": 130,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Indus_seal_impression.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Indus civilization seal impressions",
+            "Indus script tablets"
+          ],
+          "smal": true,
+          "flaggor": [
+            "nutida-foto",
+            "smal"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{Self|GFDL}}, {{Self|GFDL|migration=relicense}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0.",
+            "risker": [],
+            "mallar": [
+              "Self|GFDL",
+              "Self|GFDL|migration=relicense"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "egypten"
+    },
+    {
+      "id": "brottare-i-brons-fran-khafajah",
+      "titel": "Brottare i brons från Khafajah",
+      "start": -2599,
+      "plats": "Khafajah i provinsen Diyala, Irak",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Copper-bronze cast, a statuette of 2 wrestlers balancing jars on their heads. From Khafajah, Iraq. Early Dynastic period, 2600-2370 BCE. The Iraq Museum, Baghdad.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Copper-bronze_cast,_a_statuette_of_2_wrestlers_balancing_jars_on_their_heads._From_Khafajah,_Iraq._Early_Dynastic_period,_2600-2370_BCE._The_Iraq_Museum,_Baghdad.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Osama Shukir Muhammed Amin FRCP(Glasg)",
+          "datum": "2019-03-14 10:47:15",
+          "datum_original": "2019-03-14 10:47:15",
+          "datum_fil": "2022-09-21 20:05:52",
+          "kredit": "Own work",
+          "beskrivning": "Copper/bronze cast, a statuette of 2 wrestlers balancing jars on their heads. From the Nintu Temple at Khafajah, Iraq. Early Dynastic period, 2600-2370 BCE. Iraq Museum, Baghdad. Height 10.2 cm. IM41085, Kh. VIII 117.",
+          "bredd": 2474,
+          "hojd": 2327,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Copper-bronze_cast%2C_a_statuette_of_2_wrestlers_balancing_jars_on_their_heads._From_Khafajah%2C_Iraq._Early_Dynastic_period%2C_2600-2370_BCE._The_Iraq_Museum%2C_Baghdad.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Khafajah",
+            "National Museum of Iraq",
+            "Sculptures of wrestling"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Copper-bronze cast, a statuette of 2 wrestlers balancing jars on their heads. From Khafajah, Iraq. Early Dynastic period, 2600-2370 BCE. Iraq Museum.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Copper-bronze_cast,_a_statuette_of_2_wrestlers_balancing_jars_on_their_heads._From_Khafajah,_Iraq._Early_Dynastic_period,_2600-2370_BCE._Iraq_Museum.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Osama Shukir Muhammed Amin FRCP(Glasg)",
+          "datum": "2019-03-14 10:47:11",
+          "datum_original": "2019-03-14 10:47:11",
+          "datum_fil": "2022-09-21 20:05:52",
+          "kredit": "Own work",
+          "beskrivning": "Copper/bronze cast, a statuette of 2 wrestlers balancing jars on their heads. From the Nintu Temple at Khafajah, Iraq. Early Dynastic period, 2600-2370 BCE. Iraq Museum, Baghdad. Height 10.2 cm. IM41085, Kh. VIII 117.",
+          "bredd": 2884,
+          "hojd": 2899,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Copper-bronze_cast%2C_a_statuette_of_2_wrestlers_balancing_jars_on_their_heads._From_Khafajah%2C_Iraq._Early_Dynastic_period%2C_2600-2370_BCE._Iraq_Museum.jpg/960px-Copper-bronze_cast%2C_a_statuette_of_2_wrestlers_balancing_jars_on_their_heads._From_Khafajah%2C_Iraq._Early_Dynastic_period%2C_2600-2370_BCE._Iraq_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Khafajah",
+            "National Museum of Iraq",
+            "Sculptures of wrestling"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Copper-bronze cast, a statuette of 2 wrestlers balancing jars on their heads. From Khafajah, Iraq. Early Dynastic period, 2600-2370 BCE. Iraq Museum, Baghdad.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Copper-bronze_cast,_a_statuette_of_2_wrestlers_balancing_jars_on_their_heads._From_Khafajah,_Iraq._Early_Dynastic_period,_2600-2370_BCE._Iraq_Museum,_Baghdad.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Osama Shukir Muhammed Amin FRCP(Glasg)",
+          "datum": "2019-03-14 10:46:53",
+          "datum_original": "2019-03-14 10:46:53",
+          "datum_fil": "2022-09-21 20:05:52",
+          "kredit": "Own work",
+          "beskrivning": "Copper/bronze cast, a statuette of 2 wrestlers balancing jars on their heads. From the Nintu Temple at Khafajah, Iraq. Early Dynastic period, 2600-2370 BCE. Iraq Museum, Baghdad. Height 10.2 cm. IM41085, Kh. VIII 117.",
+          "bredd": 2648,
+          "hojd": 2643,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Copper-bronze_cast%2C_a_statuette_of_2_wrestlers_balancing_jars_on_their_heads._From_Khafajah%2C_Iraq._Early_Dynastic_period%2C_2600-2370_BCE._Iraq_Museum%2C_Baghdad.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Khafajah",
+            "National Museum of Iraq",
+            "Sculptures of wrestling"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "egypten"
+    },
+    {
+      "id": "proto-sinaitisk-skrift",
+      "titel": "Proto-sinaitisk skrift",
+      "start": -1849,
+      "plats": "Serabit el-Khadim, Sinai, och Wadi el-Hol, Mellanegypten (markören på Sinai)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Serabit el-Khadim, Egypt (ASTER).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Serabit_el-Khadim,_Egypt_(ASTER).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team",
+          "datum": "Taken on 7 November 2015",
+          "datum_original": "Taken on 7 November 2015",
+          "datum_fil": "2023-07-02 05:08:56",
+          "kredit": "This image or video was catalogued by Jet Propulsion Laboratory of the United States National Aeronautics and Space Administration (NASA) under Photo ID: serabit .",
+          "beskrivning": "The earliest trace of alphabetic writing was found at Serabit el-Khadim in the Sinai Peninsula, Egypt at a temple to the Goddess Hathor. Since 2800 BCE, turquoise was mined here, mainly by the ancient Egyptians. Four thousand year old inscriptions are in the Proto-Sinaitic script, the ancestor to the Greek alphabet, and our modern alphabets. (Smithsonian magazine, January-February 2021) The image was acquired November 7, 2015, covers an area of 23.3 by 28.2 km, and is located at 29 degrees north, 33.4 degrees east.",
+          "bredd": 1240,
+          "hojd": 1076,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Serabit_el-Khadim%2C_Egypt_%28ASTER%29.jpg/960px-Serabit_el-Khadim%2C_Egypt_%28ASTER%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Photos of Africa by ASTER",
+            "Serabit el-Khadim"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-NASA"
+            ]
+          }
+        },
+        {
+          "fil": "File:Proto-Sinaitic inscription number 351 (cropped).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Proto-Sinaitic_inscription_number_351_(cropped).jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "AH Gardiner",
+          "datum": "1916-01-31",
+          "datum_original": "1916-01-31",
+          "datum_fil": "2024-02-04 12:08:14",
+          "kredit": "https://www.jstor.org/stable/3853586 The Egyptian Origin of the Semitic Alphabet AH Gardiner - The Journal of Egyptian Archaeology, 1916 - JSTOR",
+          "beskrivning": "Drawings of the first known Proto-Sinaitic inscriptions, as published in \"The Egyptian Origin of the Semitic Alphabet\", by Alan H Gardiner.",
+          "bredd": 552,
+          "hojd": 804,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/1/19/Proto-Sinaitic_inscription_number_351_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Illustrations of ancient Egyptian art in 1916",
+            "Proto-Canaanite inscriptions",
+            "Proto-Sinaitic script",
+            "Serabit el-Khadim proto-Sinaitic inscriptions",
+            "Votive offerings"
+          ],
+          "smal": true,
+          "flaggor": [
+            "smal",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-1923"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "egypten"
+    },
+    {
+      "id": "shuowen-jiezi",
+      "titel": "Shuowen Jiezi, den första ordboken över kinesiska tecken",
+      "start": 100,
+      "plats": "Kina (källan anger ingen plats; markören står i landets mitt)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Shuowen-Shuo.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Shuowen-Shuo.png",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Xu Shen (1st century), Xu Xuan (10th century)",
+          "datum": "2014-02-04 10:11:32",
+          "datum_original": "2014-02-04 10:11:32",
+          "datum_fil": "2014-02-04 10:34:06",
+          "kredit": "Shuowen Jiezi chapters 2–3 , page 95, scan of Siku Quanshu at the Internet Archive",
+          "beskrivning": "Page from chapter 3 of the Shuowen Jiezi , an ancient Chinese character dictionary, including a definition and analysis of the character 說 shuō . Original text: 說釋也。从言。兑聲。\" shuō means 'explain', from 言, 兑 duì sound.\" (Norman 1988:69) The Old Chinese pronunciations of 說 and 兑 are reconstructed as * l̥jot and * l̥ots respectively (Baxter 1992:789, 755). The Song dynasty scholar Xu Xuan deleted the 聲 marker, as the sounds no longer matched in his time, and added fanqie pronunciations (Boltz 1993:436). These are pairs of characters followed by 切 qiè 'cut'. Baxter, William H. (1992), A Handbook of Old Chinese Phonology , Berlin: Mouton de Gruyter, ISBN 978-3-11-012324-1 . Boltz, William G. (1993), \" Shuo wen chieh tzu \", in Loewe, Michael (ed.), Early Chinese Texts: A Bibliographical Guide , Berkeley: Society for the Study of Early China, pp. 429–442, ISBN 978-1-55729-043-4 . Norman, Jerry (1988), Chinese , Cambridge: Cambridge University Press, ISBN 978-0-521-29653-3 .",
+          "bredd": 1749,
+          "hojd": 2553,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Shuowen-Shuo.png/960px-Shuowen-Shuo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Shuowen Jiezi",
+            "Small seal script"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "staende",
+            "ur-sokning",
+            "licens-risk"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "Public domain",
+            "skal": [
+              "risk: public domain bara i USA (pd-us): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{PD-US}}. Commons API (LicenseShortName): \"Public domain\". Att kontrollera: public domain bara i USA (pd-us): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet.",
+            "risker": [
+              "public domain bara i USA (pd-us): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet"
+            ],
+            "mallar": [
+              "PD-US"
+            ]
+          }
+        },
+        {
+          "fil": "File:Xu shen.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Xu_shen.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": null,
+          "datum": "2004-12-30 16:24:05",
+          "datum_original": null,
+          "datum_fil": "2004-12-30 16:24:05",
+          "kredit": null,
+          "beskrivning": null,
+          "bredd": 316,
+          "hojd": 450,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Xu_shen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Xu Shen"
+          ],
+          "smal": true,
+          "flaggor": [
+            "datum-osakert",
+            "smal",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-old"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "kina-tusch"
+    },
+    {
+      "id": "sigiriya-kassapas-huvudstad",
+      "titel": "Kung Kassapa I bygger sin huvudstad på Sigiriya",
+      "start": 477,
+      "plats": "Sigiriya, Matale, Sri Lanka",
+      "wikidata": "Q272153",
+      "kandidater": [
+        {
+          "fil": "File:Sigiriya lion gate 04.JPG",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sigiriya_lion_gate_04.JPG",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Cherubino",
+          "datum": "2013-05-04 11:08:46",
+          "datum_original": "2013-05-04 11:08:46",
+          "datum_fil": "2013-12-10 11:48:35",
+          "kredit": "Own work",
+          "beskrivning": "Sigiriya lion gate",
+          "bredd": 2592,
+          "hojd": 1944,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Sigiriya_lion_gate_04.JPG/960px-Sigiriya_lion_gate_04.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Sigiriya lion gate"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Lions Paw, Sigirya.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Lions_Paw,_Sigirya.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Venkasub",
+          "datum": "2011-08-28",
+          "datum_original": "2011-08-28",
+          "datum_fil": "2011-10-20 12:02:25",
+          "kredit": "Own work",
+          "beskrivning": "Lions Paw, Sigirya, Srilanka",
+          "bredd": 4000,
+          "hojd": 3000,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Lions_Paw%2C_Sigirya.jpg/960px-Lions_Paw%2C_Sigirya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Sigiriya lion gate"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-3.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Beauty of Sigiriya by Binuka.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Beauty_of_Sigiriya_by_Binuka.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Binuka poojan",
+          "datum": "07/01/2020",
+          "datum_original": "07/01/2020",
+          "datum_fil": "2020-05-23 11:40:19",
+          "kredit": "Own work",
+          "beskrivning": "The Beautiful Sigiriya.picture from drone cam.",
+          "bredd": 700,
+          "hojd": 466,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Beauty_of_Sigiriya_by_Binuka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Aerial photographs of Sigiriya",
+            "Sigiriya rock"
+          ],
+          "smal": true,
+          "flaggor": [
+            "nutida-foto",
+            "smal"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "indien-relief"
+    },
+    {
+      "id": "bamiyans-buddhastatyer-huggs-ut",
+      "titel": "Buddhastatyerna i Bamiyan huggs ut",
+      "start": 544,
+      "plats": "Bamiyandalen, Afghanistan",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:11- Buddha.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:11-_Buddha.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "EFarid",
+          "datum": "2020-03-04 19:14:37",
+          "datum_original": "2020-03-04 19:14:37",
+          "datum_fil": "2021-10-08 04:02:25",
+          "kredit": "Own work",
+          "beskrivning": "Buddha statues in Bamyan refer to large statues erected in the heart of the mountains in Afghanistan's Bamyan province. The standing statues of these historic statues were carved into the rocky shores during the rise of Buddhism in Afghanistan in the Bamyan Valley. The geographical coordinates of the statues were about 230 km (140 miles) northwest of Kabul. The two statues, 53 meters and 35 meters high, along with a collection of historical monuments in this place have long been one of the main tourist attractions in Afghanistan. The smaller statue was built in 507 AD and the larger statue in 554 AD. These two statues represent the ancient style of Greek and Buddhist art; Which is common in Central Asia, especially in Afghanistan.",
+          "bredd": 5184,
+          "hojd": 3456,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/11-_Buddha.jpg/960px-11-_Buddha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Bamiyan Valley",
+            "Buddhas of Bamiyan",
+            "Uploaded via Campaign:WHindanger 2021 in Afghanistan"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:09- Buddha.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:09-_Buddha.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "EFarid",
+          "datum": "2020-03-04 19:01:37",
+          "datum_original": "2020-03-04 19:01:37",
+          "datum_fil": "2021-10-08 04:02:19",
+          "kredit": "Own work",
+          "beskrivning": "Buddha statues in Bamyan refer to large statues erected in the heart of the mountains in Afghanistan's Bamyan province. The standing statues of these historic statues were carved into the rocky shores during the rise of Buddhism in Afghanistan in the Bamyan Valley. The geographical coordinates of the statues were about 230 km (140 miles) northwest of Kabul. The two statues, 53 meters and 35 meters high, along with a collection of historical monuments in this place have long been the main tourist attractions in Afghanistan. The smaller statue was built in 507 AD and the larger statue was built in 554 AD. These two statues represent the ancient style of Greek and Buddhist art; Which is common in Central Asia, especially in Afghanistan.",
+          "bredd": 5184,
+          "hojd": 3456,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/09-_Buddha.jpg/960px-09-_Buddha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Bamiyan Valley",
+            "Buddhas of Bamiyan",
+            "Uploaded via Campaign:WHindanger 2021 in Afghanistan"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:17- Buddha Salsal.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:17-_Buddha_Salsal.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "EFarid",
+          "datum": "2020-03-04 19:23:27",
+          "datum_original": "2020-03-04 19:23:27",
+          "datum_fil": "2021-10-08 04:02:42",
+          "kredit": "Own work",
+          "beskrivning": "At the beginning of the 7th century, Yaqut gave a detailed account of Bamyan and the great idols of Bamyan. One is called Bad Red and the other is called Bad Bad (Red Buddha and Gray Buddha) and is said to have no counterpart in the whole world. Qazvini also mentions the Golden House of Bamyan and two large Buddha statues. There is a lot of talk about making Buddha statues in Bamyan. Archaeologists say the building was probably built between 300 and 400 AD. Some say more accurately that the large statue of Buddha (53 meters) was built in the fifth century AD and the small statue in the second half of the third century AD, and the surrounding decorations, including the nests, were carved in the next century. But some archaeologists believe the Buddha statues were built around 800 BC. In the 18th and 19th centuries, most of Afghanistan's historical records of Buddhism in Bamiyan were destroyed by the sultans of the time.",
+          "bredd": 5184,
+          "hojd": 3456,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/17-_Buddha_Salsal.jpg/960px-17-_Buddha_Salsal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Bamiyan Valley",
+            "Buddhas of Bamiyan",
+            "Uploaded via Campaign:WHindanger 2021 in Afghanistan"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "indien-relief"
+    },
+    {
+      "id": "smittkoppor-i-japan-735",
+      "titel": "Smittkoppsepidemin i Japan",
+      "start": 735,
+      "plats": "Heijō-palatset i Nara, Japan (utbrottet började i Dazaifu på Kyushu)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Yoshitoshi Driving away the Demons.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Driving_away_the_Demons.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "Tsukioka Yoshitoshi, 月岡芳年画",
+          "datum": "1890-10",
+          "datum_original": "1890-10",
+          "datum_fil": "2020-10-30 21:42:03",
+          "kredit": "From Japaneseprints.net here .",
+          "beskrivning": "Driving away the Demons , From the Thirty-six Ghosts series. 9.25\" x 14.25\". The print depicts Minamoto no Tametomo driving away demons.",
+          "bredd": 960,
+          "hojd": 1501,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/9/97/Yoshitoshi_Driving_away_the_Demons.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Folklore of Japan",
+            "Hōsōshin",
+            "Thirty-six Ghosts",
+            "Ukiyo-e of Minamoto no Tametomo"
+          ],
+          "smal": false,
+          "flaggor": [
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-Art-100"
+            ]
+          }
+        },
+        {
+          "fil": "File:20100716 Nara Todaiji Golden Hall 2273.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:20100716_Nara_Todaiji_Golden_Hall_2273.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Jakub Hałun",
+          "datum": "2010-07-16",
+          "datum_original": "2010-07-16",
+          "datum_fil": "2010-09-11 20:16:31",
+          "kredit": "Own work",
+          "beskrivning": "The Golden Hall of Todaiji Temple in Nara, Japan",
+          "bredd": 4159,
+          "hojd": 2762,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/20100716_Nara_Todaiji_Golden_Hall_2273.jpg/960px-20100716_Nara_Todaiji_Golden_Hall_2273.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Front right views of the Golden Hall, Todaiji"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 4.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{self|GFDL}}, {{self|cc-by-sa-all}}. Commons API (LicenseShortName): \"CC BY-SA 4.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 4.0.",
+            "risker": [],
+            "mallar": [
+              "self|GFDL",
+              "self|cc-by-sa-all"
+            ]
+          }
+        },
+        {
+          "fil": "File:Daibutsu of Todaiji 4.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Daibutsu_of_Todaiji_4.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+          "upphovsperson": "Mafue",
+          "datum": "2007-10-19",
+          "datum_original": "2007-10-19",
+          "datum_fil": "2010-01-28 12:39:57",
+          "kredit": "https://www.flickr.com/photos/mafue/1653321252/",
+          "beskrivning": "Daibutsu of Todaiji",
+          "bredd": 768,
+          "hojd": 1024,
+          "mime": "image/jpeg",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Daibutsu_of_Todaiji_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Front left views of the Todaiji Daibutsu"
+          ],
+          "smal": true,
+          "flaggor": [
+            "nutida-foto",
+            "smal",
+            "staende",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 3.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-sa-3.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "tidig-medeltid"
+    },
+    {
+      "id": "todai-ji-stora-buddha-752",
+      "titel": "Den stora Buddhastatyn i Tōdai-ji invigs",
+      "start": 752,
+      "plats": "Tōdai-ji i Nara",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Tōdai-ji Temple, Nara; November 2010 (32).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:T%C5%8Ddai-ji_Temple,_Nara;_November_2010_(32).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "TANAKA Juuyoh (田中十洋)",
+          "datum": "2010-11-11 09:43:32",
+          "datum_original": "2010-11-11 09:43:32",
+          "datum_fil": "2026-03-08 07:50:19",
+          "kredit": "https://www.flickr.com/photos/13910409@N05/5197550740/",
+          "beskrivning": "Tōdai-ji Temple in Nara was founded in 728 and became famous for housing the colossal Great Buddha, completed in 749, inside one of the world’s largest wooden halls. Despite centuries of earthquakes, fires, and wars, the temple was repeatedly rebuilt, with the present Great Buddha consecrated in 1692 and the Great Buddha Hall dedicated in 1709. Today, it stands as a cultural treasure and spiritual center, preserving historic rituals like the Shuni-e and welcoming visitors from across Japan and the world.",
+          "bredd": 5616,
+          "hojd": 3744,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/T%C5%8Ddai-ji_Temple%2C_Nara%3B_November_2010_%2832%29.jpg/960px-T%C5%8Ddai-ji_Temple%2C_Nara%3B_November_2010_%2832%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Tōdai-ji"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Tōdai-ji Temple, Nara; November 2010 (06).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:T%C5%8Ddai-ji_Temple,_Nara;_November_2010_(06).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "TANAKA Juuyoh (田中十洋)",
+          "datum": "2010-11-11 09:22:35",
+          "datum_original": "2010-11-11 09:22:35",
+          "datum_fil": "2026-03-08 07:49:44",
+          "kredit": "https://www.flickr.com/photos/13910409@N05/5191657228/",
+          "beskrivning": "Tōdai-ji Temple in Nara was founded in 728 and became famous for housing the colossal Great Buddha, completed in 749, inside one of the world’s largest wooden halls. Despite centuries of earthquakes, fires, and wars, the temple was repeatedly rebuilt, with the present Great Buddha consecrated in 1692 and the Great Buddha Hall dedicated in 1709. Today, it stands as a cultural treasure and spiritual center, preserving historic rituals like the Shuni-e and welcoming visitors from across Japan and the world.",
+          "bredd": 5616,
+          "hojd": 3744,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/T%C5%8Ddai-ji_Temple%2C_Nara%3B_November_2010_%2806%29.jpg/960px-T%C5%8Ddai-ji_Temple%2C_Nara%3B_November_2010_%2806%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Tōdai-ji"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Tōdai-ji Temple, Nara; November 2010 (28).jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:T%C5%8Ddai-ji_Temple,_Nara;_November_2010_(28).jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 2.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/2.0",
+          "upphovsperson": "TANAKA Juuyoh (田中十洋)",
+          "datum": "2010-11-11 09:50:33",
+          "datum_original": "2010-11-11 09:50:33",
+          "datum_fil": "2026-03-08 07:50:14",
+          "kredit": "https://www.flickr.com/photos/13910409@N05/5196446300/",
+          "beskrivning": "Tōdai-ji Temple in Nara was founded in 728 and became famous for housing the colossal Great Buddha, completed in 749, inside one of the world’s largest wooden halls. Despite centuries of earthquakes, fires, and wars, the temple was repeatedly rebuilt, with the present Great Buddha consecrated in 1692 and the Great Buddha Hall dedicated in 1709. Today, it stands as a cultural treasure and spiritual center, preserving historic rituals like the Shuni-e and welcoming visitors from across Japan and the world.",
+          "bredd": 5601,
+          "hojd": 2647,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/T%C5%8Ddai-ji_Temple%2C_Nara%3B_November_2010_%2828%29.jpg/960px-T%C5%8Ddai-ji_Temple%2C_Nara%3B_November_2010_%2828%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Tōdai-ji"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY 2.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "cc-by-2.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "tidig-medeltid"
+    },
+    {
+      "id": "kailasa-templet-i-ellora",
+      "titel": "Kailasa-templet huggs ut ur berget vid Ellora",
+      "start": 756,
+      "plats": "Ellora, Maharashtra, Indien",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Courtyard and Mahabharata Reliefs at the Kailasa Temple, Ellora 01.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Courtyard_and_Mahabharata_Reliefs_at_the_Kailasa_Temple,_Ellora_01.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Rohit Sharma",
+          "datum": "2024-06-16 07:32:45",
+          "datum_original": "2024-06-16 07:32:45",
+          "datum_fil": "2025-09-30 14:42:25",
+          "kredit": "Own work",
+          "beskrivning": "The Kailasa Temple at Ellora (Cave 16) is a remarkable example of rock-cut architecture, commissioned in the 8th century by Rashtrakuta king Krishna I. Carved entirely out of a single basalt rock, the temple represents a monolithic excavation rather than constructed assembly, making it one of the largest free-standing rock-cut structures in the world. Architecturally, it is designed as a multi-storeyed complex with a central sanctum (garbhagriha) housing a Shiva lingam, surrounded by intricately sculpted mandapas, pillared halls, and sub-shrines. The temple exhibits precise spatial planning, with axial alignment, carved columns, and elaborately detailed reliefs depicting episodes from the Ramayana, Mahabharata, and Puranic traditions. Its technical brilliance lies in the sequential top-down excavation method, extensive use of structural relief, and integration of functional spaces (courtyards, stairways, and water channels) within a single rock mass, exemplifying the apex of early medieval Indian engineering and sculptural artistry.",
+          "bredd": 5126,
+          "hojd": 2883,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Courtyard_and_Mahabharata_Reliefs_at_the_Kailasa_Temple%2C_Ellora_01.jpg/960px-Courtyard_and_Mahabharata_Reliefs_at_the_Kailasa_Temple%2C_Ellora_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Kailasa Temple, Ellora"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:Ellora Caves, India, Pillars at Kailasa Temple.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ellora_Caves,_India,_Pillars_at_Kailasa_Temple.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Vyacheslav Argenberg",
+          "datum": "2007-10-17 13:52:30",
+          "datum_original": "2007-10-17 13:52:30",
+          "datum_fil": "2020-11-30 14:17:07",
+          "kredit": "Own work",
+          "beskrivning": "Kailasa temple is a megalith carved out of one single basalt rock. Its construction is attributed to king Krishna I (c. 8th century). It is one of the most remarkable cave temples in India because of its size, architecture and sculptural treatment. Ellora Caves, Aurangabad, Maharashtra, India. 600–1000 CE.",
+          "bredd": 3072,
+          "hojd": 2048,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Ellora_Caves%2C_India%2C_Pillars_at_Kailasa_Temple.jpg/960px-Ellora_Caves%2C_India%2C_Pillars_at_Kailasa_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Reliefs and sculptures at the Kailasa Temple, Ellora",
+            "Stand-alone pilasters in the Kailash temple (Ellora)"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "CC BY 4.0",
+            "skal": [
+              "API:et säger \"CC BY 4.0\" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        },
+        {
+          "fil": "File:Ellora Caves, India, Kailasanatha Temple 2.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Ellora_Caves,_India,_Kailasanatha_Temple_2.jpg",
+          "kalla": "commons-sok",
+          "licens": "CC BY 4.0",
+          "licensklass": "cc-by",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by/4.0",
+          "upphovsperson": "Vyacheslav Argenberg",
+          "datum": "2007-10-17 14:13:43",
+          "datum_original": "2007-10-17 14:13:43",
+          "datum_fil": "2020-11-30 14:17:16",
+          "kredit": "Own work",
+          "beskrivning": "Kailasanatha temple is a megalith carved out of one single basalt rock. Its construction is attributed to king Krishna I (c. 8th century). It is one of the most remarkable cave temples in India because of its size, architecture and sculptural treatment. Ellora Caves, Aurangabad, Maharashtra, India. 600–1000 CE.",
+          "bredd": 3072,
+          "hojd": 2048,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Ellora_Caves%2C_India%2C_Kailasanatha_Temple_2.jpg/960px-Ellora_Caves%2C_India%2C_Kailasanatha_Temple_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Interior of the Kailash temple (Ellora)",
+            "Reliefs and sculptures at the Kailasa Temple, Ellora"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": "CC BY 4.0",
+            "skal": [
+              "API:et säger \"CC BY 4.0\" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "tidig-medeltid"
+    },
+    {
+      "id": "skeletten-i-roopkund",
+      "titel": "Skeletten i sjön Roopkund",
+      "start": 800,
+      "plats": "Roopkund, Chamoli, Uttarakhand, Indien",
+      "wikidata": "Q1112110",
+      "kandidater": [
+        {
+          "fil": "File:Roopkund Lake.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Roopkund_Lake.jpg",
+          "kalla": "wikidata-P18",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Schwiki",
+          "datum": "2014-08-24 09:54:17",
+          "datum_original": "2014-08-24 09:54:17",
+          "datum_fil": "2014-09-12 19:49:04",
+          "kredit": "Own work",
+          "beskrivning": "The roopkund lake in August2014",
+          "bredd": 3872,
+          "hojd": 2592,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Roopkund_Lake.jpg/960px-Roopkund_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Glacial lakes of India",
+            "Roopkund"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "tidig-medeltid"
+    },
+    {
+      "id": "paektus-millennieutbrott-946",
+      "titel": "Millennieutbrottet i Paektusan",
+      "start": 946,
+      "plats": "Paektusan (Changbaishan) på gränsen mellan Kina och Nordkorea",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Paektu-san.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Paektu-san.jpg",
+          "kalla": "commons-sok",
+          "licens": "Public domain",
+          "licensklass": "public-domain",
+          "licensstatus": "trolig",
+          "licensadress": null,
+          "upphovsperson": "NASA",
+          "datum": "2003-04",
+          "datum_original": "2003-04",
+          "datum_fil": "2020-01-22 02:36:04",
+          "kredit": "https://eol.jsc.nasa.gov/Collections/EarthFromSpace/lores.pl?PHOTO=ISS006-E-43366",
+          "beskrivning": "Baekdu Mountain— Baitoushan volcano ( Paektu-san ), in the Changbai Mountains along the border of China and North Korea in Northeast Asia. One of the largest known eruptions of the modern geologic period (the Holocene) occurred at Baitoushan Volcano (also known as Changbaishan in China and P'aektu-san in Korea) about 1000 CE, with erupted material deposited as far away as northern Japan—a distance of approximately 1,200 kilometers. The eruption also created the 4.5-kilometer-diameter, 850-meter-deep summit caldera of the volcano, which is now filled with the waters of Lake Tianchi (Sky Lake) . This oblique astronaut photograph was taken during the winter season, and snow highlights frozen Lake Tianchi and lava flow lobes along the southern face of the volcano (April 2003). Baitoushan last erupted in 1702, and geologists consider it to be dormant. Gas emissions were reported from the summit and nearby hot springs in 1994, but no evidence of renewed activity of the volcano was observed. The Chinese-Korean border runs directly through the center of the summit caldera, and the mountain is considered sacred by the predominantly Korean population living near the volcano. Lake Tianchi is a popular resort destination in the Changbai / Baekdu region, for its natural beauty (and alleged sightings of unidentified creatures living in its depths — similar to the legendary Loch Ness Monster in Scotland).",
+          "bredd": 3032,
+          "hojd": 2004,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Paektu-san.jpg/960px-Paektu-san.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Crater lakes of North Korea",
+            "Frozen lakes in art",
+            "Heaven Lake",
+            "ISS Expedition 6 Crew Earth Observations",
+            "Lava flows",
+            "Panoramas of mountains in North Korea",
+            "Satellite pictures of China",
+            "Satellite pictures of Mount Changbai / Paektu",
+            "Satellite pictures of North Korea",
+            "Volcanism of China",
+            "Volcanism of North Korea",
+            "Volcanoes in Asia in 2003"
+          ],
+          "smal": false,
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "Public domain",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "PD-USGov-NASA"
+            ]
+          }
+        },
+        {
+          "fil": "File:Millennium-Eruption-map.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Millennium-Eruption-map.png",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 4.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+          "upphovsperson": "Ant.costa74",
+          "datum": "2024-05-08",
+          "datum_original": "2024-05-08",
+          "datum_fil": "2024-05-08 15:28:54",
+          "kredit": "Own work",
+          "beskrivning": "Reconstructed deposit thickness contours for the total deposit (comendite and trachyte phases) of the Millennium eruption [7].",
+          "bredd": 1208,
+          "hojd": 1078,
+          "mime": "image/png",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Millennium-Eruption-map.png/960px-Millennium-Eruption-map.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "Geological maps of China",
+            "Geological maps of Japan",
+            "Geological maps of North Korea",
+            "Holocene caldera-forming eruptions",
+            "Millenium eruption of Mount Changbai /Paektu",
+            "Mount Changbai / Paektu",
+            "Volcanic ash distribution maps"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC BY-SA 4.0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-by-sa-4.0"
+            ]
+          }
+        },
+        {
+          "fil": "File:ME-deposits.gif",
+          "filsida": "https://commons.wikimedia.org/wiki/File:ME-deposits.gif",
+          "kalla": "commons-sok",
+          "licens": "CC0",
+          "licensklass": "cc0",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "upphovsperson": "Ant.costa74",
+          "datum": "2024-04-26",
+          "datum_original": "2024-04-26",
+          "datum_fil": "2024-04-26 14:19:02",
+          "kredit": "Own work",
+          "beskrivning": "Reconstructed deposit thickness contours for the deposit of both comendite and trachyte phases of the Millennium eruption (after https://doi.org/10.1038/s43247-023-01162-0 ).",
+          "bredd": 882,
+          "hojd": 808,
+          "mime": "image/gif",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/f/ff/ME-deposits.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Maps of Japan"
+          ],
+          "smal": false,
+          "flaggor": [
+            "karta",
+            "nutida-foto",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand",
+            "licens": "CC0",
+            "skal": [],
+            "note": null,
+            "risker": [],
+            "mallar": [
+              "self|cc-zero"
+            ]
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "tidig-medeltid"
+    },
+    {
+      "id": "delhisultanatet-bildas",
+      "titel": "Delhisultanatet bildas",
+      "start": 1206,
+      "plats": "Delhi (huvudstad från 1214; Lahore var först huvudstad)",
+      "wikidata": null,
+      "kandidater": [
+        {
+          "fil": "File:Sultanat von Delhi Tughluq-Dynastie.png",
+          "filsida": "https://commons.wikimedia.org/wiki/File:Sultanat_von_Delhi_Tughluq-Dynastie.png",
+          "kalla": "commons-sok",
+          "licens": "CC BY-SA 3.0",
+          "licensklass": "cc-by-sa",
+          "licensstatus": "trolig",
+          "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "upphovsperson": "Jungpionier",
+          "datum": "2007-04-06",
+          "datum_original": "2007-04-06",
+          "datum_fil": "2007-04-06 12:53:38",
+          "kredit": "Kartenvorlage: Image:BlankMap-World-large.png Grenzen eingezeichnet nach der Karte Die muslimischen Invasionen in Johnson, Gordon: Weltatlas der alten Kulturen. Indien. Christian Verlag, München 1995",
+          "beskrivning": "Ausdehnung und Gebietserweiterung des Delhi-Sultanats zu Beginn der Tughluq-Dynastie (ca. 1320-1330)",
+          "bredd": 432,
+          "hojd": 347,
+          "mime": "image/png",
+          "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Sultanat_von_Delhi_Tughluq-Dynastie.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "kategorier": [
+            "Delhi in the 1320s",
+            "Delhi in the 1330s",
+            "German-language maps showing history",
+            "Maps of the Delhi Sultanate",
+            "Tughlaq Dynasty"
+          ],
+          "smal": true,
+          "flaggor": [
+            "karta",
+            "nutida-foto",
+            "smal",
+            "ur-sokning"
+          ],
+          "licens_strikt": {
+            "status": "godkand-med-not",
+            "licens": "CC BY-SA 3.0",
+            "skal": [
+              "GFDL anges också (dubbellicens)"
+            ],
+            "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-11): {{GFDL}}, {{GFDL|migration=relicense}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0.",
+            "risker": [],
+            "mallar": [
+              "GFDL",
+              "GFDL|migration=relicense"
+            ]
+          }
+        },
+        {
+          "fil": "File:The Secretary General (Minister) for the Ministry of Defence, Sultanate of Oman, Mr. Mohamed Bin Nasser Al-Rasby calling on the Defence Minister, Shri A. K. Antony, in New Delhi on January 30, 2014.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_Secretary_General_(Minister)_for_the_Ministry_of_Defence,_Sultanate_of_Oman,_Mr._Mohamed_Bin_Nasser_Al-Rasby_calling_on_the_Defence_Minister,_Shri_A._K._Antony,_in_New_Delhi_on_January_30,_2014.jpg",
+          "kalla": "commons-sok",
+          "licens": "GODL-India",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+          "upphovsperson": "Ministry of Defence",
+          "datum": "2014-01-30 15:29:24",
+          "datum_original": "2014-01-30 15:29:24",
+          "datum_fil": "2018-08-23 17:49:20",
+          "kredit": "This file or its source was published by Press Information Bureau on behalf of Ministry of Defence, Government of India under the ID 52491 and CNR 55278. ( direct link ) This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing . العربية ∙ বাংলা ∙ Deutsch ∙ English ∙ हिन्दी ∙ 日本語 ∙ македонски ∙ മലയാളം ∙ polski ∙ தமிழ் ∙ ತುಳು ∙ 中文 ∙ 中文（简体） ∙ 中文（繁體） ∙ +/−",
+          "beskrivning": "The Secretary General (Minister) for the Ministry of Defence, Sultanate of Oman, Mr. Mohamed Bin Nasser Al-Rasby calling on the Defence Minister, Shri A. K. Antony, in New Delhi on January 30, 2014.",
+          "bredd": 2200,
+          "hojd": 1050,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/The_Secretary_General_%28Minister%29_for_the_Ministry_of_Defence%2C_Sultanate_of_Oman%2C_Mr._Mohamed_Bin_Nasser_Al-Rasby_calling_on_the_Defence_Minister%2C_Shri_A._K._Antony%2C_in_New_Delhi_on_January_30%2C_2014.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2014 in New Delhi",
+            "A. K. Antony in 2014"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: GODL-India",
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": null,
+            "skal": [
+              "licensen kunde inte avgöras (inga igenkända licensmallar; API: \"GODL-India\")"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        },
+        {
+          "fil": "File:The Deputy Prime Minister of Sultanate of Oman, Mr. Sayyid Fahad Bin Mahmood Al Said calls on the President, Smt. Pratibha Devisingh Patil, in New Delhi on December 14, 2007.jpg",
+          "filsida": "https://commons.wikimedia.org/wiki/File:The_Deputy_Prime_Minister_of_Sultanate_of_Oman,_Mr._Sayyid_Fahad_Bin_Mahmood_Al_Said_calls_on_the_President,_Smt._Pratibha_Devisingh_Patil,_in_New_Delhi_on_December_14,_2007.jpg",
+          "kalla": "commons-sok",
+          "licens": "GODL-India",
+          "licensklass": null,
+          "licensstatus": "flagga",
+          "licensadress": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+          "upphovsperson": "President's Secretariat",
+          "datum": "2007-12-14 16:48:18",
+          "datum_original": "2007-12-14 16:48:18",
+          "datum_fil": "2018-08-14 01:34:55",
+          "kredit": "This file or its source was published by Press Information Bureau on behalf of President's Secretariat, Government of India under the ID 16067 and CNR 19347. ( direct link ) This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing . العربية ∙ বাংলা ∙ Deutsch ∙ English ∙ हिन्दी ∙ 日本語 ∙ македонски ∙ മലയാളം ∙ polski ∙ தமிழ் ∙ ತುಳು ∙ 中文 ∙ 中文（简体） ∙ 中文（繁體） ∙ +/−",
+          "beskrivning": "The Deputy Prime Minister of Sultanate of Oman, Mr. Sayyid Fahad Bin Mahmood Al Said calls on the President, Smt. Pratibha Devisingh Patil, in New Delhi on December 14, 2007.",
+          "bredd": 2000,
+          "hojd": 1679,
+          "mime": "image/jpeg",
+          "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/The_Deputy_Prime_Minister_of_Sultanate_of_Oman%2C_Mr._Sayyid_Fahad_Bin_Mahmood_Al_Said_calls_on_the_President%2C_Smt._Pratibha_Devisingh_Patil%2C_in_New_Delhi_on_December_14%2C_2007.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "kategorier": [
+            "2007 in New Delhi",
+            "December 2007 in India",
+            "Fahd bin Mahmoud Al Said",
+            "Pratibha Patil in 2007",
+            "Relations of India and Oman"
+          ],
+          "smal": false,
+          "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: GODL-India",
+          "flaggor": [
+            "nutida-foto",
+            "ur-sokning",
+            "licens-flagga"
+          ],
+          "licens_strikt": {
+            "status": "flagga",
+            "licens": null,
+            "skal": [
+              "licensen kunde inte avgöras (inga igenkända licensmallar; API: \"GODL-India\")"
+            ],
+            "note": null,
+            "risker": [],
+            "mallar": []
+          }
+        }
+      ],
+      "hamtad": "2026-12-10",
+      "stil": "miniatyr"
+    }
+  ],
+  "utan_kandidat": []
+}
