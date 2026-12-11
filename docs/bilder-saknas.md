@@ -1890,3 +1890,20 @@ Sex av tjugo händelser fick en bild (`tjeckoslovakien-bildas-1918`, `fredsavtal
 | `nationalbiblioteket-i-minsk` | Bara tyska krigsfoton från första världskriget i Minsk, fel motiv. |
 | `klaipedaupproret` | Bara nutida foton av vapensköldar i Vilnius, fel motiv. |
 | `tintin-i-sovjet-1929` | Omslaget från 1930 är märkt PD-Art utan upphovsperson, men innehåller Hergés verk som inte är fritt i Belgien; licensen är oklar. |
+
+
+## Europa 1930–1940, nya söksätt (#3136, 2026-12-11)
+
+Elva av tjugo händelser fick en bild (`szent-gyorgyi-och-c-vitaminet`, `adalshandelserna-1931`, `bymuseet-i-bukarest`, `evian-konferensen-1938`, `forsta-wienskiljedomen`, `j-stampeln-1938`, `kindertransport-1938`, `koncentrationslagret-mauthausen`, `sudetlandet-blir-tyskt-1938`, `slovakiska-staten-1939`, `warszawas-getto-stangs-1940`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De nio nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `boykotten-av-judiska-affarer-1933` | Båda fotona är bra motiv men har bara en CC BY-SA 4.0-mall satt av en uppladdare som inte är upphovsperson, och fotografen är okänd, så licensen är oklar. |
+| `nurnberglagarna-1935` | Bara ett träsnitt från 1493 och ett lotteritryck från 1788, inget av dem visar lagarna eller 1935. |
+| `saab-flyttar-till-linkoping` | Bara ett nutida museifoto av ett brittiskt autogiroplan, fel motiv. |
+| `bombningen-av-rotterdam-1940` | Rätt motiv, men mallen PD-USGov-Military för ett foto från 1940 av okänd fotograf är en licens-risk (sannolikt inte ett amerikanskt militärfoto). |
+| `novemberpogromen-1938` | Rätt motiv, men licensen är PD-US-alien property, alltså bara fri i USA för ett tyskt foto (licens-risk). |
+| `sovjetunionen-ockuperar-estland` | Bara två kartor över Hitlers högkvarter, fel motiv. |
+| `sovjetunionen-ockuperar-lettland` | Ett nutida foto från Klaipėda i Litauen och ett foto av balttyskar som flyttar från Riga 1939, inget visar ockupationen 1940. |
+| `sovjetunionen-ockuperar-litauen` | Bara en karta över 1600-talets Polen-Litauen och ett nutida foto av en kyrka i Vilnius. |
+| `anschluss-1938` | Bundesarchiv-bilden finns bara i cirka 550 px bredd, och den andra kandidaten är bara fri i USA. |
