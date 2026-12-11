@@ -1562,6 +1562,81 @@ async function run(browser, vp) {
     return 'ingen automatisk popup; tre steg, år 1889, Escape och reducerad rörelse fungerar';
   });
 
+  // #3404 (U-01, U-02, U-04): första besöket. Märket säger inte "0" när Händelser är av, introt säger i förväg att året flyttas och ger en väg
+  // tillbaka, och engångstipset nämner att året går att trycka på. Egen sida, så att den delade sidans år och paneler inte rörs.
+  await check('första besöket: märket visar inte 0 när Händelser är av, och texterna är vardagliga (#3404)', async () => {
+    const fresh = await context.newPage();
+    try {
+      await fresh.goto(BASE);
+      await fresh.evaluate(() => { try { localStorage.removeItem('hg-year-tip'); } catch { /* */ } });
+      await fresh.reload();
+      await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const start = await fresh.evaluate(() => ({ badge: document.getElementById('panel-count').textContent.trim(), label: document.getElementById('btn-panel').getAttribute('aria-label') }));
+      if (start.badge === '0' || !start.badge) throw new Error(`märket visar "${start.badge}" när Händelser är av`);
+      if (!/avstängda/.test(start.label ?? '')) throw new Error(`knappens namn för skärmläsare säger inte att Händelser är av: "${start.label}"`);
+      await fresh.waitForSelector('#year-tip', { state: 'visible', timeout: T.step });
+      const tip = (await fresh.textContent('#year-tip')).replace(/×/, '').trim();
+      if (tip !== 'Dra, eller tryck på året för att hoppa') throw new Error(`engångstipset säger "${tip}"`);
+      await fresh.click('#btn-panel');
+      await fresh.waitForSelector('#panel', { state: 'visible', timeout: T.step });
+      const sub = (await fresh.textContent('#panel-sub')).trim(), help = (await fresh.textContent('#event-list .empty-note')).trim();
+      if (sub !== 'Händelser är avstängda, så här visas ingenting ännu.') throw new Error(`panelens rubrik säger "${sub}"`);
+      if (help !== 'Slå på Händelser så ser du vad som pågick samtidigt.') throw new Error(`hjälptexten säger "${help}"`);
+      if (/\b(panel|top|scale|tip)\.[a-zA-Z]/.test(`${sub} ${help} ${tip}`)) throw new Error('en rå språknyckel syns');
+      await fresh.getByRole('button', { name: 'Slå på händelselagret' }).click();
+      await fresh.waitForFunction(() => /^\d+$/.test(document.getElementById('panel-count').textContent.trim()), null, { timeout: T.step });
+      return `märket "${start.badge}" i stället för 0, panelen och tipset har de nya texterna, och märket blir en siffra när Händelser slås på`;
+    } finally { await fresh.close(); }
+  });
+
+  await check('introduktionen säger i förväg att året flyttas och ger en Tillbaka-rad när den stängs (#3404)', async () => {
+    const fresh = await context.newPage();
+    const yearNow = () => fresh.textContent('#year-big').then(s => s.trim());
+    const openIntro = async () => {
+      if (await fresh.isHidden('#btn-intro') && await fresh.isVisible('#more-toggle')) await fresh.click('#more-toggle');
+      if (await fresh.isHidden('#btn-intro') && await fresh.isVisible('#btn-more')) await fresh.click('#btn-more');
+      await fresh.click('#btn-intro');
+      await fresh.waitForSelector('#intro', { state: 'visible', timeout: T.step });
+    };
+    try {
+      await fresh.goto(`${BASE}#y=1325`);
+      await fresh.evaluate(() => { try { localStorage.setItem('hg-year-tip', '1'); } catch { /* */ } });
+      await fresh.reload();
+      await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if ((await yearNow()) !== '1325') throw new Error(`startåret är ${await yearNow()}, inte 1325`);
+      const target = await fresh.evaluate(() => fetch('data/intro.json').then(r => r.json()).then(d => String(d.year)));
+      await openIntro();
+      const first = (await fresh.textContent('#intro-content')).replace(/\s+/g, ' ');
+      if (!first.includes(`hoppar till ${target}`) || !/hoppa tillbaka/.test(first)) throw new Error(`första steget säger inte i förväg att året flyttas: "${first}"`);
+      if ((await yearNow()) !== target) throw new Error(`introt flyttade inte året till ${target}`);
+      if (await fresh.isVisible('#jump-back')) throw new Error('Tillbaka-raden syns redan medan introt är öppet');
+      await fresh.keyboard.press('Escape'); // Escape stänger introt och får inte tappa utgångsläget
+      await fresh.waitForSelector('#intro', { state: 'hidden', timeout: T.step });
+      await fresh.waitForSelector('#jump-back', { state: 'visible', timeout: T.step });
+      const row = (await fresh.textContent('#jump-back')).replace(/\s+/g, ' ').trim();
+      if (!/^Från 1325\s*·\s*Tillbaka$/.test(row)) throw new Error(`raden säger "${row}"`);
+      if ((await yearNow()) !== target) throw new Error('året ändrades när introt stängdes');
+      await fresh.click('#jump-back-button');
+      if ((await yearNow()) !== '1325') throw new Error(`Tillbaka gav året ${await yearNow()}, inte 1325`);
+      if (await fresh.isVisible('#jump-back')) throw new Error('raden ligger kvar efter Tillbaka');
+      // Stängs introt med korset, och står året kvar på introts år, visas raden på samma sätt
+      await openIntro();
+      await fresh.click('#intro-close');
+      await fresh.waitForSelector('#intro', { state: 'hidden', timeout: T.step });
+      await fresh.waitForSelector('#jump-back', { state: 'visible', timeout: T.step });
+      // Står besökaren redan på introts år finns inget att gå tillbaka till
+      await fresh.click('#jump-back-button');
+      await fresh.goto(`${BASE}#y=${target}`);
+      await fresh.reload();
+      await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await openIntro();
+      await fresh.click('#intro-close');
+      await fresh.waitForSelector('#intro', { state: 'hidden', timeout: T.step });
+      if (await fresh.isVisible('#jump-back')) throw new Error(`Tillbaka-raden visas fast besökaren redan stod på ${target}`);
+      return `introt säger i förväg att året flyttas till ${target}; "${row}" visas först när det stängts, och Tillbaka återställer året`;
+    } finally { await fresh.close(); }
+  });
+
   // Samtidighetsjakten (#741): starta från Mer, lägg händelser i jakten från faktarutan, samma världsdel ger besked,
   // tre världsdelar ger frågan och källorna, uppdraget står i adressen, Escape avslutar och fokus kommer tillbaka
   await check('Samtidighetsjakten räknar världsdelar och år ur datan (#741)', async () => {
@@ -11011,7 +11086,7 @@ async function run(browser, vp) {
       // 2. Titeln på varje segment säger skalan, och bara tal ur segmentens egna fält (inga epoknamn)
       const titles = await fresh.locator('#track-segments .seg[title]').evaluateAll(els => els.map(e => e.title));
       if (titles.length !== 6 || titles.some(x => !/\d/.test(x) || /ålder|Antiken|Medeltid|Modern/i.test(x))) throw new Error(`segmentens titlar: ${JSON.stringify(titles)}`);
-      // 3. Dra över en skarv: raden säger "Ny skala", teckenförklaringen tonas ned, tidsraden ändrar inte höjd och inget går utanför skärmen
+      // 3. Dra över en skarv: raden säger "Nu är en tiondel av reglaget ≈ … (förut …)" (#3404), teckenförklaringen tonas ned, tidsraden ändrar inte höjd och inget går utanför skärmen
       const box = await fresh.locator('#track').boundingBox();
       const heightBefore = (await fresh.locator('.timebar').boundingBox()).height;
       const X = p => box.x + box.width * p, Y = box.y + 26; // under prickarnas rad (markeringarna stoppar draget)
@@ -11023,7 +11098,7 @@ async function run(browser, vp) {
       if (!/^3000 f\.Kr\.–i dag: en tiondel ≈ \d/.test(inSegment)) throw new Error(`skalraden inne i ett segment (reglagets namn, sedan skalan, #1959): "${inSegment}"`);
       await fresh.mouse.move(X(0.30), Y); // ett enda hopp över skarven, så att statusraden hinner läsa upp det en gång
       const crossed = (await note.textContent()).trim();
-      if (!/^Ny skala: en tiondel ≈ \d[\d\s ]* år \(förut \d/.test(crossed)) throw new Error(`skalraden efter skarven: "${crossed}"`);
+      if (!/^Nu är en tiondel av reglaget ≈ \d[\d\s ]* år \(förut \d/.test(crossed)) throw new Error(`skalraden efter skarven: "${crossed}"`);
       const m = await fresh.evaluate(() => {
         const r = id => document.getElementById(id).getBoundingClientRect();
         const n = document.getElementById('timeline-scale-note');
@@ -11299,7 +11374,7 @@ async function run(browser, vp) {
       await hidden('#layer-menu');
       await page.click('#btn-panel');
       await visible('#panel');
-      if ((await page.locator('#panel-sub').textContent()).trim() !== 'Händelselagret är avstängt.') {
+      if ((await page.locator('#panel-sub').textContent()).trim() !== 'Händelser är avstängda, så här visas ingenting ännu.') {
         throw new Error('Samtidigt förklarar inte att händelselagret är avstängt');
       }
       await page.getByRole('button', { name: 'Slå på händelselagret' }).click();

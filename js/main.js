@@ -824,7 +824,10 @@ async function start() {
     back: $('intro-back'), next: $('intro-next'), skip: $('intro-skip'),
   }, introData, {
     events: data.events, funfacts: data.funfacts,
-    onStart: year => { if (Number.isInteger(year)) timeline.year = year; },
+    // Introduktionen flyttar året (data/intro.json säger det i förväg). Utgångsåret sparas så att en "Från 1325 · Tillbaka"-rad kan visas
+    // när dialogen stängs (#3404, beslut 2026-12-11), via samma mekanism som andra hopp (#997).
+    onStart: year => { if (Number.isInteger(year)) jumpBack.defer(() => { timeline.year = year; }); },
+    onClose: () => jumpBack.release(),
     onExplore: () => $('track').focus({ preventScroll: true }),
     onFollow: () => $('btn-focus').click(),
     onTask: () => $('track').focus({ preventScroll: true }),
