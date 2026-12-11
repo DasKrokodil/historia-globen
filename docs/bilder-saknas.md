@@ -1276,3 +1276,19 @@ Nio av sjutton händelser fick en bild (`stora-orkanen-1780`, `jordbavningen-i-c
 | `jordbavningen-i-mexico-city-1985` | Fel motiv (postpalatsets glastak 2013 och ett konstverk i Christchurch). |
 | `zapatistupproret-1994` | Fotot från 1994 har anonym upphovsperson och anonym källa, så licensen går inte att lita på; det andra är ett nutida foto från en minneshögtid 2018. |
 | `daytonavtalet-1995` | Ett foto från en konsert 2025 och en karta. |
+
+## Afrika och Oceanien, nya söksätt (#3224, 2026-12-11)
+
+Sju av sexton händelser fick en bild (`faras-katedralens-malningar`, `duff-nar-tahiti-1797`, `laveran-malariaparasiten-1880`, `shembe-grundar-nazaretkyrkan-1913`, `sahelanthropus-hittas-i-tchad`, `torkan-i-vastra-kapprovinsen-2015`, `uluru-uttalandet-fran-hjartat-2017`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`) 2026-12-11. De nio nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `kintampokulturen` | En modern karta över fyndplatserna och en teckning som uppladdaren gjort efter figurer i publicerade böcker (en bearbetning vars upphovsrätt inte är prövad). |
+| `lacaille-kartlagger-sodra-himlen-vid-kap` | Bara en nutida stjärnkarta över stjärnbilden Taffelberget (ESO), inte Lacailles arbete; samma fil två gånger. |
+| `kapobservatoriet-grundas-1820` | Fel motiv: parlamentet i London och ett teleskopfundament som filsidan inte knyter till Kapstaden. |
+| `cricketklubben-i-port-elizabeth-1843` | Fel plats: sidor ur en guidebok om Natal 1911 (byggnader och parker), inte Port Elizabeth. |
+| `sista-fangfartyget-nar-australien-1868` | Fel motiv: en färja i Mosman Bay i Sydney omkring 1905, inte Hougoumont i Fremantle. |
+| `hungersnoden-i-centrala-kenya-1898` | En satellitbild över torka i Kenya 2009 och ett porträtt från Somalia 2012, inte 1898. |
+| `nag-hammadi-biblioteket-hittas-1945` | Fel motiv: sockerrörsskörd vid Nag Hammadi och ett latinskt manuskript från 800-talet, inte kodexarna. |
+| `forsta-afrikanska-mastarskapet-i-fotboll` | Bara nutida bilder: en arena 2013 och ett förstadagskuvert från 2019. |
+| `uluru-aterlamnas-1985` | Ett nutida foto av startpunkten för klättringen på Uluru, inte överlämnandet 1985. |

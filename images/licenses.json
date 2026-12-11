@@ -2826,6 +2826,21 @@
       }
     },
     {
+      "eventId": "duff-nar-tahiti-1797",
+      "eventTitle": "Missionsskeppet Duff når Tahiti",
+      "file": "images/events/duff-nar-tahiti-1797.webp",
+      "kind": "historisk",
+      "credit": "Francesco Bartolozzi efter Robert Smirke / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-duff-nar-tahiti-1797",
+        "title": "The Cession of the District of Matavai in the Island of Otaheite to Captain James Wilson for the Use of the Missionaries Sent Thither by that Society in the Ship Duff, 1801 – Francesco Bartolozzi (1727–1815) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Cession_of_the_District_of_Matavai_in_the_Island_of_Otaheite_to_Captain_James_Wilson_for_the_Use_of_the_Missionaries_Sent_Thither_by_that_Society_in_the_Ship_Duff,_1801.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "dunmores-proklamation",
       "eventTitle": "Dunmores proklamation",
       "file": "images/events/dunmores-proklamation.webp",
@@ -3147,6 +3162,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Ignition_of_Jupiter-C_with_Explorer_1.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "faras-katedralens-malningar",
+      "eventTitle": "Väggmålningarna i katedralen i Faras",
+      "file": "images/events/faras-katedralens-malningar.webp",
+      "kind": "historisk",
+      "credit": "Okänd (Faras) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-faras-katedralens-malningar",
+        "title": "Faras Saint Anne – Anonymous ( Faras ) Unknown author (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Faras_Saint_Anne.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -6915,6 +6945,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Latte_Stones_in_Latte_Stone_Park,_Guam.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-09"
+      }
+    },
+    {
+      "eventId": "laveran-malariaparasiten-1880",
+      "eventTitle": "Laveran upptäcker malariaparasiten",
+      "file": "images/events/laveran-malariaparasiten-1880.webp",
+      "kind": "historisk",
+      "credit": "Charles Alphonse Laveran / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-laveran-malariaparasiten-1880",
+        "title": "Laveran malaria drawings – Charles Alphonse Laveran (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Laveran_malaria_drawings.png",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -11463,6 +11508,21 @@
       }
     },
     {
+      "eventId": "sahelanthropus-hittas-i-tchad",
+      "eventTitle": "Skallen Toumaï hittas i Tchad",
+      "file": "images/events/sahelanthropus-hittas-i-tchad.webp",
+      "kind": "historisk",
+      "credit": "Rama / Wikimedia Commons",
+      "license": "CC BY-SA 3.0 FR",
+      "source": {
+        "id": "commons-bild-sahelanthropus-hittas-i-tchad",
+        "title": "Sahelenthropus tchadensis-MGL 95214-P4150633-black – Rama (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sahelenthropus_tchadensis-MGL_95214-P4150633-black.jpg",
+        "license": "CC BY-SA 3.0 FR",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "said-bin-sultan-flyttar-till-zanzibar",
       "eventTitle": "Said bin Sultan flyttar sin huvudstad till Zanzibar",
       "file": "images/events/said-bin-sultan-flyttar-till-zanzibar.webp",
@@ -11760,6 +11820,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Shakespeare.jpg",
         "license": "Public domain",
         "checked": "2026-10-30"
+      }
+    },
+    {
+      "eventId": "shembe-grundar-nazaretkyrkan-1913",
+      "eventTitle": "Isaiah Shembe grundar Nazaretkyrkan",
+      "file": "images/events/shembe-grundar-nazaretkyrkan-1913.webp",
+      "kind": "historisk",
+      "credit": "Matshepo Khumalo / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-shembe-grundar-nazaretkyrkan-1913",
+        "title": "Shembe Congregation leaders – Matshepo Khumalo (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Shembe_Congregation_leaders.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -14808,6 +14883,21 @@
       }
     },
     {
+      "eventId": "torkan-i-vastra-kapprovinsen-2015",
+      "eventTitle": "Torkan och vattenkrisen i Kapstaden",
+      "file": "images/events/torkan-i-vastra-kapprovinsen-2015.webp",
+      "kind": "historisk",
+      "credit": "Axxter99 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-torkan-i-vastra-kapprovinsen-2015",
+        "title": "Cape Town - Drough – Axxter99 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Cape_Town_-_Drough.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "torressundsoarna-befolkas",
       "eventTitle": "Torressundsöarna befolkas",
       "file": "images/events/torressundsoarna-befolkas.webp",
@@ -15149,6 +15239,21 @@
         "title": "Ulugh Beg Observatory 02 – Bgag (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Ulugh_Beg_Observatory_02.jpg",
         "license": "CC0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "uluru-uttalandet-fran-hjartat-2017",
+      "eventTitle": "Uluru-uttalandet från hjärtat",
+      "file": "images/events/uluru-uttalandet-fran-hjartat-2017.webp",
+      "kind": "historisk",
+      "credit": "AusHumanRights / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-uluru-uttalandet-fran-hjartat-2017",
+        "title": "Uluru statement in 2017 – AusHumanRights (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Uluru_statement_in_2017.jpg",
+        "license": "CC BY 2.0",
         "checked": "2026-12-11"
       }
     },
