@@ -75,9 +75,19 @@ VARNINGSMALLAR = ('personality-rights', 'trademark', 'insignia', 'nazi-symbol', 
 
 
 def licensmallar(wikitext):
-    """Licensmallarna i filsidans wikitext: lista med (mallnamn, klass, etikett). Läser innersta mallar, samt parametrarna i {{self|…}}."""
+    """Licensmallarna i filsidans wikitext: lista med (mallnamn, klass, etikett). Läser innersta mallar, samt parametrarna i {{self|…}}.
+
+    Mallarna läses inifrån och ut: de innersta läses och tas bort ur texten, och sedan läses de som då blivit innerst. Så känns
+    {{self|cc-by-sa-4.0|attribution={{User:…/Attribution}}}} igen trots den inbäddade mallen (#3262)."""
     hittade, varningar = [], []
-    for m in re.finditer(r'\{\{([^{}]*)\}\}', wikitext or ''):
+    text, mallar = wikitext or '', []
+    while True:
+        varv = list(re.finditer(r'\{\{([^{}]*)\}\}', text))
+        if not varv:
+            break
+        mallar += varv
+        text = re.sub(r'\{\{[^{}]*\}\}', '', text)
+    for m in mallar:
         delar = [d.strip() for d in m.group(1).split('|')]
         namn = delar[0]
         low = re.sub(r'[\s_]+', '-', namn.lower())

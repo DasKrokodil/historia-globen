@@ -25,9 +25,11 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
                  och skriver datan själv. Verktyget väljer ingen huvudstad. Ordet kvar i stället för id tar alla riken som ännu
                  saknar huvudstad (inte stater utan känd gräns eller områden som inte är stater); Wikidata frågas då i bitar
                  om 40 riken
-  --teman [FIL …]
-                 de godkända temaurvalen (beslut 2026-12-10): byggnadsverk #2646, utbildning #2648, teknik och medicin #2663,
-                 politik #2649, kulturpaketet #2651, krigare #2655 och personerna #2643. Utan filer tas alla sju. Ur varje
+  --teman [FIL … | N]
+                 de godkända temaurvalen. Omgång 1 (beslut 2026-12-10): byggnadsverk #2646, utbildning #2648, teknik och
+                 medicin #2663, politik #2649, kulturpaketet #2651, krigare #2655 och personerna #2643. Omgång 2 (#3263,
+                 2026-12-11): himlen #2641, miljöhistoria #2658, transport och kommunikation #2659, mat och grödor #2660.
+                 Utan filer tas alla; med ett tal (--teman 2) bara den omgången. Ur varje
                  urvalsfil läses Wikidata-id (tredje kolumnen på numrerade tabellrader) och engelska Wikipedia-länkar.
                  Hämtar Wikidata (bitar om 40 poster: årtal med precision, koordinater, bild, namn på fem språk, artikel),
                  Wikipedia-inledningen med faktarutan och högst två P18-bilder per post i 960 px. teman.json säger vilken
@@ -61,7 +63,8 @@ Exempel (från projektets rot):
     python3 tools/hamta_lokalt.py --namn vapen --original --lista vapen.txt --push
     python3 tools/hamta_lokalt.py --namn huvudstader-3 --huvudstader data/utkast/huvudstader/omgang-3.txt --push
     python3 tools/hamta_lokalt.py --namn huvudstader-kvar --huvudstader kvar --push
-    python3 tools/hamta_lokalt.py --namn teman-1 --teman --push
+    python3 tools/hamta_lokalt.py --namn teman-1 --teman 1 --push
+    python3 tools/hamta_lokalt.py --namn teman-2 --teman 2 --push
     python3 tools/hamta_lokalt.py --namn lander-1 --lander kvar --regioner --push
     python3 tools/hamta_lokalt.py --namn jordens-historia-1 --jordens-historia --push
 
@@ -441,7 +444,13 @@ TEMAN = (  # de godkända urvalen (beslut 2026-12-10): (issue, fil)
     (2651, 'docs/utkast/issue-2651/kulturpaketet.md'),
     (2655, 'docs/utkast/issue-2655/urval-krigare.md'),
     (2643, 'docs/utkast/issue-2643/personurval.md'),
+    # omgång 2 (godkända av DasKrokodil 2026-12-11, #3263)
+    (2641, 'docs/utkast/issue-2641/urval-himlen.md'),
+    (2658, 'docs/utkast/issue-2658/urval-miljo.md'),
+    (2659, 'docs/utkast/issue-2659/urval-transport.md'),
+    (2660, 'docs/utkast/issue-2660/urval-mat.md'),
 )
+TEMA_OMGANG = {2641: 2, 2658: 2, 2659: 2, 2660: 2}  # övriga teman hör till omgång 1 (inkommande/teman-1)
 TEMA_SPARQL_FIL = 'wikidata-teman'
 TEMA_MANIFEST = 'teman.json'
 TEMA_EGENSKAPER = ('P18', 'P625', 'P571', 'P576', 'P580', 'P582', 'P585', 'P569', 'P570', 'P1619')
@@ -467,9 +476,16 @@ def las_urval(fil):
 
 
 def las_teman(filer=None, rot=None):
-    """[{'issue', 'fil', 'qids', 'titlar'}] för de givna urvalsfilerna, eller alla godkända (TEMAN) om inga ges."""
+    """[{'issue', 'fil', 'qids', 'titlar'}] för de givna urvalsfilerna, eller alla godkända (TEMAN) om inga ges.
+    Är enda argumentet ett tal N tas de godkända urvalen i omgång N (TEMA_OMGANG; utan post där: omgång 1)."""
     rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
-    par = [(None, f) for f in filer] if filer else [(i, rot / f) for i, f in TEMAN]
+    if filer and len(filer) == 1 and re.fullmatch(r'\d+', str(filer[0])):
+        n = int(filer[0])
+        par = [(i, rot / f) for i, f in TEMAN if TEMA_OMGANG.get(i, 1) == n]
+        if not par:
+            raise ValueError(f'ingen godkänd temaomgång {n}')
+    else:
+        par = [(None, f) for f in filer] if filer else [(i, rot / f) for i, f in TEMAN]
     teman = []
     for issue, f in par:
         f = Path(f)
@@ -1094,8 +1110,8 @@ def main(argv=None):
     ap.add_argument('--per-handelse', type=int, default=2, help='med --bildkandidater: högst så många kandidater per händelse (standard 2)')
     ap.add_argument('--huvudstader', action='append', default=[], metavar='ID,ID|FIL|kvar',
                     help='källorna för rikenas huvudstäder: rikenas id (kommaseparerade) eller en fil med ett id per rad, eller kvar för alla riken som saknar huvudstad (#3181)')
-    ap.add_argument('--teman', nargs='*', metavar='FIL',
-                    help='de godkända temaurvalen (#2643, #2646, #2648, #2649, #2651, #2655, #2663): Wikidata, Wikipedia-inledning och bilder per post; ge urvalsfiler för att bara ta dem')
+    ap.add_argument('--teman', nargs='*', metavar='FIL|N',
+                    help='de godkända temaurvalen (omgång 1: #2643, #2646, #2648, #2649, #2651, #2655, #2663; omgång 2: #2641, #2658, #2659, #2660): Wikidata, Wikipedia-inledning och bilder per post; ge urvalsfiler för att bara ta dem, eller ett tal för en omgång')
     ap.add_argument('--lander', metavar='kvar|alla|SE,NO',
                     help='landsinformation (#3205): kvar = länderna som saknas i data/platser.json, alla, eller ISO 3166-1-koder; Wikidata, Wikipedia, flaggor och vapen')
     ap.add_argument('--regioner', action='store_true', help='med --lander: också inledningen av artikeln för varje region på första nivån')
