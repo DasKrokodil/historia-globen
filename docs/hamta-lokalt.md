@@ -129,6 +129,14 @@ python3 tools/hamta_lokalt.py --namn huvudstader-id --huvudstader kvar --push
 
 Landskortens huvudstäder (#3182) behöver ingen hämtning hemifrån; de kom ur Wikidata och Natural Earth direkt i molnet.
 
+**Sedan när staden är huvudstad (#3359):** för moderna stater anger källorna ofta bara dagens huvudstad, utan år. När statens period på kartan börjar tidigare går det inte att anta att samma stad var huvudstad hela tiden. Kör då:
+
+```bash
+python3 tools/hamta_lokalt.py --namn huvudstader-sedan --huvudstader-sedan kvar --push
+```
+
+`kvar` tar de moderna stater som ännu saknar huvudstad (i december 2026 var det 23, varav 14 börjar före 1900). Stater utan Wikidata-källa slås först upp via engelska Wikipedia, som i omgången med `--huvudstader kvar`. Sedan frågar skriptet Wikidata om alla städer som har varit statens eller föregångarens huvudstad, med år, läge och namn, och hämtar hela den engelska artikeln om varje sådan stad, där det oftast står när den blev huvudstad. Det blir ungefär 100 filer och tar några minuter. Agenten sammanställer med `python3 tools/huvudstader_lokalt.py inkommande/huvudstader-sedan`, som visar städerna med år och de meningar i artiklarna som nämner huvudstaden tillsammans med ett årtal.
+
 Skriptet väljer ingen huvudstad. Agenten sammanställer källorna med `python3 tools/huvudstader_lokalt.py inkommande/huvudstader-3`, jämför Wikipedia och Wikidata och skriver datan enligt källpolicyn, och tar bort mappen i sin pull request.
 
 ## Källor och bilder för de godkända temana (beslut 2026-12-10)
@@ -220,7 +228,7 @@ Reliefbilden (44 MB, `naciscdn.org`) är spärrad i vissa molnmiljöer, så terr
 python3 tools/terrang.py --kvar 99 --typ country --push terrang-1
 ```
 
-- `--kvar N` tar de N minsta platserna med ram på 5–15 grader som saknar terräng (`--kvar 99` tar alla; med `--typ country` är det 19 länder, utan filtret 28 inklusive landskap). Samma kommando kan köras om.
+- `--kvar N` tar de N minsta platserna som får platsens karta och har ram på 5–45 grader som saknar terräng (`--kvar 99` tar alla; med `--typ country` är det länder, utan filtret också landskap; platser vars land är över 15 grader på marken får globflyget och räknas inte). Samma kommando kan köras om.
 - Skivorna hamnar i `inkommande/terrang-1/` (inte i `images/karta/`) och laddas upp på grenen `inkommande/terrang-1`. Mappen har också `terrang.json` med varje skivas bounds, mått och filstorlek, så att agenten kan skriva raderna i `data/bildlager.json` utan att köra om. Det tar ungefär en minut per ett par länder, plus nedladdningen av reliefbilden.
 - Reliefbilden hämtas och packas upp tillfälligt och tas bort automatiskt.
 - Skriv sedan till Claude Code: "Grenen `inkommande/terrang-1` finns". Agenten lägger in skivorna i omgångar om högst fem, med mätning av filstorlek och minne (#3021), och tar bort mappen i sin pull request.

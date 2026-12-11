@@ -7,6 +7,7 @@ import json
 import subprocess
 import sys
 import tempfile
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -274,6 +275,7 @@ def main():
         lok = bh.las_lokal_mapp(mapp)
         check(list(lok) == ['File:A.jpg'] and lok['File:A.jpg'].read_bytes() == JPEG, 'las_lokal_mapp tar bara filer som finns och är ok')
     huvudstader()
+    huvudstader_sedan()
     teman()
     lander()
     jordens_historia()
@@ -638,6 +640,66 @@ def bildsok():
         check(kand[ref[0]['ref']]['hamtad_fil'] == 'a__Slag.jpg' and kand[ref[0]['ref']]['licensstatus'] and 'filsida' in kand[ref[0]['ref']],
               f'bildsok: hämtad fil, licensklass och filsida i manifestet: {kand[ref[0]["ref"]]}')
         check(any(c['hamtad_fil'] is None for c in kand.values()), 'bildsok: kandidater som inte hämtades har hamtad_fil null')
+
+
+def huvudstader_sedan():
+    """--huvudstader-sedan (#3359): urvalet kvar, SPARQL-frågan, städernas hela artiklar, manifestet och sammanställningen."""
+    hs = ladda('huvudstader_lokalt', 'huvudstader_lokalt.py')
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'data' / 'empires').mkdir(parents=True)
+        (rot / 'data' / 'empires' / 'index.json').write_text(json.dumps({'groups': [
+            {'id': 'honduras', 'name': {'sv': 'Honduras', 'en': 'Honduras'}, 'modernState': True, 'from': 1840, 'to': 2024,
+             'facts': {'sources': ['wp-honduras']}},
+            {'id': 'nepal', 'name': {'sv': 'Nepal', 'en': 'Nepal'}, 'modernState': True, 'from': 1775, 'to': 2024,
+             'facts': {'sources': ['wd-nepal']}},
+            {'id': 'klar', 'modernState': True, 'capitals': [{}]},
+            {'id': 'rike', 'name': {'sv': 'Rike'}, 'facts': {'sources': []}}]}), encoding='utf-8')
+        (rot / 'data' / 'sources.json').write_text(json.dumps({'sources': [
+            {'id': 'wp-honduras', 'url': 'https://en.wikipedia.org/wiki/Honduras'},
+            {'id': 'wd-nepal', 'url': 'https://www.wikidata.org/wiki/Q837'}]}), encoding='utf-8')
+        check(hl.las_sedan_id(['kvar'], rot) == ['honduras', 'nepal'], 'sedan kvar: bara moderna stater utan huvudstad')
+        check(hl.las_sedan_id(['rike,nepal'], rot) == ['rike', 'nepal'], 'sedan: id kan anges direkt')
+        riken = hl.rike_kallor(['honduras', 'nepal'], rot)
+        ip = hl.id_poster(riken)
+        check(len(ip) == 1 and 'Honduras' in urllib.parse.unquote(ip[0]['ref']), 'sedan: staten utan wd-källa slås upp först')
+        with tempfile.TemporaryDirectory() as m:
+            mapp = Path(m)
+            (mapp / (hl.ID_FIL + '-1.json')).write_text(json.dumps({'query': {'pages': {
+                '1': {'title': 'Honduras', 'pageprops': {'wikibase_item': 'Q783'}}}}}), encoding='utf-8')
+            hl.kandidater_fran_id(mapp, riken)
+            check(hl.sedan_qids(riken) == ['Q783', 'Q837'], f'sedan: kandidatens och statens id: {hl.sedan_qids(riken)}')
+            poster = hl.sedan_poster(riken)
+            q = urllib.parse.unquote(poster[0]['ref'])
+            check(poster[0]['filnamn'] == hl.SEDAN_FIL + '-1' and 'wd:Q783 wd:Q837' in q and 'P1376' in q and 'P1365' in q
+                  and 'pq:P580' in q and 'p:P36' in q, 'sedan: en fråga med P36, P1376, föregångare och år')
+            check([p['filnamn'] for p in poster[1:]] == [hl.wikipedia_filnamn('Honduras')], 'sedan: statens artikel (inledningen)')
+            e = 'http://www.wikidata.org/entity/'
+            b = lambda stad, via, artikel, start=None, slut=None, fore=None: {k: {'value': v} for k, v in {
+                'land': e + 'Q783', 'via': via, 'stad': e + stad, 'rang': 'http://wikiba.se/ontology#NormalRank', 'start': start,
+                'slut': slut, 'fore': fore and e + fore, 'koord': 'Point(-87.2 14.1)', 'artikel': artikel, 'en': stad}.items() if v}
+            (mapp / (hl.SEDAN_FIL + '-1.json')).write_text(json.dumps({'results': {'bindings': [
+                b('Q3238', 'P36', 'https://en.wikipedia.org/wiki/Tegucigalpa'),
+                b('Q3238', 'P1376', 'https://en.wikipedia.org/wiki/Tegucigalpa', start='+1880-01-01T00:00:00Z'),
+                b('Q12', 'P1376', 'https://en.wikipedia.org/wiki/Comayagua', slut='+1880-01-01T00:00:00Z'),
+                b('Q13', 'fore-P36', None, fore='Q9')]}}), encoding='utf-8')
+            nya = hl.sedan_stadsartiklar(mapp, riken)
+            check([p['filnamn'] for p in nya] == [hl.hel_artikel_filnamn('Tegucigalpa'), hl.hel_artikel_filnamn('Comayagua')]
+                  and 'section' not in nya[0]['ref'], f'sedan: hela artikeln en gång per stad: {[p["filnamn"] for p in nya]}')
+            (mapp / (hl.hel_artikel_filnamn('Tegucigalpa') + '.json')).write_text(json.dumps({'parse': {'wikitext': {'*':
+                'Intro.\n== History ==\nIn 1880 the capital was moved from [[Comayagua]] to Tegucigalpa.<ref>x</ref> It grew.'}}}), encoding='utf-8')
+            hl.skriv_sedan_manifest(mapp, riken, idag='2026-12-11')
+            man = json.loads((mapp / hl.SEDAN_MANIFEST).read_text(encoding='utf-8'))
+            check(man['sparqlFiler'] == [hl.SEDAN_FIL + '-1.json'] and len(man['stader']) == 2, 'sedan: manifestet')
+            ut = hs.sammanstall_sedan(mapp)
+            st = ut[0]['lander'][0]['stader']
+            check([(x['stad'], x['via'], x['from'], x['to']) for x in st] == [('Q3238', 'P36', None, None), ('Q3238', 'P1376', 1880, None),
+                                                                         ('Q12', 'P1376', None, 1880), ('Q13', 'fore-P36', None, None)]
+                  and st[3]['fore'] == 'Q9' and st[0]['at'] == [[-87.2, 14.1]], f'sedan: städerna med väg och år: {st}')
+            check(st[1]['stadsartikel']['meningar'] == ['In 1880 the capital was moved from Comayagua to Tegucigalpa.']
+                  and st[2]['stadsartikel']['fil'] is None, 'sedan: meningen om huvudstaden ur artikeln, saknad artikel syns')
+            txt = hs.text_sedan(ut)
+            check('» In 1880 the capital' in txt and 'ingen huvudstad i Wikidata' in txt and 'inte hämtad' in txt, 'sedan: texten')
 
 
 def jordens_historia():

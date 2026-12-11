@@ -22,7 +22,7 @@ Skivorna i data/bildlager.json (raden "terrang") skrivs för hand efter körning
 
 Kör från projektets rot:
     python3 tools/terrang.py [--relief SR_HR.tif] [--land ne_10m_land.geojson] [--plats oland polen egypten]
-    python3 tools/terrang.py --kvar [N] [--typ country]   de N (standard 5) minsta platserna med ram på 5–15 grader som saknar terräng (#3018)
+    python3 tools/terrang.py --kvar [N] [--typ country]   de N (standard 5) minsta platserna som får platsens karta (landet högst 15 grader) och har ram på 5–45 grader utan terräng (#3018, #3356)
     python3 tools/terrang.py --visa-kvar     bara listan över dem som återstår, utan nedladdning
     python3 tools/terrang.py --kvar 99 --typ country --push terrang-1   hemifrån: alla länder som återstår, bilderna i inkommande/terrang-1/
                                              och uppladdade på grenen inkommande/terrang-1 (#3018, beslutet att hämta hemifrån)
@@ -64,7 +64,7 @@ SRC_W, SRC_H = 21600, 10800
 # beslutet 2026-12-11 (#3018); identiska rutor underkänns av scripts/validate-site.py.
 PLATSER = {'oland': 0.45, 'polen': 0.5, 'egypten': 0.5, 'island': 0.5, 'kenya': 0.5, 'taiwan': 0.5, 'cypern': 0.5}
 MARGINAL = 0.5                 # marginal för platser som inte står i PLATSER (andel av längsta sidan); samma som pilotens 0,5: med 0,3 syns skivans kant i datorfönstret (#3018)
-KVAR_MIN, KVAR_MAX, KVAR_ANTAL = 5.0, 15.0, 5   # --kvar: ramens längsta sida i grader och antal per omgång (#3018)
+KVAR_MIN, KVAR_MAX, KVAR_ANTAL = 5.0, 45.0, 5   # --kvar: ramens längsta sida i grader och antal per omgång (#3018, #3356: 45 så att de större länderna med ram över 15 grader kommer med)
 LONG_SIDE = 1600               # högst så många bildpunkter på längsta sidan (källan har bara 60 per grad)
 MAX_UPSCALE = 3                # högst så många gånger källans upplösning: mer ger bara en suddigare bild
 SMALL_SIDE = 800               # längsta sidan på bilden för smal skärm
@@ -178,6 +178,26 @@ def langsta_sida(fr):
     return max(fr[2] - fr[0], fr[3] - fr[1])
 
 
+REGION_MAX_DEG = 15.0          # som js/region-frame.js: större platser (landets ruta på marken) får globflyget och ingen skiva
+
+
+def markstorlek(plats):
+    """Platsens storlek på marken i grader: största av bredd · cos(mittbredd) och höjd, som regionSize i js/region-frame.js. Rutan tas
+    ur gränsens koordinater utan datumlinjefix: en plats som korsar ±180 (Aotearoa, USA) får ett enormt värde och räknas som stor,
+    vilket den också är."""
+    xs, ys = [], []
+
+    def gå(c):
+        if isinstance(c[0], (int, float)):
+            xs.append(c[0]); ys.append(c[1])
+        else:
+            for d in c:
+                gå(d)
+    gå(plats['boundary']['geometry']['coordinates'])
+    lat0 = (min(ys) + max(ys)) / 2
+    return max((max(xs) - min(xs)) * math.cos(math.radians(lat0)), max(ys) - min(ys))
+
+
 def kvar_platser(places, finns, antal=KVAR_ANTAL, min_grader=KVAR_MIN, max_grader=KVAR_MAX, typ=None):
     """[(id, längsta sida i grader)] för platserna vars ram har längsta sidan min_grader–max_grader och som saknar terräng (id inte i
     finns), minsta ram först och sedan id. antal=None tar alla. typ begränsar till en platstyp (country, landskap …). places är
@@ -186,6 +206,8 @@ def kvar_platser(places, finns, antal=KVAR_ANTAL, min_grader=KVAR_MIN, max_grade
     for pid, plats in places.items():
         if pid in finns or not plats.get('boundary') or (typ and plats.get('type') != typ):
             continue
+        if markstorlek(plats) > REGION_MAX_DEG:
+            continue  # får globflyget i stället för platsens karta (js/region-frame.js): en skiva skulle aldrig visas
         span = langsta_sida(ram(plats, pid))
         if min_grader <= span <= max_grader:
             kand.append((pid, span))
@@ -276,7 +298,7 @@ def main():
     if args.kvar is not None:
         omgang = kvar_platser(places, har_terrang(), antal=args.kvar, typ=args.typ)
         if not omgang:
-            print('Inget kvar: alla platser med ram på 5–15 grader har redan terräng.')
+            print('Inget kvar: alla platser som får platsens karta och har ram på 5–45 grader har redan terräng.')
             return
         ids = [pid for pid, _ in omgang]
         print(f'Omgång om {len(ids)} platser: {", ".join(f"{pid} ({span:.1f}°)" for pid, span in omgang)}')
