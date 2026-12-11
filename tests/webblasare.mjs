@@ -5110,6 +5110,46 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  // Beslut 2026-12-11 (alla-lander-far-kort): ett land utan en enda synlig händelse har ändå kort. Bhutan har inga händelser i datan än;
+  // väljs det i Sök och följ ska kortet visa flaggan och historien, säga att händelser saknas, och inget fel får uppstå.
+  await check('ett land utan händelser har kort med flagga och historia (alla länder får kort)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      const doc = await (await tctx.request.get(`${BASE}data/platser.json`)).json();
+      const events = await (await tctx.request.get(`${BASE}data/events.json`)).json();
+      const place = doc.places.find(p => p.id === 'bhutan');
+      if (!place || place.review === 'draft') throw new Error('landet bhutan saknas eller är draft i data/platser.json');
+      await tp.goto(`${BASE}?ny=utan-handelser#y=1000`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const has = await tp.evaluate(async ({ place, events }) => {
+        const { placeEvents } = await import('./js/place-geo.js');
+        return placeEvents(place, events).some(e => e.review !== 'draft');
+      }, { place, events: events.events ?? events });
+      if (has) throw new Error('Bhutan har fått händelser: byt till ett land som fortfarande saknar dem');
+      if (await tp.isHidden('#btn-focus') && await tp.isVisible('#more-toggle')) await tp.click('#more-toggle');
+      if (await tp.isHidden('#btn-focus') && await tp.isVisible('#btn-more')) await tp.click('#btn-more');
+      await tp.click('#btn-focus');
+      await tp.waitForSelector('#focus-menu [data-tab="Platser"]', { state: 'visible', timeout: T.step });
+      await tp.click('#focus-menu [data-tab="Platser"]');
+      const row = tp.locator('#focus-menu [data-key="place:bhutan"]');
+      await row.waitFor({ state: 'visible', timeout: T.step });
+      await row.click();
+      await tp.waitForFunction(() => !document.getElementById('focus-bar').hidden && /Bhutan/.test(document.getElementById('focus-title').textContent), null, { timeout: T.step });
+      await tp.waitForSelector('#detail .place-history-text', { state: 'visible', timeout: T.step });
+      const card = await tp.textContent('#detail');
+      if (!/ännu inga händelser/.test(card)) throw new Error('kortet säger inte att händelser saknas');
+      if (/Händelser på platsen/.test(card)) throw new Error('kortet visar en tom händelselista');
+      if (!/Thimphu/.test(card)) throw new Error('kortet visar inte huvudstaden');
+      const flag = await tp.evaluate(() => [...document.querySelectorAll('#detail img')].filter(i => /flags\/bhutan/.test(i.src)).map(i => i.naturalWidth));
+      if (!flag.length || !flag[0]) throw new Error('flaggan visas inte på kortet');
+      // Spela och stega får inte ge fel
+      await tp.click('#focus-action');
+      await tp.waitForTimeout(800);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'kortet visar flagga, huvudstad och historia utan händelselista';
+    } finally { await tctx.close(); }
+  });
+
   const openLander = async (tp, hash, name) => {
     await tp.goto(`${BASE}?ny=${name}${hash}`);
     await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });

@@ -1265,8 +1265,9 @@ if places_doc is not None:
                       or (e['id'] not in claimed and in_place(polys, nb_polys, *e['location']['coordinates'][:2], sib_polys))]
         # Som placeEvents i js/place-geo.js: scope "wide" (#1806) gäller ett större område och är inte platsens händelse
         inside = [e for e in inside_all if e.get('scope') != 'wide']
-        # Kravet: tre för länder (beslut 2026-12-11, tidigare fem) och landskap (beslut 2026-11-16, punkt 5), fem för övriga platser (regioner)
-        need = 3 if pl.get('type') in ('landskap', 'country') else 5
+        # Kravet: inget för länder (beslut 2026-12-11, alla-lander-far-kort: alla länder har kort, också utan händelser; tidigare fem, sedan tre),
+        # tre för landskap (beslut 2026-11-16, punkt 5), fem för övriga platser (regioner)
+        need = 0 if pl.get('type') == 'country' else 3 if pl.get('type') == 'landskap' else 5
         if len(inside) < need:
             err(f'{where}: minst {need} synliga händelser ska ligga inom gränsen, men det är {len(inside)}')
         # Rikena i landskortet (#1448): bara id och år, och åren hämtas ur rikets egna data. from är början och to slutet på

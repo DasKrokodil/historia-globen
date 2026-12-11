@@ -2,6 +2,8 @@
 
 **Datum:** 2026-12-11
 
+> **Ersatt för länder samma dag av [alla länder får kort](2026-12-11-alla-lander-far-kort.md):** DasKrokodil bestämde att alla länder ska ha kort oavsett antal händelser. Gränsen på tre gäller fortfarande landskap.
+
 ## Beslut
 DasKrokodil frågade om gränsen på fem synliga händelser per land var rimlig och skrev sedan: "sänk gränsen till 3 st händelser". **Ett land får landskort när minst tre händelser utan `draft` ligger inom dagens gräns** (räknat med `placeEvents()` i `js/place-geo.js`). Det ändrar punkt 4 i [beslutet 2026-12-10](2026-12-10-alla-lander-och-jordens-historia.md), där det stod fem.
 

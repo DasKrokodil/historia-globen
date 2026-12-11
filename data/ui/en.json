@@ -395,6 +395,8 @@
   "place.typeOf": "{type} {of}",
   "place.borderNote": "The line on the map shows today’s border, not the border of the time.",
   "place.sample": "You see a selection of events within today’s borders, including events from before the state existed.",
+  "place.noEvents": "There are no events on the globe from this country yet. The card shows the country’s flag, its capital and a short history.",
+  "place.eventsNoneShort": "no events yet",
   "place.history": "The country’s history in brief",
   "place.capital": "Capital today",
   "place.capitals": "Capitals today",
