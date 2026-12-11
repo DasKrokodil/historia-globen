@@ -5110,6 +5110,46 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  // Beslut 2026-12-11 (alla-lander-far-kort): ett land utan en enda synlig händelse har ändå kort. Bhutan har inga händelser i datan än;
+  // väljs det i Sök och följ ska kortet visa flaggan och historien, säga att händelser saknas, och inget fel får uppstå.
+  await check('ett land utan händelser har kort med flagga och historia (alla länder får kort)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      const doc = await (await tctx.request.get(`${BASE}data/platser.json`)).json();
+      const events = await (await tctx.request.get(`${BASE}data/events.json`)).json();
+      const place = doc.places.find(p => p.id === 'bhutan');
+      if (!place || place.review === 'draft') throw new Error('landet bhutan saknas eller är draft i data/platser.json');
+      await tp.goto(`${BASE}?ny=utan-handelser#y=1000`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const has = await tp.evaluate(async ({ place, events }) => {
+        const { placeEvents } = await import('./js/place-geo.js');
+        return placeEvents(place, events).some(e => e.review !== 'draft');
+      }, { place, events: events.events ?? events });
+      if (has) throw new Error('Bhutan har fått händelser: byt till ett land som fortfarande saknar dem');
+      if (await tp.isHidden('#btn-focus') && await tp.isVisible('#more-toggle')) await tp.click('#more-toggle');
+      if (await tp.isHidden('#btn-focus') && await tp.isVisible('#btn-more')) await tp.click('#btn-more');
+      await tp.click('#btn-focus');
+      await tp.waitForSelector('#focus-menu [data-tab="Platser"]', { state: 'visible', timeout: T.step });
+      await tp.click('#focus-menu [data-tab="Platser"]');
+      const row = tp.locator('#focus-menu [data-key="place:bhutan"]');
+      await row.waitFor({ state: 'visible', timeout: T.step });
+      await row.click();
+      await tp.waitForFunction(() => !document.getElementById('focus-bar').hidden && /Bhutan/.test(document.getElementById('focus-title').textContent), null, { timeout: T.step });
+      await tp.waitForSelector('#detail .place-history-text', { state: 'visible', timeout: T.step });
+      const card = await tp.textContent('#detail');
+      if (!/ännu inga händelser/.test(card)) throw new Error('kortet säger inte att händelser saknas');
+      if (/Händelser på platsen/.test(card)) throw new Error('kortet visar en tom händelselista');
+      if (!/Thimphu/.test(card)) throw new Error('kortet visar inte huvudstaden');
+      const flag = await tp.evaluate(() => [...document.querySelectorAll('#detail img')].filter(i => /flags\/bhutan/.test(i.src)).map(i => i.naturalWidth));
+      if (!flag.length || !flag[0]) throw new Error('flaggan visas inte på kortet');
+      // Spela och stega får inte ge fel
+      await tp.click('#focus-action');
+      await tp.waitForTimeout(800);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'kortet visar flagga, huvudstad och historia utan händelselista';
+    } finally { await tctx.close(); }
+  });
+
   const openLander = async (tp, hash, name) => {
     await tp.goto(`${BASE}?ny=${name}${hash}`);
     await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
@@ -7502,6 +7542,34 @@ async function run(browser, vp) {
       await regionSettled(tp);
       const d = await info();
       if (Math.abs(d.lat - c.lat) > 0.02 || Math.abs(d.lon - c.lon) > 0.02 || Math.abs(d.ppd / c.ppd - 1) > 0.01) throw new Error(`den flyttade kartan ändrades av storleken: ${JSON.stringify(c)} → ${JSON.stringify(d)}`);
+      // Drag (#3354): medan man drar ritas den skarpa kartan inte om (det tog mer än en bildruta och gav lagg), men kanten som den gamla
+      // inte täcker är ifylld av grundkartan; när draget stannar ritas den skarpa kartan om
+      {
+        // En punkt på kartan som inte täcks av kortet eller knapparna, med plats att dra åt vänster och nedåt
+        const spot = await tp.evaluate(() => {
+          const cv = document.getElementById('flat-canvas'), r = cv.getBoundingClientRect();
+          for (let fy = 0.9; fy > 0.1; fy -= 0.1) for (let fx = 0.9; fx > 0.4; fx -= 0.1) {
+            const x = r.left + r.width * fx, y = r.top + r.height * fy;
+            if (document.elementFromPoint(x, y) === cv && document.elementFromPoint(x - 250, y + 90) === cv) return { x, y };
+          }
+          return null;
+        });
+        if (!spot) throw new Error('ingen fri punkt på kartan att dra från');
+        const cx = spot.x, cy = spot.y;
+        const before = (await info()).paints;
+        await tp.mouse.move(cx, cy); await tp.mouse.down();
+        const moves = []; for (let i = 1; i <= 30; i++) moves.push(tp.mouse.move(cx - i * 8, cy + i * 3));
+        await Promise.all(moves);
+        const held = await tp.evaluate(() => {
+          const cv = document.getElementById('flat-canvas'), g = cv.getContext('2d'), H = cv.height, W = cv.width;
+          const col = x => { const d = g.getImageData(x, 0, 1, H).data; let t = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 250) t++; return t / H; };
+          return { paints: Number(document.getElementById('flat-view').dataset.regionPaints), edge: Math.max(col(1), col(W - 2)) };
+        });
+        await tp.mouse.up();
+        if (held.paints !== before) throw new Error(`den skarpa kartan ritades om under draget: ${before} → ${held.paints}`);
+        if (held.edge > 0.02) throw new Error(`kanten som den gamla skarpa kartan inte täcker är tom under draget: ${Math.round(held.edge * 100)} % genomskinlig`);
+        await tp.waitForFunction(p => Number(document.getElementById('flat-view').dataset.regionPaints) > p, before, { timeout: T.step });
+      }
       // Återställ (0 på kartan) ramar in platsen igen och säger det; regionvyn står kvar
       await tp.focus('#flat-canvas');
       await tp.keyboard.press('0');
@@ -13363,6 +13431,89 @@ async function run(browser, vp) {
     await page.mouse.move(1, 1);
     await shot(`6-platt-vy-${ROUTE_YEAR}`);
     return `${n} pixlar ändras när Resor och handelsvägar slås på`;
+  });
+
+  // Flödesmotorn (#399, beslut 2026-12-11): flödet är av för besökare (ingen flödesbild, ingen hämtning av provdatan). Med provparametern
+  // ?flodesprov=1 ritas prickar ur provdatan (tests/fixtures/flodesprov.json, som inte publiceras och därför serveras här) på klotet och
+  // i Platt vy; de rör sig bara medan uppspelningen spelar och står still vid paus och vid minskad rörelse (prefers-reduced-motion)
+  await check('flödesprovet (#399): av för besökare, prickar ur provdata på klotet och i Platt vy, stilla vid paus och minskad rörelse', async () => {
+    const vanlig = await page.evaluate(() => ({
+      flow: document.getElementById('globe-canvas').dataset.flow ?? null,
+      canvas: !!document.querySelector('.flat-flow'),
+      fetched: performance.getEntriesByType('resource').some(e => e.name.includes('flodesprov')),
+    }));
+    if (vanlig.flow !== null || vanlig.canvas || vanlig.fetched) throw new Error(`flödet syns eller laddas utan provparametern: ${JSON.stringify(vanlig)}`);
+    const prov = fs.readFileSync(new URL('./fixtures/flodesprov.json', import.meta.url), 'utf8');
+    const sv = JSON.parse(fs.readFileSync(new URL('../data/ui/sv.json', import.meta.url), 'utf8'));
+    const open = async (ctx) => {
+      const pg = await ctx.newPage();
+      const fel = [];
+      pg.on('pageerror', e => fel.push(e.message));
+      pg.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url || '')) fel.push(m.text()); });
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await pg.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await pg.route(u => isFont(u.href), r => r.abort());
+      }
+      await pg.route(u => u.pathname.endsWith('/tests/fixtures/flodesprov.json'), r => r.fulfill({ status: 200, contentType: 'application/json', body: prov }));
+      await pg.goto(`${BASE}?flodesprov=1#y=1750&l=routes`);
+      await pg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await pg.waitForFunction(() => Number(document.getElementById('globe-canvas').dataset.flow?.split(',')[0]) > 0, null, { timeout: T.step });
+      return { pg, fel };
+    };
+    const status = pg => pg.evaluate(() => {
+      const [n, frames, clock, size] = document.getElementById('globe-canvas').dataset.flow.split(',');
+      return { n: Number(n), frames: Number(frames), clock: Number(clock), size, playing: document.getElementById('btn-play').getAttribute('aria-pressed') === 'true' };
+    });
+    const playBtn = pg => pg.evaluate(() => document.getElementById('btn-play').click());
+    const { pg, fel } = await open(context);
+    let note = '';
+    try {
+      const a = await status(pg);
+      if (a.size !== '1024x512') throw new Error(`flödesbilden är ${a.size}, inte 1024x512`);
+      if (a.frames !== 0 || a.clock !== 0) throw new Error(`flödet rör sig utan uppspelning: ${JSON.stringify(a)}`);
+      // Teckenförklaringen: en prick står för ett fast antal människor, och att siffrorna är provdata (synlig text, inga råa nycklar)
+      const legend = await pg.evaluate(() => document.querySelector('#religion-legend [data-image-note="flow"]')?.textContent ?? '');
+      const unit = sv['legend.flowUnit'].split('{n}')[0].trim();
+      if (!legend.includes(unit) || !legend.includes(sv['legend.flowProv'].slice(0, 20)) || /legend\.flow/.test(legend)) throw new Error(`teckenförklaringen saknar flödets rad: "${legend.slice(0, 160)}"`);
+      await playBtn(pg);
+      await pg.waitForFunction(() => { const s = document.getElementById('globe-canvas').dataset.flow.split(','); return Number(s[1]) > 5 && Number(s[2]) > 0; }, null, { timeout: T.step });
+      await playBtn(pg);
+      await pg.waitForFunction(() => document.getElementById('btn-play').getAttribute('aria-pressed') === 'false', null, { timeout: T.step });
+      const b = await status(pg);
+      await pg.waitForTimeout(800);
+      const c = await status(pg);
+      if (c.frames !== b.frames || c.clock !== b.clock) throw new Error(`flödet rör sig efter paus: ${JSON.stringify(b)} → ${JSON.stringify(c)}`);
+      // Platt vy: flödesbilden på en egen canvas ovanpå kartan, med prickar
+      await pg.evaluate(() => document.getElementById('btn-flat').click());
+      await pg.waitForSelector('#flat-view', { state: 'visible', timeout: T.step });
+      await pg.waitForFunction(() => {
+        const cv = document.querySelector('#flat-box .flat-flow');
+        if (!cv?.width) return false;
+        const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
+        for (let i = 3; i < d.length; i += 4) if (d[i] > 0) return true;
+        return false;
+      }, null, { timeout: T.step });
+      await pg.screenshot({ path: path.join(OUT, `${vp.name}-flodesprov-platt.png`) });
+      if (fel.length) throw new Error(`fel i provsidan: ${fel.join(' | ')}`);
+      note = `${a.n} prickar ur provdatan, ${c.frames} bildrutor med rörelse under uppspelningen`;
+    } finally {
+      await pg.close();
+    }
+    // Minskad rörelse: prickarna ritas men flyttas inte, också medan uppspelningen spelar
+    const rctx = await newTestContext(browser, { viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+    try {
+      const r = await open(rctx);
+      await playBtn(r.pg);
+      await r.pg.waitForFunction(() => document.getElementById('btn-play').getAttribute('aria-pressed') === 'true', null, { timeout: T.step });
+      await r.pg.waitForTimeout(1200);
+      const d = await status(r.pg);
+      if (d.frames !== 0 || d.clock !== 0) throw new Error(`flödet rör sig med prefers-reduced-motion: ${JSON.stringify(d)}`);
+      if (r.fel.length) throw new Error(`fel i provsidan med minskad rörelse: ${r.fel.join(' | ')}`);
+    } finally {
+      await rctx.close();
+    }
+    return note;
   });
 
   await check('nattljus syns från 2016', async () => {

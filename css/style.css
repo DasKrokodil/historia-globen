@@ -1597,6 +1597,8 @@ html.calm .year-tip { animation: none; }
 .flat-canvas.on-marker:not(.dragging), .flat-canvas.on-place:not(.dragging), .flat-canvas.on-empire:not(.dragging) { cursor: pointer; }
 /* Händelsernas klungor och etiketter i Platt vy (#313): samma knappar som på globen, ovanpå kartan */
 .flat-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+/* Flödesbilden i Platt vy (#399): en genomskinlig canvas ovanpå kartan och under etiketterna; finns bara när ett flöde är påslaget */
+.flat-flow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .flat-canvas:focus-visible { outline: 2px solid var(--brass); outline-offset: -3px; }
 .app:has(.flat-view:not([hidden])) .labels { visibility: hidden; } /* globens etiketter hör inte till kartan */
 .flat-zoom {
@@ -2499,6 +2501,8 @@ details.used-by summary:hover { color: var(--parchment); }
 /* Historisk karta (#2694): kartans eget år i mässing, och kreditraden under inramningen */
 .religion-legend .rl-image-fixed { margin: 3px 0 0; font: 500 11.5px/1.35 var(--f-mono); color: var(--brass); }
 .religion-legend .rl-image-credit { display: block; margin-top: 4px; }
+/* Flödets prick i teckenförklaringen (#399): som på kartan, en ljus prick med mörk kant */
+.religion-legend .rl-flow { width: 8px; height: 8px; border-radius: 1px; background: var(--parchment); box-shadow: 0 0 0 1.5px var(--night); }
 .religion-legend .rl-shelf { border-bottom: 2px solid var(--shelf-ink); box-sizing: border-box; background: repeating-linear-gradient(45deg, var(--shelf-ink) 0 1.2px, var(--shelf) 1.2px 5px); }
 .religion-legend .rl-ice { border: 1px solid var(--ice-edge); box-sizing: border-box; background: var(--ice); }
 .religion-legend .rl-fade { display: block; margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--line); }

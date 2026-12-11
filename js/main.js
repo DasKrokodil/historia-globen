@@ -41,6 +41,7 @@ import { createFacts } from './controllers/facts.js';
 import { createFocus } from './controllers/focus.js';
 import { createDetailFocus } from './controllers/detail-focus.js';
 import { createRender } from './controllers/render.js';
+import { createFlow } from './controllers/flow.js';
 import { createPlayback } from './controllers/playback.js';
 import { createRange } from './controllers/range.js';
 import { createLabels } from './controllers/labels.js';
@@ -387,6 +388,8 @@ async function start() {
   Object.assign(app, { startFocus, endFocus: focusCtl.endFocus, founding: focusCtl.founding, focusMenu: focusCtl.focusMenu, showFocusFacts, clearFocusNotice: focusCtl.clearNotice });
   const render = createRender(app);
   Object.assign(app, { render, refresh: render.refresh, syncNameScale: render.syncNameScale, storyFor: render.storyFor });
+  // Flödesmotorn (#399): bara i provläget ?flodesprov=1, annars null och ingenting skapas (js/controllers/flow.js, docs/flodesmotor.md)
+  app.flow = createFlow(app);
   const jumpBack = createJumpBack(app);
   ff.onSurprise = fact => jumpBack.run(() => {
     timeline.pause();

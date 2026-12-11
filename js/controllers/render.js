@@ -204,7 +204,7 @@ export function createRender(app) {
       ? ui(emptyText.next, { next: `${formatEventTime(nextThemeEvent)} · ${t(nextThemeEvent.title)}` })
       : ui(emptyText.year);
     // Tillståndsraden i landskortet (#1260): året före landets form eller utan händelser förklaras i kortet, inte bara i listan som är stängd
-    panel.setPlaceState(focus?.type === 'place' ? placeStateLine(focus.place, wholeYear, themeEmpty, data.empireGroups) : '');
+    panel.setPlaceState(focus?.type === 'place' ? placeStateLine(focus.place, wholeYear, focus.themeEvents?.length ? themeEmpty : null, data.empireGroups) : '');
     panel.render(visible, wholeYear, window, eventsOn, range ? { at: ui('range.at', { range: rangeLabel }), bare: rangeLabel, within, range }
       : fine ? { at: ui('time.onDate', { date: timeline.format(year) }), bare: timeline.format(year), within, fine: true }
       // Före 3000 f.Kr. säger en tom lista att det inte finns fynd i vår data där, inte att något saknas (#1958)
@@ -224,16 +224,20 @@ export function createRender(app) {
     panel.setCurveYear(wholeYear);
     if (routePop.route && !routes.active.some(a => a.route === routePop.route)) routePop.hide(); // vägen syns inte längre
     const legend = registry.legend(state);
+    // Flödet (#399): hur många människor en prick står för, och i provläget att siffrorna är påhittade. Står med bildlagrens rader
+    const flowNotes = legend.flow ? [{ id: 'flow', title: ui('legend.flowTitle'), text: legend.flow.prov ? ui('legend.flowProv') : '', sources: [],
+      keys: legend.flow.units.map(n => ({ swatch: 'flow', text: ui('legend.flowUnit', { n: groupDigits(n) }) })) }] : [];
+    // Märkningen av en annan grundkarta (#1420) står först och alltid, före bildlagrens egna noter
+    const images = [...(legend.baseNote ? [legend.baseNote] : []), ...(legend.images ?? []), ...flowNotes];
     relLegend.update(legend.items ?? [], { areas: !!legend.areas, war: !!legend.war, fadable: registry.fadable(state).map(e => e.name), keep: !!layers.on.keep,
-      discovery: legend.discovery ?? null, spread: legend.spread ?? null,
-      // Märkningen av en annan grundkarta (#1420) står först och alltid, före bildlagrens egna noter
-      images: legend.baseNote || legend.images ? [...(legend.baseNote ? [legend.baseNote] : []), ...(legend.images ?? [])] : null });
+      discovery: legend.discovery ?? null, spread: legend.spread ?? null, images: images.length ? images : null });
     empireLegend.update(legend.empires ?? [], views?.empireLegend ?? {});
     empireLegendButton.hidden = !layers.on.areas || !(legend.empires?.length);
     if (empireLegendButton.hidden && !$('empire-legend').hidden) empireLegend.onClose();
     if (!religions.enabled || state.faded.has('religions')) relLegend.hidePop();
     registry.markers(state);
     drawOverlay();
+    app.flow?.update(); // flödesbilden (#399), bara i provläget; lagerbilden ovan ritas inte om för flödets skull
 
     // Korta krig: "22 jan" stort och året där tideräkningen annars står (#204)
     const [num, era] = range ? rangeParts(range.from, range.to) : timeline.formatParts(year);

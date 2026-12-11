@@ -1,0 +1,6 @@
+# Extra engelska Wikipedia-artiklar för riken vars källor i faktarutan pekar på fel artikel eller saknas (#3384).
+# Läses av tools/hamta_lokalt.py --huvudstader. Format: rikets id<TAB>artikelns titel, en rad per titel.
+irland	Republic of Ireland
+georgien	Georgia (country)
+kina	Republic of China (1912–1949)
+kina	China

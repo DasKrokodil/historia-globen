@@ -1,0 +1,4 @@
+# Riken som inte får någon huvudstadsmarkering (#3384, beslut 2026-12-11). De räknas inte till
+# tools/hamta_lokalt.py --huvudstader kvar. Format: rikets id<TAB>skäl.
+israel	Jerusalems status är omstridd internationellt; ingen huvudstad markeras
+palestina	Jerusalems status är omstridd internationellt; ingen huvudstad markeras
