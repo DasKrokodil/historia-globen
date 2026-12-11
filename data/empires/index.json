@@ -46658,6 +46658,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Washukanni (troligen Tell Fekheriye)", "en": "Washukanni (probably Tell Fekheriye)", "de": "Waššukanni (vermutlich Tell Fecheriye)", "es": "Washukanni (probablemente Tell Fekheriye)", "fr": "Washukanni (probablement Tell Fekheriye)"}, "wikidata": "Q1069007", "at": [40.069, 36.84], "sources": ["wp-mitanni", "wp-tell-fekheriye", "wd-mitanni"], "review": "source-checked", "note": {"sv": "Läget för huvudstaden Washukanni är inte fastställt. Wikipedias artikel om Mitanni anger Tell Fekheriye vid Khaburflodens källor som troligast, och Wikidata anger samma plats, men artikeln om Tell Fekheriye kallar identifieringen obekräftad. Källorna anger inga år.", "en": "The location of the capital Washukanni has not been established. Wikipedia’s article on Mitanni gives Tell Fekheriye at the headwaters of the Khabur as the most likely site, and Wikidata gives the same place, but the article on Tell Fekheriye calls the identification unconfirmed. The sources give no years.", "de": "Die Lage der Hauptstadt Waššukanni ist nicht gesichert. Der Wikipedia-Artikel über Mitanni nennt Tell Fecheriye am Oberlauf des Chabur als wahrscheinlichsten Ort, und Wikidata nennt denselben Ort, doch der Artikel über Tell Fecheriye bezeichnet die Zuordnung als unbestätigt. Die Quellen nennen keine Jahre.", "es": "La ubicación de la capital Washukanni no está establecida. El artículo de Wikipedia sobre Mitanni indica Tell Fekheriye, en las fuentes del Jabur, como el lugar más probable, y Wikidata indica el mismo lugar, pero el artículo sobre Tell Fekheriye califica la identificación de no confirmada. Las fuentes no indican años.", "fr": "La localisation de la capitale Washukanni n’est pas établie. L’article de Wikipédia sur le Mitanni indique Tell Fekheriye, aux sources du Khabour, comme le site le plus probable, et Wikidata indique le même lieu, mais l’article sur Tell Fekheriye qualifie l’identification de non confirmée. Les sources n’indiquent pas d’années."}}
    ]
   },
   {
@@ -48570,7 +48573,8 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitalUnknown": {"cities": [{"sv": "Almaliq", "en": "Almaliq", "de": "Almaliq", "es": "Almaliq", "fr": "Almaliq"}, {"sv": "Kashgar", "en": "Kashgar", "de": "Kaxgar", "es": "Kasgar", "fr": "Kachgar"}, {"sv": "Aksu", "en": "Aksu", "de": "Aksu", "es": "Aksu", "fr": "Aksou"}, {"sv": "Turpan", "en": "Turpan", "de": "Turpan", "es": "Turfán", "fr": "Tourfan"}], "sources": ["wp-moghulistan", "wd-moghulistan", "wikidata"], "review": "source-checked"}
   },
   {
    "id": "tibet",
@@ -48710,7 +48714,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Lhasa", "en": "Lhasa", "de": "Lhasa", "es": "Lhasa", "fr": "Lhassa"}, "wikidata": "Q5869", "at": [91.141, 29.646], "from": 1642, "sources": ["wd-khoshut-khanate", "wp-khoshut-khanate", "wp-lhasa", "wikidata"], "review": "source-checked", "note": {"sv": "Wikidata anger Lhasa som khanatets huvudstad utan år. Året är när regeringen Ganden Phodrang bildades 1642; enligt Wikipedia blev Lhasa då Tibets politiska huvudstad. Cirka.", "en": "Wikidata gives Lhasa as the khanate’s capital without years. The year is when the Ganden Phodrang government was set up in 1642; according to Wikipedia, Lhasa then became Tibet’s political capital. Approximate.", "de": "Wikidata nennt Lhasa ohne Jahre als Hauptstadt des Khanats. Das Jahr ist die Gründung der Regierung Ganden Phodrang 1642; laut Wikipedia wurde Lhasa damals politische Hauptstadt Tibets. Ungefähr.", "es": "Wikidata indica Lhasa como capital del kanato sin años. El año es el de la creación del gobierno Ganden Phodrang en 1642; según Wikipedia, Lhasa pasó entonces a ser la capital política del Tíbet. Aproximado.", "fr": "Wikidata indique Lhassa comme capitale du khanat, sans années. L’année est celle de la création du gouvernement du Ganden Phodrang en 1642 ; selon Wikipédia, Lhassa devint alors la capitale politique du Tibet. Approximatif."}}
+   ]
   },
   {
    "id": "oiratforbundet",
@@ -48890,7 +48897,11 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Kraków", "en": "Kraków", "de": "Krakau", "es": "Cracovia", "fr": "Cracovie"}, "wikidata": "Q31487", "at": [19.937, 50.061], "sources": ["wp-crown-of-the-kingdom-of-poland", "wikidata"], "review": "source-checked", "note": {"sv": "Polens traditionella huvudstad enligt Wikipedias faktaruta. Under den jagellonska ätten styrde samma kung Polen och Litauen, som hade var sin huvudstad. Källan anger inga år.", "en": "Poland’s traditional capital according to Wikipedia’s infobox. Under the Jagiellonian dynasty the same king ruled Poland and Lithuania, which each had their own capital. The source gives no years.", "de": "Laut der Infobox der Wikipedia die traditionelle Hauptstadt Polens. Unter den Jagiellonen regierte derselbe König Polen und Litauen, die jeweils eine eigene Hauptstadt hatten. Die Quelle nennt keine Jahre.", "es": "Capital tradicional de Polonia según la ficha de Wikipedia. Bajo la dinastía Jagellón, el mismo rey gobernaba Polonia y Lituania, cada una con su propia capital. La fuente no indica años.", "fr": "Capitale traditionnelle de la Pologne selon l’infobox de Wikipédia. Sous les Jagellon, le même roi régnait sur la Pologne et la Lituanie, qui avaient chacune leur capitale. La source n’indique pas d’années."}},
+    {"name": {"sv": "Vilnius", "en": "Vilnius", "de": "Vilnius", "es": "Vilna", "fr": "Vilnius"}, "wikidata": "Q216", "at": [25.28, 54.687], "sources": ["wp-grand-duchy-of-lithuania", "wikidata"], "review": "source-checked", "note": {"sv": "Storfurstendömet Litauens huvudstad från 1323 enligt Wikipedias faktaruta. Under den jagellonska ätten styrde samma kung Polen och Litauen, som hade var sin huvudstad.", "en": "Capital of the Grand Duchy of Lithuania from 1323 according to Wikipedia’s infobox. Under the Jagiellonian dynasty the same king ruled Poland and Lithuania, which each had their own capital.", "de": "Laut der Infobox der Wikipedia ab 1323 Hauptstadt des Großfürstentums Litauen. Unter den Jagiellonen regierte derselbe König Polen und Litauen, die jeweils eine eigene Hauptstadt hatten.", "es": "Capital del Gran Ducado de Lituania desde 1323 según la ficha de Wikipedia. Bajo la dinastía Jagellón, el mismo rey gobernaba Polonia y Lituania, cada una con su propia capital.", "fr": "Capitale du grand-duché de Lituanie à partir de 1323 selon l’infobox de Wikipédia. Sous les Jagellon, le même roi régnait sur la Pologne et la Lituanie, qui avaient chacune leur capitale."}}
+   ]
   },
   {
    "id": "polsk-litauiska-samvaldet",
@@ -59336,7 +59347,10 @@
      "cliopatria"
     ],
     "review": "two-sources"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Ayuka khans residens (vid nuvarande Engels)", "en": "Ayuka Khan’s residence (near present-day Engels)", "de": "Residenz Ajuka Khans (beim heutigen Engels)", "es": "Residencia de Ayuka Kan (cerca de la actual Engels)", "fr": "Résidence d’Ayouka Khan (près de l’actuelle Engels)"}, "wikidata": "Q198748", "at": [46.122, 51.502], "from": 1697, "to": 1724, "sources": ["wp-kalmyk-khanate", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedias faktaruta anger Ayuka khans residens 1697–1724 som huvudstad och länkar till staden Engels vid Volga; läget är ungefärligt. Källan anger ingen huvudstad för övriga år.", "en": "Wikipedia’s infobox gives Ayuka Khan’s residence in 1697–1724 as the capital and links to the town of Engels on the Volga; the location is approximate. The source gives no capital for the other years.", "de": "Die Infobox der Wikipedia nennt die Residenz Ajuka Khans 1697–1724 als Hauptstadt und verweist auf die Stadt Engels an der Wolga; die Lage ist ungefähr. Für die übrigen Jahre nennt die Quelle keine Hauptstadt.", "es": "La ficha de Wikipedia indica como capital la residencia de Ayuka Kan en 1697–1724 y enlaza con la ciudad de Engels, a orillas del Volga; la ubicación es aproximada. La fuente no indica capital para los demás años.", "fr": "L’infobox de Wikipédia indique comme capitale la résidence d’Ayouka Khan en 1697–1724 et renvoie à la ville d’Engels, sur la Volga ; la localisation est approximative. La source n’indique pas de capitale pour les autres années."}}
+   ]
   },
   {
    "id": "kazankhanatet",
@@ -64178,7 +64192,10 @@
      "wp-bikrampur"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Bikrampur", "en": "Bikrampur", "de": "Bikrampur", "es": "Bikrampur", "fr": "Bikrampur"}, "wikidata": "Q3350679", "at": [90.55, 23.55], "from": 930, "sources": ["wp-bikrampur", "wikidata"], "review": "source-checked", "note": {"sv": "Enligt Wikipedia blev Bikrampur Chandrarikets administrativa centrum under Srichandra, som regerade 930–975. Källan anger inte exakt år, så markeringen visas från början av hans regering. Cirka.", "en": "According to Wikipedia, Bikrampur became the administrative centre of the Chandra kingdom under Srichandra, who reigned 930–975. The source gives no exact year, so the marker is shown from the start of his reign. Approximate.", "de": "Laut Wikipedia wurde Bikrampur unter Srichandra, der 930–975 regierte, Verwaltungszentrum des Chandra-Reiches. Die Quelle nennt kein genaues Jahr, daher wird die Markierung ab Beginn seiner Regierung gezeigt. Ungefähr.", "es": "Según Wikipedia, Bikrampur pasó a ser el centro administrativo del reino Chandra bajo Srichandra, que reinó en 930–975. La fuente no indica el año exacto, por lo que la marca se muestra desde el inicio de su reinado. Aproximado.", "fr": "Selon Wikipédia, Bikrampur devint le centre administratif du royaume Chandra sous Srichandra, qui régna de 930 à 975. La source n’indique pas l’année exacte, la marque est donc affichée dès le début de son règne. Approximatif."}}
+   ]
   },
   {
    "id": "kungariket-kroatien",
