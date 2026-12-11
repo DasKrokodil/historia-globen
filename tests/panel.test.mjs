@@ -3,7 +3,7 @@ import test from 'node:test';
 import { MIN_YEAR } from '../js/state.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { uncertaintyRow, mythsHtml, turningPointHtml, emptyCause, emptyTextKey, beforeTimelineStart, overviewCount, panelTimeGroup } from '../js/ui/panel.js';
+import { uncertaintyRow, mythsHtml, turningPointHtml, emptyCause, emptyTextKey, beforeTimelineStart, overviewCount, panelTimeGroup, detailYearNote } from '../js/ui/panel.js';
 
 const events = JSON.parse(readFileSync(new URL('../data/events.json', import.meta.url))).events;
 
@@ -174,4 +174,22 @@ test('datumläget skiljer en dag från ett spann inom samma år (#1312)', () => 
   assert.equal(panelTimeGroup(row('2000-05-03'), { fine: true }), 'happened');
   assert.equal(panelTimeGroup(row('2000-05-01/2000-05-10'), { fine: true }), 'inside');
   assert.equal(panelTimeGroup(row('2000-05-01/2000-05-10')), 'happened', 'årsläget använder start och slut på årsnivå');
+});
+
+// Öppet kort när året flyttas (#3413, U-03)
+test('kortet märks "Från …" när året flyttats bort från händelsen, annars inte', () => {
+  const mansa = { id: 'prov', start: 1324, end: 1324, edtf: '1324', title: { sv: 'Mansa Musa i Kairo' } };
+  assert.equal(detailYearNote(mansa, 1325, 1325), '', 'året står kvar där kortet öppnades');
+  assert.match(detailYearNote(mansa, 1325, 1889), /^Från 1324 · du står nu på 1889$/);
+  assert.equal(detailYearNote(mansa, 1325, 1325.5), '', 'ett decimalår i fokusläget är samma år');
+  const war = { id: 'krig', start: 1337, end: 1453, edtf: '1337/1453' };
+  assert.equal(detailYearNote(war, 1400, 1420), '', 'året ligger inom krigets tid: kortet gäller fortfarande');
+  assert.match(detailYearNote(war, 1400, 1500), /^Från 1337–1453 · du står nu på 1500$/);
+  const pyramid = { id: 'p', start: -3000, end: -3000, edtf: '-3000' };
+  assert.match(detailYearNote(pyramid, -3000, 1889), /du står nu på 1889$/);
+  assert.equal(detailYearNote(null, 1, 2), '');
+  assert.equal(detailYearNote(mansa, null, 1889), '', 'okänt öppningsår ger ingen rad');
+  const ongoing = { id: 'x', start: 1900 }; // utan slutår: samma som startåret
+  assert.equal(detailYearNote(ongoing, 1900, 1900), '');
+  assert.match(detailYearNote(ongoing, 1900, 1901), /^Från 1900/);
 });

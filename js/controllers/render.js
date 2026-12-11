@@ -222,6 +222,7 @@ export function createRender(app) {
       markers: layer.sprites.filter(sp => sp.userData.active).map(({ userData: u }) => ({ lon: u.event._lon, lat: u.event._lat, r: (flatMap.hidden ? (u.px ?? 22) : flatMap.markerPx(u)) / 2 + 2 })) });
     flatMap.obstacles = areas.placedBoxes(); // händelseetiketterna i Platt vy hamnar inte på rikesnamnen
     panel.setCurveYear(wholeYear);
+    panel.setDetailYear(wholeYear); // ett öppet händelsekort märks "Från …" när året flyttats (#3413)
     if (routePop.route && !routes.active.some(a => a.route === routePop.route)) routePop.hide(); // vägen syns inte längre
     const legend = registry.legend(state);
     // Flödet (#399): hur många människor en prick står för, och i provläget att siffrorna är påhittade. Står med bildlagrens rader

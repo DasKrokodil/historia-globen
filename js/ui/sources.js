@@ -178,6 +178,11 @@ export class SourcesDialog {
 
     this.body.innerHTML = `
       ${highlightIds ? `<p><strong>${esc(ui(subject === 'funfact' ? 'sources.highlight' : `sources.highlight.${subject}`))}</strong> <button type="button" class="link-btn" data-all>${esc(ui('sources.showAll'))}</button></p>` : ''}
+      <!-- Om projektet överst (#3405, U-13): avsändare, licens och urval ska gå att hitta utan att fälla ut Hur vi kontrollerar källor -->
+      <section class="src-topnote" aria-label="${esc(ui('sources.topnote.label'))}">
+        <p>${esc(ui('sources.topnote'))}</p>
+        <p class="src-topnote-links"><button type="button" class="link-btn" data-jump=".src-about">${esc(ui('sources.topnote.license'))}</button> · <button type="button" class="link-btn" data-jump=".src-urval h3">${esc(ui('sources.topnote.urval'))}</button></p>
+      </section>
       <h3>${esc(ui('sources.current'))}</h3>
       <p class="src-total">${total(religionsDoc)}</p>
       <h3>${esc(ui('sources.register'))}</h3>
@@ -219,6 +224,7 @@ export class SourcesDialog {
       </details>`;
     this.body.querySelector('[data-all]')?.addEventListener('click', () => this.open());
     this.body.querySelector('[data-open-feedback]')?.addEventListener('click', () => this.onFeedback());
+    for (const b of this.body.querySelectorAll('[data-jump]')) b.addEventListener('click', () => this.jumpTo(b.dataset.jump));
     this.body.querySelector('#show-drafts').addEventListener('change', e => {
       settings.showDrafts = e.target.checked;
       this.onSettings();
@@ -246,6 +252,20 @@ export class SourcesDialog {
         this.render();
       }).catch(err => console.error(err));
     }
+  }
+
+  /**
+   * Länkarna i raden överst (#3405): fäller ut Hur vi kontrollerar källor och rullar till avsnittet, med fokus där så att
+   * tangentbord och skärmläsare följer med. Mål utan egen tabulatorplats får tabindex -1 första gången.
+   */
+  jumpTo(selector) {
+    const method = this.body.querySelector('.src-method:not(.src-news)');
+    if (method) method.open = true;
+    const target = this.body.querySelector(selector);
+    if (!target) return;
+    if (!target.matches('a, button, input, summary, [tabindex]')) target.tabIndex = -1;
+    target.scrollIntoView({ block: 'start', behavior: 'auto' }); // direkt: källistan före är tusentals rader lång, och en mjuk rullning skulle susa förbi dem
+    target.focus({ preventScroll: true });
   }
 
   /** Sammanfattningen överst (#517): två granskningsnivåer och historisk osäkerhet, som gäller oavsett nivå. */

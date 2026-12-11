@@ -19,6 +19,7 @@
 //   den första träffen), Escape stänger. Pilarna hoppar över rader i en ihopfälld nivå. På dator får sökrutan fokus när menyn öppnas.
 import { ui } from '../i18n.js';
 import { REGIONS } from '../model.js';
+import { fitAboveTimebar } from './timebar-room.js';
 
 // Flikarnas och sorteringens id är svenska ord, eftersom sorteringens sparas i localStorage och flikarnas är
 // desamma som gruppernas id (focus.js). Det som visas hämtas med ui() på valt språk (#671).
@@ -448,6 +449,7 @@ export class FocusMenu {
     this.menu.style.maxHeight = `calc(100dvh - ${top + 16}px)`;
     this.menu.scrollTop = 0; // i liggande telefon rullar hela menyn; en ny öppning börjar vid sökrutan (#1951)
     this.menu.hidden = false;
+    if (!low) fitAboveTimebar(this.menu); // slutar ovanför tidsreglaget och rullar internt (#3418)
     this.button.setAttribute('aria-expanded', 'true');
     this.onOpen();
     // Fokus in i menyn (#246). På dator i sökrutan, så att man kan skriva direkt. Med pekskärm menyn själv,
