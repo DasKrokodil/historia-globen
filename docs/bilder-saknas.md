@@ -2221,31 +2221,6 @@ Två av sjutton händelser fick en bild (`nebra-himmelsskivan`, `tjerniachovkult
 | `slaget-vid-mylae` | Bildverktyget godkände inte filen (('flaggad', ['licensen kunde inte avgöras (inga igenkända licensmallar; API: "No restrictions")'])). |
 
 
-## Europa 160–1666, nya söksätt (#3099, 2026-12-11)
-
-Ingen av sjutton händelser fick en bild. Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De sjutton nedan fick ingen bild:
-
-| Händelse (id) | Varför ingen bild |
-|---|---|
-| `kyla-i-syditalien-245-275` | Bara ett nutida satellitfoto av ökendamm och en modern väderkarta, inget som visar klimatet 245–275. |
-| `justinianska-pesten-541` | Barberinidiptyken visar en kejsare, inte pesten, och mikroskopbilden av pestbakterien är ett nutida laboratoriefoto som inte visar händelsen. |
-| `jyske-lov` | Handskriften Codex Holmiensis passar motivmässigt men filen är bara 385 px bred. |
-| `stockholm-namns-1252` | Bara ett brev från 1923 som inte har med Stockholms första omnämnande att göra. |
-| `tordesillasfordraget` | Fördragssidan är bara 536 px bred och filsidan saknar datum och närmare uppgift om vilket exemplar det är. |
-| `slaget-vid-jankau` | Gravyren är bara 460 px bred och filsidan saknar upphov, datum och fungerande källa. |
-| `lunds-universitet-grundas` | Nutida lågupplöst foto av universitetshuset (byggt långt senare än 1666), och filsidan anger ingen upphovsperson för CC BY-SA. |
-| `stora-svalten-1315` | Indirekt motiv (allegori ur Uppenbarelseboken), inte svälten själv |
-| `runorna-fran-vimose` | Bildverktyget godkände inte filen (('ej hämtad', ['HTTP 429 efter 3 försök'])). |
-| `vattengraven-i-levanluhta` | Bildverktyget godkände inte filen (('ej hämtad', ['HTTP 429 efter 3 försök'])). |
-| `guldhornen-fran-gallehus` | Bildverktyget godkände inte filen (('ej hämtad', ['HTTP 429 efter 3 försök'])). |
-| `slaget-vid-hastings` | Bildverktyget godkände inte filen (('ej hämtad', ['HTTP 429 efter 3 försök'])). |
-| `tornet-i-pisa-grundlaggs` | Bildverktyget godkände inte filen (('ej hämtad', ['HTTP 429 efter 3 försök'])). |
-| `florinen-praglas` | Bildverktyget godkände inte filen (('ej hämtad', ['HTTP 429 efter 3 försök'])). |
-| `slaget-vid-nordlingen-1634` | Bildverktyget godkände inte filen (('ej hämtad', ['HTTP 429 efter 3 försök'])). |
-| `slaget-vid-rocroi` | Bildverktyget godkände inte filen (('ej hämtad', ['HTTP 429 efter 3 försök'])). |
-| `freden-i-kopenhamn-1660` | Bildverktyget godkände inte filen (('ej hämtad', ['HTTP 429 efter 3 försök'])). |
-
-
 ## Europa 1677–1939, nya söksätt (#3100, 2026-12-11)
 
 Tre av sjutton händelser fick en bild (`slaget-vid-landskrona`, `wienkongressen`, `gota-kanal-invigs`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De fjorton nedan fick ingen bild:
