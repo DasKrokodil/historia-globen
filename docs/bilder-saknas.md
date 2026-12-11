@@ -2221,3 +2221,28 @@ Två av sjutton händelser fick en bild (`nebra-himmelsskivan`, `tjerniachovkult
 | `kopparbrytning-pa-great-orme` | Bildverktyget godkände inte filen (('flaggad', ['API:et säger "CC BY-SA 2.0" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)'])). |
 | `solvagnen-fran-trundholm` | Bildverktyget godkände inte filen (('flaggad', ['motsägelse: filsidans mallar ({{cc-by-sa-2.5}}) och API:et ("CC BY-SA 3.0") anger olika licens'])). |
 | `slaget-vid-mylae` | Bildverktyget godkände inte filen (('flaggad', ['licensen kunde inte avgöras (inga igenkända licensmallar; API: "No restrictions")'])). |
+
+
+
+
+## Europa 1677–1939, nya söksätt (#3100, 2026-12-11)
+
+Tre av sjutton händelser fick en bild (`slaget-vid-landskrona`, `wienkongressen`, `gota-kanal-invigs`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De fjorton nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `freden-i-lund` | Bara ett nutida foto av Kungshuset i Lund, och filsidan säger inget om att freden har med byggnaden att göra. |
+| `kapitulationen-vid-perevolotjna` | Bara två kartor över Perevolotjna. |
+| `slaget-vid-jena-auerstedt` | Bara en modern karta över slaget. |
+| `slavhandeln-forbjuds-1807` | Bara ett riksvapen, som inte visar händelsen. |
+| `slaget-vid-leipzig` | Bara en karta ur ett uppslagsverk från 1890. |
+| `slaget-vid-vitoria` | Bara ett nutida foto av en diorama (modell, konstverk) inomhus i ett museum. |
+| `andra-parisfreden` | Bara en karta och ett tidningsurklipp om fredskonferensen 1919, alltså fel händelse. |
+| `grundloven-1849` | Fel motiv: ett foto från Alaska. |
+| `de-forsta-nobelprisen` | Fel motiv: en Ig Nobel-gala 2026 och en medalj som inte är Nobelmedaljen från 1901. |
+| `sveriges-forsta-nationalparker` | Fel plats: nutida foton från Palūšė i Litauen. |
+| `armeniska-folkmordet` | Enda kandidaten är ett drastiskt foto av döda kroppar, som lämnas enligt uppdraget. |
+| `holodomor` | Ett drastiskt foto av döda på gatan (lämnas enligt uppdraget) och en karta. |
+| `lego-grundas` | Fel motiv: nutida foto från Legoland i London, inte grundandet. |
+| `andra-varldskriget` | Bara ett kollage. |
+

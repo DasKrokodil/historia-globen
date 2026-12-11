@@ -5760,6 +5760,21 @@
       }
     },
     {
+      "eventId": "gota-kanal-invigs",
+      "eventTitle": "Göta kanal öppnas",
+      "file": "images/events/gota-kanal-invigs.webp",
+      "kind": "historisk",
+      "credit": "Pål-Nils Nilsson / Wikimedia Commons",
+      "license": "CC BY 2.5",
+      "source": {
+        "id": "commons-bild-gota-kanal-invigs",
+        "title": "Göta kanal - KMB - 16001000013273 – Pål-Nils Nilsson (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:G%C3%B6ta_kanal_-_KMB_-_16001000013273.jpg",
+        "license": "CC BY 2.5",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "gravhogen-vid-lanse-amour",
       "eventTitle": "Gravhögen vid L’Anse Amour",
       "file": "images/events/gravhogen-vid-lanse-amour.webp",
@@ -16905,6 +16920,21 @@
       }
     },
     {
+      "eventId": "slaget-vid-landskrona",
+      "eventTitle": "Slaget vid Landskrona",
+      "file": "images/events/slaget-vid-landskrona.webp",
+      "kind": "historisk",
+      "credit": "Johan Philip Lemke / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-slaget-vid-landskrona",
+        "title": "Battle of Tirups Hed-Johan Philip Lemke – Johann Philipp Lemke (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Battle_of_Tirups_Hed-Johan_Philip_Lemke.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "slaget-vid-lund",
       "eventTitle": "Slaget vid Lund",
       "file": "images/events/slaget-vid-lund.webp",
@@ -20993,6 +21023,21 @@
         "title": "Franz Kollarž - Jewish persecution in Wien, 1420-1421 – Franz Kollarž (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Franz_Kollar%C5%BE_-_Jewish_persecution_in_Wien,_1420-1421.jpg",
         "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "wienkongressen",
+      "eventTitle": "Wienkongressen",
+      "file": "images/events/wienkongressen.webp",
+      "kind": "historisk",
+      "credit": "Thomas Ledl / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-wienkongressen",
+        "title": "Wiener Kongress Abschlussdokument 2 – Thomas Ledl (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Wiener_Kongress_Abschlussdokument_2.JPG",
+        "license": "CC BY-SA 4.0",
         "checked": "2026-12-11"
       }
     },
