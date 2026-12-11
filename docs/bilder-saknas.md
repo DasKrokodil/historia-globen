@@ -1698,3 +1698,21 @@ Tretton av tjugo händelser fick en bild. Kandidaterna hämtades hemifrån (gren
 | `rom-annekterar-cypern` | Enda kandidaten är en bokillustration från 1894 av en kapplöpning med vagnar, fel motiv, och licensen är bara märkningen "No known copyright restrictions". |
 | `tongeren-grundas` | Bara ett nutida foto av torget Grote Markt med parkerade bilar, inga romerska lämningar. |
 | `varusslaget` | Fotot av de rekonstruerade vallarna vid Kalkriese har bara licensen GFDL på filsidan (inte CC BY-SA), som inte är tillåten. |
+
+## Europa 1579–1645, nya söksätt (#3128, 2026-12-11)
+
+Åtta av nitton händelser fick en bild (`hudiksvall-grundas`, `slottet-i-njasvizj`, `trinity-college-dublin-grundas`, `ediktet-i-nantes`, `kristianopel-anlaggs`, `sinan-pashas-moske-i-prizren`, `vasteras-gymnasium-1623`, `nattvakten-1642`). Kandidaterna kom från de nya söksätten (#3197, #3199) och hämtades hemifrån (grenen `inkommande/kandidater-nya-satt`), och licensen kontrollerades i varje vald filsidas wikitext (`action=raw`). De elva nedan fick ingen bild:
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `vilnius-universitet-grundas` | Bara nutida foton av sentida väggmålningar inne i universitetet, inget som visar grundandet eller den tidiga akademin. |
+| `skogsfinnarna-i-varmland` | Bara en nutida flagga för en låtsasrepublik (festival), inte skogsfinnarna eller Finnskogen. |
+| `harnosand-grundas` | Bara ett nutida foto av ett skolfartyg och ett foto från 1944 av ett bankhus från 1900-talet, inget som rör grundandet. |
+| `voc-grundas-1602` | Foto av VOC-flaggan på en replik; filsidan har bara GFDL-user-de med migration=relicense för en fil uppladdad 2009, så CC BY-SA-licensen är osäker. |
+| `sundsvall-grundas` | Ett foto från 1896 av män som poserar i Skön och en målning från 1889 av en tjärn med okänd konstnär och liten upplösning (519 px), inget som rör grundandet. |
+| `umea-grundas` | Bara ett collage och ett nutida foto av rådhuset från 1800-talets slut, inget som rör grundandet 1622. |
+| `stora-synagogan-i-vilnius` | Bara ett nutida foto av fönster med uppsatta bilder, där motivet inte går att se tydligt. |
+| `tartu-universitet-grundas` | Bara en stadskarta från 1914 och en anatomisk plansch från 1864, fel motiv. |
+| `nasafjall-silvergruva-1635` | Bara en kartdetalj (från 1646), och kartor lämnas. |
+| `kungliga-akademien-i-abo` | Sigillbilden är för liten (337 px bred) och är en tryckt återgivning från 1901. |
+| `jamtland-blir-svenskt` | Bara ett nutida naturfoto och ett foto av Gustaf VI Adolf från 1972, fel motiv. |

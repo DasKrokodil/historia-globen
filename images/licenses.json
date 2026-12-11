@@ -3471,6 +3471,21 @@
       }
     },
     {
+      "eventId": "ediktet-i-nantes",
+      "eventTitle": "Ediktet i Nantes ger hugenotterna rättigheter",
+      "file": "images/events/ediktet-i-nantes.webp",
+      "kind": "historisk",
+      "credit": "Henrik IV / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-ediktet-i-nantes",
+        "title": "Edit de Nantes Avril 1598 – Henri IV (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Edit_de_Nantes_Avril_1598.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "edwin-smith-papyrusen",
       "eventTitle": "Edwin Smith-papyrusen, den äldsta kända kirurgiska texten",
       "file": "images/events/edwin-smith-papyrusen.webp",
@@ -5766,6 +5781,21 @@
       }
     },
     {
+      "eventId": "hudiksvall-grundas",
+      "eventTitle": "Hudiksvall grundas",
+      "file": "images/events/hudiksvall-grundas.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-hudiksvall-grundas",
+        "title": "Hudiksvall 1900 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Hudiksvall_1900.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "humboldt-i-amerika",
       "eventTitle": "Alexander von Humboldts resa i Amerika",
       "file": "images/events/humboldt-i-amerika.webp",
@@ -7695,6 +7725,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Peter_whitmer_log_home.JPG",
         "license": "CC BY-SA 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "kristianopel-anlaggs",
+      "eventTitle": "Kristianopel anläggs",
+      "file": "images/events/kristianopel-anlaggs.webp",
+      "kind": "historisk",
+      "credit": "Jan Norrman / Wikimedia Commons",
+      "license": "CC BY 2.5",
+      "source": {
+        "id": "commons-bild-kristianopel-anlaggs",
+        "title": "Kristianopel - KMB - 16000700000199 – Jan Norrman (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Kristianopel_-_KMB_-_16000700000199.jpg",
+        "license": "CC BY 2.5",
+        "checked": "2026-12-11"
       }
     },
     {
@@ -9733,6 +9778,21 @@
         "id": "commons-bild-natos-grundande-1949",
         "title": "Photograph of President Truman signing the document implementing the North Atlantic Treaty at his desk in the Oval... - NARA - 200163 – Abbie Rowe (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Photograph_of_President_Truman_signing_the_document_implementing_the_North_Atlantic_Treaty_at_his_desk_in_the_Oval..._-_NARA_-_200163.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "nattvakten-1642",
+      "eventTitle": "Rembrandt målar Nattvakten",
+      "file": "images/events/nattvakten-1642.webp",
+      "kind": "historisk",
+      "credit": "Rembrandt / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-nattvakten-1642",
+        "title": "La ronda de noche, por Rembrandt van Rijn – Rembrandt (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:La_ronda_de_noche,_por_Rembrandt_van_Rijn.jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
       }
@@ -13818,6 +13878,21 @@
       }
     },
     {
+      "eventId": "sinan-pashas-moske-i-prizren",
+      "eventTitle": "Sinan pashas moské i Prizren",
+      "file": "images/events/sinan-pashas-moske-i-prizren.webp",
+      "kind": "historisk",
+      "credit": "Diego Delso / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-sinan-pashas-moske-i-prizren",
+        "title": "Mezquita Sinan Pasha, Prizren, Kosovo, 2014-04-16, DD 09 – Diego Delso (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mezquita_Sinan_Pasha,_Prizren,_Kosovo,_2014-04-16,_DD_09.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "singaporefordraget-1819",
       "eventTitle": "Singaporefördraget: det moderna Singapore grundas",
       "file": "images/events/singaporefordraget-1819.webp",
@@ -15678,6 +15753,21 @@
       }
     },
     {
+      "eventId": "slottet-i-njasvizj",
+      "eventTitle": "Slottet i Njasvizj",
+      "file": "images/events/slottet-i-njasvizj.webp",
+      "kind": "historisk",
+      "credit": "Dmitry Gerasimov / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-slottet-i-njasvizj",
+        "title": "Замак-палац у Нясьвіжы знутры – Dmitry Gerasimov (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BC%D0%B0%D0%BA-%D0%BF%D0%B0%D0%BB%D0%B0%D1%86_%D1%83_%D0%9D%D1%8F%D1%81%D1%8C%D0%B2%D1%96%D0%B6%D1%8B_%D0%B7%D0%BD%D1%83%D1%82%D1%80%D1%8B.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "slottet-i-versailles-byggs",
       "eventTitle": "Bygget av slottet i Versailles börjar",
       "file": "images/events/slottet-i-versailles-byggs.webp",
@@ -17238,6 +17328,21 @@
       }
     },
     {
+      "eventId": "trinity-college-dublin-grundas",
+      "eventTitle": "Trinity College grundas i Dublin",
+      "file": "images/events/trinity-college-dublin-grundas.webp",
+      "kind": "historisk",
+      "credit": "Imelda Casey / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-trinity-college-dublin-grundas",
+        "title": "ImeldaCasey TrinityatNight – Imelda Casey (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:ImeldaCasey_TrinityatNight.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "eventId": "tripitaka-koreana",
       "eventTitle": "Tripitaka Koreana skärs i 81 352 träblock",
       "file": "images/events/tripitaka-koreana.webp",
@@ -17844,6 +17949,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:A_chegada_de_Vasco_da_Gama_a_Calicute_em_1498.jpg",
         "license": "Public domain",
         "checked": "2026-11-06"
+      }
+    },
+    {
+      "eventId": "vasteras-gymnasium-1623",
+      "eventTitle": "Gymnasiet i Västerås",
+      "file": "images/events/vasteras-gymnasium-1623.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-vasteras-gymnasium-1623",
+        "title": "Johannes Rudbeckius (1581-1646), svensk biskop, oljemålning av okänd konstnär – Okänd konstnär. (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Johannes_Rudbeckius_(1581-1646),_svensk_biskop,_oljem%C3%A5lning_av_ok%C3%A4nd_konstn%C3%A4r.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-11"
       }
     },
     {
