@@ -33786,6 +33786,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Alger", "en": "Algiers", "de": "Algier", "es": "Argel", "fr": "Alger"}, "wikidata": "Q3561", "at": [3.059, 36.776], "sources": ["wp-algeria", "wd-q262", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -33850,6 +33853,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Köpenhamn", "en": "Copenhagen", "de": "Kopenhagen", "es": "Copenhague", "fr": "Copenhague"}, "wikidata": "Q1748", "at": [12.562, 55.681], "sources": ["wp-denmark", "wd-danmark", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -34062,7 +34068,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Khartoum", "en": "Khartoum", "de": "Chartum", "es": "Jartum", "fr": "Khartoum"}, "wikidata": "Q1963", "at": [32.527, 15.603], "sources": ["wp-sudan", "wd-q1049", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "libyen",
@@ -34269,6 +34278,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "N'Djamena", "en": "N'Djamena", "de": "N’Djamena", "es": "Yamena", "fr": "N'Djaména"}, "wikidata": "Q3659", "at": [15.05, 12.11], "sources": ["wp-chad", "wd-q657", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -34319,6 +34331,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Luanda", "en": "Luanda", "de": "Luanda", "es": "Luanda", "fr": "Luanda"}, "wikidata": "Q3897", "at": [13.23, -8.815], "sources": ["wp-angola", "wd-q916", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -34368,6 +34383,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Bamako", "en": "Bamako", "de": "Bamako", "es": "Bamako", "fr": "Bamako"}, "wikidata": "Q3703", "at": [-8.002, 12.652], "sources": ["wp-mali", "wd-q912", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -34482,6 +34500,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Niamey", "en": "Niamey", "de": "Niamey", "es": "Niamey", "fr": "Niamey"}, "wikidata": "Q3674", "at": [2.118, 13.515], "sources": ["wp-niger", "wd-q1032", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -34549,6 +34570,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Nouakchott", "en": "Nouakchott", "de": "Nouakchott", "es": "Nuakchot", "fr": "Nouakchott"}, "wikidata": "Q3688", "at": [-15.979, 18.086], "sources": ["wp-mauritania", "wd-q1025", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -34682,6 +34706,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Windhoek", "en": "Windhoek", "de": "Windhoek", "es": "Windhoek", "fr": "Windhoek"}, "wikidata": "Q3935", "at": [17.084, -22.57], "sources": ["wp-namibia", "wd-q1030", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -34713,6 +34740,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Maputo", "en": "Maputo", "de": "Maputo", "es": "Maputo", "fr": "Maputo"}, "wikidata": "Q3889", "at": [32.573, -25.969], "sources": ["wp-mozambique", "wd-q1029", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -34763,6 +34793,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Ankara", "en": "Ankara", "de": "Ankara", "es": "Ankara", "fr": "Ankara"}, "wikidata": "Q3640", "at": [32.839, 39.936], "sources": ["wp-turkey", "wd-q43", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -34830,6 +34863,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Lusaka", "en": "Lusaka", "de": "Lusaka", "es": "Lusaka", "fr": "Lusaka"}, "wikidata": "Q3881", "at": [28.283, -15.417], "sources": ["wp-zambia", "wd-q953", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -34975,6 +35011,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Mogadishu", "en": "Mogadishu", "de": "Mogadischu", "es": "Mogadiscio", "fr": "Mogadiscio"}, "wikidata": "Q2449", "at": [45.342, 2.039], "sources": ["wp-somalia", "wd-q1045", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -35025,6 +35064,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Bangui", "en": "Bangui", "de": "Bangui", "es": "Bangui", "fr": "Bangui"}, "wikidata": "Q3832", "at": [18.563, 4.373], "sources": ["wp-central-african-republic", "wd-q929", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -35074,6 +35116,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Antananarivo", "en": "Antananarivo", "de": "Antananarivo", "es": "Antananarivo", "fr": "Antananarivo"}, "wikidata": "Q3915", "at": [47.525, -18.91], "sources": ["wp-madagascar", "wd-q1019", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -35204,7 +35249,10 @@
      "natural-earth-lander"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Nairobi", "en": "Nairobi", "de": "Nairobi", "es": "Nairobi", "fr": "Nairobi"}, "wikidata": "Q3870", "at": [36.815, -1.281], "sources": ["wp-kenya", "wd-q114", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "botswana",
@@ -35253,6 +35301,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Gaborone", "en": "Gaborone", "de": "Gaborone", "es": "Gaborone", "fr": "Gaborone"}, "wikidata": "Q3919", "at": [25.909, -24.657], "sources": ["wp-botswana", "wd-q963", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -35478,6 +35529,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Asjchabad", "en": "Ashgabat", "de": "Aşgabat", "es": "Asjabad", "fr": "Achgabat"}, "wikidata": "Q23438", "at": [58.383, 37.95], "sources": ["wp-turkmenistan", "wd-q874", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -35562,6 +35616,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Yaoundé", "en": "Yaoundé", "de": "Yaoundé", "es": "Yaundé", "fr": "Yaoundé"}, "wikidata": "Q3808", "at": [11.518, 3.858], "sources": ["wp-cameroon", "wd-cameroon", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -35993,6 +36050,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Tasjkent", "en": "Tashkent", "de": "Taschkent", "es": "Taskent", "fr": "Tachkent"}, "wikidata": "Q269", "at": [69.28, 41.311], "sources": ["wp-uzbekistan", "wd-q265", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -36406,6 +36466,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Brazzaville", "en": "Brazzaville", "de": "Brazzaville", "es": "Brazzaville", "fr": "Brazzaville"}, "wikidata": "Q3844", "at": [15.271, -4.269], "sources": ["wp-republic-of-the-congo", "wd-q971", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -36456,6 +36519,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Manila", "en": "Manila", "de": "Manila", "es": "Manila", "fr": "Manille"}, "wikidata": "Q1461", "at": [120.977, 14.596], "sources": ["wp-philippines", "wd-q928", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -36996,6 +37062,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Ouagadougou", "en": "Ouagadougou", "de": "Ouagadougou", "es": "Uagadugú", "fr": "Ouagadougou"}, "wikidata": "Q3777", "at": [-1.528, 12.369], "sources": ["wp-burkina-faso", "wd-q965", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -37045,6 +37114,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Libreville", "en": "Libreville", "de": "Libreville", "es": "Libreville", "fr": "Libreville"}, "wikidata": "Q3825", "at": [9.44, 0.408], "sources": ["wp-gabon", "wd-q1000", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -37094,6 +37166,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Conakry", "en": "Conakry", "de": "Conakry", "es": "Conakri", "fr": "Conakry"}, "wikidata": "Q3733", "at": [-13.712, 9.509], "sources": ["wp-guinea", "wd-q1006", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -37175,6 +37250,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Accra", "en": "Accra", "de": "Accra", "es": "Acra", "fr": "Accra"}, "wikidata": "Q3761", "at": [-0.197, 5.556], "sources": ["wp-ghana", "wd-q117", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -37401,6 +37479,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Georgetown", "en": "Georgetown", "de": "Georgetown", "es": "Georgetown", "fr": "Georgetown"}, "wikidata": "Q10717", "at": [-58.151, 6.806], "sources": ["wp-guyana", "wd-q734", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -37485,6 +37566,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Minsk", "en": "Minsk", "de": "Minsk", "es": "Minsk", "fr": "Minsk"}, "wikidata": "Q2280", "at": [27.565, 53.902], "sources": ["wp-belarus", "wd-q184", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -37534,6 +37618,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Dakar", "en": "Dakar", "de": "Dakar", "es": "Dakar", "fr": "Dakar"}, "wikidata": "Q3718", "at": [-17.432, 14.673], "sources": ["wp-senegal", "wd-q1041", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -37601,6 +37688,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Bisjkek", "en": "Bishkek", "de": "Bischkek", "es": "Biskek", "fr": "Bichkek"}, "wikidata": "Q9361", "at": [74.567, 42.867], "sources": ["wp-kyrgyzstan", "wd-q813", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -37710,6 +37800,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Tunis", "en": "Tunis", "de": "Tunis", "es": "Túnez", "fr": "Tunis"}, "wikidata": "Q3572", "at": [10.18, 36.801], "sources": ["wp-tunisia", "wd-q948", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -37940,6 +38033,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Dusjanbe", "en": "Dushanbe", "de": "Duschanbe", "es": "Dusambé", "fr": "Douchanbé"}, "wikidata": "Q9365", "at": [68.786, 38.573], "sources": ["wp-tajikistan", "wd-q863", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -38021,6 +38117,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Asmara", "en": "Asmara", "de": "Asmara", "es": "Asmara", "fr": "Asmara"}, "wikidata": "Q3642", "at": [38.917, 15.333], "sources": ["wp-eritrea", "wd-q986", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -38071,6 +38170,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Havanna", "en": "Havana", "de": "Havanna", "es": "La Habana", "fr": "La Havane"}, "wikidata": "Q1563", "at": [-82.359, 23.137], "sources": ["wp-cuba", "wd-q241", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -38568,7 +38670,10 @@
      "commons-flagga-bulgaria-1967"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Sofia", "en": "Sofia", "de": "Sofia", "es": "Sofía", "fr": "Sofia"}, "wikidata": "Q472", "at": [23.315, 42.685], "sources": ["wp-bulgaria", "wd-q219", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "guatemala",
@@ -38834,7 +38939,10 @@
       }
      }
     ]
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Budapest", "en": "Budapest", "de": "Budapest", "es": "Budapest", "fr": "Budapest"}, "wikidata": "Q1781", "at": [19.081, 47.502], "sources": ["wp-hungary", "wd-hungary", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "osterrike",
@@ -38941,7 +39049,10 @@
       }
      }
     ]
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Wien", "en": "Vienna", "de": "Wien", "es": "Viena", "fr": "Vienne"}, "wikidata": "Q1741", "at": [16.365, 48.202], "sources": ["wp-austria", "wd-q40", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "panama",
@@ -38972,6 +39083,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Panama City", "en": "Panama City", "de": "Panama-Stadt", "es": "Ciudad de Panamá", "fr": "Panama"}, "wikidata": "Q3306", "at": [-79.535, 8.971], "sources": ["wp-panama", "wd-q804", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -39021,6 +39135,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Prag", "en": "Prague", "de": "Prag", "es": "Praga", "fr": "Prague"}, "wikidata": "Q1085", "at": [14.423, 50.087], "sources": ["wp-czech-republic", "wd-q213", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -39071,6 +39188,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Abu Dhabi", "en": "Abu Dhabi", "de": "Abu Dhabi", "es": "Abu Dhabi", "fr": "Abou Dabi"}, "wikidata": "Q1519", "at": [54.397, 24.451], "sources": ["wp-united-arab-emirates", "wd-q878", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -39313,6 +39433,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Freetown", "en": "Freetown", "de": "Freetown", "es": "Freetown", "fr": "Freetown"}, "wikidata": "Q3780", "at": [-13.236, 8.487], "sources": ["wp-sierra-leone", "wd-q1044", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -39436,7 +39559,10 @@
      "commons-flagga-latvia"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Riga", "en": "Riga", "de": "Riga", "es": "Riga", "fr": "Riga"}, "wikidata": "Q1773", "at": [24.1, 56.95], "sources": ["wp-latvia", "wd-q211", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "litauen",
@@ -39590,6 +39716,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Lomé", "en": "Lomé", "de": "Lomé", "es": "Lomé", "fr": "Lomé"}, "wikidata": "Q3792", "at": [1.216, 6.13], "sources": ["wp-togo", "wd-q945", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -39781,7 +39910,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Zagreb", "en": "Zagreb", "de": "Zagreb", "es": "Zagreb", "fr": "Zagreb"}, "wikidata": "Q1435", "at": [16.0, 45.8], "sources": ["wp-croatia", "wd-q224", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "bosnien-och-hercegovina",
@@ -39883,7 +40015,10 @@
       }
      }
     ]
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Sarajevo", "en": "Sarajevo", "de": "Sarajevo", "es": "Sarajevo", "fr": "Sarajevo"}, "wikidata": "Q11194", "at": [18.383, 43.85], "sources": ["wp-bosnia-and-herzegovina", "wd-q225", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "estland",
@@ -39975,7 +40110,10 @@
      "commons-flagga-estonia"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Tallinn", "en": "Tallinn", "de": "Tallinn", "es": "Tallin", "fr": "Tallinn"}, "wikidata": "Q1770", "at": [24.728, 59.434], "sources": ["wp-estonia", "wd-q191", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "azerbajdzjan",
@@ -40039,7 +40177,10 @@
      "natural-earth-omstridda"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Baku", "en": "Baku", "de": "Baku", "es": "Bakú", "fr": "Bakou"}, "wikidata": "Q9248", "at": [49.835, 40.367], "sources": ["wp-azerbaijan", "wd-q227", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "armenien",
@@ -40104,7 +40245,10 @@
      "natural-earth-omstridda"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Jerevan", "en": "Yerevan", "de": "Jerewan", "es": "Ereván", "fr": "Erevan"}, "wikidata": "Q1953", "at": [44.514, 40.181], "sources": ["wp-armenia", "wd-q399", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "georgien",
@@ -40252,6 +40396,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Bratislava", "en": "Bratislava", "de": "Bratislava", "es": "Bratislava", "fr": "Bratislava"}, "wikidata": "Q1780", "at": [17.117, 48.15], "sources": ["wp-slovakia", "wd-slovakia", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -40472,7 +40619,10 @@
      "natural-earth-lander"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Amsterdam", "en": "Amsterdam", "de": "Amsterdam", "es": "Ámsterdam", "fr": "Amsterdam"}, "wikidata": "Q727", "at": [4.915, 52.352], "sources": ["wp-netherlands", "wd-q55", "wikidata"], "review": "source-checked", "note": {"sv": "Wikipedia: Amsterdam är huvudstad enligt grundlagen, medan regeringen och kungahuset har sitt säte i Haag.", "en": "Wikipedia: Amsterdam is the constitutional capital, while the government and the royal family are seated in The Hague.", "de": "Wikipedia: Amsterdam ist laut Verfassung die Hauptstadt, während Regierung und Königshaus ihren Sitz in Den Haag haben.", "es": "Wikipedia: Ámsterdam es la capital según la Constitución, mientras que el Gobierno y la familia real tienen su sede en La Haya.", "fr": "Wikipédia : Amsterdam est la capitale selon la Constitution, tandis que le gouvernement et la famille royale siègent à La Haye."}}
+   ]
   },
   {
    "id": "salomonoarna",
@@ -40522,6 +40672,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Honiara", "en": "Honiara", "de": "Honiara", "es": "Honiara", "fr": "Honiara"}, "wikidata": "Q40921", "at": [159.95, -9.433], "sources": ["wp-solomon-islands", "wd-q685", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -40572,6 +40725,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Bissau", "en": "Bissau", "de": "Bissau", "es": "Bisáu", "fr": "Bissau"}, "wikidata": "Q3739", "at": [-15.583, 11.86], "sources": ["wp-guinea-bissau", "wd-q1007", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -40603,6 +40759,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Maseru", "en": "Maseru", "de": "Maseru", "es": "Maseru", "fr": "Maseru"}, "wikidata": "Q3909", "at": [27.48, -29.31], "sources": ["wp-lesotho", "wd-q1013", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -40652,6 +40811,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "London", "en": "London", "de": "London", "es": "Londres", "fr": "Londres"}, "wikidata": "Q84", "at": [-0.119, 51.502], "sources": ["wp-united-kingdom", "wd-q145", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -40701,6 +40863,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Bryssel", "en": "Brussels", "de": "Brüssel", "es": "Bruselas", "fr": "Bruxelles"}, "wikidata": "Q239", "at": [4.331, 50.835], "sources": ["wp-belgium", "wd-q31", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -40968,7 +41133,10 @@
      "natural-earth-omstridda"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Chișinău", "en": "Chișinău", "de": "Chișinău", "es": "Chisináu", "fr": "Chișinău"}, "wikidata": "Q21197", "at": [28.858, 47.005], "sources": ["wp-moldova", "wd-q217", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "nordmakedonien",
@@ -41064,7 +41232,10 @@
      "commons-flagga-macedonia-1992"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Skopje", "en": "Skopje", "de": "Skopje", "es": "Skopie", "fr": "Skopje"}, "wikidata": "Q384", "at": [21.433, 42.0], "sources": ["wp-north-macedonia", "wd-q221", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "burundi",
@@ -41188,7 +41359,10 @@
      "commons-flagga-belize-1981"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Belmopan", "en": "Belmopan", "de": "Belmopan", "es": "Belmopán", "fr": "Belmopan"}, "wikidata": "Q3043", "at": [-88.767, 17.25], "sources": ["wp-belize", "wd-q242", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "djibouti",
@@ -41238,6 +41412,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Djibouti", "en": "Djibouti", "de": "Dschibuti", "es": "Ciudad de Yibuti", "fr": "Djibouti"}, "wikidata": "Q3604", "at": [43.148, 11.595], "sources": ["wp-djibouti", "wd-q977", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -41319,6 +41496,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Suva", "en": "Suva", "de": "Suva", "es": "Suva", "fr": "Suva"}, "wikidata": "Q38807", "at": [178.44, -18.127], "sources": ["wp-fiji", "wd-q712", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -41369,6 +41549,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Ljubljana", "en": "Ljubljana", "de": "Ljubljana", "es": "Liubliana", "fr": "Ljubljana"}, "wikidata": "Q437", "at": [14.515, 46.055], "sources": ["wp-slovenia", "wd-q215", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -41418,6 +41601,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Nassau", "en": "Nassau", "de": "Nassau", "es": "Nasáu", "fr": "Nassau"}, "wikidata": "Q2467", "at": [-77.339, 25.078], "sources": ["wp-the-bahamas", "wd-q778", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -41567,6 +41753,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Kingston", "en": "Kingston", "de": "Kingston", "es": "Kingston", "fr": "Kingston"}, "wikidata": "Q34692", "at": [-76.793, 17.971], "sources": ["wp-jamaica", "wd-q766", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -41617,6 +41806,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Doha", "en": "Doha", "de": "Doha", "es": "Doha", "fr": "Doha"}, "wikidata": "Q3861", "at": [51.529, 25.286], "sources": ["wp-qatar", "wd-q846", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -41667,6 +41859,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Banjul", "en": "Banjul", "de": "Banjul", "es": "Banjul", "fr": "Banjul"}, "wikidata": "Q3726", "at": [-16.578, 13.453], "sources": ["wp-the-gambia", "wd-q1005", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -41734,6 +41929,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Beirut", "en": "Beirut", "de": "Beirut", "es": "Beirut", "fr": "Beyrouth"}, "wikidata": "Q3820", "at": [35.513, 33.887], "sources": ["wp-lebanon", "wd-q822", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -41765,6 +41963,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Praia", "en": "Praia", "de": "Praia", "es": "Praia", "fr": "Praia"}, "wikidata": "Q3751", "at": [-23.509, 14.918], "sources": ["wp-cape-verde", "wd-q1011", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -41831,7 +42032,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Pristina", "en": "Pristina", "de": "Pristina", "es": "Pristina", "fr": "Pristina"}, "wikidata": "Q25270", "at": [21.166, 42.667], "sources": ["wp-kosovo", "wd-q1246", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "cypern",
@@ -41912,7 +42116,10 @@
      "cliopatria"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Nicosia", "en": "Nicosia", "de": "Nikosia", "es": "Nicosia", "fr": "Nicosie"}, "wikidata": "Q3856", "at": [33.367, 35.167], "sources": ["wp-cyprus", "wd-q229", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "montenegro",
@@ -41962,6 +42169,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Podgorica", "en": "Podgorica", "de": "Podgorica", "es": "Podgorica", "fr": "Podgorica"}, "wikidata": "Q23564", "at": [19.266, 42.466], "sources": ["wp-montenegro", "wd-q236", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -42012,6 +42222,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Bandar Seri Begawan", "en": "Bandar Seri Begawan", "de": "Bandar Seri Begawan", "es": "Bandar Seri Begawan", "fr": "Bandar Seri Begawan"}, "wikidata": "Q9279", "at": [114.917, 4.917], "sources": ["wp-brunei", "wd-q921", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -42061,6 +42274,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Port of Spain", "en": "Port of Spain", "de": "Port of Spain", "es": "Puerto España", "fr": "Port-d'Espagne"}, "wikidata": "Q39178", "at": [-61.517, 10.667], "sources": ["wp-trinidad-and-tobago", "wd-q754", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -42111,6 +42327,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Port Louis", "en": "Port Louis", "de": "Port Louis", "es": "Port Louis", "fr": "Port-Louis"}, "wikidata": "Q3929", "at": [57.499, -20.162], "sources": ["wp-mauritius", "wd-q1027", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -42160,6 +42379,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Luxemburg", "en": "Luxembourg", "de": "Luxemburg", "es": "Luxemburgo", "fr": "Luxembourg"}, "wikidata": "Q1842", "at": [6.13, 49.612], "sources": ["wp-luxembourg", "wd-q32", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -42210,6 +42432,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "São Tomé", "en": "São Tomé", "de": "São Tomé", "es": "Santo Tomé", "fr": "São Tomé"}, "wikidata": "Q3932", "at": [6.728, 0.338], "sources": ["wp-s-o-tom-and-pr-ncipe", "wd-q1039", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -42241,6 +42466,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Manama", "en": "Manama", "de": "Manama", "es": "Manama", "fr": "Manama"}, "wikidata": "Q3882", "at": [50.583, 26.217], "sources": ["wp-bahrain", "wd-q398", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -42291,6 +42519,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Singapore", "en": "Singapore", "de": "Singapur", "es": "Singapur", "fr": "Singapour"}, "wikidata": "Q334", "at": [103.8, 1.3], "sources": ["wp-singapore", "wd-q334", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -42341,6 +42572,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Valletta", "en": "Valletta", "de": "Valletta", "es": "La Valeta", "fr": "La Valette"}, "wikidata": "Q23800", "at": [14.515, 35.9], "sources": ["wp-malta", "wd-q233", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -42390,6 +42624,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Bridgetown", "en": "Bridgetown", "de": "Bridgetown", "es": "Bridgetown", "fr": "Bridgetown"}, "wikidata": "Q36168", "at": [-59.617, 13.098], "sources": ["wp-barbados", "wd-q244", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -42421,6 +42658,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Roseau", "en": "Roseau", "de": "Roseau", "es": "Roseau", "fr": "Roseau"}, "wikidata": "Q36281", "at": [-61.383, 15.3], "sources": ["wp-dominica", "wd-q784", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -42470,6 +42710,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Castries", "en": "Castries", "de": "Castries", "es": "Castries", "fr": "Castries"}, "wikidata": "Q41699", "at": [-60.989, 14.011], "sources": ["wp-saint-lucia", "wd-q760", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -42519,6 +42762,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Saint John's", "en": "St. John's", "de": "St. John's", "es": "Saint John", "fr": "Saint John's"}, "wikidata": "Q36262", "at": [-61.845, 17.121], "sources": ["wp-antigua-and-barbuda", "wd-q781", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -42569,6 +42815,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Kingstown", "en": "Kingstown", "de": "Kingstown", "es": "Kingstown", "fr": "Kingstown"}, "wikidata": "Q41474", "at": [-61.227, 13.155], "sources": ["wp-saint-vincent-and-the-grenadines", "wd-q757", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -42618,6 +42867,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Saint George's", "en": "St. George's", "de": "St. George’s", "es": "Saint George", "fr": "Saint-Georges"}, "wikidata": "Q41547", "at": [-61.753, 12.053], "sources": ["wp-grenada", "wd-q769", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -42649,6 +42901,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Victoria", "en": "Victoria", "de": "Victoria", "es": "Victoria", "fr": "Victoria"}, "wikidata": "Q3940", "at": [55.454, -4.624], "sources": ["wp-seychelles", "wd-q1042", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -42730,6 +42985,9 @@
      ],
      "review": "source-checked"
     }
+   ],
+   "capitals": [
+    {"name": {"sv": "Addis Abeba", "en": "Addis Ababa", "de": "Addis Abeba", "es": "Adís Abeba", "fr": "Addis-Abeba"}, "wikidata": "Q3624", "at": [38.698, 9.035], "sources": ["wp-ethiopia", "wd-q115", "wikidata"], "review": "two-sources"}
    ]
   },
   {
@@ -42796,7 +43054,10 @@
      "wikidata"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {"name": {"sv": "Dili", "en": "Dili", "de": "Dili", "es": "Dili", "fr": "Dili"}, "wikidata": "Q9310", "at": [125.578, -8.554], "sources": ["wp-timor-leste", "wd-q574", "wikidata"], "review": "two-sources"}
+   ]
   },
   {
    "id": "kimek-kipchak",
